@@ -61,3 +61,21 @@ test('accounts for undead morale penalty, map speed slowdown, and first shooter 
  assert.ok(shooterAdvice.reasons.some(r=>/premier tireur/i.test(r)));
  assert.ok(scoreCreatureStack(firstShooter).effectsMultiplier>1.2);
 });
+
+test('power score scales with the stack size and exposes total damage and health',()=>{
+ const dragon={name:'Dragon',id:1,attack:20,defense:20,damageMin:100,damageMax:100,health:200,speed:12,aiValue:3000,count:1,abilities:[]};
+ const one=scoreCreatureStack(dragon),hundred=scoreCreatureStack({...dragon,count:100});
+ assert.equal(hundred.totalDamage,100*100);
+ assert.equal(hundred.totalHealth,200*100);
+ assert.ok(Math.abs(hundred.total-one.total*100)<=100);
+ const pikemen={name:'Pikeman',id:2,attack:4,defense:5,damageMin:1,damageMax:3,health:10,speed:4,aiValue:80,count:500,abilities:[]};
+ assert.ok(scoreCreatureStack(pikemen).total>one.total,'500 pikemen outweigh a single dragon');
+});
+
+test('comparison rows include stack totals',()=>{
+ const candidate={name:'Dragon',id:1,attack:20,defense:20,damageMin:40,damageMax:50,health:200,speed:12,count:3,abilities:[]};
+ const advice=adviseCreatureExchange(candidate,Array.from({length:7},(_,slot)=>({name:'Imp'+slot,id:10+slot,attack:2,defense:3,damageMin:1,damageMax:2,health:4,speed:5,count:30,slot,abilities:[]})),'fr');
+ const rows=Object.fromEntries(advice.comparison.map(row=>[row.key,row]));
+ assert.equal(rows.totalDamage.candidateDisplay,(135).toLocaleString('fr-FR'));
+ assert.equal(rows.totalHealth.targetDisplay,(120).toLocaleString('fr-FR'));
+});

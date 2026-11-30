@@ -60,30 +60,43 @@ function abilityBonus(unit){
  return {multiplier:1+bonus,tags,abilityCount:abilities.length,matchedHighImpact,rank};
 }
 
+// Calibrates the stat estimate on the scale of the original Heroes III
+// "AI Value" (CRTRAITS.TXT), which the engine exposes as aiValue.
+const STAT_TO_AI_VALUE=16;
+
+// A stack fights with all of its units: damage and health are multiplied by
+// the count (100 dragons dealing 100 each deal 10,000). Per creature, the
+// estimate is the geometric mean of offence (average damage boosted by
+// attack, +5 % per point as in H3) and toughness (health boosted by
+// defence), weighted by speed and abilities, then averaged with the
+// original AI Value when the engine provides it.
 export function scoreCreatureStack(unit){
  if(!unit?.name||num(unit.count)<=0){
-  return {total:0,unitPower:0,statPower:0,engineValue:0,effectsMultiplier:1,tags:[],abilityCount:0,rank:0};
+  return {total:0,unitPower:0,statPower:0,engineValue:0,totalDamage:0,totalHealth:0,effectsMultiplier:1,tags:[],abilityCount:0,rank:0};
  }
  const count=Math.max(1,Math.floor(num(unit.count,1)));
- const attack=Math.max(0,num(unit.attack,1));
- const defense=Math.max(0,num(unit.defense,1));
+ const attack=Math.max(0,num(unit.attack,0));
+ const defense=Math.max(0,num(unit.defense,0));
  const dmgMin=Math.max(1,num(unit.damageMin,1));
  const dmgMax=Math.max(dmgMin,num(unit.damageMax,dmgMin));
  const avgDmg=(dmgMin+dmgMax)/2;
  const health=Math.max(1,num(unit.health,1));
- const speed=Math.max(1,num(unit.speed,3));
- const statFactor=(1+attack*0.05)*(1+defense*0.04);
- const statPower=avgDmg*statFactor*Math.sqrt(health)*(0.75+speed*0.05);
- const engineValue=Math.max(num(unit.fightValue,0),num(unit.aiValue,0));
- const baseUnitPower=engineValue>0?(engineValue*0.55+statPower*4.2):(statPower*8.0);
+ const speed=Math.max(1,num(unit.speed,4));
+ const offence=avgDmg*(1+attack*0.05);
+ const toughness=health*(1+defense*0.025);
+ const speedFactor=0.8+Math.min(20,speed)*0.03;
+ const statPower=Math.sqrt(offence*toughness)*speedFactor*STAT_TO_AI_VALUE;
  const effects=abilityBonus(unit);
- const unitPower=baseUnitPower*effects.multiplier;
- const total=Math.round(unitPower*count);
+ const engineValue=Math.max(0,num(unit.aiValue,0))||Math.max(0,num(unit.fightValue,0));
+ const statUnit=statPower*effects.multiplier;
+ const unitPower=engineValue>0?(statUnit+engineValue)/2:statUnit;
  return {
-  total,
+  total:Math.round(unitPower*count),
   unitPower:Math.round(unitPower),
   statPower:Math.round(statPower),
   engineValue:Math.round(engineValue),
+  totalDamage:Math.round(avgDmg*count),
+  totalHealth:Math.round(health*count),
   effectsMultiplier:Number(effects.multiplier.toFixed(2)),
   tags:effects.tags,
   abilityCount:effects.abilityCount,
@@ -210,10 +223,12 @@ function buildComparisonRows(candidate,candScore,targetUnit,targetScore,language
  const rows=[
   {key:'score',label:fr?'Score puissance':'Power score',candidateDisplay:fmt(candScore.total),targetDisplay:targetUnit?fmt(targetScore.total):'—',diff:cmp(candScore.total,targetScore?.total||0),highlight:true},
   {key:'count',label:fr?'Effectif':'Count',candidateDisplay:`×${fmt(num(candidate.count,0))}`,targetDisplay:targetUnit?`×${fmt(num(targetUnit.count,0))}`:'—',diff:cmp(num(candidate.count,0),num(targetUnit?.count,0))},
+  {key:'totalDamage',label:fr?'Dégâts totaux':'Total damage',candidateDisplay:fmt(candScore.totalDamage),targetDisplay:targetUnit?fmt(targetScore.totalDamage):'—',diff:cmp(candScore.totalDamage,targetScore?.totalDamage||0)},
+  {key:'totalHealth',label:fr?'PV totaux':'Total health',candidateDisplay:fmt(candScore.totalHealth),targetDisplay:targetUnit?fmt(targetScore.totalHealth):'—',diff:cmp(candScore.totalHealth,targetScore?.totalHealth||0)},
   {key:'attack',label:fr?'Attaque':'Attack',candidateDisplay:fmt(num(candidate.attack,0)),targetDisplay:targetUnit?fmt(num(targetUnit.attack,0)):'—',diff:cmp(num(candidate.attack,0),num(targetUnit?.attack,0))},
   {key:'defense',label:fr?'Défense':'Defense',candidateDisplay:fmt(num(candidate.defense,0)),targetDisplay:targetUnit?fmt(num(targetUnit.defense,0)):'—',diff:cmp(num(candidate.defense,0),num(targetUnit?.defense,0))},
-  {key:'damage',label:fr?'Dégâts':'Damage',candidateDisplay:`${num(candidate.damageMin,1)}–${num(candidate.damageMax,1)}`,targetDisplay:targetUnit?`${num(targetUnit.damageMin,1)}–${num(targetUnit.damageMax,1)}`:'—',diff:cmp(candAvgDmg,targAvgDmg)},
-  {key:'health',label:fr?'Points de vie':'Health',candidateDisplay:fmt(num(candidate.health,0)),targetDisplay:targetUnit?fmt(num(targetUnit.health,0)):'—',diff:cmp(num(candidate.health,0),num(targetUnit?.health,0))},
+  {key:'damage',label:fr?'Dégâts / unité':'Damage / unit',candidateDisplay:`${num(candidate.damageMin,1)}–${num(candidate.damageMax,1)}`,targetDisplay:targetUnit?`${num(targetUnit.damageMin,1)}–${num(targetUnit.damageMax,1)}`:'—',diff:cmp(candAvgDmg,targAvgDmg)},
+  {key:'health',label:fr?'PV / unité':'Health / unit',candidateDisplay:fmt(num(candidate.health,0)),targetDisplay:targetUnit?fmt(num(targetUnit.health,0)):'—',diff:cmp(num(candidate.health,0),num(targetUnit?.health,0))},
   {key:'speed',label:fr?'Vitesse':'Speed',candidateDisplay:fmt(num(candidate.speed,0)),targetDisplay:targetUnit?fmt(num(targetUnit.speed,0)):'—',diff:cmp(num(candidate.speed,0),num(targetUnit?.speed,0))},
   {key:'effects',label:fr?'Effets':'Effects',candidateDisplay:formatEffects(candScore,language),targetDisplay:targetUnit?formatEffects(targetScore,language):'—',diff:cmp(candScore.effectsMultiplier,targetScore?.effectsMultiplier||1)}
  ];

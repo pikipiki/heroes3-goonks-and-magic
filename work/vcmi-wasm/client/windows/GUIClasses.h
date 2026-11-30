@@ -105,6 +105,7 @@ public:
 	int getRecruitAvailable() const;
 	int getRecruitAmount() const;
 	int getRecruitMaximum() const;
+	const CArmedInstance * getRecruitArmy() const { return dst; }
 	void setRecruitAmount(int amount);
 	void confirmRecruitment();
 	CRecruitmentWindow(const CGDwelling * Dwelling, int Level, const CArmedInstance * Dst, const std::function<void(CreatureID,int)> & Recruit, const std::function<void()> & onClose, int y_offset = 0);

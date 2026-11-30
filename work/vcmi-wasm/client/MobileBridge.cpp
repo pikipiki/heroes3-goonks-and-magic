@@ -839,6 +839,19 @@ void mobileTownArmies(JsonNode & n,const CGTownInstance * town){
  n["armies"].Vector().push_back(army(upper,defender?defender->getNameTranslated():"Garnison"));
  if(const auto visitor=town->getVisitingHero())if(visitor!=upper)n["armies"].Vector().push_back(army(visitor,visitor->getNameTranslated()));
 }
+// Reference army for the recruitment advisor: the owned hero who would take
+// the recruits (town visitor first, then garrison hero, else the dwelling visitor).
+const CGHeroInstance * mobileAdvisorHero(const CGTownInstance * town,const CRecruitmentWindow * recruit){
+ const auto p=GAME?GAME->interface():nullptr;
+ const auto owned=[&](const CGHeroInstance * hero)->const CGHeroInstance *{return hero&&p&&hero->getOwner()==p->playerID?hero:nullptr;};
+ if(recruit&&!town)town=dynamic_cast<const CGTownInstance *>(recruit->dwelling);
+ if(town){if(const auto hero=owned(town->getVisitingHero()))return hero;return owned(town->getGarrisonHero());}
+ return recruit?owned(dynamic_cast<const CGHeroInstance *>(recruit->getRecruitArmy())):nullptr;
+}
+int mobileDwellingAvailable(const CGDwelling * dwelling,CreatureID id){
+ if(dwelling)for(const auto & level:dwelling->creatures)if(std::find(level.second.begin(),level.second.end(),id)!=level.second.end())return int(level.first);
+ return 0;
+}
 void shortcut(EShortcut key){ENGINE->events().dispatchShortcutPressed({key});ENGINE->events().dispatchShortcutReleased({key});}
 }
 void publishMobileVisitedObject(const CGObjectInstance * object){
@@ -1619,6 +1632,24 @@ void publishMobileState(){
  if(recruitWindow){
   if(const auto c=recruitWindow->getRecruitCreature())n["recruitUnit"]=creature(c,recruitWindow->getRecruitAvailable());
   n["recruitAmount"].Integer()=recruitWindow->getRecruitAmount();n["recruitMaximum"].Integer()=recruitWindow->getRecruitMaximum();
+ }
+ // Catalogue creature details (no live stack) opened over a town, fort or
+ // dwelling are compared with the visiting hero's army; army stacks never are.
+ const bool catalogueCreature=creatureWindow&&n["mode"].String()=="creature"&&creatureWindow->getMobileCreature()&&!creatureWindow->getMobileStack()&&!creatureWindow->getMobileBattleStack()&&!creatureWindow->getMobileCommander();
+ if(n["mode"].String()=="recruit"||catalogueCreature){
+  // Catalogue details sit above the recruitment, fort or town window.
+  const auto under=[](auto window){using T=typename decltype(window)::element_type;if(window)return window;const auto found=ENGINE->windows().findWindows<T>();return found.empty()?decltype(window)():found.back();};
+  const auto advisorRecruit=under(recruitWindow);const auto advisorFort=under(fortWindow);const auto advisorCastle=under(townWindow);
+  const CGTownInstance * advisorTown=advisorCastle?advisorCastle->town:advisorFort?advisorFort->getMobileTown():nullptr;
+  if(const auto hero=mobileAdvisorHero(advisorTown,advisorRecruit.get())){
+   n["advisorArmy"]=army(hero,hero->getNameTranslated());
+   if(catalogueCreature){
+    const auto id=creatureWindow->getMobileCreature()->getId();
+    int available=advisorRecruit&&advisorRecruit->getRecruitCreature()&&advisorRecruit->getRecruitCreature()->getId()==id?advisorRecruit->getRecruitAvailable():0;
+    if(!available)available=mobileDwellingAvailable(advisorRecruit?advisorRecruit->dwelling:advisorTown,id);
+    n["advisorCandidateCount"].Integer()=available;
+   }
+  }
  }
  if(p&&p->cb&&p->localState){n["day"].Integer()=p->cb->getDate(Date::DAY);
   n["campaignPending"].Bool()=mobileCampaignBusy(*p);

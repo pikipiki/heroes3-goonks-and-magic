@@ -4,6 +4,8 @@ import{createRecruitmentHall}from'./recruitment-families.mjs';
 import{bindPress}from'./mobile-press.mjs';
 import{creaturePortrait}from'./creature-portraits.mjs';
 import{getLanguage}from'./locale-state.mjs';
+import{adviseCreatureExchange}from'./creature-exchange-advisor.mjs';
+import{adviceTriggerMarkup,openCreatureAdviceDialog}from'./creature-advice-dialog.mjs';
 import{resourceDescriptors,resourceIconURL,compactResource}from'./resources.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function abilitySection(abilities, language){
@@ -23,6 +25,21 @@ function creatureNarrative(unit,language){
 }
 const stats=creatureStatsMarkup;
 const prices=(u,amount=1,metadata=[])=>resourceDescriptors(u.cost||[],metadata).filter(r=>r.value>0).map(r=>{const url=resourceIconURL(r,window.goonkAssetURLs||[]);return `<span class="creature-price">${url?`<img src="${esc(url)}" alt="${esc(r.name)}">`:`<span>${esc(r.name)}</span>`}<span>${r.key==='gold'?new Intl.NumberFormat('fr-FR').format(r.value*amount).replace(/[\u00a0\u202f]/g,' '):compactResource(r.value*amount)}</span></span>`;}).join('');
+// Advisor for a creature that is not yet in the visiting hero's army
+// (recruitment or catalogue details over a town, fort or dwelling). A stack
+// already present in that army never gets the comparison.
+export function creatureRecruitAdvice(state,unit,language){
+ const army=state?.advisorArmy;if(!army||!unit?.name||state.mode==='fort')return null;
+ const roster=(army.slots||[]).map((entry,slot)=>({...entry,slot}));
+ if(roster.some(entry=>entry?.name&&entry.id===unit.id))return null;
+ const count=state.mode==='recruit'
+  ?(state.recruitAmount>0?state.recruitAmount:state.recruitMaximum>0?state.recruitMaximum:unit.count)
+  :(state.advisorCandidateCount>0?state.advisorCandidateCount:unit.count>0?unit.count:unit.growth);
+ if(!(count>0))return null;
+ const candidate={...unit,count};
+ const advice=adviseCreatureExchange(candidate,roster,language);
+ return advice&&advice.action!=='merge'?{candidate,advice}:null;
+}
 export function createCreaturePresentation({root,command,pointer,openRecruit,buildingArt,openBuildings}){
  const panel=createUIElement('section');panel.classList.add('creature-presentation');useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Creature overview');root.querySelector('.mobile-play').append(panel);
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -30,6 +47,19 @@ export function createCreaturePresentation({root,command,pointer,openRecruit,bui
  const markup=(node,html)=>{if(node&&node._recruitMarkup!==html){node._recruitMarkup=html;renderMarkup(node,html);}};
  const navigation=root.querySelector('.mobile-nav');
  const choices=root.querySelector('.recruit-choices'),amount=root.querySelector('.mobile-recruit-amount');let signature='',state={},canvases=[],iconsDirty=true;
+ let advice=null;
+ const syncAdvice=unit=>{
+  const stage=panel.querySelector('.creature-stage');
+  advice=stage?creatureRecruitAdvice(state,unit,getLanguage()):null;
+  let anchor=panel.querySelector('.creature-advice-anchor');
+  if(anchor&&(!advice||anchor.parentElement!==stage)){anchor.parentElement?.classList.remove('creature-stage--advice');anchor.remove();anchor=null;}
+  if(!advice)return;
+  if(!anchor){anchor=createUIElement('div');anchor.classList.add('creature-advice-anchor');stage.classList.add('creature-stage--advice');stage.append(anchor);}
+  const html=adviceTriggerMarkup({unit:advice.candidate,advice:advice.advice,attrs:'data-creature-advice'});
+  if(anchor._adviceMarkup!==html){anchor._adviceMarkup=html;renderMarkup(anchor,html);}
+  const trigger=anchor.querySelector('[data-creature-advice]');
+  if(trigger&&trigger.dataset.directPress!=='true')bindPress(trigger,()=>{if(advice)openCreatureAdviceDialog({container:root,unit:advice.candidate,advice:advice.advice,fr:getLanguage()==='fr',belowTop:true});});
+ };
  panel.addEventListener('scroll',()=>{iconsDirty=true;},{capture:true,passive:true});
  window.addEventListener('resize',()=>{iconsDirty=true;},{passive:true});
  for(const event of ['pointerup','click','focusin'])panel.addEventListener(event,()=>{iconsDirty=true;},{capture:true,passive:true});
@@ -94,6 +124,7 @@ export function createCreaturePresentation({root,command,pointer,openRecruit,bui
     const stock=panel.querySelector('.recruit-stock strong'),count=String(unit?.count??0);if(stock.textContent!==count)stock.textContent=count;
     for(const button of panel.querySelectorAll('[data-variant]')){const selected=state.previewUnits?.[Number(button.dataset.variant)]?.id===unit?.id;const value=String(selected);if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);}
    }
+   syncAdvice(unit);
    if(state.mode==='fort'){panel.querySelector('[data-recruit-all]').disabled=!state.turn;hall.update(state);canvases=hall.canvases;iconsDirty=true;}
    else{const price=panel.querySelector('.featured-price');if(price){const html='<span>'+(getLanguage()==='fr'?'Coût par créature':'Cost per creature')+'</span>'+prices(unit||{},1,state.resourceTypes);if(price._sourceMarkup!==html){price._sourceMarkup=html;renderMarkup(price,html);}}}
   },

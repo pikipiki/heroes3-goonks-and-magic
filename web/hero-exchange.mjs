@@ -1,6 +1,7 @@
 import {useScreenComponents,renderMarkup,requestMaterialConfirmation,chipMarkup,createPopupMenu,createUIElement} from './ui/material-components.mjs';
 import {equipmentSlotNames, paintArtifactIcons, armySlotMarkup} from './hero-equipment.mjs';
 import {adviseCreatureExchange} from './creature-exchange-advisor.mjs';
+import {adviceTriggerMarkup,openCreatureAdviceDialog} from './creature-advice-dialog.mjs';
 import {plainGameText} from './game-text.mjs';
 import {getLanguage} from './locale-state.mjs';
 
@@ -86,10 +87,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     });
     if(side===0&&slot.name&&slot.count>0&&heroes[1]?.roster){
      const advice=adviseCreatureExchange(slot,heroes[1].roster,fr?'fr':'en');
-     if(advice){
-      const infoIcon='<svg class="exchange-advice-trigger__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-      return `<div class="exchange-slot-cell">${cardMarkup}<button type="button" class="exchange-advice-trigger" data-exchange-advice="${side}:${slot.slot}" data-verdict="${advice.verdict}" aria-label="${escape(`${slot.name} : ${advice.headline}`)}" title="${escape(advice.headline)}">${infoIcon}</button></div>`;
-     }
+     if(advice)return `<div class="exchange-slot-cell">${cardMarkup}${adviceTriggerMarkup({unit:slot,advice,attrs:`data-exchange-advice="${side}:${slot.slot}"`})}</div>`;
     }
     return cardMarkup;
    }
@@ -223,78 +221,20 @@ export function createHeroExchange({root,command,refresh,portrait}){
   if(!unit?.name||!heroes[1]?.roster)return;
   const advice=adviseCreatureExchange(unit,heroes[1].roster,fr?'fr':'en');
   if(!advice)return;
-  panel.querySelector('dialog.exchange-advice-dialog')?.remove();
-  const dialog=document.createElement('dialog');
-  dialog.className='exchange-advice-dialog MuiDialog-paper';
-  dialog.setAttribute('closedby','any');
-  dialog.setAttribute('aria-labelledby','exchange-advice-title');
-  const verdictLabel=advice.verdict==='recommended'?(fr?'✓ Conseillé':'✓ Recommended'):advice.verdict==='neutral'?(fr?'≈ Mitigé':'≈ Mixed'):(fr?'✕ Déconseillé':'✕ Not recommended');
   const targetEntry=advice.targetSlot!==null?heroes[1].roster.find(entry=>entry.slot===advice.targetSlot):null;
   const canPreselect=Boolean(turn&&!pending&&targetEntry&&heroes[side]?.owned&&heroes[1]?.owned&&heroes[side]?.withdrawAllowed!==false&&(!targetEntry.name||heroes[1]?.withdrawAllowed!==false));
-  const hasTarget=Boolean(advice.targetUnit);
-  const targetRole=advice.action==='merge'?(fr?'Votre pile':'Your stack'):(fr?'À remplacer':'Replace');
-  const tableRows=(advice.comparison||[]).map(row=>`
-   <tr class="${row.highlight?'exchange-advice-table__row--score':''}">
-    <th scope="row">${escape(row.label)}</th>
-    <td class="exchange-advice-table__val exchange-advice-table__val--${row.diff}">${escape(row.candidateDisplay)}</td>
-    ${hasTarget?`<td class="exchange-advice-table__val exchange-advice-table__val--target">${escape(row.targetDisplay)}</td>`:''}
-   </tr>`).join('');
-  const teamNotes=(advice.teamNotes||[]).map(note=>`<li class="exchange-advice-notes__item exchange-advice-notes__item--${note.kind}"><span aria-hidden="true">${note.kind==='good'?'✓':note.kind==='warn'?'⚠':'•'}</span><span>${escape(note.text)}</span></li>`).join('');
-  renderMarkup(dialog,`
-   <header class="exchange-advice-dialog__header">
-    <h1 id="exchange-advice-title" class="exchange-advice-dialog__title">${escape(unit.name)} × ${unit.count}</h1>
-    <button type="button" class="exchange-advice-dialog__close" data-advice-close aria-label="${fr?'Fermer':'Close'}" autofocus>✕</button>
-   </header>
-   <section class="exchange-advice-dialog__summary">
-    <span class="exchange-advice-dialog__verdict exchange-advice-dialog__verdict--${advice.verdict}">${verdictLabel}</span>
-    <p class="exchange-advice-dialog__headline">${escape(advice.headline)}</p>
-    ${advice.why?`<p class="exchange-advice-dialog__why">${escape(advice.why)}</p>`:''}
-   </section>
-   <div class="exchange-advice-dialog__body">
-    <table class="exchange-advice-table">
-     <thead>
-      <tr>
-       <th scope="col">${fr?'Critère':'Stat'}</th>
-       <th scope="col" class="exchange-advice-table__col--candidate"><small>${fr?'Nouvelle':'Incoming'}</small><span>${escape(unit.name)} × ${unit.count}</span></th>
-       ${hasTarget?`<th scope="col" class="exchange-advice-table__col--target"><small>${targetRole}</small><span>${escape(advice.targetUnit.name)} × ${advice.targetUnit.count}</span></th>`:''}
-      </tr>
-     </thead>
-     <tbody>${tableRows}</tbody>
-    </table>
-    ${teamNotes?`<section class="exchange-advice-notes"><h2 class="exchange-advice-notes__title">${fr?'Compatibilité équipe':'Team synergy'}</h2><ul class="exchange-advice-notes__list">${teamNotes}</ul></section>`:''}
-   </div>
-   <footer class="exchange-advice-dialog__footer">
-    ${canPreselect?`<button type="button" class="primary" data-advice-select>${fr?'Sélectionner cet échange':'Select this swap'}</button>`:''}
-    <button type="button" class="back-button" data-advice-close>${fr?'Fermer':'Close'}</button>
-   </footer>
-  `);
-  if(!('closedBy' in HTMLDialogElement.prototype)){
-   let pressedOutside=false;
-   const outside=event=>{const rect=dialog.getBoundingClientRect();return event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom;};
-   dialog.addEventListener('pointerdown',event=>{pressedOutside=outside(event);});
-   dialog.addEventListener('pointerup',event=>{if(pressedOutside&&outside(event))dialog.close();});
-  }
-  dialog.addEventListener('click',event=>{
-   const btn=event.target.closest('button');
-   if(!btn)return;
-   if(btn.hasAttribute('data-advice-close')){dialog.close('close');return;}
-   if(btn.hasAttribute('data-advice-select')){
-    source={side,slot:unit.slot,id:unit.id};
-    const limit=maximum(unit,1,targetEntry);
-    if(limit>0){
-     destination={side:1,slot:targetEntry.slot,id:targetEntry.id};
-     quantity=limit;
-     splitMode=false;
-    }else{
-     clearSelection();
-    }
-    dialog.close('select');
-    render();
+  openCreatureAdviceDialog({container:panel,unit,advice,fr,select:canPreselect?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
+   source={side,slot:unit.slot,id:unit.id};
+   const limit=maximum(unit,1,targetEntry);
+   if(limit>0){
+    destination={side:1,slot:targetEntry.slot,id:targetEntry.id};
+    quantity=limit;
+    splitMode=false;
+   }else{
+    clearSelection();
    }
-  });
-  dialog.addEventListener('close',()=>{dialog.returnValue='';dialog.remove();});
-  panel.append(dialog);
-  dialog.showModal();
+   render();
+  }}:null});
  }
  async function handleButton(button){
   if(button.hasAttribute('data-exchange-advice')){
