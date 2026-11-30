@@ -15,7 +15,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
  panel.setAttribute('aria-label',fr?'Échange entre héros':'Hero exchange');
  panel.hidden=true;
  root.querySelector('.mobile-play').append(panel);
- let joining=false,confirmFinish=false;let garrison=false,heroes=[],classic=false,turn=false,classicOnly=false,troopsOnly=false,signature='',tab='equipment';
+ let joining=false,confirmFinish=false,joinExchanged=false;let garrison=false,heroes=[],classic=false,turn=false,classicOnly=false,troopsOnly=false,signature='',tab='equipment';
  let source=null,destination=null,quantity=1,splitMode=false,pending=null,message='',lastJoiningName='';
  let held=false,closing=false,actionsMenu=null;
  const slots=side=>tab==='troops'?heroes[side]?.roster:heroes[side]?.slots;
@@ -118,7 +118,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   const keepsOne=troops&&item&&mustKeepOne(heroes[source.side])&&(!destination||destination.side!==source.side);
   const hasWaiting=joining&&heroes[0].roster.some(u=>u.name&&u.count>0);
   const instruction=!turn?(fr?'Disponible à ton tour':'Available on your turn'):
-   !item?(joining?(hasWaiting?(fr?'Sélectionne une troupe à transférer, ou clique sur « Ne rien transférer » pour continuer sans elle.':'Select a unit to transfer, or tap “Transfer nothing” to continue without it.'):(fr?'Troupe prête ! Ferme (✕) pour continuer l’aventure.':'Unit ready! Close (✕) to continue.')):troops?(heroes.every(hero=>hero.owned)?(fr?'Choisis une troupe à transférer.':'Choose a unit to transfer.'):(fr?'Choisis une de tes troupes à donner à ton allié.':'Choose one of your units to give to your ally.')):(fr?'Choisis un objet à transférer.':'Choose an item to transfer.')):
+   !item?(joining?(hasWaiting?(joinExchanged?(fr?'Échange effectué. Confirme l’échange pour continuer ; les troupes restées à gauche ne te suivront pas.':'Swap done. Confirm the exchange to continue; units left on the left will not follow you.'):(fr?'Sélectionne une troupe à transférer, ou clique sur « Ne rien transférer » pour continuer sans elle.':'Select a unit to transfer, or tap “Transfer nothing” to continue without it.')):(fr?'Troupe prête ! Ferme (✕) pour continuer l’aventure.':'Unit ready! Close (✕) to continue.')):troops?(heroes.every(hero=>hero.owned)?(fr?'Choisis une troupe à transférer.':'Choose a unit to transfer.'):(fr?'Choisis une de tes troupes à donner à ton allié.':'Choose one of your units to give to your ally.')):(fr?'Choisis un objet à transférer.':'Choose an item to transfer.')):
    troops&&heroes[source.side]?.withdrawAllowed===false&&!target?(fr?'Réorganise cette garnison ; ses troupes ne peuvent pas sortir.':'Rearrange this garrison; its units cannot leave.'):
    !hasDestination?(keepsOne?(fr?'Chaque héros doit garder au moins une créature.':'Each hero must keep at least one creature.'):(troopsOnly?(fr?'Aucun emplacement compatible.':'No compatible slot.'):(fr?'Aucun emplacement compatible chez l’autre héros.':'No compatible slot on the other hero.'))):
    target&&keepsOne&&!swap&&quantity>=countLimit?(fr?'Chaque héros doit garder au moins une créature.':'Each hero must keep at least one creature.'):
@@ -157,7 +157,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     <div class="exchange-actions">
      <button type="button" data-exchange-reset data-exchange-focus="reset" ${pending?'disabled':''}>${splitMode?(fr?'Sans scinder':'No split'):(fr?'Désélection':'Deselect')}</button>
      ${splitMode||target?`<button type="button" class="primary" data-exchange-confirm data-exchange-focus="confirm" ${disabled?'disabled':''}>${pending?(fr?'Transfert en cours…':'Transferring…'):splitMode?(fr?'Confirmer':'Confirm'):swap?(fr?'Confirmer l’échange':'Confirm exchange'):(fr?'Confirmer le transfert':'Confirm transfer')}</button>`:joining&&source?.side===0?`<button type="button" class="primary" data-exchange-details data-exchange-focus="details" ${pending?'disabled':''}>${fr?'Fiche':'Details'}</button>`:troops?`<button type="button" class="primary" data-exchange-actions data-exchange-focus="actions" ${pending?'disabled':''}>${pending?(fr?'Transfert en cours…':'Transferring…'):(fr?'Actions':'Actions')}</button>`:`<button type="button" class="primary" data-exchange-confirm data-exchange-focus="confirm" disabled>${fr?'Confirmer le transfert':'Confirm transfer'}</button>`}
-    </div>`:hasWaiting?`<div class="exchange-actions"><button type="button" data-exchange-skip data-exchange-focus="skip" ${pending?'disabled':''}>${fr?'Ne rien transférer':'Transfer nothing'}</button></div>`:''}
+    </div>`:hasWaiting?(joinExchanged?`<div class="exchange-actions"><button type="button" class="primary" data-exchange-commit-joined data-exchange-focus="commit-joined" ${pending?'disabled':''}>${fr?'Confirmer l’échange':'Confirm exchange'}</button></div>`:`<div class="exchange-actions"><button type="button" data-exchange-skip data-exchange-focus="skip" ${pending?'disabled':''}>${fr?'Ne rien transférer':'Transfer nothing'}</button></div>`):''}
   </footer>`);
   const actionsBtn=panel.querySelector('[data-exchange-actions]');
   if(actionsBtn){
@@ -315,6 +315,12 @@ export function createHeroExchange({root,command,refresh,portrait}){
    return;
   }
   if(button.hasAttribute('data-exchange-cancel-finish')){confirmFinish=false;render();return;}
+  if(button.hasAttribute('data-exchange-commit-joined')){
+   if(closing||pending)return;
+   closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
+   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+   command(93);return;
+  }
   if(button.hasAttribute('data-exchange-close')||button.hasAttribute('data-exchange-commit-finish')){
    if(joining&&!confirmFinish&&heroes[0].roster.some(u=>u.name&&u.count>0)){confirmFinish=true;render();panel.querySelector('[data-exchange-cancel-finish]')?.focus();return;}
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
@@ -324,6 +330,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   if(button.hasAttribute('data-exchange-confirm')){
    const item=itemAt(source),target=itemAt(destination);
    if(!item||!target||quantity<1||quantity>maximum(item,destination.side,target))return;
+   if(joining)joinExchanged=true;
    const troops=tab==='troops';
    const expectedCount=troops?(troopSwap(item,target)?quantity:(target.count||0)+quantity):undefined;
    const timer=setTimeout(()=>{pending=null;message=fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.';render();},8000);
@@ -372,7 +379,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     if(pending)clearTimeout(pending.timer);
     clearTimeout(panel._closeTimer);
     if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
-    joining=false;confirmFinish=false;heroes=[];clearSelection();pending=null;message='';lastJoiningName='';signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;closing=false;tab='equipment';
+    joining=false;confirmFinish=false;joinExchanged=false;heroes=[];clearSelection();pending=null;message='';lastJoiningName='';signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;closing=false;tab='equipment';
     panel.hidden=true;
     delete root.dataset.exchangeView;
     return;

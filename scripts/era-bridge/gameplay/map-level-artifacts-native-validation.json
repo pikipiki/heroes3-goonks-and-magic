@@ -36,7 +36,7 @@
     "work/browser-tests/wog-source-artifact-native-assembly-cases.mjs": "97dd9cac9b40e0a65941e375b9a5f5a81e9fb54b799737cdb5923ed0bae5f8b5",
     "work/browser-tests/wog-source-artifact-pool-cases.mjs": "10d2e23a00cdfcf96948c3f05c757011af94519f87d3ab223ba3ceba3d2da270",
     "work/vcmi-wasm/client/ArtifactsUIController.cpp": "ad6505f8110a014d4352d5e3a818adae9a881575127ae3c9314d7308d05501a2",
-    "work/vcmi-wasm/client/MobileBridge.cpp": "ccc7cf0c3c041b7b1b648a58143243e481f52751b48e1b0bde7943f1ab212ca0",
+    "work/vcmi-wasm/client/MobileBridge.cpp": "507fd289c180238e1a57ba78a0f545afe8d46767b439a47a857ba1bfaf816571",
     "work/vcmi-wasm/client/PlayerLocalState.cpp": "a31b11b1a85a22ec3577e3138dfc0d52da1b4680bffd581724f744c21cf03a1a",
     "work/vcmi-wasm/client/PlayerLocalState.h": "109c25fc9ca3d89453018d4819b4b3eba619517e42bd771be60cad6502f4dfc7",
     "work/vcmi-wasm/client/windows/GUIClasses.h": "c7a7ec4df692b55dc25433a1df55f9d8528f5f89a6c2570c9fdf4e282307efe1",

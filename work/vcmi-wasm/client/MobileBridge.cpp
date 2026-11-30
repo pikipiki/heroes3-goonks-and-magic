@@ -1633,19 +1633,23 @@ void publishMobileState(){
   if(const auto c=recruitWindow->getRecruitCreature())n["recruitUnit"]=creature(c,recruitWindow->getRecruitAvailable());
   n["recruitAmount"].Integer()=recruitWindow->getRecruitAmount();n["recruitMaximum"].Integer()=recruitWindow->getRecruitMaximum();
  }
- // Catalogue creature details (no live stack) opened over a town, fort or
- // dwelling are compared with the visiting hero's army; army stacks never are.
- const bool catalogueCreature=creatureWindow&&n["mode"].String()=="creature"&&creatureWindow->getMobileCreature()&&!creatureWindow->getMobileStack()&&!creatureWindow->getMobileBattleStack()&&!creatureWindow->getMobileCommander();
+ // Creature details opened over a town, fort or dwelling (catalogue entry or
+ // town garrison stack) are compared with the visiting hero's army. A stack
+ // that already belongs to that hero never is.
+ const bool catalogueCreature=creatureWindow&&n["mode"].String()=="creature"&&creatureWindow->getMobileCreature()&&!creatureWindow->getMobileBattleStack()&&!creatureWindow->getMobileCommander();
+ const CStackInstance * advisorStack=catalogueCreature?creatureWindow->getMobileStack():nullptr;
  if(n["mode"].String()=="recruit"||catalogueCreature){
   // Catalogue details sit above the recruitment, fort or town window.
   const auto under=[](auto window){using T=typename decltype(window)::element_type;if(window)return window;const auto found=ENGINE->windows().findWindows<T>();return found.empty()?decltype(window)():found.back();};
   const auto advisorRecruit=under(recruitWindow);const auto advisorFort=under(fortWindow);const auto advisorCastle=under(townWindow);
   const CGTownInstance * advisorTown=advisorCastle?advisorCastle->town:advisorFort?advisorFort->getMobileTown():nullptr;
-  if(const auto hero=mobileAdvisorHero(advisorTown,advisorRecruit.get())){
+  const auto hero=mobileAdvisorHero(advisorTown,advisorRecruit.get());
+  if(hero&&(!advisorStack||advisorStack->getArmy()!=static_cast<const CArmedInstance *>(hero))){
    n["advisorArmy"]=army(hero,hero->getNameTranslated());
    if(catalogueCreature){
     const auto id=creatureWindow->getMobileCreature()->getId();
-    int available=advisorRecruit&&advisorRecruit->getRecruitCreature()&&advisorRecruit->getRecruitCreature()->getId()==id?advisorRecruit->getRecruitAvailable():0;
+    int available=advisorStack?int(advisorStack->getCount()):0;
+    if(!available)available=advisorRecruit&&advisorRecruit->getRecruitCreature()&&advisorRecruit->getRecruitCreature()->getId()==id?advisorRecruit->getRecruitAvailable():0;
     if(!available)available=mobileDwellingAvailable(advisorRecruit?advisorRecruit->dwelling:advisorTown,id);
     n["advisorCandidateCount"].Integer()=available;
    }
