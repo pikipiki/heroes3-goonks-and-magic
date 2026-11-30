@@ -51,6 +51,9 @@
       "frames": [
         "goonk/archer-evo-v3-walk-0.png",
         "goonk/archer-evo-hurt.png",
+        "goonk/archer-evo-hurt.png",
+        "goonk/archer-evo-hurt.png",
+        "goonk/archer-evo-hurt.png",
         "goonk/archer-evo-v3-walk-0.png"
       ],
       "generateShadow": 1,
@@ -60,6 +63,9 @@
       "group": 4,
       "frames": [
         "goonk/archer-evo-v3-walk-0.png",
+        "goonk/archer-evo-hurt.png",
+        "goonk/archer-evo-hurt.png",
+        "goonk/archer-evo-hurt.png",
         "goonk/archer-evo-hurt.png",
         "goonk/archer-evo-v3-walk-0.png"
       ],

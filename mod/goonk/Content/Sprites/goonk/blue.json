@@ -47,6 +47,9 @@
       "frames": [
         "goonk/blue-v3-walk-0.png",
         "goonk/blue-hurt.png",
+        "goonk/blue-hurt.png",
+        "goonk/blue-hurt.png",
+        "goonk/blue-hurt.png",
         "goonk/blue-v3-walk-0.png"
       ],
       "generateShadow": 1,
@@ -56,6 +59,9 @@
       "group": 4,
       "frames": [
         "goonk/blue-v3-walk-0.png",
+        "goonk/blue-hurt.png",
+        "goonk/blue-hurt.png",
+        "goonk/blue-hurt.png",
         "goonk/blue-hurt.png",
         "goonk/blue-v3-walk-0.png"
       ],

@@ -43,6 +43,9 @@
       "frames": [
         "goonk/lancer-v3-walk-0.png",
         "goonk/lancer-hurt.png",
+        "goonk/lancer-hurt.png",
+        "goonk/lancer-hurt.png",
+        "goonk/lancer-hurt.png",
         "goonk/lancer-v3-walk-0.png"
       ],
       "generateShadow": 1,
@@ -52,6 +55,9 @@
       "group": 4,
       "frames": [
         "goonk/lancer-v3-walk-0.png",
+        "goonk/lancer-hurt.png",
+        "goonk/lancer-hurt.png",
+        "goonk/lancer-hurt.png",
         "goonk/lancer-hurt.png",
         "goonk/lancer-v3-walk-0.png"
       ],

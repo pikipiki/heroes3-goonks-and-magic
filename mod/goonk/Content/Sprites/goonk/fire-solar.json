@@ -51,6 +51,9 @@
       "frames": [
         "goonk/fire-solar-ready.png",
         "goonk/fire-solar-hurt.png",
+        "goonk/fire-solar-hurt.png",
+        "goonk/fire-solar-hurt.png",
+        "goonk/fire-solar-hurt.png",
         "goonk/fire-solar-recover.png"
       ],
       "generateShadow": 1,
@@ -60,6 +63,9 @@
       "group": 4,
       "frames": [
         "goonk/fire-solar-ready.png",
+        "goonk/fire-solar-hurt.png",
+        "goonk/fire-solar-hurt.png",
+        "goonk/fire-solar-hurt.png",
         "goonk/fire-solar-hurt.png",
         "goonk/fire-solar-recover.png"
       ],

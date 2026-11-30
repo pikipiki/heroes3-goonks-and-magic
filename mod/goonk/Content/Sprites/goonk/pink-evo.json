@@ -57,6 +57,9 @@
       "frames": [
         "goonk/pink-evo-v3-walk-0.png",
         "goonk/pink-evo-hurt.png",
+        "goonk/pink-evo-hurt.png",
+        "goonk/pink-evo-hurt.png",
+        "goonk/pink-evo-hurt.png",
         "goonk/pink-evo-v3-walk-0.png"
       ],
       "generateShadow": 1,
@@ -66,6 +69,9 @@
       "group": 4,
       "frames": [
         "goonk/pink-evo-v3-walk-0.png",
+        "goonk/pink-evo-hurt.png",
+        "goonk/pink-evo-hurt.png",
+        "goonk/pink-evo-hurt.png",
         "goonk/pink-evo-hurt.png",
         "goonk/pink-evo-v3-walk-0.png"
       ],

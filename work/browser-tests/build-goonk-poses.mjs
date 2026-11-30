@@ -52,7 +52,7 @@ export async function buildGoonkPoses({imageDir,artDir,grades=['base','royal','e
     const hurt=await pose(grade==='base'&&key==='blue'?await bobopeTile('injury',0):injury?await tileAt(injury,row,column):base,stem+'-hurt.png',injury?0:-2,true);
     const fallen=grade==='base'&&key==='blue'?await bobopeTile('injury',1):injury?await tileAt(injury,row,column+1):await sharp(await isolatedBuilding(base)).rotate(80,{background:clear}).png().toBuffer();
     const death=await pose(fallen,stem+'-fallen.png');
-    for(const sequence of config.sequences){if(sequence.group===3||sequence.group===4)sequence.frames=[frames.walk[0],hurt,frames.walk[0]];if(sequence.group===5||sequence.group===6)sequence.frames=[hurt,death,death];}
+    for(const sequence of config.sequences){if(sequence.group===3||sequence.group===4)sequence.frames=[frames.walk[0],hurt,hurt,hurt,hurt,frames.walk[0]];if(sequence.group===5||sequence.group===6)sequence.frames=[hurt,death,death];}
     const map=await sharp(await isolatedBuilding(base)).resize(56,56,{fit:'contain',background:clear}).extend({top:4,bottom:4,left:4,right:4,background:clear}).png().toBuffer();
     await sharp(map).png().toFile(path.join(imageDir,stem+'-map.png'));
     fs.writeFileSync(path.join(imageDir,stem+'-map.json'),JSON.stringify({sequences:[{group:0,frames:['goonk/'+stem+'-map.png'],generateShadow:1,generateOverlay:1}]}));
