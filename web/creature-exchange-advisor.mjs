@@ -300,6 +300,8 @@ export function adviseCreatureExchange(candidate,heroRoster=[],language='fr'){
  // Case 2: Empty slot available (< 7 stacks)
  const emptySlot=heroRoster.find(u=>!u?.name||num(u.count)<=0);
  if(emptySlot){
+  // Still show the weakest stack so the player can judge the newcomer.
+  const weakest=occupied.map(unit=>({unit,score:scoreCreatureStack(unit)})).sort((a,b)=>a.score.total-b.score.total)[0]||null;
   const resulting=[...occupied,candidate];
   const compat=teamCompatibility(candidate,occupied,resulting,candScore.total,language);
   const netDelta=candScore.total+compat.synergyDelta;
@@ -313,17 +315,17 @@ export function adviseCreatureExchange(candidate,heroRoster=[],language='fr'){
    verdict,
    action:'add',
    targetSlot:emptySlot.slot??null,
-   targetUnit:null,
+   targetUnit:weakest?.unit||null,
    candidateScore:candScore.total,
-   targetScore:0,
+   targetScore:weakest?.score.total||0,
    netDelta,
    deltaPercent:100,
    headline,
    why:buildWhySummary(candidate,candScore,null,null,compat.notes,verdict,language),
    shortBadge:verdict==='recommended'?(fr?'Ajouter':'Add'):verdict==='neutral'?(fr?'Mitigé':'Mixed'):(fr?'Éviter':'Skip'),
-   comparison:buildComparisonRows(candidate,candScore,null,null,language),
+   comparison:buildComparisonRows(candidate,candScore,weakest?.unit||null,weakest?.score||null,language),
    teamNotes:compat.notes,
-   reasons:buildDetailReasons(candidate,candScore,null,null,compat.notes,language)
+   reasons:buildDetailReasons(candidate,candScore,weakest?.unit||null,weakest?.score||null,compat.notes,language)
   };
  }
 

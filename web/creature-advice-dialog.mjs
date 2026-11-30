@@ -21,7 +21,7 @@ export function openCreatureAdviceDialog({container,unit,advice,fr,select=null,b
  dialog.setAttribute('aria-labelledby','exchange-advice-title');
  const verdictLabel=advice.verdict==='recommended'?(fr?'✓ Conseillé':'✓ Recommended'):advice.verdict==='neutral'?(fr?'≈ Mitigé':'≈ Mixed'):(fr?'✕ Déconseillé':'✕ Not recommended');
  const hasTarget=Boolean(advice.targetUnit);
- const targetRole=advice.action==='merge'?(fr?'Votre pile':'Your stack'):(fr?'À remplacer':'Replace');
+ const targetRole=advice.action==='merge'?(fr?'Votre pile':'Your stack'):advice.action==='add'?(fr?'Votre plus faible':'Your weakest'):(fr?'À remplacer':'Replace');
  const tableRows=(advice.comparison||[]).map(row=>`
   <tr class="${row.highlight?'exchange-advice-table__row--score':''}">
    <th scope="row">${escape(row.label)}</th>
