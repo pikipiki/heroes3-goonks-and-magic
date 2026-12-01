@@ -63,5 +63,15 @@
         "goonk/card-dwellingUpLvl7.png"
       ]
     }
+  ],
+  "images": [
+    {
+      "frame": 150,
+      "file": "goonk/card-dwellingLvl8.png"
+    },
+    {
+      "frame": 151,
+      "file": "goonk/card-dwellingUpLvl8.png"
+    }
   ]
 }

@@ -23,6 +23,7 @@ export const TOWN_SITES=[
  ['dwelling5',['dwellingLvl5','dwellingUpLvl5','dwellingUp2Lvl5'],.50,.92,.25,.14],
  ['dwelling6',['dwellingLvl6','dwellingUpLvl6','dwellingUp2Lvl6'],.83,.92,.27,.13],
  ['dwelling7',['dwellingLvl7','dwellingUpLvl7','dwellingUp2Lvl7','dwellingUp3Lvl7'],.84,.315,.21,.18],
+ ['dwelling8',['dwellingLvl8','dwellingUpLvl8'],.50,.12,.20,.12],
  ['tavern',['tavern','special3'],.10,.76,.18,.11],
  ['silo',['resourceSilo'],.30,.76,.12,.09],
  ['stable',['special2'],.50,.76,.16,.10],

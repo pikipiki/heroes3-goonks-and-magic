@@ -681,6 +681,24 @@
           "campaignBonus": "goonk/card-dwellingUpLvl7.png",
           "builds": "dwellingUp3Lvl7",
           "hidden": false
+        },
+        "dwellingLvl8": {
+          "animation": "goonk/structure-dwellingLvl8",
+          "x": 640,
+          "y": 2,
+          "z": 150,
+          "border": "goonk/outline-dwellingLvl8.png",
+          "area": "goonk/hit-dwellingLvl8.png",
+          "campaignBonus": "goonk/card-dwellingLvl8.png"
+        },
+        "dwellingUpLvl8": {
+          "animation": "goonk/structure-dwellingUpLvl8",
+          "x": 640,
+          "y": 2,
+          "z": 150,
+          "border": "goonk/outline-dwellingUpLvl8.png",
+          "area": "goonk/hit-dwellingUpLvl8.png",
+          "campaignBonus": "goonk/card-dwellingUpLvl8.png"
         }
       },
       "musicTheme": [
@@ -781,6 +799,10 @@
             "dwellingUpLvl7",
             "dwellingUp2Lvl7",
             "dwellingUp3Lvl7"
+          ],
+          [
+            "dwellingLvl8",
+            "dwellingUpLvl8"
           ]
         ]
       ],
@@ -820,6 +842,10 @@
           "maillemailleRoyal",
           "maillemailleExalted",
           "maillemailleSolar"
+        ],
+        [
+          "tum-era:eraCreature355",
+          "tum-era:eraCreature356"
         ]
       ],
       "horde": [
@@ -1455,6 +1481,41 @@
             "ore": 15,
             "crystal": 12
           }
+        },
+        "dwellingLvl8": {
+          "id": 150,
+          "name": "Astral Plane",
+          "description": "The Astral Plane allows you to recruit Planeswalkers.",
+          "cost": {
+            "wood": 0,
+            "mercury": 10,
+            "ore": 0,
+            "sulfur": 10,
+            "crystal": 10,
+            "gems": 10,
+            "gold": 10000
+          },
+          "requires": [
+            "dwellingLvl6"
+          ]
+        },
+        "dwellingUpLvl8": {
+          "id": 151,
+          "name": "Upg. Astral Plane",
+          "description": "The Astral Plane allows you to recruit Elementalists.",
+          "cost": {
+            "wood": 0,
+            "mercury": 15,
+            "ore": 0,
+            "sulfur": 15,
+            "crystal": 15,
+            "gems": 15,
+            "gold": 15000
+          },
+          "requires": [
+            "dwellingLvl8"
+          ],
+          "upgrades": "dwellingLvl8"
         }
       },
       "siege": {
