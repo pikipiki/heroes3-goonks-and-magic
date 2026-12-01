@@ -19,6 +19,10 @@ export function createHeroExchange({root,command,refresh,portrait}){
  let source=null,destination=null,quantity=1,splitMode=false,pending=null,message='',lastJoiningName='';
  let held=false,closing=false,actionsMenu=null;
  const slots=side=>tab==='troops'?heroes[side]?.roster:heroes[side]?.slots;
+ // Native garrison windows (troops only) answer a server CGarrisonDialogQuery
+ // through their OK button: action 1 presses it so the reply is sent. Action 93
+ // closes the window without replying, which leaves the player blocked.
+ const finishExchange=()=>command(troopsOnly?1:93);
  const itemAt=selection=>slots(selection?.side)?.find(item=>item.slot===selection.slot&&item.id===selection.id);
  const troopSwap=(item,target)=>!!target.name&&target.id!==item.id;
  const mustKeepOne=hero=>hero.army.needsLastStack&&hero.roster.filter(slot=>slot.name).length===1;
@@ -310,7 +314,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
     cancelLabel:fr?'Annuler':'Cancel'
    });
    if(confirmed&&!closing&&!panel.hidden){
-    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;command(93);
+    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
+    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+    finishExchange();
    }
    return;
   }
@@ -319,13 +325,13 @@ export function createHeroExchange({root,command,refresh,portrait}){
    if(closing||pending)return;
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
-   command(93);return;
+   finishExchange();return;
   }
   if(button.hasAttribute('data-exchange-close')||button.hasAttribute('data-exchange-commit-finish')){
    if(joining&&!confirmFinish&&heroes[0].roster.some(u=>u.name&&u.count>0)){confirmFinish=true;render();panel.querySelector('[data-exchange-cancel-finish]')?.focus();return;}
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
-   command(93);return;
+   finishExchange();return;
   }
   if(button.hasAttribute('data-exchange-confirm')){
    const item=itemAt(source),target=itemAt(destination);
