@@ -1,0 +1,19 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/fart-projectile-impact-0.png",
+        "goonk/fart-projectile-impact-1.png",
+        "goonk/fart-projectile-impact-2.png",
+        "goonk/fart-projectile-impact-3.png",
+        "goonk/fart-projectile-impact-4.png",
+        "goonk/fart-projectile-impact-5.png",
+        "goonk/fart-projectile-impact-6.png",
+        "goonk/fart-projectile-impact-7.png",
+        "goonk/fart-projectile-impact-8.png",
+        "goonk/fart-projectile-impact-9.png"
+      ]
+    }
+  ]
+}

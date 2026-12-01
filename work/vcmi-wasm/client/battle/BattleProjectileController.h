@@ -12,6 +12,7 @@
 #include "../../lib/CCreatureHandler.h"
 #include "../../lib/Point.h"
 #include "../../lib/filesystem/ResourcePath.h"
+#include "../../lib/battle/BattleHex.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
 
@@ -40,6 +41,8 @@ struct ProjectileBase
 	float speed;    // how much progress is gained per second
 	int shooterID;  // ID of shooter stack
 	bool playing;   // if set to true, projectile animation is playing, e.g. flying to target
+	AnimationPath impact; // optional effect played on the target when the projectile lands
+	BattleHex impactHex;
 };
 
 /// Projectile for most shooters - render pre-selected frame moving in straight line from origin to destination
@@ -51,6 +54,11 @@ struct ProjectileMissile : ProjectileBase
 	std::shared_ptr<CAnimation> animation;
 	int frameNum;  // frame to display from projectile animation
 	bool reverse;  // if true, projectile will be flipped by vertical axis
+	// Animated creature missiles store framesPerAngle consecutive frames for
+	// each missile angle; baseFrame is the first frame of the chosen angle.
+	int baseFrame = 0;
+	int framesPerAngle = 1;
+	float angleFrameProgress = 0.f;
 };
 
 /// Projectile for spell - render animation moving in straight line from origin to destination

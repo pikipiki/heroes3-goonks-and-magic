@@ -1,0 +1,19 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/energy-projectile-impact-0.png",
+        "goonk/energy-projectile-impact-1.png",
+        "goonk/energy-projectile-impact-2.png",
+        "goonk/energy-projectile-impact-3.png",
+        "goonk/energy-projectile-impact-4.png",
+        "goonk/energy-projectile-impact-5.png",
+        "goonk/energy-projectile-impact-6.png",
+        "goonk/energy-projectile-impact-7.png",
+        "goonk/energy-projectile-impact-8.png",
+        "goonk/energy-projectile-impact-9.png"
+      ]
+    }
+  ]
+}

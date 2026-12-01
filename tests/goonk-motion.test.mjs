@@ -22,13 +22,15 @@ test('Each Bobope form retains its mouth offset and throws a vomit projectile wh
  assert.equal(new Set(mouths).size,ids.length);
 });
 
-test('No Goonk shooter uses a ray; every projectile has five angled frames',()=>{
+test('No Goonk shooter uses a ray; every projectile is animated for each angle and has an impact',()=>{
  for(const [id,c]of Object.entries(creatures)){
   const missile=c.graphics.missile;if(!missile)continue;
   assert.equal(missile.ray,undefined,id+' still uses a ray');
   assert.match(missile.projectile,/^goonk\/.+-projectile$/,id);
   const anim=JSON.parse(fs.readFileSync(new URL('../mod/goonk/Content/Sprites/'+missile.projectile+'.json',import.meta.url)));
-  assert.equal(anim.sequences[0].frames.length,missile.frameAngles.length,id);
-  for(const frame of anim.sequences[0].frames)assert(fs.existsSync(new URL('../mod/goonk/Content/Sprites/'+frame,import.meta.url)),frame);
+  const frames=anim.sequences[0].frames;
+  assert(frames.length>=missile.frameAngles.length*2&&frames.length%missile.frameAngles.length===0,id+' animates every angle');
+  const impact=JSON.parse(fs.readFileSync(new URL('../mod/goonk/Content/Sprites/'+missile.projectile+'-impact.json',import.meta.url)));
+  for(const frame of [...frames,...impact.sequences[0].frames])assert(fs.existsSync(new URL('../mod/goonk/Content/Sprites/'+frame,import.meta.url)),frame);
  }
 });

@@ -14,6 +14,7 @@
 #include "BattleSiegeController.h"
 #include "BattleFieldController.h"
 #include "BattleStacksController.h"
+#include "BattleAnimationClasses.h"
 #include "CreatureAnimation.h"
 
 #include "../render/CAnimation.h"
@@ -22,6 +23,7 @@
 #include "../GameEngine.h"
 
 #include "../../lib/CStack.h"
+#include "../../lib/filesystem/Filesystem.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
 
 static double calculateCatapultParabolaY(const Point & from, const Point & dest, int x)
@@ -69,6 +71,11 @@ void ProjectileMissile::tick(uint32_t msPassed)
 {
 	float timePassed = msPassed / 1000.f;
 	progress += timePassed * speed;
+	if(framesPerAngle > 1)
+	{
+		angleFrameProgress += AnimationControls::getSpellEffectSpeed() * timePassed;
+		frameNum = baseFrame + static_cast<int>(angleFrameProgress) % framesPerAngle;
+	}
 }
 
 void ProjectileAnimatedMissile::tick(uint32_t msPassed)
@@ -254,7 +261,11 @@ void BattleProjectileController::tick(uint32_t msPassed)
 	}
 
 	vstd::erase_if(projectiles, [&](const std::shared_ptr<ProjectileBase> & projectile){
-		return projectile->progress > 1.0f;
+		if(projectile->progress <= 1.0f)
+			return false;
+		if(!projectile->impact.empty() && projectile->impactHex.isValid())
+			owner.stacksController->addNewAnim(new EffectAnimation(owner, projectile->impact, projectile->impactHex));
+		return true;
 	});
 }
 
@@ -359,6 +370,24 @@ void BattleProjectileController::createProjectile(const CStack * shooter, Point 
 		missileProjectile->reverse   = !owner.stacksController->facingRight(shooter);
 		missileProjectile->frameNum  = computeProjectileFrameID(from, dest, shooter);
 		missileProjectile->speed     = computeProjectileFlightTime(from, dest, AnimationControls::getProjectileSpeed());
+		// Mods may animate a missile: N frames per angle, stored angle by angle.
+		const size_t angleCount = shooterInfo.animation.missileFrameAngles.size();
+		const size_t frameCount = missileProjectile->animation->size(0);
+		if(angleCount > 0 && frameCount >= angleCount * 2 && frameCount % angleCount == 0)
+		{
+			missileProjectile->framesPerAngle = static_cast<int>(frameCount / angleCount);
+			missileProjectile->baseFrame = missileProjectile->frameNum * missileProjectile->framesPerAngle;
+			missileProjectile->frameNum = missileProjectile->baseFrame;
+		}
+		// Optional "<projectile>-impact" effect, played where the missile lands.
+		const auto impact = AnimationPath::builtin(shooterInfo.animation.projectileImageName.getOriginalName() + "-impact");
+		const auto sprite = impact.addPrefix("SPRITES/");
+		// Mod animations are either DEF files or JSON frame lists under Sprites/.
+		if(target && (CResourceHandler::get()->existsResource(sprite) || CResourceHandler::get()->existsResource(sprite.toType<EResType::JSON>())))
+		{
+			missileProjectile->impact = impact;
+			missileProjectile->impactHex = target->getPosition();
+		}
 	}
 
 

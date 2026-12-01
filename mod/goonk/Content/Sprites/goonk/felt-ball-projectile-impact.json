@@ -1,0 +1,19 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/felt-ball-projectile-impact-0.png",
+        "goonk/felt-ball-projectile-impact-1.png",
+        "goonk/felt-ball-projectile-impact-2.png",
+        "goonk/felt-ball-projectile-impact-3.png",
+        "goonk/felt-ball-projectile-impact-4.png",
+        "goonk/felt-ball-projectile-impact-5.png",
+        "goonk/felt-ball-projectile-impact-6.png",
+        "goonk/felt-ball-projectile-impact-7.png",
+        "goonk/felt-ball-projectile-impact-8.png",
+        "goonk/felt-ball-projectile-impact-9.png"
+      ]
+    }
+  ]
+}
