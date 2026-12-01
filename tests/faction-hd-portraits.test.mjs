@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import portraits, {eighthTierSheets} from '../web/faction-hd-portraits-data.mjs';
 import castle from '../web/castle-hd-portraits-data.mjs';
+import goonk from '../web/goonk-hd-portraits-data.mjs';
 import {hasHDCreaturePortrait} from '../web/goonk-hd-portraits.mjs';
 import {creaturePortrait} from '../web/creature-portraits.mjs';
 
@@ -48,4 +49,13 @@ test('Every eighth-tier town creature has its own high-resolution portrait', () 
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', rect.file);
   }
   assert.equal(regions.size, keys.length);
+});
+
+test('Goonk eighth-tier copies reuse the Conflux eighth-tier HD artwork',()=>{
+  const conflux=eighthTierSheets.find(([town])=>town==='conflux').slice(1);
+  for(const[index,key]of['planeswalker','elementalist'].entries()){
+    assert(hasHDCreaturePortrait({key:'goonk:'+key}),key);
+    assert.deepEqual(goonk[key],portraits[conflux[index]]);
+  }
+  assert.match(fs.readFileSync(new URL('../scripts/pack-goonk-hd-portraits.mjs',import.meta.url),'utf8'),/'planeswalker','elementalist'/);
 });

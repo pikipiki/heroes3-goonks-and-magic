@@ -170,5 +170,11 @@
   "creatures.goonk.maillemailleSolar.name.plural": "La grosse maille maille, Soleil vivant",
   "creatures.goonk.maillemailleSolar.description": "Flammes solaires à distance, sept utilisations d’Inferno maîtrisé et immunité aux sorts de feu.",
   "building.goonk.goonk.dwellingUp3Lvl7.name": "Creuset solaire",
-  "building.goonk.goonk.dwellingUp3Lvl7.description": "Permet de recruter La grosse maille maille, Soleil vivant et de faire évoluer ses troupes contre paiement."
+  "building.goonk.goonk.dwellingUp3Lvl7.description": "Permet de recruter La grosse maille maille, Soleil vivant et de faire évoluer ses troupes contre paiement.",
+  "creatures.goonk.planeswalker.name.singular": "Planeswalker",
+  "creatures.goonk.planeswalker.name.plural": "Planeswalkers",
+  "creatures.goonk.planeswalker.description": "Se téléporte. Lance une Flèche magique après une attaque au corps à corps, un Mur de feu après une défense et Bouclier de feu après une blessure.",
+  "creatures.goonk.elementalist.name.singular": "Elementalist",
+  "creatures.goonk.elementalist.name.plural": "Elementalists",
+  "creatures.goonk.elementalist.description": "Se téléporte. Magie féerique et canalisation de mana. Invoque des élémentaires au deuxième tour selon son expérience. Rend disponibles les sorts d’eau."
 }

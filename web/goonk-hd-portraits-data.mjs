@@ -153,5 +153,19 @@ export default {
     "y": 0,
     "w": 384,
     "h": 384
+  },
+  "planeswalker": {
+    "file": "h3-theme/faction-creatures/conflux-eighth-v1.webp",
+    "x": 2,
+    "y": 2,
+    "w": 508,
+    "h": 508
+  },
+  "elementalist": {
+    "file": "h3-theme/faction-creatures/conflux-eighth-v1.webp",
+    "x": 514,
+    "y": 2,
+    "w": 508,
+    "h": 508
   }
 };

@@ -1121,6 +1121,14 @@
       "target": "core:skeleton",
       "living": true
     },
+    "goonk:planeswalker": {
+      "target": "core:skeleton",
+      "living": true
+    },
+    "goonk:elementalist": {
+      "target": "core:skeleton",
+      "living": true
+    },
     "tum-era:eraCreature339": {
       "target": "core:boneDragon",
       "living": true

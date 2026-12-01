@@ -39,7 +39,7 @@
     "work/vcmi-wasm/lib/mapObjects/army/CCreatureSet.cpp": "2b154b7fcdceec4ded67a1f520a574d8b5f68c09c9673a4fc56ee9e9572aaaf8",
     "work/vcmi-wasm/lib/era/EraExperienceProgression.h": "58478ae67824e91e73394c6fe9bba7ae9fbaf045c033b97d8cc9fffce4906e86",
     "work/vcmi-wasm/lib/era/EraExperience.h": "026227f9b18227c7ddbf9ea917ef0b457c50e12e8863b37c5fe40c960c2d5451",
-    "mod/tum-era/content/config/era-bridge-experience.json": "005ec03777a7d3f02378d32e381eb764456f352f53d13b55afad6dfa64eabec2"
+    "mod/tum-era/content/config/era-bridge-experience.json": "2818de915f91ae3e6f0bdf7e616ed58d72b134a44db4d2a15d028c8c61dcbb35"
   },
   "upstreamReference": "tests/fixtures/era-gameplay/map-eighth-upgrades-reference.json",
   "originalRuntimeObserved": false,

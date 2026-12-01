@@ -1912,6 +1912,20 @@
       "battlePercent": 20,
       "rank11Extra": 14700
     },
+    "goonk:planeswalker": {
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75,
+      "fullRank10": 147000,
+      "battlePercent": 20,
+      "rank11Extra": 14700
+    },
+    "goonk:elementalist": {
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75,
+      "fullRank10": 147000,
+      "battlePercent": 20,
+      "rank11Extra": 14700
+    },
     "tum-era:eraCreature263": {
       "experienceMultiplier": 1,
       "upgradeMultiplier": 0.75,

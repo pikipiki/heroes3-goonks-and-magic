@@ -47,8 +47,10 @@ public:
     }
     bool enabled()const{return active;}
     bool resetsTome(const std::string & artifactKey)const{return active && spellArtifactReset.count(artifactKey)!=0;}
-    bool is355(const std::string & key)const{return active && key=="tum-era:eraCreature355";}
-    bool is356(const std::string & key)const{return active && key=="tum-era:eraCreature356";}
+    // The Goonk town recruits its own faction copies of the pair, with the same
+    // source abilities, so that a mixed Goonk army keeps native morale.
+    bool is355(const std::string & key)const{return active && (key=="tum-era:eraCreature355" || key=="goonk:planeswalker");}
+    bool is356(const std::string & key)const{return active && (key=="tum-era:eraCreature356" || key=="goonk:elementalist");}
     bool owns(const std::string & key)const{return is355(key)||is356(key);}
     static const ConfluxPolicies & get(){static const ConfluxPolicies policy;return policy;}
 };
