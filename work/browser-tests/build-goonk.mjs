@@ -79,9 +79,8 @@ for(const u of units){
   const graphics={animation:'goonk/'+u.key+(upgraded?'-evo':''),map:'goonk/'+u.key+'-map',iconSmall:'goonk/'+u.key+(upgraded?'-evo':'')+'-small.png',iconLarge:'goonk/'+u.key+(upgraded?'-evo':'')+'-large.png'};
   if(ranged){
    graphics.missile={frameAngles:[90,45,0,-45,-90],offset:{upperX:20,upperY:-45,middleX:25,middleY:-35,lowerX:20,lowerY:-25},attackClimaxFrame:6};
-   if(u.kind==='rock')graphics.missile.projectile='PCYCLBX.DEF';
-   else if(u.kind==='lightning')graphics.missile.projectile='goonk/lightning-arrow';
-   else graphics.missile.ray=[{start:u.kind==='fire'?[255,135,30,255]:[150,245,60,220],end:u.kind==='fire'?[255,30,20,190]:[60,170,35,160]}];
+   // Real flying projectiles drawn by build-goonk-projectiles.py (no rays).
+   graphics.missile.projectile='goonk/'+({rock:'felt-ball',lightning:'energy',fire:'fire'}[u.kind]||(u.key==='vomit'?'vomit':'fart'))+'-projectile';
   }
   applyCreatureTiming({graphics},u.key,upgraded);
   const id=u.id+(upgraded?'Royal':'');

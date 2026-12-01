@@ -1,0 +1,14 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/energy-projectile-90.png",
+        "goonk/energy-projectile-45.png",
+        "goonk/energy-projectile-0.png",
+        "goonk/energy-projectile-m45.png",
+        "goonk/energy-projectile-m90.png"
+      ]
+    }
+  ]
+}

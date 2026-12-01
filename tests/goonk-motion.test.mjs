@@ -6,20 +6,29 @@ test('Rock throwing follows the actual 17-frame Cyclops windup and release, not 
 test('Projectile emission stays on the release pose in every shooter family',()=>{for(const creature of Object.values(creatures)){if(!creature.graphics.missile)continue;const frames=JSON.parse(fs.readFileSync(new URL('../mod/goonk/Content/Sprites/'+creature.graphics.animation+'.json',import.meta.url))).sequences.find(s=>s.group===15).frames,climax=creature.graphics.missile.attackClimaxFrame;assert(climax>0&&climax<=frames.length);assert(frames[climax-1].endsWith(creature.graphics.animation==='goonk/fire-solar'?'-solar-release.png':'-v3-attack-6.png'));}});
 test('Native-style animation timing changes no tactical movement stat',()=>{const speeds={paingpaing:5,picpique:6,zinzeclair:6,bubu:5,glouglou:6,bobope:6,maillemaille:8};for(const [id,c]of Object.entries(creatures)){const bonus=id.endsWith('Solar')?3:id.endsWith('Exalted')?2:id.endsWith('Royal')?1:0;assert.equal(c.speed,speeds[id.replace(/(Royal|Exalted|Solar)$/,'')]+bonus);}const frames=Array.from({length:12},(_,i)=>i),timeline=actionTimeline(frames,17,6);assert.equal(timeline.length,17);assert.equal(timeline[6],6);assert.equal(timeline.at(-1),11);assert.equal(reference.previewFrameMs,100);});
 
-test('Each Bobope form retains its mouth offset and visible ray when motion is rebuilt',()=>{
+test('Each Bobope form retains its mouth offset and throws a vomit projectile when motion is rebuilt',()=>{
  const ids=['glouglou','glouglouRoyal','glouglouExalted'];
  const mouths=[];
  for(const [rank,id] of ids.entries()){
-  const {graphics}=creatures[id], {offset,ray,minimumRayFlightTime}=graphics.missile;
-  const regenerated={graphics:{...graphics,missile:{attackClimaxFrame:0}}};
+  const {graphics}=creatures[id], {offset}=graphics.missile;
+  const regenerated={graphics:{...graphics,missile:{attackClimaxFrame:0,ray:[{}]}}};
   applyCreatureTiming(regenerated,'vomit',rank>0);
   assert.deepEqual(regenerated.graphics.missile.offset,offset);
-  assert.deepEqual(regenerated.graphics.missile.ray,ray);
-  assert.equal(regenerated.graphics.missile.minimumRayFlightTime,minimumRayFlightTime);
-  assert(minimumRayFlightTime>=.6);
-  assert(ray.length>1);
+  assert.equal(regenerated.graphics.missile.ray,undefined);
+  assert.equal(regenerated.graphics.missile.projectile,'goonk/vomit-projectile');
+  assert.equal(graphics.missile.projectile,'goonk/vomit-projectile');
   mouths.push(offset.middleX);
  }
  assert.equal(new Set(mouths).size,ids.length);
- assert.equal(creatures.bubu.graphics.missile.minimumRayFlightTime,undefined);
+});
+
+test('No Goonk shooter uses a ray; every projectile has five angled frames',()=>{
+ for(const [id,c]of Object.entries(creatures)){
+  const missile=c.graphics.missile;if(!missile)continue;
+  assert.equal(missile.ray,undefined,id+' still uses a ray');
+  assert.match(missile.projectile,/^goonk\/.+-projectile$/,id);
+  const anim=JSON.parse(fs.readFileSync(new URL('../mod/goonk/Content/Sprites/'+missile.projectile+'.json',import.meta.url)));
+  assert.equal(anim.sequences[0].frames.length,missile.frameAngles.length,id);
+  for(const frame of anim.sequences[0].frames)assert(fs.existsSync(new URL('../mod/goonk/Content/Sprites/'+frame,import.meta.url)),frame);
+ }
 });

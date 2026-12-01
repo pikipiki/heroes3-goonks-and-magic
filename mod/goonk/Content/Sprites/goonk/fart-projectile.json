@@ -1,0 +1,14 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/fart-projectile-90.png",
+        "goonk/fart-projectile-45.png",
+        "goonk/fart-projectile-0.png",
+        "goonk/fart-projectile-m45.png",
+        "goonk/fart-projectile-m90.png"
+      ]
+    }
+  ]
+}

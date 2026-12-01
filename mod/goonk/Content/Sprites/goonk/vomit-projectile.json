@@ -1,0 +1,14 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/vomit-projectile-90.png",
+        "goonk/vomit-projectile-45.png",
+        "goonk/vomit-projectile-0.png",
+        "goonk/vomit-projectile-m45.png",
+        "goonk/vomit-projectile-m90.png"
+      ]
+    }
+  ]
+}

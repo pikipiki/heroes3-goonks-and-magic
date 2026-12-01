@@ -1,0 +1,14 @@
+{
+  "sequences": [
+    {
+      "group": 0,
+      "frames": [
+        "goonk/fire-projectile-90.png",
+        "goonk/fire-projectile-45.png",
+        "goonk/fire-projectile-0.png",
+        "goonk/fire-projectile-m45.png",
+        "goonk/fire-projectile-m90.png"
+      ]
+    }
+  ]
+}

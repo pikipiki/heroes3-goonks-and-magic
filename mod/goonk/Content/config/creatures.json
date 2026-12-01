@@ -292,7 +292,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "goonk/lightning-arrow"
+        "projectile": "goonk/energy-projectile"
       }
     },
     "sound": {
@@ -386,7 +386,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "goonk/lightning-arrow"
+        "projectile": "goonk/energy-projectile"
       }
     },
     "sound": {
@@ -471,22 +471,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 4,
-        "ray": [
-          {
-            "start": [
-              150,
-              245,
-              60,
-              220
-            ],
-            "end": [
-              60,
-              170,
-              35,
-              160
-            ]
-          }
-        ]
+        "projectile": "goonk/fart-projectile"
       }
     },
     "sound": {
@@ -580,22 +565,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 4,
-        "ray": [
-          {
-            "start": [
-              150,
-              245,
-              60,
-              220
-            ],
-            "end": [
-              60,
-              170,
-              35,
-              160
-            ]
-          }
-        ]
+        "projectile": "goonk/fart-projectile"
       }
     },
     "sound": {
@@ -680,163 +650,7 @@
           "lowerY": -55
         },
         "attackClimaxFrame": 5,
-        "ray": [
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          }
-        ],
-        "minimumRayFlightTime": 0.75
+                "projectile": "goonk/vomit-projectile"
       }
     },
     "sound": {
@@ -930,163 +744,7 @@
           "lowerY": -62
         },
         "attackClimaxFrame": 5,
-        "ray": [
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          }
-        ],
-        "minimumRayFlightTime": 0.75
+                "projectile": "goonk/vomit-projectile"
       }
     },
     "sound": {
@@ -1162,7 +820,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "PCYCLBX.DEF"
+        "projectile": "goonk/felt-ball-projectile"
       }
     },
     "sound": {
@@ -1242,7 +900,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "PCYCLBX.DEF"
+        "projectile": "goonk/felt-ball-projectile"
       }
     },
     "sound": {
@@ -1335,22 +993,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 9,
-        "ray": [
-          {
-            "start": [
-              255,
-              135,
-              30,
-              255
-            ],
-            "end": [
-              255,
-              30,
-              20,
-              190
-            ]
-          }
-        ]
+        "projectile": "goonk/fire-projectile"
       }
     },
     "sound": {
@@ -1443,22 +1086,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 9,
-        "ray": [
-          {
-            "start": [
-              255,
-              135,
-              30,
-              255
-            ],
-            "end": [
-              255,
-              30,
-              20,
-              190
-            ]
-          }
-        ]
+        "projectile": "goonk/fire-projectile"
       }
     },
     "sound": {
@@ -1662,7 +1290,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "goonk/lightning-arrow"
+        "projectile": "goonk/energy-projectile"
       }
     },
     "sound": {
@@ -1753,22 +1381,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 4,
-        "ray": [
-          {
-            "start": [
-              150,
-              245,
-              60,
-              220
-            ],
-            "end": [
-              60,
-              170,
-              35,
-              160
-            ]
-          }
-        ]
+        "projectile": "goonk/fart-projectile"
       }
     },
     "sound": {
@@ -1859,163 +1472,7 @@
           "lowerY": -54
         },
         "attackClimaxFrame": 5,
-        "ray": [
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              214,
-              255,
-              85,
-              255
-            ],
-            "end": [
-              143,
-              225,
-              41,
-              255
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              144,
-              231,
-              31,
-              255
-            ],
-            "end": [
-              83,
-              173,
-              22,
-              250
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          },
-          {
-            "start": [
-              69,
-              153,
-              14,
-              220
-            ],
-            "end": [
-              43,
-              103,
-              14,
-              190
-            ]
-          }
-        ],
-        "minimumRayFlightTime": 0.75
+                "projectile": "goonk/vomit-projectile"
       }
     },
     "sound": {
@@ -2093,7 +1550,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 7,
-        "projectile": "PCYCLBX.DEF"
+        "projectile": "goonk/felt-ball-projectile"
       }
     },
     "sound": {
@@ -2184,22 +1641,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 9,
-        "ray": [
-          {
-            "start": [
-              255,
-              135,
-              30,
-              255
-            ],
-            "end": [
-              255,
-              30,
-              20,
-              190
-            ]
-          }
-        ]
+        "projectile": "goonk/fire-projectile"
       }
     },
     "sound": {
@@ -2293,22 +1735,7 @@
           "lowerY": -25
         },
         "attackClimaxFrame": 9,
-        "ray": [
-          {
-            "start": [
-              255,
-              135,
-              30,
-              255
-            ],
-            "end": [
-              255,
-              30,
-              20,
-              190
-            ]
-          }
-        ]
+        "projectile": "goonk/fire-projectile"
       }
     },
     "sound": {
