@@ -28,6 +28,7 @@ private:
 	IServerDiscoveryObserver & observer;
 	std::shared_ptr<boost::asio::ip::udp::socket> socket;
 	std::shared_ptr<boost::asio::steady_timer> sendTimer;
+	std::shared_ptr<boost::asio::steady_timer> receiveTimer;
 	std::set<std::pair<std::string, uint16_t>> discoveredServers;
 };
 
@@ -41,10 +42,12 @@ public:
 
 private:
 	void asyncReceive();
+	void retryReceive();
 	NetworkContext & context;
 	IServerDiscoveryAnnouncer & announcer;
 	uint16_t port;
 	std::shared_ptr<boost::asio::ip::udp::socket> socket;
+	std::shared_ptr<boost::asio::steady_timer> retryTimer;
 	std::array<char, 1024> recvBuffer;
 	boost::asio::ip::udp::endpoint remoteEndpoint;
 };

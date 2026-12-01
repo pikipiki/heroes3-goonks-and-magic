@@ -39,7 +39,13 @@ void ServerThreadRunner::start(bool listenForConnections, bool connectToLobby, s
 {
 	// cfgport may be 0 -- the real port is returned after calling prepare()
 	uint16_t port = settings["server"]["localPort"].Integer();
+#ifdef VCMI_EMSCRIPTEN
+	// Browsers cannot receive UDP broadcasts. The emulated socket reports
+	// itself readable forever, so the LAN listener would spin the server thread.
+	server = std::make_shared<CVCMIServer>(port, true, false);
+#else
 	server = std::make_shared<CVCMIServer>(port, true);
+#endif
 	lobbyMode = connectToLobby;
 
 	if (startingInfo)

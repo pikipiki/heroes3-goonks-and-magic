@@ -35,6 +35,15 @@ void ServerDiscovery::abort()
 		sendTimer->cancel(ec);
 #endif
 	}
+	if(receiveTimer)
+	{
+#if BOOST_VERSION >= 108700
+		receiveTimer->cancel();
+#else
+		boost::system::error_code ec;
+		receiveTimer->cancel(ec);
+#endif
+	}
 	if(socket)
 	{
 		boost::system::error_code ec;
@@ -55,12 +64,13 @@ void ServerDiscovery::start()
 	auto recvBuf = std::make_shared<std::array<char, 1024>>();
 	auto senderEndpoint = std::make_shared<boost::asio::ip::udp::endpoint>();
 	sendTimer = std::make_shared<boost::asio::steady_timer>(context);
+	receiveTimer = std::make_shared<boost::asio::steady_timer>(context);
 	
 	// Receive handler for incoming server responses
 	auto receiveHandler = std::make_shared<std::function<void(const boost::system::error_code&, std::size_t)>>();
 	*receiveHandler = [self, socket = this->socket, recvBuf, senderEndpoint, receiveHandler](const boost::system::error_code& ec, std::size_t len)
 	{
-		if(ec == boost::asio::error::operation_aborted)
+		if(ec == boost::asio::error::operation_aborted || ec == boost::asio::error::bad_descriptor)
 			return;
 		
 		if(!ec && len > 0)
@@ -81,7 +91,19 @@ void ServerDiscovery::start()
 				}
 			}
 		}
-		socket->async_receive_from(boost::asio::buffer(*recvBuf), *senderEndpoint, *receiveHandler);
+		if(!ec && len > 0)
+		{
+			socket->async_receive_from(boost::asio::buffer(*recvBuf), *senderEndpoint, *receiveHandler);
+			return;
+		}
+		// An error or an empty read must not re-arm at once: Emscripten reports
+		// an unconnected UDP socket as always readable, which spins the thread.
+		self->receiveTimer->expires_after(std::chrono::seconds(1));
+		self->receiveTimer->async_wait([socket, recvBuf, senderEndpoint, receiveHandler](const boost::system::error_code & waitError)
+		{
+			if(!waitError && socket->is_open())
+				socket->async_receive_from(boost::asio::buffer(*recvBuf), *senderEndpoint, *receiveHandler);
+		});
 	};
 	
 	// Send handler for broadcasting discovery message
@@ -164,11 +186,22 @@ void ServerDiscoveryListener::start()
 	boost::asio::ip::udp::endpoint listenEndpoint(boost::asio::ip::udp::v4(), port);
 
 	socket = std::make_shared<boost::asio::ip::udp::socket>(context, listenEndpoint);
+	retryTimer = std::make_shared<boost::asio::steady_timer>(context);
 	asyncReceive();
 }
 
 void ServerDiscoveryListener::stop()
 {
+	if(retryTimer)
+	{
+#if BOOST_VERSION >= 108700
+		retryTimer->cancel();
+#else
+		boost::system::error_code ec;
+		retryTimer->cancel(ec);
+#endif
+		retryTimer.reset();
+	}
 	if(socket)
 	{
 		boost::system::error_code ec;
@@ -189,7 +222,7 @@ void ServerDiscoveryListener::asyncReceive()
 		remoteEndpoint,
 		[self, socketPtr, this](const boost::system::error_code & ec, std::size_t len)
 		{
-			if(ec == boost::asio::error::operation_aborted)
+			if(ec == boost::asio::error::operation_aborted || ec == boost::asio::error::bad_descriptor)
 				return;
 
 			if(!ec && len > 0)
@@ -203,9 +236,28 @@ void ServerDiscoveryListener::asyncReceive()
 				}
 			}
 
-			self->asyncReceive();
+			if(!ec && len > 0)
+				self->asyncReceive();
+			else
+				self->retryReceive();
 		}
 	);
+}
+
+void ServerDiscoveryListener::retryReceive()
+{
+	// Never re-arm immediately after an error or an empty datagram: a socket
+	// that stays readable without data would otherwise spin the server thread.
+	auto self = shared_from_this();
+	auto timer = retryTimer;
+	if(!timer)
+		return;
+	timer->expires_after(std::chrono::seconds(1));
+	timer->async_wait([self, timer](const boost::system::error_code & ec)
+	{
+		if(!ec && self->retryTimer == timer)
+			self->asyncReceive();
+	});
 }
 
 VCMI_LIB_NAMESPACE_END
