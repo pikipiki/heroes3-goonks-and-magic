@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import portraits from '../web/faction-hd-portraits-data.mjs';
+import portraits, {eighthTierSheets} from '../web/faction-hd-portraits-data.mjs';
 import castle from '../web/castle-hd-portraits-data.mjs';
 import {hasHDCreaturePortrait} from '../web/goonk-hd-portraits.mjs';
 import {creaturePortrait} from '../web/creature-portraits.mjs';
@@ -9,7 +9,8 @@ import {creaturePortrait} from '../web/creature-portraits.mjs';
 test('Every audited town evolution uses its own high-resolution portrait', () => {
   const audit = JSON.parse(fs.readFileSync(new URL('../outputs/creature-skin-audit/report.json', import.meta.url)));
   const entries = audit.rosters.flatMap(family => family.units);
-  const artwork = {...portraits, ...castle};
+  const eighth = new Set(eighthTierSheets.flatMap(([, ...keys]) => keys));
+  const artwork = Object.fromEntries(Object.entries({...portraits, ...castle}).filter(([key]) => !eighth.has(key)));
   const regions = new Set();
   const files = new Set();
 
@@ -29,4 +30,22 @@ test('Every audited town evolution uses its own high-resolution portrait', () =>
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file);
     assert(bytes.length > 10000, file);
   }
+});
+
+test('Every eighth-tier town creature has its own high-resolution portrait', () => {
+  const towns = JSON.parse(fs.readFileSync(new URL('../mod/tum-era/content/config/reviewed-eighth-town-access.json', import.meta.url)));
+  const keys = Object.values(towns).flatMap(town => town.town.creatures[7]).map(key => key.toLowerCase());
+  const covered = new Set(eighthTierSheets.flatMap(([, ...units]) => units));
+  assert.equal(keys.length, 18);
+  assert.deepEqual([...covered].sort(), [...keys].sort());
+  const regions = new Set();
+  for (const key of keys) {
+    assert(hasHDCreaturePortrait({key}), key);
+    const rect = portraits[key];
+    assert(rect.w >= 350 && rect.h >= 350, key);
+    regions.add(rect.file + ':' + rect.x);
+    const bytes = fs.readFileSync(new URL('../web/' + rect.file, import.meta.url));
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', rect.file);
+  }
+  assert.equal(regions.size, keys.length);
 });

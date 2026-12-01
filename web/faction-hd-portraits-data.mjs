@@ -109,6 +109,30 @@ const portraits = Object.fromEntries(sheets.flatMap(([sheet, keys]) =>
   }])
 ));
 
+// Eighth-tier dwellings added by tum-era: one 1024x512 atlas per town holding
+// the base creature then its upgrade, in the recruitment hall's order.
+const eighthCell = 512;
+export const eighthTierSheets = [
+  ['castle', 'tum-era:eracreature269', 'tum-era:eracreature278'],
+  ['rampart', 'tum-era:eracreature349', 'tum-era:eracreature350'],
+  ['tower', 'tum-era:eracreature271', 'tum-era:eracreature280'],
+  ['inferno', 'tum-era:eracreature337', 'tum-era:eracreature338'],
+  ['necropolis', 'tum-era:eracreature331', 'tum-era:eracreature332'],
+  ['dungeon', 'tum-era:eracreature351', 'tum-era:eracreature352'],
+  ['stronghold', 'tum-era:eracreature275', 'tum-era:eracreature283'],
+  ['fortress', 'tum-era:eracreature353', 'tum-era:eracreature354'],
+  ['conflux', 'tum-era:eracreature355', 'tum-era:eracreature356']
+];
+for (const [town, ...keys] of eighthTierSheets) keys.forEach((key, index) => {
+  portraits[key] = {
+    file: 'h3-theme/faction-creatures/' + town + '-eighth-v1.webp',
+    x: index * eighthCell + 2,
+    y: 2,
+    w: eighthCell - 4,
+    h: eighthCell - 4
+  };
+});
+
 portraits['tum-era:divinephoenix'] = {
   file: 'h3-theme/faction-creatures/divine-phoenix-v1.webp',
   x: 0,
