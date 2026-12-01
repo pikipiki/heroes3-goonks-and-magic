@@ -463,11 +463,17 @@ class CGarrisonWindow : public CWindowObject, public IGarrisonHolder
 	std::shared_ptr<CAnimImage> portrait;
 
 	std::shared_ptr<CGarrisonInt> garr;
+	std::function<void()> onAccept;
 
 public:
 	std::shared_ptr<CButton> quit;
 
 	CGarrisonWindow(const CArmedInstance * up, const CGHeroInstance * down, bool removableUnits);
+
+	/// Callback answering the server query, run once when the window is accepted.
+	void setOnAccept(const std::function<void()> & callback);
+	/// Closes the window and sends the pending query reply.
+	void accept();
 
 	void updateGarrisons() override;
 	bool holdsGarrison(const CArmedInstance * army) override;

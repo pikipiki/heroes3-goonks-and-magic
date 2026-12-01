@@ -310,7 +310,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
     cancelLabel:fr?'Annuler':'Cancel'
    });
    if(confirmed&&!closing&&!panel.hidden){
-    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;command(93);
+    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
+    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+    command(93);
    }
    return;
   }
