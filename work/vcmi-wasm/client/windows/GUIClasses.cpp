@@ -1212,7 +1212,7 @@ CGarrisonWindow::CGarrisonWindow(const CArmedInstance * up, const CGHeroInstance
 		auto split = std::make_shared<CButton>(Point(88, 314), AnimationPath::builtin("IDV6432.DEF"), CButton::tooltip(LIBRARY->generaltexth->tcommands[3], ""), [this](){ garr->splitClick(); }, EShortcut::HERO_ARMY_SPLIT );
 		garr->addSplitBtn(split);
 	}
-	quit = std::make_shared<CButton>(Point(399, 314), AnimationPath::builtin("IOK6432.DEF"), CButton::tooltip(LIBRARY->generaltexth->tcommands[8], ""), [this](){ close(); }, EShortcut::GLOBAL_ACCEPT);
+	quit = std::make_shared<CButton>(Point(399, 314), AnimationPath::builtin("IOK6432.DEF"), CButton::tooltip(LIBRARY->generaltexth->tcommands[8], ""), [this](){ accept(); }, EShortcut::GLOBAL_ACCEPT);
 
 	std::string titleText;
 	if(down->tempOwner == up->tempOwner)
@@ -1247,6 +1247,23 @@ bool CGarrisonWindow::holdsGarrison(const CArmedInstance * army)
 {
 	return garr->upperArmy() == army || garr->lowerArmy() == army;
 }
+void CGarrisonWindow::setOnAccept(const std::function<void()> & callback)
+{
+	onAccept = callback;
+}
+
+void CGarrisonWindow::accept()
+{
+	// The server keeps a CGarrisonDialogQuery open until this window answers.
+	// Every way of closing it (OK button, shortcut, mobile bridge) goes through
+	// here so the reply is sent exactly once.
+	auto reply = std::move(onAccept);
+	onAccept = nullptr;
+	close();
+	if(reply)
+		reply();
+}
+
 const CArmedInstance * CGarrisonWindow::getMobileArmy(int side)const
 {return side==0?garr->upperArmy():garr->lowerArmy();}
 Rect CGarrisonWindow::getMobilePortrait()const{return portrait->pos;}
