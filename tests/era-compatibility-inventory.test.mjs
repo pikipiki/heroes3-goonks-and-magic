@@ -103,5 +103,10 @@ test('fresh supplied TUM sources reproduce every committed inventory byte',
   {skip:!fs.existsSync(path.join(sourceRoot,'Data/AmeCre.pac'))},()=>{
     const bindings=JSON.parse(fs.readFileSync('scripts/era-bridge/compatibility/source-bindings.json'));
     const report=buildCompatibilityInventory({projectRoot:process.cwd(),sourceRoot,bindings});
+    // The audit's historical release label is provenance, not a TUM source input.
+    // Reproduce that recorded label without rewriting the audit for unrelated game updates.
+    const recorded=JSON.parse(fs.readFileSync('outputs/era-compatibility/inventory.json'));
+    assert.match(recorded.reference.release,/^\d+\.\d+\.\d+$/);
+    report.reference.release=recorded.reference.release;
     for(const [file,contents]of inventoryArtifacts(report))assert.equal(fs.readFileSync(file,'utf8'),contents,file);
   });

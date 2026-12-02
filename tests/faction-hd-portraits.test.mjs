@@ -51,11 +51,11 @@ test('Every eighth-tier town creature has its own high-resolution portrait', () 
   assert.equal(regions.size, keys.length);
 });
 
-test('Goonk eighth-tier copies reuse the Conflux eighth-tier HD artwork',()=>{
+test('Adibou has dedicated base and crowned HD artwork',()=>{
   const conflux=eighthTierSheets.find(([town])=>town==='conflux').slice(1);
-  for(const[index,key]of['planeswalker','elementalist'].entries()){
+  for(const[index,key]of['adibou','adibouRoyal'].entries()){
     assert(hasHDCreaturePortrait({key:'goonk:'+key}),key);
-    assert.deepEqual(goonk[key],portraits[conflux[index]]);
+    assert.notDeepEqual(goonk[key.toLowerCase()],portraits[conflux[index]]);assert.equal(goonk[key.toLowerCase()].file,"h3-theme/goonks/adibou-v1.webp");assert.equal(goonk[key.toLowerCase()].x,index*768+2);
   }
-  assert.match(fs.readFileSync(new URL('../scripts/pack-goonk-hd-portraits.mjs',import.meta.url),'utf8'),/'planeswalker','elementalist'/);
+  assert.match(fs.readFileSync(new URL('../scripts/pack-goonk-hd-portraits.mjs',import.meta.url),'utf8'),/'adibou','adibouRoyal'/);
 });

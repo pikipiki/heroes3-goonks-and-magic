@@ -844,8 +844,8 @@
           "maillemailleSolar"
         ],
         [
-          "planeswalker",
-          "elementalist"
+          "adibou",
+          "adibouRoyal"
         ]
       ],
       "horde": [
@@ -1485,7 +1485,7 @@
         "dwellingLvl8": {
           "id": 150,
           "name": "Astral Plane",
-          "description": "The Astral Plane allows you to recruit Planeswalkers.",
+          "description": "Allows recruitment of Adibou.",
           "cost": {
             "wood": 0,
             "mercury": 10,
@@ -1502,7 +1502,7 @@
         "dwellingUpLvl8": {
           "id": 151,
           "name": "Upg. Astral Plane",
-          "description": "The Astral Plane allows you to recruit Elementalists.",
+          "description": "Allows recruitment of Adibou royal.",
           "cost": {
             "wood": 0,
             "mercury": 15,

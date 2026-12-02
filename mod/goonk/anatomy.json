@@ -1,8 +1,8 @@
 {
-  "version": 2,
+  "version": 3,
   "maxArms": 2,
   "maxFeet": 2,
-  "scope": "All 22 forms, including the tier-seven solar form",
+  "scope": "All 24 forms, including the solar form and both Adibou forms",
   "states": [
     "walk",
     "idle",
@@ -50,7 +50,14 @@
     {
       "id": "maillemaille",
       "key": "fire"
+    },
+    {
+      "id": "adibou",
+      "upgrade": "adibouRoyal",
+      "key": "adibou"
     }
   ],
-  "notes": "One isolated full-body sprite per frame; no crossfaded bodies. Projectile-only storyboard cells are replaced with complete follow-through poses."
+  "notes": "One isolated full-body sprite per frame; no crossfaded bodies. Projectile-only storyboard cells are replaced with complete follow-through poses.",
+  "attachedNose": true,
+  "adibouNose": "One-piece sewn mini carrot; never an opening beak"
 }

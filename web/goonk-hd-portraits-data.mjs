@@ -154,18 +154,18 @@ export default {
     "w": 384,
     "h": 384
   },
-  "planeswalker": {
-    "file": "h3-theme/faction-creatures/conflux-eighth-v1.webp",
+  "adibou": {
+    "file": "h3-theme/goonks/adibou-v1.webp",
     "x": 2,
     "y": 2,
-    "w": 508,
-    "h": 508
+    "w": 764,
+    "h": 1020
   },
-  "elementalist": {
-    "file": "h3-theme/faction-creatures/conflux-eighth-v1.webp",
-    "x": 514,
+  "adibouroyal": {
+    "file": "h3-theme/goonks/adibou-v1.webp",
+    "x": 770,
     "y": 2,
-    "w": 508,
-    "h": 508
+    "w": 764,
+    "h": 1020
   }
 };

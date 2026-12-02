@@ -1,3 +1,4 @@
+import {fortPreviewSources} from './creature-preview-source.mjs';
 import {useScreenComponents,renderMarkup,restoreMovedActions,createUIElement} from './ui/material-components.mjs';
 import{plainGameText}from'./game-text.mjs';
 import{bindPress}from'./mobile-press.mjs';
@@ -76,7 +77,7 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   const buy=detail.querySelector('[data-hall-buy]');stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
   for(const sel of ['[data-hall-less]','[data-hall-more]','[data-hall-max]','input'])detail.querySelector(sel).disabled=!!pending||!maximum;
  };
- return{update(next){state=next;families=recruitmentFamilies(state);if(pending){const u=families.flatMap(f=>f.variants).find(u=>u.id===pending.id);if(u?.count!==pending.count||JSON.stringify(state.armies)!==pending.armies||Date.now()-pending.started>5000)pending=null;}
+ return{update(next){state=next;state.previewUnits=fortPreviewSources(state.previewUnits);families=recruitmentFamilies(state);if(pending){const u=families.flatMap(f=>f.variants).find(u=>u.id===pending.id);if(u?.count!==pending.count||JSON.stringify(state.armies)!==pending.armies||Date.now()-pending.started>5000)pending=null;}
   const key=JSON.stringify(families.map(f=>[f.level,f.label,f.variants.map(u=>[u.id,u.built,u.name]) ]));
   let scroll;
   if(key!==signature||!panel.querySelector('.hall-layout')){signature=key;const old=panel.querySelector('.hall-layout');

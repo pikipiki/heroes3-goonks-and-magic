@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 export const reference=JSON.parse(fs.readFileSync(new URL('./h3-animation-reference.json',import.meta.url),'utf8'));
-const families={pink:['gnoll'],lancer:['pikeman','halberdier'],archer:['archer'],fart:['ogre','ogre','orc'],vomit:['ogre','ogre','beholder'],blue:['cyclops'],fire:['mage']};
+const families={pink:['gnoll'],lancer:['pikeman','halberdier'],archer:['archer'],fart:['ogre','ogre','orc'],vomit:['ogre','ogre','beholder'],blue:['cyclops'],fire:['mage'],adibou:['ogre']};
 export function motionProfile(key,royal=false){const family=families[key];if(!family)throw Error('Unknown Goonk family '+key);const movement=reference.creatures[family[royal?1:0]||family[0]],shot=reference.creatures[family[2]||family[royal?1:0]||family[0]];return {movement,shot};}
 const sample=(frames,count)=>Array.from({length:count},(_,i)=>frames[Math.floor(i*frames.length/count)%frames.length]);
 const segment=(from,to,count)=>Array.from({length:count},(_,i)=>Math.round(from+(to-from)*(count===1?1:i/(count-1))));
@@ -39,7 +39,7 @@ export function applyCreatureTiming(creature,key,royal=false){const {movement,sh
 export function rebuildMotionProfiles(imageDir){
  const file=path.resolve(imageDir,'../../config/creatures.json'),creatures=JSON.parse(fs.readFileSync(file));
  for(const creature of Object.values(creatures)){
-  const stem=path.basename(creature.graphics.animation);if(stem==='fire-solar')continue;
+  const stem=path.basename(creature.graphics.animation);if(stem==='fire-solar'||!creature.graphics.animation.startsWith('goonk/'))continue;
   const royal=/-evo$|-exalted$/.test(stem),key=stem.replace(/-(evo|exalted)$/,'');const config=path.join(imageDir,stem+'.json');
   fs.writeFileSync(config,JSON.stringify(applyMotionProfile(JSON.parse(fs.readFileSync(config)),stem,key,royal),null,2)+'\n');applyCreatureTiming(creature,key,royal);creature.graphics.map='goonk/'+stem+'-map';
  }
