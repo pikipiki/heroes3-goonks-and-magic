@@ -90,9 +90,8 @@ for(const config of['era-bridge-experience','era-bridge-skeleton-transformations
  // registry without editing the audited TUM files or dropping other creatures.
  write(path.join(content,'config',config+'.json'),data);
 }
-const portraits=path.join(root,'web/h3-theme/goonks/adibou-v1.webp');
-await sharp(path.join(art,'adibou-portraits-v1.png')).resize(1536,1024).webp({quality:92,alphaQuality:100,effort:6}).toFile(portraits);
 console.log('Adibou base and royal native animations, icons, map sprites and portrait atlas rebuilt.');
 await import('./build-goonk-attacks.mjs');
 await import('./pack-goonk-hd-portraits.mjs');
 await (await import('./build-goonk-preview-focus.mjs')).buildGoonkPreviewFocus();
+await (await import('./build-adibou-dwelling.mjs')).buildAdibouDwelling();

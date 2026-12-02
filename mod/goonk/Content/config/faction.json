@@ -1484,7 +1484,7 @@
         },
         "dwellingLvl8": {
           "id": 150,
-          "name": "Astral Plane",
+          "name": "Adibou's Nest",
           "description": "Allows recruitment of Adibou.",
           "cost": {
             "wood": 0,
@@ -1501,7 +1501,7 @@
         },
         "dwellingUpLvl8": {
           "id": 151,
-          "name": "Upg. Astral Plane",
+          "name": "Adibou's Royal Nest",
           "description": "Allows recruitment of Adibou royal.",
           "cost": {
             "wood": 0,
