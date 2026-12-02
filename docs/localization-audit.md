@@ -1,6 +1,6 @@
 # Audit français et anglais
 
-Le catalogue commun contient 2 583 entrées, dont 1 035 ajoutées lors de cette révision. `web/i18n-aliases.json` conserve 608 formulations anglaises alternatives : elles retrouvent leur phrase française complète sans remplacer les traductions canoniques ni retraduire un texte déjà dans la bonne langue.
+Au terme de cet audit, le catalogue commun comptait 2 583 entrées, dont 1 035 ajoutées lors de cette révision. `web/i18n-aliases.json` conservait 608 formulations anglaises alternatives : elles retrouvent leur phrase française complète sans remplacer les traductions canoniques ni retraduire un texte déjà dans la bonne langue.
 
 Les ajouts couvrent les confirmations, les conseils de combat, les échanges de troupes, les options WoG, le bâtisseur, les améliorations au mithril, les bâtiments et les messages de connexion. Les noms et descriptions Goonk sont également appariés entièrement. « Résurrection » devient bien « Resurrection » en anglais, et la forme royale d’Adibou porte son nom anglais « Royal Adibou ».
 

@@ -40,6 +40,7 @@ export function openCreatureAdviceDialog({container,unit,advice,fr,select=null,b
    ${advice.why?`<p class="exchange-advice-dialog__why">${escape(advice.why)}</p>`:''}
   </section>
   <div class="exchange-advice-dialog__body">
+   <p>${fr?'Dégâts moyens sur trois tours, avant pertes et ripostes. Les effets conditionnels, le terrain et les sorts temporaires ne sont pas chiffrés.':'Average damage over three turns, before losses and retaliation. Conditional effects, terrain and temporary spells are not quantified.'}</p>
    <table class="exchange-advice-table">
     <thead>
      <tr>

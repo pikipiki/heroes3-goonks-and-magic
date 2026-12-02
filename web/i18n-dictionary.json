@@ -2581,5 +2581,17 @@
   "La Restauration d’Erathia": "The Restoration of Erathia",
   "Chargement de Heroes Goonk…": "Loading Heroes Goonk…",
   "Bâtiment": "Building",
-  "Choisis ta récompense": "Choose your reward"
+  "Choisis ta récompense": "Choose your reward",
+  "Puissance estimée": "Estimated power",
+  "Dégâts / frappe": "Damage / strike",
+  "Frappes / tour": "Strikes / turn",
+  "Dégâts bruts / tour": "Raw damage / turn",
+  "Dont magie": "Including magic",
+  "Frappes multiples": "Multiple strikes",
+  "Magie de combat": "Combat magic",
+  "Effets conditionnels": "Conditional effects",
+  "dégâts par tour supérieurs": "higher damage per turn",
+  "dégâts par tour inférieurs": "lower damage per turn",
+  "plus de frappes par tour": "more strikes per turn",
+  "Dégâts moyens sur trois tours, avant pertes et ripostes. Les effets conditionnels, le terrain et les sorts temporaires ne sont pas chiffrés.": "Average damage over three turns, before losses and retaliation. Conditional effects, terrain and temporary spells are not quantified."
 }

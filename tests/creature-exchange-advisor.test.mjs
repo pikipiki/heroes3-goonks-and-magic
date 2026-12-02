@@ -55,7 +55,7 @@ test('accounts for undead morale penalty, map speed slowdown, and first shooter 
  assert.ok(undeadAdvice.reasons.some(r=>/moral/i.test(r)));
  assert.ok(undeadAdvice.reasons.some(r=>/vitesse/i.test(r)));
 
- const firstShooter=makeUnit({id:60,slot:0,name:'Elfe',count:10,attack:9,defense:5,damageMin:3,damageMax:5,health:15,speed:6,shooter:true,shots:24,fightValue:234,abilities:['Tire deux fois']});
+ const firstShooter=makeUnit({key:'core:grandElf',id:60,slot:0,name:'Elfe',count:10,attack:9,defense:5,damageMin:3,damageMax:5,health:15,speed:6,shooter:true,shots:24,fightValue:234,abilities:['Tire deux fois']});
  const shooterAdvice=adviseCreatureExchange(firstShooter,fastLiving,'fr');
  assert.equal(shooterAdvice.verdict,'recommended');
  assert.ok(shooterAdvice.reasons.some(r=>/premier tireur/i.test(r)));
