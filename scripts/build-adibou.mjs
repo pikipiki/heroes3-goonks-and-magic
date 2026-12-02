@@ -95,3 +95,4 @@ await sharp(path.join(art,'adibou-portraits-v1.png')).resize(1536,1024).webp({qu
 console.log('Adibou base and royal native animations, icons, map sprites and portrait atlas rebuilt.');
 await import('./build-goonk-attacks.mjs');
 await import('./pack-goonk-hd-portraits.mjs');
+await (await import('./build-goonk-preview-focus.mjs')).buildGoonkPreviewFocus();
