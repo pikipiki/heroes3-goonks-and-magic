@@ -2,6 +2,8 @@ import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {plainGameText} from './game-text.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {canCloseTavern} from './native-dialog.mjs';
+import heroPortraits from './goonk-hero-portraits-data.mjs';
+import {hdCreaturePortrait, paintHDCreature} from './goonk-hd-portraits.mjs';
 
 const escape = value => plainGameText(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -44,7 +46,7 @@ export function createMobileTavern({root, command, pointer}) {
         ${tavern.rumor ? `<details ${rumorOpen ? 'open' : ''}><summary>${t('Rumeur', 'Rumor')}</summary><p>${escape(tavern.rumor)}</p></details>` : ''}
       </footer>`);
     portraits = [...panel.querySelectorAll('[data-tavern-portrait]')].map(canvas => ({
-      canvas, context: canvas.getContext('2d'), rect: state.tavernHeroes[canvas.dataset.tavernPortrait].rect,
+      canvas, context: canvas.getContext('2d'), hero: state.tavernHeroes[canvas.dataset.tavernPortrait],
     }));
   }
 
@@ -81,7 +83,25 @@ export function createMobileTavern({root, command, pointer}) {
     paint(source) {
       if (panel.hidden) return false;
       const sx = source.width / 800, sy = source.height / 600;
-      for (const {canvas, context, rect} of portraits) {
+      for (const {canvas, context, hero} of portraits) {
+        const {rect} = hero;
+        const key = heroPortraits[plainGameText(hero.name)];
+        const hd = key && hdCreaturePortrait({key});
+        const bounds = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        // The CSS box stays unchanged; only the backing store follows the display density.
+        const width = Math.max(1, Math.ceil(canvas.clientWidth * ratio));
+        const height = Math.max(1, Math.ceil(canvas.clientHeight * ratio));
+        if (bounds.width && bounds.height && (canvas.width !== width || canvas.height !== height)) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        canvas.classList.toggle('tavern-identity__portrait--hd', !!hd);
+        if (hd) {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          paintHDCreature(context, hd, canvas.width, canvas.height);
+          continue;
+        }
         if (rect?.w > 0 && rect.h > 0) {
           context.drawImage(source, rect.x * sx, rect.y * sy, rect.w * sx, rect.h * sy, 0, 0, canvas.width, canvas.height);
         }

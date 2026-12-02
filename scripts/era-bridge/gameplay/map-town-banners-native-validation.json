@@ -33,7 +33,7 @@
     "web/lobby-options.mjs": "2948941865ad69baa8e92e4073526a2a7ae49221628f0da8bbdde6e0e560cc0d",
     "web/lobby.css": "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39",
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
-    "web/mobile-tavern.mjs": "bf6a9a6a04f91c04c205975568647cde27324b4471eff7a0beb6a63bbe086eb2",
+    "web/mobile-tavern.mjs": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432",
     "web/mobile.css": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
     "web/mobile.mjs": "d6b2e3fc20610b00ae1a6a5f5e879c9b6925d5127425ac87378cb623bccedcf3",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
@@ -2886,5 +2886,31 @@
       "sourceBindings/work/vcmi-wasm/lib/serializer/ESerializationVersion.h": "239a4535c790ac393c2ed1fe6b48793711d323b2684eaf006582ee2c7ffd5a29"
     },
     "currentEngineSha256": "7f03180618970cbdb87e6f9e7a55dc8fb8de21587600dece3afb5f65a2dda7b0"
+  },
+  "goonkHeroPortraitRevalidation": {
+    "scope": "Frontend portrait rendering only. Historical native reports and engine hashes retained; native gameplay scenarios were not rerun for this change. Tavern commands remain unchanged. Current UI checked separately with original HD artwork, DPR 3, FR/EN, portrait/landscape, native fallback and equipment/recruit command assertions in Chromium and WebKit.",
+    "test": "work/browser-tests/goonk-hero-portraits-e2e.mjs",
+    "previousBindings": {
+      "web/mobile-tavern.mjs": "bf6a9a6a04f91c04c205975568647cde27324b4471eff7a0beb6a63bbe086eb2"
+    },
+    "viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        280
+      ]
+    ],
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "passed": true
   }
 }
