@@ -14,7 +14,7 @@ const creaturesFile=path.join(content,'config/creatures.json'),creatures=read(cr
 const frenchFile=path.join(content,'translation/french.json'),french=read(frenchFile);
 for(const [id,legacy,stem,grade,name]of[
  ['adibou','planeswalker','adibou','base','Adibou'],
- ['adibouRoyal','elementalist','adibou-evo','royal','Adibou royal']
+ ['adibouRoyal','elementalist','adibou-evo','royal','Royal Adibou']
 ]){
  const sheet=path.join(art,'adibou-'+grade+'-v2.png');
  const {width,height}=await sharp(sheet).metadata(),tiles=[];
@@ -70,15 +70,15 @@ for(const [id,legacy,stem,grade,name]of[
  french['creatures.goonk.'+id+'.description']=grade==='royal'?'Bondit et frappe avec son petit nez en carotte, puis déclenche un Hou-hou royal magique sur sa cible.':'Bondit et frappe sa cible au corps à corps avec son petit nez en carotte.';
  Object.assign(creature.graphics,{animation:'goonk/'+stem,map:'goonk/'+stem+'-map',iconSmall:'goonk/'+stem+'-small.png',iconLarge:'goonk/'+stem+'-large.png'});
  applyCreatureTiming(creature,'adibou',grade==='royal');
- for(const field of['singular','plural'])french['creatures.goonk.'+id+'.name.'+field]=name;
+ for(const field of['singular','plural'])french['creatures.goonk.'+id+'.name.'+field]=grade==='royal'?'Adibou royal':'Adibou';
  for(const field of['name.singular','name.plural','description'])delete french['creatures.goonk.'+legacy+'.'+field];
 }
 write(creaturesFile,creatures);write(frenchFile,french);
 const factionFile=path.join(content,'config/faction.json'),faction=read(factionFile);
 faction.goonk.town.creatures[7]=['adibou','adibouRoyal'];
-for(const [key,name]of[['dwellingLvl8','Adibou'],['dwellingUpLvl8','Adibou royal']]){
+for(const [key,name,frenchName]of[['dwellingLvl8','Adibou','Adibou'],['dwellingUpLvl8','Royal Adibou','Adibou royal']]){
  faction.goonk.town.buildings[key].description='Allows recruitment of '+name+'.';
- french['building.goonk.goonk.'+key+'.description']='Permet de recruter '+name+'.';
+ french['building.goonk.goonk.'+key+'.description']='Permet de recruter '+frenchName+'.';
 }
 write(factionFile,faction);write(frenchFile,french);
 for(const config of['era-bridge-experience','era-bridge-skeleton-transformations']){

@@ -1,18 +1,19 @@
 // Locale selection is synchronous; loading the catalogue must not suspend UI primitives.
 import {localeSession,getLanguage} from './locale-state.mjs';
 export {getLanguage};
-let dictionary={};if(typeof window!=='undefined')try{const response=await fetch(new URL('./i18n-dictionary.json',import.meta.url));dictionary=await response.json();}catch(error){console.error('Translation catalogue unavailable',error);}
+let dictionary={},aliases={};if(typeof window!=='undefined')try{[dictionary,aliases]=await Promise.all(['i18n-dictionary.json','i18n-aliases.json'].map(async file=>{const response=await fetch(new URL('./'+file,import.meta.url));if(!response.ok)throw Error('Translation catalogue unavailable: '+file);return response.json();}));}catch(error){console.error('Translation catalogue unavailable',error);}
 // Keep the same translation rules available to DOM text and canvas renderers.
-export function createTranslator(catalogue){
+export function createTranslator(catalogue,englishAliases={}){
  // The first entry is the canonical label; later contextual synonyms must
  // not replace it (for example “Attack” as a stat is “Attaque”).
  const reverse={};for(const [fr,en]of Object.entries(catalogue))reverse[en]??=fr;
+ for(const [en,fr]of Object.entries(englishAliases))reverse[en]??=fr;
  const compile=(source,targets)=>{
   const protectedText=new Set(targets);
   const phrases=[...new Set([...Object.keys(source),...protectedText])].filter(s=>s.length>=3).sort((a,b)=>b.length-a.length);
   return {source,protectedText,phrases};
  };
- const rules={en:compile(catalogue,Object.values(catalogue)),fr:compile(reverse,Object.keys(catalogue))};
+ const rules={en:compile(catalogue,[...Object.values(catalogue),...Object.keys(englishAliases)]),fr:compile(reverse,[...Object.keys(catalogue),...Object.values(englishAliases)])};
  return(value,lang='en')=>{
   const text=String(value??''),{source,protectedText,phrases}=rules[lang==='fr'?'fr':'en'];
   if(protectedText.has(text))return text;
@@ -40,7 +41,7 @@ export function createTranslator(catalogue){
   return result.replace(new RegExp('(^|[^\\p{L}\\p{N}_])'+from+'(?=$|[^\\p{L}\\p{N}_])','gu'),(_,prefix)=>prefix+to);
  };
 }
-const translateText=createTranslator(dictionary);
+const translateText=createTranslator(dictionary,aliases);
 export function translate(value,lang=getLanguage()){return translateText(value,lang);}
 export function setLanguage(value){const language=value==='fr'?'fr':'en';localeSession.language=language;try{localStorage.setItem('heroes-goonk.language',language);}catch{}if(typeof document!=='undefined'){document.documentElement.lang=language;localeSession.redraw();window.dispatchEvent(new CustomEvent('goonk-language',{detail:{language}}));}return language;}
 if(typeof document!=='undefined'&&!localeSession.observer&&!localeSession.pendingStart){

@@ -1502,7 +1502,7 @@
         "dwellingUpLvl8": {
           "id": 151,
           "name": "Adibou's Royal Nest",
-          "description": "Allows recruitment of Adibou royal.",
+          "description": "Allows recruitment of Royal Adibou.",
           "cost": {
             "wood": 0,
             "mercury": 15,

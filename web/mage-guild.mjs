@@ -121,7 +121,7 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
       const next = state.mageGuild;
       if (next.town !== guild?.town || level > Math.max(1, next.levels)) { level = 1; selectedId = undefined; }
       guild = next;
-      const key = JSON.stringify(guild);
+      const key = JSON.stringify([guild,getLanguage()]);
       if (key === signature) { if(classic) nativeViewport.mount(panel); return; }
       signature = key;
       render();

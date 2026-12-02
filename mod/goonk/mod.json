@@ -1,6 +1,6 @@
 {
   "name": "Goonk Castle",
-  "description": "Seven plush creature families with native recruitment, paid upgrades and a fourth form for the tier-seven fire mage.",
+  "description": "Eight plush creature families and their upgrades: Paingpaing, DioupDioup, Bubu, Big Maille Maille, Adibou and friends.",
   "author": "Création personnelle",
   "version": "0.4.3",
   "modType": "Town",
@@ -23,9 +23,11 @@
       "translation/french.json",
       "translation/h3-french.json",
       "translation/adventures-french.json",
-      "translation/progression-french.json"
+      "translation/progression-french.json",
+      "translation/ui-french.json"
     ],
-    "name": "Goonk Castle — traduction française"
+    "name": "Château Goonk",
+    "description": "Huit familles de créatures en peluche et leurs évolutions : Paingpaing, DioupDioup, Bubu, La grosse maille maille, Adibou et leurs amis."
   },
   "spells": [
     "config/spell-chances.json"
