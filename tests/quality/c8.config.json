@@ -1,0 +1,5 @@
+{
+  "all": true,
+  "extension": [".js", ".mjs", ".jsx"],
+  "reporter": ["text-summary", "json-summary", "lcovonly"]
+}

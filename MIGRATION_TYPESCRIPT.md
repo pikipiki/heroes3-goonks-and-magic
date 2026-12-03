@@ -10,14 +10,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-03 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03 et P01-01a. Vitest, premier rapport V8 et contrôles ESLint de structure |
-| Lot en cours | P01-01b. Inventaire de couverture |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8 par périmètre, trois modules à 100 % avec Vitest et relais avant chaque commit |
+| Lot en cours | P01-01b. Qualification de l’inventaire et amorce des captures de référence |
 | Responsable actif | Codex |
-| Prochaine action | Mesurer la couverture sur l’inventaire des sources, y compris les modules jamais chargés |
+| Prochaine action | Exécuter la matrice visuelle Chromium/WebKit sur la référence pré-MUI et l’interface courante, puis compléter la qualification et les tests de l’inventaire |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
 | Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
-| Porte avant migration | G0 à G5 non validées : couverture 100 %, visuels, lint et CI à établir |
+| Porte avant migration | G0 à G5 non validées. La mesure Node préliminaire donne 32,71 % de lignes sur les sources du frontend et 77,79 % sur le relais |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié localement. P01-01b à reprendre |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié. P01-01b mesuré sur trois périmètres, qualification et caractérisation à poursuivre |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

@@ -1,0 +1,85 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const c8Cli = fileURLToPath(new URL('./node_modules/c8/bin/c8.js', import.meta.url));
+const c8Config = fileURLToPath(new URL('./c8.config.json', import.meta.url));
+const outputDirectory = join(root, 'tests/quality/coverage-baseline');
+const sourceFile = /\.(?:m?js|jsx)$/;
+const testFile = /\.(?:test|spec)\.(?:m?js|jsx)$/;
+const gameScopes = [
+  {name: 'frontend', directories: ['src', 'web']},
+  {name: 'scripts', directories: ['scripts']},
+];
+const relayScopes = [{name: 'relay', directories: ['.']}];
+
+function readGit(cwd, argumentsList) {
+  return execFileSync('git', argumentsList, {cwd, encoding: 'utf8'});
+}
+
+function inventory(cwd, scope) {
+  const files = readGit(cwd, ['ls-files', '-z', '--', ...scope.directories])
+    .split('\0')
+    .filter((file) => sourceFile.test(file) && !testFile.test(file))
+    .filter((file) => scope.name !== 'relay' || !file.includes('/'));
+  if (!files.length) throw new Error(`Inventaire vide pour ${scope.name}.`);
+  return files;
+}
+
+function verifyReport(reportPath, cwd, files) {
+  const {total, ...report} = JSON.parse(readFileSync(reportPath, 'utf8'));
+  const missing = files.filter((file) => !Object.hasOwn(report, resolve(cwd, file)));
+  if (missing.length || Object.keys(report).length !== files.length || !total.lines.total) {
+    throw new Error(`Le rapport ne correspond pas à l’inventaire. Fichiers absents : ${missing.join(', ')}`);
+  }
+}
+
+function writeReport(cwd, scope, files, rawDirectory) {
+  const reportDirectory = join(outputDirectory, scope.name);
+  rmSync(reportDirectory, {recursive: true, force: true});
+  mkdirSync(reportDirectory, {recursive: true});
+  execFileSync(process.execPath, [
+    c8Cli, 'report', `--config=${c8Config}`,
+    `--temp-directory=${rawDirectory}`,
+    `--reports-dir=${reportDirectory}`,
+    ...scope.directories.map((directory) => `--src=${directory}`),
+    ...files.map((file) => `--include=${file}`),
+  ], {cwd, stdio: 'inherit'});
+  verifyReport(join(reportDirectory, 'coverage-summary.json'), cwd, files);
+  const revision = readGit(cwd, ['rev-parse', 'HEAD']).trim();
+  const worktree = readGit(cwd, ['status', '--short', '--untracked-files=no']).trimEnd();
+  const provenance = {revision, worktree, node: process.version, files};
+  writeFileSync(join(reportDirectory, 'inventory.json'), `${JSON.stringify(provenance, null, 2)}\n`);
+}
+
+function runBaseline(cwd, scopes) {
+  const rawDirectory = mkdtempSync(join(tmpdir(), 'goonk-coverage-'));
+  try {
+    execFileSync('npm', ['test'], {
+      cwd,
+      env: {...process.env, NODE_V8_COVERAGE: rawDirectory},
+      stdio: 'inherit',
+    });
+    for (const scope of scopes) {
+      console.log(`Couverture initiale — ${scope.name}`);
+      writeReport(cwd, scope, inventory(cwd, scope), rawDirectory);
+    }
+  } finally {
+    rmSync(rawDirectory, {recursive: true, force: true});
+  }
+}
+
+const [target = 'game', relayPath = join(root, '../heroes-goonk-relay')] = process.argv.slice(2);
+switch (target) {
+  case 'game':
+    runBaseline(root, gameScopes);
+    break;
+  case 'relay':
+    runBaseline(resolve(relayPath), relayScopes);
+    break;
+  default:
+    throw new Error('Choisir le périmètre « game » ou « relay ».');
+}

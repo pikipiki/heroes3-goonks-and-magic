@@ -43,3 +43,4 @@ outputs/heroes-goonk-netlify-pages.zip
 /web/ui/radar-runtime.mjs
 
 /tests/quality/coverage/
+/tests/quality/coverage-baseline/

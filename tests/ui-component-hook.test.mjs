@@ -28,12 +28,18 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'goonk-ui-hook-')),git=(...args)=>execFileSync('git',args,{cwd,stdio:'pipe'});
  try{
   for(const dir of ['scripts','.githooks','web'])fs.mkdirSync(path.join(cwd,dir));
-  for(const file of ['scripts/check-ui-components.mjs','scripts/install-ui-hook.mjs','.githooks/pre-commit'])fs.copyFileSync(file,path.join(cwd,file));
+  for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mjs','.githooks/pre-commit'])fs.copyFileSync(file,path.join(cwd,file));
   git('init','-q');const hooks=path.join(cwd,'.git/hooks'),old=path.join(hooks,'pre-commit');fs.writeFileSync(old,'#!/bin/sh\nprintf preserved > hook-ran\n');fs.chmodSync(old,0o755);
   for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/install-ui-hook.mjs'],{cwd});
   assert(fs.readFileSync(old+'.before-ui','utf8').includes('preserved'));
   const file=path.join(cwd,'web/new-screen.mjs'),run=()=>spawnSync('sh',[old],{cwd,encoding:'utf8',env:{...process.env,PATH:path.dirname(process.execPath)+':'+process.env.PATH}});
   fs.writeFileSync(file,markup);git('add','web/new-screen.mjs');fs.writeFileSync(file,"import {buttonMarkup} from './ui/components.mjs';"+markup);
+  const missingHandover=run();assert.notEqual(missingHandover.status,0);assert.match(missingHandover.stderr,/MIGRATION_TYPESCRIPT\.md/);
+  const lotPath='docs/typescript-migration/lots/SESSION-test.md';
+  fs.mkdirSync(path.join(cwd,path.dirname(lotPath)),{recursive:true});
+  fs.writeFileSync(path.join(cwd,lotPath),'Vérification du hook et prochaine action\n');
+  fs.writeFileSync(path.join(cwd,'MIGRATION_TYPESCRIPT.md'),`| Dernier relais | [Session](${lotPath}) |\n`);
+  git('add','MIGRATION_TYPESCRIPT.md',lotPath);
   const rejected=run();assert.notEqual(rejected.status,0);assert.match(rejected.stderr,/web\/new-screen.mjs/);assert(!fs.existsSync(path.join(cwd,'hook-ran')),'Chained hooks run only after the UI check passes');
   git('add','web/new-screen.mjs');fs.writeFileSync(file,markup);const accepted=run();assert.equal(accepted.status,0,accepted.stderr);assert.equal(fs.readFileSync(path.join(cwd,'hook-ran'),'utf8'),'preserved');
  }finally{fs.rmSync(cwd,{recursive:true,force:true});}

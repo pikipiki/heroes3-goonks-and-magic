@@ -45,6 +45,22 @@ Installer les outils de qualité pour analyser et tester le code JavaScript exis
 
 Sortie G0 : périmètre actif explicite, configurations compatibles, règle Google installée ou accès documenté reproductible aux guides, première mesure de lint et couverture, aucune migration démarrée.
 
+#### Première mesure par périmètre
+
+Depuis la racine du jeu, utiliser une version de Node compatible avec le paquet de tests.
+
+```sh
+npm ci
+npm ci --prefix tests/quality --ignore-scripts
+npm --prefix tests/quality run baseline
+npm --prefix tests/quality run baseline -- relay /chemin/vers/heroes-goonk-relay
+npm --prefix tests/quality run coverage
+```
+
+Le quatrième appel attend un checkout du relais avec ses dépendances et un accès aux sockets locales pour `npm test`. À défaut de chemin, il utilise le dépôt voisin. Le runner historique produit trois rapports dans `tests/quality/coverage-baseline/`. Ils portent sur les fichiers JS, MJS et JSX suivis de `web` et `src`, puis de `scripts`, puis sur les modules racine du relais. Les tests sont hors dénominateur. `inventory.json` contient le SHA, l’état des modifications suivies, la version de Node et les chemins attendus. c8 inclut les sources jamais chargées avec des plages synthétiques à zéro. Les totaux d’instructions ou de branches restent préliminaires tant que les modules et leurs sources de génération n’ont pas tous été caractérisés.
+
+Les catalogues générés présents dans ces dossiers sont encore comptés. Finaliser leur qualification ainsi que celle des outils de `work/browser-tests` et des prototypes actifs avant de figer le registre G0. Le rapport Vitest dans `tests/quality/coverage/` applique le seuil par fichier aux modules explicitement couverts. Les deux ensembles de mesures ne sont pas additionnés.
+
 ## G1 Couverture totale avant conversion
 
 Créer P01-02 : compléter la suite de caractérisation sur le code actuel. La cible demandée est **100 % des lignes, instructions, fonctions et branches**, globalement et par fichier du code actif first-party JS/JSX à migrer : frontend, adaptateurs, logique métier, scripts actifs et backend Node. Les tests ne sont pas eux-mêmes le dénominateur de couverture ; les fichiers jamais importés doivent tout de même apparaître dans le rapport. Des sous-totaux frontend, scripts et backend restent visibles et ne se compensent pas par une moyenne globale.
