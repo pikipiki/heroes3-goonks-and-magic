@@ -39,6 +39,8 @@ Les modules générés restent comptabilisés comme sorties ; le progrès se mes
 
 ### Sources et distribution
 
+**React + TypeScript strict + MUI est l’architecture cible des écrans.** Les menus, panneaux, dialogues et vues d’inventaire deviennent des compositions `.tsx` fondées sur la bibliothèque commune. Les modules métier, la distribution ESM et les frontières du moteur sont typés avec le format adapté à leur environnement. Le canvas et la boucle de rendu gardent leur cycle de vie piloté par le moteur.
+
 Le dépôt n’a pas actuellement de `tsconfig` applicatif ni de dépendance TypeScript racine. Le navigateur importe les `.mjs` de `web/` ; `scripts/build-site.mjs` copie l’arbre public, réécrit les imports, calcule la CSP et les empreintes du service worker. Le serveur de développement sert les mêmes chemins. `npm test` utilise `node --test tests/*.test.mjs` et la CI utilise Node 22. Ces contraintes font partie de la migration.
 
 Le choix de départ à éprouver en P02 est une source ESM `.mts` produisant un `.mjs` à la même URL publique. Réserver `.tsx` aux sources React JSX. Préférer des sources navigateur dans une arborescence dédiée, par exemple `src/browser/`, avec une correspondance explicite vers `web/`, plutôt que publier les sources typées à côté du jeu. P02 fixe les chemins définitifs dans une décision d’architecture après le pilote.
@@ -100,7 +102,7 @@ Migrer de petites grappes de dépendances : géométrie, ressources, quantités,
 
 Sortie par lot : mêmes entrées/sorties, mêmes arrondis, limites, ordre de tri et valeurs par défaut ; couverture des cas limites utiles ; aucune réécriture de règles de jeu sous prétexte de rendre un type plus simple.
 
-### P05 Migrer la bibliothèque UI et ses adaptateurs
+### P05 Migrer la bibliothèque UI vers React TypeScript
 
 Typer thème, composants React, fabriques MUI, contrats d’adaptateurs, références DOM et événements. Préserver le rôle des canvas et des contrôles natifs. Distinguer les propriétés React des mutations natives de `disabled`, `checked`, `value`, `min`, `max`.
 
@@ -108,7 +110,9 @@ Migrer les sources du runtime et reconstruire ses bundles ; ne pas éditer direc
 
 Sortie : catalogue et compositions valides, interactions de vrais composants MUI, comparaisons FR/EN et portrait/paysage, mêmes surfaces de personnages et aucun contournement du hook.
 
-### P06 Migrer les écrans par parcours de jeu
+### P06 Migrer les écrans vers React TypeScript par parcours
+
+Découper chaque écran en composants `.tsx` pilotés par des données et commandes typées. React gère ses nœuds, le moteur conserve ses propres surfaces et contrôles natifs. Vérifier le contrat d’abonnement à l’état du moteur sur le pilote UI, avec des instantanés stables et un désabonnement testable. `useSyncExternalStore` est le candidat pour ces abonnements. Les commandes de jeu restent déclenchées par les gestionnaires d’interaction.
 
 Ordre proposé, à ajuster aux dépendances de P01 :
 

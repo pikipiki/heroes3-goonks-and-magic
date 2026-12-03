@@ -2,6 +2,8 @@
 
 Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et après toute reprise de contexte. Il porte l’état courant de la migration de Heroes Goonk. Les conversations et mémoires propres aux outils ne remplacent pas cet état versionné.
 
+La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
+
 ## État courant
 
 | Champ | Valeur |
@@ -45,8 +47,8 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
-| P05 | Migrer la bibliothèque UI et ses adaptateurs MUI | P04 | À faire |
-| P06 | Migrer les écrans et leurs interactions, par groupe de parcours | P05 | À faire |
+| P05 | Migrer la bibliothèque de composants vers React TypeScript et typer ses adaptateurs MUI | P04 | À faire |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | À faire |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
