@@ -1,5 +1,9 @@
 # Consignes de travail pour Heroes Goonk
 
+## Point d’entrée commun et relais TypeScript
+
+À chaque nouvelle session et après reprise de contexte, lire `MIGRATION_TYPESCRIPT.md` à la racine du dépôt avant de travailler. Ce fichier centralise la progression et mène au plan et au dernier relais pour ChatGPT/Codex, Claude, Gemini et Cursor. Vérifier le checkout et les validations consignées avant toute reprise ; actualiser ce même point d’entrée et la fiche du lot à chaque relais de migration. Ne pas commencer la migration lors d’une demande sans rapport avec celle-ci. Les règles ci-dessous et les `AGENTS.md` du périmètre restent applicables.
+
 À la demande du propriétaire, terminer chaque modification vérifiée par un commit et un push vers `origin/main`. La publication GitHub Pages se déclenche automatiquement sur ce push ; vérifier le résultat du workflow et signaler tout échec.
 
 Ne pas inclure de code de diagnostic temporaire dans les versions publiées. Le propriétaire a explicitement demandé d’intégrer les données du jeu pour ce déploiement de test. Elles sont versionnées dans `game-data/` par morceaux vérifiés ; ne jamais ajouter les sauvegardes, paramètres locaux ou identifiants.

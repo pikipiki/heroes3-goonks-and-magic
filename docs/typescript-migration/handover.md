@@ -1,0 +1,96 @@
+# Protocole de relais entre assistants
+
+Le relais repose sur le dépôt et sur [MIGRATION_TYPESCRIPT.md](../../MIGRATION_TYPESCRIPT.md), jamais sur une mémoire partagée supposée entre ChatGPT, Claude, Gemini et Cursor. Le code est la source de vérité sur son comportement ; les résultats de tests portent sur une révision et un environnement précis.
+
+## Prendre en charge un lot
+
+1. Lire les instructions et le point d’entrée depuis le checkout courant. Vérifier que les fichiers fournis dans un chat web correspondent à cette révision.
+2. Relever branche, SHA de départ, statut Git et modifications d’autres travaux. Mettre à jour depuis le distant seulement sans écraser un travail local ; ne pas lancer de reset ou de nettoyage global.
+3. Vérifier le dernier relais et les résultats de publication. En cas de divergence, réconcilier les commits et preuves avant de continuer. Ne pas rejouer tout l’historique si les preuves pertinentes sont toujours valides.
+4. Confirmer le responsable actif. Dans le protocole normal, un seul assistant écrit sur le lot ; une fiche n’est pas un verrou distribué. Si une autre session est active, coordonner le transfert au lieu de prendre sa place.
+5. Créer `lots/<identifiant>.md` depuis le modèle ci-dessous. Renseigner le lot et le responsable dans le point d’entrée. Donner une liste restreinte de sources, consommateurs et validations ; ne pas modifier la portée en silence.
+6. Exécuter le lot. Garder les notes locales utiles à une interruption, puis écrire les décisions et preuves pérennes dans sa fiche.
+
+Une relecture ou une préparation de plan n’autorise pas à démarrer une migration non demandée. Tous les assistants appliquent les instructions du propriétaire, les règles du dépôt et les limites de leurs outils.
+
+## Laisser un relais exploitable
+
+Avant un changement d’assistant, une fin de session ou un arrêt lié à une limite d’outil :
+
+- Décrire le résultat concret, les fichiers touchés et ce qui reste à faire ; inclure les noms exacts des fonctions ou tests pertinents.
+- Donner les commandes exécutées, leur statut, les résultats et la révision testée. Signaler chaque test ignoré, indisponible ou non exécuté.
+- Conserver les preuves lisibles sur un autre poste : commandes, versions, scénarios, empreintes et synthèse textuelle. Des captures dans `/tmp` sont des aides locales, pas des preuves disponibles universellement.
+- Conserver les captures et rapports volumineux hors de Git et du jeu publié. Si des artefacts CI sont utilisés, indiquer l’URL, leur durée de disponibilité si connue et la méthode de régénération. N’archiver aucun secret ni sauvegarde personnelle.
+- Donner une prochaine action unique, faisable, et ses critères de sortie. Lister les blocages réels et les tentatives utiles pour éviter de les répéter.
+- Actualiser le point d’entrée : état du lot, responsable, dernier relais et prochaine tâche. Ne pas mettre un lot à « terminé » parce qu’une session se termine.
+
+Si le code est incomplet, garder le lot « en cours » ou « bloqué », relever le diff local et préciser qu’il n’est pas publié. Pour changer de machine sans commit sûr, utiliser un transfert privé de patch relu, sans données personnelles ; un chat sans le patch n’a pas reçu le travail. Ne pas pousser du code cassé sur `main` pour matérialiser le relais.
+
+## Commit et publication
+
+Pour un lot vérifié : contrôler les changements indexés, exécuter le hook UI, committer les seuls fichiers du lot et pousser vers `origin/main`. Relever le SHA obtenu et suivre le workflow `pages.yml` de ce SHA jusqu’à sa conclusion. Une erreur de workflow laisse la publication en échec, même si les tests locaux étaient verts.
+
+La fiche commitée contient la base, les validations locales, les fichiers et la méthode de vérification distante. Son propre SHA et le résultat futur d’un workflow ne peuvent pas être connus à l’avance : les retrouver avec `git log -- <fiche>` et GitHub Actions. Au prochain relais, inscrire les SHA et résultats alors connus dans la fiche suivante et dans le point d’entrée. Cela évite de fabriquer une preuve ou de provoquer une boucle de commits uniquement pour auto-référencer le dernier commit.
+
+Exemple de contrôle distant, avec le dépôt et le SHA réels de la session :
+
+```sh
+gh run list --repo pikipiki/heroes3-goonks-and-magic --workflow pages.yml --commit <SHA> --json databaseId,headSha,status,conclusion,url
+gh run watch <RUN_ID> --repo pikipiki/heroes3-goonks-and-magic --exit-status
+```
+
+Si `gh` ou le réseau est indisponible, noter la limite et consulter le workflow par un autre accès disponible ; ne pas déclarer la mise en ligne réussie sans résultat observé.
+
+## Modèle de fiche de lot
+
+```markdown
+# Pxx yy Objet du lot
+
+## État et responsabilité
+
+- État : prévu / en cours / bloqué / validé localement / publié / terminé / annulé.
+- Assistant et environnement : produit, version si disponible, poste et date.
+- Base Git : SHA, branche ; travail tiers présent à la prise en charge.
+- Dépendances validées et lien vers le relais précédent.
+- Périmètre exact et résultat attendu.
+
+## Sources et décisions
+
+- Sources, consommateurs, tests et sorties générées touchés.
+- Correspondance source typée vers module exécuté.
+- Décisions, raison et alternatives uniquement si elles changent la suite.
+- Exceptions de types : emplacement, justification, condition de suppression.
+- Preuves historiques concernées et stratégie de revalidation.
+
+## Validation
+
+| Commande ou scénario | Révision ou base plus diff identifié | Environnement | Résultat et preuve |
+| --- | --- | --- | --- |
+| À renseigner réellement | À renseigner | À renseigner | Non exécuté tant que non observé |
+
+- Comptes des tests, échecs préexistants, tests ignorés et écarts nouveaux.
+- UI : langues, dimensions, navigateurs, données et capture de référence.
+- Natif : empreinte moteur, scénario, fixtures publiques et formats concernés.
+- Performance ou génération : comparaison à la base si nécessaire.
+
+## Publication et reprise
+
+- Commit de code et commit de relais connus ; sinon méthode de découverte.
+- Push : non effectué / effectué ; workflow du SHA : non observé / en cours / succès / échec.
+- URL du workflow connu et résultat réellement observé.
+- Risques, travail local non commité, artefacts seulement locaux et blocages.
+- Prochaine action précise et critères de sortie.
+- Retour arrière : commits et dépendances à examiner, tests à rejouer.
+```
+
+## Vérifier la lecture dans chaque outil
+
+| Outil | Pointeur déposé | Vérification à la première reprise |
+| --- | --- | --- |
+| ChatGPT avec Codex et dépôt ouvert | `AGENTS.md` | Demander le lot et la base lus depuis `MIGRATION_TYPESCRIPT.md` |
+| Claude Code | `CLAUDE.md` importe les deux fichiers racine | Vérifier les instructions chargées et le bon état courant |
+| Gemini CLI | `GEMINI.md` importe les deux fichiers racine | Vérifier le contexte chargé et le bon état courant |
+| Cursor Agent | `.cursor/rules/typescript-migration.mdc`, `alwaysApply: true` | Vérifier la règle active et les fichiers réellement lus |
+| Chat web sans dépôt | Phrase de reprise commune et pièces jointes à jour | Fournir les fichiers ; ne pas supposer l’accès au disque ou à Git |
+
+Les applications évoluent et peuvent avoir des règles utilisateur ou d’organisation supplémentaires. Si le pointeur n’est pas chargé, utiliser la phrase commune et faire ouvrir les fichiers avant toute modification. Ne pas dupliquer le plan dans quatre formats pour contourner ce problème.

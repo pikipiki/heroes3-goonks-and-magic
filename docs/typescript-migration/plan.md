@@ -1,0 +1,209 @@
+# Plan complet de migration vers TypeScript
+
+La migration vise à détecter plus tôt les erreurs de données, d’identifiants et d’appels, tout en conservant le jeu publié. Elle se fait en lots vérifiables et reprenables par n’importe lequel des assistants. L’état courant est uniquement dans [MIGRATION_TYPESCRIPT.md](../../MIGRATION_TYPESCRIPT.md).
+
+## Périmètre et référence initiale
+
+Inventaire Git du 3 décembre 2026, base `af811174e73b743e8b777da37162331223c3673f` :
+
+| Zone | Fichiers MJS suivis | Traitement à qualifier |
+| --- | ---: | --- |
+| `web/` | 163 | Interface, adaptateurs, chargement, données et sorties générées |
+| `src/` | 11 | Sources UI, thème et runtime |
+| `scripts/` | 323 | Construction, génération, audits et port ERA |
+| `tests/` | 316 | Tests Node et contrats de compatibilité |
+| `work/browser-tests/` | 670 | Parcours navigateur, outils et preuves natives |
+| `docs/` | 5 | Prototypes ou outils de documentation |
+| `outputs/` | 4 | Artefacts suivis à classer avant toute conversion |
+| Total | 1 492 | Aucun de ces fichiers n’a encore été migré par ce chantier |
+
+Huit sources `.jsx` complètent le périmètre : cinq dans `src/`, deux dans `docs/`, une dans `work/browser-tests/`. Les 54 fichiers `.ts` du dépôt sont du XML Qt dans le lanceur natif ; ils ne constituent pas une base TypeScript. Le [CSV initial](inventory-baseline.csv) est un instantané de 1 500 entrées avec SHA-256, pas un compteur de sources actives ni de travail terminé.
+
+P01 doit attribuer à chaque entrée une disposition : source active à migrer, généré à reproduire, code tiers à conserver, preuve historique à préserver ou outil obsolète à justifier. Les éventuels fichiers actifs `.js`, workers et points d’entrée HTML sont ajoutés au registre du périmètre après recherche ciblée. Ne pas ignorer un consommateur JavaScript au motif que la demande initiale portait sur `.mjs`.
+
+Les modules générés restent comptabilisés comme sorties ; le progrès se mesure sur les sources actives typées et leurs contrôles, pas sur la disparition de l’extension `.mjs`. Aucun pourcentage de couverture n’est annoncé avant cette classification.
+
+## Décisions techniques à appliquer ou à prouver
+
+### Sources et distribution
+
+Le dépôt n’a pas actuellement de `tsconfig` applicatif ni de dépendance TypeScript racine. Le navigateur importe les `.mjs` de `web/` ; `scripts/build-site.mjs` copie l’arbre public, réécrit les imports, calcule la CSP et les empreintes du service worker. Le serveur de développement sert les mêmes chemins. `npm test` utilise `node --test tests/*.test.mjs` et la CI utilise Node 22. Ces contraintes font partie de la migration.
+
+Le choix de départ à éprouver en P02 est une source ESM `.mts` produisant un `.mjs` à la même URL publique. Réserver `.tsx` aux sources React JSX. Préférer des sources navigateur dans une arborescence dédiée, par exemple `src/browser/`, avec une correspondance explicite vers `web/`, plutôt que publier les sources typées à côté du jeu. P02 fixe les chemins définitifs dans une décision d’architecture après le pilote.
+
+Comparer les alternatives sur le pilote : compilation préalable avec TypeScript ou transpilation esbuild existante accompagnée d’un vrai contrôle `tsc --noEmit`. esbuild seul n’est pas un contrôle de types. Les imports ESM, `import.meta.url`, les ressources relatives, le code injecté via `function.toString()`, les imports dynamiques et les workers doivent conserver leur fonctionnement. Le build, le serveur local et les tests doivent consommer le même code émis.
+
+Séparer les configurations navigateur DOM, workers, Node et React afin de ne pas rendre accessibles des API absentes de l’environnement réel. Ne pas ajouter `"type": "module"` globalement sans examiner tous ses consommateurs. Fixer les versions du compilateur et des types avec le lockfile, sans mettre à jour les bibliothèques de jeu dans le même lot.
+
+En début de migration, autoriser l’interopération JS/TS avec une liste explicite des modules contrôlés et des déclarations précises aux frontières. Augmenter cette liste à chaque lot. Un module importé peut être inclus par le compilateur malgré une exclusion : mesurer le graphe réel des fichiers contrôlés. Les modules migrés passent en mode strict dès leur adoption ; ne pas créer une énorme dette globale masquée par des suppressions.
+
+### Types utiles
+
+- Définir les contrats à partir de `MobileBridge.cpp`, des payloads observés et des consommateurs ; distinguer un champ absent d’un champ valant zéro ou `false`.
+- Distinguer les identifiants de type de héros, d’objet héros, de créature, de pile, de ville et les indices d’emplacements. Préserver les valeurs et conversions natives à l’exécution.
+- Décrire les états d’écrans par unions discriminées et le cycle de transition, avec leurs payloads ; ne pas imposer une interface universelle dont tous les champs seraient obligatoires.
+- Décrire les commandes `_vcmiMobileCommand`, leurs paramètres et les événements `CustomEvent`. Les codes numériques et leur ordre ne changent pas pendant le typage.
+- Typer `Module`, FS, mémoire Emscripten, pointeurs, wrappers, canvas, géométrie logique et densité de pixels sans mélanger leurs unités.
+- Traiter le JSON, stockage, messages réseau et événements externes comme des valeurs à vérifier. Les types s’effacent à l’exécution ; un cast ne valide aucune donnée.
+- Préserver les erreurs, valeurs par défaut et mécanismes de récupération existants. Toute validation supplémentaire qui refuse des données auparavant admises exige un lot fonctionnel distinct et ses tests de compatibilité.
+- Éviter `any` et les assertions aveugles. Une exception locale nécessaire indique sa raison, son propriétaire et sa condition de suppression dans la fiche de lot. Les extensions Node, DOM ou bibliothèques mal typées ne justifient pas un contournement global.
+
+### Contrôles et preuves
+
+Le hook actuel reconnaît notamment `web/*.mjs` et certains chemins précis de sources UI. P02 et P05 doivent adapter ses motifs aux `.mts`/`.tsx` et aux nouveaux chemins, avec des cas qui prouvent que les violations restent détectées. Renommer un fichier ne doit pas permettre de contourner MUI, les contrôles d’actions natives ou les règles CSS.
+
+Plusieurs tests et preuves ERA fixent les chemins ou SHA-256 des sources, notamment `scripts/era-bridge/gameplay/map-town-banners-native-validation.json`. Inventorier ces liaisons avant de déplacer un fichier. Ne pas remplacer des empreintes pour faire passer les tests sans examen de la preuve : conserver la provenance historique, identifier les contrôles rendus caducs, effectuer les revalidations nécessaires et enregistrer les résultats réellement obtenus. Un contrôle visuel ne remplace pas une preuve native.
+
+## Phases et livrables
+
+### P01 Établir la référence et qualifier le périmètre
+
+Livrables : registre des sources actives et exclusions motivées, matrice des dépendances, référence reproductible, décision sur les parcours obligatoires. Inventorier les générateurs, sorties suivies ou ignorées, consommateurs d’extensions, builds, imports, commandes Node, hooks et preuves figées. Ajouter les empreintes moteur et données publiques utilisées par les contrôles.
+
+Exécuter les contrôles disponibles sur le checkout de départ et noter chaque échec préexistant ou prérequis manquant. Établir les captures du comportement courant ; la référence visuelle générale imposée par `AGENTS.md` au commit `7e7633ea31754d40959fa16eceb2ac69b747164f` reste applicable. Un test ancien réussi ne sert pas de référence courante par simple copie.
+
+Sortie : chaque zone a un responsable de lot, un risque, des dépendances et un parcours de contrôle ; la prochaine tâche P02 est précise. Les écarts existants sont séparés des écarts introduits.
+
+### P02 Installer l’outillage et prouver un pilote
+
+Sous-lots conseillés : P02-01 décision et configurations ; P02-02 émission, serveur et contrôle des sources ; P02-03 pilote avec tests et construction publiée. Choisir une petite fonction pure avec des consommateurs identifiés, par exemple la géométrie de `web/native-dialog.mjs`, après vérification de ses dépendances et preuves.
+
+Ajouter les dépendances de développement, des configurations séparées et les commandes documentées de contrôle/compilation. Adapter le pipeline d’émission et l’ordre des tâches. Le jeu reste lançable depuis le serveur de développement et le build de publication ; aucun `.mts` ou `.tsx` ne doit être demandé au navigateur. Documenter la règle de suivi Git des `.mjs` émis et vérifier leur déterminisme.
+
+Adapter les recherches, collecteurs de tests, le hook UI et le versionnement si nécessaire, sans désactiver les anciens contrôles. Éprouver le type checker avec un exemple négatif contrôlé et retirer la faute avant commit. Prévoir un contrôle CI qui échoue sur une vraie erreur de type et qui vérifie la fraîcheur des sorties générées.
+
+Sortie : pilote strict sans échappatoire, URL publique inchangée, tests de consommation réussis, build vérifié et pipeline Pages réussi. P02 constitue le premier jalon permettant une estimation crédible de la suite.
+
+### P03 Typer les frontières du moteur et les échanges
+
+Créer les modèles partagés des identifiants, ressources, créatures, armées, héros, états et commandes. Documenter les événements UI/moteur et le cycle des fenêtres. Couvrir les distinctions type de héros/objet héros et nombre/index qui ont des conséquences de jeu.
+
+Recenser les fonctions natives utilisées, leurs signatures et les données de FS sans réécrire le moteur C++. Contrôler les définitions sur des payloads publics anonymisés ou des fixtures construites. Écrire des tests de types pertinents pour les commandes incorrectes, ainsi que des tests d’exécution des adaptateurs conservés.
+
+Sortie : les frontières critiques ont des contrats précis, les appels invalides sont détectés et les appels réels restent identiques. Une modification native éventuelle suit les instructions moteur et sa compilation propre.
+
+### P04 Migrer fonctions pures et modèles métier
+
+Migrer de petites grappes de dépendances : géométrie, ressources, quantités, prix, comparaisons d’armées, règles de sélection et formatage. Examiner les familles à partir du graphe plutôt que d’une liste arbitraire de noms. Les catalogues générés passent par leur générateur et un contrat de données.
+
+Sortie par lot : mêmes entrées/sorties, mêmes arrondis, limites, ordre de tri et valeurs par défaut ; couverture des cas limites utiles ; aucune réécriture de règles de jeu sous prétexte de rendre un type plus simple.
+
+### P05 Migrer la bibliothèque UI et ses adaptateurs
+
+Typer thème, composants React, fabriques MUI, contrats d’adaptateurs, références DOM et événements. Préserver le rôle des canvas et des contrôles natifs. Distinguer les propriétés React des mutations natives de `disabled`, `checked`, `value`, `min`, `max`.
+
+Migrer les sources du runtime et reconstruire ses bundles ; ne pas éditer directement les bundles générés. Vérifier les hooks sur les nouveaux chemins et conserver la détection des anciens modules encore en JS.
+
+Sortie : catalogue et compositions valides, interactions de vrais composants MUI, comparaisons FR/EN et portrait/paysage, mêmes surfaces de personnages et aucun contournement du hook.
+
+### P06 Migrer les écrans par parcours de jeu
+
+Ordre proposé, à ajuster aux dépendances de P01 :
+
+| Sous-lot | Parcours | Contrôles spécifiques |
+| --- | --- | --- |
+| P06-01 | Ville, bâtiments, recrutement et taverne | Coûts, stocks, sélection, rangs III/IV, portraits HD, commandes de recrutement |
+| P06-02 | Héros, inventaire et échanges | Identifiants, équipements, transferts, piles et héros consultés en lecture seule |
+| P06-03 | Créatures, armées et améliorations | Quantités, comparaison de puissance, évolution, apparence et animations |
+| P06-04 | Carte, mouvement, services et dialogues | Coordonnées, gestes, fermeture, fenêtres obligatoires, ressources |
+| P06-05 | Combat, sorts et résultats | Ciblage, tour actif, commandes, dégâts affichés, animations et retour de combat |
+| P06-06 | Menu, préparation, campagnes et options WoG | Choix hérités, langues, transitions, lancement et reprise |
+
+Chaque ligne est encore divisible. Inclure les états vide, chargé, désactivé, erreur et attente native pertinents. Une fixture UI seule ne prouve pas l’exécution correcte dans le moteur.
+
+Sortie : parcours réel avant/après, captures comparables, commandes identiques et résultats documentés pour chaque sous-lot.
+
+### P07 Migrer démarrage et fonctions persistantes
+
+Traiter en lots distincts : démarrage/chargeur et politique de scripts ; service worker/cache et installation hors ligne ; FS/OPFS et sauvegardes ; réseau/multijoueur et notifications ; workers et messages intercontextes. Maintenir les chemins `new URL`, URL versionnées, CSP, MIME et en-têtes COOP/COEP nécessaires au moteur.
+
+Utiliser des sauvegardes synthétiques ou fixtures publiques compatibles, jamais la sauvegarde personnelle du propriétaire. Vérifier le chargement d’une sauvegarde précédente, l’aller-retour sauvegarde/rechargement, la récupération après interruption, une mise à jour depuis la version précédente et le lancement hors ligne si ces parcours sont disponibles. Garder les schémas de stockage et formats natifs inchangés.
+
+Sortie : compatibilité documentée, aucune purge destructive de stockage, pas de nouveau problème de cache ou de doublon d’instance du moteur. Les scénarios réseau sont rejoués avec des environnements de test adaptés.
+
+### P08 Migrer construction, générateurs et audits actifs
+
+Commencer par les utilitaires sans effet externe, puis empaquetage/versionnement, préparation des données, génération d’assets et scripts ERA actifs. Exécuter les scripts dangereux ou coûteux uniquement avec des entrées publiques et sorties temporaires maîtrisées. Ne pas relancer une génération graphique payante pour vérifier un simple typage.
+
+Conserver le format des sorties JSON, binaires, archives et cartes. Pour une génération déterministe, comparer les sorties ; pour une sortie non déterministe, expliquer les différences attendues et vérifier le contrat. Les scripts historiques nécessaires aux preuves restent consultables ; une exemption signifie « préservé », pas « migré ».
+
+Sortie : commandes de construction compatibles ou adaptateurs documentés, sorties inchangées hors métadonnées justifiées, preuves revalidées à leur niveau réel.
+
+### P09 Migrer les tests et outils de navigateur
+
+La migration des tests accompagne les phases précédentes ; cette phase ferme les outils restants. Adapter les collecteurs Node et Playwright pour qu’ils exécutent bien les tests migrés, et vérifier les comptes de découverte afin de détecter les tests oubliés. Séparer assertions d’exécution et tests de types ; conserver les cas historiques et résultats de référence.
+
+Respecter `work/browser-tests/AGENTS.md` et `silenceTestAudio(page)` avant navigation. Ne pas compter une capture de fixture comme un parcours natif, ni WebKit automatisé comme un test sur un vrai iPhone. Les tests dont les dépendances originales sont absentes restent signalés comme non exécutés.
+
+Sortie : aucune disparition silencieuse de test actif, runner reproductible, typage utile des fixtures et outils ; prototypes archivés explicitement classés.
+
+### P10 Fermer la migration et valider l’ensemble
+
+Réconcilier tous les fichiers actifs et nouveaux fichiers avec le registre, vérifier les exceptions et réduire les contournements locaux. Les vérifications strictes deviennent obligatoires dans la CI ; elles ne peuvent pas être ignorées lors d’une publication. Vérifier les instructions et le suivi après les derniers déplacements de sources.
+
+Rejouer les parcours finaux, les builds, la vérification publique et le déploiement. Mesurer les temps de build, le poids du JS public et les temps de démarrage sur le même environnement que la référence. Définir les budgets en P01 ; ne pas inventer après coup un seuil pour accepter une régression.
+
+Sortie finale : chaque source active a une source typée et un contrôle strict ou une exclusion motivée approuvée ; toutes les exceptions sont visibles ; JS émis et génération reproductibles ; couverture des risques documentée ; aucun échec nouveau non résolu ; publication Pages confirmée.
+
+## Taille des lots et intégration
+
+Viser un lot fonctionnel restreint, souvent deux à huit sources, avec ses consommateurs et tests ; diminuer encore pour le stockage et le bridge. Si les changements touchent trop de domaines pour être expliqués et vérifiés ensemble, diviser le lot avant d’éditer.
+
+Un seul rédacteur de code par lot. Les assistants peuvent se relayer sans réévaluer les décisions déjà prouvées. Une revue par un autre assistant est utile sur les frontières natives et la publication, mais ne remplace aucune validation. Des lots simultanés nécessitent des fichiers disjoints et une intégration explicitement coordonnée ; le défaut reste séquentiel.
+
+Avant chaque lot, vérifier la branche et le travail d’autrui. Réutiliser le checkout courant adapté. Après les contrôles : mettre à jour la fiche et le point d’entrée, committer uniquement les fichiers du lot, pousser vers `origin/main`, puis vérifier le workflow du SHA poussé. Ne pas publier un lot incomplet pour faciliter un relais. Une interruption conserve un état explicite, un diff et les prochaines actions ; elle n’autorise pas un commit de code cassé.
+
+## Matrice de validation
+
+| Changement | Contrôles exigés |
+| --- | --- |
+| Plan et pointeurs seuls | Liens locaux, cohérence des phases et inventaire, présence des quatre points d’entrée, diff, hook UI indexé ; contrôle du workflow déclenché |
+| Source typée ou configuration TS | Contrôle de types du périmètre et dépendants, émission, tests ciblés et suite Node avant publication |
+| Source UI | Contrôles précédents, vrai MUI et interactions, FR/EN, Chromium/WebKit, portrait/paysage/petites hauteurs, avant/après avec mêmes données |
+| Commandes moteur ou état natif | Tests de contrats et parcours avec vrai moteur, même artefact WASM ; compilation native si C++ modifié |
+| Sauvegarde, OPFS, cache ou workers | Ancien format, aller-retour, interruptions, mise à jour, isolation et hors ligne selon le périmètre |
+| Générateur ou build | Reproduction contrôlée des sorties, vérification des imports, chemins, CSP, cache et contenu public |
+| Publication | Build propre, vérification du site, SHA Git du push, workflow terminé avec conclusion `success` |
+
+Commandes déjà présentes dans le dépôt :
+
+```sh
+npm test
+npm run prepare:web
+npm run build:web
+npm run verify:web
+node scripts/install-ui-hook.mjs
+node scripts/check-ui-components.mjs --staged
+graphify update .
+```
+
+Les exécuter dans un ordre cohérent : préparation avant construction, construction terminée avant vérification. Pour le moteur, suivre `work/vcmi-wasm/AGENTS.md` et `ninja -j32 html5` dans l’environnement de build documenté. Pour l’UI, appliquer les commandes de comparaison et les instructions de `docs/ui-components.md` et de `AGENTS.md`.
+
+`typecheck`, `build:types` et les configurations TS sont des livrables futurs de P02, pas des commandes déjà installées. Chaque fiche doit donner les commandes exactes réellement disponibles pour sa révision. Si une dépendance, un navigateur ou les données moteur manquent, consigner le blocage ; ne pas le transformer en succès ou désactiver le contrôle.
+
+## Régressions, retour arrière et achèvement
+
+À l’apparition d’un écart, identifier le premier lot et comparer à sa base sur les mêmes données. Ne pas enchaîner des conversions pour masquer l’écart. Corriger le lot ou préparer un retour arrière portant sur ses sources, sorties générées et configuration ensemble.
+
+Un retour arrière public passe par un commit de revert examiné et les mêmes contrôles utiles, puis un push et la vérification Pages. Respecter les travaux intervenus depuis ; ne pas réinitialiser de force `main`, ni effacer les données du joueur pour faire repartir le jeu. Si un revert menace des modifications d’autrui ou des données, documenter la dépendance et faire coordonner l’action avant de l’exécuter.
+
+Un lot est terminé quand ses sources et consommateurs sont pris en charge, ses contrôles pertinents ont réussi pour sa révision, ses exceptions sont expliquées et sa publication exigée est confirmée. Un type checker vert, un renommage ou un test unique ne suffit pas. Le registre conserve aussi les contrôles non exécutés et les risques restants.
+
+## Estimation et ordre de priorité
+
+Les estimations conversationnelles de quelques jours étaient indicatives, sans mesure du pilote. Le volume brut comprend de nombreux outils et preuves ; le typage des frontières et la revalidation peuvent dominer le coût. Réestimer après P01 et P02 à partir du débit de lots validés, de la taille des dépendances et du temps réel des parcours natifs.
+
+Chercher d’abord le gain de fiabilité sur le bridge, les données métier et les écrans actifs. Le chantier couvre ensuite tous les outils actifs, avec une disposition finale explicite pour les archives et tiers. La contrainte de non-régression prime sur un délai ou un pourcentage affiché.
+
+## Références techniques
+
+Ces liens appuient les mécanismes généraux ; les choix du projet restent ceux éprouvés par P02.
+
+- [Migration JS vers TypeScript](https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html) : adoption progressive et coexistence des sources.
+- [Résolution des modules TypeScript](https://www.typescriptlang.org/docs/handbook/modules/reference.html) : extensions, ESM et émission.
+- [Instructions AGENTS pour Codex](https://developers.openai.com/codex/guides/agents-md/) : lecture des instructions du dépôt.
+- [Mémoire de projet Claude Code](https://code.claude.com/docs/en/memory) : `CLAUDE.md` et imports de fichiers.
+- [Contexte Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) et [imports](https://geminicli.com/docs/reference/memport/) : `GEMINI.md` et contenu partagé.
+- [Règles de projet Cursor](https://cursor.com/docs/context/rules) : point de configuration `.cursor/rules/` ; vérifier son chargement dans la version installée.
+
+Les pointeurs ont été préparés pour les agents disposant du dépôt ; le chargement effectif dans Claude Code, Gemini CLI et Cursor doit être confirmé dans chaque outil lors de sa première reprise. Les chats web sans accès aux fichiers utilisent la phrase commune et les fichiers fournis à jour.

@@ -1,0 +1,6 @@
+---
+description: Point d’entrée et relais de migration TypeScript pour Heroes Goonk
+alwaysApply: true
+---
+
+Au début de chaque session et après reprise de contexte, lire `AGENTS.md` et `MIGRATION_TYPESCRIPT.md` à la racine du dépôt, puis les instructions du périmètre touché. L’état courant, les preuves et la prochaine action sont exclusivement accessibles depuis ce point d’entrée. Ne pas recopier le suivi dans cette règle. Vérifier les fichiers et commits présents avant de reprendre ; une demande sans rapport avec la migration ne la démarre pas. Tout lot commencé doit laisser un relais écrit, y compris si les tests ou la publication sont bloqués.
