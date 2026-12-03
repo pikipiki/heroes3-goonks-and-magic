@@ -435,8 +435,8 @@
   #mobile-app .mobile-tavern.ui-screen-layout{grid-template-rows:auto minmax(0,1fr);gap:6px 8px}
   #mobile-app .mobile-tavern .tavern-header.ui-screen-header{min-height:0;padding:4px 8px;gap:2px}
   #mobile-app .mobile-tavern .tavern-hero{padding:6px;gap:6px}
-  #mobile-app .mobile-tavern .tavern-hero .tavern-identity{gap:2px;justify-content:center;min-height:0;overflow:hidden}
-  #mobile-app .mobile-tavern .tavern-identity canvas{height:clamp(44px,20cqh,64px);width:auto;max-width:100%}
+  #mobile-app .mobile-tavern .tavern-hero .tavern-identity{gap:2px;justify-content:center;min-height:min-content;overflow:visible}
+  #mobile-app .mobile-tavern .tavern-identity canvas{height:clamp(70px,26cqh,150px);width:auto;max-width:100%;flex-shrink:0}
   #mobile-app .mobile-tavern .tavern-identity h3{font:var(--ui-font-title-compact);margin:0}
   #mobile-app .mobile-tavern .tavern-identity p{font:var(--ui-font-body-small);margin:0}
   #mobile-app .mobile-tavern .tavern-hero .tavern-actions{gap:6px}
