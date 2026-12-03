@@ -22,6 +22,11 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
       const sectionSelect=p.locator('.hero-bag-tabs .MuiSelect-select');
       if(await sectionSelect.isVisible()){
        const sectionValue=await target.getAttribute('data-hero-tab');
+       const heroSheet=p.locator('.hero-equipment-page');
+       if(sectionValue==='army'&&await heroSheet.getAttribute('data-inventory')===sectionValue){
+        await sectionSelect.tap({timeout:3000});
+        await p.locator('.MuiMenuItem-root[data-value="skills"]').tap({timeout:3000});
+       }
        await sectionSelect.tap({timeout:3000});
        await p.locator(`.MuiMenuItem-root[data-value="${sectionValue}"]`).tap({timeout:3000});
        continue;
@@ -94,6 +99,17 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
   assert.deepEqual(errors,[],entry[0]+' console errors');
+  if(!before&&entry[0]==='hero-army-split'&&viewport.width>viewport.height&&viewport.height<=320){
+   try{
+    await p.locator('#hero-army-split-num').waitFor({state:'visible'});
+    await p.locator('.hero-bag-tabs .MuiSelect-select').tap();
+    await p.locator('.MuiMenuItem-root[data-value="skills"]').tap();
+    await p.locator('.hero-equipment-page[data-inventory="skills"]').waitFor({state:'visible'});
+   }catch(error){
+    if(!(error instanceof playwrightErrors.TimeoutError))throw error;
+    scenarioFailures.push({rule:'scenario-interaction',target:'hero split navigation',detail:error.message});
+   }
+  }
   for(const [caseName,closeSelector] of [['mithril','[data-mithril-close]'],['builder','[data-builder-close]']]){
    if(entry[0]!==caseName)continue;
    const closeButton=p.locator(closeSelector);

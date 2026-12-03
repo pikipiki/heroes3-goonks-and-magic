@@ -537,6 +537,15 @@
  }
  #mobile-app .mobile-spellbook .spell-contexts.MuiTabs-root{display:flex;grid-template-columns:none;gap:0;width:100%;min-width:0}
  #mobile-app .mobile-spellbook .spell-contexts.MuiTabs-root:not(.MuiTabs-vertical) .MuiTab-root{flex:1 1 0;min-width:0}
+ @container goonk-viewport (orientation:landscape) and (max-height:320px){
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=army]>.hero-army-dock-tools>.hero-army-split-amount:not([hidden]){
+   position:absolute;inset:auto calc(var(--control-rail,244px) + 8px) 8px 8px;
+   box-sizing:border-box;height:56px;padding:4px;background:var(--ui-surface-container);
+  }
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=army]:has(.hero-army-split-amount:not([hidden]))>.hero-equipment-grid{
+   height:calc(100% - 64px);max-height:calc(100% - 64px);
+  }
+ }
  #mobile-app .hall-feature .creature-stats .ui-stat-short{display:inline;text-decoration:none}
  #mobile-app .exchange-slot-cell{position:relative;display:flex;min-width:0;width:100%}
  #mobile-app .exchange-slot-cell>.exchange-slot{flex:1 1 auto;width:100%;min-width:0}
