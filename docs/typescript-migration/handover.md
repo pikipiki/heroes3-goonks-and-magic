@@ -62,7 +62,9 @@ Si le code est incomplet, garder le lot « en cours » ou « bloqué », relever
 
 ## Commit et publication
 
-Pour un lot vérifié : contrôler les changements indexés, exécuter le hook UI, committer les seuls fichiers du lot et pousser vers `origin/main`. Relever le SHA obtenu et suivre le workflow `pages.yml` de ce SHA jusqu’à sa conclusion. Une erreur de workflow laisse la publication en échec, même si les tests locaux étaient verts.
+Avant chaque commit, relire son diff et actualiser les deux documents que tous les assistants consultent : `MIGRATION_TYPESCRIPT.md` et la fiche « Dernier relais » qu’il référence. Dans la fiche, ajouter le delta de ce commit, les validations avec leurs résultats, tout ce qui reste à faire et la prochaine action concrète. Pour une modification hors migration, utiliser une fiche de session et conserver l’état des phases. Ajouter les deux documents à l’index avec les fichiers du commit. Le contrôle `node scripts/check-migration-handover.mjs` vérifie que les deux fichiers changent dans l’index et que le lien indexé correspond à la fiche indexée. La relecture vérifie le contenu.
+
+Sur chaque checkout de travail, installer le hook avec `node scripts/install-ui-hook.mjs`. Il contrôle le suivi et les composants UI. Pour un lot vérifié, relire le diff indexé et pousser le commit vers `origin/main`. Relever le SHA obtenu et suivre le workflow `pages.yml` de ce SHA jusqu’à sa conclusion. Une erreur de workflow laisse la publication en échec, même si les tests locaux étaient verts.
 
 La fiche commitée contient la base, les validations locales, les fichiers et la méthode de vérification distante. Son propre SHA et le résultat futur d’un workflow ne peuvent pas être connus à l’avance : les retrouver avec `git log -- <fiche>` et GitHub Actions. Au prochain relais, inscrire les SHA et résultats alors connus dans la fiche suivante et dans le point d’entrée. Cela évite de fabriquer une preuve ou de provoquer une boucle de commits uniquement pour auto-référencer le dernier commit.
 

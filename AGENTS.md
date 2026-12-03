@@ -8,6 +8,8 @@ Les exigences complémentaires sont dans `docs/typescript-migration/quality-gate
 
 Relais écrit obligatoire avant épuisement des tokens, pour tout assistant : à 10 % restants, enregistrer tous les changements et le reste à faire ; à 5 %, actualiser et figer les changements fonctionnels ; à 3 %, sauvegarder et relire le relais final puis rendre la main. Suivre `docs/typescript-migration/handover.md` et mettre à jour le même point d’entrée. Si le compteur n’est pas exposé, écrire des checkpoints préventifs fréquents selon ce protocole, sans inventer un pourcentage ni attendre la coupure. Une règle de prompt ne constitue pas un détecteur automatique universel.
 
+Avant chaque commit, ajouter au commit la mise à jour de `MIGRATION_TYPESCRIPT.md` et de la fiche « Dernier relais » qu’il référence. Documenter le delta, les validations, le reste à faire et la prochaine action. Pour un travail hors migration, utiliser une fiche de session selon le protocole et conserver les positions des lots. Le hook installé par `node scripts/install-ui-hook.mjs` vérifie les fichiers indexés.
+
 À la demande du propriétaire, terminer chaque modification vérifiée par un commit et un push vers `origin/main`. La publication GitHub Pages se déclenche automatiquement sur ce push ; vérifier le résultat du workflow et signaler tout échec.
 
 Ne pas inclure de code de diagnostic temporaire dans les versions publiées. Le propriétaire a explicitement demandé d’intégrer les données du jeu pour ce déploiement de test. Elles sont versionnées dans `game-data/` par morceaux vérifiés ; ne jamais ajouter les sauvegardes, paramètres locaux ou identifiants.

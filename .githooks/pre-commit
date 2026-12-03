@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installed by scripts/install-ui-hook.mjs; Graphify's other hooks stay intact.
 task_root=$(git rev-parse --show-toplevel) || exit 1
+node "$task_root/scripts/check-migration-handover.mjs" || exit $?
 if test -f "$task_root/scripts/check-ui-components.mjs"; then
   node "$task_root/scripts/check-ui-components.mjs" --staged || exit $?
 fi

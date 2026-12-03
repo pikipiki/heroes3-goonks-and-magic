@@ -9,18 +9,20 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 2026-12-03 |
-| État | Préparation de la migration commencée avec les tests |
+| État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03 et P01-01a. Vitest, premier rapport V8 et contrôles ESLint de structure |
-| Lot en cours | Aucun |
-| Responsable actif | Aucun, relais disponible |
-| Prochain lot | P01-01b. Qualifier l’inventaire et établir le périmètre complet de couverture |
+| Lot en cours | P01-01b. Inventaire de couverture |
+| Responsable actif | Codex |
+| Prochaine action | Mesurer la couverture sur l’inventaire des sources, y compris les modules jamais chargés |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P01-01a](docs/typescript-migration/lots/P01-01a.md) |
+| Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
 | Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
 | Porte avant migration | G0 à G5 non validées : couverture 100 %, visuels, lint et CI à établir |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
+
+Avant **chaque commit**, actualiser puis indexer ce fichier et la fiche liée dans « Dernier relais ». La fiche contient le delta du commit, les validations réellement exécutées, ce qui reste à faire et la prochaine action. Cette règle vaut pour tous les assistants et complète les checkpoints d’approche de la limite de tokens.
 
 ## Relais avant épuisement des tokens
 
