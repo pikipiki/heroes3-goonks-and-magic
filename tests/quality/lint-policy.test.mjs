@@ -51,3 +51,27 @@ it('allows typed values, validation of unknown and satisfies', async () => {
   `;
   expect(await violations(source, 'ts')).toEqual([]);
 });
+
+it.each([
+  ['import { useEffect } from "react";', 'mjs'],
+  ['import { useEffect as sync } from "react"; sync(callback);', 'tsx'],
+  ['import { "useEffect" as sync } from "react";', 'mjs'],
+  ['export { useEffect as sync } from "react";', 'mts'],
+  ['React.useEffect(callback);', 'jsx'],
+  ['const { useEffect: sync } = React;', 'cjs'],
+  ['const { ["useEffect"]: sync } = React;', 'mjs'],
+  ['React?.["useEffect"](callback);', 'ts'],
+  ['const hookName = "use" + "Effect"; React[hookName](callback);', 'mjs'],
+  ['React[`useEffect`](callback);', 'mts'],
+])('rejects useEffect syntax in %s (%s)', async (source, extension) => {
+  expect(await violations(source, extension)).toEqual(['goonk/no-use-effect']);
+});
+
+it('allows derived state, subscriptions and display text about effects', async () => {
+  expect(await violations(`
+    import { useState, useSyncExternalStore } from 'react';
+    const [active] = useState(false);
+    const snapshot = useSyncExternalStore(subscribe, getSnapshot);
+    const message = 'useEffect';
+  `)).toEqual([]);
+});

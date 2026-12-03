@@ -21,7 +21,7 @@
   },
   "docs/design-prototypes/material3/refactor-review.jsx": {
     "id-length": {
-      "count": 7
+      "count": 5
     }
   },
   "docs/design-prototypes/material3/serve-real.mjs": {
@@ -1614,7 +1614,7 @@
   },
   "src/ui/game/services.jsx": {
     "id-length": {
-      "count": 25
+      "count": 21
     }
   },
   "src/ui/game/setup-hero.jsx": {

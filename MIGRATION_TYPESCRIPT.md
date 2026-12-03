@@ -11,11 +11,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 2026-12-03 |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, six modules à 100 % avec Vitest, tailles des personnages vérifiées sur 48 comparaisons natives et relais avant chaque commit |
-| Lot en cours | P01-01b. Qualification de l’inventaire et amorce des captures de référence |
+| Lot en cours | P01-03. Catalogue Storybook et tests visuels |
 | Responsable actif | Codex |
-| Prochaine action | Caractériser les transitions du lecteur média puis appliquer la règle sans useEffect. Les cas restants d’équipement et du commandant restent ouverts |
+| Prochaine action | Ajouter un premier catalogue Storybook des composants MUI existants avec tests de navigateur. Les écarts d’équipement et du commandant restent ouverts |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
+| Dernier relais | [P01-04](docs/typescript-migration/lots/P01-04.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié. P01-01b mesuré sur trois périmètres, qualification et caractérisation à poursuivre |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié, mesures initiales P01-01b, contrôle de useEffect en P01-04. Catalogue et caractérisation à poursuivre |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

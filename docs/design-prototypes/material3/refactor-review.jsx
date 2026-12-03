@@ -1,11 +1,10 @@
-import React,{useState,useEffect} from 'react';
+import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ThemeProvider,Box,Stack,Typography,FormControl,InputLabel,Select,MenuItem,Alert} from '../../../src/ui/components.mjs';
 import {heroesReferenceTheme,HeroesPanel} from '../../../src/ui/heroes-kit.mjs';
 import '../../../src/ui/heroes-kit.css';
-function Review(){
- const [data,setData]=useState(null),[error,setError]=useState(''),[screen,setScreen]=useState('fort'),[size,setSize]=useState('360x640');
- useEffect(()=>{fetch('./ui-regression/manifest.json').then(r=>{if(!r.ok)throw Error('Captures indisponibles');return r.json();}).then(setData).catch(e=>setError(e.message));},[]);
+function Review({data,error}){
+ const [screen,setScreen]=useState('fort'),[size,setSize]=useState('360x640');
  const sample=data?.samples.find(s=>s.screen===screen&&s.width+'x'+s.height===size);
  return <Box className="hk-root" sx={{p:2}}><Stack sx={{gap:2,maxWidth:1200,mx:'auto'}}>
   <Typography variant="h1">Refacto UI · comparaison native avant/après</Typography>
@@ -21,4 +20,20 @@ function Review(){
   </>}
  </Stack></Box>;
 }
-createRoot(document.getElementById('review')).render(<ThemeProvider theme={heroesReferenceTheme}><Review/></ThemeProvider>);
+const reviewRoot=createRoot(document.getElementById('review'));
+function renderReview(data,error=''){
+ reviewRoot.render(<ThemeProvider theme={heroesReferenceTheme}><Review data={data} error={error}/></ThemeProvider>);
+}
+
+async function loadReview(){
+ try{
+  const response=await fetch('./ui-regression/manifest.json');
+  if(!response.ok)throw new Error('Captures indisponibles');
+  renderReview(await response.json());
+ }catch(error){
+  renderReview(null,error.message);
+ }
+}
+
+renderReview(null);
+void loadReview();

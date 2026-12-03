@@ -107,13 +107,13 @@ Sortie G2 : baselines stables, comparaisons automatiques bloquantes, tous les é
 
 ## G3 Interdire useEffect dans le code applicatif
 
-Créer P01-04 après la caractérisation : ajouter une règle bloquante ESLint sur les sources first-party JS/MJS/JSX/TS/MTS/TSX, y compris les modules UI déplacés. Interdire l’import et l’utilisation de `useEffect`, les alias, réexports et accès via namespace, propriété calculée ou destructuration de React. Une restriction d’import seule ne couvre pas tous ces cas ; compléter par une règle AST testée avec exemples valides et invalides.
+Le [lot P01-04](lots/P01-04.md) ajoute la règle bloquante ESLint `goonk/no-use-effect` aux sources first-party JS/MJS/JSX/TS/MTS/TSX analysées. Elle bloque les imports, alias, réexports, propriétés et clés calculées résolues statiquement, avec des tests valides et invalides. La règle s’applique aux nouveaux fichiers TypeScript qui remplaceront progressivement ces sources. Tout accès dynamique au hook reste interdit par la règle de projet et relève aussi de la revue.
 
 La règle vise le code applicatif du dépôt, pas les internals installés de React ou MUI. Aucun contournement avec un hook maison qui réexporte l’effet. Ne pas remplacer automatiquement `useEffect` par `useLayoutEffect` ou `useInsertionEffect` ; leurs usages existants dans les adaptateurs natifs exigent une revue séparée et des preuves de nécessité. Leurs noms ne constituent pas une autorisation de contourner la politique.
 
 Préférer valeurs dérivées pendant le rendu, gestionnaires d’événements, composants contrôlés, réinitialisation d’identité par `key`, refs avec cycle de nettoyage explicite et `useSyncExternalStore` pour les sources externes. Ni le corps du rendu ni `useMemo` ne doivent recevoir les effets déplacés. Les souscriptions doivent être libérées, y compris lors des remontages et changements de paramètres.
 
-Un usage actuel de `useEffect` est localisé dans `src/ui/game/services.jsx`, `MediaViewer` ; il reste inchangé pendant la préparation de ce plan. Le caractériser puis le corriger sous tests avant de déclarer le lint conforme. Des adaptateurs ont aussi des `useLayoutEffect` : leur traitement ne se réduit pas à une recherche/remplacement. Le principe « pas de useEffect » est une règle du propriétaire, pas une interdiction générale annoncée par Google ou React.
+Le lecteur `MediaViewer` remonte maintenant la source avec une clé React. Les tests navigateur vérifient l’état de lecture et les erreurs par source avec le réglage de son conservé. Les `useLayoutEffect` des adaptateurs sont à examiner individuellement. « Pas de useEffect » est la règle du propriétaire.
 
 Sortie G3 : lint bloquant éprouvé sur les variantes d’écriture, usages applicatifs traités, aucun `eslint-disable` global ni régression de cycle de vie. La suppression des effets est un lot JS caractérisé, distinct du renommage TypeScript.
 

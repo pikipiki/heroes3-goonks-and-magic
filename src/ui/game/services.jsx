@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { Box, Stack, Typography, TextField, MenuItem, Tabs, Tab, List, ListItem, ListItemText, Alert, Chip, LinearProgress, FormControlLabel, Checkbox, Radio, RadioGroup, FormControl, FormLabel, Slider, Input } from "../components.mjs";
 import { HeroesPanel, HeroesButton, QuantityControl, ConfirmDialog, ActionDock } from "../heroes-kit.mjs";
 import { useGameText, Picture, Cost, Empty, Action, SelectField, Heading } from "./shared.jsx";
@@ -76,27 +76,60 @@ export function NativeDialogForm({ fields, values, onChange, onSubmit, onCancel,
   })}<ActionDock>{onCancel && <Action onClick={onCancel} disabled={busy}>{t("Retour", "Back")}</Action>}<HeroesButton type="submit" tone="primary" disabled={busy || !valid || !onSubmit}>{submitLabel || t("Confirmer", "Confirm")}</HeroesButton></ActionDock></Stack>;
 }
 export function MediaViewer({ src, kind = "image", title, caption, onClose }) {
-  const t = useGameText(), video = useRef(null), [playing, setPlaying] = useState(false), [muted, setMuted] = useState(false), [duration, setDuration] = useState(0), [time, setTime] = useState(0), [error, setError] = useState(false);
-  useEffect(() => {
-    setError(false);
-    setPlaying(false);
-    setTime(0);
-    setDuration(0);
-  }, [src]);
+  const [muted, setMuted] = useState(false);
+  return <MediaSource key={src} src={src} kind={kind} title={title} caption={caption}
+    onClose={onClose} muted={muted} onToggleMute={() => setMuted((previous) => !previous)} />;
+}
+
+function MediaSource({ src, kind, title, caption, onClose, muted, onToggleMute }) {
+  const translate = useGameText();
+  const video = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [time, setTime] = useState(0);
+  const [error, setError] = useState(false);
+
   async function toggle() {
+    const media = video.current;
+    if (!media) return;
     try {
-      if (video.current.paused) await video.current.play();
-      else video.current.pause();
+      if (media.paused) await media.play();
+      else media.pause();
     } catch {
       setError(true);
     }
   }
-  return <Stack data-game-component="media" sx={{ gap: 1.5 }}><Heading>{title}</Heading>{error ? <Alert severity="error">{t("Impossible de lire ce m\xE9dia.", "Unable to play this media.")}</Alert> : kind === "video" ? <Box component="video" ref={video} src={src} playsInline muted={muted} preload="metadata" controls={false} aria-label={title} className="gx-media" onLoadedMetadata={(e) => setDuration(Number.isFinite(e.target.duration) ? e.target.duration : 0)} onTimeUpdate={(e) => setTime(e.target.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} /> : <Box component="img" src={src} alt={title} className="gx-media" onError={() => setError(true)} />}<Typography variant="body2">{caption}</Typography>{kind === "video" && <Stack sx={{ gap: 1 }}><Slider aria-label={t("Position de la vid\xE9o", "Video position")} min={0} max={duration || 1} value={Math.min(time, duration || 1)} disabled={!duration || error} onChange={(_, value) => {
-    if (video.current) {
-      video.current.currentTime = value;
-      setTime(value);
-    }
-  }} /><Stack direction="row" sx={{ gap: 1 }}><Action onClick={toggle} disabled={error}>{playing ? t("Pause", "Pause") : t("Lire", "Play")}</Action><Action onClick={() => setMuted(!muted)}>{muted ? t("Activer le son", "Enable sound") : t("Couper le son", "Mute")}</Action></Stack></Stack>}{onClose && <Action onClick={onClose}>{t("Retour", "Back")}</Action>}</Stack>;
+
+  function seek(_event, position) {
+    if (!video.current) return;
+    video.current.currentTime = position;
+    setTime(position);
+  }
+
+  const playbackError = () => setError(true);
+  const isVideo = kind === "video";
+  const media = isVideo ? <Box component="video" ref={video} src={src} playsInline muted={muted}
+    preload="metadata" controls={false} aria-label={title} className="gx-media"
+    onLoadedMetadata={({ currentTarget }) => setDuration(Number.isFinite(currentTarget.duration) ? currentTarget.duration : 0)}
+    onTimeUpdate={({ currentTarget }) => setTime(currentTarget.currentTime)}
+    onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
+    onError={playbackError} /> :
+    <Box component="img" src={src} alt={title} className="gx-media" onError={playbackError} />;
+
+  return <Stack data-game-component="media" sx={{ gap: 1.5 }}>
+    <Heading>{title}</Heading>
+    {error ? <Alert severity="error">{translate("Impossible de lire ce m\xE9dia.", "Unable to play this media.")}</Alert> : media}
+    <Typography variant="body2">{caption}</Typography>
+    {isVideo && <Stack sx={{ gap: 1 }}>
+      <Slider aria-label={translate("Position de la vid\xE9o", "Video position")} min={0} max={duration || 1}
+        value={Math.min(time, duration || 1)} disabled={!duration || error} onChange={seek} />
+      <Stack direction="row" sx={{ gap: 1 }}>
+        <Action onClick={toggle} disabled={error}>{playing ? translate("Pause", "Pause") : translate("Lire", "Play")}</Action>
+        <Action onClick={onToggleMute}>{muted ? translate("Activer le son", "Enable sound") : translate("Couper le son", "Mute")}</Action>
+      </Stack>
+    </Stack>}
+    {onClose && <Action onClick={onClose}>{translate("Retour", "Back")}</Action>}
+  </Stack>;
 }
 export function ConsequenceSummary({ items, cost, recovered, iconURL, labels, warning, acknowledged = false, onAcknowledge, onConfirm, disabled = false }) {
   const t = useGameText();
