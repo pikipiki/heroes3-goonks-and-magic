@@ -7,16 +7,22 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 2026-12-03 |
-| État | Plan préparé ; migration du code non démarrée |
-| Périmètre réalisé | P00 : plan, inventaire initial et points d’entrée des assistants |
+| État | Plan enrichi des exigences qualité ; migration du code non démarrée |
+| Périmètre réalisé | P00 et P00-02 : plan, inventaire, référence goonk-country et exigences qualité |
 | Lot en cours | Aucun |
 | Responsable actif | Aucun ; relais disponible |
-| Prochain lot | P01 : établir la référence reproductible et qualifier l’inventaire |
+| Prochain lot | P01-01 : qualifier le périmètre et installer le socle de qualité sur le JS existant |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P00](docs/typescript-migration/lots/P00.md) |
-| Avancement du code | 0 fichier migré par ce chantier ; aucun contrôle TypeScript installé |
+| Dernier relais | [P00-02](docs/typescript-migration/lots/P00-02.md) |
+| Avancement du code | 0 fichier migré ; lint renforcé, Vitest et Storybook restent à installer |
+| Porte avant migration | G0 à G5 non validées : couverture 100 %, visuels, lint et CI à établir |
+| Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
+
+## Relais avant épuisement des tokens
+
+Appliquer le [protocole écrit](docs/typescript-migration/handover.md) à **10 %, 5 % et 3 % du budget restant** : premier relais complet, actualisation avec gel des modifications, puis sauvegarde finale et restitution. Il doit couvrir tous les changements réalisés et tout le reste à faire. Sans compteur fiable, écrire des checkpoints préventifs fréquents et noter cette limite ; ne jamais attendre une coupure ni inventer un pourcentage. Cette règle vaut pour chaque LLM et client, y compris Antigravity.
 
 ## Lecture et reprise obligatoires
 
@@ -35,8 +41,8 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Mesurer la référence, classer les sources et choisir les parcours de contrôle | P00 | À faire en premier |
-| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01 | À faire |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01 à faire en premier |
+| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
 | P05 | Migrer la bibliothèque UI et ses adaptateurs MUI | P04 | À faire |
@@ -44,7 +50,8 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
-| P10 | Fermer la dette de typage et valider la version complète | P03 à P09 | À faire |
+| B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | À faire |
+| P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 
@@ -52,13 +59,18 @@ Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont
 
 - [Plan complet et critères de sortie](docs/typescript-migration/plan.md) : stratégie, lots, tests, risques, retour arrière.
 - [Inventaire initial](docs/typescript-migration/inventory-baseline.csv) : tous les `.mjs` et `.jsx` suivis à la base indiquée, avec empreintes ; les catégories restent à qualifier en P01.
+- [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) : Modern Web Guidance, Google/Airbnb, absence de useEffect, retrait DOM, couverture 100 %, Vitest, Storybook, Playwright et Netlify.
+- [Évaluation du backend et DDD](docs/typescript-migration/backend-assessment.md) : constats, frontières et lots B00 à B06.
+- [Empreintes de goonk-country](docs/typescript-migration/reference-goonk-country.json) : référence exacte et périmètre lu.
 - [Protocole de relais](docs/typescript-migration/handover.md) : prise en charge, arrêt, preuve, publication et modèle de fiche.
-- [P00](docs/typescript-migration/lots/P00.md) : travail de préparation et limites connues.
+- [P00-02](docs/typescript-migration/lots/P00-02.md) : exigences complémentaires et limites ; [P00](docs/typescript-migration/lots/P00.md) conserve la préparation initiale.
 
-Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md` ou les règles Cursor. Ces fichiers restent des pointeurs vers cette page. Les fiches de lots sont des historiques de preuves ; seul ce fichier choisit le prochain travail.
+Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cursor ou Antigravity. Ces fichiers restent des pointeurs vers cette page. Les fiches de lots sont des historiques de preuves ; seul ce fichier choisit le prochain travail.
 
 ## Règles à préserver pendant la migration
 
+- Avant toute conversion ou refonte du code, valider G0 à G5 : 100 % lignes/instructions/fonctions/branches sur le code actif JS concerné, baselines visuelles et règles bloquantes ; ne pas assimiler ce 100 % à une couverture C++/WASM.
+- Ne pas introduire de useEffect applicatif ; imposer sa détection ESLint. Démonter les éléments inutiles quand possible par leur propriétaire, sans supprimer les nœuds React ou natifs arbitrairement.
 - Préserver les règles de jeu, identifiants, commandes du moteur, sauvegardes, animations et apparence. Un correctif fonctionnel découvert est traité séparément et explicitement.
 - Les navigateurs continuent à recevoir du JavaScript ESM. Une source TypeScript n’est pas un module directement publiable.
 - Ne pas renommer globalement les `.mjs` en `.ts`. Les URL `.mjs`, leurs chemins relatifs, les workers, le cache hors ligne et les empreintes des preuves ont des consommateurs existants.
@@ -70,8 +82,8 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md` ou les règles 
 
 ## Phrase de reprise commune
 
-À coller dans ChatGPT, Claude, Gemini ou Cursor si la lecture automatique n’est pas disponible :
+À coller dans ChatGPT, Claude, Gemini, Antigravity ou Cursor si la lecture automatique n’est pas disponible :
 
-> Dans le dépôt Heroes Goonk à jour, lis d’abord AGENTS.md et MIGRATION_TYPESCRIPT.md, puis les documents et le dernier relais qu’il indique. Résume le lot actuel, sa dernière validation et la prochaine action concrète. Si je te demande de poursuivre la migration, reprends uniquement le prochain lot autorisé, préserve le comportement, exécute ses validations et actualise le même point d’entrée avec un relais complet. Ne marque jamais un test non exécuté comme réussi.
+> Dans le dépôt Heroes Goonk à jour, lis d’abord AGENTS.md et MIGRATION_TYPESCRIPT.md, puis les documents et le dernier relais qu’il indique. Résume le lot actuel, sa dernière validation et la prochaine action concrète. Si je te demande de poursuivre la migration, reprends uniquement le prochain lot autorisé, préserve le comportement, exécute ses validations et actualise le même point d’entrée avec un relais complet. Respecte les relais écrits à 10 %, 5 % et 3 % de tokens restants, ou les checkpoints préventifs si le compteur manque. Ne marque jamais un test non exécuté comme réussi.
 
 Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sans accès au dépôt, fournir ces documents à jour et les sources nécessaires ; le chat ne peut pas découvrir les changements Git tout seul. Une configuration de lecture est une instruction, pas une garantie que tous les produits ou toutes les versions l’exécuteront : vérifier à la reprise que l’assistant cite le bon lot et la bonne base.

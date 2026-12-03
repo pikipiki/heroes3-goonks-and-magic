@@ -2,6 +2,12 @@
 
 La migration vise à détecter plus tôt les erreurs de données, d’identifiants et d’appels, tout en conservant le jeu publié. Elle se fait en lots vérifiables et reprenables par n’importe lequel des assistants. L’état courant est uniquement dans [MIGRATION_TYPESCRIPT.md](../../MIGRATION_TYPESCRIPT.md).
 
+## Exigences renforcées du 3 décembre 2026
+
+Adopter les principes de `goonk-country` après vérification de leur compatibilité et le skill Google **Modern Web Guidance** fourni par le propriétaire. Les [portes qualité](quality-gates.md) détaillent Google/Airbnb, le lint sans useEffect, le démontage DOM, la couverture totale, Vitest, Storybook, Playwright, Netlify et Graphify. Elles priment sur un passage rapide au pilote : **P02 ne commence pas avant G0 à G5 validées sur le code existant**.
+
+Le [backend Node](backend-assessment.md) est inclus dans le plan avec des lots DDD B00 à B06 et des validations propres. Le moteur C++ reste une frontière native, sans réécriture implicite. La [référence goonk-country](reference-goonk-country.json) fixe les fichiers et le commit effectivement lus. Les sources de ces dépôts voisins ne sont pas modifiées lors de cette préparation.
+
 ## Périmètre et référence initiale
 
 Inventaire Git du 3 décembre 2026, base `af811174e73b743e8b777da37162331223c3673f` :
@@ -56,13 +62,13 @@ Plusieurs tests et preuves ERA fixent les chemins ou SHA-256 des sources, notamm
 
 ## Phases et livrables
 
-### P01 Établir la référence et qualifier le périmètre
+### P01 Établir le socle qualité et la référence complète avant migration
 
-Livrables : registre des sources actives et exclusions motivées, matrice des dépendances, référence reproductible, décision sur les parcours obligatoires. Inventorier les générateurs, sorties suivies ou ignorées, consommateurs d’extensions, builds, imports, commandes Node, hooks et preuves figées. Ajouter les empreintes moteur et données publiques utilisées par les contrôles.
+Livrables : registre des sources actives et exclusions motivées, matrice des dépendances, référence reproductible et socle compatible avec goonk-country. Réaliser les lots P01-01 à P01-06 décrits dans [quality-gates.md](quality-gates.md) : outillage, couverture 100 %, références visuelles, règles ESLint/DOM et CI. Installer Vitest et Storybook pour caractériser le JS actuel, avant toute conversion applicative. Conserver les assertions des runners existants et mesurer la couverture réellement obtenue. Inventorier les générateurs, sorties suivies ou ignorées, consommateurs d’extensions, builds, imports, commandes Node, hooks et preuves figées. Ajouter les empreintes moteur et données publiques utilisées par les contrôles.
 
 Exécuter les contrôles disponibles sur le checkout de départ et noter chaque échec préexistant ou prérequis manquant. Établir les captures du comportement courant ; la référence visuelle générale imposée par `AGENTS.md` au commit `7e7633ea31754d40959fa16eceb2ac69b747164f` reste applicable. Un test ancien réussi ne sert pas de référence courante par simple copie.
 
-Sortie : chaque zone a un responsable de lot, un risque, des dépendances et un parcours de contrôle ; la prochaine tâche P02 est précise. Les écarts existants sont séparés des écarts introduits.
+Sortie : chaque zone a un responsable, un risque, des dépendances et un parcours de contrôle ; G0 à G5 sont toutes validées, avec les quatre métriques de couverture à 100 % sur les périmètres actifs et les comparaisons visuelles bloquantes. Les écarts préexistants sont documentés et résolus lorsque nécessaires à ces portes. Si une porte manque, P02 reste bloquée et la prochaine tâche vise sa résolution.
 
 ### P02 Installer l’outillage et prouver un pilote
 
@@ -131,17 +137,21 @@ Sortie : commandes de construction compatibles ou adaptateurs documentés, sorti
 
 ### P09 Migrer les tests et outils de navigateur
 
-La migration des tests accompagne les phases précédentes ; cette phase ferme les outils restants. Adapter les collecteurs Node et Playwright pour qu’ils exécutent bien les tests migrés, et vérifier les comptes de découverte afin de détecter les tests oubliés. Séparer assertions d’exécution et tests de types ; conserver les cas historiques et résultats de référence.
+Les tests et baselines complets existent dès P01 avant migration ; leur portage typé accompagne ensuite les phases précédentes. P09 ferme les outils restants sans différer la création des tests nécessaires à la couverture initiale. Adapter les collecteurs Node et Playwright pour qu’ils exécutent bien les tests migrés, et vérifier les comptes de découverte afin de détecter les tests oubliés. Séparer assertions d’exécution et tests de types ; conserver les cas historiques et résultats de référence.
 
 Respecter `work/browser-tests/AGENTS.md` et `silenceTestAudio(page)` avant navigation. Ne pas compter une capture de fixture comme un parcours natif, ni WebKit automatisé comme un test sur un vrai iPhone. Les tests dont les dépendances originales sont absentes restent signalés comme non exécutés.
 
 Sortie : aucune disparition silencieuse de test actif, runner reproductible, typage utile des fixtures et outils ; prototypes archivés explicitement classés.
 
+### Backend B00 à B06
+
+Appliquer le [plan DDD ciblé](backend-assessment.md) au dépôt du service : caractérisation à 100 %, politiques métier, cas d’usage et ports, transports, stockage/supervision, typage puis intégration et publication du service. Les validations des deux dépôts sont reliées au même point d’entrée avec leurs SHA distincts. Aucune conversion frontend réussie ne valide implicitement le backend.
+
 ### P10 Fermer la migration et valider l’ensemble
 
 Réconcilier tous les fichiers actifs et nouveaux fichiers avec le registre, vérifier les exceptions et réduire les contournements locaux. Les vérifications strictes deviennent obligatoires dans la CI ; elles ne peuvent pas être ignorées lors d’une publication. Vérifier les instructions et le suivi après les derniers déplacements de sources.
 
-Rejouer les parcours finaux, les builds, la vérification publique et le déploiement. Mesurer les temps de build, le poids du JS public et les temps de démarrage sur le même environnement que la référence. Définir les budgets en P01 ; ne pas inventer après coup un seuil pour accepter une régression.
+Rejouer les parcours finaux, les builds, la vérification publique et le déploiement. Maintenir les quatre métriques à 100 %, le lint bloquant, les tests de démontage, Storybook et les comparaisons visuelles après chaque lot, ainsi que les tests DDD et contrats du backend. Mesurer les temps de build, le poids du JS public et les temps de démarrage sur le même environnement que la référence. Définir les budgets en P01 ; ne pas inventer après coup un seuil pour accepter une régression.
 
 Sortie finale : chaque source active a une source typée et un contrôle strict ou une exclusion motivée approuvée ; toutes les exceptions sont visibles ; JS émis et génération reproductibles ; couverture des risques documentée ; aucun échec nouveau non résolu ; publication Pages confirmée.
 
@@ -179,7 +189,7 @@ graphify update .
 
 Les exécuter dans un ordre cohérent : préparation avant construction, construction terminée avant vérification. Pour le moteur, suivre `work/vcmi-wasm/AGENTS.md` et `ninja -j32 html5` dans l’environnement de build documenté. Pour l’UI, appliquer les commandes de comparaison et les instructions de `docs/ui-components.md` et de `AGENTS.md`.
 
-`typecheck`, `build:types` et les configurations TS sont des livrables futurs de P02, pas des commandes déjà installées. Chaque fiche doit donner les commandes exactes réellement disponibles pour sa révision. Si une dépendance, un navigateur ou les données moteur manquent, consigner le blocage ; ne pas le transformer en succès ou désactiver le contrôle.
+`lint`, `test:coverage`, `test:storybook`, `build-storybook` et les configurations de qualité sont des livrables futurs de P01. `typecheck`, `build:types` et les configurations des sources TS sont des livrables futurs de P02. Ces commandes ne sont pas déjà installées par le plan. Chaque fiche doit donner les commandes exactes réellement disponibles pour sa révision. Si une dépendance, un navigateur ou les données moteur manquent, consigner le blocage ; ne pas le transformer en succès ou désactiver le contrôle.
 
 ## Régressions, retour arrière et achèvement
 

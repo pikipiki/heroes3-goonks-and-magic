@@ -1,0 +1,88 @@
+# Évaluation du refactoring backend et architecture DDD
+
+Une séparation plus nette des responsabilités est utile sur le backend Node de Heroes Goonk. L’observation porte sur les sources du dépôt voisin `heroes-goonk-relay` au commit `d7299abdbe508b7bb0060a8befd3e211d9066c0a`, lu le 3 décembre 2026, et sur les frontières natives repérées dans Heroes Goonk. Ce n’est pas un audit de sécurité complet ni une preuve de tests exécutés. Aucun fichier du backend n’est modifié par ce plan.
+
+## Les parties à distinguer
+
+| Partie | Rôle observé | Conséquence pour le chantier |
+| --- | --- | --- |
+| Frontend Heroes Goonk | UI MUI, pont vers le moteur, stockage navigateur et clients réseau | Migration JS/TS et règles de rendu du plan principal |
+| Backend Node `heroes-goonk-relay` | HTTP, relais WebSocket/TCP, parties hébergées, sièges, checkpoints S3, lancement VCMI et notifications | Refactoring DDD ciblé, contrats et tests propres au service |
+| Serveur natif VCMI C++ | Règles et état du jeu, protocole, sauvegarde et exécution des parties | Frontière externe conservée ; pas de réécriture en TypeScript ou DDD globale implicite |
+
+Le frontend possède déjà une configuration Netlify. Le backend Node maintient des connexions et processus longs ; son déploiement Render est distinct. Employer Netlify pour le frontend ne signifie pas convertir le serveur en fonctions éphémères.
+
+## Constats concrets dans les sources
+
+- `server.mjs` comporte 254 lignes et combine serveur HTTP, validation des upgrades, transport WebSocket/TCP, backpressure, heartbeat et démarrage depuis l’environnement. Les responsabilités de transport peuvent être extraites en gardant un point de composition explicite.
+- `hosted-match-pool.mjs` comporte 558 lignes. `createHostedMatchPool` assemble registre des parties, rétention, invitations, contrôle des sièges, routes HTTP et état de lancement ; `launchPoolMatch` gère aussi processus, sockets de disponibilité et nettoyage. Cette concentration justifie un découpage par responsabilité, au-delà d’un simple changement d’extension.
+- Des frontières utiles existent déjà : `store`, `launch`, `now`, `matchStore` sont injectés dans le pool. Les tests `test/hosted-match-pool.test.mjs`, `test/checkpoint-store.test.mjs`, `test/native-match.test.mjs` et `test/relay.test.mjs` donnent une base à caractériser, sans présumer leur couverture.
+- `checkpoint-store.mjs` isole déjà un adaptateur S3, mais contient aussi format de checkpoints, contrôle des versions et sérialisation des accès. Préserver la sémantique des ETags, écritures conditionnelles et reprises pendant tout déplacement de logique.
+- `hosted-seats.mjs`, `turn-push.mjs` et `native-match.mjs` sont des points de départ pour séparer accès des joueurs, notifications et cycle de vie des processus. Leur existence ne justifie pas une reconstruction complète.
+
+L’inventaire initial du service contient huit modules MJS de premier niveau et quatre fichiers de test suivis. Son `npm test` utilise `node --test` ; ni une mesure Vitest à 100 % ni des résultats de test backend courants ne sont produits par cette évaluation statique.
+
+## Architecture cible proposée
+
+Privilégier un monolithe modulaire avec ports et adaptateurs. DDD sert à isoler les politiques de parties et d’accès ; il n’impose ni microservices, ni bus d’événements, ni CQRS, ni duplication des règles de combat du moteur.
+
+```text
+src/
+  domain/
+    matches/          identités, états et politiques de parties
+    seats/            sièges, droits et règles d’invitation
+    checkpoints/      références de version et invariants de reprise
+  application/
+    matches/          créer, rejoindre, reprendre, terminer, retirer
+    checkpoints/      charger et enregistrer avec gestion des conflits
+    notifications/    décider des destinataires et coordonner l’envoi
+    ports/            interfaces stockage, moteur, horloge et notifications
+  infrastructure/
+    persistence/      implémentations S3 et sérialisation existante
+    native-engine/    lancement VCMI, supervision et disponibilité
+    notifications/    adaptateur web-push
+  interfaces/
+    http/             validation du transport et conversion des réponses
+    websocket/        upgrades, protocoles et relais binaire
+  composition/        configuration et assemblage des dépendances
+```
+
+Cette arborescence est un point de départ à confirmer par le graphe et le premier lot, pas une obligation de créer un fichier par fonction. Évaluer les frontières matches/sièges/checkpoints sur les invariants réels ; ne pas inventer des agrégats ou transactions incompatibles avec le stockage actuel.
+
+Le domaine ne dépend ni de HTTP, `ws`, S3, `web-push`, FS, `spawn`, React ni de `process.env`. L’application dépend des politiques du domaine et de ports. Les adaptateurs implémentent les ports et les interfaces appellent les cas d’usage. La composition est l’endroit qui connaît les implémentations concrètes. Les erreurs métier ne sont pas des réponses HTTP ; la traduction se fait dans l’adaptateur.
+
+Contrôler ces dépendances avec ESLint et des tests d’architecture, incluant la détection des cycles. L’horloge, l’aléatoire, les identifiants, le lancement moteur et les interruptions sont injectables pour permettre des tests déterministes. Les formats binaires, routes, statuts HTTP, messages WebSocket, clés et jetons restent compatibles.
+
+## Lots backend et portes d’entrée
+
+Ces lots sont rattachés au même point d’entrée et ont une fiche par commit/révision. Avant toute modification du dépôt voisin, y lire ses instructions applicables, confirmer branche et travaux en cours, établir son inventaire et sa référence ; ne pas copier aveuglément la règle de publication Pages dans ce service.
+
+| Lot | Objectif | Validation avant achèvement |
+| --- | --- | --- |
+| B00 | Inventaire, contrats et caractérisation sur le Node existant | Couverture à 100 % du code actif du service, scénarios transport et persistance, absence de secrets dans les artefacts |
+| B01 | Extraire les politiques de parties, sièges et rétention | Mêmes décisions et limites ; tests d’horloge, invariants et cas refusés |
+| B02 | Extraire les cas d’usage et ports | Même séquence et sémantique des opérations, tests de contrats avec adaptateurs actuels |
+| B03 | Séparer routes et transport du pool | Statuts, CORS/origines, autorisations, protocole et backpressure inchangés |
+| B04 | Isoler stockage et supervision native | Reprises, erreurs S3/ETag, conflits, processus et arrêt propre conservés |
+| B05 | Typer les modules par petits lots | Mode strict, absence de dépendances interdites et suite de contrats inchangée |
+| B06 | Valider le service intégré et sa publication | Tests du vrai moteur, compatibilité frontend/backend et déploiement du service observé |
+
+L’inventaire et les tests B00 peuvent préparer P01 ; le premier refactoring et la conversion backend ne commencent pas avant les portes de qualité définies dans [quality-gates.md](quality-gates.md). Garder séparés le changement d’architecture et le changement de types lorsque leurs effets ne peuvent pas être vérifiés ensemble. Les lots B01 à B04 sont également des refactorings soumis aux baselines, pas une façon de contourner la porte avant migration.
+
+## Scénarios de non régression backend
+
+- Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.
+- Invitation valide/invalide, expiration, normalisation des codes, droits de chaque siège et suppression d’une partie inactive.
+- Upgrade avec origine/protocole autorisés ou refusés, reconnect/remplacement du même siège, trames binaires et client lent.
+- Checkpoint valide, version précédente, checksum invalide, objet absent, timeout, interruption et reprise après redémarrage.
+- Lancement VCMI, détection de disponibilité, échec de démarrage, arrêt SIGTERM, nettoyage et conservation du dernier checkpoint durable.
+- Notifications idempotentes selon les garanties existantes, destinataire correct, erreur du fournisseur et absence de jetons sensibles dans les journaux.
+- Contrats frontend/backend sur routes, payloads, erreurs, délais et versions ; les doubles de tests ne remplacent pas le parcours réel avec moteur.
+
+Employer Vitest pour les décisions et cas d’usage Node ; ajouter des tests d’intégration locaux des adaptateurs et conserver les preuves natives. La couverture ne prouve pas seule l’absence de course, perte de sauvegarde ou faille : ces garanties demandent des scénarios explicites.
+
+## Priorité et limites de l’évaluation
+
+Le premier bénéfice attendu est dans le pool de parties et sa séparation des routes et du cycle de vie du moteur, car ces responsabilités évoluent ensemble dans le même module. Le service possède déjà une base modulaire et des injections utiles : conserver ces points forts. Cette lecture ne démontre pas une vulnérabilité ou une panne actuelle.
+
+Le moteur C++ n’a pas été audité en profondeur ici. Examiner un éventuel refactoring natif séparément, avec ses propres contrats, tests, historique de sauvegardes, instructions moteur et compilation `ninja -j32 html5`. Il n’est pas nécessaire de le réécrire pour bénéficier de TypeScript et DDD sur la couche Node.
