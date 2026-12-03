@@ -28,9 +28,19 @@ try{
    };
    selectNativeHallPreview(355);
   },creatures);
-  for(const [width,height]of[[390,844],[844,390]]){
+  for(const [width,height]of[[320,568],[390,844],[568,280],[844,390],[820,1180],[1180,820]]){
    await page.setViewportSize({width,height});await page.waitForTimeout(300);
    await page.emulateMedia({reducedMotion:'no-preference'});
+   const hallLayout=await page.locator('.hall-form').evaluateAll(cards=>cards.map(card=>{
+    const artwork=card.querySelector('.hall-art').getBoundingClientRect();
+    const name=card.querySelector('.hall-form-name').getBoundingClientRect();
+    const price=card.querySelector('.hall-quick-info').getBoundingClientRect();
+    return {creatureId:card.dataset.familySelect,artHeight:artwork.height,artBottom:artwork.bottom,nameTop:name.top,nameBottom:name.bottom,priceTop:price.top};
+   }));
+   for(const tile of hallLayout){
+    assert(tile.artHeight>0&&tile.artBottom<=tile.nameTop+1&&tile.nameBottom<=tile.priceTop+1,
+     'Artwork, name and cost have separate space '+JSON.stringify({language,width,height,...tile}));
+   }
    for(const id of[352,353,354,355]){
     await page.locator(`[data-family-select="${id}"]`).tap();await page.evaluate(id=>selectNativeHallPreview(id),id);
     await page.waitForFunction(id=>{const c=document.querySelector('[data-hall-icon="'+id+'"]');if(!c?.width)return false;const d=c.getContext('2d').getImageData(c.width/2|0,c.height/2|0,1,1).data;return d[0]===200&&d[2]===0;},id);

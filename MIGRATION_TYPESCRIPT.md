@@ -10,14 +10,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-03 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, quatre modules à 100 % avec Vitest, captures initiales et relais avant chaque commit |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, cinq modules à 100 % avec Vitest, tailles des personnages vérifiées sur 48 comparaisons natives et relais avant chaque commit |
 | Lot en cours | P01-01b. Qualification de l’inventaire et amorce des captures de référence |
-| Responsable actif | Relais disponible |
-| Prochaine action | Rétablir les dimensions des cartes de recrutement dans les quatre formats natifs, puis poursuivre la caractérisation et la couverture |
+| Responsable actif | Codex |
+| Prochaine action | Étendre la couverture Vitest des parcours avant migration et qualifier les échecs de scénario de la fiche du héros et du commandant |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Quatre formats du recrutement restent en écart dans la comparaison native déterministe |
+| Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.

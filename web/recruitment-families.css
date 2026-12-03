@@ -175,13 +175,19 @@
  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:14px 18px;gap:0;padding:0;min-width:0;min-height:0}
  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats dt{font:var(--ui-font-resource);line-height:14px;white-space:nowrap;overflow:visible}
  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats dd{font:var(--ui-font-body-small);line-height:18px;margin:0;white-space:nowrap;overflow:visible}
- #mobile-app[data-creature-view=fort] .hall-form{border:1px solid var(--ui-outline);box-shadow:var(--ui-shadow-control);grid-template-rows:minmax(0,1fr) minmax(16px,auto) minmax(20px,auto);gap:4px;padding:4px}
+ #mobile-app[data-creature-view=fort] .hall-form{border:1px solid var(--ui-outline);box-shadow:var(--ui-shadow-control);grid-template-rows:minmax(0,1fr) minmax(14px,auto) minmax(14px,auto);gap:2px;padding:3px}
  #mobile-app[data-creature-view=fort] .hall-form-name{font:var(--ui-font-resource);word-break:normal;overflow-wrap:normal;hyphens:none}
- #mobile-app[data-creature-view=fort] .hall-quick-info{font:var(--ui-font-resource);min-height:20px;gap:4px;flex-wrap:wrap}
- #mobile-app[data-creature-view=fort] .hall-form-price{font:var(--ui-font-resource);gap:4px}
- #mobile-app[data-creature-view=fort] .hall-form-price .creature-price{gap:4px;align-items:center}
+ #mobile-app[data-creature-view=fort] .hall-quick-info{font:var(--ui-font-resource);min-width:0;gap:2px;flex-wrap:wrap}
+ #mobile-app[data-creature-view=fort] .hall-form-price{font:var(--ui-font-resource);gap:2px;min-width:0}
+ #mobile-app[data-creature-view=fort] .hall-form-price .creature-price{display:inline-flex;gap:2px;align-items:center;white-space:nowrap}
  @container goonk-viewport (orientation:portrait){
-  #mobile-app[data-creature-view=fort] .hall-layout{grid-template-rows:minmax(0,1fr) 176px}
+  #mobile-app[data-creature-view=fort] .hall-layout{grid-template-rows:minmax(0,1fr) 160px}
+  #mobile-app[data-creature-view=fort] .hall-detail{grid-template-rows:minmax(48px,1fr) 48px 48px}
+  #mobile-app[data-creature-view=fort] .hall-feature>div{grid-template-rows:minmax(20px,auto) 28px;gap:0}
+  #mobile-app[data-creature-view=fort] .hall-feature-title{min-height:20px}
+  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats{height:28px;min-height:28px}
+  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats>div{grid-template-rows:14px 14px}
+  #mobile-app[data-creature-view=fort] .hall-feature .creature-stats dd{line-height:14px}
  }
 }
 @layer ui-composition {
