@@ -1,8 +1,8 @@
-import {chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
+import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
- const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(p);
+ const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
  await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
  await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await p.route('**/matrix?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
@@ -11,50 +11,101 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;await p.setViewportSize(viewport);await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
  for(const entry of screenCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
   await p.evaluate(state=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(state.dialogKind==='commander')dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},stateFor(entry));await p.waitForTimeout(120);
-  for(const selector of entry.slice(2)){const target=p.locator(selector);if(await target.count()&&!await target.isVisible()&&selector.startsWith('[data-hero-tab')){const trigger=p.locator('.mobile-top>[data-ui-hero-tabs]');if(await trigger.isVisible()){await trigger.tap();await p.locator('[data-ui-hero-tab="'+await target.getAttribute('data-hero-tab')+'"]').tap();continue;}await p.locator('.hero-bag-tabs>.ui-overflow-trigger').tap();}if(await target.count()&&await target.isVisible()){await target.tap({timeout:3000});await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));await p.waitForTimeout(50);}}
-  if(!before&&entry[0].startsWith('hero-army-')){
-   assert(await p.locator('.mobile-calendar').isDisabled(),'Hero calendar is visible but never opens another modal');if(viewport.width<viewport.height)assert(await p.locator('.mobile-calendar').isVisible(),'Hero calendar stays visible');
-   const bounds=await p.evaluate(()=>{
-    const rect=n=>n?.getBoundingClientRect().toJSON(),panel=document.querySelector('.hero-equipment-page');
-    return {details:rect(panel.querySelector('[data-hero-army-details]')),more:rect(panel.querySelector('.hero-army-dock-tools>.ui-overflow-trigger')),split:rect(panel.querySelector('.hero-army-split-toggle')),head:rect(panel.querySelector('.hero-card-head')),chrome:rect(document.querySelector('.mobile-top')),commander:rect(panel.querySelector('[data-ui-hero-commander]:not([hidden])')||panel.querySelector('[data-hero-commander]')),tabs:rect(document.querySelector('.mobile-top>[data-ui-hero-tabs]:not([hidden])')||panel.querySelector('.hero-bag-tabs>.ui-overflow-trigger')||panel.querySelector('[data-hero-tab=army]')),labels:[...panel.querySelectorAll('.hero-primary dt')].map(n=>({width:n.getBoundingClientRect().width,cell:n.parentElement.getBoundingClientRect().width}))};
-   });
-   assert.equal(bounds.details.height,bounds.more.height,'Details and More share a height');assert(Math.abs(bounds.details.width-bounds.more.width)<1,'Details and More share a width');
-   assert(bounds.split.right<=bounds.details.left||bounds.split.bottom<=bounds.details.top,'Split label never overlaps Details');if(viewport.width>viewport.height)assert(bounds.head.top<=bounds.chrome.top&&bounds.head.bottom>bounds.chrome.bottom,'Hero header reserves kingdom chrome');
-   assert.equal(bounds.commander.height,bounds.tabs.height,'Commander and army navigation share a height');
-   assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
-  }
-  if(!before&&entry[0]==='commander'){
-   const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),copy=await panel.locator('.dialog-copy').boundingBox();
-   assert(image.y>=copy.y&&image.y+image.height<=copy.y+copy.height,'Commander artwork stays entirely visible');
-   const skills=await panel.locator('.dialog-choice').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),i=n.querySelector('canvas').getBoundingClientRect(),t=n.querySelector('strong').getBoundingClientRect();return {height:b.height,icon:i.width,fits:t.left>=b.left&&t.right<=b.right+1&&t.top>=b.top&&t.bottom<=b.bottom+1};}));
-   assert(skills.every(s=>(viewport.width>viewport.height||s.height<=60)&&s.icon===32&&s.fits),'Larger skill icons preserve compact cases and fully contained labels');
-   const actions=await Promise.all(['[data-commander-tree]','[data-dialog-classic]'].map(selector=>panel.locator('footer>'+selector).boundingBox()));
-   assert(actions.every(b=>b.y===actions[0].y&&b.height===actions[0].height),'Commander actions occupy one aligned row');assert(actions[0].x<actions[1].x,'Tree then classic action order');assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Cross is the only visible exit');
-   await panel.locator('.dialog-choice-description').evaluate(n=>n.scrollTop=n.scrollHeight);assert.equal((await preview.boundingBox()).y,image.y,'Reading long skill text never hides the commander');
-   await panel.locator('[data-dialog-info="1"]').tap();assert.equal(await panel.locator('[data-dialog-info="1"]').getAttribute('aria-pressed'),'true');assert(/^(Defense|Défense)/.test(await panel.locator('.dialog-choice-description').innerText()),'Skill selector changes the visible description');
-  }
-  if(!before&&entry[0]==='commander-tree'){
-   const panel=p.locator('.dialog-presentation[data-tree=true]');assert(await panel.isVisible());assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Tree has no duplicate Return');
-   if(viewport.width>viewport.height){const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=170,'Tree rail gives width back to the content');const title=await panel.locator('header h2').boundingBox(),close=await panel.locator('header button').boundingBox();assert(title.x+title.width<=close.x+1,'Compact title and close never overlap');assert.equal(close.height,48,'Close retains its full touch target');}
-  }
-  if(!before&&entry[0].startsWith('hero-worn')){
-   if(viewport.width>viewport.height){const close=await p.locator('.mobile-top [data-ui-hero-close]').boundingBox(),resources=await p.locator('.mobile-top>[data-ui-hero-tabs]').boundingBox();assert(close&&resources&&Math.abs(close.y-resources.y)<1,'Hero cross shares the kingdom Resources row '+JSON.stringify(await p.evaluate(()=>({mode:document.querySelector('#mobile-app').dataset.mode,header:document.querySelector('.mobile-top').className,close:document.querySelector('[data-ui-hero-close]')?.outerHTML}))));}
+  const scenarioFailures=[];
+  try{
+   for(const selector of entry.slice(2)){
+    const target=p.locator(selector);
+    if(await target.count()&&!await target.isVisible()){
+     if(selector==='button[data-mithril-open]'){
+      await p.locator('.mobile-nav>.ui-overflow-trigger').tap({timeout:3000});
+     }else if(selector.startsWith('[data-hero-tab')){
+      const sectionSelect=p.locator('.hero-bag-tabs .MuiSelect-select');
+      if(await sectionSelect.isVisible()){
+       const sectionValue=await target.getAttribute('data-hero-tab');
+       await sectionSelect.tap({timeout:3000});
+       await p.locator(`.MuiMenuItem-root[data-value="${sectionValue}"]`).tap({timeout:3000});
+       continue;
+      }
+      const trigger=p.locator('.mobile-top>[data-ui-hero-tabs]');
+      if(await trigger.isVisible()){
+       await trigger.tap();
+       await p.locator('[data-ui-hero-tab="'+await target.getAttribute('data-hero-tab')+'"]').tap();
+       continue;
+      }
+      await p.locator('.hero-bag-tabs>.ui-overflow-trigger').tap();
+     }
+    }
+    if(await target.count()&&await target.isVisible()){
+     await target.tap({timeout:3000});
+     await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
+     await p.waitForTimeout(50);
+    }
+   }
+   if(!before&&entry[0].startsWith('hero-army-')){
+    assert(await p.locator('.mobile-calendar').isDisabled(),'Hero calendar is visible but never opens another modal');if(viewport.width<viewport.height)assert(await p.locator('.mobile-calendar').isVisible(),'Hero calendar stays visible');
+    const bounds=await p.evaluate(()=>{
+     const rect=n=>n?.getBoundingClientRect().toJSON(),panel=document.querySelector('.hero-equipment-page');
+     return {details:rect(panel.querySelector('[data-hero-army-details]')),more:rect(panel.querySelector('.hero-army-dock-tools>.ui-overflow-trigger')),split:rect(panel.querySelector('.hero-army-split-toggle')),head:rect(panel.querySelector('.hero-card-head')),chrome:rect(document.querySelector('.mobile-top')),commander:rect(panel.querySelector('[data-ui-hero-commander]:not([hidden])')||panel.querySelector('[data-hero-commander]')),tabs:rect(document.querySelector('.mobile-top>[data-ui-hero-tabs]:not([hidden])')||panel.querySelector('.hero-bag-tabs>.ui-overflow-trigger')||panel.querySelector('[data-hero-tab=army]')),labels:[...panel.querySelectorAll('.hero-primary dt')].map(n=>({width:n.getBoundingClientRect().width,cell:n.parentElement.getBoundingClientRect().width}))};
+    });
+    assert.equal(bounds.details.height,bounds.more.height,'Details and More share a height');assert(Math.abs(bounds.details.width-bounds.more.width)<1,'Details and More share a width');
+    assert(bounds.split.right<=bounds.details.left||bounds.split.bottom<=bounds.details.top,'Split label never overlaps Details');if(viewport.width>viewport.height)assert(bounds.head.top<=bounds.chrome.top&&bounds.head.bottom>bounds.chrome.bottom,'Hero header reserves kingdom chrome');
+    assert.equal(bounds.commander.height,bounds.tabs.height,'Commander and army navigation share a height');
+    assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
+   }
+   if(!before&&entry[0]==='commander'){
+    const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),copy=await panel.locator('.dialog-copy').boundingBox();
+    assert(image.y>=copy.y&&image.y+image.height<=copy.y+copy.height,'Commander artwork stays entirely visible');
+    const skills=await panel.locator('.dialog-choice').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),i=n.querySelector('canvas').getBoundingClientRect(),t=n.querySelector('strong').getBoundingClientRect();return {height:b.height,icon:i.width,fits:t.left>=b.left&&t.right<=b.right+1&&t.top>=b.top&&t.bottom<=b.bottom+1};}));
+    assert(skills.every(s=>(viewport.width>viewport.height||s.height<=60)&&s.icon===32&&s.fits),'Larger skill icons preserve compact cases and fully contained labels');
+    const actions=await Promise.all(['[data-commander-tree]','[data-dialog-classic]'].map(selector=>panel.locator('footer>'+selector).boundingBox()));
+    assert(actions.every(b=>b.y===actions[0].y&&b.height===actions[0].height),'Commander actions occupy one aligned row');assert(actions[0].x<actions[1].x,'Tree then classic action order');assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Cross is the only visible exit');
+    await panel.locator('.dialog-choice-description').evaluate(n=>n.scrollTop=n.scrollHeight);assert.equal((await preview.boundingBox()).y,image.y,'Reading long skill text never hides the commander');
+    await panel.locator('[data-dialog-info="1"]').tap();assert.equal(await panel.locator('[data-dialog-info="1"]').getAttribute('aria-pressed'),'true');assert(/^(Defense|Défense)/.test(await panel.locator('.dialog-choice-description').innerText()),'Skill selector changes the visible description');
+   }
+   if(!before&&entry[0]==='commander-tree'){
+    const panel=p.locator('.dialog-presentation[data-tree=true]');assert(await panel.isVisible());assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Tree has no duplicate Return');
+    if(viewport.width>viewport.height){const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=170,'Tree rail gives width back to the content');const title=await panel.locator('header h2').boundingBox(),close=await panel.locator('header button').boundingBox();assert(title.x+title.width<=close.x+1,'Compact title and close never overlap');assert.equal(close.height,48,'Close retains its full touch target');}
+   }
+   if(!before&&entry[0].startsWith('hero-worn')){
+    if(viewport.width>viewport.height){const close=await p.locator('.mobile-top [data-ui-hero-close]').boundingBox(),resources=await p.locator('.mobile-top>[data-ui-hero-tabs]').boundingBox();assert(close&&resources&&Math.abs(close.y-resources.y)<1,'Hero cross shares the kingdom Resources row '+JSON.stringify(await p.evaluate(()=>({mode:document.querySelector('#mobile-app').dataset.mode,header:document.querySelector('.mobile-top').className,close:document.querySelector('[data-ui-hero-close]')?.outerHTML}))));}
 
-   const inventory=await p.locator('.hero-equipment-grid').boundingBox(),slots=await p.locator('.hero-equipment-grid [data-hero-slot]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),label=n.querySelector('small').getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,width:b.width,height:b.height,labelFits:label.left>=b.left&&label.right<=b.right+1&&label.top>=b.top&&label.bottom<=b.bottom+1};}));
-   const artwork=await p.locator('.hero-equipment-grid [data-hero-slot]>canvas').evaluateAll(nodes=>nodes.map(n=>{const a=n.getBoundingClientRect(),b=n.parentElement.getBoundingClientRect(),label=n.parentElement.querySelector('small').getBoundingClientRect();return {width:a.width,height:a.height,fits:a.left>=b.left&&a.right<=b.right+1&&a.top>=label.bottom-1&&a.bottom<=b.bottom+1};}));assert(artwork.every(a=>a.width>=24&&a.height>=24&&a.fits),'Item artwork fills its reserved area without covering captions '+JSON.stringify({kind,language,viewport,artwork}));
-   assert.equal(slots.length,19);assert(slots.every(b=>b.width>=48&&b.height>=48&&b.x>=inventory.x&&b.y>=inventory.y&&b.right<=inventory.x+inventory.width+1&&b.bottom<=inventory.y+inventory.height+1&&b.labelFits),'All 19 reference equipment slots and captions remain visible '+JSON.stringify({kind,language,viewport,inventory,slots}));
+    const inventory=await p.locator('.hero-equipment-grid').boundingBox(),slots=await p.locator('.hero-equipment-grid [data-hero-slot]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),label=n.querySelector('small').getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,width:b.width,height:b.height,labelFits:label.left>=b.left&&label.right<=b.right+1&&label.top>=b.top&&label.bottom<=b.bottom+1};}));
+    const artwork=await p.locator('.hero-equipment-grid [data-hero-slot]>canvas').evaluateAll(nodes=>nodes.map(n=>{const a=n.getBoundingClientRect(),b=n.parentElement.getBoundingClientRect(),label=n.parentElement.querySelector('small').getBoundingClientRect();return {width:a.width,height:a.height,fits:a.left>=b.left&&a.right<=b.right+1&&a.top>=label.bottom-1&&a.bottom<=b.bottom+1};}));assert(artwork.every(a=>a.width>=24&&a.height>=24&&a.fits),'Item artwork fills its reserved area without covering captions '+JSON.stringify({kind,language,viewport,artwork}));
+    assert.equal(slots.length,19);assert(slots.every(b=>b.width>=48&&b.height>=48&&b.x>=inventory.x&&b.y>=inventory.y&&b.right<=inventory.x+inventory.width+1&&b.bottom<=inventory.y+inventory.height+1&&b.labelFits),'All 19 reference equipment slots and captions remain visible '+JSON.stringify({kind,language,viewport,inventory,slots}));
+   }
+   if(!before&&entry[0]==='hero-catapult'){
+    const detail=p.locator('.hero-artifact-detail'),description=detail.locator('.hero-artifact-description'),heading=await detail.locator('h3').boundingBox(),box=await detail.boundingBox();assert(heading.y>=box.y&&heading.y+heading.height<=box.y+box.height,'Selected artifact heading never clips');
+    assert(await description.isVisible());assert(await description.evaluate(n=>n.clientHeight>=16&&n.scrollHeight>n.clientHeight&&getComputedStyle(n).overflowY==='auto'),'Long war-machine description scrolls in its own panel');
+    if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(Math.abs(box.y+box.height-panel.y-panel.height)<2,'Description consumes all remaining landscape height');}
+   }
+  }catch(error){
+   if(error instanceof assert.AssertionError){
+    scenarioFailures.push({rule:'scenario-assertion',target:entry[0],detail:error.message});
+   }else if(error instanceof playwrightErrors.TimeoutError){
+    scenarioFailures.push({rule:'scenario-interaction',target:entry[0],detail:error.message});
+   }else{
+    throw error;
+   }
   }
-  if(!before&&entry[0]==='hero-catapult'){
-   const detail=p.locator('.hero-artifact-detail'),description=detail.locator('.hero-artifact-description'),heading=await detail.locator('h3').boundingBox(),box=await detail.boundingBox();assert(heading.y>=box.y&&heading.y+heading.height<=box.y+box.height,'Selected artifact heading never clips');
-   assert(await description.isVisible());assert(await description.evaluate(n=>n.clientHeight>=16&&n.scrollHeight>n.clientHeight&&getComputedStyle(n).overflowY==='auto'),'Long war-machine description scrolls in its own panel');
-   if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(Math.abs(box.y+box.height-panel.y-panel.height)<2,'Description consumes all remaining landscape height');}
-  }
-  const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));const sample=before?{}:await inspectMaterialPage(p);sample.visualGeometry=geometry;report.samples.push({engine:kind,language,viewport,case:entry[0],...sample});
+  const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
+  const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
-  assert.deepEqual(errors,[],entry[0]+' console errors');if(entry[0]==='mithril')await p.locator('[data-mithril-close]').tap();if(entry[0]==='builder')await p.locator('[data-builder-close]').tap();
+  assert.deepEqual(errors,[],entry[0]+' console errors');
+  for(const [caseName,closeSelector] of [['mithril','[data-mithril-close]'],['builder','[data-builder-close]']]){
+   if(entry[0]!==caseName)continue;
+   const closeButton=p.locator(closeSelector);
+   try{
+    await closeButton.tap();
+   }catch(error){
+    if(!(error instanceof playwrightErrors.TimeoutError))throw error;
+    scenarioFailures.push({rule:'scenario-interaction',target:closeSelector,detail:error.message});
+   }
+  }
+  sample.failures.push(...scenarioFailures);
+  report.samples.push({engine:kind,language,viewport,case:entry[0],...sample,visualGeometry:geometry});
  }
  }
- console.log('PASS',kind,before?'before comparison':'real screen matrix',report.samples.filter(s=>s.engine===kind).length,'screen/language/viewport cases');
+ console.log('Captured',kind,before?'before comparison':'real screen matrix',report.samples.filter(s=>s.engine===kind).length,'screen/language/viewport cases');
  }finally{await browser.close();fs.writeFileSync(reportPrefix+'-'+(before?'before':'after')+'.json',JSON.stringify(report,null,2));}
 }
-const failures=report.samples.flatMap(sample=>(sample.failures||[]).map(f=>({case:sample.case,engine:sample.engine,viewport:sample.viewport,...f})));fs.writeFileSync(reportPrefix+'-findings-'+(before?'before':'after')+'.json',JSON.stringify(failures,null,2));console.log('Findings',failures.length);if(!before&&failures.length)process.exitCode=1;
+const failures=report.samples.flatMap(sample=>(sample.failures||[]).map(f=>({case:sample.case,engine:sample.engine,language:sample.language,viewport:sample.viewport,...f})));fs.writeFileSync(reportPrefix+'-findings-'+(before?'before':'after')+'.json',JSON.stringify(failures,null,2));console.log('Findings',failures.length);if(failures.length)process.exitCode=1;

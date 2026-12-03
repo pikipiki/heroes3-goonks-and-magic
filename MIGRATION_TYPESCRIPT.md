@@ -10,14 +10,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-03 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8 par périmètre, trois modules à 100 % avec Vitest et relais avant chaque commit |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, quatre modules à 100 % avec Vitest, captures initiales et relais avant chaque commit |
 | Lot en cours | P01-01b. Qualification de l’inventaire et amorce des captures de référence |
 | Responsable actif | Codex |
-| Prochaine action | Exécuter la matrice visuelle Chromium/WebKit sur la référence pré-MUI et l’interface courante, puis compléter la qualification et les tests de l’inventaire |
+| Prochaine action | Terminer la matrice courante, puis caractériser les écarts observés dans la salle de recrutement, la taverne et l’équipement |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
 | Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
-| Porte avant migration | G0 à G5 non validées. La mesure Node préliminaire donne 32,71 % de lignes sur les sources du frontend et 77,79 % sur le relais |
+| Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Six écarts de taille dans la comparaison native |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
