@@ -8,13 +8,13 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 | --- | --- |
 | Mise à jour | 2026-12-03 |
 | État | Plan enrichi des exigences qualité ; migration du code non démarrée |
-| Périmètre réalisé | P00 et P00-02 : plan, inventaire, référence goonk-country et exigences qualité |
+| Périmètre réalisé | P00 à P00-03 : plan, qualité, relais, politique des commentaires et skill |
 | Lot en cours | Aucun |
 | Responsable actif | Aucun ; relais disponible |
 | Prochain lot | P01-01 : qualifier le périmètre et installer le socle de qualité sur le JS existant |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P00-02](docs/typescript-migration/lots/P00-02.md) |
-| Avancement du code | 0 fichier migré ; lint renforcé, Vitest et Storybook restent à installer |
+| Dernier relais | [P00-03](docs/typescript-migration/lots/P00-03.md) |
+| Avancement du code | 0 fichier migré ; ratchet de commentaires installé ; ESLint/Vitest/Storybook restent à installer |
 | Porte avant migration | G0 à G5 non validées : couverture 100 %, visuels, lint et CI à établir |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
@@ -51,7 +51,8 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | À faire |
-| P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06 | À faire |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit sémantique à faire |
+| P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 
@@ -62,6 +63,8 @@ Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont
 - [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) : Modern Web Guidance, Google/Airbnb, absence de useEffect, retrait DOM, couverture 100 %, Vitest, Storybook, Playwright et Netlify.
 - [Évaluation du backend et DDD](docs/typescript-migration/backend-assessment.md) : constats, frontières et lots B00 à B06.
 - [Empreintes de goonk-country](docs/typescript-migration/reference-goonk-country.json) : référence exacte et périmètre lu.
+- [Commentaires, ADR et ratchet](docs/typescript-migration/comment-policy.md) : catégories, skill delete-comment et contrôle CI.
+- [P00-03](docs/typescript-migration/lots/P00-03.md) : estimation mesurée et mise en place du contrôle, sans nettoyage global.
 - [Protocole de relais](docs/typescript-migration/handover.md) : prise en charge, arrêt, preuve, publication et modèle de fiche.
 - [P00-02](docs/typescript-migration/lots/P00-02.md) : exigences complémentaires et limites ; [P00](docs/typescript-migration/lots/P00.md) conserve la préparation initiale.
 

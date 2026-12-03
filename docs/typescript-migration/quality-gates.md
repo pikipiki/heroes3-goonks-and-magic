@@ -97,6 +97,10 @@ Ne pas déplacer le backend persistant vers des fonctions Netlify par simple ana
 
 **P02 reste bloquée tant que G0 à G5 ne sont pas validées.** La préparation du plan ne valide aucune de ces portes. La quantité de travail de couverture et d’outillage est à mesurer ; l’estimation précédente de quelques jours ne constitue plus un engagement avec ces exigences renforcées.
 
+## Commentaires et décisions
+
+La [politique des commentaires](comment-policy.md), l’ADR 0001 et le skill `delete-comment` complètent ces exigences. Le contrôleur autonome est installé sans effacer les commentaires existants. P01-07 classe les commentaires ; C01 à C04 procèdent au nettoyage après les portes de caractérisation. Le futur ESLint doit reprendre l’interdiction et son ratchet sans rendre la référence plus permissive. Aucun `eslint-disable`, directive de couverture ou avis légal n’est supprimé sans examen de ses effets.
+
 ## Références de vérification
 
 - [Guide React sur les effets évitables](https://react.dev/learn/you-might-not-need-an-effect) et [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore).

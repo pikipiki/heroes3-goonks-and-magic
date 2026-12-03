@@ -16,6 +16,10 @@ Pour les changements du moteur, suivre également `work/vcmi-wasm/AGENTS.md` et 
 
 Pour les écrans mobiles et iPad en paysage, privilégier une colonne de commandes à droite (titre et fermeture inclus) lorsqu'un en-tête réduit trop la hauteur du contenu. Ne pas dupliquer les boutons « Retour » ; la croix ferme le panneau et la navigation reste dans la zone d’actions ; permettre le défilement vertical des panneaux dont le contenu ne tient pas, sans désactiver ce geste sur un ancêtre.
 
+## Commentaires et décisions
+
+Le périmètre JS/TS suit `docs/typescript-migration/comment-policy.md` et l’ADR 0001 : audit Tautology/Excuse/Stale/Decision Record, nettoyage progressif sous tests, décisions en ADR et contournements suivis par issues. Le skill canonique est `.agents/skills/delete-comment/SKILL.md`, invoqué via `/delete-comment` ou `$delete-comment` selon le client. Le contrôle `node scripts/check-comments.mjs check` refuse les nouveaux commentaires et une référence non réduite après suppression ; la CI vérifie aussi la décroissance de la référence. Préserver les obligations légales, directives et annotations réellement utilisées ; ne pas effacer de commentaire mécaniquement ni modifier les preuves pour faire passer le contrôle.
+
 ## Bibliothèque UI obligatoire
 
 Avant toute modification d’interface, lire `docs/ui-components.md`. Réutiliser les vrais composants MUI de `src/ui/components.mjs`, le thème unique `src/ui/theme.mjs` et, pour les fabriques natives existantes, `web/ui/material-components.mjs`. Toute nouvelle interface, tout nouveau bouton, menu, sélecteur, en-tête ou zone d’actions doit être composé à partir de cette bibliothèque. Si un composant manque, l’ajouter à la bibliothèque puis le réutiliser ; ne pas dupliquer le HTML/CSS d’un écran existant.

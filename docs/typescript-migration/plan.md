@@ -8,6 +8,12 @@ Adopter les principes de `goonk-country` après vérification de leur compatibil
 
 Le [backend Node](backend-assessment.md) est inclus dans le plan avec des lots DDD B00 à B06 et des validations propres. Le moteur C++ reste une frontière native, sans réécriture implicite. La [référence goonk-country](reference-goonk-country.json) fixe les fichiers et le commit effectivement lus. Les sources de ces dépôts voisins ne sont pas modifiées lors de cette préparation.
 
+## Commentaires et ADR
+
+La [politique des commentaires](comment-policy.md) applique la nouvelle demande : Tautology/Stale à supprimer, Excuse à suivre par issue avant retrait, Decision Record à déplacer en ADR. Le skill canonique `delete-comment` et le lint autonome par empreintes rendent le processus répétable. Le ratchet conserve les commentaires actuels puis n’autorise que leur réduction ; l’audit sémantique et le nettoyage restent à réaliser après caractérisation. Les licences, directives et types JSDoc utiles font l’objet d’une revue distincte.
+
+Ajouter P01-07 pour l’audit avant nettoyage et C01 à C04 pour les suppressions vérifiées, issues, ADR et exceptions. La fermeture du chantier inclut ce reliquat. Les nouveaux outils de contrôle sont vérifiés par leurs propres tests ; leur installation ne vaut pas validation des portes sur le jeu entier.
+
 ## Périmètre et référence initiale
 
 Inventaire Git du 3 décembre 2026, base `af811174e73b743e8b777da37162331223c3673f` :

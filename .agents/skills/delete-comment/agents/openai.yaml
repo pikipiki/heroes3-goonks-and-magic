@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delete comment"
+  short_description: "Auditer les commentaires et préserver les décisions"
+  default_prompt: "Utilise $delete-comment pour auditer les commentaires du périmètre demandé et appliquer le nettoyage vérifié avec ADR et issues."

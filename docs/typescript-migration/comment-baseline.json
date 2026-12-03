@@ -1,0 +1,3013 @@
+{
+  "schema": 1,
+  "sourceCommit": "8c6adff143e623061668d7e51b9d00b8786fdec4",
+  "parser": {
+    "name": "@babel/parser",
+    "version": "7.29.14"
+  },
+  "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
+  "metrics": {
+    "files": 1501,
+    "comments": 1469,
+    "commentLines": 1684,
+    "fullCommentOnlyLines": 1658,
+    "mixedLines": 26,
+    "protectedCandidateLines": 0,
+    "narrativeCandidateLines": 1658
+  },
+  "areas": {
+    "docs": {
+      "files": 7,
+      "comments": 2,
+      "fullCommentOnlyLines": 2,
+      "narrativeCandidateLines": 2
+    },
+    "scripts": {
+      "files": 324,
+      "comments": 492,
+      "fullCommentOnlyLines": 654,
+      "narrativeCandidateLines": 654
+    },
+    "src": {
+      "files": 16,
+      "comments": 35,
+      "fullCommentOnlyLines": 33,
+      "narrativeCandidateLines": 33
+    },
+    "tests": {
+      "files": 319,
+      "comments": 49,
+      "fullCommentOnlyLines": 46,
+      "narrativeCandidateLines": 46
+    },
+    "web": {
+      "files": 164,
+      "comments": 398,
+      "fullCommentOnlyLines": 403,
+      "narrativeCandidateLines": 403
+    },
+    "work/browser-tests": {
+      "files": 671,
+      "comments": 493,
+      "fullCommentOnlyLines": 520,
+      "narrativeCandidateLines": 520
+    }
+  },
+  "files": {
+    "docs/ui-audit/component-needs.mjs": {
+      "e3828dd16554b7fa792e3e07c19dbf8b7224fe4ddf2e0530054577fc17192bad": 1,
+      "dae744def155f3ab46a10dfe637bb23cfa1776f14e357063282b8e10cd412926": 1
+    },
+    "scripts/asset-packs.mjs": {
+      "bc3ce0d6036ef2554671d13d8baf7adcd8d34be5550a7d6d5256606a3bb8a773": 1,
+      "875ba1679c90c44105b9c2639383051f4d47bf8dce161212f11bd123587f3a74": 1,
+      "02079516167cabc834a1485bc181e08ff97d4532905c2aa67a18251ce32efd53": 1,
+      "cf50c67add1259b8fdd09cc89e7d48f74e6bdfbd8989456cb29e2ad2765951a0": 1
+    },
+    "scripts/audit/creature-preview-focus.mjs": {
+      "2eb40e4146e06f4d34465b59a1676d02dc93c2accd5c6bc26cd7d5cee3b867e0": 1
+    },
+    "scripts/audit/creature-skins.mjs": {
+      "9168306e6f4e4c2a265db7a8f294967189be30b7b143141138409eb3006f1501": 1
+    },
+    "scripts/audit/ui-languages.mjs": {
+      "38dfc17dc7c8a24a730bba09db4c9d182d6a69c563ca463ac507b223ac6535b0": 1,
+      "72babf3612d1a52b23d4ea1066e82d1f18d226af8d86ee54edb9cf6f9a016243": 1,
+      "4a16e67cb02a0c100a1c77cdf1bbc49056d373da3ae538949dd4b8f99e111dd0": 1,
+      "2f3ec9e8275555be2315c7a34be7ce89f61ba8150627ff5f9fa0716b5341f1c3": 1
+    },
+    "scripts/build-adibou.mjs": {
+      "e0e756e64f182117a8b205f432f074be9b5a3fb7ae8c9bbed7d97a43feb78b2f": 1,
+      "b5f9aeafbf2f7a9e7bd3a948664e70c915b083f353fdda94265f8da8b2499650": 1,
+      "34b040b77ee994d53fc5ded37b9e0ed863393db6c5940979b9c5e5453896612f": 1,
+      "20680eed8a6904b924e5398fb3fb9a96a2c4b83975e98d9474087cda411af565": 1
+    },
+    "scripts/build-creature-combat-profiles.mjs": {
+      "b570b5d4f355774fa88d27ad53322d9bb5259f60cbfe45f824d3e783de3a272e": 1
+    },
+    "scripts/build-goonk-attacks.mjs": {
+      "181838a0754d7b98a09f0acefb522d52a29ffe637809af19332513bbb425dcc2": 1,
+      "f8161ef819128fc363c123853c3777ed9c979d8bf3fbe40268a191f68d347c49": 1,
+      "d7033ca56ec1a3fb7e5754765e267d6bb7c54073fc65b2a7556ff8d710790fe4": 1
+    },
+    "scripts/build-goonk-preview-focus.mjs": {
+      "cf08053ae3b50581f9cff0c8da2dacc7c56d9dc7d6331a3a2d7f9b83ade62833": 1,
+      "d0da315aeb345a1295f55ed3a0cac5e33fab9fe02df2d8b0d7e66c45b0d087df": 1
+    },
+    "scripts/build-goonk-progression.mjs": {
+      "59426731f6a1cf3a4fd22831cb0f4183d5880780f5b8a6f863e6bfca3f94b880": 1,
+      "6572cf04490813cc5f0bd16c07ba4c41ace1840bb85bf51ece50c7f9dfa9fce6": 1
+    },
+    "scripts/build-site.mjs": {
+      "0e755069acde1f305e82f81b1074b4b3c3325baf7efddf16f3dcd21245659788": 1,
+      "2140efb687959a84365ade1c81e94a657d1fb44cfb7d5660fe84a7b62d296a88": 1,
+      "ac097a4b2598c156a1d1ba091c573064583360fab8ea56570056bfb5758b3f9b": 1,
+      "a0257e26f02c6343a0c0f5169b45d68eb30fea98e9426fe942dab15f771c1a18": 1,
+      "dcee1b8c501d5a8f1c3d2f2a3c99ccdb8320be786d585a1dd538478ca8e07ae4": 1,
+      "8d6cb55bdc96a5527f47b1f003077b837f0cc2b1d0c40c3ff25207579a3c0616": 1,
+      "52c233fb47d26d740f4add7f53dec0e6347b3be228769ba22836565581c47fc3": 1,
+      "6d0759e84aea69a68ef4d21ffbd46074d44a56ac13b449fd8aec654fdf2a72f1": 1
+    },
+    "scripts/build-ui-review.mjs": {
+      "2c43fdf19c50355be6bf1919aa7b0747df9b4db94cfd5b49b74bf92ed3768b33": 1,
+      "3d136a6b2110105ba8241db902459e35a3f739628086736dd1a554c38e087454": 1
+    },
+    "scripts/check-ui-components.mjs": {
+      "b49d8e6f098350c6a5184e8c05aee6f721674076b7686a979b5150ba1ee1f3c4": 1,
+      "2150b9782888076311b4be9948450f43d2198e47d2da129d91fbc2b2a3f07ed6": 1
+    },
+    "scripts/copy-public-tree.mjs": {
+      "53ff517f681202af4f47ff6af8da278fa427076338f6fabb723c75faaf51731a": 1,
+      "d6d622f54f17c03faeb61619e9489a58dce87d9e9f3208e6588731b8afbee25a": 1
+    },
+    "scripts/dedupe-local-test-assets.mjs": {
+      "3f88d105d37990dce0e619c10e734fade9d391d8f12bc151ba1074436242f07a": 1,
+      "84690d393deb4ff47a760acadd52597b5bad13b9f59e51fe5cb07fa6585fa8b4": 1,
+      "0b1f3d368ca41156714184124e7f70da5d2c2d29569363708a771ecfd505ba6c": 1,
+      "b8986a715e767b413ce080dbbe851ae56f52347244b8d025d6265d864a025804": 1,
+      "115bd51186651b028b436f0c70aa55b2f763286a19e364e060aa954db0870b47": 1,
+      "ee03dc846d9dbaf44628a79f95b9de76d674fdb5e207141b75d87c14104221c1": 1,
+      "a2e0191e6fb8cd2ae8c9f3b221b129446174024985ee36889b981d763a4ab467": 1
+    },
+    "scripts/era-bridge/amethyst.mjs": {
+      "1868acd239c35967b5cd8432910a3af60785ffaecea609f88c3c1b3a88312517": 1,
+      "368adfff808fc1522521c93b7a78229978557f90a0e6160891f37143bca9a02a": 1,
+      "4875169b77621d6a71ae9109cd0612072ad850fa489b027d9945b2e5dfb1b894": 1
+    },
+    "scripts/era-bridge/artifacts/advanced-runtime.mjs": {
+      "8316a9121a4c5aeaa0bbb8338d3c5e138b64953747ef950f72e795ff3b383ee5": 1
+    },
+    "scripts/era-bridge/artifacts/artifacts.mjs": {
+      "15f27ea0c1a05bedc2dd3e5733ddc5efb038490ae695dc67f6993da7d22b74d9": 1,
+      "bd1e99f3248ffb799d66357ff21a2ebb19c31779b77d413219bddd40c3cbbdc8": 1,
+      "b017e40e06c21e04f57a334dbc47a7fb4dc8c89721594b80ad9bf2d4275e02a3": 1,
+      "3a6a3cf273b4eac910a880a5bb817f88d61e40499c17ed8a145960fa9cac8cd2": 1,
+      "4821736361310a868b6472252ef6f858e4ea6887bdaf1e0d2ad0ecfbd62e005c": 1
+    },
+    "scripts/era-bridge/artifacts/collect-eyes-range158-native.mjs": {
+      "2c47b97d31665400d0994f5e9c610e466b6c12ef306822b74fe42d858c4139b7": 1
+    },
+    "scripts/era-bridge/artifacts/collect-hydra-queen259-native.mjs": {
+      "115d02e00ea12e078ce1d446792117dbcf24c64872b0203bf99ecd162a129534": 1
+    },
+    "scripts/era-bridge/artifacts/collect-orb-chaos238-native.mjs": {
+      "b2557189589ffa1eaeb81b789e0b2099df5c24897f2294fbb2044874695b2a88": 1
+    },
+    "scripts/era-bridge/artifacts/collect-phylactery-summons-native.mjs": {
+      "d6fbca9c9ea4802c4b274cd75b4d03cfbd4fe346626e19a57d39e46331c9d3d6": 1
+    },
+    "scripts/era-bridge/artifacts/collect-wayfarer260-native.mjs": {
+      "d861af737b30348b6ad673b0c6778f809c1a1d06b5dfc13014d1bebe13b6ddaf": 1
+    },
+    "scripts/era-bridge/artifacts/eye278-contract.mjs": {
+      "8ecf67a3ef268bc9778f646a481016933c53e726b3d6c00aa0eac354790371ae": 1
+    },
+    "scripts/era-bridge/artifacts/eyes275276-validation.mjs": {
+      "9fcf64b80967130bc38abd60b1267a6f3c6e0c1dd0e5ca73addb76e870cb551d": 1
+    },
+    "scripts/era-bridge/artifacts/hydra-queen259.mjs": {
+      "ba4712128f4571dbd73d2e41bcb0b8669c627b52e15440e782a7e76723b5a48f": 1
+    },
+    "scripts/era-bridge/artifacts/import-atma.mjs": {
+      "7e8ba8e0131e2cfa5f5b635512b266968c4fa8134a9c8bf62b9c78973854fe52": 1
+    },
+    "scripts/era-bridge/artifacts/import-diplomat-lightning.mjs": {
+      "e0d093c5256c3782f2a3e9bc63aa2e02042fcb0fd154301aa3608a0c5491ac47": 1
+    },
+    "scripts/era-bridge/artifacts/import-exchange-cloak.mjs": {
+      "af47d5fde0e409e13825691a3be22d84b63b4d1fbbb687fc1abf4c86bd948e06": 1
+    },
+    "scripts/era-bridge/artifacts/import-fixed-opening-mine.mjs": {
+      "390e4ead73fcbbaacbb3645c8bd31d1f99b66f7881360f0be87e2d9205897a00": 1
+    },
+    "scripts/era-bridge/artifacts/import-fixed-opening-shields.mjs": {
+      "390e4ead73fcbbaacbb3645c8bd31d1f99b66f7881360f0be87e2d9205897a00": 1
+    },
+    "scripts/era-bridge/artifacts/import-goose-reflection.mjs": {
+      "bd191f437f0a14619375f4f67fa2bcf9a4dc475ca836cce30eace0846b1900ee": 1
+    },
+    "scripts/era-bridge/artifacts/import-hydra-queen259.mjs": {
+      "3ff2976872a1cdbdb446fd71758dd692f4ef9a3f274dcffad14b9d61fd43fd17": 1
+    },
+    "scripts/era-bridge/artifacts/import-interference.mjs": {
+      "7ae8439a2ccd320053cb03d7f70fe252fa665955cc52e978efe08d8444397340": 1
+    },
+    "scripts/era-bridge/artifacts/import-known-spells-and-dagger.mjs": {
+      "3518ef72ca9428fd2e3cffb51aea6a8b9f2e6066eefdf4bb5289d981378bcb2c": 1
+    },
+    "scripts/era-bridge/artifacts/import-mass-hypnotize253.mjs": {
+      "390e4ead73fcbbaacbb3645c8bd31d1f99b66f7881360f0be87e2d9205897a00": 1
+    },
+    "scripts/era-bridge/artifacts/import-mass-spells.mjs": {
+      "a958acfa7411c4a2aedbcb7433def16cd8a177f2855c03a9cfcee678df37e0a4": 1
+    },
+    "scripts/era-bridge/artifacts/import-oblivion.mjs": {
+      "c9a72af15071a7ba4d0853edfb4bdaadd8cf991bedfeea82575c99ef1f511e8b": 1
+    },
+    "scripts/era-bridge/artifacts/import-opening-summons.mjs": {
+      "2f38c28e82e2f8f89518ea691add1645803549447eca6d9d7c3ac5d69ab45919": 1
+    },
+    "scripts/era-bridge/artifacts/import-opponent-morale-luck.mjs": {
+      "ed7712ca7781bab4e63878907b958c86430b7f12f22c40e32d947c5844b72138": 1
+    },
+    "scripts/era-bridge/artifacts/import-orb-chaos238.mjs": {
+      "40c5e6f3f4001b62e9d01b94ac6202771ae9d7d6394a25ff23c88eef190342fe": 1
+    },
+    "scripts/era-bridge/artifacts/import-phylactery-summons.mjs": {
+      "2f38c28e82e2f8f89518ea691add1645803549447eca6d9d7c3ac5d69ab45919": 1
+    },
+    "scripts/era-bridge/artifacts/import-silence-cape.mjs": {
+      "b94614faec1abc9a59e4e8bfc687f58773a63562ae30db40e76e96327dfda168": 1
+    },
+    "scripts/era-bridge/artifacts/import-wayfarer260.mjs": {
+      "1f41ed9f83cd2b0fc45c370d2824c66f0031c13505b7b4498ce6ca03f069145d": 1
+    },
+    "scripts/era-bridge/artifacts/importer.mjs": {
+      "4f96ca01f01d9ea120eb9b1b6798875b5afeb9405f010975510ddb9a2de5be8e": 1,
+      "d969953be3387aa87d1170938e18cf929ab8435e0b4e18d992ee4c7bb96edc98": 1,
+      "238f1b68e97a6457c9e555dea1e41e113a9287afba4f46782955a9f2bf9a5a9b": 1,
+      "30fa4df3dfe8f063b2cc0c9b921868998e4063fab0e9cf22f627a155287617c1": 1,
+      "dd4f1366aa60f381cc367b2c9fca8d2abc1a200e42fae687528e519b52a7acbc": 1,
+      "1fccd80bd2274a458da435fdfeb0a5b5d60f5c56fbe7f46c72a1658744dcfeed": 1,
+      "67156ac6b8a321a2a2ad41507752046ccbf8ac09b64188678650d99550bbae1d": 1,
+      "90f37bf17392e776e69fe04de698e5e91782952045fe36defebe4420846f6618": 1
+    },
+    "scripts/era-bridge/artifacts/install-conversion-prerequisites.mjs": {
+      "586eab7a0b354bdac1fe01a0cb61a247e79257ec9a3ed43fc7ca2d5537adff1e": 1
+    },
+    "scripts/era-bridge/artifacts/install-original-retaliation157.mjs": {
+      "e7d88fa1a021d40229197f6676084b6d9e19f60764a4e76dbc3c5b9b9f39b426": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-advanced-artifacts.mjs": {
+      "8141b58d607ba671ad83b749ea85369fd6eb2bc9c6422be1dc261a25cc92847c": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-atma.mjs": {
+      "be26ece1f877a9359cc2285c2c135cf56af9fb4489059079d983261227e7bdbb": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-battle-artifacts.mjs": {
+      "b744b4781890cdc14de3bb9717633547e4bb11e6dee05191bae48a3d3ef3ea5c": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-catalogues.mjs": {
+      "02ef9f2172075fe0c58104b0093f6d7fb09e69b762f33fa10fdeb4fec237ab86": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-conversions.mjs": {
+      "0bde2aa7867b0f4060a9a9d6106e2e3aa5a29b866c56beb91ba4329bf753bd31": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-eye278.mjs": {
+      "b54509532359c585f985b0471d7d0cb45789a98dd59123d3bf2a0957dfd4d944": 1,
+      "897b6b0eb3fa7a7f780730e574a5374d236aef7cb146d7a1ce937a8d17fb745b": 1,
+      "f11a83c693e401d298f64b2516925459e36b62482f88c82c9d0a1ed8b15f205f": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-eyes275-276.mjs": {
+      "91a4160de07b16f5591bdef49acb5f1af1bc8c9b25d743febff13c1c548d23a4": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-hydra-queen259.mjs": {
+      "63b6ba70763162e939081ab285315adf29691c3f3679ae0da26124e8cc7ddb62": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-interference.mjs": {
+      "976a5811dca675140497ff9d08f291d7ee9bc4e5bb6cbd0740d1a33eac2db5ea": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-mass-hypnotize253.mjs": {
+      "97b809a044f356226a4d3d099cfcee7f1dd74d606c751a1376edc1a009542334": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-oblivion.mjs": {
+      "33149b553a9ab244471918508c21608554c20dad0eb78abdfe14e112fe965aad": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-opening-artifacts.mjs": {
+      "d24c635982db9ddeb9efc8b4388ed1d6a5b4de2a104bb684f1aa3bf39957b969": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-orb-chaos238.mjs": {
+      "45acc37af4e04de9e62972eb41a3d5d25c688bedfbd420d04dbb7534f24e58b3": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-phylactery-summons.mjs": {
+      "fb5d1243bbfaa71e8247cf3c9e671301a27e30b2f53aef8c8045cad36acb0ccc": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-silence-cape.mjs": {
+      "d52fdcbc187ea12ae9917b4143d4d302173bbeb24539ba1e95d756237f2c60ab": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-utility-artifacts.mjs": {
+      "6873dd886d5d78b888a6498443ccd24bae63342c3fd94036cd27080a4d880b7a": 1
+    },
+    "scripts/era-bridge/artifacts/install-reviewed-wayfarer260.mjs": {
+      "f30efcd76ce315af1d8cb2dd09413821a481672f27bda88448f94ad0ae68da3d": 1
+    },
+    "scripts/era-bridge/artifacts/interference-runtime.mjs": {
+      "190ac30cfeac89182411430c1accb30d1b31d691554e9c2930258a2f11823ec7": 1
+    },
+    "scripts/era-bridge/artifacts/mass-hypnotize253.mjs": {
+      "0c1d866101cde3cf4f0da4758cd6140ebf61bb7820bc401ecc0c86b6d42aae6b": 1
+    },
+    "scripts/era-bridge/artifacts/oblivion.mjs": {
+      "01595bf3c75e16d332320c43c74a17fab6ee463336a1b82d533c7be2cd47dbd1": 1
+    },
+    "scripts/era-bridge/artifacts/original-retaliation157.mjs": {
+      "35e1964187f3906fbd5df968cb5a30ee2fcff726ccaa47cea16541035c26c769": 1
+    },
+    "scripts/era-bridge/artifacts/prepare-original-retaliation157.mjs": {
+      "116c728d4b30f45240fd2f4118b27522167c6e31d5bc442b9a42d11414dad839": 1
+    },
+    "scripts/era-bridge/artifacts/review-atma-associative-state.mjs": {
+      "925f2393fa5fb31d93e843c940813b5d8d08f7ad031e3eed839d58a600c9bf93": 1
+    },
+    "scripts/era-bridge/artifacts/review-mass-hypnotize253.mjs": {
+      "a3166ba54c30318384ec8d550b4023723d284d05ecb7e442853b1bfd993f4dc0": 1
+    },
+    "scripts/era-bridge/artifacts/review-oblivion.mjs": {
+      "c99f9a9cee0e9fb9f0ee02d9ca3098f87b4f12eaafbf4627f2e932bcf06d9cec": 1
+    },
+    "scripts/era-bridge/artifacts/review-orb-chaos238.mjs": {
+      "655cf8fa8a4701e1ab41aefc3b35ba20e52efc6e469b4403f2fcb46145042f44": 1
+    },
+    "scripts/era-bridge/artifacts/review-original-retaliation157.mjs": {
+      "466714371cd274b7601cf499b86f3d2ebbf01759cd0e5954adfb4645f2f6f643": 1
+    },
+    "scripts/era-bridge/artifacts/review-spell-artifact-cache.mjs": {
+      "1e1053fc206f43e44b043cc21c8f415d53b8387c512c63729e703cebd0cb6e38": 1
+    },
+    "scripts/era-bridge/artifacts/review-wayfarer260.mjs": {
+      "11508386f2f8f3df5024fc004959e3e17e522ea62f3f311ad70fe3cfab50cfe4": 1
+    },
+    "scripts/era-bridge/artifacts/runtime.mjs": {
+      "d2035bbd7c198a057e14ffd61b0fd5c61ef125322cf92009eb08c27058c490ec": 1
+    },
+    "scripts/era-bridge/artifacts/silence-cape.mjs": {
+      "25d191ad85db1a874851f4844ae89913ccb95668202baa0c65a513c165f3abc7": 1
+    },
+    "scripts/era-bridge/artifacts/spell-catalogue.mjs": {
+      "4f83950978a180e54bf839cb3b532a3c5edfb05311c5adf19fe2d04d6bb0cf27": 1
+    },
+    "scripts/era-bridge/artifacts/stage-dragon-eyes275-276.mjs": {
+      "a4a0a1424447b1b2cc3e165ab28c651dd8c71db3b99fd9da031fc11b2ba94c3a": 1
+    },
+    "scripts/era-bridge/artifacts/stage-eye278.mjs": {
+      "2049c54f79080792c08e3ecfc6867527941efa9a14625b8f352d72ec2c88544d": 1,
+      "50b35f26678f0972e3e6e3e0fb6af4d9a4446085ac8aa59156d76b19e691771e": 1,
+      "3d8e4af38b7d986a1b9af85c49659163b6ed59130c4a45c3bf7115f2e0d0b244": 1
+    },
+    "scripts/era-bridge/artifacts/stateful-runtime.mjs": {
+      "1e8601833b706b2a44ef9b7484aec85ed71320d729b285842a09fe93d18a90fd": 1
+    },
+    "scripts/era-bridge/artifacts/validate-native.mjs": {
+      "ab1dc2611628073ff1e1fb52dfc34fea4d642c9b3163897846a5d1b930b52b0c": 1,
+      "4cd177192f9fa39dfc55a487234c10903bfab1da8548c2a286c203ed4758c44a": 1
+    },
+    "scripts/era-bridge/artifacts/wayfarer260.mjs": {
+      "58588d696ae99adceda7df8a7fd90509506853360e1214b68f0d375b76411794": 1
+    },
+    "scripts/era-bridge/banks.mjs": {
+      "f595b116e61e8eda8df55fa64c04446f0d705e89b086df07dd5fef876b0cd9ca": 1,
+      "dfe1ef905c319f578db5c3bf3a91aa7a3161ddc7b588a0589ade36b78510b84d": 1,
+      "e4f58e787d76f11747c3565ffd14fbee9d7a954478e40b9aba2ee2ad04fd2783": 1,
+      "b518362b246479852f688a92b5ae77ea690acccac283a06474ec9f67867a7000": 1,
+      "a9dc5b771b4b3c574270b3eb67953d31fec3248f2bc33ba4fe8ccdf0308499ac": 1
+    },
+    "scripts/era-bridge/campaigns/admission.mjs": {
+      "93ec730ab203171718c109c836ca625b2deb70f24ce90a63f8de34b79aee9189": 1
+    },
+    "scripts/era-bridge/campaigns/build-admitted-catalog.mjs": {
+      "5e697ca4d88c5ff190d11a91626b85dbd513421186c4b57417502ad091a59d63": 1
+    },
+    "scripts/era-bridge/campaigns/build-native-metadata.mjs": {
+      "4c78c32a7c64fa57217cbaca82ed65faf2819979fb70ee61006ac42ace186125": 1
+    },
+    "scripts/era-bridge/campaigns/convert-movies.mjs": {
+      "6c2f734c779fb21749876e9328bb5d46f42312bd3708e812a085ee49adb8bc5f": 1
+    },
+    "scripts/era-bridge/campaigns/generate-demolition-data.mjs": {
+      "945fa39fa4f2df1e0753a070e7a5f8d3a328d8201353b4112e77ce4e1e42865a": 1
+    },
+    "scripts/era-bridge/campaigns/generate-fire-art.mjs": {
+      "28c4d6c92cb36bae65b2c622f4c25f984d54b41498b2da6e351b2f63ac32bf0b": 1
+    },
+    "scripts/era-bridge/campaigns/import-media.mjs": {
+      "27dbbf2e6537c939d377504c148722501a0b244b7c8ba669d1ab687ff11658e4": 1
+    },
+    "scripts/era-bridge/campaigns/importer.mjs": {
+      "34955191c1312b5ab04d71fa791cf9d99f6eaa274e2ab1a935790ffadd6535d0": 1
+    },
+    "scripts/era-bridge/campaigns/legacy-importer.mjs": {
+      "ff79e9b4ab06bff0caa9be6746bca20b25aa1e93bd4d74e7e868e6c4d12d6a99": 1
+    },
+    "scripts/era-bridge/campaigns/local-bindings.mjs": {
+      "4c16005505680c0af2a2af13a30a22fb76a56670d460e384a91b18633fcf259f": 1,
+      "8e1790222e024ae933bdefb13f0951e68b7ae6e2e112de5ff1b65f3114c53acd": 1,
+      "0ae2a6bd5fbea3e17e5838ea49674deb420760316f13a394da5e457dae1b8429": 1
+    },
+    "scripts/era-bridge/campaigns/native-compiler.mjs": {
+      "ca1ac5f7adfde7e7477cc471fc810b1598d99c5ff984c85a2a0d00c59530bd57": 1,
+      "ad01e330b7ac106829516fb68b9e2476c29f7660bbbcb773748a4df6b86110f4": 1
+    },
+    "scripts/era-bridge/campaigns/parser.mjs": {
+      "6480cb1b58a4b4ce50e3aa3362bf9399b1e5480ffc4e0782b3cebb0074fd6e7b": 1
+    },
+    "scripts/era-bridge/campaigns/program-merger.mjs": {
+      "66e41d9345d07a7fae8f9fc6d07b50daf7250a82c4b1416b138e30990b41ed36": 1
+    },
+    "scripts/era-bridge/compatibility/erm-inventory.mjs": {
+      "09a8070d27e6e028b8b9925f1557dd26067cc0dc26b64d84e8cd77cca26d3a3e": 1,
+      "9e288993007304e27dbcf5f62002895310e2bf9f58a643df9a952737db975453": 1,
+      "c99cd4d5a45246187304b9101c98415de8fe5dd8d80692af3d029d36ad5e43cc": 1,
+      "6db1962211614f947ba5ea00d2add54e17f7a4ab3eaed815f2c482abcf3069ab": 1,
+      "209c0597549db8dcdf5908d9cb1fd31e2e80110437cba9e801f2f7bb602b5d1f": 1
+    },
+    "scripts/era-bridge/compatibility/inventory.mjs": {
+      "f6739c0df5124eeb1602ca91b618b87ed1ad6b5dcaf638d5d238d1d387b5ce7a": 1,
+      "0d86417fd3585113b5269bc08fcc66f9d7b9575b58d6de4814ffb27776358567": 1,
+      "1329f40ec7d9e5cae46765ff671e8fa06bec6773ec8b91ec1c049d608e9018c9": 1,
+      "602e1d74d2033605f0b834e9325ad9dcaeb3ea2df41342c01a8cd86542a2f8bf": 1,
+      "bd66f1261a33ad43db075d50ceabeaedd822bce282196ad968b8fc82fd968023": 1
+    },
+    "scripts/era-bridge/creatures/archer-profiles.mjs": {
+      "d48d4b978512c98b438c4b20929a669a91902bbd381004943ceb61f6eb806cb3": 1,
+      "bcef3e0b1989647bfa2aa8b1a9899f7381e8557debffe06bf74e2a6d378c5309": 1
+    },
+    "scripts/era-bridge/creatures/biology.mjs": {
+      "0e5d82e722adee53b0466e01cb347270b80262696583e25d8175dda92bf44255": 1
+    },
+    "scripts/era-bridge/creatures/compose-reviewed-dragons.mjs": {
+      "adef18112ae63d5b0cbc7b200d42454f8b19920be9a5303ec2afdd970b017699": 1,
+      "049deee705962368a8c813d4ff029b6ee3ecbe2d6e0b59e380e7d81930bdc1c6": 1,
+      "3c4473c0210f88b426bd2b511bfbc7717d3ff67e0d94d639e67f638a8703e7fa": 1,
+      "056c110e1d075a16b201a80dac0d511462bf421f4e8d564e0fa13561d7e90773": 1
+    },
+    "scripts/era-bridge/creatures/creature-properties.mjs": {
+      "85eda19c590874b5ced243b5c950ec811c120e153433c425e331330c5cf64e2e": 1,
+      "8dc015fbbfb5ee6eec3e7dc793ac72008d031565aa9059ef218cbf5de256bd42": 1,
+      "593c52de29dac38433f0d5bd135dd0fe7f0674292f1caa913e671712701f80bc": 1,
+      "2a420cdae0fc4ed478deb3d4dd8d1e70fbab3507f88a1fa80e441bd238dab69d": 1,
+      "75e8604b4b10df82758e60abc9b761d3b4ff7d074c682c236a22a7b2ea63443b": 1,
+      "b7412fe4617cd6c48630daef09978640abfeb9c9297bd317b0bb8bb8a47938f0": 1,
+      "b63a743f8f9ff54af8a3826ec084b2f5c098c11f14b9cb3cb125fb6dfbd9ad75": 1,
+      "9c245575de3d331e0ef8dab7bc2b25667d70a7655e6781ce4bb5fa691e75c872": 1,
+      "5c01081701c2941dcc14d6486b7d37098e1706063cee9d18bf45506da1ddc16e": 1,
+      "555190131af64cd30f13f72d96f66623459203ab57f8c4f8ba6d6d2bda749514": 1,
+      "d3baa388e6b4df68daa6a2b10eaf00e1e3cddb4afd24d2ebe53e3d3ffa5f9595": 1,
+      "a1cd5de905a60c7ee80f509c19aa16b5a5754887185d0a5ae8edd8e24d20a256": 1
+    },
+    "scripts/era-bridge/creatures/crexpbon.mjs": {
+      "6743392b66d7caae8fc9baa01477faa22070c4cf3f1887a8e909330964ce23b7": 1,
+      "bb9f2729168f888d80e78e7e22b5e6b77af2a9da5537d22dbc01629de963b95b": 1,
+      "b971ef361b255be7d921b7a4be97a2a432667c6b4bff6c3b7a529a28b0ebc98e": 1,
+      "1e1cf5ed471df53b09bc4e0df101f88677f8ea256bee47b80df0d1edccfc6d96": 1,
+      "1a282dbef684233695c158f64752ca47f74527af93740927f1a2ade982121af4": 1,
+      "93888ab51d80df58d60160bb8630b13b05faebe89578981e0bbe3a76584ea88c": 1,
+      "535cae073f325210b423f5b2e68b4cb3bf4c469fc37d4fd720b02b94e1ae1387": 1
+    },
+    "scripts/era-bridge/creatures/death-blow-contract.mjs": {
+      "e11da2c8f485b320048f464d3ebd1766e22205cb6182080b84349344666f0224": 1
+    },
+    "scripts/era-bridge/creatures/import-chasm-dragon.mjs": {
+      "8583e331aaef75869b5127e66382ebe6bf87c3f94f2c135a5ed1d4ec55b5baa6": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1
+    },
+    "scripts/era-bridge/creatures/import-final-experience.mjs": {
+      "fc96436c613c1313ec91a044c8595353299dd86d2aa06b0379d1ebd4c77daa92": 1
+    },
+    "scripts/era-bridge/creatures/import-gem-dragon.mjs": {
+      "5a3d8c457f37b59cb613ba021f7871329cae3be5d5dde4aa23ec633cec683a5a": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1,
+      "b40110424b3f8b170915f014b5de7ed48e004b86a825cfb84f9f4bc987151866": 1
+    },
+    "scripts/era-bridge/creatures/import-guardian-zeus.mjs": {
+      "8dc74234e3719be8b925de25dd9bb12d0e552c1c1fa632c5183a5aa9bad7f52c": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1,
+      "939785a2d7a138ab61c040acbfa168054f2257b81432698484f7bd9ca026ae32": 1,
+      "df463541912a657740674449822143f12701bdc24251b7e11e8fdf721ff7c1d7": 1,
+      "3cd626aba1b1f0bcaed829143682bad684f29a09c4efc2f8e39f9fc18f529661": 1,
+      "f9d07baf67fd6512b31fe8da2bf306f9d455f46104cb97ee6bf1951b165481af": 1
+    },
+    "scripts/era-bridge/creatures/import-native-closed-review.mjs": {
+      "a345b02e51545582cc3caf333c724b883c58c736534ad2d08d5306a28116ad34": 1,
+      "3e3c24f8b75a97ea62ae4346bc98028f4505c2c4b3240e246398da0a017ed23d": 1,
+      "bf3b46c2e821d2612ff591e9a7cd95ce9b8d8b8cae158243bf46ee5447538550": 1
+    },
+    "scripts/era-bridge/creatures/import-necross.mjs": {
+      "136c234a05e37b9dd0e8aae4ad70eb1c20336ef755a5eaa14305497d94833f20": 1
+    },
+    "scripts/era-bridge/creatures/import-nightmare-hydra.mjs": {
+      "f8b9b13e720ca1155e1973c783d27a69f4c971d267b2a1b78bd5d61c831fa1fb": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1
+    },
+    "scripts/era-bridge/creatures/import-red-source-effects.mjs": {
+      "d93119da7d103b1a3be8fecec98b4377fc52b8cb41a33ac16f8d359be797a544": 1,
+      "86c1940de7ca89c33118ee89014a0d349c0f7a8a3d2e4932db5cb3799a31cf68": 1
+    },
+    "scripts/era-bridge/creatures/import-source-level8-visuals.mjs": {
+      "3660818ae1089271f55107346b6268d4e698bedb543b81f2b858e1123e0ca0a4": 1
+    },
+    "scripts/era-bridge/creatures/import-source35-review.mjs": {
+      "7a42a2292c873e24c5fcf77b4fa72c39fb8087a24216e59df7f065ca9bac2f6a": 1
+    },
+    "scripts/era-bridge/creatures/install-complete-crystal-chain.mjs": {
+      "038fb3829d558707fd3c449f54ae40a12f193452123868dfe581f672206b9d56": 1,
+      "952b4725321bfa3b3a48e392cb86d8e61b3758eeec77a0b300615caced7414c3": 1,
+      "3dfd378a4838b86365658e74ed0c17f8dfb6fede4a0ad2696c5f59e88f6e5ce9": 1,
+      "69795292385c244e7d9a2876282f4e680d38a7952253f0210b5b1c02040d3478": 1
+    },
+    "scripts/era-bridge/creatures/install-reviewed-crystal-chain.mjs": {
+      "3852d157110fed424d8abd1417aa08860e0eb021f7b13a845eab2cdf59691635": 1
+    },
+    "scripts/era-bridge/creatures/install-source-familiar43.mjs": {
+      "29df52d462492e7a918428445df811694cb9c2b9bc4b24d4466ae0b82a5b645b": 1,
+      "bf760491c89ea50fd45329dd539ff7d66afc5636acf0b2acc56a40252378e944": 1,
+      "f4817a66bcf232fe597a11369ea5ef7e433cf3980362eae684cfaf6757731abd": 1,
+      "3a392d952f625d379723fb2767b7ae1f9006eeacf23425b0ba911e92401d639c": 1
+    },
+    "scripts/era-bridge/creatures/install-source-imp42.mjs": {
+      "82035f41b38ca90c88bbd520ac1c4d6d4171a94c84a221cacd97bcd443b966ba": 1
+    },
+    "scripts/era-bridge/creatures/install-source-magic-reduction.mjs": {
+      "d4bcab27ea76b2ab9d13f1b82b32c5a240b8442028960f9415ecf53bbb1d1e19": 1,
+      "13bce659280a696a05bef825f34bd5f352d7e6b0e415b10185da5e71521ee738": 1,
+      "a06df0b8a2148aa6abcc11665207cc5a88766974e4e4cdf02942ac6453856b9a": 1
+    },
+    "scripts/era-bridge/creatures/inventory-registered-creatures.mjs": {
+      "455069a47d3a9dbae519edc562b21f6f13c4ca3aa1a9d8daf38ba4877b50cc10": 1
+    },
+    "scripts/era-bridge/creatures/native-closed-fixed-point.mjs": {
+      "ac77b6f97cc4d94d9c910dca747c4a2c669084b008677a318170c62620051a6c": 1
+    },
+    "scripts/era-bridge/creatures/native-closed-upgrade-source.mjs": {
+      "263721f0d1d0773b103d2c3f18a6877b06a1d1240a2a4c17794a361ca9bfdc8f": 1
+    },
+    "scripts/era-bridge/creatures/native-closed-xp-overlap.mjs": {
+      "275c7359e2ae728787426e19fe6bb00570f1a97ea27b6c9aaacc33815c2b7ffb": 1
+    },
+    "scripts/era-bridge/creatures/repair-fourth-halls.mjs": {
+      "10c4cfa4503f5b6f15ec4efac289f174cb2837769f766de7b7e2396d23a32a73": 1
+    },
+    "scripts/era-bridge/creatures/review-mimic71-consumer.mjs": {
+      "f2d9831ed820a6b12fa02d5edc5b98555ab7869087b420d92c09742c2f490ade": 1
+    },
+    "scripts/era-bridge/creatures/review-source-combat-gaps.mjs": {
+      "5c2dc50a8f7ba2683d2e0c8014b72a7e911b8107a153689b78ec300923083796": 1
+    },
+    "scripts/era-bridge/creatures/review-source-creature-levels.mjs": {
+      "c08a0269bfc8d72c76e17d89a0f38aeead29720f084d0cfbcccb180acf2649e4": 1,
+      "b827d6067044595e14feb7b3cdf8703cc43492b7b5438dce770de2c2bb17ec60": 1
+    },
+    "scripts/era-bridge/creatures/review-source-fire-shield.mjs": {
+      "0eeb769e864c214d9f337399b398c2c6f9d4b44f041227a9aa913f5d8e91f523": 1
+    },
+    "scripts/era-bridge/creatures/review-source-magic-reduction.mjs": {
+      "30f89ff8c84bcfa432870bfaad66d42cf01bee2c01576fd2e70d2063d5c1fd4b": 1
+    },
+    "scripts/era-bridge/creatures/review-source-xp-fire-shield.mjs": {
+      "99618c61f8dcdac1cb946884b9ecd1b650166ac4f1c9bb00e259f43523d3bf67": 1
+    },
+    "scripts/era-bridge/creatures/source-chaotic-dragonfly.mjs": {
+      "5b15405c170e197c80cb80361a9c2be4ad7209dc5f4c1bedd288ef690d321e6b": 1,
+      "f90717b0799968e68331edb45c9749f37e462a9512cfc909199b3e6e4d6f772f": 1,
+      "644f9c88124068c88e604e7dd4b72b2ce2a0bee81bdb9ad5dfad8a3a86f2fbd9": 1,
+      "ab91d10554658265ca96b76f71d45fb550b1e8e942b3154363ca7b066a13febd": 1
+    },
+    "scripts/era-bridge/creatures/source-experience-defaults.mjs": {
+      "81c935dc826cfaf2053dbefc57294af37ae657cf16236ee999b8994da34b979d": 1,
+      "7bae0cde933935a3cbb37686eb4b7b0654ef1b882b0c4bd612d63e55c66322d2": 1,
+      "08bf04bc574f28a8aeaeffc3d018ecc083d30d91c8f5d70bbee5bb9189fdc546": 1,
+      "40990df2171495982058e34a635bb1758d4062179cd535aad3ee84d1fd4c00fb": 1,
+      "59acbfb9cdf05abb797ce254972ec098cf7421349691b00c52a1eb5494270a8e": 1
+    },
+    "scripts/era-bridge/creatures/source-sorceress316.mjs": {
+      "340b7e5d40de52036684818d6b6eeab06f6ceb431b22f6244fc08e8767c49718": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-admission.mjs": {
+      "9cf7072bbdeee3f8d3d3b2e1d9cd8670e6f8e7847f042b9dbddeec6aaf73fea5": 1,
+      "f58c18fe096c4be579a5d691dd8b7f6fae1dc97740ca79c5e6f8815c24460935": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-cache-bindings.mjs": {
+      "e01853c0e4359b7bb1718e2fbe73eef479907074e4b4210e7bb2c96cc5ff94e1": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-cache14.mjs": {
+      "e667cbaea347aedb581a9707ec8ff70baf5d20f739ed8cdd83da017a12422e0a": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-jsonc-members.mjs": {
+      "27ed82a0b82a4abccdd6d5b370ed471181cd4e4a0e08ec95759e78e0e824c62c": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-ledger.mjs": {
+      "358503e8ba5dbdddf2c872b7f02f43765bc49ded1e927215428ca852d2104a37": 1,
+      "61126aab8417f3082d2d55e6eb115b0b6379b467f2cbe8ddac4912445f97541c": 1,
+      "d184f36c2aef3a0addd804365a500b2d47050cbb6f8b01396c84924c404996f2": 1,
+      "db69af9804186107797b1a20e479e0f90346fd69cf3aa96c0f87f7fb68924e74": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-migration.mjs": {
+      "ae7da40802cb41831c257a7878e33e93f3da3805873ba9a9530f831f7f18d2f4": 1,
+      "8b9bd27d01caddf4d900f68d0c9331dd02c79d8bab10dc49016fb91ce7427469": 1,
+      "a29c839c19b12da309bec6b9a0bafa1c7bf510d278fc5b98d4002ed7fe13b812": 1,
+      "e7a596cbda52674ea03265d0e5ee10bcc70a7989f7dc20a5859489852a61cf91": 1,
+      "8ef98642f7de52e49d345cf4e8835b6d0dcf1f9954931ec1b31957001948fc64": 1,
+      "17c13c2310b15d55558b3280b5d836a2b1c433edd5dfab4a39d62c3dd863ab5e": 1,
+      "4a422e2463433dd87723c21a17e9bd1f51ad82790e77f384fdcdee3706c6b264": 1
+    },
+    "scripts/era-bridge/creatures/source-xp-reviewed-rows.mjs": {
+      "b6d0e1c8e7f124067686f8c2e54ff663aef77fa6a059fe4506deaca1dbeecd0b": 1
+    },
+    "scripts/era-bridge/creatures/source241-proxy-policy.mjs": {
+      "0b02256a524adf7d4cdd3725c5e2b3cf35ae67a6d1f90a05f253805d242a7c71": 1,
+      "de0a392b3db0c864f57973d00febb57f81fe07260db3ffff6572ac4adfc80d17": 1
+    },
+    "scripts/era-bridge/creatures/stage-familiar-channel43.mjs": {
+      "d21747dfd76c5344d5b2e3c30314bb6ff7f7174a98a723268470f8765d53c2f1": 1
+    },
+    "scripts/era-bridge/creatures/stage-original-imp42.mjs": {
+      "c69fbfee9da08a9de77b2d5c66ddf783db156fc4f60896e37e7aa019245ca852": 1
+    },
+    "scripts/era-bridge/creatures/stage-source-magic-reduction.mjs": {
+      "fbc1bd12499f4775cf2c4cbc8dcdc45480bf11e0cc7ea21558e4fe5d2b94d82f": 1
+    },
+    "scripts/era-bridge/creatures/stage-source-xp-ledger.mjs": {
+      "bdf1ef6bc501712ca063883ebd83ec6583bf8bdefdb000b6a3fd256db929aa1d": 1
+    },
+    "scripts/era-bridge/creatures/stat-plan.mjs": {
+      "95180d75f660016449dc33a3978516f4d23eb4f2d44ac6f0267bcc5874284cac": 1
+    },
+    "scripts/era-bridge/def-frame.mjs": {
+      "89a7636caec3052c2eeb334361fa9a38ee3f626e734b92926424161a6a106e9f": 1,
+      "960b2d74bf703f32e742e8936b2b8e0d5b6548a091f2bb290b17f6100d7d5e0e": 1,
+      "8329617102b05dd6c2153f89479542af465379845469caf837dace20a55e15b1": 1
+    },
+    "scripts/era-bridge/erm-options.mjs": {
+      "c4cd2bf2abb4136c79473764d91af7ead0aa0d896b098a5c57efcd469196c7cf": 1
+    },
+    "scripts/era-bridge/erm.mjs": {
+      "de3871da989ee5d15aa08c52546c8a0154ebd17e508844181b1f8de5655c2afa": 1,
+      "34a2840e3e10733a1708a9c5da0fc486d98d9f4c8b5ac031b512736b4910bf8a": 1,
+      "ca73a1069ceb247606f247e2e123e580a2595390b640d4caead7ec364adb2df2": 1
+    },
+    "scripts/era-bridge/gameplay/advanced-class-identity.mjs": {
+      "8048e58f1fe6b77ecb50974d6271488074cfddaffa04d9eb57e8615684436122": 1,
+      "040642ba3303c4247298d8c1c28f6f9cc54f5ed39dbe8bf73c0f011e9a8de68e": 1
+    },
+    "scripts/era-bridge/gameplay/advanced-class-points.mjs": {
+      "8ae8a180dc65587906a2491bc8ebc2cdbd94292df936285aaf1305d6c3e6a841": 1
+    },
+    "scripts/era-bridge/gameplay/advanced-class-skill-levels.mjs": {
+      "96316c545d9036193fb32f45f48e2886bf70326e8133a9998e5e2ca4369bfb91": 1
+    },
+    "scripts/era-bridge/gameplay/import-henchmen-banner-table.mjs": {
+      "85710f0a8eb5432b6ec71c677d3ae532948fdfe79350d67da753b7dc64e679ca": 1,
+      "d4af65e803cee40cf2311233f1915d3ce54fe1abd81fb1948ae3c04d4980ff2d": 1
+    },
+    "scripts/era-bridge/gameplay/profiles.mjs": {
+      "92a0962ac6d8b09391f61c4e317d9b05ece3f6a8da4584f3828dfe8faddd4ada": 1,
+      "5c2414b8265d7fbcbb60bbfba7b9699e1b233d5a47fc62b9ee60514f755c6ae3": 1,
+      "11e95a52e9638be62974290ac03940bba1a91d92419f54d01719a18d9354e6ff": 1
+    },
+    "scripts/era-bridge/gameplay/reference.mjs": {
+      "8705a7d83e714101644e3aaf2cf9a04b4619b1a8f3b1e566a982f13d6a465772": 1
+    },
+    "scripts/era-bridge/horn266/contracts.mjs": {
+      "36dbed96b36e6831b122e8cedd31cc465a3ed39a208bd504951d350802b2157d": 1
+    },
+    "scripts/era-bridge/horn266/install-reviewed.mjs": {
+      "28434a717e1f8e06e13d6fb3d4b192f9a2e824c44a6f206a30e737022086a723": 1,
+      "9a755ee33695d97104ec68c4291242e2167fe39c060130dae496108b3408bca8": 1
+    },
+    "scripts/era-bridge/horn266/review-astral.mjs": {
+      "239f5fc2071151b2978631ed1f19b8677f42196bc40ed7330dbf77e489cd031c": 1
+    },
+    "scripts/era-bridge/horn266/review-clone.mjs": {
+      "ca62d4ea1f0e80125963d8bc094cafdf42c642d3964451b17b9f127d63ed2bf3": 1
+    },
+    "scripts/era-bridge/horn266/review-source.mjs": {
+      "ed4d3fbfc4a9cb398921f61f8ff837c0eb651cdc60e647be20be072ebb238962": 1
+    },
+    "scripts/era-bridge/horn266/stage-source.mjs": {
+      "bd3a36c6750cb84969aab3214658deb08127f40dc031c5174b3f2143bf2d4a17": 1
+    },
+    "scripts/era-bridge/install-source-necromancy.mjs": {
+      "4c1fc2203a55fc753f9edc9f433acedc822d194c726c42e62314651c08639481": 1
+    },
+    "scripts/era-bridge/objects/activate-adventure-port.mjs": {
+      "f1552b7ad4c52c87fa814e12b9946289674a562391ab0a7591b4a6aa88ff1bda": 1
+    },
+    "scripts/era-bridge/objects/bank-extras.mjs": {
+      "f74f23070f6b98c58fde63c3c4b59e313a9eef732a5394761e490e6f77dcc469": 1,
+      "8e70f2ff054f019a09de6df4660652ea358d238faf5de20bb893b47fcfa98f38": 1,
+      "5615f0a15e3b2e56421f6bb78b345da6f4e6a977c161456221c0b4a9e75b02df": 1,
+      "ca051bcc94dbc753e61abca9e7cf5712195ef2dbf9fecab6b0bfeced529ceb6f": 1,
+      "9aedbe37fb1aa9dbbf330ae18f653c68bfbdd27ae4e832184265d279fec8f48c": 1
+    },
+    "scripts/era-bridge/objects/bank-guard-slots.mjs": {
+      "4faf52877812ef634cc216ef20e5d332a7c8dcc0cf3fa789d3b2ff485691d5f1": 1,
+      "ec8a1ba6157bccca9e5e6407b06101f2e823ba3c59c6e6c4ceb8762ed98673e9": 1
+    },
+    "scripts/era-bridge/objects/bank-sound-policies.mjs": {
+      "2a082299963accc0ef416568a7313746228e073f678b5c268dfdf35758a06a32": 1
+    },
+    "scripts/era-bridge/objects/build-mysterious-cave.mjs": {
+      "e46b536d717bf96aad0ad8bbd94d142ebd3d3c4868e992f8084deff82fdfaff5": 1,
+      "77a1a571d84083dba6f69cd8d627d82b7712fb391e3d81beac4a2b4d4bfa3f78": 1
+    },
+    "scripts/era-bridge/objects/creature244-identity.mjs": {
+      "4fda371797f7731d8c55622c6e66d137ee98053b7bfd1903a5a3db5d9176b363": 1
+    },
+    "scripts/era-bridge/objects/importer.mjs": {
+      "80008da5f7f74897f34c42fb8930e7f24a4da295471bb2a30b7931e9ecdc31a9": 1,
+      "f90812ce5ad968495d1087edb801894ef11858dee65e1d16322b014e177c0123": 1,
+      "959f8f89509ae1600be4ebc79ea1622dae857e595623d948b8caaae910ca7b48": 1,
+      "9314bdeceb135d3c8a534bd079ffee01a6ee1ec297613951326149cf58bca630": 1,
+      "943a6a431780de6657f9bd7fbfc894747dedc656f1d08681b9363deeaf15bf6d": 1
+    },
+    "scripts/era-bridge/objects/install-faerie-bank.mjs": {
+      "ff4ef095dc1e36d9198a73fb829a29c5190cd9752186b523631dfaee26f7cb4e": 1
+    },
+    "scripts/era-bridge/objects/install-mithril-banks.mjs": {
+      "3b09829d55b02ae59bf6581d4e92eab420d6d60cabf862bb1525b4e4d97bddf0": 1
+    },
+    "scripts/era-bridge/objects/install-reviewed-banks.mjs": {
+      "3ef3cefcf39cff2dcf607a77bbb7b9e517ab4805b7f071ad70561d85bdfc35cd": 1
+    },
+    "scripts/era-bridge/objects/install-rotten-valley.mjs": {
+      "f570c32075c6956e53d8e409320bdf6e60ea6fc0ece4fc1f82b3f2d195898058": 1
+    },
+    "scripts/era-bridge/objects/install-seminarium.mjs": {
+      "52b7d27c9b8a235c1d37fc4a8d9dac8490f0345eea696f9ee9486b6780704e9f": 1
+    },
+    "scripts/era-bridge/objects/legacy-wog-dwellings.mjs": {
+      "a7b9b9c76524cb95d271be686cf8b84db1b3212403d00388c75985d69f2f4b42": 1
+    },
+    "scripts/era-bridge/objects/native-proof-index.mjs": {
+      "1b1072c6ca70c55e2fefc74b74f11e3a23a095b96fc32035386476920fa7277b": 1
+    },
+    "scripts/era-bridge/objects/objects.mjs": {
+      "13750adbc14cc253cc093f25e3e691d363cacc5088a60237729c52345846efe8": 1,
+      "1b985b318b97cb5ee3a191ccefc29e97ad982104f23fd72eb0c842789b2632f5": 1,
+      "b08dbce3aecef62129e57a172894cc70675bd71140ab608c65365186f53934f1": 1,
+      "644b5c63a6c53ad190c9816e68538565d3041e99891e7a481e06b12fa4868d4b": 1,
+      "48aff5e34e12a4b66040ab6e0e62489831b1b9b1eeab365022d8ace8e21e0a51": 1,
+      "8466d6310bfdfcbddb35245ef694702ea157bd04f4d172257cdd7f32979e7492": 1,
+      "094c25868024e4e98466aa77dfdebbaf47205f57fc3357699eab5256df8ba3d5": 1,
+      "f4e6c278e9a9d1c8e8c4a4cb8a5afef9c439fd8a073c3ca6049234c8018c819f": 1,
+      "bf23cfb870130f61c44e2d9538ad659537297d9dc89e4313b949c7edf6764379": 1,
+      "c2ba4be5a5b5f683e7dc583d73de3c37ffb64727b08e68087c14fb1db70783eb": 1
+    },
+    "scripts/era-bridge/objects/production-resolvers.mjs": {
+      "7a5a96d139354f411fba8938ad24d8248869cc59847baffa16b10bf9d2ecdc94": 1,
+      "1574035ea628a9c0a1ca56972138553039ce88389cde5e3e7a60e87fb08ad39d": 1,
+      "c73ff48d65bd960bc27268618c7606c90f7f8beb9963662d12c7abbc2298c64b": 1
+    },
+    "scripts/era-bridge/objects/review-bank-batch.mjs": {
+      "2b99c7d64f328341c9ac34b226b509996168a57fbf60477d2fc74f330c002b9d": 1
+    },
+    "scripts/era-bridge/objects/sound-assets.mjs": {
+      "dffa99f6c0c2c14f5ef3318fe509dcdbc6bfbe4f95ee553164f0f34591e40f43": 1
+    },
+    "scripts/era-bridge/objects/source-dwelling-experience-services.mjs": {
+      "881332fe712947ce9155d3d0fbbd9eb7a9d0552fcb641d08c31b8e6aa936ecec": 1
+    },
+    "scripts/era-bridge/objects/source-dwelling-extra-services.mjs": {
+      "b0723d695e51af8499bc35fa4b20d38636eceb5a6f3774c811aa04e484d8edeb": 1
+    },
+    "scripts/era-bridge/objects/source-dwelling-flat-health.mjs": {
+      "56c2c2fc4c7ed917076373643a55f5c8ff6cb2ed461c43e50c39038082cd5e50": 1
+    },
+    "scripts/era-bridge/objects/source-dwelling-services.mjs": {
+      "0a65282f69936c4eb3893a1aac7f53ab70aa50445cb1ce511086f52637dd1bee": 1
+    },
+    "scripts/era-bridge/objects/source-fear-aura.mjs": {
+      "bec520ad9ee501f25686baf52ed345ca61c41bb57136c0b9946ece3c163cc3c2": 1
+    },
+    "scripts/era-bridge/objects/source-recruitment-access.mjs": {
+      "885207d3ce0137b032d46513391465df54d79fdcf5a97983f87585b2154364fa": 1
+    },
+    "scripts/era-bridge/objects/source-replacements.mjs": {
+      "8b5c4993e5ccc6db84577a426928c526d233deeeae3ef777f4811c645fecd4e3": 1
+    },
+    "scripts/era-bridge/objects/spell-catalog.mjs": {
+      "f73de8f659d35eaefe3a936edf3ffd029bcb50b9793bc33dcdf1efbd3b817e54": 1,
+      "6e94ffc5235ecc0de447eb6588add16ac8c7545ae21898c43f3f6c4b0966f6b1": 1
+    },
+    "scripts/era-bridge/objects/stage-dwelling-closure.mjs": {
+      "8f85d8908928ca14fa5b805156bc82506321fd899939531cd6704171012b5753": 1,
+      "a57d2bcced95b0ea6e89477fdb315e69abfbf733d696acb706c9987d5d05efa0": 1
+    },
+    "scripts/era-bridge/objects/stage-faerie-bank.mjs": {
+      "15038361d233658691f931320e48b924edeada726bfaa20ea4933eda16b8ee4f": 1
+    },
+    "scripts/era-bridge/objects/stage-mithril-banks.mjs": {
+      "ec8c3a359b536600a935a5da5c15554a393e580f2214d7ced57f1c4cc4e28b85": 1
+    },
+    "scripts/era-bridge/objects/stage-seminarium.mjs": {
+      "8231d917a923a99a1954cc762d16c25769b7b57bd80fd4b7c70e0941795df371": 1
+    },
+    "scripts/era-bridge/objects/stage-six-banks.mjs": {
+      "af85771c75b381d37986ddcf8b0acfddb5e1bf1efeaaea0bb1c5ab618e1f01c3": 1,
+      "dccf9f736bc894d586068d4d1d1520c3f9c31d23bef014fc50a8ab213f0fc524": 1
+    },
+    "scripts/era-bridge/objects/third-upgrade-costs.mjs": {
+      "c6405e3b8fb4d4e322af085b41833ef09ba46dbc224987322fae4e0546cb1700": 1,
+      "959cfba6213beefba6026e9a782c7fd8287d2a50349c06cf59c8537da5f65a22": 1
+    },
+    "scripts/era-bridge/report-complete-source-scope.mjs": {
+      "0bf3d54e3870d7d156389280cf23a7854770c2cb6b8e9c6c25aed95c16cacca9": 1,
+      "1b953235eed3fa9f9fba1f3cba75a2a64c20672afefcaa6973d2fc75d435d0e5": 1
+    },
+    "scripts/era-bridge/report-priority-coverage.mjs": {
+      "053f9e2a154e468058f5ce584c6251be650f953907487d595d1569906f98d11b": 1
+    },
+    "scripts/era-bridge/resources.mjs": {
+      "993ccef83451856dc942ae1bddd56e34c18ee1c2220b1c888dbfc7f8dd46096a": 1,
+      "270b51ab9f98c099826db6f419ededcc8af0aacec4af595a38dd3fc4ce106e4b": 1,
+      "ca62c2fbc3ffd78862a56b18af3227dd95fef8ebdee732babcfbf965b1258e01": 1,
+      "d2495d4788dcddf5c4bb290058b55e0eaf8b28ade56802258904fdb3693d7a1f": 1
+    },
+    "scripts/era-bridge/roster8/artifact-prerequisite-sources.mjs": {
+      "e03fc97f22521078ea30df4793012081563f98298fc7c62e11fb5c7446f57a64": 1
+    },
+    "scripts/era-bridge/roster8/audit-accuracy-callers165.mjs": {
+      "525907df52ac1e2e844c3eb6590bf5af802812cc740d0692e45abf0cfa5fe1d5": 1
+    },
+    "scripts/era-bridge/roster8/audit-eye278-assembly168.mjs": {
+      "dbb4cd6f5638f3e44db8f87b3243b1cca4955778b81a754c940d7363c0abb2db": 1
+    },
+    "scripts/era-bridge/roster8/audit-eye278-composition165.mjs": {
+      "2034448d59ed99c2a5d4059561d3cce6a6f33ac0f5bb5d7458929b599e31461d": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial-experience167.mjs": {
+      "582e0b06a1a024ce1fb81ab31ebbab37bdb4efea6d2bd5eb16e3f624df76aa80": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial-moves165.mjs": {
+      "8322be7d035d0359c611d8df7e77eb255e2c7a15cc28e4e765a8f8ffb0357b1e": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial-shared-bindings172.mjs": {
+      "8e4d1b158024d546ea7644407ec5fc9cec28501be27b2206590b09e5fc31e6e4": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial-wait170.mjs": {
+      "0e8e0638a979eab8445a0fad4aa0653a729b987f5e483c066a7d3fa67641eee3": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial-xp-callers167.mjs": {
+      "77b67a0968f337304dbae1947074af98c4af5cc1a3cd58aa967584ba6488e895": 1
+    },
+    "scripts/era-bridge/roster8/audit-primordial346-firewall167.mjs": {
+      "020b7c3b0d134323171ea52f82b4cd6e61917a79d329d0feae5e0ea60f882638": 1
+    },
+    "scripts/era-bridge/roster8/audit-status-spell-levels.mjs": {
+      "18ca0bb739feace0f039716bb774e64af2b6cd2ffd7fe87b6d20a681ac079ae8": 1
+    },
+    "scripts/era-bridge/roster8/build-antichrist.mjs": {
+      "f47bf6def863d5c16474a9ee6401cb3c4b88416ae470597a4978a27fb00edc72": 1,
+      "155a87ca5738be2f06240fcfa38e71c8b5deb1cb37a6f1fbced0e4de91eb83db": 1,
+      "7eb6678e4be9fbdde6d578db8a4af29ff37575cae738365447fdab22c7c844ce": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1,
+      "2fdfe344826d5b5bdac3dc91af3cb3bf5e1eaef211240f7ecac81aa98fe56be1": 1
+    },
+    "scripts/era-bridge/roster8/build-cherub.mjs": {
+      "4e2fef011fd012d2214cecfc69f79d8a5e07cc7bfc3afb2c3a5a413bdc942fa7": 1
+    },
+    "scripts/era-bridge/roster8/build-eighth-town-review.mjs": {
+      "1b4049810908d02eca660846ca0c46579881ca642742ab0183c3dae7789b7ba7": 1,
+      "44ab685f4d61b82675cbffd92b4d792e7cdfafccec1c52153091b2bfd8c0c3d8": 1,
+      "fdb8f9fe2d8cc5161e89d9ba390cd7d0705e633ea26ca7115eeafc0a29fd56db": 1,
+      "1c91c4435ae5b4cb8a807a36082993665863063f81ccd5252e44a2cc85b3fb36": 1
+    },
+    "scripts/era-bridge/roster8/build-skeletal-outputs.mjs": {
+      "dadc7c292c47034ef823435d87361e784890cb2b1ff681c0116b000122ea3f5b": 1
+    },
+    "scripts/era-bridge/roster8/build-skeleton-angel.mjs": {
+      "e8683d406f0274df4dad9a2a7225bc32a547fdfc7bf082660ecdfd757ab78b29": 1,
+      "de9cc036241790389b355d96b12a83feefc06055744d990f71a58b4be0150ed4": 1
+    },
+    "scripts/era-bridge/roster8/build-status-policy.mjs": {
+      "f64e1362eba8b66e14697c2d31790c9cdd62c2b96cd880e79f247bea727b7d39": 1
+    },
+    "scripts/era-bridge/roster8/collect-positive-query162.mjs": {
+      "b2074974aa3ebfeb373687ee728274b9fee3111eea50662170b909aad77c7f88": 1
+    },
+    "scripts/era-bridge/roster8/conflux-source.mjs": {
+      "3ac03355adcf64462940df97eca4661959491707a11d9e57079995d153bab093": 1,
+      "86412da5bb6bccb53976a77c8a3a73d26c17917618bf35e693fc8143ece0f4f7": 1,
+      "cfc6ec71372ff7f18a2eba3325be6f82fd6da2b79741e74d3a6ac8dec28147da": 1
+    },
+    "scripts/era-bridge/roster8/def-frame.mjs": {
+      "ed88e75781b1660bc06b80b7c601d7dde1273cce35f419ce7afee74061f1e1a6": 1,
+      "12e964b5e4f13457facdc832856ab7bc1960bbc5367da171274c214376706c83": 1
+    },
+    "scripts/era-bridge/roster8/demonology-source.mjs": {
+      "34831537ea18af35a4d3e19073e7cf94bff9a94cf6aad4cfc3e06e47702ab3de": 1
+    },
+    "scripts/era-bridge/roster8/demonology-ui-assets.mjs": {
+      "2f319c5e1e7226d30724f5d0d808aca1453716d676317c1d1a4e0e841d05f8e5": 1
+    },
+    "scripts/era-bridge/roster8/dragonling-evolution-source.mjs": {
+      "7077d5adb17d05e97c34055671f3bd88327147c12eaaee0a6a8c44625c5067d5": 1
+    },
+    "scripts/era-bridge/roster8/dragonling-evolution-validation.mjs": {
+      "a93bca704d416c23d99f0fe681a514c589338fcf91f362c62b092f7aae0c7098": 1
+    },
+    "scripts/era-bridge/roster8/dungeon-source.mjs": {
+      "1d90176d28c28bbf9ce40798552412a67c6734f53fd99b258b641535bd624177": 1
+    },
+    "scripts/era-bridge/roster8/eighth-town-access.mjs": {
+      "ba298b9c0b5526768e08025d8f5352b398830cdbc35d9d991c0e7b782188fb2b": 1
+    },
+    "scripts/era-bridge/roster8/faerie-dragonling.mjs": {
+      "17a31ba90e2fe20f8fdb6a9649c7cb05a0c8bb65353925fb998897a3def3b1fe": 1
+    },
+    "scripts/era-bridge/roster8/fortress-counterstrikes.mjs": {
+      "c39fff00e2c12eab94c682b1f67eb0713949b947f03319a0d3a02cf65e7ecc1e": 1
+    },
+    "scripts/era-bridge/roster8/import-landing-assets.mjs": {
+      "ba3470a9268d91f5e1a89a1c3eb2604a500c2a152c2c6f7de878f479eb48cb71": 1
+    },
+    "scripts/era-bridge/roster8/import-roster8.mjs": {
+      "7156af4ae309de105c0b9b7c752fbb2a6964474d5c18b096fef1ed03db5c3b00": 1,
+      "73a0736d4a50186a6e1de1aa6b09a3657159391281172349792a1050a35cfdaf": 1,
+      "bad4d453cc90033ee1e33db4ce2a88e5afa509db6aeeff9351c91227f894bb2f": 1,
+      "5f0ffd9aa2439dd05b16908e738f3b02af0e44e7310ccaaa61c113f57ca695ca": 1
+    },
+    "scripts/era-bridge/roster8/inferno-source.mjs": {
+      "2a7a1e3ff6950b5ea3353122242bca1aac41a044070655573dccec144fe19ba6": 1,
+      "74e114d7a915fcfb08e9f53a19530a2643c7422a3780419702180f7f4fd1477c": 1
+    },
+    "scripts/era-bridge/roster8/install-conflux.mjs": {
+      "613036d6b8a9e91eb4ff9c9ed3f7febfc1ca931d768c58e17de96c18376c09c3": 1,
+      "12d66f8e2292daf6b17b64b9b2e1d1949b20b393c0fdeb86b8e40f18216e162c": 1,
+      "9e6486c4bd402414c38ed95ff20b8d4ec7cdde772ee57fa709253cc020f057bd": 1,
+      "6c8abb61854841bdb17db2410e40c050f1f42e48edbbf453d01394ac5deb5dd4": 1
+    },
+    "scripts/era-bridge/roster8/install-fortress.mjs": {
+      "d40032a70b353fd2e5613cd6feff6ac091fdbf1f598cda3d4e053459972bd666": 1
+    },
+    "scripts/era-bridge/roster8/install-mithril-golem.mjs": {
+      "d955ff3515d8e022e0f7f3f41a89f1925443f73d3a92df9eb712e81b25d369bb": 1
+    },
+    "scripts/era-bridge/roster8/install-primal-faerie.mjs": {
+      "589fea78941cef37077c579ac27e7fa08a3cbebbe1aeb8e2061dbf9be553755f": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-dragonling-evolution.mjs": {
+      "0467660b68c7902da75ff77a2aa3e0c231f8791f633aebfeefd8d30688caf9b4": 1,
+      "8023c047f27b38fa05ac25feed9826fae5212307150e3667ff91a9084713db2d": 1,
+      "799a6ac392c69e63a7646b0b59d126de3192b19704cabd24bcce323f3ab9ac8f": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-dungeon.mjs": {
+      "dc5b7fd8dceb089d952697b0ab390da8b59b0237ab2c36a9ec411357523512f8": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-eighth-towns.mjs": {
+      "0d9674f48e9a0c44f6665ba59dff9d3037d510e3598946aaf372efc4968495cc": 1,
+      "3809464bf2951063f2e72c6d37e226b8bc6b0eab6a19f95c930da6cd0351605c": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-golems.mjs": {
+      "27c137d666950578611f11dbbbe4399cab9a101061183d631d33ce4dbbe2eefb": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-inferno.mjs": {
+      "b3735205f7629761d158a3d17a1ed95d3850ecfafa24e9a662608ee8269cb474": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-neutral-dependencies.mjs": {
+      "90e6f5ed50078c63dd5bb1c6ea38dde71b78a5805a749087f5a829f8dfa0651c": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-pit-master.mjs": {
+      "94d4d55e227d8db80a554946ed36b9431f911b042433830df5c1f3058c9902cc": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-primordial.mjs": {
+      "e03b81575e88cf58823f2cfbb9be4c06aea953582093d5c816ec2e8796d5f504": 1,
+      "a68a695dd4d411a17c098753b7691c07938b2047378fa67546d6fca1587eac32": 1,
+      "3ed2b327077c330fb2921195271cea45b2438b2071195d258d031bf97ab821e5": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-spirits.mjs": {
+      "f3068bcda8b2810f51faaa2b0f56b123f1b0ec68121653ba70531fbfca9eef51": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-stronghold.mjs": {
+      "653d55b103449d34a9aaa5bf25d1dbdc7d1791c81c930b70f83e9c58a587f5c6": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-sulfide.mjs": {
+      "fbf9ff2cc7dcfe4e2eee21bde383b872deb0e8494fdbab2a96f5bd7242f345ba": 1,
+      "cb7d9923a24bda277b941e0647d9bbb3d26d608d261448f1eb3dd7086bcf9e44": 1,
+      "ffde054a0e4bd89ed2392cda8aa5c460e801d4a23e3997c57ffd024bb0e5849a": 1
+    },
+    "scripts/era-bridge/roster8/install-reviewed-templars.mjs": {
+      "ffad3cb86140c432a5f9683378b76ca53dd575585461cc27e5a2b5a9670517a4": 1
+    },
+    "scripts/era-bridge/roster8/mithril-golem.mjs": {
+      "134c9666ad686d0a1d61bc12dd6fe1c25e969a461f582a91cf3a3fcef0c4c212": 1
+    },
+    "scripts/era-bridge/roster8/neutral-transform-source.mjs": {
+      "3622a7436688e9dda4be68e7029a01bccf3a8efd1d51557001e352f88ad3a66d": 1
+    },
+    "scripts/era-bridge/roster8/prepare-inferno-resistance-assets.mjs": {
+      "ba98672541eaa20bc98b5c4c2a0cd41a78022426d9255e28524804ec72ce9519": 1
+    },
+    "scripts/era-bridge/roster8/prepare-pit-master.mjs": {
+      "7dadee4c8146233ae32f65fa63164c32372bd4446ec83e3925a216cec0a9a6aa": 1,
+      "4b0915116053e633694bb382e54ee5e7a251cade5bf11b7497f8bcf4bb8b1b6f": 1,
+      "1aabdc32b100a569f6d3b918d6b5968ba25a6b02f266db0956bb2797a70293f0": 1
+    },
+    "scripts/era-bridge/roster8/primal-faerie.mjs": {
+      "d365d09237ade9e9d7f9b622de9c8eaca86e85316b6e7ac7c1c607b8a3cdd5b4": 1
+    },
+    "scripts/era-bridge/roster8/primordial-source.mjs": {
+      "04d3b398c4831ffa0968ae307949f7c2127d2df18bafcb812f17a98ece67663f": 1,
+      "1679c2a9626028c1a7ec3a1a9615bd87645830b7d0307c92a8c824e746b6a103": 1
+    },
+    "scripts/era-bridge/roster8/review-conflux-source.mjs": {
+      "126fcaab5b4389553367e92d7a506fc9722b14f1a0f20a2ae2284942bb5433f5": 1
+    },
+    "scripts/era-bridge/roster8/review-faerie-casting-source.mjs": {
+      "3d57086fd51c526ced8d4003d9c46fd1078e39b0875beb0a016c106285d63ad7": 1
+    },
+    "scripts/era-bridge/roster8/rust-dragonling.mjs": {
+      "4badaea43a0c3d6fcceeea2909f37f568d4f976fa5109fa7e7375a71fe18d2b7": 1
+    },
+    "scripts/era-bridge/roster8/source-biology.mjs": {
+      "57f0f8be731b2858e6324889714a02eccae42de0a036ea2c58133dfa4a17ec2e": 1
+    },
+    "scripts/era-bridge/roster8/spring-spirit.mjs": {
+      "afad499940328cabb66dde2d3e8cb8852b26d945aa907db48af7acc76394624f": 1
+    },
+    "scripts/era-bridge/roster8/stage-artifact-prerequisites.mjs": {
+      "f67526c1f18d867318ce9ff7328ffcbc079a86939aa5f432ae43bba5401cc3da": 1
+    },
+    "scripts/era-bridge/roster8/stage-conflux.mjs": {
+      "51894b75e90501afc3a922f7059ac629bbdb1b5bcb1c81a25bebfceaf7824bc2": 1
+    },
+    "scripts/era-bridge/roster8/stage-dragonling-pair.mjs": {
+      "a5b9b82db70df1876550054c25a63de05cf9d27af1792171a3af457e3f263f86": 1
+    },
+    "scripts/era-bridge/roster8/stage-dungeon.mjs": {
+      "cfa4ace187ee6cdb98bba91da66e03d184471111d5fd55a1b48c60006103eb40": 1
+    },
+    "scripts/era-bridge/roster8/stage-faerie-dragonling.mjs": {
+      "c4f016ebf3722d67e6b93fb06f376f903b45809c7aeb2744fc7bcc45058925a0": 1
+    },
+    "scripts/era-bridge/roster8/stage-fortress.mjs": {
+      "c2514fb722ff0af1a4d05454927b771434148c9f2deaa299f29ffd3ac256c220": 1
+    },
+    "scripts/era-bridge/roster8/stage-neutral-dependencies.mjs": {
+      "2e638ee3bd0f8fcba0e27694672dd7a113679d395ea9c9b6e8b32192f759a526": 1
+    },
+    "scripts/era-bridge/roster8/stage-primal-faerie.mjs": {
+      "debca6ad5dc681cddfa296f954d7e9fc33f5ae5c94f997d67946ebbf0ccb188d": 1
+    },
+    "scripts/era-bridge/roster8/stage-primordial.mjs": {
+      "7b98b6c80c7478418d5f346454ec7d7f2940bf2e4686323f50c91252039c2d67": 1
+    },
+    "scripts/era-bridge/roster8/stage-sulfide.mjs": {
+      "7a354652c8e5049eb20b6d31f029929b9b03c5f6d1c94233a89a7e2ab78f40c0": 1
+    },
+    "scripts/era-bridge/roster8/stronghold-source.mjs": {
+      "a6b3013cebda604b3ec3d0f33db6dd3271488c12de9c9b3ed4daf03ff330a7e0": 1
+    },
+    "scripts/era-bridge/roster8/sulfide-source.mjs": {
+      "a5f6f90869cb283c5accbbfecc9fa651ba7bf7ca57cb783b1d3d60fa72534202": 1
+    },
+    "scripts/era-bridge/roster8/templar-caster.mjs": {
+      "0d2e4cd701aedd63ed2919068348c7fead74366e2ca3878fb66f13d0230c2598": 1
+    },
+    "scripts/era-bridge/roster8/town-access.mjs": {
+      "404659e2326a785a60bbbe068be667af613fad71b56c9ce03a9d868a0e0d0a0c": 1
+    },
+    "scripts/era-bridge/roster8/validate-eighth-town-save-proof.mjs": {
+      "5e4cab8b4f73d49467132622bde114ec12a93be0dc8165223bed43530b031fd2": 1,
+      "495f1d6dab2140da2f03fb32fe846396afe2621be5c2437b99405fa1c7398e12": 1,
+      "82b578a68f1a4f025aaf51a9241e209b2fc46924d78e7da37868036d4711f769": 1
+    },
+    "scripts/era-bridge/runtime-policy.mjs": {
+      "2d178badb891eb4162f9998a6bd15755acf863b62593d631cfc61923f40b139d": 1,
+      "e8694270454fbf344ff870af696b65ffe49f34dcae4becd15b0bc515560163a4": 1,
+      "2b5dd33949e42563ed1a9c96ba7ee12e007c3d730640e128a7535dfe5d3dcdad": 1,
+      "22159743f34da37a3448c9b9c2265f644f5bf7372d5655cdaceb6f26a7cc08d7": 1,
+      "3fd72e072fa587b1deab32e56b172b17fc96378fa1a63ccfc66ab54e4c0c2b1f": 1
+    },
+    "scripts/import-ancestral-behemoth.mjs": {
+      "5eeec235e464b4a43d5820d697670e44537f43ac7311e4806cfaddaca65a83c4": 1,
+      "1dd743d474d435990c57373dcba7d258f81061eb7b56a6fedb03821d686ff40d": 1
+    },
+    "scripts/import-divine-phoenix.mjs": {
+      "b9338ec9b48095a7cbfeb35824060c7e9663a2f075c7beeac4e5cb8c5999ee42": 1,
+      "72592f2bb9a05d0601a6f0bedaf115073d5f393d352068c2e48a641d180d77cf": 1
+    },
+    "scripts/import-tum.mjs": {
+      "bff11a19ccb18ad3b6b8fac22c78b33c49b2b09e03ad2aed21b4dc5868d0195a": 1,
+      "2e62660823ef41ebe0ca74764ef8438075c0a15386caab11aa618d6dfd2d3233": 1,
+      "342238c35360251114358b5d659619865e347fa43c446264d924660198d91383": 1,
+      "db0da37c9cfbbf9a8a74282362d4591e02f74a2eb46ce0af724afaf5ea31f27f": 1
+    },
+    "scripts/import-ui-native-texts.mjs": {
+      "0090be9dbcd7edaf43fecda2584bc16e5f2d7a31dc6781cbe17df76fb1e901af": 1,
+      "a0b69fc20af640d7b354508eecc7498b2261c6bb4d5ff65251579b40c6695063": 1
+    },
+    "scripts/localize-goonk.mjs": {
+      "2cf2094dbcde153b5357213764a1d2772b337db5c1e403bc738e70e392406f58": 1
+    },
+    "scripts/pack-goonk-hd-portraits.mjs": {
+      "d8d015e2134ccc636c01e5aa7c0f77e5067357bb9d22e6a574d8ca0fa5e2394e": 1,
+      "257cc7cd1b20a30707d739483279e0636ca405615ed624e7cabb942e6328df9a": 1
+    },
+    "scripts/page.mjs": {
+      "fcc568a2749d8f7bc1cddd8eff43cd79decec2cb6e1f7d6ffb719ff1f0a68ab9": 1,
+      "2b5020f9512b5845e1a5b566de97b6a933b033d5aa040155da27834be8177acf": 1,
+      "841b1c1d3726af84c0d21e682b6a04c4f2a410a2f31b8b13f1bcb1ec2e82a6a3": 1
+    },
+    "scripts/script-policy.mjs": {
+      "270426dac4bfb999489adc6d22c7a345cde03631edb1aaaf4aed68a276c7da12": 1
+    },
+    "scripts/verify-asset-transports.mjs": {
+      "e941f442cb81f774f6f5b49a12fddd557dc916e13c961b3435fe93c909403c55": 1,
+      "588b71d8c33cfbf63622b86176df1b8e1bf0ce9ed99c25a4ab225cabf466b358": 1,
+      "ccc9c04deb28f55031f378e20df963fe593ef8d380e9378a2cf050536208fd59": 1,
+      "e8eb74281cf3f550eb23fbb5ffc611f0899e962369e6de7184e64cc346d7de67": 1
+    },
+    "scripts/verify-site.mjs": {
+      "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1
+    },
+    "scripts/version-runtime.mjs": {
+      "da7597aa115ec72ad24773074e30497db7dc60167788050c1ada47d7abc7bd8e": 1,
+      "3caca0aa74e52a9e892af8a792aa824dc3e1853bc13e15d5d0a02987f9b1b02c": 1
+    },
+    "scripts/wasm-constant.mjs": {
+      "685fdb4bb958a0541b5d49a67813df2013701eeb175a9e2dbf035314d3851dd1": 1,
+      "680159dd53e52e5dc96b181868f8fa18c6f8940c54021281c062b859278557ab": 1
+    },
+    "src/ui/components.mjs": {
+      "7cd16bd650055000bb2548a8dff309323fc66ab036f4082a8cebcab694bb4a01": 1,
+      "27145aa2b49a219b9796ec6aedeb2f2566d5838a1d194fff598033381e6b7726": 1
+    },
+    "src/ui/control-finish.mjs": {
+      "3ec673b8901cffa3d02c7cc8bb2ecd64a28ccf02ec0a9c44950fa9845346c2a7": 1,
+      "7e71d93078acc88a950c55674507479deb776e06ef96ce83b4d6c64b5f5ec319": 1
+    },
+    "src/ui/game-component-registry.mjs": {
+      "e2a5682fde1b98f5979470c3b05b08178e7680c2b59c0535c15aba12c9bdbcd6": 1
+    },
+    "src/ui/game/recruitment-battle.jsx": {
+      "1c0e0a60fede2eb036a6c8a92996b4f1fbc1b1d5248d006e9069b32974a16bda": 2
+    },
+    "src/ui/runtime.mjs": {
+      "51aa5c7619895e2704347727693c6503f30b83e4dd7737be8610c00fabe7b151": 1,
+      "98881a4fb5c7e6f00b75737d131f7d53517c37b7ff17718d599b6500fcc04df3": 1,
+      "35ce008dc505e23179ec8bb0d8f7ccb11652d61e11d7c24f51cfa298dc61fd0b": 1,
+      "cbb2e6e4a7e01418425d9cdfada486c22bc25478d8cc2845774d124e234a8281": 1,
+      "12013d70f033f085e88b305d57019c747093cca7433fc0214becc74f21c4db48": 1,
+      "2bc50fa7dec5ae4640058ddc6588e78ef9d40ae16974bc7ac1ddd1c8cca865d0": 1,
+      "3b84ee0ff4a973a781dae0a097d5d77116c15fcbcdc4bcce235716c34ca86876": 1,
+      "830cca9b7cf3a448735f0d8378a9aeea53c19cec3a0f6f42387ae6784d80ba08": 1,
+      "6bd53690495b9f594e6bb68f716488f019a9e57024ade65c11f638f04097650b": 1,
+      "0b1258ab8ab51d08c810af77796dc152f899ccacfa9675cf95a5abf3b6a73881": 1,
+      "5ee69a43cd2ca9b0e5c2bd05c19f3ff91b44233db8961249bcd14300aa5d382d": 1,
+      "ed602f0451749702bbde07494a5b10ace54830009dc4dc673f10cf2c499f8446": 1,
+      "699e453fac30965963b8e09cef26ad3bce206e5a71dc217a511da5f36231b800": 1,
+      "497999b73441a2ed9110454ae2f565ac4acd07f9bbe2ba59e0d3d1182809abae": 1,
+      "dc391cb699104411aa86ac46454c727ad9d1dd7d368d2050d5a80ee42242d260": 1,
+      "a72cfad12d66506635276fea3588dd74d1eaa9ef1a142417f401da1b3cf91606": 1,
+      "f0525e0e0b17bcd74b4e1c27fbf367c017f009a2ee213ff02d3736fdf1ec7113": 1,
+      "c35b3e262a7a00331e01d5bc5f0f9f9c5fc2229d9c2c990239e138fc249b191f": 1,
+      "a2308a447a3032787731f31d4a9c5ee400210d7da7c550cc83313d894f9b3c36": 1,
+      "012fc3e2f4346b27f6d9cab024c73866d990db5933462b4ff2b74fab94caa350": 1,
+      "75890f6ffbb5c567d2e842e8d8ece4cc7ae29e92bf367f85a830393df6be7a38": 1,
+      "e1c2db98b6d6aae18cf4e16db374faebe80f74f91f90c2343dc68d577068d24a": 1
+    },
+    "src/ui/split-button.mjs": {
+      "db87b104bf0665dbf8331ed83cd191369bdc2e341c02b32e5d037090f64eef3a": 1
+    },
+    "src/ui/theme.mjs": {
+      "287068e7fab4d720ca00c7bef360b205fe9452e5cbea93e9ebd692dadc934bd5": 1,
+      "e565f3e91aa103d09fd0ba9f5db56707ca75120acd7d5f47d22584e63c521894": 1
+    },
+    "src/ui/upward-select.mjs": {
+      "274c9e2be68e556885c89ff1cbb6e878db51a64e79a115c1c914087b719a32db": 1,
+      "35760e08addcbfe18f379959e6dce7c8dbce8f2049f35c36ffb428bc50826743": 1
+    },
+    "src/ui/vertical-tabs.mjs": {
+      "fcfbec66e2f80f998dc4a3805da25e530060011e068bb831e43e262453078685": 1
+    },
+    "tests/battle-siege.test.mjs": {
+      "50e7f1f5e55188bd05b567f759576ce47c8fc221539086ecbf4e82fcf3101f9f": 1
+    },
+    "tests/creature-power.test.mjs": {
+      "6a433354eb0266991ec794dedb7ee9d73988551d06675a981c144afd27794c46": 1
+    },
+    "tests/era-adventure-recruitment.test.mjs": {
+      "e3dd9529b9f98e23fb8b36c4ebca9c8ab099620ec3740e9f5c22a4209a733f40": 1
+    },
+    "tests/era-bridge-objects.test.mjs": {
+      "46c11985de9e79cf617401888a8461c2826e0de0b4d69da9942cc037ce7f2855": 1
+    },
+    "tests/era-campaign-local-arrays.test.mjs": {
+      "567138c34ed37ac91394fef21b15770768521fc3646650e0e0ab76bc9551594a": 1
+    },
+    "tests/era-campaign-source-execution.test.mjs": {
+      "21da27757ad84272ca6ec5f80636995d5e0310cd3d588d184e187a4db3f9fb0c": 1,
+      "4841bcb1e093b2a965a4c84f10139e852dcbba2bde07678fed324a39978f4976": 1
+    },
+    "tests/era-compatibility-inventory.test.mjs": {
+      "f6265f9d303df5d58b9a9011e41fe3be9f1a595c0cfaf28525922574dcf0b995": 1,
+      "8a0d7471dc53bc7e91f069030edb2e64c609373cb12c25cde36364c70bd4d6f7": 1
+    },
+    "tests/era-crexpbon-fearless.test.mjs": {
+      "a1989cc2a6f9aa56e8f4dbf6d5383c8836db063b8294eb80f47fc51c6f2cafac": 1
+    },
+    "tests/era-dwelling-flat-health.test.mjs": {
+      "89795bff9fedd4941311385a44bae294da80c792ac577161b8280d91daba0ca8": 1,
+      "f9c2329391300b3b613c57799accc5b07d102efd1094b479289515f3747785e9": 1
+    },
+    "tests/era-dwelling-quarter-damage.test.mjs": {
+      "5270fbade05669aef89c079ef0cc9e6d0abd39da1df2b457f9700b398bab9381": 1,
+      "8cf85dbd86416f2f74d0d4e375489bbf7caba3d6305d83f6da05bc0202e43289": 1
+    },
+    "tests/era-source-clone-lifetime.test.mjs": {
+      "2986b6e367f40a11b37e1280dccf79a4d1236b49c9e07557a38c068c69f1ddc7": 1,
+      "4dc66b131303d7829e57fd5e066a5bc10c1bc08ae72bee698d362e9ee5206df8": 1
+    },
+    "tests/era-source-recruitment-access.test.mjs": {
+      "fe6630f5e4de7eb9a28632a1e6821c231ea7a460c6fa69777cdbb57fb34bad2f": 1
+    },
+    "tests/era-source-vampire-clone.test.mjs": {
+      "c6c707328fbffc073d9c575fb3ff22c444365faf61f705da197319bfa5cc1a23": 1,
+      "a666a030458f7d7f7f59b71569feb1cfaf05e5747999e3f9cf4ab72f11cb069b": 1,
+      "d53b4382ca4e94f0378b7a0920ab0a33a06a3154755b86247400e82d992f629e": 1
+    },
+    "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+      "106f1929c493e6c597b6b1f4c1c680ff666fcd0ee655c1545c45db8df0675385": 1
+    },
+    "tests/game-storage.test.mjs": {
+      "d098e77660931a98892f616bee8b9f2e9f56b5c18c69248d24b63a4429c0113c": 1,
+      "830185594e0af56f4aa66162c40d6c520a03c0c9f5d56e4784bd819744401ad1": 1,
+      "fb9337523a7f13f6328e88b00cdb9303a4d7cca7f6c6df9ded1c009366ff7e5e": 1,
+      "3e2c8d9b267d8f439502314222910c699406cb0ccfa96207f888506fc36e4ed6": 1,
+      "a3934bf0bc904fe6b7887dcf6a1de9653342e9418212d8aefb6ffdcb89b3f6e5": 1,
+      "0002ff6b5b75030c3a1dd313dc54714a1ae9292dfbdb7711178328335c108563": 1
+    },
+    "tests/goonk-animation.test.mjs": {
+      "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
+    },
+    "tests/goonk-motion.test.mjs": {
+      "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
+    },
+    "tests/hero-transition.test.mjs": {
+      "2b99b00d4b2c063bbe070747cd2b560a01c5d67696284d444977fc587b95a450": 1
+    },
+    "tests/mobile-viewport.test.mjs": {
+      "6fe9fb3ba5b8a40af9c1bf0a2632e690a9c23908f4d9627c643cef39c997df21": 1,
+      "8794e75daee2096d51a6a9c7e6eb9dfd86f5801d1b2305098deb0bc6c2b98ad6": 1,
+      "347306f76486bcbdcc14ca2deef140f394064946b8b55f88f4e2241ce00db874": 1,
+      "f812a675e3e7c3d687f78a293d9842d3595619c2d892141bc5acc696a9f0ca8d": 1,
+      "c4bde72a5132027f65501db2d91f096e96f9e30e8ad906c8a2988180b1e83b16": 1,
+      "b3dea2df7df6f7ad27c412d0b3f4119d9ec955bcf325cf5ddd4a006486286752": 1,
+      "f7f44469c35f998d11dd5f077a27de48dd7cb08e2884f45f24110abd0eb95f12": 1,
+      "750f33ab017f9dc03210340102378f93b61a26daece505d0425010335dc8ea49": 1,
+      "685066226197faa789043e098bd00ca34bd1878a5055ef263db43e2e0e85eaac": 1,
+      "7d88a84559ac554af9d896b9fb50f854be23cbfe6274bc97732fe941a4dcd4bc": 1,
+      "569e4ad531da3b1a52d9641a593bf5142a44be48b179701a13490a2ae4761c71": 1,
+      "6ea9e65ecd39be77da3d083dd4f1d40211826778380e5465b47ca5929fb8d74a": 1,
+      "284c35aba1405124ffd1e80bca0b375816a9551d426999615a011cb1042f99fe": 1,
+      "4fa4c5e5c9507accaaf1860f5f6fd8d47687d97f50603be0ae051aecc6b29490": 1,
+      "baf305897929c134856842e51b32f044f76365e5077c416cc97adc72a09d36e2": 1
+    },
+    "tests/towns-stabilization.test.mjs": {
+      "ecb57e2a8cc10acf13b3e008633eadc2dd7efd1a62120611b22e61d847c34b1e": 1,
+      "64fb95f43de4e8551bea899d567de744b603356cc0e2dcb596a78e892b4bad2a": 1
+    },
+    "tests/tum-browser-fixtures.test.mjs": {
+      "80a6592243fa95f306e4c8aef50950bcc9e15ee963d51ee537d56699898bfa40": 1
+    },
+    "tests/wasm-constant.test.mjs": {
+      "49986e33fa68851ba608382f3fc5bbdbd44c17cab099c0ee7f2d8de11aae0cb3": 1
+    },
+    "web/army-panel.mjs": {
+      "88c4ebb48419299618bb604825cb0eed4e95f784debcdd03b3566e75635879e7": 1
+    },
+    "web/army-transfer.mjs": {
+      "4942efd1a18b36bc00bc2d89ed4d86431326fd27b850e8f8be0448eb67a5e9d5": 1,
+      "65e08921b5b1a917713817a087d94a88bef0398dea57d23824cd2ca39f52d69b": 1
+    },
+    "web/asset-cache.mjs": {
+      "892646d3a006e4c09aee3f61629d121e7a7deb79d6dd41375d898848e75bd1f8": 1,
+      "62a1b75ca60c5828f110a7738d13d6825718927fe2814008708c85a093ebc1db": 1
+    },
+    "web/audio-recovery.mjs": {
+      "ce3ea5d808fceb9540ba3ea077f87dbd0a38d9b8dbc091905e50f6b5b0b45057": 1,
+      "93499f3cce0c9cd0a928c14b66fe2e4502166e5705295df20fa70a1a0d302055": 1,
+      "6018139f0dcbf3cdd3723c81e16343a7d6dd6324ac84c10a8d31847a3b6fcc71": 1,
+      "9061e0278d16d2fcf95711ebc2dd08c3ee4919ef54801542fc823b0e939b45e4": 1,
+      "520af236e8fb98c916f8076dea75b7a8a67c0404309a6dc96011a3ebc6e3bc93": 1,
+      "f7263e4d3bb012e852de2da9bd48f77f8e977caaacaa47e8f5723efa6f0d328b": 1,
+      "3c4e48c6e10c44233f4d2f4f47789f7a419317a792c5911655ef4dcb7b8c9e53": 1,
+      "fa840b762ab93fd7d98439e3ba8e3b94b704935f6268311f37cf0d897a34a264": 1
+    },
+    "web/autosave.mjs": {
+      "3279ce506a5eeff37ad6cd1e9cbccc940fafd471c81f9042a3289f8de80fe46f": 1
+    },
+    "web/battle-action.mjs": {
+      "bb30b944c2d7c0857d6acdf0d8224ddbcd8249a93978a9c4f4627a71ae89f652": 1,
+      "6decfb4eb111e6e7c8b33061a2bea115293a656dfba79fdd9878caea0673368a": 1
+    },
+    "web/battle-autocombat.mjs": {
+      "b2631d9608dc434a39cecdd6425219551e9b315510b6e4efabc3bd0f00bc3b50": 1,
+      "e346e0ebcd3b60fb323aa41673e0ef1ce8e25bc334f3f35881f5cd17709eb510": 1
+    },
+    "web/battle-controls.mjs": {
+      "d697b4cdd9aae8de53a6438b49f098a50109c046d0e7337a10c138ecba48f314": 1,
+      "b2d11fe222365ec2f3816b7bb63d7e8d732ae4878f925d21014b2f3cf3465bc5": 1
+    },
+    "web/battle-dual-view.mjs": {
+      "08d84fd3a784106a3e9dd2eb18be83eaa66060c55ab635cea9cfcde9d1cb90bb": 1,
+      "8056f88f4cc28f4b2df7a8b375fcb729b694a2dc4db1c9c4ac99e8820d9e57e0": 1,
+      "107e416510edf4a80667bf7d0ec2cf6ebffcf52c41762de31341f684c5fb20db": 1,
+      "3fb639a35833beda2c3e98e7e60c6faec8468a0816fed247834cbcc543ae0c91": 1,
+      "22f65fe2e69968e8a30381b4bfeab44cd168ddeb1f7929e677037fd36290466a": 1,
+      "72dbc8a88bbbf9cf80f34b2a9b84ee637e9bab547ccdbbb5da9c12afbccc5cb5": 1
+    },
+    "web/battle-floor.mjs": {
+      "9d61b283416c72ca2ac2db017c4e1d07aa7e982473aecf290396cd58f1202b89": 1
+    },
+    "web/battle-guidance.mjs": {
+      "2134b62c2f75c2cc37747d4dd50d4268a48b4a91c8a184f1556071e46d9a97c6": 1,
+      "c8c19f50fbf8e98e01bfb1a59e89d7b15e81331ec5bfa31e159abfe17d6c6a17": 1,
+      "18a2806131fb05e57bf5eb7058e63a977b7e0047bb4113fd5beeb9a88d4ee67c": 1
+    },
+    "web/battle-scene.mjs": {
+      "66e54fed3b0de6c5fab54a4b16743fe8bfbf1ffe1e63b011122410b6c6d9129f": 1
+    },
+    "web/battle-siege.mjs": {
+      "7779e03933901db27f27aa9d6d777ce89824737b9bea607ca533c76245602d61": 1,
+      "f5db7a60fd7d37f7879f1b7a43f37217c3f93bac72946a998439f5d53d78041a": 1,
+      "5ef0156c64edb0ac880b4e4a503ff62bcab9eff5ec3cc1577112b943f7b028dc": 1,
+      "dfc55f780d9f8c7986d9b9933bd823eb3dd9b85228b3135715f07243def11bb5": 1,
+      "520b78c4996ac4c45ae1633ff090820b72f309c373056fdcde09fe3452a92175": 1,
+      "72dc5e666a073cf9459243285011c09c31f6dd2b5f6378dadd20acba0368c1be": 1,
+      "99c4646f013a64c4bb397286adff04eceb12790ac53ec661ec4da4187fe81df9": 1,
+      "c86978eab362f9dff2d95cd6e4c2103919f741ff0bdd607d7caeda5a387a7066": 1,
+      "090aba6ab45a68d7eea0086b9665321d172a3a09b80188fe008e3f3ac0891c27": 1,
+      "ad8f2c3b4acd09183db0b361462060abca25991b01e513f031a438794525f71c": 1,
+      "1917f15d1d90ab05e2f0692d4e63bbe53d1e0a042b0484f4fd230d8ffc0dbb99": 1,
+      "b132222d56508de83c033bb32984011e0dd87ad0740a38cad132356afe83d686": 1,
+      "6817277c25362c026851da12d0c67d6e8c078dceebff3d0010117f90a56a9fc2": 1,
+      "6c656f9c4c2f005dda766eff398ea24ff1d523f591e1df5a436bf97a59570dcd": 1,
+      "48882ee1423ee8a1104d4ec7b1dbb32a618dacc5675ed4a4415116d5d40965f6": 1,
+      "d753cc33bc77975c678d644a4a044da1f286a6e0c12c2215ad253ad89551c633": 1,
+      "97891882e7912dab930c60b21f49ad785df1667fbb9b6b7bca139402390dfd91": 1
+    },
+    "web/battle-vertical.mjs": {
+      "e4482763b985b1e7bc9d851f01d9b87d8d774eba0c53b533dcb44ba6997f3390": 1,
+      "fe7ba4f018f7eabb7111b547e9588b2e6da9ac3c54ef857610ffe0860a53b409": 1,
+      "90906d5ff9dd4f65ac193732296b08e114bd73b93c1bafb8f0e275a720430e9c": 1,
+      "747fac6dcdf208c75561db200dabffec2bf0ea7dc9493d399b93f2d0d601ab21": 1,
+      "1c9e75c7bbaaa3b584d494c9853630b68ab573ce3b9ca55a41703b62e091c754": 1,
+      "04583a139819a5d730b48a7eba4d434ad8f46a19bf609f67d9c1bd2cdb1d388c": 1,
+      "145f2e55078107c0217c4643e00b9359959745f98998eb5229e315a557a1a885": 1,
+      "825b699427aa0e339b51dd323b93447a40d107c64743aa1a58071558b2ecd351": 1,
+      "948effbed56b0f2c742f173fa2116c7607512da6f19f9fcebd35890ddde2256c": 1,
+      "f392d3ba5a16d792561de9382821788918e037c49c9c36efa1920983d2c341d1": 1
+    },
+    "web/boot-screen.mjs": {
+      "0aa4c78b4a22e1fb5ac65d665ecb102529859a8c9402ffa72eb4351dbbf98fd5": 1,
+      "329823d4fc0c45c5a049c27fd1304cb6678fb2f599480d08bb68713a85027877": 1,
+      "30593b475255325c2e945f8f2b6cfceb93ee4ac05904a1c04baf4bad3775279a": 1,
+      "5c18edac1ee970d99b90e04640c8da505201e1910ed9167029b4df5b31cd1e24": 1,
+      "fe110bb80592628b3e72185f8d5a6d1f23a21bff4bb215c725597c21227ebd76": 1
+    },
+    "web/campaign-media-data.mjs": {
+      "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1
+    },
+    "web/campaign-movie-data.mjs": {
+      "5202c92fbd2f83fbc75364db15a7d4a2efb2958a4766efc6832eefb23c6db324": 1
+    },
+    "web/castle-hd-portraits-data.mjs": {
+      "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
+    },
+    "web/cheat-codes.mjs": {
+      "8e38c7b351bc0ae7d7d761947bedde2e41cf1079f55670922f40ba40b249483a": 1
+    },
+    "web/coi-serviceworker.js": {
+      "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
+      "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
+      "df2fddfbcd4f8b7eb5fd2b24f6573d09275b4c6ab0e193739c7552a52e92a445": 1,
+      "79558fa20833bf4bacecd69d23cdb48a69a2275a16541ac302106adc86c90b16": 1,
+      "18472161d2954d697b4250dd542cc5364e90baf5b04bb087d67a96b771fcbe93": 1,
+      "99a89dda7587cc0b89c06e440664dc79df4dcaa3cf27928f4ce716234c8e367f": 1,
+      "4aa5d3736ecbc488051d80b3b2076e91fa27505da957c60437a2fba3441da2b8": 1,
+      "1518aa7c7576fd4268ea7453a3fa42398334c7dcb1a7239d5644f2637b4e000b": 1,
+      "8bd0ca776dc4e8b106c13ef66915ceb60bdf7f07fdb895b8635ae770fbb8663e": 1,
+      "f5ddc5fbfd40153e060b959135318cfc90d07ee13846f05f4e037a269c05f14f": 1,
+      "2cdf46424ab780482c12109b839306b27b2963fee5982513c56ebc08c1cf3ca0": 1
+    },
+    "web/commander-tree.mjs": {
+      "be6ba8b5981859b3f6686d974916c7b185936a85453dfae78206cf11a94583f8": 1,
+      "7dd1f05d8dc8c76221bf0fdb9f0a2fee3854d7115281c4bea9efb15379d7f38c": 1
+    },
+    "web/creature-advice-dialog.mjs": {
+      "006f090e5b13f84392253afeb056c3854375c76fa6e10c757471345571298bd8": 1,
+      "d852f6d035afbfc9f4e26ece8613d74161b1f3e8ddf642419e1db584a313f35a": 1,
+      "53909b43e81d1c1ef5ee376af7a83ec6c46b112b18986e9a5e4cf9589638ab8d": 1,
+      "099f79773e0474baaf88764ffe2bc5963eec04e39494610b54a6b5439b7fb0f8": 1,
+      "9930c0cef0c158cd7c380f607bf17952ac44b4b6efc8950d3df42a28e80d825b": 1,
+      "80c6cf010716a4156d7ae225b89a8dd03b3d11dafb9f87887440792436b9730d": 1,
+      "a4bc67707b27ff5f63cc2ac701286cbb64a40382d185d6e20ba8bef497ec459b": 1
+    },
+    "web/creature-combat-profiles-data.mjs": {
+      "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
+    },
+    "web/creature-exchange-advisor.mjs": {
+      "0c971d7b2f46a499009602cde3a90d6a0933afc6606a6302f614468d696dc6f2": 1,
+      "5eee467fc3a8836173189ddefbc2c6fa857f5d3fb6f308ee5efa5d91313c4be5": 1,
+      "3fb0d5b203bbc14ea97afc29b9f31e92c4845a69658b0650870a38e1094e4fb3": 1,
+      "99e5375a8f5429f35f7174fae32572e3fe4d5f55cdc2c9ebda0f0c81a93d4cf2": 1,
+      "74e17f60f84cc69f9beeb6c645e6f1d0bc89008bccfd53c3d33bac3a309075e6": 1,
+      "05457a31e6d818185dccdb0df853f3586b4e97299f06a8d32be42641ebda7339": 1,
+      "67c5aa71e2491b0fcca8fc84c6cf2dbbbc14e76f4e3dbc6d63ac53f23c3fc502": 1,
+      "dcc5803bb0730e56e935c35ecdced5d247769f461ccb9f2c72609ce27e2ca524": 1,
+      "228c958f82d1e713a81707c5a74cc4c46008030772fe234113754f94cb621a3c": 1,
+      "dffa6a5003c87a7c9cf93fbe196356c0bcb4cb86f3c2a3a7b8adb74bb46c6950": 1
+    },
+    "web/creature-portraits.mjs": {
+      "1a7ffc04587b4f0b5f5b2dccce103bbdb07da3b3b29c0e076cc4ca4b7906f868": 1,
+      "6e0025d0f30392405ee10629b2c820381b95bbd49b0d2c6bd3aea1cb88416c32": 1,
+      "921591c291e0c74e4c50ab99ecc93a292271dd0e89d905e255a5b0760916ac12": 1
+    },
+    "web/creature-power.mjs": {
+      "9b2497f32ba4c1975266a160e9d6aaa65d64222b65a2736c292187c6946c1bf5": 1,
+      "e849c771a3cdf635f96fecfa35050e2c895737bb02cfcb9baee3d110a817ef8d": 1,
+      "de39d19a931473288a3eea0096f3c689828f0b101b9257a2e01379411f34065e": 1,
+      "1a5abfabbc258f53fb150ff2d886de1d14d2f0db22eb756634b033376c3a400f": 1,
+      "0c52cdfb08ec18797f34dc5a716f1ff356b520d5d66343a73bf192274a7a8176": 1,
+      "717ff02606f538ea2da8200f34640b0c2c2fe35d884085af9a0c7d4e2ec4493c": 1,
+      "f16964cc72fa6adc1ee85132fd3d4995cc8211bdb3c1e8e9d7d5d3d4560fc0f7": 1
+    },
+    "web/creature-presentation.mjs": {
+      "0ab5f11d871b0096f91d64d867f5f9053785a0d939f3982fd5adb0f718edc662": 1,
+      "b2db1198f1aceda805afa18f3d21bc1aa019941ad95c3039841ac6d475d57e25": 1,
+      "c42c92524a3be03105bb00910e915b98b52dc45284798e74f2c3a33ad898be73": 1,
+      "ca6c7a9ebad957cdc7935bb8a0ad0a227f9e53c4f2c3948e906abb3432d38a4b": 1,
+      "73fcacaad9472bed33f45084bdc03f9af07904b656bea0b1f941bac16bb4fbbf": 1,
+      "c7cff1aab4b7238e2b18739c4da9515144ea865eed6863f57697ff2d0d823cb0": 1,
+      "07afc1ecf2caeb2e12e196242a4b93c3b903a9d016e23733d40ea304da75a159": 1
+    },
+    "web/creature-preview-source.mjs": {
+      "e018c1ad8a37f5a55700dc4cda7af7f0bb2c3c51b7ecf0ea09019c24ad51d485": 1,
+      "964e6815a61bd7dc1f7f230c1859658b35e66214da6dbd5c8a6c0ae5d22c515f": 1
+    },
+    "web/dialog-presentation.mjs": {
+      "031688d5970a18ae7aa4dbd911ffea249562d021c23dd7da6bbaedb49490ec2c": 1,
+      "d5e37b5c1e00f80cc963600dab3f55214a01b5cea4b5a61658feb6fd09b220ff": 1,
+      "a9a9db13f6c6d27b59d452872525f46934019319662a44b2ac6b653703cfd153": 1,
+      "a9709b4559ddfd1db05611ced012589a862cbc0f506a82a75d91c521f85a004c": 1,
+      "268b0d23545dbd8808cc1cda4b3c9e8c0cc2023a6cb2880d7f7d10de2ac8a1e1": 1,
+      "5b1a224fb4d2d093552cb0930d574a7980cd18be2d3a9f86213231b78be4896f": 1,
+      "d38b02f4199db6e4418c781682c309225e683fe0f71bb683cb680292e5f2135c": 1,
+      "ab1d27d044b3ff61afba903ac2d3e4603dcf416a4740dc1d54af206957730daa": 1,
+      "1f1e97ee4bc8a7f128ca14afea1718fa1d1d68475ebb5b5e5702d7c1dd65aca8": 1
+    },
+    "web/download-fetch.mjs": {
+      "6f9bedb6086f0ccccbf0d17eeeb408dae005e2b47418c192c546d917ae49c27e": 1
+    },
+    "web/engine-startup.mjs": {
+      "fbe3766b36896c142493d4201b93e1b3ad5b7fcf890dd9ed03281e5fe1cc20a8": 1,
+      "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
+      "76ca8475a0f9b81ac4533a63eb76c49c36a765270435ec6177b7263d267a8b3f": 1
+    },
+    "web/faction-hd-portraits-data.mjs": {
+      "46419ce2cd74ad7223555cc0e1dfb66f9313b87da5a8a94b15bb2991c6f71608": 1,
+      "8c4c36fb7e23c441a01012caf0a457bea112d9e77adaa5e7805f85a05cc9f7c5": 1,
+      "2357239207f015576f93989c79b13a7254216e7b7e9cb0750383bc8369ed0a1f": 1,
+      "9ca8a072ae8de9f980ef03cdba7af833a23cfdbefcf5a132e327312d9aaae21a": 1
+    },
+    "web/game-mount.mjs": {
+      "08b930db73a7c36499da69662510f6761ca4a3d618af1fb438a06229edeee055": 1,
+      "33a9ec864ab8baeba64794556a1a4a91e6a2f5fc9994e95489c016c53b2c5b0d": 1
+    },
+    "web/game-storage.mjs": {
+      "7c1d247136609a2170de16020cb0cf9afc1574b1dbdcbf6e8accd6c284b63fbf": 1,
+      "8604e7da4b3bd2270b14d033e47f60b119373ba3197c910458b08b5f632a6a3e": 1,
+      "6a2f8def7511e962879d8c6150852be9bada0789cc76dfdcdd4de064f8ba6afc": 1,
+      "3f978cb500b3a37cba171a3beff80e2317c6b475ec8e6f4034fd2705696ab690": 1
+    },
+    "web/game-text.mjs": {
+      "ffaa26134fabe60c485b8ecf21728d5f08caaf2f086f007c954317225c17df1c": 1
+    },
+    "web/goonk-hd-portraits-data.mjs": {
+      "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
+    },
+    "web/goonk-hd-portraits.mjs": {
+      "6d38a23812fc1422eb0c38fe2de817e32f850936a39e8dee216a78dfe7f07cdd": 1
+    },
+    "web/goonk-hero-portraits-data.mjs": {
+      "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
+    },
+    "web/hero-equipment.mjs": {
+      "6d16fd8f4a0319d7302f8ff3f7fee821ecb46a2e0bb36bd1cf9aeaaa705847b3": 1
+    },
+    "web/hero-exchange.mjs": {
+      "008c671761be1bd49dd841ae2a74fd43ed14cea78813146a88779d98e9b09fa6": 1,
+      "c2826e5c2cc2965872e888741be4b7b6a46e41ca8329858683012c3b36eff11f": 1,
+      "3d79e970c9f7294a6d6e2957497f249790cbe61963c817344e545abd9e4e45b8": 1
+    },
+    "web/hero-movement.mjs": {
+      "d661f8af9dfc4002eb41ef6f8bd2e4ce37a65d9a16002215c537a987e885f92a": 1,
+      "b9683b838e14154d046f03d7fe903dc9e7ea86cba8dd7874c18ebb8b2a09a5f9": 1
+    },
+    "web/hero-transition.mjs": {
+      "d16443e40b245cd105ced48fcc98a140a3b940a64267b81d20e3950f500cccca": 1,
+      "c6d2a6df6148938ba05cc9ad7a1267c210f44de61e27c62fe3b253f8662fee5d": 1,
+      "82960815018229564450e402955cc11a4ad8a4a26e42d598180905f4ebbcb88d": 1,
+      "63770314ea87870e166b156f7c10d1519fe016ee6f48e76773ccd4f03b7c671d": 1,
+      "f70a342a0b0a60a5cb8c7b3fbfc88529047ad83ec3f5fa847dd88cb6319c79cd": 1
+    },
+    "web/hosted-match-create.mjs": {
+      "94447055460049f203419bce54e55f2ff858eea40639e8c65ec923358e2d2907": 1
+    },
+    "web/hosted-match-request.mjs": {
+      "728c12acf57a5e52e53af1cf55ed0c3a0207844f18de376ec9c05fbc33dc1bd9": 1,
+      "e7cf053043ae6f57f4240e2306807282940888a7149b1eac7035480c465160b5": 1
+    },
+    "web/hosted-turn-notifications.mjs": {
+      "8defa0a40d0054f4ea4143bd07914e6a1cbeb4c61fbb843653fab0374d53bbba": 1,
+      "5a712c660f86c17f84d36bfacd7ea6142d43e880aec0f49c218e158e2568781f": 1,
+      "8347b402f24a1bcae7ae53706411bcc55e405760e3d0b5e7f739659bd1ec76de": 1,
+      "127673ffb31c95241e07ebcbc243176f79dcaf122f742fc038bd594471e36984": 1,
+      "02dd5c4828ba1d9e7ffdd34f2c8e5579fcd7ed6a5a65fe33d3fec43001226673": 1,
+      "5ca15342cd9beaedb03e4f38cc6aea6a73c3b8c9737f9203c4c93459eea63396": 1
+    },
+    "web/hosting-bootstrap.mjs": {
+      "fc5e62ace58db49383a2c0ea904ef952bbfab6f81f4d96f59826620bef5101a9": 1
+    },
+    "web/i18n.mjs": {
+      "45ffba24575b9d7c2b289e7aa3f2a4ff41ca8626529726e43ee65cd0d6c90a3c": 1,
+      "e58e41403b28ba425d7db85d0a7ff28064d090739a2ee24a1beac2c60ce5abc5": 1,
+      "4dde614c7e69ae3d87a0073a35efd90c5e01bd64271ebf5ffedc496e2d647d16": 1,
+      "2f44044840fd9197314c3724aca43c37fcdc5975ca3b1983723b3849f6d2086a": 1,
+      "a76d22616a2faf404adc65371d7c2695fe2a03a574a3e14a6eba1fa94352e5d7": 1,
+      "8929acf3526e7b819fc2d877119ab105f07b92a69aec649fdcb2d3040bd6fb76": 1,
+      "650d10cbd8571d71c564315a2a922e340b6fc4ea5cead78dd68176883a54256f": 1
+    },
+    "web/image-outline.mjs": {
+      "6f4c70333e171eb53deae4497cf3c0bc169bf040d791a93680700888003f9b2a": 1
+    },
+    "web/install.mjs": {
+      "d39c703a505627196d99367cc9c6c3e1734e5c6d7fd55f60070cbb63ad888ef8": 1
+    },
+    "web/lazy-assets.mjs": {
+      "e8448a55f128c9d5f92bd6f09dfb6e679fb8bc23b585b20b12466baa33f3d430": 1,
+      "87d66721b5b1f6a47abd2cdf3e9c010ce1bb9594b637200c862edf5b261a95c8": 1,
+      "51e9d38c53492006e4fbe6ddedf7d728728bbddf3707755db4e0facea6b67e55": 1,
+      "35963208c9d947511764fe21ca7f6f3d94c5648538962ce299bfd44533ece736": 1,
+      "03b7b82d2d1da20ba1a745d2bf80172b6803df5b515444528b25a1c944aa8230": 1,
+      "2845353455d9dc14097f31629113ac73ac259ec12db37e3a2a796e09d0eabff1": 1
+    },
+    "web/loading-state.mjs": {
+      "771f43564509b12d4c696e8d79932ec457bcdabf26e4a41b31d6f3170f7d001e": 1,
+      "e538d2885b742fcdc2d3888df8f0983d7866410666c72dceb69e7114371d9a4f": 1,
+      "ccbe604589d829297aa0f166769a4a24c83b73e02826d7aacfe18643b0460ecb": 1,
+      "1d82f240c207d8119c0a6eaa34fe2ac0c46815e1196589a2f3bf5147bf0a1430": 1
+    },
+    "web/lobby-choices.mjs": {
+      "6d3a5f45d952efd0ab6f49b24543dfad1695376dc63fbb3aa3255578469cf130": 1,
+      "121accf473d9be9117ffe49998a8fbe4dad736ecebd1b1b6ee18889448ecd500": 1
+    },
+    "web/lobby-options.mjs": {
+      "e8d4ca40801dacb88df1a510eb662e518427867c1ced28ebe06686509d7bbf1c": 1,
+      "e1a198da672f2f69cdb4126c75dc6d6b3a1fa9480a3c58ee067740fdd3541ce2": 1,
+      "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
+      "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1,
+      "699bbd8f9b1959dad36c4f1f24191e2b3990c0a0a044d00deca6f10ea28eda60": 1,
+      "d7f08311590d475d0ff7d57d30820a0642b06f9a52fff498376866a65e9288e3": 1
+    },
+    "web/locale-state.mjs": {
+      "c1b2963e81dadcbd268d31b3885da603353169cde644910ca606e9b288ba7bf2": 1,
+      "22715543974e7f39823259e984aa29b13fc20df47bc4c10a790652bb6b7b9738": 1,
+      "001c4a194d648ac17c82c5a449a0000815e5ac0721dfbebecb5fc342808ef081": 1
+    },
+    "web/material-select.mjs": {
+      "090c8abf07c18af6095538dd708f8ffc0cc0d578ad4ee9d787a84dcb592537b6": 1,
+      "5e3d77b5bc49d2bc3625d912c3a114d00aa2ce643bf2523fb26dcc96583620d3": 1
+    },
+    "web/menu-press.mjs": {
+      "b3a138c1a9cb6034242526cdb09b06211e74b1af5627ff2fe1fa5fe4962536a2": 1,
+      "1e3ebeec6e8f834724ac0f2e68a9cb25f84b40f7b23dc01e0213427ef1f1d7de": 1,
+      "3c13d92bfd1557b0d36475d88a5565d127f73db08b5ddbea45579b21b07bd7d4": 1,
+      "f3f4698e5e51976a5630f1864639cfa146a33ddff8d8768a7ad20178af5a5599": 1,
+      "fc365825f658d68aec3ee7c43f6a618145dc42ab960d17e119d1256475e8ea65": 1
+    },
+    "web/mobile-layout.mjs": {
+      "1ddbea848987bb6b893cad092978aad868f6e7956b6359b8466e97e7013c41da": 1
+    },
+    "web/mobile-press.mjs": {
+      "b0f2018b94a879c1343b9ef14e02b607ac7747eaef44863ee9a45b0320b61d0a": 1,
+      "dfda2d561d1d9d9a1e8fbc7b3ea66e08a359181742c1191056529e9aa369b97e": 1,
+      "a743252cda8573232932497db4331726c66070706f553d9efeea27602182b4e1": 1,
+      "02d4cc128885f6d4fa8f47a175f6868c0da3e9eea69b045fe2db293e59ceb43b": 1,
+      "8b2224da5f21c60ce067ae23b24d8fb0f869e9f8f123dee18c3b4767830c35b3": 1,
+      "e485cea09a6eb23f97b4b3af1ef1eed336b61f91f4d189b32daf68eeb013e51d": 1
+    },
+    "web/mobile-render.mjs": {
+      "80d1e49df4c2bf8611fcb6dc4acdd5600705235c1b681a4d2f0b38a3d647fb31": 1,
+      "99d5042fac24515292abae96049aa3e4dfedf00fc27c60938b236a827619928a": 1,
+      "8595c48c1c294b119348d3f81ee39f7cb718d4dca5a2d471db58c27b32b145dc": 1,
+      "fbae53bbbdf89deb0d9eb15e659a518f27661b0c78f7d35cbf4b0b1e6d6ad672": 1
+    },
+    "web/mobile-tavern.mjs": {
+      "26415325fda3b4048851738501db79a13318226524e273013de8ee2ac9017162": 1
+    },
+    "web/mobile-viewport.mjs": {
+      "f8e2b82bf1a8f874955cf38515d81a8cf562c95d3e4b89d6d05761135b34f632": 1,
+      "e2ea54cbe48d5b8b80a1bf475a252a110a70988761d5459b300fb33ca0a1fb01": 1,
+      "0734dd96afe68cf2f7d94184b6d5b535503c9cc618792791b876810986c8748d": 1,
+      "d09707f37c9670eff61e044374823b3f6b92ebe38b057302ce3cc89f73321437": 1,
+      "0d996e5ccb6448e203edc8bf6a0b890466618761828ec0506c9737e5fbb0eb32": 1,
+      "37aa70f348cb7554c7e45c392171f9deeadd87f98e3dc361889f8e55ca9ac436": 1,
+      "601d823bac9b0120dbd362296186a6dfdf8ec48c3f0f3f718639f5860998c52d": 1,
+      "8308bbf4dcabb8152b4f148081ff38545b1af5c2dd057f3412ee82b04757f64e": 1,
+      "c009bda4ad91749e5e4bd928e36a0aa88d1969fa6d3f28afc81d4a7d8a46ce0f": 1,
+      "c6b362d7dbd8391dcbb92ab535ed0245f1a15d90c195af81337c03ad8e44eb90": 1,
+      "1bed8352fd9874ddcebf35493e3b0f1839a73da830e8a9f0d86e61384e228a9d": 1,
+      "dcdf59868841dcaf565753d18fe1bfbe6cd403a19d7b371fc2974f00e437525d": 1,
+      "5ac2961e68aa5ed3099195ae5f3bb6ae239dbf3df86d9522f8923d292a553826": 1,
+      "f4f7e388207c9aeb0caee73b34dd748742d8502432095a0d71fa20d6327ee37d": 1,
+      "87214491b34cab14783ef164d331f5d4ea42ce20e92b94f9d4166047eda19ae1": 1,
+      "4cef6afcf808e02adb24f1d162939c62ccefd9cecd9e366395415560d39a287c": 1,
+      "9667d570f8cc94bbe36a3fcfeb47b32339ff7f9e1d3d8b333f9f15ac0ed9b011": 1,
+      "52b54db014d58d6e8f08421ff47c23f71c36b802e2e4a3a7ad4688d73f8f0e12": 1,
+      "f5929bc01ea4218352e10a4a82a4b97ee96d7b01995026ea29cfbe8ece02143a": 1,
+      "f8b05d1acf2474f8db63bdd36ead2a6462ac5c6eebba1b559dc50901eeae96e1": 1,
+      "75c987346b53a721c5982280659b286ee8054d0c9fe92fb7d583a055579e0325": 1,
+      "f83d621182825af130ca88dd6c684cbbb8252f3c7af65081e80c122acb99bdc1": 1,
+      "df278ce46ae205d58c4a899b127d0bdcb70c72d9bb502ef88946908587297d12": 1,
+      "b8e128e6c0f8b1d4f9e1abf5f5698e7148fa9161967bb98cadab40feae755452": 1,
+      "bd1c1eff136838ccd5f4613f63af4c34aa7aa66487dccf262eaa7786657eaf50": 1,
+      "ad687d3830520a423f7f4dae4b480fa138e765b4064a7ab76c5d2bbe2758f3ce": 1
+    },
+    "web/mobile.mjs": {
+      "891a0b0e75fb3ff918a88d33ae43c4757a0879d4f6091f9a8c4e2e1411e80e4d": 1,
+      "7ed1c47937dc2fe285996570c857fd9542012792baae7d3d4a44f3f9af3f36d3": 1,
+      "06ed9e707a5ca7a2cec1739feb8042d0be85b85b2c5dad7b2d9c48a95f4f3c09": 1,
+      "05770c10825e28b210355e55f28d1524813e0ccd88d6adc9520a3985c5dc5973": 1,
+      "276d51303140d3995b7a77410b0ca5d76f524eedaffe9b29aba0bfd19fa50711": 1,
+      "004fc1fe03f3003e044dd17c5293b99f7d0446fb779598421cb2e601cc8e1b2d": 1,
+      "db74b3bcebc07cc845a0e94e4121041574c2b64b2f85d8d477452d16ea4dadfc": 1
+    },
+    "web/native-dialog.mjs": {
+      "783e5f9f4234dad44d5585fe2883819c234b24b4a02a7b52de0db38b04b7431d": 1,
+      "8a5c8bd567763caa59e4d3064945dfcdd25a8f5cf0fa76fa46c0bee1e8a166d3": 1
+    },
+    "web/online-lobby.mjs": {
+      "65cea692becbcbafc801660decc7925135b55f2ab16252721d4932a7d53856ae": 1
+    },
+    "web/online-login.mjs": {
+      "cc106c5d9df752bd4d9d3c9da86ed93acc5d2100deb9ea6f17e0ed28d7fe5616": 1
+    },
+    "web/recruitment-batch.mjs": {
+      "36a2e6edf1ad47682302cd2fbda6159f862a537c8ade79b116fd01830763ef9c": 1,
+      "b064edd3ecccbd631f9390d4bd9a1e258bb5219eb095d981b7ec311e6976de6b": 1,
+      "93485c2b47d0ffe4cb16e4152d961412e69ebb03ebe696875ab81b01694b89a0": 1,
+      "3b53c75e1857b5906608d60c0ee269af7e1ab6fd27b130b42958168992bba906": 1
+    },
+    "web/recruitment-families.mjs": {
+      "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
+      "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1,
+      "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1
+    },
+    "web/recruitment-summary.mjs": {
+      "9abae7131adc139dd87f8377ee9ab162af4c531a468cccbf0ca53a86f768ad05": 1
+    },
+    "web/resources.mjs": {
+      "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
+      "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
+    },
+    "web/runtime-manifest.mjs": {
+      "d003984565f08dd8611769c78715203d017082a3b09c8459609223bf7a2f5fe4": 1
+    },
+    "web/runtime-scheduling.mjs": {
+      "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,
+      "9dff3014ae4a2d4bc3ac488c66de50b7d7828e0009e0b7059867579367a6c818": 1,
+      "c69eb8ac4d0ed139df574e5c7dc6a3dcfc33b00bc6e2664b7aa1149030d41d56": 1,
+      "72e6d9a5966069da53f4a929b00406bbd38c9fdb709949d047a1fe12b42ce421": 1,
+      "4cb56cd63f28ac516bb566b025710e8062e94a37cbdf945cbd2895f89cd1527c": 1,
+      "295de13bd22b97db63173b63f5b95ddb0a6f26694727606c1155f6e7560c652d": 1,
+      "c560cadee3f08338c88d59bf6e7d8f1ca319673fcafe24b8c322489c49c3451a": 1,
+      "9109863bd8f771aa883e1a5a91fbb1327c2f15b66e7c7346c73fcbe059313bd3": 1
+    },
+    "web/scenario-preview.mjs": {
+      "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
+      "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
+    },
+    "web/scenario-title.mjs": {
+      "b5485338f8246977afb865d7a0b2474957566b7e8f1090ecdf48c2eaa5867c51": 1,
+      "4758119fe35a020a7d67e5c93f0edded2df78ba00c244f5a9184a1b1131f77b6": 1
+    },
+    "web/session-recovery.mjs": {
+      "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
+      "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
+      "46fbba31bc8cc52dc523913347e06048917fa7bc325b8a2138ba2fcfc1270e35": 1,
+      "9275edd3b0ae753247dd107bd7ee1392efb117d00567e49a619811463474728d": 1
+    },
+    "web/setup-choice-icons.mjs": {
+      "7de7c7616a1c4850e17b95a3bfabefbfe435b7b72e4bb07ee3be019c50edf6dd": 1,
+      "6a81d255a4006c1d11322cebb18314f84564c2b4607f7b851538449cb2a5e88a": 1
+    },
+    "web/spell-icons-data.mjs": {
+      "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
+    },
+    "web/spell-icons.mjs": {
+      "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
+      "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
+    },
+    "web/spell-schools.mjs": {
+      "362df887786e531b4e2e682b881860e1e210c0a89703d3a4d4e267417f51d5ea": 1,
+      "8d8892894de9ff71df06f4a40da5a41677c3d2707aece55be5795aab58d5bb63": 1
+    },
+    "web/spell-scroll.mjs": {
+      "0cdab073f2d65d740b66f6712624e52dab2e649f7b8d3041f9dabb329b8e1d55": 1,
+      "a8b295113ed6c790acecb89c6effcb4117d3a1cd6f561d9c2f00ede6baff4a31": 1
+    },
+    "web/spell-targeting.mjs": {
+      "a9eb2e5b1519adb90198f45ea95e3e6b5e0832b46da71137efd748307b87cabc": 1,
+      "6795c5a5182eabf712c611b28c1f3ba22ea5c5aeb937b65e7e5ca531402a019e": 1
+    },
+    "web/spellbook.mjs": {
+      "a9c534a2d1c680a9dab180dc50c8509e880dc3c0851acd9c61edfa1030b59ec8": 1,
+      "79555c678a715385cd51b427616d6234d0f9f87a33db4974179c163fe6e8744c": 1,
+      "1b80e1ac9d0520a18ffe48b7f764133db2e0195abe79fb1be7f7f601acd3f8a0": 1
+    },
+    "web/temporary-assets.mjs": {
+      "8b6030ce44d8c616e9c54f499a498d5724ccbaf49702d8c0db5e3cffc91a4994": 1,
+      "62fef3392829bab889d58d177b6b834ca744f00e3a15d9e4788183483122644f": 1,
+      "9a0cda0ac72433cbcb3c4fec51fb24cfc0eddb052e64ce881824f43d49238ab5": 1,
+      "fc623856c56b7a4ad89114176f9785f119571ee1ced785adb31e47420a1c86f5": 1,
+      "4f78bfce98f4a3ee49941e8fc060a5eca36aa598fb4ccc9fe8144a4f5a3a6130": 1,
+      "e3488bfefb5574dccd772354efe0589c576d13ffe22e79079ddcd4a76e7b8b19": 1,
+      "4968fae77379322e926469bc09f82b0148cb9900e350fede26f433634f78bf80": 1,
+      "f3c7c9ed26b8676f8154b510be2c6b6442c6941393857833d51cb269921ccfb3": 1,
+      "3464176fbb72da7d9ee9b2f9632a53bf9b5ba470db48a0700ac090a885242c36": 1,
+      "bcdb74ae40de56a05b71e882e246d243c6e376e18a3b2c61b05e31cf14012256": 1,
+      "5416bb7ac8bb894431ba0c058927fed8a804f85ce4693dbd9f21ffdc4905a0f7": 1,
+      "7e19b4c2892532be564a42ee6355d652b2aaa68239a313abbdae0ed071614f34": 1,
+      "4f95356b49d77ef283137adfca95d074a563bb93682d084943f14d7e7147773f": 1,
+      "63f33a7fa3955a1af92e25c2b099b88c0352795dcf1db11ef93789fd704571b1": 1,
+      "4f939759829435d0c48237d384b52956e09b8782a5e759cfedee151f53502922": 1
+    },
+    "web/temporary-startup.mjs": {
+      "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
+    },
+    "web/touch-geometry.mjs": {
+      "d13c67c964301be1d3b78a874c01fc7f6ee13ed4929371cef8bee9f6b2a24bb3": 1,
+      "0a824e3c37d5ff298cf0a8599cf9e2d7091b1341a696b9f92e99b23770d49777": 1,
+      "e260dc4f8759122b2e6f77e948a32b07f66897f336eceadcc495b2525bb35460": 1
+    },
+    "web/town-action-icons.mjs": {
+      "fb584f5e02cf193f1ed8c7b316fc83c78f0e03dcae7a870469651da5162d5238": 1,
+      "187b9708fd82125fb2e9c73a7375a9747f37c8dfe3644ea6e24e7e8a6e5cd3ca": 1
+    },
+    "web/town-building-crops.mjs": {
+      "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1
+    },
+    "web/town-building-layout.mjs": {
+      "69d77a39af114a34ac1a1446a48bb09612b9244716fbf0c0382c8236da935def": 1,
+      "5fa73393b8e72c6e851412b378e41c157081d7170126f1fdeb83c17af79c0968": 1,
+      "134118b22111383858a6accde5c1546f06ba4406238bca15b92c1c45e74c78e4": 1,
+      "abea25e56b2c12f469f81c590f0773a90436bfdac612113dd149ea60acc06a85": 1
+    },
+    "web/town-building-names.mjs": {
+      "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,
+      "f5b17f2d5627e2967e7c24c3bf9beaff07d23a6e6c2b1c764684e90d8cdf9b5b": 1
+    },
+    "web/town-building-sizes.mjs": {
+      "577fdea47c2b77d1fe34d4dc5c3fca4e21aeec3d8f5625cc70f05bb70f4d27fd": 1
+    },
+    "web/town-building-summary.mjs": {
+      "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1
+    },
+    "web/town-portrait.mjs": {
+      "87ed2746474c58342a7e50a721c2c87057215a408a74e9d1c6ee3e04ee4e2a83": 1,
+      "67c2cd24575a37c00149764d5595ded7f8a3a9b7469a09265ca68a199d8d6ff7": 1
+    },
+    "web/town-recruitment.mjs": {
+      "8d3a887459761f8847fcd5864eb08b740c2d6ab5c7f037848b5b023f70a2c731": 1,
+      "02db170c3ec6782251caee623ee86d692af8ee68c3ce28941e084bf50268c629": 1
+    },
+    "web/town-services.mjs": {
+      "318ad68366b3e416b956d159a8dcb1f5f139b8f5a58b351b9e013aadfed8ea9c": 1
+    },
+    "web/town/eighth/building-art.mjs": {
+      "3a59a144ff6b748c6933b73e9d09d995b3017e751e4a109da201b8fc5919421d": 1
+    },
+    "web/troop-deployment.mjs": {
+      "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
+    },
+    "web/ui/accordion.mjs": {
+      "66292da390367ee7ee1482b5c87c75f07f335ae3d7dfbe5181f76dae80bce809": 1,
+      "b03db513e09c598d1a45f99086b3e1823aae3799c8c01b548900585fa88d57fb": 1
+    },
+    "web/ui/action-dock.mjs": {
+      "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
+    },
+    "web/ui/action-tile.mjs": {
+      "262a00e3a74513e81e4cc68f8013bbb2edd1fa498b49af3d789d2904c0df26f1": 1
+    },
+    "web/ui/battle-controls.mjs": {
+      "518c8a338830b386dc50965b4c4360486fb9fb2e85e8e899be59b6680708f98b": 1,
+      "f05055e840335346fdc673742b5b0f10d41c92dc4a950c2cd9812bfb61238ac2": 1
+    },
+    "web/ui/battle-last-spell.mjs": {
+      "e001460c78a343288f0cbf04d2b10a6042722f6d703a306253cde0457ee540d8": 1,
+      "95210393f4da7a95268f00f3ff66973fb9919f206711c9f4dbbe039251a0cbdb": 1
+    },
+    "web/ui/battle-losses.mjs": {
+      "98a9c03825b9eb81812f84176c892cf99af237c1b145568011d897f7fdff9845": 1,
+      "4f2a5c1efd27f8df87ef64485107424fafe38e5da41d58d29a6c785321658b50": 1,
+      "4a301ab17da6313d52993e7e3ced4118590020dd345c77eddd90cb87304f0656": 1,
+      "3dd1ed237bddf3e870cb53537d0ef55e69377acd96fcd92d2ecd69543febe61b": 1,
+      "6e808b837cc3e56bbce494253384f24f240fcd9e8640ef168aff9a7c85a8a074": 1,
+      "aedf4a9fcf284a531cfe99a278eb612c482a1cf689f1fe441aa4c8457d6f548d": 1,
+      "b845fe81f9f30551d6bce40edf02b10b761521e4f528a41f7bcf1cf38c55b9e4": 1,
+      "108852415d4798d3375b83b4bb8a93891c2fad77ea2081f279d9b6ff6e8c0681": 1,
+      "002663c44017bea3edcd59d22a93830ac01a7d8bb0f78f82bfb53d332a126dac": 1,
+      "d8a023b1d0862e0cd97e3cc069d7e0e5543f2bc38da898e9f8ee69c1a5fa832e": 1,
+      "3e4cfd20c807f89230b80ff4dd0d4fc64780e7fb67c9031dab1f70f796719b35": 1
+    },
+    "web/ui/contracts.mjs": {
+      "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
+      "2879cb17a5a64c5e73c7a86005d693fb905407c9e30d2e8743813142531c70b7": 1,
+      "2dc473242e7ff917bcb1dd447f2b4197f3bebab4c4833b6d90b3ce1463f2ed73": 1
+    },
+    "web/ui/controls.mjs": {
+      "4cb8bc65005a89fc9e5ab560228d24bbf9ee1c5dccbe9cd28d54caf5306edb73": 1,
+      "428213b32109a9bd4de19092fa2e00fa00d015ba9091d153207655f83cb1f0a9": 1
+    },
+    "web/ui/creature-overview.mjs": {
+      "5c00b90d6ba263e3577f4a1faa53e3a1d44b7c782082b60c2dc3894060539c06": 1,
+      "d0dd994abdcd4b1f041cdf7658ad2b3b3005eb7d62759bc78d41b4beba854502": 1
+    },
+    "web/ui/data-display.mjs": {
+      "06b4eafa2e0e4db8ecf7c280f4c89ed5803b36a11dde1234c5697eb7e893e09d": 1,
+      "986d80ae4821a3eeb4167b2ff0d08db0fb6dacfcca77946303816cf2408c6dca": 1
+    },
+    "web/ui/hero-navigation.mjs": {
+      "2c44e5e48249b7eda8d3f69dadcb34f602900af6e5aadcc30c957a92a3298811": 1,
+      "09f4216264aa27de6b13737d0ace8db8070b0ef4cf7c742fa613a7d8859ec85c": 1
+    },
+    "web/ui/hero-summary.mjs": {
+      "c6e7c3293493f281382577049475fc91a2ff169fbab915af8fbfe76bcc8f5957": 1
+    },
+    "web/ui/kingdom-chrome.mjs": {
+      "74303425e69eb2f9fff9a5a7b1f4f0077d8148ff65ae9bbc4dc0df8050ec8d42": 1
+    },
+    "web/ui/material-components.mjs": {
+      "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,
+      "43e30345b838b59a70a715032a9d8893cfab28c35539b3551d18a87fc2bbafc9": 1
+    },
+    "web/ui/modal-boundary.mjs": {
+      "d6ea45291f550d28322e90b51fd82a8481b2a9f1f8553b35cb0990fbb81fbdea": 1,
+      "ff0ec1b04216f51e641767bbbe127e24c3d189f31d59a4884f8457eb04827801": 1
+    },
+    "web/ui/native-dialog.mjs": {
+      "ce3af28f909270d3495fbff3df4b2133822f235615d4095d4fba6cafff6efe1c": 1,
+      "ebdb4c0f3a5ddbde7bf6e3111ad056d760ef34b53a52393981aad67a3489ef3f": 1,
+      "be9d4485edbac7b81336b325053dbae57d7920b8674dad765fad5d4944914c16": 1,
+      "ce4c7582a13949ba614329e4e67481c9ef14570ad43ae9c4983bb860112e781d": 1
+    },
+    "web/ui/native-viewport.mjs": {
+      "d8103853be20fe701288c419db4617604d0b133ef7af7a6ce7e5ce9460b12f44": 1,
+      "ab849afc4d1af17cda3ad72c7de33e8ec679fc9f0e43ee58900a07db5e40126f": 1
+    },
+    "web/ui/purchase-context.mjs": {
+      "fd2c456233b9261737212f4a5194220002b8b04b775faaadba53f4d8912295d4": 1,
+      "d67b7ca3e7e2a1c38d7ef63b954063c3d6bca57495fb1cf331f0b42406a8863b": 1,
+      "e1a264c4468b9854cddf9de1b10f6c82a41340a84f7c66a7c23b948249aec200": 1,
+      "32d541fef30cacc097434cd639f78027f23e9808bf0772d04c4f0288e3f1bb7c": 1,
+      "db408bba4ce0a553b9e6575cf33b12dfb3265b0a53bda5656c749184e2a26c81": 1,
+      "b23cd9f53fc0637f5470de31b40f07c06ca486d3c46c103022746a25c57d63d9": 1,
+      "efb6ae91b912dec08c95355e9d3b3433aee258494b189767c6c1d563a5af1e6e": 1,
+      "a211e8c173560d0ff1bd300b8648cba9a4e5361d1feff381a3357a8dba81eda9": 1,
+      "600a7ef173407cc53326a96fc65e9adc8650dc454e0727b28e2fe0325a7ec0ca": 1,
+      "2273db5452fbea4b2196d35e4597341364c8b0759566de2d2cf056368e8cf790": 1,
+      "4443808ce7581a5bc77db30955b0d84ef50b82cf2b855e2970cb1f79dea7492d": 1
+    },
+    "web/ui/rail-chrome.mjs": {
+      "0f6753725cfea9f6df21c26ebdf27a5edab02d60f4879ec8143bc2dc60a6c44c": 1,
+      "de26c4a949e1510f0ea1f9faa07782b197cedc9ba9e11b6b5a3baec72868e107": 1
+    },
+    "web/ui/render.mjs": {
+      "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,
+      "44cbe81e20c6f972ca0132d9104ea2c0ddd2639b7958fe6205fd62f3300b8f8d": 1,
+      "793a39d8de5cceb84c53feaea531b3adc2d0dcb69b56d654a79af1f6c863fb3c": 1,
+      "b249da737c53b921f977a47a059693aff29541d706d3fec854ed99b3bf186fd8": 1,
+      "e3e63ba5fcc7c4b699c2bf654f8ba8a7bc77c8fe67b5dd186c4ee409136da825": 1
+    },
+    "web/ui/screen.mjs": {
+      "7ac28f4c56080e5945d6a26fa2724d30d67eadf739862a13c6049d2e400403ad": 1,
+      "5d64eea23c3446857e2551ba703fe77554f3aca9ac520094f68f6d5fb449034c": 1
+    },
+    "web/ui/scroll-anchor.mjs": {
+      "3df213f83c139743ce9def28793ebeaed6b34abc35464a80dbd57d5adda55e2c": 1,
+      "b8f898d429ece96c5e5566e2753a0d0d86d8967ad06aa2c495586b59cf7aaf37": 1,
+      "f9f2d564c61a53538493c3ec4f7319f091a577012cc1e23c9965d50391bdbcf3": 1
+    },
+    "web/ui/split-button.mjs": {
+      "abc0289de1999c03fbf390e3d23d7abdb3e0b662b59a86892e9f9b0fd3ca7d10": 1,
+      "cbb04c2ad25baa148f874072f81901c454b6803988f1cc83df3a112d0f019509": 1
+    },
+    "web/ui/vertical-tabs.mjs": {
+      "6b6f1d390eb896e13484640433b90d8d58416306504c6244c43c0194343cd2a3": 1,
+      "f772b610eee7a65505bd3c99681e384c3d8fe417dcda27995331cac3b11a429c": 1
+    },
+    "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
+      "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1
+    },
+    "work/browser-tests/army-bulk-native-e2e.mjs": {
+      "7a2c239140db72ef0b5ab60d25ad1281d78a5ee82258c4dd0f5229e52ae05cf6": 1
+    },
+    "work/browser-tests/artifact-combination-native-e2e.mjs": {
+      "524705c17418b7b09cfc07b6f8ade468f1a566edd349ec62fa396beefcc7f1f2": 1
+    },
+    "work/browser-tests/audit-adventure185-replacement-safety.mjs": {
+      "929884c060c06f09b13f6fac8ecd505b5e840f4d1bd24ec900c8abe023341acf": 1
+    },
+    "work/browser-tests/audit-native-animation.mjs": {
+      "430aa677573dd90a70e3b7ad0e85fc563d183d5cace7f652970fcbf53483ce02": 1
+    },
+    "work/browser-tests/background-resume-e2e.mjs": {
+      "78132ceb7edff6bf760c4e48a2daa080c1fbb416eac549ce6ff9f10ab714886f": 1,
+      "2e5f197ba3aac345ceb3553098cf3c824cda017cd2b04583bf5d3f9c08e01ea6": 1
+    },
+    "work/browser-tests/bank185-actors-overlay.mjs": {
+      "2c0d9ec05afc1ecc397bbdb634865fe74d9a5045ee9f603450cb9f8883e353b0": 1
+    },
+    "work/browser-tests/bank185-candidate-overlay.mjs": {
+      "7779f8b4b64fee0d20a679f0937db577eb5dbbe1b0e27f4266543ccd318c2710": 1
+    },
+    "work/browser-tests/bank185-firewall-cases.mjs": {
+      "a2ce15a36a70595d5d449587eafc317f37e668f3918d659f02cc3d48125f219b": 1
+    },
+    "work/browser-tests/bank185-private-overlay.mjs": {
+      "5fb709874c559a32dd94548a552c65471eb1a9fa98fc85e222ca7468b312a7ae": 1
+    },
+    "work/browser-tests/bank185-xp-firewall-case.mjs": {
+      "b7381a6b5547ad78e7db182dc5b63a97529d19ee6b15ebc5920708883fb9b0e2": 1
+    },
+    "work/browser-tests/battle-accessibility-e2e.mjs": {
+      "e2d249212fed151d37f936b0aaee719f6c2b405f13d583c4d7c90bae2aa7cb26": 1,
+      "047797ff914a5e1328433981cfeb3aeb2642e308e4400611f9338113aac7dafa": 1
+    },
+    "work/browser-tests/battle-commander-layout-e2e.mjs": {
+      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
+    },
+    "work/browser-tests/battle-entry-memory-native-e2e.mjs": {
+      "06ae0090db2b71269db4645d2b10b7e9cef338c7329660953f37ae4893409ec0": 1
+    },
+    "work/browser-tests/battle-loss-settings-e2e.mjs": {
+      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
+    },
+    "work/browser-tests/build-creature-icons.mjs": {
+      "93d3e3cc5a3deec447a9b51072c59c8cae4c3d28baddfb59d62ba1b8ce6386ea": 1,
+      "f5649b17b42e5d1403b1f2e65c756d6daffac4dfcf4184ed0387ea6fcde0bed2": 1,
+      "4e1761202dbff5ffa2db84f1402b64d4106b5938572d69e5663fe72514ebb6c9": 1
+    },
+    "work/browser-tests/build-goonk-motion.mjs": {
+      "d676ee99feab049ed710135e66c29ce2fdc5c333ba50e7bb0d7a7a18e89402b6": 1
+    },
+    "work/browser-tests/build-goonk-poses.mjs": {
+      "42073396e0c48ffba5ecc0a7de62740f44af9b99ced0ffceddd263058c6fb912": 1,
+      "7ab8a4297b474ec913ef479a7a25aa29637a992f093f954a28e3b27ac4ed6057": 1,
+      "8528b58c23f9eee9764380ea7865ca2ee89bfc9512f6b363814bf80626ec71a8": 1,
+      "7fbf13b9285aa08ec71d75dcbcecda3d8d2e905827dbd932b0a9b87cbe45a3dd": 1
+    },
+    "work/browser-tests/build-goonk-town.mjs": {
+      "423027ca3ef83d41af5867a8bcd53242cb09d28ce66194b30be95730b58cb119": 1,
+      "179cfcb55a05fbab42fc7ca22a17471124ffa7e3d16aac415b16b741f1db8761": 1,
+      "ad8123a1d61167bd891595b54d675ebd9aeaef3ddc7b3687d8c515f2593c0fcd": 1,
+      "998d545d2acda337a08d4460495c197285e09b9a2b5635a98468946391b85f77": 1,
+      "dabd3756c1003bec0bb53843161e98ef248edff6d8b5528f416358814ab06a80": 1
+    },
+    "work/browser-tests/build-goonk.mjs": {
+      "cb331459a404d048020b9742bd73988b73477e18ae7c4640d6c979b269e8904f": 1,
+      "4d03840a413a754b8184ef030d0362631f6ebb898b2202bcefe1a7d4289df6c5": 1,
+      "38c48bcf255c58aa1fe726bd265a892909241bc531d9806a9f3f3346fa15677f": 1,
+      "5f188d7f17ac2d60f1fe8e7df289f7500ea63d9f8dc35b0c1587b801932d20f0": 1
+    },
+    "work/browser-tests/build-map-castle-hd.mjs": {
+      "6b70aef06b6ce08157aa001ce8b2e228947ca6161ea30ec52d777f64e7f7f99c": 1,
+      "0984d9bc2951c250ac2a5830ddc6af25b71a9f60475f19041bb87535823a4e13": 1
+    },
+    "work/browser-tests/build-replacement185-union.mjs": {
+      "a3c4f0c3cc5b0caedb952a7b3cb0133b4353c385e97ee7b6827d6bd1bb18e668": 1,
+      "07dbc31a24a983c0959af7351cb9f3e25d7a78a7323f54bcc22cc016f909da7b": 1
+    },
+    "work/browser-tests/build-town-hd.mjs": {
+      "7ae79d2d40a01584e2ec6c8251616c822147478f6e7b9e52d9e96dbdafa0091c": 1,
+      "99f810654766deddda79493b612ff0abe04f47664e93475650d276129bb6f5a0": 1
+    },
+    "work/browser-tests/campaign-catalogue-layout-e2e.mjs": {
+      "cc8e08c8d9fdceeed7f93911ab4bde8780d57bdc70f5a35a9b94b2ead39994e2": 1
+    },
+    "work/browser-tests/cave185-private-overlay.mjs": {
+      "afc756a67d86244ae60540f0c61654d160f9a0c3d9c78da14785a04d8694cad8": 1,
+      "4791463f0918b60e9b67a0cc0b92d34c5c945a907d0217d1ce70d1eabb9888fa": 1
+    },
+    "work/browser-tests/chest-experience-native-e2e.mjs": {
+      "f55a80acb480e965ba0f8b4b4e4fdb919001ed50cd3a2500cbb3e252cb633087": 1,
+      "c75ca9465b6a940e6ccfbe63c4abf97a71adb3d8e5fe7b7d2538d3d6cb05f3df": 1,
+      "a9cd878ca3c66cb91878355f6d2530ab3f4459b65dc353196cc45ba2f95ad57e": 1,
+      "b56f04bd7bdeaf0c92c6ac2c9f71d2766ce5dfa085c7506d003ec64e21282964": 1,
+      "811b6e213dd34f191632a57865ee865bca5ef8437d6190df8a2417d5eda386c9": 1
+    },
+    "work/browser-tests/clean-goonk-legacy-frames.mjs": {
+      "82f1b267290141fef3081e4af6beef822de6d67ec8eb11d9064bf4fdec64412c": 1,
+      "ff2a9ad46e406e2fc9af71209a07d9acc035442da993fbef2d8cf692b02746e4": 1
+    },
+    "work/browser-tests/combat-stress-20-native-e2e.mjs": {
+      "c4fcb423cede04d450e55191f675e41c98b58c73d246e853def0d79c93cec5f3": 1
+    },
+    "work/browser-tests/combat-ui-scroll-e2e.mjs": {
+      "d3a4c9c9bc01c99142de39044c9fee7b6e5de4b7565076430d16e4232b5027ad": 1
+    },
+    "work/browser-tests/combat-view-regression-e2e.mjs": {
+      "a59bbcaa97d4f2a488dec60396dcd507c71757f0c53909d84292997a0a04c2fe": 1
+    },
+    "work/browser-tests/combat168-cases.mjs": {
+      "92b217243c736da5136f31ada5327974fe5e9f115f2c84c6d4e2a68f7833a1da": 1,
+      "1bf9091334f11c6933acb1debc89d72ac05ba7d6165c4479107da1bc5b42331e": 1,
+      "b50e82d42bcbef8ef63189f1edbd0d9f3955f778fff00a24d85624b6538b8336": 1
+    },
+    "work/browser-tests/combat168-clone-cases.mjs": {
+      "615a306a132bd9168a3e7ce089a909c0a003cb4da6907a1219f4f9efa8b95c8d": 1,
+      "47c50ca59505a80d11e931098b1963d66b76470a3b31f111e7b1e2c8f445f84d": 1,
+      "f94536fbe33c7497dddab1d77b563d0f34140836112e9df2128e77de1222f112": 1,
+      "1fbd3771632e9776a7342c0d7b74342b7f0ab006f813c50cfe7f61d1478b6aaf": 1,
+      "aa4b89683d3bcf9a7e5fcfdaf485fe623f2122177c773e7b7708967ab128ba09": 1,
+      "d541d6709d84fb7d16b878f1887db27e9267552032e8f4b8610aabd9f15f4753": 1,
+      "026aa1ba28a31ed5d720c249f2b1116adfb2103be65bebca21e306787a4c63df": 1
+    },
+    "work/browser-tests/commander-adventures-native-e2e.mjs": {
+      "b80aa4f184d868510e16d17e7577c908863667f58e3904a2168664de3cdf5a57": 1,
+      "801071a986c208ab4f12161615b75e0e72735b6509dca5c1d5c7ed11a3cf6b43": 1
+    },
+    "work/browser-tests/compact-battle-controls-e2e.mjs": {
+      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
+    },
+    "work/browser-tests/conflux355-preemptive-cases.mjs": {
+      "e77c4785e77632d57291179a5e5c41795e0149bd7d1efa068cda9ac8268204e1": 1
+    },
+    "work/browser-tests/conflux355-preemptive-controls.mjs": {
+      "4f185e5b5f7a4ef6a62a6dbcc054fbd9570e49367df224d67b05afced3bd6702": 1
+    },
+    "work/browser-tests/construction-catalogue.mjs": {
+      "5760234c33a6026bd9db0d32881d092c67ba94ba3aacaf901a16b2ed0edfd724": 1
+    },
+    "work/browser-tests/construction-flow-e2e.mjs": {
+      "72c1c06c2c7c14a6c701d5cb74da9d1518d8f7dcda9a5c03cfce88cfd3e8357c": 1,
+      "59fded7da01613e5aa45af0e5440aa94bfdab2eee4d89624cdb9760504bb59f8": 1
+    },
+    "work/browser-tests/construction-purchase-header-e2e.mjs": {
+      "e7d3d1400d3958173b5ea180a2aed69458ddfc0a7e5eddb037837868ce972a81": 1
+    },
+    "work/browser-tests/construction-scroll-e2e.mjs": {
+      "c24200dc9f66f99832559df784fea7df2ee8e3e37c0accb0baedf02c95ba2b11": 1,
+      "2f40b63b5a0dc00919e18c37dbc91600f23426bc92f7f7230b7ce0c7dc2bf87f": 1,
+      "0bf987af09382146153dabacce7c78ba35d5de086743e61d39d0791dd73ea609": 1,
+      "0be890fefd9e62e0b1e434eb61318931172e039f9a00efb9f3c8bab6d52c0749": 1,
+      "28974e9104ab94af74d7e3dd5bb45e39ed3a81be0cabff42f971b789bf02c4ce": 1
+    },
+    "work/browser-tests/creature-purchase-composition-e2e.mjs": {
+      "d748a295fc54c5956e5950eb0ad530be58a079eccd0afc10bfa628a2a5018968": 1
+    },
+    "work/browser-tests/duplicate-green-witness174-cases.mjs": {
+      "8cbe0bee7fcca7317ea8cfda46437d71997734ee1779ab68f94e605d1378d18c": 1
+    },
+    "work/browser-tests/dwelling185-314-wallshot-case.mjs": {
+      "90b550dfb3ca8981fe8f0cfe9ee83140097e24c1e0006d7a83488d1512ce2f31": 1
+    },
+    "work/browser-tests/dwelling185-candidate-overlay.mjs": {
+      "84ac9d3097b61c1b84388511fc1805c0e8de751c5c60cb1ab7ecda73e9af9859": 1
+    },
+    "work/browser-tests/dwelling185-extra-cases.mjs": {
+      "41fe8b8f6fbfabfa28e11081820993aca771e26e19a45df212fb4e484c6cb31c": 1
+    },
+    "work/browser-tests/dwelling185-fear-cases.mjs": {
+      "9d5cd255923700481779c45d1b58c49ab25176bded12cec89638a0c0b19defc6": 1
+    },
+    "work/browser-tests/dwelling185-mutations-cases.mjs": {
+      "224558793db7ec3db2210beab8c96ae911c117acf6cab1338e261283a32ad4ab": 1
+    },
+    "work/browser-tests/dwelling185-xp17-cases.mjs": {
+      "fdaef94c04387c94135d2568675327c735a290aae4c1be6213c01ce0fe3f5e07": 1
+    },
+    "work/browser-tests/eighth-conflux-experience-cases.mjs": {
+      "daa642d37cf0ad9b2fc3629f341dda9f704328f4e5b2056afa1dc75cee283e53": 1,
+      "717b517c6d7c97a2e03c79fc704a33c032fd0aa5cf730ec18602d5e0e5812ef2": 1,
+      "8d1b4b1ad146f546ca371ae574548765a1722c58dec086e33a84dee4f6228250": 1
+    },
+    "work/browser-tests/eighth-conflux-overlay.mjs": {
+      "f2d243c04cff63700a6691e3e12420b1fa1e5c20b16fed562a322db730b980d9": 1
+    },
+    "work/browser-tests/eighth-conflux-predeath-cases.mjs": {
+      "6226b3e83008a9dd13a6df66ebbca8b2ac34ac9f0d52df248d0ee72bcd73363b": 1,
+      "973f7c6bc84eb878fc71da8f8fe55e5b967f431a42c3892db63f722e7e591ce0": 1,
+      "0e1d17d89c580a853c8345cd235429fb34dd11aca39af2a76e787aaa814e88eb": 1
+    },
+    "work/browser-tests/eighth-dragonling-cases.mjs": {
+      "c70c48664837d71b8b474a5f32104f794059edfc0434e54c1b961c557d498c39": 1
+    },
+    "work/browser-tests/eighth-dragonling-overlay.mjs": {
+      "b6b864d82b8de2f8b2f52ab9221ceee7282d7b387a1c0a3dae7506a79377d311": 1
+    },
+    "work/browser-tests/eighth-dungeon-catalyst-cases.mjs": {
+      "e27f96a5ed70aa142f86a1efdf459274d4d5ff9e57486415daa7d4bdfd2f4653": 1
+    },
+    "work/browser-tests/eighth-dungeon-overlay.mjs": {
+      "951c2060e75ddca616dbc70b31726fa431148d83cac0fc39258f2bc7d14a4ace": 1
+    },
+    "work/browser-tests/eighth-emerald-range-cases.mjs": {
+      "69816aafb3f356e11928e2540be53e87b5312acacae13832d7165751e978d9d5": 1,
+      "a2ecdde6b86b269d9cbd52aa45b46187000948a3c2b03d4ef727d6c754b5ce5d": 1
+    },
+    "work/browser-tests/eighth-evolution-cases.mjs": {
+      "dc7e5334e8d7135b7378d9d57f1bb2366f9e7e0f33e03b8aaafa66addc9dd8ee": 1
+    },
+    "work/browser-tests/eighth-evolution-overlay.mjs": {
+      "8ec460062b4ba219955a6264d266a8052c1c21265bacb14a99f9abec70ce1996": 1
+    },
+    "work/browser-tests/eighth-eyes-overlay.mjs": {
+      "b04aaba2cc69596892d3396d53b4c076a615504bc44b45194d277ddca3ae7397": 1
+    },
+    "work/browser-tests/eighth-inferno-overlay.mjs": {
+      "40c66cbf1ac0fc2d5899900823a0d4b36975db6b987d65776cd2f0c9b940bbb5": 1
+    },
+    "work/browser-tests/eighth-intrinsic-equipment.mjs": {
+      "d3ad08572158dcb186d4275c5034f16a7691014efed1cdbdbd7286c8e9d1690a": 1
+    },
+    "work/browser-tests/eighth-magic-reduction-cases.mjs": {
+      "88958d26349a7fc0b2edcc5c9a1e8a0cf61a31907bdb4ab99c9bf853c1e63119": 1
+    },
+    "work/browser-tests/eighth-magic-reduction-overlay.mjs": {
+      "a08ae97297917eb51250e8fa0b5fbb91db57a134cb3d5177c95bd8ccb19af844": 1
+    },
+    "work/browser-tests/eighth-neutral-cases.mjs": {
+      "a985b0b5eb7efe1071e37036dd3f2f91d4a2601eb06a83f3946d6ebad53f8dd7": 1
+    },
+    "work/browser-tests/eighth-neutral-overlay.mjs": {
+      "57e5ba0925374ea5458d231db95dce7c05eb9175d881748a76212eeef4969bc8": 1
+    },
+    "work/browser-tests/eighth-owned-files.mjs": {
+      "3d3041d05d50f3fef09c62fbebd7d1c0f4ce86160dea2ac00510c1e4f70486db": 1
+    },
+    "work/browser-tests/eighth-portal-cases.mjs": {
+      "27367fc97e64afb39b01c63e2f13f35e5872c6790ad3a7dd217a83790d43aeee": 1,
+      "7037fbe60ad90ee9bf6459792d39e309c50eb4e0bf6420857fc9f869b157691c": 1
+    },
+    "work/browser-tests/eighth-portal-overlay.mjs": {
+      "11313651a890dbd6abdc2e7557c99d2d433cabf93e3914532911a173576c9e5f": 1
+    },
+    "work/browser-tests/eighth-positive-queries165-cases.mjs": {
+      "244e2d7546d0d7135395ef5d8ce084ad0db0989048404b1169e1c18b9657074d": 1,
+      "fbcb56913eb2d282fdef23f56b3d49f29c6e0a3205d893189ff339b43521f9d5": 1,
+      "35723d0c2143481b6b6540f8ce353381ef6c51920386519b53c5590bccf6ce72": 1
+    },
+    "work/browser-tests/eighth-positive355-controls.mjs": {
+      "129023a1453a03a9e5fd38c4363c105651db598e1b96e4c748dcac208c8de2e7": 1
+    },
+    "work/browser-tests/eighth-retal355-cases.mjs": {
+      "e61ddd8fbd4958bb8a23d1086964a84b93c5b699a938b98d559ab5839e597b2c": 1
+    },
+    "work/browser-tests/eighth-save-stack-proof.mjs": {
+      "8f8ace65b351af497570efb2315c561730a26f63c3ce7923745d4a12114f7912": 1
+    },
+    "work/browser-tests/eighth-sulfide-biology-cases.mjs": {
+      "2ac917071f68c5c985eb44da5ceea14eaad06c61e89c14b0c36dd33863e60650": 1,
+      "95f26717c4a6bca5ab28e90e25dd1c618147051995e79e3e317bb0eaed6787eb": 1,
+      "b6ff7a1b28719f74ecc715751bddf92229b5c4301edf027002c3a2a39818beb3": 1
+    },
+    "work/browser-tests/eighth-sulfide-breath-cases.mjs": {
+      "fa30cc40d50f1765c05b9dcdc285e2b1c3f7e1ef4e66fc448311673f668a67f4": 1,
+      "3e833c2ac8ac2035bc1586ec60fc98551877798033c7e90cbdc2ff8532a2da9e": 1,
+      "a2927fef15032b5fdee12da3905fcf404cdfc03a01d02447744af7fa759b7d3a": 1
+    },
+    "work/browser-tests/eighth-sulfide-cases.mjs": {
+      "dea2f4105924dc95c2b9ece87a1042390d5f735b8745211b4413668f4e106269": 1,
+      "253d8b8b41a738b5a2f8e7df31bc0ade77275c1bc4229a6f7242016f51a189bc": 1,
+      "5b5f90cf920efd6d6ec714753d4fbb6fe07a55a12ca46632c56d3a21c3b6cac5": 1
+    },
+    "work/browser-tests/eighth-sulfide-counter-cases.mjs": {
+      "5f26b6117c1f58d449fe10b6eccd2268a1e224631d6b97f784463df170afe01f": 1
+    },
+    "work/browser-tests/eighth-sulfide-daily-cases.mjs": {
+      "0627b2db2f5fecad3f2211651631d5bcf8facca0279afefb25f8e86836ab0222": 1
+    },
+    "work/browser-tests/eighth-sulfide-duration-cases.mjs": {
+      "fa92f10a0369c2df3c3dd94e2116ac054b6221e90eb544e763aa0b5e02e3628f": 1,
+      "60c4abe2371824779ba3203206e21f5d07bd82c730330eca63de8fb0b0e2e31b": 1
+    },
+    "work/browser-tests/eighth-sulfide-hate-cases.mjs": {
+      "92d0c90949b021602ed1d60ad2b153bdc733a6b30dfb75d3f766c4c343d2923a": 1
+    },
+    "work/browser-tests/eighth-sulfide-overlay.mjs": {
+      "c12e2c562f2879212bcd810e900f391b7c7fca1d0ac73fbb3d179c27ed1d0bf2": 1
+    },
+    "work/browser-tests/eighth-sulfide-paralyze-cases.mjs": {
+      "75a50b9cc9ec742a53c57ab1d13bf56a95a9a9e8a0170aebcd85e2e5764de8e5": 1
+    },
+    "work/browser-tests/eighth-sulfide-production.mjs": {
+      "ff8591bbc0c4fbef155d70c7c8aaf17f625d98824e72a012620dcef5a687ccab": 1
+    },
+    "work/browser-tests/eighth-sulfide-progression-cases.mjs": {
+      "c6b02c29156182ff0c65041612b84ae412a39c5d7ca664efbebf1a7ba3e48174": 1
+    },
+    "work/browser-tests/eighth-sulfide-siege-cases.mjs": {
+      "69744b8208639394e743572cfa325236ff6b2fb0c2e08ac562cd31a2d196edb1": 1
+    },
+    "work/browser-tests/eighth-sulfide-toxic-cases.mjs": {
+      "74cd5fd771cd7632ec45da5c541872e6a0efbd3e5d79de16b3dc7d51105a2991": 1
+    },
+    "work/browser-tests/eighth-town-cases.mjs": {
+      "4586bfbf570fcc4e18569d1748c3dc956fd05b07caa1ebc0727151f829e81e2d": 1
+    },
+    "work/browser-tests/eighth-town-hotseat-load.mjs": {
+      "b0d91f84d8c43d05fe835220baa0b1ed2a5201751a41ef1dba818d396f175f68": 1,
+      "d9c688dc80e6a65cea3d0062d2a628d8057d3d05cf63ab074a32ea9f331a7a54": 1,
+      "4ac78d932134aca47fc4b90a371d1e291095fb610fd512a3e996c8aea18d73b0": 1
+    },
+    "work/browser-tests/eighth-town-overlay.mjs": {
+      "781626b35df7147ba0b45c62a75970172e5cce5c3a64486a2767a8e2f556fb40": 1
+    },
+    "work/browser-tests/eighth-town-prerequisites.mjs": {
+      "a65ca65d92e4a49a7b21f29d9670a92507b6294ddd7cce64f9745903f2e183c9": 1
+    },
+    "work/browser-tests/eighth-town-save-cases.mjs": {
+      "d5610f647e8502bba97f125d55dfdf6bedbb99ff3d3cd37d291a5e591af860b9": 1
+    },
+    "work/browser-tests/eighth-town-save-overlay.mjs": {
+      "60cb569d860fe46319a60ff6d2975e74aa3d95e9749894fad2e61cdf5a3b3d1e": 1
+    },
+    "work/browser-tests/eighth-town-widget-e2e.mjs": {
+      "4d0bc45100c21c591f743b7cc2de7aba55936e1cda35adfb4b849260c81fc54e": 1
+    },
+    "work/browser-tests/eighth-ward134-cases.mjs": {
+      "9c26d5521cdcd47bb7965ac1e0507b56031b99be141c229862b3a995ab234048": 1
+    },
+    "work/browser-tests/emerald-leaf-additivity174-overlay.mjs": {
+      "9623cffadcc3a1c34f034dee2defb7751153c80b0f714f7c340e58dcb2a2e5c2": 1
+    },
+    "work/browser-tests/era-audio-stability-native-e2e.mjs": {
+      "55905e67c103f6d6991bb286fa12a97e7288ab8af494be3bda2fec00fad4fa9b": 1
+    },
+    "work/browser-tests/era-clone-ledger-native-e2e.mjs": {
+      "b64dbc7b639577795e3cfef6acbbf1358c499d2ea778f2d9af91caf1258014ca": 1,
+      "10bfd07e7c654e09c1fa121bebf7e9644794d601fc3485c02523cb6d23b61d85": 1
+    },
+    "work/browser-tests/era-fourth-halls-native-e2e.mjs": {
+      "7c698c57f71f5b5a6b8f9759229012a40461ff90b562be2a70a4c0ea518fbf91": 1,
+      "52660f5bd5d8d5629ee118e6dea9ed6824302ecde4bb168610efd6e193af3053": 1,
+      "40b733758a59e063bfaefd53d221cfec052d3fe9022a3c58c9bd06bbf31b76ed": 1
+    },
+    "work/browser-tests/era-guardian-212-native-e2e.mjs": {
+      "b64dbc7b639577795e3cfef6acbbf1358c499d2ea778f2d9af91caf1258014ca": 1,
+      "37f9bc86d043cd81c209efb13bf02fa0d6e3e071ad0e9c2aa17709583b867b90": 1,
+      "2562a13d9727b2445e98b8e6b6bcfff8e162ec89a57a3f812d12f70d92ff116f": 1,
+      "5540c8f762e4ae2b3385f5757d63e5e46a5ec87b21f038ff1cb2ada39e2a2df3": 1,
+      "f7184ab81766bb60ef0249993cf95977835530da911e59879a7f4498a88936ff": 1
+    },
+    "work/browser-tests/era-learning-stone-native-e2e.mjs": {
+      "f8c0570f4a7939cc53a43d3e39f8ad1d8871d5adc86caf248f56775ef888816c": 1,
+      "f8abc176b94657c978a8a7b86eb969f813f14d1ca3c0bf4e0af63b8614e3894f": 1,
+      "e66b94967d85d5f404afc31c242481321cb45f259be0136187cb8c1617c098de": 1
+    },
+    "work/browser-tests/era-nightmare-245-native-e2e.mjs": {
+      "b64dbc7b639577795e3cfef6acbbf1358c499d2ea778f2d9af91caf1258014ca": 1,
+      "01b52835846eef27d648701fec95e572cf4a2333b7e2634a76ad807a3911c2f4": 1,
+      "0590b3503875f0c0780a94e7dbf534969f262b9666e579ae9f991e274cf2c7bf": 1
+    },
+    "work/browser-tests/era-regeneration-native-e2e.mjs": {
+      "a13b1706fbfe9768a1e9e0a090e69cad7b9d200cf9a6cb2faca8b19f4c1c762b": 1,
+      "2a3cc83a731d79e890f684420df4e1e41ade6c78e67a1532a2728ac109f12830": 1,
+      "0e42d7b030867ed4432dd508f0ed0be9f032bf1a8ab001d4a40e4594d64ca270": 1
+    },
+    "work/browser-tests/era-services-native-e2e.mjs": {
+      "7b8be395f95c421d0a3ee20cd65b0dac1afb881d1425c97d9282df3bdba03af4": 1,
+      "e41d5525842fad11cfb8dc64c6fbba79c150bef700ac8e13bfbd99977cf6b4ca": 1
+    },
+    "work/browser-tests/era-skeleton-357-native-e2e.mjs": {
+      "b64dbc7b639577795e3cfef6acbbf1358c499d2ea778f2d9af91caf1258014ca": 1
+    },
+    "work/browser-tests/era-skeleton-transformer-native-e2e.mjs": {
+      "7c698c57f71f5b5a6b8f9759229012a40461ff90b562be2a70a4c0ea518fbf91": 1,
+      "836bdbc6c1512ff41ad2c1c931050f9a2ee332602e78b878cb9ac0d2d2c0efdd": 1
+    },
+    "work/browser-tests/era-xp-training.mjs": {
+      "cdb11a3bcd126cf8681737c0887e28b0e47f683dcef56e6247cf305cf8984964": 1,
+      "f569c79143e00c0d02dd5f1fa784156e0c0b4e2604a87b0166e30a2d87d12f63": 1,
+      "7be63fc2031a41b4a97fc51d9031d9d5554d439cb6f329f9130defad56bacd13": 1
+    },
+    "work/browser-tests/export-scenario-previews.mjs": {
+      "7175a2f3b703eed7e4f74cae4337019bc32a66f82e6278715df7a56a94269309": 1,
+      "af1ca3c8dcbffd9907afc43a7d1f89eaf159b67cfb02197ef28570c28f66913c": 1
+    },
+    "work/browser-tests/extract-h3-controls.mjs": {
+      "01d2a0efa5cc3f3da1dfe6ec070f9e3464232d275b4163c41f269e4c2810094b": 1
+    },
+    "work/browser-tests/eye278-daily-cases.mjs": {
+      "c7413df0abb0d6091969487831a0fac1a9eac69264e12f2ba35b46d9d2942706": 1
+    },
+    "work/browser-tests/eye278-overlay.mjs": {
+      "94e4bb5633808cfbbd2584df8613be4e403c4a89989bb74c88516bdfd9c3d803": 1,
+      "b685c331b71fd61b6ef44d8a4ac232d29325ecf5a1c19e75e57c65f06d251573": 1,
+      "f6c876105444fcea02e11799b568cbca43d4dcec934420104d8373612ae3c819": 1
+    },
+    "work/browser-tests/familiar43-cases.mjs": {
+      "495c812b0c70699f0858d4bce1499ed04ec5d0cc66ddda6a2b424c96c9df5d0d": 1
+    },
+    "work/browser-tests/familiar43-compatibility-cases.mjs": {
+      "a8bc235030c269fce64cb0942febf212e9f3c3fdcfdd3f5ba8424218f1c65aa9": 1
+    },
+    "work/browser-tests/familiar43-overlay.mjs": {
+      "b42e424ad31fe06f7dc889fac700890228eaa66ca32f5af9e6977b4f330e0073": 1
+    },
+    "work/browser-tests/fangarm-level-cases.mjs": {
+      "d974d845254f41fc13aaef7ceff37e6a8199af14a1c2564758c0092987ba0836": 1
+    },
+    "work/browser-tests/game-components-boundaries.jsx": {
+      "d1a9c39c3ebb4cd81fced810efb012a29562db51fe0655ddc7838e25a559d0ba": 1
+    },
+    "work/browser-tests/game-components-e2e.mjs": {
+      "cec7b3842f12621f8304f392ad94afdcb296ad1097fc210220d62ae976ecd4a0": 1,
+      "d5e24caf5c7c5c1c58361f33d97bffb5f437402e6fad354b6a308d50a0526fd0": 1
+    },
+    "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
+      "733326265866a940f11aeb47dd3ace74b8132da9f086ebe4e2c68c489fc0f39d": 1
+    },
+    "work/browser-tests/goonk-animation-profiles.mjs": {
+      "1fc89c287103453342afdda5eabf957cf94ce75855760484841a0e0dd0a1bada": 1,
+      "08098cf9c0a0428dc89b0147ec4d375120c1e32c4e1cfc1aba7779949e28118a": 1,
+      "7582a2f11b3565abce0282938550b91f2c23d698a1495af8387a49c9ac01a9b7": 1
+    },
+    "work/browser-tests/goonk-building-art.mjs": {
+      "e5fea19008c20a4c0c6c61ca748d51825706f4b95047a44adfeb0705fa931a8f": 1
+    },
+    "work/browser-tests/goonk-hero-portraits-e2e.mjs": {
+      "1e712703c8b4d1dc054d091f404317e554584db125affd1771121ebf40cb4a10": 1
+    },
+    "work/browser-tests/goonk-progression-native-e2e.mjs": {
+      "c78f0a577ef2389ff480b47e4515e03359f07290b41cfebd387fa036f0e17ad5": 1
+    },
+    "work/browser-tests/hall-map-layout-e2e.mjs": {
+      "e831d571b5550253c69dd26a9658ae0e42f527d68e4c1b5510f61ef32bf3af45": 1,
+      "e67660bb27aac0504c08a78fe1dadd1165999e0e94d562b0cbb76b87e1dd258b": 1,
+      "e71f33d7bf39e499db3551bf6c7b3ee6a105bbd8651c9964136261f89bb7fc58": 1,
+      "7fd813c211138402cd8965f7206e515ccb78b919f60f3fa4e80a0d214ee162ca": 1,
+      "8e253c03430a978c4c45a6269fd35398b8f2a4e1174ac319b6443d251951b6d6": 1,
+      "d1968bc9decd9ca3ab1146955fb5bd9dafa9effb1e58054e9e78f3efc2f892b5": 1
+    },
+    "work/browser-tests/hero-army-details-native-e2e.mjs": {
+      "9d5a42981143bc3b1f6678b13707c6a2e60b2d1d738289f11b7f00c5940ef2b9": 1,
+      "4c841616f5b6e3c3c98a3cb2c5bdf0eb27c973a6eff0fe11ef47b48355114a47": 1
+    },
+    "work/browser-tests/hero-map-composition-e2e.mjs": {
+      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
+    },
+    "work/browser-tests/hero-transition-e2e.mjs": {
+      "b66b0b28799ec5bb43752768a91fbc43fd6627ac4b3224a8a389cd3504021f82": 1
+    },
+    "work/browser-tests/horn266-overlay.mjs": {
+      "206904a2bf5eb1117a3e68a51887dc93876d98271237e2e448223ca5be57721a": 1,
+      "0e3d9b165c7f91aae51ba61e25d3064a2d3891efaa17e4f4f06c957e819833e3": 1
+    },
+    "work/browser-tests/imp42-cases.mjs": {
+      "1ab0725821f75b41d905cda73585eb70db55a132551882c9af8e4d1046122e27": 1
+    },
+    "work/browser-tests/imp42-overlay.mjs": {
+      "aadec84dd24c5865fd3c5848bbf209ee02caccab892a6cf5e7b7ca18659995a4": 1
+    },
+    "work/browser-tests/ios-standalone-body-clip-e2e.mjs": {
+      "87687d0bc93ad2df6b6b31fcd0e3c671a40dcb042ffdb2c3646e9de790ae56c0": 1
+    },
+    "work/browser-tests/landscape-controls-e2e.mjs": {
+      "45330b77e0aef4d86f7c1b8f6ce60c127bd5648a9ce9ac9e4a7e3d4f287105a6": 1
+    },
+    "work/browser-tests/leaf174-battle-layout.mjs": {
+      "cbaa8c3bce159e40e8a29621ff04cd44551a8e9f36c15c022395f8dd262fa9de": 1
+    },
+    "work/browser-tests/lobby-design-e2e.mjs": {
+      "0f119862a01b2c2b370c80711811d6898cf241283927aedf72e392de60798b1a": 1
+    },
+    "work/browser-tests/mage-guild-rail-e2e.mjs": {
+      "95861032849c8c60074f18142b0f06d12ee84207a0c9bae22f5fa39bfb6dfb28": 1
+    },
+    "work/browser-tests/map-rotation-native-e2e.mjs": {
+      "2f59650831fb9c11d4a9a3afde3be56759ffa47a2bad3efe644de3a24ff386e8": 1
+    },
+    "work/browser-tests/map-town-transition-e2e.mjs": {
+      "1f76ff2289647ee0eda081935520e31233080f37411e0a13004442dfd1974f6b": 1
+    },
+    "work/browser-tests/material-audit.mjs": {
+      "484999dfd5d1de4f0387247dca7081f063220fb220c24353cc5e9da5e6cce3f0": 1
+    },
+    "work/browser-tests/material-real-gallery-e2e.mjs": {
+      "5812614cd98d5ab3388aad64d248758e07a0f337e01b37b8a5bc00dc07d7a3be": 1
+    },
+    "work/browser-tests/material-screen-cases.mjs": {
+      "5a0fb91d91fc9eac2fe56f741fb6371f79f856e5aac4c3765087aa6d44579f90": 1
+    },
+    "work/browser-tests/material-surfaces-e2e.mjs": {
+      "c5a0aa9f7f27dc5d6a0643d3a65c601c94d21f020b67139fa41e5c993096747d": 1
+    },
+    "work/browser-tests/mixed-session-soak-native-e2e.mjs": {
+      "1a841ce0387f0794d3347d590341f4f0008fa7f742c09eee4fb2704101524720": 1
+    },
+    "work/browser-tests/mobile-dialogs-native-e2e.mjs": {
+      "4a7684825c4fe703ea5f61a2aea9211cb89661351493384e90150c13d8dcf3c0": 1
+    },
+    "work/browser-tests/mobile-garrison-native-e2e.mjs": {
+      "795fe88c5d4300836fb60ae060e9ba287fde0be8399415cd431ee8e872f2747f": 1
+    },
+    "work/browser-tests/mobile-memory-e2e.mjs": {
+      "c1af3c73ea6278f52fa3a1293c81f32669920d62a75f07d136b949a05915e841": 1,
+      "f7783d8ac1466a2d4bc4f8298725978153a05b52a2bb71a8ca52bfbf9f5583d6": 1
+    },
+    "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
+      "95931ccbd71ebd905f0ac382cc6c51b87f60158148db29b587cd9b1f5869746e": 1,
+      "3df4746b48301036f1e25f28a8caf49e9d99907a6a0a704c94ca61282ee433be": 1
+    },
+    "work/browser-tests/mobile-refinement-native-e2e.mjs": {
+      "4a7684825c4fe703ea5f61a2aea9211cb89661351493384e90150c13d8dcf3c0": 1
+    },
+    "work/browser-tests/mobile-review-regression-e2e.mjs": {
+      "a0db51f9a6696cd5c7f59571fb6c7e6d652b05fe85621cbd59886114b461efbc": 1
+    },
+    "work/browser-tests/mobile-review-spells-native-e2e.mjs": {
+      "00f346bd52839c7defff2a42d70344bbd7e0e44f2062ead297d90fe1aa78de30": 1,
+      "15e4dad266cacb430d48b93c1f95104576ecaeaf8083d9039476ab7d550ced31": 1,
+      "385f2614cf699804bbed29fb2ac72be2eb26459fd570c4642d44f067bbc06ad0": 1,
+      "254c593ee8e3226ee6954cdcf7363df698578594265664697fe273e701cc7863": 1,
+      "fcb35ba2c529b7cf6b4e32d8a12fb433fa8c9a7e28c7cfdf258571b1cbbf68e7": 1,
+      "526f4b436dac9a64190d085ceba1e944d43844aa89bbe43e1639901b82bf9fde": 1,
+      "84909ad16e9c6ec46810ce20e57208145b2f8af06d4d8e5b267dc39ea5ec4784": 1
+    },
+    "work/browser-tests/mobile-rotation-e2e.mjs": {
+      "c2fb357c6e0d01825623eafc01f35dc4e8d40684927034d23a32f5eea5b1a50f": 1
+    },
+    "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
+      "a2dc4b07e4f74e2606b5446ab17685bea679f1d9848d6504d9b36663d1a339c7": 1,
+      "080a18ca5b1f18a36ce0bc23f3d16851a874e7fb308bce0af73d89000361b54e": 1,
+      "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9": 1,
+      "e273eb69af2aedde91fd25761b99649e4d5127d079667fd7868b890da1699703": 1
+    },
+    "work/browser-tests/modal-boundary-e2e.mjs": {
+      "7ce3fa316314bb75beb9e88ff3944f3c64054cb0fb5414a4a54cee1526a02d1a": 1,
+      "1ce77433f3d6cf3eafba5ddc8827bd00621a83f72f3afe4488d1633203ffdbff": 1
+    },
+    "work/browser-tests/modal-inventory-e2e.mjs": {
+      "dd388ed809ed64d9685138dbb2f3a62be43b33f4b7d404a721701750f4a59115": 1,
+      "cfd2660fbbf31fbae2a6096f8a9a027e7450cd9253196ca07c079108f2a8cd33": 1,
+      "963e000de86e4d9d432447ce9ddc9f4587ece4991f4132f1a6aad6a33b87891b": 1,
+      "84e3347f413044b099103ea8e84322c6cff0a5a8238dbc783e41151df7386e59": 1
+    },
+    "work/browser-tests/native-battle-e2e.mjs": {
+      "7292c659d92caa0cdfe8888107f1f2ca2c39f7212daecef502a0d920021f46c6": 1
+    },
+    "work/browser-tests/native-battle-layout-e2e.mjs": {
+      "3eea12aea73148321918752aaf716cd603e10fc681353e02904e590c67bd32c3": 1
+    },
+    "work/browser-tests/native-classic-battle-e2e.mjs": {
+      "93475ad674f9625a4f6c1ef169e9745e072c86cd2cf3d20ef79971ad4686f02f": 1
+    },
+    "work/browser-tests/native-dialog-interop-e2e.mjs": {
+      "46d43812e2066e165cab77baf353bad79d8627de2b5c9d658dda0bbfe0d07098": 1
+    },
+    "work/browser-tests/native-map-coordinates.mjs": {
+      "d160953d17a6e0dfa28a782bd9725543d44e8a5549b15fde1ea5ecafa7866696": 1,
+      "87da49b7c8c71f23cef3a10a1a457428c7e8b9f370b377012a4e4fc97ba27732": 1,
+      "b904feb61b1263c3addc5fc3a798942311bac58956fb2df87a0e61beb8c2359d": 1
+    },
+    "work/browser-tests/native-save-completed.mjs": {
+      "6760694d0f9181da4db117913877ea6f592fc4b4c00de0cd25e7a43cc5679e03": 1
+    },
+    "work/browser-tests/native-save-json-proof.mjs": {
+      "5dd39cf7295f150c8f8b24443893f2cbb07c51a261a1f2ca44dbbf742849b8ec": 1
+    },
+    "work/browser-tests/native-ui-actions.mjs": {
+      "39d481e614c592a2428543958f4e619ccf9b8eb371126d4644b43fb635da005a": 1,
+      "bd81cf8c562437a953e372af41c4ff6ff93a12a5d42e181a8003065d208b49d7": 1,
+      "ca24d412b4568cfa852d19b4ceb98d48ecd05dc7b832d4efde146b570f301950": 1
+    },
+    "work/browser-tests/newgame-loading-layout-e2e.mjs": {
+      "97e94e492b6cee0cf6e17667f49adf5bfadea7dfa54da31094313b1c49dca036": 1
+    },
+    "work/browser-tests/oblivion-overlay.mjs": {
+      "3678799df476910553ab09b6bae5e47998cabea9b5a30cbd9ba79497979ec612": 1
+    },
+    "work/browser-tests/offline-install-retry-e2e.mjs": {
+      "8aaf1eb709d241f2d3cba4b88b1850acff7521a6e6e4f14af61bf583cd4d983e": 1
+    },
+    "work/browser-tests/online-scenarios-native-e2e.mjs": {
+      "0b49babdee8d5d1dce6a4ce134adb367c43604dff46356208ccd4f373bb4aec6": 1
+    },
+    "work/browser-tests/portrait-cameras-e2e.mjs": {
+      "3ce255d5841608e37cec16aa8c078621e3dbae41299ae7db360e1313c3768dc6": 1
+    },
+    "work/browser-tests/primordial-clone-cases.mjs": {
+      "bd3cf634b526b98637af77c5ba6a34fede8d949d246c926f3c3f264c4812b2db": 1
+    },
+    "work/browser-tests/primordial-full-profile-cases.mjs": {
+      "263fbeedda1eb63e1dce855a3924ee1e491ebdc13df9ce6a981a6d4abeb6a0aa": 1
+    },
+    "work/browser-tests/primordial-production-controls.mjs": {
+      "67430fea855f604659ae239768e81a36f2b1adafb4b4221b2e0a7be425fb6803": 1
+    },
+    "work/browser-tests/primordial-r0-overlay.mjs": {
+      "a82f2ed22306e4a0d0949318d000c9b07a0d7e1206614e86d676c6dec5e1fb33": 1
+    },
+    "work/browser-tests/primordial-shield-cases.mjs": {
+      "c7a4240c0a20273ade33f18b3707f780d2c2ade63c7fb3ab056550451f6b217a": 1
+    },
+    "work/browser-tests/primordial-turn-cases.mjs": {
+      "97640447069adc8904b3352c43edb10449f3e35a77480628286e397ab5348392": 1
+    },
+    "work/browser-tests/primordial-wall-cases.mjs": {
+      "bbf5cc22efb0bbe1a3140108e908389dba240c997bdf7a365149521c882a5976": 1
+    },
+    "work/browser-tests/primordial-wall-guard-cases.mjs": {
+      "16a3cf298783027284796ef7e7901729156889bdf208b07ed31c223d089c8202": 1
+    },
+    "work/browser-tests/primordial-wall-retaliation-cases.mjs": {
+      "bbf5cc22efb0bbe1a3140108e908389dba240c997bdf7a365149521c882a5976": 1
+    },
+    "work/browser-tests/primordial-whole-overlay.mjs": {
+      "a82f2ed22306e4a0d0949318d000c9b07a0d7e1206614e86d676c6dec5e1fb33": 1
+    },
+    "work/browser-tests/purchase-resources-e2e.mjs": {
+      "a80ac30eef56d2fe1fa9a2b8d4ab84f37cceaa114d9699ce5ebf52f56e1b62c3": 1,
+      "d20c4e61b5dbed3dbf6c145c01e5c84599fe7f7b7f1526556d5833a20a9c4ab5": 1
+    },
+    "work/browser-tests/random-map-native-e2e.mjs": {
+      "072b29d939f229ce8dd68b370b58849da0de5acf8d23f3fddf303582d362077e": 1,
+      "3ba8e5b02ab5c0e3e922b1a78599d5c81ed7c7df636fada1211f867d3028cb07": 1,
+      "ef358396aea0d7ff713c0f96c1fb31e486ce898acf7960046faf3f81764307ed": 1,
+      "2a4f49b59ba5a5042e0e33693e39f4b194a55639985d4a135873c852b14cf13f": 1
+    },
+    "work/browser-tests/recruitment-locale-e2e.mjs": {
+      "cdcf057084d3b788b48dcd462ffb023d6952380827e2343fb497e95b333daed1": 1,
+      "fc79572d29e7d7c51ae0aa8c063616b458e22b77f755c7d625724ff55b0fb2b0": 1
+    },
+    "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
+      "ebcbad07f5836e17a8e2daf663a39408600f1d54dfde1663dad574bce5309b43": 1,
+      "93cd6a11765896ca1a4b15a29900d0577dc0302e1005b0fb0781e58f08d0303b": 1,
+      "c60533b21aed9c305e82e4cb76334b509bcf2ea30b7864634d140e43485f9529": 1,
+      "c31060e97bdf53881011bdaa5cb796a08bb86f9be0e1014c583d2f49142733b0": 1
+    },
+    "work/browser-tests/recruitment-view-e2e.mjs": {
+      "66bc863f17e5af50052be22f8e90d4c7b9a1c81c7ef813454d53204d3aee8ff8": 1
+    },
+    "work/browser-tests/registry-save-compatibility-cases.mjs": {
+      "4447a8fea132271eb4b6f2824a17c8ca40d6657c3b951e62ce1d483170900958": 1
+    },
+    "work/browser-tests/resident-hero-native-e2e.mjs": {
+      "e2efdb6e878af3c60c66e71b15d223024ad8c8d0f88a2499360c4c12ffb29b5b": 1
+    },
+    "work/browser-tests/resume-choice-e2e.mjs": {
+      "b11505f4aee473fc5f75007d7c02e1f205788562ba2e0097b7e85013670ce6de": 1
+    },
+    "work/browser-tests/retal355-controls.mjs": {
+      "982eb5bbf69c20369c9efcf0faa4811a0e42f0a0eea3543c6d5189f5df8b57ac": 1
+    },
+    "work/browser-tests/reviewed-artifact-overlay.mjs": {
+      "d41b38808f5e500bd697c155b2e311b4d0b69c1a2af98a296c7483389528adb5": 1
+    },
+    "work/browser-tests/rotation-targets-e2e.mjs": {
+      "38899b0cdee167984b9bfbe9b24c1b9a279909e6f406ea9c997129acfd043229": 1
+    },
+    "work/browser-tests/server.mjs": {
+      "64a29d206661ef1f50b24dc5b2ce2ecab23189bdc1d4a3471550f20d8183af1b": 1
+    },
+    "work/browser-tests/setup-choice-fields-e2e.mjs": {
+      "dbda349afad12bfd180a0a42b9636db6e911c365d1c4bdef5b236517e74f1f2b": 1
+    },
+    "work/browser-tests/shipyard-native-e2e.mjs": {
+      "fbf4be4b0f9eed368da4d246d104e275a153c4996ac4ffd38a66cb83c905c372": 1
+    },
+    "work/browser-tests/silent-audio.mjs": {
+      "af6ef6a74dbe72c950ba878869d2c4ddec54d53c6fea161bc6a0820795e84b05": 1,
+      "20ac9ec224aa4f7c17c5314843b8774531289d3218069381c23d7bdec490fb20": 1
+    },
+    "work/browser-tests/sorceress193-case.mjs": {
+      "9b8aba1df8b625d173a716d10ba84d6f39a59304c890c6a1629f480469814bf9": 1
+    },
+    "work/browser-tests/sorceress316-cases.mjs": {
+      "97252ccd42447952362f2abb1ba857d291d53f95abd6b2577903c8a23d9edc04": 1
+    },
+    "work/browser-tests/source-defend-cases.mjs": {
+      "4960da312b1cb6c62e8113c4c15ce6e1762d87f5f1ac391437890fb6573c9f7c": 1
+    },
+    "work/browser-tests/source-g-fire-shield-cases.mjs": {
+      "6c4d2fa7930a6e9505c114d96fc7f138d61ce5c66a4f7f3293e66ec7fd27b475": 1
+    },
+    "work/browser-tests/spell-confirmation-e2e.mjs": {
+      "9e86d10f22ab37adb737e2927cb8e779eefb30fc71ba4ecf7b5323374171531d": 1
+    },
+    "work/browser-tests/spell-eligibility-e2e.mjs": {
+      "93327dab528ec96306d4ac589bee7c56ec76b0bdb045e571b739120cae4085d7": 1
+    },
+    "work/browser-tests/spell-reuse-transition-e2e.mjs": {
+      "41aec1d570e74199fd4d8d856b6512c4d6ef373c648a4d8834dfb4d8b317a9e0": 1,
+      "98cc61c4686f4f54aa47c20545b70270826a4b2dfd2b256193df17cb9139a68f": 1,
+      "70867cb3c359b64a6379903092cd993c468db0af4608a3d914e9e535ef78da2c": 1
+    },
+    "work/browser-tests/spellbook-menu-e2e.mjs": {
+      "d7a044e8567f70c709135304718e2573e03fd986903e52adcf48f82f031afc84": 1,
+      "117799c30374c158c884685cd91cd48ef44b6c4579c2f0e0fd004969aeb535b0": 1
+    },
+    "work/browser-tests/static-server.mjs": {
+      "8b841a9395693ec9e59976a3a5c025110ec033786e3e1d083a70b194e50f13e3": 1,
+      "a1890e35e4a459eb46dd33a593516d5c37832e84510a9eea61d54924a5ee52dc": 1
+    },
+    "work/browser-tests/stock185-private-overlay.mjs": {
+      "55ce3022e0ca3e81f92073a57ed93a1b3cc89050192b4266f9cbaf1d12d6198f": 1
+    },
+    "work/browser-tests/storage-e2e.mjs": {
+      "65f9ef4160f69eea497c63847a83f9a46468574e688527d17f771ceeaa0283af": 1,
+      "4464662806821ac4a1cb5d9ff3b93d94f97e4306d4aea7dd4a761ac43d88af4d": 1,
+      "c1f5ee410d9b541ef6300c6acd9f478aca358fffe94127025cb026b218d3cb75": 1
+    },
+    "work/browser-tests/tactics-magic-e2e.mjs": {
+      "0227b2925be96f3e4a9d32395eb1c5c962401718a4a8e8c19ace848c56c6ec58": 1
+    },
+    "work/browser-tests/tavern-equipment-default-e2e.mjs": {
+      "bb6b018afeb600613ae4b02262b362dbb06c8c0540fd501c22b5ad3ee2bc275e": 1,
+      "5f0ac04e794f3d361926f993bf123ba5880f804cae9f103b9a8ad873749cfe91": 1
+    },
+    "work/browser-tests/town-hd-native-e2e.mjs": {
+      "24a35bb9f1cac662a977547260d697ae0d3ac8e214c034e25cf2f08a15b1fe93": 1
+    },
+    "work/browser-tests/town-layout-e2e.mjs": {
+      "316d1c5c635c4a14f48e6351d6c20f42158648026acffbca936a6d9386f32f4b": 1
+    },
+    "work/browser-tests/tum-earned-xp-upgrade-e2e.mjs": {
+      "20a27d5474bd320d1b7d9db5232e45c5614935e39a9707c1ae7b3606c75d1ac8": 1,
+      "e7cf2a6987293041df4bd304efe87b9745b47a042bb0f8adc6508b98f86d1a72": 1
+    },
+    "work/browser-tests/tum-fixture-preinit.mjs": {
+      "6f1c55d7af107e2bc1b702d8a72febe1f24ee9738d89e6bf19198b4fa0e9edb4": 1
+    },
+    "work/browser-tests/tum-native-diagnostics.mjs": {
+      "96605d964dbd2abc8c603c48725cdbbe05b663c7300590632b4bba4532600df4": 1,
+      "5bc4b03fab4b358662f752a3f3c4642da3760e9c07f88f5b0fbdea0383fa2019": 1
+    },
+    "work/browser-tests/tum-native-e2e.mjs": {
+      "1069625959e73949e0cde6f7c449980c1f5bc31eee434ef04d3872712d182d40": 1
+    },
+    "work/browser-tests/tum-native-guard-roster.mjs": {
+      "b2a6f3b4a3f78d4e555b4cc69c08993d00ea3f0fc0430b0b766413d9c83d3afc": 1
+    },
+    "work/browser-tests/tum-nine-town-stabilization-e2e.mjs": {
+      "20a27d5474bd320d1b7d9db5232e45c5614935e39a9707c1ae7b3606c75d1ac8": 1,
+      "e7cf2a6987293041df4bd304efe87b9745b47a042bb0f8adc6508b98f86d1a72": 1
+    },
+    "work/browser-tests/tum-objects-e2e.mjs": {
+      "f36d241d308a21a717dd15d5aa518ace12288004105d6651fb557f5eb3049266": 1,
+      "c41bda006934d171b720be723da9452e983bafbf37d83cabfc9fcd3aec10db5e": 1,
+      "5eeaefaf0d14c5325c74775e3a559dd9a9e73aa657d1aa29cd41eaaafaf7c597": 1
+    },
+    "work/browser-tests/tum-third-upgrade-cost-order.mjs": {
+      "eeb79059d2f62abb744298f2836589f2d39c0033b4ff5a1f56b6693bbed5704a": 1
+    },
+    "work/browser-tests/ui-components-e2e.mjs": {
+      "f9b19213f984a65ae616bbef8d0b4afe8e16c3c052bc699ed1119a0eddc6ac3f": 1
+    },
+    "work/browser-tests/ui-native-controls-e2e.mjs": {
+      "f5c808a0284beb15d93d5d5bfd164499b1a1e3ba19fe701b48c5a84a456bed83": 1,
+      "4839a77f28cec644be3d75f8d9225ecb40ecf26c6dfa3d5dea8a60f60a3adb7e": 1
+    },
+    "work/browser-tests/vertical-spell-fixture.mjs": {
+      "5e707b05e8fcd0dae5895dd3d7a8c9857c85c5808301aed6e2953bcf761e5d49": 1,
+      "0bc9f149af7efb3eeecd96049c26a7078aef240e79567cbb10b16f87d45052fb": 1
+    },
+    "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {
+      "ee0db6fd3db11fb1c163f776bce5154fae3944c33c88c980ba69003ee691f496": 1
+    },
+    "work/browser-tests/wog-advanced-class-identity-cases.mjs": {
+      "0810c3c14f95c33227d0615471c3f9b666661697a9cb9112e38267c364fa6b07": 1
+    },
+    "work/browser-tests/wog-advanced-class-skill-levels-fixture.mjs": {
+      "c2adfa75c9e4869e5addbd8e5a36853b58eabbdf128f34e173f6a9ddddfdeb48": 1,
+      "ca2e7cf915fccd46408cdc855c39f7811f8cf92d4285d07e91b9d8bf1765d992": 1
+    },
+    "work/browser-tests/wog-adventure-maps-native-e2e.mjs": {
+      "2563690bfe9524c6d0826b820f0689defcc7f36b870817ba4e87203b534e99a9": 1,
+      "fc27b40ce3cc896bc0dab368fa492a5e99046f64a009981b51e0a595d9b7f6c4": 1,
+      "f47e9796c9a918ab4a00bea4f29c84bf37a6eb4d1efba02e03dd7e8ff02dbf0f": 1,
+      "8b3bfde1e781067a0798227d43337308608217b821584f7efa84a70e2fc09989": 1
+    },
+    "work/browser-tests/wog-adventure167-production-smoke.mjs": {
+      "1b7574398761309c8ff76f3a1876905c800978c46b89cc831383682b70a9a4ea": 1,
+      "f549bdcfa1d78c128f9db4843bdc9690594f2d98b29ed2b4eb2e43b4db0a6b3c": 1
+    },
+    "work/browser-tests/wog-adventure185-integration-native-e2e.mjs": {
+      "5ac39fb1ef152b055f4d7e7a0bfe91ea447e497a6501fa850bd21b1b989da09d": 1,
+      "9609c521d07c8165a7fdadb28acff0a7c438fee31c5438b2b94c342502d11c8f": 1
+    },
+    "work/browser-tests/wog-campaign-adventure-batch-native-e2e.mjs": {
+      "ac7fdc227157a0743aafcd3fa23e09879c46ed2e4a9cfba428a3e6e30c494545": 1,
+      "3c71f95d018ce11a022f08006eb0bde73c3d5648a158f11858fb64b32d0e2665": 1
+    },
+    "work/browser-tests/wog-campaign-artifacts-native-e2e.mjs": {
+      "b87ee611fe8e63252ecb2520785860743d1c1ca3d5cf8e3a3f12873d2a5afe06": 1
+    },
+    "work/browser-tests/wog-campaign-attributes-native-e2e.mjs": {
+      "3888c9ec0ed37ab84e5d2e2ea908eb37b82910f5d9aa7e936dc4fc4a21b953bd": 1
+    },
+    "work/browser-tests/wog-campaign-battle-events-native-e2e.mjs": {
+      "4b2c47fb2e44aff7c93cfcdfab617edc5108a4d9aac2549b824465ae065e010a": 1,
+      "105a6dcc2cf9cee38045a97fd829d9323d6a65614c899e00752cedacf7242918": 1,
+      "11a7ea3ffe2b31e5df34baaae8ec6cbf130577eae76a31a78bb3e9b0d61b4f81": 1
+    },
+    "work/browser-tests/wog-campaign-calendar-native-e2e.mjs": {
+      "b0aac776a4925d8dac2993e488eb61c7c3c7a0ee17a746103c13e04069e1381b": 1
+    },
+    "work/browser-tests/wog-campaign-carry-native-e2e.mjs": {
+      "4e22ffac13cc3f47b645c51bc040e08bfb48d6fb215a5b0288c9d2a8faeacbf4": 1
+    },
+    "work/browser-tests/wog-campaign-casts-native-e2e.mjs": {
+      "85055350c3c2c94f7e19a44f7c1866ea2fb81c7dd9a14ae607b63e020e332df3": 1
+    },
+    "work/browser-tests/wog-campaign-cave-native-e2e.mjs": {
+      "ac58cbcb231ebc321e5d7b6b32631df466ea11aa7aff22245291c8ccf1b8b758": 1,
+      "d63178ec01d73810db925c0a79379e97d4bc089bfcbe8a2c4123b36bcd85a3dc": 1,
+      "47ee8e073520e15c4f2bd9712a39769a7ac6f821d11f7b46d200eea8382ab956": 1,
+      "7ef0f5f7e1e4a15d5d673a68facfe0fbb000cf0a292f245db5732c8d3e03b64f": 1
+    },
+    "work/browser-tests/wog-campaign-chest-policy-native-e2e.mjs": {
+      "4d3f1108dd59533595a4d60777c1babedec5935f991f2c55f8225071a35921b5": 1
+    },
+    "work/browser-tests/wog-campaign-chests-native-e2e.mjs": {
+      "b87ee611fe8e63252ecb2520785860743d1c1ca3d5cf8e3a3f12873d2a5afe06": 1
+    },
+    "work/browser-tests/wog-campaign-creature-reward-native-e2e.mjs": {
+      "42cbc02513d350bb5c9aeccbe56de0ba649264aade8eda30a83e43b301225eb0": 1
+    },
+    "work/browser-tests/wog-campaign-creature-rules-native-e2e.mjs": {
+      "3888c9ec0ed37ab84e5d2e2ea908eb37b82910f5d9aa7e936dc4fc4a21b953bd": 1
+    },
+    "work/browser-tests/wog-campaign-daily-curse-native-e2e.mjs": {
+      "7ab43930932e9e84d0cdc65a6e564b83148a1e8027781f484f6c060a0bb7b8e0": 1
+    },
+    "work/browser-tests/wog-campaign-demolition-native-e2e.mjs": {
+      "b87ee611fe8e63252ecb2520785860743d1c1ca3d5cf8e3a3f12873d2a5afe06": 1
+    },
+    "work/browser-tests/wog-campaign-deployment-native-e2e.mjs": {
+      "0220cca4dbbce9997ce736374ad1ec7e9d5622d211de5d53219bc83e23e75728": 1
+    },
+    "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs": {
+      "b2c493b07fae0dbc5b1c57903b0ecb46359722e4cb6ca880cae7c4c6112e92f7": 1,
+      "62f1b58530b11283e26381094e1ad2e867f66a14ad16fd175979a953db3691f7": 1,
+      "26c89303504ac63d7dd28837fca9c451102d36652aec466491a75cf08ee8b041": 1
+    },
+    "work/browser-tests/wog-campaign-dialog-native-e2e.mjs": {
+      "bce15eecb0e5b2f2b9c5f89c5f368ed7bd8a737a95d5a66aa7842a21f0d77fe1": 1,
+      "31f4e57af3dbfe3560d30df32cea1f5c5e11b104493f37ee9f8912ff7312f79f": 1
+    },
+    "work/browser-tests/wog-campaign-drawing-native-e2e.mjs": {
+      "deb7479656adfe1c93e73eca2d76a8bc775f17152e7c7c077b2065e24865dae6": 1
+    },
+    "work/browser-tests/wog-campaign-dwellings-native-e2e.mjs": {
+      "b87ee611fe8e63252ecb2520785860743d1c1ca3d5cf8e3a3f12873d2a5afe06": 1
+    },
+    "work/browser-tests/wog-campaign-garrison-native-e2e.mjs": {
+      "17399e2be0a67f5d344b236498578098bec372b4745f6981b09add502ddbcb67": 1
+    },
+    "work/browser-tests/wog-campaign-hero-access-native-e2e.mjs": {
+      "e43f7221a4693437d8b351b3c23991b2a3028f53326330cc26700d69f7fc80c1": 1
+    },
+    "work/browser-tests/wog-campaign-hero-experience-native-e2e.mjs": {
+      "be8f3f16b1e88e3a1edf1ee7500729d977d77cafce048e44871dc5d12f27fb90": 1
+    },
+    "work/browser-tests/wog-campaign-hero-meeting-native-e2e.mjs": {
+      "b76c9566eb41bd53ac88d51d608e84db33308f5d042019fce46dad8110abfad8": 1
+    },
+    "work/browser-tests/wog-campaign-hints-native-e2e.mjs": {
+      "e43f7221a4693437d8b351b3c23991b2a3028f53326330cc26700d69f7fc80c1": 1
+    },
+    "work/browser-tests/wog-campaign-keys-native-e2e.mjs": {
+      "871c658cbea1607ce0c89fd73aff904a7bb11451fb8f879531018bcbc4671b2b": 1
+    },
+    "work/browser-tests/wog-campaign-messenger-native-e2e.mjs": {
+      "f61880121cc16fee9187a687b9b742c1809b408250bf297692cee58190ea4e51": 1
+    },
+    "work/browser-tests/wog-campaign-metadata-native-e2e.mjs": {
+      "2da4c3229f38098f707ed7a6a42c6a044e3c70b448ae9eb9719cba04199aaf09": 1
+    },
+    "work/browser-tests/wog-campaign-object-native-e2e.mjs": {
+      "53e211615f1ccf0cb3f35387bfd080f7207a98fb624d3583e4fc9f050d535102": 1
+    },
+    "work/browser-tests/wog-campaign-original-encounters-native-e2e.mjs": {
+      "467d5a909340944d9849041ada323fc84f554c36dc70444399adb88485a1972a": 1
+    },
+    "work/browser-tests/wog-campaign-original-intro-native-e2e.mjs": {
+      "0cacb2b20045044ec43871034b0b7218814878e568fdebb20e33a7b2337bcc04": 1
+    },
+    "work/browser-tests/wog-campaign-original-start-native-e2e.mjs": {
+      "dce21d64e649f8c83618ec917d3e2a49a79201a0ce4cb40e7e92e22191b86724": 1
+    },
+    "work/browser-tests/wog-campaign-plot-native-e2e.mjs": {
+      "e43f7221a4693437d8b351b3c23991b2a3028f53326330cc26700d69f7fc80c1": 1
+    },
+    "work/browser-tests/wog-campaign-portraits-native-e2e.mjs": {
+      "4959611d8f0413288cb94c65d04875401d8a8478d17f00ad82e4f5ee7b7d34bc": 1
+    },
+    "work/browser-tests/wog-campaign-puzzle-native-e2e.mjs": {
+      "d03fff85e1e645cbcc5753ea15c3ea4986d814f3946acdffb829fc01b99c1418": 1
+    },
+    "work/browser-tests/wog-campaign-quest-rules-native-e2e.mjs": {
+      "0220cca4dbbce9997ce736374ad1ec7e9d5622d211de5d53219bc83e23e75728": 1
+    },
+    "work/browser-tests/wog-campaign-reserve-native-e2e.mjs": {
+      "a3476e544f90e1e37ac7564f352699d9981499d03672d6b2d55ffe848a35fd39": 1
+    },
+    "work/browser-tests/wog-campaign-rock-batch-native-e2e.mjs": {
+      "4b2c47fb2e44aff7c93cfcdfab617edc5108a4d9aac2549b824465ae065e010a": 1
+    },
+    "work/browser-tests/wog-campaign-rounds-native-e2e.mjs": {
+      "8957e2e366a865ee0c74fa87c8453d7e7e05d6016105582e89016e7f269e19ae": 1
+    },
+    "work/browser-tests/wog-campaign-save-compatibility-e2e.mjs": {
+      "40e9a7caf13cf55db49f86dc6f9a9e2dc23344f5df5242d900a79d6a0d43e525": 1
+    },
+    "work/browser-tests/wog-campaign-services-native-e2e.mjs": {
+      "879ca68b4d4231a8c9d5aea215a5ed91bb78a2b972c435a66074bdb7a39b80de": 1
+    },
+    "work/browser-tests/wog-campaign-slot-curse-native-e2e.mjs": {
+      "b121beddb42d994ac1a47e0aa6eb380c45e6170ffb12b83ad8585de093692a25": 1
+    },
+    "work/browser-tests/wog-campaign-teleport-flag-native-e2e.mjs": {
+      "4b2c47fb2e44aff7c93cfcdfab617edc5108a4d9aac2549b824465ae065e010a": 1
+    },
+    "work/browser-tests/wog-campaign-terrain-appearance-native-e2e.mjs": {
+      "79d1d8e71573e8a33af6b3f328ac1688ffd8f758fa9fecd962921d63ba68b15b": 1
+    },
+    "work/browser-tests/wog-campaign-terrain-native-e2e.mjs": {
+      "e43f7221a4693437d8b351b3c23991b2a3028f53326330cc26700d69f7fc80c1": 1
+    },
+    "work/browser-tests/wog-campaign-timers-native-e2e.mjs": {
+      "e9d3e7fafb59258986e4e3c92b5f5a287e217c22ee4b85d6e0ad7c5634de7b93": 1
+    },
+    "work/browser-tests/wog-campaign-town-clock-native-e2e.mjs": {
+      "283e94f333ca4ce7ec70eb9bf3cbe122f3a670ff7f6ff2de93652bf37997f01e": 1
+    },
+    "work/browser-tests/wog-campaign-type-hints-native-e2e.mjs": {
+      "78aab1f5e63d70054f6f7d8fcb9f8f899d09a8c7aa978bb5be7b3e21a9be9394": 1
+    },
+    "work/browser-tests/wog-campaign-wagon-native-e2e.mjs": {
+      "48b6f30638a51485ca1986a99d9a3c36f282d14e26cbda66816ec3d4c0fc85fb": 1,
+      "582004238d5b81f5ed8f0e2e8cf1545566eff5c1312c244d72e0a9445dc898c9": 1,
+      "1d76ad4c1c5c4abd0e0189eb39f251b88b53997804087ba955f918d1f604e92d": 1
+    },
+    "work/browser-tests/wog-campaign-wandering-native-e2e.mjs": {
+      "1c61a787baeb85e91188dee449fbc5875ea6631d9750f90f1d787100019c3e13": 1
+    },
+    "work/browser-tests/wog-campaign-world-native-e2e.mjs": {
+      "8f37a001711b576a17d15d8826e9b37bced0bc762b7299c45c30af3a830660c0": 1
+    },
+    "work/browser-tests/wog-combat168-native-e2e.mjs": {
+      "e1b59be1e08122028be7c083c3d9f80a08c0d7a879f1c20fd8550f138db9c965": 1
+    },
+    "work/browser-tests/wog-commander-words-cases.mjs": {
+      "cd30634467f365ff5bc69ce7f44688c12ab9e1c374dff537c25d93e0c6040905": 1,
+      "d2a3b979842b880943d21d06540d7b9184db577e4e062c207c919d307889a31d": 1,
+      "814e6388d666ede78347a758d5ac1d5241a7a856a53f84f39e590b2f200b7b16": 1
+    },
+    "work/browser-tests/wog-conflux-faerie-native-e2e.mjs": {
+      "4e93f18f0dcdc8fd4cda1b09bedef22ef3307feac65a0001775e620d98a3572f": 1,
+      "9c7361ca02e9ec62c0d6c25d64b501b64a40fa23e7fca1ceebfaab219dfd2dce": 1
+    },
+    "work/browser-tests/wog-duplicate-green174-native-e2e.mjs": {
+      "9b05cc7b26400034703e958782e800d014d1abb1351dbf0c2f7c9813f4c1d877": 1
+    },
+    "work/browser-tests/wog-emerald-leaf-additivity174-native-e2e.mjs": {
+      "f805230dd0e431eafca449c2e8182871aca8d51071af6e3120bd27cb6241d967": 1
+    },
+    "work/browser-tests/wog-emerald-leaf-battle174-native-e2e.mjs": {
+      "f805230dd0e431eafca449c2e8182871aca8d51071af6e3120bd27cb6241d967": 1
+    },
+    "work/browser-tests/wog-eye278-combined-extra-native-e2e.mjs": {
+      "36c9ac7cbefab3adbe5d71daeae0b583828e2a7ea52c7f66a8ba0815513a0401": 1
+    },
+    "work/browser-tests/wog-eye278-daily-native-e2e.mjs": {
+      "af88febecdb713e59358aab9fa8b7eb1c3d1472fd98552e5b17e96f2bf912bed": 1
+    },
+    "work/browser-tests/wog-eye278-map-init174-native-e2e.mjs": {
+      "23b097e4689c88ec704b7aaf71536f1db800ee617037fab246fdf728f80e004b": 1
+    },
+    "work/browser-tests/wog-eye278-native-e2e.mjs": {
+      "3125f278568a01fcc42587144f75dd1e3f3f31fde778d99f16b95759ecdcc920": 1,
+      "5350ad7fa89c3d428046a905273222c4770de461ece5a63a9752854d244b2554": 1
+    },
+    "work/browser-tests/wog-faerie-casting-native-e2e.mjs": {
+      "4e93f18f0dcdc8fd4cda1b09bedef22ef3307feac65a0001775e620d98a3572f": 1,
+      "9c7361ca02e9ec62c0d6c25d64b501b64a40fa23e7fca1ceebfaab219dfd2dce": 1
+    },
+    "work/browser-tests/wog-fangarm263-level-native-e2e.mjs": {
+      "e83a526e6c02c6430391c815e0abc4b5b67639ee58fb1b182aee6161edb0b38c": 1
+    },
+    "work/browser-tests/wog-henchmen-ai-reward-cases.mjs": {
+      "8decaa550072cd7f6998c4a7c649d759b684c5ccf58c216ff024b2e029e2c445": 1,
+      "c9820469044baa1dd2193ebe10bf67a7ee9a636874add8e6230f08fae608a49d": 1,
+      "90d0871952e42b56b274b70182d2f1c8194125ca5267705134b4abe580ca0c5e": 1,
+      "87dc4d4f5514d49f10e9c6f7c8bb2845a9ab42e72b61cf989408d7c43d152a43": 1
+    },
+    "work/browser-tests/wog-henchmen-banner-block-cases.mjs": {
+      "f9f0993a8c86bd3e1bc452516ff999bb8e3aa76d8a8ae2b4ae00ee99c7eb8e5f": 1,
+      "7f24a8eb389bd39cdb123dbb72f3500d90a88f078e83fd6265db4b895d821b4d": 1,
+      "0ff20b6abbff59147e35b5c8f3b8bb84b4a260229ebd6eaf12fbbb9d1cc54aa9": 1,
+      "564b29a04324403b09064968bd11cd18f2919584bfc36028d6dd16b744460696": 1,
+      "0deeb44c548a56451f8f1d784ee5e7f8d97474dbe8dfcc588a816271f35c60ac": 1
+    },
+    "work/browser-tests/wog-henchmen-campaign-native-e2e.mjs": {
+      "1e78b7420a5a087250ad26098ecbc313842a58de5da8b11085bb6fe7bc416c60": 1,
+      "7f0d320ae9220b28aab1cef06c53a2f2294c22fbb2f28a1288fc2e917960b447": 1
+    },
+    "work/browser-tests/wog-henchmen-native-e2e.mjs": {
+      "2f1cbba4b65c83308c97431dfb08ef0c717c32610c1659355ffb5ff0c73ee71b": 1,
+      "716992187a0c50fa3b6b5aefbc3100e3b51edfba9d2bb3e4d50da4ba49681e9a": 1,
+      "b7c51cb3742421fa82db89c8151839ba78712dcc8768f8212da9449e82d3db52": 1,
+      "7b011bb5f94fd78c27e77fb04144beb1f140780c02e66b39ff7f91553f6ff452": 1,
+      "119b8352f3dbd89f925900cd5520c6b57653cfed194eed20cf0232c12624b4c4": 1,
+      "f8381b991a51c678da64d8302ba37f08560c24744f045234dfdf32f154c3b545": 1,
+      "99b2504a63ac6fa0755a4e6c3911ae1b832ce060509b1d81be44416e432f5e1b": 1
+    },
+    "work/browser-tests/wog-henchmen-prompt-cases.mjs": {
+      "18b12c19d78827fbc909d3b71fa687f3a814574a379234239d95b56f5f4459d5": 1,
+      "d1a1242f23a6398cf25331223b7feca8759c8a6e4b98ea2b9e72a4529b32ced7": 1,
+      "7e47a7df4cce3249850791868f2cf889936e5e190666668ea471cbdaf0b4d5a2": 1
+    },
+    "work/browser-tests/wog-henchmen-signed-experience-cases.mjs": {
+      "d5fde1d6aeb795ad2a9fc7a59a0934d1e1cf3d5d204c1e1d387cfea718b31a8c": 1,
+      "78c4ea1bcd15583982b7639a811ec10e58359135b30b854122eeca9369715dea": 1
+    },
+    "work/browser-tests/wog-henchmen-town-resurrection-cases.mjs": {
+      "caa16308e5661cbed9edf666572ea792f32b9d8ceb845880f42e4ddb24eb5be7": 1,
+      "b282dc7bf00c0c27e02d6ddc439065f5bc55d00e7a42251edd5e8ac42e090eed": 1
+    },
+    "work/browser-tests/wog-horn266-persistence-native-e2e.mjs": {
+      "deb65e6dd2b65dc4f475438a6d3943332081a358830ee94cfd3bffaf31cdcbd7": 1
+    },
+    "work/browser-tests/wog-income-ai-cases.mjs": {
+      "2ba313f17373eadec16d1807107c5a909a2d08c3758064f336ad8d5f9bbfc3ad": 1,
+      "679a930a432411764b4ba3f6c8d6cab229aba0ef38178c945be03e21510881e4": 1
+    },
+    "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
+      "00b01581888c09614efd4a2f52b43b6dec817776f592913438645f1c542bea61": 1,
+      "6bb9ddb708f9601303ad1e5dfc1518771be21549218ad243f9813a590f879bea": 1
+    },
+    "work/browser-tests/wog-map-monthly-visits-cases.mjs": {
+      "c49662a137d953abdb5abaa7eef6d8790734b7c0aea34e04aee7cbf1f56b5ff2": 1,
+      "4f6ddbc7250cf27814707f8aa91ae4e6dbe172923dc80907847e49cd7d6da7b8": 1
+    },
+    "work/browser-tests/wog-mass-hypnotize253-native-e2e.mjs": {
+      "4ceb1137227d2a15d3e0cb9b50efc07f51c6f04628e0807268a2b3b6e4a6451d": 1,
+      "f1ac6cb2ce6fb4b3eb15ccc8ead0a5ce7cc6791d7be495b2b4f9e446fe2b4c1e": 1
+    },
+    "work/browser-tests/wog-mithril-ai-native-cases.mjs": {
+      "2d36d12cfbd80bcc21fa35b1d9b43c901fa49e9f67c8e919d49daa7713a4f168": 1,
+      "8668b76a03ce4ab4120ec283a3e9c0229445e30e0d8a2bd5cdbc04c26662875d": 1
+    },
+    "work/browser-tests/wog-mithril-classic-native-cases.mjs": {
+      "34709112dd4a836c820f7278dbee2c0776aa53daa28f53ad6d186c05b9cb4806": 1,
+      "05c92e9c8c8394eab281645d07aec99e52ec181a09536a47680a93dc960c5fd1": 1
+    },
+    "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": {
+      "5f09bd7eba3b82ff2c82b760b7ad2d3227994d3dfc205036b16cf9a2bc19512a": 1,
+      "0475f1c7d88915e7246dabcbe5cff35008f032584cfdb26e114a7d0cd2b88a5a": 1,
+      "1b1ee5103290d685f742520b0407c6df508da1ebe2039250de1661ad814c490a": 1,
+      "4f844bef4010226dff872c3deed446bb96b840a844276838f6a08ab622b8860a": 1,
+      "fa013b8c1eb2324b31f336d5c8ec8c0ac876a7a89da65f0d14faf10157cdbe6b": 1,
+      "1663d5bf6ebd3bea454c62e9ff318f901fed10bd508eb3479cc87797a002a364": 1,
+      "fa4d362145bbbdaceaaa56bd43414d0f1f62c40fc41e8b131415671148b2d2ca": 1,
+      "3e9283a3177307f1561fb49d29e8ada7b64689427f90ea45b68f9ab186cc8ea3": 1
+    },
+    "work/browser-tests/wog-mithril-native-e2e.mjs": {
+      "56b49765b036a052820e1335d5e91b2db86aaeb1aa1dbc0c044746c29addc472": 1
+    },
+    "work/browser-tests/wog-options-stability-e2e.mjs": {
+      "4957bdd313f1f07f75e23632452bf3a854a4db28dd330dfb5a9c0fab2d09483e": 1
+    },
+    "work/browser-tests/wog-options169-native-e2e.mjs": {
+      "d40cc716c2ec133978f876402ccc9fd76a3b7b356655066b94b656fa8ab4ddc1": 1
+    },
+    "work/browser-tests/wog-registry-save-compatibility-native-e2e.mjs": {
+      "ca3657605ce44d8c1e480d678ef3dd4d3ed1abba0dbf945b5bb9d6e6fbf2281d": 1
+    },
+    "work/browser-tests/wog-replacements185-native-e2e.mjs": {
+      "250612cdb17241c602d1d91c69401ecec9a3690d4043b1297d77bb338ff902ca": 1,
+      "295dcf3c864b3d98b6ec94c6d1f5f4dfc20c2d64d02c1302c1ffa5bf250ab85f": 1
+    },
+    "work/browser-tests/wog-rogue-ambush-cases.mjs": {
+      "d4bc3c71b3264badfb50ea28537e866dd02b456d7474c8cb26767952544fc4d3": 1,
+      "cb9e3b781c610dcc649e7c92a86aa51e8e63dffcf64a834a5884b1d98d573356": 1
+    },
+    "work/browser-tests/wog-seminarium-native-e2e.mjs": {
+      "6660cffd9a735c91a2e7d2ffd8701a6629ae22b4032796cd9bdd88b951db036b": 1,
+      "94a5ffed6c324d77d8197ac417efddffc94adadfb09d59c67ebbbeb356206e72": 1
+    },
+    "work/browser-tests/wog-temporary-battle-army-cases.mjs": {
+      "c3894f43c293a0b0a32c36bef5951ab11bdb9f18a1ef3f1f86ee87700204ec20": 1,
+      "c6abaa827220fb2816c89aeb3481f85eba7347af81a079ffa92ccf70ffb8dbb5": 1
+    },
+    "work/browser-tests/wog-town-defender-script-native-e2e.mjs": {
+      "b32ddbe3b6eee2e777a8e24b6c6b628a08258682b067b06daa05a0b9c7d5b2d5": 1
+    },
+    "work/browser-tests/wog-wayfarer260-native-e2e.mjs": {
+      "3d7a37b3adc1b975adf39aafbb35d3de78682d52d50ce1e82c42ce4a0a9305b0": 1,
+      "674fbc78ce79c8bd7e494742b15e15cb3cc0570d4639a78e242f2833942bcbf4": 1,
+      "1e882ea60e8d6256ad2070fcb68af8922693c603c5a0bda76552f3207757359e": 1
+    },
+    "work/browser-tests/wog-whirlpool-exit-native-e2e.mjs": {
+      "73ae600d18c843fa3aef4fb9e9ee5f4fe4ce0519e41721d05aeddff6c522834e": 1
+    }
+  },
+  "failures": []
+}
