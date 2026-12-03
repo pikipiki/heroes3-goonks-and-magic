@@ -1,0 +1,7562 @@
+{
+  "docs/design-prototypes/material3/build.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "docs/design-prototypes/material3/component-inventory.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "docs/design-prototypes/material3/design-system.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "docs/design-prototypes/material3/game-component-examples.jsx": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "docs/design-prototypes/material3/refactor-review.jsx": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "docs/design-prototypes/material3/serve-real.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/assets.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/audit-ui-components.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "scripts/audit/creature-preview-focus.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "scripts/audit/creature-skins.mjs": {
+    "id-length": {
+      "count": 32
+    }
+  },
+  "scripts/audit/ui-languages.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/base-game.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/boot-screen.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/build-adibou-dwelling.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/build-adibou.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/build-creature-combat-profiles.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/build-design-system.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/build-goonk-attacks.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "scripts/build-goonk-hero-portraits.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/build-goonk-preview-focus.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/build-goonk-progression.mjs": {
+    "id-length": {
+      "count": 37
+    }
+  },
+  "scripts/build-site.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/build-ui-review.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/build-ui.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/check-comments.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/check-ui-components.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/copy-public-tree.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/dedupe-local-test-assets.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/amethyst.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/advanced-runtime.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/artifacts/artifacts.mjs": {
+    "id-length": {
+      "count": 24
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/collect-eyes-range158-native.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/collect-hydra-queen259-native.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/artifacts/collect-orb-chaos238-native.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/collect-phylactery-summons-native.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/collect-wayfarer260-native.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/artifacts/eye278-contract.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/artifacts/eye278-contract.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/artifacts/eyes275276-validation.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "scripts/era-bridge/artifacts/generate-native.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/artifacts/import-atma.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/import-diplomat-lightning.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/artifacts/import-exchange-cloak.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/import-fixed-opening-mine.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/import-fixed-opening-shields.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/import-goose-reflection.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/artifacts/import-hydra-queen259.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/import-interference.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/import-known-spells-and-dagger.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/artifacts/import-mass-hypnotize253.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/import-mass-spells.mjs": {
+    "id-length": {
+      "count": 9
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/import-oblivion.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/import-opening-summons.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/artifacts/import-opponent-morale-luck.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/import-orb-chaos238.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/artifacts/import-phylactery-summons.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/artifacts/import-silence-cape.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/artifacts/import-wayfarer260.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/importer.mjs": {
+    "id-length": {
+      "count": 36
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/install-conversion-prerequisites.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/artifacts/install-original-retaliation157.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-advanced-artifacts.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-atma.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-battle-artifacts.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-catalogues.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-conversions.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-eye278.mjs": {
+    "id-length": {
+      "count": 66
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-eyes275-276.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-hydra-queen259.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-interference.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-mass-hypnotize253.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-oblivion.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-opening-artifacts.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-orb-chaos238.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-phylactery-summons.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-silence-cape.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-utility-artifacts.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/artifacts/install-reviewed-wayfarer260.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/artifacts/interference-runtime.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/prepare-original-retaliation157.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/artifacts/review-atma-associative-state.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/artifacts/review-mass-hypnotize253.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/review-oblivion.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/artifacts/review-orb-chaos238.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/review-original-retaliation157.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/artifacts/review-spell-artifact-cache.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "scripts/era-bridge/artifacts/review-wayfarer260.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/artifacts/runtime.mjs": {
+    "id-length": {
+      "count": 9
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/spell-catalogue.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/artifacts/stage-dragon-eyes275-276.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/artifacts/stage-eye278.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "scripts/era-bridge/artifacts/stateful-runtime.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/artifacts/validate-native.mjs": {
+    "id-length": {
+      "count": 27
+    }
+  },
+  "scripts/era-bridge/audit.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/banks.mjs": {
+    "id-length": {
+      "count": 60
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/campaigns/admission.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/campaigns/build-admitted-catalog.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/campaigns/build-native-metadata.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/campaigns/build-native-registry.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/campaigns/convert-movies.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/campaigns/generate-demolition-data.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/campaigns/generate-fire-art.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/campaigns/import-media.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/campaigns/importer.mjs": {
+    "id-length": {
+      "count": 12
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/campaigns/legacy-importer.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "scripts/era-bridge/campaigns/local-bindings.mjs": {
+    "id-length": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/campaigns/native-compiler.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/campaigns/parser.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "scripts/era-bridge/campaigns/program-merger.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/cli.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/compatibility/build.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/compatibility/erm-inventory.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "scripts/era-bridge/compatibility/inventory.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/archer-profiles.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/check-necross-output.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/creatures/compose-reviewed-dragons.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/creatures/creature-properties.mjs": {
+    "id-length": {
+      "count": 28
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/crexpbon.mjs": {
+    "id-length": {
+      "count": 101
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/import-chasm-dragon.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/creatures/import-final-experience.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/creatures/import-gem-dragon.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "scripts/era-bridge/creatures/import-guardian-zeus.mjs": {
+    "id-length": {
+      "count": 30
+    }
+  },
+  "scripts/era-bridge/creatures/import-native-closed-review.mjs": {
+    "id-length": {
+      "count": 66
+    }
+  },
+  "scripts/era-bridge/creatures/import-necross.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "scripts/era-bridge/creatures/import-nightmare-hydra.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "scripts/era-bridge/creatures/import-red-source-effects.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/creatures/import-source-experience-defaults-review.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "scripts/era-bridge/creatures/import-source-level8-visuals.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/creatures/import-source35-review.mjs": {
+    "id-length": {
+      "count": 32
+    }
+  },
+  "scripts/era-bridge/creatures/install-complete-crystal-chain.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "scripts/era-bridge/creatures/install-reviewed-crystal-chain.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "scripts/era-bridge/creatures/install-reviewed-original-faerie.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/install-source-familiar43.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "scripts/era-bridge/creatures/install-source-imp42.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "scripts/era-bridge/creatures/install-source-magic-reduction.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/creatures/inventory-registered-creatures.mjs": {
+    "id-length": {
+      "count": 35
+    }
+  },
+  "scripts/era-bridge/creatures/native-closed-fixed-point.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/creatures/native-closed-upgrade-source.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/creatures/original-faerie.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/creatures/repair-fourth-halls.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/creatures/review-mimic71-consumer.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/creatures/review-source-combat-gaps.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/creatures/review-source-creature-levels.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "scripts/era-bridge/creatures/review-source-fire-shield.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/creatures/review-source-magic-reduction.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/creatures/review-source-xp-fire-shield.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "scripts/era-bridge/creatures/source-bank-xp.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/creatures/source-chaotic-dragonfly.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "scripts/era-bridge/creatures/source-dwelling-xp.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/creatures/source-experience-defaults.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "scripts/era-bridge/creatures/source-sorceress316.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-admission.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-cache-bindings.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-cache14.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-jsonc-members.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-ledger.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-migration.mjs": {
+    "id-length": {
+      "count": 34
+    }
+  },
+  "scripts/era-bridge/creatures/source-xp-reviewed-rows.mjs": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/creatures/source241-proxy-policy.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/creatures/stage-familiar-channel43.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "scripts/era-bridge/creatures/stage-original-imp42.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "scripts/era-bridge/creatures/stage-source-magic-reduction.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "scripts/era-bridge/creatures/stage-source-xp-ledger.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "scripts/era-bridge/creatures/stat-plan.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/def-frame.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "scripts/era-bridge/erm-options.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/erm.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/gameplay/henchmen.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/gameplay/import-henchmen-banner-table.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/gameplay/profiles.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/gameplay/reference.mjs": {
+    "id-length": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/horn266/contracts.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/horn266/install-reviewed.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/horn266/review-astral.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/horn266/review-clone.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/horn266/review-source.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/horn266/stage-source.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/era-bridge/install-source-necromancy.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/objects/activate-adventure-port.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/objects/bank-extras.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/objects/bank-guard-slots.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/objects/build-cave-demolition.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/objects/build-mysterious-cave.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/objects/generate-legacy-wog.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/objects/generate-reviewed-bank-batch.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/objects/generate-third-upgrade-costs.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/objects/importer.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "scripts/era-bridge/objects/install-faerie-bank.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/objects/install-mithril-banks.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/objects/install-reviewed-banks.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/objects/install-rotten-valley.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/install-seminarium.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/legacy-wog-dwellings.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/objects/mysterious-cave.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/objects/native-proof-index.mjs": {
+    "id-length": {
+      "count": 56
+    }
+  },
+  "scripts/era-bridge/objects/objects.mjs": {
+    "id-length": {
+      "count": 27
+    }
+  },
+  "scripts/era-bridge/objects/production-resolvers.mjs": {
+    "id-length": {
+      "count": 37
+    }
+  },
+  "scripts/era-bridge/objects/review-bank-batch.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "scripts/era-bridge/objects/sound-assets.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/objects/source-dwelling-experience-services.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/objects/source-dwelling-extra-services.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/objects/source-dwelling-flat-health.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/source-dwelling-services.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/objects/source-recruitment-access.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/objects/source-replacements.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/objects/spell-catalog.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/objects/stage-dwelling-closure.mjs": {
+    "id-length": {
+      "count": 45
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/stage-faerie-bank.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/stage-mithril-banks.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/stage-seminarium.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/stage-six-banks.mjs": {
+    "id-length": {
+      "count": 50
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/objects/stock-wog-banks.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/objects/third-upgrade-costs.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "scripts/era-bridge/report-complete-source-scope.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/report-priority-coverage.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/resources.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/artifact-prerequisite-sources.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/era-bridge/roster8/audit-accuracy-callers165.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/roster8/audit-eye278-assembly168.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/audit-eye278-composition165.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-experience167.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-moves165.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-shared-bindings172.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-shield165.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-wait170.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial-xp-callers167.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/roster8/audit-primordial346-firewall167.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/audit-status-spell-levels.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/build-antichrist.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "scripts/era-bridge/roster8/build-cherub.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "scripts/era-bridge/roster8/build-eighth-town-review.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/build-skeletal-outputs.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "scripts/era-bridge/roster8/build-skeleton-angel.mjs": {
+    "id-length": {
+      "count": 31
+    }
+  },
+  "scripts/era-bridge/roster8/build-status-policy.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/collect-positive-query162.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/collect-primordial-defenses169.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/roster8/conflux-source.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/era-bridge/roster8/def-frame.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "scripts/era-bridge/roster8/demonology-source.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/demonology-ui-assets.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/roster8/dragonling-evolution-source.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/dragonling-evolution-validation.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "scripts/era-bridge/roster8/dungeon-source.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/roster8/eighth-town-access.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/era-bridge/roster8/faerie-dragonling.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/roster8/fortress-counterstrikes.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/roster8/import-landing-assets.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/import-roster8.mjs": {
+    "id-length": {
+      "count": 38
+    }
+  },
+  "scripts/era-bridge/roster8/inferno-source.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/install-conflux.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "scripts/era-bridge/roster8/install-fortress.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/install-mithril-golem.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/roster8/install-primal-faerie.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-dragonling-evolution.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-dungeon.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-eighth-towns.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-golems.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-inferno.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-neutral-dependencies.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-pit-master.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-primordial.mjs": {
+    "id-length": {
+      "count": 54
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-spirits.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-stronghold.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-sulfide.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "scripts/era-bridge/roster8/install-reviewed-templars.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/mithril-golem.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/roster8/neutral-transform-source.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/roster8/prepare-inferno-resistance-assets.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/prepare-pit-master.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/roster8/primal-faerie.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/era-bridge/roster8/primordial-source.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "scripts/era-bridge/roster8/review-conflux-source.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/review-faerie-casting-source.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/era-bridge/roster8/rust-dragonling.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/spring-spirit.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/era-bridge/roster8/stage-artifact-prerequisites.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "scripts/era-bridge/roster8/stage-conflux.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "scripts/era-bridge/roster8/stage-dragonling-pair.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/stage-dungeon.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/roster8/stage-faerie-dragonling.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "scripts/era-bridge/roster8/stage-fortress.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "scripts/era-bridge/roster8/stage-neutral-dependencies.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "scripts/era-bridge/roster8/stage-primal-faerie.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/roster8/stage-primordial.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "scripts/era-bridge/roster8/stage-sulfide.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "scripts/era-bridge/roster8/stronghold-source.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/era-bridge/roster8/sulfide-source.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/templar-caster.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/era-bridge/roster8/town-access.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/era-bridge/roster8/validate-eighth-town-save-proof.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "scripts/era-bridge/runtime-policy.mjs": {
+    "id-length": {
+      "count": 34
+    }
+  },
+  "scripts/import-ancestral-behemoth.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/import-divine-phoenix.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "scripts/import-era-resource-generation.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "scripts/import-tum.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "scripts/import-ui-native-texts.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "scripts/install-ui-hook.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/localize-goonk.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/normalize-tum.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "scripts/pack-game-data.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/pack-goonk-hd-portraits.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "scripts/pack-spell-icons.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "scripts/package-site.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/page.mjs": {
+    "id-length": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/prepare-web.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/publish-campaign-media.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/serve-design-system.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "scripts/verify-asset-transports.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "scripts/verify-site.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "scripts/version-runtime.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "scripts/wasm-constant.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "src/ui/fitted-text.jsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/ui/game/recruitment-battle.jsx": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "src/ui/game/services.jsx": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "src/ui/game/setup-hero.jsx": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "src/ui/game/shared.jsx": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "src/ui/heroes-kit.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "src/ui/runtime.mjs": {
+    "id-length": {
+      "count": 10
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/ui/split-button.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/ui/upward-select.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/ui/vertical-tabs.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/action-feedback.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/adibou-preview-focus.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/adibou.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/adventure-objects.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/army-bulk-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/army-transfer.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/army-upgrades.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/asset-cache.test.mjs": {
+    "id-length": {
+      "count": 38
+    }
+  },
+  "tests/asset-packs.test.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "tests/audio-recovery.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/audit-output-safety.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/autocombat-spell-budget.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/autosave.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/base-game.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/battle-autocombat.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/battle-director.test.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "tests/battle-dual-view.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/battle-guidance.test.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "tests/battle-inspection.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/battle-losses.test.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "tests/battle-phase.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/battle-presentation-preferences.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/battle-siege.test.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "tests/battle-vertical.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/boot-screen.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/browser-event-queue.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/campaign-dialog-form.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/cheat-codes.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/commander-tree.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/comment-ratchet.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/copy-public-tree.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/creature-exchange-advisor.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/creature-power.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/creature-preview-source.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/download-fetch.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/eighth-town-widget.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/engine-archive-layout.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-adventure-admission-binding.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-adventure-fear.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-adventure-recruitment.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-artifact-prerequisite-source.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-bank-actors.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-bank-sound-assets.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-bridge-amethyst.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-bridge-animation.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-bridge-artifact-importer.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-bridge-artifacts.test.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "tests/era-bridge-bank-extra-rewards.test.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "tests/era-bridge-bank-review.test.mjs": {
+    "id-length": {
+      "count": 30
+    }
+  },
+  "tests/era-bridge-banks.test.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "tests/era-bridge-cli.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-bridge-creature-properties.test.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "tests/era-bridge-crexpbon.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "tests/era-bridge-erm.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-bridge-legacy-wog-dwellings.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-bridge-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-bridge-objects.test.mjs": {
+    "id-length": {
+      "count": 105
+    }
+  },
+  "tests/era-bridge-resources.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-bridge-roster8.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-bridge-runtime-policy.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-campaign-artifact.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-catalog-admission.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-campaign-chest.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-demolition.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-campaign-deployment.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-drawing-depth.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-dynamic-local-arrays.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-campaign-era3-calls.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-campaign-executor.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-fire.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-campaign-function-metadata.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-campaign-legacy.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-campaign-local-arrays.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-campaign-locals.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-campaign-media.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-campaign-native-compiler.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-campaign-native-registry.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-campaign-quick-vars.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-campaign-random-ranges.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-campaign-removal-batch.test.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "tests/era-campaign-runtime.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-skill-levels.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/era-campaign-slot-curse.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-source-execution.test.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "tests/era-campaign-string-locals.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-campaign-string-receivers.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-campaign-structured.test.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "tests/era-campaign-terrain.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-timers.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-town-clock.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-town.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-type-hints.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-campaign-wandering.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-commander-choice-native.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-commander-experience-native.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-compatibility-inventory.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/era-conflux-source.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-creature-cost-alias.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-creature-price-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-creature-prices.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/era-creature-properties-review.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-creature-spell-immunity.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-creature244-identity.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-crexpbon-defense.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-crystal-experience.test.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "tests/era-death-blow-contract.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/era-demonology-source.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-dragon-eyes275-276.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-dragonling-evolution-validation.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-dragonling-evolution.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-dungeon-source.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-dwelling-closure.test.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "tests/era-dwelling-extra-services.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/era-dwelling-flat-health.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-dwelling-quarter-damage.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-eighth-town-access.test.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "tests/era-eighth-town-save-compatibility.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-emerald-damage-range.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-experience-magic-reduction.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-eyes275276-validation.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-faerie-dragonling.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-final-experience.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-fortress-counterstrikes.test.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "tests/era-gameplay-profiles.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-gameplay-reference.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-golem-source.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-guardian-zeus-import.test.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "tests/era-henchman-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-henchmen-ai-no-actor.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-henchmen-battle-outcomes.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-henchmen-campaign.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-henchmen-contract.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-henchmen-math-binary.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-henchmen-signed-experience.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-horn266-source.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-hydra-queen259.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-income-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-inferno-source.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-learning-stone.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-level-artifact-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-map-army-growth-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-map-darkness.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/era-map-double-artifact-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-map-double-artifacts.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-map-eighth-upgrade-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-map-eighth-upgrades.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-map-extra-dwellings.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-map-fortless.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-map-grails-native.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-map-grounded-fliers.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-map-inverted-speeds.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-map-level-artifacts.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-map-monthly-visits.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-map-no-shooting-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-map-no-shooting.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-mass-hypnotize253.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-mithril-display.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-mithril-dwelling-levels.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-mithril-golem.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-mithril-income.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-mithril-live-levels.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-mithril-mine-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-mithril-mine-tiles.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-mithril-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-mithril-random.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-mithril-replacement.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/era-mithril-site-tiles.test.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "tests/era-mithril-source-options.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-mithril-weekly.test.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "tests/era-modern-associative.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-mysterious-cave.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-native-closed-biology.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-native-closed-dataset.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-native-closed-fixed-point.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-native-closed-fixture.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-native-closed-upgrade-source.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-native-closed-xp-overlap.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-native-proof-index.test.mjs": {
+    "id-length": {
+      "count": 30
+    }
+  },
+  "tests/era-neutral-transform-source.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-object-replacements.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-oblivion-artifact.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-opening-order-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-opening-summons.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-orb-chaos238.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/era-original-campaigns.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-original-faerie.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-original-retaliation157.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-positive-spell-query.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-primal-faerie.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-primordial-moves.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-primordial-shield.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-primordial-source.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-primordial-state.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-reviewed-dragons-import.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "tests/era-rogue-ambush-native.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-rogue-ambush-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-roster-options.test.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "tests/era-round2-summon-source.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-rust-dragonling.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-seminarium.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-silence-cape.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-sorceress316.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-source-bank-xp.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-source-clone-lifetime.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-creature-levels.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/era-source-creature-spell-power.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-defend.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-dragonfly241.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-dwelling-xp.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/era-source-experience-defaults.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-source-fog-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-recruitment-access.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/era-source-vampire-clone.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-weakness45-generic.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-weakness45.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source-xp-admission.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/era-source-xp-cache14.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/era-source-xp-ledger.test.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "tests/era-source-xp-rules.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source241-custom-dispel-scope.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source241-proxy-policy.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-source35-inspect-contract.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/era-source35-stat-review.test.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "tests/era-spell-catalogue.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-spring-spirit.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-starting-level-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-sulfide-dragon-rule.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-sulfide-source.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/era-templar-caster.test.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "tests/era-temporary-battle-armies.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/era-third-upgrade-costs.test.mjs": {
+    "id-length": {
+      "count": 43
+    }
+  },
+  "tests/era-tile-number-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-tile-properties.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/era-town-banner-rules-native.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/era-town-banners.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/era-wayfarer260.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/era-wog-options-native.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/faction-hd-portraits.test.mjs": {
+    "id-length": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "tests/game-mount.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/game-storage.test.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "tests/goonk-anatomy.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/goonk-animation.test.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "tests/goonk-hd-portraits.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/goonk-hero-portraits.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/goonk-motion.test.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "tests/goonk-progression.test.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "tests/goonk-sounds.test.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "tests/goonks-map.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "tests/hero-mana.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/hero-paths-withdrawal.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/hero-transition.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "tests/high-score-presentation.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/hosted-match-request.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/i18n-ui.test.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "tests/lazy-assets.test.mjs": {
+    "id-length": {
+      "count": 35
+    }
+  },
+  "tests/local-test-assets.test.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "tests/map-overview.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/map-settings.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/menu-launch.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/mithril-banks.test.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "tests/mithril-enhancements.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/mithril-resources.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/mobile-effect-geometry.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/mobile-layout.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/mobile-press.test.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "tests/mobile-render.test.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "tests/mobile-viewport.test.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "tests/native-battle.test.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "tests/native-dialog.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/online-login-keyboard.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/png-decode.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/quality/native-dialog.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/recruitment-families.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "tests/resources.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/runtime-manifest.test.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "tests/save-scheduler.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/scenario-previews.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/session-recovery.test.mjs": {
+    "id-length": {
+      "count": 15
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "tests/shared-asset-transports.test.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "tests/source-level8-visuals.test.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "tests/source35-data.test.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "tests/spell-icons.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/spell-schools.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/spell-scroll.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/spell-targeting.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/temporary-assets.test.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "tests/touch-geometry.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/town-building-layout.test.mjs": {
+    "id-length": {
+      "count": 13
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "tests/town-portrait.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/towns-stabilization.test.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "tests/tum-content-links.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/tum.test.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "tests/ui-component-hook.test.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "tests/verify-asset-transports.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "tests/wasm-constant.test.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "tests/web-modules-syntax.test.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "tests/wog-priority-port.test.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "web/action-feedback.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "web/army-panel.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/army-transfer.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/army-upgrades.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "web/asset-cache.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "web/autosave.mjs": {
+    "id-length": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/battle-action.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/battle-controls.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/battle-director.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "web/battle-dual-view.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/battle-floor.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "web/battle-guidance.mjs": {
+    "id-length": {
+      "count": 26
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "web/battle-inspection.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "web/battle-result.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "web/battle-scene.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "web/battle-siege.mjs": {
+    "id-length": {
+      "count": 40
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/battle-vertical.mjs": {
+    "id-length": {
+      "count": 42
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "web/campaign-media-data.mjs": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "web/campaign-setup.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "web/cave-builder.mjs": {
+    "id-length": {
+      "count": 21
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/coi-serviceworker.js": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/commander-tree.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "web/creature-advice-dialog.mjs": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/creature-combat-profiles-data.mjs": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "web/creature-exchange-advisor.mjs": {
+    "id-length": {
+      "count": 24
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/creature-portraits.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/creature-power.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "web/creature-presentation.mjs": {
+    "id-length": {
+      "count": 36
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/creature-preview-source.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/dialog-presentation.mjs": {
+    "id-length": {
+      "count": 20
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/download-fetch.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/faction-art.mjs": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/game-menu.mjs": {
+    "id-length": {
+      "count": 10
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/game-mount.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/game-storage.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/goonk-hd-portraits.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "web/henchman-sheet.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/hero-equipment.mjs": {
+    "id-length": {
+      "count": 33
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "web/hero-exchange.mjs": {
+    "id-length": {
+      "count": 20
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "web/hero-movement.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "web/hero-transition.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/high-score-presentation.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/hosted-castles.mjs": {
+    "id-length": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/hosted-code-copy.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/hosted-match-create.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/hosted-turn-notifications.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "web/hosting-bootstrap.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/i18n.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "web/image-outline.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "web/install.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/lazy-assets.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "web/loading-state.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/loading.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/lobby-choices.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/lobby-options.mjs": {
+    "id-length": {
+      "count": 8
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/mage-guild.mjs": {
+    "id-length": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/map-overview.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "web/map-settings.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/marketplace.mjs": {
+    "id-length": {
+      "count": 11
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/menu-press.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "web/mithril-enhancements.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/mobile-layout.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "web/mobile-press.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/mobile-render.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/mobile-tavern.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/mobile-viewport.mjs": {
+    "id-length": {
+      "count": 22
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/mobile.mjs": {
+    "id-length": {
+      "count": 130
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "web/native-dialog.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "web/offline-release.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/online-lobby.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/progression-choices.mjs": {
+    "id-length": {
+      "count": 28
+    }
+  },
+  "web/recruitment-batch.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "web/recruitment-families.mjs": {
+    "id-length": {
+      "count": 33
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/recruitment-summary.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "web/resources.mjs": {
+    "id-length": {
+      "count": 7
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/runtime-scheduling.mjs": {
+    "id-length": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/scenario-details.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/scenario-filters.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/scenario-preview.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/session-recovery.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "web/setup-choice-icons.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/spell-icons.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/spell-scroll.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/spellbook.mjs": {
+    "id-length": {
+      "count": 10
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/storage-page.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "web/temporary-assets.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/thieves-guild-view.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "web/touch-geometry.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "web/town-building-layout.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "web/town-building-menu.mjs": {
+    "id-length": {
+      "count": 9
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "web/town-portrait.mjs": {
+    "id-length": {
+      "count": 53
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "web/town-recruitment.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "web/town-services.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "web/troop-actions.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "web/troop-deployment.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "web/troop-equipment.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "web/ui/battle-losses.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "web/ui/commander-skill.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/ui/controls.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "web/ui/menu.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/ui/modal-boundary.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/ui/primitives.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/ui/screen.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "web/weekly-recruits.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "web/wog-options.mjs": {
+    "id-length": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/adibou-hall-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/adibou-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/all-towns-portrait-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/all-towns-portrait-webkit-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/army-accessible-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/army-bulk-native-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/army-management-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/army-replacement-native-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/army-transfer-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/army-upgrade-requirements-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/army-upgrades-native-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/army-upgrades-ui-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/artifact-combination-native-e2e.mjs": {
+    "id-length": {
+      "count": 43
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/audio-menu-layout-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/audio-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/audio-webkit-repair-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/audit-adventure185-replacement-safety.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/audit-combat-animation-catalog.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "work/browser-tests/audit-native-animation.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/audit-vertical-spell-assets.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/autocombat-magic-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/autocombat-magic-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/autocombat-native-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/autocombat-views-native-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/background-resume-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/badge-game-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/bank185-actors-cases.mjs": {
+    "id-length": {
+      "count": 56
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/bank185-candidate-overlay.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "work/browser-tests/bank185-firewall-cases.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/bank185-xp-firewall-case.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/battle-accessibility-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/battle-colors-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/battle-commander-layout-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/battle-director-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/battle-entry-memory-native-e2e.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "work/browser-tests/battle-guidance-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/battle-last-spell-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/battle-loss-settings-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/battle-losses-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/battle-losses-native-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/battle-spell-estimates-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/battle-spell-estimates-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/boot-screen-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/boot-screen-native-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/bow-hope-native-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/build-creature-icons.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/build-direct-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/build-goonk-motion.mjs": {
+    "id-length": {
+      "count": 32
+    }
+  },
+  "work/browser-tests/build-goonk-poses.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/build-goonk-third.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/build-goonk-town.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/build-goonk.mjs": {
+    "id-length": {
+      "count": 28
+    }
+  },
+  "work/browser-tests/build-map-castle-hd.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/build-replacement185-union.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/build-town-hd.mjs": {
+    "id-length": {
+      "count": 12
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/build-town-portrait-art.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/bundled-game-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/campaign-catalogue-layout-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/campaign-native-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/campaign-setup-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/capture-idle.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/cave-builder185-layout.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/cave185-extras.mjs": {
+    "id-length": {
+      "count": 70
+    }
+  },
+  "work/browser-tests/cave185-fixture.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/cave185-private-overlay.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/chest-experience-native-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    }
+  },
+  "work/browser-tests/clean-goonk-legacy-frames.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/combat-catalog-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/combat-controls-hosted-cheats-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/combat-scroll-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/combat-stress-20-native-e2e.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/combat-ui-scroll-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/combat-view-regression-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/combat168-cases.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/combat168-clone-cases.mjs": {
+    "id-length": {
+      "count": 27
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/commander-adventures-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/commander-preview-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/commander-selector-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/commander-tree-layout-e2e.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "work/browser-tests/compact-battle-controls-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/compact-mobile-review-e2e.mjs": {
+    "id-length": {
+      "count": 35
+    }
+  },
+  "work/browser-tests/conflux355-preemptive-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/conflux355-preemptive-controls.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/consecutive-upgrades-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/construction-catalogue.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/construction-flow-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/construction-purchase-header-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/construction-scroll-e2e.mjs": {
+    "id-length": {
+      "count": 29
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/contextual-battle-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/creature-catalog-focus-audit.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/creature-close-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/creature-detail-actions-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/creature-family-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/creature-inspection-landscape-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/creature-overlay-bounds-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/creature-power-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/creature-purchase-composition-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/creature-skins-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/creature-upgrade-layout-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/creature-upgrades-native-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/driver.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/duplicate-green-witness174-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/dwelling185-314-wallshot-case.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/dwelling185-actors-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/dwelling185-candidate-overlay.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/dwelling185-extra-cases.mjs": {
+    "id-length": {
+      "count": 81
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/dwelling185-fear-cases.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/dwelling185-load-cases.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/dwelling185-mimic-cases.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/dwelling185-mutations-cases.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "work/browser-tests/dwelling185-xp17-cases.mjs": {
+    "id-length": {
+      "count": 37
+    }
+  },
+  "work/browser-tests/eighth-conflux-experience-cases.mjs": {
+    "id-length": {
+      "count": 10
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-conflux-overlay.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/eighth-conflux-predeath-cases.mjs": {
+    "id-length": {
+      "count": 13
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/eighth-dragonling-cases.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-dragonling-overlay.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/eighth-dungeon-catalyst-cases.mjs": {
+    "id-length": {
+      "count": 15
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-dungeon-overlay.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/eighth-emerald-range-cases.mjs": {
+    "id-length": {
+      "count": 24
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-evolution-cases.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "work/browser-tests/eighth-evolution-overlay.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/eighth-eyes-cases.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-eyes-overlay.mjs": {
+    "id-length": {
+      "count": 11
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/eighth-inferno-overlay.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/eighth-intrinsic-equipment.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/eighth-magic-reduction-cases.mjs": {
+    "id-length": {
+      "count": 24
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-magic-reduction-overlay.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/eighth-neutral-cases.mjs": {
+    "id-length": {
+      "count": 92
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/eighth-neutral-overlay.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/eighth-owned-files.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/eighth-portal-cases.mjs": {
+    "id-length": {
+      "count": 25
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/eighth-portal-overlay.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/eighth-positive-queries165-cases.mjs": {
+    "id-length": {
+      "count": 18
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-positive355-cases.mjs": {
+    "id-length": {
+      "count": 14
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-positive355-controls.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/eighth-retal355-cases.mjs": {
+    "id-length": {
+      "count": 12
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-save-stack-proof.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-sulfide-biology-cases.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/eighth-sulfide-breath-cases.mjs": {
+    "id-length": {
+      "count": 15
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-sulfide-cases.mjs": {
+    "id-length": {
+      "count": 9
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/eighth-sulfide-counter-cases.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/eighth-sulfide-daily-cases.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/eighth-sulfide-duration-cases.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/eighth-sulfide-hate-cases.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/eighth-sulfide-overlay.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/eighth-sulfide-paralyze-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/eighth-sulfide-production.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/eighth-sulfide-progression-cases.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/eighth-sulfide-siege-cases.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-sulfide-toxic-cases.mjs": {
+    "id-length": {
+      "count": 7
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-town-cases.mjs": {
+    "id-length": {
+      "count": 41
+    }
+  },
+  "work/browser-tests/eighth-town-hotseat-load.mjs": {
+    "id-length": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eighth-town-overlay.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/eighth-town-prerequisites.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/eighth-town-save-cases.mjs": {
+    "id-length": {
+      "count": 60
+    }
+  },
+  "work/browser-tests/eighth-town-save-overlay.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/eighth-town-widget-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/eighth-ward134-cases.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/emerald-leaf-additivity174-cases.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/emerald-leaf-additivity174-overlay.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/era-audio-stability-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/era-clone-ledger-native-e2e.mjs": {
+    "id-length": {
+      "count": 64
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/era-fourth-halls-native-e2e.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/era-guardian-212-native-e2e.mjs": {
+    "id-length": {
+      "count": 70
+    },
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/era-learning-stone-native-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/era-native-closed-fixture.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/era-nightmare-245-native-e2e.mjs": {
+    "id-length": {
+      "count": 92
+    },
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/era-poison-cap-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/era-regeneration-native-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/era-services-native-e2e.mjs": {
+    "id-length": {
+      "count": 43
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/era-skeleton-357-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/era-skeleton-transformer-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/era-status-health-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/era-xp-training.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/export-scenario-previews.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/extract-h3-controls.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/extract-h3-resources.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/extract-h3-theme.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/extract-spell-icons.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/eye278-combined-extra-cases.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/eye278-daily-cases.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/eye278-map-init174-cases.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/eye278-overlay.mjs": {
+    "id-length": {
+      "count": 8
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/familiar43-cases.mjs": {
+    "id-length": {
+      "count": 10
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/familiar43-compatibility-cases.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/familiar43-overlay.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/fangarm-level-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/freeze-profile.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/game-components-boundaries-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/game-components-boundaries.jsx": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/game-components-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/general-review-native-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/goonk-animation-profiles.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/goonk-audio-motion-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/goonk-building-art.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/goonk-guild-native-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/goonk-hd-native-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/goonk-hd-portraits-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/goonk-hero-portraits-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/goonk-legacy-frames.test.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/goonk-max-projectiles-native-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/goonk-native-motion-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    }
+  },
+  "work/browser-tests/goonk-progression-native-e2e.mjs": {
+    "id-length": {
+      "count": 55
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/goonk-sound-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/goonk-specialists-native-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/goonk-third-native-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/goonks-xl-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/guild-chrome-fit-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/guild-eight-players-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/guild-intelligence-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/guild-radar-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/guild-rankings-layout-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/hall-map-layout-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/header-close-control-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/hero-army-card-alignment-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/hero-army-details-native-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/hero-commander-access-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/hero-equipment-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/hero-equipment-native-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/hero-exchange-native-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/hero-map-composition-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/hero-movement-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
+    "id-length": {
+      "count": 40
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/hero-paths-withdrawal-new-game-e2e.mjs": {
+    "id-length": {
+      "count": 38
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/hero-spellbook-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/hero-spellbook-native-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/hero-transition-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/heroes-design-system-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/horn266-overlay.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/hosting-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/hydra-queen259-overlay.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/i18n-singleton-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/imp42-cases.mjs": {
+    "id-length": {
+      "count": 15
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/imp42-overlay.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/ios-standalone-body-clip-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/joining-inspection-native-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/landscape-controls-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/language-matrix-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/language-review-native-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/leaf174-battle-cases.mjs": {
+    "id-length": {
+      "count": 17
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/leaf174-battle-layout.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/loading-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/lobby-design-native-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/lobby-income-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/lobby-visual-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/mage-guild-rail-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    }
+  },
+  "work/browser-tests/mage-guild-rail-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/map-actions-layout-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/map-actions-native-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/map-castle-hd-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/map-empty-hero-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/map-exchange-overflow-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/map-overview-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/map-rail-layout-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/map-rotation-layout-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/map-rotation-native-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/map-town-transition-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/marketplace-layout-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/material-audit-runner.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/material-audit.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/material-dialog-adoption-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/material-dialog-select-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/material-real-gallery-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/material-real-prototypes-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/material-screen-cases.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/material-screen-matrix-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/material-select-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/material-surfaces-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/menu-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/menu-launch-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/menu-launch-native-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/mithril-information-components-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/mithril-minimap-overflow-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/mithril-spacing-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/mixed-session-soak-native-e2e.mjs": {
+    "id-length": {
+      "count": 49
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/mobile-battle-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/mobile-combat-finish.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/mobile-content-review-e2e.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "work/browser-tests/mobile-dialogs-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/mobile-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/mobile-garrison-native-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/mobile-memory-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "work/browser-tests/mobile-refinement-native-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/mobile-render-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/mobile-resources-width-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/mobile-resume-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/mobile-review-regression-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/mobile-review-spells-native-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/mobile-review139-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/mobile-rotation-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/mobile-services-native-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    }
+  },
+  "work/browser-tests/mobile-settings-icons-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/mobile-upgrade-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/mobile-visual-refinement-e2e.mjs": {
+    "id-length": {
+      "count": 35
+    }
+  },
+  "work/browser-tests/mobile-wake-review-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/modal-boundary-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/modal-inventory-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/modal-landscape-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/modal-rail-chrome-e2e.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "work/browser-tests/mouse-hover-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/native-battle-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/native-battle-layout-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/native-classic-battle-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/native-dialog-interop-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/native-map-coordinates.mjs": {
+    "id-length": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/native-recruitment-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/native-save-json-proof.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/native-viewport-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/netlify-badge-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/new-game-in-session-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/newgame-loading-layout-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/oblivion-overlay.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/offline-install-retry-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/one-on-one-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/online-cheats-layout-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/online-scenarios-native-e2e.mjs": {
+    "id-length": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/orb-chaos238-overlay.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/phone-shared-chrome-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/phylactery-summons-overlay.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/portrait-cameras-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    }
+  },
+  "work/browser-tests/portrait-performance-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/portrait-purchase-header-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/primordial-clone-cases.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/primordial-full-profile-cases.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/primordial-production-cases.mjs": {
+    "id-length": {
+      "count": 11
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/primordial-production-controls.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/primordial-r0-overlay.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/primordial-shield-cases.mjs": {
+    "id-length": {
+      "count": 25
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/primordial-turn-cases.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/primordial-wall-cases.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/primordial-wall-guard-cases.mjs": {
+    "id-length": {
+      "count": 19
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/primordial-wall-retaliation-cases.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/primordial-whole-overlay.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/private-freeze-profile-e2e.mjs": {
+    "id-length": {
+      "count": 62
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/progression-layout-e2e.mjs": {
+    "id-length": {
+      "count": 30
+    }
+  },
+  "work/browser-tests/public-install-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/public-warm-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/purchase-context-stack-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/purchase-resources-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/quick-gestures-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/random-map-native-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/recruit-variants-stretch-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/recruitment-abilities-native-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/recruitment-batch-native-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/recruitment-cadence-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/recruitment-families-e2e.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/recruitment-focus-native-e2e.mjs": {
+    "id-length": {
+      "count": 36
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/recruitment-locale-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/recruitment-menu-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/recruitment-native-captures-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/recruitment-scroll-native-e2e.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/recruitment-selected-motion-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/recruitment-selection-scroll-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/recruitment-view-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/registry-save-compatibility-cases.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/resident-hero-native-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/resources-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/resume-choice-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/retal355-controls.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/reviewed-artifact-overlay.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/rotation-targets-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/rotation-targets-native-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/save-persistence-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/scenario-previews-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/select-upward-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/server.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/session-recovery-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/setup-accordions-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/setup-choice-fields-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/setup-header-layout-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/shipyard-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/slider-empty-range-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/sorceress193-case.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/sorceress316-cases.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/source-defend-cases.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/source-defend-ice347-cases.mjs": {
+    "id-length": {
+      "count": 12
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/source-defend-overlay.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/source-g-fire-shield-cases.mjs": {
+    "id-length": {
+      "count": 8
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/source35-inspect-contract.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/spell-cancel-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/spell-confirmation-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/spell-eligibility-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/spell-reuse-transition-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/spell-schools-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/spellbook-menu-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/spellbook-scroll-layout-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    }
+  },
+  "work/browser-tests/static-server.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/stock185-private-overlay.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/storage-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/tactics-magic-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/tavern-army-details-native-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/tavern-commander-native-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/tavern-equipment-default-e2e.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/tavern-touch-layout-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/town-actions-menu-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/town-buildings-readable-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/town-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/town-entry-flash-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/town-entry-transition-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/town-guild-commander-native-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/town-hd-native-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/town-layout-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/town-navigation-native-e2e.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/town-portrait-layout-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/town-portrait-native-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/town-war-machine-residency-native-e2e.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/troop-actions-layout-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/troops-entry-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/tum-earned-xp-upgrade-e2e.mjs": {
+    "id-length": {
+      "count": 80
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/tum-fixture-preinit.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/tum-native-e2e.mjs": {
+    "id-length": {
+      "count": 16
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/tum-native-guard-roster.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/tum-native-options.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/tum-nine-town-stabilization-e2e.mjs": {
+    "id-length": {
+      "count": 58
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/tum-objects-e2e.mjs": {
+    "id-length": {
+      "count": 80
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/tum-preinit.test.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/tum-preview-provenance.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/tum-sorrow-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/ui-components-e2e.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/ui-hosting-fallback-e2e.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/ui-native-controls-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/ui-screen-adapters-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/vertical-battle-native-e2e.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/vertical-complex-native-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/vertical-grid-cache-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/vertical-lava-obstacles-native-e2e.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/vertical-matrix-native-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/vertical-siege-native-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/vertical-spell-contact-sheet.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/vertical-spell-fixture.mjs": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "work/browser-tests/vertical-spells-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wayfarer260-overlay.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/weekly-context-rail-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/wog-advanced-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 53
+    }
+  },
+  "work/browser-tests/wog-advanced-class-identity-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-advanced-class-points-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-advanced-class-skill-levels-fixture.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-advanced-core-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-adventure-maps-native-e2e.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/wog-adventure167-production-smoke.mjs": {
+    "id-length": {
+      "count": 49
+    }
+  },
+  "work/browser-tests/wog-adventure185-integration-native-e2e.mjs": {
+    "id-length": {
+      "count": 47
+    }
+  },
+  "work/browser-tests/wog-artifact-rebalance-layout-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/wog-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 34
+    }
+  },
+  "work/browser-tests/wog-atma-native-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-bank-actors185-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-bank185-firewall-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-bank185-xp-firewall-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-bank185-xp6-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-banks-native-e2e.mjs": {
+    "id-length": {
+      "count": 51
+    }
+  },
+  "work/browser-tests/wog-battle-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-adventure-batch-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-army-layout-e2e.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/wog-campaign-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 28
+    }
+  },
+  "work/browser-tests/wog-campaign-attributes-native-e2e.mjs": {
+    "id-length": {
+      "count": 29
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-battle-events-native-e2e.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-calendar-native-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/wog-campaign-carry-native-e2e.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "work/browser-tests/wog-campaign-casts-native-e2e.mjs": {
+    "id-length": {
+      "count": 50
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-cave-native-e2e.mjs": {
+    "id-length": {
+      "count": 54
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-chest-policy-native-e2e.mjs": {
+    "id-length": {
+      "count": 61
+    }
+  },
+  "work/browser-tests/wog-campaign-chests-native-e2e.mjs": {
+    "id-length": {
+      "count": 57
+    }
+  },
+  "work/browser-tests/wog-campaign-creature-reward-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-creature-rules-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-campaign-daily-curse-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-campaign-demolition-native-e2e.mjs": {
+    "id-length": {
+      "count": 63
+    }
+  },
+  "work/browser-tests/wog-campaign-deployment-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/wog-campaign-dialog-native-e2e.mjs": {
+    "id-length": {
+      "count": 55
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-drawing-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/wog-campaign-dwellings-native-e2e.mjs": {
+    "id-length": {
+      "count": 69
+    }
+  },
+  "work/browser-tests/wog-campaign-form-layout-e2e.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/wog-campaign-garrison-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    },
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/wog-campaign-hero-access-native-e2e.mjs": {
+    "id-length": {
+      "count": 43
+    },
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/wog-campaign-hero-experience-native-e2e.mjs": {
+    "id-length": {
+      "count": 27
+    }
+  },
+  "work/browser-tests/wog-campaign-hero-meeting-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-hints-native-e2e.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-keys-native-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-media-layout-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/wog-campaign-messenger-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-metadata-native-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/wog-campaign-object-native-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-original-encounters-native-e2e.mjs": {
+    "id-length": {
+      "count": 197
+    },
+    "no-restricted-syntax": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/wog-campaign-original-intro-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    }
+  },
+  "work/browser-tests/wog-campaign-original-start-native-e2e.mjs": {
+    "id-length": {
+      "count": 13
+    }
+  },
+  "work/browser-tests/wog-campaign-plot-native-e2e.mjs": {
+    "id-length": {
+      "count": 55
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-portraits-native-e2e.mjs": {
+    "id-length": {
+      "count": 43
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-puzzle-native-e2e.mjs": {
+    "id-length": {
+      "count": 53
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-campaign-quest-rules-native-e2e.mjs": {
+    "id-length": {
+      "count": 59
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-reserve-native-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/wog-campaign-rock-batch-native-e2e.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-rounds-native-e2e.mjs": {
+    "id-length": {
+      "count": 54
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-save-compatibility-e2e.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/wog-campaign-services-native-e2e.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-slot-curse-native-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    }
+  },
+  "work/browser-tests/wog-campaign-teleport-flag-native-e2e.mjs": {
+    "id-length": {
+      "count": 41
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-terrain-appearance-native-e2e.mjs": {
+    "id-length": {
+      "count": 35
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-terrain-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-timers-native-e2e.mjs": {
+    "id-length": {
+      "count": 42
+    }
+  },
+  "work/browser-tests/wog-campaign-town-clock-native-e2e.mjs": {
+    "id-length": {
+      "count": 25
+    }
+  },
+  "work/browser-tests/wog-campaign-type-hints-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    },
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-campaign-wagon-native-e2e.mjs": {
+    "id-length": {
+      "count": 35
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-campaign-wandering-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-campaign-world-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-cave185-native-e2e.mjs": {
+    "id-length": {
+      "count": 48
+    }
+  },
+  "work/browser-tests/wog-combat168-native-e2e.mjs": {
+    "id-length": {
+      "count": 30
+    }
+  },
+  "work/browser-tests/wog-commander-words-cases.mjs": {
+    "id-length": {
+      "count": 20
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-complete-crystal-native-e2e.mjs": {
+    "id-length": {
+      "count": 50
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-conflux-faerie-native-e2e.mjs": {
+    "id-length": {
+      "count": 70
+    }
+  },
+  "work/browser-tests/wog-conflux-native-e2e.mjs": {
+    "id-length": {
+      "count": 125
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-conflux355-preemptive-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-conversion-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 22
+    }
+  },
+  "work/browser-tests/wog-creature-cost-alias-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/wog-creature-prices-cases.mjs": {
+    "id-length": {
+      "count": 27
+    }
+  },
+  "work/browser-tests/wog-crystal-indirect-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-crystal-native-e2e.mjs": {
+    "id-length": {
+      "count": 21
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-duplicate-green174-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-dwelling185-314-wallshot-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-dwelling185-extra-native-e2e.mjs": {
+    "id-length": {
+      "count": 48
+    }
+  },
+  "work/browser-tests/wog-dwelling185-fear-native-e2e.mjs": {
+    "id-length": {
+      "count": 48
+    }
+  },
+  "work/browser-tests/wog-dwelling185-mutations-native-e2e.mjs": {
+    "id-length": {
+      "count": 48
+    }
+  },
+  "work/browser-tests/wog-dwelling185-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-dwelling185-xp17-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-eighth-native-e2e.mjs": {
+    "id-length": {
+      "count": 246
+    },
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/wog-emerald-leaf-additivity174-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-emerald-leaf-battle174-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-era-tile-properties-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-era3-dynamic-arrays-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-era3-function-metadata-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-era3-local-arrays-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-era3-numeric-calls-fixture.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-era3-quick-scope-cases.mjs": {
+    "id-length": {
+      "count": 19
+    }
+  },
+  "work/browser-tests/wog-era3-random-ranges-cases.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-era3-string-locals-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-era3-string-receivers-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-eye278-combined-extra-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-eye278-daily-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-eye278-map-init174-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-eye278-native-e2e.mjs": {
+    "id-length": {
+      "count": 63
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-faerie-bank-native-e2e.mjs": {
+    "id-length": {
+      "count": 70
+    }
+  },
+  "work/browser-tests/wog-faerie-casting-native-e2e.mjs": {
+    "id-length": {
+      "count": 64
+    }
+  },
+  "work/browser-tests/wog-fangarm263-counter-native-e2e.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "work/browser-tests/wog-fangarm263-experience-native-e2e.mjs": {
+    "id-length": {
+      "count": 37
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-fangarm263-level-native-e2e.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "work/browser-tests/wog-fortress-native-e2e.mjs": {
+    "id-length": {
+      "count": 119
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-henchmen-ai-no-actor-cases.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/wog-henchmen-ai-reward-cases.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-henchmen-banner-block-cases.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/wog-henchmen-battle-experience-cases.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-henchmen-battle-outcomes-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-henchmen-campaign-native-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/wog-henchmen-native-e2e.mjs": {
+    "id-length": {
+      "count": 17
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 6
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/wog-henchmen-prompt-cases.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-henchmen-signed-experience-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-henchmen-town-resurrection-cases.mjs": {
+    "id-length": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-horn266-casualty-xp-native-e2e.mjs": {
+    "id-length": {
+      "count": 49
+    }
+  },
+  "work/browser-tests/wog-horn266-events-native-e2e.mjs": {
+    "id-length": {
+      "count": 40
+    }
+  },
+  "work/browser-tests/wog-horn266-health-native-e2e.mjs": {
+    "id-length": {
+      "count": 31
+    }
+  },
+  "work/browser-tests/wog-horn266-loss-native-e2e.mjs": {
+    "id-length": {
+      "count": 34
+    }
+  },
+  "work/browser-tests/wog-horn266-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/wog-horn266-persistence-native-e2e.mjs": {
+    "id-length": {
+      "count": 79
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-hydra-queen259-native-e2e.mjs": {
+    "id-length": {
+      "count": 32
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-income-ai-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-interference-native-e2e.mjs": {
+    "id-length": {
+      "count": 70
+    }
+  },
+  "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
+    "id-length": {
+      "count": 29
+    }
+  },
+  "work/browser-tests/wog-map-army-growth-cases.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/wog-map-creature-native-cases.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/wog-map-darkness-cases.mjs": {
+    "id-length": {
+      "count": 5
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-map-double-artifacts-ai-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-map-double-artifacts-cases.mjs": {
+    "id-length": {
+      "count": 7
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-map-double-artifacts-compatibility-cases.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-map-double-artifacts-failed-primary-cases.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/wog-map-eighth-upgrades-cases.mjs": {
+    "id-length": {
+      "count": 25
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-map-extra-dwellings-cases.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/wog-map-fortless-cases.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/wog-map-grails-cases.mjs": {
+    "id-length": {
+      "count": 20
+    }
+  },
+  "work/browser-tests/wog-map-grounded-fliers-cases.mjs": {
+    "id-length": {
+      "count": 17
+    }
+  },
+  "work/browser-tests/wog-map-inverted-speeds-cases.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/wog-map-level-artifact-cases.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "work/browser-tests/wog-map-level-artifact-visit-cases.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-map-monthly-visits-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-map-no-shooting-cases.mjs": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "work/browser-tests/wog-mass-hypnotize253-native-e2e.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "work/browser-tests/wog-mithril-ai-native-cases.mjs": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "work/browser-tests/wog-mithril-banks-native-e2e.mjs": {
+    "id-length": {
+      "count": 55
+    }
+  },
+  "work/browser-tests/wog-mithril-classic-native-cases.mjs": {
+    "id-length": {
+      "count": 4
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-mithril-display-cases.mjs": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/wog-mithril-dwelling-levels-cases.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": {
+    "id-length": {
+      "count": 30
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-mithril-income-order-cases.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/wog-mithril-legacy-native-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-mithril-live-levels-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/wog-mithril-mine-tiles-cases.mjs": {
+    "id-length": {
+      "count": 12
+    }
+  },
+  "work/browser-tests/wog-mithril-native-e2e.mjs": {
+    "id-length": {
+      "count": 51
+    }
+  },
+  "work/browser-tests/wog-mithril-options-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-mithril-random-isolation-native-cases.mjs": {
+    "id-length": {
+      "count": 3
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-mithril-replacement-cases.mjs": {
+    "id-length": {
+      "count": 15
+    }
+  },
+  "work/browser-tests/wog-mithril-site-tiles-cases.mjs": {
+    "id-length": {
+      "count": 21
+    }
+  },
+  "work/browser-tests/wog-mithril-source-option-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-mithril-university-native-cases.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/wog-mithril-weekly-cases.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/wog-oblivion-cache-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-oblivion-clone-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-oblivion-corpse-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-oblivion-geometry-native-e2e.mjs": {
+    "id-length": {
+      "count": 56
+    }
+  },
+  "work/browser-tests/wog-oblivion-native-e2e.mjs": {
+    "id-length": {
+      "count": 34
+    }
+  },
+  "work/browser-tests/wog-opening-duration-native-e2e.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "work/browser-tests/wog-opening-summons-native-e2e.mjs": {
+    "id-length": {
+      "count": 38
+    }
+  },
+  "work/browser-tests/wog-opponent-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/wog-options-components-e2e.mjs": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "work/browser-tests/wog-options-layout-e2e.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-options-stability-e2e.mjs": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "work/browser-tests/wog-options169-cases.mjs": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-options169-native-e2e.mjs": {
+    "id-length": {
+      "count": 29
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-orb-chaos238-native-e2e.mjs": {
+    "id-length": {
+      "count": 26
+    }
+  },
+  "work/browser-tests/wog-original-retaliation157-native-e2e.mjs": {
+    "id-length": {
+      "count": 41
+    }
+  },
+  "work/browser-tests/wog-phylactery-summons-native-e2e.mjs": {
+    "id-length": {
+      "count": 18
+    }
+  },
+  "work/browser-tests/wog-primal-faerie-native-e2e.mjs": {
+    "id-length": {
+      "count": 75
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-primordial-clone-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-primordial-combat-native-e2e.mjs": {
+    "id-length": {
+      "count": 50
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-primordial-defend-native-e2e.mjs": {
+    "id-length": {
+      "count": 49
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-primordial-production-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-primordial-profiles-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-primordial-r0-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-primordial-shields-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-primordial-turn-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-primordial-wall-guards-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-primordial-wall-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-primordial-wall-retaliation-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-registry-save-compatibility-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-replacements185-native-e2e.mjs": {
+    "id-length": {
+      "count": 43
+    }
+  },
+  "work/browser-tests/wog-rogue-ambush-cases.mjs": {
+    "id-length": {
+      "count": 19
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "work/browser-tests/wog-seminarium-native-e2e.mjs": {
+    "id-length": {
+      "count": 53
+    }
+  },
+  "work/browser-tests/wog-silence-cape-native-e2e.mjs": {
+    "id-length": {
+      "count": 36
+    }
+  },
+  "work/browser-tests/wog-six-banks185-native-e2e.mjs": {
+    "id-length": {
+      "count": 64
+    }
+  },
+  "work/browser-tests/wog-sorceress316-native-e2e.mjs": {
+    "id-length": {
+      "count": 46
+    }
+  },
+  "work/browser-tests/wog-source-artifact-capacity-cases.mjs": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "work/browser-tests/wog-source-artifact-grant-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-source-artifact-native-assembly-cases.mjs": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "work/browser-tests/wog-source-artifact-pool-cases.mjs": {
+    "id-length": {
+      "count": 11
+    }
+  },
+  "work/browser-tests/wog-source-defend-ice347-native-e2e.mjs": {
+    "id-length": {
+      "count": 44
+    }
+  },
+  "work/browser-tests/wog-source-defend-native-e2e.mjs": {
+    "id-length": {
+      "count": 45
+    }
+  },
+  "work/browser-tests/wog-source-progression-native-e2e.mjs": {
+    "id-length": {
+      "count": 23
+    }
+  },
+  "work/browser-tests/wog-specialist-layout-e2e.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/wog-stock-banks185-native-e2e.mjs": {
+    "id-length": {
+      "count": 63
+    }
+  },
+  "work/browser-tests/wog-stronghold-native-e2e.mjs": {
+    "id-length": {
+      "count": 73
+    },
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "work/browser-tests/wog-summon-terrain-native-e2e.mjs": {
+    "id-length": {
+      "count": 33
+    }
+  },
+  "work/browser-tests/wog-templars-native-e2e.mjs": {
+    "id-length": {
+      "count": 24
+    }
+  },
+  "work/browser-tests/wog-temporary-battle-army-cases.mjs": {
+    "id-length": {
+      "count": 8
+    }
+  },
+  "work/browser-tests/wog-town-banner-cases.mjs": {
+    "id-length": {
+      "count": 14
+    }
+  },
+  "work/browser-tests/wog-town-defender-script-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/wog-utility-artifacts-native-e2e.mjs": {
+    "id-length": {
+      "count": 38
+    }
+  },
+  "work/browser-tests/wog-wayfarer260-native-e2e.mjs": {
+    "id-length": {
+      "count": 39
+    }
+  },
+  "work/browser-tests/wog-whirlpool-exit-native-e2e.mjs": {
+    "id-length": {
+      "count": 49
+    }
+  },
+  "work/browser-tests/wog-xp-active-power-native-e2e.mjs": {
+    "id-length": {
+      "count": 47
+    }
+  }
+}

@@ -10,7 +10,7 @@ Pour un changement UI ou de logique navigateur, consulter le skill puis recherch
 
 Compléter avec le [guide TypeScript Google](https://google.github.io/styleguide/tsguide.html), les [revues Google](https://google.github.io/eng-practices/review/reviewer/) et les [bonnes pratiques Airbnb](https://github.com/airbnb/javascript). Résoudre les conflits une fois dans une configuration locale explicite : sécurité de types et lisibilité, conventions JS/React, puis formatage Prettier. Les règles du propriétaire, MUI et les frontières natives passent avant les exemples génériques des guides.
 
-Reprendre de `goonk-country` : configurations app/tests/Node/Storybook séparées, mode strict, ESLint avec analyse des types, Prettier, fonctions et modules cohérents, limites de 300 lignes utiles par fichier et 80 par fonction. Les sorties générées et tiers ont une justification séparée, sans exception couvrant un dossier applicatif entier. Le nommage doit être parlant ; les grandeurs mathématiques et interfaces natives existantes sont examinées avant application mécanique d’un minimum de longueur.
+Reprendre de `goonk-country` : configurations app/tests/Node/Storybook séparées, mode strict, ESLint avec analyse des types, Prettier, fonctions et modules cohérents, limites de 300 lignes utiles par fichier et 80 par fonction. Les sorties générées et tiers ont une justification séparée, sans exception couvrant un dossier applicatif entier. Le nommage doit être parlant. Le contrôle de trois caractères s’applique aux liaisons locales et préserve les clés des contrats natifs.
 
 Le format de référence observé est : guillemets simples, pas de point-virgule ajouté par Prettier, virgules finales et largeur 80. Cette décision de formatage prime sur les détails contradictoires des guides Google/Airbnb ; les règles sémantiques restent actives. Ne pas reformater tous les fichiers historiques dans le commit qui installe les outils. Les règles Airbnb doivent être adaptées à l’ESLint et au TypeScript retenus : ne pas forcer une ancienne configuration ou des peer dependencies incompatibles.
 
@@ -30,6 +30,12 @@ Le format de référence observé est : guillemets simples, pas de point-virgule
 Vite peut servir Storybook et Vitest comme dans la référence ; son adoption pour le jeu entier dépend du pilote et de la préservation des artefacts WASM/ESM. La demande de même technologie ne justifie pas une rupture des URL ou du moteur. Netlify ne remplace pas automatiquement le service Node persistant sur Render : WebSockets, processus VCMI et checkpoints ont un cycle de vie distinct.
 
 Les versions installées dans `goonk-country` incluent des versions alpha/canary. Reprendre les outils et principes, pas ces versions aveuglément. Vérifier la compatibilité puis fixer les versions exactes et le lockfile dans P01. Le poste courant utilise Node 22.11.0, alors que la référence demande au moins 22.12.0 : résoudre cet écart avant installation, sans conclure que les versions récentes fonctionneront sur le poste actuel.
+
+### Taille des modules et nommage
+
+Respecter 300 lignes utiles par fichier et 80 par fonction. Découper par composant, responsabilité ou contrat. Choisir des noms qui rendent le rôle des données reconnaissable, par exemple `upgradedCreature` et `baseCreature`, `viewportWidth` et `canvasWidth`. Chaque variable et chaque paramètre comporte au moins trois caractères. Cette règle couvre aussi les liaisons courtes d’une déstructuration. Les clés des objets et champs du moteur gardent leur orthographe, par exemple `const {id: heroId} = hero`.
+
+Le [lot P01-01a](lots/P01-01a.md) installe le lint ESLint sur les sources suivies des zones `src`, `web`, `scripts`, `tests`, `work/browser-tests` et `docs/design-prototypes`. La CI applique les limites, le minimum de trois caractères en JS et en TS et le contrôle de croissance des suppressions historiques. Ces suppressions enregistrent les violations déjà présentes par fichier et par règle. Une modification dans un fichier déjà signalé appelle une revue de sa taille et de ses responsabilités même si le nombre d’erreurs reste identique.
 
 ## G0 Périmètre et outillage reproductibles
 

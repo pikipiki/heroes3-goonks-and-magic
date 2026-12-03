@@ -28,6 +28,19 @@ jobs:
           else
             node scripts/check-comments.mjs check
           fi
+      - name: Check migration quality and coverage
+        env:
+          QUALITY_BASE: ${{ github.event.before }}
+        run: |
+          npm ci --prefix tests/quality --ignore-scripts
+          npm --prefix tests/quality run lint
+          npm --prefix tests/quality run coverage
+      - name: Upload migration coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-coverage
+          path: tests/quality/coverage
+          if-no-files-found: error
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

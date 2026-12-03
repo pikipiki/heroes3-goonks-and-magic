@@ -1,0 +1,21 @@
+{
+  "name": "heroes-goonk-quality-tests",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage && node verify-coverage.mjs",
+    "lint": "node lint.mjs"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "8.71.2",
+    "@vitest/coverage-v8": "5.0.5",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

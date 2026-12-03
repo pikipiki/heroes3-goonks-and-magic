@@ -7,14 +7,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 2026-12-03 |
-| État | Plan enrichi des exigences qualité ; migration du code non démarrée |
-| Périmètre réalisé | P00 à P00-03 : plan, qualité, relais, politique des commentaires et skill |
+| État | Préparation de la migration commencée avec les tests |
+| Périmètre réalisé | P00 à P00-03 et P01-01a. Vitest, premier rapport V8 et contrôles ESLint de structure |
 | Lot en cours | Aucun |
-| Responsable actif | Aucun ; relais disponible |
-| Prochain lot | P01-01 : qualifier le périmètre et installer le socle de qualité sur le JS existant |
+| Responsable actif | Aucun, relais disponible |
+| Prochain lot | P01-01b. Qualifier l’inventaire et établir le périmètre complet de couverture |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P00-03](docs/typescript-migration/lots/P00-03.md) |
-| Avancement du code | 0 fichier migré ; ratchet de commentaires installé ; ESLint/Vitest/Storybook restent à installer |
+| Dernier relais | [P01-01a](docs/typescript-migration/lots/P01-01a.md) |
+| Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
 | Porte avant migration | G0 à G5 non validées : couverture 100 %, visuels, lint et CI à établir |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
@@ -41,7 +41,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01 à faire en premier |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié localement. P01-01b à reprendre |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
