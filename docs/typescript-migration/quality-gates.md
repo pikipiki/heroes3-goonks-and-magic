@@ -57,9 +57,21 @@ npm --prefix tests/quality run baseline -- relay /chemin/vers/heroes-goonk-relay
 npm --prefix tests/quality run coverage
 ```
 
-Le quatrième appel attend un checkout du relais avec ses dépendances et un accès aux sockets locales pour `npm test`. À défaut de chemin, il utilise le dépôt voisin. Le runner historique produit trois rapports dans `tests/quality/coverage-baseline/`. Ils portent sur les fichiers JS, MJS et JSX suivis de `web` et `src`, puis de `scripts`, puis sur les modules racine du relais. Les tests sont hors dénominateur. `inventory.json` contient le SHA, l’état des modifications suivies, la version de Node et les chemins attendus. c8 inclut les sources jamais chargées avec des plages synthétiques à zéro. Les totaux d’instructions ou de branches restent préliminaires tant que les modules et leurs sources de génération n’ont pas tous été caractérisés.
+Le quatrième appel attend un checkout du relais avec ses dépendances et un accès aux sockets locales pour `npm test`. À défaut de chemin, il utilise le dépôt voisin. Le runner historique produit quatre rapports dans `tests/quality/coverage-baseline/`. Ils portent sur les fichiers JS, MJS et JSX suivis de `web` et `src`, ceux de `scripts`, les adaptateurs JavaScript du moteur et les modules racine du relais. Les tests sont hors dénominateur. `inventory.json` contient le SHA, l’état des modifications suivies, la version de Node et les chemins attendus. c8 inclut les sources jamais chargées avec des plages synthétiques à zéro. Les totaux d’instructions ou de branches restent préliminaires tant que les modules et leurs sources de génération n’ont pas tous été caractérisés.
 
 Les catalogues générés présents dans ces dossiers sont encore comptés. Finaliser leur qualification ainsi que celle des outils de `work/browser-tests` et des prototypes actifs avant de figer le registre G0. Le rapport Vitest dans `tests/quality/coverage/` applique le seuil par fichier aux modules explicitement couverts. Les deux ensembles de mesures ne sont pas additionnés.
+
+| Fichiers de l’inventaire | Provenance et traitement |
+| --- | --- |
+| `web/campaign-media-data.mjs`, `web/campaign-movie-data.mjs` | Déclarations générées par `scripts/era-bridge/campaigns/import-media.mjs` et `convert-movies.mjs` à partir des médias de référence. |
+| `web/creature-combat-profiles-data.mjs`, `web/goonk-hero-portraits-data.mjs` | Générés par `scripts/build-creature-combat-profiles.mjs` et `scripts/build-goonk-hero-portraits.mjs`. |
+| `web/goonk-hd-portraits-data.mjs`, `web/spell-icons-data.mjs` | Générés par `scripts/pack-goonk-hd-portraits.mjs` et `scripts/pack-spell-icons.mjs`. |
+| `web/castle-hd-portraits-data.mjs`, `web/faction-hd-portraits-data.mjs` | Les modules construisent les correspondances d’atlas. Ils restent parmi les sources à caractériser. |
+| `work/vcmi-wasm/lib/html5/{dialogs,opfs-worker,libopfs}.js` | Adaptateurs actifs. `libopfs.js` provient d’Emscripten et comporte des modifications locales depuis `8e6c2a97`. Les trois fichiers ont un rapport V8 séparé du C++. |
+| `work/vcmi-wasm/lib/html5/mini-lz4.js` | Copie de MiniLZ4 avec avis MIT dans l’en-tête, présente depuis l’import initial et sans modification depuis. Hors de la mesure initiale des adaptateurs. |
+| Quatre modules sous `outputs/native-evidence` et `outputs/wog-priorities-0.4.147` | Harnais de preuves historiques qui gardent leur révision et leur empreinte. |
+
+Les générateurs et les catalogues restent inclus dans la mesure préliminaire jusqu’à preuve de reproduction. La mesure du pont JavaScript ne couvre pas les corps embarqués sous forme de chaînes s’ils ne sont pas exécutés avec un nom de source stable. Le navigateur devra instrumenter les workers et sources effectivement chargées pour valider G1.
 
 ## G1 Couverture totale avant conversion
 

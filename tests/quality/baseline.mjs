@@ -10,9 +10,15 @@ const c8Config = fileURLToPath(new URL('./c8.config.json', import.meta.url));
 const outputDirectory = join(root, 'tests/quality/coverage-baseline');
 const sourceFile = /\.(?:m?js|jsx)$/;
 const testFile = /\.(?:test|spec)\.(?:m?js|jsx)$/;
+const engineBridgeDirectory = 'work/vcmi-wasm/lib/html5';
 const gameScopes = [
   {name: 'frontend', directories: ['src', 'web']},
   {name: 'scripts', directories: ['scripts']},
+  {
+    name: 'engine-bridge',
+    directories: [engineBridgeDirectory],
+    paths: ['dialogs.js', 'libopfs.js', 'opfs-worker.js'].map((file) => `${engineBridgeDirectory}/${file}`),
+  },
 ];
 const relayScopes = [{name: 'relay', directories: ['.']}];
 
@@ -21,7 +27,8 @@ function readGit(cwd, argumentsList) {
 }
 
 function inventory(cwd, scope) {
-  const files = readGit(cwd, ['ls-files', '-z', '--', ...scope.directories])
+  const paths = scope.paths ?? scope.directories;
+  const files = readGit(cwd, ['ls-files', '-z', '--', ...paths])
     .split('\0')
     .filter((file) => sourceFile.test(file) && !testFile.test(file))
     .filter((file) => scope.name !== 'relay' || !file.includes('/'));

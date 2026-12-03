@@ -13,7 +13,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, quatre modules à 100 % avec Vitest, captures initiales et relais avant chaque commit |
 | Lot en cours | P01-01b. Qualification de l’inventaire et amorce des captures de référence |
 | Responsable actif | Codex |
-| Prochaine action | Terminer la matrice courante, puis caractériser les écarts observés dans la salle de recrutement, la taverne et l’équipement |
+| Prochaine action | Relire la matrice courante et les tests avec les sources WoG locales, puis corriger les écarts visuels observés |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
 | Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
