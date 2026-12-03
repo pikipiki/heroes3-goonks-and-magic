@@ -1,5 +1,21 @@
 import typescriptParser from '@typescript-eslint/parser';
 
+const explicitBinding = {
+  selector: 'ObjectPattern > Property[shorthand=true] > Identifier.value[name=/^.{1,2}$/u]',
+  message: 'Rename the destructured binding to an explicit name of at least three characters.',
+};
+
+const typeRestrictions = [
+  {
+    selector: 'TSAnyKeyword',
+    message: 'Use a precise type, or validate unknown input before using it.',
+  },
+  {
+    selector: ':matches(TSAsExpression, TSTypeAssertion, TSNonNullExpression)',
+    message: 'Use a type annotation, satisfies, or runtime narrowing instead of a type assertion.',
+  },
+];
+
 export default [{
   files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   languageOptions: {ecmaVersion: 'latest', parserOptions: {ecmaFeatures: {jsx: true}}},
@@ -8,12 +24,12 @@ export default [{
     'max-lines': ['error', {max: 300, skipBlankLines: true, skipComments: true}],
     'max-lines-per-function': ['error', {max: 80, skipBlankLines: true, skipComments: true, IIFEs: true}],
     'id-length': ['error', {min: 3, properties: 'never'}],
-    'no-restricted-syntax': ['error', {
-      selector: 'ObjectPattern > Property[shorthand=true] > Identifier.value[name=/^.{1,2}$/u]',
-      message: 'Rename the destructured binding to an explicit name of at least three characters.',
-    }],
+    'no-restricted-syntax': ['error', explicitBinding],
   },
 }, {
   files: ['**/*.{ts,mts,cts,tsx}'],
   languageOptions: {parser: typescriptParser},
+  rules: {
+    'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
+  },
 }];

@@ -23,3 +23,31 @@ it('requires large files and functions to be split', async () => {
   expect(await violations(`function addTurns(total) {\n${'total += 1;\n'.repeat(81)}\nreturn total;\n}`))
     .toContain('max-lines-per-function');
 });
+
+it.each([
+  ['type Payload = any;', 'ts'],
+  ['type Payload = Promise<any>;', 'mts'],
+  ['const creature = payload as Creature;', 'cts'],
+  ['const creature = <Creature>payload;', 'ts'],
+  ['const creature = payload as unknown as Creature;', 'mts', 2],
+  ['const creature = {name: "Adibou"} as const;', 'ts'],
+  ['const creature = lookupCreature()!;', 'mts'],
+  ['const panel = (<section />) as JSXElement;', 'tsx'],
+  ['const {id} = hero;', 'ts'],
+])('rejects unauthorized syntax in %s (%s)', async (source, extension, count = 1) => {
+  expect(await violations(source, extension)).toEqual(Array(count).fill('no-restricted-syntax'));
+});
+
+it('allows typed values, validation of unknown and satisfies', async () => {
+  const source = `
+    type Creature = {name: string};
+    function parseCreature(payload: unknown): Creature | undefined {
+      if (typeof payload !== "object" || payload === null ||
+          !("name" in payload) || typeof payload.name !== "string") return undefined;
+      return {name: payload.name};
+    }
+    const creature: Creature = {name: "Adibou"};
+    const upgrade = {name: "Adibou royal"} satisfies Creature;
+  `;
+  expect(await violations(source, 'ts')).toEqual([]);
+});

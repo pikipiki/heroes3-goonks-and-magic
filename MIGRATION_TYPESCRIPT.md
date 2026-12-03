@@ -16,7 +16,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Prochaine action | Rétablir les dimensions des cartes de recrutement dans les quatre formats natifs, puis poursuivre la caractérisation et la couverture |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-01b](docs/typescript-migration/lots/P01-01b.md) |
-| Avancement du code | 0 fichier applicatif converti. Vitest et ESLint installés dans `tests/quality` |
+| Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Quatre formats du recrutement restent en écart dans la comparaison native déterministe |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
@@ -81,7 +81,7 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 - Préserver les règles de jeu, identifiants, commandes du moteur, sauvegardes, animations et apparence. Un correctif fonctionnel découvert est traité séparément et explicitement.
 - Les navigateurs continuent à recevoir du JavaScript ESM. Une source TypeScript n’est pas un module directement publiable.
 - Ne pas renommer globalement les `.mjs` en `.ts`. Les URL `.mjs`, leurs chemins relatifs, les workers, le cache hors ligne et les empreintes des preuves ont des consommateurs existants.
-- Privilégier les contrats précis et les contrôles aux frontières. Interdire les échappatoires globales `any`, `@ts-nocheck`, `declare module '*'` ou les exclusions destinées seulement à faire passer le contrôle.
+- Faire hériter les futurs projets TypeScript de `tsconfig.strict.json` et appliquer `strict: true` au relais. Interdire tout `any`, tout cast et toute assertion non nulle. Utiliser les gardes de type et `satisfies`. Interdire aussi `@ts-nocheck`, `declare module '*'` et les exclusions destinées seulement à faire passer le contrôle.
 - Les 54 fichiers `.ts` de `work/vcmi-wasm/launcher/translation/` sont des catalogues XML Qt : les exclure du compilateur TypeScript et les conserver intacts.
 - Générés, tiers et preuves historiques sont classés et justifiés, pas convertis mécaniquement. Un généré `.mjs` peut rester `.mjs` si sa source typée et sa reproduction sont identifiées.
 - Tout lot de code terminé exige des contrôles pertinents, une fiche de relais, un commit et un push vers `origin/main`, puis la vérification de GitHub Pages, conformément à `AGENTS.md`.

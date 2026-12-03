@@ -10,6 +10,8 @@ Relais écrit obligatoire avant épuisement des tokens, pour tout assistant : à
 
 Avant chaque commit, ajouter au commit la mise à jour de `MIGRATION_TYPESCRIPT.md` et de la fiche « Dernier relais » qu’il référence. Documenter le delta, les validations, le reste à faire et la prochaine action. Pour un travail hors migration, utiliser une fiche de session selon le protocole et conserver les positions des lots. Le hook installé par `node scripts/install-ui-hook.mjs` vérifie les fichiers indexés.
 
+TypeScript utilise `strict: true`. Les projets du jeu héritent de `tsconfig.strict.json` et le relais reprend le même réglage dans sa configuration. Interdire `any` explicite ou implicite, les casts `as Type` et `<Type>valeur`, les assertions `as const` et l’assertion non nulle `!`. Pour les entrées externes, partir de `unknown`, valider à l’exécution et laisser le compilateur affiner le type. Utiliser une annotation ou `satisfies` pour vérifier une valeur connue.
+
 À la demande du propriétaire, terminer chaque modification vérifiée par un commit et un push vers `origin/main`. La publication GitHub Pages se déclenche automatiquement sur ce push ; vérifier le résultat du workflow et signaler tout échec.
 
 Ne pas inclure de code de diagnostic temporaire dans les versions publiées. Le propriétaire a explicitement demandé d’intégrer les données du jeu pour ce déploiement de test. Elles sont versionnées dans `game-data/` par morceaux vérifiés ; ne jamais ajouter les sauvegardes, paramètres locaux ou identifiants.

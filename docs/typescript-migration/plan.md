@@ -49,7 +49,7 @@ Comparer les alternatives sur le pilote : compilation préalable avec TypeScript
 
 Séparer les configurations navigateur DOM, workers, Node et React afin de ne pas rendre accessibles des API absentes de l’environnement réel. Ne pas ajouter `"type": "module"` globalement sans examiner tous ses consommateurs. Fixer les versions du compilateur et des types avec le lockfile, sans mettre à jour les bibliothèques de jeu dans le même lot.
 
-En début de migration, autoriser l’interopération JS/TS avec une liste explicite des modules contrôlés et des déclarations précises aux frontières. Augmenter cette liste à chaque lot. Un module importé peut être inclus par le compilateur malgré une exclusion : mesurer le graphe réel des fichiers contrôlés. Les modules migrés passent en mode strict dès leur adoption ; ne pas créer une énorme dette globale masquée par des suppressions.
+En début de migration, autoriser l’interopération JS/TS avec une liste explicite des modules contrôlés et des déclarations précises aux frontières. Augmenter cette liste à chaque lot. Un module importé peut être inclus par le compilateur malgré une exclusion : mesurer le graphe réel des fichiers contrôlés. Les projets du jeu héritent de `tsconfig.strict.json` dès leur création et le relais reprend `strict: true` dans son propre dépôt. Le pipeline bloquant doit vérifier les types des sources effectivement utilisées par le build.
 
 ### Types utiles
 
@@ -60,7 +60,7 @@ En début de migration, autoriser l’interopération JS/TS avec une liste expli
 - Typer `Module`, FS, mémoire Emscripten, pointeurs, wrappers, canvas, géométrie logique et densité de pixels sans mélanger leurs unités.
 - Traiter le JSON, stockage, messages réseau et événements externes comme des valeurs à vérifier. Les types s’effacent à l’exécution ; un cast ne valide aucune donnée.
 - Préserver les erreurs, valeurs par défaut et mécanismes de récupération existants. Toute validation supplémentaire qui refuse des données auparavant admises exige un lot fonctionnel distinct et ses tests de compatibilité.
-- Éviter `any` et les assertions aveugles. Une exception locale nécessaire indique sa raison, son propriétaire et sa condition de suppression dans la fiche de lot. Les extensions Node, DOM ou bibliothèques mal typées ne justifient pas un contournement global.
+- Interdire `any` explicite et implicite, `as Type`, `<Type>valeur`, `as const` et l’assertion non nulle `!`. Préférer un contrat exact, un type affiné après validation, une annotation vérifiée ou `satisfies`. À P02, ajouter les règles ESLint avec analyse des types qui empêchent la propagation d’une valeur `any` fournie par une bibliothèque.
 
 ### Contrôles et preuves
 

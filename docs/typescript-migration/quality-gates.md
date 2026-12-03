@@ -37,6 +37,12 @@ Respecter 300 lignes utiles par fichier et 80 par fonction. Découper par compos
 
 Le [lot P01-01a](lots/P01-01a.md) installe le lint ESLint sur les sources suivies des zones `src`, `web`, `scripts`, `tests`, `work/browser-tests` et `docs/design-prototypes`. La CI applique les limites, le minimum de trois caractères en JS et en TS et le contrôle de croissance des suppressions historiques. Ces suppressions enregistrent les violations déjà présentes par fichier et par règle. Une modification dans un fichier déjà signalé appelle une revue de sa taille et de ses responsabilités même si le nombre d’erreurs reste identique.
 
+### Contrats TypeScript
+
+`tsconfig.strict.json` active `strict: true`. Le test du socle exécute le compilateur avec ce réglage et vérifie le rejet d’un paramètre implicitement `any` et d’un `null` incompatible. Chaque futur projet TypeScript du jeu hérite de cette configuration de base. Le backend reprend ce réglage dans son dépôt. Le contrôle `tsc --noEmit` des sources applicatives entre dans la CI à P02.
+
+ESLint interdit déjà `any` explicite et les assertions et casts `as Type`, `<Type>valeur`, `as const` et `!` dans les fichiers TypeScript. La règle est vérifiée aussi pour les doubles casts via `unknown`, les annotations génériques et le JSX. Les entrées externes passent par `unknown` et une validation à l’exécution. Les annotations, les unions discriminées et `satisfies` permettent de préserver les contrats. Compléter ce contrôle à P02 par des règles typées pour empêcher la propagation du `any` provenant d’une API tierce.
+
 ## G0 Périmètre et outillage reproductibles
 
 Créer P01-01 : classer l’inventaire et établir la matrice des règles, environnements, responsabilités, exclusions et parcours. Ajouter le backend Node du dépôt `heroes-goonk-relay` à son propre inventaire et noter son SHA ; ne pas le dissimuler dans le total frontal de 1 500 entrées. Conserver les preuves historiques et exclure les traductions XML Qt du compilateur.
