@@ -48,6 +48,29 @@ jobs:
           node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
           npm --prefix tests/quality run build-storybook
           npm --prefix tests/quality run test:storybook
+      - name: Compare Storybook screenshots
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+          STORYBOOK_REFERENCE: 4ebc2a679519f646e87d7d8342d1f9f501c54cbf
+        run: |
+          git fetch --no-tags --depth=1 origin "$STORYBOOK_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-storybook-reference.XXXXXX")"
+          git archive "$STORYBOOK_REFERENCE" package.json package-lock.json src web/h3-theme web/ui/tokens.css tests/quality |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm ci --prefix tests/quality --ignore-scripts
+            npm --prefix tests/quality run build-storybook
+          )
+          npm --prefix tests/quality run visual:storybook -- "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
+      - name: Upload Storybook visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-visual-comparison
+          path: ${{ runner.temp }}/goonk-storybook-comparison
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Rapports V8, six modules à 100 % avec Vitest, tailles des personnages vérifiées sur 48 comparaisons natives et relais avant chaque commit |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Six modules à 100 % avec Vitest, 48 comparaisons natives et un premier catalogue Storybook testé avec comparaison d’images |
 | Lot en cours | P01-03. Catalogue Storybook et tests visuels |
 | Responsable actif | Codex |
-| Prochaine action | Fixer la référence Storybook à partir du premier commit du comparateur et rendre les comparaisons bloquantes dans la CI |
+| Prochaine action | Vérifier le contrôle Storybook sur GitHub puis poursuivre la couverture et le démontage du DOM inactif |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-03](docs/typescript-migration/lots/P01-03.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
