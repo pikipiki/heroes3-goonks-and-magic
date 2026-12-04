@@ -12,7 +12,8 @@
     "lint": "node lint.mjs",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
-    "test:storybook": "vitest run --config vitest.storybook.config.mjs"
+    "test:storybook": "vitest run --config vitest.storybook.config.mjs",
+    "visual:storybook": "node compare-storybook.mjs"
   },
   "devDependencies": {
     "@eslint-community/eslint-utils": "4.10.1",
@@ -25,6 +26,8 @@
     "@vitest/coverage-v8": "5.0.5",
     "c8": "12.0.0",
     "eslint": "10.16.0",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "10.6.2",
