@@ -69,6 +69,24 @@ Ces lots sont rattachés au même point d’entrée et ont une fiche par commit/
 
 L’inventaire et les tests B00 peuvent préparer P01 ; le premier refactoring et la conversion backend ne commencent pas avant les portes de qualité définies dans [quality-gates.md](quality-gates.md). Garder séparés le changement d’architecture et le changement de types lorsque leurs effets ne peuvent pas être vérifiés ensemble. Les lots B01 à B04 sont également des refactorings soumis aux baselines, pas une façon de contourner la porte avant migration.
 
+### B00 Mesure reproductible du relais
+
+Le 4 décembre 2026, le checkout du relais est propre à la révision `d7299abdbe508b7bb0060a8befd3e211d9066c0a`. Le runner historique Node 26.8.2 exécute les quatre fichiers `test/*.test.mjs` avec 23 réussites et zéro échec ou test ignoré. Reproduire depuis le dépôt frontend avec `npm --prefix tests/quality run baseline -- relay /chemin/vers/heroes-goonk-relay`. Le rapport local `tests/quality/coverage-baseline/relay/` contient la révision, le dénominateur, le résumé JSON et LCOV.
+
+| Module actif | Responsabilité | Lignes et instructions | Branches | Fonctions |
+| --- | --- | ---: | ---: | ---: |
+| `bake-hosted-catalogue.mjs` | Génération du catalogue de cartes par le moteur | 0 % | 0 % | 0 % |
+| `checkpoint-store.mjs` | Checkpoints et stockage S3 | 79,68 % | 87,23 % | 63,15 % |
+| `hosted-match-pool.mjs` | Parties, réservation, rétention et lancement | 83,15 % | 80,27 % | 93,75 % |
+| `hosted-scenarios.mjs` | Lecture et sélection des cartes hébergées | 80,95 % | 78,94 % | 75 % |
+| `hosted-seats.mjs` | Attribution et authentification des sièges | 76,64 % | 72,15 % | 88,88 % |
+| `native-match.mjs` | Processus natif et préparation de partie | 83,69 % | 73,52 % | 80 % |
+| `server.mjs` | HTTP, WebSocket, TCP et assemblage | 62,20 % | 83,49 % | 61,53 % |
+| `turn-push.mjs` | Notifications de tour | 79,31 % | 66,66 % | 100 % |
+| Ensemble | Huit modules, générateur inclus | **77,79 %** | **79,29 %** | **78,88 %** |
+
+B00 reste en cours. Ajouter des scénarios pour le générateur et les notifications, qui dépendent respectivement du catalogue fourni par le serveur natif et de l’adaptateur d’envoi. Puis compléter les chemins de démarrage et d’arrêt et la gestion des erreurs de stockage avant B01.
+
 ## Scénarios de non régression backend
 
 - Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.

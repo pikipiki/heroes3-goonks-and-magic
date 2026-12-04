@@ -1,5 +1,8 @@
 import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
+const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
+const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
+const viewports=process.env.UI_FORMAT==='tablet'?tabletViewports:phoneViewports;
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
  const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
@@ -7,7 +10,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await p.route('**/matrix?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
  await p.goto('http://localhost/matrix?mobile=1');await p.waitForSelector('#game-menu-toggle');
- for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}]){
+ for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of viewports){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;await p.setViewportSize(viewport);await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
  for(const entry of screenCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
@@ -86,7 +89,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    if(!before&&entry[0]==='commander-tree'){
     const panel=p.locator('.dialog-presentation[data-tree=true]');assert(await panel.isVisible());assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Tree has no duplicate Return');
     if(viewport.width>viewport.height){
-     const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header&&tree,'Commander tree and header are visible');assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=292&&tree.width>=260,'Tree rail keeps space for the specialization tree');
+     const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header&&tree,'Commander tree and header are visible');assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=Math.max(292,viewport.width/3)&&tree.width>=260,'Tree rail keeps space for the specialization tree');
      const title=await panel.locator('header h2').boundingBox(),railClose=panel.locator('.ui-modal-rail-chrome [data-ui-rail-close]:not([hidden])'),close=await (await railClose.count()?railClose:panel.locator('header button')).boundingBox();
      assert(title&&close,'Commander tree title and close control are visible');assert(title.y>=close.y+close.height-1||title.x+title.width<=close.x+1,'Compact title and close never overlap');assert.equal(close.height,48,'Close retains its full touch target');
     }
@@ -106,7 +109,16 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(!before&&entry[0]==='hero-catapult'){
     const detail=p.locator('.hero-artifact-detail'),description=detail.locator('.hero-artifact-description'),heading=await detail.locator('h3').boundingBox(),box=await detail.boundingBox();assert(heading&&box&&heading.y>=box.y&&heading.y+heading.height<=box.y+box.height,'Selected artifact heading is visible and never clips');
-    assert(await description.isVisible());assert(await description.evaluate(n=>n.clientHeight>=16&&n.scrollHeight>n.clientHeight&&getComputedStyle(n).overflowY==='auto'),'Long war-machine description scrolls in its own panel');
+    assert(await description.isVisible());
+    const scrollLayout=await description.evaluate(node=>{
+     const {clientHeight,scrollHeight}=node;
+     node.scrollTop=scrollHeight;
+     const scrolls=node.scrollTop>=scrollHeight-clientHeight-1;
+     node.scrollTop=0;
+     return {clientHeight,scrollHeight,scrolls,overflow:getComputedStyle(node).overflowY};
+    });
+    assert(scrollLayout.clientHeight>=16&&scrollLayout.overflow==='auto'&&scrollLayout.scrolls,'The war-machine description scrolls in its own panel when needed');
+    if(viewports===phoneViewports)assert(scrollLayout.scrollHeight>scrollLayout.clientHeight,'The long war-machine fixture exceeds the phone panel height');
     if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(panel&&Math.abs(box.y+box.height-panel.y-panel.height)<=6,'Description consumes all remaining landscape height');}
    }
   }catch(error){

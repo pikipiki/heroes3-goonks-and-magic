@@ -6,7 +6,9 @@
     "node": "^22.13.0 || >=24"
   },
   "scripts": {
+    "pretest": "npm --prefix ../.. run build:ui",
     "test": "vitest run",
+    "precoverage": "npm --prefix ../.. run build:ui",
     "coverage": "vitest run --coverage && node verify-coverage.mjs",
     "baseline": "node baseline.mjs",
     "lint": "node lint.mjs",
