@@ -75,3 +75,27 @@ it('allows derived state, subscriptions and display text about effects', async (
     const message = 'useEffect';
   `)).toEqual([]);
 });
+
+it.each([
+  ['const panel = <Box hidden />;', 'jsx'],
+  ['const panel = <Box hidden={!active} />;', 'tsx'],
+  ['const panel = <Box sx={{display: "none"}} />;', 'jsx'],
+  ['const panel = <Box sx={{display: {xs: "none"}}} />;', 'jsx'],
+  ['const panel = <Box sx={{"& .content": {contentVisibility: "hidden"}}} />;', 'tsx'],
+  ['const panel = <Box style={{visibility: "hidden"}} />;', 'tsx'],
+])('rejects React masking syntax in %s (%s)', async (source, extension) => {
+  expect(await violations(source, extension)).toEqual(['goonk/no-hidden-react-ui']);
+});
+
+it('allows conditional rendering and decorative content hidden from assistive technology', async () => {
+  expect(await violations(`
+    const panel = active && <Box sx={{display: "grid"}}><Icon aria-hidden="true" /></Box>;
+    const label = <Box hidden={false} />;
+  `, 'tsx')).toEqual([]);
+});
+
+it('permits a native file-picker input to remain attached to its visible import control', async () => {
+  expect(await violations('const picker = <Input type="file" sx={{display: "none"}} />;', 'jsx')).toEqual([]);
+  expect(await violations('const field = <Input type="text" sx={{display: "none"}} />;', 'jsx'))
+    .toEqual(['goonk/no-hidden-react-ui']);
+});

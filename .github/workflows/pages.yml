@@ -35,6 +35,8 @@ jobs:
           npm ci --prefix tests/quality --ignore-scripts
           npm --prefix tests/quality run lint
           npm --prefix tests/quality run coverage
+          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
+          npm --prefix tests/quality run check:dom
       - name: Upload migration coverage
         uses: actions/upload-artifact@v4
         with:

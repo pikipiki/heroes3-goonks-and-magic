@@ -13,7 +13,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Sept modules à 100 % avec Vitest, 48 comparaisons natives et un premier catalogue Storybook testé avec comparaison d’images |
 | Lot en cours | P01-05. Démontage du DOM inactif |
 | Responsable actif | Codex |
-| Prochaine action | Mettre en place le contrôle des nouveaux masquages en CSS et React et poursuivre les tests de caractérisation |
+| Prochaine action | Interdire les nouveaux setTimeout par lint, inventorier les usages existants et poursuivre les tests de caractérisation |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-05](docs/typescript-migration/lots/P01-05.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
