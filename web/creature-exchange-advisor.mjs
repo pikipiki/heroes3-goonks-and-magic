@@ -218,7 +218,7 @@ export function adviseCreatureExchange(candidate,heroRoster=[],language='fr'){
   return {
    verdict,
    action:'add',
-   targetSlot:emptySlot.slot??null,
+   targetSlot:emptySlot.slot,
    targetUnit:weakest?.unit||null,
    candidateScore:candScore.total,
    targetScore:weakest?.score.total||0,
@@ -245,7 +245,6 @@ export function adviseCreatureExchange(candidate,heroRoster=[],language='fr'){
    best={slot,slotScore,compat,netDelta,deltaPercent};
   }
  }
- if(!best)return null;
  const threshold=candScore.conditional||best.slotScore.conditional?25:8;
  const verdict=best.deltaPercent>=threshold?'recommended':best.deltaPercent>=-threshold?'neutral':'not-recommended';
  const sign=best.deltaPercent>0?'+':'';

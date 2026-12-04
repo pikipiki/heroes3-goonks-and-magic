@@ -1,0 +1,113 @@
+import { expect, it } from 'vitest'
+import { adviseCreatureExchange } from '../../web/creature-exchange-advisor.mjs'
+
+const unit = (overrides = {}) => ({
+  id: 1,
+  slot: 0,
+  name: 'Pikeman',
+  count: 10,
+  attack: 4,
+  defense: 5,
+  damageMin: 1,
+  damageMax: 3,
+  health: 10,
+  speed: 4,
+  combatTraits: { abilities: [] },
+  ...overrides,
+})
+const swordsmen = (count) =>
+  unit({
+    name: 'Swordsman',
+    count,
+    attack: 10,
+    defense: 10,
+    damageMin: 6,
+    damageMax: 9,
+    health: 35,
+    speed: 6,
+  })
+const zombies = (count) =>
+  unit({
+    id: 9,
+    name: 'Zombie',
+    count,
+    nativeFlags: { undead: true },
+    speed: 6,
+  })
+
+it('weighs an undead recruit against a living army in both languages', () => {
+  const mixed = adviseCreatureExchange(zombies(3), [swordsmen(16), null], 'en')
+  expect(mixed).toMatchObject({
+    verdict: 'neutral',
+    action: 'add',
+    targetSlot: 1,
+    shortBadge: 'Mixed',
+  })
+  expect(mixed.headline).toBe('Mixed: empty slot, but team trade-off')
+  const avoided = adviseCreatureExchange(zombies(1), [swordsmen(7)], 'fr')
+  expect(avoided).toMatchObject({
+    verdict: 'not-recommended',
+    targetSlot: 1,
+    shortBadge: 'Éviter',
+  })
+  expect(avoided.headline).toContain('Déconseillé')
+  const undeadArmy = [swordsmen(5), unit({ ...zombies(5), id: 8, slot: 1 })]
+  const alreadyPenalised = adviseCreatureExchange(zombies(2), undeadArmy, 'fr')
+  expect(alreadyPenalised.teamNotes).toContainEqual({
+    kind: 'neutral',
+    text: 'Mort-vivant (pénalité de moral déjà active)',
+  })
+})
+
+it('announces the first ranged unit in English', () => {
+  const archers = unit({ id: 5, name: 'Archer', shooter: true, shots: 12 })
+  const advice = adviseCreatureExchange(archers, [unit()], 'en')
+  expect(advice.teamNotes).toContainEqual({
+    kind: 'good',
+    text: 'Adds the army’s first ranged unit',
+  })
+})
+
+const golems = (overrides = {}) =>
+  unit({ name: 'Golem', nativeFlags: { nonLiving: true }, ...overrides })
+
+it('explains a weaker swap without listed differences', () => {
+  const army = Array.from({ length: 7 }, (_entry, slot) =>
+    golems({ id: 20 + slot, slot, damageMin: 10, damageMax: 10, health: 100 }),
+  )
+  const weaker = golems({ id: 40, name: 'Clay', damageMin: 9, damageMax: 9 })
+  for (const [language, text] of [
+    ['fr', 'Réduirait la puissance globale de votre armée.'],
+    ['en', 'Would reduce your overall army power.'],
+  ]) {
+    const advice = adviseCreatureExchange(
+      { ...weaker, health: 90 },
+      army,
+      language,
+    )
+    expect(advice).toMatchObject({ verdict: 'not-recommended', why: text })
+  }
+})
+
+it('swaps out a powerless undead stack from a slotless army', () => {
+  const army = [
+    golems({
+      id: 30,
+      slot: undefined,
+      name: 'Ghost',
+      damageMin: 0,
+      damageMax: 0,
+    }),
+    ...Array.from({ length: 5 }, (_entry, index) =>
+      golems({ id: 31 + index, slot: undefined }),
+    ),
+    unit({ ...zombies(4), id: 36, slot: undefined }),
+  ]
+  const advice = adviseCreatureExchange(
+    golems({ id: 50, count: 30 }),
+    army,
+    'en',
+  )
+  expect(advice).toMatchObject({ action: 'swap', targetSlot: null })
+  expect(advice.deltaPercent).toBe(100)
+})

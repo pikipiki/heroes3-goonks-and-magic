@@ -180,7 +180,7 @@ function mount(){
  const spellbook=createMobileSpellbook({root,command});
  const mageGuild=createMageGuild({root,command,pointer,asset,resetView:()=>{zoom=1;focus=null;resetGestures();}});
  const campaignSetup=createCampaignSetup({root,command});
- const troopActions=createTroopActions({root,command,portrait:u=>portrait(u),onLeave:slot=>heroEquipment.showDeployment(slot)});
+ const troopActions=createTroopActions({root,command,onLeave:slot=>heroEquipment.showDeployment(slot)});
  const armyUpgrades=createArmyUpgrades({root,command,portrait:u=>portrait(u)});
  const heroEquipment=createHeroEquipment({root,command,pointer,onUpgradeAll:id=>armyUpgrades.show(id),onViewChange:()=>controls(),portrait:u=>portrait(u),notify,onManage:(army,slot)=>troopActions.show(army,slot)});
  const mithrilEnhancements=createMithrilEnhancements({root,command});

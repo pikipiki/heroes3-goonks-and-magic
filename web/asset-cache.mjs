@@ -7,7 +7,7 @@ export async function syncAssets({manifest,opfs,storage,fetcher=fetch,onProgress
  const existing=await opfs.list(ROOT),next={...previous},pending=[],active=new Map(),samples=[];
  let downloaded=0,received=0,reused=0,completed=0,completedBytes=0,cursor=0,sinceFlush=0,failure,checkpoint=Promise.resolve();
  const total=manifest.files.length,totalBytes=manifest.files.reduce((sum,f)=>sum+f.size,0);
- const speed=(history,time)=>{while(history.length>2&&history[1][0]<time-1500)history.shift();const first=history[0];return first?(history.at(-1)[1]-first[1])/Math.max(.1,(time-first[0])/1000):0;};
+ const speed=(history,time)=>{while(history.length>2&&history[1][0]<time-1500)history.shift();const first=history[0];return (history.at(-1)[1]-first[1])/Math.max(.1,(time-first[0])/1000);};
  samples.push([now(),0]);
  const emit=(phase='download')=>{const time=now();samples.push([time,received]);const current=[...active.values()].map(f=>{f.samples.push([time,f.loaded]);return{file:f.file,size:f.size,loaded:f.loaded,speed:speed(f.samples,time),state:f.state};});const loaded=completedBytes+current.reduce((s,f)=>s+Math.min(f.size,f.loaded),0);onProgress({file:current[0]?.file,downloaded,received,reused,total,completed,remaining:total-completed,totalBytes,loaded,percent:phase==='ready'?100:Math.min(99.9,totalBytes?loaded/totalBytes*100:0),speed:speed(samples,time),active:current,phase});};
  for(const file of manifest.files){const local=existing[ROOT+'/'+file.path];if(previous[file.path]?.hash===file.hash&&local?.length===file.size){reused++;completed++;completedBytes+=file.size;}else pending.push(file);}

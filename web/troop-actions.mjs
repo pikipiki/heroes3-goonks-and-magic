@@ -11,12 +11,12 @@ export function troopActionCapabilities(state,armyId,slot){
  const leave=owned&&!!unit&&deploy?.heroId===armyId&&deploy.troops.some(t=>t.slot===slot&&t.maximum>0)&&deploy.targets.some(t=>t.available);
  return{army,unit,dismiss,leave:!!leave};
 }
-export function createTroopActions({root,command,portrait=()=>'',onLeave=()=>{}}){
+export function createTroopActions({root,command,onLeave}){
  const panel=document.createElement('section');panel.className='progression-page troop-actions-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','troop-actions-title');root.append(panel);
  let state={},selection=null,confirming=false,pending=false,timer,opener,message='',signature='';
  const close=()=>{panel.hidden=true;signature='';selection=null;pending=false;clearTimeout(timer);root.removeAttribute('data-troop-actions');if(opener?.isConnected)opener.focus({preventScroll:true});};
  function render(){
-  if(!selection)return;const cap=troopActionCapabilities(state,selection.army,selection.slot);if(!cap.unit){close();return;}
+  const cap=troopActionCapabilities(state,selection.army,selection.slot);
   const key=JSON.stringify([selection,cap,state.turn,confirming,pending,message,getLanguage()]);if(key===signature)return;signature=key;
   panel.hidden=false;root.setAttribute('data-troop-actions','');
   const keep=cap.army.needsLastStack&&cap.army.slots.filter(Boolean).length===1;
@@ -31,9 +31,9 @@ export function createTroopActions({root,command,portrait=()=>'',onLeave=()=>{}}
  panel.addEventListener('click',e=>{const b=e.target.closest('[data-troop-action]');if(!b||b.disabled||pending||!selection)return;const cap=troopActionCapabilities(state,selection.army,selection.slot);
   switch(b.dataset.troopAction){
    case 'back':if(confirming){confirming=false;render();}else close();break;
-   case 'leave':if(cap.leave){const slot=selection.slot;close();onLeave(slot);}break;
-   case 'dismiss':if(cap.dismiss){confirming=true;render();panel.querySelector('[data-troop-action=back]').focus();}break;
-   case 'confirm':if(cap.dismiss){pending=true;command(113,selection.army,selection.slot,cap.unit.id,cap.unit.count);timer=setTimeout(()=>{pending=false;message=tr('Dismissal not confirmed. Check the troop and try again.','Renvoi non confirmé. Vérifie la troupe puis réessaie.');render();},5000);render();}break;
+   case 'leave':{const slot=selection.slot;close();onLeave(slot);}break;
+   case 'dismiss':confirming=true;render();panel.querySelector('[data-troop-action=back]').focus();break;
+   case 'confirm':pending=true;command(113,selection.army,selection.slot,cap.unit.id,cap.unit.count);timer=setTimeout(()=>{pending=false;message=tr('Dismissal not confirmed. Check the troop and try again.','Renvoi non confirmé. Vérifie la troupe puis réessaie.');render();},5000);render();break;
   }
  });
  return{show(army,slot){const cap=troopActionCapabilities(state,army,slot);if(!cap.unit)return;opener=document.activeElement;selection={army,slot,id:cap.unit.id,count:cap.unit.count,mode:state.mode};confirming=false;pending=false;message='';render();panel.querySelector('button:not(:disabled)')?.focus();},update(next){state=next;if(!selection)return;const current=troopActionCapabilities(state,selection.army,selection.slot).unit;if(state.mode!==selection.mode||!current||current.id!==selection.id||current.count!==selection.count||!state.turn){close();return;}render();},close};

@@ -35,7 +35,7 @@
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
     "web/mobile-tavern.mjs": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432",
     "web/mobile.css": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
-    "web/mobile.mjs": "d6b2e3fc20610b00ae1a6a5f5e879c9b6925d5127425ac87378cb623bccedcf3",
+    "web/mobile.mjs": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
     "web/scenario-filters.mjs": "43fa30d9d512fb81840bac8b246b409dd5ddd99d584d3f86bf599583b34ae1bd",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
@@ -2631,7 +2631,7 @@
     "sourceBindings": {
       "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
       "web/wog-options.css": "ae979f23a6b57aba80a6a347749ac9d10a58e7629f3f2e44f61ed7166bfbd6f5",
-      "web/mobile.mjs": "d6b2e3fc20610b00ae1a6a5f5e879c9b6925d5127425ac87378cb623bccedcf3",
+      "web/mobile.mjs": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
       "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
       "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
       "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
