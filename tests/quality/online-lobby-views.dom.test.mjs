@@ -1,0 +1,171 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { createOnlineLobby } from '../../web/online-lobby.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+  delete window.Module
+  localeSession.language = 'en'
+})
+
+function setupOnlineLobby(language = 'en') {
+  localeSession.language = language
+  const root = document.createElement('main')
+  root.innerHTML = '<div class="mobile-play"></div>'
+  document.body.append(root)
+  const command = vi.fn()
+  const roomAction = vi.fn()
+  const free = vi.fn()
+  const malloc = vi.fn(() => 16)
+  window.Module = {
+    HEAPU8: new Uint8Array(256),
+    _malloc: malloc,
+    _free: free,
+    _vcmiOnlineRoomAction: roomAction,
+  }
+  const lobby = createOnlineLobby(root, command)
+  const panel = root.querySelector('.online-lobby')
+  return { root, panel, lobby, command, roomAction, malloc, free }
+}
+
+it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', () => {
+  vi.useFakeTimers()
+  const { panel, lobby, command, roomAction, malloc, free } =
+    setupOnlineLobby('en')
+
+  lobby.update({ mode: 'map' })
+  expect(lobby.active).toBe(false)
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'browser',
+    onlineAccount: 'HeroOne',
+    onlineInvites: [
+      { id: 'inv-1', host: 'Alice', name: '', size: 1, limit: 2 },
+    ],
+    onlineRooms: [
+      { id: 'pub-1', host: 'Bob', name: 'Arena & <1>', size: 2, limit: 4 },
+    ],
+  })
+  expect(lobby.active).toBe(true)
+  panel.querySelector('[data-room-id="inv-1"]').click()
+  expect(roomAction).toHaveBeenCalledWith(0, 16, 5)
+  expect(free).toHaveBeenCalledWith(16)
+  panel.click()
+
+  malloc.mockReturnValueOnce(0)
+  panel.querySelector('[data-room-id="pub-1"]').click()
+  expect(roomAction).toHaveBeenCalledTimes(1)
+  const savedAction = window.Module._vcmiOnlineRoomAction
+  window.Module._vcmiOnlineRoomAction = null
+  panel.querySelector('[data-room-id="pub-1"]').click()
+  window.Module._vcmiOnlineRoomAction = savedAction
+
+  panel.querySelector('[data-room-action="classic"]').click()
+  expect(lobby.classic).toBe(true)
+  lobby.show()
+  expect(lobby.classic).toBe(false)
+
+  panel.querySelector('[data-room-action="back"]').click()
+  panel.querySelector('[data-room-action="create"]').click()
+  expect(command).toHaveBeenCalledWith(0)
+  expect(command).toHaveBeenCalledWith(81)
+
+  localeSession.language = 'fr'
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'browser',
+  })
+  expect(panel.textContent).toContain('Aucun salon public disponible.')
+  lobby.update({ mode: 'online-lobby' })
+  expect(lobby.active).toBe(false)
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'browser',
+    onlineRooms: [{ id: 'no-host', host: undefined, size: 1, limit: 2 }],
+  })
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'preview',
+    onlinePreview: { host: 'Alice', name: 'Duel', size: 1, limit: 2 },
+  })
+  panel.querySelector('[data-room-action="join"]').click()
+  expect(command).toHaveBeenCalledWith(83)
+  vi.advanceTimersByTime(6100)
+  expect(panel.querySelector('[data-room-action="join"]').disabled).toBe(false)
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'preview',
+    onlinePreview: null,
+    onlineJoinError: 'Room full',
+  })
+  expect(panel.querySelector('[data-room-action="join"]').disabled).toBe(true)
+})
+
+it('configures create-room options, handles busy states and sends invite searches', () => {
+  vi.useFakeTimers()
+  const { panel, lobby, command, roomAction } = setupOnlineLobby('en')
+
+  lobby.update({ mode: 'online-lobby', onlinePage: 'create' })
+  panel.querySelector('[data-room-action="limit"][data-room-id="4"]').click()
+  panel.querySelector('[data-room-action="public"]').click()
+  panel.querySelector('[data-room-action="private"]').click()
+  panel.querySelector('[data-room-action="load"]').click()
+  panel.querySelector('[data-room-action="new"]').click()
+  panel.querySelector('[data-room-action="confirm-room"]').click()
+  expect(command).toHaveBeenCalledWith(82, 4, 1, 0)
+  expect(
+    panel.querySelector('[data-room-action="confirm-room"]').disabled,
+  ).toBe(true)
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'create',
+    onlineCreating: true,
+  })
+  expect(panel.querySelector('[data-room-action="classic"]').hidden).toBe(true)
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'match',
+    onlineHost: true,
+    onlinePlayers: ['Self'],
+    onlineInviteCandidates: [
+      { id: 'u1', name: 'Self', invited: false },
+      { id: 'u2', name: 'Charlie', invited: false },
+      { id: 'u3', name: 'Dana', invited: true },
+    ],
+  })
+  panel.querySelector('[data-room-action="invite"]').click()
+  const search = panel.querySelector('[data-online-player-search]')
+  search.value = 'char'
+  search.dispatchEvent(new Event('input'))
+  expect(panel.querySelector('[data-no-players]').hidden).toBe(true)
+  panel.querySelector('[data-room-id="u2"]').click()
+  expect(roomAction).toHaveBeenCalledWith(1, 16, 2)
+  expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
+  search.value = 'zzz'
+  search.dispatchEvent(new Event('input'))
+  expect(panel.querySelector('[data-no-players]').hidden).toBe(false)
+  panel.querySelector('[data-room-action="room"]').click()
+  expect(panel.dataset.onlineView).toBe('match')
+
+  lobby.update({
+    mode: 'online-lobby',
+    onlinePage: 'match',
+    onlineHost: true,
+    onlinePlayers: ['Self'],
+  })
+  panel.querySelector('[data-room-action="invite"]').click()
+  expect(panel.querySelector('[data-no-players]').hidden).toBe(false)
+
+  delete window.Module._vcmiOnlineRoomAction
+  lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
+  expect(lobby.active).toBe(false)
+})
