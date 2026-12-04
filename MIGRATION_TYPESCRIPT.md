@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04 (relais P01-09, couverture globale frontend Vitest à 98,26 % lignes — 0 module frontend non testé) |
+| Mise à jour | 2026-12-04 (relais P01-09, G0 qualifié sur 1 500 entrées, **149 modules à 100 %** dont 9 scripts cœur, B00 relais à 85,46 %) |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. **140 modules à 100 %** avec Vitest (dont 22 `web/ui/*` et 10 `src/ui/*`) + **32 derniers modules actifs caractérisés** (0 fichier actif `src/`/`web/` sans suite dédiée ; mesure globale Vitest V8 frontend sur 179 fichiers hors bundles compilés : **98,26 % lignes, 94,80 % instructions, 95,73 % fonctions, 89,49 % branches**), 3 ponts navigateur caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** |
-| Lot en cours | P01. Clôture G1 (140 modules à 100 %, 138 fichiers / 668 tests, 0 module frontend sans suite), qualification G0, B00 relais et G2/G4 |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et **qualification G0 complète** (0 `to_review` sur 1 500 entrées + [g0-scope-registry.md](docs/typescript-migration/g0-scope-registry.md)). **149 modules à 100 %** avec Vitest (10 `src/ui/*`, 130 `web/*` dont 22 `web/ui/*`, et **9 scripts cœur** `scripts/*`) + 32 derniers modules frontend caractérisés (mesure globale Vitest V8 frontend : **98,26 % lignes, 94,80 % instructions, 95,73 % fonctions, 89,49 % branches**), 3 ponts navigateur caractérisés V8 CDP, 48 comparaisons natives, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** |
+| Lot en cours | P01. Clôture G1 (`scripts/` restants, 32 modules frontend partiels), B00 relais (`d6e76cf1`, 85,46 % / 28 tests) et G2/G4 |
 | Responsable actif | Relais ouvert — dernier passage Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Vérifier GitHub Pages sur ce SHA, puis : (1) qualifier les catégories de `docs/typescript-migration/inventory-baseline.csv` (G0), (2) caractériser les scripts actifs (`scripts/`) et les 32 modules frontend partiels (dont `mobile.mjs`, `hero-equipment.mjs`, `hosted-turn-notifications.mjs` et les gardes mortes P04), (3) avancer B00 dans `../heroes-goonk-relay` (`d7299abd`, 77,79 % actuel), et (4) clôturer G2/G4 avant toute ouverture de P02 |
+| Prochaine action | Vérifier GitHub Pages sur ce SHA, puis : (1) étendre la couverture 100 % sur les scripts actifs restants (`scripts/build-site.mjs`, `scripts/check-ui-components.mjs`, `scripts/era-bridge/*` actifs, etc.), (2) compléter B00 sur `server.mjs` (CLI), `hosted-match-pool.mjs` et `native-match.mjs` dans `../heroes-goonk-relay` (`d6e76cf1`), (3) fermer les branches atteignables des modules frontend partiels (`mobile.mjs`, `hero-equipment.mjs`, `hosted-turn-notifications.mjs`) et (4) clôturer G2/G4 avant toute ouverture de P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 à G5 à clôturer. Mesure Node à 32,62 % de lignes sur le frontend, 55,20 % sur les scripts et 77,79 % sur le relais. G1 complète et scénarios G2 encore non représentés à établir |
-| Backend | B00 mesuré, 23 tests Node réussis sur `d7299abd`. Le refactoring DDD suit la caractérisation complète du relais |
+| Porte avant migration | G0 qualifié ; G1 à G5 à clôturer. Mesure Vitest V8 frontend à 98,26 % de lignes (149 modules verrouillés à 100 % dont 9 scripts), mesure Node relais à 85,46 % (`d6e76cf1`). G1 complète (scripts + relais + branches restantes) et scénarios G2/G4 à clôturer |
+| Backend | B00 avancé : **28 tests Node réussis** sur `d6e76cf1` (**85,46 % lignes/instructions, 85,60 % branches, 91,01 % fonctions** ; `bake-hosted-catalogue`, `turn-push` et `hosted-scenarios` à 100 % lignes). Le refactoring DDD suit la caractérisation complète du relais |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

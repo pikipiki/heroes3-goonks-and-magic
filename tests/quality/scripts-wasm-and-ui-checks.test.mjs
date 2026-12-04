@@ -1,0 +1,217 @@
+import { expect, it } from 'vitest'
+import {
+  importsUiLibrary,
+  importantViolations,
+  muiOnlyViolations,
+  nativeActionViolations,
+  requiresUiLibrary,
+  violations,
+} from '../../scripts/check-ui-components.mjs'
+import { exportedI32Constant } from '../../scripts/wasm-constant.mjs'
+
+function encodeLebUnsigned(value) {
+  const out = []
+  let remaining = value
+  do {
+    let part = remaining & 127
+    remaining >>>= 7
+    if (remaining) part |= 128
+    out.push(part)
+  } while (remaining)
+  return out
+}
+
+function section(kind, payload) {
+  return [kind, ...encodeLebUnsigned(payload.length), ...payload]
+}
+
+function wasmModule(sections) {
+  return Uint8Array.from([
+    0x00,
+    0x61,
+    0x73,
+    0x6d,
+    0x01,
+    0x00,
+    0x00,
+    0x00,
+    ...sections.flat(),
+  ])
+}
+
+function exportSection(entries) {
+  const payload = [...encodeLebUnsigned(entries.length)]
+  for (const [name, kind, index] of entries) {
+    const encoded = Buffer.from(name, 'utf8')
+    payload.push(
+      ...encodeLebUnsigned(encoded.length),
+      ...encoded,
+      kind,
+      ...encodeLebUnsigned(index),
+    )
+  }
+  return section(7, payload)
+}
+
+function codeSection(bodies) {
+  const payload = [...encodeLebUnsigned(bodies.length)]
+  for (const body of bodies) {
+    payload.push(...encodeLebUnsigned(body.length), ...body)
+  }
+  return section(10, payload)
+}
+
+it('decodes positive, negative, return-prefixed and imported-offset WASM i32 constants', () => {
+  const positive = wasmModule([
+    section(0, [1, 2]),
+    exportSection([
+      ['other', 0, 0],
+      ['abi', 0, 1],
+    ]),
+    codeSection([
+      [0x00, 0x41, 0x01, 0x0b],
+      [0x00, 0x41, 0x02, 0x0f, 0x0b],
+    ]),
+  ])
+  expect(exportedI32Constant(positive, 'abi')).toBe(2)
+
+  const negative = wasmModule([
+    exportSection([['neg', 0, 3]]),
+    codeSection([[0x00, 0x41, 0x7e, 0x0b]]),
+  ])
+  expect(exportedI32Constant(negative, 'neg', 3)).toBe(-2)
+
+  const maxSigned = wasmModule([
+    exportSection([['big', 0, 0]]),
+    codeSection([[0x00, 0x41, 0xff, 0xff, 0xff, 0xff, 0x07, 0x0b]]),
+  ])
+  expect(exportedI32Constant(maxSigned, 'big')).toBe(2147483647)
+})
+
+it('rejects malformed WASM headers, sections, exports, bodies and overflows', () => {
+  expect(() => exportedI32Constant([1, 2, 3], 'abi')).toThrow(/header/)
+  expect(() => exportedI32Constant(wasmModule([[7, 20, 1]]), 'abi')).toThrow(
+    /section size/,
+  )
+  expect(() =>
+    exportedI32Constant(wasmModule([section(1, [])]), 'abi'),
+  ).toThrow(/missing exports/)
+  expect(() =>
+    exportedI32Constant(wasmModule([section(7, [1, 10, 0x61])]), 'abi'),
+  ).toThrow(/export name/)
+  expect(() =>
+    exportedI32Constant(wasmModule([exportSection([['abi', 1, 0]])]), 'abi'),
+  ).toThrow(/not a function/)
+  expect(() =>
+    exportedI32Constant(wasmModule([exportSection([['other', 0, 0]])]), 'abi'),
+  ).toThrow(/missing defined function/)
+  expect(() =>
+    exportedI32Constant(wasmModule([exportSection([['abi', 0, 0]])]), 'abi'),
+  ).toThrow(/missing code/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([
+        exportSection([['abi', 0, 2]]),
+        codeSection([[0x00, 0x41, 1, 0x0b]]),
+      ]),
+      'abi',
+    ),
+  ).toThrow(/function index/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([exportSection([['abi', 0, 0]]), section(10, [1, 20, 0x00])]),
+      'abi',
+    ),
+  ).toThrow(/body size/)
+})
+
+it('rejects invalid WASM instructions, LEB128 overflows and truncated sections', () => {
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([
+        exportSection([['abi', 0, 0]]),
+        codeSection([[0x01, 0x41, 1, 0x0b]]),
+      ]),
+      'abi',
+    ),
+  ).toThrow(/local-free i32.const/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([
+        exportSection([['abi', 0, 0]]),
+        codeSection([[0x00, 0x41, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01, 0x0b]]),
+      ]),
+      'abi',
+    ),
+  ).toThrow(/i32 overflow/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([
+        exportSection([['abi', 0, 0]]),
+        codeSection([[0x00, 0x41, 1, 0x01, 0x0b]]),
+      ]),
+      'abi',
+    ),
+  ).toThrow(/unexpected instructions/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([section(7, [0x80, 0x80, 0x80, 0x80, 0x80, 0x00])]),
+      'abi',
+    ),
+  ).toThrow(/invalid integer/)
+  expect(() =>
+    exportedI32Constant(
+      wasmModule([section(7, [0xff, 0xff, 0xff, 0xff, 0x10])]),
+      'abi',
+    ),
+  ).toThrow(/integer overflow/)
+  expect(() =>
+    exportedI32Constant(wasmModule([section(7, [])]), 'abi'),
+  ).toThrow(/truncated section/)
+})
+
+it('detects UI library, MUI-only, native action and !important violations', () => {
+  expect(
+    requiresUiLibrary(
+      'web/screen.mjs',
+      'root.innerHTML = "<button>Go</button>"',
+    ),
+  ).toBe(true)
+  expect(
+    requiresUiLibrary(
+      'src/components/Card.tsx',
+      'export const Card = () => <Panel />',
+    ),
+  ).toBe(true)
+  expect(
+    requiresUiLibrary('web/ui/helper.mjs', 'root.innerHTML = "<button>"'),
+  ).toBe(false)
+  expect(
+    importsUiLibrary(
+      "import { createUIElement } from './ui/material-components.mjs'",
+    ),
+  ).toBe(true)
+
+  const files = {
+    'web/bad-screen.mjs': 'root.innerHTML = "<button>Hi</button>"',
+    'web/good-screen.mjs':
+      "import { renderMarkup } from './ui/material-components.mjs'; root.innerHTML = '<button>Hi</button>'",
+    'web/native-btn.mjs': "document.createElement('button')",
+    'src/ui/heroes-kit.mjs': 'export const x = () => <div />',
+    'web/styles.css': '.a { color: red !important; }',
+    'src/ui/theme.mjs': 'export const theme = { border: "1px !important" }',
+    'scripts/other.mjs': 'const ok = true',
+  }
+  const read = (file) => files[file]
+  const list = Object.keys(files)
+  expect(violations(list, read)).toEqual([
+    'web/bad-screen.mjs',
+    'web/native-btn.mjs',
+  ])
+  expect(muiOnlyViolations(list, read)).toEqual(['src/ui/heroes-kit.mjs'])
+  expect(nativeActionViolations(list, read)).toEqual(['web/native-btn.mjs'])
+  expect(importantViolations(list, read)).toEqual([
+    'web/styles.css',
+    'src/ui/theme.mjs',
+  ])
+})

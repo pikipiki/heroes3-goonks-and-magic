@@ -1,4 +1,13 @@
 export const coveredModules = [
+  'scripts/asset-packs.mjs',
+  'scripts/assets.mjs',
+  'scripts/base-game.mjs',
+  'scripts/boot-screen.mjs',
+  'scripts/copy-public-tree.mjs',
+  'scripts/page.mjs',
+  'scripts/script-policy.mjs',
+  'scripts/verify-asset-transports.mjs',
+  'scripts/version-runtime.mjs',
   'src/ui/control-finish.mjs',
   'src/ui/game-component-registry.mjs',
   'src/ui/game/recruitment-battle.jsx',
