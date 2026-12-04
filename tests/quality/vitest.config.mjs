@@ -2,8 +2,39 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import { coveredModules } from './covered-modules.mjs'
 
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
+
+function publicRuntimeAliases() {
+  return {
+    name: 'goonk-public-runtime-aliases',
+    resolveId(source, importer) {
+      if (
+        source === '../opfs-worker.js' &&
+        importer?.endsWith('/web/storage-page.mjs')
+      ) {
+        return fileURLToPath(
+          new URL(
+            '../../work/vcmi-wasm/lib/html5/opfs-worker.js',
+            import.meta.url,
+          ),
+        )
+      }
+      if (
+        source === './web/ui/material-components.mjs' &&
+        importer?.endsWith('/web/hosting-bootstrap.mjs')
+      ) {
+        return fileURLToPath(
+          new URL('../../web/ui/material-components.mjs', import.meta.url),
+        )
+      }
+      return null
+    },
+  }
+}
+
 export default defineConfig({
-  root: fileURLToPath(new URL('../..', import.meta.url)),
+  root: repoRoot,
+  plugins: [publicRuntimeAliases()],
   test: {
     projects: [
       {

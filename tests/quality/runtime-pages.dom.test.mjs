@@ -1,0 +1,298 @@
+import { it, expect, vi, afterEach } from 'vitest'
+import { batchGameMount } from '../../web/game-mount.mjs'
+import { ROOT } from '../../web/asset-cache.mjs'
+import { markStorageFailed } from '../../web/game-storage.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+  localStorage.clear()
+  sessionStorage.clear()
+})
+
+it('batches game asset mounting and falls back cleanly on errors or non-matching mounts', async () => {
+  const fallbackGet = vi.fn((mount, callback) =>
+    callback(null, { fallback: true }),
+  )
+  const fallbackLoad = vi.fn((mount, path, callback) =>
+    callback(null, { path }),
+  )
+  const workerCalls = []
+  const opfs = {
+    getRemoteSet: fallbackGet,
+    loadRemoteEntry: fallbackLoad,
+    callWorker: (type, payload, callback) => {
+      workerCalls.push({ type, payload })
+      if (type === 'list') {
+        if (payload.fail) callback(new Error('list-fail'))
+        else callback(null, { [`${ROOT}/a.bin`]: { size: 10 } })
+      } else if (type === 'mount-files') {
+        callback(null, [{ ok: 1 }, null])
+      } else {
+        callback(null)
+      }
+    },
+  }
+
+  const restoreEarly = batchGameMount(opfs, [])
+  restoreEarly()
+  expect(workerCalls).toEqual([])
+
+  const restore = batchGameMount(opfs, [
+    { path: 'a.bin', size: 100 },
+    { path: 'big.bin', size: 8192 },
+  ])
+
+  const otherMount = { opts: { root: '/other' }, mountpoint: '/other' }
+  const folderMount = {
+    opts: { root: ROOT, folder: 'saves' },
+    mountpoint: ROOT,
+  }
+  const rootMount = { opts: { root: ROOT }, mountpoint: ROOT }
+
+  const results = []
+  opfs.getRemoteSet(otherMount, (err, res) => results.push(res))
+  opfs.getRemoteSet(folderMount, (err, res) => results.push(res))
+  opfs.loadRemoteEntry(rootMount, `${ROOT}/a.bin`, (err, res) =>
+    results.push(res),
+  )
+  expect(fallbackGet).toHaveBeenCalledTimes(2)
+  expect(fallbackLoad).toHaveBeenCalledTimes(1)
+
+  const origCallWorker = opfs.callWorker
+  opfs.callWorker = (type, payload, callback) =>
+    callback(new Error('list-error'))
+  opfs.getRemoteSet(rootMount, (err, res) => results.push(res))
+  expect(fallbackGet).toHaveBeenCalledTimes(3)
+  opfs.callWorker = origCallWorker
+
+  let listedSet = null
+  opfs.getRemoteSet(rootMount, (err, res) => {
+    listedSet = res
+  })
+  expect(listedSet.entries[`${ROOT}/a.bin`].path).toBe(`${ROOT}/a.bin`)
+
+  const loaded = []
+  opfs.loadRemoteEntry(rootMount, `${ROOT}/unknown.bin`, (err, res) =>
+    loaded.push(res),
+  )
+  opfs.loadRemoteEntry(rootMount, `${ROOT}/a.bin`, (err, res) =>
+    loaded.push(res),
+  )
+  opfs.loadRemoteEntry(rootMount, `${ROOT}/big.bin`, (err, res) =>
+    loaded.push(res),
+  )
+  await Promise.resolve()
+
+  expect(workerCalls.some((call) => call.type === 'mount-files')).toBe(true)
+  expect(loaded).toHaveLength(3)
+  expect(fallbackLoad).toHaveBeenCalledTimes(3)
+
+  restore()
+  expect(workerCalls.at(-1).type).toBe('release-mount')
+})
+
+it('renders storage manager page, toggles help, clears game data and handles errors', async () => {
+  const flushTimers = async () => {
+    await Promise.resolve()
+    await Promise.resolve()
+    await Promise.resolve()
+  }
+  const listMock = vi
+    .fn()
+    .mockResolvedValueOnce({
+      [`${ROOT}/Data/H3.lod`]: { size: 4096 },
+      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
+    })
+    .mockResolvedValueOnce({
+      [`${ROOT}/Data/H3.lod`]: { size: 4096 },
+      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
+    })
+    .mockResolvedValueOnce({
+      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
+    })
+    .mockRejectedValueOnce(new Error('storage-offline'))
+  const unlinkMock = vi.fn().mockResolvedValue(undefined)
+  const flushMock = vi.fn().mockResolvedValue(undefined)
+
+  vi.stubGlobal('caches', {
+    keys: vi.fn().mockResolvedValue(['heroes-goonk-shell-v1']),
+    delete: vi.fn().mockResolvedValue(true),
+  })
+  Object.defineProperty(navigator, 'locks', {
+    configurable: true,
+    value: {
+      request: vi.fn((name, opts, callback) => callback({})),
+    },
+  })
+  markStorageFailed(localStorage, sessionStorage)
+
+  document.body.innerHTML = '<main id="storage-manager"></main>'
+  vi.resetModules()
+  vi.doMock('../../work/vcmi-wasm/lib/html5/opfs-worker.js', () => ({
+    opfsList: listMock,
+    opfsUnlink: unlinkMock,
+    opfsFlush: flushMock,
+  }))
+  await import('../../web/storage-page.mjs')
+  await flushTimers()
+
+  const helpBtn = document.querySelector('[data-menu=storage-help]')
+  const helpBox = document.querySelector('#storage-browser-help')
+  helpBtn.click()
+  expect(helpBox.hidden).toBe(false)
+  helpBtn.click()
+  expect(helpBox.hidden).toBe(true)
+
+  const clearBtn = document.querySelector('#clear-game')
+  const confirmBox = document.querySelector('#clear-confirm')
+  clearBtn.click()
+  expect(confirmBox.hidden).toBe(false)
+  document.querySelector('#cancel-clear').click()
+  expect(confirmBox.hidden).toBe(true)
+
+  clearBtn.click()
+  const confirmBtn = document.querySelector('#confirm-clear')
+  confirmBtn.click()
+  confirmBtn.disabled = false
+  confirmBtn.click()
+  await vi.waitFor(() => {
+    expect(document.querySelector('#storage-status').textContent).toContain(
+      'données supprimées',
+    )
+  })
+
+  listMock.mockRejectedValueOnce(new Error('unlink-boom'))
+  clearBtn.disabled = false
+  clearBtn.click()
+  confirmBtn.click()
+  await vi.waitFor(() => {
+    expect(document.querySelector('#storage-status').textContent).toContain(
+      'indisponible',
+    )
+  })
+  vi.doUnmock('../../work/vcmi-wasm/lib/html5/opfs-worker.js')
+})
+
+async function runHostingScenario(setup) {
+  document.body.innerHTML =
+    '<p id="hosting-status"></p><div class="spinner-content"></div>'
+  const reload = vi.fn()
+  const replace = vi.fn()
+  vi.stubGlobal('location', {
+    href: 'https://example.test/index.html?lang=fr#top',
+    pathname: '/index.html',
+    search: '?lang=fr',
+    hash: '#top',
+    reload,
+    replace,
+  })
+  vi.resetModules()
+  vi.doMock('../../web/ui/material-components.mjs', () => ({
+    createUIElement: (tag) => document.createElement(tag),
+  }))
+  setup()
+  await import('../../web/hosting-bootstrap.mjs')
+  vi.doUnmock('../../web/ui/material-components.mjs')
+  return {
+    reload,
+    replace,
+    status: document.querySelector('#hosting-status').textContent,
+  }
+}
+
+it('bootstraps cross-origin isolation across secure, retry, service worker and isolated paths', async () => {
+  let result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', false)
+    vi.stubGlobal('crossOriginIsolated', false)
+  })
+  expect(result.status).toContain('HTTPS')
+  document.querySelector('#hosting-retry').click()
+  expect(result.reload).toHaveBeenCalledTimes(1)
+
+  result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', true)
+  })
+  expect(result.replace).toHaveBeenCalledTimes(1)
+
+  const originalNavigator = globalThis.navigator
+  result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {})
+  })
+  expect(result.status).toContain('navigateur récent')
+  vi.stubGlobal('navigator', originalNavigator)
+
+  sessionStorage.setItem('heroes-goonk.isolation./index.html', '2')
+  result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', { serviceWorker: {} })
+  })
+  expect(result.status).toContain('bloqué')
+  sessionStorage.clear()
+
+  result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        register: vi.fn().mockResolvedValue({}),
+        ready: Promise.resolve({}),
+        controller: {},
+      },
+    })
+  })
+  expect(result.reload).toHaveBeenCalledTimes(1)
+  sessionStorage.clear()
+
+  result = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        register: vi.fn().mockResolvedValue({}),
+        ready: Promise.resolve({}),
+        controller: null,
+        addEventListener: (name, listener) => {
+          if (name === 'controllerchange') queueMicrotask(listener)
+        },
+      },
+    })
+  })
+  expect(result.reload).toHaveBeenCalledTimes(1)
+  sessionStorage.clear()
+})
+
+it('reports a timeout when service worker isolation takes too long', async () => {
+  vi.useFakeTimers()
+  let registered = null
+  const registerReady = new Promise((resolve) => {
+    registered = resolve
+  })
+  const timeoutPromise = runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        register: vi.fn(() => {
+          registered()
+          return Promise.resolve({})
+        }),
+        ready: new Promise(() => {}),
+        controller: null,
+      },
+    })
+  })
+  await registerReady
+  await Promise.resolve()
+  await vi.advanceTimersByTimeAsync(120000)
+  const result = await timeoutPromise
+  expect(result.status).toContain('trop de temps')
+})
