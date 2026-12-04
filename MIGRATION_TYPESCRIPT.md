@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Seize modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images et la réservation portrait/paysage du recrutement groupé vérifiée FR/EN sur Chromium et WebKit |
-| Lot en cours | P01-08. Caractérisation du recrutement groupé et couverture Vitest |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Seize modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, la réservation portrait/paysage du recrutement groupé vérifiée FR/EN sur Chromium/WebKit et 0 constat G2 sur 96 cas commandant/équipement héros |
+| Lot en cours | P01-08. Caractérisation G1/G2 (recrutement, commandant, équipement héros et couverture Vitest) |
 | Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Vérifier G2 sur la fiche du commandant et la navigation de la fiche du héros dans les petits formats (`UI_CASES=commander,commander-tree,hero-worn`), puis étendre la couverture Vitest à 100 % aux prochains modules métier (`web/weekly-recruits.mjs`, `web/commander-tree.mjs`, `web/creature-exchange-advisor.mjs`) |
+| Prochaine action | Poursuivre l’extension de la couverture Vitest à 100 % (`web/weekly-recruits.mjs`, `web/commander-tree.mjs`, `web/creature-exchange-advisor.mjs`, `web/creature-power.mjs`, `web/recruitment-families.mjs`) et traiter les écrans restants de la matrice G2 (sac à dos, compétences, taverne/Mithril, `spacing-4`), puis vérifier le déploiement GitHub Pages du dernier SHA |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

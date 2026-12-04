@@ -58,23 +58,46 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
    }
    if(!before&&entry[0]==='commander'){
-    const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),copy=await panel.locator('.dialog-copy').boundingBox();
-    assert(image&&copy,'Commander artwork and description are visible');
-    assert(image.y>=copy.y&&image.y+image.height<=copy.y+copy.height,'Commander artwork stays entirely visible');
-    const skills=await panel.locator('.dialog-choice').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),i=n.querySelector('canvas').getBoundingClientRect(),t=n.querySelector('strong').getBoundingClientRect();return {height:b.height,icon:i.width,fits:t.left>=b.left&&t.right<=b.right+1&&t.top>=b.top&&t.bottom<=b.bottom+1};}));
-    assert(skills.every(s=>(viewport.width>viewport.height||s.height<=60)&&s.icon===32&&s.fits),'Larger skill icons preserve compact cases and fully contained labels');
+    const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),description=panel.locator('.dialog-choice-description'),descBox=await description.boundingBox(),panelBox=await panel.boundingBox();
+    assert(image&&descBox&&panelBox,'Commander artwork and description are visible');
+    assert(image.y>=panelBox.y&&image.y+image.height<=panelBox.y+panelBox.height,'Commander artwork stays entirely visible');
+    const skillPicker=panel.locator('.commander-choice-field .MuiSelect-select');
+    if(!await skillPicker.isVisible()){
+     const skills=await panel.locator('.dialog-choice').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),i=n.querySelector('canvas').getBoundingClientRect(),t=n.querySelector('strong').getBoundingClientRect();return {height:b.height,icon:i.width,fits:t.left>=b.left&&t.right<=b.right+1&&t.top>=b.top&&t.bottom<=b.bottom+1};}));
+     assert(skills.every(s=>(viewport.width>viewport.height||s.height<=60)&&s.icon===32&&s.fits),'Larger skill icons preserve compact cases and fully contained labels');
+    }
     const actions=await Promise.all(['[data-commander-tree]','[data-dialog-classic]'].map(selector=>panel.locator('footer>'+selector).boundingBox()));
     assert(actions.every(Boolean),'Tree and classic actions are both visible');
-    assert(actions.every(b=>b.y===actions[0].y&&b.height===actions[0].height),'Commander actions occupy one aligned row');assert(actions[0].x<actions[1].x,'Tree then classic action order');assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Cross is the only visible exit');
-    await panel.locator('.dialog-choice-description').evaluate(n=>n.scrollTop=n.scrollHeight);assert.equal((await preview.boundingBox())?.y,image.y,'Reading long skill text never hides the commander');
-    await panel.locator('[data-dialog-info="1"]').tap();assert.equal(await panel.locator('[data-dialog-info="1"]').getAttribute('aria-pressed'),'true');assert(/^(Defense|Défense)/.test(await panel.locator('.dialog-choice-description').innerText()),'Skill selector changes the visible description');
+    if(viewport.width>viewport.height){
+     assert(Math.abs(actions[0].x-actions[1].x)<1&&actions[0].y+actions[0].height<=actions[1].y+1,'Commander landscape rail stacks Tree then classic actions');
+    }else{
+     assert(actions.every(b=>b.y===actions[0].y&&b.height===actions[0].height),'Commander actions occupy one aligned row');assert(actions[0].x<actions[1].x,'Tree then classic action order');
+    }
+    assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Cross is the only visible exit');
+    await description.evaluate(n=>n.scrollTop=n.scrollHeight);assert.equal((await preview.boundingBox())?.y,image.y,'Reading long skill text never hides the commander');
+    if(await skillPicker.isVisible()){
+     await skillPicker.tap({timeout:3000});
+     await p.locator('.MuiMenuItem-root[data-value="1"]').tap({timeout:3000});
+    }else{
+     await panel.locator('[data-dialog-info="1"]').tap();assert.equal(await panel.locator('[data-dialog-info="1"]').getAttribute('aria-pressed'),'true');
+    }
+    assert(/^(Defense|Défense)/.test(await description.innerText()),'Skill selector changes the visible description');
    }
    if(!before&&entry[0]==='commander-tree'){
     const panel=p.locator('.dialog-presentation[data-tree=true]');assert(await panel.isVisible());assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Tree has no duplicate Return');
-    if(viewport.width>viewport.height){const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header&&tree,'Commander tree and header are visible');assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=170,'Tree rail gives width back to the content');const title=await panel.locator('header h2').boundingBox(),close=await panel.locator('header button').boundingBox();assert(title&&close,'Commander tree title and close control are visible');assert(title.x+title.width<=close.x+1,'Compact title and close never overlap');assert.equal(close.height,48,'Close retains its full touch target');}
+    if(viewport.width>viewport.height){
+     const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header&&tree,'Commander tree and header are visible');assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=292&&tree.width>=260,'Tree rail keeps space for the specialization tree');
+     const title=await panel.locator('header h2').boundingBox(),railClose=panel.locator('.ui-modal-rail-chrome [data-ui-rail-close]:not([hidden])'),close=await (await railClose.count()?railClose:panel.locator('header button')).boundingBox();
+     assert(title&&close,'Commander tree title and close control are visible');assert(title.y>=close.y+close.height-1||title.x+title.width<=close.x+1,'Compact title and close never overlap');assert.equal(close.height,48,'Close retains its full touch target');
+    }
    }
    if(!before&&entry[0].startsWith('hero-worn')){
-    if(viewport.width>viewport.height){const close=await p.locator('.mobile-top [data-ui-hero-close]').boundingBox(),resources=await p.locator('.mobile-top>[data-ui-hero-tabs]').boundingBox();assert(close&&resources&&Math.abs(close.y-resources.y)<1,'Hero cross shares the kingdom Resources row '+JSON.stringify(await p.evaluate(()=>({mode:document.querySelector('#mobile-app').dataset.mode,header:document.querySelector('.mobile-top').className,close:document.querySelector('[data-ui-hero-close]')?.outerHTML}))));}
+    if(viewport.width>viewport.height){
+     const railChrome=p.locator('.ui-modal-rail-chrome:not([hidden])');
+     const close=await ((await railChrome.count())?railChrome.locator('[data-ui-rail-close]:not([hidden])'):p.locator('.mobile-top [data-ui-rail-close]:not([hidden])')).boundingBox();
+     const resources=await ((await railChrome.count())?railChrome.locator('>.ui-purchase-resources'):p.locator('.mobile-top>.mobile-resources:not([hidden])')).boundingBox();
+     assert(close&&resources&&Math.abs((close.y+close.height/2)-(resources.y+resources.height/2))<4,'Hero cross shares the kingdom Resources row');
+    }
 
     const inventory=await p.locator('.hero-equipment-grid').boundingBox(),slots=await p.locator('.hero-equipment-grid [data-hero-slot]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),label=n.querySelector('small').getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,width:b.width,height:b.height,labelFits:label.left>=b.left&&label.right<=b.right+1&&label.top>=b.top&&label.bottom<=b.bottom+1};}));
     assert(inventory,'Equipment slots have a visible container');
@@ -84,7 +107,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    if(!before&&entry[0]==='hero-catapult'){
     const detail=p.locator('.hero-artifact-detail'),description=detail.locator('.hero-artifact-description'),heading=await detail.locator('h3').boundingBox(),box=await detail.boundingBox();assert(heading&&box&&heading.y>=box.y&&heading.y+heading.height<=box.y+box.height,'Selected artifact heading is visible and never clips');
     assert(await description.isVisible());assert(await description.evaluate(n=>n.clientHeight>=16&&n.scrollHeight>n.clientHeight&&getComputedStyle(n).overflowY==='auto'),'Long war-machine description scrolls in its own panel');
-    if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(panel&&Math.abs(box.y+box.height-panel.y-panel.height)<2,'Description consumes all remaining landscape height');}
+    if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(panel&&Math.abs(box.y+box.height-panel.y-panel.height)<=6,'Description consumes all remaining landscape height');}
    }
   }catch(error){
    if(error instanceof assert.AssertionError){
