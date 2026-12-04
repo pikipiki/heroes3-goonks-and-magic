@@ -11,11 +11,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Sept modules à 100 % avec Vitest, 48 comparaisons natives et un premier catalogue Storybook testé avec comparaison d’images |
-| Lot en cours | P01-05. Démontage du DOM inactif |
-| Responsable actif | Codex |
-| Prochaine action | Interdire les nouveaux setTimeout par lint, inventorier les usages existants et poursuivre les tests de caractérisation |
+| Lot en cours | P01-08. Interdiction des nouveaux setTimeout |
+| Responsable actif | Relais disponible |
+| Prochaine action | Caractériser les délais hérités du recrutement puis remplacer ceux qui ont déjà un acquittement du moteur |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P01-05](docs/typescript-migration/lots/P01-05.md) |
+| Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
@@ -78,6 +78,7 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 
 - Avant toute conversion ou refonte du code, valider G0 à G5 : 100 % lignes/instructions/fonctions/branches sur le code actif JS concerné, baselines visuelles et règles bloquantes ; ne pas assimiler ce 100 % à une couverture C++/WASM.
 - Ne pas introduire de useEffect applicatif ; imposer sa détection ESLint. Démonter les éléments inutiles quand possible par leur propriétaire, sans supprimer les nœuds React ou natifs arbitrairement.
+- Bloquer les nouveaux `setTimeout` par ESLint et réduire la référence des appels historiques sous tests.
 - Préserver les règles de jeu, identifiants, commandes du moteur, sauvegardes, animations et apparence. Un correctif fonctionnel découvert est traité séparément et explicitement.
 - Les navigateurs continuent à recevoir du JavaScript ESM. Une source TypeScript n’est pas un module directement publiable.
 - Ne pas renommer globalement les `.mjs` en `.ts`. Les URL `.mjs`, leurs chemins relatifs, les workers, le cache hors ligne et les empreintes des preuves ont des consommateurs existants.

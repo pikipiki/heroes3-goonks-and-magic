@@ -3163,11 +3163,17 @@
     }
   },
   "web/action-feedback.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
   },
   "web/army-panel.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 5
     },
@@ -3181,6 +3187,9 @@
     }
   },
   "web/army-upgrades.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    },
     "id-length": {
       "count": 11
     }
@@ -3268,6 +3277,11 @@
       "count": 8
     }
   },
+  "web/boot-screen.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    }
+  },
   "web/campaign-media-data.mjs": {
     "max-lines": {
       "count": 1
@@ -3279,6 +3293,9 @@
     }
   },
   "web/cave-builder.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 21
     },
@@ -3287,6 +3304,9 @@
     }
   },
   "web/coi-serviceworker.js": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
@@ -3341,6 +3361,9 @@
     }
   },
   "web/dialog-presentation.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 20
     },
@@ -3349,8 +3372,16 @@
     }
   },
   "web/download-fetch.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 2
+    }
+  },
+  "web/engine-startup.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
     }
   },
   "web/faction-art.mjs": {
@@ -3398,6 +3429,9 @@
     }
   },
   "web/hero-exchange.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 5
+    },
     "id-length": {
       "count": 20
     },
@@ -3437,6 +3471,9 @@
     }
   },
   "web/hosted-match-create.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     },
@@ -3447,7 +3484,15 @@
       "count": 1
     }
   },
+  "web/hosted-match-request.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    }
+  },
   "web/hosted-turn-notifications.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 3
+    },
     "id-length": {
       "count": 5
     },
@@ -3459,6 +3504,9 @@
     }
   },
   "web/hosting-bootstrap.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
@@ -3502,6 +3550,9 @@
     }
   },
   "web/lobby-options.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     },
@@ -3528,6 +3579,9 @@
     }
   },
   "web/marketplace.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 11
     },
@@ -3572,6 +3626,9 @@
     }
   },
   "web/mobile-viewport.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    },
     "id-length": {
       "count": 22
     },
@@ -3580,6 +3637,9 @@
     }
   },
   "web/mobile.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 5
+    },
     "id-length": {
       "count": 130
     },
@@ -3596,11 +3656,17 @@
     }
   },
   "web/offline-release.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    },
     "id-length": {
       "count": 1
     }
   },
   "web/online-lobby.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 5
     },
@@ -3611,17 +3677,28 @@
       "count": 1
     }
   },
+  "web/online-login.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    }
+  },
   "web/progression-choices.mjs": {
     "id-length": {
       "count": 28
     }
   },
   "web/recruitment-batch.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 3
+    },
     "id-length": {
       "count": 7
     }
   },
   "web/recruitment-families.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 33
     },
@@ -3643,6 +3720,9 @@
     }
   },
   "web/runtime-scheduling.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 3
+    },
     "id-length": {
       "count": 2
     },
@@ -3725,6 +3805,9 @@
     }
   },
   "web/town-building-menu.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 2
+    },
     "id-length": {
       "count": 9
     },
@@ -3754,16 +3837,25 @@
     }
   },
   "web/troop-actions.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
   },
   "web/troop-deployment.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 23
     }
   },
   "web/troop-equipment.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 24
     }
@@ -3812,6 +3904,9 @@
     }
   },
   "web/wog-options.mjs": {
+    "goonk/no-set-timeout": {
+      "count": 1
+    },
     "id-length": {
       "count": 2
     },

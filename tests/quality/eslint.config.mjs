@@ -1,6 +1,7 @@
 import typescriptParser from '@typescript-eslint/parser';
-import noUseEffect from './no-use-effect.mjs';
 import noHiddenReactUi from './no-hidden-react-ui.mjs';
+import noSetTimeout from './no-set-timeout.mjs';
+import noUseEffect from './no-use-effect.mjs';
 
 const explicitBinding = {
   selector: 'ObjectPattern > Property[shorthand=true] > Identifier.value[name=/^.{1,2}$/u]',
@@ -22,7 +23,13 @@ export default [{
   files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   languageOptions: {ecmaVersion: 'latest', parserOptions: {ecmaFeatures: {jsx: true}}},
   linterOptions: {noInlineConfig: true},
-  plugins: {goonk: {rules: {'no-use-effect': noUseEffect, 'no-hidden-react-ui': noHiddenReactUi}}},
+  plugins: {
+    goonk: {rules: {
+      'no-use-effect': noUseEffect,
+      'no-hidden-react-ui': noHiddenReactUi,
+      'no-set-timeout': noSetTimeout,
+    }},
+  },
   rules: {
     'goonk/no-use-effect': 'error',
     'max-lines': ['error', {max: 300, skipBlankLines: true, skipComments: true}],
@@ -30,6 +37,9 @@ export default [{
     'id-length': ['error', {min: 3, properties: 'never'}],
     'no-restricted-syntax': ['error', explicitBinding],
   },
+}, {
+  files: ['{src,web,scripts,docs/design-prototypes}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+  rules: {'goonk/no-set-timeout': 'error'},
 }, {
   files: ['src/**/*.{jsx,tsx}'],
   rules: {'goonk/no-hidden-react-ui': 'error'},

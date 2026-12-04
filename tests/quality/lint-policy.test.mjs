@@ -99,3 +99,25 @@ it('permits a native file-picker input to remain attached to its visible import 
   expect(await violations('const field = <Input type="text" sx={{display: "none"}} />;', 'jsx'))
     .toEqual(['goonk/no-hidden-react-ui']);
 });
+
+it.each([
+  ['setTimeout(callback, 20);', 'js'],
+  ['window.setTimeout(callback, 20);', 'mjs'],
+  ['globalThis?.["setTimeout"](callback, 20);', 'ts'],
+  ['const schedule = setTimeout; schedule(callback, 20);', 'tsx'],
+  ['const {setTimeout: schedule} = globalThis;', 'jsx'],
+  ['const timerKey = "set" + "Timeout"; window[timerKey](callback, 20);', 'mts'],
+  ['import {setTimeout as delay} from "node:timers/promises";', 'mjs'],
+  ['export {setTimeout} from "node:timers";', 'mjs'],
+  ['const {setTimeout: delay} = require("node:timers");', 'cjs'],
+])('rejects setTimeout syntax in %s (%s)', async (source, extension) => {
+  expect(await violations(source, extension)).toEqual(['goonk/no-set-timeout']);
+});
+
+it('allows event handlers, abort signals and explanatory text about timers', async () => {
+  await expect(violations(`
+    const text = 'setTimeout';
+    const cancellation = AbortSignal.timeout(1000);
+    response.addEventListener('loadend', handler, {once: true});
+  `)).resolves.toEqual([]);
+});

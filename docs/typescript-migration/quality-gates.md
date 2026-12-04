@@ -111,6 +111,8 @@ Le [lot P01-04](lots/P01-04.md) ajoute la règle bloquante ESLint `goonk/no-use-
 
 La règle vise le code applicatif du dépôt, pas les internals installés de React ou MUI. Aucun contournement avec un hook maison qui réexporte l’effet. Ne pas remplacer automatiquement `useEffect` par `useLayoutEffect` ou `useInsertionEffect` ; leurs usages existants dans les adaptateurs natifs exigent une revue séparée et des preuves de nécessité. Leurs noms ne constituent pas une autorisation de contourner la politique.
 
+Le [lot P01-08](lots/P01-08.md) applique aussi `goonk/no-set-timeout` aux sources et scripts du jeu. ESLint bloque les nouveaux usages de `setTimeout`, avec une référence initiale des occurrences héritées destinée à décroître. Une transition de jeu doit s’appuyer sur l’événement ou l’état qui l’autorise. Les échéances et reprises réseau existantes demandent des tests avant modification.
+
 Préférer valeurs dérivées pendant le rendu, gestionnaires d’événements, composants contrôlés, réinitialisation d’identité par `key`, refs avec cycle de nettoyage explicite et `useSyncExternalStore` pour les sources externes. Ni le corps du rendu ni `useMemo` ne doivent recevoir les effets déplacés. Les souscriptions doivent être libérées, y compris lors des remontages et changements de paramètres.
 
 Le lecteur `MediaViewer` remonte maintenant la source avec une clé React. Les tests navigateur vérifient l’état de lecture et les erreurs par source avec le réglage de son conservé. Les `useLayoutEffect` des adaptateurs sont à examiner individuellement. « Pas de useEffect » est la règle du propriétaire.
