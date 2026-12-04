@@ -1,0 +1,109 @@
+import { expect, it, vi } from 'vitest'
+import { mountGameMenu } from './game-menu-fixtures.mjs'
+
+const hostedConfig = {
+  endpoint: 'https://hosted.example.test',
+  publicKey: 'AA',
+}
+
+it('opens hosted games from the desktop menu only in the main menu', async () => {
+  const menu = await mountGameMenu({ hostedConfig })
+  menu.sendState({ mode: 'map', day: 1 })
+  menu.emit('goonk-open-hosted-match')
+  expect(menu.dialog().open).toBe(false)
+  menu.toggle().click()
+  expect(menu.action('hosted-match').hidden).toBe(true)
+  menu.sendState({ mode: 'menu' })
+  expect(menu.action('hosted-match').hidden).toBe(false)
+  menu.action('hosted-match').click()
+  expect(menu.dialog().dataset.page).toBe('hosted-match')
+  expect(menu.dialog().querySelector('#hosted-join-panel')).not.toBeNull()
+  menu.dialog().querySelector('[aria-controls="hosted-join-panel"]').click()
+  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(false)
+  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(true)
+  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  expect(menu.dialog().dataset.page).toBe('home')
+  expect(menu.dialog().querySelector('#hosted-join-panel')).toBeNull()
+})
+
+it('handles the hosted-match deep link once the engine and main menu are ready', async () => {
+  const joinMatch = vi.fn()
+  const menu = await mountGameMenu({
+    mobile: true,
+    hostedConfig,
+    requestedMatch: '12345678-4321-1234-9876-123456789012',
+    engine: { _vcmiJoinHostedMatch: joinMatch },
+  })
+  menu.sendState({ mode: 'map', day: 1 })
+  expect(menu.dialog().open).toBe(false)
+  menu.sendState({ mode: 'menu' })
+  expect(menu.dialog().open).toBe(true)
+  expect(menu.dialog().dataset.page).toBe('hosted-match')
+  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(false)
+  expect(joinMatch).not.toHaveBeenCalled()
+  menu.action('close').click()
+  await Promise.resolve()
+  expect(menu.dialog().querySelector('#hosted-join-panel')).toBeNull()
+  menu.sendState({ mode: 'menu' })
+  expect(menu.dialog().open).toBe(false)
+  menu.toggle().click()
+  expect(menu.action('hosted-match').hidden).toBe(true)
+  menu.emit('goonk-open-hosted-match')
+  expect(menu.dialog().dataset.page).toBe('hosted-match')
+  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  expect(menu.dialog().open).toBe(false)
+})
+
+it.each([
+  [
+    'en',
+    'Notifications enabled.',
+    'Notifications off. Check browser permissions if needed.',
+  ],
+  [
+    'fr',
+    'Notifications activées.',
+    'Notifications désactivées. Vérifie l’autorisation du navigateur si nécessaire.',
+  ],
+])(
+  'requests consent to turn notifications and persists the preference in %s',
+  async (language, enabledMessage, disabledMessage) => {
+    const notification = {
+      permission: 'default',
+      requestPermission: vi.fn(async () => {
+        notification.permission = 'granted'
+        return 'granted'
+      }),
+    }
+    vi.stubGlobal('Notification', notification)
+    vi.stubGlobal('navigator', {
+      userAgent: navigator.userAgent,
+      serviceWorker: {},
+    })
+    const menu = await mountGameMenu({ language })
+    menu.toggle().click()
+    menu.action('settings').click()
+    const notifications = menu.action('turn-notifications')
+    expect(notifications.disabled).toBe(false)
+    notifications.click()
+    await vi.waitFor(() =>
+      expect(notifications.getAttribute('aria-checked')).toBe('true'),
+    )
+    expect(notification.requestPermission).toHaveBeenCalledOnce()
+    expect(localStorage.getItem('heroes-goonk.turn-notifications')).toBe('true')
+    expect(menu.dialog().querySelector('.game-menu-status').textContent).toBe(
+      enabledMessage,
+    )
+    notifications.click()
+    await vi.waitFor(() =>
+      expect(notifications.getAttribute('aria-checked')).toBe('false'),
+    )
+    expect(localStorage.getItem('heroes-goonk.turn-notifications')).toBe(
+      'false',
+    )
+    expect(menu.dialog().querySelector('.game-menu-status').textContent).toBe(
+      disabledMessage,
+    )
+  },
+)

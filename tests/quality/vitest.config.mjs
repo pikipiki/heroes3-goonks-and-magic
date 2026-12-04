@@ -11,7 +11,8 @@ function publicRuntimeAliases() {
       if (
         source === '../opfs-worker.js' &&
         (importer?.endsWith('/web/storage-page.mjs') ||
-          importer?.endsWith('/web/install.mjs'))
+          importer?.endsWith('/web/install.mjs') ||
+          importer?.endsWith('/web/game-menu.mjs'))
       ) {
         return fileURLToPath(
           new URL(
