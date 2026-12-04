@@ -14,6 +14,8 @@ Reprendre de `goonk-country` : configurations app/tests/Node/Storybook séparée
 
 Le format de référence observé est : guillemets simples, pas de point-virgule ajouté par Prettier, virgules finales et largeur 80. Cette décision de formatage prime sur les détails contradictoires des guides Google/Airbnb ; les règles sémantiques restent actives. Ne pas reformater tous les fichiers historiques dans le commit qui installe les outils. Les règles Airbnb doivent être adaptées à l’ESLint et au TypeScript retenus : ne pas forcer une ancienne configuration ou des peer dependencies incompatibles.
 
+Prettier 3.9.10 applique `prettier.config.mjs`. Exécuter `npm --prefix tests/quality run lint:staged` et `npm --prefix tests/quality run check:format` pour reproduire le contrôle pré-commit sur l’index. Un fichier JS, TS, JSX, TSX ou CSS nouveau doit être formaté. Dès qu’un fichier historique a été formaté, le contrôle maintient sa conformité. Pour formater un fichier précis, lancer `tests/quality/node_modules/.bin/prettier --write chemin` puis l’indexer. La CI applique la même règle entre les commits d’un push. ESLint vérifie la croissance du cliquet de suppressions avant d’accepter les diagnostics hérités.
+
 ## Socle technique commun
 
 | Outil | Usage dans Heroes Goonk | Précaution |

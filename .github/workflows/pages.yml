@@ -34,6 +34,9 @@ jobs:
         run: |
           npm ci --prefix tests/quality --ignore-scripts
           npm --prefix tests/quality run lint
+          if [ -n "$QUALITY_BASE" ]; then
+            npm --prefix tests/quality run check:format -- --base "$QUALITY_BASE"
+          fi
           npm --prefix tests/quality run coverage
           git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
           npm --prefix tests/quality run check:dom

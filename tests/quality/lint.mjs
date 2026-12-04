@@ -1,9 +1,8 @@
-import {execFileSync, spawnSync} from 'node:child_process';
+import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {git, lintable, repository, sourceScopes} from './git-quality.mjs';
 
-const repository = fileURLToPath(new URL('../..', import.meta.url));
-const git = args => execFileSync('git', args, {cwd: repository, encoding: 'utf8'});
 const baselinePath = 'tests/quality/eslint-suppressions.json';
 const baseCommit = process.env.QUALITY_BASE;
 if (baseCommit && baseCommit !== '0'.repeat(40)) {
@@ -25,8 +24,8 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
   }
 }
 
-const sourceFiles = git(['ls-files', '-z', '--', 'src', 'web', 'scripts', 'tests', 'work/browser-tests', 'docs/design-prototypes']).split('\0')
-  .filter(filename => /\.(?:[cm]?[jt]s|[jt]sx)$/.test(filename));
+const sourceFiles = git(['ls-files', '-z', '--', ...sourceScopes]).split('\0')
+  .filter(filename => lintable.test(filename));
 const result = spawnSync(process.execPath, [
   fileURLToPath(new URL('./node_modules/eslint/bin/eslint.js', import.meta.url)),
   '--config', 'tests/quality/eslint.config.mjs', '--suppressions-location', baselinePath, '--max-warnings', '0',

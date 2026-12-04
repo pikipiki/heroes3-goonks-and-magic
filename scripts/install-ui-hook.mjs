@@ -22,4 +22,4 @@ if (fs.existsSync(target) && !installed.includes(signature)) {
 fs.mkdirSync(hooks, {recursive: true});
 fs.writeFileSync(target, source);
 fs.chmodSync(target, 0o755);
-console.log('UI and migration handover hook installed; existing Graphify hooks preserved.');
+console.log('Pre-commit checks for handover, UI, ESLint and Prettier installed; existing Graphify hooks preserved.');

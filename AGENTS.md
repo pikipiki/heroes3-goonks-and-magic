@@ -42,7 +42,7 @@ Appliquer les règles de Material Design 3 à la structure, aux états et à l�
 
 Ne jamais masquer un élément inutile à l’arrache avec `hidden` ou `display: none` en CSS : supprimer ou ne pas rendre l’élément directement à sa source.
 
-Installer et conserver le hook par `node scripts/install-ui-hook.mjs`. Avant commit, `node scripts/check-ui-components.mjs --staged` doit passer. Ce hook vérifie les nouveaux modules UI et ceux modifiés ; il ne dispense pas de vérifier les interactions et les deux orientations/langues. Ne jamais désactiver le hook pour publier une duplication de composants.
+Installer et conserver le hook par `node scripts/install-ui-hook.mjs`, après `npm ci --prefix tests/quality --ignore-scripts`. Le pré-commit vérifie le relais, les composants UI, ESLint et Prettier. Les contrôles de code lisent les fichiers indexés par Git. Prettier exige le format de `goonk-country` pour les nouveaux fichiers JS, TS, JSX, TSX et CSS et le maintient sur les fichiers déjà conformes. Après formatage, indexer de nouveau le fichier. Le hook ne dispense pas de vérifier les interactions et les deux orientations/langues. Ne jamais désactiver le hook pour publier une duplication de composants.
 
 ## graphify
 
