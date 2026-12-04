@@ -16,12 +16,16 @@ function makeTempDir(prefix) {
 }
 
 function createSyntheticTumTree(root) {
-  const workDir = path.join(root, 'work')
-  nodeFs.mkdirSync(workDir, { recursive: true })
-  const linkPath = path.join(workDir, 'browser-tests')
-  if (!nodeFs.existsSync(linkPath)) {
-    nodeFs.symlinkSync(path.join(repoRoot, 'work/browser-tests'), linkPath)
-  }
+  const json5Dir = path.join(root, 'work/browser-tests/node_modules/json5')
+  nodeFs.mkdirSync(json5Dir, { recursive: true })
+  nodeFs.writeFileSync(
+    path.join(root, 'work/browser-tests/package.json'),
+    '{}\n',
+  )
+  nodeFs.writeFileSync(
+    path.join(json5Dir, 'index.js'),
+    'module.exports = { parse: JSON.parse };\n',
+  )
   const writeJson = (rel, data) => {
     const file = path.join(root, rel)
     nodeFs.mkdirSync(path.dirname(file), { recursive: true })

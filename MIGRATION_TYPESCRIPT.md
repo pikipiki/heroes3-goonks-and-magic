@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04. Verrouillage de **13 scripts/outils actifs supplémentaires à 100 %** : cap des **200 modules au seuil Vitest** (184 fichiers / 835 tests) |
+| Mise à jour | 2026-12-04. Correctif CI `json5` sur `normalize-tum` + verrouillage de **7 scripts actifs supplémentaires à 100 %** : **207 modules au seuil Vitest** (185 fichiers / 839 tests) |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **200 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 34 `scripts/*`, 1 `work/browser-tests/*`, **184 fichiers / 835 tests**). Les sept modules frontend partiels sont tous profondément caractérisés (`src/ui/runtime.mjs` 100 % L / 97,87 % B, `web/mobile-viewport.mjs` 100 % L / 95,91 % B, `web/hero-equipment.mjs` 100 % L / 98,30 % F, `web/town-building-menu.mjs` 99,26 % L / 97,77 % B, `web/hosted-turn-notifications.mjs` 98 % L / 94,36 % F, `web/mobile.mjs` 93,82 % L / 70,28 % B, `web/hero-exchange.mjs` 90,75 % L / 90,21 % B hors code mort prouvé). Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
-| Lot en cours | P01. Couverture G1 des scripts actifs restants (29 scripts/outils restants dans G0) et des 7 modules frontend partiels (branches mortes prouvées + compléments `mobile.mjs`). B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 à poursuivre |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **207 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 41 `scripts/*`, 1 `work/browser-tests/*`, **185 fichiers / 839 tests**). Les sept modules frontend partiels sont tous profondément caractérisés (`src/ui/runtime.mjs` 100 % L / 97,87 % B, `web/mobile-viewport.mjs` 100 % L / 95,91 % B, `web/hero-equipment.mjs` 100 % L / 98,30 % F, `web/town-building-menu.mjs` 99,26 % L / 97,77 % B, `web/hosted-turn-notifications.mjs` 98 % L / 94,36 % F, `web/mobile.mjs` 93,82 % L / 70,28 % B, `web/hero-exchange.mjs` 90,75 % L / 90,21 % B hors code mort prouvé). Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
+| Lot en cours | P01. Couverture G1 des scripts actifs restants (22 scripts/outils restants dans G0) et des 7 modules frontend partiels (branches mortes prouvées + compléments `mobile.mjs`). B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 à poursuivre |
 | Responsable actif | Relais ouvert — dernier passage Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Vérifier GitHub Pages sur ce SHA, puis poursuivre le verrouillage des scripts actifs restants (`dedupe-local-test-assets`, `build-site`, `verify-site`, `audit/ui-languages`, `build-creature-combat-profiles`, `build-goonk-*`, `work/browser-tests/server.mjs`), statuer sous preuve sur les branches mortes des 7 modules frontend partiels, et clôturer G2/G4 avant P02 |
+| Prochaine action | Vérifier GitHub Pages sur ce SHA (reprise après l’échec CI `json5` sur `67a6fd4e`), puis poursuivre le verrouillage des scripts actifs restants (`dedupe-local-test-assets`, `build-site`, `audit/ui-languages`, `build-creature-combat-profiles`, `build-goonk-*`, `work/browser-tests/server.mjs`), statuer sous preuve sur les branches mortes des 7 modules frontend partiels, et clôturer G2/G4 avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **200 modules qualifiés** est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **207 modules qualifiés** est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
 | Backend | B00 quasi-clos : **33 tests Node réussis** sur `5637a95` (**96,98 % lignes/instructions, 90,07 % branches, 95,69 % fonctions** ; 4 modules à 100 % lignes : `bake-hosted-catalogue`, `turn-push`, `hosted-scenarios`, `hosted-seats` ; `native-match` 99,46 %, `hosted-match-pool` 98,92 %, `checkpoint-store` 96,48 %, `server` 89,76 %). Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 200 modules à 100 % dans Vitest. G1 à G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 207 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
