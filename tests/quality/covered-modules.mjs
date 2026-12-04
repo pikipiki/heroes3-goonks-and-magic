@@ -53,6 +53,7 @@ export const coveredModules = [
   'web/i18n.mjs',
   'web/image-outline.mjs',
   'web/install.mjs',
+  'web/lazy-assets.mjs',
   'web/loading-state.mjs',
   'web/loading.mjs',
   'web/locale-state.mjs',

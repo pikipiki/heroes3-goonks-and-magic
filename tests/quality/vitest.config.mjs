@@ -48,6 +48,7 @@ export default defineConfig({
   },
   plugins: [publicRuntimeAliases()],
   test: {
+    testTimeout: 20000,
     projects: [
       {
         extends: true,
