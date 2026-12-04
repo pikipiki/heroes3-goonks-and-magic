@@ -17,11 +17,15 @@ function visible(record){
  return root.getClientRects().length>0;
 }
 function rememberHome(record){
- if(!record.root.isConnected||record.home&&(record.boundary.open||record.root.parentElement===record.home||record.root.closest('.MuiDialog-root')))return;
- record.home=record.root.parentElement;
- record.parents=[];for(let parent=record.home;parent;parent=parent.parentElement)record.parents.push(parent);
- const container=record.home?.matches('.mobile-play,#mobile-app')?record.home:record.root.closest('#mobile-app')||record.home||record.root.ownerDocument.body;
- record.boundary.update({container});
+ if(!record.root.isConnected||record.home&&(record.boundary.open||record.root.closest('.MuiDialog-root')))return;
+ if(record.home!==record.root.parentElement){
+  record.home=record.root.parentElement;
+  record.parents=[];for(let parent=record.home;parent;parent=parent.parentElement)record.parents.push(parent);
+ }
+ const app=record.root.closest('#mobile-app');
+ const recruitmentRegion=record.contract?.name==='sheet'&&app?.querySelector(':scope:is([data-sheet=recruit-all],[data-sheet=recruitment-summary])>.mobile-play');
+ const container=recruitmentRegion||(record.home?.matches('.mobile-play,#mobile-app')?record.home:app||record.home||record.root.ownerDocument.body);
+ if(record.container!==container){record.container=container;record.boundary.update({container});}
 }
 function synchronize(session){
  if(session.syncing)return;

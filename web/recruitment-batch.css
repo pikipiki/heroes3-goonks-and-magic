@@ -21,6 +21,8 @@
   #mobile-app .mobile-sheet>.recruit-batch-actions{grid-column:1;grid-row:3}
  }
  @container goonk-viewport (orientation:landscape){
+  #mobile-app:is([data-sheet=recruit-all],[data-sheet=recruitment-summary]) .mobile-sheet{grid-template-rows:auto minmax(0,1fr) auto}
+  #mobile-app:is([data-sheet=recruit-all],[data-sheet=recruitment-summary]) .sheet-body{grid-row:1/-1}
   #mobile-app .mobile-sheet>.recruit-batch-actions{grid-column:2;grid-row:3;flex-direction:column}
   #mobile-app .recruit-batch-actions>button{flex:0 0 auto;width:100%}
  }

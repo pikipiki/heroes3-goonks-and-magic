@@ -10,12 +10,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Sept modules à 100 % avec Vitest, 48 comparaisons natives et un premier catalogue Storybook testé avec comparaison d’images |
-| Lot en cours | P01-03. Comparaisons Storybook et préparation de l’arborescence React |
-| Responsable actif | Relais disponible |
-| Prochaine action | Vérifier le correctif des comparaisons Storybook sur Pages, puis caractériser les délais hérités du recrutement |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Neuf modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images et la réservation portrait/paysage du recrutement groupé vérifiée FR/EN sur Chromium et WebKit |
+| Lot en cours | P01-08. Caractérisation du recrutement groupé et couverture Vitest |
+| Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
+| Prochaine action | Caractériser `web/recruitment-batch.mjs` (résultat partiel, stock inchangé, délais hérités) et `web/recruitment-summary.mjs` à 100 % sous Vitest, puis poursuivre G2 sur la fiche du commandant et du héros |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P01-03](docs/typescript-migration/lots/P01-03.md) |
+| Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
