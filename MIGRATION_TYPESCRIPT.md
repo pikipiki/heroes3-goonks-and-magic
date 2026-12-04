@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04. Reprise P01-09, 186 modules au seuil Vitest et cliquet ESLint ajusté |
+| Mise à jour | 2026-12-04. Reprise P01-09, 186 modules au seuil Vitest et estimation par phase |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **186 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 21 `scripts/*`), dont `recruitment-families` et `ui/modal-boundary` depuis la reprise. Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
 | Lot en cours | P01. Couverture G1 des scripts actifs et des 7 modules frontend partiels du relais. B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 à poursuivre |
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | P01-01a vérifié, mesures initiales P01-01b, contrôle de useEffect en P01-04. Catalogue et caractérisation à poursuivre |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 186 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
@@ -54,11 +54,37 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
-| B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | À faire |
+| B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit sémantique à faire |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
+
+## Estimation de durée, modèles et effort par phase
+
+Estimation de planification au 4 décembre 2026, à partir de P01-09. **Compter environ 125 à 280 heures de travail de l’agent** pour finir le plan, backend DDD et audit des commentaires compris. Une heure inclut la lecture du dépôt, l’analyse, les modifications, les vérifications et les corrections en session. Les files de CI et de publication, les pauses de quota et les validations humaines s’ajoutent au calendrier. À raison de 20 heures de travail effectif de l’agent par semaine, prévoir environ **7 à 15 semaines**. À 40 heures, prévoir **4 à 8 semaines**. Ces cadences sont des hypothèses.
+
+Le socle est déjà en place, avec 785 tests Vitest réussis et 186 modules au seuil de 100 %. Il reste sept modules frontend partiels, des scripts actifs à caractériser et les portes visuelles à clôturer. Le pilote P02 donnera la première mesure du débit de conversion. Pour établir la fourchette, prévoir des lots de quelques sources avec une à trois heures par lot courant, et des lots plus longs pour les interactions moteur, les sauvegardes et les parcours natifs. Les durées ci-dessous sont communes aux trois agents faute de mesure comparable sur les mêmes lots. Les colonnes donnent un modèle et un effort de départ pour le même travail. Les heures de P09 comptent l’outillage et les tests restant à porter après les changements déjà comptés dans P04 à P08.
+
+| Phase | Heures d’agent restantes | ChatGPT avec Codex | Antigravity | Claude Code | Ce qui motive le réglage |
+| --- | ---: | --- | --- | --- | --- |
+| P00 | 0 h | GPT-6.2 Sol · Medium | Gemini 4 Hydrogen · Medium | Claude Sonnet 5.5 · Medium | Phase livrée. Même réglage pour un ajustement ponctuel du plan ou du registre |
+| P01 | 16–36 h | GPT-6.2 Sol · High | Gemini 4 Hydrogen · High | Claude Sonnet 5.5 · High | Prouver les branches atteignables, terminer les scripts et stabiliser les comparaisons |
+| P02 | 4–9 h | GPT-6.2 Astra · High | Gemini 4 Neon · High | Claude Opus 5.5 · High | Vérifier ensemble émission ESM, TypeScript strict, CI et URL publiques |
+| P03 | 8–18 h | GPT-6.2 Astra · High | Gemini 4 Neon · High | Claude Opus 5.5 · High | Reconstituer les contrats natifs, identifiants, événements et données externes |
+| P04 | 8–16 h | GPT-6.2 Sol · Medium | Gemini 4 Hydrogen · Medium | Claude Sonnet 5.5 · Medium | Porter les fonctions pures en petits lots avec sorties déjà caractérisées |
+| P05 | 10–22 h | GPT-6.2 Astra · High | Gemini 4 Neon · High | Claude Opus 5.5 · High | Typer les adaptateurs MUI, le cycle DOM, le focus et déplacer `src/ui` |
+| P06 | 24–52 h | GPT-6.2 Sol · High | Gemini 4 Hydrogen · High | Claude Sonnet 5.5 · High | Porter les écrans par parcours. Passer à Astra, Neon ou Opus en High pour combat, animations et transitions natives difficiles |
+| P07 | 12–28 h | GPT-6.2 Astra · High | Gemini 4 Neon · High | Claude Opus 5.5 · High | Vérifier sauvegardes anciennes, OPFS, workers, cache et reprise multijoueur |
+| P08 | 10–22 h | GPT-6.2 Sol · Medium | Gemini 4 Hydrogen · Medium | Claude Sonnet 5.5 · Medium | Porter les scripts par famille et comparer leurs sorties. Passer en High pour empreintes, formats et chaîne de publication |
+| P09 | 8–18 h | GPT-6.2 Sol · Medium | Gemini 4 Hydrogen · Medium | Claude Sonnet 5.5 · Medium | Porter les outils actifs et vérifier que les runners découvrent les mêmes parcours |
+| B00 à B06 | 14–32 h | GPT-6.2 Sol · High pour B00, Astra · High ensuite | Gemini 4 Hydrogen · High pour B00, Neon · High ensuite | Claude Sonnet 5.5 · High pour B00, Opus 5.5 · High ensuite | Finir la caractérisation, puis poser les frontières DDD, le typage et les preuves de reprise du service |
+| C01 à C04 | 6–14 h | GPT-6.2 Sol · Medium | Gemini 4 Hydrogen · Medium | Claude Sonnet 5.5 · Medium | Auditer sous cliquet, garder les directives utiles et passer en High pour les décisions ambiguës à consigner en ADR |
+| P10 | 6–14 h | GPT-6.2 Astra · High | Gemini 4 Neon · High | Claude Opus 5.5 · High | Réconcilier couverture, types, rendu, performance, builds et publication sur les deux dépôts |
+
+**Réglage conseillé maintenant** pour le lot P01-09. Utiliser GPT-6.2 Sol en High dans Codex, Gemini 4 Hydrogen en High dans Antigravity ou Claude Sonnet 5.5 en High dans Claude Code. Prendre `Medium` pour compléter une petite série de tests dont les entrées et sorties sont déjà établies. Réserver `Extra High` dans Codex, `Extra` sur les modèles Gemini compatibles ou `xhigh` sur Claude à une difficulté isolée qui persiste après les vérifications en High. Si Gemini 4 Neon ne figure pas dans le sélecteur, utiliser Gemini 4 Hydrogen en High et réduire la taille du lot critique. Les modèles et réglages affichés dépendent du client et de l’accès du compte. [Modèles et effort dans Codex](https://learn.chatgpt.com/docs/models#pick-a-reasoning-effort), [modèles dans Antigravity](https://antigravity.google/docs/models), [modèles et effort dans Claude Code](https://code.claude.com/docs/en/model-config#adjust-effort-level).
+
+Garder un seul agent rédacteur par lot. À la fin de P01 et du pilote P02, relever les heures de session, les temps de CI, les rejets et les lots acceptés. Recalculer les fourchettes à partir de trois lots représentatifs, dont un parcours natif, avant d’en déduire une durée d’abonnement.
 
 ## Documents de référence
 
