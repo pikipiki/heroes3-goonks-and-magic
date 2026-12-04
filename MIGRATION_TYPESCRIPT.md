@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Quarante modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, recrutement groupé vérifié FR/EN sur Chromium/WebKit, 0 constat sur 120 cas commandant/héros et 0 constat structurel sur les 264 cas (44 écrans × 6 formats) de la matrice G2 Chromium FR |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Quarante modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, recrutement groupé vérifié FR/EN sur Chromium/WebKit, et **0 constat sur les 1 056 cas complets** (44 écrans × 6 formats × FR/EN × Chromium/WebKit) de la matrice visuelle G2 |
 | Lot en cours | P01-08. Caractérisation G1/G2 (couverture Vitest 100 % et non-régression visuelle) |
 | Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Réduire les 2 043 constats `spacing-4` résiduels de la matrice G2 (principalement `padding: 6px 12px` dans `web/ui/material-components.css` et `gap: 2px`), revalider Storybook et confirmer le succès du déploiement GitHub Pages sur ce correctif `check:dom`, puis poursuivre la couverture G1 vers 100 % |
+| Prochaine action | Confirmer la publication GitHub Pages verte sur ce jalon `0/1056`, puis accélérer l’extension de la couverture Vitest G1 vers 100 % (prochaine grappe de 12 modules vers 52 modules) et qualifier les périmètres G0/G2 restants (iPad, moteur réel 48 captures, backend B00) |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

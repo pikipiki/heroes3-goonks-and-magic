@@ -242,7 +242,7 @@ function mount(){
     btn(fr?'⛨ Défendre':'⛨ Defend','defend',false,!(cap.combatReady||cap.targeting)||!!spellRecovery.pending),btn(fr?'Inspecter':'Inspect','battle-inspect',false,!canInspectBattle(state))].map(html=>html.replace('<button ','<button translate="no" '));
   }
   else if(m==='recruit')items=[btn(fr?'Recruter':'Recruit','confirm-recruit',true,!state.turn||recruitLoading||!(state.recruitAmount>0)),btn(fr?'Tout':'All','max-recruit',false,!(state.recruitMaximum>0)),btn(fr?'Retour':'Back','cancel-recruit')];
-  else if(['campaign','campaign-scenario','campaign-intro','campaign-loading'].includes(m))items=[];
+  else if(m==='campaign')items=[btn('Back','back')];
   else if(m==='lobby')items=[btn(fr?'▶ Commencer':'▶ Start game','begin'),btn(fr?'✓ Valider':'✓ Confirm','accept'),btn(fr?'↩ Retour':'↩ Back','back')];
   else items=[btn(fr?'✓ Valider':'✓ Confirm','accept',true),btn(fr?'↩ Retour':'↩ Back','back'),btn('＋ Zoom','zoom-in'),btn('− Zoom','zoom-out')];
   if(m==='town'){const smith=state.buildings?.find(b=>b.built&&String(b.key).split(':').at(-1)==='blacksmith');items.push(`<button data-ui="town-blacksmith" class="town-action town-machine-action" ${smith?'':'disabled'}><img class="town-action-icon" src="${townWarMachineIcon(state.townWarMachine)}" width="28" height="28" alt=""><span>${escape(state.townWarMachine?.name||(fr?'Machine de guerre':'War machine'))}</span></button>`,btn(fr?'Retour':'Back','back'));}
