@@ -5,6 +5,9 @@
 /tests/quality/ @pikipiki
 /scripts/check-comments.mjs @pikipiki
 /scripts/check-cpp-quality.mjs @pikipiki
+/scripts/cpp-quality-checks.mjs @pikipiki
+/scripts/check-cpp-coverage.mjs @pikipiki
+/scripts/cpp-coverage-ratchet.mjs @pikipiki
 /scripts/check-ui-components.mjs @pikipiki
 /AGENTS.md @pikipiki
 /work/vcmi-wasm/AGENTS.md @pikipiki
