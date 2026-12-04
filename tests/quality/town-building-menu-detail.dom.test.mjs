@@ -216,6 +216,54 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   townView.body.querySelector('.building-detail h3').click()
 })
 
+it('ignores a construction action left over after the engine changes screens', async () => {
+  const view = await mountTownMenu()
+  await view.menu.open()
+  view.body.querySelector('[data-building-id="1"]').click()
+  const build = view.sheet.querySelector('[data-building-action]')
+  expect(build.disabled).toBe(false)
+  view.setState(sampleTownState({ mode: 'map' }))
+  build.click()
+  expect(view.command).not.toHaveBeenCalled()
+  expect(view.closeSheet).not.toHaveBeenCalled()
+})
+
+it('replaces construction with the building visit action after engine confirmation', async () => {
+  const initialState = sampleTownState({
+    buildings: sampleTownState().buildings.map((item) =>
+      item.id === 1
+        ? { ...item, name: 'Tour & <Étoile> "d’or" \'rare\'' }
+        : item,
+    ),
+  })
+  const view = await mountTownMenu({ initialState })
+  await view.menu.open()
+  view.body.querySelector('[data-building-id="1"]').click()
+  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
+    'Tour & <Étoile> "d’or" \'rare\'',
+  )
+  const build = view.sheet.querySelector('[data-building-action]')
+  build.click()
+  expect(view.command).toHaveBeenCalledExactlyOnceWith(8, 1)
+  const completedState = {
+    ...initialState,
+    buildings: initialState.buildings.map((item) =>
+      item.id === 1 ? { ...item, allowed: false, built: true, state: 2 } : item,
+    ),
+  }
+  view.setState(completedState)
+  view.menu.update(completedState)
+  const visit = view.sheet.querySelector('[data-building-action]')
+  expect(visit.disabled).toBe(false)
+  expect(visit.textContent).toBe('Voir')
+  expect(view.notify).toHaveBeenCalledWith(
+    'Bâtiment construit · Tour & <Étoile> "d’or" \'rare\'',
+  )
+  visit.click()
+  expect(view.closeSheet).toHaveBeenCalledOnce()
+  expect(view.command).toHaveBeenLastCalledWith(39, 1)
+})
+
 it('clears a stale remembered project when reopening after external build', async () => {
   const state = sampleTownState()
   const view = await mountTownMenu({ initialState: state })

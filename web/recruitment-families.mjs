@@ -24,7 +24,7 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   const height=Math.max(rows===2?0:132,Math.floor((space-gap*(rows-1))/rows))+'px';
   if(list.style.getPropertyValue('--hall-row-height')!==height){
    const scroll=readScroll(list);list.style.setProperty('--hall-row-height',height);
-   const step=rowStep(list);if(scroll?.step&&step)list.scrollTop=scroll.top*step/scroll.step;
+   const step=rowStep(list);if(scroll.step&&step)list.scrollTop=scroll.top*step/scroll.step;
   }
  };
  const rowObserver=new ResizeObserver(resizeRows);
@@ -32,26 +32,23 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
  let state={},families=[],selectedId=null,amount=1,signature='',pending=null,savedScroll=null,previewTimer=null;
  // Remember the same point in the roster if rotation changes the row height.
  const rowStep=list=>(list.firstElementChild?.getBoundingClientRect().height||0)+(parseFloat(getComputedStyle(list).rowGap)||0);
- const readScroll=list=>list?{top:list.scrollTop,step:rowStep(list)}:null;
+ const readScroll=list=>({top:list.scrollTop,step:rowStep(list)});
  const unit=()=>families.flatMap(f=>f.variants).find(u=>u.id===selectedId);
  const schedulePreview=u=>{
   clearTimeout(previewTimer);
   previewTimer=setTimeout(()=>{
-   if(u&&selectedId===u.id)command(60,u.level,u.id);
+   command(60,u.level,u.id);
   },320);
  };
- const select=(id,preview=true)=>{
+ const select=id=>{
   if(selectedId===id)return;
   selectedId=id;
   amount=1;
-  if(preview){
-   const u=unit();
-   if(u)schedulePreview(u);
-  }
+  schedulePreview(unit());
   renderSelection();
  };
  const renderSelection=()=>{
-  const u=unit();if(!u)return;
+  const u=unit();
   const fr=getLanguage()==='fr';
   for(const b of panel.querySelectorAll('[data-family-select]')){const active=Number(b.dataset.familySelect)===selectedId;if(b.getAttribute('aria-pressed')!==String(active))b.setAttribute('aria-pressed',String(active));const canvas=b.querySelector('canvas');if(canvas.dataset.hallActive!==String(active))canvas.dataset.hallActive=String(active);}
   const slots=state.armies?.[0]?.slots,hasRoom=!slots?.length||slots.some(slot=>!slot||slot.id===u.id);
@@ -62,8 +59,8 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
    const press=(sel,fn)=>bindPress(detail.querySelector(sel),fn);
    press('[data-hall-less]',()=>{amount=Math.max(0,amount-1);renderSelection();});press('[data-hall-more]',()=>{amount=Math.min(recruitMaximum(unit(),state.resources),amount+1);renderSelection();});press('[data-hall-max]',()=>{amount=recruitMaximum(unit(),state.resources);renderSelection();});
    detail.querySelector('input').addEventListener('input',event=>{amount=Math.max(0,Math.min(recruitMaximum(unit(),state.resources),Math.floor(Number(event.target.value)||0)));renderSelection();});
-   press('[data-hall-build]',()=>{const latest=unit(),building=unlockBuilding(latest);if(building&&!latest.built)openBuildings?.(building.id,latest.name,latest.id);});
-   press('[data-hall-buy]',()=>{const latest=unit();if(pending||!latest||!state.turn||amount<1)return;clearTimeout(previewTimer);command(60,latest.level,latest.id);pending={id:latest.id,count:latest.count,armies:JSON.stringify(state.armies),started:Date.now()};renderSelection();command(61,latest.level,latest.id,amount);});
+   press('[data-hall-build]',()=>{if(detail.querySelector('[data-hall-build]').hidden)return;const latest=unit();openBuildings(unlockBuilding(latest).id,latest.name,latest.id);});
+   press('[data-hall-buy]',()=>{const latest=unit();clearTimeout(previewTimer);command(60,latest.level,latest.id);pending={id:latest.id,count:latest.count,armies:JSON.stringify(state.armies),started:Date.now()};renderSelection();command(61,latest.level,latest.id,amount);});
   }
   const building=unlockBuilding(u),canViewBuildings=!u.built&&building&&openBuildings;
   const price=detail.querySelector('.hall-unit-price'),totalMode=u.built&&amount>0,priceMarkup='<span>'+(totalMode?'Total':(fr?'Coût':'Cost'))+'</span>'+prices(u,totalMode?amount:1,state.resourceTypes);

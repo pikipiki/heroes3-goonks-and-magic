@@ -1,0 +1,203 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import {
+  createRecruitmentHall,
+  recruitmentFamilies,
+} from '../../web/recruitment-families.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+
+let resizeCallback = null
+const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+  localeSession.language = 'en'
+  resizeCallback = null
+  if (originalStyleIterator) {
+    CSSStyleDeclaration.prototype[Symbol.iterator] = originalStyleIterator
+  } else {
+    delete CSSStyleDeclaration.prototype[Symbol.iterator]
+  }
+})
+
+function setupHall() {
+  if (!CSSStyleDeclaration.prototype[Symbol.iterator]) {
+    CSSStyleDeclaration.prototype[Symbol.iterator] = function* iterateStyle() {
+      for (let index = 0; index < this.length; index += 1) {
+        yield this[index]
+      }
+    }
+  }
+  vi.stubGlobal(
+    'ResizeObserver',
+    class MockResizeObserver {
+      constructor(callback) {
+        resizeCallback = callback
+      }
+      observe() {}
+      disconnect() {}
+    },
+  )
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  app.dataset.mode = 'fort'
+  app.getBoundingClientRect = () => ({ width: 390, height: 844 })
+  const panel = document.createElement('div')
+  app.append(panel)
+  document.body.append(app)
+  const command = vi.fn()
+  const openBuildings = vi.fn()
+  const hall = createRecruitmentHall({
+    panel,
+    command,
+    prices: (unit, quantity) => `<span>${quantity}</span>`,
+    stats: () => '<dl><dt>Attack</dt><dd>5</dd></dl>',
+    openBuildings,
+  })
+  return { app, panel, command, hall, openBuildings }
+}
+
+const archer = {
+  id: 1,
+  level: 0,
+  rank: 0,
+  name: 'Archer',
+  built: true,
+  count: 5,
+  cost: [0, 0, 0, 0, 0, 0, 100],
+}
+const marksman = {
+  id: 2,
+  level: 0,
+  rank: 1,
+  name: 'Marksman',
+  built: false,
+  count: 5,
+  requiredBuildingId: 30,
+  cost: [0, 0, 0, 0, 0, 0, 150],
+}
+
+function makeState(overrides = {}) {
+  return {
+    turn: true,
+    resources: [0, 0, 0, 0, 0, 0, 1000],
+    armies: [{ slots: [null] }],
+    buildings: [{ id: 30, name: 'Tower' }],
+    fortFamilies: [{ level: 0, count: 5, variants: [archer, marksman] }],
+    ...overrides,
+  }
+}
+
+function stubRowGeometry() {
+  const originalStyle = window.getComputedStyle
+  vi.spyOn(window, 'getComputedStyle').mockImplementation((element) =>
+    element.classList?.contains('hall-families')
+      ? { rowGap: '0px', paddingTop: '0px', paddingBottom: '0px' }
+      : originalStyle(element),
+  )
+  const originalRect = HTMLElement.prototype.getBoundingClientRect
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+    function familyRect() {
+      if (!this.classList.contains('hall-family')) {
+        return originalRect.call(this)
+      }
+      const rowHeight =
+        this.parentElement.style.getPropertyValue('--hall-row-height')
+      return { height: parseFloat(rowHeight) || 50 }
+    },
+  )
+}
+
+const listOf = (panel) => panel.querySelector('.hall-families')
+const setHeight = (list, height) =>
+  Object.defineProperty(list, 'clientHeight', {
+    value: height,
+    configurable: true,
+  })
+
+it('builds row families without recruits and halls without buildings', () => {
+  const imp = { level: 0, count: 1, id: 5, name: 'Imp' }
+  expect(recruitmentFamilies({ fortRows: [imp] })[0].variants).toEqual([imp])
+  const { panel, hall, openBuildings } = setupHall()
+  hall.update(makeState({ buildings: undefined }))
+  hall.focusUnit(2)
+  expect(panel.querySelector('[data-hall-build]').hidden).toBe(true)
+  panel.querySelector('[data-hall-build]').click()
+  expect(openBuildings).not.toHaveBeenCalled()
+  expect(panel.querySelector('[data-hall-buy]').textContent).toBe(
+    'Dwelling required',
+  )
+})
+
+it('keeps the roster position when rows resize and when the hall rebuilds', () => {
+  const { app, panel, hall } = setupHall()
+  hall.update(makeState())
+  stubRowGeometry()
+  const list = listOf(panel)
+  setHeight(list, 400)
+  list.scrollTop = 100
+  resizeCallback()
+  expect(list.style.getPropertyValue('--hall-row-height')).toBe('200px')
+  expect(list.scrollTop).toBe(400)
+
+  setHeight(list, 0)
+  app.getBoundingClientRect = () => ({ width: 844, height: 390 })
+  resizeCallback()
+  expect(list.dataset.visibleRows).toBe('2')
+
+  hall.update(
+    makeState({
+      fortFamilies: [{ level: 0, count: 5, variants: [archer] }],
+    }),
+  )
+  expect(listOf(panel).scrollTop).toBe(400 * (50 / 200))
+})
+
+it('remembers scrolling only while the fort is open', () => {
+  const { app, panel, hall } = setupHall()
+  hall.update(makeState())
+  stubRowGeometry()
+  app.dataset.mode = 'map'
+  listOf(panel).scrollTop = 60
+  listOf(panel).dispatchEvent(new Event('scroll'))
+  panel.innerHTML = ''
+  hall.update(makeState())
+  expect(listOf(panel).scrollTop).toBe(0)
+
+  app.dataset.mode = 'fort'
+  listOf(panel).scrollTop = 70
+  listOf(panel).dispatchEvent(new Event('scroll'))
+  panel.innerHTML = ''
+  hall.update(makeState())
+  expect(listOf(panel).scrollTop).toBe(70)
+})
+
+it('keeps a typed quantity and waits for the engine before recruiting again', () => {
+  vi.useFakeTimers()
+  localeSession.language = 'fr'
+  const { panel, command, hall, openBuildings } = setupHall()
+  hall.update(makeState())
+  const input = panel.querySelector('input')
+  input.focus()
+  input.value = '2.7'
+  input.dispatchEvent(new Event('input'))
+  expect(input.value).toBe('2.7')
+
+  const buy = panel.querySelector('[data-hall-buy]')
+  buy.click()
+  expect(command).toHaveBeenCalledWith(61, 0, 1, 2)
+  expect(buy.textContent).toBe('Recrutement…')
+  hall.update(makeState())
+  expect(buy.textContent).toBe('Recrutement…')
+  vi.advanceTimersByTime(6000)
+  hall.update(makeState())
+  expect(buy.textContent).toBe('Recruter 2')
+
+  hall.focusUnit(2)
+  panel.querySelector('[data-hall-build]').click()
+  expect(openBuildings).toHaveBeenCalledWith(30, 'Marksman', 2)
+})

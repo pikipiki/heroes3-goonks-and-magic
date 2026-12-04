@@ -6,9 +6,8 @@ let nextTitle=0;
 // The original home remains the logical parent after MUI portals the Paper.
 // Only MUI owns backdrop, focus trapping, focus restoration and modal stacking.
 function visible(record){
- const {root,home,parents}=record;
+ const {root,parents}=record;
  if(!root.isConnected||root.hidden||root.tagName==='DIALOG'&&!root.open)return false;
- if(home&&!home.isConnected)return false;
  if(parents.some(parent=>parent.hidden||!parent.isConnected||parent.tagName==='DIALOG'&&!parent.open))return false;
  if(root.closest('[hidden]'))return false;
  const cs=root.ownerDocument.defaultView.getComputedStyle(root);
@@ -46,7 +45,7 @@ function synchronize(session){
 function sessionFor(doc){
  let session=sessions.get(doc);if(session)return session;
  session={doc,records:new Set(),syncing:false,queued:false,observer:null};sessions.set(doc,session);
- const touchesModal=node=>{if(!node||node.nodeType!==1)return false;for(const r of session.records)if(r.root===node||r.home===node||r.root.contains(node)||node.contains(r.root)||r.parents.includes(node))return true;return false;};
+ const touchesModal=node=>{for(const r of session.records)if(r.root===node||r.home===node||r.root.contains(node)||node.contains(r.root)||r.parents.includes(node))return true;return false;};
  const observer=new MutationObserver(records=>{if(session.syncing||session.queued)return;if(!records.some(rec=>touchesModal(rec.target)))return;session.queued=true;queueMicrotask(()=>{session.queued=false;synchronize(session);});});
  session.observer=observer;
  observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open']});
