@@ -149,6 +149,22 @@ Ne pas déplacer le backend persistant vers des fonctions Netlify par simple ana
 
 La [politique des commentaires](comment-policy.md), l’ADR 0001 et le skill `delete-comment` complètent ces exigences. Le contrôleur autonome est installé sans effacer les commentaires existants. P01-07 classe les commentaires ; C01 à C04 procèdent au nettoyage après les portes de caractérisation. Le futur ESLint doit reprendre l’interdiction et son ratchet sans rendre la référence plus permissive. Aucun `eslint-disable`, directive de couverture ou avis légal n’est supprimé sans examen de ses effets.
 
+## Gate qualité C++ (`work/vcmi-wasm`)
+
+Pour les évolutions C++ du moteur (`work/vcmi-wasm/`), un gate bloquant dédié (workflow CI séparé déclenché sur `paths: ['work/vcmi-wasm/**']`, distinct de `pages.yml` et sans réécriture implicite d’upstream VCMI) complète les portes JS/TS :
+
+- **Références prioritaires** : C++ Core Guidelines (sûreté, ownership RAII/Rule of Zero, concurrence), puis Google C++ Style Guide (style et conventions), et C++ Best Practices (Jason Turner).
+- **Périmètre strict + ratchet** : `work/vcmi-wasm/` contenant ~3 900 fichiers upstream VCMI hérités et 349 fichiers propres (`lib/era/`, `server/era/`, `test/era/`), les contrôles stricts s’appliquent sur `lib/era/`, `server/era/`, `test/era/` et sur les fichiers C++ du diff, sans casser sur la dette historique upstream.
+- **Contrôles bloquants visés** :
+  1. `clang-format --dry-run --Werror` sur les fichiers C++ touchés (pré-commit + CI).
+  2. `clang-tidy` strict (`clang-analyzer-*`, `bugprone-*`, `performance-*`, `modernize-*`, `cppcoreguidelines-*`, `readability-function-size`, `readability-function-cognitive-complexity`) avec `WarningsAsErrors` sur notre périmètre propre et refus des nouveaux `NOLINT` sans justification suivie.
+  3. Compilation native `-Wall -Wextra -Wpedantic -Werror` sur une cible CMake dédiée aux tests autonomes (`test/era/`).
+  4. `Cppcheck --error-exitcode=1` sur notre périmètre et le diff C++.
+  5. GoogleTest avec **AddressSanitizer + UndefinedBehaviorSanitizer** (et job séparé **ThreadSanitizer** pour le code multithreadé).
+  6. Couverture `llvm-cov` (seuil progressif / ratchet >= 80 % sur le nouveau code) + contrôle des cycles d’`#include` et de la duplication (< 3 % sur le nouveau code).
+  7. Mise à jour de `work/vcmi-wasm/AGENTS.md` (standards C++20+, vérifications obligatoires, interdictions) et protection des fichiers de configuration/CI (`.github/CODEOWNERS` + règles de branche GitHub).
+- **Adaptations explicites** : `include-what-you-use` uniquement sur les headers autonomes sans PCH `StdInc.h` ; mutation testing (`Mull`) en job asynchrone/nightly sur `test/era/` plutôt qu’en blocage synchrone initial.
+
 ## Références de vérification
 
 - [Guide React sur les effets évitables](https://react.dev/learn/you-might-not-need-an-effect) et [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore).
