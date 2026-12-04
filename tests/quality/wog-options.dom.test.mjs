@@ -1,0 +1,144 @@
+import { afterAll, afterEach, expect, it, vi } from 'vitest'
+import { createWogOptions } from '../../web/wog-options.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+
+const styleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
+CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+  for (let index = 0; index < this.length; index++) yield this[index]
+}
+afterAll(() => {
+  CSSStyleDeclaration.prototype[Symbol.iterator] = styleIterator
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  localeSession.language = 'en'
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+})
+
+function mountOptions() {
+  const menu = document.createElement('div')
+  menu.innerHTML = '<div class="lobby-extra-options"></div>'
+  document.body.append(menu)
+  const command = vi.fn()
+  const onChange = vi.fn()
+  const options = createWogOptions({ menu, command, onChange })
+  const form = () => menu.querySelector('.wog-options')
+  const input = (index, value) =>
+    form().querySelector(`input[data-wog-option="${index}"][value="${value}"]`)
+  const choose = (index, value) => {
+    const radio = input(index, value)
+    radio.checked = true
+    radio.dispatchEvent(new Event('change', { bubbles: true }))
+  }
+  return { menu, command, onChange, options, form, input, choose }
+}
+
+const lobby = (wogOptions = [1, 0, -1, 1, 0, 1], extra = {}) => ({
+  mode: 'lobby',
+  lobbyReady: true,
+  wogOptionsEditable: true,
+  wogOptions,
+  ...extra,
+})
+
+it('stays hidden until an editable lobby offers enough options', () => {
+  const view = mountOptions()
+  view.options.observe({ mode: 'map' })
+  view.options.update({ mode: 'map' })
+  view.options.update(lobby([1, 0]))
+  view.options.update(lobby(null))
+  view.options.update(lobby([1, 0, 1, 0, 1, 0], { wogOptionsEditable: false }))
+  expect(view.form()).toBeNull()
+  view.options.update(lobby())
+  expect(view.form().hidden).toBe(false)
+  expect(
+    view.form().querySelector('[data-ui-accordion-label]').textContent,
+  ).toBe('Options WoG')
+  expect(view.form().querySelectorAll('fieldset').length).toBeGreaterThan(6)
+  expect(view.form().querySelectorAll('fieldset')[6].hidden).toBe(true)
+  expect(view.form().querySelector('legend').textContent).toBe('Commanders')
+  expect(view.input(0, 1).checked).toBe(true)
+  expect(view.input(2, -1).checked).toBe(true)
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Options up to date.',
+  )
+  expect(view.form().getAttribute('aria-busy')).toBe('false')
+  view.options.update({ mode: 'map' })
+  expect(view.form().hidden).toBe(true)
+  view.options.update({ mode: 'map' })
+  view.options.update(lobby())
+  expect(view.form().hidden).toBe(false)
+})
+
+it('applies a rule, waits for the engine and confirms it', () => {
+  const view = mountOptions()
+  view.options.update(lobby())
+  view.choose(1, 1)
+  expect(view.command).toHaveBeenCalledWith(109, 1, 1)
+  expect(view.onChange).toHaveBeenCalledOnce()
+  expect(view.options.pending).toBe(true)
+  view.choose(2, 0)
+  expect(view.command).toHaveBeenCalledOnce()
+  view.options.update(lobby())
+  expect(view.input(1, 1).checked).toBe(true)
+  expect(view.input(1, 1).disabled).toBe(true)
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Applying setting…',
+  )
+  expect(view.form().getAttribute('aria-busy')).toBe('true')
+  view.options.observe(lobby())
+  expect(view.options.pending).toBe(true)
+  view.options.observe(lobby([1, 1, -1, 1, 0, 1]))
+  expect(view.options.pending).toBe(false)
+  view.options.update(lobby([1, 1, -1, 1, 0, 1]))
+  expect(view.input(1, 1).disabled).toBe(false)
+  const stray = document.createElement('input')
+  view.form().append(stray)
+  stray.dispatchEvent(new Event('change', { bubbles: true }))
+  view.options.update(
+    lobby(undefined, { lobbyReady: false, wogOptions: [1, 1, -1, 1, 0, 1] }),
+  )
+  view.input(0, 1).dispatchEvent(new Event('change', { bubbles: true }))
+  expect(view.command).toHaveBeenCalledOnce()
+  view.options.update(lobby([1, 1, -1, 1, 0, 1]), true)
+  expect(view.input(0, 1).disabled).toBe(true)
+})
+
+it('reports an unconfirmed rule after ten seconds, in French', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  localeSession.language = 'fr'
+  const view = mountOptions()
+  view.options.update(lobby())
+  expect(view.form().querySelector('legend').textContent).toBe('Commandants')
+  expect(view.form().querySelector('.ui-radio-label').textContent).toBe('Carte')
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Options à jour.',
+  )
+  view.choose(3, 0)
+  view.options.update(lobby())
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Application du réglage…',
+  )
+  vi.advanceTimersByTime(10000)
+  expect(view.onChange).toHaveBeenCalledTimes(2)
+  view.options.update(lobby())
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Réglage non confirmé. Réessaie.',
+  )
+  localeSession.language = 'en'
+  view.choose(3, 0)
+  vi.advanceTimersByTime(10000)
+  view.options.update(lobby())
+  expect(view.form().querySelector('[role=status]').textContent).toBe(
+    'Setting was not confirmed. Please retry.',
+  )
+  expect(view.form().querySelector('legend').textContent).toBe('Commanders')
+  view.options.observe({ mode: 'map' })
+  view.form().remove()
+  view.options.update(lobby())
+  expect(view.menu.querySelectorAll('.wog-options')).toHaveLength(1)
+})

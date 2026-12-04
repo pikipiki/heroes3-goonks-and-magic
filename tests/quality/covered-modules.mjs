@@ -128,4 +128,5 @@ export const coveredModules = [
   'web/ui/split-button.mjs',
   'web/ui/vertical-tabs.mjs',
   'web/weekly-recruits.mjs',
+  'web/wog-options.mjs',
 ]
