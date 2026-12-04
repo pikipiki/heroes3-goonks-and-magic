@@ -1,0 +1,231 @@
+import { it, expect, vi, afterEach } from 'vitest'
+import {
+  heroesStone,
+  heroesControlFinish,
+  heroesTypography,
+  heroesSliderStyles,
+} from '../../src/ui/control-finish.mjs'
+import { gameComponentRegistry } from '../../src/ui/game-component-registry.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+  localStorage.clear()
+  sessionStorage.clear()
+  delete window.goonkAssetsReady
+  delete window.goonkAssetURLs
+  delete window.goonkTemporaryBoot
+  delete window.goonkCacheStats
+  delete window.VCMI_WASM_URL
+})
+
+it('exports consistent Heroes UI control finish, typography tokens and component registry', () => {
+  expect(heroesStone).toContain('stone.png')
+  expect(heroesControlFinish.border).toBe('1px solid #edca84')
+  expect(heroesTypography.button.fontWeight).toBe(400)
+  expect(heroesSliderStyles.thumb.width).toBe(26)
+  expect(Object.keys(gameComponentRegistry).length).toBeGreaterThan(20)
+  for (const [exportName, filePath] of Object.values(gameComponentRegistry)) {
+    expect(exportName.length).toBeGreaterThan(2)
+    expect(filePath).toMatch(/^src\/ui\/game\//)
+  }
+})
+
+async function runInstallScenario(overrides = {}) {
+  document.body.innerHTML =
+    '<div id="status"></div><div id="mobile-app" data-mode="menu"></div><div class="toast-mobile" hidden></div>'
+  vi.resetModules()
+  const syncMock =
+    overrides.syncAssets ||
+    vi.fn(async () => ({ downloaded: 10, reused: 0, files: 1 }))
+  const watchCallbacks = []
+  const refreshMock =
+    overrides.refreshOfflineRelease || vi.fn(async () => false)
+  vi.doMock('../../work/vcmi-wasm/lib/html5/opfs-worker.js', () => ({
+    opfsList: overrides.opfsList || vi.fn(async () => ({})),
+    opfsWrite: overrides.opfsWrite || vi.fn(async () => {}),
+    opfsFlush: overrides.opfsFlush || vi.fn(async () => {}),
+    opfsUnlink: overrides.opfsUnlink || vi.fn(async () => {}),
+  }))
+  vi.doMock('../../web/runtime-manifest.mjs', () => ({
+    assertRuntimeManifest: vi.fn(),
+  }))
+  vi.doMock('../../web/asset-cache.mjs', () => ({
+    ROOT: '/home/web_user/.local/share/vcmi',
+    syncAssets: syncMock,
+  }))
+  vi.doMock('../../web/loading.mjs', () => ({
+    createLoadingView: () => vi.fn(),
+  }))
+  vi.doMock('../../web/boot-screen.mjs', () => ({
+    createTemporaryBoot: () => ({ ready: vi.fn() }),
+  }))
+  vi.doMock('../../web/offline-release.mjs', () => ({
+    refreshOfflineRelease: refreshMock,
+    watchOfflineRelease: (callback) => watchCallbacks.push(callback),
+  }))
+  vi.stubGlobal(
+    'fetch',
+    overrides.fetch ||
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          files: [
+            {
+              path: 'Data/a.lod',
+              url: 'a.lod',
+              size: 100,
+              hash: 'h1',
+              chunks: [{ url: 'a.0', offset: 0, size: 100, hash: 'h1' }],
+            },
+          ],
+        }),
+      })),
+  )
+  vi.stubGlobal(
+    'navigator',
+    overrides.navigator || {
+      storage: {
+        getDirectory: vi.fn(),
+        persist: vi.fn(async () => true),
+        estimate: vi.fn(async () => ({ quota: 2e9, usage: 0 })),
+      },
+      locks: {
+        request: (name, opts, callback) =>
+          (typeof opts === 'function' ? opts : callback)({}),
+      },
+    },
+  )
+  await import('../../web/install.mjs')
+  return { watchCallbacks, syncMock, refreshMock }
+}
+
+it('installs assets via locks, falls back to temporary mode on low quota or storage failure, and surfaces errors', async () => {
+  const { watchCallbacks } = await runInstallScenario()
+  const stats = await window.goonkAssetsReady
+  expect(stats).toEqual({ downloaded: 10, reused: 0, files: 1 })
+  expect(window.goonkCacheStats).toEqual(stats)
+  watchCallbacks[0]?.({})
+  document.querySelector('#mobile-app').dataset.mode = 'map'
+  watchCallbacks[0]?.({})
+  expect(document.querySelector('.toast-mobile').hidden).toBe(false)
+
+  await runInstallScenario({
+    navigator: {
+      storage: {
+        getDirectory: vi.fn(),
+        persist: vi.fn(() => Promise.reject(new Error('no'))),
+        estimate: vi.fn(async () => ({ quota: 10, usage: 10 })),
+      },
+    },
+  })
+  expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+  localStorage.clear()
+  sessionStorage.clear()
+
+  await runInstallScenario({
+    syncAssets: async ({ opfs }) => {
+      await opfs.list('/x')
+    },
+    opfsList: async () => {
+      throw new Error('Quota exceeded')
+    },
+  })
+  expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+  localStorage.clear()
+  sessionStorage.clear()
+
+  await runInstallScenario({
+    syncAssets: async ({ opfs }) => {
+      await opfs.list('/x')
+    },
+    opfsList: async () => {
+      throw new Error('unexpected-boom')
+    },
+  })
+  await expect(window.goonkAssetsReady).rejects.toThrow('unexpected-boom')
+
+  await runInstallScenario({
+    fetch: async () => ({ ok: false, status: 500 }),
+  })
+  await expect(window.goonkAssetsReady).rejects.toThrow('catalogue')
+
+  await runInstallScenario({
+    refreshOfflineRelease: async () => true,
+  })
+  expect(window.goonkAssetsReady).toBeInstanceOf(Promise)
+})
+
+it('handles no-storage fallback, zero needed bytes and rejected storage estimate/cleanup', async () => {
+  await runInstallScenario({
+    navigator: {},
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({
+        files: [
+          { path: 'Data/plain.lod', size: 0, hash: 'h0' },
+          { path: 'Data/chunks.lod', size: 0, hash: 'h1', chunks: [{}] },
+        ],
+      }),
+    }),
+  })
+  expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+  localStorage.clear()
+  sessionStorage.clear()
+
+  await runInstallScenario({
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({
+        files: [{ path: 'Data/zero.lod', size: 0, hash: 'h0' }],
+      }),
+    }),
+  })
+  expect(await window.goonkAssetsReady).toEqual({
+    downloaded: 10,
+    reused: 0,
+    files: 1,
+  })
+
+  await runInstallScenario({
+    opfsList: async () => {
+      throw new Error('cleanup-fail')
+    },
+    navigator: {
+      storage: {
+        getDirectory: vi.fn(),
+        persist: vi.fn(async () => true),
+        estimate: vi.fn(() => Promise.reject(new Error('estimate-fail'))),
+      },
+    },
+  })
+  expect(await window.goonkAssetsReady).toEqual({ temporary: true })
+})
+
+it('handles missing status/toast nodes and rejected offline refresh callbacks', async () => {
+  let calls = 0
+  const { watchCallbacks } = await runInstallScenario({
+    refreshOfflineRelease: async () => {
+      calls += 1
+      if (calls > 1) throw new Error('refresh-fail')
+      return false
+    },
+  })
+  await window.goonkAssetsReady
+  document.querySelector('#status').remove()
+  document.querySelector('.toast-mobile').remove()
+  watchCallbacks[0]?.({})
+  document.querySelector('#mobile-app').dataset.mode = 'map'
+  watchCallbacks[0]?.({})
+
+  await runInstallScenario({
+    fetch: async () => {
+      document.querySelector('#status')?.remove()
+      return { ok: false, status: 503 }
+    },
+  })
+  await expect(window.goonkAssetsReady).rejects.toThrow('catalogue')
+})

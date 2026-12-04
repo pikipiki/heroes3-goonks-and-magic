@@ -10,7 +10,8 @@ function publicRuntimeAliases() {
     resolveId(source, importer) {
       if (
         source === '../opfs-worker.js' &&
-        importer?.endsWith('/web/storage-page.mjs')
+        (importer?.endsWith('/web/storage-page.mjs') ||
+          importer?.endsWith('/web/install.mjs'))
       ) {
         return fileURLToPath(
           new URL(
