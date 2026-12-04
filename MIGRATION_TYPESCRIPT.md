@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04. Reprise P01-09 et 186 modules au seuil Vitest |
+| Mise à jour | 2026-12-04. Reprise P01-09, 186 modules au seuil Vitest et cliquet ESLint ajusté |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **186 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 21 `scripts/*`), dont `recruitment-families` et `ui/modal-boundary` depuis la reprise. Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
 | Lot en cours | P01. Couverture G1 des scripts actifs et des 7 modules frontend partiels du relais. B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 à poursuivre |
@@ -17,7 +17,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. La dernière mesure globale frontend consignée par Claude est de 98,33 % des lignes. Le seuil bloquant des 186 modules qualifiés est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure globale frontend de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des 186 modules qualifiés est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
 | Backend | B00 quasi-clos : **33 tests Node réussis** sur `5637a95` (**96,98 % lignes/instructions, 90,07 % branches, 95,69 % fonctions** ; 4 modules à 100 % lignes : `bake-hosted-catalogue`, `turn-push`, `hosted-scenarios`, `hosted-seats` ; `native-match` 99,46 %, `hosted-match-pool` 98,92 %, `checkpoint-store` 96,48 %, `server` 89,76 %). Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
