@@ -5919,7 +5919,7 @@
   },
   "work/browser-tests/recruitment-view-e2e.mjs": {
     "id-length": {
-      "count": 25
+      "count": 24
     }
   },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {

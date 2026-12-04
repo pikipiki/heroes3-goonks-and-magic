@@ -40,6 +40,7 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   vi.advanceTimersByTime(500)
 
   await boot.start()
+  vi.advanceTimersByTime(500)
   boot.plan(0)
   boot.plan(1000)
   boot.progress(500)
@@ -103,4 +104,46 @@ it('completes boot handoff and hides the spinner when boot attribute is present'
   )
   expect(spinner.style.display).toBe('none')
   expect(readySpy).toHaveBeenCalledTimes(1)
+})
+
+it('keeps the failure notice when loading resumes, without a progress bar', async () => {
+  vi.useFakeTimers()
+  vi.stubGlobal('requestAnimationFrame', (callback) => {
+    callback()
+    return 1
+  })
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  document.body.setAttribute('data-goonk-boot', '')
+  const status = document.createElement('div')
+  document.body.append(status)
+  const boot = createTemporaryBoot(status)
+  boot.plan(2048)
+  boot.fail(new Error('network'))
+  await boot.start()
+  vi.advanceTimersByTime(500)
+  expect(status.textContent).toContain('could not finish loading')
+  const quiet = document.createElement('div')
+  document.body.append(quiet)
+  const readyBoot = createTemporaryBoot(quiet)
+  readyBoot.ready()
+  expect(quiet.textContent).not.toContain('100 %')
+  expect(
+    [...document.querySelectorAll('.temporary-boot-ready')].at(-1).textContent,
+  ).toContain('prêt à jouer')
+})
+
+it('hands off without a spinner element', async () => {
+  vi.stubGlobal('requestAnimationFrame', (callback) => {
+    callback()
+    return 1
+  })
+  document.body.setAttribute('data-goonk-boot', '')
+  vi.resetModules()
+  await import('../../web/boot-screen.mjs')
+  window.dispatchEvent(
+    new CustomEvent('goonk-state', {
+      detail: { mode: 'menu', rect: { w: 300, h: 200 } },
+    }),
+  )
+  expect(document.body.hasAttribute('data-goonk-boot')).toBe(false)
 })

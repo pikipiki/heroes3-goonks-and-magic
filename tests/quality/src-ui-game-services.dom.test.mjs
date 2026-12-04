@@ -175,7 +175,12 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
   await clickButtonMatching(savePanel, 'Delete')
   await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
   await clickButtonMatching(savePanel, 'Delete')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Delete')
+  const confirmDelete = [
+    ...document.querySelector('[role="dialog"]').querySelectorAll('button'),
+  ].find((button) => button.textContent.includes('Delete'))
+  await act(async () => confirmDelete.click())
+  await act(async () => confirmDelete.click())
+  expect(onDelete).toHaveBeenCalledTimes(1)
   const fileInput = savePanel.querySelector('input[type="file"]')
   Object.defineProperty(fileInput, 'files', { value: [], configurable: true })
   await act(async () => {

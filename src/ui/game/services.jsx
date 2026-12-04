@@ -70,7 +70,7 @@ export function NativeDialogForm({ fields, values, onChange, onSubmit, onCancel,
   }} sx={{ gap: 2 }}>{fields.map((field) => {
     const value = values[field.id], disabled = busy || field.disabled || !onChange;
     if (field.type === "checkbox") return <FormControlLabel key={field.id} label={field.label} control={<Checkbox checked={Boolean(value)} disabled={disabled} onChange={(e) => set(field.id, e.target.checked)} />} />;
-    if (field.type === "radio" || field.type === "multiple") return <FormControl component="fieldset" key={field.id} disabled={disabled} required={field.required}><FormLabel component="legend">{field.label}</FormLabel>{field.type === "radio" ? <RadioGroup value={value ?? ""} onChange={(e) => set(field.id, field.options.find((option) => String(option.value) === e.target.value)?.value ?? e.target.value)}>{field.options.map((option) => <FormControlLabel key={option.value} value={option.value} label={option.label} disabled={disabled || option.disabled} control={<Radio />} />)}</RadioGroup> : <Stack>{field.options.map((option) => <FormControlLabel key={option.value} label={option.label} control={<Checkbox disabled={disabled || option.disabled} checked={(value || []).includes(option.value)} onChange={(e) => set(field.id, e.target.checked ? [...value || [], option.value] : (value || []).filter((v) => v !== option.value))} />} />)}</Stack>}</FormControl>;
+    if (field.type === "radio" || field.type === "multiple") return <FormControl component="fieldset" key={field.id} disabled={disabled} required={field.required}><FormLabel component="legend">{field.label}</FormLabel>{field.type === "radio" ? <RadioGroup value={value ?? ""} onChange={(e) => set(field.id, field.options.find((option) => String(option.value) === e.target.value).value)}>{field.options.map((option) => <FormControlLabel key={option.value} value={option.value} label={option.label} disabled={disabled || option.disabled} control={<Radio />} />)}</RadioGroup> : <Stack>{field.options.map((option) => <FormControlLabel key={option.value} label={option.label} control={<Checkbox disabled={disabled || option.disabled} checked={(value || []).includes(option.value)} onChange={(e) => set(field.id, e.target.checked ? [...value || [], option.value] : value.filter((v) => v !== option.value))} />} />)}</Stack>}</FormControl>;
     const inputId = formId + "-" + field.id;
     return <FormControl key={field.id} fullWidth required={field.required} disabled={disabled} sx={{ gap: 1 }}><FormLabel id={inputId + "-label"} htmlFor={inputId}>{field.label}</FormLabel><TextField id={inputId} select={field.type === "select"} type={field.type === "number" ? "number" : "text"} value={value ?? ""} onChange={(e) => set(field.id, field.type === "number" && e.target.value !== "" ? Number(e.target.value) : e.target.value)} disabled={disabled} required={field.required} error={value != null && !fieldValid(field, value)} helperText={field.help} slotProps={{ select: { "aria-labelledby": inputId + "-label" }, htmlInput: { min: field.min, max: field.max, "aria-label": field.label } }}>{field.type === "select" ? field.options.map((option) => <MenuItem key={option.value} value={option.value} disabled={option.disabled}>{option.label}</MenuItem>) : void 0}</TextField></FormControl>;
   })}<ActionDock>{onCancel && <Action onClick={onCancel} disabled={busy}>{t("Retour", "Back")}</Action>}<HeroesButton type="submit" tone="primary" disabled={busy || !valid || !onSubmit}>{submitLabel || t("Confirmer", "Confirm")}</HeroesButton></ActionDock></Stack>;
@@ -91,7 +91,6 @@ function MediaSource({ src, kind, title, caption, onClose, muted, onToggleMute }
 
   async function toggle() {
     const media = video.current;
-    if (!media) return;
     try {
       if (media.paused) await media.play();
       else media.pause();
@@ -101,7 +100,6 @@ function MediaSource({ src, kind, title, caption, onClose, muted, onToggleMute }
   }
 
   function seek(_event, position) {
-    if (!video.current) return;
     video.current.currentTime = position;
     setTime(position);
   }

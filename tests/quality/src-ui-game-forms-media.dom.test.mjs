@@ -236,3 +236,34 @@ it('controls MediaViewer image and video playback, mute, seek and error handling
     host.querySelector('[data-game-component="media"]').textContent,
   ).toContain('Unable to play this media.')
 })
+
+it('refuses unknown choices and empty required fields', async () => {
+  const onSubmit = vi.fn()
+  const host = await renderInGameTheme(
+    createElement(React.Fragment, null, [
+      createElement(NativeDialogForm, {
+        key: 'unknown',
+        fields: formFields,
+        values: { agree: true, choice: 3 },
+        onChange: vi.fn(),
+        onSubmit,
+      }),
+      createElement(NativeDialogForm, {
+        key: 'empty',
+        fields: formFields,
+        values: {},
+        onChange: vi.fn(),
+        onSubmit,
+      }),
+    ]),
+  )
+  const forms = host.querySelectorAll('form[data-game-component="dynamic"]')
+  await act(async () => {
+    for (const form of forms)
+      form.dispatchEvent(
+        new Event('submit', { bubbles: true, cancelable: true }),
+      )
+  })
+  expect(onSubmit).not.toHaveBeenCalled()
+  expect(forms[1].querySelector('input[type="radio"]:checked')).toBeNull()
+})

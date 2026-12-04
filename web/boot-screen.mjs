@@ -12,8 +12,8 @@ export function createTemporaryBoot(status){
  document.body.append(readyStatus);
  let failed=false,finished=false,bar=null,detail=null,loaded=0,expected=TEMPORARY_STARTUP_BYTES;
  let stageOne=true;
- const monitor=setInterval(()=>{if(finished||failed){clearInterval(monitor);return;}if(stageOne&&detail){const download=globalThis.goonkEngineProgress;detail.textContent=download?formatBytes(download.loaded)+' / '+formatBytes(download.total)+' · Engine data':'Downloading and compiling the engine…';}},500);
- const watchdog=setTimeout(()=>{if(stageOne&&!finished&&!failed)api.fail(Error('Engine initialization timed out.'));},180000);
+ const monitor=setInterval(()=>{if(stageOne){const download=globalThis.goonkEngineProgress;detail.textContent=download?formatBytes(download.loaded)+' / '+formatBytes(download.total)+' · Engine data':'Downloading and compiling the engine…';}},500);
+ const watchdog=setTimeout(()=>api.fail(Error('Engine initialization timed out.')),180000);
  const loading=(step,label,determinate=false)=>{
   if(failed)return;
   renderMarkup(status,`<small class="temporary-boot-step">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label="${escapeUI(label)}" ${determinate?'max="100" value="0"':''}></progress><p class="temporary-boot-detail" aria-live="polite"></p><small>Ce premier chargement peut prendre un moment.</small>`);
@@ -73,7 +73,7 @@ export function createTemporaryBoot(status){
 // Native initialization is not presentation: reveal only after a valid native
 // window and two browser frames, so the mobile renderer can finish its handoff.
 export function createBootHandoff({finish,schedule=callback=>requestAnimationFrame(callback)}){let queued=false,done=false;return{
- receive(state){if(queued||done||!state?.mode||!(state.rect?.w>0&&state.rect?.h>0))return;queued=true;schedule(()=>schedule(()=>{if(done)return;done=true;finish();}));},
+ receive(state){if(queued||done||!state?.mode||!(state.rect?.w>0&&state.rect?.h>0))return;queued=true;schedule(()=>schedule(()=>{done=true;finish();}));},
  get done(){return done;}
 };}
 if(typeof window!=='undefined'&&document.body?.hasAttribute('data-goonk-boot')){

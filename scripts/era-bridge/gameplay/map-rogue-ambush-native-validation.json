@@ -84,7 +84,7 @@
     "web/ui/purchase-context.mjs": "0a447520973f5fe062c5bbb353473b029d7b9584617a8db94d42708d07ce884e",
     "web/ui/radar-chart.mjs": "6eb2e0fe30730aede9fd3f4e0335b4bf97b7bc80c385381ff52cb0bbf3ecf9b9",
     "web/ui/screen-layouts.css": "88dc5dd40fd8fdb7594993b4a375919ac99fc5b2864a156ff1536a7c02d28f8b",
-    "web/ui/screen.mjs": "a32cab64a9609a0863b82d756d8b1ee8abb53e9eb8822413ef81744b05bd0499"
+    "web/ui/screen.mjs": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441"
   },
   "upstreamReference": "tests/fixtures/era-gameplay/map-rogue-ambush-reference.json",
   "nativeBuild": {
