@@ -50,6 +50,7 @@ export const coveredModules = [
   'web/hero-movement.mjs',
   'web/hero-transition.mjs',
   'web/high-score-presentation.mjs',
+  'web/hosted-castles.mjs',
   'web/hosted-code-copy.mjs',
   'web/hosted-match-request.mjs',
   'web/hosting-bootstrap.mjs',
