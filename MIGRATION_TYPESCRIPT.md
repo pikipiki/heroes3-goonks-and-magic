@@ -13,7 +13,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 133 modules à 100 % avec Vitest (dont 22 modules `web/ui/*` et 5 modules `src/ui/*`), les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
 | Lot en cours | P01. Caractérisation G1 (133 modules à 100 %) et poursuite du plan P01 |
 | Responsable actif | Codex, 4 décembre 2026, reprise du lot Claude après son relais |
-| Prochaine action | Caractériser `web/lobby-choices.mjs` puis `web/game-menu.mjs`. Traiter les branches inatteignables de `creature-presentation`, `town-portrait` et `army-panel` dans le suivi G1 avant clôture. Poursuivre la qualification G0, B00 et G2 |
+| Prochaine action | Compléter les chemins de `web/lobby-choices.mjs` (réponse asynchrone périmée, démontage, sélections natives), puis caractériser `web/game-menu.mjs`. Traiter les branches inatteignables de `creature-presentation`, `town-portrait` et `army-panel` dans le suivi G1 avant clôture. Poursuivre G0, B00 et G2 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
