@@ -2515,11 +2515,6 @@
       "count": 3
     }
   },
-  "tests/era-native-closed-dataset.test.mjs": {
-    "id-length": {
-      "count": 12
-    }
-  },
   "tests/era-native-closed-fixed-point.test.mjs": {
     "id-length": {
       "count": 3
