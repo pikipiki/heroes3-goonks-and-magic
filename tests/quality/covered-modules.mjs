@@ -39,6 +39,7 @@ export const coveredModules = [
   'web/recruitment-summary.mjs',
   'web/resources.mjs',
   'web/runtime-manifest.mjs',
+  'web/runtime-scheduling.mjs',
   'web/scenario-details.mjs',
   'web/scenario-title.mjs',
   'web/setup-choice-icons.mjs',

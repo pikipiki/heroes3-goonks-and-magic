@@ -1,0 +1,194 @@
+import {afterEach, beforeEach, expect, it, vi} from 'vitest';
+import {createSaveScheduler, deleteSoloAutosave, installRuntimeScheduling, persistSaveFiles} from '../../web/runtime-scheduling.mjs';
+
+const storageRoot = '/home/web_user/.local/share/vcmi';
+const saveDirectory = storageRoot + '/Saves';
+const soloSaveName = 'Goonk-auto.vsgm1';
+const soloSavePath = saveDirectory + '/' + soloSaveName;
+
+function mountedStorage() {
+  const mount = {opts: {root: storageRoot}};
+  const entry = {contents: new Uint8Array([5, 6, 7])};
+  const filesystem = {
+    lookupPath: vi.fn(() => ({node: {mount}})),
+    syncfs: vi.fn((populate, finish) => finish(null)),
+    readdir: vi.fn(() => ['Manual.vsgm1', soloSaveName, 'Goonk-online-auto.vsgm1']),
+    unlink: vi.fn(),
+  };
+  const worker = {
+    loadLocalEntry: vi.fn((path, finish) => finish(null, entry)),
+    storeRemoteEntry: vi.fn((mountPoint, path, save, finish) => finish(null)),
+    removeRemoteEntry: vi.fn((mountPoint, path, finish) => finish(null)),
+    callWorker: vi.fn((action, payload, finish) => finish(null)),
+  };
+  return {mount, entry, filesystem, worker, module: {FS: filesystem, OPFS: worker}};
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+it('coalesces repeated paths and runs a single follow-up after the in-flight write', async () => {
+  const firstFlush = Promise.withResolvers();
+  const sync = vi.fn().mockReturnValueOnce(firstFlush.promise).mockResolvedValue(undefined);
+  const save = createSaveScheduler({sync});
+  const first = save(soloSavePath);
+  const duplicate = save(soloSavePath);
+  await vi.advanceTimersByTimeAsync(0);
+  expect(sync.mock.calls).toEqual([[[soloSavePath]]]);
+  const manual = save(saveDirectory + '/Manual.vsgm1');
+  expect(sync).toHaveBeenCalledOnce();
+  firstFlush.resolve();
+  await Promise.all([first, duplicate]);
+  await vi.runAllTimersAsync();
+  await manual;
+  expect(sync.mock.calls).toEqual([[[soloSavePath]], [[saveDirectory + '/Manual.vsgm1']]]);
+});
+
+it('rejects every caller affected by a failed flush and can retry the same path', async () => {
+  const failure = new Error('disk full');
+  const sync = vi.fn().mockRejectedValueOnce(failure).mockResolvedValue(undefined);
+  const onError = vi.fn();
+  const save = createSaveScheduler({sync, onError});
+  const failed = Promise.allSettled([save(soloSavePath), save(soloSavePath), save('another-save')]);
+  await vi.runAllTimersAsync();
+  expect(await failed).toEqual(Array.from({length: 3}, () => ({status: 'rejected', reason: failure})));
+  expect(onError).toHaveBeenCalledExactlyOnceWith(failure);
+  const retry = save(soloSavePath);
+  await vi.runAllTimersAsync();
+  await expect(retry).resolves.toBeUndefined();
+});
+
+it('flushes only the known autosaves in a matching mount and propagates worker errors', async () => {
+  const {module, worker, filesystem, mount, entry} = mountedStorage();
+  const onlineSavePath = saveDirectory + '/Goonk-online-auto.vsgm1';
+  await persistSaveFiles(module, [soloSavePath, onlineSavePath]);
+  expect(worker.storeRemoteEntry.mock.calls.map(args => args.slice(0, 3)))
+    .toEqual([[mount, soloSavePath, entry], [mount, onlineSavePath, entry]]);
+  expect(worker.callWorker).toHaveBeenCalledExactlyOnceWith('flush', {root: storageRoot}, expect.any(Function));
+  expect(filesystem.syncfs).not.toHaveBeenCalled();
+  const failure = new Error('worker write failed');
+  worker.storeRemoteEntry.mockImplementationOnce((mountPoint, path, save, finish) => finish(failure));
+  await expect(persistSaveFiles(module, [soloSavePath])).rejects.toBe(failure);
+  expect(worker.callWorker).toHaveBeenCalledOnce();
+});
+
+it.each(['manual', 'no worker', 'missing mount', 'foreign root', 'subfolder'])(
+  'uses compatible file synchronization for %s', async scenario => {
+    const {module, filesystem, worker, mount} = mountedStorage();
+    const path = scenario === 'manual' ? saveDirectory + '/Manual.vsgm1' : soloSavePath;
+    if (scenario === 'no worker') delete module.OPFS;
+    if (scenario === 'missing mount') filesystem.lookupPath.mockReturnValue({node: {}});
+    if (scenario === 'foreign root') mount.opts.root = '/elsewhere';
+    if (scenario === 'subfolder') mount.opts.folder = 'other';
+    await persistSaveFiles(module, [path]);
+    expect(filesystem.syncfs).toHaveBeenCalledExactlyOnceWith(false, expect.any(Function));
+    expect(worker.storeRemoteEntry).not.toHaveBeenCalled();
+  },
+);
+
+it('deletes only the solo autosave while keeping online and manual slots', async () => {
+  const {module, filesystem, worker, mount} = mountedStorage();
+  await deleteSoloAutosave(module);
+  expect(worker.removeRemoteEntry).toHaveBeenCalledExactlyOnceWith(mount, soloSavePath, expect.any(Function));
+  expect(worker.callWorker).toHaveBeenCalledOnce();
+  expect(filesystem.syncfs).not.toHaveBeenCalled();
+  filesystem.readdir.mockReturnValueOnce(['Manual.vsgm1', 'Goonk-online-auto.vsgm1']);
+  await deleteSoloAutosave(module);
+  expect(worker.removeRemoteEntry).toHaveBeenCalledOnce();
+  mount.opts.folder = 'unrelated';
+  await expect(deleteSoloAutosave(module)).rejects.toThrow('Autosave storage is unavailable');
+  expect(worker.removeRemoteEntry).toHaveBeenCalledOnce();
+});
+
+it('keeps temporary saves in memory and unlinks the solo slot without OPFS', async () => {
+  const {module, filesystem, worker} = mountedStorage();
+  module.goonkTemporaryStorage = true;
+  await persistSaveFiles(module, [soloSavePath]);
+  await deleteSoloAutosave(module);
+  expect(filesystem.unlink).toHaveBeenCalledExactlyOnceWith(soloSavePath);
+  expect(filesystem.lookupPath).not.toHaveBeenCalled();
+  expect(filesystem.syncfs).not.toHaveBeenCalled();
+  expect(worker.callWorker).not.toHaveBeenCalled();
+});
+
+function persistenceSession(toastAvailable = true) {
+  const {module, filesystem} = mountedStorage();
+  const events = [];
+  const browser = new EventTarget();
+  browser.addEventListener('goonk-save-persisted', event => events.push(event.detail));
+  const label = {replaceChildren: vi.fn()};
+  const toast = toastAvailable
+    ? {classList: {add: vi.fn(), remove: vi.fn()}, querySelector: vi.fn(() => label)}
+    : null;
+  const getItem = vi.fn(() => null);
+  vi.stubGlobal('localStorage', {getItem});
+  vi.stubGlobal('window', browser);
+  vi.stubGlobal('document', {querySelector: () => toast});
+  installRuntimeScheduling(module);
+  return {module, filesystem, events, browser, toast, label, getItem};
+}
+
+it('reports local save success without cloud copies, even if storage settings are inaccessible', async () => {
+  const {module, events, toast, getItem, filesystem} = persistenceSession();
+  getItem.mockImplementation(() => { throw new Error('storage disabled'); });
+  filesystem.readFile = vi.fn();
+  const pending = module.persistLocalSave(soloSavePath);
+  await vi.runAllTimersAsync();
+  await pending;
+  expect(events).toEqual([{path: soloSavePath, ok: true}]);
+  expect(filesystem.readFile).not.toHaveBeenCalled();
+  expect(toast.classList.add).toHaveBeenCalledWith('hidden');
+});
+
+it('reports temporary storage and does not upload even with a configured cloud key', async () => {
+  const {module, label, events, getItem} = persistenceSession();
+  module.goonkTemporaryStorage = true;
+  module.fsUpdate = vi.fn();
+  getItem.mockReturnValue('abcde');
+  const pending = module.persistLocalSave(soloSavePath);
+  expect(label.replaceChildren).toHaveBeenLastCalledWith('Sauvegarde temporaire dans cet onglet…');
+  await vi.runAllTimersAsync();
+  await pending;
+  expect(events).toEqual([{path: soloSavePath, ok: true}]);
+  expect(module.fsUpdate).not.toHaveBeenCalled();
+});
+
+it('copies a local save into the WASM heap only for a configured cloud request', async () => {
+  const {module, filesystem, getItem} = persistenceSession(false);
+  getItem.mockReturnValue('abcde');
+  module._malloc = vi.fn().mockReturnValueOnce(0).mockReturnValueOnce(256);
+  module.HEAPU8 = new Uint8Array(300);
+  module.fsUpdate = vi.fn().mockResolvedValue(undefined);
+  filesystem.readFile = vi.fn(() => new Uint8Array([2, 4, 6]));
+  const pending = module.persistLocalSave(soloSavePath);
+  await vi.runAllTimersAsync();
+  await pending;
+  expect(module.fsUpdate).toHaveBeenCalledExactlyOnceWith(0, 256, 3);
+  expect([...module.HEAPU8.slice(256, 259)]).toEqual([2, 4, 6]);
+  expect(new TextDecoder().decode(module.HEAPU8.slice(0, soloSavePath.length + 1))).toBe(soloSavePath + '\0');
+});
+
+it('announces persistence failure without cloud sync and bounds retained save logs', async () => {
+  const {module, filesystem, events, browser, label, getItem} = persistenceSession();
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const failure = new Error('disk full');
+  filesystem.syncfs.mockImplementation((populate, finish) => finish(failure));
+  const path = saveDirectory + '/Manual.vsgm1';
+  for (let attempt = 0; attempt < 42; attempt++) {
+    const pending = module.persistLocalSave(path);
+    await vi.runAllTimersAsync();
+    await pending;
+  }
+  expect(events.at(-1)).toEqual({path, ok: false, error: 'Error: disk full'});
+  expect(getItem).not.toHaveBeenCalled();
+  expect(label.replaceChildren).toHaveBeenLastCalledWith('Sauvegarde locale non enregistrée. Réessaie avant de fermer le jeu.');
+  expect(browser.goonkRuntimeStats.saves).toHaveLength(40);
+  expect(browser.goonkRuntimeStats.errors).toHaveLength(20);
+});

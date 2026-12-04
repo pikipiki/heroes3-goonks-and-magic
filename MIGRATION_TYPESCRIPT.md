@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 51 modules à 100 % avec Vitest, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
+| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 52 modules à 100 % avec Vitest, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
 | Lot en cours | P01. Classification G0 et couverture G1 après les jalons visuels G2 |
 | Responsable actif | Codex, 4 décembre 2026 |
-| Prochaine action | Vérifier le workflow Pages avec la compilation MUI préalable, puis qualifier les scripts et ponts navigateur du registre G0 et étendre la couverture G1/B00 |
+| Prochaine action | Vérifier Pages, qualifier les scripts et ponts navigateur du registre G0 et étendre la couverture G1/B00 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

@@ -83,6 +83,11 @@ it.each([
   ['const panel = <Box sx={{display: {xs: "none"}}} />;', 'jsx'],
   ['const panel = <Box sx={{"& .content": {contentVisibility: "hidden"}}} />;', 'tsx'],
   ['const panel = <Box style={{visibility: "hidden"}} />;', 'tsx'],
+  ['const style = {display: "none"}; const panel = <Box sx={style} />;', 'tsx'],
+  ['const style = {visibility: "hidden"}; const panel = <Box sx={{...style}} />;', 'tsx'],
+  ['const panel = <Box sx={{display: active ? "grid" : "none"}} />;', 'tsx'],
+  ['const props = {hidden: true}; const panel = <Box {...props} />;', 'tsx'],
+  ['const panel = <Box {...{sx: {"& .child": {display: "none"}}}} />;', 'tsx'],
 ])('rejects React masking syntax in %s (%s)', async (source, extension) => {
   expect(await violations(source, extension)).toEqual(['goonk/no-hidden-react-ui']);
 });
@@ -91,6 +96,9 @@ it('allows conditional rendering and decorative content hidden from assistive te
   expect(await violations(`
     const panel = active && <Box sx={{display: "grid"}}><Icon aria-hidden="true" /></Box>;
     const label = <Box hidden={false} />;
+    const layout = {sx: {display: {xs: "grid", md: "flex"}}, hidden: false};
+    const group = <Box {...layout} />;
+    const visible = <Box sx={{display: true ? "block" : "none"}} />;
   `, 'tsx')).toEqual([]);
 });
 
