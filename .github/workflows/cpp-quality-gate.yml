@@ -5,6 +5,10 @@ on:
     paths:
       - 'work/vcmi-wasm/**'
       - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-comments.mjs'
+      - 'scripts/cpp-comment-ratchet.mjs'
+      - 'scripts/cpp-comment-scan.mjs'
+      - 'docs/typescript-migration/cpp-comment-baseline.json'
       - 'scripts/cpp-quality-checks.mjs'
       - 'scripts/check-cpp-coverage.mjs'
       - 'scripts/cpp-coverage-ratchet.mjs'
@@ -13,6 +17,10 @@ on:
     paths:
       - 'work/vcmi-wasm/**'
       - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-comments.mjs'
+      - 'scripts/cpp-comment-ratchet.mjs'
+      - 'scripts/cpp-comment-scan.mjs'
+      - 'docs/typescript-migration/cpp-comment-baseline.json'
       - 'scripts/cpp-quality-checks.mjs'
       - 'scripts/check-cpp-coverage.mjs'
       - 'scripts/cpp-coverage-ratchet.mjs'
@@ -34,6 +42,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang clang-tidy clang-format cppcheck llvm
+      - name: Check the ERA C++ comment ratchet
+        env:
+          COMMENT_BASE: ${{ github.event.before }}
+        run: |
+          if [ -n "$COMMENT_BASE" ] && [ "$COMMENT_BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$COMMENT_BASE"
+            node scripts/check-cpp-comments.mjs check --base "$COMMENT_BASE"
+          else
+            node scripts/check-cpp-comments.mjs check
+          fi
       - name: Check include cycles, NOLINT ratchet and ASan/UBSan standalone tests
         run: node scripts/check-cpp-quality.mjs --run-standalone
       - name: Measure llvm-cov coverage on standalone ERA C++ tests

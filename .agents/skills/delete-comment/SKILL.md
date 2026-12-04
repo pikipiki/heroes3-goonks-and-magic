@@ -43,3 +43,5 @@ Le dépôt applique un ratchet : `node scripts/check-comments.mjs check` refuse 
 Ne pas supprimer par recherche/remplacement ; ne pas confondre URLs, expressions régulières ou code embarqué en chaînes avec des commentaires. Exécuter les contrôles du lot, la suite et les obligations UI/natives pertinentes. Un déplacement d’ADR n’est pas une preuve de non-régression.
 
 Conclure avec le nombre audité par catégorie, exceptions, lignes de code retirées, issues/ADR réels ou brouillons, contrôles et limites. Actualiser le relais courant et la prochaine tâche ; commit/push et publication suivent AGENTS pour les modifications vérifiées.
+
+Pour le C++ ERA (`work/vcmi-wasm/lib/era`, `server/era`, `test/era`), appliquer la même méthode avec `node scripts/check-cpp-comments.mjs inventory`, puis `shrink` après un nettoyage validé et `check`. Le cliquet C++ suit les mêmes règles : aucun ajout, référence décroissante, jamais de `init` pour accepter un ajout.

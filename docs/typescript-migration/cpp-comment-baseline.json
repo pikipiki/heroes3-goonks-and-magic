@@ -1,0 +1,2109 @@
+{
+  "schema": 1,
+  "scope": "Tracked ERA C++ sources in work/vcmi-wasm/lib/era, server/era and test/era (.h, .hpp, .cpp, .cc). Upstream VCMI sources are excluded.",
+  "metrics": {
+    "files": 347,
+    "comments": 1474,
+    "commentLines": 1536,
+    "fullCommentOnlyLines": 1454,
+    "toolingLines": 0
+  },
+  "files": {
+    "work/vcmi-wasm/lib/era/EraAcidAttack.h": {
+      "e998e7e3f8365821ea807e07c97ae55512d63c16525781a63ce5b0b85b0edabb": 1,
+      "3e75a22a2adbae614c9408d4ffb4b1684b397ecc385aa7a11d32c5d69ff53a3f": 1,
+      "59fa42890db62da4ca94a08ba0eff0e2181749f229ec1abe028607d50f9a7912": 1
+    },
+    "work/vcmi-wasm/lib/era/EraAdvancedArtifactPolicies.h": {
+      "f76653714ba94b65ef2933d4fc56dd1ea883a8a776b5d3da47a5ec930eee09e8": 1
+    },
+    "work/vcmi-wasm/lib/era/EraAdvancedArtifactRuntime.h": {
+      "92d1fe9a817f1b51b4b66245acdb5db95fe077745fed210d694d66d084105377": 1
+    },
+    "work/vcmi-wasm/lib/era/EraAdvancedArtifactRuntimeNative.h": {
+      "984f1b33dcd659ee23c7af9d03240e4569a2b8cde9c8dba5e2a2deef0cf42042": 1,
+      "7988bea2c8c96e9b1c13dded342c8ab8190bf95f6c50722d9f426da6bbe8842f": 1,
+      "159c9e1f1990709d1b52ba033aa1d57ea7ecd96ddf11785bd858ea80c46d9d1d": 1,
+      "a575c88764ec6a85407469ddeb2e217ee63203200f5f9200f991b1bab0333583": 1
+    },
+    "work/vcmi-wasm/lib/era/EraArtifactMassSpells.h": {
+      "d41e4e7ffb3e234159f886f76a60bbc3ca375be0c27672c935085de0cc8a4de8": 1
+    },
+    "work/vcmi-wasm/lib/era/EraAtmaState.h": {
+      "ef4f7d08c80ff927eff91f527cd964646fabe0a21b55b7bbdeb64cdb7f474c22": 1
+    },
+    "work/vcmi-wasm/lib/era/EraAtmaStateNative.h": {
+      "46f768d4d85f9c9ccfc28634e9c4e0297084c124248184c862bfac4060a14293": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankActorRule.h": {
+      "88e546f3f1bd2861bb003061ee1df78b592b074c90a4fc38be63004844eb7405": 1,
+      "9704714174005a08a5975d188b86801a871b3c04d5c34a90d2c9b1ce800ab677": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankActors.h": {
+      "36e1ebbcc54c9423c05c759f7a94f8b59eed97ed53cd1a6961648a18194bbe7d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankAppearance.h": {
+      "bd860442787e1eb36fc830dad115c8526b999cbcc3660f11da6ca5be1a0427a3": 1,
+      "8c073a9563202666d61be8ece194c74a6c5cdc28d499233fb54afdc2eecde741": 1,
+      "06673d6c03af9fc92fa3af41286460fa3cfef6f45e13ea08babfda25b3b525ba": 1,
+      "26fdf648484653d224bc48e0bf51aad756da2dcd068265204ea3a5b9db7b76ae": 1,
+      "86d0dac849123030db0d9b7e12de49abd2058b8385b783da93b9cd19ed3a0d77": 1,
+      "58912fbc319a6944946af509e134dadceb55a4ed3a7a1ea779e815fe53e4c8a2": 1,
+      "ed7286914b4ab744fc7dec49583ec3243aea6c3be51c522d73094135e097ce8a": 1,
+      "2a4b416330b0522273c574cea87e36b94f790f8b8e0336f0aa2063ad88dc97d1": 1,
+      "1e65dd8821a0dce2cccefa7c7e532cd501d29e2d9069bf1312d5b64a116a2ad6": 1,
+      "86a645f034dd7e7a8ee5838dd3793f33313d6ecaa8fb9f32e5f56fc53a0cff53": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankGuardSlotSemantics.h": {
+      "940382e9dd42c90b27179e6123ddacc8933a1be19cb88f62b0d7739a9dc9bd7e": 1,
+      "cd111de19d75d5ec34a1e408bb7dfabc6e4dac053612e5a226e08ca0fd1211aa": 1,
+      "6d4c2b82f24330091736e395158f950a85dc600dcbb0a068bbf9a8f39f8c2c82": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankManaSemantics.h": {
+      "005aca300e3c738149cca13455f2b58733f00da115864da9e6619f4ae2a31601": 1,
+      "73dcc828076a28ae56e1a0525e45c406a03fad54dc5389abf800e12e060fc9f9": 1,
+      "a65ff9317888149ccf7189c9b63a787483ee23d05db5f2bb5d58773d793ec9f4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankRush.h": {
+      "7f45677e307e4ecd1d4c5e850bc5409d94161411272d2f35b7ee9d4d262c6cda": 1,
+      "317054db3f88975d1823aaf619d377deb35b6eba074c56e0d0572ecb102d26f2": 1,
+      "df911edeab3dfa9e9ebee2fbb2b45c5ecd41e9b960cff60ef811c689e36a3daa": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBankSemantics.h": {
+      "f8fb5d77f5675790a8e0c7ada991dae461a09f21ee0ab27d87e43743b6ba4917": 1,
+      "b39d63749ca12e5ebecc70da3922021d4606ef99cc7ff1c8358bdecae13808d4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBattleSlots.h": {
+      "5dbc44465428a267bd941232b761121ad159f35dbd71a6bf50b9678fe57407aa": 1,
+      "8eefea07d445239586b02c132c028c805dd1720837545e6d8d2e7ba3fa8201da": 1,
+      "4e93f719b9e6b601eace505334f0557dadf5ecbf26ff8a53eff0000996e5c451": 1,
+      "deaed826fad14646d86183d8b183281524bb3289da72a07e89e5ac8fd8fbf0b1": 1,
+      "af156b327d022b71e32522d30f7b5cab36359b9a4c2ea08322e2031d99c7be14": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBridgeArtifactPolicies.h": {
+      "7be95376e19450679ade9f79219a3beed6a7593d9bb3bbc7ef1577d06add10a8": 1,
+      "e80805b6347fa6975af3f6b6797e4a1fd8dd3954bbf05644c146872f6d2c279b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBridgeArtifactRuntime.h": {
+      "29a5b9c792af423accfffbbadda1e5baf9331f21ca061eece6aecf7a1c8427ff": 1,
+      "4d7b217eadf95c8f1a628929d726ad0bfdacbae8d4d7d87e0bbafa0e7f631c84": 1,
+      "e501ad31983ab744f4e6d715750299dfee098e89e2729aefdfaa0804b08e6ced": 1,
+      "0d463509cce125b4e21b598672f1d7139a004e48d604a08395351ff511ff6703": 1,
+      "1c6d2efd8b143f0df263959ba6a94030570d4215097c6de1669f56d3f83d9128": 1,
+      "9807f9ab417378317e273995af293003f0596c82c13b6d4dbc06cd9697b830f5": 1,
+      "49213cb4c621b9586287f40957ad6b455b94fd696017c0a44bcfbb4f6d2f0999": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBridgePolicies.h": {
+      "71091c770bfa22a117454446043fcd6c55813dfe68c526722d2a1f1d2f53077c": 1,
+      "ca74b4c4c05626826d852ff91e4f810e477ed2423e822ef92906a6d1377627fd": 1,
+      "b4d21da42a9868ae0bef7c0a49417b8cd4517631af0e0bf8ed56efb4ebce2a37": 1
+    },
+    "work/vcmi-wasm/lib/era/EraBridgeRuntime.h": {
+      "8d04b9ee0c7bfde4b507d70f5c0c50e43032463dd3e79e41b8bc96294fba885f": 1,
+      "4ab76dc4171b84e22d52828784ae3332359978d873a83802b6a08c336f47a73a": 1,
+      "aa08f824a25c84fa0c1b20b0a4bcc0d34b808b40ad07912eb7eece2c9e66826b": 1,
+      "48c4783219b69c337bc87c946ce80dc31c53364edeb38bb5a7346b9ddc5cc112": 1,
+      "02d2a81959d6c4a5ce83aaa643e1d238b79d4da2382dbcfd45db8796ac7bb527": 1,
+      "a82ac4736a223f7f79bdebda1eba8a5636d185b71d9c1d3d8be8dfc142e409de": 1,
+      "caff8b1c2ddca4e47496a41d3c2f088d60329da90809a2edbdbde86aa23ba07a": 1,
+      "5e6441843263065ccd0ae2893dd2f7557626d3b1d581b8afa8f9af72a1b78ae8": 1,
+      "414436bbbff7b245791de933f253e8fc860f9509412e0c740f47bc73c1dda960": 1,
+      "caff612b95b55269465a3801a6e28a90b06a385956f8972245af5a0d9d3e2dcb": 1,
+      "d66fd50154ab3b9724be8b11a3b329b62a0afee209c0bbe6958a3866aa76c99e": 1,
+      "35d2b061b86a5f1445390015700b1278c037890d55d7c0aa6dcc578a45cfc995": 1,
+      "ec7956beb3e496b1931ec60c11a50249d980de34d98d0e1e3bb67801b103fb31": 1,
+      "ad9629ec94e25127f7b47d1c6d7ace8309f604ae891ec9262e95702577453065": 1,
+      "69838ba25a1514047a8540744e2780bbd0d90a0271ccb8e4b961f6649a81e4c5": 1,
+      "b765cf874b5bef384ebd031d2541be06222ac5d9d8ea38af3d0032e4951c14f8": 1,
+      "ebd3d46dd60c00ce831de1f539be302012374b6434a4d53470640c9b3f0aa443": 1,
+      "8f675c74eab9800a86412eb25fcc9be071c5ce94aae8d7c7a9ecf9daa6d62879": 1,
+      "497dab152f57b79608671e6cce193182493e427d69fb4e546c761dc90bc781a0": 1,
+      "7c131ed762f1269f0e2faa5be7288ee9dd2a79b8f6f7c282b5ceef565c56b889": 1,
+      "3b864c2fd245587aa7d06d186fe2fd46e8a5252eaa6ae6cdd4082c996b00e620": 1,
+      "d1aa15caa48cb4dd5dd2d593a626ba5c4551f09d18f21610ecd18311c1c22c7e": 1,
+      "a7b38f59ae4c10145256d0d21390b2ed920f58d97051f9be5032a0f8b3b1256b": 1,
+      "2aecab4ca1ed77335d0725e00f6b0e3ab5ddce7edaf556395edf75c70736eb4b": 1,
+      "38c8705d4bd3e165f6cf106b7967758c02ad1c8513e1e78913a1c6d1a78246ab": 1,
+      "bb20bd34459fe67de81c5f7eaa95e16307452c02da4b2d1cd2dc536c8b223f08": 1,
+      "c019974ed516a7d854d508732fcad5b63777faf8a7f458bf7f7c284211902643": 1,
+      "31ae6330ae6300c3c21abbffc914d9dc073d7fbdf5a86109cca93c730f9bb75d": 1,
+      "07e64c43acd67a5520bd05d88257c88334bc7232e3e22de1ba649f2324962055": 1,
+      "c0af4fbbce5358950ceca43cd888104f556e6f51047ea49927489f8f39fb0c64": 1,
+      "6ec757bffdfd3e066e6f3d59c3264b8e0c23d20cad5fa711b9b1dbb437fa7a64": 1,
+      "b14ac7f82edbc0033c9d144c456803fb4a5199259d4f40643aaf046b7fc18276": 1,
+      "467813eec1da7465b8eae14a8e9cb0ca6173f7d73eb36ebe72e95fd9feebbd24": 1,
+      "d31208c29326bfff614df49e85ceb5b60c0fc72c618d92909e0d57dd081b9a59": 1,
+      "e59e18c357c8fcd2940fe6778d19b9e74dc75929d5642963fa1334e4c7725cfa": 1,
+      "37e21d10b87afd49e006e5a210fed5da7dc7110f0c068c5ff94c171bc0646924": 1,
+      "49213cb4c621b9586287f40957ad6b455b94fd696017c0a44bcfbb4f6d2f0999": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCDispelSelector.h": {
+      "1300d96b18a22c6e8e3cf1595d381137ff16dc353f724eeafbfe9d8867f0b76e": 1,
+      "0e888d15f8e9c44aa9d8c9dc65971f6e3230da5a4ec47cde92eb843b4c88ca60": 1,
+      "dfbcfe16d6c40f3ef29d6406af6688ac64ebf6491d4067ba721d52102c083d38": 1,
+      "26d72bcc532caa3fdfee74990744c147b82d343dae75d217cc9b30aef8c32a07": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCSlowSelector.h": {
+      "978ec4d6cc17b380c01aaceb4621fce54be4d11f0ed5078cd941e63b563a86e1": 1,
+      "b1b003b161e49536ed73c72bc74a541df1535aded07ed015eb34222325aa7fce": 1,
+      "4191ba6412f7ff31a4fb00e863bef1ca1982bd68e69d812eba33d3daa6452cda": 1,
+      "17adb183a58d2f0dcf3b5692874126e456b1efa2d35102556dd8b7d99ca37c36": 1,
+      "ed506e4078dd0acb50ef99527ed8d39fef65a4c45e1644245860efffadc392d4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignAdmission.h": {
+      "c3588a437784ca7f0ede8a6604c30fa29e94360e9cd604779f6fc36550c7877d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignArtifactRule.h": {
+      "1dce79c9481789bf34f11b46674349998e5e737f8970f26c0a2d8052b70e1f4f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignAssociative.h": {
+      "f39104d214d229fc1ae3d1ba1ec30d882872192596443fcd20fae277a5745eb1": 1,
+      "0a39e48463402873c125764a9c3023d80285f58c893a23024163f5530a3ec452": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignCalendar.h": {
+      "3714b65857cf9ed1d95286e04fb531c231bf0b424c62577c5f6f1e204d5c9055": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignCalendarJson.h": {
+      "29914cfa9f8d98378f95abadb8fa912b18907dfce8415f52959c47461a0506cf": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignCarryover.h": {
+      "f8ef01088b36a9807a5e2ba2aef7879b5a74f8d09e17c795cbd614e185dc1a62": 1,
+      "2cc1e750499b2f8c30fefc97d9ae9a2a011859ca873dcb2f922c8d24cd86822b": 1,
+      "828ce9eb39d78ebf1e91b8a34293dee66ca4ba675cad2ff5e48681bd765890e6": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignChanges.h": {
+      "393226100554c9f3ac2dc3cbe264c924b5985fab1b3e96886defba246d45f8e7": 1,
+      "9fad722ac4fe57d4072da4296bfe9762683024c5cdea807d92ccf924371df275": 1,
+      "9eeceb25016a03d73a2a5b1e4f08b016ce12198c5fcc3fae85303989d63c6d76": 1,
+      "58d1a2667539fdbfebe0eaabacd030d90170ed5052584ed0389b2b928e14958b": 1,
+      "34bddb66b69b348087f9e9d0491a05b6dac72d512a38a6c26879ce89fb19052f": 1,
+      "22f92c571b53cf17a19ab994c2ff4e20464b4702128ffe3f1a66be5ae55c9dc5": 1,
+      "3b779a621b79879f91be801f85b1407cda2dcdce0d1f9958e6dd832de95ac0b3": 1,
+      "a0acdde9d7d17b0241a8b24e6fc6ef80492b1006f831505f6e5029ac533d1fd6": 1,
+      "97e158df37dc2780a940797e92f9b4f99ae299eb3d2610fee4af3fe5df2b24c8": 1,
+      "8c8be868f92b670f0a588150eb6b0f25c4d880972489d431382ba6fb656f471e": 1,
+      "8b58243affa46dd7b42978de629411b263dc0787676670f6eed13f26991145af": 1,
+      "8fa95c4dc63eadd581f15d28d7fe38c8bddde90dd5109866a3217a466b243819": 1,
+      "e96d44dfb8017b5f424a65d14a3310197d7870961d624587d0be3bc5382ddb57": 1,
+      "92e2f8f0c95e87c8a4e92105a2d50a8b822b8e45127cd5170008913f6bb3b08d": 1,
+      "33bd2754cf4b97aceef7b4172d86396e51e604dc1e3e9986d9f62971d3c8d642": 1,
+      "8ae7f2db0c0d5fa89a17a1d4f00eb07c9c8ff86dbadc180391afeab477128fc3": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignChestRule.h": {
+      "c2c537a035580c861fee837a8121f37438580b24c4725a3739d341e0350f5513": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignCreatureAttributes.h": {
+      "7f5bc9dccb9c3391d51050d7e1ea55131dadb5295531d741aa68da422b120374": 1,
+      "4bbde21b11377631d2766f1192b39a7bf208e9777d4f185decfa9a3d6f6427d3": 1,
+      "5d4805b9c89433fdd8442d05a7f3c6f6b87f0fdbaa5e80bcc8ee2f53bd4c880d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignCreatureCarryRule.h": {
+      "9a75ed7c95839493ae59c408cc1becd12145fa4d6d1ca5852468783583dc627a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDemolition.h": {
+      "51fc7ebccfa46c8d6f1dc4740a23fdd76a4dea66d845e86679a7800a84593a7b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDemolitionData.h": {
+      "b4018f7363410a31f709bc178d895062453fe803d104d42f038b779a0406635e": 1,
+      "637d0fcc2d5be063eb8a4cc7db569c170e19442584d2d3ace1ec76d2df7d71d2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDeployment.h": {
+      "0958fcc440176f0abcbc0fd72fabfb932570405f9389d461b7ce4622566348f4": 1,
+      "b107035078384e66242ab657c00c0eaf60b0f01450715bb4e843f1260d3dd521": 1,
+      "6e2abe5014bb3487030edf026d8fcf49bcc85b71be57e894ccccd3cbcb6f9b56": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDeploymentRule.h": {
+      "c08e3ba726a84fe811a4230ae618c2860cee4fd19a57b7bffabde01c0048dac7": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDialogs.h": {
+      "f520ceba0ac521035162f615cf0b753fe8e392f78d208d515e1b32c622b202ba": 1,
+      "b8ecdd03e960fdca2c409b20c608f582d12a4555abf160707ab6e3dfdd17f25e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignDrawingDepth.h": {
+      "0a455e2ae94c683c0a2121ec190c727052e9ca34afec9fc4cf35979e12761c1b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignEventTemplate.h": {
+      "74da99cd567cef515410f5f3e56d6a49f091dafe2a5124a1213ca9cd83456dcc": 1,
+      "54264a341e73b1cfcc8d0ce7a7dd79a4a1348c69919f8e2f36a5bf19cfbcddb9": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignExecutor.h": {
+      "a985e524679d67feb078cc97ef45359785d556fcb495cbc8e886d57b77f85369": 1,
+      "b6dc07419f074456d98b62ecc6fe3daa7d5f44aba14763d37c565f51971204e8": 1,
+      "22893474129cad2404ee03eae2166877a42f78a0497713ceda39b875d2effe98": 1,
+      "ed553f3d6ed122b1a6bb8f915fb308e6d56918de054d515646d30f3b44400b7e": 1,
+      "b97e40817a7067b24a58cdb64c3af913c8a6075439ca5167e6ead104d240fbd3": 1,
+      "c1770509b6287c2bb9c020c98ccaab83e8d8758dcac462829c1c310bb323898b": 1,
+      "19ad6069dec0f7111909e91a683fa222a8525895bf7a46db05880f2d79999bf6": 1,
+      "2eedb39c4603f7310e4555b4ca48ea2069333e8ed944a2a3696eaa9d69f1bd5a": 1,
+      "871c1eb523084434cf722d78c48f16837613433346c5e88386a4a2340824d564": 1,
+      "2f2cf95b7a18ca682f56db86a0285e43a4c9c22922a3004c9715e68a04fe0c1f": 1,
+      "f528895954d08e96dbf9b971ab1b987eeb2079fc5d82033bd0b633b21129f4b7": 1,
+      "c793f6872dc4c8e608af5606ff6a2d188c8fa12ef32dbdfd36fd8cfbd969a123": 1,
+      "945d9454b8e35b299e6a94fd98f300b8e5f984d2c3318d2058b8866d82c3d34c": 1,
+      "071a613b09c00a5b86d1eb78868e2b7b81cadd49fc8fec522e65b01e6bb5918a": 1,
+      "0f56813d909e93a8a22155fcc2a2a4c755a8055ba2ef66e1c8f6f1cedb97906c": 1,
+      "ab227aa686ea13d0dd15e183d6a2922dfb656ac58d22ec951462bf3f1c8602d1": 1,
+      "bf73fde9e5bf06309c6626fe5b7e309bd25be9f0c37611192c9248c98c0d5cd3": 1,
+      "83e50dfd2d79796ed0c3eb0e8f379fe62b60bad82ef01fae7c75d0aa34729901": 1,
+      "52feec7e6d6d03631f4d42d8dfd420fc3bd275b9375c63850b58070c04077ee1": 1,
+      "05ecc368d300f2736ae1536ab7ff68e0ac71d2da8349b10a9103d598d41fae58": 1,
+      "6fdc72ccc2c86f25ce29b792c1fe53350d165b4dd9be0f5e02c1e2a24c032453": 1,
+      "081b63109cb108b4a9caf504e1c9ff441fed0bb581dfedfedb5d953c8b0c7974": 1,
+      "b6e1a4563112f304212f3aa3a3c609fe6f46ca21d9d3bd3777c26673bf80f2d1": 1,
+      "28fe0ce589ef3ecc8672ab7322403075da6397bde9da65acc9692b9af6e0d56b": 1,
+      "d220048cd82ae801de41bde13aa6ab9cbbd460a06ec334e44a4a4e8f268033f0": 1,
+      "0a5eac2729a95d7c4a7e399b2e6453b05cd1148574f82ee06277731b2d83362d": 1,
+      "b23445715ca9e1c159ba688eb874974b80168b65bb1cbce5219947eee44774cf": 1,
+      "d15eeb076b9947e4c85de514d6feb9ef59e6f924a6c8bdde8690453ac6916f9b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignExperienceWord.h": {
+      "f1eda02ccab2a7c30b7d241ba6babad52da46112312d9912ca64a8e52dbd119e": 1,
+      "22059c58f1c71f370935a4e32dcfbdaf836d8bd936a9735632193cb97dd5220b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignFire.h": {
+      "f9488af9f514257e1916d16b99a9b39f80093121748fd4b5488bde228a5f2064": 1,
+      "4568f235e718ee441ccbb42162c1b10a631c9a17baa87e5ca050a692d85c029b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignHeroExperienceRule.h": {
+      "59d440463eaca068d9ae53396f343be7d24a12123f824488b65ef59352d7532a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignHints.h": {
+      "9849226afb14f146ce487c1d00e6495317958d886c81cea8ad892407da57202f": 1,
+      "cb01b349ff8eaeb56a2a476337a8f78c4d5d60b6fb7e5315fdf07b079d288fe0": 1,
+      "9e09f8d1f816da482babac8306da63eeedd2b3194581c00d534ae39009930b2e": 1,
+      "44bf126da1b7f3e34334b0fd0e87d98c4fe0c904fed062c5562a228f60f6fe30": 1,
+      "0fa208ad4d602e4020f6c960af53c89299f1ccd57c11d738c3ca3fc47cf66b5f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignJson.h": {
+      "fee6722638fec41b27cbd882b9d4dc6d9c8e4411f9e26583ce4e1f3bd19bfb0a": 1,
+      "a1ea95b4bbf09d4ff858772740b4d01a46a5ab58e824d5520d587229f1fb074b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignMedia.h": {
+      "b7461e073747be50153a90e7dbdac3ac6b3c3e13855e800196675ccf1bbf687a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignMetadata.h": {
+      "fe6ec65af2063c781668f8db38516c392ce82ebbc7f9aac8b8981419d708e552": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignMovies.h": {
+      "f57ee1fe068735b8bccf6ac5e1861dbc626a75b8e3ccd9a3a7423f0454d4de23": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignObjectAccess.h": {
+      "656c7c5a4f7b9fb7d8e3900bbba9c446705519f42d89a43725a9cff158baa1e7": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignPictures.h": {
+      "54cc5660e39f2442c8de3067faffcbbb4fe8f59368c6fc23093892cd167c20e0": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignPortraits.h": {
+      "34708c6fafbb7424049a45ccc5ac7a2a8318f43342396e87307ebf3705281236": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignProgram.h": {
+      "a4a17d9c5d1ca5d1650562d2dc478d1e4a7cfd37d88a3bdb02afaf59e82940d0": 1,
+      "b5c3f413bbefb952cd78e0084e957d705214cd8be4ab2625ec75ab01f841f53c": 1,
+      "ab08a9d6b29e4cfee5ebaf5236b59ef06a795140e9095497ac6e17029b73599f": 1,
+      "aa98d7b6118640f63c1ceeebb8a5ca8711826fcc48ef6b89df66ec45e1100d33": 1,
+      "c676b013cecc0215f327b488e53b013728b0e781abd421ba01dbd81d69724b95": 1,
+      "a873f006628d32fdd1543e5c415f49ccbb63dbfb72d8c3058045424a9c1e7f05": 1,
+      "d9a83da324845249c9ad396a9b3cc1a3fbd645d5bc2d2c59041741e5318a59af": 1,
+      "2b677d7585630c97bf662a3289929662b0db1e60d5ff0c69579d0314e8a69745": 1,
+      "a4a38991ac1247abcd3158a697b389251ac925ed1513b3145b72a3e6c9a151fb": 1,
+      "b3243846fa746b509625ee735e599e2ef80e337954e0eb4e2732bbe1e55d524f": 1,
+      "ce783837230c098cdaca72a16238965c31b7f85550c97b403819e99e19b3500a": 1,
+      "0a05826b3a4e9824dd32c77fea93cd2f90f48f0f03ad6fc99e0c49025a7f1fa1": 1,
+      "dcfa64634d21e98a61757087d071763f5b4c6a361c5a6ece0870ec9c80eb82ca": 1,
+      "924aab174f86f9c6c402c477141083c6bfe17041286393986b364946de458f30": 1,
+      "250926dcaeb95919075e1ef3f0deb19e777cf187c453322fa46622c8e95fb021": 1,
+      "b77380b1f99c9952070a58f88f07d6d30e631418f3ac12bae5c38008b0b8bfcb": 1,
+      "8b1b6002eb07d57f808c936859ad93f42eae9896dbe663a8016be958b5ec77c5": 1,
+      "7cdcd6a87aa460b79ccbff8c7d44f3fc37d9c3a287a44aae5edb29d89a431ff5": 1,
+      "af28a352b304df73859aff3d43c79e26627ec63d98b35a5d4a78050bee4009c4": 1,
+      "37af0ade6a6caf3d0750059c143a6934f75d158ae369410abf6d3a2d17aaca1f": 1,
+      "52fb7cfb7816968181156995bd6cec168b9dad797891594c467e434d649f07c6": 1,
+      "786a1c7cee03c3bc31c48180f8e081d30d996862915b22e513d5048832c7db4c": 1,
+      "cfbd54b5c32b19ae7f192652407a5fa422896aa887ab42ac1e90269611011ed6": 1,
+      "d1b1852b04c6d408389ea3bad10c7d740178220eafee8d6fda0e4ea0f6df113b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignRemovalBatch.h": {
+      "5682e2c0e040aa6921a1e20445b9a366bd6b478aea9802953671814e615af558": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignRuntime.cpp": {
+      "8c52be04da5657afab90dc639acf130a3943bf4f63a51927bdd2c6c1dedce47e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignRuntime.h": {
+      "8c52be04da5657afab90dc639acf130a3943bf4f63a51927bdd2c6c1dedce47e": 1,
+      "95e58c293022d440c49097d7fe465894a71f3f10abaa23ad05c4dc51dadbbc5b": 1,
+      "755e83340b844a589b0078df85be2aa47e10df37f83ad363a1a1f2ab419954c2": 1,
+      "f77d56c16c061499024f5822578d62a13a5d08ad920d46879ac0e7f6216dc24c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignSlotCurseRule.h": {
+      "05012bcdd1292ca504b29f58aef2165d75fa3dbee0731a3b15dd12836f94c383": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTerrainRule.h": {
+      "1a7bdeab4a62d085309696d51dcf386d1909d3f52ddbd1844d930ec2ad249e44": 1,
+      "788c44b85d40524c53a0acf2bdb36c998b9be5f907b8694c133f93cacb22c3ca": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTimers.h": {
+      "fee8d6b1c16e65facfdfb090734a08e51721ed15a52c70b9201d5dbf937d1e03": 1,
+      "954d319d3dda441a2a1f42f64ea0ffffdde4a0638baeb42bfd7231578cec5294": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTownClock.h": {
+      "5063cd462ba90ad28d31ec8efc46553f942d19b9a7a4cb364509950fd1c80ddf": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTownClockJson.h": {
+      "c6194dc8af02a1299ce07ce9a4186fba0c38e9f2e5a912b447e4cfad7177497c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTownRule.h": {
+      "4dde2447ac5ec192725eed160becd941e997c3e059ceb5fd02a235ad0a57bf44": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignTypeHintRule.h": {
+      "4f5b50b473aa2c7c656f400a23162fcfc3066b3beaa8f41bdfd32986e990c6a8": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCampaignWanderingRule.h": {
+      "b796f9a865cac995f443ad5ad350838ae3b93afc13295d761a0008a83be6c621": 1,
+      "5fd1cb4a3e3265b76ebfd221bdcbf985dcdcf9cd5d61537693bb3e01ae709548": 1,
+      "1208fa3c7631206209dfcc291fba97eee7262f9a751f059030f604acd572eb63": 1,
+      "198f8a0b22c1cf942d55d8c7e83dfabcbc3e4fbcdb7f98bcc9655b706c751f41": 1,
+      "9fe7f66b6fa267f97fb6eaee303dca707418a44eeac80cc6c1b537190c2d3537": 1,
+      "5f2b8befd4f4f278001aaac2a08213cb5eccf5065ccf1dd078b3bb2aad905d19": 1,
+      "c81a0629b755eefb4e577496e1a36868b18876962eecb75238f1b042bcc1ce42": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCaveBattleHealth.h": {
+      "996df8ee028b602a45088228a5e5043e064ca7b89ef289e58eebf9740bad8463": 1,
+      "3389d0d1608c95594934231746578712e8e461b5aa5e3d0115d07029e7bbb1f9": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCloneHealScope.h": {
+      "806e18078ddaa66f2bc611691d703c933819c0270769ee1ef7318b2328692375": 1
+    },
+    "work/vcmi-wasm/lib/era/EraConfluxCaster.h": {
+      "c46f9aa120ab3775bc23d13dc6f1d395dab9f0d5f2fe1cf96fe7a17a13938110": 1
+    },
+    "work/vcmi-wasm/lib/era/EraConfluxPolicies.h": {
+      "c3a971439ce89223d6bb9c16e5541989eadea164b288bc526a9ede9d1cd94a19": 1,
+      "68546dc12d4235bad50a340004b358b0dd62e417db2263dd6a2f2bdd7ab775c8": 1,
+      "fd0cef44e938a2988b739c347c93bf1a9f0d2c3cf33a016847ec43b09eb86cb7": 1,
+      "ef3abd628cf1518d3b95859a525ade7d5fee0a13ac379eef7476a815013e42a4": 1,
+      "c1539a3dc4f358ff859b8693ab883bd7bd4fb98478952b2382f13a5dcc9aea49": 1,
+      "b91c3c4898ee4cbd5b65e43a557bd1be9ac6a97f36b305e14c5e2f85d27a1ede": 1,
+      "9cf68183171587829810f879b0a339434d7a2ad13295632e75c9eb1de04251bc": 1,
+      "d6651714fbc59d2bcfb3f00834bd62c4546482cbaf0ef3fbc1579a570c1ad35f": 1,
+      "a31037d058fbf0e8afb977c8ef02e15429772e31a687753ff0198361dab9a966": 1,
+      "4f49bdacfbc9b079dd64c5f6e2c177f2ad8227e40515bd45587583d7b4c4f838": 1,
+      "0ac1821692e1cccecea348c9eba6aa02db673bf5c26d4d8273c58417c348a3a3": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCorpseTransformation.h": {
+      "d02c92910e7d612a972895b5cc2f1c701bed8f3bf2d44fecd02cef5c12632be5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureArtifactMimic.h": {
+      "7ed4bf7ae5b80e8c0f6f05a2e6851c1e32b86fa123f84b526034d6d9f58cc7fc": 1,
+      "0f1bf6f1cb475ecee0c08ef1cd3b50db1ea3c183e8bff1b2ed933b266cbf7353": 1,
+      "313590987906d82400e03b99fe483a2ccfcebe2cdb5c335884e8a0f005ce5405": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureArtifactRuntime.h": {
+      "3777d9f60522b68fb15967f43158f8207daec7195c5787296b15b3d30fbc9368": 1,
+      "78aac3f86ac4c803618e25d321b2ec42c63d4e91eade6981bca14aa29b095077": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureLevelRules.h": {
+      "a91b861f2d3b03ade33dbe883edc4e17a3afbd6a390e697796b4e256a2629ffc": 1,
+      "26f19a8d9708894b2c865b398e8cfffa238085dff01b2efb78699ad2e21637c4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreaturePriceRules.h": {
+      "51920d0775cd9044f6d9b7e94229005f7e29a751c646c0baf0166432011b37ca": 1,
+      "6f80a4cd71fe3f68091cebf82b4a3e72810be4dba647d8df00cf16e5ff39fa83": 1,
+      "7724f419ac146a896de4a8ce6744eda540a90f5e57c9554ed16f528d0f8b5f27": 1,
+      "63d8ae9dfe180dd5ddc3820b8eeb576256e82721eeb7669e825c05a072c60e64": 1,
+      "f3e0f2b4b1c92ae87ac28237dad8a1eda5ca0682669baffa3a9bc30602936005": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreaturePrices.h": {
+      "654f0d897d0b7801c1fe3a2a521157b7683bcd88fbfa265c1ef43bc7286d932f": 1,
+      "c3369557c757c4e30609b387a4136a4b352450e84656ce9d3adaf5e0a54068b2": 1,
+      "9507670fa6c16e597d894c90e07c835a0d07b86060ef0754d8dd285c8336ba1d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureSpecialists.h": {
+      "f938d9c90066d02b974a08f9849619f9f3f6fdffabb9b95d86719a11af35be2d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureSpellImmunity.h": {
+      "897cbb68c7b6c4b4f1249d733c4f0c620b53ad72f687748462b2e35c23f61534": 1,
+      "9730cfcfbce8e24e1d061236b3b9c5d7e78d247ea5e51b06f978e640a0992337": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCreatureSpellImmunityRuntime.h": {
+      "7318656aa79c69988fe4b4e7426b5ff96ccf662f183083a9ed015c3a95d6e3fd": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCrystalExperience.h": {
+      "4fc42b5bd2ed88fcb84e20269bcc71278294e4f3a4476f1ac44b3213e1ca9076": 1,
+      "47f374c32f92f6de2bb9b111235b00aeb6a0659a146e96c643104a617ede0f09": 1,
+      "f32da23f42549317717770c6133d573efed9bba3fe7e331ebd295d3a2017ec77": 1,
+      "2fb17669bc2f448d7bcf6b5fbb14e201c1be07c3d66b1daaf9bac4f03c9e6d7e": 1,
+      "c90a262eeb6b45b3c096a61f7716c58d2b9984441902fb1b4f78dc720cd4dd80": 1,
+      "97660ef6b12214d6a99b52ebacca50bb6962500c676a1493b970db32eddcb969": 1
+    },
+    "work/vcmi-wasm/lib/era/EraCrystalExperienceRuntime.h": {
+      "e0bcc373e3b50c263bbe9a9888489fd228ec3c6016a7a194e073488b6128c770": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDeathBlowChance.h": {
+      "73a709579fe4d8d871413614bfae1a9dbc465d2a62d4a21cd5fa64efd4bc3978": 1,
+      "3c08674ce3d2c6f637a5f70eec14c90602edc62f67a1f7e51149959775303ace": 1,
+      "a50887f4526c016d637b6f6430a9f4fcc857dc588a95519a3169b9d39ba414c8": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDeathCloud.h": {
+      "3086f3b00c5f465a9157c1942257a6714c94fb4e1f82b0a9ffe4976db585dfcb": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDefenseReduction.h": {
+      "75291233daa0920c613853c4d2f722af38198b21de89559980afc36a51c71cfd": 1,
+      "043acff51b0335233d74351cac37465403d1442110d820d872abc581f62f24d2": 1,
+      "d5d3bea21d790d9e323245ae5bea6e730ce435f63f5a76a3f304dcbe922339e9": 1,
+      "85d01293952a796d4fe1735f526739a66614329a0014bdcc4242a2d0446ebd2c": 1,
+      "6502d88a2fb8c6492783a26968806842c86da1c75ce9702fde64b5bce7f09f82": 1,
+      "5b3236476b85040d395533cf1afadbd1848f77c5c16a5683372ed7cf342ac886": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDeflectionLog.h": {
+      "f972f1b326345c460f28304fe83bf445dcd2a76a226cd9c50918690bca09e4ab": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDeflectionRuntime.h": {
+      "2cce510ffdfea3254a1e20461ae951cb3c7ff97c20bd77a064abca018b73e7ec": 1,
+      "00de9a3086847ff13d5576ffda4f6023f940bb7164fdaedb6bbdcecc22435084": 1,
+      "3c60aed549c7488fc859668f8719c95ec3c315da6058888b51a3b64233891478": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDemilichSummonRule.h": {
+      "7c633ae0e3d0d0bd8995dccb8311a3e5812d4d08f4e92c453670db2b2631c617": 1,
+      "4656645d1d447d6884be3a2df6b28bed5ea70995de16163d9eeb1433ea946506": 1,
+      "3847e92ccc2de796cbe3aed12f3e8cee80faaf8f7452c6aaf6de4488c33852b6": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDemilichSummons.h": {
+      "c5cbdf0a50a39515a41952dbf3fd1f4ba9c612d0e491de8fdf43e66a6348cd73": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDirectArtifactCount.h": {
+      "f12779aeaf3744a4fc8f9bdb1fa0154039412d01355f7595e3e4f93ca69b0c36": 1,
+      "a45f9c4d4859b4508751b7c3fbd9c56132567cc4194af1f93650e76abc5a624b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonFly241DispelScope.h": {
+      "0d5c9c200c7025979f73e5549287d9b19c850d108968631beed84243cd9cf5b1": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonFly241FrameRule.h": {
+      "83d0e5c8313d615787dd6144029a0977e93fab51aeebcaefadb71d4d840ceef5": 1,
+      "fa4d1be71efad35e8c2f953fa4800fb6e8e555343d8281fc049023a7c6223ce6": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonFly241Rule.h": {
+      "91a792315007c0c41769934b771001140aa4114e119aef02a5e0135a35d7b842": 1,
+      "2fa3e76105d227c697f7d0c31925654e9f733e421a04e7f8893c16a8d9d90606": 1,
+      "12c4fa8214d2557c79731a9e4b578d0135c70b3d07ce1599e11ce700b8c018a3": 1,
+      "be1776728ec3b0169d302760dbc336002b66e5c9caef2f55aa00a23f281ad393": 1,
+      "f335070e453351c8345b8ed77aa8fb5e285208cc106bdb540e6fa426f6aad717": 1,
+      "a8f96682ac53816a421397350150d9fa7b49a6195c851955bf401e284e5b6c15": 1,
+      "ff71301da48e2f15ede50de3e206330e65565d86adf84f5e2bef95d52ea31f29": 1,
+      "bef9be4914658439c2c194930134e91bc3f8f00cf7757c91ea52db4e43d1ed33": 1,
+      "8a8d15906c8f59217f35769d000e3e0c3916d85a3acfd689148f7c1752cc198b": 1,
+      "d61031e4dc495ebb2364f1e7fcb50025a9a47b40bef4c4f64478c01e1916e68e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonFly241State.h": {
+      "cf482be00f6e71b89d2f70a968e465c26b70e3c69d14aac587c707988d8d8546": 1,
+      "ec5ceca6a8a0f71137b250500f3e8b54ff6a3b80815b8c131336889da20fe987": 1,
+      "552498ba27563c38daa0bccbef63fb91a020ce7dc6387d5cf9606bce7ab6ad57": 1,
+      "a7c2265b51c26f1d9da1b85ed95470f9607b439d1e8155da1916612bd879ae2a": 1,
+      "e9fcd4a4ea62eed16a27ed6bd12ad9aa8567cead5fcc3b4010d092b98ef07430": 1,
+      "5790c297bcae89e33d0fe89417b040efd8b7d290324c2a433242369b47c65996": 1,
+      "144a83d489cfc5415a28e672b894e106168c956355b35f789af2b1aecc6ea4f7": 1,
+      "9effb2cb70352e9e8d4a48471153d28991dcedee1b9baf1579e2c1c4c6714278": 1,
+      "eefa1446f4abbeaa88212670fdbc6fcc2f72fd03475414186c0c8f71ca6635c3": 1,
+      "f58d3310c0c370c3072c54ac43eee913376a0b436e1f85f833115165d02330ff": 1,
+      "4d68573630ee05c065e59aea37c1926d29f0d3caf654fe439fbc5533c83cf3fd": 1,
+      "fbc8c32c07337a805d49fbd25ddea977ed096e6faccf2d15db810467a60213ea": 1,
+      "6f4ef5aef9199636bf3f205dc16c7983e18315c5852cdbe7678eee6eb06ea8eb": 1,
+      "05e9da395f28652d1dccd923e19f57658cc56014d96a3f93e301101e6f2feb75": 1,
+      "ae38efcc6cef8d8555d064f3ec10e976d6f976e577c39b97615f8323a2ae720a": 1,
+      "67fda04f9a81167124c6910cabacac9d44fe225027b2e78bfc22dc92bd9f275c": 1,
+      "a4711f47aa52e298b082d56c5d687724b2730ba8ed7c04d3ace1a9e417564446": 1,
+      "ddfa3bb1e742c12b30a4613935a5793a31b0b427c5aab25c11329a91c52d931d": 1,
+      "e75d4521ece0779fdcb36eb32bef17ff8943b9c077d5eae64a8e2dbb6ea35cd3": 1,
+      "a6388d49caf5d9be1c7a1c1bc5f07482c714c7e4af3693b1dca9f821f1b1d82c": 1,
+      "1bcd64143df9b69b35b3c2c478cc5f16dd99ff716923b5529d2f8ac7f90fa57c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonlingEvolution.h": {
+      "1aba413a77ae1a41a8f1e60105b60fa8cd26ac4225c4db778b00ba36a25e7058": 1,
+      "9651ef0b921a505a0497478b623e3ce75cd34d54b7dcf90c37a3ebd42396c679": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonlingEvolutionRule.h": {
+      "387d1d2ff3966aaa7ee89e10ea0624eae30cc4c74d14e71f1a9f70991f2caf74": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDragonlingFaerie.h": {
+      "b5f99dbaad77886b70077f0b3a45975db3ad80d02b7bc3cf46b23fde5f271a27": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDungeonChainPlan.h": {
+      "0952222ba56eb4e340e4f88d3ea3752559bee7b25479ce6bb51fab88bf6a4768": 1,
+      "d2dc4a1191d95c4afcd1db3aea721a1b74b94be5dd87dd98e196b3aa9a797b34": 1,
+      "10a7385d90c4ab0a29582c8f318b39d8decceabaf8f586c29ab8299668f591ab": 1,
+      "81ff6adac8cbd11b7b15658edfe888f598aa34d748bead588f610302e21695c7": 1,
+      "f8d174741b5d974fbe37d21f1f3c62c02df6ddcca1e5699ed4eb24ab4fe0fa9d": 1,
+      "a3dc4ee725eda2103f74b1062c5a01204069841584f69fb311a72156fcbfb7a5": 1,
+      "6475820c1b661cdd2515fdf40fc79a60e2a4eb1761e7de3f0e7c5cf27badf7bc": 1,
+      "57240f155f89494db246953afe581a0293f4683ae910475fb1dcb1df9ea22992": 1,
+      "bf116b1ac1df122130de7f6d799305da1d8eceee214a72d27eff53b03affbe8f": 1,
+      "d32a3d0f62ff0fedd026340dd0122a6e46f08f896a6a8aad61a69dcce8d55aa7": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDungeonSpriteGeometry.h": {
+      "b9940baa904b5add9d1aee64a62ff2d8d9228b19aecab820c52b22156619d13f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDwellingArtifactMimic.h": {
+      "1ff9521fe4330ad02b0496b30c99b76eb69288ed4e1685c9aa888f26bb1ec5c9": 1,
+      "080e82417950c2c6dcb96527d3bf2ae573ee0a02bf553887cde6176b2f6526be": 1,
+      "6c689d930e0c509be976b86f1f16a2b29533f27a048fcca023b0f811d3a33cba": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDwellingRule.h": {
+      "aa01c868bdd86f802b204a81b6a4fc7991177451cecbd3834394de55d8a98f6a": 1,
+      "7e296fa4ed0d566fd4ab381fed29779401330f0f18cfa1891ab78915894672fa": 1,
+      "a44e6401d33ce515b6a4469539f0f08c3b0e07d5ec57f9cdee6618ceccaae569": 1,
+      "3459344e19788a5e561050ec9eed40648b1638816b7a0b8594c5ae3c57e15f23": 1,
+      "9b795a7111965c13d93869a3c0110e832ea6fe5cdb1a3eb937f4508a8377a6ec": 1
+    },
+    "work/vcmi-wasm/lib/era/EraDwellingServices.h": {
+      "3f6cfc41f4a78c6993ed6b4918355ec4b1a58dd74f465f164a89ee00823888c1": 1
+    },
+    "work/vcmi-wasm/lib/era/EraEighthTownSaveCompatibility.h": {
+      "114df6bf08521b38f62ac82d695c49fdfb35c8713319693ff921b64ea2ccc3cc": 1
+    },
+    "work/vcmi-wasm/lib/era/EraEighthTownSaveRule.h": {
+      "41938eb22751429fe5357dc1cddd6170a52367f23a80d83d17db1a1024da3095": 1,
+      "6117d1348a971984555f7b023255a2c740f1b0aa398ac86788937457479247ba": 1,
+      "d9998e1042279622f2a46f0e0874d75b4b16e80aebff3c5eab6b618297d03ae3": 1
+    },
+    "work/vcmi-wasm/lib/era/EraElementalRing.h": {
+      "da82d28545f1fcf9d8c690a5a4f12416ffc027d493d82b6060877764317dc166": 1,
+      "9d717ca1b0d244785bfa482e5eba9a1c3fef58cfd7a79d441aac39f6e8fddbab": 1,
+      "b475b5c072f1be32b7ac0937dc81cf40fb4ccab5fd6ec5debe43d4050117175f": 1,
+      "1109c6fbeb9cbe44596eade9c681c99b60bc8d2f48ac77eec0c02b5ff00faf7e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraEmeraldDamageRange.h": {
+      "54028d57abf2d998fb69177bca103e5b124a90af8c358d13423a396b405367e6": 1,
+      "130d567076aed912954cd0cedf00b18db3ae718e90f813b881029c634aef660f": 1,
+      "d7c3124d9d64408e740fa055b8682030304460c903d004eceb8982f90c89820a": 1,
+      "97dc32898497181ec0510e854768541f6effd1d0b88f765ae1a4da916b1b2d4e": 1,
+      "dc44229ddf60bbeae31ec2796293c8fb488ab960bc5fdabec87ba786ff91a31e": 1,
+      "25df935acae0f2b61b8fa730e7610704798cb0e985f0cf8d698e662d9e789511": 1
+    },
+    "work/vcmi-wasm/lib/era/EraEmeraldDamageRangeRule.h": {
+      "79a2f3d841ba3807269d3f6365dc792b7be531f899fa10bae989973147b1738b": 1,
+      "cda6288b667bb88a69042fe1f3c194a97d53a49cb6e60a32a0fb1d75a03f4301": 1,
+      "ba4cac6ebfe04bb548bdede9adb2ecc5f30bc41ae5e0cc18fee16c0b71b54802": 1,
+      "97b0826c92753b0a63fbb04a7971e4cf5ca8e6a19c0f518580afe3d2f0ee943b": 1,
+      "4bba1fc2279e5b82d24d8a2b783efb7d38d0f198f6f7589d576483d79d70e4bb": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExchangeCloak.h": {
+      "172f001c14798a8206b73043b6d5fde5f59eea5c39039c8da191355e34a05f28": 1,
+      "3dce34d919eeebd62ed88cf148d6cc11647f6c13b5b3689e98c3aaa04694956e": 1,
+      "8f0b9a204501d94960fb17d7b1b45ebb7f14d8771d460145f492b9f5915b44ce": 1,
+      "71d7f0951ac1e9efc01ce95d41342eb58cc8179cea7fbb50654d4abc1e739ede": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperience.h": {
+      "2f6d47864035ea28f4b46f5a7bd227bcd1585fa393086985e8accd932522547b": 1,
+      "e9d33cbc5d71e2cde1f2939db22408337b458af8dc162cd5fb4b4c0a5cb41d43": 1,
+      "8eb9008ce0a2ffe0ddde1ddd75f650899fa8b550c95cee27c369d67c381c17da": 1,
+      "4f78ffab4be38feef592b7ec50521d95c8b05eb705c223d754281b11b8e40249": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceAttackSpells.h": {
+      "46e24f4536d1534e517b79eb20bcd0c5b1d5af7f6e12cfde0392cb5bd5071df7": 1,
+      "bfe334609901fc1ca0b224a3fd30dac45dfa50f83d59f4de2477603adee234d5": 1,
+      "ef1feb84d13c8a987383634836312a9e6b56f225fa292d13ec0a632c6122bb6f": 1,
+      "a4118a1fdcad3a0ad1efccfaf70a7a65875946af118a27868c4a0dab9f80c91a": 1,
+      "822b25ccfde01478879123dc4cfa9280f67db52c72021ad0ceb36c33b4104772": 1,
+      "4a69ac297daeab2e833a9bded3afcce0706ee0844d4d55a871b13f8b5c8c15f4": 1,
+      "fe571269134a18cb6cf9a3d7069a0d167dece87a81494e30a603b91a34733395": 1,
+      "ff666aa23fd1ee4ccc677332fb06b91008ffadacbefcbb265ad1d3b272320b30": 1,
+      "4cb394b48bdf026af75ff68654d505b1b06f897054b14bc83a3e7d467411f5f4": 1,
+      "fd3509c436bc7341bee536b992966e9f77cf1d4a44829362aa3f45ff4e9e3ba0": 1,
+      "3d874d0913f0a7d7faab6da85124f2a3329500dd01a73326a23916ff26c6a029": 1,
+      "246a98c54ff4fd23b852a3901b958e4475512a961ddd3abeaf83dd678ea52b89": 1,
+      "16135c9d803c495b7ccc98bf2e106d3d387e364870de6681e39499f418b8716c": 1,
+      "612fa7383fcf52dbc65a28d78309e9772c15b5bb8a75a16703f6ee8931e38ac7": 1,
+      "a2540aaed35c073cbaeab66a0974e2d05c74232eb11ec37a3a2e6474f2f8056e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceCastTargets.h": {
+      "3795d576edbb4a598a96ecfa6bd9bd6a3aa15dbd33bd5f31260b7e0edae163eb": 1,
+      "0774d4b4fd619ba3eeff5257dbef1c70d7c3c9b03d4e8d938d2e9e74ad4a44ef": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceDistribution.h": {
+      "029f816ffd46d49fa0d4846ae8deca93f8a7955578d6eca3c6d71fd766bd5b08": 1,
+      "f9f7ba9a798fe55674cafaa5a1c6245bd7dad20d1ffddcb89591190d269a8a3d": 1,
+      "4d4713fb95e45cbd67e82483579ff90ccdfaf85db3b5623ef667ab4f1f37ba41": 1,
+      "ea9a29bd54f5e2d79e24007fa3c17bd1efa6e40558029431adfc5c45ef218e9a": 1,
+      "a0bd0811cbc2087c2511bd16a6e39b13940c2334ccab641c5ae4936e24ee86e5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceHealth.h": {
+      "9bf97ff7473515aa06394c5912fe8d2690383e7ad1609b4157b496fd54c3d25e": 1,
+      "8d16886f16264884a4b7ede1d409812fccb7fa226c6a6e38855c28369cd2f432": 1,
+      "5251d7073051d067dc30894c8b3adb6d6954be7e2b7b9c6a9999da355940b8ed": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceMagicReduction.h": {
+      "86241b6c6727acf8eaafec48e5c58b99812f79477b197f9e0658840f3552e015": 1,
+      "81bb513c180e987d8a23fcca65a48e11fe627a6f03adcc1ddb3da8a85cd32ce3": 1,
+      "222900eb128c67ae3e463fe3d72ba9cbcc866fbf5de1fc54a0f4f3fafec5d854": 1,
+      "fb74642d2fdf7dcf0b1e35311a6c14d4f6d8b0a5610a9b1597fd7dd4f9b0e7e6": 1,
+      "6103feb607df668a82661e5b2a60bce559e72d2b38704a562698b84c32ccef94": 1,
+      "1fb9a9ed579a8a29eecd3cebf2216ea995cde888c27a172b05f1ad5f6deb9c86": 1,
+      "bc03403d1918d2d872919df683bf777ddc5645d78c018d57dd410f2db9c209db": 1,
+      "3d5fee3f23cb078870706d60a9259d028c9d98a9db0167a3ee0552f4f775e68d": 1,
+      "af61be1c1186feb9736d209a029e97616ebd76f00851d8c500c0dbcb2cd4a83e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceMagicReductionNative.h": {
+      "58db02ba482a3c0be50c043f39adf183c6b2fb13283edb564960ad449a6feedc": 1,
+      "06cafe5aa1e88e1d33e6d1091a4a052959474c14be92825d12cbfe3ac1ef64df": 1,
+      "d62916cae5f81965e186aea61ea46d9da6b451c34887cd3ddf6ad4b2957f8b5b": 1,
+      "11cb6447116f933a4d32df854645b8be786000a0bde01dd1f2e5785e8004e776": 1
+    },
+    "work/vcmi-wasm/lib/era/EraExperienceProgression.h": {
+      "99623d3797d7b6a76a73cfdaf690909561cb200537d1974d6755b0751775a2a8": 1,
+      "8bfba634b3f94e46a29e52300495e7fd982abaa18b029cb4873a29082e6af679": 1
+    },
+    "work/vcmi-wasm/lib/era/EraEye278Native.h": {
+      "65ca9d76317b7a56055e0e43d8e2df13e438a821ed3057c2b98440dcac43e326": 1,
+      "1ee1ecb0ecb249539431e03d12e6c077af1e03dce71db8bbb6b8dce1d7d49b30": 1,
+      "557ce6524fa263f2e69858d40223d68f067fa6d859cde96331f45b09aeffdf7d": 1,
+      "78aabd9118dd8b46c4d4c5b1b4d418adfd3cbff32e66186ec890c673b5a99877": 1,
+      "e444b317ff1b69aa5c2da1dea23b787dfbff69f5713c135ad7df7e4406233030": 1,
+      "3c682e312d7ce8284540c0cafcd4b1a359200aba139e91680396f08cb122f10a": 1,
+      "c48cfdb0ea98389fe8c2d93abe6bc894e639d94e551fa824ab6068717e788c31": 1,
+      "d488cc06d1e0412c3ffbcadf0a15b8ecea25a76bee5fd5ded53dac6ee9b4ecb6": 1,
+      "fc41001eaada937c067646770333f231a5818b5af6f07fbb6cd85756e8fed022": 1,
+      "3cce84f23e46d8b36f79b6ea7ea6375ca3a2221f3b990a2acf8431d852fad8bf": 1,
+      "6a39f49d5b05250e5747406214e7f8d4299a517c8660fe0498a47d323ace9b94": 1,
+      "85cedf943c138ebd2911df63a2178860b48a1f9a49b1812503939313cdbe5118": 1,
+      "23b8b67083f203b6317aaa8e618470bf3f45e4e88610b636891883734a259107": 1
+    },
+    "work/vcmi-wasm/lib/era/EraFamiliarChannel43.h": {
+      "f7ede19d4f889276e62230c48011d24623f97705dd652684761d3b37baff866a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraFangarmHypnotize.h": {
+      "e700b56fb40916ed8cac946aac2b7049492b1ec7fe8cdf05503e3ed8e0da178b": 1,
+      "8dd7b1efc9d57ea2059a1581e77b289bfb3f0ebbec00c16b42d8e9df9bf8bade": 1,
+      "21770ad657a46a0a63080d86a487e46a0b019759afee17a1b7cb8e57631068d1": 1,
+      "137af5dc966ff077f8e875bbdd31aaacb8f974a3edcd4b6b414d04c96a79f76d": 1,
+      "1de4c8bcc5d970b07b9953c2866dc5d9cb51994ccf4c051b0bc20c8169c81249": 1,
+      "51a14ea6bc0762785d0ccad8fe997f6b5d08cc3b9c0ab8c51e3e6fe18203c3c2": 1,
+      "3b061b4db98f2bf6debfaa91f5d5c75494b0dd8c3b4634a713d854f3c605de07": 1,
+      "73010badb6d830c9ce4c2d87714ab4598df09883fdd51fd279d900a2c791b4a7": 1,
+      "4e5d1252f8c9157793bb67f14da64c1c6acabbec1b814822c198866b594deb98": 1,
+      "88612b1c6ca1a2f5597902e7f3e7300f33af21bae8b673e275cb79533e98aa68": 1
+    },
+    "work/vcmi-wasm/lib/era/EraFortressCounterstrikes.h": {
+      "a215e6c6a120774d7f8295b4184a33cebced58070a01066013dab7ec5d8dde21": 1
+    },
+    "work/vcmi-wasm/lib/era/EraGooseReflection.h": {
+      "87dc0c60317d413c190ab73117b9ff02a7d083b40902c6ce57c37b5957b956c9": 1
+    },
+    "work/vcmi-wasm/lib/era/EraGooseReflectionRuntime.h": {
+      "309a2c99a8fcc9ee5154ca43da242771412589f23da1deadcb4bedcfcb19d9d6": 1,
+      "6d4b32a0c6f23ac6f2e33cb1b9fe906e2f02ae080b6394629ffde3dee784a5b0": 1,
+      "3df9d3c50e6061d7684b31b3e8308e2265593e45fe21e9f133c562c5ab67d0f8": 1,
+      "171ab67998bfc4baff06195fdb1612ddbd1f99425f94d8d1a8112e17e425f9ea": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanBannerRules.h": {
+      "afdb32238dc94553ed8ea091e25b236a35b6de5043d8f9d80a60b89e37ea0ef8": 1,
+      "c1c7faf8d705e0fe661b9835fb7558c06d8f542ca9c5f720812d235d600c89e4": 1,
+      "d74ece5a91e84dac3213c48b6a6896aca7aa45cbf8c2791a7903a172a95148eb": 1,
+      "4e0d2fdf8dfa14de1c7dbe7be806dc671b0285e3065cc0c80f51427f1cee48ef": 1,
+      "e10d4c6f7cf1f92c166abca8f17018ad2accb3765fce9804e65263c9cd5a2594": 1,
+      "aaa647a601b10c0328877a3a98c22e3e6d9da7fe2ec8b8f11a92a921a13e870b": 1,
+      "8a737f1622412aa146690cabf6230c29ce800bd42b57d9273793d7521d90e775": 1,
+      "13994d53b0ef7838eccad5d1600e290547cda3ca0ae918cf72e9f2ee8275296a": 1,
+      "00340dbe6451353dce76bc06015868f510dc9f4fc0e903a6ed01e2e73e03caf2": 1,
+      "34918020dc27ba628a510b072dfe0c1fa7bea7369a30d215eaaf62f1ea098e8d": 1,
+      "cd97adef40335f409d47749f3e01f1e9fbe5b7f3e472ad6f9295a9d50fc51cee": 1,
+      "e6185e1202a36a54cd670124b7fb839ad3fbb01ca5717285811bea48647e83e6": 1,
+      "dad4bc0109ed1e0a08ac259788978af4c4b3c5269dcf1fa21757c8cb2e09d906": 1,
+      "ad088834f6acf253087034fb000fe52b919da468b68d63201bb2208ad6f97958": 1,
+      "11e5565114817ecdaa1e783be1c97175b4f697571ec48e9fa01ad6d7d0ff60ed": 1,
+      "c9f87a5e00ae5d65add060a6b0f04d956e48f20e5744d5fcac6c57889f6bd329": 1,
+      "a65bb7f6ff08ad2dde132120f812bfb956f544647235c51f804791404fe4eca4": 1,
+      "71cdd978e2c531f9a3b450f0ced221f5301e9fb22f190c173905cd73b77cb52f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanBannerSourceRows.h": {
+      "08925b303a0651677ea2e206e6ee92e37d91674ec83b601274727a09d46371be": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanBattleExperience.h": {
+      "c723ccf4825a374b012531a8f5b5ff78d5354ddd8f59d6fbbf5d5f070bcea2a2": 1,
+      "5fcfcb5c1f21967727e2dd4482058e95f3574b75d327b2fa5e7ac79a90fc533b": 1,
+      "551f10d931bacfd0321b500621e9b41022ecfa01aa247c5784d7c41d8ba6103e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanCampaign.h": {
+      "2a2e9ab14eaefdae467d12262ed604cde2718be949f5ef1163ea070e661c0a7d": 1,
+      "7cc7e8c38bf5d02f4817051308499312a85ad8db6ba39933637f1cb01fa50d86": 1,
+      "34a6da5eb468e8a94bf2ce5c57143e450e78bd435126e750130cb2afada80a02": 1,
+      "fbd3298e481c4ff1e396e4eb1b232cb35a84433dfb7f7ff8f5cf2cc73fbd95b4": 1,
+      "765e3a24aea51b12788db2270f56ad3807d7c5d43c7715ef79ae415b54c7da69": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanModel.h": {
+      "9604ab26950a17f2263bc3c70a92d568b24b77afe42f3b952d0fbfe8ae5f1b57": 1,
+      "729b83b8cb3a847bf8aa064b77d587c235eabb803a5b40dd669a083dc7bd68c4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanRules.h": {
+      "7268c23eea85ec677b3014d94b4fdfdf190e2f743ae22dd41d09d906988ebada": 1,
+      "76052642c6f5cd4801064af8f54cf75d393ef0fa24e329b73f4ed3c3b4f96129": 1,
+      "062a286ff4083b56016d1b31a61567b6914f84a3a5b5f574f60a7425cae8e701": 1,
+      "f42cdef30d3309e6d1c153250ec5303c6dfefd3ee1e2fa132233d56b2a5aad69": 1,
+      "bc4e7d5abc0af739ddcd272a643ab4bdb2fc0e0df1d98a7f2ada87df75abd550": 1,
+      "c20ec884bdeaff47aa3211ac1b800d7269c7a9521059e34d7b61d734721e6d63": 1,
+      "8e87c1bc8887fede3114239bedd1c3bc0a085f614a5f15534528ccd4da38f0c3": 1,
+      "565bc7ae57b521c378368aebb383ae31f6137dc22db9636116818ef513e4cd48": 1,
+      "4bb7ac57862c59413b3e483e329e8ede37172ec5d7f904753470d169bfd13119": 1,
+      "19fb359528d75ef27d7d14c3dd928966f371cca2cc281ba6bf1fb8cac483b6b2": 1,
+      "7e6be69af019cd0137d3f255543dcb392540d73bcdd773c1a5e9b20d1113227e": 1,
+      "7a2d5fefb0cda8e127c8bfe24b6944c0bc70487e60d85ccc470004909435ce01": 1,
+      "5aeeb29876428d6a92b7e4ad5629fbec7e903c7687a8425db750d5562ff511f2": 1,
+      "726e63d41886dc03dd1c7e876b60cdab86e649f5518beb0181d294cef94e8f1d": 1,
+      "bb98a60d3ecacdc56b573a33710e747445453daad0c15c5b8b96ee21cd3cde03": 1,
+      "4eb13d55530a7fa5c14a94db65edf5cc761e5e513e8c643e25ffc00be76c8d1c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanScalarRuntime.h": {
+      "10bb4e57b4c41476ccb01b3f76036b50cb06099b65863e7c0e5da0da752acb4e": 1,
+      "ebbd811ba5e0fc8ed0dccdf13a272e546884656ea647ae11b8f0a6acdb9d5d82": 1,
+      "3aecbde2be5e95ab69ac182d0db8809d22246b0f9d09ecaa6282a4cf8e1e3602": 1,
+      "a05cb567f6008beda6ebd42f33f127c313472811b60dd54020c31a1515fd2500": 1,
+      "d59da517afa4aa9b67c5a78885ac83f7eca4e64769f5de015e6d557d1fbdff30": 1,
+      "ec1f3bc357c0434da3765bac090457c97d04ed5d8bf6b00fcc36fc6724b962cf": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHenchmanState.h": {
+      "e02399a3b4eee7375073ae088f9e1e6822a16d1653362ab3acaaac9a9beaa548": 1,
+      "7df6351d4171e089255821fb85d1a22f73ed61b58e21f2e300392e2d16c7af6a": 1,
+      "cc08ad7817e3ac38b043015e83ad3c5260b6c6d3c735a0813b689f47a7666550": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHorn266.h": {
+      "303ddf2a9d0c16548983a652b1dea638edef996fe7832d6dcf182a527b25803b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHorn266Policy.h": {
+      "0d1e04d49edfce342674557c0d14dab86259746d476f7c92c78197f92c25d2a0": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHydraQueen259.h": {
+      "a7aebb098192f044a53d7646d23729f43d42c61207291e50728454e362619fce": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHydraQueen259Runtime.h": {
+      "d7e019d12fcf04c065208d89ec1fe8405c5148620781df1a28c3644731844448": 1,
+      "5c64505493d71a29a38b57f5beb3322d61b5aa67bbfa4418a92ffbcac2f742fd": 1
+    },
+    "work/vcmi-wasm/lib/era/EraHypnotizeHealth.h": {
+      "f46b551623be9a6b6fe70fd1647ae376c1eb574decfa85dfb7e1ed5478e70c32": 1,
+      "b8541774edf36403fb842d5bf51508d363a381f89fdc9c3c7ea5bc934c826851": 1
+    },
+    "work/vcmi-wasm/lib/era/EraIncomeRules.h": {
+      "053ed5394484797fdfc1bc716330338f1d9f84e82a8d21ff9a5f2de45da241ad": 1,
+      "8b137c32ef8421e89fd66c497c3a17cdfbf422f3a40f5f08c6aa0cddd4e03a4f": 1,
+      "d9a56e436be231c7a4f3bb362cd2399d8d6891c0b5a422b9f69fc9da7bf5a3c3": 1
+    },
+    "work/vcmi-wasm/lib/era/EraIncomeRuntime.h": {
+      "4c86f037fb8380945c20a7e996ee0f017dbf27cf41e4b484691020fd6a213a0d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraInterference.h": {
+      "5a37343ba3a2e91a901005e1ea1fa0a905c18b23f7cf998f35d336c9c72f66ae": 1
+    },
+    "work/vcmi-wasm/lib/era/EraInterferencePolicies.h": {
+      "a7457852471093cee063b3751192e9052f17556d3d59bc1a172a4d82f13ff2fc": 1
+    },
+    "work/vcmi-wasm/lib/era/EraInterferenceState.h": {
+      "9f520a7b046d892dd45deedf6f2eddea78bc8f781366518b3a8cb7f51c2bce99": 1
+    },
+    "work/vcmi-wasm/lib/era/EraLandingEffects.h": {
+      "e2858f6dcf55d7cbf9b11706e331672fd232b45eaf0925099689172c09d13aab": 1
+    },
+    "work/vcmi-wasm/lib/era/EraLearningStoneModel.h": {
+      "a740b939c68a02b50b34d037e3cae8f9b876d4df0b3ad8453a53cc5c8e91ff3a": 1,
+      "4c9355a2d343700297fd8dfd620c8c14f14bba2eea29a42c0876e3465802e618": 1,
+      "edb376240881a6de5f88fc467734c9ca288000aa321ecec435679b15f0a95bc3": 1,
+      "107c1fadc8342217e2ceab5191f3e0f41c90dbfd59ca8a420701477c66be6c6c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraLearningStoneRule.h": {
+      "c2fac4648b1b0394985970cfa67e58fa9fd78d7f13789725bc4007c48c9acb28": 1,
+      "d7cc5257c46980880a60e09a339168fd19b3f9252f2c72072ed855d2029a9374": 1,
+      "fa22fcea73d4aed0beb812880b5e7b8f20a22deae216f62294d470ba007ede42": 1,
+      "46e967c5b0126532f89fc4ad5896e5030ac952a8687e69ac07c56f33b012753e": 1,
+      "cbd3f972c1026f6c80b5ef807af7bbbec9652daa51cad11c87431bdccbd436ef": 1
+    },
+    "work/vcmi-wasm/lib/era/EraLevelArtifactRules.h": {
+      "19e76497390fa18bf6b8eb90b5dd526b483fea6d3435c8793793858db47ac7ba": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapArmyGrowth.h": {
+      "0f99d5d630ea0990010f04866810ab629224c879c7fece2d1ebbcf5cb66f8f16": 1,
+      "491dfd7ed2b6ef0fd1c630aa978e63fcc0b45062e168760b3c3bb24b7916f745": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapArmyGrowthRules.h": {
+      "3368949fc7983a845eff7dd45dbf531a0a7686e0599fd6db10ea283287528397": 1,
+      "959696b3a3c426bd6711b3beb78139931a060422f0e833793858a510d4778371": 1,
+      "9a02557671956b1481976c2c818aef14dd687bac5cd0c7329892af1a8af7f6cb": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapEighthUpgradeRules.h": {
+      "50b4fa9baf123ca39881a1f30337631e1bee78ab6a46338cf044b48e0f8c8b83": 1,
+      "80716f5daac9f0c1f9fb2c36d8777022faa06c71f36b6d00c2373b731a65ede4": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapEighthUpgrades.h": {
+      "b2f6d94af5e171b585869863be8e0eb08c60e148eb655279716f69e5fa9bf446": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapExtraDwellingRules.h": {
+      "f770a48ffb973e8986062f686a80c6b307f26ed35c3f3e97fbd2bf38acd755ca": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapFortlessTowns.h": {
+      "029f307c85ca4c0481043ba3248d98ac543b873ac3dd6ee4dbc8e333a75ef7fd": 1,
+      "113061c28d3bb1d31126a72b684a1239df6f8bab9e967d4268bcffde58985f8e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapInvertedSpeed.h": {
+      "d589eb694f8af158ac522a1cf54c183a0b63359b40868d53944e0c4b43f92820": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapMonthlyVisitRules.h": {
+      "7b4ddd3e79ae120be12b24e0d9c6b8df90845324e5be897e70b40dcbb5c6f884": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapMonthlyVisits.h": {
+      "ae3188532380019e1801ed61effd25677b0f9e2036c3494535934ced3c874f26": 1,
+      "117b5a1d874e6c258ff290dfea21a64366bd426aaf9609e75ee9a16a6e4a4bfd": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMapNoShootingRules.h": {
+      "e84f429691881641f920ae47c95c7b0adf30e95d65f2eabab6b4ab680a05a8c2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMassHypnotizeArtifact.h": {
+      "2f621086d6aec2dc0ed17e44d9c0e61cec770ba64fc282a0984ead630aa27e91": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilDisplayRules.h": {
+      "0036a895bed2c1fa37fa77556286661f3b071b9998beadd767a9ba88a37de2cd": 1,
+      "29b5065548914740f68643a55f5f37157039c8aa945a7407009d24ec6b5256ae": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilRandomRules.h": {
+      "e5a99f6f00d611980dd56f6c951d6660a3af4fcc6fa420ac0c126ffc7e9f8d2c": 1,
+      "7b0be4c633c33b193ce60f08023198d84e95cc43bfcaff5b03b590f863858503": 1,
+      "644355782d6ee749961f5451e1a403337312d39efde2a5487d8a25e6feb7f063": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilReplacementRules.h": {
+      "a52a8911e8e21801a8080da2c9c7059d52122decdd59704123bf5bcdf12cb689": 1,
+      "d00f676c2d61286da471a81049a90991245de5e42a9d06d385d702911a74126f": 1,
+      "a6cde319f233f66cf4388a13336e016211b0d8b61be0e915e8f2c11183384cfc": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilReroll.h": {
+      "92bc4e9c3f8ea93be0b88b410c7e32c633b71ea26f4992592b812fbeba9c51e1": 1,
+      "99b744e16c55dfa83414bb90fb09b066578d3eb8f2e7f841cc29213573019ef2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilRules.h": {
+      "9cd76231bda2801a1542003308be310974b12de0b298db1b7688af3c7c7daa8e": 1,
+      "2e2ac9742e605520ab191186498a9c4feb6a5078a429811c39e561ee93ab79d8": 1,
+      "f7a2b1f7250d28e3bdaf36e712f569402d6d50ee107b13fc57eb99f03c0c2206": 1,
+      "067a04d233e1f814bad1b6d19506914a1edd3361e0dc61489044c8ab221b1ff8": 1,
+      "4c32acb198d66d0551f2976f4b055102f95dd8438c3f0e62349e10e2937c1472": 1,
+      "e2bcd3954a1ad6105d75dbfb2bbe4a973dc7bc4539284769bbc97fac82421b6e": 1,
+      "057956a60c9ee2bc8ef2656e753f8a2d29b293607036bd9fb8c6a7444ec96c50": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMithrilWeeklyRules.h": {
+      "af45d7d9f8f16a3d23c2108041f7d0777d7fc81cfdf91fe8d6006d13eea9e1f8": 1,
+      "7d9c105a511828ac12573e820c3417b34da54af1fea7ca38a0f1cfc8b7f950e7": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMysteriousCaveDemolition.h": {
+      "e47ffacb815062e684f58eda48a78f7a25a092f6b1039f6a7301b4c7656b12c5": 1,
+      "2ce487daba163e57e3097fa7e438a9123b42da2b5ec3ae8c383e3764d62fc288": 1,
+      "bacb5faa08bd1f2f365b185bba0ceffc16c80eb5da37ebb243b23577a91ced1c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraMysteriousCaveRules.h": {
+      "1332b56440a9bdf82b0b51898e53c3bea322b1b391bb6dd92a3f27a4bfc2aa76": 1,
+      "7f974bdd8d2482bf25c9734c5acf0357e01078b4acb4a60d4effba65f88f7d71": 1
+    },
+    "work/vcmi-wasm/lib/era/EraNeutralDwellingRmg.h": {
+      "f8cb902175863f0d9d592fd642323da7911ef0718ac6fed4b9a5ff3f6494ddaa": 1,
+      "30f39dcc0c8b260935ee239c36d2b909956431037520cff93b73f6239a30a5e5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraObjectReplacementRule.h": {
+      "14dd10f8f8b69931d8860f59ddd533c282d262f789e0558b8199c874d1e35798": 1,
+      "3c7104f69baf5647e22b315ca24f0de87cbe4b6a12c280ed603b306c35c18a2a": 1,
+      "1410841c1535f4aeb998f5386c9097971def5fe17c8b57da7fe69163095cf137": 1,
+      "7c831965a9b7f68d8f54e4e537a889d3da1f8d7134f253a91a5642a3e412c229": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOblivion.h": {
+      "89a29d7e57e5ba3a190afe5a0a482529616b3afc21db7fc6b1ee5afa5f499846": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOpeningSpellOrder.h": {
+      "9b6298ceff9e7c5520061fbd976fde55f0fabadf4d343375f7c08786ce03805c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOrbChaos238.h": {
+      "14b025c8fa3183db12227e125370a550e75efa572ec68bde60200f02ce404183": 1,
+      "611796c5513964b326000fa02afd6fda1d27ae4495609de690a538845268f756": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOrbChaos238Runtime.h": {
+      "e1cfe2c9bca8b991c747de83aa0469d089807f260c3c05407b1f390d37b9fda1": 1,
+      "bb8de9d8cba0ba1f8991bb556e094afd48743f74fb837f1de1c79c8b974f9a7a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOrderedExperienceRule.h": {
+      "30f76f9204885a0089e5cfeb5145fdeea7c35372030a955c53c927139c2c24fb": 1,
+      "838a0680eed55f0df3ff248bad0c7a78950c5693075a51e398e38383d3da709a": 1,
+      "1cc418e2c4d882a0f4952bee96fe4a9d6689ab00ea977e8f4b7463f97a26164e": 1,
+      "6f4cd5e052ff3232022618e4ff064a259e7ac4ada9629da070242164880ff4d2": 1,
+      "7d2880b242fd681fb7319ba0d0e4ae5d7c3fb38d2e770b6cd8df5b948815bcf0": 1,
+      "31f66697ac3ff0e6282088e7560d5a2f72327893251d93b07f0a5be96aecad8c": 1,
+      "5b9a7a0ea814a1f84857725b712a116a06985162f2df92dcb9197ec0124f68eb": 1,
+      "7db86c96bf0d84ae910ae5b6421e6b35ad397358766975e5f733c4a9afca796c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOriginalFaerie.h": {
+      "6924505d9ef306d873bac898affa0c210bffa3010f73899a0000628588674ae2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraOriginalRetaliationShield.h": {
+      "ddd44e7a768915cf937e0db551b8b8659de1b7ec50995d1022c418778469ec3d": 1,
+      "8799e10add99501b17efe341eb050897f8e035d4251dbac894329b8f66925c9e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPersonalHate.h": {
+      "a38e6bd6899596300874d37f52d721e9fe2fd539e854d86ec7e0aa565a4461ef": 1,
+      "1c346bcdb497e354bf053ff0dc527755254fa8c7bafe11ea939084ebb0763ccc": 1,
+      "0c38e281023f1e80e089307b905879e757fae201b4360f9dad9f158b4a96dd0d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPetrificationPending.h": {
+      "7aeba5f1ceaea1e4959173dff0ea93f37de4679e19aa30e73696386026c0e335": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPhysicalDeflection.h": {
+      "a5e326a1dbfac9807240527f78b246d6ac608cf60f07dc14005d5e9157844c6b": 1,
+      "70b6c1488de3e0fa8d13f847a4b5cf3606378997fbf9f1a8b358ede62592f7f0": 1,
+      "631045af8072ea80c0fb214c66078835bf5d56e34514383a1aa2b908133e5975": 1,
+      "a48cb1c6527fab684c8c8ef046c349296c795ba29163bf766d969ec84233ee0d": 1,
+      "594eb839f4ca02e9d42f9ae7d72be3fb2a74ba7e4a7ae98edbf261f08a92fb30": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimalFaerie.h": {
+      "5ab051851da0a94cb3e6c3f2f76973753a5ebce4081d176e4549152d31d405b5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimalFaerieRule.h": {
+      "b7ad820db0e80a1e0e18386089f20e6e4911e8cafb77690cdd61cca456487a31": 1,
+      "9bef4c3ea54b9ec75ea49ddc104a4381b8f2bf31a99069e688b523b9ad3b7edd": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialMovesRule.h": {
+      "c12bb4023f98038d7715f5981d76bb43db3781bcabe74192805b195d82dddb20": 1,
+      "d9c316b3ee9f8066f53d83e59b30f8fa82c20a2d785503d8433a6ae3be2caa19": 1,
+      "047013205fadd2de62b3a7886888721f7d32400ae5f1fa4e1c82082d62da0dd7": 1,
+      "2ef8da057dfea27c7c6a1d9ab7c68ce18b9e8312a3472f27613a2a3a17d6bdf8": 1,
+      "e75f6536039f337b4316092d24c1cb4d1b7ed549782228a796e58ca38c935ced": 1,
+      "9f56cb53c1f8cdec032699b2ce99b7d7e491e8874cfb9ae29e2579e23cfb1dc7": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialMovesState.h": {
+      "d29b40b2342f28b9ce47aebebbd51ae60b4086962751c9bc359850fe28eabeeb": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialPolicies.h": {
+      "44dcfaab997f0bf7f889b56a7b6b05032f903933c4723f068a2137ff5f079d43": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialShieldRule.h": {
+      "01d37c446567e0c38918d456d0f79ce0404a65106990896871e371e5f9939176": 1,
+      "27f2ce04e0c0bfe6c02874df5650af301092ae15a15602a9cda9f7bd00ff0442": 1,
+      "54329912638a377aed47463d8baf63c24b36131e27a3f0fe493416b39c86d054": 1,
+      "015771195ea49198f963a37c7aaeb2b7e5c591cc20c8ab930e2f9aa290ce3904": 1,
+      "2fb590175427ed4cda07aa2b2c59333d637ddbdbaa5adae94bfcfa63cce8fb19": 1,
+      "234285289919ca7fa118637700fc6e565daa4e1f01f0e3b7f563a0088d45d827": 1,
+      "0f5f298eccd342b229425bf96f1a027e4d31af803912e63e9a3334e08f32a811": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialState.h": {
+      "8315b3021e4ea5e341ec973b3e626befd1796ab36ad76f3860a9180da275c739": 1
+    },
+    "work/vcmi-wasm/lib/era/EraPrimordialStateRule.h": {
+      "591aa1dffb5bb51bf269429cc975642283a4fce3daaeb9f7bf0b4636b3a1f8f5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraRogueAmbushRules.h": {
+      "c483aeb34a216f606a479c4d9b375420a71497d543fc7ed48f0139678e9eff81": 1,
+      "f62ce1e50a8a2cd9f2fbbb8e27194b9062006316eb1dee1b7f8fba02210fe4db": 1,
+      "476d7fe73ca499c58a7c91e37183cb0f56d6757e0f86f7beaf6f41ed29bebf07": 1,
+      "23eaf6b6162cfb9d1fa19e638177d15e201871b5e33219054af5d8b14a7ec0f9": 1,
+      "c66f433798b1904385b0ac1b1d0f159c64e6dee0f9f5230882f8d8efdbcf3330": 1,
+      "7847b9fc8f21d2faff534d9ae05276449e673cbc4fb9daa19d715dd142f127ee": 1,
+      "6eed29bc0b0aff70803c32f2e0e29cbe4331cdbb83017c8c4ae0c9458a34c7a0": 1,
+      "f401d1fb70ba94d4e04f6443b219f434e82ed3e42e16886190bde572d14a4c92": 1,
+      "862a95f623db180be06d6c342a1f86ecdaae8064d5230715549933b17a61f01d": 1,
+      "d0ccc4c9c3a1dd36293be67a3dd085f467a5851fff2604d3f7a50b5a78d8d3b5": 1,
+      "c5d22d4bf91f86d674364824e671d95e7721990ffdd85b3f12760cdab8569a2b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraRogueAmbushState.h": {
+      "76b2ba7c1000f579ee9e1622817c224384628c51ad11ac296ade051680b648aa": 1
+    },
+    "work/vcmi-wasm/lib/era/EraRustDragonling.h": {
+      "7c8ea7c6d24a03f932350efa804a3051438e5a377549c2be64d0823402dece93": 1
+    },
+    "work/vcmi-wasm/lib/era/EraScriptRulesModel.h": {
+      "122646d2871fc62b87682601ac092c1696d80ba893014349c329bcf934ada43f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSignedDamage.h": {
+      "e139f67e735bf786dec9aa444aa499fd8558e0581f4878e658bd3061ecf92048": 1,
+      "8e7b4a1aa744750d0e0feb8db6a7d5e45be7ceddd683cac2350f87ca67b7a372": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSorceress316Rule.h": {
+      "1ceb57ec982c19f11b9e728e7e42d9dedace24e42ab954ed45b8e4586890b3ed": 1,
+      "d9391890de580f84d3170ac59aacd5a29f3ac4b4523b8e8843e35aca0a945c2d": 1,
+      "3b4c3f23d060dab3378cd22425b8b955d437410c77913d32994ef9f8b1968098": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceArtifactPoolRules.h": {
+      "caab9f720e18c1c89dcf725df2bcce5a75c1cc86ab3c6046d134b432897aff8e": 1,
+      "74e525ea15fde675191e86aa20185e7addae55ca9a5a8ce4f1f319f7fec20dea": 1,
+      "51b0244768076a0118bba897f25b04e6c8916a56b9266ef9d45525a27cc97a1d": 1,
+      "04f0483d57208708405b47a3ac21474753db626e6e88bd694f529d4c965b2407": 1,
+      "d84ad6df6a7ef68206163698697be6e6aa63c19a246e380ef7f4b5ceb0e603b6": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceConstruct.h": {
+      "9e3464966e27c65a1fe76b0bc176720ea67b596d5493e69963247f332b59dd67": 1,
+      "e28847819449493fee1d96f0fca1855324f1609be81c4fb0629ee133a7a6de2b": 1,
+      "6e3ca8ab699564e3feb8cb7aea745886cc13a5b9318883e770ab88db97a3c725": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceConstructRule.h": {
+      "1071103d4766f5709269a2931d053d513e64f49f1b5091f1fc2379caa53596db": 1,
+      "c3ee887d67fd538a19642368da25ea2f9970b3b24437a559eece3938eb28da5d": 1,
+      "0aee4327833bea031b0a30e11d87cd742876b47309c53d45e05d5d61882a6603": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceCreatureLevels.h": {
+      "2ceb5c3d98d3571eca32985de5b37830f8e488baf66f071c8ad2d4f961a92713": 1,
+      "dcc2605841384177fa629874e08c9fb2fad19107416622dd4d96199643103df8": 1,
+      "2af4545511ccc5bab25990d345a332ce8141b73291d790ffbd85705ee79a7208": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceCreatureSpellPower.h": {
+      "5b43e4ae8710c9e191fe2c2d5dce5ff7ed1c0521ccea039065beff20a155ba39": 1,
+      "cda498bd90b6e437ec249387af4719429d5f18b07d86f159837da039152c8987": 1,
+      "f8f58b6be196cb5815506de0ab204e537104cc69b558cabdc5e6489c0c981ce9": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceDefendActionFrame.h": {
+      "f343b65677f09621cb1df1a7f44f0dbb69a82f07376fdedcf3d32a4ae7b1a3fe": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceDefendRule.h": {
+      "5802c02f3884b46da265dd8be61a9fbb9fb5107fb397815043eb457310daf8a0": 1,
+      "d2589ad4eaed0b3abfe1132044d819e0028ec97faaa5007b426393bfc23b2e37": 1,
+      "da46ec045930c49c8205e8b45e0124eff73d120f7706376266b4afc40efc369a": 1,
+      "a469575b752065c98b9ee96eda1d8cb8b23af073484e2abe692662138acbe58b": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceDefendState.h": {
+      "ed42486106d53be7b95f28e516a6ad5e29e2fdad7c5b83a575cefc5fc5ca11d6": 1,
+      "d3f2f079443e80a6c92c46112acb3596f613f4aff6cc520b414f795cfdacbb33": 1,
+      "728afaf0c7201660114309f58e292a28c54c0e23b3dcda8ba97ff20d5ff2e959": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceDwellingXpAdmission.h": {
+      "cb94c0a784d0e1f8f3bf306d2936acd2e415629106f8c2c8ab8b9c5ec0265074": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceFearPolicies.h": {
+      "8b86df80e146af06cf98ed336a18ae7d257687eebb428e081e7ea4ef19817473": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceFearSemantics.h": {
+      "140c68fa07720eb34a8ad4017b854a73bb1186087ab878130d6753f81d36b3e2": 1,
+      "9f0402fbc52a085a74e24fb0b3c7ad770063b9bedf265eb294bbac1afdb4b4cc": 1,
+      "dbdf478cc1a959de28db7df1dc1dba8981b06d7bfe3a3665fa8ddd4377870f61": 1,
+      "3adfd799307d153a603584545ae4bf73c47ef146dd4d596bc5351d49ffe2f3ab": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceFogRules.h": {
+      "40e3e9483aefe82b252baa4f94a7bb96786dc30df5f49eb72775546103a204b2": 1,
+      "5dfd06085530160517c5b9ee93543226a6da6c7cb8452f85f70a384088a4decf": 1,
+      "107cf7aa2a30209d8e622e290a837ac0f5f26f243143e991750859da4259ea1e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceHate.h": {
+      "e3d24ede08ae6cd91217183c4ac4c21f57a091398df01a701022b69e9708480c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceRangedResistance.h": {
+      "7a47372297bf6409469f51393f3277933c863a585efb2bc947c6c6fe7cd90da1": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceRoundTwoSummon.h": {
+      "2d86b3dfe93d0f1e5ee9566035f84140310af750abeb334d88e0cdba37abd3e6": 1,
+      "9955b0aeb6744614bcef42452f326ae157e59be13b1f261b56dc12caf5f253d2": 1,
+      "7aa3870b0737dbb622215c7d40ae4d68dce425ff7758a2f9999f51e8f8e23fe1": 1,
+      "2bcd22293ef39b3adca11fa45aacfcb3bec1ea4b289d87a8da69978577300691": 1,
+      "208844683dcdb3d861d596432f513be73b8f58bf53acd5ef8e30f291cf6448c1": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceSpellAccuracy.h": {
+      "7f66d9a25a67650016a7c9ee38047e63073cc6c0be9e0c93e114ad040e3fa19e": 1,
+      "f6c29b840c604d02b1a894531b47d21cc664fdc2b0f4a8796cf1a51f94109952": 1,
+      "926094210117e26917859665f3f081de16868b7191f75443d943ce1803587d68": 1,
+      "8d2dd09ff34c782b21989ef16aaf1a1fb2bcaaf872e051ebb1df326f4fc888a2": 1,
+      "4ae985b42aa3583c999aa0b19a3e0968624374f6c268bc79eabcd77681b302e8": 1,
+      "9cd6990914051a4008dca9a821feb381ffcfde511d1805b7ecf6e8283a2ef5e7": 1,
+      "8cc8d9042012722954f3f3bc4a44ef4e32772bd75c36762a2e63f42b8f52e238": 1,
+      "6913d8c40301ad60f9565c5e1f333d06a9d586c59edbc0b1d2c374e58c419bf8": 1,
+      "d4956f200d7a89f1f0cf1b1c492289f042a6054c4280dd24b34793b3f75897f1": 1,
+      "6281aa16030cd1a57bc60058e4597f28dcd27c961625216a144b80080b5159f2": 1,
+      "bfc9384d688e782c88f87d2bd5e353f167dee327f17370243c7777aa69178f11": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceSplashRange.h": {
+      "1e81ac46641fe01f7cae53e93ad73f2e66acad4426c48c2912ba7444f736e893": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceStackExperienceRules.h": {
+      "e26ae5fda38f43a1e06d8d00e8402a3ee45568c0b5f93c722fc4a57ce51555c4": 1,
+      "1ffc6b215fc6a224f80db17156a0aa1f62f46c867786e7e65e190543ccafc915": 1,
+      "f7579e559b54aa358ab526c490b211ff747e50b6b04a7863a0c193bfceaf2796": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpAdmission.h": {
+      "0e67de889d34c0eda17a94a0440affdbbcffaeb16a14978be54ea1e02b386858": 1,
+      "856ba67c8ecbf8c4d0d7ba22a82516200fd3da1f981bd1913bc444ca26e676b1": 1,
+      "a74a2b6c5de060500d8e17f14c415aa0d66d82795319c3c518f90500b69a4dd5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpEarthquakeRule.h": {
+      "e17c0c6555633b380252d2975a3ef742e35719fd45fa6477e7667ef782a1b5ae": 1,
+      "16f5b4e12da15371741a06c2a5b0794d70b5f1ca6fe86d3de0873f6703a92001": 1,
+      "ddbb7d4dcda5ea164d115acb30fc860ea446a7cfd843d5ddd373b6a5f5cd3e99": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpElementalState.h": {
+      "21c263c61b783dce5d4182d8b766b7def33d5cf8b65c416a248f918776aa5b43": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpGeometryRule.h": {
+      "7e347ced1cdc8cd2d97ad17460dd6e258981ed2c3a5326f6c435ba3ed057469b": 1,
+      "2ff0d18439d64b92cfb300c82d21258f831e6e2737ce999cdf6c5f2e1f02a693": 1,
+      "1b8e1519e12d6e5278a3eef12f4e3d7a3be9a300a0fd6753151e39a8c85ed2f6": 1,
+      "2be6b895cf8c211b533ba76f71ce82b07515520672b4b54b4a6c7abb7300b177": 1,
+      "9136cf2d0362466e1d98e48e5f65ee698c0609b8384c5530ac2021b7f0d59059": 1,
+      "fecae9fa5940e8c11cbc5f42ce8e1723e13cee23785b34490b4bfdfa281d00de": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpGeometryState.h": {
+      "384e1dc554c4cb1fc0e244ccc129c25a94321429af4fc3e830c3b8c78e5c2cd8": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpGeometryTriggers.h": {
+      "8004ba74ed0a1774100a65e1c3faaec2c8957a2137432b379a2714f2115b276b": 1,
+      "d48dfc69081ee79dd89ed8e49ce98359b22829bbfd70b7ade1ba1db009632b4a": 1,
+      "fcdc23d425c9ca5b5e86c1a46b64107478b223b5d5c6d43f4f9cfd37dd8e91b5": 1,
+      "d6399d722fc5b31420df4eadcabf86388b8d8b67e82e3cbea078fb88feeadd29": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpObstacle.h": {
+      "04df00869eb6dc03a60c48b24549bbe09e0c116c44405569554ebb9dadba0ad3": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpOwnHealth.h": {
+      "7ff07f42918bea8e8d37cb647918b6b9fd6c409aa65f39c5164a134c8754305f": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpPlacementRule.h": {
+      "72e742cc13fc889e7f2e79d791f70ab2bf759b9404a28c3d38365c4c6d90ccda": 1,
+      "1bb7af935ef10d359733e940bf7d6a010182d8f3c7d3367fc5d1a76a91a7fb75": 1,
+      "3010f64ef616cc74dac0363164332c4b08008f4853d681c566f3753f30c69666": 1,
+      "2cf4bd8a34850e1ee4aeddd8e3f1db7797b304438c545eb94cad1ba90f9665fd": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSourceXpRetaliationFrame.h": {
+      "cf555650b39c192d19f51dd829de0d0b60e2dd17b34771a816ed73405454c501": 1,
+      "c181b232a4957b339a56246340d2a96ebc58085b6f24e8cc5aa0e4e13f97221e": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStartingLevelRules.h": {
+      "d3f9e7e9fe8a675ae86f4d2aadcda5635db1ecc6576d8f9f9e4b8e15166975a3": 1,
+      "c3b235925b069eab000fec3599ee1f48993b53cd30481a276a688e8477e1fcf5": 1,
+      "687251227c9d82236fa448c2f5c8b4e66c3878ad6afa6b4350a21f25dfb93001": 1,
+      "f1e4c41e3cbe61d741fbf9f04793180fb14a1d0759116f4cdd1a4c31afe31b07": 1,
+      "27c190be1af90417cb408c14a0f2e52ebec07f850d43de03942add7b79efb488": 1,
+      "d47de5e3006512db26f934b7249db99679e3e07b4942fe6896bbafbb1513fd2c": 1,
+      "e2ef724b217985b6f52327222d673a4ff8854dcd5cfe1694f036bb5a73d8653c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStatefulArtifactPolicies.h": {
+      "c74b2483e4be7656c215a59b8c8c11f0cb1e1aafea3e7893d4c2c56ba1e2f66c": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStatusHealth.h": {
+      "17a9e5a43a8bfd10a94d3c8f2508d27d8cfd0dcb4df113215ee9f239dcbfbf3e": 1,
+      "d8b9ad5a32a3a467b5a6675072400bf7602f6e19ebe12ce91cf580ef078126fe": 1,
+      "cb3d287598595e786977003535793ad1c4ee36805c7f82cd554b7789a39f942f": 1,
+      "87722ca5a6902a3566bcc496f2b48e2d626584b7fe2ce46990c469ea38b903fd": 1,
+      "8ee4c3a19576eae3a4f777ad7685511dd6199cf562baa1869b03da43f600444b": 1,
+      "c5c4df9806a403bf46b2af647979750c4fcf7cfaff314a2c156dfb629faeea65": 1,
+      "d0f2fc3120c3fcd21773718caa7183a21c49d0c0e268ca14a44504a8310a9f51": 1,
+      "714913e74b36d35784e7e48aa334057daab31a657a4a1c04a5b24029cf91894a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStatusHealthBonuses.h": {
+      "b6e4afec803868b410bab70cf4874a366d4047eba34743e8943a78e0d314fae2": 1,
+      "e8ec25870ed89a703bec09fc2ae075f2823363bc7061074fb38e298cd88dc364": 1,
+      "1f1c7af09c7561d3584d971a1802ed62aed53f619493ccab23b8cde24629a466": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStatusHealthRuntime.h": {
+      "31e464877cf0d1b7bb87a4e300fbc33dff168334dcf64c6ac3e37de0892ec6d2": 1,
+      "4409b9904281acd4b02a10911ea1f3617d511253619649174e93eb3ac18364e5": 1
+    },
+    "work/vcmi-wasm/lib/era/EraStatusSelectors.h": {
+      "674de4b1fa40384b46ead66891e846509f4c3dc2e05a71cf02aed72cf78baa83": 1,
+      "cf69243f1c6bf960c7e26bb394dcee7a180f9f8832db92cf012441a08bd7fbb8": 1,
+      "fe6dc47919e62bf5581872616b5c8a4843491425f38ae253cb0bc5ea24bb6f71": 1,
+      "b27d7dd60033e3cad2a3047d7aad8ce23307fd12faa93b9c166dd8c15ebbc72d": 1,
+      "6d28bbd517de8156a2ee1484fe1cee40ecf130e0630b53be3d70f6ed0b0abc3e": 1,
+      "9190c04090b4425810963fbe6029a888c5db91fdc88d0e69c6b810ffa9f346d8": 1,
+      "27cf3369a126849b448b356ad15df0cc45da773560dd0f7a58c25857c46798b8": 1,
+      "a22babd4bd3815a25f71a73d83de9535225c72b5cc7ad43fb373d3f6057d2c74": 1,
+      "fc4c84c430b833bfdc7b1ee0b802fe7a6cb02d2f00cf4c1e1079e645d6134eab": 1,
+      "3bf44694b8c93294493dacf3260ec4fa5f13560f27bbfdcce741e59da8f6e681": 1,
+      "7d68e17207b8f98986cb058fdfc510139df4b0aa73b5415f7fe7db31f074d9e0": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSulfideDragon.h": {
+      "f7b70f00317cd437476482b3148c27a5010acebe1decb828af10f349a8d058cc": 1
+    },
+    "work/vcmi-wasm/lib/era/EraSulfideDragonRule.h": {
+      "0b44279859251d43bba7e404635ff984a05e4e7988a1706e9c034047006d7d25": 1,
+      "6953c8c97ba04e9595950e9f5875016f7c07936c9fbdd7b4e9cec7f8f8ca23b6": 1,
+      "ad0ef22e96d3b314470c1a375d9005f155c41b413b8580f7ca70038c6c477baa": 1
+    },
+    "work/vcmi-wasm/lib/era/EraThunderAttack.h": {
+      "78611429ed78f6080d5bacd5ce4b9918a2cd49edbdc95258c4c14e3547993bd2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraTileNumberRules.h": {
+      "7414c15aa56b360930751b49195fd6251c68a310c48e61a81cef1c3839597831": 1
+    },
+    "work/vcmi-wasm/lib/era/EraTownBannerRules.h": {
+      "bea653a4b7306bcef1b70f06be48307131b56ee50f7aefdd41356f513b8cd917": 1,
+      "8a380c8c50582dc13f14efc83708f61b6cf707ee89ac29f2a3a2a65c814989fe": 1,
+      "b88c767eff464d4fe6604378a65b8ffdc29bc458260e8bb3a49ccf50f9b76cb9": 1,
+      "ef8fbaf9c67485d91cf9176afe5c8719a5419fc543e147e94664e81d2cfc0136": 1,
+      "dd360444b4e9b66acc5301b67f6310ee02ce48982458c0b2d49af03628006dee": 1
+    },
+    "work/vcmi-wasm/lib/era/EraUndeadArmyMorale.h": {
+      "6aa2f5859fa7008b228b330b78ca06b57629f6a9ec58057fe7708d96d7fcf455": 1,
+      "58315a72ff2e24635859822fb01a07e81583935f2263fd5cdc968a314f9f527a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWayfarerArtifact.h": {
+      "3419babc9650a73f6260b0ec4cfc6895bab21860ccd391cac3074b79cf28778d": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWayfarerState.h": {
+      "4fcc6024fd42e2af28a0dad4377e8f7e777aef0722d64380d9c60210a6e813f1": 1,
+      "065e772da99e6f816e087307640a806ea7f716a2e6bb9f8bcb3bd8c44439e30c": 1,
+      "6fa3c8626ba869ff15646aac1dbabd416d4d4da3e7ff78a394d8913e16f88026": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWeakness45Generic.h": {
+      "04348da89ccc065c8735372c9639d508eb4d8513e6ee6983c14640386f38fbd0": 1,
+      "0843ad80d39312548e9f03fa7be4bdfbc693de98489135dd55a47c8e46b87c0c": 1,
+      "2fa96ed32fa0542b6aa56408d0fa72df7ab78b2f80a5770f99dcd5dc2f715b58": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWeakness45GenericRule.h": {
+      "b31776302784c5fa01823376284254788910704ebc2a5d9751e38635d75a5fd9": 1,
+      "0131d508863bb0c056a04b31edf8ba2ed72aca84f33e1504e5a118cd83080492": 1,
+      "31f187b700059a22cbe7cd01df374d5889dfa305f74a1650e6e90d62b2f19a5a": 1,
+      "ef48a9dab8724ff8ec3fac9f2d93356b56e7b333f368a525a3f577da5c639c56": 1,
+      "c8ceae2479861a60ba64b046c163cfd3d96333ddbbd4cf20e1171334ae3b38d1": 1,
+      "3bbb0de857fd826103981f3425a7b732481fcd7f7105b74aaffc903fbfbfe7fa": 1,
+      "e63bd46ac9efc7888f04a515c532352974e1479e4c91b42022e023d8332aeffb": 1,
+      "739f8aaf4d1b74fbc9c9a163258dde77a64051c45d0d2e908c2a8431d5e242ed": 1,
+      "2405b0fbbaaa07575c8aef7fff9aff57092ffc5789462364c3004ae6b82f3ac9": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWeakness45Rule.h": {
+      "6a180baf28f3062c5955f864d489adc0cecdafe31d28a6535527b7c626c9eea5": 1,
+      "d3a5c7b7088f2be6e53c2699601cf668d8ff75bdafc5c4abf3e4c84e4b716746": 1,
+      "adf39ee69895e65e6c611c37a1e7e07b5be0faae4127165c09f17640babe8d6a": 1,
+      "a95d4e9c482fa2409a2753075c20d1c79e02b3aa569492a312f45cc627da3f06": 1,
+      "b25e53384ef069597de377ca05a145e5d09f56d156b535c8c59c88d4c8ef4ea0": 1,
+      "54b6c1f050f167bff0888808330fac73aaed94b1e2c29d65b13621456c39e7df": 1,
+      "603b55eb553cb00ce329bc607649e289709f7593d38d11842a92c5f26b3307d9": 1,
+      "198d5895cb4d74a6deb7383ec685c88039b0de4ff8302053409be10496359845": 1,
+      "05a710fc7c6bf28d07faf8f8b6b3c4c00f2dd20af33ab8430655c40612046cbc": 1,
+      "82b6119ea7ed4c96431879d3eaee5417b695b553fe82f05e2c50a8fdf6b77944": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWeakness45State.h": {
+      "70521b3208c68b239ab51b427f0dd5cb83be93c20a9a134e22bdddff42baf9ab": 1,
+      "c04fd609c64111e61c50a430b351eab364d0176762a12a151531f782472c4cc6": 1,
+      "8375cb9e6a7ce031b600dd428808ff551a5c7538df6464c05e112583739d0408": 1,
+      "c3579a3982aacd7c43ad468b22e6bd8f3982677e2bd33728fefa84ad4f1012dd": 1,
+      "0482c546a19b0bbb3112955ec5d69d4ca57a1f363de642a046e2c2d286ea640e": 1,
+      "decad5fb3ce16fda2c5a0c67a66e24997a924842d41dd75e5a9b9af191bef522": 1,
+      "1f74c006c51ecaae58d83cde3b95ca7978d3e55690c4a2e853767e094cb3d37f": 1,
+      "fd930d1f545033309e71e014c47af4a118cc62e1307e61717d30adaab8cc66f6": 1,
+      "e4829a8223c396eb68b257c46fa1c00682b626f6b83f83076823742e1bd882c8": 1,
+      "9eefdbe2b7f5ca25b8da44a37cad604e531602ca2ee31a3468536c9c73a6846d": 1,
+      "69ab80cf30a20c8194b0ca6e22f8b7d3124d8d62a71067e252261337e7e0729a": 1
+    },
+    "work/vcmi-wasm/lib/era/EraWogOptions.h": {
+      "0322c18f1a16e524f8c1da63c37bba2ecb02bdbeabd4cd0b76794c48184f5ca6": 1,
+      "06eacf9de9beb51c43531e76eb561425d7e202bd1650dd09522499a2dac2e9ea": 1,
+      "81edaa5c5ca67dfc8ca2b731ea1041e0c1531ac87231fba93d2d6d8c70e06280": 1
+    },
+    "work/vcmi-wasm/lib/era/EraXpTimed184Canonical.h": {
+      "abff350c9a935b3043626b97ba1a80e0c3e2e22a7693cd3bd539dc51a4a8c247": 1,
+      "79b3ed6b49355fe6fa161a5c0cadebc8f4150a8f5ef246aa6376491dd7bbf2c7": 1,
+      "48dd2c8cc63eac7222acabf3ecd9a9587eeb2c5e17e194aa5f3e96e94ef65cbd": 1,
+      "b5c600a908c90db1e621e71fc6b864fe883f469fc4ac8923ea57775fadfca5a5": 1,
+      "ec38a8d3226fff1890a2fb54926aec8f0f7b4328490dc516f03c634919a18ee2": 1
+    },
+    "work/vcmi-wasm/lib/era/EraXpTimed184Hooks.h": {
+      "ed190a4368d7e0b4c82b4d376758715da7cc7385cd753b873e15ee847a479a4c": 1,
+      "d5f6a6daa07418b4d2754703c4a46d68d4db17915027a1de827bc4908171f846": 1,
+      "3f94495f4c65006680f4535906b59bb1732d409a1ae107ecff70160b9d049769": 1,
+      "c8ed536dcee32c17553705e5250caca5c86dfee5493b84a1e213dd45223e4d89": 1,
+      "fd7c2175ee758964dbc13e7bc9daebe13edd13c7f49e646b01ded33fd9c37d27": 1,
+      "47ed5f3e6fbb0cbcf0783e001f309d2f97bcdc62d9f1d237582dad0579c881ab": 1,
+      "f48b9574a1b309081889db5212038628d0eda2a62ecab2104da50acdf10827ab": 1
+    },
+    "work/vcmi-wasm/lib/era/EraXpTimed184Lifecycle.h": {
+      "d47935665629a8069d168d2f4c4cec80807c6f585718970612b82ad421899976": 1
+    },
+    "work/vcmi-wasm/lib/era/EraXpTimed184Rule.h": {
+      "4465ab6cfeb88ddb34f3883298cb11d10ddd912b98017da4ad340e3ce8e84a7d": 1,
+      "dc4968d1e0a5517e776bbc07c0d445af2e00bc31cde735af03cdd394f4840469": 1,
+      "92686e5235b08d0238bc23ddb9da36347091c5123142d2a41c545ee1579e8f3c": 1,
+      "60bf22a064847ebc5a5db7398f60b52018a023cd5c0c83b82abd94ef6f0d9a50": 1
+    },
+    "work/vcmi-wasm/lib/era/EraXpTimed184State.h": {
+      "e05eb3bce0b35f90fb5ac170f65e448d9d9519787cbf2b8254047cd13dc4b710": 1,
+      "eac99989cf1278bcc2ba59442dd002487cedaa566fdbe49d81f2f5f10687f66d": 1,
+      "c807b39b270f7deeee835cd186a4a7c2be2cef7511bb71b21a6bcce4012ebd7c": 1,
+      "8af8aa6bc22021b5e9be71100b5bc09699668b33852e5571bca893564df60d84": 1
+    },
+    "work/vcmi-wasm/server/era/EraAcidAttackRuntime.h": {
+      "b537ef87625b095f909ca8e6bcd49ff39a0b2db9fc30f2da4967e49e4d1b7f2d": 1,
+      "a9708d6736d31c0f1a28cc41a24f67a77cde7e23fe336fb4371a640eb9d8756e": 1,
+      "c1ae2d67eb1d7d217fbc38eecf71ffd9fd45fae9ad4131d3c21a56334b9629d6": 1,
+      "9f789a9b021a72f51c3368d4f71e8da8fdc1609a1445fa6b84c60b1860c31978": 1,
+      "0ddcebff604fcaffb29dba58df0c3553cbe743d43688d1fa2cb7b225350e7ce1": 1,
+      "cfb386fd6be4f01c8d4105f078212dd2b20a820e5eb78ce92b07d08622a29061": 1,
+      "4779d68cefd5b64a368e74f9d4ed8e8952669961178a5fa208d97c989f32c746": 1
+    },
+    "work/vcmi-wasm/server/era/EraArtifactMassSpellsRuntime.h": {
+      "fc57020e7c8707ad6820f869ca28f4dfe51509945117c63c7142250cb2161969": 1,
+      "b80be8cfa4ef803abe0f5ec10730e434c353727fa74354198dd385fcc444f9f2": 1,
+      "f4bc68dbef53f341a51917531385f455e32ad5a2938bf59f70f9eb1f557e5225": 1,
+      "8e038e7a5c60cdcc5d2382df717a2a56825cc3098ba5a554378b407488470187": 1,
+      "3735d7f889d8d368301f51b211e731852050da2a41bd78ac16f0261fe536813d": 1,
+      "3ec5d61989ff82613ef68163f3f812076c1b433c21d72538b056e9bd58739a9b": 1
+    },
+    "work/vcmi-wasm/server/era/EraArtifactOpeningSummons.h": {
+      "2f104ba61538e3b405e86fa95809edbab387a52ad93a1590ee9e23a53368d04d": 1,
+      "8a9edd9bf43aa03e4ffe921c33d827a5b0a4804030640a4ed0ecf782a4a052c7": 1,
+      "555a6eeecc833e5a99cf9206dbba2c1ae3a814f27b54a2c247e9cb6edd41297e": 1,
+      "89d8d166da433dd98790eb1382fdc844af2977d001c083a2bb198e680c849e8a": 1,
+      "cfbb1ee4f6789c5430e6a3dd6a60e6a0616c37b657d764f2f9cbe88e034c362b": 1,
+      "d38084fcea80b7d72dc1c06a715fe30106f4d0d93ef75c6c5ac720eecc9c59f4": 1,
+      "a77b16d784ddde552041da76599e1679dd705c9a6fcd3e754baf701b6578478f": 1,
+      "ff80da38cd208b5b87e82c9e48673006f9ca1558e8e908fb0f4c890205d50fac": 1,
+      "fd3a1c834964b3ab1406e24f4fc2ddf238ef1645d4a67f2854fcc5d50fa72d48": 1
+    },
+    "work/vcmi-wasm/server/era/EraAtmaRuntime.h": {
+      "e8022bacc6e0571004015ac5624ad954ec8c43698b33eca28c232aefc8604925": 1,
+      "92c312411fde1f8f0b1cabef5bf47c11fccc63b6f5d6e150fd9ac5b7eca7e7d5": 1,
+      "5c00092e27b781b1f588b3418927cf3549e06800c9fcc0768c3aea987e2f536f": 1,
+      "daf3f66208eb9cb0ce8a48fbef6efee6212ca7e3d41c81ee087c965d3157913c": 1,
+      "1b8367eea3818a8e0f165f15a9424a7f5112db6cf4560c7b60d709f1807a5261": 1
+    },
+    "work/vcmi-wasm/server/era/EraBankDeathStare.h": {
+      "0ed1097da4af53a6c6d8c66f726737b09b67bbdc5a78d8cc2951e3de0d98f499": 1,
+      "1db9302d22e79c6ac98eaa62cb5b6d489549127c5aa9f842db639bcfe61a63b3": 1,
+      "a1245bc100688e6e7196e1ba31a97913405376a646c39a4ea3820c1a2d00a884": 1
+    },
+    "work/vcmi-wasm/server/era/EraBankPeriodicSummons.h": {
+      "291b1e97c52cae3209a26f50411d02334becf3f1bf3bbbf2f96cb39bc3e46671": 1
+    },
+    "work/vcmi-wasm/server/era/EraBankSwordmaster.h": {
+      "6698b9a45f9fc580c908562604e499ff0827107be6812e4fa9a2e2dc57f77ead": 1,
+      "0b8ffefa16962592a7cd039e7334d2d9b715d672b873d65b1a86ca331bcdafef": 1,
+      "99efba69f7b086080e990d107b8f953c9256c16ff4d87fddd1c501641c0fe866": 1,
+      "7f5547499505b854020bf3cb6b0c5eca591fb93448af60799b9a428592c6f51e": 1,
+      "9987a822000da601babf78927efd7cc61bffad8e11c46fbce91e34f0ce98425f": 1
+    },
+    "work/vcmi-wasm/server/era/EraCDispelRuntime.h": {
+      "14b97fce5c92a77847dbe9c8e11b02edd2f0fce162f5c240c3019f04dda9ec51": 1,
+      "a947c01e445f8b627c98e5e87b98c232521c809230378569ca2a59ca37fb7a97": 1,
+      "9c6affd4b349bf5fed616f3d2ae9be34ea322a72ba0ca3a74bcf3b9bf543dfa8": 1,
+      "842618f77b55dd3c6742b9fb7a112ce5fe9ab73ae8c791e469df5c23f8768228": 1,
+      "60e35d576ac424fd1824a2fa9dfba747ede68ad75110c05c9008017434c3b8db": 1,
+      "baf3dd5b9aab0ab1b67e34839f736fa86be71817b05ac2fc11d3d37d716a778e": 1,
+      "74e1033d05a4bcc83b124b37487417b28e943913047f0bb72efeacd855db3e8e": 1,
+      "1f7b1e17a7c50fd40c606d2ba63b1359f84eee946ecb84d87fce0d88118b6ab0": 1,
+      "89122a38e85687b0ded4ad2fc4e5f9297bb2e97bac348991d231bc604a765612": 1
+    },
+    "work/vcmi-wasm/server/era/EraCSlowRuntime.h": {
+      "ecc8a8c8a6bf3461a88a70cdcd36ac26839e8800e38c65f6fd7f17763778991f": 1,
+      "b7cf6b964dcdf6f735da641a400b3c776655fcca9f9c7e65abb733609eb088a2": 1,
+      "caf0de62c4744e9272cc18b9b4af1e10b5a89518dd7e54f6044e62c7e9dbdffd": 1,
+      "695e06143b6a5a9ad46cafbad6e22016e4e8315c726d8f8b0bf27a2b40788d69": 1,
+      "1cca22ae591180ea75dd1b57b3237c226002d5be52d1dd47b89be762d3b84210": 1,
+      "76d3d0d75f58990e3f633f2b22c47481f6a602b7b760fca7e70be4e96a05688c": 1,
+      "386a1c6c590f1a44ec7fb316a99ae2fac4678645e79540665654d766dbc16eb3": 1,
+      "26a29483e03d12693c1bfb1a8225af7056f9c7513557017cd778b08429739438": 1,
+      "e3d43ed3fc55441300487570fc4b463b8947e74ca73eedbb8dc2359af5230151": 1,
+      "74c20c5b88b6d40e2f49969034f1ed2a413664c279fdbf2c5e91bac3ee9655d3": 1
+    },
+    "work/vcmi-wasm/server/era/EraCampaignWogOptions.h": {
+      "cd8bc08cf08722aa83e8e26f17e7615b47fae13c9b0e9f5687dcd5d32fc5ea68": 1,
+      "cadbbb62dda9a987afd1379847bf281b286078fd03525f1444cc0b1c122e1c20": 1,
+      "0d7ae0c8c9275c6a6be76c904b9ee54d2a10b4c060dd37b7f28dbe4cc2a23f6d": 1,
+      "f06d216754069ccb97876cb351187518c823dba89a1e660de7bf418bf7ff2839": 1,
+      "a301ceef2e45fdb8dae76ae0262dfe2b12ceb0f55ae834ad5625c85b744aec91": 1,
+      "5e7098fc47c565eefcd4041ddd588e387341dbce8d3e9d041d57be5da0b0f8d0": 1
+    },
+    "work/vcmi-wasm/server/era/EraConfluxExperience.h": {
+      "bcbd9824f857d7d7084f508c07fdf702878aa51cb3ccf525ef47e3b4634c6be9": 1,
+      "5bd75c4667702697f06749d059a743bd5da28fca6f884d2f87ec64c25722322e": 1,
+      "c1c683307dc859f41ab2a8f0212d0ef4ae8d92f5d8390e1a260d7ee406f333fb": 1,
+      "61998683c6d4606670ab5330450e5d85beb7aaad751ad9111ef80181ffd0d95d": 1,
+      "3537bfe6f762cd8db9cdef5f7e79c7412e68fdd8b3054f7021e3db316ccbacf4": 1
+    },
+    "work/vcmi-wasm/server/era/EraConfluxRuntime.h": {
+      "9880137bfa861b53577858488f352b0aaaafe7085ed98524ce27f41f923b85aa": 1,
+      "0c68c05b6793a013211cfe130f38530a9063b12f1a38a972507dde1056469c5e": 1,
+      "e67bee156890a9c4acd7de85d62ad11e628f8623f361ea76487fbe119f7ce175": 1,
+      "5bd0718dd9fcaa9136e5792d76cec38592ff6dd543db08922f1bca4477fcee1a": 1,
+      "9a0b2e271f2361a667562b1dd29142627c69c830da9ccbfdaaab2e728859ef9c": 1,
+      "6cec0390b95943d2980a83a993d0c809d4e926a23b0ebeeef4941260780b65ca": 1,
+      "ac863b603a0852d70d7ae969389752ec00f74b8434de7b6049415dbb0ce52032": 1,
+      "52dc0da02e83b3497c90d107fc27e4bb41c1be7bb02e6c6a37e899beb218085f": 1,
+      "25018153d031c8e3edb22e8586486af6236d1a21ec36d688602629a7958772ec": 1,
+      "c11bb7905ea54c8a7b5535fe3b38e357912fd0acab88f20bc1c93f93c46ec630": 1,
+      "69825111db8e32e7d40a44bb974186d30f2597cc7b15f961cffe8abbd27927be": 1,
+      "e0b89de3ad6b2819c32a014bc3c5ca0388ab6a4d713ea16904a130f7c32b6cbc": 1,
+      "7961bae7158068bf3bb652b811b85ff0b8ceccebe1f8dc4c6fa9314e63bf2fb2": 1
+    },
+    "work/vcmi-wasm/server/era/EraConfluxSummons.h": {
+      "1f6616e0e12057db1c6c4833b1b6bacf15f15fda2fd790ebce7a9e336c8fb94d": 1,
+      "4c261191a6c17053d8d2977666dc77f95b7dddc0006a944fd44cfaa47a1ea177": 1,
+      "fedd57406e945d7519c8b4a6020cf4b58d57a961131608d9de29320729083e77": 1,
+      "ca1f6882b15a2c5732d297a99a2d34cfdb9860b3c8ed2202b92eb3a4efe05a54": 1
+    },
+    "work/vcmi-wasm/server/era/EraConfluxTomeRuntime.h": {
+      "4948b6458ffd9fdf86fa2d922fb7bae1fd0f9f6451c791f8e11fde0098da3075": 1,
+      "8d0f5bf0321746f54b6a4a6586dc96e8bed55b94f170ee753b0d21fafc78c058": 1,
+      "d767e7d5de9c4667b70309bc533b7759bdfdd23349efd1a91380b2c911489b1f": 1,
+      "c5dd6e2d8b537e831f057c79899bd07f2057d917d008d0cc12f915f6233f332b": 1,
+      "40353b4d7601bf916dcc8d4e774a90523996108607c826e8b244ef17304db835": 1
+    },
+    "work/vcmi-wasm/server/era/EraCreaturePricesRuntime.h": {
+      "8646fb777a1f5d6209efbadd417dbce3af9e862744fb1c1b631731be668327ee": 1,
+      "7fd4fc0feb572a4b52d873fbbd4bb0e2c4932a76ad6a5d864cd3bb36e1705711": 1,
+      "b156d1cd4bcb3b9af8fdbe7d6b19a36a334596d0da8de88a2968b86f2ffa59d3": 1
+    },
+    "work/vcmi-wasm/server/era/EraCreatureSpellCleanse.h": {
+      "e843cb78965799f46cde2c57eb4aa6513eb657b047045efc37a448d1e9c39be0": 1,
+      "ccaa844cc409015d5f75fd5d6299766ec515269baa0a097f6d2732dfd20ea049": 1
+    },
+    "work/vcmi-wasm/server/era/EraDemilichSummonRuntime.h": {
+      "13f2b19cf8e59ecb0198684ea58d4afadde9a43f5ff3b492674696ed9ab46598": 1
+    },
+    "work/vcmi-wasm/server/era/EraDoneRound.h": {
+      "366dda3207d4fc1391efe8c424dafec0f7564a940ab4052bd7400b5d59642a6b": 1
+    },
+    "work/vcmi-wasm/server/era/EraDragonFly241NativeLate.h": {
+      "c00b503c976b422bf33e7d9b3255707dbe0c54c76326ac1f2f9cdc4201b6e137": 1,
+      "75cba41f580e0addc6f49318fe392a138a387a6873aae0c30f0b3bbc593ba114": 1,
+      "a6a4ff10df6fa00b1fc4dcc1b227184ead6a939d0f3dcd03fa9c7c9486a08163": 1,
+      "ece7ded1f60bf9ebfa293ba1ff9a857c6076020a050ab79c5fc92b377a5a3df7": 1,
+      "a2442bd3ea1d019fcdd22a825172fce043e0b61a9f21c54d596b786ff3c3068b": 1,
+      "111644ed14e28d59d12c570dcfb1022dc892cdaafe83f130e94813872055413a": 1
+    },
+    "work/vcmi-wasm/server/era/EraDragonFly241Runtime.h": {
+      "5a94c00f7feaee2e8deffe36db3186edb32b4f556df969d472074174e06c8b09": 1,
+      "c93de762f27d641027b27c9b3dd2e13b9b7b5b13ff2fc3fcda4623a378c9b58e": 1,
+      "f3fd9f3c5be8079e371ab907b1c7a433c002d8f4f785c9bcf1ad94f9b15ba353": 1,
+      "ce5cc2b5f18b1a5f2e995763b1eb428086254de5f4711b2357f36557625c73a2": 1,
+      "91f363a5916f2fa99b486280f4977430fd9a02698719f4d5d93ca20d0b429b05": 1,
+      "66bdb4f807c26960f8616782ce93dd96e734b2d193d508b5ce905523226b47b9": 1,
+      "6fb45542ac42f56f644a99476ec32a513a4ce816bdf2ffbbbc2e06bbee1e0ca4": 1,
+      "9aa45b8979a7ad5461a6a183846734c48bdf26187c487ff6beb406193b4dac2b": 1
+    },
+    "work/vcmi-wasm/server/era/EraDragonlingEvolutionRuntime.h": {
+      "86da013df34125db27a52d5ad497725209ab364d91739dd5f0267672abb2313d": 1,
+      "564d1c29d035622451625b8223c10d66f219651cbd8b569d95b6eebc4b61178e": 1,
+      "aacbdefb87381e7b605801e20e01e2b2234b4b3e91588b74b8030e5633611b4b": 1
+    },
+    "work/vcmi-wasm/server/era/EraDungeonChainRuntime.h": {
+      "0fa22370b029de06f4ba2c80c7229993111f0c6c898e31e5ef9703b373d317b7": 1,
+      "24958ee18a821e02cddda3ed9b6dea94e7510c13a296a1be02ffce37940045e5": 1,
+      "19eaa8e87e3e02b2d39c3d25b5352f957ff5dab8f82654cb6325270726b247a0": 1,
+      "b7e325aebc226befbcdf3027b7a84698b0ff8fbc7143c10bf3befd485ab0f9ba": 1,
+      "28a357501f598bd694dc68c0018e8831e66f3d5e538fccdac453501c06c5f7ad": 1,
+      "15b20d21eda53d44c10060fec98ba9cfae3c810e5575b81fca306bc448b84645": 1,
+      "dddc5c773f8a1180d9a598d52bbe052658f5c6998d6e52595df45867b772c3ce": 1,
+      "fd315b0275ccc2aa3d8c2b40f2bcd28ed5e7c1413eff57e426a0ce605788082b": 1,
+      "22431ce46dbbedb13b35e4a80fc54a5414779119ef9faea4deceb2588037498b": 1,
+      "bc03f46368a9eb5aa547ae3d1e45d84889914552516e9415b9c5bdf6665be6d3": 1,
+      "37586eb9343947800b00567e456ea042c9a3a0b6de853e4d2d7c66afcaf79e45": 1,
+      "fbf16d63790fbc4dd2f6de6ce573d8b27581c09e44b8b705819513bdc9493398": 1,
+      "a699b2ed75f0635bd659761295f74223568f71fb4098d59d01a0ac2a68adcc11": 1
+    },
+    "work/vcmi-wasm/server/era/EraDungeonChainTargets.h": {
+      "02ffdbc69a0d6bce272b0d319b049df4a046fb804b779d6072e34126233130ba": 1,
+      "48589675b982159f495397d5d8eb4eaecb1281c658295b17d387cfd09ed87c69": 1,
+      "2b3b50074a3847e4e416d39e20319a03a3e8d09e2a4ddec56886963784056f79": 1,
+      "0f5726d5a7183885f97e32f972a24e9c841abfbb1272ff5e87905a6f75c4c3cd": 1,
+      "40b6aa73d9bf110f8b0a04b651c1a744664d804710feb537bdc028b3d5eb9560": 1,
+      "b72c4b68b7273c5f738a7dbbc6b7b542c1fc322accd1dec918d1b19c2fc7c39b": 1,
+      "cc6f8d9dacec5e84f4b3bb99e5d0b697f8e18ac98aeb3fb7adbb2daed6f21df2": 1,
+      "70448a82630447083cdd424704fcd1cd52f3be6544b752e1c97a5e61acbad4eb": 1,
+      "a0d2197c88119bb636eda03ddec5242d6b699aa98adbb6a269696901c85451ef": 1,
+      "0229cb276f17154969e8520e25fe0e2802f4d9440f87ea88e44d1971bffabffe": 1,
+      "57e11bb85aaf75b63cb12515bda5b05cdefa2a3c4686523cfe69c8ef186369e7": 1,
+      "f542e830aba880cb3bdacf9f833b167c505cc1a1d35a24225604fae02ec2da40": 1
+    },
+    "work/vcmi-wasm/server/era/EraDwellingAfterShot.h": {
+      "fa7c320acc378638069a5c7fbace94f04821194896a1fb3caf1f24b9067830d8": 1,
+      "f2ca7d2b0507f751a6b653280e9766d56192e44891121c5360affbac4f622702": 1
+    },
+    "work/vcmi-wasm/server/era/EraDwellingPeriodicSummons.h": {
+      "86656c1f05838e1db1e27695969679b56bfc0b83e5d42b95a7d9ef0b78d5fb45": 1
+    },
+    "work/vcmi-wasm/server/era/EraDwellingStatus.h": {
+      "b154fe0037c5fcc36bbbb9a494311e8c6a615a981fe9aa2d79d624e6283fdf4c": 1,
+      "be8730cd82341b593ca71488fb6425bd434ef65f0d04bd6425749044f4843731": 1
+    },
+    "work/vcmi-wasm/server/era/EraExchangeCloakRuntime.h": {
+      "94d93f5b52582ee04b2b412a6310f6986a0fcbc8ac1f2020dc7063791d819ed9": 1,
+      "721c9315de6bd39ccb6fff12f62886c2646feb5502c8b76cb3d4a69ddb87d77a": 1,
+      "f8594aaa38ab344ede03d938e72a1775978ee97fd82df7fd74d81f6c634e5c80": 1
+    },
+    "work/vcmi-wasm/server/era/EraFaerieChainRuntime.h": {
+      "9fa62131250084386bf09256f06c0ccf41fca967cada0ea6442ac02df670b8ff": 1,
+      "81ba3d2098073ca6632f0195cbc924bd636226d680136fea713c8a9d2aecda2a": 1,
+      "523e79106ce325e4a7c002c6ca65689863113b66f146d503101d58e2ce1a86ed": 1,
+      "d4b68a9beea97223e47a341de5e6e2edace1030c5c2e925c65df1f372282ffe6": 1,
+      "9f85645abeba1e59fe9a18263880415a84dfe7a6361d5b5e81b2a15407e7a729": 1,
+      "9f581f656d89edc6eaf37e50c6068ade8daf68d57f503be6605ce5130fe161ca": 1,
+      "59a54dfab7388e97b7b9657516290ac28b655e7ac84e1651ebaba6aa9ae97d57": 1,
+      "13055d22dac570a7c98a0d17ecac3bfa4eaee673af275d9d257a5aeeaa025271": 1,
+      "06e3fdc3ce9bd6d1b8b3b2a802f9b05008ad1419d31d4fa61d22d4633eff3f39": 1,
+      "9202661006ca2953b578e844288ddaa901e612fa670c34ec6aaa90712c4fa71e": 1,
+      "9a86970ccaffeb478c27c818fabea50a151bcff6d61e501ae3cc6a1ccdd6bbbf": 1,
+      "05bb7688ecf53c5adec48d925806eebe92f4fc84ba491a29126c2de852e8fbe9": 1,
+      "98562e21576f2d472f58c1c8128e09b8f0b5fddbf6319bd85b1750c44b4eee61": 1,
+      "163364a59b4793dd904d154607768fadac44871a57283067217282928691c482": 1,
+      "676ababa438fa9346dafd4966a2f306d14c826caab79ef6053d4388d3e0eee20": 1,
+      "b105dfdca043f6b93e664197b91819a27d22315d637974b4f1e72bd4b703989f": 1
+    },
+    "work/vcmi-wasm/server/era/EraHenchmanPrompts.h": {
+      "48d431b3cdfd5e96078fa13316fe6e78b516154673ca67f8faeea5f7c5e66e57": 1,
+      "496f66172173acbbaf4b7b3f17ba973d94cd3431da5ff53866a0c54e7c95f3c8": 1,
+      "fea67cd5628eadce6d1f00787db73e1e7d1f6de073a9c43553b4d0bec7d0b1a3": 1,
+      "58e16ba62a122f81196efb9740073b327f4fd7f94d586b9b78164d49d3769b1e": 1
+    },
+    "work/vcmi-wasm/server/era/EraHenchmanRuntime.h": {
+      "cd722f43eef323128abff7ddbc3e1a04b1a1b52b4f9cba6eca527c9091e542f2": 1,
+      "6e4e2e7be8fea9d4bf119cf8d15929bf5531360a0d0f39218c06e096d5d09982": 1,
+      "84607b4ded2f0585d7784f7cd0c7bf8eb56a41f15a9a9e828c0e227f3524d73c": 1,
+      "2961ac171a340e2858d017af11129ef9e299bf68b9ec9fa6763e5491f215adae": 1,
+      "f64820300db03f17f374bdaa5f40857684a55311dcc7166fa13fb5a4def8eeb4": 1,
+      "3cfa750be7df1ca0377d632d7b971b06aa88a5195ea2e741879ba32c30713e8f": 1,
+      "881c1e4e24c19e3c93283ead311bf8a0edd34a35288e70ac955e6ceb6b140794": 1,
+      "2e3a51518cb1a125350819b9f194e767bcfaa738690cdc633e92862e4bf33cbc": 1,
+      "c60341187377e53ecb7b026fc8dcd0616de63b1a19d9b51c05584e760e85f97d": 1,
+      "0b698b58a8be6ee4e2627e4618eb9bccf211c0393401a37f347cdfced3e1eda5": 1
+    },
+    "work/vcmi-wasm/server/era/EraHorn266Runtime.h": {
+      "a836049f88cee77029b49d61d70bd3d86bd1d86d923818d657341523bf756f57": 1,
+      "15c3a996ed16c532ab913b46086f434425f90f670a5b4c499c425282810051cd": 1,
+      "9624de2f0ed5ce5eb4b80d8d819a3a6c987efd1ecf015093df837533a47b15ef": 1,
+      "b6e52f01560db2ab2a14b95cea85c9435dddd03c0e9ee7c62864febbb7db4d32": 1,
+      "bc82221bbdfcb8f245b3d2013193d61ba5324343ece2b83d1996ef88a93b74b6": 1,
+      "176acb05cd4eacec99b87d386fd53e3edca3629f6604e70fde0bc048b4aabb6c": 1,
+      "af9cd98d2605f8c8be5e8f9f789ec5b004429b763b371f2e6b432f8e3b80d610": 1,
+      "19ec8f0a7995c7de0ad57e33d66d2f1e2b7d9f363b880de18334371d1f823cce": 1,
+      "4df7ef616517b6dc7d41199fa7812d389f246104564cb565b34bcc94aabfe1ce": 1,
+      "848850f7cfac7fc113d429fb5744450b413486fb5cbe210d91c8c8300b924b59": 1,
+      "6b8723126c154a78d81360a7e520608923e86065e492fda75c6b5f19467ff608": 1,
+      "f8c3cfb9bee64a9dfc0ae339fb969e36e00c89e2e5a34e49c37ce4decc35daf8": 1,
+      "0f2327217ce750e4b60f316b109d5549f3da276fa3d921eaddfbbdcfc80a4863": 1
+    },
+    "work/vcmi-wasm/server/era/EraImposedSpells.h": {
+      "b515b724e58000a7e0c18cbc8ada38764c12b4993661235e77bdf973cf7543e4": 1,
+      "fc2fca1e55a305fda0ad547ea60be9f4217e4184e9a5e4751332d7387bdb7916": 1,
+      "cd8a11816cd80c59c1d34332e23e64a3a98513b0a91f4fb690c21725a29adc45": 1,
+      "eabd1e393f731609c09cbd49459c40532ffb79e42288ff1d1c303b95acb2094c": 1,
+      "885609b68dc39b61b13bdffa42dbe3b5aeb0137b2d59eb97a0821ba0128985ae": 1,
+      "bd80811fc318f1cb7450df28bef4dbfcc7757d3e53a5a512c6e6c7d4134c88dd": 1
+    },
+    "work/vcmi-wasm/server/era/EraInterferenceRuntime.h": {
+      "7496f25441ab65128b30d9814cce27b8eb29ecd908b5d22679467d27c42c4ced": 1,
+      "286ad36ca5a4c53ecb9dc7e56ee6fdf6c1b7a7a65b4b481102bcb48afee99ab8": 1
+    },
+    "work/vcmi-wasm/server/era/EraLevelArtifactRuntime.h": {
+      "443b00f7965b880c0b39d609db25cef7f8f81e77c91b4e676762bb34892f5508": 1
+    },
+    "work/vcmi-wasm/server/era/EraMapRulesRuntime.h": {
+      "0e3fa12a70165357b252ecefdb1677ad3b2e71b3f0e789f31ef5f39e874ed89a": 1,
+      "96c45e7875c50bef7eff38ff0af382c089ffcbdee37853567db3233c4a829a41": 1,
+      "2afe7eaf40a086b31061756c3bd89b6dfac4c46d825e5a2c9a42781b33333350": 1,
+      "a14d4c63b25a9c1e9500475c38f0f4307c776ea353830da4aed8138472015261": 1,
+      "51cca079ce2fbc4e09e6a1f26dbd3a47ad11d49244f5685c038b53089d623fb5": 1,
+      "b006dd283ae9cedf174d3f534dff36d706b5eb38d8ff0ca1f4743c219313fcd9": 1,
+      "23efdcfc2af6c10c28980b2b94f61772a60d559617ad76d8bab7ab037db0e944": 1,
+      "b2dd89fe33293b45f7827c7e2c0b9f8554bf132d22d89207b338ea22e958d2a9": 1,
+      "fefe7d9690ee2c02978f3154aa73e31e83af268b997efb521426dc844652352d": 1
+    },
+    "work/vcmi-wasm/server/era/EraMithrilMineTiles.h": {
+      "43b7cf3b43ebf7bf1f0ab2a72bbe34f85cd959e321bd9b3f2aed58be646984b3": 1
+    },
+    "work/vcmi-wasm/server/era/EraMithrilRandomSeed.h": {
+      "6ed4dce1841970fc5cdcb02026ac6dbeb320cea4061e4682956daa62dc210a3d": 1,
+      "54c8911b3e151e22ef60a0a9692787414217a684c91bdd5f71f891f9277b027a": 1,
+      "45cf527adc287941b967acda54971fda9a063efe063df9f3257099430372b5e4": 1,
+      "5afb358e83e3ed973c1b1ee711518963aa3181103024af611369a9e10b0f87eb": 1
+    },
+    "work/vcmi-wasm/server/era/EraMithrilResourceReplacement.h": {
+      "114173a08e6219d6259fa117fc312e8d7f4c1a9da9028de7e4cc948eafd962dd": 1,
+      "e2848d0eae2db8f85d61d799f5f4c952cb3177a034b452e7edd2dd386488015a": 1,
+      "d0115ecc2e531ec5254d7c41d86cb2fb8139bc3689b673ba61234dad2940ce28": 1,
+      "4bebc0f99eb7f331167aaeea12349b1af864bb4d41faccce974515a2ba7dca46": 1,
+      "2747b33eaa98487be430f40a14c1cd21a954cd2ef0c915125bba5b4bbd56d369": 1,
+      "6e731e0c5506cff240b2f14d27d7163395448f2b1b81b27ba7dd7820a2056808": 1
+    },
+    "work/vcmi-wasm/server/era/EraMithrilWeeklySites.h": {
+      "92160442ef2ac32fcbc43d21d3706b83fa93c942fee13a89bb01ca4ad81e72a1": 1,
+      "aca905654be01705dab8989606da0343caffe032dbe2954778b28a11b2a1e08c": 1,
+      "c1c34136c56dcebcea9ba4cbf56687ac2587434c9cc8f315ef46fb414652ecb2": 1,
+      "54f4c952d9b13b1c82bc1aae0ca5ad5f58a0ed4a0996b09999e8d925023b7612": 1,
+      "ea3ad472f9358c8af160bb52bfd51ee44dad0de1fc185c07dfad5cd2317b8910": 1,
+      "d9f0f78346be796576c86081c055ff9686add5c0f636f48f2c6b3f0e3f4f7437": 1
+    },
+    "work/vcmi-wasm/server/era/EraMysteriousCaveBattle.h": {
+      "685bb5a2a9bd60ee09426a4edc06e4826f1e81c3a65ece3ddbe45a8c07c56fc8": 1
+    },
+    "work/vcmi-wasm/server/era/EraObjectReplacementRuntime.h": {
+      "9de9ebd22b3b43c6a8e4c04bd84a8ee149f65732c93d5866b2b0ff1a0b1a4562": 1,
+      "78f3bceae3cf006bf51921faebd62d3cbf7853787ddb5cfba363c09e534069a4": 1,
+      "3168cb1880f7aeef73259de03720d0183954f990cd84121ffbd88085a9281e0f": 1,
+      "88c168d323cc514baa4244725e9b919dd6818b73d4fe83ac3dd0ce0f542808fc": 1,
+      "74ba095e20db235542d1b5da614ef5360f6646cd50c0cd6ed174002d892d7e1d": 1,
+      "ba40eccedfb78f03cc5ea0cde2c3b0856beefcbe239dd13ae1f5de8c377e106b": 1,
+      "b9a602d6de0465420c20bd7bfd307295151962b1d07fb46aa12e6ea9565f76b9": 1,
+      "efa9641c59f58f1cdcad47895327274f4efabd1642c772bc28ae838793e3d2d0": 1,
+      "104eb61b6b7ed154b619a7c2b94e25b2dbe0f17850d438cf52b3574637af46c4": 1
+    },
+    "work/vcmi-wasm/server/era/EraOblivionRuntime.h": {
+      "e1422fe70159b57844080e0919457044a35b31b66722c901bce37c214dd5f1c6": 1,
+      "5568dff300884e40abf78839016d38cd32ffa0d1e8443d900ca4fa796ec97d67": 1,
+      "0632e8b6388b980f25904e60678c0b67724fbe4619db443e2b89b3be4edb1245": 1,
+      "ba2250e19055ae1b2c600b4bab869aa67a50cbbdf6f80936bb5b07a12a1ea7e1": 1,
+      "e8a22359a5b8d92f0afa6cb09b6623b197b541b51ddcc38200c52caa62d16600": 1,
+      "9dace97bce2795ee6e70f3888134a22a1430e7fd9bb5d36bb5f4e2fa38b9d7b3": 1,
+      "17c346803c7bbb3362d444aeb62ea6d7f294efbf83919a507685bdbb807f596f": 1
+    },
+    "work/vcmi-wasm/server/era/EraPetrification.h": {
+      "02ae933cf2e7e16a7a9775e407cebe734d715cf943ff63b03bf008effc52da43": 1,
+      "726119311177e3a6b860186e5dad2899611625eb7d45e3392e17b9541c3ca16c": 1,
+      "5fea82546a4a00503efda1e4dc3736b4914388bd38a93683611128d0a555383f": 1,
+      "37b6c556586e62e5e41f4b83f49918dfef74981a4da54b6acc2c36ee1548ae47": 1,
+      "6e775c440eec4a77bb1a1647d0a3a96dbc0d9abdc05671f46bef5eedbb9f636e": 1,
+      "4af39745b68eb45e61b41b8030991711d8c88b8527f48f385cf95775ba77c4a5": 1,
+      "7ca5f103de806f8ceade9803e410328cd3c117651ca581f1c0002fb168ab52cc": 1,
+      "40c59bd6a0433cfa990ffd786fdead0043fca4fc56a9fb4dc8a005ab7e0f4e10": 1,
+      "ef338f8c127f796b8cedb406203c1cdaa6c74d2a40c660b94ada817c32cbf4d9": 1,
+      "b67e9fa6a07ed32f2d7a284888081e347c1d0a07ba603b14cc055ad459c7efd7": 1,
+      "eb253e4fe75c6338a5022a34ab0e0ff7138bdccfd3c38762b93ab25e1dfc7fb4": 1,
+      "d6ae63fd2d21409e5b26d744d9bc78135a2fe901437a17a072cdec1f5aded32b": 1,
+      "23596a671140c57f244965dc60bbdca46815059fce3aa70b536b6a1ac8b55df2": 1,
+      "328fd5c5a165357bd56244d2c3632413e40d43524e24b1d648447f7dbd7cdb6f": 1,
+      "cab4e2fc2cb26ebb6a0382b8748cbe520625d2d5935444f76584faedd649e9c6": 1,
+      "c9ec8c67f029642d64c4df7a55506bf1e58fa3ed830bdfaff306625a921244f9": 1,
+      "c1891960da725fe8464ff6e2be33bea65415b93814f632d09cc643430de011b6": 1,
+      "7e94b056b664ca14ee7791bc61c6241e9cabd0e0cfc7f3ed93dc0a5f5be98601": 1,
+      "64776fef31eca88df30f174f3443c15e469f812139185dfa5fa426581b54c5e0": 1,
+      "e0ad606b3070243e899a1c7467dbc2000c8e75ddaf7b485fb8ff21e653365084": 1,
+      "3679f3e2bbdced906d435da9326ec46e2e4b2bb0153054f37f3a84f6d36f47db": 1,
+      "75302202cab146f2b46af3ca645319f83caec258443b96c96dc5b88391787214": 1,
+      "ed07e12db3512bb09af6cbb7ced55fe57ca18463a61aeea83cd1a8e0a818889b": 1,
+      "1ec0f23b21d48586b0498f0d021d04b8f39f968e802891d199af1098483fdc3f": 1,
+      "e179ea9d779d7f068aea16388fd001bd25b11f3aac86b0f9cf5fe6dbdc444141": 1,
+      "e0f20740dfe02db6aedbc0781edf719b608b82cee947f405020977fd655982d8": 1,
+      "e88ffcb31fd28418063c0bc066314a6a5a73782de7bbca6c40f0b7dfb7bbbb66": 1
+    },
+    "work/vcmi-wasm/server/era/EraPhysicalBlockRuntime.h": {
+      "e2cfd84cf74781da2332fdc00d5bef599759dc10cd1330dc90e7860cfcedf4ea": 1
+    },
+    "work/vcmi-wasm/server/era/EraPrimalFaerieRuntime.h": {
+      "c30b9b0a0d4b07b2086ea5ccf32a9b7de9b691a402432d74e4d7c98f8754bf44": 1,
+      "b867f3e973b363689798f0e80e90842b169f889927c5ec63c3f9eaaff743b2ad": 1,
+      "a87701cb8fe0a276da2edf278940461d6612e7af1906798f480fe216c3ab9d3e": 1,
+      "5a78e0deef6713c235cb6dd9525ad6a7b0f0a8a6e29e4755da690a233b5704c3": 1,
+      "cc7663e7b4a3739bbfe3116fb7e4e35ed053b28a843daf820dc2fe82fecde5f5": 1
+    },
+    "work/vcmi-wasm/server/era/EraPrimordialCastRuntime.h": {
+      "234ce4071390034c4ba181b920c1016b747f2edd677fb19ab93cb60076d612af": 1,
+      "37708e2843b548f42addb69f454ae9da3750d7678c786b84d8322134a2cc6c38": 1,
+      "e9e5892fdc9552f8f1245dc8b7a52e85deda0a76f2baa18fffbac67fa22adb7d": 1,
+      "dc08fc82b9054bacd19ade94b3147429580cbe548f5342b4d92e1c48f8eb9aaf": 1,
+      "09c4d9c5c6e0ddf6dfaf04b796dda130874e20fab5ed15c63a4db5620288dd64": 1,
+      "6b2e24a0777d4dbedb45a2b81b2e5ce8f6a494075b5fdb9b25dc3f02400857af": 1,
+      "ed55420ea92ac4d1eb68014f1c6211f36a17898bf41ee478b0505f777055b596": 1,
+      "a503780e24fd87d2dca9f3bab81e85f5257dc53f2080aa47ba5a9da5b733859e": 1,
+      "f6a4be92893a051f7ab811224069440a53e227ea2a5061020a032b58ad43e130": 1,
+      "6bbee71c316b29dc821212b8f8932ed66bcd29e48dff5fc7f6f5ac0ec561dee0": 1,
+      "15b30071bd40d980a320bf6ae8310806f4d453d5c9f201fed6c8701cc8607f0c": 1,
+      "f3c0eda8639127c3631f5e8730e7adf9e7ba2bdd2c3441bc21301d0f40c1c022": 1,
+      "3af40c962c94e79da214726406be940a0b085bd3ea2e048daa4dab2a9dff118f": 1
+    },
+    "work/vcmi-wasm/server/era/EraPrimordialExperience.h": {
+      "4a52ee0099a62e8a99b1de96181d46aa46c91f2e79664981374687231f0209fd": 1,
+      "5d3aa80c4d04daeb672fb2d8fa81faf3b2be55a8f769621146e87f17d2c5d623": 1,
+      "51213b9ceaec9c9869b1cc6f72cf8dab3c0d99df013bc0d6946823349535ee1f": 1,
+      "3e8902713a93bec02828493595fb2c27fa43c6f8f83eb9e83bfd75b9622b0888": 1,
+      "28923458ea128ca4c0e6f5ea4ef443ff875aa56282de54965f4091090a97a66c": 1,
+      "a258d33f53b300acc361cc6093d64736da92184c0be2ac3c6a5d3a6de27bfb32": 1,
+      "58c2a3360a3dba42ebb8e2a5c72b4393757cf62b5b33d16765835557fa296028": 1,
+      "fcf020e355ee9a972e40bca0d3ddafb773182f46d4e5d9074753a6a7bccd249c": 1,
+      "ee0466c8340d806492924dcc72772fd23c4614a18b876de20a7ed03f90ca2172": 1,
+      "e997146380213ee2ad04f9e433a2d0e20726f65461b70cfc8544d810c777d88d": 1
+    },
+    "work/vcmi-wasm/server/era/EraPrimordialMovesStateRuntime.h": {
+      "29f4cca2b163978e98f646cfcd95e3347512569eb2486170ccf3c02de159190a": 1,
+      "ced48baed8d29086b3959c4d8755ffe6c70fc4f2291895d8a5a778b0720d6442": 1,
+      "33ac9d53dcb4f928f8e6ff89e1ab5a8e21c0b1b72696736bf74dd238cb43c223": 1,
+      "030d383b21906bfb1333dd947881a44333bb5fbfd6b5abdba6e298eb49023d8f": 1
+    },
+    "work/vcmi-wasm/server/era/EraPrimordialTurnRuntime.h": {
+      "3870ddcdaa1a02b8db173d45c539d782338d4c3189a541dc212b43d7bdcb3b29": 1,
+      "d10de9c8404f1d44dcd3e1bd6df6475fd2124716a8276f09b6f28c86d578e86c": 1,
+      "f7151dfc67352cf083a05134e915abb72d0aa004e253752c6b84c6255489e3d6": 1,
+      "5aab3bfe62500b67dfbefc74a9cc1076d98e91f376303f72a8a3ab621df51c57": 1,
+      "2ccff69200e88e194fa08bc8befb1d1b93ac993dd715a9db2984f940c4dabf03": 1,
+      "da7657f9efeb93ff68f46bc056b25bfd3cb118a1670d6305a17bda9d92ec9be6": 1,
+      "896aa448b4a58b744e8e65812aaab0dcf489ba4bae99cc9f79b942d3b8ea54d9": 1,
+      "7e298fed8eb9633350c595dbbde1801530a9d034f7fe325b212a0ee15091c79a": 1,
+      "d6ce8877bc4a913f3acb429f66aa34b5a1e3571547e5c4f88751d86a8446156f": 1,
+      "98f86034d9326a3aae1075d90a731019625bcb9e632ccdaf058f7099d9f1e272": 1,
+      "89d82d2353ee19e0dc1cb37aec12a51cfa881670c8ca496ee73eee10723f3c6f": 1,
+      "537a2a2c2564b0e3455b9b01c423f7eb4bb9cdc0f0a526ac4ac53561df5dff71": 1,
+      "4a19fac967f268d70c9034c6571d9b24c206bfaa56355738845f0b69107bb7a3": 1,
+      "425675e081df7ed9698ecb07a4e3124d05a3adbf16bb3dc0ba0bebb8be3ec385": 1,
+      "57dc79e1155850fa0d6f5738c0d8f2e5612f4865e3d893536d2e94cab9e38ecb": 1,
+      "71da431b1de44e4709e066ded0bd38e2fb7ec49c966f390b88ffbcf19385c8b0": 1,
+      "6ddfbe3c89fcc46ff1df5202ebb63f1dd021a0de2eb6ccf24755be3af2b4e061": 1,
+      "627d1759c602d708760d52c61ce50c0812cad0996cb0888ecf6fe4c801455ec3": 1
+    },
+    "work/vcmi-wasm/server/era/EraRebirth.h": {
+      "903d3ca0ceafa0c76f1259161a313c6080cc147864927f4c54595459feb7d2c4": 1,
+      "6d1d2311e326776a0fb7ee6d2fcff8554e8f7909929d23180ddf962ea4dd210f": 1,
+      "71d986ad6513a8bb09659c7b43bc372967d61da8c141ebccbf5975d1622c570b": 1,
+      "69407844fd3107c5873a3d806d6b90335bd4efdd3e19f222acd404ac3966da87": 1,
+      "9f9bf2eddd8cc21dfeda4c615ddd9b85cb6cbbc9d4f9e47a8ffbbf4ddd0592a8": 1,
+      "e1f74026a6b112024264c39efc9794f3d1138d2e5fe733d411630678c5a203d7": 1,
+      "d6d726cf771ee5c419b8a5d384aa48b648052c9de98abd1c2be10a1c8dbfc3db": 1,
+      "25a96a0741174fdb30435c3ec917ee4a807e82d4cf382683c083fa2ad2ee39c1": 1,
+      "837f2805d1295e700a874f7e38d2c3c31e4c07c431a12b4b87f90d59b6d514ed": 1
+    },
+    "work/vcmi-wasm/server/era/EraRogueAmbushRuntime.h": {
+      "5d8eb347adf67715d28655a3038d66e77b53806d44693e2e6a62fbade7263ea0": 1,
+      "f3ef99ded94cb28fa20e72b13299bd09b9a88817408a7498e57c3bdc51b2098b": 1,
+      "4d8eaf8f04e8ae7a68fecf38b6d880ab831db6dadb164610ca32a1535e6c68fb": 1,
+      "46c591374e7bb413ea84ecf62d82badebd1cf5fb3a3437265c457ea6b696c725": 1,
+      "2aaf48ace25ffab17a82a7535a10ee79fece2124c7245564aaad751ef920349b": 1
+    },
+    "work/vcmi-wasm/server/era/EraRoundTwoDemons.h": {
+      "599c2b38d4f5f905ddd7d2f9e773b788d64aa837383fc1d743455a923a375dba": 1,
+      "36816e97c1afe8c839778ab5e4480db6a72f4ee9012a557f9d57a606cc899b0b": 1,
+      "ec488cb43d8337cf2aeaae1cfdc323e591d92aafb211a85dfabd95d0e10fde19": 1,
+      "dc1ce506217795acd8fc1338fce8871c1c585554bbe316a1080bfa7b8bd2da20": 1,
+      "d43180a5738fea13d8e71cded31bddb50eb7f98829d467ce728c2f89d8958b7c": 1
+    },
+    "work/vcmi-wasm/server/era/EraScriptRulesRuntime.h": {
+      "3113dfc2aa3b33eacc392c31da2550ca77d2a95811deb2a55d2f76ab29666465": 1,
+      "8ec25d3dd287c37578ce5fcf760ff27898e7d10c8eabb8b3ea41795a0669dc6f": 1
+    },
+    "work/vcmi-wasm/server/era/EraSorceress316.h": {
+      "ba6e4426c7cb5437b2f09e5f9b2f82f1234a82679ad7a5a10daae8429054cfdc": 1,
+      "12eda804a0526c9cd296c3b07b3370403cb5c6c1482b6c68b9e737304d184eb1": 1,
+      "00d0a87c2354de1ca6b40742a0338195a53a706b66fc913fd05be39b41c0f95a": 1,
+      "959e711d1b16389474c1aa87f0089116b4cf844365f0ff5392c3bdbedbf54b27": 1,
+      "00eeacf146a16a408fc50c420ceced3a40761063145e4509e62b6b87b2d2831b": 1,
+      "fbade6f224954e6f26648bd664f512ae5252e2027d4bb2f036d2cfe4bd37c8c2": 1,
+      "3cef8c9f0b50624179c915c72139de15e902fae2997f1100ea9509a12d0ea58a": 1,
+      "3d903841d1ce73e9f09624411864f032f46ff2873d327045f6823f9f19908af5": 1,
+      "94c809b00fa23c3ba7ad6b681977c8534305305e97f263ace0d6dcbd2dbdf5b4": 1,
+      "6ced2e9c809b4ad43a4685775f1b5a2c31c785099ebefbb2de03dc6280dbecaf": 1,
+      "7f12c893d4bf9fc059e21a893948e661d2af9232387912c1979c7cc996065d66": 1,
+      "d08e5022ec0e3b702cbe026d013ace47fe0fbb51c0b2ec2ee9e9e8b0fa60f595": 1,
+      "bb921fc742b101ccc550bf9a7d7cb892efabab915dd734e104c47d39f70e8185": 1,
+      "66828eef3d7fa67296c1a1b5117f4b306daf72be94c60c370afa3297c76b5317": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceArtifactGrantRuntime.h": {
+      "24972076505c0e4ea4105887cb755350c70233aa7b7db641d3c9bee73914a7be": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceDefendRuntime.h": {
+      "2acfde0639dbd8b4cb2bc3b6ebe031be3cb66afb11fc18510c2665e8c1b7a0ab": 1,
+      "ed64e69df4d2f39037e91e1b1e82fd8f3c5b99ab8ecc614c835e9df2b17ff730": 1,
+      "fd32c9d9b26c6962faa02336e2e6c3b0a37de82d6619760bc2f5e208a8f53ed5": 1,
+      "e3ff20fa8bcf766d18783777e227648c28b68529d43a3211e785272dbb518810": 1,
+      "461884a13c77385a92831ee8fba52e667a38abd3975b3af05a70299be3d5c24c": 1,
+      "d6c942ed35731138856f822abb8b87c01211857ea2f14be0511ff28eb2608fe4": 1,
+      "99b1f267dbac1030f80648f7ef721f0194f6a975c638a662f7306ce13a14844f": 1,
+      "f0d18e31c37512f52aa1895481df70327c18f3aee8cc798edf08ecf7c7eab7a3": 1,
+      "8346203763e449ec2044b60c9b1d952c699c364a12c72f18090369087c4edd45": 1,
+      "b6d0aa91a8a121fae24e868dbd04e0c6db2892a5242fcdfeb8a8c037d2e18861": 1,
+      "f0a3e7c0a0548442835f47748f89f1fd84636046f601c6a2f13efbe4e0087ffe": 1,
+      "364acee9e25eef0b8fd8ca9665aac0b7a7e2b95f4fca9c31bf814d3864edb4bb": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceExperienceRuntime.h": {
+      "73bbd080e7e66d3bbcf109ac234047b67faa1ffa4b08035a962be1e8e93574b1": 1,
+      "f2a794ac525ac58032f232a923e2fe1523ea4d3cf4f6d333a2e737b0239f03a6": 1,
+      "ec5769c308b1ee8c6c73ff21032c97bc75f1eb047f5e81f4e87e386401cf14a1": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceFear.h": {
+      "37ea1a00ffc2b18447aba8d8848311fc8675bcb25190737b972be786644a1dd8": 1,
+      "cfe987517637d56c4353ed457022f93fb5cc0e6f1f50040aa67db6b671dd9a36": 1,
+      "abaf3ab379bd22b8ce36eff679d1542cab55f44bcbeebe42156c9c5f35ffcae7": 1,
+      "717ee146bf7b6c0e31ac7c3c2fabe74ad689733110c6fed83730db985350a119": 1,
+      "59244605ff950e5d9e5bdc49a6e1b3f9318f90bfe64dac54496fe00b445e943f": 1,
+      "edd4f2b9c538179b10d13135ec2aca70bb5a8334b731fe5d1e8dc9087fef80d6": 1,
+      "6aac2a4ee54515ae1d68bdec4fe271023fbd657b7c93dd2274a983c0a8c77138": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceFogRuntime.h": {
+      "2424843295b02438697bf30b0d811f2efe09350a4475ae4b98324ce93a5282fc": 1,
+      "ceb673436f9ccf375b9aa69daa9cddc1ae764db39109c8f133a67b514ab29370": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpAccessRuntime.h": {
+      "d8976a954d2f2e49ace48bc644faf7d443c374f2716ee781deabe4c2998ba7d5": 1,
+      "67565fcff93fd9bdf41d7f3b9b5ba6389b33ef77a5945bed51e0d766b9cc33a4": 1,
+      "3ac0cce153ece475dedf156277870bcdecc4ea72467e2776b61426c5e8ad0e82": 1,
+      "221c5422d369ba46bac70c374152cd945cab2ff447698fe7b0b33703ed1b33ba": 1,
+      "4e1662f4743a652feb6d136703ba1aea4e324a2a6fe95493c60798ea976f99fb": 1,
+      "6c8808f1c0f8ef7da35f4d1ebd19a3d47533d55307aee9e72563d1a68c6b2090": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpAdmissionRuntime.h": {
+      "6faf33f591e95efc4fcbd1eadefcd2ed61a1cbec74cc0edcbff1933756eb905f": 1,
+      "923de7008393be93f687adb908edb06b1dc0aeb4863bfda93e7ae051d18b0239": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpDispel78.h": {
+      "d5458ed997e12599dd8b60b38f3506bdc63d8eaf19b3dcea892a9d3670322963": 1,
+      "2b9c45cd7bb66949d5870667656b0b71d21d9630e3bc34d3bcb847883e47d4b9": 1,
+      "b4e464d5bfdb0d5c71da3da5ee578e5146aa37684de82f3f380dcff0d7e1585e": 1,
+      "f15299ed30f7a79578be2af19a054b9be2eea2e6101062f08d15081f67a1ec92": 1,
+      "75a0dcde524a3cce8fdff191a350b5bb169cffa74b4476b69ef5297be13e56b9": 1,
+      "382e21038a349eadea32d15cf23dfb55d609caa8f6a3f445aad59d3251f03021": 1,
+      "a5bdf90c238e9fa8e32aab98c15723531f6ec26eff204c7c9247a3cdb354bda6": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpDispel78LegacyLate.h": {
+      "3a4ecc87cc7ed6f403152970a9718b10be380eec27c3b26db49b99002614398c": 1,
+      "79389bb00cd9d7a6963695b2cf26933008e736a8252f675f6429d07b9e38bc6d": 1,
+      "22dd287dbbf69ab86994576f20a4cab99ad2b538a64aa505e934f892db3a71f3": 1,
+      "baf05419a1fa144b12eb2571aa30f23247a7c494a6519489e90279a0f9500b23": 1,
+      "1be700479cbfcf391fd110ba0027dd7879c2b057bee0ab7628b74ddb49c93a85": 1,
+      "58fd2df5819e055f865b4a65b56f1a8a03d5870f5092295bace99e750385c91a": 1,
+      "60842e6102ba3a5644410d493e7b29a6751eebb6578009ff810fe12c5824a612": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpEarthquake.h": {
+      "ab76f308449dfd2f64b6fb74f66a9c0eb3cd31414c336c97c0215259997bd927": 1,
+      "887e7027fb7192416fdf34c8ba10d21e4fb6efc06a23409b2e97f0af904c95bd": 1
+    },
+    "work/vcmi-wasm/server/era/EraSourceXpGeometryDamage.h": {
+      "e80ba0d09236822153f359ef99ab45ab5fd0e18874a948eff6b8f756c445859d": 1,
+      "d400de25b45e96ca4cbd3ca2998e23b1d8f869ca515509a47a97a04fc15d72ec": 1,
+      "44d3645b5af54d143ece7d4e2dc482b34119635e295e2c8d3701a5df3f782f56": 1,
+      "b46a14d88155123861ae80a5e28e9e4b258111128f7e26e38bac56deace68a2a": 1,
+      "b75a6637504073657577ad5ef0bb07f60c451d9cf36e74b3bd4ba683077f0d8e": 1,
+      "28a5d78f9c43906e34043f0d771b8a95beb1dcb7205c8be22de61413abe6aa67": 1,
+      "21313622cc9eed1d82d99fb58a540c7f35e9608ddec49d39b5cde36af79cac33": 1,
+      "49391c66a0fbeb5ac3b66f5a643ecafdec333f723f9c48aa1f5e277566a67ca1": 1,
+      "86b9539dc595f9e96db9f44717c9c5b01c2975cca3ea94ed00399bbff27fa73c": 1,
+      "0f049c9bd94937ce5bd1ed9437fc2ab2a075d3764860a08d718dd877995a52fa": 1,
+      "e10b5a05e2230bd30b199a658c82975836527d8a381da3acbb35187568f888c4": 1,
+      "53bc3a96ca80d39e6e83c52f47fac1d2f13f8f0308d8214eb07753eb9655a2c2": 1,
+      "cf756b664df099634cb970f86a23e8506e15b6e57ea81deffb5698c447921de6": 1,
+      "06543a08a93d6edee2660b6e64595e1b8676f9c85eaa97fda39ec952075302a4": 1,
+      "1c43d6ba21584a90d6889b7250bb46f4d2f55c51cbccab4d258290a6ee380786": 1,
+      "b4978d645846f68c81bfcfb086c0668d0123e07e32d9bbb9c1d9df235e3460e7": 1,
+      "aeff54efc3d78187bf69e443fc9ee7b60e1f7b79ade39577408545f631d6c633": 1
+    },
+    "work/vcmi-wasm/server/era/EraStatusAttacks.h": {
+      "2de5947413deb878788e8aae6cf3954fd80d6c95c7b1c93edc2120c78bedc550": 1,
+      "1897fa8179c91037c80a20942e07fb8cc9f1c87ebc4c85c77fb5b2270d3ba4ba": 1,
+      "d53546c1f0da2221b59b5719e85d5187b3572bfa9cd9481b443c6717b8413222": 1,
+      "d1ccda1d6c587f43d291fee052275502e7172e50c6202da131b84de8e36301a2": 1,
+      "7ee43fc8ebe431de0cd26d56a0364c3e8b5408611bf8e65ab06d30906ff938d1": 1,
+      "ea026ddd93b8a6c0760d44d615a8e31c36c9dc381457e98797cf4e6967e8cd07": 1,
+      "fe94424a897aeed9ac96317b3ac88c8ac5858e8a0d815eaedee8f7e6eb027b8d": 1,
+      "355bf96167b31db93d478fc140c7334ea8c8917d6c9faf09c57ef26691a68039": 1,
+      "85ab6e02d3e7da500e599b6612e8333dfa41511714d581a00a61ac71027cc6bf": 1,
+      "75a084035c5f4ac47d98eb70636f1bf7a640d7cb3ad147bda3aafac5cb0d8f0e": 1,
+      "45d885df1e47a36a21ff479b4b1378a05c13702cba707c56b7ddaf60c598dc7d": 1,
+      "cb708add790fde95fecdd7cf248ed1999a2badc8bed01d529fc980e662391035": 1,
+      "0dd269c196313e93787bbd146328cb5d2dfd77fbb889ba3fdc8015f7215ab58c": 1,
+      "e73067827262705eedde73dd0f2701b5fdef20dca45f34100c77c33f23e8c0ca": 1,
+      "e9392ab696a49ede5cf307dee859a4721f9fcc37be3288fe905240e092970231": 1,
+      "750a4f6db5bb705e0f773573df437de9633123c08316c760ca69a39755ea1257": 1,
+      "b70735c238ed9ae196eec28913b5004040ca4d4358c71c29e7dbd6bc94dead36": 1,
+      "e899ba5042843f4db95f7589f4077f3fc43eeb1a5774b44107561c59cbe1db66": 1
+    },
+    "work/vcmi-wasm/server/era/EraSulfideStatusRuntime.h": {
+      "632514406699754294913a34c7b9be5a99c35e33093588b1f97510fc5ce8d0bf": 1,
+      "bc92cba1065286980a72cff885938b98cf35a1615809435c5c652fcbecb24d17": 1,
+      "a6e37d18e4c011f4fd3931dd7be1d379b8b9b30f016cb472e5b21e17800264e8": 1,
+      "53ba84d8100aad9e3fbaf5266bb9144b60f58f57c7cca7bb0ced5a27906127c3": 1,
+      "f87a81aa5bb962801f538e7b7ded4296b6e1c7a1e117e4a4d02db67d8f30f08c": 1,
+      "efb4b60a325619938a8c4623c68c2cc7038e06d4d4e4283601dc3f5ec4cdf853": 1,
+      "da71db1767ebec6c78049fcf251470025f718c67475c556d5df9669a77907bf0": 1,
+      "c4a8a236603c6c5cf30ec210de5645c3257832ad338579566279bbd87e181725": 1,
+      "861a9b3745bf8f12d91190902ddfd33e5f8f2d4c2796ef99239cc621bb4d49ad": 1
+    },
+    "work/vcmi-wasm/server/era/EraTemporaryBattleArmy.h": {
+      "38c47c40a1eb2068c47c12562003bd3c72e1f67d3179d8db1da3dda32723d3b3": 1
+    },
+    "work/vcmi-wasm/server/era/EraThunderAttackRuntime.h": {
+      "45fa39881ba5e1b7495e05f62ac3d73131731c69ee7e3e9ed4ae7f5d5a7ae1e4": 1,
+      "9160143efdebb0259c1c0e67519837a65471e5e4ec6a93354a7043171cdefef3": 1,
+      "22f2856ec7a882f0498cf944bb94cb5ea931b9dd373f114a135c1aa22bc61715": 1,
+      "6ea4f70c7d0a5d7b6fd8be1143beaad5ebabe61f9d87155f71329fe3104455ad": 1,
+      "aca8e3175c630e541150cbd7898f1d9e9a890aa1596f33a6a424e59695113f32": 1,
+      "b14769b25441ea8806a5fe29b2141e44d0e282a06da70687177b01421721339c": 1,
+      "c1a02ee7aaa187abbed9996d6fc59f98022733b3781d9bfe3d928696f405eef5": 1,
+      "e6b6e394aab913f2cf5bd6d77d48ff01151217d33913aab3bd268a8c6d4c2e66": 1
+    },
+    "work/vcmi-wasm/server/era/EraTownBannerRuntime.h": {
+      "09a28696351d3ee9f69bd30976df21d17a43e386f9ed736f2a5b1b63646b5127": 1,
+      "76e10a4708bafac10182735996af85190c662d2705a0540fc29815425430ee31": 1,
+      "ec70defbf52f2737caeb6e7c689ebab318dea2a9fb66f7c3d6f213d468edd1eb": 1,
+      "98e5d4b8ee63dfb6e1c5622c36213febb86ea84f6260a5a14e065d262a2fbca6": 1,
+      "ab837c8ec02e3f1e7283128c7a96d902a091a22f379e1c55b050779737da0ce3": 1,
+      "a6c5e39f04ab44bfa164e494471e5a0720d748b813d7a69171bbb8a1d6e0cbb2": 1,
+      "ef15b19dd63918a985a32875ced24876b6d6121f8bcb438b1427687b26dbb8a9": 1
+    },
+    "work/vcmi-wasm/server/era/EraWayfarerRuntime.h": {
+      "bcd770cd68ad95abb26f977075a2a04b359961cdb35a4fcb3f243cb454321c11": 1
+    },
+    "work/vcmi-wasm/server/era/EraXpTimed184Runtime.h": {
+      "435ef909aa4faeafcbd0417237bb5181bad51d422e0b1e65132f84b339208cf2": 1,
+      "e864501040552ab290d91decf74d38c83cacf2182a03438eb0cc946c84cb3fc2": 1,
+      "13288270fc8387dc93b35f4e530f1391f772bfd1a31dfd399f1d00c94caf7889": 1,
+      "b0ab83860969c2d05a9de69bbac8b7931ddac5ee6bbf9e690a9e13ee484f5381": 1,
+      "d7914df40dabe326c3a17fad447efe6f4b40a27b20d6794d12b8b6c57779c711": 1,
+      "d9cb6d17ddd2e0058cdb8214496a2309e69e6131b9463233c8f4f36673a18cd1": 1,
+      "d90aac1e53ba9e5a6f4721729c9bc63dddf9c2a93d320f6df0c7325fe4f315c2": 1,
+      "7aa967bebaa166df2e2704bdb8d2d8700d21f3d7e2d8dc7ceddd1ace98aae77e": 1,
+      "f74627117711ed2250c03ab0591b261334dd76cc9c6173e93fa4cc89b75050c6": 1,
+      "b9d39d552c1aba10bb5f168904fd91597ae18e3cdbdd1e7aad6f44bd7524b1c2": 1,
+      "1eacca5c21e688970f236caf598072de7c1497f4c0bd27aaced4423808b8333b": 1,
+      "f10345540e3a631f973b34f8750b03718439838b1e5513ad4dc52c31a3e616c1": 1,
+      "ef345f59540095b0dcd312f53b1476dff6612c4222b8ea57dd6328bc3e3e2b23": 1,
+      "282e3f81603b06db843b7b0d9c5b92023b8b9257db777a6bccf0326ba5fddbb5": 1,
+      "a2708cde6000b1e42de714ff814867a833913341f197f448146447bd6bfc91ed": 1,
+      "2659e493c3f2b20789661e7ea0a567daeb850473a40fc1c908da3e151a1a123d": 1,
+      "c83bf8a5a0a8e64119e1aea0d373ef452aa229a0a6fe8cf1e94e2b1159bad118": 1,
+      "1011c00ab37d5447ea6e7547e081f0345975009f66d7f16c82c3f64189afba1f": 1,
+      "ea32e9a3594b7ac8a38ae4a474b975b2c2826e277f87e227c819a647faf5bcd5": 1,
+      "391854cab1789faa0eace7404f7e8ff99acac3008098f345c3cfecce3795b8b0": 1,
+      "5a4c751cf983dfc2de2dd4c065d700f9aac00ff96fa97af0a64ba6f592581f76": 1,
+      "7fe29b7fd26d5e0d411faa50991fa2caa805cedab2d56a299ae4158471869d13": 1,
+      "c1d6babc38df4d0318c34b271226fe27983bd001ae89a210c6b2eccff423dcec": 1,
+      "2c331d3aae0728b7a4a299642f138a05cfd6a878b155f53ce9da5a8bda49dce9": 1,
+      "69afc44263994d4a7d3e82e502ab93c42f8ee9a332ebcd7104e0a60e1044eb8c": 1,
+      "64008748e136ee6ba4b399b8bcb961211cc28fa703f67ab59ccd047de647a13d": 1,
+      "96f7b896f22bfaa295f8fabbdd710d5ec39d127381524114e6be8d4a44a158f4": 1,
+      "6ebc740d739e133119c6362f1f210f68095b068d9c31376138c59b90f39bf541": 1,
+      "d733fb92b954493aeacdab19b54ef0bcb266b8a97becc501b0a0be49cf5a76a8": 1,
+      "05bdcc6989e81d511a09339dcac0e05855079c3597abe123c2018db0e6410e1f": 1,
+      "ecae95b90a72b102002f0728f15ce280ecd96087ef8b14e1e161c0a410917266": 1,
+      "953bf7cd2d928db2bae4dfd4faa3ad54d9472339b330be652fd4dd9a2909aa28": 1,
+      "e74997dfbc5462104c8981fde3219d713010e10268c2e76285768154be92804d": 1,
+      "c4ec83c5bd95c5e6b39a32d7455664ab2234215dcab3173001747709d88e43c3": 1,
+      "6d18024a13a0c66143dbb05aaccfcf7bca19a69b0500a397e38db66c4642d8d9": 1,
+      "c79440da86cc5f99b63eebf0c35b6903f617c3fc71066f3ddefda12119460eec": 1,
+      "9fcbe71ab8fab57bb8a23383e6f0262512fc92fdfe9bfb8224376be4ff64fb15": 1,
+      "7685ddef783097aac7b869306cc452597e0ca9160505e763693f843d9d53bf5e": 1,
+      "57ef6915422303aedecd8de8f1a48d8240a1206895698a1145a269f7c31c3092": 1,
+      "884613841dada020d3071bfbb8da61b7c163faafcb13892565e1342bd2b95d6e": 1,
+      "90226428e9189c6a98023f623e26b1908a633311f7bab5784c2a54a0bb8efc77": 1
+    },
+    "work/vcmi-wasm/server/era/SourceCampaignProcessor.cpp": {
+      "a3e5ac52a71cdb6600bf56dad84213cfb4f13d5ee3528df7b082c161c5971762": 1,
+      "23b79bf4de35b537c62ef49238b9d32322a5c5103dba6b62702280224f4b3c6c": 1,
+      "9028a83b804df306cc33562f7dc7588d71a9365c3afb512883f959876ea45261": 1,
+      "3e85af28ba87719366e1ebdf3ea4347751949fc003bff5e567e03618443d51d1": 1,
+      "38629185c089fd04561a435aae96f448fb19a107f70d2a1661a8f556c521ec82": 1,
+      "c0698c1332b4553e1d5560e6f5528028d62e55fc8d500f1fa697f172a75b0ad8": 1,
+      "1afcd1dbdd36f4ad0e92d0e120a7206c4fa22dd2ae9f840090e21f0903b91161": 1,
+      "a85b7b1cc6b948c5234843e40e651e9acc561244ece9e7b163adc1ffdd508326": 1,
+      "3bc1d65fa5b16c395e6a6e4cae125aa474456d6785fa01e91de34ad937df3f75": 1,
+      "2b9cf5432452efed80920ce717bca403228a6291e1ae6907b48d6607bcc8761e": 1,
+      "4b345c06b9a21324252acb9a5af6870a6391c3d76cbbf8fea89cfb593bf56032": 1,
+      "155c9da15abb6d4617a9b6afe4f66c47fa6b23bee3648fd16c438a7d9fe15241": 1,
+      "4faa639c44bab7bad491bcba05b161342308d289fdc1f9c04c3f7d588b711623": 1,
+      "9c910e26a19dd07f52e955a33d9cdc590c9c1baed99e426e6aff2d174b1bbdef": 1,
+      "d011680dce40b4bbf75479fa2f6a40a21ccde77d6130ad80cb03ad0b0c9e8375": 1,
+      "6b5b9f146f7e2c9f8a9a3571e6961aff29aca892db09e074bc024add0554e6dd": 1,
+      "ae57e004355e12f1569b1dc9c2dc73e74777d7305f105d0dfa2430c19b1d5904": 1,
+      "7d50fee1cdaca9008cd17925e702953260eace9b5ff28cb5e77470b9a95096b8": 1,
+      "7b465bcb815ffcfb02bf043ae686f59f5f07b1954439fc13e67fe48c5237aec4": 1,
+      "1ad3164aef850b865bbfd7b97d761fd982d032378f1a2c57bd8b23f19f4f0014": 1,
+      "574dbed467ac3e98593ba891e5241543c2eddf1654e7a4c25533b0a39604612f": 1,
+      "58923525cbaed0a6c25a4b8463461d7848bac8d4bf1390bb7e03c5c0f29ccca4": 1,
+      "86410f0a063b5aa88e3b3a8f5d91eeb85f03051e169b37f4565db6b475d89bd2": 1,
+      "02194be37723802de554832d4c0e39be644d56eaa6a0037865dcd508276bf0af": 1,
+      "c3460019daf5965bec84fd317662b54858ae7044aa63fedffbb4039ceb972255": 1,
+      "8eb17ae13e34664e9d68d28558eb94b1c3fc795c72d65fd7f5d2b7496f5514e0": 1,
+      "843868692c17b3f5c37195b2915ce911743acbdd0190b44c1adda7bb6327b662": 1,
+      "7cfc40752997f2caf87470957da560059fa753f9789beb0a6d0d597ea7e1e16c": 1,
+      "ff4c3046d8caa20b4f5013706c980c29ebf86a95aad123444c8f6f6007256caa": 1,
+      "a8e8be7420f9ca80337177af5939c2ee84e235b2302e822842c28b1ba7f57810": 1,
+      "ce404c3f27f4715bf65e53028f4f4f34364af842d20a4bc8dbc8029c6187347d": 1,
+      "09e8ff924a125ed274e29d6b651e3db43bfe38e07b834cd865814fe94d0fd94f": 1,
+      "b92ac384bd58758ea0ad1ab517b4e315879fac3efc5eef0c8b65e0f0f4113a30": 1,
+      "83887112b3ead62baa1119e2572ad70987decb2796ed070314a1ec2d4021d501": 1,
+      "c245e4cb4359a26f28134b7e18303f4c5489e5cfe3ee2afc6ab0bdb651efa749": 1,
+      "81291861c02a2c616cbbc64298e2de2d18ee058a16a6bba4d1ba39687cf04713": 1,
+      "156e68f9600cab130c37d519adbada4d0e681edad9feab99d233467106d36cdc": 1,
+      "94f222ac555a2c36a11b611986b2bb6f7de1f3602cb8324c42ffb181768301b4": 1,
+      "8d965ee8a5c1a3b6c8c6a66ed73bfe681ff0f03d109e8f899e00fb9f8c1d93cf": 1,
+      "f259092d47fae0229b2698e8bf160e162efa7dc6d84caa18b8706a0fbff24448": 1,
+      "7cf7b05354995d180a047a2948475b4325e85fb29d35abedc51fd6c1ceb93962": 1,
+      "de99611e1fa48ad998f741a38f01e74481e8c271f722acba85d4a8b73320b840": 1,
+      "ebc010db2e6d9ac275bda6da88650dd300ae7f5affa5b174461d042afa209533": 1,
+      "e477f5210731e5f952504327421920053d73aabd467ca0d64eb801ce8f9f2d1f": 1,
+      "ecebcd2232b9cf75b9644224a292e6a010a5e47504f023f612fddca5742bbdcd": 1,
+      "6dbf658fae8728454ece598b22b88dd0768446815eded95edef3ff88a7051541": 1,
+      "25b9f87e200bdf2b868bf98dcb95c982e36edcd62a4a923149b4b8de78e2dc45": 1,
+      "2f3feb639eca0450d735d95586666424089fbcbcb1496427c3016319ff448e1c": 1,
+      "af732364bd93dee60d405e9499cc0c5dc41268993b000e9462eeef79d58d40e6": 1,
+      "38345992c12069faacb75f61d626f03991f11704fe95886b807d9124a836e8f5": 1,
+      "986fee565d52f68597773e143a84aed37a25555a8294093a4370e7329816a06f": 1,
+      "6adc62401ad9b7349045f3e707e160afbdf3e1e5b3ea10c4d1fd618bf4edfb3b": 1,
+      "9792665ce6a830fb7dd3fd2c3709e822605c546d7359453340764a4aee4c25d6": 1,
+      "1afdedab4f2d4e519d6252c5c97c6403cbfd50f057a407bbcf7241f52e648459": 1,
+      "3b57444e8c096fac4b7de5b37185014bb58f951a8a11e2bb9365f06007539420": 1,
+      "391171a121ee00eff9646d287bc580224b50a182addeb693a5bd898da3acd65a": 1,
+      "97215f9f773581ca8c2a077d693596713e4e8d5ecd55efc04595fc8ef749d13f": 1,
+      "108c506a231f7c6c59446fd40a1319bed3d206df9a0b16b977e237b856f2858c": 1,
+      "a45672667b81043207337a4dba355a58e3830340459d64dcd0643c28de209753": 1,
+      "0f7bc2d253e9d21a0ef4f1cfa3321f4722e17cf9996233ec2950b6f52a730fdf": 1,
+      "c08a52ba8c4fc82b0e9d482e9dea47df9e3692c375778716a80f9eca057f0d1a": 1,
+      "fc5365dd073ec248350edcc75064b07e1205f6ebc14a9c71af343f3464a4f6c9": 1,
+      "a20ac9961fc0b09bc8abde268065589fabbbb6b115fe4a54cf6f06fceaef7fb3": 1,
+      "529cde6b3891db8d786921acb90210e91c80d01b7acb8f18209907a3953ce799": 1,
+      "9fa207754617f67ca8c1dd8dee8097e387244b97c3c82d074e2ab236b80c72b1": 1,
+      "45ad024246cb1ff8c5d5dcc462285a5fa603ca3a468993857b14aa45f5d4bed3": 1,
+      "81ed6b92472a487b61e4ab9bd3c2e0632a620678e1559592aac4aac7f3bbaf95": 1,
+      "fa0e39130a487a57c920de088651136044fa40460fb8b2490acb04a88a7b2cc3": 1,
+      "759b0a8f9997a3b3de77facc3a0abb62cbd6967e35744cc82939b61f0d0e8814": 1,
+      "382ab4cfd2e69550702b5412c856d25975198a84681c7d72ae74960d784242e4": 1,
+      "775dd59c450e62ed68f8129f390949da13c0a741c8b961e114a7c6cfafbe782a": 1,
+      "c85bfee0734b33c6b897494676511cd13db319f91428af3cb93800f49befb718": 1,
+      "ad3f2bda8b930f3d28f7a2124dec2b6b928e22a775e92881a20b379f9550ec19": 1,
+      "9af4660efb08bfdf521976d98261718966a1a8bb9cf544486e9159f388564df4": 1,
+      "06463f77acbcbf94837922b8c120cd3d901dd5266cf91250aeef4dbeb2e86fb1": 1,
+      "fa51fcd80ecb99c49435c61febe7e3b8f355591a5e9f380a337b61b737b08df6": 1,
+      "aa1818ef792294d20760176a95956e4fb373759fb482846bfbdcba4bedacc476": 1,
+      "3816edf326cb663f9c068d1e6ec4d1213195495190aa309441f8fd0fd412517f": 1,
+      "ffe72d40a96bc3b8ab24f82f1dafa21a0e4a7da76c03fc63bb86791e04cf6c43": 1,
+      "c7f88c9f523e4fe711410fe16dfecdf6480b670708293f254499a31a65d2cdfd": 1,
+      "73af51bd7338d27fce1838760aa5edb6b64c78b23d4e0c6e0ba5d243231cf78b": 1,
+      "32609d29a873ff81d9b372f48278d9180173c7e918844fd76b85801364769031": 1,
+      "5cdcfbee24c47e15241beac83bafdc3635142e556ad6f3da6d083ba6ff387c51": 1,
+      "09191bdee1ad047761eda0e8ef14ff846b8c777338e83df8ff9aa517798ee1f7": 1,
+      "73a9d3099df38af248c77c30d1583e73e2316f17622ded23f8086c2716e648d4": 1,
+      "aace849056986551b5b6553a5f09ccb82d6dcf6f4cfae35c3a18f17ac6b69f38": 1,
+      "d1cca5e95734eef4aa3c4b7dfd3d5b0706b4f8c6f658d8229caa013a32b6b63b": 1,
+      "b3d71bbe1fc0262e50b6d3b9aa1b7d4922b4b6d0bdee3f6a9ca9f9dc2571c213": 1,
+      "a6c67317473730a960787e12a1730e4bda01acbfc2eb63e9d10c8f4397c40d68": 1,
+      "367dde76e98f1c484196cb0dcc01d615444b8776cb3ec42f396313ad7564327b": 1,
+      "65faaf28eca110d7cfe481b493db819e01e8ec1f74c83415a3d52b1103b5899e": 1,
+      "c733472910f9cfc970564f3f0ff172ebcffcb8bec42943a559530a01441aa876": 1,
+      "2e9fa1171de7e2b1808bb70c7596cd5e9fcf83cbd35e722218c770250218ac15": 1,
+      "553650d2ec777fd3ac0397703940a8c851f51f2f1b084c52c8e2c39dd02609ca": 1,
+      "4ba4e556391930c48577d9cb515309a436acaed771e286912f5b0b1cc7634168": 1,
+      "6742ad9eb65c485e3fb094225ae9259a465893f0ca6dc0a640ca14814e5463fc": 1,
+      "43464babf818a5b84506408f82a4ecd2f252699b746de2d8c9c4bf66d51e9410": 1,
+      "0a9837b538c6673073fb516c55f361ad6dd15f73c4963c69ffac397207987f3a": 1,
+      "1e468f426f934e7f7ff327fdc65a62230bfdc3cf68ba8d8f5b9474c289375d9f": 1,
+      "7cbbe6a83544adadf7d3988a6ae02b1d059664877939edb362293943aaf46308": 1,
+      "2cde30451951d47f34a8aa823da42a4cd6c7798504dc0d7ac7b36cd33520c335": 1,
+      "d17ccce73faf7a4027ea0650063e6f7b2a362291722ea08d76ad57194331b50e": 1,
+      "0b216bace2b55d1d0ecee4b57c77f03fc589b30c2c6d0dd018107609f97d3351": 1,
+      "9feb5c39ee39561e7806ffd48b4f86c336c8410cbaff710ef36f8d54e911e47d": 1,
+      "ede9bf6d359d0d6923df87f2cd8b02dde06c7e1e7826644555c9a0791e29ac1f": 1,
+      "b295583853b8e79b6ba86df20cce26643501d6f4b3a61feb49b10a910448eb3d": 1,
+      "4b9694521c9db2805431ee156b47b2c5e19fb38169e932b9a08a9e0937c732cd": 1,
+      "822edf88fdb357fdd5f7d8c30bb6c8aae4eab395c2aa9310577e02fbfd506018": 1,
+      "8ce9d1e83f625a43380b45c85aa911b9b52297cc9e0bc3db7b88d0d645cbadb7": 1,
+      "afd5cb0d2532cf90ad4f9bfac6ac82dd4ae3ff0dbe3c4fa7ae377a7c168ece6d": 1,
+      "5a62ea9f5f5a5a83f4a9348aed044bb43342d1bfe021a325d3485ca8aa824018": 1,
+      "1f303c76d418b0f641123e9d09fcb5c95263bdc692e6b037055783a3bbf7527d": 1,
+      "e269b810480ceacfd4db81d7a0b3c9a329feb35446f98d1da56446bb7ab15e4f": 1,
+      "8026fbb688d4f43ae3e89847379208a7bf6a591826c6c53d85bb3c27f3aab757": 1,
+      "e735c4895d17330c18496b33efa74f1ea60ac67e13dd0606846dda938b42f297": 1,
+      "f606183079e63bbbc64b070bf73ac24dd2350af8fc2a69c9b581e1b541624100": 1,
+      "8cea6e40e1d2eaf2477f477443fc1fbad1ed14281d8bd75f454a01a1ab333208": 1,
+      "e356a3dd44585bc3556680633f6de53290d40d92f824ac53dbbafe2d253f9be1": 1,
+      "1df60f1a08bd7599f94b7291f29e0eda8121921dea1a750812e17ea331ab7077": 1,
+      "bd1f8c13346696ec038de71c6aa633a5241b5c799a264fa8adf2cc94f38d19f6": 1,
+      "c80ab577d5cb2d1dc911c927e0f4a92e70d91ff227a99df9c161831bff05bb6e": 1,
+      "c50aa1fdf265d7d13ee305b63e2fd71c1d0b9d2da5c3355bd65cda2ec56c2bd1": 1,
+      "34b5d3ccd829dd69ccb58e47a42361d45e9ded90f6df676cc4fbf07a075cff52": 1,
+      "eaad778bad39ad72c7fb3e368ffc2ce79498dbb1e9ab3afde154c0ed7aa6d0ac": 1,
+      "81671f1463207396cd62f987e16e3a8733ee76df9d203489bffed23c70bede0c": 1,
+      "c4046112fe01a067db466ee03091e595f1d12a30ef18126fb4323360b5ac5656": 1,
+      "d3272756b19d05f7ff6af451a3d4651bea6c6bfbcf660edf985b7b6c939696a7": 1,
+      "c9344d1f433a34f7ae175dd2ece007eb21e5241a1610863105f98121c0c03836": 1,
+      "f1227f863d0fe652c922718add493bf6242d27e7035c64d5b4a837d27838b325": 1,
+      "5404a64a905103c12bf50c871a3d07730c37caff93b4d379915518779d454472": 1,
+      "67737b997e86f5bd63129ff0f58c4b547391afeffc81a0bdccf74890b04dcbef": 1,
+      "48e45d3812c015fe940951aa54e3d147d2f07e6a94d2e728a2130a84851ac406": 1,
+      "c17445792159192003a4a28ae9f8fe7c0382fe65aca251b24cae311156e02be2": 1,
+      "0f40cc0bb155a37e31b4c9cdabdf8d4aedd5a5a295b464c165d764f27481b3c3": 1,
+      "2be48229383e9fded39d9f89199d88cd3880c05c16cd198cba7321f1e3cbf938": 1
+    },
+    "work/vcmi-wasm/server/era/SourceCampaignProcessor.h": {
+      "a3e5ac52a71cdb6600bf56dad84213cfb4f13d5ee3528df7b082c161c5971762": 1
+    },
+    "work/vcmi-wasm/test/era/EraHenchmanBannerRulesStandalone.cpp": {
+      "3dac60184fa9061bbe1c17da540bd8d971ceddce5eb8d3ce789c4363fd246f9f": 1,
+      "ccdab594a5c6dd416a37f915f4b632e0e61005bf8f48b2259d1d7b8429e2d431": 1,
+      "c609f63653231ecc5ed43a46fcc025140d45aa1efe00c3143deedd3c8681b1a5": 1,
+      "44d0b1f2c093e6ca7769185cdaba18d617889ae286732b1ad669557419ca3d10": 1,
+      "2c671a622bf9edd95f9bbf6ad61bd4e69189639f7dc8b5cb84f5a7f7346083c2": 1
+    }
+  }
+}

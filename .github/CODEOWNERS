@@ -4,6 +4,9 @@
 /.githooks/ @pikipiki
 /tests/quality/ @pikipiki
 /scripts/check-comments.mjs @pikipiki
+/scripts/check-cpp-comments.mjs @pikipiki
+/scripts/cpp-comment-ratchet.mjs @pikipiki
+/scripts/cpp-comment-scan.mjs @pikipiki
 /scripts/check-cpp-quality.mjs @pikipiki
 /scripts/cpp-quality-checks.mjs @pikipiki
 /scripts/check-cpp-coverage.mjs @pikipiki
