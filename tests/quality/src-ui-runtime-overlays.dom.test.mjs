@@ -1,0 +1,194 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import {
+  createMaterialDialogBoundary,
+  createMaterialElement,
+  createMaterialField,
+  createMaterialMenu,
+  disposeMaterialRoot,
+  heroesTheme,
+  renderMaterialSelect,
+  requestMaterialConfirmation,
+  requestMaterialNotice,
+} from '../../src/ui/runtime.mjs'
+
+afterEach(() => {
+  vi.useRealTimers()
+  for (const element of [...document.body.children]) {
+    disposeMaterialRoot(element, false)
+    element.remove()
+  }
+  vi.restoreAllMocks()
+})
+
+it('renders material selects, popup menus, isolated elements and fields', async () => {
+  expect(heroesTheme.palette).toBeTruthy()
+
+  const selectHost = document.createElement('div')
+  document.body.append(selectHost)
+  const onChange = vi.fn()
+  renderMaterialSelect(selectHost, {
+    label: 'Faction',
+    value: 'castle',
+    disabled: false,
+    direction: 'up',
+    options: [
+      { value: 'castle', label: 'Castle', icon: '/castle.png' },
+      { value: 'tower', label: 'Tower', disabled: true },
+    ],
+    onChange,
+  })
+  expect(selectHost.querySelector('.material-select-trigger')).toBeTruthy()
+
+  const anchor = document.createElement('button')
+  const menuHost = document.createElement('div')
+  document.body.append(anchor, menuHost)
+  const onClose = vi.fn()
+  const menu = createMaterialMenu(menuHost, {
+    anchor,
+    container: document.body,
+    role: 'menu',
+    label: () => 'Actions',
+    className: 'custom-menu',
+    placement: 'top-end',
+    onClose,
+  })
+  expect(menu.list).toBeTruthy()
+  menu.show()
+  menu.close()
+  menu.dispose()
+
+  const plainMenuHost = document.createElement('div')
+  document.body.append(plainMenuHost)
+  const plainMenu = createMaterialMenu(plainMenuHost, {
+    anchor,
+    container: document.body,
+    role: 'menu',
+    label: 'Plain',
+    onClose,
+  })
+  plainMenu.dispose()
+
+  const button = createMaterialElement('button')
+  const link = createMaterialElement('a')
+  const box = createMaterialElement()
+  document.body.append(button, link, box)
+  await Promise.resolve()
+  button.className = 'custom-btn MuiButton-root css-abc'
+  expect(button.className).toContain('custom-btn')
+  button.remove()
+  await Promise.resolve()
+
+  const textField = createMaterialField({ type: 'text', value: 'hello' })
+  const checkField = createMaterialField({ type: 'checkbox', checked: true })
+  const emptyField = createMaterialField()
+  document.body.append(
+    textField.element,
+    checkField.element,
+    emptyField.element,
+  )
+  expect(textField.input.value).toBe('hello')
+  expect(checkField.input.checked).toBe(true)
+  expect(emptyField.input).toBeTruthy()
+})
+
+it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  const nativeRoot = document.createElement('section')
+  nativeRoot.setAttribute('aria-label', 'Sheet')
+  nativeRoot.style.setProperty('opacity', '0.9')
+  const child = document.createElement('button')
+  nativeRoot.append(child)
+  app.append(nativeRoot)
+  document.body.append(app)
+
+  const onClose = vi.fn()
+  const boundary = createMaterialDialogBoundary(nativeRoot, {
+    onClose,
+    transitionDuration: 0,
+  })
+  expect(boundary.open).toBe(false)
+  boundary.setOpen(false)
+  boundary.update({ ariaLabel: 'Updated sheet' })
+
+  boundary.setOpen(true)
+  expect(boundary.open).toBe(true)
+  expect(boundary.anchor).toBeTruthy()
+  expect(boundary.dialogRoot).toBeTruthy()
+
+  child.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'Escape',
+      code: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    }),
+  )
+  expect(onClose).toHaveBeenCalled()
+
+  const nestedModal = document.createElement('div')
+  nestedModal.className = 'MuiModal-root'
+  const nestedButton = document.createElement('button')
+  nestedModal.append(nestedButton)
+  nativeRoot.append(nestedModal)
+  nestedButton.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    }),
+  )
+
+  boundary.update({ ariaDescribedby: 'desc' })
+  boundary.setOpen(false)
+  expect(boundary.open).toBe(false)
+  boundary.setOpen(true)
+  boundary.dispose()
+  boundary.dispose()
+  boundary.setOpen(true)
+  expect(nativeRoot.style.getPropertyValue('opacity')).toBe('0.9')
+})
+
+it('resolves confirmation and notice prompts via buttons and Escape', async () => {
+  vi.useFakeTimers()
+  const confirmPromise = requestMaterialConfirmation({
+    title: 'Confirm',
+    message: 'Proceed?',
+    confirmLabel: 'Yes',
+    cancelLabel: 'No',
+  })
+  const confirmButtons = [
+    ...document.querySelectorAll('.MuiDialog-root [role="dialog"] button'),
+  ]
+  confirmButtons.find((button) => button.textContent === 'Yes').click()
+  await vi.advanceTimersByTimeAsync(500)
+  expect(await confirmPromise).toBe(true)
+
+  const cancelPromise = requestMaterialConfirmation({
+    title: 'Cancel test',
+    message: 'Cancel?',
+    confirmLabel: 'Yes',
+    cancelLabel: 'No',
+  })
+  const cancelButtons = [
+    ...document.querySelectorAll('.MuiDialog-root [role="dialog"] button'),
+  ]
+  cancelButtons.find((button) => button.textContent === 'No').click()
+  await vi.advanceTimersByTimeAsync(500)
+  expect(await cancelPromise).toBe(false)
+
+  const noticePromise = requestMaterialNotice({
+    title: 'Notice',
+    message: 'Done',
+    closeLabel: 'OK',
+  })
+  document.querySelector('.MuiDialog-root [role="dialog"]').dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    }),
+  )
+  await vi.advanceTimersByTimeAsync(500)
+  expect(await noticePromise).toBeUndefined()
+})

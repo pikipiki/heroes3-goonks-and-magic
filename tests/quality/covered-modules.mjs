@@ -57,6 +57,7 @@ export const coveredModules = [
   'web/high-score-presentation.mjs',
   'web/hosted-castles.mjs',
   'web/hosted-code-copy.mjs',
+  'web/hosted-match-create.mjs',
   'web/hosted-match-request.mjs',
   'web/hosting-bootstrap.mjs',
   'web/i18n.mjs',
