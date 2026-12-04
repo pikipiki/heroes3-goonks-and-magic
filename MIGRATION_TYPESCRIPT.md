@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04 (P01-09 : cliquet de couverture C++ par fichier, **158 modules à 100 %**, B00 relais `5637a95` à 96,98 %) |
+| Mise à jour | 2026-12-04 (P01-09 : gate C++ réparé (cliquet llvm-cov par fichier, test standalone conforme Cppcheck/clang-tidy), **158 modules à 100 %**, B00 relais `5637a95` à 96,98 %) |
 | État | Préparation de la migration en cours avec les tests (relais final 3 % rendu) |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et **qualification G0 complète** (0 `to_review` sur 1 500 entrées + [g0-scope-registry.md](docs/typescript-migration/g0-scope-registry.md)). **158 modules à 100 %** avec Vitest (10 `src/ui/*`, 130 `web/*` dont 22 `web/ui/*`, et **18 scripts** `scripts/*` dont 8 `scripts/era-bridge/*`) + 32 derniers modules frontend caractérisés (mesure globale Vitest V8 frontend : **98,26 % lignes, 94,80 % instructions, 95,73 % fonctions, 89,49 % branches**) + `amethyst.mjs` (99,54 % B), `banks.mjs` (99,74 % B), `def-frame.mjs`, `audit.mjs`, `compatibility/build.mjs`, `dedupe-local-test-assets.mjs`, 3 ponts navigateur caractérisés V8 CDP, 48 comparaisons natives, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad**. **Gate qualité C++ v1 livré** (`.github/workflows/cpp-quality-gate.yml`, `scripts/check-cpp-quality.mjs`, `work/vcmi-wasm/lib/era/.clang-tidy`, `work/vcmi-wasm/AGENTS.md`, `.github/CODEOWNERS`) |
 | Lot en cours | P01 (relais final 3 % — main rendue). Clôture G1 (`scripts/` restants, 32 modules frontend partiels), B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 |

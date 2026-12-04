@@ -72,8 +72,10 @@ jobs:
           fi
           changed_cpp="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'work/vcmi-wasm/test/era/*Standalone.cpp' || true)"
           if [ -n "$changed_cpp" ]; then
+            changed_names="$(echo "$changed" | xargs -n1 basename | sed 's/[.]/[.]/g' | paste -sd'|' -)"
             for src in $changed_cpp; do
-              clang-tidy --config-file=work/vcmi-wasm/lib/era/.clang-tidy "$src" -- -std=c++20 -Iwork/vcmi-wasm/lib
+              clang-tidy --config-file=work/vcmi-wasm/lib/era/.clang-tidy \
+                --header-filter="(^|/)(${changed_names})\$" "$src" -- -std=c++20 -Iwork/vcmi-wasm/lib
             done
           fi
   cpp-tsan:
