@@ -1,0 +1,227 @@
+import { expect, it, vi } from 'vitest'
+import {
+  emptyStack,
+  heroExchangeState,
+  mountExchange,
+  pikemen,
+} from './hero-exchange-fixtures.mjs'
+
+it('renders English equipment swaps, backpack targets, descriptions and unknown slot fallback', () => {
+  const state = heroExchangeState({
+    heroes: [
+      {
+        id: 21,
+        name: 'Lys',
+        owned: true,
+        army: { needsLastStack: true, slots: [pikemen(4), emptyStack()] },
+        slots: [
+          {
+            slot: 999,
+            id: 30,
+            name: 'Relic',
+            description: '{Ancient} power',
+            icon: 11,
+            backpack: false,
+            destinations: [3, 19],
+          },
+          { slot: 19, id: -1, name: '', backpack: true, destinations: [] },
+        ],
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        army: { needsLastStack: true, slots: [pikemen(2), emptyStack()] },
+        slots: [
+          {
+            slot: 3,
+            id: 41,
+            name: 'Shield',
+            icon: 12,
+            backpack: false,
+            destinations: [999],
+          },
+          { slot: 19, id: -1, name: '', backpack: true, destinations: [] },
+        ],
+      },
+    ],
+  })
+  const { select, slot, click, command } = mountExchange(state, 'en')
+
+  expect(select('.exchange-summary').textContent).toContain(
+    'Choose an item to transfer.',
+  )
+  slot(0, 999).click()
+  expect(select('.exchange-description').textContent).toContain('Ancient power')
+  expect(select('.exchange-summary').textContent).toContain(
+    'Choose a highlighted slot on the other hero.',
+  )
+  slot(1, 3).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Both items will swap heroes.',
+  )
+  expect(select('[data-exchange-confirm]').textContent).toBe('Confirm exchange')
+  slot(1, 19).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'The item will join the other hero.',
+  )
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledWith(92, 0, 999, 19, 30, -1)
+  vi.advanceTimersByTime(8000)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfer not confirmed. Retry.',
+  )
+})
+
+it('renders English garrison, non-joining troopsOnly and ally donation constraints', () => {
+  const garrisonState = heroExchangeState({
+    troopsOnly: true,
+    garrison: true,
+    heroes: [
+      {
+        id: 50,
+        name: 'Garrison',
+        owned: true,
+        withdrawAllowed: false,
+        army: { needsLastStack: false, slots: [pikemen(4), emptyStack()] },
+        slots: [],
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        army: {
+          needsLastStack: true,
+          slots: [{ id: 2, name: 'Archers', count: 3 }, emptyStack()],
+        },
+        slots: [],
+      },
+    ],
+  })
+  const { exchange, select, slot } = mountExchange(garrisonState, 'en')
+  expect(select('h2').textContent).toBe('Leave guards')
+  slot(0, 0).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Rearrange this garrison; its units cannot leave.',
+  )
+
+  const arrangeState = structuredClone(garrisonState)
+  arrangeState.heroExchange.garrison = false
+  arrangeState.heroExchange.heroes[0].withdrawAllowed = true
+  exchange.update(arrangeState)
+  expect(select('h2').textContent).toBe('Arrange army')
+  slot(1, 0).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Both units will swap places.',
+  )
+
+  const allyState = heroExchangeState({
+    heroes: [
+      {
+        id: 21,
+        name: 'Lys',
+        owned: true,
+        army: { needsLastStack: true, slots: [pikemen(1)] },
+        slots: [],
+      },
+      {
+        id: 24,
+        name: 'Ally',
+        owned: false,
+        army: {
+          needsLastStack: true,
+          slots: [{ id: 2, name: 'Archers', count: 3 }],
+        },
+        slots: [],
+      },
+    ],
+  })
+  exchange.update(allyState)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Each hero must keep at least one creature.',
+  )
+  slot(0, 0).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Choose one of your units to give to your ally.',
+  )
+})
+
+it('covers English and French full-army joining cards, self-swap block and incompatible equipment', () => {
+  const fullArmy = Array.from({ length: 7 }, (unused, index) => ({
+    id: index + 1,
+    name: `Unit ${index + 1}`,
+    count: 2,
+  }))
+  const joiningEmpty = heroExchangeState({
+    troopsOnly: true,
+    joining: true,
+    heroes: [
+      {
+        id: 90,
+        name: 'Waiting',
+        owned: true,
+        army: { needsLastStack: false, slots: [emptyStack()] },
+        slots: [],
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        army: { needsLastStack: true, slots: fullArmy },
+        slots: [],
+      },
+    ],
+  })
+  const english = mountExchange(joiningEmpty, 'en')
+  expect(english.select('.exchange-joining-done-text strong').textContent).toBe(
+    'Unit will join your army',
+  )
+  expect(english.select('.exchange-summary').textContent).toContain(
+    'Unit ready! Close (✕) to continue.',
+  )
+  english.slot(1, 0).click()
+  english.slot(1, 1).click()
+  expect(english.select('.exchange-summary h3').textContent).toContain('Unit 2')
+
+  const french = mountExchange(joiningEmpty, 'fr')
+  expect(french.select('.exchange-joining-done-text strong').textContent).toBe(
+    'La troupe va rejoindre votre armée',
+  )
+  expect(french.select('.exchange-inventories').textContent).toContain(
+    '7/7 pleins',
+  )
+
+  const noDest = heroExchangeState({
+    heroes: [
+      {
+        id: 21,
+        name: 'Lys',
+        owned: true,
+        army: { needsLastStack: false, slots: [emptyStack()] },
+        slots: [
+          {
+            slot: 3,
+            id: 30,
+            name: 'Hache',
+            icon: 11,
+            backpack: false,
+            destinations: [],
+          },
+        ],
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        army: { needsLastStack: false, slots: [emptyStack()] },
+        slots: [],
+      },
+    ],
+  })
+  french.exchange.update(noDest)
+  french.click('[data-exchange-tab="equipment"]')
+  french.slot(0, 3).click()
+  expect(french.select('.exchange-summary').textContent).toContain(
+    'Aucun emplacement compatible chez l’autre héros.',
+  )
+})

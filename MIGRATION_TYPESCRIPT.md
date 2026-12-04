@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04 (relais P01-09, menu du jeu et échanges entre héros) |
+| Mise à jour | 2026-12-04 (relais P01-09, échanges entre héros et composants React `src/ui/*`) |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 133 modules à 100 % avec Vitest (dont 22 modules `web/ui/*` et 5 modules `src/ui/*`), les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
-| Lot en cours | P01. Caractérisation G1 (133 modules à 100 %) et poursuite du plan P01 |
-| Responsable actif | Codex, 4 décembre 2026, menu du jeu et échanges entre héros |
-| Prochaine action | Compléter `web/hero-exchange.mjs` sur les confirmations périmées, les changements de disponibilité et les variantes FR/EN. Qualifier les chemins non couverts de ce module et de `game-menu`, `lobby-choices`, `creature-presentation`, `town-portrait` et `army-panel`. Poursuivre G0, B00 et G2 |
+| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 138 modules à 100 % avec Vitest (dont 22 modules `web/ui/*` et 10 modules `src/ui/*`), les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
+| Lot en cours | P01. Caractérisation G1 (138 modules à 100 %) et poursuite du plan P01 |
+| Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
+| Prochaine action | Vérifier GitHub Pages sur ce SHA, puis caractériser les derniers modules `web/` non encore testés (`mobile-viewport`, `temporary-assets`, `battle-guidance`, `online-lobby`, `hosted-match-create`, `hero-equipment`, `town-building-menu`, `mobile`, `hosted-turn-notifications`) et `src/ui/runtime.mjs`, réévaluer la mesure globale G1, qualifier G0, avancer B00 dans `../heroes-goonk-relay` (`d7299abd`) et clôturer G2/G4 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

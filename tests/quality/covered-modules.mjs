@@ -1,6 +1,11 @@
 export const coveredModules = [
   'src/ui/control-finish.mjs',
   'src/ui/game-component-registry.mjs',
+  'src/ui/game/recruitment-battle.jsx',
+  'src/ui/game/setup-hero.jsx',
+  'src/ui/game/shared.jsx',
+  'src/ui/heroes-kit.mjs',
+  'src/ui/radar-runtime.mjs',
   'src/ui/split-button.mjs',
   'src/ui/upward-select.mjs',
   'src/ui/vertical-tabs.mjs',
