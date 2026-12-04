@@ -5,11 +5,15 @@ on:
     paths:
       - 'work/vcmi-wasm/**'
       - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-coverage.mjs'
+      - 'scripts/cpp-coverage-ratchet.mjs'
       - '.github/workflows/cpp-quality-gate.yml'
   pull_request:
     paths:
       - 'work/vcmi-wasm/**'
       - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-coverage.mjs'
+      - 'scripts/cpp-coverage-ratchet.mjs'
       - '.github/workflows/cpp-quality-gate.yml'
   workflow_dispatch:
 permissions:
@@ -44,10 +48,9 @@ jobs:
             LLVM_PROFILE_FILE="$profraw" "$bin"
             llvm-profdata merge -sparse "$profraw" -o "$profdata"
             llvm-cov report "$bin" -instr-profile="$profdata"
-            line_cov="$(llvm-cov report "$bin" -instr-profile="$profdata" | awk '/^TOTAL/ { gsub(/%/, "", $10); print $10 }')"
-            echo "Standalone line coverage: ${line_cov}%"
-            awk -v cov="$line_cov" 'BEGIN { exit (cov + 0 >= 80.0) ? 0 : 1 }'
+            llvm-cov export "$bin" -instr-profile="$profdata" -summary-only > "$out_dir/$(basename "$src" .cpp).json"
           done
+          node scripts/check-cpp-coverage.mjs work/vcmi-wasm/test/era/coverage-baseline.json "$out_dir"/*.json
       - name: Run Cppcheck on standalone tests and changed ERA C++ files
         run: |
           set -euo pipefail

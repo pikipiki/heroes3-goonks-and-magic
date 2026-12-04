@@ -4,6 +4,7 @@ export const coveredModules = [
   'scripts/base-game.mjs',
   'scripts/boot-screen.mjs',
   'scripts/copy-public-tree.mjs',
+  'scripts/cpp-coverage-ratchet.mjs',
   'scripts/era-bridge/compatibility/erm-inventory.mjs',
   'scripts/era-bridge/erm-options.mjs',
   'scripts/era-bridge/erm.mjs',
