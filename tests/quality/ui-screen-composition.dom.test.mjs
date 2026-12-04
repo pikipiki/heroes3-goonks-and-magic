@@ -1,0 +1,236 @@
+import { it, expect, vi, afterEach } from 'vitest'
+import {
+  applyScreenComponents,
+  refreshScreenComponents,
+  installScreenComponents,
+  useScreenComponents,
+} from '../../web/ui/screen.mjs'
+import {
+  useChoiceTile,
+  useTabs,
+  useQuantityStepper,
+  useScreenControls,
+  useNavigation,
+  placeMithrilAction,
+  setClickHandler,
+} from '../../web/ui/controls.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+
+const defaultLanguage = localeSession.language
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  installScreenComponents().dispose()
+  localeSession.language = defaultLanguage
+  document.body.innerHTML = ''
+})
+
+it('applies screen contracts, synthetic header closes, return deduplication, docks and observers', () => {
+  applyScreenComponents(document.createElement('div'))
+
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  app.dataset.mode = 'town'
+  Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
+  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+  const top = document.createElement('div')
+  top.className = 'mobile-top'
+  top.innerHTML =
+    '<button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="3"></div>'
+  Object.defineProperty(top, 'getBoundingClientRect', {
+    value: () => ({ height: 40 }),
+  })
+  app.append(top)
+
+  const homeNoHeader = document.createElement('div')
+  homeNoHeader.className = 'mobile-menu'
+  app.append(homeNoHeader)
+  applyScreenComponents(homeNoHeader)
+
+  const lobby = document.createElement('div')
+  lobby.className = 'mobile-menu'
+  lobby.dataset.kind = 'lobby'
+  lobby.innerHTML =
+    '<div class="wrap"><div class="lobby-intro"><h2>Setup</h2><button data-x="1">Retour</button><button data-x="1">Back</button><button data-other="2">Back</button></div></div><div class="lobby-scroll"></div><div class="lobby-footer"><button data-ui="back" data-x="1">Back</button></div>'
+  app.append(lobby)
+  const backClicks = []
+  lobby
+    .querySelector('[data-ui=back]')
+    .addEventListener('click', () => backClicks.push('back'))
+  applyScreenComponents(lobby)
+  lobby.querySelector('[data-ui-header-close]').click()
+  expect(backClicks).toEqual(['back'])
+
+  const onlineLogin = document.createElement('section')
+  onlineLogin.className = 'online-login'
+  onlineLogin.innerHTML =
+    '<form><header><h2>Login</h2><button data-close>Back</button></header><button type="submit">Go</button></form>'
+  app.append(onlineLogin)
+  applyScreenComponents(onlineLogin)
+  expect(onlineLogin.querySelector('form > footer.ui-action-dock')).toBeTruthy()
+
+  const onlineLobby = document.createElement('section')
+  onlineLobby.className = 'online-lobby'
+  onlineLobby.innerHTML =
+    '<header><h2>Online</h2><button data-room-action="classic">Classic</button></header><div class="online-lobby-body"></div><div class="online-lobby-actions"><div class="ui-action-group"></div><button data-room-action="back">Exit</button></div>'
+  app.append(onlineLobby)
+  applyScreenComponents(onlineLobby)
+  expect(onlineLobby.querySelector('[data-room-action=back]').hidden).toBe(true)
+
+  const sheet = document.createElement('section')
+  sheet.className = 'mobile-sheet'
+  sheet.innerHTML =
+    '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button><span data-ui-close-only></span></div></div>'
+  app.append(sheet)
+  applyScreenComponents(sheet)
+  expect(sheet.querySelector('[data-ui=sheet-back]').hidden).toBe(true)
+  sheet.querySelector('[data-ui-close-only]').remove()
+  applyScreenComponents(sheet)
+  expect(sheet.querySelector('[data-ui=sheet-back]').hidden).toBe(false)
+
+  const tavern = document.createElement('section')
+  tavern.className = 'mobile-tavern'
+  tavern.innerHTML =
+    '<header class="tavern-header"><h2>Tavern</h2><button data-tavern-close>✕</button></header><div class="tavern-heroes"></div><p class="tavern-status">Status</p><div class="tavern-extras"></div>'
+  app.append(tavern)
+  applyScreenComponents(tavern)
+  expect(tavern.querySelector('.tavern-extras > .tavern-status')).toBeTruthy()
+})
+
+it('applies modal layouts, hero docks, exchange docks and MutationObserver refresh', async () => {
+  const frames = []
+  vi.stubGlobal('requestAnimationFrame', (callback) => {
+    frames.push(callback)
+    return frames.length
+  })
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  app.dataset.mode = 'town'
+  const tavern = document.createElement('section')
+  tavern.className = 'mobile-tavern'
+  app.append(tavern)
+
+  const commander = document.createElement('section')
+  commander.className = 'dialog-presentation'
+  commander.dataset.kind = 'commander'
+  commander.innerHTML =
+    '<header><h2>Cmd</h2></header><div class="commander-tree"></div><footer><button data-dialog-confirm>OK</button></footer>'
+  app.append(commander)
+  applyScreenComponents(commander)
+  expect(commander.querySelector('.ui-modal-content')).toBeTruthy()
+
+  const hero = document.createElement('section')
+  hero.className = 'hero-equipment-page'
+  hero.innerHTML =
+    '<header class="hero-card-head"><h2>Hero</h2><button data-hero-close>✕</button></header><div class="hero-primary"></div><nav class="hero-bag-tabs"><button data-hero-tab="worn" aria-pressed="true">Worn</button></nav><div class="hero-army-dock-tools"><button data-hero-army-back>Back</button><button>A</button><button>B</button></div>'
+  app.append(hero)
+  const handle = useScreenComponents(hero)
+  handle.refresh()
+
+  const exchange = document.createElement('section')
+  exchange.className = 'hero-exchange-page'
+  exchange.innerHTML =
+    '<header class="exchange-toolbar"><h2>Ex</h2><button data-exchange-close>✕</button></header><div class="exchange-actions"><button data-exchange-details>Det</button><button>1</button><button>2</button><button>3</button><button>4</button></div>'
+  app.append(exchange)
+  document.body.append(app)
+  refreshScreenComponents(exchange)
+
+  const session = installScreenComponents(document.body)
+  const textNode = document.createTextNode('updated')
+  tavern.append(textNode)
+  const dynDialog = document.createElement('dialog')
+  tavern.append(dynDialog)
+  await Promise.resolve()
+  await Promise.resolve()
+  window.dispatchEvent(new Event('goonk-language'))
+  window.dispatchEvent(new Event('resize'))
+  window.dispatchEvent(new Event('resize'))
+  while (frames.length) frames.shift()()
+  session.refresh()
+  session.dispose()
+})
+
+it('wires controls, tabs, steppers, navigation docks, mithril placement and rail chrome', () => {
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  app.dataset.mode = 'map'
+  Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
+  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
+  app.innerHTML =
+    '<div class="mobile-top"><button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div></div>' +
+    '<div class="scene-tools"><button data-mithril-open>M</button></div>' +
+    '<div id="mobile-overview"></div>' +
+    '<nav class="mobile-nav"><button data-ui="move">Move</button><button data-ui="heroes">Heroes</button><button data-ui="endturn">End</button><button data-ui="towns">Towns</button><button data-ui="hero-exchange">Ex</button></nav>' +
+    '<div class="controls-box"><input type="hidden"><label><input type="checkbox"></label><input type="range"><div class="amount-row"><input type="number"></div><textarea></textarea><summary>More</summary><button class="army-upgrade-all">Up</button><button class="spell-tile">Sp</button><button data-hero-cancel>X</button><button data-hero-move>Y</button><button class="ui-icon-button">I</button><button class="MuiTab-root">T</button><div class="tabs-bar"><button data-school="air">Air</button><button data-school="fire">Fire</button><button>Other</button></div><div class="hall-quantity"><button>-</button><button>+</button></div></div>'
+  document.body.append(app)
+
+  const box = app.querySelector('.controls-box')
+  useScreenControls(box)
+  const tabsBar = box.querySelector('.tabs-bar')
+  for (const [sel, key] of [
+    ['[data-school=air]', 'ArrowRight'],
+    ['[data-school=fire]', 'Home'],
+    ['[data-school=air]', 'End'],
+    ['[data-school=fire]', 'ArrowLeft'],
+  ]) {
+    tabsBar
+      .querySelector(sel)
+      .dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+  }
+  useChoiceTile(document.createElement('button'))
+  useQuantityStepper(box.querySelector('.hall-quantity'))
+  useTabs(document.createElement('div'))
+
+  const nav = app.querySelector('.mobile-nav')
+  useNavigation(nav)
+  Object.defineProperty(app, 'clientHeight', { configurable: true, value: 700 })
+  useNavigation(nav)
+
+  const tools = app.querySelector('.scene-tools')
+  const overview = app.querySelector('#mobile-overview')
+  tools.getBoundingClientRect = () => ({
+    left: 0,
+    right: 200,
+    top: 0,
+    bottom: 50,
+    width: 200,
+    height: 50,
+  })
+  overview.getBoundingClientRect = () => ({
+    left: 100,
+    right: 300,
+    top: 0,
+    bottom: 50,
+    width: 200,
+    height: 50,
+  })
+  expect(placeMithrilAction(app)).toBe(true)
+  useNavigation(nav)
+  overview.getBoundingClientRect = () => ({
+    left: 400,
+    right: 500,
+    top: 0,
+    bottom: 50,
+    width: 100,
+    height: 50,
+  })
+  expect(placeMithrilAction(app)).toBe(false)
+  expect(placeMithrilAction(document.createElement('div'))).toBe(false)
+
+  app.dataset.mode = 'town'
+  useNavigation(nav)
+  app.dataset.mode = 'battle'
+  useNavigation(nav)
+  app.dataset.mode = 'menu'
+  useNavigation(nav)
+
+  const btn = document.createElement('button')
+  const prevent = vi.fn()
+  setClickHandler(btn, () => false)
+  setClickHandler(btn, () => false)
+  const evt = new MouseEvent('click', { cancelable: true })
+  evt.preventDefault = prevent
+  btn.dispatchEvent(evt)
+  expect(prevent).toHaveBeenCalled()
+})
