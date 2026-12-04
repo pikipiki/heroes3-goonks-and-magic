@@ -1,0 +1,194 @@
+import { expect, it, vi } from 'vitest'
+import { pikeman } from './creature-presentation-fixtures.mjs'
+import {
+  emptyStack,
+  heroExchangeState,
+  mountExchange,
+  pikemen,
+} from './hero-exchange-fixtures.mjs'
+
+function joiningExchange() {
+  const state = heroExchangeState({ joining: true, troopsOnly: true })
+  state.heroExchange.heroes[0].army.needsLastStack = false
+  const menu = mountExchange(state)
+  return { state, menu }
+}
+
+async function respondToConfirmation(label) {
+  const prompt = document.querySelector('.MuiDialog-root [role="dialog"]')
+  const response = [...prompt.querySelectorAll('button')].find(
+    (button) => button.textContent === label,
+  )
+  expect(response).toBeDefined()
+  response.click()
+  await vi.advanceTimersByTimeAsync(500)
+}
+
+it('allows inspection of a waiting stack and asks before leaving it behind', () => {
+  const { menu } = joiningExchange()
+  menu.slot(0, 0).click()
+  menu.click('[data-exchange-details]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
+  menu.click('[data-exchange-close]')
+  expect(menu.select('.exchange-summary').textContent).toContain('Piquiers × 6')
+  expect(document.activeElement).toBe(
+    menu.select('[data-exchange-cancel-finish]'),
+  )
+  menu.click('[data-exchange-cancel-finish]')
+  expect(menu.command).toHaveBeenCalledTimes(1)
+  menu.click('[data-exchange-close]')
+  menu.click('[data-exchange-commit-finish]')
+  expect(menu.command).toHaveBeenLastCalledWith(1)
+})
+
+it('shows the arriving stack after transfer, then lets the player close the garrison reply', () => {
+  const { menu, state } = joiningExchange()
+  menu.slot(0, 0).click()
+  menu.slot(1, 0).click()
+  menu.click('[data-exchange-confirm]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+    94,
+    0,
+    0,
+    0,
+    6,
+    pikeman.id,
+  )
+  const [waiting, recipient] = state.heroExchange.heroes
+  waiting.army.slots[0] = emptyStack()
+  recipient.army.slots[0] = pikemen(8)
+  menu.exchange.update(state)
+  expect(menu.select('.exchange-joining-done').textContent).toContain(
+    'Piquiers va rejoindre',
+  )
+  menu.click('[data-exchange-close]')
+  expect(menu.command).toHaveBeenLastCalledWith(1)
+})
+
+it('allows confirming an exchange when creatures remain in the waiting army', () => {
+  const { menu, state } = joiningExchange()
+  const archer = { ...pikeman, id: 8, name: 'Archer', count: 2 }
+  const [waiting, recipient] = state.heroExchange.heroes
+  recipient.army.slots[0] = archer
+  menu.exchange.update(state)
+  menu.slot(0, 0).click()
+  menu.slot(1, 0).click()
+  expect(menu.select('.exchange-summary').textContent).toContain('échangées')
+  menu.click('[data-exchange-confirm]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+    94,
+    0,
+    0,
+    0,
+    6,
+    pikeman.id,
+  )
+  waiting.army.slots[0] = archer
+  recipient.army.slots[0] = pikemen(6)
+  menu.exchange.update(state)
+  expect(menu.select('[data-exchange-skip]')).toBeNull()
+  expect(menu.slot(0, 0).textContent).toContain('Archer')
+  menu.click('[data-exchange-commit-joined]')
+  expect(menu.command).toHaveBeenLastCalledWith(1)
+})
+
+it('preselects the recommended slot and still requires explicit confirmation', () => {
+  const { menu } = joiningExchange()
+  menu.click('[data-exchange-advice="0:0"]')
+  expect(menu.select('.exchange-advice-dialog').open).toBe(true)
+  expect(menu.select('.exchange-advice-dialog__title').textContent).toContain(
+    'Piquiers × 6',
+  )
+  menu.click('[data-advice-select]')
+  expect(menu.command).not.toHaveBeenCalled()
+  expect(menu.select('[data-exchange-confirm]').disabled).toBe(false)
+  menu.click('[data-exchange-confirm]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+    94,
+    0,
+    0,
+    0,
+    6,
+    pikeman.id,
+  )
+})
+
+it('rejects invalid quantities and transfers only a valid split', () => {
+  const state = heroExchangeState()
+  const menu = mountExchange(state)
+  menu.click('[data-exchange-tab="troops"]')
+  menu.slot(0, 0).click()
+  menu.click('[data-exchange-actions]')
+  menu.click('[data-exchange-split]')
+  menu.slot(1, 0).click()
+  const quantity = menu.select('[data-exchange-quantity]')
+  expect(quantity.max).toBe('5')
+  quantity.value = '6'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(menu.select('[data-exchange-confirm]').disabled).toBe(true)
+  quantity.value = '3'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  menu.click('[data-exchange-qty-delta="1"]')
+  expect(menu.select('[data-exchange-quantity]').value).toBe('4')
+  menu.click('[data-exchange-confirm]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+    94,
+    0,
+    0,
+    0,
+    4,
+    pikeman.id,
+  )
+})
+
+it('allows retrying the close action if the native garrison reply is delayed', async () => {
+  const state = heroExchangeState({ troopsOnly: true, garrison: true })
+  const menu = mountExchange(state)
+  menu.click('[data-exchange-close]')
+  expect(menu.select('[data-exchange-close]').disabled).toBe(true)
+  await vi.advanceTimersByTimeAsync(4000)
+  expect(menu.select('[data-exchange-close]').disabled).toBe(false)
+  menu.click('[data-exchange-close]')
+  expect(menu.command.mock.calls).toEqual([[1], [1]])
+})
+
+it('keeps waiting creatures on cancellation and explicitly confirms skipping them', async () => {
+  const { menu } = joiningExchange()
+  menu.click('[data-exchange-skip]')
+  await respondToConfirmation('Annuler')
+  expect(menu.command).not.toHaveBeenCalled()
+  expect(menu.slot(0, 0).disabled).toBe(false)
+  menu.click('[data-exchange-skip]')
+  await respondToConfirmation('Ne rien transférer')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(1)
+  expect(menu.slot(0, 0).disabled).toBe(true)
+})
+
+it('waits for native confirmation of a dismissed stack and protects the last one', async () => {
+  const state = heroExchangeState({ troopsOnly: true, garrison: true })
+  state.heroExchange.heroes[0].army.slots[1] = {
+    ...pikeman,
+    id: 8,
+    name: 'Archer',
+    count: 2,
+  }
+  const menu = mountExchange(state, 'en')
+  menu.slot(0, 1).click()
+  menu.click('[data-exchange-actions]')
+  menu.click('[data-exchange-dismiss]')
+  await respondToConfirmation('Cancel')
+  expect(menu.command).not.toHaveBeenCalled()
+  menu.click('[data-exchange-actions]')
+  menu.click('[data-exchange-dismiss]')
+  await respondToConfirmation('Dismiss')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(113, 21, 1, 8, 2)
+  expect(menu.slot(0, 0).disabled).toBe(true)
+  state.heroExchange.heroes[0].army.slots[1] = emptyStack()
+  menu.exchange.update(state)
+  expect(menu.select('.exchange-summary').textContent).toContain(
+    'Unit dismissed.',
+  )
+  menu.slot(0, 0).click()
+  menu.click('[data-exchange-actions]')
+  expect(menu.select('[data-exchange-dismiss]').disabled).toBe(true)
+})

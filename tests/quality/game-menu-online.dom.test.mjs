@@ -5,6 +5,7 @@ const hostedConfig = {
   endpoint: 'https://hosted.example.test',
   publicKey: 'AA',
 }
+const matchId = '12345678-4321-1234-9876-123456789012'
 
 it('opens hosted games from the desktop menu only in the main menu', async () => {
   const menu = await mountGameMenu({ hostedConfig })
@@ -32,7 +33,7 @@ it('handles the hosted-match deep link once the engine and main menu are ready',
   const menu = await mountGameMenu({
     mobile: true,
     hostedConfig,
-    requestedMatch: '12345678-4321-1234-9876-123456789012',
+    requestedMatch: matchId,
     engine: { _vcmiJoinHostedMatch: joinMatch },
   })
   menu.sendState({ mode: 'map', day: 1 })
@@ -53,6 +54,43 @@ it('handles the hosted-match deep link once the engine and main menu are ready',
   expect(menu.dialog().dataset.page).toBe('hosted-match')
   menu.dialog().querySelector('footer [data-menu="back"]').click()
   expect(menu.dialog().open).toBe(false)
+})
+
+it('closes the hosted menu only after the engine confirms entry into the match', async () => {
+  const socketEvents = new Map()
+  const websocket = {
+    url: 'wss://initial.example.test/',
+    subprotocol: 'binary',
+    on: (eventName, listener) => socketEvents.set(eventName, listener),
+  }
+  const joinMatch = vi.fn()
+  const menu = await mountGameMenu({
+    hostedConfig,
+    engine: { websocket, _vcmiJoinHostedMatch: joinMatch },
+  })
+  const ticket = '0000-0000-0000'
+  fetch.mockResolvedValueOnce(Response.json({ matchId, playable: true }))
+  menu.sendState({ mode: 'menu', sessionState: 0 })
+  menu.emit('goonk-open-hosted-match')
+  const dialog = menu.dialog()
+  dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
+  dialog.querySelector('.hosted-match-loading').scrollIntoView = vi.fn()
+  const input = dialog.querySelector('[data-hosted-seat-code]')
+  input.value = ticket
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+  dialog.querySelector('[data-hosted-play]').click()
+
+  await vi.waitFor(() => expect(joinMatch).toHaveBeenCalledOnce())
+  expect(websocket.url).toBe('wss://hosted.example.test/hosted/game/' + matchId)
+  expect(dialog.open).toBe(true)
+  socketEvents.get('open')()
+  menu.sendState({ mode: 'menu', sessionState: 5 })
+  expect(dialog.open).toBe(true)
+  menu.sendState({ mode: 'map', sessionState: 6, onlineGame: true })
+  await vi.waitFor(() => expect(dialog.open).toBe(false))
+  expect(websocket.url).toBe('wss://initial.example.test/')
+  expect(websocket.subprotocol).toBe('binary')
+  expect(new URLSearchParams(location.search).get('match')).toBe(matchId)
 })
 
 it.each([
