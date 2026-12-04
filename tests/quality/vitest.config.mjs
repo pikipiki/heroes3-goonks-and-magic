@@ -5,7 +5,24 @@ import {coveredModules} from './covered-modules.mjs';
 export default defineConfig({
   root: fileURLToPath(new URL('../..', import.meta.url)),
   test: {
-    include: ['tests/quality/*.test.mjs'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'node',
+          include: ['tests/quality/*.test.mjs'],
+          exclude: ['tests/quality/loading-runtime.test.mjs'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'dom',
+          environment: 'jsdom',
+          include: ['tests/quality/loading-runtime.test.mjs'],
+        },
+      },
+    ],
     coverage: {
       provider: 'v8',
       include: coveredModules,

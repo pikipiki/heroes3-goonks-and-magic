@@ -10,14 +10,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Quarante modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, recrutement groupé vérifié FR/EN sur Chromium/WebKit, et **0 constat sur les 1 056 cas complets** (44 écrans × 6 formats × FR/EN × Chromium/WebKit) de la matrice visuelle G2 |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. 51 modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, recrutement groupé vérifié FR/EN sur Chromium/WebKit, et **0 constat sur les 1 056 cas** (44 écrans × 6 formats × FR/EN × Chromium/WebKit) de la matrice de contrôle des écrans téléphoniques |
 | Lot en cours | P01-08. Caractérisation G1/G2 (couverture Vitest 100 % et non-régression visuelle) |
-| Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Confirmer la publication GitHub Pages verte sur ce jalon `0/1056`, puis accélérer l’extension de la couverture Vitest G1 vers 100 % (prochaine grappe de 12 modules vers 52 modules) et qualifier les périmètres G0/G2 restants (iPad, moteur réel 48 captures, backend B00) |
+| Responsable actif | Codex, 4 décembre 2026 |
+| Prochaine action | Compléter les mesures iPad et la comparaison moteur réel, puis étendre le registre G0 et les cas de couverture G1 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
+| Porte avant migration | G0 à G5 à clôturer. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. G1 complète et G2 iPad et moteur réel à établir |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.

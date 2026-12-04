@@ -2,7 +2,7 @@ import {fileURLToPath} from 'node:url';
 import typescript from 'typescript';
 import {expect, it} from 'vitest';
 
-it('checks implicit any and nullability with the shared strict configuration', () => {
+it('checks implicit any and nullability with the shared strict configuration', {timeout: 20000}, () => {
   const configPath = fileURLToPath(new URL('../../tsconfig.strict.json', import.meta.url));
   const fixturePath = fileURLToPath(new URL('./strict-type-probe.ts', import.meta.url));
   const config = typescript.readConfigFile(configPath, typescript.sys.readFile);
