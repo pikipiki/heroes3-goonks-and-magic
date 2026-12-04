@@ -93,7 +93,6 @@
 }
 #mobile-app .building-tabs button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 6px;min-width:0;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
 #mobile-app .building-tabs button small{flex:none}
-#mobile-app .hall-total{grid-column:1/-1;grid-row:auto;flex-wrap:wrap;min-height:24px;overflow:visible;align-self:center;line-height:1.25}
 #mobile-app .hall-stock{grid-column:1/-1;grid-row:auto}
 #mobile-app .hall-detail{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(52px,auto) auto 44px auto 44px;overflow:auto;align-content:start;gap:5px}
 #mobile-app .hall-detail>*{min-width:0;max-width:100%;box-sizing:border-box}
@@ -267,7 +266,6 @@ html.goonk-mobile #mobile-app [data-hero-close]{width:44px;min-width:44px;max-wi
  html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(64px,auto) minmax(18px,auto) 44px 44px;align-content:start;overflow-y:auto;overflow-x:hidden;gap:3px;padding:4px 8px;box-sizing:border-box}
  html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-feature{grid-row:1;min-height:0;overflow:auto}
  html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-stock{grid-column:1;grid-row:2;min-height:0;overflow:auto}
- html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-total{grid-column:2;grid-row:2;min-height:0;overflow:auto;font-size:var(--ui-type-micro)}
  html.goonk-mobile #mobile-app[data-creature-view=fort] :is(.hall-quantity,.hall-unlock-preview){grid-row:3;min-height:0;overflow:auto}
  html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-actions{grid-row:4;padding:0;align-self:stretch}
 }
@@ -311,7 +309,7 @@ html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail{--hall-featu
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail .hall-feature{grid-row:2;overflow:hidden;box-sizing:border-box;padding-top:5px}
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail .hall-quantity{grid-column:1/-1;grid-row:4;visibility:visible}
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail .hall-actions{grid-row:6}
-html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail :is(.hall-stock,.hall-total,.hall-unlock-preview){display:none}
+html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-detail :is(.hall-stock,.hall-unlock-preview){display:none}
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-feature>div{display:grid;grid-template-rows:20px 35px;row-gap:2px;height:100%;min-height:0}
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-feature-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;min-width:0}
 html.goonk-mobile #mobile-app[data-creature-view=fort] .hall-feature-title h3{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;-webkit-line-clamp:unset;line-height:20px;font-size:var(--ui-type-body1);height:20px;margin:0}

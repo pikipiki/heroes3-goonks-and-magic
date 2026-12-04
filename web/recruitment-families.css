@@ -25,7 +25,6 @@
 #mobile-app .hall-stock{font-size:var(--ui-type-caption);margin:0;color:#edd8a2}
 #mobile-app .hall-quantity{display:grid;grid-template-columns:48px minmax(64px,1fr) 48px 64px;gap:6px;align-items:center}
 #mobile-app .hall-quantity button,#mobile-app .hall-quantity input{min-height:44px;height:44px;padding:4px;font-size:var(--ui-type-titleSmall);width:100%;box-sizing:border-box;text-align:center}
-#mobile-app .hall-total{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:var(--ui-type-body2)}
 #mobile-app .hall-actions{display:grid;grid-template-columns:2fr 1fr;gap:7px}
 #mobile-app .hall-actions button{min-height:46px;padding:6px;font-size:var(--ui-type-titleSmall)}
 #mobile-app[data-creature-view=fort] .creature-view-head{gap:6px;padding-inline:8px}
@@ -59,7 +58,6 @@
  #mobile-app .hall-feature .creature-stats dd{font-size:var(--ui-type-caption)}
  #mobile-app .hall-stock{font-size:var(--ui-type-micro);line-height:1.2}
  #mobile-app .hall-detail{padding:4px 8px;gap:3px}
- #mobile-app .hall-total{font-size:var(--ui-type-caption);line-height:16px}
  #mobile-app .hall-actions button{font-size:var(--ui-type-body1);min-height:44px}
 }
 
@@ -97,7 +95,6 @@
  #mobile-app .hall-detail{grid-template-columns:minmax(0,1fr) auto}
  #mobile-app .hall-feature,#mobile-app .hall-quantity,#mobile-app .hall-actions{grid-column:1/-1}
  #mobile-app .hall-stock{grid-column:1;grid-row:2}
- #mobile-app .hall-total{grid-column:2;grid-row:2;align-self:start;gap:4px}
 }
 
 /* Overlay the form rank so only the name and a compact status sit below the art. */
@@ -123,13 +120,12 @@
  grid-template-rows:3.5rem 1.125rem 44px 1.375rem 48px;
  align-content:start;
 }
-#mobile-app .hall-detail :is(.hall-feature,.hall-stock,.hall-total){
+#mobile-app .hall-detail :is(.hall-feature,.hall-stock){
  min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
 }
 #mobile-app .hall-actions{align-self:stretch;min-height:0;height:100%}
 #mobile-app .hall-actions button{box-sizing:border-box;min-height:0;height:100%;line-height:1.1;padding-block:2px}
 #mobile-app .hall-stock{line-height:1.125rem}
-#mobile-app .hall-total{justify-content:safe flex-end}
 #mobile-app .hall-feature h3{overflow-wrap:anywhere}
 @container goonk-viewport (orientation:landscape) and (max-height:360px){
  #mobile-app .hall-detail{
@@ -143,7 +139,7 @@
 #mobile-app .hall-feature{grid-row:1}
 #mobile-app .hall-quantity{grid-row:2}
 #mobile-app .hall-actions{grid-row:3}
-#mobile-app .hall-detail :is(.hall-stock,.hall-total){display:none}
+#mobile-app .hall-detail .hall-stock{display:none}
 
 @container goonk-viewport (orientation:landscape){
  #mobile-app .hall-detail{overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-gutter:stable}

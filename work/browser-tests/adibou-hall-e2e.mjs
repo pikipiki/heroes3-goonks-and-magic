@@ -47,6 +47,8 @@ try{
     await page.evaluate(()=>{const c=goonkCreaturePreviewAtlas.getContext('2d');c.fillStyle='rgb(0,200,0)';c.fillRect(0,0,100,130);goonkCreaturePreviewVersion++;});
     await page.waitForFunction(id=>{const c=document.querySelector('[data-hall-icon="'+id+'"]');const d=c.getContext('2d').getImageData(c.width/2|0,c.height/2|0,1,1).data;return d[1]===200&&d[2]===0;},id);
     assert(await page.locator('[data-hall-buy]').isDisabled(),'Zero stock never stops the selected creature animation');
+    assert.equal(await page.locator('.hall-total').count(),0,'The redundant total is absent from the DOM');
+    assert.equal(await page.locator('.hall-unit-price').getAttribute('aria-label'),language==='fr'?'Coût unitaire':'Unit cost');
    }
    await page.emulateMedia({reducedMotion:'reduce'});
    await page.waitForFunction(()=>[...document.querySelectorAll('.hall-family:last-child [data-hall-icon]')].every(c=>c._hallPaint?.[0] instanceof HTMLImageElement));

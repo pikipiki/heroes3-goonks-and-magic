@@ -448,7 +448,6 @@ html.goonk-mobile #mobile-app[data-mode=map]{grid-template-columns:minmax(0,1fr)
  #mobile-app[data-creature-view=fort] .hall-feature>canvas{height:64px;max-height:100%}
  #mobile-app[data-creature-view=fort] .hall-feature h3{font-size:var(--ui-type-body2);line-height:16px;margin-bottom:2px}
  #mobile-app[data-creature-view=fort] .hall-stock{font-size:var(--ui-type-micro);line-height:13px}
- #mobile-app[data-creature-view=fort] .hall-total{font-size:var(--ui-type-caption);line-height:14px}
  #mobile-app[data-creature-view=fort] .hall-actions button{min-height:44px;padding:3px;font-size:var(--ui-type-body2)}
 }
 @container goonk-viewport (orientation:landscape){

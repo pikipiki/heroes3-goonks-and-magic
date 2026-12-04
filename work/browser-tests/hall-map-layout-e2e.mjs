@@ -51,7 +51,7 @@ for(const kind of ['chromium','webkit']){const b=await(kind==='webkit'?webkit.la
  const beforeLocked={gallery:await gallery.boundingBox(),detail:await detail.boundingBox(),row:await gallery.locator('.hall-family').first().boundingBox(),stats:await detail.locator('.creature-stats').boundingBox()};
  await gallery.evaluate(e=>e.scrollTop=0);await p.locator('[data-family-select="2"]').tap();await p.waitForTimeout(180);
  assert.equal(await p.locator('.hall-unlock-preview').count(),0,'No required-building explanation remains');
- assert(await detail.locator('.hall-stock').isHidden());assert(await detail.locator('.hall-total').isHidden());
+ assert(await detail.locator('.hall-stock').isHidden());assert.equal(await detail.locator('.hall-total').count(),0);
  assert(await detail.locator('.hall-quantity').isVisible());assert(await detail.locator('.hall-quantity input').isDisabled());
  assert.deepEqual(await gallery.boundingBox(),beforeLocked.gallery,'Locked selection does not resize the gallery');
  assert.deepEqual(await detail.boundingBox(),beforeLocked.detail,'Footer height stays fixed');
