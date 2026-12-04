@@ -35,6 +35,7 @@ export const coveredModules = [
   'web/creature-portraits.mjs',
   'web/creature-power.mjs',
   'web/creature-preview-source.mjs',
+  'web/dialog-presentation.mjs',
   'web/download-fetch.mjs',
   'web/engine-startup.mjs',
   'web/faction-art.mjs',

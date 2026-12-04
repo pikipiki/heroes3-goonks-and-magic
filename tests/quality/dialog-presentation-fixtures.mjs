@@ -1,0 +1,46 @@
+import { vi } from 'vitest'
+
+export function mountDialog(createDialogPresentation, options = {}) {
+  const root = document.createElement('div')
+  document.body.append(root)
+  const command = vi.fn()
+  const pointer = vi.fn()
+  const refresh = vi.fn()
+  const dialog = createDialogPresentation({
+    root,
+    command,
+    pointer,
+    refresh,
+    ...options,
+  })
+  const panel = root.querySelector('.dialog-presentation')
+  const click = (selector) => panel.querySelector(selector).click()
+  return { root, command, pointer, refresh, dialog, panel, click }
+}
+
+export function messageState(presentation = {}, extra = {}) {
+  return {
+    mode: 'dialog',
+    dialogKind: 'message',
+    windowToken: 1,
+    dialogPresentation: {
+      title: 'Notice',
+      lines: ['Hello', 'Hello', 'or', ''],
+      ...presentation,
+    },
+    ...extra,
+  }
+}
+
+export function fakeContext() {
+  return {
+    clearRect: vi.fn(),
+    drawImage: vi.fn(),
+    getImageData: vi.fn(),
+  }
+}
+
+export function stubCanvasContext(context = fakeContext()) {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  return context
+}
