@@ -68,6 +68,7 @@ export const coveredModules = [
   'web/mobile-press.mjs',
   'web/mobile-render.mjs',
   'web/native-dialog.mjs',
+  'web/offline-release.mjs',
   'web/online-login.mjs',
   'web/progression-choices.mjs',
   'web/recruitment-batch.mjs',
