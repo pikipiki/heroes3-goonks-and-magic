@@ -13,6 +13,8 @@ export const coveredModules = [
   'web/battle-result.mjs',
   'web/battle-scene.mjs',
   'web/battle-siege.mjs',
+  'web/campaign-media.mjs',
+  'web/campaign-setup.mjs',
   'web/cheat-codes.mjs',
   'web/commander-tree.mjs',
   'web/creature-power.mjs',
@@ -32,8 +34,11 @@ export const coveredModules = [
   'web/locale-state.mjs',
   'web/map-click-preferences.mjs',
   'web/map-overview.mjs',
+  'web/map-settings.mjs',
   'web/menu-launch.mjs',
+  'web/menu-press.mjs',
   'web/mobile-layout.mjs',
+  'web/mobile-press.mjs',
   'web/native-dialog.mjs',
   'web/recruitment-batch.mjs',
   'web/recruitment-summary.mjs',
@@ -51,4 +56,4 @@ export const coveredModules = [
   'web/town-building-names.mjs',
   'web/town-building-summary.mjs',
   'web/weekly-recruits.mjs',
-];
+]

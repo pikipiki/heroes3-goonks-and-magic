@@ -1,0 +1,212 @@
+import { it, expect, vi, afterEach } from 'vitest'
+import { createCampaignSetup } from '../../web/campaign-setup.mjs'
+import {
+  campaignMediaPicture,
+  closeCampaignMediaViewer,
+} from '../../web/campaign-media.mjs'
+import { campaignMedia } from '../../web/campaign-media-data.mjs'
+import { campaignMovieMedia } from '../../web/campaign-movie-data.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+
+const defaultLanguage = localeSession.language
+
+afterEach(() => {
+  closeCampaignMediaViewer()
+  installScreenComponents().dispose()
+  localeSession.language = defaultLanguage
+  document.body.innerHTML = ''
+  vi.restoreAllMocks()
+})
+
+function stubCanvasPainting(container) {
+  const drawCalls = []
+  for (const canvas of container.querySelectorAll('canvas')) {
+    Object.defineProperty(canvas, 'getBoundingClientRect', {
+      configurable: true,
+      value: () => ({ width: 200, height: 120 }),
+    })
+    canvas.getContext = () => ({
+      fillStyle: '',
+      fillRect: vi.fn(),
+      drawImage: (...args) => drawCalls.push(args),
+    })
+  }
+  return drawCalls
+}
+
+function createCampaignHarness() {
+  const root = document.createElement('div')
+  root.id = 'mobile-app'
+  const play = document.createElement('div')
+  play.className = 'mobile-play'
+  const nav = document.createElement('nav')
+  nav.className = 'mobile-nav'
+  nav.innerHTML = '<button>Fallback</button>'
+  root.append(play, nav)
+  document.body.append(root)
+  const commands = []
+  const setup = createCampaignSetup({
+    root,
+    command: (...args) => commands.push(args),
+  })
+  return { play, nav, commands, setup }
+}
+
+const sampleScenarioState = {
+  mode: 'campaign-scenario',
+  campaignScenario: {
+    name: 'Long Live the Queen',
+    selected: 0,
+    scenarioName: 'Homecoming',
+    scenarioDescription: '{Defend} the coast',
+    canStart: true,
+    bonus: 1,
+    chooseDifficulty: true,
+    difficulty: 2,
+    mapRect: { x: 10, y: 20, w: 300, h: 200 },
+    scenarios: [
+      { id: 0, name: 'Homecoming', available: true, completed: false },
+      { id: 1, name: 'map.locked', available: false, completed: false },
+      { id: 2, name: 'Done', available: true, completed: true },
+    ],
+    bonuses: [
+      { id: 0, description: '{Gold}', rect: { x: 1, y: 2, w: 58, h: 64 } },
+      { id: 1, description: '', rect: { x: 60, y: 2, w: 58, h: 64 } },
+    ],
+  },
+}
+
+it('renders campaign scenario controls, clears .mobile-nav and dispatches commands', async () => {
+  const { play, nav, commands, setup } = createCampaignHarness()
+  expect(setup.active).toBe(false)
+  expect(setup.paint({ width: 800, height: 600 })).toBe(false)
+
+  setup.update(sampleScenarioState)
+  await Promise.resolve()
+  expect(setup.active).toBe(true)
+  expect(nav.childElementCount).toBe(0)
+
+  const panel = play.querySelector('.campaign-setup')
+  const bonusButton = panel.querySelector('[data-campaign-bonus="1"]')
+  bonusButton.focus()
+  const updatedBonus = {
+    ...sampleScenarioState,
+    campaignScenario: { ...sampleScenarioState.campaignScenario, bonus: 0 },
+  }
+  setup.update(updatedBonus)
+  setup.update(updatedBonus)
+  panel.querySelector('[data-campaign-bonus="1"]').click()
+  expect(commands.at(-1)).toEqual([66, 1])
+
+  const select = panel.querySelector('[data-campaign-scenario-select]')
+  select.focus()
+  select.value = '2'
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(commands.at(-1)).toEqual([65, 2])
+  setup.update({
+    ...sampleScenarioState,
+    campaignScenario: { ...sampleScenarioState.campaignScenario, selected: 2 },
+  })
+
+  const difficulty = panel.querySelector('[data-campaign-difficulty]')
+  difficulty.value = '4'
+  difficulty.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(commands.at(-1)).toEqual([69, 4])
+
+  const drawCalls = stubCanvasPainting(panel)
+  expect(setup.paint({ width: 800, height: 600 })).toBe(true)
+  expect(drawCalls.length).toBeGreaterThanOrEqual(3)
+  expect(setup.paint({ width: 800, height: 600 })).toBe(true)
+})
+
+it('handles fixed difficulty, intro, loading and closing states in campaign setup', async () => {
+  const { play, commands, setup } = createCampaignHarness()
+  const panel = play.querySelector('.campaign-setup')
+
+  setup.update({
+    ...sampleScenarioState,
+    campaignScenario: {
+      ...sampleScenarioState.campaignScenario,
+      selected: 2,
+      chooseDifficulty: false,
+      difficulty: 99,
+      bonuses: [],
+      canStart: false,
+    },
+  })
+  expect(panel.textContent).toContain('Set by the campaign')
+
+  setup.update(sampleScenarioState)
+  panel.querySelector('[data-campaign-start]').click()
+  expect(commands.at(-1)).toEqual([67])
+  panel.querySelector('[data-campaign-back]').click()
+  expect(commands.at(-1)).toEqual([0])
+
+  setup.update({
+    mode: 'campaign-scenario',
+    campaignScenario: {
+      name: 'A & <B>',
+      selected: 0,
+      scenarioName: 'Start',
+      scenarioDescription: 'Plain',
+      canStart: false,
+    },
+  })
+  panel.querySelector('[data-campaign-start]').click()
+  panel.querySelector('h1').click()
+  panel.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(setup.paint({ width: 800, height: 600 })).toBe(true)
+
+  setup.update({ mode: 'campaign-intro', rect: { x: 0, y: 0, w: 800, h: 600 } })
+  panel.querySelector('[data-campaign-continue]').click()
+  expect(commands.at(-1)).toEqual([68])
+  stubCanvasPainting(panel)
+  vi.stubGlobal('devicePixelRatio', 0)
+  expect(setup.paint({ width: 800, height: 600 })).toBe(true)
+
+  setup.update({ mode: 'campaign-loading' })
+  expect(panel.textContent).toContain('Loading the adventure')
+
+  setup.update({ mode: 'campaign-scenario', campaignScenario: { selected: 0 } })
+  setup.update({ mode: 'map' })
+  await Promise.resolve()
+  expect(setup.active).toBe(false)
+})
+
+it('renders thumbnails for image or movie media, opens modal viewer and cleans up', async () => {
+  expect(campaignMediaPicture({ mediaKey: 'missing-key' })).toBeNull()
+
+  const imageKey = Object.keys(campaignMedia)[0]
+  const movieKey = Object.keys(campaignMovieMedia)[0]
+  localeSession.language = 'fr'
+  const imageButton = campaignMediaPicture({
+    mediaKey: imageKey,
+    hint: 'Castle artwork',
+  })
+  document.body.append(imageButton)
+  expect(imageButton.getAttribute('aria-label')).toBe('Agrandir l’image')
+  imageButton.click()
+  const firstDialog = document.querySelector('dialog.campaign-media-viewer')
+  expect(firstDialog).not.toBeNull()
+  expect(firstDialog.open).toBe(true)
+
+  localeSession.language = 'en'
+  const movieButton = campaignMediaPicture({ mediaKey: movieKey })
+  document.body.append(movieButton)
+  expect(movieButton.getAttribute('aria-label')).toBe('Enlarge image')
+  movieButton.click()
+  await Promise.resolve()
+  const secondDialog = document.querySelector('dialog.campaign-media-viewer')
+  expect(secondDialog).not.toBeNull()
+  expect(secondDialog.open).toBe(true)
+  secondDialog.querySelector('[data-close]').click()
+  await Promise.resolve()
+  expect(document.querySelector('dialog.campaign-media-viewer')).toBeNull()
+
+  movieButton.click()
+  movieButton.remove()
+  closeCampaignMediaViewer()
+  await Promise.resolve()
+  expect(document.querySelector('dialog.campaign-media-viewer')).toBeNull()
+})
