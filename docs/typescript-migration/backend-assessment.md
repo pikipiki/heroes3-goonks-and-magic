@@ -71,21 +71,21 @@ L’inventaire et les tests B00 peuvent préparer P01 ; le premier refactoring e
 
 ### B00 Mesure reproductible du relais
 
-Le 4 décembre 2026, le checkout du relais est propre à la révision `d6e76cf1836858128fd1cb4de212a477b0c74878` (après ajout de `test/b00-characterization.test.mjs` sans modification des sources applicatives depuis `d7299abd`). Le runner historique Node 26.8.2 exécute les cinq fichiers `test/*.test.mjs` avec **28 réussites** et zéro échec ou test ignoré. Reproduire depuis le dépôt frontend avec `npm --prefix tests/quality run baseline -- relay /chemin/vers/heroes-goonk-relay`. Le rapport local `tests/quality/coverage-baseline/relay/` contient la révision, le dénominateur, le résumé JSON et LCOV.
+Le 4 décembre 2026, le checkout du relais est propre à la révision `b1a94ce` (après ajout de `test/b00-characterization.test.mjs` et `test/b00-native-and-pool.test.mjs`, sans aucune modification des sources applicatives depuis `d7299abd`). Le runner historique Node 26.8.2 exécute les six fichiers `test/*.test.mjs` avec **32 réussites** et zéro échec ou test ignoré. Reproduire depuis le dépôt frontend avec `npm --prefix tests/quality run baseline -- relay /chemin/vers/heroes-goonk-relay` (mesure globale c8 : **94,76 % lignes/instructions (`1 447/1 527`), 88,75 % branches (`908/1 023`), 95,69 % fonctions (`89/93`)**). Le détail par fichier relevé par `node --test --experimental-test-coverage --test-coverage-exclude='test/**'` est :
 
-| Module actif | Responsabilité | Lignes et instructions | Branches | Fonctions |
+| Module actif | Responsabilité | Lignes | Branches | Fonctions |
 | --- | --- | ---: | ---: | ---: |
 | `bake-hosted-catalogue.mjs` | Génération du catalogue de cartes par le moteur | **100 %** | **100 %** | **100 %** |
-| `checkpoint-store.mjs` | Checkpoints et stockage S3 | 95,70 % | 89,31 % | **100 %** |
-| `hosted-match-pool.mjs` | Parties, réservation, rétention et lancement | 83,15 % | 80,27 % | 93,75 % |
-| `hosted-scenarios.mjs` | Lecture et sélection des cartes hébergées | **100 %** | 97,05 % | **100 %** |
-| `hosted-seats.mjs` | Attribution et authentification des sièges | 98,80 % | 93,75 % | **100 %** |
-| `native-match.mjs` | Processus natif et préparation de partie | 83,69 % | 73,52 % | 80 % |
-| `server.mjs` | HTTP, WebSocket, TCP et assemblage | 66,53 % | 92,56 % | 61,53 % |
+| `checkpoint-store.mjs` | Checkpoints et stockage S3 | 96,48 % | 89,92 % | **100 %** |
+| `hosted-match-pool.mjs` | Parties, réservation, rétention et lancement | 97,67 % | 87,70 % | 92,00 % |
+| `hosted-scenarios.mjs` | Lecture et sélection des cartes hébergées | **100 %** | 96,00 % | **100 %** |
+| `hosted-seats.mjs` | Attribution et authentification des sièges | 98,80 % | 92,93 % | **100 %** |
+| `native-match.mjs` | Processus natif et préparation de partie | 99,46 % | 88,98 % | 86,67 % |
+| `server.mjs` | HTTP, WebSocket, TCP et assemblage | 79,13 % | 83,47 % | 69,70 % |
 | `turn-push.mjs` | Notifications de tour | **100 %** | **100 %** | **100 %** |
-| Ensemble | Huit modules, générateur inclus | **85,46 %** | **85,60 %** | **91,01 %** |
+| Ensemble (baseline c8) | Huit modules, générateur inclus | **94,76 %** | **88,75 %** | **95,69 %** |
 
-B00 progresse (77,79 % → 85,46 % lignes, 78,88 % → 91,01 % fonctions) et reste en cours. Compléter les chemins de démarrage/arrêt CLI (`server.mjs` lignes 186–254), `hosted-match-pool.mjs` et `native-match.mjs` avant B01.
+B00 progresse fortement (77,79 % → 85,46 % → **94,76 %** lignes/instructions, 78,88 % → 91,01 % → **95,69 %** fonctions) et reste en cours. Il reste principalement les lignes CLI `hostedGame` (lignes 227–253), heartbeat (103–111) et backpressure (155–165) de `server.mjs`, plus les dernières branches défensives des autres modules avant B01.
 
 ## Scénarios de non régression backend
 
