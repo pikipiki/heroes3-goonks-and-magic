@@ -201,7 +201,9 @@ describe('createRecruitmentBatch', () => {
     expect(english.openedSheets.at(-1)).toEqual({sheetName: 'recruitment-summary', title: 'Recruited creatures'});
     expect(english.body.innerHTML).toContain('1 recruited · 1 available');
   });
+});
 
+describe('createRecruitmentBatch fallbacks and aborts', () => {
   it('falls back to the 2200ms timer when stock is unchanged or after leaving fort temporarily', () => {
     const unchanged = createHarness({turn: true, mode: 'fort', fortFamilies: makeFamilies([4, 2])});
     unchanged.root.dispatchEvent(new Event('goonk-recruit-all'));
