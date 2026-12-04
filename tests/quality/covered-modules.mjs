@@ -13,6 +13,7 @@ export const coveredModules = [
   'web/battle-action.mjs',
   'web/battle-autocombat.mjs',
   'web/battle-controls.mjs',
+  'web/battle-dual-view.mjs',
   'web/battle-floor.mjs',
   'web/battle-inspection.mjs',
   'web/battle-phase.mjs',
