@@ -7,6 +7,8 @@ export const coveredModules = [
   'scripts/era-bridge/compatibility/erm-inventory.mjs',
   'scripts/era-bridge/erm-options.mjs',
   'scripts/era-bridge/erm.mjs',
+  'scripts/era-bridge/objects/bank-extras.mjs',
+  'scripts/era-bridge/objects/bank-guard-slots.mjs',
   'scripts/era-bridge/resources.mjs',
   'scripts/era-bridge/roster8/sulfide-source.mjs',
   'scripts/era-bridge/runtime-policy.mjs',
