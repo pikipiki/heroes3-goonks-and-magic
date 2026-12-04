@@ -1,0 +1,13 @@
+# Protect quality gates, CI workflows, linter configs and AI standards
+/.github/workflows/ @pikipiki
+/.github/CODEOWNERS @pikipiki
+/.githooks/ @pikipiki
+/tests/quality/ @pikipiki
+/scripts/check-comments.mjs @pikipiki
+/scripts/check-cpp-quality.mjs @pikipiki
+/scripts/check-ui-components.mjs @pikipiki
+/AGENTS.md @pikipiki
+/work/vcmi-wasm/AGENTS.md @pikipiki
+/work/vcmi-wasm/.clang-format @pikipiki
+/work/vcmi-wasm/.clang-tidy @pikipiki
+/work/vcmi-wasm/lib/era/.clang-tidy @pikipiki

@@ -1,0 +1,94 @@
+name: C++ Quality Gate (work/vcmi-wasm)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'work/vcmi-wasm/**'
+      - 'scripts/check-cpp-quality.mjs'
+      - '.github/workflows/cpp-quality-gate.yml'
+  pull_request:
+    paths:
+      - 'work/vcmi-wasm/**'
+      - 'scripts/check-cpp-quality.mjs'
+      - '.github/workflows/cpp-quality-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpp-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install C++ toolchain and static analyzers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang clang-tidy clang-format cppcheck llvm
+      - name: Check include cycles, NOLINT ratchet and ASan/UBSan standalone tests
+        run: node scripts/check-cpp-quality.mjs --run-standalone
+      - name: Measure llvm-cov coverage on standalone ERA C++ tests
+        run: |
+          set -euo pipefail
+          out_dir="$(mktemp -d)"
+          for src in work/vcmi-wasm/test/era/*Standalone.cpp; do
+            bin="$out_dir/$(basename "$src" .cpp)"
+            profraw="$out_dir/$(basename "$src" .cpp).profraw"
+            profdata="$out_dir/$(basename "$src" .cpp).profdata"
+            clang++ -std=c++20 -Wall -Wextra -Wpedantic -Werror \
+              -fprofile-instr-generate -fcoverage-mapping \
+              -Iwork/vcmi-wasm/lib "$src" -o "$bin"
+            LLVM_PROFILE_FILE="$profraw" "$bin"
+            llvm-profdata merge -sparse "$profraw" -o "$profdata"
+            llvm-cov report "$bin" -instr-profile="$profdata"
+            line_cov="$(llvm-cov report "$bin" -instr-profile="$profdata" | awk '/^TOTAL/ { gsub(/%/, "", $10); print $10 }')"
+            echo "Standalone line coverage: ${line_cov}%"
+            awk -v cov="$line_cov" 'BEGIN { exit (cov + 0 >= 80.0) ? 0 : 1 }'
+          done
+      - name: Run Cppcheck on standalone tests and changed ERA C++ files
+        run: |
+          set -euo pipefail
+          cppcheck --std=c++20 --language=c++ --enable=warning,performance,portability \
+            --error-exitcode=1 --inline-suppr -Iwork/vcmi-wasm/lib \
+            work/vcmi-wasm/test/era/*Standalone.cpp
+          changed="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'work/vcmi-wasm/lib/era/*.h' 'work/vcmi-wasm/server/era/*.h' 'work/vcmi-wasm/test/era/*.cpp' || true)"
+          if [ -n "$changed" ]; then
+            echo "$changed" | xargs cppcheck --std=c++20 --language=c++ \
+              --enable=warning,performance,portability --error-exitcode=1 \
+              --inline-suppr -Iwork/vcmi-wasm/lib
+          fi
+      - name: Check clang-format and clang-tidy on changed ERA C++ files
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'work/vcmi-wasm/lib/era/*.h' 'work/vcmi-wasm/server/era/*.h' 'work/vcmi-wasm/test/era/*.cpp' || true)"
+          if [ -n "$changed" ]; then
+            echo "$changed" | xargs clang-format --dry-run --Werror --style=file:work/vcmi-wasm/.clang-format
+          fi
+          changed_cpp="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'work/vcmi-wasm/test/era/*Standalone.cpp' || true)"
+          if [ -n "$changed_cpp" ]; then
+            for src in $changed_cpp; do
+              clang-tidy --config-file=work/vcmi-wasm/lib/era/.clang-tidy "$src" -- -std=c++20 -Iwork/vcmi-wasm/lib
+            done
+          fi
+  cpp-tsan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+      - name: Run ThreadSanitizer on standalone ERA C++ tests
+        run: |
+          set -euo pipefail
+          out_dir="$(mktemp -d)"
+          for src in work/vcmi-wasm/test/era/*Standalone.cpp; do
+            bin="$out_dir/$(basename "$src" .cpp)-tsan"
+            clang++ -std=c++20 -Wall -Wextra -Wpedantic -Werror \
+              -fsanitize=thread -fno-omit-frame-pointer \
+              -Iwork/vcmi-wasm/lib "$src" -o "$bin"
+            "$bin"
+          done
