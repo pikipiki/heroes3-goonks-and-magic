@@ -230,3 +230,18 @@ it('waits while scenarios load and skips command when default scenario already m
   })
   expect(command).not.toHaveBeenCalled()
 })
+
+it('keeps a fitting visible scenario and lists unnamed players as blank', () => {
+  const { panel, lobby, command } = setupMatchLobby('en')
+  lobby.update({
+    ...fallbackMatch,
+    onlinePlayers: ['Alice', null],
+    selectedMap: 'Arena',
+    onlineScenarioFits: true,
+  })
+  expect(command).not.toHaveBeenCalledWith(84, expect.anything())
+  const names = [...panel.querySelectorAll('li')].map(
+    (item) => item.textContent,
+  )
+  expect(names).toContain('')
+})

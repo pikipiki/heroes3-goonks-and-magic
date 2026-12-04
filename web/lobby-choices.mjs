@@ -6,7 +6,7 @@ import {factionArt, factionArtPaths} from './faction-art.mjs';
 import {scenarioDetails} from './scenario-details.mjs';
 import {mountScenarioFilters} from './scenario-filters.mjs';
 
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const difficulty={en:['A relaxed adventure','The classic challenge','Plan every move','For experienced heroes','Every resource matters'],fr:['Une aventure tranquille','Le défi classique','Planifie chaque mouvement','Pour les héros expérimentés','Chaque ressource compte']};
 function soloMapMetadata(map, state) {
  const humans=Math.min(state.lobbyHumanCount??1,map.humanSeats??1);
@@ -162,7 +162,7 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
      const choices=radioChoicesMarkup({name:'setup-'+c.dataset.setting,label:title(s),className:'lobby-choice-radios',choices:list.map((o,index)=>({...o,checked:s.value===o.value,disabled:s.disabled||o.disabled,attributes:'data-setup-choice',iconSrc:s.id==='mobile-difficulty'?difficultyIcon(index):s.hasAttribute('data-custom-size')?'./web/h3-theme/adventure-map.svg':'./web/h3-theme/resource-gold.png'}))});
      renderMarkup(c,heading+choices+(s.id==='mobile-difficulty'?'<p class="lobby-choice-help"></p>':''));
      if(!c._choiceChange){c._choiceChange=event=>{const input=event.target.closest('[data-setup-choice]');if(input?.checked)change(s,input.value);};c.addEventListener('change',c._choiceChange);}
-    }else if(s.hasAttribute('data-custom-players')||s.hasAttribute('data-custom-humans')){
+    }else{
      c.dataset.control='counter';
      renderMarkup(c,heading+`<div class="lobby-counter"><button type="button" data-counter="-1" aria-label="Decrease ${esc(title(s))}">−</button><output aria-live="polite"><strong></strong><span>${s.hasAttribute('data-custom-humans')?'Human players':'New map players'}</span></output><button type="button" data-counter="1" aria-label="Increase ${esc(title(s))}">+</button></div>`);
      c.querySelectorAll('[data-counter]').forEach(b=>setClickHandler(b,()=>{const current=options(s),i=current.findIndex(o=>o.value===s.value),next=current[i+Number(b.dataset.counter)];if(next)change(s,next.value);}));

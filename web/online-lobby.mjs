@@ -58,7 +58,6 @@ export function createOnlineLobby(root, command) {
 
   function filterPlayers() {
     const search = body.querySelector('input');
-    if (!search) return;
     const query = search.value.trim().toLocaleLowerCase();
     let found = false;
     for (const row of body.querySelectorAll('[data-invite-name]')) {

@@ -88,7 +88,7 @@ export function createLobbyOptions({menu,getState,command,onChange}){
   towns._key=key;const fr=getLanguage()==='fr';
   renderMarkup(towns,(state.players||[]).map(p=>`<label><span class="lobby-player-label"><i class="lobby-player-colour" data-player-colour="${Number(p.color)}" aria-hidden="true"></i>${esc(p.name)}</span><select data-player-castle="${p.color}"><option value=-1>Random castle</option>${(p.factions||[]).map(f=>`<option value="${f.id}" ${f.id===p.faction?'selected':''}>${esc(f.name)}</option>`).join('')}</select></label><label>${fr?'Revenus de':'Income for'} ${esc(p.name)}<select data-player-income="${Number(p.color)}" aria-label="${fr?'Revenus de':'Income for'} ${esc(p.name)}">${[...new Set([100,85,70,p.incomePercent??100])].map(value=>`<option value="${value}" ${value===(p.incomePercent??100)?'selected':''}>${value} %</option>`).join('')}</select></label>`).join(''));
   towns.querySelectorAll('[data-player-castle]').forEach(select=>select.onchange=()=>command(57,Number(select.dataset.playerCastle),Number(select.value)));
-  towns.querySelectorAll('[data-player-income]').forEach(select=>select.onchange=()=>{select._pendingIncome={previous:select._nativeIncome??select.value,value:select.value};command(1210,Number(select.dataset.playerIncome),Number(select.value));});
+  towns.querySelectorAll('[data-player-income]').forEach(select=>select.onchange=()=>{select._pendingIncome={previous:select._nativeIncome,value:select.value};command(1210,Number(select.dataset.playerIncome),Number(select.value));});
  }
  for(const player of state.players||[]){
   const castle=towns.querySelector(`[data-player-castle="${Number(player.color)}"]`),income=towns.querySelector(`[data-player-income="${Number(player.color)}"]`);

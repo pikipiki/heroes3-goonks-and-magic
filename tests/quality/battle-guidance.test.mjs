@@ -180,3 +180,18 @@ it('paints active creature, shot/melee/spell markers and selected tile variants 
   expect(ctx.setLineDash).toHaveBeenCalled()
   expect(ctx.arc).toHaveBeenCalled()
 })
+
+it('guides a battle whose units and cells are not published yet', () => {
+  const guidance = battleGuidance({ mode: 'battle', activeStack: 1 })
+  expect(guidance).toMatchObject({
+    actor: undefined,
+    ready: false,
+    cells: [],
+    invalidSpellTargets: [],
+    beneficialTargets: [],
+  })
+  const ctx = makeMockCtx()
+  const layout = { dx: 0, dy: 0, x: 0, y: 0, scale: 1 }
+  paintSelectedTile(ctx, { x: 10, y: 10 }, layout, { mode: 'battle' }, true)
+  expect(ctx.save).toHaveBeenCalled()
+})

@@ -42,7 +42,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   for(const transfer of rosters.querySelectorAll('.army-transfer-all'))transfer.removeAttribute('aria-busy');
  };
  const select=record=>{
-  selection=record;split.disabled=!record||record.unit.count<2;if(split.disabled)split.checked=false;amount.disabled=!split.checked||!record||record.unit.count<2;amount.max=String(record?record.unit.count-1:1);amount.value=String(record?Math.max(1,Math.floor(record.unit.count/2)):1);info.disabled=!record||!onInfo;manage.disabled=!record;if(moreButton){moreButton.disabled=info.disabled&&manage.disabled;if(moreButton.disabled)moreMenu?.close(false);}
+  selection=record;split.disabled=!record||record.unit.count<2;if(split.disabled)split.checked=false;amount.disabled=!split.checked;amount.max=String(record?record.unit.count-1:1);amount.value=String(record?Math.max(1,Math.floor(record.unit.count/2)):1);info.disabled=!record||!onInfo;manage.disabled=!record;if(moreButton){moreButton.disabled=info.disabled&&manage.disabled;if(moreButton.disabled)moreMenu?.close(false);}
   status.textContent=readOnly?(record?`${record.unit.name} × ${record.unit.count}`:(fr?'Disponible à ton tour':'Available on your turn')):record?`${record.unit.name} × ${record.unit.count} · `+(fr?'Choisis la destination.':'Choose the destination.'):(fr?'Choisis une troupe, puis sa destination.':'Choose a unit, then choose its destination.');
   for(const item of buttons){const active=!!record&&item.army===record.army&&item.slot===record.slot;item.button.classList.toggle('selected',active);item.button.setAttribute('aria-pressed',String(active));}
  };
@@ -92,7 +92,6 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
    for(let slot=0;slot<7;slot++){
     const unit=army.slots?.[slot]||null;
     const entry=buttons.find(b=>b.army===army.id&&b.slot===slot);
-    if(!entry)continue;
     const nextArtKey=unit?`${unit.id??''}|${unit.name}`:'';
     const nextUnitKey=unit?`${nextArtKey}|${unit.count}`:'';
     entry.unit=unit;

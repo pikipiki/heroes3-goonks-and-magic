@@ -5,7 +5,6 @@ export function FittedText({ children, maxFont = 12, minFont = 8, sx, ...props }
   useLayoutEffect(() => {
     setFont(maxFont);
     const node = ref.current;
-    if (!node) return;
     let previous = node.clientWidth;
     const resize = () => {
       if (node.clientWidth === previous) return;

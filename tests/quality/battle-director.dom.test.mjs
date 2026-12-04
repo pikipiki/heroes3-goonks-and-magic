@@ -213,3 +213,16 @@ it('paints battle move paths, spell hexes, markers and handles clipped coordinat
     layout,
   )
 })
+
+it('frames a battle without units around the default centre', () => {
+  const director = createBattleDirector({ clock: () => 0 })
+  const empty = director.frame({ mode: 'battle' }, { x: 120, y: 90 })
+  expect(empty.focus).toEqual({ x: 400, y: 249 })
+  const native = director.frame({
+    mode: 'battle',
+    battleUnits: [],
+    battleCamera: { sequence: 1, kind: 'attack', actor: { stackId: 4 } },
+  })
+  expect(native.focus).toEqual({ x: 400, y: 249 })
+  createBattleDirector().confirm({ mode: 'battle' }, { x: 1, y: 1 })
+})

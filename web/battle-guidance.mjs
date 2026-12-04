@@ -2,27 +2,28 @@ import {getLanguage} from './locale-state.mjs';
 import {battleCapabilities} from './battle-phase.mjs';
 import {BATTLE_HEX_VERTICES} from './battle-scene.mjs';
 export function battleGuidance(state){
- const actor=state.activeStack===undefined?null:(state.battleUnits||[]).find(unit=>unit.stackId===state.activeStack);
+ const units=state.battleUnits||[],grid=state.battleCells||[];
+ const actor=state.activeStack===undefined?null:units.find(unit=>unit.stackId===state.activeStack);
  const cap=battleCapabilities(state),controlled=state.activeUnit?.controlled??!actor?.enemy;
  const ready=!!actor&&controlled&&!state.spellTargeting&&cap.move&&(!cap.tactics||cap.endTactics);
- const occupied=new Set((state.battleUnits||[]).flatMap(unit=>unit.occupied||[]));
+ const occupied=new Set(units.flatMap(unit=>unit.occupied||[]));
  // Native reachability includes tactics, speed, obstacles, wide stacks and defended gates.
- const cells=ready?(state.battleCells||[]).filter(cell=>cell.reachable&&!occupied.has(cell.hex)):[];
- const shotTargets=ready&&cap.combatReady?(state.battleUnits||[]).filter(unit=>unit.enemy&&unit.canShootAt===true):[];
- const meleeTargets=ready&&cap.combatReady?(state.battleUnits||[]).filter(unit=>unit.enemy&&unit.canMeleeAt===true&&!unit.canShootAt):[];
- const spellCells=cap.targeting?(state.battleCells||[]).filter(cell=>cell.spellTarget===true):[];
+ const cells=ready?grid.filter(cell=>cell.reachable&&!occupied.has(cell.hex)):[];
+ const shotTargets=ready&&cap.combatReady?units.filter(unit=>unit.enemy&&unit.canShootAt===true):[];
+ const meleeTargets=ready&&cap.combatReady?units.filter(unit=>unit.enemy&&unit.canMeleeAt===true&&!unit.canShootAt):[];
+ const spellCells=cap.targeting?grid.filter(cell=>cell.spellTarget===true):[];
  const spellPositions=new Set(spellCells.map(cell=>cell.x+','+cell.y));
- const spellTargets=spellCells.length?(state.battleUnits||[]).filter(unit=>spellPositions.has(unit.x+','+unit.y)):[];
- const invalidSpellPositions=new Set(cap.targeting?(state.battleCells||[]).filter(cell=>cell.spellTarget===false).map(cell=>cell.x+','+cell.y):[]);
- const invalidSpellTargets=(state.battleUnits||[]).filter(unit=>invalidSpellPositions.has(unit.x+','+unit.y));
+ const spellTargets=spellCells.length?units.filter(unit=>spellPositions.has(unit.x+','+unit.y)):[];
+ const invalidSpellPositions=new Set(cap.targeting?grid.filter(cell=>cell.spellTarget===false).map(cell=>cell.x+','+cell.y):[]);
+ const invalidSpellTargets=units.filter(unit=>invalidSpellPositions.has(unit.x+','+unit.y));
  const canHealOrBuff=ready&&cap.combatReady&&(
   state.creatureCanCast===true||
   state.activeUnit?.canHealOrBuff===true||
   ['archangel','mastergenie','firstaidtent','ogremage'].some(k=>(state.activeUnit?.key||'').toLowerCase().includes(k))||
   (state.activeUnit?.abilities||[]).some(a=>/soin|soign|guér|heal|resurrect|résurrect|bénéfique|beneficial/i.test(a))
  );
- const nativeActions=(state.battleCells||[]).some(cell=>Object.hasOwn(cell,'actionLabel'));
- const beneficialTargets=canHealOrBuff?(state.battleUnits||[]).filter(unit=>!unit.enemy&&(nativeActions?(state.battleCells||[]).some(cell=>cell.x===unit.x&&cell.y===unit.y&&/^(Cast |Heal)/.test(cell.actionLabel||'')):unit.stackId!==actor.stackId)):[];
+ const nativeActions=grid.some(cell=>Object.hasOwn(cell,'actionLabel'));
+ const beneficialTargets=canHealOrBuff?units.filter(unit=>!unit.enemy&&(nativeActions?grid.some(cell=>cell.x===unit.x&&cell.y===unit.y&&/^(Cast |Heal)/.test(cell.actionLabel||'')):unit.stackId!==actor.stackId)):[];
  return {actor,ready,cells,shotTargets,meleeTargets,spellTargets,invalidSpellTargets,beneficialTargets,label:cap.tactics?'À placer':'À jouer'};
 }
 export function paintActiveCreature(ctx,guidance,layout){
@@ -172,10 +173,10 @@ export function paintSelectedTile(ctx,selected,layout,state,isMove=true){
  const targetUnit=units.find(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
  const isEnemy=targetUnit?.enemy===true;
  const isAlly=targetUnit&&!targetUnit.enemy;
- const isShot=(guidance.shotTargets||[]).some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isMelee=(guidance.meleeTargets||[]).some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isSpell=(guidance.spellTargets||[]).some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isBeneficial=(guidance.beneficialTargets||[]).some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
+ const isShot=guidance.shotTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
+ const isMelee=guidance.meleeTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
+ const isSpell=guidance.spellTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
+ const isBeneficial=guidance.beneficialTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
  const px=layout.dx+(selected.x-layout.x)*layout.scale;
  const py=layout.dy+(selected.y-layout.y)*layout.scale;
  const fr=getLanguage()==='fr';

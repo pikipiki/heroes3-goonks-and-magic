@@ -303,3 +303,17 @@ it('paints enemy and spell losses onto rotated, cached and headless canvases', (
   })
   expect(zeroCtx.setTransform).toHaveBeenCalledWith(1, 0, 0, 1, 0, 0)
 })
+
+it('estimates nothing without units and falls back on unreadable spacing tokens', () => {
+  expect(
+    spellUnitEstimates({ mode: 'battle', spellTargeting: true, round: 1 }),
+  ).toEqual([])
+  const canvas = document.createElement('canvas')
+  canvas.style.setProperty('--ui-space-2', 'auto')
+  document.body.append(canvas)
+  const ctx = createMockLossCtx(canvas)
+  const state = sampleBattleState()
+  const layout = { dx: 0, dy: 0, x: 0, y: 0, w: 800, h: 600, scale: 1 }
+  expect(paintEnemyLosses(ctx, state, layout).length).toBeGreaterThan(0)
+  canvas.remove()
+})

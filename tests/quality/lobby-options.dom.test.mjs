@@ -50,7 +50,10 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
         color: 0,
         name: 'Red <One>',
         faction: 1,
-        factions: [{ id: 1, name: 'Castle' }],
+        factions: [
+          { id: 1, name: 'Castle' },
+          { id: 2, name: 'Rampart' },
+        ],
         incomePercent: 100,
       },
     ],

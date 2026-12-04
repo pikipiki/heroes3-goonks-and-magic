@@ -36,7 +36,7 @@ export const heroesTheme=createTheme({
  }
 });
 
-const font=(role)=>{const value=heroesTheme.typography[role];return `${value.fontWeight||400} ${typeof value.fontSize==='number'?value.fontSize+'px':value.fontSize}/${value.lineHeight} ${value.fontFamily||heroesTheme.typography.fontFamily}`;};
+const font=(role)=>{const value=heroesTheme.typography[role];return `${value.fontWeight||400} ${value.fontSize}px/${value.lineHeight} ${value.fontFamily||heroesTheme.typography.fontFamily}`;};
 // CSS-only game/canvas layouts consume the same values as the React components.
 export const heroesTokens={
  'control-shadow':heroesControlFinish.boxShadow,'control-shadow-hover':heroesControlFinish['&:hover'].boxShadow,

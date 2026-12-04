@@ -15,7 +15,7 @@ export function enemyLossEstimates(state,show=enabled){
  if(!battleCapabilities(state).combatReady)return [];
  const actor=(state.battleUnits||[]).find(u=>u.stackId===state.activeStack);
  if(!actor||(state.activeUnit?.controlled??!actor.enemy)===false)return [];
- return (state.battleUnits||[]).filter(u=>{
+ return state.battleUnits.filter(u=>{
   const p=u.attackLosses;
   return u.enemy&&u.count>0&&(u.canShootAt||u.canMeleeAt)&&p?.actor===state.activeStack&&
    Number.isSafeInteger(p.min)&&Number.isSafeInteger(p.max)&&p.min>=0&&p.max>=p.min&&p.max<=u.count;
@@ -87,7 +87,7 @@ export function paintEnemyLosses(ctx,state,layout,{occlusion=[],counters=occlusi
  const t=theme(ctx);
  // Keep the same readable horizontal breathing room as other shared UI text.
  const bounds={x:layout.dx+t.gutter,y:layout.dy+1,w:Math.max(0,layout.w*layout.scale-2*t.gutter),h:layout.h*layout.scale-2};
- const nativeCounters=counters.length?counters:(state.battleUnits||[]).filter(u=>u.countBounds).map(u=>{const b=u.countBounds,p=project(b);return{stackId:u.stackId,x:p.x,y:p.y,w:b.w*layout.scale,h:b.h*layout.scale};});
+ const nativeCounters=counters.length?counters:state.battleUnits.filter(u=>u.countBounds).map(u=>{const b=u.countBounds,p=project(b);return{stackId:u.stackId,x:p.x,y:p.y,w:b.w*layout.scale,h:b.h*layout.scale};});
  ctx.save();
  const transform=ctx.getTransform?.();
  if(transform&&(transform.a<0||transform.d<0||Math.abs(transform.b)>1e-6||Math.abs(transform.c)>1e-6))ctx.setTransform(ctx.canvas.clientWidth?ctx.canvas.width/ctx.canvas.clientWidth:Math.hypot(transform.a,transform.b),0,0,ctx.canvas.clientHeight?ctx.canvas.height/ctx.canvas.clientHeight:Math.hypot(transform.c,transform.d),0,0);

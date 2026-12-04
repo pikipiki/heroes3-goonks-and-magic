@@ -26,7 +26,7 @@ function pack(width,height,records,factor,strategy=0,measure){
   if(!best)return null;
   const next=[];
   for(const rect of free){if(!intersects(rect,best)){next.push(rect);continue;}if(best.x>rect.x)next.push({...rect,w:best.x-rect.x});if(best.x+best.w<rect.x+rect.w)next.push({...rect,x:best.x+best.w,w:rect.x+rect.w-best.x-best.w});if(best.y>rect.y)next.push({...rect,h:best.y-rect.y});if(best.y+best.h<rect.y+rect.h)next.push({...rect,y:best.y+best.h,h:rect.y+rect.h-best.y-best.h});}
-  free.splice(0,free.length,...next.filter((rect,i)=>!next.some((other,j)=>i!==j&&contains(other,rect)&&(other.w*other.h>rect.w*rect.h||j<i))));
+  free.splice(0,free.length,...next.filter((rect,i)=>!next.some((other,j)=>i!==j&&contains(other,rect)&&other.w*other.h>rect.w*rect.h)));
   const hit={x:best.x,y:best.y,w:item.w-gap,h:item.h-gap};placed.push({...item.b,x:hit.x+(hit.w-item.sw)/2,y:hit.y+(hit.h-item.labelHeight-item.sh)/2,w:item.sw,h:item.sh,hit,labelHeight:item.labelHeight,labelLines:item.labelLines,_order:item.index});
  }
  return placed.sort((a,b)=>a._order-b._order);

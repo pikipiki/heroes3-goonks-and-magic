@@ -3,7 +3,7 @@ import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {creaturePortrait} from './creature-portraits.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {plainGameText} from './game-text.mjs';
-const esc=value=>plainGameText(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=value=>plainGameText(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Native callbacks and visibility rules remain authoritative for purchases and intelligence.
 export function createTownServices({root,command}){
  const panel=document.createElement('section');panel.className='town-service';useScreenComponents(panel);panel.hidden=true;root.querySelector('.mobile-play').append(panel);

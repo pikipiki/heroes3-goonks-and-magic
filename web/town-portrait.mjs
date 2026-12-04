@@ -61,8 +61,8 @@ export function factionPortraitBuildings(width,height,buildings,faction,{minimum
  const families=[...groups.keys()].filter(key=>groups.get(key).some(b=>catalog[localKey(b)])).sort((a,b)=>{const x=order.indexOf(a),y=order.indexOf(b);return(x<0?100:x)-(y<0?100:y)||a.localeCompare(b);});
  const topHeight=Math.min(height*.25,Math.max(60,height*.21)),maxRows=minimumRowHeight?Math.max(1,Math.floor((height-topHeight-8)/minimumRowHeight)):Infinity,columns=Math.max(4,Math.ceil((families.length-3)/maxRows)),rows=Math.max(1,Math.ceil((families.length-3)/columns)),rowHeight=(height-topHeight-8)/rows,result=[];
  for(let i=0;i<families.length;i++){
-  const records=groups.get(families[i]),building=records.filter(b=>b.built&&(!families[i].startsWith('dwelling')||localKey(b).startsWith('dwelling'))).sort((a,b)=>families[i]==='dwellingLvl8'?(Number(b.built)-Number(a.built)||(a.built?depth(b)-depth(a):depth(a)-depth(b))||a.id-b.id):(depth(b)-depth(a)||b.id-a.id))[0];if(!building)continue;
-  const key=localKey(building),fallbacks=[key,...records.sort((a,b)=>depth(b)-depth(a)).map(localKey),key.replace('Up2','Up'),key.replace(/Up2|Up/g,'')],artKey=fallbacks.find(k=>catalog[k]);if(!artKey)continue;
+  const records=groups.get(families[i]),building=records.filter(b=>b.built&&(!families[i].startsWith('dwelling')||localKey(b).startsWith('dwelling'))).sort((a,b)=>families[i]==='dwellingLvl8'?(Number(b.built)-Number(a.built)||depth(b)-depth(a)||a.id-b.id):(depth(b)-depth(a)||b.id-a.id))[0];if(!building)continue;
+  const key=localKey(building),fallbacks=[key,...records.sort((a,b)=>depth(b)-depth(a)).map(localKey),key.replace('Up2','Up'),key.replace(/Up2|Up/g,'')],artKey=fallbacks.find(k=>catalog[k]);
   const meta=catalog[artKey],cell=i<3?{x:[width*.25,width*.01,width*.77][i],y:4,w:i===0?width*.5:width*.22,h:topHeight-5}:{x:(i-3)%columns*width/columns+3,y:topHeight+Math.floor((i-3)/columns)*rowHeight,w:width/columns-6,h:rowHeight-3};
   // Keep an entire native sprite within its own terrace and touch cell.
   const scale=Math.min(1.5,cell.w/meta.width,(cell.h-5)/meta.height),w=meta.width*scale,h=meta.height*scale,x=cell.x+(cell.w-w)/2,y=cell.y+cell.h-h,hitW=Math.max(44,cell.w),hitH=Math.max(44,cell.h);
@@ -83,7 +83,7 @@ export function createTownPortrait({root,scene,asset,command,getState,openBuildi
  const assets=(state,width,height)=>{
   const faction=portraitTownFaction(state);
   if(activeFaction!==faction){activeFaction=faction;buttons.clear();overlay.replaceChildren();hovered=null;signature='';}
-  if(!backgrounds.has(faction))backgrounds.set(faction,image(new URL(faction==='goonk'?'./town/portrait-v2.webp':'./town/'+faction+'/portrait-v1.webp',import.meta.url).href));
+  if(!backgrounds.has(faction))backgrounds.set(faction,image(new URL('./town/'+faction+'/portrait-v1.webp',import.meta.url).href));
   const eighth=eighthTownRecruitment(state),view=eighth?eighthTownViewport(width,height):{x:0,y:0,width,height};
   const source=state.buildings||[],size=[view.width,view.height,faction].join(':'),language=getLanguage();
   if(source!==layoutSource||size!==layoutSize||language!==layoutLanguage){
@@ -111,7 +111,7 @@ highlight(id){newBuilding=id;},
    const next=JSON.stringify([faction,width,height,getLanguage(),buildings.map(b=>[b.id,b.name,b.hit])]);
    if(signature!==next){signature=next;const active=new Set(buildings.map(b=>b.id));for(const [id,button]of buttons)if(!active.has(id)){button.remove();buttons.delete(id);if(hovered===id)hovered=null;}
     for(const b of buildings){let button=buttons.get(b.id);if(!button){button=createUIElement('button');button.className='town-building-hit';button.translate=false;button.dataset.townBuilding=b.id;const label=document.createElement('span');label.className='town-building-name';label.translate=false;button.append(label);button.addEventListener('pointerenter',()=>hovered=b.id);button.addEventListener('pointerleave',()=>hovered=null);button.addEventListener('focus',()=>hovered=b.id);button.addEventListener('blur',()=>hovered=null);button.addEventListener('click',event=>{event.stopPropagation();const current=getState();if(current.mode==='town'&&current.buildings?.some(record=>record.id===b.id&&record.built)){hovered=b.id;if(/^dwelling(?:Up)?Lvl8$/.test(b.key))command(30,7);else command(39,b.id);}});buttons.set(b.id,button);overlay.append(button);}
-     const name=b.label||plainGameText(b.name),isGrail=faction==='goonk'&&b.site==='grail';button.setAttribute('aria-label',name);button.toggleAttribute('data-town-grail',isGrail);const nameLabel=button.querySelector('span'),labelWidth=isGrail?64:Math.min(180,Math.max(70,name.length*6.5+16));button.title=name;const caption=(b.labelLines||[b.label]).join('\n');if(nameLabel.textContent!==caption)nameLabel.textContent=caption;nameLabel.style.width=b.hit.w+'px';nameLabel.style.height=(b.labelHeight||14)+'px';nameLabel.style.left='0px';Object.assign(button.style,{left:b.hit.x+'px',top:b.hit.y+'px',width:b.hit.w+'px',height:b.hit.h+'px'});
+     const name=b.label,isGrail=faction==='goonk'&&b.site==='grail';button.setAttribute('aria-label',name);button.toggleAttribute('data-town-grail',isGrail);const nameLabel=button.querySelector('span'),labelWidth=isGrail?64:Math.min(180,Math.max(70,name.length*6.5+16));button.title=name;const caption=(b.labelLines||[b.label]).join('\n');if(nameLabel.textContent!==caption)nameLabel.textContent=caption;nameLabel.style.width=b.hit.w+'px';nameLabel.style.height=(b.labelHeight||14)+'px';nameLabel.style.left='0px';Object.assign(button.style,{left:b.hit.x+'px',top:b.hit.y+'px',width:b.hit.w+'px',height:b.hit.h+'px'});
     }
    }
    return true;

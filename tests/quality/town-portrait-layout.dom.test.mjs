@@ -134,6 +134,13 @@ it('finds the eighth dwelling recruitment only in towns with both dwellings', ()
   expect(
     eighthTownRecruitment({
       mode: 'town',
+      buildings: [base, upgrade],
+      recruits: [recruits[1], recruits[0]],
+    }).unit.id,
+  ).toBe(8)
+  expect(
+    eighthTownRecruitment({
+      mode: 'town',
       buildings: [
         { ...base, built: false },
         { ...upgrade, built: false },

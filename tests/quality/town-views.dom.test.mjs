@@ -178,7 +178,9 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
     blacksmith: { canBuy: false, alreadyOwned: false },
   })
   expect(panel.textContent).toContain('visiting hero')
+  now = 500
   expect(services.paint({ width: 800, height: 600 })).toBe(true)
+  expect(drawCalls).toHaveLength(1)
   const extraBtn = document.createElement('button')
   panel.append(extraBtn)
   extraBtn.click()
