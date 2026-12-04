@@ -41,6 +41,13 @@ jobs:
           name: migration-coverage
           path: tests/quality/coverage
           if-no-files-found: error
+      - name: Check Storybook components
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: |
+          node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+          npm --prefix tests/quality run build-storybook
+          npm --prefix tests/quality run test:storybook
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

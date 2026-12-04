@@ -9,14 +9,25 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage && node verify-coverage.mjs",
     "baseline": "node baseline.mjs",
-    "lint": "node lint.mjs"
+    "lint": "node lint.mjs",
+    "storybook": "storybook dev --port 6006 --disable-telemetry",
+    "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
+    "test:storybook": "vitest run --config vitest.storybook.config.mjs"
   },
   "devDependencies": {
     "@eslint-community/eslint-utils": "4.10.1",
+    "@storybook/addon-a11y": "10.6.2",
+    "@storybook/addon-docs": "10.6.2",
+    "@storybook/addon-vitest": "10.6.2",
+    "@storybook/react-vite": "10.6.2",
     "@typescript-eslint/parser": "8.71.2",
+    "@vitest/browser-playwright": "5.0.5",
     "@vitest/coverage-v8": "5.0.5",
     "c8": "12.0.0",
     "eslint": "10.16.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.2",
     "typescript": "5.9.3",
     "vite": "8.3.5",
     "vitest": "5.0.5"

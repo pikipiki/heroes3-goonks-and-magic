@@ -44,3 +44,4 @@ outputs/heroes-goonk-netlify-pages.zip
 
 /tests/quality/coverage/
 /tests/quality/coverage-baseline/
+/tests/quality/storybook-static/
