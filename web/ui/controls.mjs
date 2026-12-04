@@ -51,7 +51,6 @@ export function useNavigation(nav){
  else if(nav.classList.contains('ui-action-dock')){useActionDock(nav,{overflow:false});nav.classList.remove('ui-action-dock');}
 }
 
-function intersects(a,b){return a.width>0&&b.width>0&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
 export function placeMithrilAction(root){
  const button=root.querySelector('button[data-mithril-open]');
  const tools=root.querySelector('.scene-tools');

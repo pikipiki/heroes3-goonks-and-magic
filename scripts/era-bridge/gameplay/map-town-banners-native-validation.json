@@ -40,7 +40,7 @@
     "web/scenario-filters.mjs": "43fa30d9d512fb81840bac8b246b409dd5ddd99d584d3f86bf599583b34ae1bd",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
     "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
-    "web/ui/controls.mjs": "72d5622056ffcdd58294f7562b25e36bab2b6c601fa5fab533c8d63d607c0234",
+    "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26",
     "web/ui/material-components.mjs": "7d6c4e36d5d50f85c74068412f5a6342cab68d38664310ad754f79ce4181dd0d",
     "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
     "web/ui/scroll-anchor.mjs": "5ef9390f5a11e97101bcf7968dfe27a0960267929295a3b58514740c5fbbccda",
@@ -2818,7 +2818,7 @@
     "previousBindings": {
       "src/ui/runtime.mjs": "a2db8f9a05c0c1c4551ded460967a0aec0984eb89c1a2e7130e6553e7c8f1a23",
       "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
-      "web/ui/controls.mjs": "72d5622056ffcdd58294f7562b25e36bab2b6c601fa5fab533c8d63d607c0234"
+      "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26"
     }
   },
   "rogueAmbushRevalidation": {

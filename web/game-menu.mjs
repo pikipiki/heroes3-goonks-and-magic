@@ -55,7 +55,7 @@ function mountGameMenu(){
     hostedEntry.hidden=Boolean(window.goonkMobileActive)||!window.goonkHostedAlerts||state.mode!=='menu';
     hostedEntry.textContent=hostedTitle;
     dialog.querySelector('nav [data-menu=cheats]').hidden=state.cheatsAllowed===false;
-    dialog.querySelector('.game-menu-return').hidden=tab==='home'||tab==='new-game'||tab==='cheats';dialog.dataset.page=tab;dialog.querySelector('nav').hidden=tab!=='home';dialog.querySelector('[data-menu=back]').hidden=true;dialog.querySelector('#game-menu-title').textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab]||'Heroes Goonk';dialog.querySelector('[data-menu=new-game]').hidden=tab!=='home'||!state.day;
+    dialog.querySelector('.game-menu-return').hidden=tab==='home'||tab==='new-game'||tab==='cheats';dialog.dataset.page=tab;dialog.querySelector('nav').hidden=tab!=='home';dialog.querySelector('[data-menu=back]').hidden=true;dialog.querySelector('#game-menu-title').textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab];dialog.querySelector('[data-menu=new-game]').hidden=tab!=='home'||!state.day;
     saveButton.hidden=tab!=='home'||!state.day;saveButton.textContent=getLanguage()==='fr'?'Sauvegarder':'Save';saveButton.disabled=!state.autosaveAllowed||!!state.heroMoving||window.goonkAutosaveStatus?.phase==='saving';saveButton.setAttribute('aria-busy',String(window.goonkAutosaveStatus?.phase==='saving'));
     dialog.querySelector('[data-menu=settings]').setAttribute('aria-pressed',String(tab==='settings'));
     dialog.querySelector('[data-menu=cheats]').setAttribute('aria-pressed',String(tab==='cheats'));dialog.querySelector('[data-menu=storage]').setAttribute('aria-pressed',String(tab==='storage'));
@@ -151,12 +151,11 @@ function mountGameMenu(){
     }
   });
   window.addEventListener('goonk-language',()=>{saveButton.textContent=getLanguage()==='fr'?'Sauvegarder':'Save';});
-  const menuPresses=protectMenuButtons(dialog,activateMenuButton,{context:()=>tab,nativeClick:true});
+  const menuPresses=protectMenuButtons(dialog,activateMenuButton,{nativeClick:true});
   bindPress(toggle,()=>{menuPresses.cancel();tab='home';render();status.textContent='';if(!dialog.open)dialog.showModal();});
   function activateMenuButton(button){
-    if(!button?.isConnected||button.disabled)return;
     if(hostedAlerts?.activate(button))return;
-    if(button.dataset.cheat!==undefined){const cheat=cheatCodes.find(x=>x.id===Number(button.dataset.cheat));if(!cheat||unavailableReason(cheat,state))return;command(29,cheat.id);status.textContent='Code envoyé au moteur : '+cheat.code;return;}
+    if(button.dataset.cheat!==undefined){const cheat=cheatCodes.find(x=>x.id===Number(button.dataset.cheat));command(29,cheat.id);status.textContent='Code envoyé au moteur : '+cheat.code;return;}
     const action=button.dataset.menu;
     if(action==='hosted-match'){openHostedMatch();return;}
     if(action==='back'&&tab==='hosted-match'){
@@ -165,7 +164,7 @@ function mountGameMenu(){
     }
     if(action==='back'){tab=tab==='storage-help'?'storage':'home';delete content.dataset.view;render();return;}
     if(action==='storage-help'){tab='storage-help';render();return;}
-    if(action==='save'){if(!state.autosaveAllowed||state.heroMoving||window.goonkAutosaveStatus?.phase==='saving')return;manualSaveRequested=true;status.textContent=getLanguage()==='fr'?'Sauvegarde en cours…':'Saving…';window.dispatchEvent(new Event('goonk-save-now'));return;}
+    if(action==='save'){manualSaveRequested=true;status.textContent=getLanguage()==='fr'?'Sauvegarde en cours…':'Saving…';window.dispatchEvent(new Event('goonk-save-now'));return;}
     if(action==='new-game'){tab='new-game';render();content.dataset.view='new-game';renderMarkup(content,'<section class="ui-form-stack"><h3>Retourner au menu principal ?</h3><p>The current session will end. Your existing saved games will be kept. Save first if you want to keep your latest progress.</p><div class="menu-confirm-actions ui-action-group"><button data-menu=confirm-new-game>Retour au menu principal</button></div></section>');return;}
     if(action==='confirm-new-game'){
       if(newGamePending||!state.day||!window.Module?._vcmiMobileCommand)return;
@@ -173,7 +172,7 @@ function mountGameMenu(){
     }
     if(action==='close'){menuPresses.cancel();dialog.close();toggle.focus({preventScroll:true});return;}
     if(action==='manage-storage'&&!['battle','dialog'].includes(state.mode)){location.assign(new URL('../storage.html',import.meta.url));return;}
-    if(action==='settings'||action==='cheats'||action==='storage'){if(content.dataset.view==='new-game')delete content.dataset.view;tab=action;status.textContent='';render();}
+    if(action==='settings'||action==='cheats'||action==='storage'){tab=action;status.textContent='';render();}
     if(action==='turn-notifications'){
       const change=turnNotifications.toggle();
       render();
@@ -197,7 +196,7 @@ function mountGameMenu(){
     content.replaceChildren();
     delete content.dataset.view;
   });
-  dialog.addEventListener('keydown',event=>{if(event.key!=='Escape')event.stopPropagation();});
+  dialog.addEventListener('keydown',event=>event.stopPropagation());
 }
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountGameMenu);else mountGameMenu();
