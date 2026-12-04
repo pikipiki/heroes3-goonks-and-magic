@@ -99,6 +99,7 @@ export const coveredModules = [
   'web/spell-targeting.mjs',
   'web/spellbook.mjs',
   'web/storage-page.mjs',
+  'web/temporary-assets.mjs',
   'web/temporary-startup.mjs',
   'web/thieves-guild-view.mjs',
   'web/touch-geometry.mjs',
