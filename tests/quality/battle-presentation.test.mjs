@@ -1,0 +1,126 @@
+import {afterEach, describe, expect, it} from 'vitest';
+import {localeSession} from '../../web/locale-state.mjs';
+import {contextualBattleAction} from '../../web/battle-action.mjs';
+import {battleInspectionMarkup, canInspectBattle, inspectionUnits} from '../../web/battle-inspection.mjs';
+import {fortPreviewSources} from '../../web/creature-preview-source.mjs';
+import {highScorePresentation} from '../../web/high-score-presentation.mjs';
+import {
+  BATTLE_REGION,
+  TOWN_REGION,
+  affordable,
+  battleHex,
+  buildReason,
+  fitRegion,
+  fitTown,
+  mapDrag,
+  scenePoint,
+} from '../../web/mobile-layout.mjs';
+
+afterEach(() => {
+  localeSession.language = 'en';
+});
+
+describe('battle-action and battle-inspection', () => {
+  it('resolves contextual battle actions for spell targeting, creature casts, and melee moves', () => {
+    expect(contextualBattleAction({spellTargeting: true, selectedSpell: 'Slow', battleCells: [{x: 10, y: 10, hex: 42, spellTarget: true}]}, {x: 12, y: 10}))
+      .toEqual({label: 'Cast Slow', enabled: true, hex: 42});
+    expect(contextualBattleAction({spellTargeting: true}, null))
+      .toEqual({label: 'Cast spell', enabled: false, hex: undefined});
+
+    expect(contextualBattleAction({battleCells: [{x: 20, y: 20, hex: 11, actionLabel: 'Attack'}]}, {x: 20, y: 20}))
+      .toEqual({label: 'Attack', enabled: true, hex: 11});
+    expect(contextualBattleAction({
+      creatureCanCast: true,
+      creatureSpellName: 'Cure',
+      battleUnits: [{enemy: false, x: 50, y: 50}],
+    }, {x: 52, y: 50})).toEqual({label: 'Cast Cure', enabled: false, hex: undefined});
+    expect(contextualBattleAction({}, {x: 1, y: 1}))
+      .toEqual({label: 'Move', enabled: false, hex: undefined});
+  });
+
+  it('filters inspectable stacks and renders escaped FR and EN battle inspection markup', () => {
+    expect(canInspectBattle({mode: 'battle', canAct: true})).toBe(true);
+    expect(canInspectBattle({mode: 'battle', canEndTactics: true})).toBe(true);
+    expect(canInspectBattle({mode: 'battle', manualControl: false, canAct: true})).toBe(false);
+    expect(canInspectBattle({mode: 'map', canAct: true})).toBe(false);
+
+    expect(inspectionUnits({})).toEqual([]);
+    const state = {
+      mode: 'battle',
+      canAct: true,
+      battleUnits: [
+        {stackId: 1, name: 'Pikeman <A>', count: 10, currentHealth: 8, maximumHealth: 10, enemy: false},
+        {stackId: 2, name: 'Imp & "B"', count: 5, health: 4, enemy: true},
+        {stackId: 3, name: null, count: 1, enemy: true},
+        {stackId: -1, name: 'Dead', count: 5},
+        {stackId: 4, name: 'Zero', count: 0},
+      ],
+    };
+    expect(inspectionUnits(state)).toHaveLength(3);
+
+    localeSession.language = 'fr';
+    const french = battleInspectionMarkup(state, (unit) => `<img alt="${unit.stackId}">`);
+    expect(french).toContain('Choisis une créature');
+    expect(french).toContain('Pikeman &lt;A&gt;');
+    expect(french).toContain('Imp &amp; &quot;B&quot;');
+    expect(french).toContain('8/10 PV');
+    expect(french).toContain('4/4 PV');
+    expect(french).toContain('0/0 PV');
+    expect(french).toContain('Alliés');
+    expect(french).toContain('Ennemis');
+
+    localeSession.language = 'en';
+    const englishDisabled = battleInspectionMarkup({...state, canAct: false});
+    expect(englishDisabled).toContain('Details are available when you can act.');
+    expect(englishDisabled).toContain('disabled');
+    expect(englishDisabled).toContain('View details');
+
+    localeSession.language = 'fr';
+    expect(battleInspectionMarkup({...state, canAct: false})).toContain('Les fiches seront disponibles');
+    localeSession.language = 'en';
+    expect(battleInspectionMarkup(state)).toContain('Choose a creature to open its details.');
+  });
+});
+
+describe('mobile-layout, creature-preview-source, and high-score-presentation', () => {
+  it('fits regions, converts scene points, evaluates town build rules, and snaps battle hexes', () => {
+    const fitted = fitRegion(400, 300, BATTLE_REGION);
+    expect(fitted).toMatchObject({x: 0, y: 0, w: 800, h: 600, scale: 0.5, dx: 0, dy: 0});
+    const zoomed = fitRegion(400, 300, BATTLE_REGION, 2, {x: 100, y: 50});
+    expect(zoomed.scale).toBe(1);
+    expect(scenePoint(200, 150, fitted)).toEqual({x: 400, y: 300});
+    expect(scenePoint(-1, 10, fitted)).toBeNull();
+    expect(scenePoint(500, 10, fitted)).toBeNull();
+
+    expect(buildReason(6)).toBe('Ressources insuffisantes');
+    expect(buildReason(999)).toBe('Prérequis non remplis');
+    expect(affordable({count: 5, cost: [2, 0, 100]}, [6, 0, 250])).toBe(2);
+    expect(affordable({count: 4, cost: [1]})).toBe(0);
+    expect(affordable({count: -2})).toBe(0);
+
+    expect(mapDrag(20, -10, 2)).toEqual({x: -10, y: 5});
+    expect(battleHex({x: 102, y: 112})).toEqual({x: 102, y: 112});
+    expect(fitTown(400, 300, undefined, true).w).toBe(TOWN_REGION.w);
+    expect(fitTown(400, 300, {x: 400, y: 187}).scale).toBeGreaterThan(0.5);
+  });
+
+  it('orders fort preview sources and formats FR and EN high-score presentations', () => {
+    const uploaded = new Set(['live', 2]);
+    expect(fortPreviewSources([{id: 1, previewKey: 'live'}, {id: 3}, {id: 2}], uploaded).map((item) => item.id))
+      .toEqual([3, 1, 2]);
+    expect(fortPreviewSources(null, uploaded)).toEqual([]);
+
+    const winEn = highScorePresentation({won: true, queryId: 9, name: 'Map', campaign: true, completedScenarios: 3, days: 12, score: 450, unranked: true, playerName: 'Ada'});
+    expect(winEn.title).toBe('Victory!');
+    expect(winEn.lines).toEqual(['Map', '3 scenarios completed', '12 days · Score: 450', 'Game with cheats']);
+    expect(winEn.scriptDialog).toMatchObject({inputLabel: 'Name', draft: {text: 'Ada', selection: 0}});
+
+    const winFr = highScorePresentation({won: true, queryId: 2, name: 'Carte', campaign: true, completedScenarios: 2, days: 5, score: 100, unranked: true}, 'fr');
+    expect(winFr.title).toBe('Victoire !');
+    expect(winFr.lines).toEqual(['Carte', '2 scénarios terminés', '5 jours · Score : 100', 'Partie avec codes de triche']);
+    expect(winFr.scriptDialog.draft.text).toBe('');
+
+    expect(highScorePresentation({won: false, days: 4, score: 50}, 'fr')).toMatchObject({title: 'Défaite', lines: ['4 jours · Score : 50']});
+    expect(highScorePresentation({won: false, days: 4, score: 50}, 'en')).toMatchObject({title: 'Defeat', lines: ['4 days · Score: 50']});
+  });
+});
