@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 57 modules à 100 % avec Vitest, les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
-| Lot en cours | P01. Caractérisation G1 (57 modules + pont Emscripten `libopfs.js`) et correctif CI pré-commit |
+| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 65 modules à 100 % avec Vitest, les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
+| Lot en cours | P01. Caractérisation G1 (65 modules à 100 %) et poursuite du plan P01 |
 | Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Vérifier la publication GitHub Pages verte sur ce SHA, puis poursuivre la couverture G1 (frontend/scripts/relais B00) et décider l’ouverture de P02 une fois G0–G5 validées |
+| Prochaine action | Poursuivre l’extension de la couverture Vitest G1 (grappe suivante : `troop-deployment`, `troop-actions`, `troop-equipment`, `army-upgrades`, `mobile-render`, `progression-choices`, `battle-controls`) et le relais B00, puis vérifier Pages sur ce SHA |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
