@@ -74,7 +74,8 @@
  @container goonk-viewport (orientation:landscape){
   #mobile-app .ui-screen-layout>.mage-guild-library.ui-screen-content{grid-template-rows:48px minmax(0,1fr)}
   #mobile-app .mage-guild-level-field{max-width:280px}
-  #mobile-app .mage-guild-archive{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+  #mobile-app .mage-guild-archive{grid-template-columns:minmax(112px,.85fr) minmax(0,1.15fr)}
+  #mobile-app .mage-guild-spells [data-guild-spell]{padding:4px 8px;gap:4px}
  }
  #mobile-app[data-sheet=build] .building-project .MuiStepButton-root{border:1px solid var(--ui-outline);background:linear-gradient(#4a3421,#2a1c10);box-sizing:border-box;padding:8px;min-height:56px;text-align:left}
  #mobile-app[data-sheet=build] .building-project .MuiStepButton-root[aria-current=step]{background:linear-gradient(#76291d,#49180f);border-color:var(--ui-primary)}

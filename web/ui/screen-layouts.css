@@ -17,7 +17,7 @@
  #mobile-app[data-mode=map]>.mobile-nav:not(.ui-map-compact){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
  #mobile-app .lobby-choice-tiles{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
  #mobile-app .lobby-choice-tiles>.lobby-choice-tile{padding:6px 2px}
- #mobile-app .lobby-setting[data-setting=mobile-difficulty] .lobby-choice-radios{gap:4px}
+ #mobile-app .lobby-setting[data-setting=mobile-difficulty] .lobby-choice-radios{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:4px}
  #mobile-app .lobby-setting[data-setting=mobile-difficulty] .lobby-choice-radios label{padding:4px 2px;min-width:0}
  #mobile-app .lobby-setting[data-setting=mobile-difficulty] .lobby-choice-radios .ui-radio-label{font-size:var(--ui-type-micro);line-height:1.2}
  @container goonk-viewport (max-width:400px){
@@ -78,6 +78,7 @@
  #mobile-app .mobile-menu:is([data-kind=lobby],[data-kind=load]){background:#24190f url('../h3-theme/stone.png')}
  #mobile-app[data-mode=menu] .mobile-menu{background:linear-gradient(#21140666,#1b100be6),var(--welcome-image) center/cover,#24190f url('../h3-theme/stone.png')}
  #mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario]) .scene-hint{display:none}
+ #mobile-app:is([data-mode=campaign],[data-mode=campaign-scenario],[data-mode=campaign-intro],[data-mode=campaign-loading])>:is(.mobile-nav,.scene-tools){display:none}
  #mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle],[data-mode=hero-exchange],[data-mode=mage-guild])>.mobile-top>.mobile-resources{display:none}
  #mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=hero-exchange])>.mobile-top>.mobile-calendar{display:none}
  #mobile-app:not([data-mode=battle])>.mobile-top>.battle-view{display:none}

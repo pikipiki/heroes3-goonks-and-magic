@@ -102,8 +102,9 @@
  @container goonk-viewport (orientation:landscape){
   #mobile-app .hero-equipment-page[data-inventory=worn]>.hero-equipment-grid{padding:2px 4px}
   #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-layout .hero-artifact-slot{min-height:48px}
-  #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-stage{grid-template-rows:repeat(3,minmax(48px,1fr))}
-  #mobile-app .hero-equipment-page[data-inventory=worn] .hero-extra-equipment>div{grid-template-rows:repeat(4,minmax(48px,1fr))}
+  #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-stage{grid-template-rows:repeat(3,minmax(0,1fr))}
+  #mobile-app .hero-equipment-page[data-inventory=worn] .hero-extra-equipment>div{grid-template-rows:repeat(4,minmax(0,1fr))}
+  #mobile-app[data-mode=hero] .hero-equipment-page[data-inventory=worn] .hero-body-layout .hero-artifact-slot>canvas{width:auto;height:100%;max-width:100%;max-height:100%}
   #mobile-app .hero-equipment-page:is([data-inventory=worn],[data-inventory=backpack])[data-artifact-selected=false]{grid-template-rows:104px 38px 56px minmax(0,1fr) 0}
  }
  @container goonk-viewport (orientation:landscape){
@@ -111,7 +112,7 @@
    #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px}
    #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-stage{gap:2px}
    #mobile-app .hero-equipment-page[data-inventory=worn] .hero-extra-equipment{gap:2px}
-   #mobile-app .hero-equipment-page[data-inventory=worn] .hero-extra-equipment>div{grid-template-columns:repeat(2,minmax(48px,1fr));grid-template-rows:repeat(5,minmax(48px,1fr));gap:2px}
+   #mobile-app .hero-equipment-page[data-inventory=worn] .hero-extra-equipment>div{grid-template-columns:repeat(2,minmax(48px,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:2px}
   }
  }
 }
@@ -213,6 +214,14 @@
 
 /* Keep the commander's entry identifiable before its native icon atlas arrives. */
 @layer ui-composition {
+ #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-layout .hero-artifact-slot:has(>canvas){padding:0 1px}
+ #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=worn] .hero-body-layout .hero-artifact-slot:has(>canvas)>small{font:var(--ui-font-resource);line-height:10px}
+ @container goonk-viewport (orientation:landscape){
+  #mobile-viewport #mobile-app[data-mode=hero] .hero-equipment-page[data-inventory=worn] .hero-body-layout .hero-artifact-slot>canvas{width:auto;height:100%;aspect-ratio:auto;min-height:24px}
+  @container hero-inventory (max-height:300px){
+   #mobile-viewport #mobile-app[data-mode=hero] .hero-equipment-page[data-inventory=worn] .hero-extra-equipment .hero-artifact-slot>canvas{width:24px;height:24px}
+  }
+ }
  #mobile-viewport #mobile-app .ui-hero-navigation>[data-hero-commander]{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:0;max-width:none;padding:4px 8px;font:var(--ui-font-resource);white-space:nowrap;overflow:visible}
  #mobile-viewport #mobile-app .ui-hero-navigation .hero-commander-art{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
  #mobile-viewport #mobile-app .ui-hero-navigation .hero-commander-art>:is(img,canvas){grid-area:1/1;width:24px;height:24px;object-fit:contain}

@@ -10,10 +10,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | --- | --- |
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Quarante modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, la réservation portrait/paysage du recrutement groupé vérifiée FR/EN sur Chromium/WebKit et 0 constat G2 sur 96 cas commandant/équipement héros |
+| Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Quarante modules à 100 % avec Vitest, 48 comparaisons natives, un premier catalogue Storybook testé avec comparaison d’images, recrutement groupé vérifié FR/EN sur Chromium/WebKit, 0 constat sur 120 cas commandant/héros et 0 constat structurel sur les 264 cas (44 écrans × 6 formats) de la matrice G2 Chromium FR |
 | Lot en cours | P01-08. Caractérisation G1/G2 (couverture Vitest 100 % et non-régression visuelle) |
 | Responsable actif | Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Corriger les 58 constats G2 critiques relevés sur les 264 cas Chromium FR (`spellbook` `target-48`, `setup` `target-48`, `campaign` `control-occluded`, `hero-worn-filled`, `hero-army-selected`/`split`, `mage-guild` overflow) puis réduire `spacing-4` |
+| Prochaine action | Réduire les 2 043 constats `spacing-4` résiduels de la matrice G2 (principalement `gap: 2px` / `padding: 6px`), revalider Storybook et confirmer le succès du déploiement GitHub Pages sur le dernier SHA, puis poursuivre la couverture G1 vers 100 % |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

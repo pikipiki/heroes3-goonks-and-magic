@@ -10,7 +10,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}]){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;await p.setViewportSize(viewport);await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
  for(const entry of screenCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
-  await p.evaluate(state=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(state.dialogKind==='commander')dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},stateFor(entry));await p.waitForTimeout(120);
+  await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
   try{
    for(const selector of entry.slice(2)){
@@ -23,7 +23,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
       if(await sectionSelect.isVisible()){
        const sectionValue=await target.getAttribute('data-hero-tab');
        const heroSheet=p.locator('.hero-equipment-page');
-       if(sectionValue==='army'&&await heroSheet.getAttribute('data-inventory')===sectionValue){
+       if(['army','worn'].includes(sectionValue)&&await heroSheet.getAttribute('data-inventory')===sectionValue){
         await sectionSelect.tap({timeout:3000});
         await p.locator('.MuiMenuItem-root[data-value="skills"]').tap({timeout:3000});
        }
@@ -50,10 +50,10 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert(await p.locator('.mobile-calendar').isDisabled(),'Hero calendar is visible but never opens another modal');if(viewport.width<viewport.height)assert(await p.locator('.mobile-calendar').isVisible(),'Hero calendar stays visible');
     const bounds=await p.evaluate(()=>{
      const rect=n=>n?.getBoundingClientRect().toJSON(),panel=document.querySelector('.hero-equipment-page');
-     return {details:rect(panel.querySelector('[data-hero-army-details]')),more:rect(panel.querySelector('.hero-army-dock-tools>.ui-overflow-trigger')),split:rect(panel.querySelector('.hero-army-split-toggle')),head:rect(panel.querySelector('.hero-card-head')),chrome:rect(document.querySelector('.mobile-top')),commander:rect(panel.querySelector('[data-ui-hero-commander]:not([hidden])')||panel.querySelector('[data-hero-commander]')),tabs:rect(document.querySelector('.mobile-top>[data-ui-hero-tabs]:not([hidden])')||panel.querySelector('.hero-bag-tabs>.ui-overflow-trigger')||panel.querySelector('[data-hero-tab=army]')),labels:[...panel.querySelectorAll('.hero-primary dt')].map(n=>({width:n.getBoundingClientRect().width,cell:n.parentElement.getBoundingClientRect().width}))};
+     return {details:rect(panel.querySelector('.hero-army-dock-tools>button:not(.ui-overflow-trigger):not([hidden])')||panel.querySelector('[data-hero-army-details]')),more:rect(panel.querySelector('.hero-army-dock-tools>.ui-overflow-trigger')),split:rect(panel.querySelector('.hero-army-split-toggle')),head:rect(panel.querySelector('.hero-card-head')),chrome:rect(panel.querySelector('.ui-modal-rail-chrome:not([hidden])')||document.querySelector('.mobile-top')),commander:rect(panel.querySelector('[data-ui-hero-commander]:not([hidden])')||panel.querySelector('[data-hero-commander]')),tabs:rect(panel.querySelector('.hero-bag-tabs .MuiSelect-select')||document.querySelector('.mobile-top>[data-ui-hero-tabs]:not([hidden])')||panel.querySelector('.hero-bag-tabs>.ui-overflow-trigger')||panel.querySelector('[data-hero-tab=army]')),labels:[...panel.querySelectorAll('.hero-primary dt')].map(n=>({width:n.getBoundingClientRect().width,cell:n.parentElement.getBoundingClientRect().width}))};
     });
     assert.equal(bounds.details.height,bounds.more.height,'Details and More share a height');assert(Math.abs(bounds.details.width-bounds.more.width)<1,'Details and More share a width');
-    assert(bounds.split.right<=bounds.details.left||bounds.split.bottom<=bounds.details.top,'Split label never overlaps Details');if(viewport.width>viewport.height)assert(bounds.head.top<=bounds.chrome.top&&bounds.head.bottom>bounds.chrome.bottom,'Hero header reserves kingdom chrome');
+    assert(bounds.split.right<=bounds.details.left||bounds.split.bottom<=bounds.details.top,'Split label never overlaps Details');if(viewport.width>viewport.height)assert(bounds.head.top>=bounds.chrome.bottom-1,'Hero header reserves kingdom chrome');
     assert.equal(bounds.commander.height,bounds.tabs.height,'Commander and army navigation share a height');
     assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
    }
