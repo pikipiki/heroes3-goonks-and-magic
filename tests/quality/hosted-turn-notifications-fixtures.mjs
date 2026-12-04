@@ -1,0 +1,94 @@
+import { vi } from 'vitest'
+import { mountHostedTurnNotifications } from '../../web/hosted-turn-notifications.mjs'
+
+export const matchId = '11111111-2222-3333-4444-555555555555'
+export const secondMatchId = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+export const shortCode = 'ABCD1234EFGH'
+export const legacyCode = 'A'.repeat(43)
+export const publicKey =
+  'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U'
+export const defaultEndpoint = 'https://relay.example/hosted/turn'
+export const defaultPool = 'https://pool.example/hosted/turn'
+export const storageKey = 'heroes-goonk.hosted-seat'
+
+export class QuietImage {
+  decode() {
+    return Promise.reject(new Error('offline'))
+  }
+}
+
+export function jsonResponse(payload, status = 200) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: () => Promise.resolve(payload),
+    text: () => Promise.resolve(JSON.stringify(payload)),
+  }
+}
+
+export async function flushAsync(milliseconds = 50) {
+  await vi.advanceTimersByTimeAsync(milliseconds)
+  await Promise.resolve()
+  await Promise.resolve()
+}
+
+export function installDomStubs() {
+  vi.stubGlobal('Image', QuietImage)
+  Element.prototype.scrollIntoView = vi.fn()
+  HTMLDialogElement.prototype.showModal = function showModal() {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function close() {
+    this.open = false
+    this.dispatchEvent(new Event('close'))
+  }
+}
+
+export function createMockRuntime(onJoin) {
+  const listeners = {}
+  const websocket = {
+    url: 'ws://default',
+    subprotocol: 'binary',
+    on(event, handler) {
+      listeners[event] = handler
+    },
+  }
+  const runtime = {
+    websocket,
+    _vcmiJoinHostedMatch: vi.fn(() => {
+      onJoin?.(listeners, runtime)
+    }),
+  }
+  return { runtime, listeners }
+}
+
+export function dispatchEngineState(detail) {
+  window.goonkGameMenuState = { native: detail }
+  window.dispatchEvent(new CustomEvent('goonk-state', { detail }))
+}
+
+export function mountHosted({
+  endpoint = defaultEndpoint,
+  poolEndpoint = defaultPool,
+  key = publicKey,
+  language = 'fr',
+  onJoining = vi.fn(),
+  requested = null,
+} = {}) {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const controller = mountHostedTurnNotifications(
+    container,
+    { endpoint, poolEndpoint, publicKey: key },
+    () => language,
+    onJoining,
+    requested,
+  )
+  return { container, controller, onJoining }
+}
+
+export function buttonByText(container, text) {
+  return [...container.querySelectorAll('button')].find(
+    (button) => button.textContent === text,
+  )
+}

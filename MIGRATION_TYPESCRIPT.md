@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04 (relais P01-09, 140 modules à 100 % — `hosted-match-create`, `town-building-menu` et `src/ui/runtime`) |
+| Mise à jour | 2026-12-04 (relais P01-09, couverture globale frontend Vitest à 98,26 % lignes — 0 module frontend non testé) |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 140 modules à 100 % avec Vitest (dont 22 modules `web/ui/*` et 10 modules `src/ui/*`), les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
-| Lot en cours | P01. Caractérisation G1 (140 modules à 100 %, 133 fichiers / 655 tests) et poursuite du plan P01 |
+| Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. **140 modules à 100 %** avec Vitest (dont 22 `web/ui/*` et 10 `src/ui/*`) + **32 derniers modules actifs caractérisés** (0 fichier actif `src/`/`web/` sans suite dédiée ; mesure globale Vitest V8 frontend sur 179 fichiers hors bundles compilés : **98,26 % lignes, 94,80 % instructions, 95,73 % fonctions, 89,49 % branches**), 3 ponts navigateur caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** |
+| Lot en cours | P01. Clôture G1 (140 modules à 100 %, 138 fichiers / 668 tests, 0 module frontend sans suite), qualification G0, B00 relais et G2/G4 |
 | Responsable actif | Relais ouvert — dernier passage Antigravity (Gemini), 4 décembre 2026 |
-| Prochaine action | Vérifier GitHub Pages sur ce SHA, caractériser les **2 derniers modules `web/`** sans suite dédiée (`web/hosted-turn-notifications.mjs` et `web/mobile.mjs`), réévaluer la mesure globale G1 (`frontend` + `scripts`), qualifier G0 (`inventory-baseline.csv`), avancer B00 dans `../heroes-goonk-relay` (`d7299abd`) et clôturer G2/G4 |
+| Prochaine action | Vérifier GitHub Pages sur ce SHA, puis : (1) qualifier les catégories de `docs/typescript-migration/inventory-baseline.csv` (G0), (2) caractériser les scripts actifs (`scripts/`) et les 32 modules frontend partiels (dont `mobile.mjs`, `hero-equipment.mjs`, `hosted-turn-notifications.mjs` et les gardes mortes P04), (3) avancer B00 dans `../heroes-goonk-relay` (`d7299abd`, 77,79 % actuel), et (4) clôturer G2/G4 avant toute ouverture de P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

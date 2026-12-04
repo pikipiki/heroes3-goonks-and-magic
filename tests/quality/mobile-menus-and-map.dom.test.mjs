@@ -1,0 +1,220 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv({ language: 'fr' })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 390, 844)
+  setElementSize(root.querySelector('.mobile-top'), 390, 48)
+  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
+  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  vi.advanceTimersByTime(500)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  env.restore()
+  document.body.innerHTML = ''
+})
+
+it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menus', async () => {
+  expect(root).toBeTruthy()
+  vi.advanceTimersByTime(300)
+  expect(env.runtime._vcmiMobileEnable).toHaveBeenCalledWith(1)
+
+  const hostedEvent = vi.fn()
+  window.addEventListener('goonk-open-hosted-match', hostedEvent)
+  root.querySelector('[data-open-multiplayer]').click()
+  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('multiplayer')
+  root.querySelector('[data-open-hosted-match]').click()
+  expect(hostedEvent).toHaveBeenCalledOnce()
+  root.querySelector('[data-multiplayer-back]').click()
+  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('menu')
+
+  sendState({ mode: 'connecting' })
+  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('connecting')
+
+  sendState({
+    mode: 'campaign',
+    campaigns: [{ index: 0, name: 'Long Live the Queen' }],
+  })
+  root.querySelector('[data-campaign="0"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(52, 0, 0, 0, 0, 0)
+
+  sendState({
+    mode: 'lobby',
+    lobbyReady: true,
+    mapsLoading: false,
+    allowRandomFaction: true,
+    selectedFaction: 0,
+    difficulty: 1,
+    factions: [{ id: 0, name: 'Castle' }],
+    maps: [
+      { index: 0, name: 'Small Map', width: 36, castleChoice: false },
+      { index: 1, name: 'XL Map', width: 144, castleChoice: true },
+    ],
+  })
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
+
+  const difficulty = root.querySelector('#mobile-difficulty')
+  difficulty.value = '2'
+  difficulty.dispatchEvent(new Event('change'))
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
+
+  const faction = root.querySelector('#mobile-faction-select')
+  faction.value = '-1'
+  faction.dispatchEvent(new Event('change'))
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(
+    37,
+    -1,
+    0,
+    0,
+    0,
+    0,
+  )
+
+  sendState({
+    mode: 'load',
+    lobbyReady: true,
+    selectedIndex: 0,
+    selectedMap: 'goonk-auto',
+    maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
+  })
+  expect(root.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
+})
+
+const sampleMapState = {
+  mode: 'map',
+  turn: true,
+  heroId: 1,
+  heroName: 'Catherine',
+  hasPath: true,
+  pathTurns: 2,
+  turnRemainingMs: 125000,
+  resources: [10, 5, 10, 2, 2, 2, 5000],
+  heroes: [
+    {
+      index: 0,
+      name: 'Catherine',
+      movement: 1200,
+      maxMovement: 1500,
+      selected: true,
+    },
+    {
+      index: 1,
+      name: 'Orrin',
+      movement: 800,
+      maxMovement: 1500,
+      selected: false,
+    },
+  ],
+  towns: [
+    { index: 0, name: 'Steadwick' },
+    { index: 1, name: 'Brettonia' },
+  ],
+  exchangePartners: [
+    { id: 2, name: 'Orrin' },
+    { id: 3, name: 'Valeska' },
+  ],
+  mapOverview: {
+    view: { x: 6, y: 6, w: 598, h: 550 },
+    rect: { x: 610, y: 26, w: 144, h: 144 },
+    width: 144,
+    height: 144,
+    level: 0,
+  },
+  armies: [
+    {
+      id: 1,
+      name: 'Catherine',
+      slots: [{ id: 1, name: 'Pikeman', count: 10, icon: 'pikeman.png' }],
+    },
+  ],
+}
+
+it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
+  sendState(sampleMapState, env)
+
+  root.querySelector('[data-ui="move"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(2, 0, 0, 0, 0, 0)
+
+  root.querySelector('[data-ui="towns"]').click()
+  expect(root.dataset.sheet).toBe('towns')
+  root.querySelector('.sheet-body button').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
+
+  root.querySelector('[data-ui="hero-exchange"]').click()
+  expect(root.dataset.sheet).toBe('exchange-partner')
+  root.querySelector('.sheet-body button').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 2, 0, 0, 0, 0)
+
+  root.querySelector('[data-ui="center-town"]').click()
+  expect(root.dataset.sheet).toBe('town-focus')
+  root.querySelector('[data-ui="close-sheet"]').click()
+
+  root.querySelector('[data-ui="overview"]').click()
+  root.querySelector('[data-ui="zoom-in"]').click()
+  root.querySelector('[data-ui="zoom-out"]').click()
+  root.querySelector('[data-ui="center"]').click()
+  root.querySelector('[data-ui="endturn"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)
+
+  root.dispatchEvent(new Event('goonk-open-army'))
+  expect(root.dataset.sheet).toBe('army')
+  root.querySelector('[data-ui="close-sheet"]').click()
+
+  vi.advanceTimersByTime(2100)
+  env.runFrame(2200)
+  const scene = root.querySelector('#mobile-scene')
+  scene.setPointerCapture = vi.fn()
+  scene.hasPointerCapture = vi.fn(() => false)
+  const pointerDown = new MouseEvent('pointerdown', {
+    clientX: 120,
+    clientY: 180,
+    bubbles: true,
+  })
+  pointerDown.pointerId = 1
+  const pointerMove = new MouseEvent('pointermove', {
+    clientX: 122,
+    clientY: 182,
+    bubbles: true,
+  })
+  pointerMove.pointerId = 1
+  const pointerUp = new MouseEvent('pointerup', {
+    clientX: 122,
+    clientY: 182,
+    bubbles: true,
+  })
+  pointerUp.pointerId = 1
+  scene.dispatchEvent(pointerDown)
+  scene.dispatchEvent(pointerMove)
+  scene.dispatchEvent(pointerUp)
+  expect(env.runtime._vcmiMobilePointer).toHaveBeenCalled()
+
+  const overview = root.querySelector('#mobile-overview')
+  overview.dispatchEvent(
+    new MouseEvent('pointerdown', { clientX: 50, clientY: 50, bubbles: true }),
+  )
+  overview.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+  )
+
+  window.dispatchEvent(new Event('resize'))
+  window.dispatchEvent(new Event('focus'))
+  vi.advanceTimersByTime(600)
+})

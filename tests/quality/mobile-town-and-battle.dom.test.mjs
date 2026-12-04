@@ -1,0 +1,210 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv({ language: 'fr' })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 844, 390)
+  setElementSize(root.querySelector('.mobile-top'), 844, 48)
+  setElementSize(root.querySelector('.mobile-nav'), 844, 56, 334, 0)
+  setElementSize(root.querySelector('#mobile-scene'), 600, 320, 48, 0)
+  setElementSize(root.querySelector('#mobile-overview'), 240, 112, 48, 0)
+  vi.advanceTimersByTime(500)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  env.restore()
+  document.body.innerHTML = ''
+})
+
+it('handles town actions, recruitment, online lobby and dialog controls', () => {
+  sendState(
+    {
+      mode: 'town',
+      turn: true,
+      townName: 'Steadwick',
+      townFaction: 'core:castle',
+      armyTownId: 1,
+      buildings: [
+        { id: 1, key: 'core:tavern', name: 'Taverne', built: true },
+        { id: 2, key: 'core:mageGuild1', name: 'Guilde 1', built: true },
+        { id: 3, key: 'core:marketplace', name: 'Marché', built: false },
+        { id: 4, key: 'core:blacksmith', name: 'Forge', built: true },
+      ],
+      townWarMachine: { name: 'Baliste' },
+      recruits: [{ level: 1, id: 1, name: 'Piquier' }],
+    },
+    env,
+  )
+  vi.advanceTimersByTime(400)
+  env.runFrame(450)
+  env.runFrame(470)
+
+  root.querySelector('[data-ui="town-fort"]').click()
+  root.querySelector('[data-ui="town-guild"]').click()
+  root.querySelector('[data-ui="town-market"]').click()
+  root.querySelector('[data-ui="recruit-heroes"]').click()
+  root.querySelector('[data-ui="town-blacksmith"]').click()
+  root.querySelector('[data-ui="town-view"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(54, 0, 0, 0, 0, 0)
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 1, 0, 0, 0, 0)
+
+  sendState(
+    {
+      mode: 'recruit',
+      turn: true,
+      recruitAmount: 3,
+      recruitMaximum: 10,
+      recruitUnit: {
+        id: 1,
+        name: 'Piquier',
+        description: 'Infanterie de base.',
+      },
+    },
+    env,
+  )
+  const numberInput = root.querySelector('#recruit-number')
+  numberInput.value = '5'
+  numberInput.dispatchEvent(new Event('input'))
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(31, 5, 0, 0, 0, 0)
+  root.querySelector('[data-ui="confirm-recruit"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(32, 0, 0, 0, 0, 0)
+  root.querySelector('[data-ui="max-recruit"]').click()
+  root.querySelector('[data-ui="cancel-recruit"]').click()
+
+  sendState({
+    mode: 'online-lobby',
+    onlineCanCreate: true,
+    onlineInvitation: 'Bob',
+  })
+  root.querySelector('[data-ui="online-create"]').click()
+  root.querySelector('[data-ui="online-invitation"]').click()
+
+  sendState({
+    mode: 'online-lobby',
+    onlineMatch: true,
+    onlineHost: true,
+    onlineRoomLimit: true,
+    selectedMap: 'Duel',
+    onlineTurnMinutes: 1,
+  })
+  root.querySelector('[data-ui="online-timer"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
+
+  sendState({ mode: 'market' }, env)
+  root.querySelector('[data-ui="market-back"]').click()
+  sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, env)
+  root.querySelector('[data-ui="accept"]').click()
+})
+
+const sampleAlly = {
+  stackId: 1,
+  id: 1,
+  name: 'Archer',
+  count: 12,
+  enemy: false,
+  x: 160,
+  y: 260,
+  attack: 6,
+  defense: 3,
+  damageMin: 2,
+  damageMax: 3,
+  speed: 4,
+  currentHealth: 10,
+  maximumHealth: 10,
+  shooter: true,
+  spellEffects: [{ name: 'Hâte', turns: 2 }],
+}
+
+const sampleEnemy = {
+  stackId: 2,
+  id: 2,
+  name: 'Gobelin',
+  count: 20,
+  enemy: true,
+  x: 620,
+  y: 260,
+  attack: 4,
+  defense: 2,
+  damageMin: 1,
+  damageMax: 2,
+  speed: 5,
+  currentHealth: 5,
+  maximumHealth: 5,
+  canShootAt: true,
+  canMeleeAt: false,
+}
+
+const sampleBattleState = {
+  mode: 'battle',
+  turn: true,
+  round: 1,
+  canAct: true,
+  canWait: true,
+  canRetreat: true,
+  heroHasSpellbook: true,
+  heroCanCast: true,
+  activeStack: 1,
+  activeUnit: sampleAlly,
+  battleUnits: [sampleAlly, sampleEnemy],
+  battleCells: [
+    { hex: 20, x: 248, y: 260, reachable: true, actionLabel: 'Move' },
+    { hex: 25, x: 620, y: 260, reachable: false, actionLabel: 'Shoot' },
+  ],
+}
+
+it('handles battle tactics, combat panel, target picker, inspection and stances', () => {
+  sendState(
+    { ...sampleBattleState, tacticsMode: true, canEndTactics: true },
+    env,
+  )
+  root.querySelector('[data-ui="next-tactics"]').click()
+  root.querySelector('[data-ui="end-tactics"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(35, 0, 0, 0, 0, 0)
+
+  sendState(sampleBattleState, env)
+  expect(root.querySelector('.battle-turn').textContent).toBe('Archer')
+
+  root.querySelector('[data-ui="targets"]').click()
+  expect(root.dataset.targetPicker).toBe('true')
+  root.querySelector('[data-ui="battle-allies"]').click()
+  root.querySelector('[data-ui="battle-enemies"]').click()
+  root.querySelector('[data-ui="target-picker-confirm"]').click()
+
+  root.querySelector('[data-ui="battle-inspect"]').click()
+  expect(root.dataset.sheet).toBe('battle-inspection')
+  root.querySelector('[data-ui="close-sheet"]').click()
+
+  root.querySelector('[data-ui="battle-magic"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(14, 0, 0, 0, 0, 0)
+  root.querySelector('[data-ui="wait"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(12, 1, 1, 0, 0, 0)
+  root.querySelector('[data-ui="defend"]').click()
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(13, 1, 1, 0, 0, 0)
+  root.querySelector('[data-ui="battle-auto"]').click()
+  root.querySelector('[data-ui="battle-view"]').click()
+
+  sendState({
+    ...sampleBattleState,
+    spellTargeting: true,
+    selectedSpell: 'Éclair',
+    battleCells: [{ hex: 25, x: 620, y: 260, spellTarget: true }],
+  })
+  root.querySelector('[data-ui="battle-magic"]').click()
+  root.querySelector('[data-ui="battle-retreat"]').click()
+})

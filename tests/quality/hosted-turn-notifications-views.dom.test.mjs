@@ -1,0 +1,215 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import {
+  mountHostedTurnNotifications,
+  requestedHostedMatch,
+} from '../../web/hosted-turn-notifications.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  buttonByText,
+  defaultEndpoint,
+  defaultPool,
+  flushAsync,
+  installDomStubs,
+  jsonResponse,
+  legacyCode,
+  matchId,
+  mountHosted,
+  secondMatchId,
+  shortCode,
+  storageKey,
+} from './hosted-turn-notifications-fixtures.mjs'
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  localStorage.clear()
+  sessionStorage.clear()
+  installDomStubs()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  delete window.Module
+  delete window.goonkGameMenuState
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+})
+
+it('parses requestedHostedMatch and skips mounting without endpoint or key', () => {
+  expect(requestedHostedMatch(`?match=${matchId}`)).toBe(matchId)
+  expect(requestedHostedMatch('?match=bad')).toBeNull()
+  expect(requestedHostedMatch('')).toBeNull()
+  expect(
+    mountHostedTurnNotifications(
+      document.createElement('div'),
+      { endpoint: '', publicKey: '' },
+      () => 'en',
+      vi.fn(),
+    ),
+  ).toBeUndefined()
+})
+
+function createOccupancyFetchMock() {
+  let previewCalls = 0
+  const previews = [
+    jsonResponse({
+      matchId,
+      players: 4,
+      connectedPlayers: 1,
+      computerPlayers: 2,
+      canDelete: false,
+      isHost: true,
+    }),
+    jsonResponse({
+      matchId,
+      players: 4,
+      connectedPlayers: 0,
+      computerPlayers: 0,
+      canDelete: true,
+      isHost: false,
+    }),
+    jsonResponse({}, 500),
+    jsonResponse({}, 401),
+  ]
+  return vi.fn((url) => {
+    if (String(url).includes('preview=1')) {
+      return Promise.resolve(previews[previewCalls++] ?? jsonResponse({}, 401))
+    }
+    return Promise.resolve(jsonResponse({ matchId, alertsEnabled: true }))
+  })
+}
+
+it('navigates saved library, polls occupancy, forgets seats and navigates back', async () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify([
+      {
+        endpoint: defaultPool,
+        matchId,
+        token: shortCode,
+        name: 'Erathia',
+        players: 4,
+      },
+      {
+        endpoint: defaultEndpoint,
+        matchId: secondMatchId,
+        token: legacyCode,
+        name: 'Legacy',
+        players: 2,
+      },
+    ]),
+  )
+  vi.stubGlobal('fetch', createOccupancyFetchMock())
+
+  const view = mountHosted({ requested: matchId })
+  await flushAsync()
+  expect(view.container.textContent).toContain('1/4 joueurs connectés')
+  expect(view.container.textContent).toContain('2 ordinateurs')
+
+  await flushAsync(15000)
+  expect(view.container.textContent).toContain(
+    'Seul le créateur peut supprimer',
+  )
+
+  expect(view.controller.back()).toBe(true)
+  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
+    false,
+  )
+  await flushAsync()
+  expect(view.container.textContent).toContain('Présence non vérifiée')
+
+  const savedButton = view.container.querySelector(
+    `[data-saved-id="${matchId}"]`,
+  )
+  expect(view.controller.activate(savedButton)).toBe(true)
+  await flushAsync()
+  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
+    false,
+  )
+
+  const legacyButton = view.container.querySelector(
+    `[data-saved-id="${secondMatchId}"]`,
+  )
+  view.controller.activate(legacyButton)
+  await flushAsync()
+  const forgetButton = buttonByText(view.container, 'Retirer de cet appareil')
+  view.controller.activate(forgetButton)
+  expect(view.container.textContent).toContain('Code effacé sur cet appareil.')
+
+  expect(view.controller.back()).toBe(true)
+  expect(view.controller.back()).toBe(false)
+  view.controller.dispose()
+})
+
+it('handles server deletion outcomes and dialog lifecycle in English', async () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({
+      endpoint: defaultPool,
+      matchId,
+      token: shortCode,
+      players: 2,
+    }),
+  )
+  const deleteResponses = [
+    () => Promise.resolve(jsonResponse({ error: 'players-connected' }, 409)),
+    () => Promise.resolve(jsonResponse({}, 403)),
+    () => Promise.resolve(jsonResponse({}, 500)),
+    () => Promise.reject(new Error('offline')),
+    () => Promise.resolve(jsonResponse({ error: 'match-not-found' }, 404)),
+  ]
+  let deleteIndex = 0
+  const fetchMock = vi.fn((url, options = {}) => {
+    if (options.method === 'DELETE') {
+      return deleteResponses[deleteIndex++]()
+    }
+    if (String(url).includes('preview=1')) {
+      return Promise.resolve(
+        jsonResponse({
+          matchId,
+          players: 2,
+          connectedPlayers: 0,
+          computerPlayers: 1,
+          canDelete: true,
+          isHost: true,
+        }),
+      )
+    }
+    return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
+  })
+  vi.stubGlobal('fetch', fetchMock)
+
+  const view = mountHosted({ language: 'en', requested: matchId })
+  await flushAsync()
+  expect(view.container.textContent).toContain('0/2 players connected · 1 AI')
+
+  const removeButton = buttonByText(view.container, 'Delete game from server')
+  expect(removeButton).toBeTruthy()
+  expect(removeButton.disabled).toBe(false)
+  const cancelButton = view.container.querySelector('[data-delete-cancel]')
+  const confirmButton = view.container.querySelector('[data-delete-confirm]')
+  const dialog = view.container.querySelector('.hosted-delete-dialog')
+
+  view.controller.activate(removeButton)
+  expect(dialog.hasAttribute('open')).toBe(true)
+  view.controller.activate(cancelButton)
+  expect(dialog.hasAttribute('open')).toBe(false)
+
+  for (const expected of [
+    'A player is connected. The game has been kept.',
+    'Only the creator can delete this game.',
+    'The game could not be deleted. Try again.',
+    'Could not confirm deletion. Try again.',
+    'Game deleted from server.',
+  ]) {
+    view.controller.activate(removeButton)
+    view.controller.activate(confirmButton)
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+    await flushAsync()
+    expect(view.container.textContent).toContain(expected)
+  }
+
+  expect(view.controller.activate(document.createElement('button'))).toBe(false)
+  view.controller.dispose()
+})
