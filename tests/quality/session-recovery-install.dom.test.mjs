@@ -1,0 +1,231 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import {
+  createSessionRecovery,
+  installSessionRecovery,
+  listLocalSaves,
+} from '../../web/session-recovery.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import {
+  emitState,
+  fakeFs,
+  fakeWindow,
+  loadState,
+  recoveryWith,
+  resetRecoveryTest,
+  stubDialog,
+} from './session-recovery-fixtures.mjs'
+
+afterEach(resetRecoveryTest)
+beforeEach(() => {
+  for (const dialog of document.querySelectorAll('dialog')) dialog.remove()
+})
+
+it('shows progress, closes when done and cleans its timer', () => {
+  stubDialog()
+  const command = vi.fn()
+  const win = fakeWindow('https://game.test/play?x=1', {
+    Module: {
+      _vcmiMobileCommand: command,
+      FS: fakeFs({ 'last.vsgm1': { size: 2, mtime: 3 } }),
+    },
+  })
+  const { recovery, dispose } = installSessionRecovery({ win, doc: document })
+  const dialog = document.querySelector('dialog.session-recovery')
+  expect(dialog.querySelector('h2').textContent).toBe('Resume your game')
+  const listener = vi.fn()
+  win.addEventListener('goonk-state', listener)
+  emitState(win, { mode: 'menu' })
+  expect(listener).not.toHaveBeenCalled()
+  expect(command).toHaveBeenCalledWith(23, 0, 0, 0, 0, 0)
+  expect(dialog.open).toBe(true)
+  expect(dialog.dataset.busy).toBe('true')
+  expect(dialog.querySelector('p').textContent).toBe(
+    'Recherche de la dernière sauvegarde enregistrée sur cet appareil…',
+  )
+  emitState(win, {
+    mode: 'load',
+    lobbyReady: true,
+    maps: [{ index: 1, name: 'last.vsgm1' }],
+  })
+  emitState(win, {
+    mode: 'load',
+    lobbyReady: true,
+    selectedIndex: 1,
+    maps: [{ index: 1, name: 'last.vsgm1' }],
+  })
+  expect(win.goonkSessionRecovery.phase).toBe('ready')
+  expect(dialog.querySelector('p').textContent).toBe(
+    'Reprise de la dernière sauvegarde…',
+  )
+  const tick = win.setInterval.mock.calls[0][0]
+  vi.spyOn(recovery, 'tick')
+  Object.defineProperty(document, 'hidden', {
+    configurable: true,
+    get: () => true,
+  })
+  tick()
+  expect(recovery.tick).not.toHaveBeenCalled()
+  Object.defineProperty(document, 'hidden', {
+    configurable: true,
+    get: () => false,
+  })
+  tick()
+  expect(recovery.tick).toHaveBeenCalledOnce()
+  const wake = vi.spyOn(recovery, 'wake')
+  document.dispatchEvent(new Event('visibilitychange'))
+  win.dispatchEvent(new Event('pageshow'))
+  Object.defineProperty(document, 'hidden', {
+    configurable: true,
+    get: () => true,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+  expect(wake).toHaveBeenCalledTimes(2)
+  emitState(win, { mode: 'map', day: 1 })
+  expect(listener).toHaveBeenCalledOnce()
+  expect(dialog.open).toBe(false)
+  dispose()
+  expect(win.clearInterval).toHaveBeenCalledWith(42)
+  delete document.hidden
+})
+
+it('reads URL flags, shows the scenario and lets the player leave or reload', () => {
+  stubDialog()
+  const win = fakeWindow(
+    'https://game.test/?choose-save=1&new-game=1&new-campaign=1&skip-autoresume&custom-game=[4,2,108,1,0]',
+    { goonkHostedAlerts: true },
+  )
+  const { recovery } = installSessionRecovery({ win, doc: document })
+  const href = win.location.href
+  expect(href).not.toMatch(
+    /choose-save|new-game|new-campaign|skip-autoresume|custom-game/,
+  )
+  expect(win.history.replaceState).toHaveBeenCalledTimes(5)
+  const dialog = document.querySelector('dialog.session-recovery')
+  const button = dialog.querySelector('button')
+  emitState(win, { mode: 'menu' })
+  expect(recovery.phase).toBe('custom-opening')
+  expect(dialog.querySelector('p').textContent).toBe('Preparing game options…')
+  expect(button.textContent).toBe('Choose another game')
+  const keydown = new KeyboardEvent('keydown', { key: 'a', bubbles: true })
+  const stop = vi.spyOn(keydown, 'stopPropagation')
+  dialog.dispatchEvent(keydown)
+  expect(stop).toHaveBeenCalled()
+  const reached = vi.fn()
+  document.addEventListener('keydown', reached)
+  dialog.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+  )
+  dialog.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'b', bubbles: true }),
+  )
+  document.removeEventListener('keydown', reached)
+  expect(reached.mock.calls.map(([event]) => event.key)).not.toContain('b')
+  const cancel = new Event('cancel', { cancelable: true })
+  dialog.dispatchEvent(cancel)
+  expect(cancel.defaultPrevented).toBe(true)
+  expect(recovery.phase).toBe('returning')
+  expect(dialog.querySelector('p').textContent).toBe(
+    'Retour au menu principal…',
+  )
+  expect(button.hidden).toBe(true)
+  emitState(win, { mode: 'lobby' })
+  emitState(win, { mode: 'menu' })
+  expect(recovery.phase).toBe('dismissed')
+})
+
+it('starts the save in French and reloads after a failed start', () => {
+  stubDialog()
+  localeSession.language = 'fr'
+  let now = 0
+  vi.spyOn(Date, 'now').mockImplementation(() => now)
+  const win = fakeWindow('https://game.test/', {
+    Module: { FS: fakeFs({ 'a.vsgm1': { size: 2, mtime: 3 } }) },
+  })
+  const { recovery } = installSessionRecovery({ win, doc: document })
+  const dialog = document.querySelector('dialog.session-recovery')
+  expect(dialog.querySelector('h2').textContent).toBe('Reprise de ta partie')
+  const state = (extra) => ({
+    mode: 'load',
+    lobbyReady: true,
+    maps: [{ index: 0, name: 'a.vsgm1', scenario: 'Les îles' }],
+    ...extra,
+  })
+  emitState(win, { mode: 'menu' })
+  emitState(win, state())
+  emitState(win, state({ selectedIndex: 0 }))
+  expect(dialog.querySelector('p').textContent).toBe('Les îles')
+  now = 2000
+  emitState(win, state({ selectedIndex: 0 }))
+  expect(recovery.phase).toBe('starting')
+  expect(dialog.querySelector('p').textContent).toBe(
+    'Chargement de la dernière sauvegarde…',
+  )
+  now = 70000
+  recovery.tick()
+  expect(dialog.querySelector('button').textContent).toBe(
+    'Recharger le jeu et revenir au menu',
+  )
+  expect(dialog.open).toBe(true)
+  recovery.dismiss()
+  expect(win.location.replace).toHaveBeenCalledWith(
+    'https://game.test/?skip-autoresume=1',
+  )
+})
+
+it('ignores invalid custom games and returns failures to the menu', () => {
+  stubDialog()
+  for (const value of [
+    '[1,1,36,0,0]',
+    '[4,5,36,0,0]',
+    '[4,2,50,0,0]',
+    '[4,2,36]',
+    '{bad',
+    '[4,2,36,1.5,0]',
+  ]) {
+    const win = fakeWindow(
+      `https://game.test/?custom-game=${encodeURIComponent(value)}`,
+    )
+    installSessionRecovery({ win, doc: document })
+    expect(win.history.replaceState).not.toHaveBeenCalled()
+  }
+  const win = fakeWindow('https://game.test/')
+  const onMenu = vi.fn()
+  win.addEventListener('goonk-state', onMenu)
+  const { recovery } = installSessionRecovery({ win, doc: document })
+  emitState(win, { mode: 'menu' })
+  expect(recovery.phase).toBe('done')
+  const closed = [...document.querySelectorAll('dialog.session-recovery')].at(
+    -1,
+  )
+  const escapes = vi.fn()
+  document.addEventListener('keydown', escapes)
+  closed.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+  )
+  document.removeEventListener('keydown', escapes)
+  expect(escapes).toHaveBeenCalledOnce()
+  const failing = fakeWindow('https://game.test/', {
+    Module: {
+      FS: {
+        readdir: () => ['x.vsgm1'],
+        stat: () => ({ size: 1, mtime: 1 }),
+      },
+    },
+  })
+  const failingListener = vi.fn()
+  failing.addEventListener('goonk-state', failingListener)
+  const installed = installSessionRecovery({ win: failing, doc: document })
+  emitState(failing, { mode: 'menu' })
+  emitState(failing, { mode: 'load', lobbyReady: true })
+  expect(installed.recovery.phase).toBe('failed')
+  emitState(failing, { mode: 'menu' })
+  const button = [...document.querySelectorAll('dialog.session-recovery')]
+    .at(-1)
+    .querySelector('button')
+  button.click()
+  expect(installed.recovery.phase).toBe('dismissed')
+  expect(failingListener.mock.calls.at(-1)[0].detail).toEqual({
+    mode: 'menu',
+  })
+  expect(failingListener).toHaveBeenCalledTimes(3)
+})
