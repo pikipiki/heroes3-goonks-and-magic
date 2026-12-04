@@ -51,6 +51,25 @@ Séparer les configurations navigateur DOM, workers, Node et React afin de ne pa
 
 En début de migration, autoriser l’interopération JS/TS avec une liste explicite des modules contrôlés et des déclarations précises aux frontières. Augmenter cette liste à chaque lot. Un module importé peut être inclus par le compilateur malgré une exclusion : mesurer le graphe réel des fichiers contrôlés. Les projets du jeu héritent de `tsconfig.strict.json` dès leur création et le relais reprend `strict: true` dans son propre dépôt. Le pipeline bloquant doit vérifier les types des sources effectivement utilisées par le build.
 
+### Arborescence du frontend React
+
+Reprendre les six dossiers de `goonk-country/src` directement sous `src/`.
+
+| Dossier | Responsabilité |
+| --- | --- |
+| `src/components/` | Composants d’interface qui reçoivent leurs données et actions par propriétés, y compris les composants MUI du jeu |
+| `src/containers/` | Écrans et compositions qui relient les composants aux actions et aux données du moteur |
+| `src/hooks/` | Hooks React réutilisables, dont les abonnements typés à l’état du moteur |
+| `src/i18n/` | Clés, ressources FR/EN et résolution des libellés de l’interface |
+| `src/providers/` | Points de composition des contextes partagés, dont le thème MUI et les services de l’interface |
+| `src/utils/` | Fonctions utilitaires pures et partagées de l’interface, par exemple la conversion d’unités CSS |
+
+Grouper les composants et les conteneurs par parcours quand leur nombre le justifie. Chaque dossier de composant porte son nom et contient le `.tsx`, la feuille CSS spécifique importée par le composant, les stories `.stories.tsx` et les tests associés. Les variantes des stories portent des noms explicites. Storybook découvre les stories de `components` et `containers`. Les tokens, les styles transversaux et la configuration Storybook restent partagés.
+
+Introduire les dossiers avec leurs premiers modules utiles. `src/ui` fournit actuellement l’implémentation MUI et ses adaptateurs JS. P05 répartit cette implémentation dans la structure cible en préservant les points d’entrée de production, puis vérifie la découverte des stories et le chargement du CSS dans le jeu et dans Storybook. P06 migre les écrans vers `containers`, extrait les hooks réutilisables et rattache les libellés à `i18n`.
+
+P05 supprime le dossier source `src/ui` une fois tous ses modules déplacés. Recenser d’abord les consommateurs, dont le build et le serveur local, le hook MUI, les audits, les prototypes, Storybook et les seuils de lint. Répartir les primitives et compositions sous `components` et le thème partagé sous `providers`. Déterminer le nouvel emplacement des points d’entrée d’adaptation lors du déplacement. Préserver les URL publiques générées sous `web/ui`. Garder la provenance des preuves natives qui enregistrent les anciennes sources et leurs empreintes, puis revalider les preuves actives concernées.
+
 ### Types utiles
 
 - Définir les contrats à partir de `MobileBridge.cpp`, des payloads observés et des consommateurs ; distinguer un champ absent d’un champ valant zéro ou `false`.
@@ -108,7 +127,7 @@ Typer thème, composants React, fabriques MUI, contrats d’adaptateurs, référ
 
 Migrer les sources du runtime et reconstruire ses bundles ; ne pas éditer directement les bundles générés. Vérifier les hooks sur les nouveaux chemins et conserver la détection des anciens modules encore en JS.
 
-Sortie : catalogue et compositions valides, interactions de vrais composants MUI, comparaisons FR/EN et portrait/paysage, mêmes surfaces de personnages et aucun contournement du hook.
+Sortie : catalogue et compositions valides, interactions de vrais composants MUI, comparaisons FR/EN et portrait/paysage, mêmes surfaces de personnages, hook actif sur les nouveaux chemins. Le dossier `src/ui` est supprimé et aucun import actif ne le cible.
 
 ### P06 Migrer les écrans vers React TypeScript par parcours
 

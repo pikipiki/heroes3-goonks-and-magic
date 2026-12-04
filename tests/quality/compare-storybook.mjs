@@ -3,6 +3,7 @@ import {extname, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium, webkit} from 'playwright';
 import {PNG} from 'pngjs';
+import {compareStorybookPixels} from './storybook-pixels.mjs';
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url));
 const origin = 'http://storybook.test';
@@ -64,22 +65,6 @@ async function capture(page, story) {
   return page.screenshot({animations: 'disabled', caret: 'hide'});
 }
 
-function comparePixels(expected, actual) {
-  const referenceImage = PNG.sync.read(expected);
-  const currentImage = PNG.sync.read(actual);
-  if (referenceImage.width !== currentImage.width || referenceImage.height !== currentImage.height) {
-    throw new Error('Compared screenshots have different dimensions.');
-  }
-  const diff = new PNG({width: referenceImage.width, height: referenceImage.height});
-  let changedPixels = 0;
-  for (let offset = 0; offset < diff.data.length; offset += 4) {
-    if (referenceImage.data.readUInt32BE(offset) === currentImage.data.readUInt32BE(offset)) continue;
-    changedPixels += 1;
-    diff.data.writeUInt32BE(0xff3654ff, offset);
-  }
-  return {changedPixels, diff};
-}
-
 async function compareViewport(browser, browserName, viewport, directories) {
   const reference = await openCapturePage(browser, directories.reference, viewport);
   const current = await openCapturePage(browser, directories.current, viewport);
@@ -90,7 +75,7 @@ async function compareViewport(browser, browserName, viewport, directories) {
       const actual = await capture(current.page, story);
       const failures = [...reference.failures, ...current.failures];
       if (failures.length) throw new Error(failures.join('\n'));
-      const {changedPixels, diff} = comparePixels(expected, actual);
+      const {changedPixels, diff} = compareStorybookPixels(expected, actual);
       const prefix = resolve(directories.output, `${browserName}-${viewport.width}x${viewport.height}-${story.name}`);
       results.push({browserName, viewport, story: story.name, changedPixels});
       await writeFile(prefix + '-expected.png', expected);

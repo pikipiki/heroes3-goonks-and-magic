@@ -11,11 +11,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 2026-12-04 |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a et première mesure de P01-01b. Sept modules à 100 % avec Vitest, 48 comparaisons natives et un premier catalogue Storybook testé avec comparaison d’images |
-| Lot en cours | P01-08. Interdiction des nouveaux setTimeout |
+| Lot en cours | P01-03. Comparaisons Storybook et préparation de l’arborescence React |
 | Responsable actif | Relais disponible |
-| Prochaine action | Caractériser les délais hérités du recrutement puis remplacer ceux qui ont déjà un acquittement du moteur |
+| Prochaine action | Vérifier le correctif des comparaisons Storybook sur Pages, puis caractériser les délais hérités du recrutement |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [P01-08](docs/typescript-migration/lots/P01-08.md) |
+| Dernier relais | [P01-03](docs/typescript-migration/lots/P01-03.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 à G5 non validées. Mesure Node préliminaire à 32,71 % de lignes sur le frontend et 77,79 % sur le relais. Les mesures de taille natives passent. Les constats de la matrice et la couverture totale restent ouverts |
 | Backend | DDD ciblé prévu pour heroes-goonk-relay ; dépôt voisin non modifié |
@@ -49,7 +49,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
-| P05 | Migrer la bibliothèque de composants vers React TypeScript et typer ses adaptateurs MUI | P04 | À faire |
+| P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | À faire |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | À faire |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
@@ -79,6 +79,7 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 - Avant toute conversion ou refonte du code, valider G0 à G5 : 100 % lignes/instructions/fonctions/branches sur le code actif JS concerné, baselines visuelles et règles bloquantes ; ne pas assimiler ce 100 % à une couverture C++/WASM.
 - Ne pas introduire de useEffect applicatif ; imposer sa détection ESLint. Démonter les éléments inutiles quand possible par leur propriétaire, sans supprimer les nœuds React ou natifs arbitrairement.
 - Bloquer les nouveaux `setTimeout` par ESLint et réduire la référence des appels historiques sous tests.
+- Reprendre l’[arborescence de goonk-country](docs/typescript-migration/plan.md#arborescence-du-frontend-react) sous `src` avec `components`, `containers`, `hooks`, `i18n`, `providers` et `utils`. Colocaliser le `.tsx`, le CSS spécifique, la story `.stories.tsx` et les tests dans le dossier du composant. Storybook découvre les stories dans `src/components` et `src/containers`.
 - Préserver les règles de jeu, identifiants, commandes du moteur, sauvegardes, animations et apparence. Un correctif fonctionnel découvert est traité séparément et explicitement.
 - Les navigateurs continuent à recevoir du JavaScript ESM. Une source TypeScript n’est pas un module directement publiable.
 - Ne pas renommer globalement les `.mjs` en `.ts`. Les URL `.mjs`, leurs chemins relatifs, les workers, le cache hors ligne et les empreintes des preuves ont des consommateurs existants.
