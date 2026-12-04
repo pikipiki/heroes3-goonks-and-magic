@@ -46,7 +46,6 @@
  #mobile-app .online-pair{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
  #mobile-app .online-lobby-actions>.ui-action-group{width:100%;min-width:0}
  :is(#mobile-app,#game-menu) .lobby-picker[data-kind=map] .lobby-picker-grid{grid-template-columns:minmax(0,1fr)}
- #mobile-app>.mobile-top.ui-compact-chrome>.ui-kingdom-trigger{width:100%;max-width:none;justify-self:stretch;min-width:0}
  #mobile-app>.mobile-nav .hero-movement-item{height:auto;min-height:64px;max-height:none;box-sizing:border-box}
  #mobile-app>.mobile-nav .hero-movement-summary{min-height:64px;height:auto;max-height:none;overflow:visible}
  #mobile-app>.mobile-nav .hero-movement-list{min-height:64px;height:64px;max-height:none;align-items:stretch;padding:0;margin:0}

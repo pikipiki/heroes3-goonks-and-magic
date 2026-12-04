@@ -161,6 +161,7 @@ export const coveredModules = [
   'web/ui/data-display.mjs',
   'web/ui/hero-navigation.mjs',
   'web/ui/hero-summary.mjs',
+  'web/ui/kingdom-chrome.mjs',
   'web/ui/menu.mjs',
   'web/ui/native-dialog.mjs',
   'web/ui/native-viewport.mjs',

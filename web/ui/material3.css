@@ -42,15 +42,6 @@
 
 #mobile-app[data-sheet=army] .army-grid{--ui-tile-size:68px}
 @container goonk-viewport (orientation:landscape){#mobile-app[data-sheet=army] .army-grid{--ui-tile-size:64px}}
-@layer heroes-material {
- #mobile-app>.mobile-top.ui-compact-chrome{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:48px;gap:8px;padding:8px;width:auto;height:64px;min-height:64px;overflow:visible}
- #mobile-app>.mobile-top.ui-compact-chrome>:is(.mobile-title,.mobile-brand,.hero-mobile-switch,.recruit-close){display:none}
- #mobile-app .ui-kingdom-trigger:not([hidden]){display:flex;align-items:center;justify-content:center;grid-area:1/2;min-height:48px;min-width:48px}
- #mobile-app .ui-kingdom-trigger[hidden]{display:none}
- #mobile-app .ui-kingdom-popup .ui-popup-list{padding:8px}
- #mobile-app .ui-kingdom-popup .mobile-resources{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;gap:0;height:40px}
- #mobile-app .ui-kingdom-popup .mobile-calendar:not([hidden]){display:flex;width:100%;height:auto;min-height:48px;margin-top:8px;justify-content:space-between;gap:8px}
-}
 @layer mui {
  @container goonk-viewport (orientation:portrait){
   #mobile-app>.mobile-top .calendar-recruit-cue{display:grid;grid-template-columns:auto 12px;grid-template-rows:16px 16px;gap:0 4px;min-width:64px;text-align:center}

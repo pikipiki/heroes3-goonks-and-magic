@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "8c6adff143e623061668d7e51b9d00b8786fdec4",
+  "sourceCommit": "fa68d94fa947dbc9aa5ed0f40a40140915f90256",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 1501,
-    "comments": 1469,
-    "commentLines": 1684,
-    "fullCommentOnlyLines": 1658,
+    "files": 1713,
+    "comments": 1468,
+    "commentLines": 1683,
+    "fullCommentOnlyLines": 1657,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1658
+    "narrativeCandidateLines": 1657
   },
   "areas": {
     "docs": {
@@ -22,8 +22,14 @@
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
     },
+    "prettier.config.mjs": {
+      "files": 1,
+      "comments": 0,
+      "fullCommentOnlyLines": 0,
+      "narrativeCandidateLines": 0
+    },
     "scripts": {
-      "files": 324,
+      "files": 332,
       "comments": 492,
       "fullCommentOnlyLines": 654,
       "narrativeCandidateLines": 654
@@ -35,19 +41,19 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 319,
+      "files": 517,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 164,
-      "comments": 398,
-      "fullCommentOnlyLines": 403,
-      "narrativeCandidateLines": 403
+      "comments": 397,
+      "fullCommentOnlyLines": 402,
+      "narrativeCandidateLines": 402
     },
     "work/browser-tests": {
-      "files": 671,
+      "files": 676,
       "comments": 493,
       "fullCommentOnlyLines": 520,
       "narrativeCandidateLines": 520
@@ -1836,9 +1842,6 @@
     },
     "web/ui/hero-summary.mjs": {
       "c6e7c3293493f281382577049475fc91a2ff169fbab915af8fbfe76bcc8f5957": 1
-    },
-    "web/ui/kingdom-chrome.mjs": {
-      "74303425e69eb2f9fff9a5a7b1f4f0077d8148ff65ae9bbc4dc0df8050ec8d42": 1
     },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,

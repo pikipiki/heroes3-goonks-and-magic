@@ -34,7 +34,6 @@
   #mobile-app[data-mode=spellbook]{--spell-control-rail:248px}
   #mobile-app[data-mode=spellbook]>.mobile-top{display:contents}
   #mobile-app[data-mode=spellbook]>.mobile-top>#game-menu-toggle{position:absolute;left:auto;bottom:auto;top:8px;right:calc(var(--spell-control-rail) - 52px);width:48px;height:48px;min-height:48px;padding:0;z-index:30}
-  #mobile-app[data-mode=spellbook]>.mobile-top>.ui-kingdom-trigger{display:none}
   #mobile-app .mobile-spellbook{grid-template-columns:minmax(0,1fr) var(--spell-control-rail);grid-template-rows:56px minmax(0,1fr) minmax(48px,1fr) 48px;grid-template-areas:"book title" "book contexts" "book schools" "book footer"}
   #mobile-app .mobile-spellbook>header.ui-screen-header{padding:4px 8px 4px 72px;gap:16px}
   #mobile-app .mobile-spellbook[data-browsing=false]{grid-template-rows:56px minmax(48px,1fr) 48px;grid-template-areas:"book title" "book schools" "book footer"}

@@ -27,7 +27,6 @@ for(const [engineName,engine] of Object.entries({chromium,webkit})){
  async function check(name,viewport,language,{clone=false}={}){
   await page.waitForTimeout(90);
   const selector=clone?'.ui-purchase-resources':'.mobile-resources';const strip=page.locator(selector).filter({visible:true}).first();assert(await strip.isVisible(),`${name}: resources visible without a popup`);
-  assert.equal(await page.locator('.ui-kingdom-trigger:visible').count(),0,`${name}: no Resources button while buying`);
   assert.equal(await strip.locator('[role=listitem]').count(),8,`${name}: all eight registry resources`);
   await strip.locator('img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
   assert.equal(await strip.locator('img:visible').count(),8,`${name}: all eight preloaded icons`);
