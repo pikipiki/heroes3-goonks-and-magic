@@ -8,7 +8,8 @@ for (const coveredModule of coveredModules) {
   const modulePath = fileURLToPath(new URL(coveredModule, root));
   for (const metric of ['lines', 'statements', 'functions', 'branches']) {
     const result = coverage[modulePath]?.[metric];
-    if (!result?.total || result.covered !== result.total) {
+    const requiresItems = metric === 'lines' || metric === 'statements';
+    if (!result || (requiresItems && !result.total) || result.covered !== result.total || result.pct !== 100) {
       throw new Error(`Expected complete, nonempty ${metric} coverage for ${coveredModule}`);
     }
   }
