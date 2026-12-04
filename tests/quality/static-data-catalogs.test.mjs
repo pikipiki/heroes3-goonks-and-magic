@@ -5,7 +5,14 @@ import { townBuildingCrops } from '../../web/town-building-crops.mjs'
 import { buildingSizes } from '../../web/town-building-sizes.mjs'
 import temporaryStartup from '../../web/temporary-startup.mjs'
 import goonkHeroPortraits from '../../web/goonk-hero-portraits-data.mjs'
+import goonkHdPortraits from '../../web/goonk-hd-portraits-data.mjs'
 import { campaignMovieMedia } from '../../web/campaign-movie-data.mjs'
+import { campaignMedia } from '../../web/campaign-media-data.mjs'
+import { eighthTownArt } from '../../web/town/eighth/building-art.mjs'
+import {
+  combatRules,
+  damageSpells,
+} from '../../web/creature-combat-profiles-data.mjs'
 
 it('validates town building art, crops and sprite size tables', () => {
   expect(Object.keys(townBuildingArt)).toContain('castle')
@@ -51,4 +58,9 @@ it('validates spell icon, startup, hero portrait and campaign movie catalogs', (
     frames: 6,
     fps: 15,
   })
+  expect(Object.keys(campaignMedia).length).toBeGreaterThan(10)
+  expect(Object.keys(eighthTownArt)).toContain('castle')
+  expect(Object.keys(goonkHdPortraits)).toContain('paingpaing')
+  expect(combatRules.moraleDiceSize).toBe(24)
+  expect(damageSpells.magicarrow.power).toBe(10)
 })
