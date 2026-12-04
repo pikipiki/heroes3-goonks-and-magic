@@ -108,7 +108,7 @@ export function compileAmethystCreature(input, {
   if (diagnostics.length) throw new AmethystCompilationError(diagnostics);
   const error = (key, code, message) => {
     const entry = entries.get(key);
-    diagnostics.push(diagnostic(entry?.source || parsed.source || source, entry?.line || 1, code, message, key));
+    diagnostics.push(diagnostic(entry.source || parsed.source || source, entry.line, code, message, key));
   };
   const record = (keys, contract, evidence, operation, patch) => {
     if (!keys.length || keys.some(key => !entries.has(key) || consumed.has(key))) throw Error('A mapping must consume present, unclaimed properties');

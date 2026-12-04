@@ -8,6 +8,7 @@ export const coveredModules = [
   'scripts/cpp-comment-scan.mjs',
   'scripts/cpp-coverage-ratchet.mjs',
   'scripts/cpp-quality-checks.mjs',
+  'scripts/era-bridge/amethyst.mjs',
   'scripts/era-bridge/compatibility/erm-inventory.mjs',
   'scripts/era-bridge/erm-options.mjs',
   'scripts/era-bridge/erm.mjs',

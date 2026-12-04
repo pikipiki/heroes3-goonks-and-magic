@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04. Reprise P01-09, 186 modules au seuil Vitest et estimation par phase |
+| Mise à jour | 2026-12-04. Caractérisation du menu des bâtiments et de MUI, 187 modules au seuil Vitest |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **186 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 21 `scripts/*`), dont `recruitment-families` et `ui/modal-boundary` depuis la reprise. Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **187 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 22 `scripts/*`), dont l’analyseur ERA Amethyst depuis la dernière reprise. Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
 | Lot en cours | P01. Couverture G1 des scripts actifs et des 7 modules frontend partiels du relais. B00 relais (`5637a95`, 96,98 % / 33 tests) et G2/G4 à poursuivre |
-| Responsable actif | Codex, 4 décembre 2026, reprise du lot local de Claude sur le recrutement et les modales |
-| Prochaine action | Compléter `town-building-menu.mjs` (91,33 % des branches sur la mesure ciblée), puis les six autres modules frontend partiels, les scripts actifs et G2/G4 avant P02. Conserver les protections atteignables et prouver les branches mortes avant tout retrait |
+| Responsable actif | Codex, 4 décembre 2026, tests de caractérisation et suivi P01-09 |
+| Prochaine action | Compléter les chemins restants de la passerelle `src/ui/runtime.mjs` (92,19 % des branches) et des projets dans `web/town-building-menu.mjs` (92,00 % sur la mesure ciblée), puis traiter les autres modules frontend partiels et les scripts actifs. Clôturer les portes G1 à G5 avant P02. Conserver les protections atteignables et prouver les branches mortes avant tout retrait |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure globale frontend de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des 186 modules qualifiés est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des 187 modules qualifiés est à 100 %. Mesure Node relais à **96,98 %** (`5637a95`). Derniers scripts, branches frontend restantes et scénarios G2/G4 à clôturer |
 | Backend | B00 quasi-clos : **33 tests Node réussis** sur `5637a95` (**96,98 % lignes/instructions, 90,07 % branches, 95,69 % fonctions** ; 4 modules à 100 % lignes : `bake-hosted-catalogue`, `turn-push`, `hosted-scenarios`, `hosted-seats` ; `native-match` 99,46 %, `hosted-match-pool` 98,92 %, `checkpoint-store` 96,48 %, `server` 89,76 %). Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 186 modules à 100 % dans Vitest. G1 à G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 187 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
@@ -64,7 +64,7 @@ Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont
 
 Estimation de planification au 4 décembre 2026, à partir de P01-09. **Compter environ 125 à 280 heures de travail de l’agent** pour finir le plan, backend DDD et audit des commentaires compris. Une heure inclut la lecture du dépôt, l’analyse, les modifications, les vérifications et les corrections en session. Les files de CI et de publication, les pauses de quota et les validations humaines s’ajoutent au calendrier. À raison de 20 heures de travail effectif de l’agent par semaine, prévoir environ **7 à 15 semaines**. À 40 heures, prévoir **4 à 8 semaines**. Ces cadences sont des hypothèses.
 
-Le socle est déjà en place, avec 785 tests Vitest réussis et 186 modules au seuil de 100 %. Il reste sept modules frontend partiels, des scripts actifs à caractériser et les portes visuelles à clôturer. Le pilote P02 donnera la première mesure du débit de conversion. Pour établir la fourchette, prévoir des lots de quelques sources avec une à trois heures par lot courant, et des lots plus longs pour les interactions moteur, les sauvegardes et les parcours natifs. Les durées ci-dessous sont communes aux trois agents faute de mesure comparable sur les mêmes lots. Les colonnes donnent un modèle et un effort de départ pour le même travail. Les heures de P09 comptent l’outillage et les tests restant à porter après les changements déjà comptés dans P04 à P08.
+Le socle comptait 785 tests Vitest réussis et 186 modules au seuil de 100 % lors de l’estimation (`e9e711c9`). Il restait sept modules frontend partiels, des scripts actifs à caractériser et les portes visuelles à clôturer. Le pilote P02 donnera la première mesure du débit de conversion. Pour établir la fourchette, prévoir des lots de quelques sources avec une à trois heures par lot courant, et des lots plus longs pour les interactions moteur, les sauvegardes et les parcours natifs. Les durées ci-dessous sont communes aux trois agents faute de mesure comparable sur les mêmes lots. Les colonnes donnent un modèle et un effort de départ pour le même travail. Les heures de P09 comptent l’outillage et les tests restant à porter après les changements déjà comptés dans P04 à P08.
 
 | Phase | Heures d’agent restantes | ChatGPT avec Codex | Antigravity | Claude Code | Ce qui motive le réglage |
 | --- | ---: | --- | --- | --- | --- |

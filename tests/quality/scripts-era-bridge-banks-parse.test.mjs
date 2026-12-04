@@ -39,6 +39,9 @@ it('parses TUM bank JSON with source locations and rejects invalid or duplicate 
   expect(parsed.document.n).toBe(2)
   expect(parsed.locations['/a~1b~0c/1'].line).toBe(2)
   expect(parseTumBanks('123').document).toBe(123)
+  const padded = parseTumBanks(' \t\n { "states" : [\n  7 \n ] } \r\n')
+  expect(padded.document).toEqual({ states: [7] })
+  expect(padded.locations['/states/0']).toMatchObject({ line: 3, column: 3 })
 
   const fromNoSource = compileTumBank(
     { document: { name: 'NoSrc', states: [baseState()] }, locations: {} },

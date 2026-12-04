@@ -74,10 +74,10 @@ it('handles invalid inputs, resolver failures and regeneration errors', () => {
   expect(() =>
     compileAmethystCreature({
       source: 'fallback.cfg',
-      entries: [{ key: 'Town', rawValue: '0', source: '', line: 1 }],
+      entries: [{ key: 'Town', rawValue: '0', source: '', line: 9 }],
       diagnostics: [],
     }),
-  ).toThrow(AmethystCompilationError)
+  ).toThrow('fallback.cfg:9')
   expect(() =>
     compileAmethystCreature({
       entries: [
