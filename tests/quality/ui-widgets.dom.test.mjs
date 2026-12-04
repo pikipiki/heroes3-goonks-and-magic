@@ -1,0 +1,199 @@
+import { it, expect, vi, afterEach } from 'vitest'
+import { createAccordion } from '../../web/ui/accordion.mjs'
+import { createActionTile } from '../../web/ui/action-tile.mjs'
+import { createBattleLastSpell } from '../../web/ui/battle-last-spell.mjs'
+import { useHeroSummary } from '../../web/ui/hero-summary.mjs'
+import { useHeroNavigation } from '../../web/ui/hero-navigation.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+
+const defaultLanguage = localeSession.language
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  installScreenComponents().dispose()
+  localeSession.language = defaultLanguage
+  document.body.innerHTML = ''
+})
+
+it('creates accordion and action tiles with and without cells or document', async () => {
+  const parent = document.createElement('div')
+  document.body.append(parent)
+  const closed = createAccordion({
+    parent,
+    markup: '<summary>Closed</summary><p>One</p>',
+  })
+  expect(closed.textContent).toContain('Closed')
+  const opened = createAccordion({
+    parent,
+    className: 'acc',
+    markup: '<summary>Open</summary><p>Two</p>',
+    open: true,
+  })
+  expect(opened.textContent).toContain('Open')
+
+  const clicked = vi.fn()
+  const simple = createActionTile()
+  expect(simple.root).toBe(simple.button)
+  const wrapped = createActionTile({
+    className: 'tile',
+    cellClassName: 'cell',
+    captionClassName: 'cap',
+    iconSrc: 'icon.svg',
+    label: 'Build',
+    disabled: true,
+    withCell: true,
+    onClick: clicked,
+  })
+  wrapped.button.disabled = false
+  wrapped.button.click()
+  expect(clicked).toHaveBeenCalledTimes(1)
+  expect(wrapped.root.classList.contains('ui-action-tile-cell')).toBe(true)
+
+  installScreenComponents().dispose()
+  await Promise.resolve()
+  vi.resetModules()
+  vi.doMock('../../web/ui/mui-runtime.mjs', () => ({
+    createMaterialElement: vi.fn(),
+  }))
+  vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
+  vi.stubGlobal('document', undefined)
+  const noDocTile = await import('../../web/ui/action-tile.mjs')
+  expect(typeof noDocTile.createActionTile).toBe('function')
+  vi.doUnmock('../../web/ui/mui-runtime.mjs')
+  vi.doUnmock('../../web/ui/render.mjs')
+})
+
+it('updates battle last spell banner across sequences, locales and missing document', async () => {
+  const root = document.createElement('div')
+  const play = document.createElement('div')
+  play.className = 'mobile-play'
+  root.append(play)
+  document.body.append(root)
+
+  const banner = createBattleLastSpell(root)
+  const host = play.querySelector('.ui-battle-last-spell')
+  banner.update({ mode: 'map' })
+  expect(host.hidden).toBe(true)
+
+  banner.update({
+    mode: 'battle',
+    battleCamera: { kind: 'spell', sequence: 1, label: '  ' },
+  })
+  banner.update({
+    mode: 'battle',
+    battleCamera: { kind: 'spell', sequence: 1 },
+  })
+  expect(host.hidden).toBe(true)
+
+  localeSession.language = 'en'
+  banner.update({
+    mode: 'battle',
+    battleCamera: { kind: 'spell', sequence: 2, label: '{Magic Arrow}' },
+  })
+  expect(host.hidden).toBe(false)
+  expect(host.textContent).toContain('Magic Arrow')
+
+  banner.update({
+    mode: 'battle',
+    battleCamera: { kind: 'spell', sequence: 2, label: 'Ignored' },
+  })
+  localeSession.language = 'fr'
+  banner.update({ mode: 'battle' }, { inBattle: true })
+  expect(host.textContent).toContain('Dernier sort')
+
+  banner.update({ mode: 'map' })
+  expect(host.hidden).toBe(true)
+
+  installScreenComponents().dispose()
+  await Promise.resolve()
+  vi.resetModules()
+  vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
+  vi.stubGlobal('document', undefined)
+  const noDocSpell = await import('../../web/ui/battle-last-spell.mjs')
+  expect(typeof noDocSpell.createBattleLastSpell).toBe('function')
+  vi.doUnmock('../../web/ui/render.mjs')
+})
+
+it('positions hero summary by orientation and synchronizes hero navigation select', () => {
+  const viewport = document.createElement('div')
+  viewport.id = 'mobile-viewport'
+  const root = document.createElement('section')
+  const header = document.createElement('header')
+  const stats = document.createElement('div')
+  stats.className = 'hero-primary'
+  root.append(header, stats)
+  viewport.append(root)
+  document.body.append(viewport)
+
+  useHeroSummary(root, null)
+  Object.defineProperty(viewport, 'clientWidth', {
+    configurable: true,
+    value: 360,
+  })
+  Object.defineProperty(viewport, 'clientHeight', {
+    configurable: true,
+    value: 640,
+  })
+  useHeroSummary(root, header)
+  useHeroSummary(root, header)
+  expect(stats.parentElement).toBe(header)
+
+  Object.defineProperty(viewport, 'clientWidth', {
+    configurable: true,
+    value: 844,
+  })
+  Object.defineProperty(viewport, 'clientHeight', {
+    configurable: true,
+    value: 390,
+  })
+  useHeroSummary(root, header)
+  useHeroSummary(root, header)
+  expect(stats.parentElement).toBe(root)
+
+  const standaloneRoot = document.createElement('section')
+  const standaloneHeader = document.createElement('header')
+  const standaloneStats = document.createElement('div')
+  standaloneStats.className = 'hero-primary'
+  standaloneRoot.append(standaloneHeader, standaloneStats)
+  useHeroSummary(standaloneRoot, standaloneHeader)
+  expect(standaloneStats.parentElement).toBe(standaloneHeader)
+
+  useHeroNavigation(null)
+  const nav = document.createElement('nav')
+  const clicks = []
+  const tabBtn = document.createElement('button')
+  tabBtn.dataset.heroTab = 'worn'
+  tabBtn.textContent = 'Equipment'
+  tabBtn.setAttribute('aria-pressed', 'true')
+  tabBtn.addEventListener('click', () => clicks.push('worn'))
+  const classicBtn = document.createElement('button')
+  classicBtn.dataset.heroClassic = ''
+  classicBtn.textContent = 'Classic'
+  classicBtn.addEventListener('click', () => clicks.push('classic'))
+  const rebalanceBtn = document.createElement('button')
+  rebalanceBtn.dataset.heroSourceRebalance = ''
+  rebalanceBtn.textContent = 'Rebalance'
+  rebalanceBtn.disabled = true
+  rebalanceBtn.addEventListener('click', () => clicks.push('rebalance'))
+  nav.append(tabBtn, classicBtn, rebalanceBtn)
+  document.body.append(nav)
+
+  useHeroNavigation(nav)
+  useHeroNavigation(nav)
+  const select = nav.querySelector('select[data-ui-hero-section]')
+  expect(select.value).toBe('worn')
+  select.value = 'classic'
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  rebalanceBtn.disabled = false
+  useHeroNavigation(nav)
+  select.value = 'rebalance'
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  select.value = 'worn'
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(clicks).toEqual(['classic', 'rebalance', 'worn'])
+
+  tabBtn.setAttribute('aria-pressed', 'false')
+  useHeroNavigation(nav)
+})
