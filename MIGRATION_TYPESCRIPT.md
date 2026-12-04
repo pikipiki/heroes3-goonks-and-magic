@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-04 (relais P01-09) |
+| Mise à jour | 2026-12-04 (relais P01-09, restauration du scénario Playwright référencé) |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a et mesure de P01-01b. 133 modules à 100 % avec Vitest (dont 22 modules `web/ui/*` et 5 modules `src/ui/*`), les 3 ponts navigateur (`opfs-worker.js`, `dialogs.js`, `libopfs.js`) caractérisés avec traces V8 CDP, 48 comparaisons natives sans rétrécissement au-delà de 2 px, Storybook testé, **0 constat sur 1 056 cas téléphone et 352 cas iPad** dans les matrices FR/EN, Chromium/WebKit |
 | Lot en cours | P01. Caractérisation G1 (133 modules à 100 %) et poursuite du plan P01 |
