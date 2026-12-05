@@ -15,7 +15,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-05 |
 | Prochaine action | Reprendre les branches d’équipement, d’échange et les transitions du mobile. Poursuivre les autres références natives G2 et les contrôles des ponts et des chemins serveur restants. Vérifier la file Pages |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [Session Docker Desktop](docs/typescript-migration/lots/SESSION-2026-12-05-docker-desktop.md) |
+| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,66 % des lignes et 95,77 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
 | Backend | B00 en cours sur `6e10bc7`. **61 tests** réussis sous Linux et Node 22, **100 % des lignes, 96,59 % des branches et 95,75 % des fonctions** sur les huit modules serveur. Deux instances qui reçoivent la même demande retrouvent la partie unique après un conflit de registre. [CI verte](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47504529005). Le refactoring DDD suit la clôture de toutes les portes |
