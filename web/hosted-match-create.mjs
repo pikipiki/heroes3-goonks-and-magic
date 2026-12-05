@@ -9,13 +9,18 @@ import {playerBreakdown, scenarioDetails} from './scenario-details.mjs';
 import {mountScenarioFilters} from './scenario-filters.mjs';
 import {scenarioTitle} from './scenario-title.mjs';
 
+function statusSlot() {
+  const host = document.createElement('div');
+  host.className = 'hosted-status-slot';
+  return host;
+}
+
 export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, onLaunch) {
   if (!endpoint) return;
   const t = (en, french) => fr ? french : en;
   const section = document.createElement('section');
   section.className = 'hosted-match-settings';
   renderMarkup(section,`
-    <p class="hosted-match-loading hosted-create-loading" data-create-loading role="status" hidden></p>
     <div class="hosted-match-settings" data-create-form hidden>
       <label><span></span><select data-create-players></select><small data-player-help></small></label>
       <button type="button" class="hosted-scenario-choice" data-create-map data-native-click aria-haspopup="dialog" aria-controls="hosted-map-picker">
@@ -35,7 +40,6 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       <header><h2 id="hosted-map-title" tabindex="-1" autofocus></h2><button type="button" data-picker-close data-native-click>✕</button></header>
       <div class="lobby-picker-content">
         <label class="lobby-picker-search"><span></span><input type="search"></label>
-        <p data-picker-loading role="status" hidden></p>
         <div class="lobby-picker-grid" role="group" aria-labelledby="hosted-map-title"></div>
         <p class="lobby-picker-empty" hidden></p>
       </div>
@@ -43,7 +47,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     </dialog>`);
   const submit = section.querySelector('[data-create-match=submit]');
   const form = section.querySelector('[data-create-form]');
-  const loader = section.querySelector('[data-create-loading]');
+  const loader = statusSlot();
   const players = section.querySelector('[data-create-players]');
   const map = section.querySelector('[data-create-map]');
   const picker = section.querySelector('#hosted-map-picker');
@@ -51,7 +55,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   const pickerTitle = picker.querySelector('h2');
   const pickerContent = picker.querySelector('.lobby-picker-content');
   const pickerGrid = picker.querySelector('.lobby-picker-grid');
-  const pickerLoading = picker.querySelector('[data-picker-loading]');
+  const pickerLoading = statusSlot();
   const catalogues = new Map();
   const loadingCatalogues = new Map();
   let loadingPicker = false;
@@ -72,11 +76,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   const codes = section.querySelector('[data-create-codes]');
   const personalCode = createHostedCodeCopy(fr);
   const status = section.querySelector('[data-create-status]');
-  const retry = createUIElement('button');
-  retry.type = 'button';
-  retry.textContent = t('Retry loading scenarios', 'Réessayer de charger les scénarios');
-  retry.hidden = true;
-  status.after(retry);
+  let retry;
   const launch = createUIElement('button');
   launch.type = 'button';
   launch.textContent = t('Launch game', 'Lancer la partie');
@@ -110,8 +110,13 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     }
   }
   function showLoading(message) {
-    loader.hidden = false;
-    if (loader.textContent !== message) loader.textContent = message;
+    if (!section.isConnected) return;
+    if (!loader.parentNode) {
+      section.prepend(loader);
+      renderMarkup(loader, '<p class="hosted-match-loading hosted-create-loading" data-create-loading role="status"></p>');
+    }
+    const notice = loader.firstElementChild;
+    if (notice.textContent !== message) notice.textContent = message;
   }
   const showServerWait = () => showLoading(t('Waiting for the dedicated server…', 'En attente du serveur dédié…'));
   const request = (path, options, onWait = showServerWait) => requestHostedMatch(new URL('/hosted/matches' + path, endpoint), {
@@ -172,14 +177,17 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     const missing = [...players.options].map(option => Number(option.value)).filter(total => !catalogues.has(total));
     if (!missing.length || loadingPicker) return;
     loadingPicker = true;
-    pickerLoading.hidden = false;
-    pickerLoading.classList.add('hosted-match-loading');
-    pickerLoading.textContent = t('Loading more maps…', 'Chargement des autres cartes…');
+    pickerGrid.before(pickerLoading);
+    renderMarkup(pickerLoading, '<p class="hosted-match-loading" data-picker-loading role="status"></p>');
+    const notice = pickerLoading.firstElementChild;
+    notice.textContent = t('Loading more maps…', 'Chargement des autres cartes…');
     const results = await Promise.allSettled(missing.map(total => loadCatalogue(total, () => {})));
     loadingPicker = false;
-    pickerLoading.classList.remove('hosted-match-loading');
-    pickerLoading.hidden = results.every(result => result.status === 'fulfilled');
-    pickerLoading.textContent = pickerLoading.hidden ? '' : t('Some maps could not be loaded.', 'Certaines cartes n’ont pas pu être chargées.');
+    if (results.every(result => result.status === 'fulfilled')) pickerLoading.remove();
+    else {
+      notice.classList.remove('hosted-match-loading');
+      notice.textContent = t('Some maps could not be loaded.', 'Certaines cartes n’ont pas pu être chargées.');
+    }
     if (picker.open) renderPicker();
   }
   function showCastles() {
@@ -193,7 +201,9 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     if (pending) return;
     pending = true;
     form.hidden = false;
-    codes.hidden = retry.hidden = true;
+    codes.hidden = true;
+    retry?.remove();
+    retry = undefined;
     status.textContent = '';
     showLoading(t('Loading scenarios…', 'Chargement des scénarios…'));
     const waiting = setTimeout(showServerWait, 5000);
@@ -218,10 +228,15 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       scenarios = [];
       selected = undefined;
       status.textContent = t('Could not load the scenario list.', 'Impossible de charger la liste des scénarios.');
-      retry.hidden = false;
+      if (!section.isConnected) return;
+      retry = createUIElement('button');
+      retry.type = 'button';
+      retry.dataset.createMatch = 'retry';
+      retry.textContent = t('Retry loading scenarios', 'Réessayer de charger les scénarios');
+      status.after(retry);
     } finally {
       clearTimeout(waiting);
-      loader.hidden = true;
+      loader.remove();
       pending = false;
       showCastles();
     }
@@ -286,7 +301,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     } catch {
       status.textContent = t('Could not create the match. Try again.', 'La création a échoué. Réessaie.');
     } finally {
-      loader.hidden = true;
+      loader.remove();
       pending = false;
       render();
     }

@@ -91,16 +91,9 @@ async function flushAsync(milliseconds = 50) {
 }
 
 it('skips mounting without endpoint', () => {
-  expect(
-    mountHostedMatchCreation(
-      document.createElement('div'),
-      document.createElement('button'),
-      '',
-      false,
-      vi.fn(),
-      vi.fn(),
-    ),
-  ).toBeUndefined()
+  const view = mountCreation({ endpoint: '' })
+  expect(view.activate).toBeUndefined()
+  expect(view.root.childElementCount).toBe(0)
 })
 
 it('handles loading, timers, retries and error states', async () => {
@@ -125,6 +118,7 @@ it('handles loading, timers, retries and error states', async () => {
   vi.stubGlobal('fetch', fetchMock)
 
   const view = mountCreation()
+  expect(view.root.querySelector('[data-create-loading]')).toBeNull()
   expect(view.activate(document.createElement('button'))).toBe(false)
   expect(view.activate(view.open)).toBe(true)
   expect(view.activate(view.open)).toBe(true)
@@ -139,6 +133,7 @@ it('handles loading, timers, retries and error states', async () => {
     }),
   )
   await flushAsync()
+  expect(loader.isConnected).toBe(false)
   expect(view.root.querySelector('[data-create-map-name]').textContent).toBe(
     'Beta 2',
   )
@@ -162,19 +157,21 @@ it('handles loading, timers, retries and error states', async () => {
   expect(view.root.querySelector('[data-create-status]').textContent).toBe(
     'Could not load the scenario list.',
   )
-  const retry = [...view.root.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Retry loading scenarios',
-  )
-  expect(retry.hidden).toBe(false)
+  const findRetry = () => view.root.querySelector('[data-create-match="retry"]')
+  const retry = findRetry()
+  expect(retry.isConnected).toBe(true)
 
   view.activate(retry)
+  expect(retry.isConnected).toBe(false)
+  expect(view.activate(retry)).toBe(false)
   await flushAsync()
   expect(view.root.querySelector('[data-create-status]').textContent).toBe(
     'Could not load the scenario list.',
   )
 
-  view.activate(retry)
+  view.activate(findRetry())
   await flushAsync()
+  expect(findRetry()).toBeNull()
   expect(view.root.querySelector('[data-create-status]').textContent).toBe(
     'No compatible scenario for this player count.',
   )
@@ -213,6 +210,7 @@ it('opens map picker, filters compositions, handles partial failures and delegat
   const mapButton = view.root.querySelector('[data-create-map]')
   const picker = view.root.querySelector('#hosted-map-picker')
   const focusSpy = vi.spyOn(mapButton, 'focus')
+  expect(picker.querySelector('[data-picker-loading]')).toBeNull()
   view.activate(mapButton)
   expect(picker.open).toBe(true)
   view.activate(mapButton)
@@ -262,13 +260,13 @@ it('opens map picker, filters compositions, handles partial failures and delegat
 })
 
 it('handles 503 server wake wait and picker closing before background catalogues settle', async () => {
-  let firstCall = true
+  let remainingTwoFailures = 2
   let firstFour = true
   let resolveSlow
   const fetchMock = vi.fn((url) => {
     const query = String(url)
-    if (query.includes('players=2') && firstCall) {
-      firstCall = false
+    if (query.includes('players=2') && remainingTwoFailures > 0) {
+      remainingTwoFailures -= 1
       return Promise.resolve(jsonResponse({}, 503))
     }
     if (query.includes('players=2')) {
@@ -320,9 +318,9 @@ it('handles 503 server wake wait and picker closing before background catalogues
   resolveSlow(jsonResponse({ scenarios: sampleScenarios(3) }))
   await flushAsync(1000)
   expect(picker.open).toBe(false)
-  expect(view.root.querySelector('[data-picker-loading]').hidden).toBe(true)
+  expect(view.root.querySelector('[data-picker-loading]')).toBeNull()
 
   view.activate(mapButton)
   await flushAsync()
-  expect(view.root.querySelector('[data-picker-loading]').hidden).toBe(true)
+  expect(view.root.querySelector('[data-picker-loading]')).toBeNull()
 })

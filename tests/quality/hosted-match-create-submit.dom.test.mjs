@@ -298,3 +298,19 @@ it('creates match without seats array and handles personal code copy', async () 
     'Tan',
   )
 })
+
+it('does not remount catalogue controls after the creation view is removed', async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(jsonResponse({}, 503))
+    .mockResolvedValueOnce(jsonResponse({}, 500))
+  vi.stubGlobal('fetch', fetchMock)
+  const view = mountCreation()
+  view.activate(view.open)
+  view.root.remove()
+
+  await flushAsync(1500)
+  expect(fetchMock).toHaveBeenCalledTimes(2)
+  expect(view.root.querySelector('[data-create-loading]')).toBeNull()
+  expect(view.root.querySelector('[data-create-match="retry"]')).toBeNull()
+})

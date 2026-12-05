@@ -63,6 +63,7 @@
 #game-menu .hosted-create-loading::before{
   flex-basis:28px;height:28px;border-width:3px;
 }
+#game-menu .hosted-status-slot{display:contents}
 #game-menu [data-picker-loading]{margin:0 12px 8px}
 @media(prefers-reduced-motion:reduce){#game-menu .hosted-match-loading::before{animation:none}}
 
