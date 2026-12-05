@@ -64,7 +64,7 @@ it('times out stalled phases and keeps progress after wake', () => {
   run.recovery.tick()
   expect(run.last()).toMatchObject({
     phase: 'failed',
-    error: 'La reprise prend trop de temps.',
+    error: 'Resuming the game is taking too long.',
   })
   const idle = recoveryWith()
   idle.recovery.update({ mode: 'map', day: 2 })
@@ -118,7 +118,7 @@ it('reports a stuck return and then asks for a reload', () => {
   run.recovery.tick()
   expect(run.last()).toMatchObject({
     phase: 'failed',
-    error: 'Le retour au menu prend trop de temps.',
+    error: 'Returning to the main menu is taking too long.',
     requiresReload: true,
   })
   expect(run.recovery.dismiss()).toBe(true)

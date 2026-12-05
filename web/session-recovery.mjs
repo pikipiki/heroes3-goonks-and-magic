@@ -49,7 +49,7 @@ export function createSessionRecovery({listSaves,command,onStatus=()=>{},manual=
     if(phase==='opening'&&state.mode==='load'&&state.lobbyReady){
      // The native list has already parsed save headers; ignore corrupt/incompatible files.
      for(const candidate of candidates){chosen=(state.maps||[]).find(entry=>saveName(entry.file||entry.name)===candidate.name);if(chosen)break;}
-     if(!chosen){fail('Aucune sauvegarde locale compatible. Choisis une partie manuellement.');return;}
+     if(!chosen){fail(uiText('No compatible local save found. Choose a game manually.','Aucune sauvegarde locale compatible. Choisis une partie manuellement.'));return;}
      status('selecting');command(27,chosen.index);return;
     }
     if(state.mode==='load'&&state.lobbyReady&&state.selectedIndex===chosen?.index){
@@ -61,8 +61,8 @@ export function createSessionRecovery({listSaves,command,onStatus=()=>{},manual=
   tick(){
    if(clock()-lastProgress<=60000)return;
    if(phase==='returning'&&lastState?.mode==='menu'){status('dismissed');onMenu(lastState);}
-   else if(phase==='returning'){returnFailed=true;fail('Le retour au menu prend trop de temps.');}
-   else if(['opening','selecting','ready','starting'].includes(phase))fail('La reprise prend trop de temps.');
+   else if(phase==='returning'){returnFailed=true;fail(uiText('Returning to the main menu is taking too long.','Le retour au menu prend trop de temps.'));}
+   else if(['opening','selecting','ready','starting'].includes(phase))fail(uiText('Resuming the game is taking too long.','La reprise prend trop de temps.'));
   },
   wake(){lastProgress=clock();},
   dismiss(){
@@ -77,6 +77,27 @@ export function createSessionRecovery({listSaves,command,onStatus=()=>{},manual=
   get intercept(){return activePhases.includes(phase);}
  };
  return api;
+}
+function recoveryMessage({ error, phase, scenario }) {
+ if (error) return error;
+ switch (phase) {
+  case 'returning':
+   return uiText('Returning to the main menu…', 'Retour au menu principal…');
+  case 'custom-opening':
+  case 'custom-configuring':
+   return uiText('Preparing game options…', 'Préparation des options de la partie…');
+  case 'starting':
+   return uiText('Loading your latest save…', 'Chargement de la dernière sauvegarde…');
+  case 'ready':
+   return scenario
+    ? scenarioTitle(scenario)
+    : uiText('Resuming your latest save…', 'Reprise de la dernière sauvegarde…');
+  default:
+   return uiText(
+    'Looking for the latest save on this device…',
+    'Recherche de la dernière sauvegarde enregistrée sur cet appareil…',
+   );
+ }
 }
 export function installSessionRecovery({win=window,doc=document}={}){
  const dialog=doc.createElement('dialog');dialog.className='session-recovery';dialog.setAttribute('aria-labelledby','session-recovery-title');
@@ -95,7 +116,7 @@ export function installSessionRecovery({win=window,doc=document}={}){
   win.goonkSessionRecovery=info;
   const show=info.busy||info.phase==='failed';dialog.dataset.busy=String(info.busy);button.hidden=!info.canDismiss;
   buttonLabel.textContent=info.requiresReload?uiText('Reload and return to menu','Recharger le jeu et revenir au menu'):uiText('Choose another game','Choisir une autre partie');
-  message.textContent=info.error||(info.phase==='returning'?'Retour au menu principal…':null)||(['custom-opening','custom-configuring'].includes(info.phase)?'Preparing game options…':null)||(info.phase==='starting'?'Chargement de la dernière sauvegarde…':info.phase==='ready'?(info.scenario?scenarioTitle(info.scenario):'Reprise de la dernière sauvegarde…'):'Recherche de la dernière sauvegarde enregistrée sur cet appareil…');
+  message.textContent=recoveryMessage(info);
   if(show&&!dialog.open)dialog.showModal();else if(!show&&dialog.open)dialog.close();
  }});
  setClickHandler(button,()=>recovery.dismiss());dialog.addEventListener('cancel',event=>{event.preventDefault();recovery.dismiss();});dialog.addEventListener('keydown',event=>{if(event.key!=='Escape')event.stopPropagation();});

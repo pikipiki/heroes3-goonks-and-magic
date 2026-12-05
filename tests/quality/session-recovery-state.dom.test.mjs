@@ -113,8 +113,7 @@ it('fails when no listed save is compatible and when listing throws', () => {
   run.recovery.update({ mode: 'load', lobbyReady: true })
   expect(run.recovery.phase).toBe('failed')
   expect(run.last()).toMatchObject({
-    error:
-      'Aucune sauvegarde locale compatible. Choisis une partie manuellement.',
+    error: 'No compatible local save found. Choose a game manually.',
     requiresReload: false,
     busy: false,
   })

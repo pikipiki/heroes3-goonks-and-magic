@@ -40,7 +40,7 @@ it('shows progress, closes when done and cleans its timer', () => {
   expect(dialog.open).toBe(true)
   expect(dialog.dataset.busy).toBe('true')
   expect(dialog.querySelector('p').textContent).toBe(
-    'Recherche de la dernière sauvegarde enregistrée sur cet appareil…',
+    'Looking for the latest save on this device…',
   )
   emitState(win, {
     mode: 'load',
@@ -55,7 +55,7 @@ it('shows progress, closes when done and cleans its timer', () => {
   })
   expect(win.goonkSessionRecovery.phase).toBe('ready')
   expect(dialog.querySelector('p').textContent).toBe(
-    'Reprise de la dernière sauvegarde…',
+    'Resuming your latest save…',
   )
   const tick = win.setInterval.mock.calls[0][0]
   vi.spyOn(recovery, 'tick')
@@ -135,6 +135,9 @@ it('reads URL flags, shows the scenario and lets the player leave or reload', ()
   expect(recovery.phase).toBe('custom-opening')
   expect(dialog.querySelector('p').textContent).toBe('Preparing game options…')
   expect(button.textContent).toBe('Choose another game')
+  emitState(win, { mode: 'lobby', lobbyReady: true })
+  expect(recovery.phase).toBe('custom-configuring')
+  expect(dialog.querySelector('p').textContent).toBe('Preparing game options…')
   const keydown = new KeyboardEvent('keydown', { key: 'a', bubbles: true })
   const stop = vi.spyOn(keydown, 'stopPropagation')
   dialog.dispatchEvent(keydown)
@@ -154,7 +157,7 @@ it('reads URL flags, shows the scenario and lets the player leave or reload', ()
   expect(cancel.defaultPrevented).toBe(true)
   expect(recovery.phase).toBe('returning')
   expect(dialog.querySelector('p').textContent).toBe(
-    'Retour au menu principal…',
+    'Returning to the main menu…',
   )
   expect(button.hidden).toBe(true)
   emitState(win, { mode: 'lobby' })
@@ -162,44 +165,59 @@ it('reads URL flags, shows the scenario and lets the player leave or reload', ()
   expect(recovery.phase).toBe('dismissed')
 })
 
-it('starts the save in French and reloads after a failed start', () => {
-  stubDialog()
-  localeSession.language = 'fr'
-  let now = 0
-  vi.spyOn(Date, 'now').mockImplementation(() => now)
-  const win = fakeWindow('https://game.test/', {
-    Module: { FS: fakeFs({ 'a.vsgm1': { size: 2, mtime: 3 } }) },
-  })
-  const { recovery } = installSessionRecovery({ win, doc: document })
-  const dialog = document.querySelector('dialog.session-recovery')
-  expect(dialog.querySelector('h2').textContent).toBe('Reprise de ta partie')
-  const state = (extra) => ({
-    mode: 'load',
-    lobbyReady: true,
-    maps: [{ index: 0, name: 'a.vsgm1', scenario: 'Les îles' }],
-    ...extra,
-  })
-  emitState(win, { mode: 'menu' })
-  emitState(win, state())
-  emitState(win, state({ selectedIndex: 0 }))
-  expect(dialog.querySelector('p').textContent).toBe('Les îles')
-  now = 2000
-  emitState(win, state({ selectedIndex: 0 }))
-  expect(recovery.phase).toBe('starting')
-  expect(dialog.querySelector('p').textContent).toBe(
-    'Chargement de la dernière sauvegarde…',
-  )
-  now = 70000
-  recovery.tick()
-  expect(dialog.querySelector('button').textContent).toBe(
-    'Recharger le jeu et revenir au menu',
-  )
-  expect(dialog.open).toBe(true)
-  recovery.dismiss()
-  expect(win.location.replace).toHaveBeenCalledWith(
-    'https://game.test/?skip-autoresume=1',
-  )
-})
+it.each([
+  {
+    language: 'fr',
+    heading: 'Reprise de ta partie',
+    loading: 'Chargement de la dernière sauvegarde…',
+    timeout: 'La reprise prend trop de temps.',
+    reload: 'Recharger le jeu et revenir au menu',
+  },
+  {
+    language: 'en',
+    heading: 'Resume your game',
+    loading: 'Loading your latest save…',
+    timeout: 'Resuming the game is taking too long.',
+    reload: 'Reload and return to menu',
+  },
+])(
+  'loads a save and displays a restart after a timeout in $language',
+  (scenario) => {
+    stubDialog()
+    localeSession.language = scenario.language
+    let now = 0
+    vi.spyOn(Date, 'now').mockImplementation(() => now)
+    const win = fakeWindow('https://game.test/', {
+      Module: { FS: fakeFs({ 'a.vsgm1': { size: 2, mtime: 3 } }) },
+    })
+    const { recovery } = installSessionRecovery({ win, doc: document })
+    const dialog = document.querySelector('dialog.session-recovery')
+    expect(dialog.querySelector('h2').textContent).toBe(scenario.heading)
+    const state = (extra) => ({
+      mode: 'load',
+      lobbyReady: true,
+      maps: [{ index: 0, name: 'a.vsgm1', scenario: 'Les îles' }],
+      ...extra,
+    })
+    emitState(win, { mode: 'menu' })
+    emitState(win, state())
+    emitState(win, state({ selectedIndex: 0 }))
+    expect(dialog.querySelector('p').textContent).toBe('Les îles')
+    now = 2000
+    emitState(win, state({ selectedIndex: 0 }))
+    expect(recovery.phase).toBe('starting')
+    expect(dialog.querySelector('p').textContent).toBe(scenario.loading)
+    now = 70000
+    recovery.tick()
+    expect(dialog.querySelector('p').textContent).toBe(scenario.timeout)
+    expect(dialog.querySelector('button').textContent).toBe(scenario.reload)
+    expect(dialog.open).toBe(true)
+    recovery.dismiss()
+    expect(win.location.replace).toHaveBeenCalledWith(
+      'https://game.test/?skip-autoresume=1',
+    )
+  },
+)
 
 it('ignores invalid custom games and returns failures to the menu', () => {
   stubDialog()
