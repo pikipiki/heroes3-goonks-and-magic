@@ -144,3 +144,9 @@ Le relais `162d0da` passe **88 tests** sous Node 22.11, et sa [CI Linux](https:/
 | `server.mjs:67` | L’upgrade de WebSocket rejette déjà une demande sans le protocole `binary` avant l’appel à `handleUpgrade`. Le sélecteur rappelle le même prérequis. | Garder les tests des deux côtés de la frontière et qualifier le garde redondant séparément. |
 
 Rapports locaux `/tmp/goonk-dec5-relay-clock-final.lcov` et `tests/quality/coverage-baseline/relay/`. B00 reste ouvert. Aucune exclusion de mesure ni modification des sources du service n’est appliquée.
+
+### B00 Registre antérieur aux options de jeu
+
+Le nouveau test crée une partie puis réinstancie le pool avec le même registre, dans lequel les anciens champs `cheatsAllowed`, `turnMinutes` et `humanSeats` sont absents. Une création rejouée avec les valeurs par défaut retrouve le même identifiant et les mêmes places. Une demande avec un autre délai reçoit 409. Le registre ne reçoit qu’une seule écriture et le moteur reste inactif. La requête et le stockage sont simulés en mémoire. Sans les valeurs par défaut, le test échoue car le rejeu reçoit 409. Rapport négatif `/tmp/goonk-dec5-relay-legacy-negative.log`.
+
+Les **89 tests** passent sous Node 22.11 avec **1 531 lignes sur 1 531, 212 fonctions sur 212 et 1 056 branches sur 1 064** pour les huit sources de production. Rapports `/tmp/goonk-dec5-relay-legacy-final.log` et `/tmp/goonk-dec5-relay-legacy-final.lcov`. La mesure c8 de la même suite donne **1 212 branches sur 1 233**, 1 531 lignes sur 1 531 et 93 fonctions sur 93. Rapport `/tmp/goonk-dec5-relay-legacy-c8.log`. Le commit `fac06d3` est poussé et sa [CI Linux](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47551209217) réussit. Le relais reste en B00.

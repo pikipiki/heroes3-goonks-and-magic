@@ -286,10 +286,9 @@ it('keeps the requested troop selected until the native engine confirms deployme
   view.equipment.update({ mode: 'map', turn: true })
   view.equipment.showDeployment(1)
   expect(view.command.mock.calls).toEqual([[55]])
-  const deployment = view.root.querySelector('.troop-deployment-page')
-  expect(deployment.hidden).toBe(true)
+  expect(view.root.querySelector('.troop-deployment-page')).toBeNull()
   view.equipment.update({ mode: 'dialog', turn: true })
-  expect(deployment.hidden).toBe(true)
+  expect(view.root.querySelector('.troop-deployment-page')).toBeNull()
 
   const troopDeployment = {
     heroId: 7,
@@ -301,7 +300,7 @@ it('keeps the requested troop selected until the native engine confirms deployme
     targets: [{ direction: 0, x: 4, y: 5, available: true }],
   }
   view.equipment.update(sampleState({ troopDeployment }))
-  expect(deployment.hidden).toBe(false)
+  const deployment = view.root.querySelector('.troop-deployment-page')
   expect(deployment.querySelector('[data-deploy-troop]').value).toBe('1')
   expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)
 
@@ -310,13 +309,13 @@ it('keeps the requested troop selected until the native engine confirms deployme
   confirm.click()
   expect(view.command).toHaveBeenLastCalledWith(110, 7, 1, 1, 0, 0)
   view.equipment.update(sampleState({ troopDeployment }))
-  expect(deployment.hidden).toBe(false)
+  expect(deployment.isConnected).toBe(true)
   expect(confirm.disabled).toBe(true)
 
   view.equipment.update(
     sampleState({ troopDeployment: { ...troopDeployment, revision: 2 } }),
   )
-  expect(deployment.hidden).toBe(true)
+  expect(deployment.isConnected).toBe(false)
   expect(view.root.hasAttribute('data-troop-deployment')).toBe(false)
   expect(view.command).toHaveBeenCalledTimes(2)
 })

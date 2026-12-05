@@ -241,6 +241,15 @@ jobs:
           ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/town-army-transfer-packaged-e2e.mjs
           TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
           TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
+      - name: Upload native troop deployment checks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: troop-deployment-native-checks
+          path: ${{ runner.temp }}/troop-deployment-native
+          if-no-files-found: ignore
       - name: Upload native army upgrade checks
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
