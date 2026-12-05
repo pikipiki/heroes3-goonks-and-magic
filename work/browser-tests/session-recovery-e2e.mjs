@@ -10,6 +10,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 const engineName = process.env.UI_ENGINE || 'chromium'
 const language = process.env.UI_LANGUAGE || 'fr'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8768'
+const entryURL = `${origin}/?mobile=1`
 const output = process.env.RECOVERY_CAPTURE_DIR || '/tmp/goonk-session-recovery'
 const reference = process.env.RECOVERY_REFERENCE
 assert(
@@ -125,44 +126,22 @@ try {
       route.fulfill({ contentType: 'text/javascript', body: source }),
     )
   }
-  await page.addInitScript(
-    ({ encodedMap, language }) => {
-      localStorage.setItem('heroes-goonk.language', language)
-      let configuredModule
-      Object.defineProperty(window, 'Module', {
-        configurable: true,
-        get: () => configuredModule,
-        set: (module) => {
-          configuredModule = module
-          let entryPoint
-          Object.defineProperty(module, 'callMain', {
-            configurable: true,
-            set: (run) => {
-              entryPoint = run
-            },
-            get: () =>
-              function (...args) {
-                module.FS.writeFile(
-                  '/home/web_user/.local/share/vcmi/Maps/RecoveryFixture.vmap',
-                  Uint8Array.from(atob(encodedMap), (character) =>
-                    character.charCodeAt(0),
-                  ),
-                )
-                return entryPoint.apply(module, args)
-              },
-          })
-        },
-      })
-    },
-    { encodedMap: map.toString('base64'), language },
-  )
+  await page.addInitScript((locale) => {
+    localStorage.setItem('heroes-goonk.language', locale)
+  }, language)
   await silenceTestAudio(page)
-  await page.goto(`${origin}/game.html?mobile=1`)
+  await page.goto(entryURL)
   await wait(
     () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
+      window.goonkSessionRecovery?.phase === 'done' &&
+      ['menu', 'map'].includes(window.goonkMobileState?.mode),
   )
+  assert.equal(
+    await page.evaluate(() => goonkMobileState.mode),
+    'menu',
+    'Use a fresh test origin for the first launch without a save',
+  )
+  assert.equal(await page.locator('html').getAttribute('lang'), language)
   report.storage = await page.evaluate(async () => ({
     temporary: Module.goonkTemporaryStorage,
     estimate: await navigator.storage.estimate(),
@@ -173,6 +152,15 @@ try {
     'Recovery needs persistent game storage',
   )
   console.log('PASS first launch without saves stays on menu')
+  await page.evaluate(
+    (bytes) => {
+      Module.FS.writeFile(
+        '/home/web_user/.local/share/vcmi/Maps/RecoveryFixture.vmap',
+        new Uint8Array(bytes),
+      )
+    },
+    [...map],
+  )
   await startScenario()
   await wait(() => goonkAutosaveStatus?.lastSaved)
   report.saved = await gameState()
@@ -195,7 +183,7 @@ try {
     console.log('PASS foreground retains running engine')
   }
 
-  await page.reload()
+  await page.goto(entryURL)
   await wait(
     () =>
       window.goonkSessionRecovery?.phase === 'done' &&
@@ -210,7 +198,7 @@ try {
   assert.equal(await page.locator('.session-recovery[open]').count(), 0)
   assert.deepEqual(errors, [])
   await page.screenshot({ path: join(output, 'resumed.png') })
-  console.log('PASS reload restores the saved game and closes recovery')
+  console.log('PASS reopening the public entry restores the saved game')
 } catch (error) {
   report.failure = error.stack
   report.state = await page.evaluate(() => ({

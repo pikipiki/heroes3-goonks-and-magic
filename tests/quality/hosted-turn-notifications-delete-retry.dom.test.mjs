@@ -1,0 +1,101 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  buttonByText,
+  defaultPool,
+  flushAsync,
+  installDomStubs,
+  jsonResponse,
+  matchId,
+  mountHosted,
+  secondMatchId,
+  shortCode,
+  storageKey,
+} from './hosted-turn-notifications-fixtures.mjs'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  document.body.replaceChildren()
+  localStorage.clear()
+})
+
+it('preserves both saved games while deletion is retried and removes only the acknowledged game', async () => {
+  vi.useFakeTimers()
+  installDomStubs()
+  const requested = {
+    endpoint: defaultPool,
+    matchId,
+    token: shortCode,
+    name: 'Sunrise',
+    players: 2,
+  }
+  const retained = {
+    ...requested,
+    matchId: secondMatchId,
+    token: 'WXYZ1234ABCD',
+    name: 'Moonrise',
+  }
+  localStorage.setItem(storageKey, JSON.stringify([requested, retained]))
+  const acknowledgement = Promise.withResolvers()
+  const deletion = vi
+    .fn()
+    .mockResolvedValueOnce(jsonResponse({}, 503))
+    .mockReturnValueOnce(acknowledgement.promise)
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url, options) => {
+      if (options.method === 'DELETE')
+        return deletion(String(url), options.headers)
+      const identifier =
+        options.headers.Authorization === `Bearer ${retained.token}`
+          ? secondMatchId
+          : matchId
+      return Promise.resolve(
+        String(url).includes('preview=1')
+          ? jsonResponse({
+              matchId: identifier,
+              players: 2,
+              connectedPlayers: 0,
+              computerPlayers: 0,
+              canDelete: true,
+              isHost: true,
+            })
+          : jsonResponse({ matchId: identifier, alertsEnabled: false }),
+      )
+    }),
+  )
+
+  const view = mountHosted({ language: 'en', requested: matchId })
+  try {
+    await flushAsync()
+    const savedGames = () => JSON.parse(localStorage.getItem(storageKey))
+    const remove = buttonByText(view.container, 'Delete game from server')
+    const confirm = view.container.querySelector('[data-delete-confirm]')
+    const dialog = view.container.querySelector('.hosted-delete-dialog')
+    expect(remove.disabled).toBe(false)
+    view.controller.activate(remove)
+    view.controller.activate(confirm)
+    await flushAsync(749)
+    expect(deletion).toHaveBeenCalledTimes(1)
+    expect(dialog.getAttribute('aria-busy')).toBe('true')
+    expect(confirm.disabled).toBe(true)
+    expect(savedGames()).toEqual([requested, retained])
+
+    await flushAsync(1)
+    expect(deletion).toHaveBeenCalledTimes(2)
+    expect(deletion.mock.calls[0]).toEqual(deletion.mock.calls[1])
+    expect(savedGames()).toEqual([requested, retained])
+
+    acknowledgement.resolve(jsonResponse({ error: 'match-not-found' }, 404))
+    await flushAsync()
+    expect(dialog.open).toBe(false)
+    expect(savedGames()).toEqual([retained])
+    expect(view.container.textContent).toContain('Moonrise')
+    expect(view.container.textContent).toContain('Game deleted from server.')
+  } finally {
+    view.controller.dispose()
+  }
+})
