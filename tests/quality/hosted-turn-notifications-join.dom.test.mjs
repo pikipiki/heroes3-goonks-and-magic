@@ -76,6 +76,7 @@ it.each([
         scenarioStatus: 'choose',
         scenarios: [{ id: 's1', name: 'Map 1' }],
       }),
+      jsonResponse({ error: 'scenario-unavailable' }, 400),
       jsonResponse({ ok: true }),
       jsonResponse({ matchId, playable: false, scenarioStatus: 'choose' }),
       jsonResponse({ matchId, playable: false, scenarioStatus: 'preparing' }),
@@ -117,6 +118,12 @@ it.each([
     expect(view.container.textContent).toContain(scenario.mapChoice)
 
     const startButton = buttonByText(view.container, scenario.startLabel)
+    view.controller.activate(startButton)
+    await flushAsync()
+    expect(view.container.textContent).toContain(scenario.statuses.at(-1))
+    expect(startButton.hidden).toBe(false)
+    expect(startButton.disabled).toBe(false)
+
     view.controller.activate(startButton)
     await flushAsync()
     expect(view.container.textContent).toContain(scenario.starting)
