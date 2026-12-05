@@ -244,6 +244,52 @@ it('waits for spell cancellation and native readiness before switching to autoco
   sendState(readyBattle, env)
 })
 
+it('blocks an invalid spell selection and confirms a legal target without duplicating the command', () => {
+  vi.advanceTimersByTime(600)
+  sendState({ mode: 'map', turn: true }, env)
+  const command = env.runtime._vcmiMobileCommand
+  const confirmTarget = () =>
+    root.querySelector('[data-ui="target-picker-confirm"]')
+  const unavailable = {
+    ...sampleBattleState,
+    spellTargeting: true,
+    selectedSpell: 'Projectile magique',
+    battleCells: [
+      { hex: 12, x: sampleAlly.x, y: sampleAlly.y, spellTarget: false },
+      { hex: 25, x: sampleEnemy.x, y: sampleEnemy.y, spellTarget: false },
+    ],
+  }
+  sendState(unavailable, env)
+  root.querySelector('[data-ui="targets"]').click()
+  expect(confirmTarget().disabled).toBe(true)
+  command.mockClear()
+  confirmTarget().click()
+  expect(command).not.toHaveBeenCalled()
+  expect(root.dataset.targetPicker).toBe('true')
+
+  sendState(
+    {
+      ...unavailable,
+      battleCells: [
+        unavailable.battleCells[0],
+        { ...unavailable.battleCells[1], spellTarget: true },
+      ],
+    },
+    env,
+  )
+  expect(confirmTarget().disabled).toBe(true)
+  const targetSelect = root.querySelector('[data-target-select]')
+  targetSelect.value = '620,260'
+  targetSelect.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(confirmTarget().disabled).toBe(false)
+  expect(root.querySelector('[data-target-select]').value).toBe('620,260')
+  const legalConfirmation = confirmTarget()
+  legalConfirmation.click()
+  legalConfirmation.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
+  expect(root.dataset.targetPicker).toBeUndefined()
+})
+
 it('discards a queued stance when a spell cancellation crosses a round boundary', () => {
   const manualBattle = { ...sampleBattleState, round: 3 }
   sendState({ ...manualBattle, spellTargeting: true }, env)

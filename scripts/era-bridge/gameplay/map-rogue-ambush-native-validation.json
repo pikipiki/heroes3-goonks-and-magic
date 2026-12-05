@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
+    "web/mobile.mjs": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
     "web/recruitment-view.css": "896dfbeb94bca619f3feb97b38d7d1903d6004925775b0d29804da6029878def",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1360,5 +1360,27 @@
     "fixtureFactionsChecked": 10,
     "fixtureLongestConstructionChainSteps": 26,
     "matchingScreenshots": 24
+  },
+  "battleTargetPickerFrontendRevalidation": {
+    "scope": "Frontend removal of the unused battle-targets sheet canvas and its close dispatch. The active target picker retains its original action and layout.",
+    "previousSourceSha256": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
+    "sourceSha256": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
+    "browserRunner": "work/browser-tests/battle-target-picker-native-e2e.mjs",
+    "browserRunnerSha256": "d4468940782326b51d1b3ebe9469550ea2ed640edf0d9e0bdfdd254eb9798eeb",
+    "packagedEngineSha256": "2ccd4d0c9e0e9b0b0ace2fbda49eff5abb92c2599dace186b71b2d671a6e44cf",
+    "currentChecks": [
+      "Chromium en portrait",
+      "WebKit fr landscape",
+      "Legal spell target and one debit of five mana"
+    ],
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true,
+      "referenceResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "method": "The replay waits for any pending continuation dialog before moving to the next visit. The full JSON result matches the reference source replay."
+    }
   }
 }

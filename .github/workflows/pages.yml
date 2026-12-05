@@ -85,7 +85,7 @@ jobs:
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: npm test && npm run prepare:web && npm run build:web && npm run verify:web
       - name: Verify the packaged game in Chromium and WebKit
-        timeout-minutes: 12
+        timeout-minutes: 15
         env:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
@@ -106,6 +106,8 @@ jobs:
           node work/browser-tests/hero-spellbook-native-e2e.mjs
           BROWSER=chromium node work/browser-tests/town-construction-native-e2e.mjs
           BROWSER=webkit node work/browser-tests/town-construction-native-e2e.mjs
+          BROWSER=chromium node work/browser-tests/battle-target-picker-native-e2e.mjs
+          BROWSER=webkit node work/browser-tests/battle-target-picker-native-e2e.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
