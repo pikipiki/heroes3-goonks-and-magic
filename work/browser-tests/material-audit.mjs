@@ -39,6 +39,8 @@ export async function finishMatrixTransitions(page, screen) {
     boundary = '.mobile-sheet:has(.army-panel):visible'
   } else if (screen.startsWith('hero-exchange-split-')) {
     boundary = '.hero-exchange-page:visible'
+  } else if (screen.startsWith('battle-inspection-')) {
+    boundary = '.MuiModal-root:has(.battle-inspection-help):visible'
   } else {
     return
   }
@@ -65,6 +67,11 @@ const stableScreenRoots = {
   hall: '.hall-layout',
   'mage-guild': '.mobile-mage-guild',
   blacksmith: '.town-service[data-kind=blacksmith]',
+}
+
+async function focusInspectionTitle(page, heading) {
+  await page.keyboard.press('Tab')
+  await heading.evaluate((title) => title.focus({ preventScroll: true }))
 }
 
 export async function prepareStableMatrixCapture(
@@ -115,6 +122,8 @@ export async function prepareStableMatrixCapture(
   }
   await page.mouse.move(0, 0)
   await finishMatrixTransitions(page, screen)
+  if (hasActiveHeading && screen.startsWith('battle-inspection-'))
+    await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
     async ({ focusedHeading, resetModalScroll }) => {
       const detail = {
