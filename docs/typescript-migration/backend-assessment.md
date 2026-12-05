@@ -108,6 +108,8 @@ La suppression d’une partie pendant la réservation d’une autre rend une ré
 
 `7655ce7` maintient la première réservation d’invitation en attente dans le stockage. La même demande reçue pendant cette écriture renvoie un report et la place durable reste unique. La deuxième suppression du même match arrive avant la fin de la première. Les deux demandes réussissent et partagent un seul nettoyage de la sauvegarde. **59 tests passent sous Linux et Node 22**, avec **100 % des lignes, 96,47 % des branches et 95,75 % des fonctions**. Le pool atteint 94,04 % des branches. [CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47501382544).
 
+Le parcours d’une création solo révélait un rejet 503 après écriture du registre. `6eaa2a0` autorise la place humaine unique lorsque le pool connaît la composition. Le test vérifie l’accès de l’hôte, les données de présence, le rejeu de création et la restauration de la place au redémarrage, sans lancer un moteur pour un aperçu. Une configuration sans place reste invalide et l’ancien serveur exige deux places. Les 60 tests Linux passent. Le relevé atteint 100 % des lignes, 96,39 % des branches et 95,75 % des fonctions. [CI du relais corrigé](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47503223491).
+
 ## Scénarios de non régression backend
 
 - Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.
