@@ -59,8 +59,9 @@ it('sends navigation commands and closes the book', () => {
 
 it('remembers the last successful spell per hero and reuses it', async () => {
   const book = mount()
-  expect(book.spellbook.reuseLast()).toBe(false)
+  const reuse = () => book.panel.querySelector('[data-reuse]')
   book.spellbook.update(bookState())
+  expect(reuse().disabled).toBe(true)
   book.click('[data-cast-spell]')
   expect(book.command).toHaveBeenLastCalledWith(49, 15)
   book.spellbook.update({
@@ -69,22 +70,19 @@ it('remembers the last successful spell per hero and reuses it', async () => {
     heroMana: 20,
     spellTargeting: true,
   })
-  expect(book.spellbook.lastSpell()).toBeNull()
   book.spellbook.update({ mode: 'battle', heroId: 7, heroMana: 15 })
-  expect(book.spellbook.lastSpell()).toMatchObject({ id: 15, cost: 5, hero: 7 })
-  expect(book.spellbook.lastSpell({ heroName: 'x' })).toBeNull()
-  expect(book.spellbook.lastSpell({})).toBeNull()
-  expect(book.spellbook.lastSpell(null)).toBeNull()
+  book.spellbook.update(bookState({ heroId: 8 }))
+  expect(reuse().disabled).toBe(true)
   book.spellbook.update(bookState({}, { mana: 15 }))
-  const reuse = book.panel.querySelector('[data-reuse]')
-  expect(reuse.disabled).toBe(false)
-  expect(reuse.textContent).toMatch(/Magic <Arrow>\s*5 mana/)
-  reuse.click()
+  expect(reuse().disabled).toBe(false)
+  expect(reuse().textContent).toMatch(/Magic <Arrow>\s*5 mana/)
+  reuse().click()
   expect(book.command).toHaveBeenLastCalledWith(49, 15)
   book.spellbook.update({ mode: 'map' })
-  expect(book.spellbook.reuseLast({ heroId: 7 })).toBe(true)
   book.spellbook.update(bookState({}, { mana: 16 }))
   await flush()
+  expect(book.command).toHaveBeenCalledTimes(2)
+  reuse().click()
   expect(book.command).toHaveBeenLastCalledWith(49, 15)
   expect(book.command).toHaveBeenCalledTimes(3)
 })
@@ -102,13 +100,14 @@ it('drops a pending spell after cancellation, hero change or reopening without d
     heroMana: 1,
   })
   book.spellbook.update({ mode: 'battle', heroId: 7, heroMana: 1 })
-  expect(book.spellbook.lastSpell()).toBeNull()
   book.spellbook.update(bookState())
+  expect(book.panel.querySelector('[data-reuse]').disabled).toBe(true)
   book.click('[data-cast-spell]')
   book.spellbook.update({ mode: 'battle', heroId: 7 })
   book.spellbook.update(bookState())
   book.spellbook.update({ mode: 'battle', heroId: 7, heroMana: 0 })
-  expect(book.spellbook.lastSpell()).toBeNull()
+  book.spellbook.update(bookState())
+  expect(book.panel.querySelector('[data-reuse]').disabled).toBe(true)
 })
 
 function rememberAdventureSpell(book) {
@@ -133,11 +132,6 @@ function rememberAdventureSpell(book) {
 it('navigates context, school and page to reach the remembered spell', async () => {
   const book = mount()
   rememberAdventureSpell(book)
-  expect(book.spellbook.lastSpell()).toMatchObject({
-    page: 2,
-    school: 0,
-    combatSpells: false,
-  })
   const other = [spells[1]]
   book.spellbook.update(
     bookState({}, { inCombat: false, combatSpells: true, spells: other }),
@@ -189,15 +183,12 @@ it('abandons a reuse when the spell is unavailable and guards the reuse button',
   inject(book.panel, { 'data-reuse': '' })
   book.spellbook.update(bookState({}, { readOnly: true }))
   inject(book.panel, { 'data-reuse': '' })
-  expect(book.spellbook.reuseLast()).toBe(true)
   book.spellbook.update({ mode: 'battle', heroId: 7, spellTargeting: true })
   book.spellbook.update(bookState({}, { mana: 1 }))
-  expect(book.spellbook.reuseLast()).toBe(true)
-  book.spellbook.update({ mode: 'map', heroId: 7 })
-  book.spellbook.update(bookState({}, { mana: 1 }))
-  expect(book.spellbook.reuseLast()).toBe(true)
+  expect(book.panel.querySelector('[data-reuse]').disabled).toBe(true)
   book.spellbook.update({ mode: 'map', heroId: 7 })
   book.spellbook.update(bookState({}, { readOnly: true }))
+  expect(book.panel.querySelector('[data-reuse]')).toBeNull()
   await flush()
   expect(book.command).toHaveBeenCalledTimes(1)
   const fresh = mount()
@@ -205,7 +196,7 @@ it('abandons a reuse when the spell is unavailable and guards the reuse button',
   expect(fresh.command).not.toHaveBeenCalled()
 })
 
-it('covers combat-context reuse, cleared reuses and pending reuse without mana', async () => {
+it('clears combat-context reuse on close and disables it without mana', async () => {
   const book = mount()
   book.spellbook.update(
     bookState(
@@ -223,8 +214,13 @@ it('covers combat-context reuse, cleared reuses and pending reuse without mana',
   )
   book.click('[data-reuse]')
   expect(book.command).toHaveBeenLastCalledWith(70, 1)
+  book.spellbook.update(
+    bookState(
+      {},
+      { inCombat: false, combatSpells: true, school: 0, spells: [spells[0]] },
+    ),
+  )
   book.spellbook.update({ mode: 'battle', heroId: 7 })
-  expect(book.spellbook.reuseLast()).toBe(true)
   book.spellbook.update(
     bookState(
       {},
@@ -234,8 +230,8 @@ it('covers combat-context reuse, cleared reuses and pending reuse without mana',
   book.spellbook.update({ mode: 'map', heroId: 7 })
   await flush()
   book.spellbook.update({ mode: 'battle', heroId: 7 })
-  expect(book.spellbook.reuseLast()).toBe(true)
   book.spellbook.update(bookState({}, { mana: 1 }))
+  expect(book.panel.querySelector('[data-reuse]').disabled).toBe(true)
   await flush()
   book.click('[data-spell="30"]')
   inject(book.panel, { 'data-cast-spell': '' })

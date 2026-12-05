@@ -19,7 +19,7 @@ const icon = spell => `<span class="spell-symbol" aria-hidden="true"><img class=
 export function createMobileSpellbook({root,command}){
  warmSpellIcons();
  const panel=document.createElement('section');panel.className='mobile-spellbook';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Spellbook');root.querySelector('.mobile-play').append(panel);
- let signature='',state={},book={},pending=null,reusing=null,pendingReuse=false,navigation=null,selected=null;const used=new Map();
+ let signature='',state={},book={},pending=null,reusing=null,navigation=null,selected=null;const used=new Map();
  const scrollBook=createSpellScroll(command);
  const hero=()=>state.heroId??state.heroName??'current';
  function choose(spell){if(pending||book.readOnly)return;pending={...spell,hero:hero(),mana:book.mana,school:book.school,page:spell.nativePage??book.page,combatSpells:book.combatSpells};reusing=null;scrollBook.choose(spell,()=>command(49,spell.id));}
@@ -93,12 +93,10 @@ export function createMobileSpellbook({root,command}){
   // Keep the candidate through battle snapshots; reopening without a mana debit
   // confirms cancellation and must not replace the last successfully used spell.
   if(pending&&(hero()!==pending.hero||(next.mode==='spellbook'&&!wasBook)||!['spellbook','battle'].includes(next.mode)))pending=null;
-  if(!['spellbook','battle'].includes(next.mode)||(next.mode==='battle'&&next.spellTargeting))pendingReuse=false;
   panel.hidden=next.mode!=='spellbook';if(panel.hidden){signature='';reusing=null;selected=null;scrollBook.reset();return;}
   book=scrollBook.accept(next.spellbook||{},hero());const previous=used.get(hero());
-  if(!wasBook&&pendingReuse){pendingReuse=false;if(previous&&!book.readOnly&&book.mana>=previous.cost)reusing={...previous};}
   const key=JSON.stringify([book,previous,reusing]);if(key===signature)return;signature=key;
   render();
   if(reusing)queueMicrotask(advanceReuse);
- },get active(){return !panel.hidden;},lastSpell(nextState=state){const key=nextState?.heroId??nextState?.heroName??'current';return used.get(key)||null;},reuseLast(nextState=state){const key=nextState?.heroId??nextState?.heroName??'current';const previous=used.get(key);if(!previous)return false;pendingReuse=true;return true;}};
+ },get active(){return !panel.hidden;}};
 }
