@@ -98,6 +98,8 @@ Sur `b8ffacb`, 55 tests Node 22 réussissent sous Linux sans privilèges root. L
 
 Sur `50da874`, les 56 tests passent en Node 22 sous Linux sans privilèges root. Les huit modules atteignent 100 % des lignes, 95,97 % des branches et 95,75 % des fonctions. Un conflit d’écriture lors de la réservation d’une place par invitation préserve le registre, laisse la partie disponible et permet de rejouer le même identifiant. Le pool atteint 93,32 % des branches.
 
+Sur `d7b798f`, deux connexions à la même place restent comptées comme un joueur. La première déconnexion préserve la présence. La dernière la retire et autorise la suppression de la partie. Les 56 tests passent lors des deux exécutions Linux et sur GitHub Actions. Les deux relevés Node 22 donnent 100 % des lignes, 95,75 % des fonctions et entre 95,79 % et 96,07 % des branches sur les huit modules. Les branches asynchrones varient entre les passages. [Vérification du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47493442450).
+
 Les étapes restantes de B00 portent sur les branches de transport et de fin de processus non exercées. La mise en place des ports TypeScript et la séparation de la composition attendent la clôture des portes du plan.
 
 ## Scénarios de non régression backend

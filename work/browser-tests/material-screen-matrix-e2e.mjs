@@ -65,6 +65,20 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert.equal(bounds.commander.height,bounds.tabs.height,'Commander and army navigation share a height');
     assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
    }
+   if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
+    const overview=p.locator('.ui-creature-overview');
+    const [frame,stage,facts,narrative]=await Promise.all([
+     overview.boundingBox(),
+     overview.locator('.creature-stage canvas').boundingBox(),
+     overview.locator('.creature-facts').boundingBox(),
+     overview.locator('.creature-narrative').boundingBox(),
+    ]);
+    assert(frame&&stage&&facts&&narrative,'Creature artwork and details are visible');
+    assert(stage.x+stage.width<=facts.x+1,'The animated portrait sits beside the stats');
+    assert(narrative.y>=facts.y+facts.height-1,'The stats sit above the scrollable description');
+    assert(stage.height>=frame.height-18,'The landscape portrait uses the full height of its column');
+    if(viewport.width>=844)assert(stage.width>=320,'Landscape restores the reference width of the creature portrait');
+   }
    if(!before&&entry[0]==='commander'){
     const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),description=panel.locator('.dialog-choice-description'),descBox=await description.boundingBox(),panelBox=await panel.boundingBox();
     assert(image&&descBox&&panelBox,'Commander artwork and description are visible');

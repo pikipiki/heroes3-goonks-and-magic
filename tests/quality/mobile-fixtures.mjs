@@ -170,3 +170,53 @@ export function sendState(detail, env) {
     env.runFrame(48)
   }
 }
+
+export const sampleMapState = {
+  mode: 'map',
+  turn: true,
+  heroId: 1,
+  heroName: 'Catherine',
+  hasPath: true,
+  pathTurns: 2,
+  turnRemainingMs: 125000,
+  resources: [10, 5, 10, 2, 2, 2, 5000],
+  heroes: [
+    {
+      index: 0,
+      name: 'Catherine',
+      movement: 1200,
+      maxMovement: 1500,
+      selected: true,
+    },
+    {
+      index: 1,
+      name: 'Orrin',
+      movement: 800,
+      maxMovement: 1500,
+      selected: false,
+    },
+  ],
+  towns: [
+    { index: 0, name: 'Steadwick' },
+    { index: 1, name: 'Brettonia' },
+  ],
+  exchangePartners: [
+    { id: 2, name: 'Orrin' },
+    { id: 3, name: 'Valeska' },
+  ],
+  mapOverview: {
+    view: { x: 6, y: 6, w: 598, h: 550 },
+    rect: { x: 610, y: 26, w: 144, h: 144 },
+    viewport: { x: 24, y: 36, w: 48, h: 36 },
+    width: 144,
+    height: 144,
+    level: 0,
+  },
+  armies: [
+    {
+      id: 1,
+      name: 'Catherine',
+      slots: [{ id: 1, name: 'Pikeman', count: 10, icon: 'pikeman.png' }],
+    },
+  ],
+}

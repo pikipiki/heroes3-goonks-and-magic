@@ -1,0 +1,131 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { setMapTwoClicks } from '../../web/map-click-preferences.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  installMobileEnv,
+  sampleMapState,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv({ language: 'fr' })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 390, 844)
+  setElementSize(root.querySelector('.mobile-top'), 390, 48)
+  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
+  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  vi.advanceTimersByTime(500)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  env.restore()
+  document.body.innerHTML = ''
+})
+
+function tapMap(clientX = 120, clientY = 180) {
+  const scene = root.querySelector('#mobile-scene')
+  scene.setPointerCapture = vi.fn()
+  for (const type of ['pointerdown', 'pointerup']) {
+    const pointer = new MouseEvent(type, {
+      clientX,
+      clientY,
+      bubbles: true,
+    })
+    Object.defineProperty(pointer, 'pointerId', { value: 1 })
+    scene.dispatchEvent(pointer)
+  }
+}
+
+it.each([
+  ['the same hero on the same turn', {}, 0, true],
+  ['a different hero', { heroId: 7 }, 0, false],
+  ['the opponent’s turn', { turn: false }, 0, false],
+  ['leaving the map before confirmation', { mode: 'town' }, 0, false],
+  ['an expired request', {}, 1501, false],
+])('uses a delayed map path only for %s', (reason, state, delay, moves) => {
+  setMapTwoClicks(false)
+  const initial = { ...sampleMapState, hasPath: false }
+  sendState(initial, env)
+  const command = env.runtime._vcmiMobileCommand
+  const pointer = env.runtime._vcmiMobilePointer
+  command.mockClear()
+  pointer.mockClear()
+
+  tapMap()
+  expect(pointer).toHaveBeenLastCalledWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  vi.advanceTimersByTime(delay)
+  sendState({ ...initial, ...state, hasPath: true }, env)
+  if (moves) {
+    expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+  } else {
+    expect(command).not.toHaveBeenCalled()
+    sendState({ ...initial, hasPath: true }, env)
+    expect(command).not.toHaveBeenCalled()
+  }
+})
+
+it('drops an unconfirmed map move when the player switches to double-click mode', () => {
+  setMapTwoClicks(false)
+  const initial = { ...sampleMapState, hasPath: false }
+  sendState(initial, env)
+  const command = env.runtime._vcmiMobileCommand
+  const pointer = env.runtime._vcmiMobilePointer
+  command.mockClear()
+  pointer.mockClear()
+
+  tapMap()
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([4])
+  setMapTwoClicks(true)
+  sendState({ ...initial, hasPath: true }, env)
+  expect(command).not.toHaveBeenCalled()
+
+  tapMap()
+  expect(command).not.toHaveBeenCalled()
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([4, 4])
+  tapMap()
+  expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+  setMapTwoClicks(false)
+})
+
+it.each([120, 200])(
+  'confirms a preview only on the same tile at x=%i',
+  (targetX) => {
+    setMapTwoClicks(true)
+    const command = env.runtime._vcmiMobileCommand
+    const pointer = env.runtime._vcmiMobilePointer
+    const initial = { ...sampleMapState, hasPath: false }
+    sendState(initial, env)
+    command.mockClear()
+    pointer.mockClear()
+    tapMap()
+    sendState({ ...initial, hasPath: true }, env)
+    expect(command).not.toHaveBeenCalled()
+    tapMap(targetX)
+    if (targetX === 120) {
+      expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+    } else {
+      expect(command).not.toHaveBeenCalled()
+      expect(pointer.mock.calls.map((call) => call[2])).toEqual([4, 4])
+      expect(pointer.mock.calls[0][0]).not.toBe(pointer.mock.calls[1][0])
+    }
+    setMapTwoClicks(false)
+  },
+)

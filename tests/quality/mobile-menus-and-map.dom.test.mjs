@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { setMapTwoClicks } from '../../web/map-click-preferences.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
+  sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
@@ -93,56 +93,6 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   expect(root.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
 })
 
-const sampleMapState = {
-  mode: 'map',
-  turn: true,
-  heroId: 1,
-  heroName: 'Catherine',
-  hasPath: true,
-  pathTurns: 2,
-  turnRemainingMs: 125000,
-  resources: [10, 5, 10, 2, 2, 2, 5000],
-  heroes: [
-    {
-      index: 0,
-      name: 'Catherine',
-      movement: 1200,
-      maxMovement: 1500,
-      selected: true,
-    },
-    {
-      index: 1,
-      name: 'Orrin',
-      movement: 800,
-      maxMovement: 1500,
-      selected: false,
-    },
-  ],
-  towns: [
-    { index: 0, name: 'Steadwick' },
-    { index: 1, name: 'Brettonia' },
-  ],
-  exchangePartners: [
-    { id: 2, name: 'Orrin' },
-    { id: 3, name: 'Valeska' },
-  ],
-  mapOverview: {
-    view: { x: 6, y: 6, w: 598, h: 550 },
-    rect: { x: 610, y: 26, w: 144, h: 144 },
-    viewport: { x: 24, y: 36, w: 48, h: 36 },
-    width: 144,
-    height: 144,
-    level: 0,
-  },
-  armies: [
-    {
-      id: 1,
-      name: 'Catherine',
-      slots: [{ id: 1, name: 'Pikeman', count: 10, icon: 'pikeman.png' }],
-    },
-  ],
-}
-
 it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   sendState(sampleMapState, env)
 
@@ -212,76 +162,6 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   window.dispatchEvent(new Event('focus'))
   vi.advanceTimersByTime(600)
 })
-
-function tapMap(clientX = 120, clientY = 180) {
-  const scene = root.querySelector('#mobile-scene')
-  scene.setPointerCapture = vi.fn()
-  for (const type of ['pointerdown', 'pointerup']) {
-    const pointer = new MouseEvent(type, {
-      clientX,
-      clientY,
-      bubbles: true,
-    })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    scene.dispatchEvent(pointer)
-  }
-}
-
-it.each([
-  ['the same hero on the same turn', {}, 0, true],
-  ['a different hero', { heroId: 7 }, 0, false],
-  ['the opponent’s turn', { turn: false }, 0, false],
-  ['an expired request', {}, 1501, false],
-])('uses a delayed map path only for %s', (reason, state, delay, moves) => {
-  setMapTwoClicks(false)
-  const initial = { ...sampleMapState, hasPath: false }
-  sendState(initial, env)
-  const command = env.runtime._vcmiMobileCommand
-  const pointer = env.runtime._vcmiMobilePointer
-  command.mockClear()
-  pointer.mockClear()
-
-  tapMap()
-  expect(pointer).toHaveBeenLastCalledWith(
-    expect.any(Number),
-    expect.any(Number),
-    4,
-  )
-  expect(command).not.toHaveBeenCalled()
-
-  vi.advanceTimersByTime(delay)
-  sendState({ ...initial, ...state, hasPath: true }, env)
-  if (moves) {
-    expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
-  } else {
-    expect(command).not.toHaveBeenCalled()
-  }
-})
-
-it.each([120, 200])(
-  'confirms a preview only on the same tile at x=%i',
-  (targetX) => {
-    setMapTwoClicks(true)
-    const command = env.runtime._vcmiMobileCommand
-    const pointer = env.runtime._vcmiMobilePointer
-    const initial = { ...sampleMapState, hasPath: false }
-    sendState(initial, env)
-    command.mockClear()
-    pointer.mockClear()
-    tapMap()
-    sendState({ ...initial, hasPath: true }, env)
-    expect(command).not.toHaveBeenCalled()
-    tapMap(targetX)
-    if (targetX === 120) {
-      expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
-    } else {
-      expect(command).not.toHaveBeenCalled()
-      expect(pointer.mock.calls.map((call) => call[2])).toEqual([4, 4])
-      expect(pointer.mock.calls[0][0]).not.toBe(pointer.mock.calls[1][0])
-    }
-    setMapTwoClicks(false)
-  },
-)
 
 it('ends only the active turn and restores the map from the world view', () => {
   const command = env.runtime._vcmiMobileCommand

@@ -74,7 +74,7 @@
     "web/ui/construction-layout.css": "f5ea45b183908f4133e893c9cdbb58e0423ec88b1f3dba16efc9a4bc066b5f95",
     "web/ui/contracts.mjs": "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e",
     "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26",
-    "web/ui/creature-overview.css": "485c9573a21dc93d8650ec60e6bfa8b2a9558bc6b0a6a320b3a459d259f4124e",
+    "web/ui/creature-overview.css": "11f0b53d7fa128f10f9f577f2fe591cbb81bd96b11e226b1335a605017991d8b",
     "web/ui/creature-overview.mjs": "0a7a25713b66b25b544f940ef320a322be505b52d4ee8189a602f9bb01114341",
     "web/ui/kingdom-chrome.mjs": "6cd43a71046f9a48151dd1f5faf6349ec56cb77fbcd000c23c404ca7dfa137c0",
     "web/ui/material-components.css": "bd674e00b4745d4ee97049e6a39a34d9a45dea72bd13e51d8b4eb37df83d5069",
@@ -1381,6 +1381,28 @@
       "passed": true,
       "referenceResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
       "method": "The replay waits for any pending continuation dialog before moving to the next visit. The full JSON result matches the reference source replay."
+    }
+  },
+  "creatureInspectionLayoutRevalidation": {
+    "scope": "Frontend landscape layout for creature inspection. The animation uses the full height of its column, and the stats sit above its narrative. Recruitment purchase layout and native gameplay have separate checks.",
+    "previousSourceSha256": "485c9573a21dc93d8650ec60e6bfa8b2a9558bc6b0a6a320b3a459d259f4124e",
+    "sourceSha256": "11f0b53d7fa128f10f9f577f2fe591cbb81bd96b11e226b1335a605017991d8b",
+    "currentVisualProof": {
+      "comparisonSource": "7e7633ea31754d40959fa16eceb2ac69b747164f",
+      "browserRunner": "work/browser-tests/material-screen-matrix-e2e.mjs",
+      "browserRunnerSha256": "f4b9e52654b3855560310cdce919f71a9ca1233c8b906453f0086be50d37c917",
+      "fixtureCases": 64,
+      "realCreaturePairs": 16,
+      "maximumReductionCssPixels": 2,
+      "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d"
+    },
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
+      "method": "Waited for continuation before new minimap visits as in battleTargetPickerFrontendRevalidation. The full JSON result matches the reference source replay.",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true
     }
   }
 }
