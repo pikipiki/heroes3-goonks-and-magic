@@ -233,3 +233,9 @@ Le scénario vérifie aussi le refus `400` d’un contenu JSON `null` et d’une
 | `server.mjs:67`, col. 69–76 | `: false` dans le choix du sous-protocole. La mise à niveau refuse déjà les demandes qui ne proposent pas `binary`, avant `handleUpgrade`. |
 
 Les quatre entrées demeurent incluses. Le rapport n’atteint pas le seuil strict de B00. Poursuivre la caractérisation des frontières actives avant tout nettoyage de branche ou évolution de l’outil de mesure.
+
+### B00 Ordre des sauvegardes lors de l’arrêt
+
+Une archive de `c278cf2` sous Node 22.11 reproduit les quatre plages à zéro et les **100 tests** réussis. Le nouveau test suspend l’acquittement de la première sauvegarde avec une promesse contrôlée. Il attend la sortie du processus de jeu fictif, vérifie qu’une seule écriture a été lancée, puis acquitte la révision 1. La révision 2 reprend les octets du checkpoint actualisé et le superviseur rend le statut de sortie attendu.
+
+Les **101 tests** réussissent. C8 couvre 1 531 lignes et instructions sur 1 531, 93 fonctions sur 93 et **1 251 branches sur 1 255**, avec les quatre mêmes plages à zéro. Journaux `/tmp/goonk-dec6-relay-exact-c8.log` et `/tmp/goonk-dec6-relay-shutdown-final.log`, détails `/tmp/goonk-dec6-relay-shutdown-coverage/coverage-final.json`. Le delta du relais est limité à `test/native-match.test.mjs`. La [CI de `c278cf2`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47568886610) a confirmé le sous-lot précédent. B00 reste ouvert et les prochains lots backend attendent les portes qualité.
