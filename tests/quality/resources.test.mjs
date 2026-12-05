@@ -34,6 +34,10 @@ function createFakeElement(tagName) {
     replaceChildren(...nodes) {
       children.splice(0, children.length, ...nodes);
     },
+    replaceChild(next, previous) {
+      expect(children).toContain(previous);
+      children.splice(children.indexOf(previous), 1, next);
+    },
     append(...nodes) {
       children.push(...nodes);
     },
@@ -111,7 +115,7 @@ describe('resources helpers', () => {
 });
 
 describe('renderResources', () => {
-  it('hides incomplete resource snapshots and renders, updates, and falls back on image error', () => {
+  it('renders only the resource icon or its fallback and keeps the quantity on image error', () => {
     vi.stubGlobal('document', {createElement: createFakeElement});
     const container = createFakeElement('div');
     expect(renderResources(container, [1, 2, 3])).toBe(false);
@@ -128,17 +132,27 @@ describe('renderResources', () => {
     expect(container.children).toHaveLength(9);
     expect(container.children[2].lastElementChild.textContent).toBe('150k');
     expect(container.children[6].lastElementChild.textContent).toContain('250');
-    expect(container.children[7].children[0].src).toBe('blob:mithril');
-    expect(container.children[8].children[0].hidden).toBe(true);
-    expect(container.children[8].children[1].hidden).toBe(false);
+    const mithril = container.children[7];
+    const dust = container.children[8];
+    const [image, quantity] = mithril.children;
+    expect(mithril.children).toHaveLength(2);
+    expect(image.src).toBe('blob:mithril');
+    expect(dust.children).toHaveLength(2);
+    expect(dust.children[0].textContent).toBe('Poussière');
+    expect(dust.children[0].className).toBe('resource-name');
 
-    container.children[7].children[0].onerror();
-    expect(container.children[7].children[0].hidden).toBe(true);
-    expect(container.children[7].children[1].hidden).toBe(false);
+    image.onerror();
+    expect(mithril.children).toHaveLength(2);
+    expect(mithril.children).not.toContain(image);
+    expect(mithril.children[0].textContent).toBe('Mithril');
+    expect(mithril.lastElementChild).toBe(quantity);
 
     const firstChildRef = container.children[0];
-    expect(renderResources(container, values, metadata)).toBe(true);
+    const updatedValues = values.map((value, index) => index === 7 ? 8 : value);
+    expect(renderResources(container, updatedValues, metadata)).toBe(true);
     expect(container.children[0]).toBe(firstChildRef);
+    expect(mithril.lastElementChild).toBe(quantity);
+    expect(quantity.textContent).toBe('8');
 
     localeSession.language = 'en';
     vi.stubGlobal('window', undefined);

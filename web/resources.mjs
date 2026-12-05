@@ -37,6 +37,13 @@ export function formatResourceCost(values,metadata=[]){
  if(!Array.isArray(values))return '';
  return resourceDescriptors(values,metadata).filter(r=>r.value!==0).map(r=>`${r.value} ${r.baseline?r.name.toLocaleLowerCase('fr-FR'):r.name}`).join(' · ');
 }
+function resourceName(name){
+ const fallback=document.createElement('span');
+ fallback.className='resource-name';
+ fallback.textContent=name;
+ fallback.setAttribute('aria-hidden','true');
+ return fallback;
+}
 export function renderResources(container,values,metadata=[],{assets=globalThis.window?.goonkAssetURLs||[]}={}){
  if(!Array.isArray(values)||values.length<RESOURCE_TYPES.length){container.hidden=true;return false;}
  const rows=resourceDescriptors(values,metadata).map(r=>({...r,url:resourceIconURL(r,assets)}));
@@ -46,10 +53,12 @@ export function renderResources(container,values,metadata=[],{assets=globalThis.
   container.replaceChildren();
   for(const row of rows){
    const item=document.createElement('span');item.className='mobile-resource';item.dataset.resource=row.key;item.dataset.resourceId=String(row.id);item.setAttribute('role','listitem');
-   const image=document.createElement('img');image.alt='';image.width=22;image.height=20;image.hidden=!row.url;if(row.url)image.src=row.url;
-   const fallback=document.createElement('span');fallback.className='resource-name';fallback.textContent=row.name;fallback.hidden=Boolean(row.url);fallback.setAttribute('aria-hidden','true');
-   image.onerror=()=>{image.hidden=true;fallback.hidden=false;};
-   const number=document.createElement('span');number.className='resource-quantity';number.setAttribute('aria-hidden','true');item.append(image,fallback,number);container.append(item);
+   if(row.url){
+    const image=document.createElement('img');image.alt='';image.width=22;image.height=20;
+    image.onerror=()=>{image.onerror=null;item.replaceChild(resourceName(row.name),image);};
+    item.append(image);image.src=row.url;
+   }else item.append(resourceName(row.name));
+   const number=document.createElement('span');number.className='resource-quantity';number.setAttribute('aria-hidden','true');item.append(number);container.append(item);
   }
   container.dataset.resourceSignature=signature;
  }

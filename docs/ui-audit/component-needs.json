@@ -3440,7 +3440,7 @@
       "needs": [
         "resources"
       ],
-      "sourceSHA256": "0b86d460bb1f0191ad6bcf6a79530851c2640bd4279eec5855b37ef6a2e0b6b2",
+      "sourceSHA256": "be492fe7898c3cb8706c013c5bc1e574c4c63521e7402417229cf6cd59bbe5d2",
       "evidence": [
         {
           "line": 7,
@@ -3459,20 +3459,20 @@
           "excerpt": "export function formatResourceCost(values,metadata=[]){"
         },
         {
-          "line": 40,
+          "line": 41,
+          "excerpt": "const fallback=document.createElement('span');"
+        },
+        {
+          "line": 47,
           "excerpt": "export function renderResources(container,values,metadata=[],{assets=globalThis.window?.goonkAssetURLs||[]}={}){"
         },
         {
-          "line": 48,
+          "line": 55,
           "excerpt": "const item=document.createElement('span');item.className='mobile-resource';item.dataset.resource=row.key;item.dataset.resourceId=String(row.id);item.setAttribute('role','listitem')"
         },
         {
-          "line": 49,
-          "excerpt": "const image=document.createElement('img');image.alt='';image.width=22;image.height=20;image.hidden=!row.url;if(row.url)image.src=row.url;"
-        },
-        {
-          "line": 50,
-          "excerpt": "const fallback=document.createElement('span');fallback.className='resource-name';fallback.textContent=row.name;fallback.hidden=Boolean(row.url);fallback.setAttribute('aria-hidden',"
+          "line": 57,
+          "excerpt": "const image=document.createElement('img');image.alt='';image.width=22;image.height=20;"
         }
       ],
       "review": "source-reviewed"

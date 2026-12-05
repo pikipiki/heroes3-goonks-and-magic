@@ -153,7 +153,7 @@
  #mobile-app[data-mode=battle] .battle-team-actions button{min-width:96px}
 }
 
-.mobile-resource img[hidden],.mobile-resource .resource-name[hidden]{display:none}.resource-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--ui-type-resource);line-height:20px;white-space:nowrap}
+.resource-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:var(--ui-type-resource);line-height:20px;white-space:nowrap}
 
 #mobile-app .ranged-indicator{color:#b2f5ff}
 #mobile-app .melee-indicator{color:#ff6b6b}

@@ -6,7 +6,12 @@ import { silenceTestAudio } from './silent-audio.mjs'
 const requireQualityPackage = createRequire(
   new URL('../../tests/quality/package.json', import.meta.url),
 )
-const { chromium } = requireQualityPackage('playwright')
+const { chromium, webkit } = requireQualityPackage('playwright')
+const browserName = process.env.TEST_BROWSER || 'chromium'
+const engines = { chromium, webkit }
+const engine = engines[browserName]
+assert(engine, `Unsupported browser: ${browserName}`)
+const language = process.env.UI_LANGUAGE || 'en'
 const scenario = '000 - Spellbook verification'
 const fixture = execFileSync('python3', [
   '-c',
@@ -35,8 +40,9 @@ sys.stdout.buffer.write(out.getvalue())
 
 const viewport = { width: 390, height: 844 }
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH,
+const browser = await engine.launch({
+  executablePath:
+    browserName === 'chromium' ? process.env.CHROME_PATH : undefined,
 })
 const page = await browser.newPage({ viewport, hasTouch: true })
 const errors = []
@@ -51,17 +57,19 @@ const command = (...argumentsList) =>
 
 async function openHero() {
   await silenceTestAudio(page)
-  await page.addInitScript(() => {
+  await page.addInitScript((selectedLanguage) => {
+    localStorage.setItem('heroes-goonk.language', selectedLanguage)
     addEventListener('goonk-state', (event) => {
       window.spellbookTestState = event.detail
     })
-  })
+  }, language)
   await page.goto(`${origin}/?mobile=1`)
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
       window.goonkSessionRecovery?.phase === 'done',
   )
+  assert.equal(await page.locator('html').getAttribute('lang'), language)
   await page.evaluate(
     (bytes) =>
       Module.FS.writeFile(
@@ -106,7 +114,7 @@ async function openHero() {
     await page
       .locator('.hero-movement-item.is-active .hero-mana')
       .textContent(),
-    `Mana ${mapMana.mana}/${mapMana.limit}`,
+    `${language === 'fr' ? 'Magie' : 'Mana'} ${mapMana.mana}/${mapMana.limit}`,
   )
   await command(55)
   await wait(
@@ -211,7 +219,7 @@ try {
   await wait(() => goonkMobileState.mode === 'map')
   assert.deepEqual(errors, [])
   console.log(
-    'PASS native spellbook equipment, portrait, landscape, categories, mana and return to map',
+    `PASS native spellbook equipment, portrait, landscape, categories, mana and return to map (${browserName}, ${language})`,
   )
 } finally {
   await browser.close()

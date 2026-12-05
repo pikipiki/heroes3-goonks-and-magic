@@ -82,7 +82,7 @@ jobs:
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
           node work/browser-tests/wog-options-stability-e2e.mjs
       - name: Compare game menu and gameplay screenshots
-        timeout-minutes: 22
+        timeout-minutes: 38
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
@@ -137,7 +137,8 @@ jobs:
             cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
           TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/tavern-army-details-native-e2e.mjs
-          node work/browser-tests/hero-spellbook-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/hero-spellbook-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/hero-spellbook-native-e2e.mjs
           BROWSER=chromium node work/browser-tests/town-construction-native-e2e.mjs
           BROWSER=webkit node work/browser-tests/town-construction-native-e2e.mjs
           BROWSER=chromium node work/browser-tests/battle-target-picker-native-e2e.mjs
