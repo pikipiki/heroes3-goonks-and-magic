@@ -43,8 +43,40 @@ export const constructionScreenCases = [
   ['town-construction-list', town],
   ['town-construction-built', limitedTown],
   ['town-construction-ready', town],
+  ['town-construction-prerequisite', town],
+  ['town-construction-prerequisite-ready', town],
   ['town-construction-unaffordable', limitedTown],
 ]
+
+async function showRequiredBuilding(
+  menu,
+  available,
+  locked,
+  followPrerequisite,
+) {
+  await available.waitFor()
+  await menu.locator('.building-locked [data-ui-accordion-summary]').tap()
+  await menu.locator('.building-locked .MuiCollapse-entered').waitFor()
+  const royalName = await locked.locator('strong').textContent()
+  const requiredName = await available.locator('strong').textContent()
+  await locked.tap()
+  assert.equal(
+    await menu.locator('.building-detail h3').textContent(),
+    royalName,
+  )
+  const prerequisite = menu
+    .page()
+    .locator(`[data-building-prerequisite="${nest.id}"]`)
+  await prerequisite.waitFor()
+  assert(await prerequisite.isEnabled())
+  if (!followPrerequisite) return
+  await prerequisite.tap()
+  assert.equal(
+    await menu.locator('.building-detail h3').textContent(),
+    requiredName,
+  )
+  assert(await menu.page().locator('[data-building-action]').isEnabled())
+}
 
 export async function showTownConstructionScreen(page, screen) {
   if (!screen.startsWith('town-construction-')) return
@@ -78,6 +110,13 @@ export async function showTownConstructionScreen(page, screen) {
     await available.tap()
     await action.waitFor()
     assert(await action.isEnabled())
+  } else if (screen.startsWith('town-construction-prerequisite')) {
+    await showRequiredBuilding(
+      menu,
+      available,
+      locked,
+      screen === 'town-construction-prerequisite-ready',
+    )
   } else {
     await locked.tap()
     await action.waitFor()

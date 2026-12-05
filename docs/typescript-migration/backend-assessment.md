@@ -131,3 +131,16 @@ Le moteur C++ n’a pas été audité en profondeur ici. Examiner un éventuel r
 Le lot `f0e4b8f` vérifie le rejeu d’une notification à la suite d’un échec transitoire. Une horloge contrôlée avance le délai de reprise de 30 secondes. Le véritable processus de test écrit la sauvegarde, le relais l’enregistre une seule fois, puis les deux tentatives portent le même siège, jour et numéro de révision. **56 tests passent avec Node 22 sous Linux**, à 100 % des lignes, 95,67 % des branches et 96,23 % des fonctions. Les branches résiduelles restent suivies en B00.
 
 Le lot `f1ae7ec` ajoute le cas d’un conflit sur l’écriture finale du registre, après le nettoyage des sauvegardes. La partie reste retirée du pool et la suppression peut être rejouée. La seconde partie conserve sa place. Les 56 tests locaux Linux réussissent, avec 100 % des lignes, 95,86 % des branches et 95,75 % des fonctions. Le pool atteint 93,27 % des branches dans ce relevé.
+
+### B00 Relevé croisé des branches
+
+Le relais `162d0da` passe **88 tests** sous Node 22.11, et sa [CI Linux](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47544703523) réussit. Le relevé du runner Node couvre **1 531 lignes sur 1 531, 212 fonctions sur 212 et 1 054 branches sur 1 062**. Le même ensemble de 88 tests mesuré avec `npm --prefix tests/quality run baseline -- relay` sous Node 26.8.2 et c8 donne **1 531 lignes sur 1 531, 93 fonctions sur 93 et 1 208 branches sur 1 231**, pour les huit sources actives. Les deux outils comptent des ensembles différents. Les chiffres des branches restent propres à chaque mesure.
+
+| Branche relevée | Contrat ou existence du parcours | Suite avant B01 |
+| --- | --- | --- |
+| `hosted-match-pool.mjs:90` | L’activité d’une partie est revérifiée après la lecture asynchrone du checkpoint. La nouvelle épreuve de correction d’horloge rejoue un réveil concurrent et couvre ce garde. | Préserver ce comportement et le test de mutation qui échoue si le garde disparaît. |
+| `hosted-match-pool.mjs:411` | `test/hosted-match-pool.test.mjs` force le stockage à répondre 412 pendant l’admission, observe 503 et vérifie l’absence de siège en mémoire. Le rejeu suivant admet le joueur. | Rapprocher les emplacements du rapport avec le code et son compteur. Le contrat est déjà exécuté. |
+| `native-match.mjs:79` | Le rappel d’intervalle n’appelle `synchronize` qu’en l’absence de transfert actif. À l’arrêt, le transfert en cours est attendu, l’intervalle est déjà annulé et les deux écritures finales sont séquentielles. | Vérifier le contrat lors d’une réduction ciblée de dette sous tests. |
+| `server.mjs:67` | L’upgrade de WebSocket rejette déjà une demande sans le protocole `binary` avant l’appel à `handleUpgrade`. Le sélecteur rappelle le même prérequis. | Garder les tests des deux côtés de la frontière et qualifier le garde redondant séparément. |
+
+Rapports locaux `/tmp/goonk-dec5-relay-clock-final.lcov` et `tests/quality/coverage-baseline/relay/`. B00 reste ouvert. Aucune exclusion de mesure ni modification des sources du service n’est appliquée.

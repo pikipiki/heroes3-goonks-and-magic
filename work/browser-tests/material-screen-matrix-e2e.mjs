@@ -25,8 +25,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  await p.setViewportSize(viewport);
  await loadMatrixFixture(p,fixtureUrl,language);
  for(const entry of matrixCases){
-  const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-');
-  if(isolatedWeeklyRoster){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language);}
+  const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-'),isolatedScreen=isolatedWeeklyRoster||entry[0].startsWith('town-construction-');
+  if(isolatedScreen){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language,isolatedWeeklyRoster?undefined:{waitUntil:'commit'});}
   if(entry[0].startsWith('town-army-')){const close=p.locator('.mobile-sheet [data-ui=close-sheet]:visible');if(await close.count())await close.tap();}
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
@@ -68,7 +68,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(stableMenu)await assertTownServiceScreen(p,entry[0]);
    await showTownArmyScreen(p,entry[0]);
-   if(entry[0].startsWith('town-construction-'))await showTownConstructionScreen(p,entry[0]);
+   await showTownConstructionScreen(p,entry[0]);
    if(entry[0]==='hosted-home'){
     const hostedAction=p.locator('#game-menu [data-menu=hosted-match]');
     await hostedAction.waitFor({state:'visible'});
@@ -268,7 +268,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
-  if(freezeArmyGlow||isolatedWeeklyRoster)await p.emulateMedia({reducedMotion:'no-preference'});
+  if(freezeArmyGlow||isolatedScreen)await p.emulateMedia({reducedMotion:'no-preference'});
   assert.deepEqual(errors,[],entry[0]+' console errors');
   if(!before&&entry[0]==='hero-army-split'&&viewport.width>viewport.height&&viewport.height<=320){
    try{
