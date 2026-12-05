@@ -66,7 +66,7 @@ test('source inanimate nature keeps morale and mental flags independent and pres
 
 test('real original town rosters preserve the Fortress354 recruitment upgrade despite353 CFG self-upgrade',{skip:!process.env.TUM_SOURCE},()=>{
  const root=process.env.TUM_SOURCE,script=fs.readFileSync(root+'/Data/s/Third Upgrade Mod.erm','utf8');
- const records=EIGHTH_TOWNS.map((_,townIndex)=>readSourceEighthTown(fs.readFileSync(root+'/Data/Towns/'+townIndex+'.cfg','utf8'),{townIndex,script}));
+ const records=EIGHTH_TOWNS.map((_,townIndex)=>readSourceEighthTown(fs.readFileSync(root+'/Data/towns/'+townIndex+'.cfg','utf8'),{townIndex,script}));
  assert.deepEqual(records.map(r=>r.roster.slice(0,2)),[[269,278],[349,350],[271,280],[337,338],[331,332],[351,352],[275,283],[353,354],[355,356]]);
  assert.equal(records[6].buildings[0].name,'Ziggurat');assert.equal(records[7].guardian,354);
  assert(/UpgradesTo=353/.test(fs.readFileSync(root+'/Data/Creatures/353.cfg','utf8')));

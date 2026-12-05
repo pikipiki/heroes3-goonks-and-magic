@@ -15,7 +15,7 @@ int main()
     assert(AcidAttack::damage(75,0)==0);
     assert(AcidAttack::damage(0,100)==0);
     assert(AcidAttack::damage(100,21474837)==-1073741798);
-    for(const auto pair : {std::pair<int,int64_t>{-1,1},{75,-1},{1,2147483648LL}})
+    for(const auto &pair : {std::pair<int,int64_t>{-1,1},{75,-1},{1,2147483648LL}})
     {
         bool rejected=false;try{AcidAttack::damage(pair.first,pair.second);}catch(const std::runtime_error&){rejected=true;}
         assert(rejected);

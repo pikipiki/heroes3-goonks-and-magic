@@ -69,18 +69,22 @@ function createOccupancyFetchMock() {
       canDelete: true,
       isHost: false,
     }),
+    new Error('Temporary presence lookup failure'),
     jsonResponse({}, 500),
     jsonResponse({}, 401),
   ]
   return vi.fn((url) => {
     if (String(url).includes('preview=1')) {
-      return Promise.resolve(previews[previewCalls++] ?? jsonResponse({}, 401))
+      const preview = previews[previewCalls++] ?? jsonResponse({}, 401)
+      return preview instanceof Error
+        ? Promise.reject(preview)
+        : Promise.resolve(preview)
     }
     return Promise.resolve(jsonResponse({ matchId, alertsEnabled: true }))
   })
 }
 
-it('navigates saved library, polls occupancy, forgets seats and navigates back', async () => {
+it('keeps saved seats when a presence check fails and still allows forgetting them', async () => {
   localStorage.setItem(
     storageKey,
     JSON.stringify([
@@ -111,6 +115,11 @@ it('navigates saved library, polls occupancy, forgets seats and navigates back',
   expect(view.container.textContent).toContain(
     'Seul le créateur peut supprimer',
   )
+  expect(view.container.textContent).toContain('0/4 joueurs connectés')
+
+  await flushAsync(15000)
+  expect(view.container.textContent).not.toContain('0/4 joueurs connectés')
+  expect(JSON.parse(localStorage.getItem(storageKey))).toHaveLength(2)
 
   expect(view.controller.back()).toBe(true)
   expect(view.container.querySelector('.hosted-game-library').hidden).toBe(

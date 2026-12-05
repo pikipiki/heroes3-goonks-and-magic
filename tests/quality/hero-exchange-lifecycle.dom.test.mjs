@@ -68,6 +68,48 @@ it('clears stale selections, shrinks split quantities and toggles slot deselecti
   expect(select('.exchange-summary h3')).toBeNull()
 })
 
+it.each([
+  {
+    language: 'fr',
+    troopsOnly: false,
+    keepOne: 'Chaque héros doit garder au moins une créature.',
+    swap: 'Les deux troupes vont changer de héros.',
+  },
+  {
+    language: 'en',
+    troopsOnly: true,
+    keepOne: 'Each hero must keep at least one creature.',
+    swap: 'Both units will swap places.',
+  },
+])('protects the last creature but permits a swap in $language', (scenario) => {
+  const state = heroExchangeState({ troopsOnly: scenario.troopsOnly })
+  state.heroExchange.heroes[0].army.slots = [pikemen(1)]
+  state.heroExchange.heroes[1].army.slots = [pikemen(2), emptyStack()]
+  const { exchange, command, select, click, slot } = mountExchange(
+    state,
+    scenario.language,
+  )
+  if (!scenario.troopsOnly) click('[data-exchange-tab="troops"]')
+
+  slot(0, 0).click()
+  expect(slot(1, 0).disabled).toBe(true)
+  expect(select('.exchange-summary').textContent).toContain(scenario.keepOne)
+  expect(command).not.toHaveBeenCalled()
+
+  const offeredSwap = structuredClone(state)
+  offeredSwap.heroExchange.heroes[1].army.slots[0] = {
+    id: 2,
+    name: 'Archer',
+    count: 2,
+  }
+  exchange.update(offeredSwap)
+  expect(slot(1, 0).disabled).toBe(false)
+  slot(1, 0).click()
+  expect(select('.exchange-summary').textContent).toContain(scenario.swap)
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
+})
+
 function joiningArmies() {
   return heroExchangeState({
     troopsOnly: true,

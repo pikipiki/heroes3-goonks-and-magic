@@ -87,6 +87,17 @@ Le 4 décembre 2026, le checkout du relais est propre à la révision `5637a95` 
 
 B00 atteint **96,98 % lignes/instructions** (77,79 % → 85,46 % → 94,76 % → **96,98 %** ; 4 modules sur 8 à 100 % de lignes, 2 au-dessus de 98,9 %). Les 46 lignes restantes sont principalement des timers réseau longs (heartbeat 30 s, sonde 1 s `hostedGame`), le tampon de backpressure 8 Mo et le démarrage R2 pool CLI de `server.mjs` ; elles pourront être injectées ou testées par horloge au début de B01/B03 sans compromettre la reproductibilité.
 
+### Contrats caractérisés au 5 décembre 2026
+
+Sur `b8ffacb`, 55 tests Node 22 réussissent sous Linux sans privilèges root. Les huit modules actifs atteignent 100 % des lignes, 95,57 % des branches et 95,75 % des fonctions. Les branches et fonctions sous le seuil se concentrent dans `server.mjs`, `hosted-match-pool.mjs` et `native-match.mjs`. La CI de cette révision réussit. [Exécution du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47484139185).
+
+- Le port de persistance doit préserver les octets et la révision lors d’une réponse d’écriture perdue, et reprendre à la dernière version réellement lisible quand l’objet a disparu après lecture de ses métadonnées.
+- Le registre relâche la réservation sur erreur sans exposer de partie partielle. Rejouer le même identifiant rend la même place et les mêmes codes. Une indisponibilité de lecture au démarrage suspend la rétention et une demande valide reprend la vérification.
+- Le CLI du relais ne rend la partie jouable qu’une fois le checkpoint restauré et le moteur accessible. Le pool doit isoler le préfixe de chaque partie, permettre un aperçu sans réveil et nettoyer le dossier du moteur après interruption ou échec de démarrage.
+- La sélection de carte d’un service dédié précède le lancement. Le moteur reçoit les places et la carte attendues. Un arrêt SIGTERM laisse le dernier checkpoint validé.
+
+Les étapes restantes de B00 portent sur les branches de transport et de fin de processus non exercées. La mise en place des ports TypeScript et la séparation de la composition attendent la clôture des portes du plan.
+
 ## Scénarios de non régression backend
 
 - Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.
