@@ -150,6 +150,18 @@ jobs:
           name: campaign-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-comparison
           if-no-files-found: ignore
+      - name: Compare campaign media layouts
+        timeout-minutes: 8
+        env:
+          CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
+      - name: Upload campaign media visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-media-visual-comparison
+          path: ${{ runner.temp }}/goonk-campaign-media-comparison
+          if-no-files-found: ignore
       - name: Compare session recovery layouts
         timeout-minutes: 8
         env:

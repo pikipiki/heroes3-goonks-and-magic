@@ -1,0 +1,58 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { relative, resolve } from 'node:path'
+import { routeSupplementalScreenAssets } from './material-screen-cases.mjs'
+
+const styles = [
+  'mobile',
+  'battle-result',
+  'loading',
+  'game-menu',
+  'h3-theme',
+  'session-recovery',
+  'mobile-upgrade',
+  'marketplace',
+  'online-login',
+  'online-lobby',
+]
+
+function fixtureMarkup(desktop) {
+  const sheets = styles
+    .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)
+    .join('')
+  const setup = desktop
+    ? '<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>'
+    : '<script type=module src=/web/mobile.mjs></script>'
+  return `<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${sheets}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script>${setup}<script type=module src=/web/game-menu.mjs></script>`
+}
+
+export async function installMatrixRoutes(
+  page,
+  { fixtureUrl, desktop, before, reference, matrixCases },
+) {
+  await page.route('**/web/**', (route) => {
+    const resource = new URL(route.request().url()).pathname.split('/web/')[1]
+    const file = resolve('web', resource)
+    if (before && /\.(mjs|css)$/.test(file)) {
+      try {
+        const version = reference + ':' + relative(process.cwd(), file)
+        const body = execFileSync('git', ['show', version], { stdio: 'pipe' })
+        const contentType = file.endsWith('.css')
+          ? 'text/css'
+          : 'text/javascript'
+        return route.fulfill({ body, contentType })
+      } catch {}
+    }
+    return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
+  })
+  await routeSupplementalScreenAssets(page, matrixCases)
+  await page.route('**/opfs-worker.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
+    }),
+  )
+  await page.route(fixtureUrl, (route) =>
+    route.fulfill({ contentType: 'text/html', body: fixtureMarkup(desktop) }),
+  )
+}

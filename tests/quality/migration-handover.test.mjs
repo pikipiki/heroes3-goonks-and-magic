@@ -58,6 +58,18 @@ describe('migration handover before committing', () => {
     expect(checkHandover()).toMatchObject({status: 1, message: expect.stringContaining('fiche')});
   });
 
+  test('rejects copying the entry over the staged handover history', () => {
+    const entry = `# Common migration entry\n\n| Dernier relais | [Lot](${lotPath}) |\n`;
+    write(entryPath, entry);
+    write(lotPath, entry + '\n## Latest checkpoint\n');
+    git('add', entryPath, lotPath);
+    write(lotPath, '# Lot history\n\nTests exécutés et prochaine action\n');
+    expect(checkHandover()).toMatchObject({
+      status: 1,
+      message: expect.stringContaining(lotPath),
+    });
+  });
+
   test('accepts the entry and its linked lot from the index', () => {
     updateEntry();
     write(lotPath, 'Tests exécutés et prochaine action\n');

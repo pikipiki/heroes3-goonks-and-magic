@@ -92,10 +92,21 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
     if (args[0] === 'diff') {
       return 'MIGRATION_TYPESCRIPT.md\0docs/typescript-migration/lots/P01-09.md\0'
     }
+    return '# Migration\n\n| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
+  })
+  expect(process.exitCode).toBe(1)
+
+  await runCheck((_cmd, args) => {
+    if (args[0] === 'diff') {
+      return 'MIGRATION_TYPESCRIPT.md\0docs/typescript-migration/lots/P01-09.md\0'
+    }
+    if (args[1] === ':docs/typescript-migration/lots/P01-09.md') {
+      return '# P01-09\n\nTests exécutés et prochaine action.'
+    }
     return '| Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |\n'
   })
   expect(process.exitCode).toBeUndefined()
-  expect(stderrSpy).toHaveBeenCalledTimes(2)
+  expect(stderrSpy).toHaveBeenCalledTimes(3)
 })
 
 it('covers package-site and prepare-web in fresh and cached modes', async () => {

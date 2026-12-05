@@ -1,11 +1,11 @@
-import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
+import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
 import { assertSupplementalScreen, isSupplementalScreen } from './material-screen-cases.mjs'
+import { installMatrixRoutes } from './material-matrix-routes.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
 const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
 const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
-const fixtureSetup=desktop?'<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>':'<script type=module src=/web/mobile.mjs></script>';
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
@@ -17,9 +17,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    },true);
   });
  }
- await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
- await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
- await p.route(fixtureUrl,route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script>${fixtureSetup}<script type=module src=/web/game-menu.mjs></script>`}));
+ await installMatrixRoutes(p,{fixtureUrl,desktop,before,reference,matrixCases});
  for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of viewports){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;
  await p.setViewportSize(viewport);

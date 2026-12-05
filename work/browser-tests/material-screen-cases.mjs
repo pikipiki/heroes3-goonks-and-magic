@@ -1,15 +1,22 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
+import {
+  campaignMediaScreenCases,
+  assertCampaignMediaScreen,
+  routeCampaignMedia,
+} from './campaign-media-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   campaigns: campaignScreenCases,
+  'campaign-media': campaignMediaScreenCases,
 }
 
 const supplementalAssertions = new Map([
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
+  ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
 ])
 
 export function isSupplementalScreen(screen) {
@@ -18,6 +25,12 @@ export function isSupplementalScreen(screen) {
 
 export async function assertSupplementalScreen(page, screen, language) {
   await supplementalAssertions.get(screen)?.(page, screen, language)
+}
+
+export async function routeSupplementalScreenAssets(page, cases) {
+  if (cases.some(([screen]) => screen.startsWith('campaign-media-'))) {
+    await routeCampaignMedia(page)
+  }
 }
 
 export const matrixViewports = {

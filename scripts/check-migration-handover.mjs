@@ -23,6 +23,11 @@ function verifyHandover() {
   if (!lotLink || !updatedPaths.has(lotLink[1])) {
     throw new Error('Actualiser et indexer la fiche « Dernier relais » liée dans le suivi.');
   }
+  const lotPath = lotLink[1];
+  const handover = readGit(['show', `:${lotPath}`]);
+  if (handover.trimStart().startsWith(entry.trim())) {
+    throw new Error(`Restaurer l’historique de ${lotPath} avant le commit. La fiche commence par une copie de ${entryPath}.`);
+  }
 }
 
 try {
