@@ -25,6 +25,12 @@ const mobileScreens = [
   'mage-guild',
   'blacksmith',
   'market',
+  'online-browser',
+  'online-create',
+  'online-preview',
+  'online-match',
+  'online-invite',
+  'online-scenario',
 ]
 const formats = {
   phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },

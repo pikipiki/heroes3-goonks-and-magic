@@ -82,19 +82,21 @@ jobs:
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
           node work/browser-tests/wog-options-stability-e2e.mjs
       - name: Compare game menu and gameplay screenshots
-        timeout-minutes: 12
+        timeout-minutes: 18
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
+          ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
         run: |
-          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE"
+          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
           reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-menu-reference.XXXXXX")"
           git archive "$MENU_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
             tar -xf - -C "$reference_dir"
           git show "$CREATURE_LAYOUT_REFERENCE:web/mobile-upgrade.css" > "$reference_dir/web/mobile-upgrade.css"
           git show "$MARKET_LAYOUT_REFERENCE:web/marketplace.mjs" > "$reference_dir/web/marketplace.mjs"
           git show "$MARKET_LAYOUT_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
+          git show "$ONLINE_LOBBY_REFERENCE:web/online-lobby.mjs" > "$reference_dir/web/online-lobby.mjs"
           (
             cd "$reference_dir"
             npm ci --ignore-scripts
