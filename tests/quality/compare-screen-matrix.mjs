@@ -11,7 +11,7 @@ const formats = {
   phone: [320, 360, 430, 568, 716, 844],
   tablet: [820, 1180],
 }
-const screens = ['settings', 'cheats', 'storage']
+const screens = ['settings', 'cheats', 'storage', 'storage-blocked']
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 

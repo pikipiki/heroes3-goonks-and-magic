@@ -24,6 +24,37 @@ it('ignores a storage failure reported after leaving the storage page', async ()
   expect(menu.dialog().textContent).not.toContain('Mesure indisponible')
 })
 
+it('keeps a reopened storage page independent of the previous measurement', async () => {
+  const firstMeasurement = Promise.withResolvers()
+  const nextMeasurement = Promise.withResolvers()
+  const storageList = vi
+    .fn()
+    .mockReturnValueOnce(firstMeasurement.promise)
+    .mockReturnValueOnce(nextMeasurement.promise)
+  const menu = await mountGameMenu({ language: 'fr', storageList })
+  const gameSize = () => menu.dialog().querySelector('[data-storage-game]')
+  menu.sendState({ mode: 'battle', day: 1 })
+  menu.toggle().click()
+  menu.action('storage').click()
+  expect(menu.dialog().querySelector('.storage-combat')).not.toBeNull()
+  menu.action('close').click()
+  expect(menu.dialog().open).toBe(false)
+  await vi.waitFor(() =>
+    expect(menu.dialog().querySelector('.storage-combat')).toBeNull(),
+  )
+
+  menu.sendState({ mode: 'map', day: 1 })
+  menu.toggle().click()
+  menu.action('storage').click()
+  await vi.waitFor(() => expect(storageList).toHaveBeenCalledTimes(2))
+  const pendingText = gameSize().textContent
+  firstMeasurement.resolve({ 'Data/old.lod': { length: 1024 } })
+  await firstMeasurement.promise
+  expect(gameSize().textContent).toBe(pendingText)
+  nextMeasurement.resolve({ 'Data/current.lod': { length: 2048 } })
+  await vi.waitFor(() => expect(gameSize().textContent).toContain('2'))
+})
+
 it('returns home when the open menu is toggled from the new game prompt', async () => {
   const menu = await mountGameMenu()
   menu.sendState({ mode: 'map', day: 1 })

@@ -43,5 +43,6 @@ export const screenCases=[
  ['settings',{mode:'map',mapSettings:{moveTime:150,enemyMoveTime:150}},'#game-menu-toggle','[data-menu=settings]'],
  ['cheats',{mode:'map',cheatsAllowed:true},'#game-menu-toggle','[data-menu=cheats]'],
  ['storage',{mode:'map'},'#game-menu-toggle','[data-menu=storage]'],
+ ['storage-blocked',{mode:'battle'},'#game-menu-toggle','[data-menu=storage]'],
 ];
 export const stateFor=entry=>({...base,...entry[1]});

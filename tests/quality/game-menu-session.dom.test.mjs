@@ -103,6 +103,11 @@ it('summarizes game data and saves and prevents leaving during combat', async ()
   menu.toggle().click()
   menu.action('storage').click()
   expect(menu.action('manage-storage').disabled).toBe(true)
+  const warning = menu.dialog().querySelector('.storage-combat')
+  expect(warning.textContent).toContain('Termine le combat')
+  menu.sendState({ mode: 'dialog', day: 1 })
+  expect(menu.dialog().querySelector('.storage-combat')).toBe(warning)
+  expect(menu.action('manage-storage').disabled).toBe(true)
   await vi.waitFor(() =>
     expect(menu.dialog().querySelector('[data-storage-game]').textContent).toBe(
       '2 KB',
@@ -117,6 +122,7 @@ it('summarizes game data and saves and prevents leaving during combat', async ()
   expect(menu.dialog().dataset.page).toBe('storage')
   menu.sendState({ mode: 'map', day: 1 })
   expect(menu.action('manage-storage').disabled).toBe(false)
+  expect(menu.dialog().querySelector('.storage-combat')).toBeNull()
   const assign = vi.fn()
   const destination = new URL(location.href)
   vi.stubGlobal('location', Object.assign(destination, { assign }))
@@ -145,6 +151,8 @@ it('shows a storage error and leaves temporary sessions isolated from local file
   expect(menu.dialog().querySelector('.game-menu-body').textContent).toContain(
     'Mode temporaire',
   )
+  menu.sendState({ mode: 'battle', day: 1 })
+  expect(menu.dialog().querySelector('.storage-combat')).toBeNull()
   expect(storageList).toHaveBeenCalledOnce()
 })
 

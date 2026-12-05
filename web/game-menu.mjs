@@ -47,6 +47,33 @@ function mountGameMenu(){
     if(!dialog.open)dialog.showModal();
   }
   window.addEventListener('goonk-open-hosted-match',()=>openHostedMatch());
+  function renderStorage(){
+    content.dataset.view='storage';
+    if(window.Module?.goonkTemporaryStorage){
+      if(content.dataset.storage!=='temporary'){
+        content.dataset.storage='temporary';
+        renderMarkup(content,'Mode temporaire. Connexion requise et sauvegardes disponibles dans cet onglet uniquement.');
+      }
+      return;
+    }
+    if(content.dataset.storage!=='ready'){
+      content.dataset.storage='ready';
+      renderMarkup(content,storageGuide(location.hostname)+'<dl class="storage-sizes"><div><dt>Fichiers du jeu</dt><dd data-storage-game>Calcul en cours…</dd></div><div><dt>Sauvegardes</dt><dd data-storage-saves>Calcul en cours…</dd></div></dl><p>Pour libérer cet espace en gardant tes sauvegardes, ouvre la gestion du stockage. Elle ferme le jeu. Enregistre ta partie avant de continuer.</p><button class="storage-manage primary" data-menu="manage-storage">Quitter le jeu et gérer le stockage</button><div data-storage-warning aria-live="polite"></div>');
+      const sizes=content.querySelector('.storage-sizes');
+      opfsList(ROOT).then(entries=>{
+        if(!sizes.isConnected)return;
+        const value=storageSummary(entries);
+        sizes.querySelector('[data-storage-game]').textContent=formatStorage(value.gameBytes);
+        sizes.querySelector('[data-storage-saves]').textContent=formatStorage(value.saveBytes)+' · '+formatStorageFiles(value.saveFiles);
+      }).catch(()=>{
+        if(sizes.isConnected)for(const entry of sizes.querySelectorAll('dd'))entry.textContent='Mesure indisponible';
+      });
+    }
+    const blocked=['battle','dialog'].includes(state.mode);
+    content.querySelector('[data-menu=manage-storage]').disabled=blocked;
+    const warning=content.querySelector('[data-storage-warning]');
+    if(warning.hasChildNodes()!==blocked)renderMarkup(warning,blocked?'<p class="storage-combat">Termine le combat avant de libérer l’espace du jeu.</p>':'');
+  }
   function render(){
     if(tab!=='hosted-match'&&hostedAlerts){hostedAlerts.dispose?.();hostedAlerts=undefined;}
     const hostedTitle='Multijoueur sur serveur dédié';
@@ -70,14 +97,7 @@ function mountGameMenu(){
       }
       return;
     }
-    if(tab==='storage'){content.dataset.view='storage';
-      if(window.Module?.goonkTemporaryStorage){
-        content.textContent='Mode temporaire. Connexion requise et sauvegardes disponibles dans cet onglet uniquement.';
-        return;
-      }
-      if(content.dataset.storage!=='ready'){content.dataset.storage='ready';renderMarkup(content,storageGuide(location.hostname)+'<dl class="storage-sizes"><div><dt>Fichiers du jeu</dt><dd data-storage-game>Calcul en cours…</dd></div><div><dt>Sauvegardes</dt><dd data-storage-saves>Calcul en cours…</dd></div></dl><p>Pour libérer cet espace en gardant tes sauvegardes, ouvre la gestion du stockage. Elle ferme le jeu. Enregistre ta partie avant de continuer.</p><button class="storage-manage primary" data-menu="manage-storage">Quitter le jeu et gérer le stockage</button><p class="storage-combat" hidden>Termine le combat avant de libérer l’espace du jeu.</p>');opfsList(ROOT).then(entries=>{if(tab!=='storage')return;const value=storageSummary(entries);content.querySelector('[data-storage-game]').textContent=formatStorage(value.gameBytes);content.querySelector('[data-storage-saves]').textContent=formatStorage(value.saveBytes)+' · '+formatStorageFiles(value.saveFiles);}).catch(()=>{if(tab==='storage')for(const e of content.querySelectorAll('[data-storage-game],[data-storage-saves]'))e.textContent='Mesure indisponible';});}
-      content.querySelector('[data-menu=manage-storage]').disabled=state.mode==='battle'||state.mode==='dialog';content.querySelector('.storage-combat').hidden=!['battle','dialog'].includes(state.mode);return;
-    }
+    if(tab==='storage'){renderStorage();return;}
     delete content.dataset.storage;
     if(tab==='settings'){
       if(content.dataset.view!=='settings'){
@@ -188,7 +208,9 @@ function mountGameMenu(){
   }
   dialog.addEventListener('change',event=>{if(event.target.matches('[data-language]')){setLanguage(event.target.value);return;}if(event.target.matches('[data-map-speed],[data-hide-enemy]')){const patch=event.target.matches('[data-map-speed]')?{moveTime:Number(event.target.value)}:{hideEnemyMoves:event.target.checked};const stored=movement.change(patch);render();status.textContent=stored?'Réglages de déplacement mis à jour.':'Réglages appliqués pour cette session.';}});
   dialog.addEventListener('close',()=>{
-    if(tab!=='hosted-match'||dialog.open)return;
+    if(dialog.open)return;
+    if(tab==='storage'){tab='home';render();return;}
+    if(tab!=='hosted-match')return;
     tab='home';
     hostedAlerts?.dispose?.();
     hostedAlerts=undefined;
