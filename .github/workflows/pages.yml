@@ -103,6 +103,7 @@ jobs:
             cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
           TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/tavern-army-details-native-e2e.mjs
+          node work/browser-tests/hero-spellbook-native-e2e.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

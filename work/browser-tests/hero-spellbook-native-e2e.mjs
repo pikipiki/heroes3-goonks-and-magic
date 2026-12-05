@@ -1,24 +1,218 @@
-import{chromium}from'playwright-core';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';
-const fixture=execFileSync('python3',['-c',`import zipfile,json,io
-out=io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap')as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)as dst:
- for name in src.namelist():
-  data=src.read(name)
-  if name=='objects.json':
-   objects=json.loads(data)
-   for o in objects:
-    if o.get('instanceName')=='goonkHero':o['options']['artifacts']={'rightHand':'core:centaurAxe','spellbook':'core:spellBook'}
-   data=json.dumps(objects).encode()
-  dst.writestr(name,data)
-print('',end='')
-import sys
-sys.stdout.buffer.write(out.getvalue())`]);
-const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(120000);const wait=f=>p.waitForFunction(f,null,{timeout:120000}),cmd=(...a)=>p.evaluate(a=>Module._vcmiMobileCommand(...a),[...a,...Array(6-a.length).fill(0)]);
-try{await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8783')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');console.log('Native engine ready');await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/000-Goonk.vmap',new Uint8Array(bytes)),[...fixture]);await cmd(20,1);await wait(()=>goonkMobileState.maps?.some(m=>m.name.startsWith('000')));await cmd(24,await p.evaluate(()=>goonkMobileState.maps.find(m=>m.name.startsWith('000')).index));await p.waitForTimeout(300);await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);const mapMana=await p.evaluate(()=>({mana:goonkMobileState.heroMana,limit:goonkMobileState.heroManaLimit,heroes:goonkMobileState.heroes}));assert(Number.isFinite(mapMana.mana)&&Number.isFinite(mapMana.limit));assert(mapMana.heroes.every(h=>Number.isFinite(h.mana)&&Number.isFinite(h.manaLimit)));assert.equal(await p.locator('.hero-movement-item.is-active .hero-mana').textContent(),`Mana ${mapMana.mana}/${mapMana.limit}`);await p.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.slots.length===19);assert.equal(await p.evaluate(()=>goonkMobileState.heroWindow.mana),mapMana.mana);assert.equal(await p.evaluate(()=>goonkMobileState.heroWindow.manaLimit),mapMana.limit);console.log('PASS native map mana matches equipment and each hero exposes its own mana');
-await p.evaluate(()=>{window.transitionDraws=[];window.transitionFrom=null;window.transitionArmed=false;const nativeCommand=Module._vcmiMobileCommand;Module._vcmiMobileCommand=(...args)=>{if(transitionArmed&&args[0]===62&&args[1]===17){transitionFrom='hero';transitionArmed=false;}return nativeCommand(...args);};const draw=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(source,...args){if(transitionFrom&&goonkMobileState.mode===transitionFrom&&source?.id==='canvas'&&(this.canvas.id==='mobile-scene'||this.canvas.classList.contains('hero-face')))transitionDraws.push({from:transitionFrom,canvas:this.canvas.id||this.canvas.className});return draw.call(this,source,...args);};});
-for(const size of[{width:390,height:844},{width:844,height:390}]){await p.setViewportSize(size);await p.waitForTimeout(200);await p.evaluate(()=>{transitionArmed=true;transitionFrom=null;transitionDraws=[];});await p.locator('[data-hero-slot="17"]').tap();await wait(()=>goonkMobileState.mode==='spellbook');assert.deepEqual(await p.evaluate(()=>{transitionFrom=null;return transitionDraws;}),[],'No native desktop book is copied while waiting for mobile state');assert.equal(await p.evaluate(()=>goonkMobileState.spellbook.inCombat),false);assert(await p.locator('.spell-contexts').isVisible());await p.locator('[data-close-book]').tap();await wait(()=>goonkMobileState.mode==='hero');assert(await p.locator('.hero-equipment-page').isVisible());}
-console.log('PASS native book opens from equipment with one tap and returns in both orientations');
-await p.locator('[data-hero-close]').tap();await wait(()=>goonkMobileState.mode==='map');await cmd(29,3);await p.waitForTimeout(250);await p.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero');await p.locator('[data-hero-slot="17"]').tap();await wait(()=>goonkMobileState.mode==='spellbook');const mana=await p.evaluate(()=>goonkMobileState.spellbook.mana);
-for(const type of[1,0]){await p.locator('[data-spell-context="'+type+'"]').tap();await p.waitForFunction(type=>goonkMobileState.spellbook.combatSpells===!!type&&goonkMobileState.spellbook.spells?.length,type);assert.equal(await p.evaluate(()=>goonkMobileState.spellbook.mana),mana);}
-await p.screenshot({path:'/private/tmp/goonk-hero-book-native.png'});await p.locator('[data-close-book]').tap();await wait(()=>goonkMobileState.mode==='hero');await p.locator('[data-hero-close]').tap();await wait(()=>goonkMobileState.mode==='map');assert.deepEqual(errors,[]);console.log('PASS native adventure/combat lists preserve mana and return to the running map');
-}catch(e){console.log('STATE',await p.evaluate(()=>goonkMobileState));throw e;}finally{await b.close();}
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const requireQualityPackage = createRequire(
+  new URL('../../tests/quality/package.json', import.meta.url),
+)
+const { chromium } = requireQualityPackage('playwright')
+const scenario = '000 - Spellbook verification'
+const fixture = execFileSync('python3', [
+  '-c',
+  `
+import io, json, sys, zipfile
+out = io.BytesIO()
+with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as result:
+    for name in source.namelist():
+        data = source.read(name)
+        if name == 'header.json':
+            header = json.loads(data)
+            header['name'] = sys.argv[1]
+            data = json.dumps(header).encode()
+        if name == 'objects.json':
+            objects = json.loads(data)
+            for hero in objects:
+                if hero.get('instanceName') == 'goonkHero':
+                    hero['options']['artifacts'] = {'rightHand': 'core:centaurAxe', 'spellbook': 'core:spellBook'}
+                    hero['options']['spellBook'] = ['core:magicArrow', 'core:viewEarth']
+            data = json.dumps(objects).encode()
+        result.writestr(name, data)
+sys.stdout.buffer.write(out.getvalue())
+`,
+  scenario,
+])
+
+const viewport = { width: 390, height: 844 }
+const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+})
+const page = await browser.newPage({ viewport, hasTouch: true })
+const errors = []
+page.on('pageerror', (error) => errors.push(error.message))
+const wait = (predicate, argument) =>
+  page.waitForFunction(predicate, argument, { timeout: 120000 })
+const command = (...argumentsList) =>
+  page.evaluate(
+    (values) => Module._vcmiMobileCommand(...values),
+    [...argumentsList, ...Array(6 - argumentsList.length).fill(0)],
+  )
+
+async function openHero() {
+  await silenceTestAudio(page)
+  await page.addInitScript(() => {
+    addEventListener('goonk-state', (event) => {
+      window.spellbookTestState = event.detail
+    })
+  })
+  await page.goto(`${origin}/?mobile=1`)
+  await wait(
+    () =>
+      window.goonkMobileState?.mode === 'menu' &&
+      window.goonkSessionRecovery?.phase === 'done',
+  )
+  await page.evaluate(
+    (bytes) =>
+      Module.FS.writeFile(
+        '/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',
+        Uint8Array.from(bytes),
+      ),
+    [...fixture],
+  )
+  await command(20, 1)
+  await wait(
+    (name) =>
+      goonkMobileState.lobbyReady &&
+      goonkMobileState.maps?.some((map) => map.name === name),
+    scenario,
+  )
+  const index = await page.evaluate(
+    (name) => goonkMobileState.maps.find((map) => map.name === name).index,
+    scenario,
+  )
+  await page
+    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
+    .tap()
+  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
+  await wait(
+    (name) => window.spellbookTestState?.selectedMap === name,
+    scenario,
+  )
+  await page.locator('.lobby-footer [data-ui=begin]').tap()
+  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
+  const mapMana = await page.evaluate(() => ({
+    mana: goonkMobileState.heroMana,
+    limit: goonkMobileState.heroManaLimit,
+    heroes: goonkMobileState.heroes,
+  }))
+  assert(Number.isFinite(mapMana.mana) && Number.isFinite(mapMana.limit))
+  assert(
+    mapMana.heroes.every(
+      (hero) => Number.isFinite(hero.mana) && Number.isFinite(hero.manaLimit),
+    ),
+  )
+  assert.equal(
+    await page
+      .locator('.hero-movement-item.is-active .hero-mana')
+      .textContent(),
+    `Mana ${mapMana.mana}/${mapMana.limit}`,
+  )
+  await command(55)
+  await wait(
+    () =>
+      goonkMobileState.mode === 'hero' &&
+      goonkMobileState.heroWindow?.slots.length === 19,
+  )
+  const heroMana = await page.evaluate(() => ({
+    mana: goonkMobileState.heroWindow.mana,
+    limit: goonkMobileState.heroWindow.manaLimit,
+  }))
+  assert.deepEqual(heroMana, { mana: mapMana.mana, limit: mapMana.limit })
+}
+
+async function observeTransition() {
+  await page.evaluate(() => {
+    window.spellbookTestTransition = { armed: false, started: false, draws: [] }
+    const transition = window.spellbookTestTransition
+    const nativeCommand = Module._vcmiMobileCommand
+    Module._vcmiMobileCommand = (...args) => {
+      if (transition.armed && args[0] === 62 && args[1] === 17) {
+        transition.started = true
+        transition.armed = false
+      }
+      return nativeCommand(...args)
+    }
+    const drawImage = CanvasRenderingContext2D.prototype.drawImage
+    CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
+      if (
+        transition.started &&
+        goonkMobileState.mode === 'hero' &&
+        source?.id === 'canvas' &&
+        (this.canvas.id === 'mobile-scene' ||
+          this.canvas.classList.contains('hero-face'))
+      ) {
+        transition.draws.push(this.canvas.id || this.canvas.className)
+      }
+      return drawImage.call(this, source, ...args)
+    }
+  })
+}
+
+async function openBook() {
+  await page.evaluate(() =>
+    Object.assign(window.spellbookTestTransition, {
+      armed: true,
+      started: false,
+      draws: [],
+    }),
+  )
+  await page.locator('[data-hero-slot="17"]').tap()
+  await wait(() => goonkMobileState.mode === 'spellbook')
+  const transition = await page.evaluate(() => ({
+    ...window.spellbookTestTransition,
+  }))
+  assert(transition.started)
+  assert.deepEqual(
+    transition.draws,
+    [],
+    'No native desktop book is copied during the transition',
+  )
+  assert.equal(
+    await page.evaluate(() => goonkMobileState.spellbook.inCombat),
+    false,
+  )
+  assert(await page.locator('.spell-contexts').isVisible())
+}
+
+async function closeBook() {
+  await page
+    .locator('[data-close-book]:visible, [data-ui-rail-close]:visible')
+    .tap()
+  await wait(() => goonkMobileState.mode === 'hero')
+  assert(await page.locator('.hero-equipment-page').isVisible())
+}
+
+try {
+  await openHero()
+  await observeTransition()
+  await openBook()
+  await closeBook()
+  await page.setViewportSize({ width: 844, height: 390 })
+  await openBook()
+  const mana = await page.evaluate(() => goonkMobileState.spellbook.mana)
+  for (const combat of [true, false]) {
+    await page.locator(`[data-spell-context="${Number(combat)}"]`).tap()
+    await wait(
+      (combat) =>
+        goonkMobileState.spellbook.combatSpells === combat &&
+        goonkMobileState.spellbook.spells?.length,
+      combat,
+    )
+    assert.equal(
+      await page.evaluate(() => goonkMobileState.spellbook.mana),
+      mana,
+    )
+  }
+  await closeBook()
+  await page
+    .locator('[data-hero-close]:visible, [data-ui-rail-close]:visible')
+    .tap()
+  await wait(() => goonkMobileState.mode === 'map')
+  assert.deepEqual(errors, [])
+  console.log(
+    'PASS native spellbook equipment, portrait, landscape, categories, mana and return to map',
+  )
+} finally {
+  await browser.close()
+}

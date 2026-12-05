@@ -82,9 +82,9 @@ export function createMobileSpellbook({root,command}){
    </div>
 
    </div>
-   <footer ${book.readOnly?'hidden':''}>
-    ${book.readOnly?'':`<button class="spell-confirm primary" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>`}
-   </footer>`);
+   ${book.readOnly?'':`<footer>
+    <button class="spell-confirm primary" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>
+   </footer>`}`);
   panel.querySelector('.spell-list').scrollTop=scroll;
  }
  return{update(next){const wasBook=state.mode==='spellbook';state=next;const mana=next.spellbook?.mana??next.heroMana;

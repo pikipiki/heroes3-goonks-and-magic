@@ -2236,7 +2236,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "0474b1a96af0d2ae1de5d51918058ac23d660457e9252cbbf25c34be3c646c27",
+      "sourceSHA256": "74d1e7c207a616fd46b61404ec9f4fdf5e8775a08951d8ed8147d7213da562ad",
       "evidence": [
         {
           "line": 19,
@@ -2268,7 +2268,7 @@
         },
         {
           "line": 86,
-          "excerpt": "${book.readOnly?'':`<button class=\"spell-confirm primary\" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>`}"
+          "excerpt": "<button class=\"spell-confirm primary\" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>"
         }
       ],
       "review": "source-reviewed"

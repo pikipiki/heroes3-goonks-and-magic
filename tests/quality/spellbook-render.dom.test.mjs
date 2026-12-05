@@ -167,6 +167,7 @@ it('renders adventure browsing, French labels, empty books and read-only inspect
     book.panel.querySelector('.spell-inspection-note').textContent,
   ).toMatch(/consultation uniquement/)
   expect(book.panel.querySelector('[data-cast-spell]')).toBeNull()
+  expect(book.panel.querySelector(':scope > footer')).toBeNull()
   expect(book.panel.querySelector('.spell-warning')).toBeNull()
   expect(book.panel.querySelector('[data-spell-target]')).toBeNull()
   localeSession.language = 'en'
@@ -178,6 +179,9 @@ it('renders adventure browsing, French labels, empty books and read-only inspect
     bookState({}, { heroSpellPower: { original: Number.NaN, effective: 3 } }),
   )
   expect(book.panel.querySelector('.spell-effective-power')).toBeNull()
+  expect(
+    book.panel.querySelector(':scope > footer [data-cast-spell]'),
+  ).not.toBeNull()
 })
 
 it('replaces a missing icon with the native capture or hides it', () => {

@@ -49,6 +49,11 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
      await p.waitForTimeout(50);
     }
    }
+   if(!before&&entry[0]==='spellbook-readonly'){
+    const inspection=p.locator('.mobile-spellbook[data-read-only=true]');
+    assert.equal(await inspection.locator(':scope>footer').count(),0,'Inspection omits the cast dock');
+    assert(await inspection.locator('.spell-inspection-note').isVisible(),'The inspection notice stays visible');
+   }
    if(!before&&entry[0].startsWith('hero-army-')){
     assert(await p.locator('.mobile-calendar').isDisabled(),'Hero calendar is visible but never opens another modal');if(viewport.width<viewport.height)assert(await p.locator('.mobile-calendar').isVisible(),'Hero calendar stays visible');
     const bounds=await p.evaluate(()=>{
