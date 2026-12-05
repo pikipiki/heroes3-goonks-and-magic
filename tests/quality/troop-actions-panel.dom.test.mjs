@@ -39,21 +39,27 @@ it('ignores troop icons that fail to decode', async () => {
 
 it('keeps an unchanged panel, ignores stray clicks and closes on turn end', () => {
   const root = document.createElement('div')
-  document.body.append(root)
+  const opener = document.createElement('button')
+  document.body.append(root, opener)
+  opener.focus()
   const command = vi.fn()
   const actions = createTroopActions({ root, command, onLeave: vi.fn() })
   actions.close()
+  expect(root.querySelector('.troop-actions-page')).toBeNull()
   actions.update(state())
   actions.show(4, 1)
   const panel = root.querySelector('.troop-actions-page')
   const unit = panel.querySelector('.troop-action-unit')
   expect(unit.textContent).toContain('× 3')
+  actions.show(4, 1)
+  expect(root.querySelectorAll('.troop-actions-page')).toHaveLength(1)
   actions.update(state())
   expect(panel.querySelector('.troop-action-unit')).toBe(unit)
   unit.click()
   expect(command).not.toHaveBeenCalled()
+  opener.remove()
   actions.update(state(false))
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
 })
 
 it('ends dismissal on a synchronous engine receipt before opening the next confirmation', () => {
@@ -71,18 +77,19 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
   const actions = createTroopActions({ root, command, onLeave: vi.fn() })
   actions.update(latest)
 
-  const panel = root.querySelector('.troop-actions-page')
   const confirmDismissal = (slot) => {
     actions.show(4, slot)
+    const panel = root.querySelector('.troop-actions-page')
     panel.querySelector('[data-troop-action=dismiss]').click()
     panel.querySelector('[data-troop-action=confirm]').click()
+    return panel
   }
-  confirmDismissal(0)
-  expect(panel.hidden).toBe(true)
+  const firstPanel = confirmDismissal(0)
+  expect(firstPanel.isConnected).toBe(false)
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 4, 0, 1, 5)
 
   vi.advanceTimersByTime(2000)
-  confirmDismissal(1)
+  const panel = confirmDismissal(1)
   vi.advanceTimersByTime(3000)
   expect(panel.querySelector('[role=status]').textContent).toBe(
     'Waiting for the game…',

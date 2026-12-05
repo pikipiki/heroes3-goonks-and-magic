@@ -64,21 +64,29 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   opener.focus()
   const commands = []
   const leftSlots = []
+  const openPanelsAtDeployment = []
   const actions = createTroopActions({
     root,
     command: (...args) => commands.push(args),
-    onLeave: (slot) => leftSlots.push(slot),
+    onLeave: (slot) => {
+      leftSlots.push(slot)
+      openPanelsAtDeployment.push(
+        root.querySelectorAll('.troop-actions-page').length,
+      )
+    },
   })
 
   actions.update(baseState)
   actions.show(10, 9)
   actions.show(10, 0)
   const panel = root.querySelector('.troop-actions-page')
-  expect(panel.hidden).toBe(false)
+  expect(panel.isConnected).toBe(true)
 
   panel.querySelector('[data-troop-action="leave"]').click()
   expect(leftSlots).toEqual([0])
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
+  expect(openPanelsAtDeployment).toEqual([0])
+  expect(document.activeElement).toBe(opener)
 
   localeSession.language = 'fr'
   actions.show(10, 0)
@@ -94,7 +102,7 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   )
   panel.querySelector('[data-troop-action="back"]').click()
   panel.querySelector('[data-troop-action="back"]').click()
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
 
   localeSession.language = 'en'
   const makeLastStack = (count) => ({
@@ -114,9 +122,9 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   expect(panel.textContent).toContain('keep their last creature')
   expect(panel.textContent).toContain('Close the town')
   actions.update(makeLastStack(3))
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
   actions.show(10, 0)
   expect(panel.textContent).toContain('Split this stack first')
   actions.update({ ...makeLastStack(1), turn: false })
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
 })

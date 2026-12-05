@@ -1,4 +1,5 @@
 import {useScreenComponents,screenHeaderMarkup,renderMarkup} from './ui/material-components.mjs';
+import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage} from './locale-state.mjs';
 const tr=(en,fr)=>getLanguage()==='fr'?fr:en;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,13 +13,20 @@ export function troopActionCapabilities(state,armyId,slot){
  return{army,unit,dismiss,leave:!!leave};
 }
 export function createTroopActions({root,command,onLeave}){
- const panel=document.createElement('section');panel.className='progression-page troop-actions-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','troop-actions-title');root.append(panel);
+ const panel=document.createElement('section');panel.className='progression-page troop-actions-page';useScreenComponents(panel);panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','troop-actions-title');
  let state={},selection=null,confirming=false,pending=false,timer,opener,message='',signature='';
- const close=()=>{panel.hidden=true;signature='';selection=null;pending=false;clearTimeout(timer);root.removeAttribute('data-troop-actions');if(opener?.isConnected)opener.focus({preventScroll:true});};
+ const close=()=>{
+  if(!selection)return;
+  signature='';selection=null;pending=false;clearTimeout(timer);
+  root.removeAttribute('data-troop-actions');
+  panel.remove();useModalBoundary(panel);
+  if(opener?.isConnected)opener.focus({preventScroll:true});
+  opener=null;
+ };
  function render(){
   const cap=troopActionCapabilities(state,selection.army,selection.slot);
   const key=JSON.stringify([selection,cap,state.turn,confirming,pending,message,getLanguage()]);if(key===signature)return;signature=key;
-  panel.hidden=false;root.setAttribute('data-troop-actions','');
+  root.setAttribute('data-troop-actions','');
   const keep=cap.army.needsLastStack&&cap.army.slots.filter(Boolean).length===1;
   const leaveReason=state.mode==='town'?tr('Close the town and open the hero army to leave troops on the map.','Ferme le château et ouvre l’armée du héros pour laisser une troupe sur la carte.'):tr('Leaving troops requires a hero on land, an eligible troop and an empty adjacent tile.','Pour laisser une troupe : un héros à terre, une troupe autorisée et une case adjacente libre.');
   renderMarkup(panel,`${screenHeaderMarkup({title:tr('Manage troop','Gérer la troupe'),titleId:'troop-actions-title'})}<div class="progression-scroll">
@@ -41,5 +49,9 @@ export function createTroopActions({root,command,onLeave}){
     break;
   }
  });
- return{show(army,slot){const cap=troopActionCapabilities(state,army,slot);if(!cap.unit)return;opener=document.activeElement;selection={army,slot,id:cap.unit.id,count:cap.unit.count,mode:state.mode};confirming=false;pending=false;message='';render();panel.querySelector('button:not(:disabled)')?.focus();},update(next){state=next;if(!selection)return;const current=troopActionCapabilities(state,selection.army,selection.slot).unit;if(state.mode!==selection.mode||!current||current.id!==selection.id||current.count!==selection.count||!state.turn){close();return;}render();},close};
+ return{show(army,slot){const cap=troopActionCapabilities(state,army,slot);if(!cap.unit)return;
+  if(!selection){opener=document.activeElement;root.append(panel);}
+  selection={army,slot,id:cap.unit.id,count:cap.unit.count,mode:state.mode};confirming=false;pending=false;message='';
+  render();useModalBoundary(panel);panel.querySelector('button:not(:disabled)')?.focus();
+ },update(next){state=next;if(!selection)return;const current=troopActionCapabilities(state,selection.army,selection.slot).unit;if(state.mode!==selection.mode||!current||current.id!==selection.id||current.count!==selection.count||!state.turn){close();return;}render();},close};
 }
