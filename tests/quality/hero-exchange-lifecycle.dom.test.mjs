@@ -145,6 +145,34 @@ it('re-enables Skip after a confirmed close receives no response', async () => {
   expect(select('[data-exchange-skip]').disabled).toBe(false)
 })
 
+it.each(['changed offer', 'reopened exchange', 'paused exchange'])(
+  'requires fresh confirmation to skip troops after a %s',
+  async (change) => {
+    const state = joiningArmies()
+    const { exchange, command, select, click } = mountExchange(state, 'en')
+    click('[data-exchange-skip]')
+
+    const next = structuredClone(state)
+    if (change === 'changed offer') {
+      next.heroExchange.heroes[0].army.slots[0] = pikemen(7)
+      exchange.update(next)
+    } else if (change === 'reopened exchange') {
+      exchange.update({ mode: 'map' })
+      exchange.update(next)
+    } else {
+      expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
+    }
+    await confirmPrompt('Transfer nothing')
+    expect(command).not.toHaveBeenCalled()
+    exchange.update(next)
+    expect(select('[data-exchange-skip]').disabled).toBe(false)
+
+    click('[data-exchange-skip]')
+    await confirmPrompt('Transfer nothing')
+    expect(command).toHaveBeenCalledExactlyOnceWith(1)
+  },
+)
+
 it('reports when dismissal receives no response', async () => {
   const { command, select, click, slot } = mountExchange(joiningArmies(), 'en')
   slot(1, 0).click()

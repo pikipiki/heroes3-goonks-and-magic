@@ -273,6 +273,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    return;
   }
   if(button.hasAttribute('data-exchange-skip')){
+   const offeredExchange=heroes;
    const confirmed=await requestMaterialConfirmation({
     container:root,
     title:fr?'Ne rien transférer ?':'Transfer nothing?',
@@ -280,7 +281,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     confirmLabel:fr?'Ne rien transférer':'Transfer nothing',
     cancelLabel:fr?'Annuler':'Cancel'
    });
-   if(confirmed&&!closing&&!panel.hidden){
+   if(confirmed&&heroes===offeredExchange&&!held&&!closing&&!panel.hidden){
     closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
     clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
     finishExchange();
