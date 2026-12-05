@@ -66,6 +66,41 @@ function beginPendingJoin() {
   return { container, controller, join, requests, runtime }
 }
 
+it('uses the loopback relay socket for a locally hosted match', async () => {
+  const endpoint = 'http://127.0.0.1:8780/relay'
+  const saved = { matchId, endpoint, token: shortCode, name: 'Local match' }
+  localStorage.setItem(storageKey, JSON.stringify(saved))
+  const fetchMatch = vi.fn((url) => {
+    expect(new URL(url).origin).toBe(new URL(endpoint).origin)
+    return Promise.resolve(
+      jsonResponse({ matchId, playable: true, alertsEnabled: false }),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  let destination
+  const { runtime } = createMockRuntime((listeners) => {
+    destination = new URL(runtime.websocket.url)
+    listeners.open?.()
+    dispatchEngineState({ sessionState: 6, onlineGame: true })
+  })
+  window.Module = runtime
+  mounted = mountHosted({
+    endpoint,
+    poolEndpoint: endpoint,
+    requested: matchId,
+  })
+  await flushAsync()
+  mounted.controller.activate(
+    buttonByText(mounted.container, 'Reprendre la partie'),
+  )
+  await flushAsync()
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(destination.origin).toBe('ws://127.0.0.1:8780')
+  expect(destination.pathname).toBe(`/hosted/game/${matchId}`)
+  expect(runtime.websocket.url).toBe('ws://default')
+  expect(mounted.onJoining).toHaveBeenCalledOnce()
+})
+
 it('ends a French startup wait at the deadline without opening a native connection', async () => {
   const { container, join, requests, runtime } = beginPendingJoin()
   const loader = container.querySelector('.hosted-match-loading')
