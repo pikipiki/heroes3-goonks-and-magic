@@ -204,3 +204,44 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
   await vi.advanceTimersByTimeAsync(500)
   expect(await noticePromise).toBeUndefined()
 })
+
+it('restores a native dialog between its siblings and retains its existing paper class', () => {
+  const scene = document.createElement('main')
+  const previous = document.createElement('p')
+  const following = document.createElement('p')
+  const sheet = document.createElement('section')
+  sheet.className = 'native-sheet MuiDialog-paper'
+  sheet.setAttribute('role', 'region')
+  sheet.setAttribute('aria-label', 'Hero sheet')
+  const control = document.createElement('button')
+  control.textContent = 'Inspect army'
+  const inspect = vi.fn()
+  control.addEventListener('click', inspect)
+  sheet.append(control)
+  scene.append(previous, sheet, following)
+  document.body.append(scene)
+
+  const dialog = createMaterialDialogBoundary(sheet, { transitionDuration: 0 })
+  try {
+    dialog.setOpen(true)
+    expect(dialog.dialogRoot.contains(sheet)).toBe(true)
+    expect(sheet.getAttribute('role')).toBe('dialog')
+    control.focus()
+    expect(document.activeElement).toBe(control)
+    control.click()
+    expect(inspect).toHaveBeenCalledOnce()
+
+    dialog.setOpen(false)
+    expect(sheet.previousElementSibling).toBe(previous)
+    expect(sheet.nextElementSibling).toBe(following)
+    dialog.setOpen(true)
+    expect(sheet.firstElementChild).toBe(control)
+  } finally {
+    dialog.dispose()
+  }
+
+  expect([...scene.children]).toEqual([previous, sheet, following])
+  expect(sheet.className).toBe('native-sheet MuiDialog-paper')
+  expect(sheet.getAttribute('role')).toBe('region')
+  expect(sheet.getAttribute('aria-label')).toBe('Hero sheet')
+})
