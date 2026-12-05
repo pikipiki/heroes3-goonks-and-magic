@@ -3166,6 +3166,9 @@
     }
   },
   "web/army-panel.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3182,6 +3185,9 @@
     }
   },
   "web/army-upgrades.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 2
     },
@@ -3218,6 +3224,9 @@
     }
   },
   "web/battle-dual-view.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 5
+    },
     "id-length": {
       "count": 16
     },
@@ -3247,6 +3256,9 @@
     }
   },
   "web/battle-result.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 4
     }
@@ -3273,6 +3285,9 @@
     }
   },
   "web/boot-screen.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 1
+    },
     "goonk/no-set-timeout": {
       "count": 2
     }
@@ -3283,11 +3298,17 @@
     }
   },
   "web/campaign-setup.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 17
     }
   },
   "web/cave-builder.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3340,6 +3361,9 @@
     }
   },
   "web/creature-presentation.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 5
+    },
     "id-length": {
       "count": 36
     },
@@ -3356,6 +3380,9 @@
     }
   },
   "web/dialog-presentation.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 5
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3384,7 +3411,15 @@
       "count": 1
     }
   },
+  "web/game-calendar.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    }
+  },
   "web/game-menu.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 10
+    },
     "id-length": {
       "count": 10
     },
@@ -3413,6 +3448,9 @@
     }
   },
   "web/hero-equipment.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 6
+    },
     "id-length": {
       "count": 33
     },
@@ -3424,6 +3462,9 @@
     }
   },
   "web/hero-exchange.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "goonk/no-set-timeout": {
       "count": 5
     },
@@ -3438,6 +3479,9 @@
     }
   },
   "web/hero-movement.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
@@ -3461,11 +3505,17 @@
     }
   },
   "web/hosted-code-copy.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "id-length": {
       "count": 1
     }
   },
   "web/hosted-match-create.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 9
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3485,6 +3535,9 @@
     }
   },
   "web/hosted-turn-notifications.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 19
+    },
     "goonk/no-set-timeout": {
       "count": 3
     },
@@ -3527,6 +3580,9 @@
     }
   },
   "web/loading-state.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 1
     }
@@ -3537,6 +3593,9 @@
     }
   },
   "web/lobby-choices.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 37
     },
@@ -3545,6 +3604,9 @@
     }
   },
   "web/lobby-options.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 1
+    },
     "goonk/no-set-timeout": {
       "count": 2
     },
@@ -3556,6 +3618,9 @@
     }
   },
   "web/mage-guild.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "id-length": {
       "count": 4
     },
@@ -3574,6 +3639,9 @@
     }
   },
   "web/marketplace.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3593,6 +3661,9 @@
     }
   },
   "web/mithril-enhancements.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 3
     }
@@ -3613,6 +3684,9 @@
     }
   },
   "web/mobile-tavern.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 5
     },
@@ -3632,6 +3706,9 @@
     }
   },
   "web/mobile.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 35
+    },
     "goonk/no-set-timeout": {
       "count": 5
     },
@@ -3659,6 +3736,9 @@
     }
   },
   "web/online-lobby.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 6
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3673,11 +3753,17 @@
     }
   },
   "web/online-login.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "goonk/no-set-timeout": {
       "count": 1
     }
   },
   "web/progression-choices.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "id-length": {
       "count": 28
     }
@@ -3691,6 +3777,9 @@
     }
   },
   "web/recruitment-families.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3707,6 +3796,9 @@
     }
   },
   "web/resources.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 7
     },
@@ -3731,6 +3823,9 @@
     }
   },
   "web/scenario-filters.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 5
     },
@@ -3744,6 +3839,9 @@
     }
   },
   "web/session-recovery.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 1
+    },
     "id-length": {
       "count": 9
     }
@@ -3764,6 +3862,9 @@
     }
   },
   "web/spellbook.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "id-length": {
       "count": 10
     },
@@ -3772,6 +3873,9 @@
     }
   },
   "web/storage-page.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 3
     }
@@ -3785,6 +3889,9 @@
     }
   },
   "web/thieves-guild-view.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 4
     }
@@ -3814,6 +3921,9 @@
     }
   },
   "web/town-portrait.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    },
     "id-length": {
       "count": 53
     },
@@ -3822,16 +3932,25 @@
     }
   },
   "web/town-recruitment.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 5
     }
   },
   "web/town-services.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "id-length": {
       "count": 4
     }
   },
   "web/troop-actions.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3840,6 +3959,9 @@
     }
   },
   "web/troop-deployment.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -3848,11 +3970,24 @@
     }
   },
   "web/troop-equipment.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },
     "id-length": {
       "count": 24
+    }
+  },
+  "web/ui/action-dock.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 1
+    }
+  },
+  "web/ui/battle-last-spell.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
     }
   },
   "web/ui/battle-losses.mjs": {
@@ -3888,7 +4023,20 @@
       "count": 2
     }
   },
+  "web/ui/purchase-context.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    }
+  },
+  "web/ui/rail-chrome.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 3
+    }
+  },
   "web/ui/screen.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 4
+    },
     "id-length": {
       "count": 2
     }
@@ -3899,6 +4047,9 @@
     }
   },
   "web/wog-options.mjs": {
+    "goonk/no-hidden-native-ui": {
+      "count": 2
+    },
     "goonk/no-set-timeout": {
       "count": 1
     },

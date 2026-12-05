@@ -108,6 +108,11 @@ it('permits a native file-picker input to remain attached to its visible import 
     .toEqual(['goonk/no-hidden-react-ui']);
 });
 
+it('requires native owners to remove inactive elements at the source', async () => {
+  expect(await violations('panel.hidden = inactive;')).toEqual(['goonk/no-hidden-native-ui']);
+  expect(await violations('panel.remove();')).toEqual([]);
+});
+
 it.each([
   ['setTimeout(callback, 20);', 'js'],
   ['window.setTimeout(callback, 20);', 'mjs'],

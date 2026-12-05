@@ -95,6 +95,24 @@ it('blocks newly introduced suppressions', () => {
   expect(failure.stderr).toContain('New lint suppression')
 })
 
+it('allows initial native visibility suppressions only with unchanged application sources', () => {
+  const rule = 'tests/quality/no-hidden-native-ui.mjs'
+  const baseline = 'tests/quality/eslint-suppressions.json'
+  write(rule, 'export default {}\n')
+  write(
+    baseline,
+    '{"web/legacy.mjs":{"goonk/no-hidden-native-ui":{"count":1}}}\n',
+  )
+  command('add', rule, baseline)
+  expect(qualityCheck('check-staged-lint').status).toBe(0)
+
+  write('web/staged.mjs', 'panel.hidden = true\n')
+  command('add', 'web/staged.mjs')
+  const failure = qualityCheck('check-staged-lint')
+  expect(failure.status).toBe(1)
+  expect(failure.stderr).toContain('New lint suppression')
+})
+
 it('requires formatting for new and already clean files while allowing edits to older formatting', () => {
   write('web/legacy.mjs', 'export const roster={alpha:2}\n')
   command('add', 'web/legacy.mjs')

@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 236 modules au seuil Vitest et caractérisation des transferts et échanges mobiles |
+| Mise à jour | 2026-12-05. 236 modules au seuil Vitest, 908 tests, et contrôle ESLint des masquages natifs |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **236 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Les 71 scripts actifs mesurés sont verrouillés sauf `banks.mjs` (99,74 % des branches, source liée à l’empreinte de l’inventaire ERA). Les sept modules frontend partiels restent en cours. `web/mobile.mjs` atteint 94,75 % des lignes et 71,29 % des branches. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des six autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 98,49 % des lignes (`fc93239`) |
-| Responsable actif | Codex, 5 décembre 2026, reprise P01-09 sur les tests de l’interface mobile |
-| Prochaine action | Compléter les parcours natifs de `web/mobile.mjs`, en particulier l’acquittement d’une construction et les commandes de combat. Poursuivre les six autres modules frontend partiels et B00, renforcer G4 pour les fabriques natives et clôturer les portes G1 à G5 avant P02 |
+| Responsable actif | Codex, 5 décembre 2026, P01-05 et P01-09 |
+| Prochaine action | Compléter les chemins d’orientation et de réveil de `web/mobile-viewport.mjs` avec les contrôles visuels, puis reprendre les acquittements et les commandes de `web/mobile.mjs`. Poursuivre les autres modules frontend, B00 et les portes G1 à G5 avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

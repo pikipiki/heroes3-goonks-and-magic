@@ -1,13 +1,22 @@
 import { ESLint } from 'eslint'
 import { fileURLToPath } from 'node:url'
-import { changedSources, git, lintable, repository } from './git-quality.mjs'
+import {
+  canSeedNativeVisibility,
+  changedSources,
+  git,
+  lintable,
+  nativeVisibilityRule,
+  repository,
+} from './git-quality.mjs'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
 const staged = JSON.parse(git(['show', ':' + suppressionsPath]))
 const previous = JSON.parse(git(['show', 'HEAD:' + suppressionsPath]))
+const seedNativeVisibility = canSeedNativeVisibility('HEAD', true)
 
 for (const [file, rules] of Object.entries(staged)) {
   for (const [rule, { count }] of Object.entries(rules)) {
+    if (rule === nativeVisibilityRule && seedNativeVisibility) continue
     if (count > (previous[file]?.[rule]?.count ?? 0)) {
       throw new Error(`New lint suppression: ${file} (${rule})`)
     }

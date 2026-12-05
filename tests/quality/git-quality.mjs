@@ -12,6 +12,7 @@ export const sourceScopes = [
   'prettier.config.mjs',
 ]
 export const lintable = /\.(?:[cm]?[jt]s|[jt]sx)$/u
+export const nativeVisibilityRule = 'goonk/no-hidden-native-ui'
 
 export function git(args) {
   return execFileSync('git', args, {
@@ -19,6 +20,23 @@ export function git(args) {
     encoding: 'utf8',
     maxBuffer: 32 * 1024 * 1024,
   })
+}
+
+export function canSeedNativeVisibility(base, staged = false) {
+  const rule = 'tests/quality/no-hidden-native-ui.mjs'
+  const diff = git([
+    'diff',
+    ...(staged ? ['--cached'] : []),
+    '--name-status',
+    '--no-renames',
+    '-z',
+    base,
+    '--',
+    rule,
+    'src',
+    'web',
+  ])
+  return diff === `A\0${rule}\0`
 }
 
 export function changedSources(comparison) {
