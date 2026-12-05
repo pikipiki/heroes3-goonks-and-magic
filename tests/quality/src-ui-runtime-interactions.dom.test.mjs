@@ -109,6 +109,31 @@ it('passes the chosen option from the real MUI list to the native select adapter
   expect(onChange).toHaveBeenCalledExactlyOnceWith('tower')
 })
 
+it('keeps the original native listener after a stable button style and state update', () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  renderMarkup(
+    host,
+    '<button type="button" class="previous" disabled>Choose</button>',
+  )
+  const button = host.querySelector('button')
+  const onChoice = vi.fn()
+  button.addEventListener('click', onChoice)
+  expect(button.disabled).toBe(true)
+  button.click()
+  expect(onChoice).not.toHaveBeenCalled()
+
+  renderMarkup(host, '<button type="button" class="updated">Choose</button>', {
+    stable: true,
+  })
+  expect(host.querySelector('button')).toBe(button)
+  expect(button.classList.contains('previous')).toBe(false)
+  expect(button.classList.contains('updated')).toBe(true)
+  expect(button.disabled).toBe(false)
+  button.click()
+  expect(onChoice).toHaveBeenCalledTimes(1)
+})
+
 it('restores a native dialog to its new home and preserves attributes changed by the owner', () => {
   const play = document.createElement('section')
   play.className = 'mobile-play'

@@ -257,8 +257,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
       if(button.hasAttribute('data-building-back')){if(!back())closeSheet();return;}
       const current = getState();
       if (current.mode !== (unlockRoute ? 'fort' : 'town')) return;
-      if (button.hasAttribute('data-building-return')) { closeSheet(); return; }
-      const {buildingTab, buildingFilter, buildingId, buildingPrerequisite} = button.dataset;
+      const {buildingTab, buildingId, buildingPrerequisite} = button.dataset;
       if(button.dataset.buildingProjectStep!==undefined){if(!project){const goal=current.buildings?.find(item=>item.id===selected);if(goal&&prerequisites(current,goal).length)rememberProject(current,{id:goal.id,steps:routeBuildings(current,goal).map(item=>item.id)});}if(!project)return;const id=Number(button.dataset.buildingProjectStep);if(project.steps.includes(id))selectProjectBuilding(current,id);return;}
       if (buildingPrerequisite !== undefined) {
         const item = current.buildings?.find(record => record.id === selected);
@@ -267,15 +266,12 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
         if (!next || !item || next.id === item.id) return;
         if (!project) rememberProject(current, {id: item.id, steps: steps.map(record => record.id)});
         selectProjectBuilding(current, next.id);
-      } else if (button.hasAttribute('data-building-goal') && project) {
-        selectProjectBuilding(current, project.id);
-      } else if (buildingTab !== undefined || buildingFilter !== undefined) {
-        if (buildingTab !== undefined) { tab = buildingTab; }
-        else filter = buildingFilter;
+      } else if (buildingTab !== undefined) {
+        tab = buildingTab;
         lockedOpen = false;
         render(current);
         body.scrollTop = 0;
-        body.querySelector(buildingTab !== undefined ? '[data-building-tab][aria-pressed=true]' : '[data-building-filter][aria-pressed=true]')?.focus({preventScroll:true});
+        body.querySelector('[data-building-tab][aria-pressed=true]')?.focus({preventScroll:true});
       } else if (buildingId !== undefined || button.hasAttribute('data-building-grail')) {
         selected = buildingId !== undefined ? Number(buildingId) : current.buildings?.find(isGrail)?.id;
         if (selected === undefined) { selected = null; return; }
@@ -342,7 +338,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     signature = next;
     const scroll = captureViewScroll();
     const focus = document.activeElement;
-    const selector = ['data-building-action','data-building-prerequisite','data-building-project-step','data-building-goal','data-building-id','data-building-tab','data-building-filter']
+    const selector = ['data-building-action','data-building-prerequisite','data-building-project-step','data-building-id','data-building-tab']
       .find(attribute => (body.contains(focus)||commandDock?.contains(focus)) && focus.hasAttribute(attribute));
     const value = selector && focus.getAttribute(selector);
     render(state);
