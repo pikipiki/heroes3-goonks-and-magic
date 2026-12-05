@@ -119218,7 +119218,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119253,7 +119253,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119288,7 +119288,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119323,7 +119323,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119358,7 +119358,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119393,7 +119393,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119428,7 +119428,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119463,7 +119463,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119498,7 +119498,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119533,7 +119533,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119568,7 +119568,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119603,7 +119603,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119638,7 +119638,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119673,7 +119673,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119708,7 +119708,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119743,7 +119743,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119778,7 +119778,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119813,7 +119813,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119848,7 +119848,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119883,7 +119883,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119918,7 +119918,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119953,7 +119953,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -119988,7 +119988,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120023,7 +120023,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120058,7 +120058,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120093,7 +120093,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120128,7 +120128,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120163,7 +120163,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120198,7 +120198,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120233,7 +120233,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120268,7 +120268,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120303,7 +120303,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120338,7 +120338,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [
@@ -120373,7 +120373,7 @@
       "implementation": [
         {
           "file": "scripts/era-bridge/banks.mjs",
-          "sha256": "9bda1cf6eac5743b6cda1f697817918784b9621dc5f63703542af873d8228422"
+          "sha256": "a053bd40c768e9d976c5128493d698fe51ba9f67ea320255c19ec5405d48a69e"
         }
       ],
       "tests": [

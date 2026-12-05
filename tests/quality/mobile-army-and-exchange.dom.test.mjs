@@ -110,6 +110,51 @@ it('rechecks the chosen exchange partner against the current engine state', () =
   expect(root.dataset.sheet).toBeUndefined()
 })
 
+it('drops an exchange choice when the turn ends before the player selects it', () => {
+  const partners = [
+    { id: 9, name: 'Orrin' },
+    { id: 13, name: 'Cuthbert' },
+  ]
+  receiveState({ ...map, exchangePartners: partners })
+  root.querySelector('[data-ui="hero-exchange"]').click()
+  const option = root.querySelector('.sheet-body .mobile-card')
+  expect(option.textContent).toBe('Orrin')
+
+  receiveState({ ...map, turn: false, exchangePartners: partners })
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  option.click()
+  expect(command).not.toHaveBeenCalled()
+  expect(root.dataset.sheet).toBeUndefined()
+
+  receiveState({ ...map, exchangePartners: [partners[0]] })
+  root.querySelector('[data-ui="hero-exchange"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(91, 9, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+})
+
+it('waits for the native window token before painting the new map frame', () => {
+  vi.stubGlobal('goonkNativeWindowToken', 21)
+  const scene = root.querySelector('#mobile-scene')
+  const context = scene.getContext('2d')
+  try {
+    context.drawImage.mockClear()
+    receiveState({ ...map, windowToken: 20 })
+    expect(context.drawImage).not.toHaveBeenCalled()
+
+    receiveState({ ...map, windowToken: 21 })
+    expect(context.drawImage).toHaveBeenCalled()
+    expect(context.drawImage.mock.calls[0][0]).toBe(env.canvas)
+
+    context.drawImage.mockClear()
+    window.goonkNativeWindowToken = 22
+    env.runFrame(540)
+    expect(context.drawImage).not.toHaveBeenCalled()
+  } finally {
+    delete window.goonkNativeWindowToken
+  }
+})
+
 it('keeps the army panel and restores focus after the engine confirms a move', () => {
   receiveState(town)
   root.querySelector('[data-ui="army"]').click()

@@ -15,7 +15,7 @@ export function parseTumBanks(text,{source='<TUM_CreatureBanks.json>'}={}){
  if(typeof text!=='string')throw new TypeError('Expected JSON text');
  let document;try{document=JSON.parse(text);}catch(cause){throw new BankCompilationError([{source,pointer:'',line:null,column:null,code:'INVALID_JSON',message:cause.message}]);}
  const locations={},diagnostics=[];let position=0;
- const whitespace=()=>{while(/\s/.test(text[position]||'')&&position<text.length)position++;};
+ const whitespace=()=>{while(/\s/.test(text.charAt(position)))position++;};
  const location=(pointer,start)=>{const prefix=text.slice(0,start),line=(prefix.match(/\n/g)||[]).length+1,last=prefix.lastIndexOf('\n');locations[pointer]={source,pointer,line,column:start-last};};
  const stringToken=()=>{const start=position++;while(position<text.length){const c=text[position++];if(c==='\\'){position++;continue;}if(c==='"')break;}return JSON.parse(text.slice(start,position));};
  const walk=pointer=>{whitespace();location(pointer,position);const c=text[position];

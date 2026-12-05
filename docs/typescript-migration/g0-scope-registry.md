@@ -12,6 +12,14 @@ Ce registre qualifie l’ensemble des 1 500 entrées suivies de [inventory-basel
 | `design_prototype` | 7 | `docs/design-prototypes/material3/` (6) et `docs/ui-audit/component-needs.mjs` (1). Prototypes et inventaires UI actifs ; migrés en P09 après P05 |
 | `historical_evidence` | 898 | `outputs/` (4 harnais figés), scripts ponctuels d’import/collecte ERA/WoG sous `scripts/era-bridge/` (265), harnais historiques natifs ERA/WoG sous `work/browser-tests/` (629). Préservés avec leur provenance et leurs empreintes SHA-256 |
 
+## Rapprochement de la couverture au 5 décembre 2026
+
+Parmi les 233 sources actives de l’inventaire initial, 223 figurent dans `tests/quality/covered-modules.mjs` et atteignent le seuil de 100 %. Le total de 238 fichiers du seuil inclut aussi quinze fichiers hors de cette catégorie initiale, dont les contrôles ajoutés pendant P01, les modules de données et quelques scripts testés en dehors du périmètre de migration.
+
+Quatre façades actives ne contiennent que des réexports ou des imports CSS. V8 confirme zéro instruction sur `src/ui/components.mjs`, `src/ui/game-components.mjs`, `web/ui/components.mjs` et `web/ui/material-components.mjs`. Le test `ui-facade-contracts.dom.test.mjs` maintient ce contrat syntaxique et vérifie les objets exportés aux points d’entrée de production. Les composants et adaptateurs réexportés gardent leurs propres mesures. Les quatre façades restent dans l’inventaire de migration.
+
+Six sources exécutables de l’inventaire initial restent sous le seuil. `src/ui/runtime.mjs`, `web/hero-equipment.mjs`, `web/hero-exchange.mjs`, `web/hosted-turn-notifications.mjs`, `web/mobile.mjs` et `web/town-building-menu.mjs`. La couverture des ponts JavaScript, des ajouts hors inventaire initial et du relais backend se suit dans les lots correspondants.
+
 ## Sorties générées reproductibles
 
 | Sortie | Suivie Git | Générateur first-party | Reproduction |

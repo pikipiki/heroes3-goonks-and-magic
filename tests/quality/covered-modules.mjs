@@ -32,6 +32,7 @@ export const coveredModules = [
   'scripts/dedupe-local-test-assets.mjs',
   'scripts/era-bridge/amethyst.mjs',
   'scripts/era-bridge/audit.mjs',
+  'scripts/era-bridge/banks.mjs',
   'scripts/era-bridge/cli.mjs',
   'scripts/era-bridge/compatibility/build.mjs',
   'scripts/era-bridge/compatibility/erm-inventory.mjs',

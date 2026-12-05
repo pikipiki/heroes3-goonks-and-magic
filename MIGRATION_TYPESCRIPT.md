@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 939 tests, sélection MUI et mesures natives du commandant |
+| Mise à jour | 2026-12-05. 238 modules au seuil Vitest, 947 tests, inventaire ERA reproduit et contrôle des images natives obsolètes |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,80 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **238 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 3 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,93 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09 et B00, contrôles MUI et envoi de sauvegarde à l’arrêt |
-| Prochaine action | Poursuivre la caractérisation du mobile, de l’équipement et des adaptateurs. Mesurer les personnages sur les surfaces résiduelles de G2. Vérifier les publications Pages sur les commits en attente |
+| Responsable actif | Codex, 5 décembre 2026, P01-09, couverture ERA et images obsolètes lors des transitions natives |
+| Prochaine action | Caractériser les six modules frontend partiels, les ponts et les chemins serveur restants. Mesurer les personnages sur les surfaces résiduelles de G2. Vérifier les publications Pages sur les commits en attente |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure des 172 modules frontend qualifiés ou en cours de **99,46 % des lignes et 94,86 % des branches**. Le seuil bloquant des **237 modules qualifiés** est à 100 %. Branches frontend, comparaisons de rendu et preview distante à terminer |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,46 % des lignes et 94,86 % des branches**. Le seuil bloquant des **238 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
 | Backend | B00 en cours sur `4d03b18`. **50 tests** réussis sous Linux et Node 22, **100 % des lignes**, **95,19 % des branches et 93,84 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 237 modules à 100 % dans Vitest. G1 à G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 238 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

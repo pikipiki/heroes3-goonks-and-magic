@@ -103,8 +103,11 @@ export function installMobileEnv({ language = 'fr' } = {}) {
   const originalDecode = HTMLImageElement.prototype.decode
   HTMLImageElement.prototype.decode = () => Promise.resolve()
   const originalGetContext = HTMLCanvasElement.prototype.getContext
+  const canvasContexts = new WeakMap()
   HTMLCanvasElement.prototype.getContext = function getContext() {
-    return createCanvas2DContext(this)
+    if (!canvasContexts.has(this))
+      canvasContexts.set(this, createCanvas2DContext(this))
+    return canvasContexts.get(this)
   }
 
   const canvas = document.createElement('canvas')
