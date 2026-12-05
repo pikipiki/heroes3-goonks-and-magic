@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
+    "web/mobile.mjs": "bbd1b6f99c531958df9cd8c29be835f95e5b9445d5a5b5ca8099a18012232e52",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1360,6 +1360,29 @@
     "fixtureFactionsChecked": 10,
     "fixtureLongestConstructionChainSteps": 26,
     "matchingScreenshots": 24
+  },
+  "battleShortcutFrontendRevalidation": {
+    "scope": "Remove the permanently hidden creature-spell shortcut. Retain the native battle controls and reserve lobby status space during WoG acknowledgement.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
+    "sourceSha256": "bbd1b6f99c531958df9cd8c29be835f95e5b9445d5a5b5ca8099a18012232e52",
+    "lobbyStability": {
+      "cases": 48,
+      "reportSha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758"
+    },
+    "battleScreenshotPairs": 32,
+    "historicalEngineReplay": {
+      "case": "rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true
+    },
+    "creatureActivation": {
+      "case": "activated-creature-spell",
+      "engineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d",
+      "resultSha256": "c5c450a5d82335dc20a0637fbc82fd043ebe9a6d9719954488f09869eee61396",
+      "passed": true
+    }
   },
   "battleTargetPickerFrontendRevalidation": {
     "scope": "Frontend removal of the unused battle-targets sheet canvas and its close dispatch. The active target picker retains its original action and layout.",

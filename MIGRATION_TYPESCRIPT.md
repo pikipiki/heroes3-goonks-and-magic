@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 1 021 tests, cadrage de recrutement individuel dans la CI, 373 commentaires audités |
+| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 1 022 tests, stabilité WoG en paysage et retrait de la commande de sort masquée, 373 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **239 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. Le relevé ciblé de `web/mobile.mjs` atteint 96,06 % des lignes et 76,73 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2. P01-05 bloque les nouveaux masquages en HTML statique. B00 relais à 100 % des lignes |

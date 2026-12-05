@@ -192,11 +192,10 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
   fireDynamicButton('cast-creature-ability')
   fireDynamicButton('cast-hero-spell')
   fireDynamicButton('cast-from-sheet')
-  fireDynamicButton('creature-spell')
   fireDynamicButton('native-options')
   fireDynamicButton('native-surrender')
   fireDynamicButton('', { 'data-battle-target': '420,260' })
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(14, 1, 0, 0, 0, 0)
+  expect(root.querySelector('[data-ui="creature-spell"]')).toBeNull()
 
   window.dispatchEvent(new Event('goonk-battle-loss-preference'))
   window.dispatchEvent(
@@ -204,6 +203,31 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
   )
   window.dispatchEvent(new Event('goonk-battle-click-preference'))
   window.dispatchEvent(new Event('goonk-map-click-preference'))
+})
+
+it('clears the available target when the engine removes the last opposing stack', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  const state = buildRichBattleState()
+  const [ally, enemy] = state.battleUnits
+  const command = env.runtime._vcmiMobileCommand
+  const confirm = () => root.querySelector('[data-ui="target-picker-confirm"]')
+  sendState(
+    { ...state, battleUnits: [ally, { ...enemy, damageMin: 3, damageMax: 3 }] },
+    env,
+  )
+  root.querySelector('[data-ui="targets"]').click()
+  expect(confirm().textContent).toContain('Gobelin × 15')
+  expect(confirm().querySelector('.target-split-stats').textContent).toContain(
+    '💥 3 💨 5',
+  )
+
+  sendState({ ...state, battleUnits: [ally] }, env)
+  expect(confirm().textContent).toContain('Aucune cible')
+  expect(confirm().disabled).toBe(true)
+  command.mockClear()
+  confirm().click()
+  expect(command).not.toHaveBeenCalled()
+  root.querySelector('[data-ui="target-picker-back"]').click()
 })
 
 it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and wake events', () => {
