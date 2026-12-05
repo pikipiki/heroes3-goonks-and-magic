@@ -1468,7 +1468,7 @@
         "quantity",
         "confirm"
       ],
-      "sourceSHA256": "a12e581823449e4a8915391676166e8a62e92eb237186e484a0d6deceeeeb937",
+      "sourceSHA256": "41e1514042aab626498255547c6760fbc496025ff1deb149793d985e2f02d726",
       "evidence": [
         {
           "line": 11,
@@ -1479,27 +1479,27 @@
           "excerpt": "const panel=document.createElement('section');"
         },
         {
-          "line": 72,
+          "line": 73,
           "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${joinedText}\" class=\"exchange-slot hero-army-slot exchange-joining-card exchange-joining-done${compatible?'"
         },
         {
-          "line": 98,
+          "line": 99,
           "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${escape(label)}\" class=\"exchange-slot${compatible?' can-receive':''}\" data-exchange-slot=\"${side}:${slot.sl"
         },
         {
-          "line": 100,
+          "line": 101,
           "excerpt": "${slot.name?`<canvas width=\"64\" height=\"64\" data-artifact-icon=\"${slot.icon}\" aria-hidden=\"true\"></canvas>`:'<span aria-hidden=\"true\">＋</span>'}"
         },
         {
-          "line": 115,
+          "line": 116,
           "excerpt": "<header>${hero.portrait?.w?`<canvas class=\"exchange-face\" width=\"48\" height=\"56\" data-exchange-face=\"${side}\" aria-hidden=\"true\"></canvas>`:''}"
         },
         {
-          "line": 139,
+          "line": 140,
           "excerpt": "<button type=\"button\" data-exchange-close data-exchange-focus=\"close\" aria-label=\"${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Fermer l’échange':'Close "
         },
         {
-          "line": 142,
+          "line": 143,
           "excerpt": "<button type=\"button\" data-exchange-tab=\"equipment\" data-exchange-focus=\"equipment\" aria-pressed=\"${!troops}\" ${pending?'disabled':''}>${fr?'Équipement':'Equipment'}</button>"
         }
       ],

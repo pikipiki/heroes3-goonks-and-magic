@@ -26,6 +26,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
  const itemAt=selection=>slots(selection?.side)?.find(item=>item.slot===selection.slot&&item.id===selection.id);
  const troopSwap=(item,target)=>!!target.name&&target.id!==item.id;
  const mustKeepOne=hero=>hero.army.needsLastStack&&hero.roster.filter(slot=>slot.name).length===1;
+ const canDismissTroop=(hero,item)=>tab==='troops'&&turn&&!pending&&item?.name&&hero?.owned&&hero.withdrawAllowed!==false&&!mustKeepOne(hero);
  function maximum(item,side,target){
   if(!turn||!item||(source.side===side&&(!troopsOnly||tab!=='troops'||item.slot===target.slot)))return 0;
   if(tab==='equipment')return item.destinations?.includes(target.slot)?1:0;
@@ -132,7 +133,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   const disabled=!target||!available||!!pending||quantity<1||quantity>countLimit;
   const canSplit=troops&&!!item?.name&&item.count>1&&(!target||!swap)&&turn&&!pending&&heroes[source.side]?.owned&&heroes[source.side]?.withdrawAllowed!==false;
   const splitMax=target&&!swap?countLimit:Math.max(1,(item?.count||1)-(troops&&item&&mustKeepOne(heroes[source.side])?1:0));
-  const canDismiss=troops&&turn&&!pending&&item?.name&&heroes[source.side]?.owned&&heroes[source.side]?.withdrawAllowed!==false&&(!mustKeepOne(heroes[source.side])||heroes[source.side].roster.filter(u=>u.name&&u.count>0).length>1);
+  const canDismiss=canDismissTroop(heroes[source?.side],item);
   if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
   renderMarkup(panel,`<header class="exchange-toolbar">
    <h2>${joining?(fr?'Faire de la place':'Make room'):troopsOnly?(garrison?(fr?'Laisser des gardes':'Leave guards'):(fr?'Répartir les troupes':'Arrange army')):(fr?'Échange entre héros':'Hero exchange')}</h2>
@@ -197,29 +198,6 @@ export function createHeroExchange({root,command,refresh,portrait}){
   const confirmBtn=panel.querySelector('[data-exchange-confirm]')||actionsMenu?.list.querySelector('[data-exchange-confirm]');
   if(confirmBtn)confirmBtn.disabled=!input.validity.valid||quantity<1||!destination;
  });
- function updateSelection(){
-  const item=itemAt(source);
-  for(const btn of panel.querySelectorAll('[data-exchange-slot]')){
-   const [s,sl]=btn.dataset.exchangeSlot.split(':').map(Number);
-   const slotItem=slots(s).find(entry=>entry.slot===sl);
-   const isSource=source?.side===s&&source.slot===sl;
-   const isDest=destination?.side===s&&destination.slot===sl;
-   const current=isSource||isDest;
-   btn.setAttribute('aria-pressed',String(current));
-   const compat=!!item&&maximum(item,s,slotItem)>0;
-   btn.classList.toggle('can-receive',compat);
-   btn.classList.toggle('can-target',compat||current);
-  }
-  const summaryEl=panel.querySelector('.exchange-summary');
-  if(summaryEl){
-   const target=itemAt(destination);
-   summaryEl.textContent=message||(item&&target?`${item.name} → ${heroes[destination.side].name}`:item?(fr?`${item.name} · Choisis une destination.`:`${item.name} · Choose a destination.`):(fr?'Choisis une troupe ou un artefact à déplacer.':'Choose a troop or artifact to move.'));
-  }
-  const confirmBtn=panel.querySelector('[data-exchange-confirm]');
-  if(confirmBtn)confirmBtn.disabled=!item||!destination||quantity<1;
-  const actionsBtn=panel.querySelector('[data-exchange-actions]');
-  if(actionsBtn)actionsBtn.disabled=!item;
- }
  function showAdviceDialog(side,slotIndex){
   const unit=heroes[side]?.roster?.find(entry=>entry.slot===slotIndex);
   if(!unit?.name||!heroes[1]?.roster)return;
@@ -266,29 +244,16 @@ export function createHeroExchange({root,command,refresh,portrait}){
    render();
    return;
   }
-  if(button.hasAttribute('data-exchange-qty-half')){
-   const selected=itemAt(source);
-   const max=destination?maximum(selected,destination.side,itemAt(destination)):Math.max(1,(selected?.count||1)-(tab==='troops'&&selected&&mustKeepOne(heroes[source.side])?1:0));
-   quantity=Math.max(1,Math.min(max,Math.floor(max/2)));
-   render();
-   return;
-  }
   if(button.hasAttribute('data-exchange-details')){
    const selected=itemAt(source);
    if(tab==='troops'&&selected?.name)command(41,heroes[source.side].id,selected.slot);
    return;
   }
   if(button.hasAttribute('data-exchange-dismiss')){
-   const selected=itemAt(source);
-   const hero=heroes[source.side];
-   if(!selected||!hero||!selected.name)return;
-   const keepOne=mustKeepOne(hero);
-   const totalStacks=hero.roster.filter(u=>u.name&&u.count>0).length;
-   if(keepOne&&totalStacks<=1){
-    message=fr?'Le héros doit garder au moins une créature.':'A hero must keep at least one creature.';
-    render();
-    return;
-   }
+   const selection=source;
+   const selected=itemAt(selection);
+   const hero=heroes[selection?.side];
+   if(!canDismissTroop(hero,selected))return;
    const confirmed=await requestMaterialConfirmation({
     container:root,
     title:fr?'Renvoyer cette troupe ?':'Dismiss this unit?',
@@ -296,13 +261,15 @@ export function createHeroExchange({root,command,refresh,portrait}){
     confirmLabel:fr?'Renvoyer':'Dismiss',
     cancelLabel:fr?'Annuler':'Cancel'
    });
-   if(confirmed&&!closing&&!panel.hidden){
-    const timer=setTimeout(()=>{pending=null;message=fr?'Renvoi non confirmé. Réessaie.':'Dismissal not confirmed. Retry.';render();},8000);
-    pending={timer,side:source.side,slot:selected.slot,id:selected.id,count:0};
-    command(113,hero.id,selected.slot,selected.id,selected.count);
-    clearSelection();
-    render();
-   }
+   if(!confirmed||closing||held||panel.hidden||source!==selection)return;
+   const currentHero=heroes[selection.side];
+   const currentTroop=itemAt(selection);
+   if(!canDismissTroop(currentHero,currentTroop)||currentHero.id!==hero.id||currentTroop.count!==selected.count)return;
+   const timer=setTimeout(()=>{pending=null;message=fr?'Renvoi non confirmé. Réessaie.':'Dismissal not confirmed. Retry.';render();},8000);
+   pending={timer,side:selection.side,slot:selected.slot,id:selected.id,count:0};
+   command(113,hero.id,selected.slot,selected.id,selected.count);
+   clearSelection();
+   render();
    return;
   }
   if(button.hasAttribute('data-exchange-skip')){
