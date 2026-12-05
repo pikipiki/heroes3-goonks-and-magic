@@ -643,7 +643,9 @@ function mount(){
    if(cell?.spellTarget===true){quickBattleOrder(cell,true);return;}
    if(!cell){notify('This spell cannot target that unit or hex.');}
    renderBattlePanel();controls();return;
-  }if(state.tacticsMode&&unit){if(!unit.enemy)pointer({x:unit.x,y:unit.y},1);return;}const previousPoint=battleMove?selectedPoint:null;selectedPoint=unit?{x:unit.x,y:unit.y}:battleHex(point);const cell=(state.battleCells||[]).find(c=>c.x===selectedPoint.x&&c.y===selectedPoint.y);if(unit?.enemy&&!cell?.actionLabel&&unit.canShootAt===false&&unit.canMeleeAt===false){selectedPoint=null;notify('Target out of range. Move closer before attacking.');return;}if(!unit&&cell&&!cell.reachable&&!cell.actionLabel){selectedPoint=null;notify('Cette case est hors de portée ou bloquée.');return;}battleMove=!unit||unit.stackId===state.activeStack;
+  }if(state.tacticsMode&&unit){if(!unit.enemy)pointer({x:unit.x,y:unit.y},1);return;}const previousPoint=battleMove?selectedPoint:null;selectedPoint=unit?{x:unit.x,y:unit.y}:battleHex(point);const cell=(state.battleCells||[]).find(c=>c.x===selectedPoint.x&&c.y===selectedPoint.y);if(unit?.enemy&&!cell?.actionLabel&&unit.canShootAt===false&&unit.canMeleeAt===false){selectedPoint=null;notify('Target out of range. Move closer before attacking.');return;}if(!unit&&cell&&!cell.reachable&&!cell.actionLabel){selectedPoint=null;notify('Cette case est hors de portée ou bloquée.');return;}
+  const attackingWall=cell?.siegeTarget&&cell.actionLabel==='Attack';
+  battleMove=!attackingWall&&(!unit||unit.stackId===state.activeStack);
   const confirmingMove=previousPoint&&previousPoint.x===selectedPoint.x&&previousPoint.y===selectedPoint.y;
   if(contextualBattleAction(state,selectedPoint).enabled&&(!battleMove||battleOneClick()||confirmingMove)){quickBattleOrder(selectedPoint);return;}
   pointer(selectedPoint,0);renderBattlePanel();controls();}

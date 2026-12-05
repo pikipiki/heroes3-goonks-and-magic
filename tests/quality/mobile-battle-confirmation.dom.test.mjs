@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { setBattleOneClick } from '../../web/battle-preferences.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -24,6 +25,10 @@ let root
 
 beforeAll(async () => {
   vi.useFakeTimers()
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => Response.json({})),
+  )
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
@@ -45,6 +50,7 @@ afterAll(() => {
 })
 
 beforeEach(() => {
+  localeSession.language = 'fr'
   vi.advanceTimersByTime(1000)
 })
 
@@ -195,5 +201,63 @@ it.each(['portrait', 'landscape'])(
     } finally {
       setBattleOneClick(false)
     }
+  },
+)
+
+it.each([
+  ['fr', true, 'Choisis une section de rempart marquée en rouge'],
+  ['en', true, 'Choose a red wall target'],
+  ['fr', false, 'Choisis un ennemi ou un rempart marqué en rouge'],
+  ['en', false, 'Choose an enemy or a red wall target'],
+])(
+  'uses the wall targets supplied by the engine in %s, catapult %s',
+  async (language, catapult, hint) => {
+    localeSession.language = language
+    const activeUnit = catapult ? { ...actor, key: 'core:catapult' } : actor
+    const enemy = {
+      stackId: 8,
+      id: 2,
+      name: 'Pikeman',
+      count: 15,
+      enemy: true,
+      x: 420,
+      y: 238,
+    }
+    const wall = {
+      hex: 64,
+      x: 608,
+      y: 238,
+      siegeTarget: true,
+      actionLabel: 'Attack',
+    }
+    openBattle('landscape', {
+      ...battle,
+      activeUnit,
+      battleUnits: [activeUnit, enemy],
+      battleCells: [wall],
+    })
+    expect(root.querySelector('.battle-selection').textContent).toContain(hint)
+    root.querySelector('[data-ui="targets"]').click()
+    root.querySelector('[data-ui="battle-enemies"]').click()
+    root.querySelector('.target-picker-split .ui-split-button__toggle').click()
+    await vi.advanceTimersByTimeAsync(220)
+    const choices = [
+      ...document.querySelectorAll('.MuiMenu-list .MuiMenuItem-root'),
+    ]
+    expect(choices).toHaveLength(catapult ? 1 : 2)
+    expect(
+      choices.some((choice) => choice.textContent.includes('Pikeman')),
+    ).toBe(!catapult)
+    choices
+      .find((choice) => choice.textContent.includes('Wall section 1'))
+      .click()
+    await vi.advanceTimersByTimeAsync(220)
+    const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
+    expect(confirm.querySelector('.siege-target-icon')).not.toBeNull()
+    expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
+    confirm.click()
+    expect(
+      environment.runtime._vcmiMobileCommand,
+    ).toHaveBeenCalledExactlyOnceWith(14, 4, wall.hex, 0, 0, 0)
   },
 )

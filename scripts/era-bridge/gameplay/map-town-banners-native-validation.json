@@ -35,7 +35,7 @@
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
     "web/mobile-tavern.mjs": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
     "web/mobile.css": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
-    "web/mobile.mjs": "bbd1b6f99c531958df9cd8c29be835f95e5b9445d5a5b5ca8099a18012232e52",
+    "web/mobile.mjs": "a8af54538f754f9a731e6b7fc09b7fae05c885c6ca5f55b3842383ffdb6b8d68",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
     "web/scenario-filters.mjs": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
@@ -2631,7 +2631,7 @@
     "sourceBindings": {
       "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
       "web/wog-options.css": "ae979f23a6b57aba80a6a347749ac9d10a58e7629f3f2e44f61ed7166bfbd6f5",
-      "web/mobile.mjs": "bbd1b6f99c531958df9cd8c29be835f95e5b9445d5a5b5ca8099a18012232e52",
+      "web/mobile.mjs": "a8af54538f754f9a731e6b7fc09b7fae05c885c6ca5f55b3842383ffdb6b8d68",
       "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
       "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
       "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
@@ -3020,6 +3020,35 @@
       "method": "The complete JSON matches the preceding replay on the pinned engine.",
       "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
       "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true
+    }
+  },
+  "siegeConfirmationFrontendRevalidation": {
+    "scope": "Confirm a wall attack through the existing mobile target picker when the native cell offers an Attack action.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "bbd1b6f99c531958df9cd8c29be835f95e5b9445d5a5b5ca8099a18012232e52",
+    "sourceSha256": "a8af54538f754f9a731e6b7fc09b7fae05c885c6ca5f55b3842383ffdb6b8d68",
+    "targetPickerTest": "tests/quality/mobile-battle-confirmation.dom.test.mjs",
+    "targetPickerCases": 4,
+    "nativeSiegePicker": {
+      "browser": "Chromium",
+      "viewport": [844, 390],
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "100bad66977eef8b8f26098ee86d962df9a60abafd0d36b3ecb9eeddd871b7a1",
+      "confirmedHex": 12,
+      "nativeOrders": 1,
+      "turnAcknowledged": true,
+      "browserErrors": []
+    },
+    "lobbyStability": {
+      "cases": 48,
+      "reportSha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758"
+    },
+    "historicalEngineReplay": {
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "matchesPreviousResult": true,
       "passed": true
     }
   }
