@@ -213,3 +213,32 @@ it('reports when the engine fails to acknowledge a bulk transfer or a move', () 
   )
   closePanel()
 })
+
+it('replaces the town army when the visiting hero leaves or returns', () => {
+  receiveState(town)
+  root.querySelector('[data-ui="army"]').click()
+  const command = env.runtime._vcmiMobileCommand
+  const body = root.querySelector('.sheet-body')
+  const previous = body.querySelector('.army-panel')
+  armySlot(0, 0).click()
+  expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('true')
+  command.mockClear()
+
+  receiveState({ ...town, armies: [armies[0]] })
+
+  expect(previous.isConnected).toBe(false)
+  expect(body.querySelectorAll('.army-panel')).toHaveLength(1)
+  expect(body.querySelector('.army-absent')).not.toBeNull()
+  expect(armySlot(1, 0)).toBeNull()
+  expect(body.querySelector('.army-transfer-all').disabled).toBe(true)
+  expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('false')
+
+  receiveState(town)
+
+  expect(body.querySelectorAll('.army-panel')).toHaveLength(1)
+  expect(body.querySelector('.army-absent')).toBeNull()
+  expect(armySlot(1, 0)).not.toBeNull()
+  expect(body.querySelectorAll('.army-transfer-all')[1].disabled).toBe(false)
+  expect(command).not.toHaveBeenCalled()
+  closePanel()
+})

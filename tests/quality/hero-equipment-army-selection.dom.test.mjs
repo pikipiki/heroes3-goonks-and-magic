@@ -43,6 +43,28 @@ it('updates army slots in place and keeps troop management on the selection', ()
   )
 })
 
+it('keeps focus and clears the French controls when a selected troop disappears', () => {
+  const { panel, equipment, command, tab } = mountEquipment('fr')
+  equipment.update(armyState([pikemen, single]))
+  tab('army')
+  const slot = panel.querySelector('[data-army-slot="0"]')
+  const split = panel.querySelector('#hero-army-split')
+  const inspect = panel.querySelector('[data-hero-army-details]')
+  slot.click()
+  slot.focus()
+  expect(inspect.disabled).toBe(false)
+
+  equipment.update(armyState([null, single]))
+
+  expect(document.activeElement).toBe(slot)
+  expect(slot.getAttribute('aria-label')).toBe('Emplacement libre #1')
+  expect(inspect.disabled).toBe(true)
+  expect(split.disabled).toBe(true)
+  expect(panel.querySelector('[data-hero-manage-troops]').disabled).toBe(true)
+  inspect.click()
+  expect(command).not.toHaveBeenCalled()
+})
+
 it('prefers the native hero ID when another army has the same name', () => {
   const onManage = vi.fn()
   const onUpgradeAll = vi.fn()
