@@ -1,36 +1,9 @@
-import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { localeSession } from '../../web/locale-state.mjs'
-
-const originalDecode = HTMLImageElement.prototype.decode
-let createHeroEquipment
-
-beforeAll(async () => {
-  HTMLImageElement.prototype.decode = vi.fn().mockResolvedValue()
-  createHeroEquipment = (await import('../../web/hero-equipment.mjs'))
-    .createHeroEquipment
-})
-afterAll(() => {
-  HTMLImageElement.prototype.decode = originalDecode
-})
-afterEach(() => {
-  vi.restoreAllMocks()
-  installScreenComponents().dispose()
-  document.body.innerHTML = ''
-  localeSession.language = 'en'
-})
-
-function mountEquipment(language, options = {}) {
-  localeSession.language = language
-  const root = document.createElement('main')
-  root.innerHTML = '<div class="mobile-play"></div>'
-  document.body.append(root)
-  const command = vi.fn()
-  const equipment = createHeroEquipment({ root, command, ...options })
-  const panel = root.querySelector('.hero-equipment-page')
-  const tab = (name) => panel.querySelector(`[data-hero-tab="${name}"]`).click()
-  return { root, command, equipment, panel, tab }
-}
+import { expect, it } from 'vitest'
+import {
+  armyState,
+  mountEquipment,
+  pikemen,
+} from './hero-equipment-variant-fixtures.mjs'
 
 const progression = {
   family: 'Gnolls <x>',
@@ -142,47 +115,6 @@ it('describes plain specialties and remaining days in English', () => {
   expect(view.panel.querySelector('.hero-campaign-effects')).toBeNull()
 })
 
-const armyState = (slots, hero = {}) => ({
-  mode: 'hero',
-  turn: true,
-  heroWindow: { id: 5, name: 'Orrin', slots: [], backpack: [], ...hero },
-  armies: [{ id: 5, name: 'Orrin', slots }],
-})
-const pikemen = { id: 1, name: 'Pikeman', count: 10 }
-const single = { id: 2, name: 'Archer', count: 1 }
-
-it('updates army slots in place with English labels and hints', () => {
-  const view = mountEquipment('en')
-  view.equipment.showArmy()
-  view.equipment.update(armyState([pikemen, single]))
-  view.equipment.showArmy()
-  const description = () =>
-    view.panel.querySelector('.hero-artifact-detail .hero-artifact-description')
-  view.panel.querySelector('[data-army-slot="1"]').click()
-  view.equipment.update(armyState([pikemen, single, null]))
-  view.equipment.update(armyState([null, single, pikemen]))
-  expect(
-    view.panel.querySelector('[data-army-slot="0"]').getAttribute('aria-label'),
-  ).toBe('Empty slot #1')
-  expect(
-    view.panel.querySelector('[data-army-slot="2"]').getAttribute('aria-label'),
-  ).toBe('Pikeman × 10')
-  expect(view.panel.querySelector('.hero-army-help').textContent).toBe(
-    'Hero army (7 slots): tap a unit to split or view animated details.',
-  )
-  expect(
-    description()?.textContent ?? 'Tap another slot to move or merge.',
-  ).toBe('Tap another slot to move or merge.')
-  view.panel.querySelector('[data-army-slot="2"]').click()
-  view.equipment.update(armyState([null, single, { ...pikemen, count: 9 }]))
-  view.panel.querySelector('[data-army-slot="0"]').click()
-  view.equipment.update(armyState([null, single, pikemen], { owned: false }))
-  view.equipment.update(armyState([], { owned: false }))
-  expect(view.panel.querySelector('[data-hero-upgrade-all]').disabled).toBe(
-    true,
-  )
-})
-
 it('renders the hire army in French and queues one henchman action per revision', () => {
   const view = mountEquipment('fr')
   const henchman = {
@@ -224,91 +156,3 @@ it('renders the hire army in French and queues one henchman action per revision'
     true,
   )
 })
-
-it('prefers the native hero ID when another army has the same name', () => {
-  const onManage = vi.fn()
-  const onUpgradeAll = vi.fn()
-  const { panel, equipment, command } = mountEquipment('en', {
-    onManage,
-    onUpgradeAll,
-  })
-  equipment.showArmy()
-  equipment.update({
-    mode: 'hero',
-    turn: true,
-    heroWindow: { id: 12, name: 'Orrin', owned: true },
-    armies: [
-      { id: 5, name: 'Orrin', slots: [{ id: 1, name: 'Pikeman', count: 2 }] },
-      { id: 12, name: 'Orrin', slots: [{ id: 2, name: 'Archer', count: 4 }] },
-    ],
-  })
-
-  const slot = panel.querySelector('[data-army-slot="0"]')
-  expect(slot.getAttribute('aria-label')).toBe('Archer × 4')
-  panel.querySelector('[data-hero-upgrade-all]').click()
-  expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(12)
-  slot.click()
-  panel.querySelector('[data-hero-manage-troops]').click()
-  expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
-  panel.querySelector('[data-hero-army-details]').click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
-})
-
-it.each([
-  ['en', 'Troop items', 'Troop equipment', 'Confirm equipment'],
-  [
-    'fr',
-    'Objets de troupe',
-    'Équipement des troupes',
-    'Confirmer l’équipement',
-  ],
-])(
-  'opens equipment for the selected troop and waits for the engine in %s',
-  (language, openLabel, title, confirmLabel) => {
-    const view = mountEquipment(language)
-    const archer = { slot: 2, id: 2, name: 'Archer', count: 10 }
-    const banner = { id: 13, name: 'Banner', backpackSlot: 22, allowed: true }
-    const infantry = { slot: 0, id: 1, name: 'Pikeman', count: 20 }
-    const troop = { ...archer, inventory: [banner] }
-    const state = {
-      mode: 'hero',
-      turn: true,
-      heroWindow: { id: 7, name: 'Orrin', owned: true },
-      armies: [{ id: 7, slots: [infantry, null, archer] }],
-      troopEquipment: { heroId: 7, canAct: true, troops: [infantry, troop] },
-    }
-    view.equipment.update(state)
-    view.tab('army')
-    const selectedSlot = () => view.panel.querySelector('[data-army-slot="2"]')
-    selectedSlot().click()
-    const open = view.panel.querySelector('[data-hero-troop-equipment]')
-    expect(open.textContent).toBe(openLabel)
-    open.click()
-
-    const equipment = view.root.querySelector('.troop-equipment-page')
-    const confirm = equipment.querySelector('[data-troop-confirm]')
-    expect(equipment.hidden).toBe(false)
-    expect(equipment.querySelector('h2').textContent).toBe(title)
-    expect(equipment.querySelector('[data-troop-select]').value).toBe('2')
-    expect(confirm.disabled).toBe(true)
-    equipment.querySelector('[data-troop-item="13"]').click()
-    expect(confirm.textContent).toBe(confirmLabel)
-    confirm.click()
-    confirm.click()
-    expect(view.command.mock.calls).toEqual([[101, 7, 2, 22, 13, -1]])
-    expect(confirm.disabled).toBe(true)
-
-    view.equipment.update({
-      ...state,
-      troopEquipment: {
-        ...state.troopEquipment,
-        troops: [infantry, { ...troop, equipped: banner, inventory: [] }],
-      },
-    })
-    const equipped = equipment.querySelector('.troop-current strong')
-    expect(equipped.textContent).toBe('Banner')
-    equipment.querySelector('[data-troop-back]').click()
-    expect(equipment.hidden).toBe(true)
-    expect(selectedSlot().getAttribute('aria-pressed')).toBe('true')
-  },
-)

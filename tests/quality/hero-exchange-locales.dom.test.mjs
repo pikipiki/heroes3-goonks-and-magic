@@ -6,7 +6,26 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 
-it('renders English equipment swaps, backpack targets, descriptions and unknown slot fallback', () => {
+it.each([
+  {
+    language: 'en',
+    chooseItem: 'Choose an item to transfer.',
+    chooseSlot: 'Choose a highlighted slot on the other hero.',
+    swapMessage: 'Both items will swap heroes.',
+    swapLabel: 'Confirm exchange',
+    transferMessage: 'The item will join the other hero.',
+    timeoutMessage: 'Transfer not confirmed. Retry.',
+  },
+  {
+    language: 'fr',
+    chooseItem: 'Choisis un objet à transférer.',
+    chooseSlot: 'Choisis un emplacement en surbrillance chez l’autre héros.',
+    swapMessage: 'Les deux objets vont changer de héros.',
+    swapLabel: 'Confirmer l’échange',
+    transferMessage: 'L’objet va rejoindre l’autre héros.',
+    timeoutMessage: 'Transfert non confirmé. Réessaie.',
+  },
+])('swaps and transfers artifacts in $language', (scenario) => {
   const state = heroExchangeState({
     heroes: [
       {
@@ -46,30 +65,29 @@ it('renders English equipment swaps, backpack targets, descriptions and unknown 
       },
     ],
   })
-  const { select, slot, click, command } = mountExchange(state, 'en')
-
-  expect(select('.exchange-summary').textContent).toContain(
-    'Choose an item to transfer.',
+  const { select, slot, click, command } = mountExchange(
+    state,
+    scenario.language,
   )
+
+  expect(select('.exchange-summary').textContent).toContain(scenario.chooseItem)
   slot(0, 999).click()
   expect(select('.exchange-description').textContent).toContain('Ancient power')
-  expect(select('.exchange-summary').textContent).toContain(
-    'Choose a highlighted slot on the other hero.',
-  )
+  expect(select('.exchange-summary').textContent).toContain(scenario.chooseSlot)
   slot(1, 3).click()
   expect(select('.exchange-summary').textContent).toContain(
-    'Both items will swap heroes.',
+    scenario.swapMessage,
   )
-  expect(select('[data-exchange-confirm]').textContent).toBe('Confirm exchange')
+  expect(select('[data-exchange-confirm]').textContent).toBe(scenario.swapLabel)
   slot(1, 19).click()
   expect(select('.exchange-summary').textContent).toContain(
-    'The item will join the other hero.',
+    scenario.transferMessage,
   )
   click('[data-exchange-confirm]')
   expect(command).toHaveBeenCalledWith(92, 0, 999, 19, 30, -1)
   vi.advanceTimersByTime(8000)
   expect(select('.exchange-summary').textContent).toContain(
-    'Transfer not confirmed. Retry.',
+    scenario.timeoutMessage,
   )
 })
 
