@@ -40,6 +40,7 @@ try{
    for(const tile of hallLayout){
     assert(tile.artHeight>0&&tile.artBottom<=tile.nameTop+1&&tile.nameBottom<=tile.priceTop+1,
      'Artwork, name and cost have separate space '+JSON.stringify({language,width,height,...tile}));
+    if(width===320)assert(tile.artHeight>=32,'Long evolution names leave room for the creature artwork');
    }
    for(const id of[352,353,354,355]){
     await page.locator(`[data-family-select="${id}"]`).tap();await page.evaluate(id=>selectNativeHallPreview(id),id);

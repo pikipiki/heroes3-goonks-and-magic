@@ -7,6 +7,8 @@ if(!Number.isInteger(old.nativeSeed)||old.nativeSeed!==next.nativeSeed)throw Err
 if(!old.engineArchiveSha256||old.engineArchiveSha256!==next.engineArchiveSha256)throw Error('Both captures must use the same native engine archive.');
 const format=next.format??'phone',browser=next.browser??'chromium';
 if((old.format??'phone')!==format||(old.browser??'chromium')!==browser)throw Error('Both captures must use the same format and browser.');
+const language=next.language??'fr';
+if(!['fr','en'].includes(language)||(old.language??'fr')!==language)throw Error('Both captures must use the same supported language.');
 const screens=['town','fort','hero','equipment','skills','marketplace','mageGuild1','tavern','blacksmith','spellbook','map','settings'];
 const formats={phone:['360x640','320x568','640x360','568x280'],tablet:['820x1180','1180x820']};
 if(!Object.hasOwn(formats,format))throw Error('Unexpected capture format.');
@@ -33,7 +35,7 @@ for(const [captureKey,n] of current){
  const files={};for(const [key,dir,s]of [['before',before,b],['after',after,n]]){const name=key+'-'+s.file;fs.copyFileSync(path.join(dir,s.file),path.join(assets,name));files[key]=name;}
  samples.push({screen:n.screen,label:n.label,width:n.width,height:n.height,...files,shrunkenSubjects,beforeGeometry:b.visualGeometry,afterGeometry:n.visualGeometry});
 }
-const manifest={reference,format,browser,nativeSeed:old.nativeSeed,engineArchiveSha256:old.engineArchiveSha256,scope:'Actual native captures, presentation only; no saved games or user sessions.',screens:[...new Map(samples.map(s=>[s.screen,{id:s.screen,label:s.label}])).values()],sizes:formats[format],samples};
+const manifest={reference,format,browser,language,nativeSeed:old.nativeSeed,engineArchiveSha256:old.engineArchiveSha256,scope:'Actual native captures, presentation only; no saved games or user sessions.',screens:[...new Map(samples.map(s=>[s.screen,{id:s.screen,label:s.label}])).values()],sizes:formats[format],samples};
 fs.writeFileSync(path.join(assets,'manifest.json'),JSON.stringify(manifest,null,2));
 await build({entryPoints:['docs/design-prototypes/material3/refactor-review.jsx'],outfile:path.join(out,'refactor-review.js'),bundle:true,format:'esm',target:['safari16.4','chrome100'],external:['/web/*'],minify:true,define:{'process.env.NODE_ENV':'"production"'}});
 fs.writeFileSync(path.join(out,'refactor-review.html'),'<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heroes · comparaison avant/après</title><link rel="stylesheet" href="./refactor-review.css"><style>body{margin:0}</style><div id="review"></div><script type="module" src="./refactor-review.js"></script></html>');

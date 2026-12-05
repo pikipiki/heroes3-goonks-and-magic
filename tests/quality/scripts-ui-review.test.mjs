@@ -225,6 +225,12 @@ it('validates tablet review metadata, viewport sizes and unique screen pairs', a
   await expect(
     runReview({ ...tablet(), browser: 'chromium' }, current),
   ).rejects.toThrow(/same format/)
+  await expect(
+    runReview({ ...tablet(), language: 'en' }, current),
+  ).rejects.toThrow(/same supported language/)
+  await expect(
+    runReview({ ...tablet(), language: 'de' }, { ...tablet(), language: 'de' }),
+  ).rejects.toThrow(/same supported language/)
   const unsupported = { ...tablet(), format: 'other' }
   await expect(runReview(unsupported, unsupported)).rejects.toThrow(
     /Unexpected capture format/,
@@ -264,6 +270,7 @@ it('validates tablet review metadata, viewport sizes and unique screen pairs', a
   expect(report).toMatchObject({
     format: 'tablet',
     browser: 'webkit',
+    language: 'fr',
     sizes: ['820x1180', '1180x820'],
   })
   expect(report.samples).toHaveLength(24)

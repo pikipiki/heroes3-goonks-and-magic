@@ -7,7 +7,7 @@
  // Use the game's supported temporary-memory mode for this isolated demo.
  // This avoids installing a second persistent copy of the game data.
  sessionStorage.setItem('heroes-goonk.storage-failed','true');
- localStorage.setItem('heroes-goonk.language','fr');
+ localStorage.setItem('heroes-goonk.language',new URLSearchParams(location.search).get('language')==='en'?'en':'fr');
 </script>
 <style>
  :root{color-scheme:dark;font:14px/20px system-ui;background:#151310;color:#f3e7cb}
@@ -47,7 +47,6 @@
  let ready=false;
  async function openScreen(screen){if(!ready)throw Error('Attends la fin du chargement.');await map();if(screen==='map')return;if(screen==='hero'||screen==='equipment'||screen==='skills'){command(55);await wait(()=>state()?.mode==='hero');if(screen!=='hero')await click('[data-hero-tab="'+(screen==='skills'?'skills':'worn')+'"]');return;}if(screen==='spellbook'){command(55);await wait(()=>state()?.mode==='hero');command(62,17);await wait(()=>state()?.mode==='spellbook');return;}if(screen==='settings'){await click('#game-menu-toggle');await click('[data-menu=settings]');return;}command(5,0);await wait(()=>state()?.mode==='town');if(screen==='town')return;if(screen==='fort'){command(54);await wait(()=>state()?.mode==='fort');return;}const building=state().buildings?.filter(b=>b.built&&String(b.key).split(':').at(-1)===screen).at(-1);if(!building)throw Error('Bâtiment non disponible dans ce château.');command(39,building.id);}
  document.querySelector('#open').addEventListener('click',async()=>{try{await openScreen(document.querySelector('#screen').value);status.textContent='Écran natif : '+document.querySelector('#screen').selectedOptions[0].textContent;}catch(e){status.textContent=e.message;}});
- localStorage.setItem('heroes-goonk.language','fr');
  await wait(()=>state()?.mode==='menu');skin();status.textContent='Création de la partie locale de démonstration…';
  command(20,1);await wait(()=>state()?.mode==='lobby'&&state()?.lobbyReady);command(21);await sleep(250);command(22);await wait(()=>state()?.mode==='map'&&state()?.turn);
  // These are the game's normal, local cheat commands, not fabricated UI state.

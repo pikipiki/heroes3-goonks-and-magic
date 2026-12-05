@@ -185,6 +185,17 @@
   #mobile-app[data-creature-view=fort] .hall-feature .creature-stats>div{grid-template-rows:14px 14px}
   #mobile-app[data-creature-view=fort] .hall-feature .creature-stats dd{line-height:14px}
  }
+ @container goonk-viewport (orientation:portrait) and (max-width:360px){
+  #mobile-app[data-creature-view=fort] .hall-families[data-visible-rows="2"] {
+   grid-auto-rows:minmax(var(--hall-row-height,132px),auto);
+  }
+  #mobile-app[data-creature-view=fort] .hall-family {
+   grid-template-rows:20px minmax(min-content,1fr);
+  }
+  #mobile-app[data-creature-view=fort] .hall-form {
+   grid-template-rows:minmax(32px,1fr) minmax(14px,auto) minmax(14px,auto);
+  }
+ }
 }
 @layer ui-composition {
  @container goonk-viewport (orientation:landscape){

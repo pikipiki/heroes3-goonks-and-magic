@@ -13,9 +13,11 @@ const formats={phone:[[360,640],[320,568],[640,360],[568,280]],tablet:[[820,1180
 const format=process.env.REAL_UI_FORMAT||'phone';
 const engines={chromium,webkit};
 const browserName=process.env.REAL_UI_BROWSER||'chromium';
+const language=process.env.REAL_UI_LANGUAGE||'fr';
 assert(Object.hasOwn(formats,format),'REAL_UI_FORMAT must be phone or tablet');
 assert(Object.hasOwn(engines,browserName),'REAL_UI_BROWSER must be chromium or webkit');
-const report={scope:'Real native game and production UI factories; CSS-only design preview',format,browser:browserName,nativeSeed,engineArchive:'outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz',engineArchiveSha256:sha(fs.readFileSync('outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz')),prototypeCssSha256:sha(fs.readFileSync('docs/design-prototypes/material3/real-prototype.css')),samples:[],errors:[]};
+assert(['fr','en'].includes(language),'REAL_UI_LANGUAGE must be fr or en');
+const report={scope:'Real native game and production UI factories; CSS-only design preview',format,browser:browserName,language,nativeSeed,engineArchive:'outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz',engineArchiveSha256:sha(fs.readFileSync('outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz')),prototypeCssSha256:sha(fs.readFileSync('docs/design-prototypes/material3/real-prototype.css')),samples:[],errors:[]};
 const screens=[['town','Château'],['fort','Hall de recrutement'],['hero','Armée du héros'],['equipment','Équipement du héros'],['skills','Compétences du héros'],['marketplace','Marché'],['mageGuild1','Guilde des mages'],['tavern','Recrutement des héros'],['blacksmith','Machines de guerre'],['spellbook','Grimoire'],['map','Carte d’aventure'],['settings','Paramètres']];
 const browser=await engines[browserName].launch({headless:true});
 try{
@@ -48,9 +50,10 @@ try{
  },nativeSeed);
  page.on('pageerror',error=>report.errors.push(error.message));
  if(process.env.REAL_UI_REF)await page.route('**/web/**',route=>{const file='web/'+new URL(route.request().url()).pathname.split('/web/')[1];if(/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',process.env.REAL_UI_REF+':'+file],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return route.continue();});
- await page.goto(origin+'/real-preview.html');
+ await page.goto(origin+'/real-preview.html?language='+language);
  await page.waitForFunction(()=>window.realPrototype?.ready(),null,{timeout:240000});
  const frame=page.frameLocator('#game');
+ assert.equal(await frame.locator('html').getAttribute('lang'),language,'Exact in-game language');
  for(const [screen,label]of screens.filter(([screen])=>!process.env.REAL_UI_SCREENS||process.env.REAL_UI_SCREENS.split(',').includes(screen))){
   await page.evaluate(screen=>realPrototype.openScreen(screen),screen);
   await page.waitForTimeout(900);
