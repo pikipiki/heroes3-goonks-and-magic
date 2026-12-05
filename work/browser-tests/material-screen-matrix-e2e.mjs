@@ -57,8 +57,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
      }
     }
     if(await target.count()&&await target.isVisible()){
-     if(desktop)await target.click({timeout:3000});
-     else await target.tap({timeout:3000});
+     if(desktop)await target.click();
+     else await target.tap();
      await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
      await p.waitForTimeout(50);
     }
@@ -213,6 +213,9 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    if(entry[0]==='tavern')await p.locator('.mobile-tavern').waitFor({state:'visible'});
    if(entry[0].startsWith('spellbook-'))await p.locator('.mobile-spellbook').waitFor({state:'visible'});
    if(entry[0]==='exchange')await p.locator('.hero-exchange-page').waitFor({state:'visible'});
+   if(entry[0]==='hall')await p.locator('.hall-layout').waitFor({state:'visible'});
+   if(entry[0]==='mage-guild')await p.locator('.mobile-mage-guild').waitFor({state:'visible'});
+   if(entry[0]==='blacksmith')await p.locator('.town-service[data-kind=blacksmith]').waitFor({state:'visible'});
    const activeHeading=p.locator('.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible').last();
    const hasActiveHeading=await activeHeading.count()>0;
    if(hasActiveHeading){

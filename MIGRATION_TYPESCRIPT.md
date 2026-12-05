@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 050 tests, HTTP simulé par défaut dans les deux projets Vitest, 296 comparaisons bloquantes et 491 commentaires audités |
+| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 050 tests, HTTP simulé par défaut dans les deux projets Vitest, 392 comparaisons bloquantes et 497 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé agrégé de `web/mobile.mjs` atteint 98,30 % des lignes et 80,13 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des quatre autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2. P01-05 bloque les nouveaux masquages en HTML statique. B00 relais à 100 % des lignes |
 | Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-05 |
-| Prochaine action | Cartographier les branches restantes des cinq modules frontend et du relais. Évaluer les captures du recrutement, de la guilde et de la forge. Vérifier la publication de la matrice comprenant l’échange de héros |
+| Prochaine action | Cartographier les branches restantes des cinq modules frontend et du relais. Qualifier les deux fenêtres d’achat après stabilisation du curseur de quantité. Vérifier la publication de la matrice étendue à 392 comparaisons |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
@@ -55,7 +55,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
-| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 491 commentaires classés, aucun retrait |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 497 commentaires classés, aucun retrait |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.

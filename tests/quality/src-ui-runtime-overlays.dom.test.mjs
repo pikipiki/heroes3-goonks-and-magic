@@ -96,9 +96,16 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
   app.id = 'mobile-app'
   const nativeRoot = document.createElement('section')
   nativeRoot.setAttribute('aria-label', 'Sheet')
+  nativeRoot.setAttribute('aria-describedby', 'original-hint')
   nativeRoot.style.setProperty('opacity', '0.9')
   const child = document.createElement('button')
-  nativeRoot.append(child)
+  const originalHint = document.createElement('p')
+  originalHint.id = 'original-hint'
+  originalHint.textContent = 'Original instructions'
+  const updatedHint = document.createElement('p')
+  updatedHint.id = 'updated-hint'
+  updatedHint.textContent = 'Updated instructions'
+  nativeRoot.append(child, originalHint, updatedHint)
   app.append(nativeRoot)
   document.body.append(app)
 
@@ -115,6 +122,8 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
   expect(boundary.open).toBe(true)
   expect(boundary.anchor).toBeTruthy()
   expect(boundary.dialogRoot).toBeTruthy()
+  expect(nativeRoot.getAttribute('aria-label')).toBe('Updated sheet')
+  expect(nativeRoot.getAttribute('aria-describedby')).toBe(originalHint.id)
 
   child.dispatchEvent(
     new KeyboardEvent('keydown', {
@@ -139,7 +148,8 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
     }),
   )
 
-  boundary.update({ ariaDescribedby: 'desc' })
+  boundary.update({ ariaDescribedby: updatedHint.id })
+  expect(nativeRoot.getAttribute('aria-describedby')).toBe(updatedHint.id)
   boundary.setOpen(false)
   expect(boundary.open).toBe(false)
   boundary.setOpen(true)
@@ -147,6 +157,8 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', () => {
   boundary.dispose()
   boundary.setOpen(true)
   expect(nativeRoot.style.getPropertyValue('opacity')).toBe('0.9')
+  expect(nativeRoot.getAttribute('aria-label')).toBe('Sheet')
+  expect(nativeRoot.getAttribute('aria-describedby')).toBe(originalHint.id)
 })
 
 it('resolves confirmation and notice prompts via buttons and Escape', async () => {

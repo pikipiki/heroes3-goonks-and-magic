@@ -17,6 +17,9 @@ const mobileScreens = [
   'spellbook-adventure',
   'spellbook-readonly',
   'exchange',
+  'hall',
+  'mage-guild',
+  'blacksmith',
 ]
 const formats = {
   phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
