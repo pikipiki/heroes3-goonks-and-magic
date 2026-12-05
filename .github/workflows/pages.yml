@@ -106,6 +106,28 @@ jobs:
           name: hosted-library-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
           if-no-files-found: ignore
+      - name: Compare army upgrade quote layouts
+        timeout-minutes: 8
+        env:
+          ARMY_QUOTE_REFERENCE: dd7ec3d67c213c6366cf588eb54408c7828942f0
+        run: |
+          git fetch --no-tags --depth=1 origin "$ARMY_QUOTE_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-army-quote-reference.XXXXXX")"
+          git archive "$ARMY_QUOTE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
+      - name: Upload army upgrade quote visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: army-upgrade-quote-visual-comparison
+          path: ${{ runner.temp }}/goonk-army-quote-comparison
+          if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
         timeout-minutes: 38
         env:

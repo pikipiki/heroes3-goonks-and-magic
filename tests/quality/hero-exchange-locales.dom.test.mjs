@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import {
   emptyStack,
+  guardedGarrisonExchange,
   heroExchangeState,
   mountExchange,
   pikemen,
@@ -110,85 +111,98 @@ it.each([
   },
 )
 
-it('renders English garrison, non-joining troopsOnly and ally donation constraints', () => {
-  const garrisonState = heroExchangeState({
-    troopsOnly: true,
-    garrison: true,
-    heroes: [
-      {
-        id: 50,
-        name: 'Garrison',
-        owned: true,
-        withdrawAllowed: false,
-        army: { needsLastStack: false, slots: [pikemen(4), emptyStack()] },
-        slots: [],
-      },
-      {
-        id: 24,
-        name: 'Orrin',
-        owned: true,
-        army: {
-          needsLastStack: true,
-          slots: [{ id: 2, name: 'Archers', count: 3 }, emptyStack()],
-        },
-        slots: [],
-      },
-    ],
-  })
-  const { exchange, select, slot } = mountExchange(garrisonState, 'en')
-  expect(select('h2').textContent).toBe('Leave guards')
-  expect(select('.exchange-tabs')).toBeNull()
-  slot(0, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Rearrange this garrison; its units cannot leave.',
-  )
+it.each([
+  {
+    language: 'en',
+    guardTitle: 'Leave guards',
+    guardNotice: 'Rearrange this garrison; its units cannot leave.',
+    arrangeTitle: 'Arrange army',
+    swapNotice: 'Both units will swap places.',
+    lastStackNotice: 'Each hero must keep at least one creature.',
+    donationNotice: 'Choose one of your units to give to your ally.',
+  },
+  {
+    language: 'fr',
+    guardTitle: 'Laisser des gardes',
+    guardNotice:
+      'Réorganise cette garnison ; ses troupes ne peuvent pas sortir.',
+    arrangeTitle: 'Répartir les troupes',
+    swapNotice: 'Les deux troupes vont être échangées.',
+    lastStackNotice: 'Chaque héros doit garder au moins une créature.',
+    donationNotice: 'Choisis une de tes troupes à donner à ton allié.',
+  },
+])(
+  'renders garrison, troop arrangement and allied donation in $language',
+  ({
+    language,
+    guardTitle,
+    guardNotice,
+    arrangeTitle,
+    swapNotice,
+    lastStackNotice,
+    donationNotice,
+  }) => {
+    const garrisonState = guardedGarrisonExchange()
+    const { exchange, select, slot, command } = mountExchange(
+      garrisonState,
+      language,
+    )
+    expect(select('h2').textContent).toBe(guardTitle)
+    expect(select('.exchange-tabs')).toBeNull()
+    slot(0, 0).click()
+    expect(select('.exchange-summary').textContent).toContain(guardNotice)
 
-  const arrangeState = structuredClone(garrisonState)
-  arrangeState.heroExchange.garrison = false
-  arrangeState.heroExchange.heroes[0].withdrawAllowed = true
-  exchange.update(arrangeState)
-  expect(select('h2').textContent).toBe('Arrange army')
-  slot(1, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Both units will swap places.',
-  )
+    expect(select('[data-exchange-confirm]')).toBeNull()
+    slot(1, 0).click()
+    expect(select('[data-exchange-confirm]')).toBeNull()
+    expect(command).not.toHaveBeenCalled()
 
-  const allyState = heroExchangeState({
-    heroes: [
-      {
-        id: 21,
-        name: 'Lys',
-        owned: true,
-        army: { needsLastStack: true, slots: [pikemen(1)] },
-        slots: [],
-      },
-      {
-        id: 24,
-        name: 'Ally',
-        owned: false,
-        army: {
-          needsLastStack: true,
-          slots: [{ id: 2, name: 'Archers', count: 3 }],
+    const arrangeState = structuredClone(garrisonState)
+    arrangeState.heroExchange.garrison = false
+    arrangeState.heroExchange.heroes[0].withdrawAllowed = true
+    exchange.update(arrangeState)
+    expect(select('h2').textContent).toBe(arrangeTitle)
+    slot(1, 0).click()
+    expect(select('.exchange-summary').textContent).toContain(swapNotice)
+    expect(select('[data-exchange-confirm]').disabled).toBe(false)
+    expect(command).not.toHaveBeenCalled()
+
+    const allyState = heroExchangeState({
+      heroes: [
+        {
+          id: 21,
+          name: 'Lys',
+          owned: true,
+          army: { needsLastStack: true, slots: [pikemen(1)] },
+          slots: [],
         },
-        slots: [],
-      },
-    ],
-  })
-  exchange.update(allyState)
-  expect(
-    select('.exchange-tabs [data-exchange-tab="equipment"]'),
-  ).not.toBeNull()
-  expect(select('.exchange-tabs [data-exchange-tab="troops"]')).not.toBeNull()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Each hero must keep at least one creature.',
-  )
-  slot(0, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Choose one of your units to give to your ally.',
-  )
-  exchange.update(arrangeState)
-  expect(select('.exchange-tabs')).toBeNull()
-})
+        {
+          id: 24,
+          name: 'Ally',
+          owned: false,
+          army: {
+            needsLastStack: true,
+            slots: [{ id: 2, name: 'Archers', count: 3 }],
+          },
+          slots: [],
+        },
+      ],
+    })
+    exchange.update(allyState)
+    expect(
+      select('.exchange-tabs [data-exchange-tab="equipment"]'),
+    ).not.toBeNull()
+    expect(select('.exchange-tabs [data-exchange-tab="troops"]')).not.toBeNull()
+    expect(select('.exchange-summary').textContent).toContain(lastStackNotice)
+    expect(select('[data-exchange-confirm]')).toBeNull()
+    slot(0, 0).click()
+    expect(select('.exchange-summary').textContent).toContain(donationNotice)
+    expect(select('[data-exchange-confirm]')).toBeNull()
+    expect(command).not.toHaveBeenCalled()
+    exchange.update(arrangeState)
+    expect(select('.exchange-tabs')).toBeNull()
+  },
+)
 
 it('covers English and French full-army joining cards, self-swap block and incompatible equipment', () => {
   const fullArmy = Array.from({ length: 7 }, (unused, index) => ({

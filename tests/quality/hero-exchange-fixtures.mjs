@@ -121,3 +121,30 @@ export function mountExchange(state, language = 'fr') {
   exchange.update(state)
   return { root, panel, exchange, command, refresh, select, click, slot }
 }
+
+export function guardedGarrisonExchange() {
+  return heroExchangeState({
+    troopsOnly: true,
+    garrison: true,
+    heroes: [
+      {
+        id: 50,
+        name: 'Garrison',
+        owned: true,
+        withdrawAllowed: false,
+        army: { needsLastStack: false, slots: [pikemen(4), emptyStack()] },
+        slots: [],
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        army: {
+          needsLastStack: true,
+          slots: [{ id: 2, name: 'Archers', count: 3 }, emptyStack()],
+        },
+        slots: [],
+      },
+    ],
+  })
+}

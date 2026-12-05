@@ -157,7 +157,75 @@ function makeUpgradeQuote(hash, overrides = {}) {
   }
 }
 
+it('gives a new upgrade its own acknowledgement deadline after a synchronous receipt', () => {
+  vi.useFakeTimers()
+  localeSession.language = 'en'
+  const root = document.createElement('div')
+  document.body.append(root)
+  const state = { turn: true, resources: [0, 0, 0, 0, 0, 0, 500] }
+  const command = vi.fn((action, armyId, hash) => {
+    if (action !== 122 || hash !== 41) return
+    for (const status of ['running', 'done']) {
+      upgrades.update({
+        ...state,
+        armyUpgradeOperation: { armyId, hash, status },
+      })
+    }
+  })
+  const upgrades = createArmyUpgrades({ root, command })
+  const showQuote = (hash) => {
+    upgrades.update(state)
+    upgrades.show(7)
+    upgrades.update({ ...state, armyUpgradeQuote: makeUpgradeQuote(hash) })
+    const confirm = root.querySelector('[data-army-upgrade-confirm]')
+    confirm.click()
+  }
+
+  showQuote(41)
+  expect(root.querySelector('.army-upgrades-page')).toBeNull()
+  vi.advanceTimersByTime(1000)
+  showQuote(42)
+  const panel = root.querySelector('.army-upgrades-page')
+  expect(command).toHaveBeenLastCalledWith(122, 7, 42)
+  expect(panel.querySelector('[data-army-upgrade-confirm]').disabled).toBe(true)
+  vi.advanceTimersByTime(4000)
+  expect(panel.textContent).toContain('Upgrading…')
+  expect(panel.querySelector('[data-army-upgrade-confirm]').disabled).toBe(true)
+  vi.advanceTimersByTime(1000)
+  expect(panel.textContent).toContain('Upgrade not accepted.')
+  expect(panel.querySelector('[data-army-upgrade-confirm]').disabled).toBe(
+    false,
+  )
+  upgrades.close()
+})
+
+it('gives a reopened quote its own deadline after a synchronous turn change', () => {
+  vi.useFakeTimers()
+  localeSession.language = 'en'
+  const root = document.createElement('div')
+  document.body.append(root)
+  const changeTurn = vi.fn(() => upgrades.update({ turn: false }))
+  const upgrades = createArmyUpgrades({ root, command: changeTurn })
+  upgrades.update({ turn: true })
+  upgrades.show(7)
+  expect(root.querySelector('.army-upgrades-page')).toBeNull()
+  expect(changeTurn).toHaveBeenLastCalledWith(121, 7)
+
+  vi.advanceTimersByTime(1000)
+  changeTurn.mockImplementation(() => {})
+  upgrades.update({ turn: true })
+  upgrades.show(8)
+  const panel = root.querySelector('.army-upgrades-page')
+  expect(changeTurn).toHaveBeenLastCalledWith(121, 8)
+  vi.advanceTimersByTime(4000)
+  expect(panel.textContent).toContain('Calculating the maximum')
+  vi.advanceTimersByTime(1000)
+  expect(panel.textContent).toContain('No quote received.')
+  upgrades.close()
+})
+
 it('handles army upgrade failures, stale quotes, unavailable status and error quotes', () => {
+  vi.useFakeTimers()
   localeSession.language = 'en'
   const root = document.createElement('div')
   document.body.append(root)
@@ -200,6 +268,8 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
     armyUpgradeQuote: makeUpgradeQuote(3, { status: 'stale', units: [] }),
   })
   expect(panel.textContent).toContain('army or cost changed')
+  vi.advanceTimersByTime(5000)
+  expect(panel.textContent).toContain('army or cost changed')
 
   upgrades.update({ ...richState, armyUpgradeQuote: makeUpgradeQuote(4) })
   panel.querySelector('[data-army-upgrade-confirm]').click()
@@ -211,6 +281,12 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
 
   upgrades.update({ ...richState, armyUpgradeQuote: makeUpgradeQuote(5) })
   panel.querySelector('[data-army-upgrade-confirm]').click()
+  upgrades.update({
+    ...richState,
+    armyUpgradeOperation: { armyId: 7, hash: 5, status: 'running' },
+  })
+  vi.advanceTimersByTime(5000)
+  expect(panel.textContent).toContain('Upgrading…')
   upgrades.close()
   upgrades.update({
     ...richState,
