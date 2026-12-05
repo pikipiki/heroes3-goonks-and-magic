@@ -143,10 +143,11 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   join.dataset.nativeClick = alerts.dataset.nativeClick = '';
   join.dataset.hostedPlay = '';
   const status = field.querySelector('[role=status]');
-  const loader = document.createElement('p');
-  loader.className = 'hosted-match-loading';
-  loader.setAttribute('role', 'status');
-  loader.hidden = true;
+  let loadingNotice;
+  function removeLoadingNotice() {
+    loadingNotice?.remove();
+    loadingNotice = undefined;
+  }
   const chooser = document.createElement('label');
   const select = document.createElement('select');
   const start = createUIElement('button');
@@ -228,7 +229,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   let codeKind = 'invite';
   join.textContent = fr ? 'Rejoindre la partie' : 'Join match';
   const {serviceWorker} = navigator;
-  layout.append(modes, intro, loader, createPanel, library, savedPanel, field, status, deleteDialog);
+  layout.append(modes, intro, createPanel, library, savedPanel, field, status, deleteDialog);
   container.append(layout);
   useScreenComponents(deleteDialog);
 
@@ -677,10 +678,16 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     backgroundRequests = new AbortController();
     status.textContent = '';
     const showLoading = (french, english) => {
-      loader.hidden = false;
+      if (disposed || !input.isConnected) return;
       const message = fr ? french : english;
-      if (loader.textContent !== message) loader.textContent = message;
-      if (loader.isConnected && ['saved', 'join'].includes(view)) loader.scrollIntoView({block: 'nearest'});
+      if (!loadingNotice) {
+        loadingNotice = document.createElement('p');
+        loadingNotice.className = 'hosted-match-loading';
+        loadingNotice.setAttribute('role', 'status');
+        layout.insertBefore(loadingNotice, createPanel);
+      }
+      if (loadingNotice.textContent !== message) loadingNotice.textContent = message;
+      if (['saved', 'join'].includes(view)) loadingNotice.scrollIntoView({block: 'nearest'});
     };
     showLoading('Vérification de l’accès…', 'Checking access…');
     const showServerWait = () => showLoading('En attente du serveur dédié…', 'Waiting for the dedicated server…');
@@ -810,7 +817,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         }, poolEndpoint, query).then(({response}) => response.text()).catch(() => {});
         if (outcome !== 'connected' && status.textContent) status.textContent += ' · Ref. ' + attempt.slice(0, 8);
       }
-      loader.hidden = true;
+      removeLoadingNotice();
       pending = false;
       render();
     }
@@ -873,7 +880,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
 
   return {
     activate,
-    dispose() {disposed = true;clearTimeout(presenceTimer);backgroundRequests.abort();},
+    dispose() {disposed = true;removeLoadingNotice();clearTimeout(presenceTimer);backgroundRequests.abort();},
     back() {
       if (view === 'saved' && !pending) {showMode('saved-list');return true;}
       if (modes.hidden) {

@@ -8,19 +8,21 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 1 098 tests Vitest, 240 modules au seuil, 1 212 commentaires audités |
+| Mise à jour | 2026-12-05. 1 100 tests Vitest, 240 modules au seuil, 1 267 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 524 lignes sur 530 et 1 747 branches sur 2 155. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. Les comparateurs du devis et de construction vérifient **80 et 192 paires** locales identiques. La reprise vérifie **96 paires**, et les suites de résultats de campagne, de médias de campagne, de gestion des troupes et du salon hébergé vérifient **128 paires chacune**. La matrice isolée réussit les **1 768 paires** localement et sous Linux. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) est confirmée. Le paquet démarre et reprend sur les deux navigateurs en local |
 | Responsable actif | Codex, 5 décembre 2026, P01-03, P01-05, P01-09 et B00 |
-| Prochaine action | Suivre les workflows Pages, terminer le comparateur d’accès hébergé et son intégration à la CI, puis poursuivre les cinq sources frontend partielles et l’audit des 256 commentaires restants |
+| Prochaine action | Suivre GitHub Pages et valider le démontage du panneau d’équipement des troupes. Poursuivre les cinq sources frontend partielles et les 201 commentaires restants |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,92 % des lignes et 96,52 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours. **92 tests** réussis sous Node 22 avec **100 % des lignes et fonctions et 99,34 % des branches**. Les tests couvrent la reprise d’une ancienne partie, l’arrêt d’un worker, la partie active au-delà de son délai d’inactivité et le changement de joueur sans changement de jour. Le refactoring DDD suit la clôture de toutes les portes |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,92 % des lignes et 96,54 % des branches**. Le seuil des **240 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages. Branches résiduelles et comparaisons de rendu à terminer |
+| Backend | B00 en cours. **93 tests** réussis sous Node 22 avec **100 % des lignes et fonctions et 99,35 % des branches**. Les vérifications récentes couvrent le changement de joueur sans changement de jour et le refus d’une destination privée incomplète avant l’accès aux sièges. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
+
+Le propriétaire a suspendu les déploiements Netlify le 5 décembre 2026 pour préserver son quota. Suivre uniquement les builds et publications GitHub Pages pour les nouveaux lots.
 
 Avant **chaque commit**, actualiser puis indexer ce fichier et la fiche liée dans « Dernier relais ». La fiche contient le delta du commit, les validations réellement exécutées, ce qui reste à faire et la prochaine action. Cette règle vaut pour tous les assistants et complète les checkpoints d’approche de la limite de tokens.
 
@@ -55,7 +57,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
-| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 1 212 commentaires classés, aucun retrait |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 1 267 commentaires classés, aucun retrait |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
@@ -90,8 +92,8 @@ Garder un seul agent rédacteur par lot. À la fin de P01 et du pilote P02, rele
 
 - [Plan complet et critères de sortie](docs/typescript-migration/plan.md) : stratégie, lots, tests, risques, retour arrière.
 - [Inventaire initial](docs/typescript-migration/inventory-baseline.csv) : tous les `.mjs` et `.jsx` suivis à la base indiquée, avec empreintes ; les catégories restent à qualifier en P01.
-- [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) : Modern Web Guidance, Google/Airbnb, absence de useEffect, retrait DOM, couverture 100 %, Vitest, Storybook, Playwright et Netlify.
-- [Publication et aperçus P01-06](docs/typescript-migration/lots/P01-06.md) : contrôles bloquants Pages et démarrage Netlify dans les deux navigateurs.
+- [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) pour le lint, les tests, le cycle de vie du DOM et GitHub Pages.
+- [Publication P01-06](docs/typescript-migration/lots/P01-06.md) pour les contrôles bloquants Pages et l’historique des aperçus.
 - [Évaluation du backend et DDD](docs/typescript-migration/backend-assessment.md) : constats, frontières et lots B00 à B06.
 - [Empreintes de goonk-country](docs/typescript-migration/reference-goonk-country.json) : référence exacte et périmètre lu.
 - [Commentaires, ADR et ratchet](docs/typescript-migration/comment-policy.md) : catégories, skill delete-comment et contrôle CI.

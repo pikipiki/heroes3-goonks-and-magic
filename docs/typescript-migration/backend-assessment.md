@@ -168,3 +168,9 @@ Les **91 tests** réussissent. Les huit sources de production couvrent **1 531 l
 Les suites de reprise et d’alertes du processus natif ont chacune leur fichier et réutilisent le faux exécutable de `test-support/native-match-fixture.mjs`. Le nouveau cas restaure un checkpoint, persiste une position différente avec le même jour et le même joueur sans émettre d’alerte, puis restaure cette nouvelle révision. Le jour reste identique lorsque la main passe au second siège. L’alerte du second siège est émise seulement après la persistance de la révision 3. Sur une copie où la comparaison de siège est retirée, le test échoue car l’alerte manque.
 
 Les **92 tests** passent sous Node 22.11 et sous Node 26.8 avec c8. Les lignes restent à **1 531 sur 1 531**, les fonctions à **212 sur 212** sous Node et **93 sur 93** sous c8. Les branches atteignent **1 061 sur 1 068** sous Node et **1 220 sur 1 237** sous c8. Rapports `/tmp/goonk-dec5-relay-same-day.lcov`, `/tmp/goonk-dec5-relay-same-day-c8.log` et `/tmp/goonk-dec5-relay-same-day-negative.log`.
+
+### B00 Configuration de la destination privée
+
+Le test appelle `createRelay` sans requête ni socket. Il fournit un registre de sièges dont la lecture doit échouer, puis vérifie que la configuration est refusée avant toute lecture. Les cas couvrent une clé absente ou invalide, un port absent ou fractionnaire et les limites hors plage. La CI de [`04f0560`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47557413329) a validé le lot précédent.
+
+Les **93 tests** passent sous Node 22.11 et sous Node 26.8 avec c8. Les huit sources couvrent **1 531 lignes sur 1 531** et toutes leurs fonctions dans les deux rapports. Les branches sont à **1 065 sur 1 072** sous Node et **1 222 sur 1 238** sous c8. Les sept branches non couvertes de Node restent à rapprocher des cas de c8. Rapports `/tmp/goonk-dec5-relay-config.lcov` et `/tmp/goonk-dec5-relay-config-c8.log`.

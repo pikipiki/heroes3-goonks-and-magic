@@ -28,7 +28,7 @@ Prettier 3.9.10 applique `prettier.config.mjs`. Exécuter `npm --prefix tests/qu
 | Testing Library | Comportement des composants, accessibilité et démontage | Tester l’absence du DOM, pas uniquement l’invisibilité |
 | Storybook et intégration Vitest | Catalogue des vrais composants MUI et états d’écrans | Une story n’est pas une preuve d’exécution du moteur |
 | Playwright | Parcours et comparaisons visuelles Chromium/WebKit, FR/EN et formats mobiles | Garder les contrôles du vrai moteur et les paramètres de capture stables |
-| Netlify | Build frontal, previews et contrôles de publication | Le projet a déjà `netlify.toml` ; conserver CSP, COOP/COEP, workers, cache et données publiques |
+| GitHub Pages | Build frontal, parcours du paquet et contrôle de publication | Vérifier CSP, COOP/COEP dans le paquet servi et préserver workers, cache et données publiques |
 | Graphify | Dépendances et recherche avant chaque lot, mise à jour après changement | Ne pas confondre le graphe avec une preuve de conformité ou de couverture |
 
 Vite peut servir Storybook et Vitest comme dans la référence ; son adoption pour le jeu entier dépend du pilote et de la préservation des artefacts WASM/ESM. La demande de même technologie ne justifie pas une rupture des URL ou du moteur. Netlify ne remplace pas automatiquement le service Node persistant sur Render : WebSockets, processus VCMI et checkpoints ont un cycle de vie distinct.
@@ -109,7 +109,7 @@ La matrice comprend FR/EN, portrait et paysage, petites hauteurs, mobile et iPad
 
 Pour les animations natives, synchroniser ou figer une pose lorsque le moteur le permet ; sinon comparer des surfaces déterministes, leur géométrie, puis vérifier séparément que l’animation joue. Tout masque est borné et motivé ; ne pas masquer les personnages, boutons ou zones à risque pour faire passer l’image. Les tolérances de différence sont définies avant la conversion, avec les fichiers expected/actual/diff inspectables. La tolérance de deux pixels des surfaces de personnages prévue dans `AGENTS.md` reste applicable.
 
-Storybook reste un catalogue des composants existants, sans nouvelle collection imitant MUI. Les assertions d’accessibilité et d’interaction complètent les snapshots. Une preview Netlify et le build de production servent aussi à vérifier les vrais chemins, policies et médias, pas seulement le serveur de développement. Les captures demeurent hors du jeu et de Git selon les consignes ; prévoir des artefacts CI identifiables et une régénération reproductible si leur rétention expire.
+Storybook reste le catalogue des composants existants. Les assertions d’accessibilité et d’interaction complètent les snapshots. Le build empaqueté dans GitHub Actions vérifie les vrais chemins, les politiques et les médias. Les captures sont jointes à des artefacts CI identifiables. Leur commande permet de les régénérer après expiration.
 
 Sortie G2 : baselines stables, comparaisons automatiques bloquantes, tous les écrans actifs inventoriés rattachés à des scénarios ; aucun snapshot manquant n’est considéré comme réussi.
 
@@ -147,7 +147,7 @@ Sortie G4 : règles positives/négatives testées, composants inactifs démonté
 
 ## G5 Publication et maintien des exigences
 
-Créer P01-06 : rendre les contrôles nécessaires bloquants dans la CI, y compris couverture, lint, architecture, construction Storybook, interactions, snapshots et build du jeu. Documenter les commandes réellement installées et les exécuter sur un checkout propre. Configurer les previews Netlify sans publier de sauvegardes, diagnostics, captures privées ou clés ; préserver le workflow GitHub Pages existant tant que la règle de publication du propriétaire demeure.
+Rendre bloquants dans GitHub Actions la couverture, le lint, l’architecture, la construction Storybook, les interactions, les snapshots et le build du jeu. Documenter les commandes et les exécuter depuis un checkout propre. Vérifier la révision publiée sur GitHub Pages et le manifeste de l’artefact public. Depuis le 5 décembre 2026, toute validation de publication du chantier passe par Pages. Le propriétaire a suspendu les déploiements Netlify pour préserver le quota.
 
 Ne pas déplacer le backend persistant vers des fonctions Netlify par simple analogie avec `goonk-country`. Son hébergement reste une décision d’architecture distincte. Un jeu frontend publié avec succès ne valide ni le code ni le déploiement d’un autre dépôt.
 

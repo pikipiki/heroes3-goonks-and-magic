@@ -4,7 +4,7 @@ La migration vise à détecter plus tôt les erreurs de données, d’identifian
 
 ## Exigences renforcées du 3 décembre 2026
 
-Adopter les principes de `goonk-country` après vérification de leur compatibilité et le skill Google **Modern Web Guidance** fourni par le propriétaire. Les [portes qualité](quality-gates.md) détaillent Google/Airbnb, le lint sans useEffect, le démontage DOM, la couverture totale, Vitest, Storybook, Playwright, Netlify et Graphify. Elles priment sur un passage rapide au pilote : **P02 ne commence pas avant G0 à G5 validées sur le code existant**.
+Adopter les principes de `goonk-country` après vérification de leur compatibilité et le skill Google **Modern Web Guidance** fourni par le propriétaire. Les [portes qualité](quality-gates.md) détaillent Google/Airbnb, le lint sans useEffect, le démontage DOM, la couverture totale, Vitest, Storybook, Playwright, GitHub Pages et Graphify. **P02 commence après la validation de G0 à G5 sur le code existant.** Les publications et leurs vérifications passent uniquement par GitHub Pages pendant la suspension de Netlify demandée par le propriétaire.
 
 Le [backend Node](backend-assessment.md) est inclus dans le plan avec des lots DDD B00 à B06 et des validations propres. Le moteur C++ reste une frontière native, sans réécriture implicite. La [référence goonk-country](reference-goonk-country.json) fixe les fichiers et le commit effectivement lus. Les sources de ces dépôts voisins ne sont pas modifiées lors de cette préparation.
 

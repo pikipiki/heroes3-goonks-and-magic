@@ -156,3 +156,57 @@ it('renders the hire army in French and queues one henchman action per revision'
     true,
   )
 })
+
+it.each([
+  ['fr', 'Donner la bannière portée'],
+  ['en', 'Give held banner'],
+])(
+  'waits for native confirmation of the held banner in %s',
+  (language, label) => {
+    const view = mountEquipment(language)
+    const hero = {
+      picked: { name: 'Warlord’s Banner' },
+      henchman: {
+        revision: 4,
+        unit: pikemen,
+        alive: true,
+        level: 1,
+        bannerEnabled: true,
+        bannerStyle: -1,
+        canEquipHeldBanner: true,
+      },
+    }
+    const initial = armyState([pikemen], hero)
+    view.equipment.update(initial)
+    const gear = (action) =>
+      view.panel.querySelector(`[data-henchman-action="${action}"]`)
+    view.tab('henchman')
+    expect(gear(6).textContent).toBe(label)
+    expect(gear(1).disabled).toBe(true)
+    gear(6).click()
+    expect(view.command).toHaveBeenCalledExactlyOnceWith(112, 5, 6, -1, -1, 4)
+    expect(gear(6).disabled).toBe(true)
+
+    const waiting = structuredClone(initial)
+    waiting.heroWindow.mana = 7
+    view.equipment.update(waiting)
+    expect(gear(6).disabled).toBe(true)
+    gear(6).click()
+    expect(view.command).toHaveBeenCalledOnce()
+
+    const accepted = structuredClone(waiting)
+    accepted.heroWindow.picked = null
+    accepted.heroWindow.henchman = {
+      ...hero.henchman,
+      revision: 5,
+      bannerStyle: 0,
+      canEquipHeldBanner: false,
+      canReturnBanner: true,
+    }
+    view.equipment.update(accepted)
+    expect(gear(6)).toBeNull()
+    expect(gear(5).disabled).toBe(false)
+    gear(5).click()
+    expect(view.command).toHaveBeenNthCalledWith(2, 112, 5, 5, -1, -1, 5)
+  },
+)

@@ -52,6 +52,7 @@ function beginPendingJoin() {
   mounted = mountHosted({ language: 'fr' })
   const { controller, container } = mounted
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
   const input = container.querySelector('[data-hosted-seat-code]')
   input.value = shortCode
   input.dispatchEvent(new Event('input'))
@@ -62,8 +63,10 @@ function beginPendingJoin() {
 
 it('ends a French startup wait at the deadline without opening a native connection', async () => {
   const { container, join, requests, runtime } = beginPendingJoin()
+  const loader = container.querySelector('.hosted-match-loading')
   await flushAsync(89000)
-  expect(container.textContent).toContain('Démarrage de la partie dédiée…')
+  expect(container.querySelector('.hosted-match-loading')).toBe(loader)
+  expect(loader.textContent).toBe('Démarrage de la partie dédiée…')
   expect(join.disabled).toBe(true)
   expect(requests.length).toBeGreaterThan(1)
   expect(requests.every(({ result }) => result === null)).toBe(true)
@@ -72,6 +75,7 @@ it('ends a French startup wait at the deadline without opening a native connecti
   expect(container.textContent).toContain(
     'Le serveur met trop de temps à démarrer la partie.',
   )
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
   expect(join.disabled).toBe(false)
   expect(new Set(requests.map(({ attempt }) => attempt)).size).toBe(1)
   expect(requests.at(-1).result).toBe('server-timeout')
@@ -85,6 +89,7 @@ it('stops readiness polling when the hosted screen closes', async () => {
   expect(requests).toHaveLength(1)
   expect(controller.back()).toBe(true)
   controller.dispose()
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
   container.remove()
 
   await flushAsync(5000)

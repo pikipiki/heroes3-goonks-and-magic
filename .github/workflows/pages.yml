@@ -184,6 +184,28 @@ jobs:
           name: troop-management-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-management-comparison
           if-no-files-found: ignore
+      - name: Compare hosted creation and entry layouts
+        timeout-minutes: 14
+        env:
+          HOSTED_FLOW_REFERENCE: fcbccaf3aa5012deec6433381feefb4d34a2c954
+        run: |
+          git fetch --no-tags --depth=1 origin "$HOSTED_FLOW_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-flow-reference.XXXXXX")"
+          git archive "$HOSTED_FLOW_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
+      - name: Upload hosted creation and entry visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-flow-visual-comparison
+          path: ${{ runner.temp }}/goonk-hosted-flow-comparison
+          if-no-files-found: ignore
       - name: Compare session recovery layouts
         timeout-minutes: 8
         env:

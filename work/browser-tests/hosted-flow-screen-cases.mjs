@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 
 const catalogueRoute = 'http://localhost/hosted/matches?*'
+const readinessRoute = 'http://localhost/relay?attempt=*'
+const seatCode = '0000-0000-0000'
+const factions = [
+  { id: 0, key: 'core:castle', name: 'Castle' },
+  { id: 1, key: 'core:rampart', name: 'Rampart' },
+]
 const scenario = {
   id: 'Maps/Dragon Pass',
   name: 'Dragon Pass',
@@ -10,10 +16,7 @@ const scenario = {
     { color: 0, human: true, computer: false },
     { color: 1, human: true, computer: true },
   ],
-  castles: [
-    [0, 1],
-    [0, 1],
-  ],
+  castles: [factions, factions],
 }
 
 export const hostedFlowScreenCases = [
@@ -21,6 +24,7 @@ export const hostedFlowScreenCases = [
   'hosted-create-empty',
   'hosted-create-ready',
   'hosted-join-invitation',
+  'hosted-join-checking',
 ].map((screen) => [screen, { mode: 'menu' }])
 
 export function installHostedFlowFixture(page) {
@@ -31,6 +35,57 @@ export function installHostedFlowFixture(page) {
       publicKey: 'AA',
     }
   })
+}
+
+async function assertHostedJoin(page, menu, screen, french) {
+  await menu
+    .getByRole('button', {
+      name: french ? 'Rejoindre avec un code' : 'Join with a code',
+      exact: true,
+    })
+    .press('Enter')
+  const panel = menu.locator('#hosted-join-panel')
+  const input = panel.locator('[data-hosted-seat-code]')
+  await input.waitFor()
+
+  if (screen === 'hosted-join-invitation') {
+    assert.equal(await input.getAttribute('placeholder'), 'XXXX')
+    await panel
+      .getByText(french ? 'Code d’invitation' : 'Invitation code', {
+        exact: true,
+      })
+      .waitFor()
+    return
+  }
+
+  await page.unroute(readinessRoute)
+  await page.route(readinessRoute, () => {})
+  await page.evaluate(() => {
+    Module._vcmiJoinHostedMatch = () => window.calls.push(['hosted-join'])
+  })
+  await panel.locator('[data-code-kind=personal]').press('Enter')
+  assert.equal(await input.getAttribute('type'), 'password')
+  await input.fill(seatCode)
+  const join = panel.locator('[data-hosted-play]')
+  const [request] = await Promise.all([
+    page.waitForRequest(readinessRoute),
+    join.press('Enter'),
+  ])
+  await menu
+    .getByText(french ? 'Vérification de l’accès…' : 'Checking access…', {
+      exact: true,
+    })
+    .waitFor()
+  assert.equal(request.method(), 'GET')
+  assert(await join.isDisabled())
+  assert.deepEqual(await page.evaluate(() => window.calls), [])
+  await input.evaluate((field) =>
+    field.scrollIntoView({
+      block: 'center',
+      inline: 'nearest',
+      behavior: 'instant',
+    }),
+  )
 }
 
 export async function assertHostedFlowScreen(page, screen, language) {
@@ -50,22 +105,8 @@ export async function assertHostedFlowScreen(page, screen, language) {
   await page.locator('[data-open-hosted-match]').press('Enter')
   const menu = page.locator('#game-menu')
 
-  if (screen === 'hosted-join-invitation') {
-    await menu
-      .getByRole('button', {
-        name: french ? 'Rejoindre avec un code' : 'Join with a code',
-        exact: true,
-      })
-      .press('Enter')
-    const panel = menu.locator('#hosted-join-panel')
-    const input = panel.locator('[data-hosted-seat-code]')
-    await input.waitFor()
-    assert.equal(await input.getAttribute('placeholder'), 'XXXX')
-    await panel
-      .getByText(french ? 'Code d’invitation' : 'Invitation code', {
-        exact: true,
-      })
-      .waitFor()
+  if (screen.startsWith('hosted-join-')) {
+    await assertHostedJoin(page, menu, screen, french)
     assert.deepEqual(queries, [])
     return
   }

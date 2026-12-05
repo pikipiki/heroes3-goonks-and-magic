@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
 
 const hostedConfig = {
@@ -6,6 +6,10 @@ const hostedConfig = {
   publicKey: 'AA',
 }
 const matchId = '12345678-4321-1234-9876-123456789012'
+
+beforeEach(() => {
+  Element.prototype.scrollIntoView = vi.fn()
+})
 
 it('opens hosted games from the desktop menu only in the main menu', async () => {
   const menu = await mountGameMenu({ hostedConfig })
@@ -85,7 +89,6 @@ it('closes the hosted menu only after the engine confirms entry into the match',
   menu.emit('goonk-open-hosted-match')
   const dialog = menu.dialog()
   dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
-  dialog.querySelector('.hosted-match-loading').scrollIntoView = vi.fn()
   const input = dialog.querySelector('[data-hosted-seat-code]')
   input.value = ticket
   input.dispatchEvent(new Event('input', { bubbles: true }))
@@ -116,19 +119,22 @@ it('ignores a completed access check after the player closes the hosted menu', a
   menu.emit('goonk-open-hosted-match')
   const dialog = menu.dialog()
   dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
-  const loader = dialog.querySelector('.hosted-match-loading')
-  loader.scrollIntoView = vi.fn()
+  expect(dialog.querySelector('.hosted-match-loading')).toBeNull()
   const input = dialog.querySelector('[data-hosted-seat-code]')
   input.value = '0000-0000-0000'
   input.dispatchEvent(new Event('input', { bubbles: true }))
   dialog.querySelector('[data-hosted-play]').click()
   await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce())
-  expect(loader.hidden).toBe(false)
+  const loader = dialog.querySelector('.hosted-match-loading')
+  expect(loader.textContent).toBe('Checking access…')
 
   menu.action('close').click()
   await vi.waitFor(() => expect(input.isConnected).toBe(false))
-  accessCheck.resolve(Response.json({ matchId, playable: true }))
-  await vi.waitFor(() => expect(loader.hidden).toBe(true))
+  expect(loader.isConnected).toBe(false)
+  const reply = Response.json({ matchId, playable: true })
+  const readReply = vi.spyOn(reply, 'json')
+  accessCheck.resolve(reply)
+  await vi.waitFor(() => expect(readReply).toHaveBeenCalledOnce())
 
   expect(dialog.open).toBe(false)
   expect(joinMatch).not.toHaveBeenCalled()
