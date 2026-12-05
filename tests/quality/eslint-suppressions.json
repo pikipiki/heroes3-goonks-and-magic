@@ -3306,6 +3306,9 @@
     }
   },
   "web/cave-builder.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 4
     },
@@ -3417,6 +3420,9 @@
     }
   },
   "web/game-menu.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 10
     },
@@ -3513,6 +3519,9 @@
     }
   },
   "web/hosted-match-create.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 9
     },
@@ -3535,6 +3544,9 @@
     }
   },
   "web/hosted-turn-notifications.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 19
     },
@@ -3593,6 +3605,9 @@
     }
   },
   "web/lobby-choices.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 4
     },
@@ -3706,6 +3721,9 @@
     }
   },
   "web/mobile.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 2
+    },
     "goonk/no-hidden-native-ui": {
       "count": 35
     },
@@ -3823,6 +3841,9 @@
     }
   },
   "web/scenario-filters.mjs": {
+    "goonk/no-hidden-native-markup": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 4
     },

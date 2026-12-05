@@ -12,7 +12,13 @@ export const sourceScopes = [
   'prettier.config.mjs',
 ]
 export const lintable = /\.(?:[cm]?[jt]s|[jt]sx)$/u
-export const nativeVisibilityRule = 'goonk/no-hidden-native-ui'
+const nativeVisibilityRuleFiles = new Map([
+  ['tests/quality/no-hidden-native-ui.mjs', 'goonk/no-hidden-native-ui'],
+  [
+    'tests/quality/no-hidden-native-markup.mjs',
+    'goonk/no-hidden-native-markup',
+  ],
+])
 
 export function git(args) {
   return execFileSync('git', args, {
@@ -22,9 +28,8 @@ export function git(args) {
   })
 }
 
-export function canSeedNativeVisibility(base, staged = false) {
-  const rule = 'tests/quality/no-hidden-native-ui.mjs'
-  const diff = git([
+export function newNativeVisibilityRules(base, staged = false) {
+  const [status, file, ...additionalChanges] = git([
     'diff',
     ...(staged ? ['--cached'] : []),
     '--name-status',
@@ -32,11 +37,16 @@ export function canSeedNativeVisibility(base, staged = false) {
     '-z',
     base,
     '--',
-    rule,
+    ...nativeVisibilityRuleFiles.keys(),
     'src',
     'web',
   ])
-  return diff === `A\0${rule}\0`
+    .split('\0')
+    .filter(Boolean)
+  const rule = nativeVisibilityRuleFiles.get(file)
+  return new Set(
+    status === 'A' && rule && !additionalChanges.length ? [rule] : [],
+  )
 }
 
 export function changedSources(comparison) {

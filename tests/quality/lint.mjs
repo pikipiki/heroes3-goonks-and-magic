@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {canSeedNativeVisibility, git, lintable, nativeVisibilityRule, repository, sourceScopes} from './git-quality.mjs';
+import {git, lintable, newNativeVisibilityRules, repository, sourceScopes} from './git-quality.mjs';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
 const baseCommit = process.env.QUALITY_BASE;
@@ -13,11 +13,11 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     const currentDebt = JSON.parse(readFileSync(new URL('./eslint-suppressions.json', import.meta.url), 'utf8'));
     const timerRulePath = 'tests/quality/no-set-timeout.mjs';
     const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', timerRulePath]).trim();
-    const seedNativeVisibility = canSeedNativeVisibility(baseCommit);
+    const newVisibilityRules = newNativeVisibilityRules(baseCommit);
     for (const [file, rules] of Object.entries(currentDebt)) {
       for (const [rule, {count}] of Object.entries(rules)) {
         if (rule === 'goonk/no-set-timeout' && timerRuleIsNew) continue;
-        if (rule === nativeVisibilityRule && seedNativeVisibility) continue;
+        if (newVisibilityRules.has(rule)) continue;
         if (count > (oldDebt[file]?.[rule]?.count ?? 0)) {
           throw new Error(`New lint suppression: ${file} (${rule})`);
         }
