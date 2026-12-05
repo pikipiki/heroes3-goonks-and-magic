@@ -3,13 +3,26 @@ export const isNativeFort=state=>state.mode==='dialog'&&state.dialogKind==='fort
 // Native hit areas remain authoritative, including extra modded recruitment rows.
 // Copy each live panel separately so mobile layouts can reflow without stretching.
 export function createNativeFort({root,getState,pointer}){
- const panel=document.createElement('section');panel.className='native-fort';panel.hidden=true;panel.setAttribute('aria-label','Créatures du château');
+ const play=root.querySelector('.mobile-play');
+ const panel=document.createElement('section');panel.className='native-fort';panel.setAttribute('aria-label','Créatures du château');
  const help=document.createElement('p');help.className='native-fort-help';help.textContent='Choisis une créature pour recruter tes troupes.';
- const grid=document.createElement('div');grid.className='native-fort-grid';panel.append(help,grid);root.querySelector('.mobile-play').append(panel);
+ const grid=document.createElement('div');grid.className='native-fort-grid';panel.append(help,grid);
  let signature='',canvases=[];
  return {paint(source){
-  const state=getState(),active=isNativeFort(state);panel.hidden=!active;
-  if(!active){delete root.dataset.nativeFort;if(canvases.length){for(const canvas of canvases){canvas.width=0;canvas.height=0;}grid.replaceChildren();canvases=[];signature='';}return false;}root.dataset.nativeFort='true';
+  const state=getState();
+  if(!isNativeFort(state)){
+   delete root.dataset.nativeFort;
+   if(canvases.length){
+    for(const canvas of canvases){canvas.width=0;canvas.height=0;}
+    grid.replaceChildren();
+    canvases=[];
+    signature='';
+    panel.remove();
+   }
+   return false;
+  }
+  root.dataset.nativeFort='true';
+  if(panel.parentElement!==play)play.append(panel);
   const areas=state.fortAreas,key=JSON.stringify(areas);
   if(key!==signature){signature=key;grid.replaceChildren();canvases=areas.map((r,index)=>{
    const button=createUIElement('button');button.className='native-fort-card';button.setAttribute('aria-label','Recruter les créatures du niveau '+(index+1));

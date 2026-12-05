@@ -8,11 +8,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 971 tests, construction testée dans le moteur et 246 commentaires audités |
+| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 972 tests, démontage du panneau de recrutement de secours et 246 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **239 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. Le relevé ciblé de `web/mobile.mjs` atteint 96,06 % des lignes et 75,17 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-07, menu et commande native de construction et armée du candidat |
+| Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-07, menu et démontage du panneau de recrutement de secours |
 | Prochaine action | Caractériser les six modules frontend partiels, les ponts et les chemins serveur restants. Mesurer les personnages sur les surfaces résiduelles de G2 et étendre les parcours du moteur bloquants en CI. Poursuivre l’audit des écrans de recrutement, d’hébergement et de combat |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |

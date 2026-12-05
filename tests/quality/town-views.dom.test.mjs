@@ -111,6 +111,42 @@ it('paints native fort cards, skips offscreen boxes and dispatches clicks when a
   expect(root.dataset.nativeFort).toBeUndefined()
 })
 
+it('mounts the native fort only during its dialog and releases its canvas on exit', () => {
+  const { root, play } = createPlayRoot()
+  const source = { width: 800, height: 600 }
+  const pointer = vi.fn()
+  const town = { mode: 'town', turn: true }
+  const firstArea = { x: 10, y: 20, w: 80, h: 60 }
+  const secondArea = { x: 100, y: 120, w: 80, h: 60 }
+  const active = { mode: 'dialog', dialogKind: 'fort', turn: true }
+  let currentState = town
+  const fort = createNativeFort({ root, getState: () => currentState, pointer })
+  expect(fort.paint(source)).toBe(false)
+  expect(play.querySelector('.native-fort')).toBeNull()
+
+  currentState = { ...active, fortAreas: [firstArea] }
+  expect(fort.paint(source)).toBe(true)
+  const firstCard = play.querySelector('.native-fort-card')
+  const firstCanvas = firstCard.querySelector('canvas')
+  firstCard.click()
+  expect(pointer).toHaveBeenLastCalledWith({ x: 50, y: 50 }, 1)
+
+  currentState = town
+  expect(fort.paint(source)).toBe(false)
+  expect(play.querySelector('.native-fort')).toBeNull()
+  expect(firstCanvas.width).toBe(0)
+  expect(firstCanvas.height).toBe(0)
+
+  currentState = { ...active, fortAreas: [secondArea] }
+  expect(fort.paint(source)).toBe(true)
+  expect(play.querySelectorAll('.native-fort')).toHaveLength(1)
+  const secondCard = play.querySelector('.native-fort-card')
+  expect(secondCard).not.toBe(firstCard)
+  secondCard.click()
+  expect(pointer).toHaveBeenCalledTimes(2)
+  expect(pointer).toHaveBeenLastCalledWith({ x: 140, y: 150 }, 1)
+})
+
 function createPlayRoot() {
   const root = document.createElement('div')
   root.id = 'mobile-app'
