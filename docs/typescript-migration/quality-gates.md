@@ -123,6 +123,8 @@ Le lecteur `MediaViewer` remonte maintenant la source avec une clé React. Les t
 
 Sortie G3 : lint bloquant éprouvé sur les variantes d’écriture, usages applicatifs traités, aucun `eslint-disable` global ni régression de cycle de vie. La suppression des effets est un lot JS caractérisé, distinct du renommage TypeScript.
 
+G3 est qualifiée. Le [relevé P01-04 du 5 décembre](lots/P01-04.md#sortie-de-g3-le-5-décembre-2026) rattache le lint, les essais de cycle de vie et les douze mesures avant rendu encore nécessaires au code actuel. La qualification de couverture demeure suivie dans G1.
+
 ## G4 Retirer les éléments inutiles plutôt que les masquer
 
 Créer P01-05 : définir la propriété DOM et les exceptions natives, puis contrôler le code par ESLint et les feuilles CSS par Stylelint ou une règle de dépôt équivalente testée. Signaler les nouvelles couches de `display: none`, `hidden` et styles/sx de masquage servant seulement à conserver une interface inactive montée. Ne pas permettre le contournement via `visibility`, opacité ou attribut ARIA.

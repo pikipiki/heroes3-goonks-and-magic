@@ -1,0 +1,161 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  buttonByText,
+  createMockRuntime,
+  defaultPool,
+  dispatchEngineState,
+  flushAsync,
+  installDomStubs,
+  jsonResponse,
+  matchId,
+  mountHosted,
+  shortCode,
+  storageKey,
+} from './hosted-turn-notifications-fixtures.mjs'
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  localStorage.clear()
+  sessionStorage.clear()
+  installDomStubs()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  delete window.Module
+  delete window.goonkGameMenuState
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+})
+
+it('remembers a newly created game and launches it with the saved host seat', async () => {
+  const fetchMatch = vi.fn((url, options = {}) => {
+    if (String(url).includes('/hosted/matches')) {
+      if (options.method === 'POST') {
+        return Promise.resolve(
+          jsonResponse(
+            { matchId, hostToken: shortCode, roomCode: 'ABCD' },
+            201,
+          ),
+        )
+      }
+      return Promise.resolve(
+        jsonResponse({
+          scenarios: [
+            {
+              id: 'duel',
+              name: 'Duel',
+              width: 36,
+              castles: [[], []],
+              seats: [
+                { color: 0, human: true, computer: true },
+                { color: 1, human: true, computer: true },
+              ],
+            },
+          ],
+          turnMinutes: [0],
+        }),
+      )
+    }
+    if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+    return Promise.resolve(
+      jsonResponse({ matchId, name: 'Duel', players: 2, playable: true }),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  const { runtime } = createMockRuntime((listeners) => {
+    listeners.open?.()
+    dispatchEngineState({ sessionState: 6, onlineGame: true })
+  })
+  window.Module = runtime
+  const view = mountHosted({ language: 'en' })
+
+  view.controller.activate(buttonByText(view.container, 'Create new game'))
+  await flushAsync()
+  view.controller.activate(
+    view.container.querySelector('[data-create-match="submit"]'),
+  )
+  await flushAsync()
+  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
+    {
+      matchId,
+      endpoint: defaultPool,
+      token: shortCode,
+      name: 'Duel',
+      players: 2,
+    },
+  ])
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+
+  view.controller.activate(buttonByText(view.container, 'Launch game'))
+  await flushAsync()
+  expect(
+    fetchMatch.mock.calls.filter(
+      ([url, options]) =>
+        options.method !== 'POST' && String(url).includes('?attempt='),
+    ),
+  ).toEqual([
+    [
+      expect.stringContaining(defaultPool),
+      expect.objectContaining({
+        headers: { Authorization: `Bearer ${shortCode}` },
+      }),
+    ],
+  ])
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(view.onJoining).toHaveBeenCalledOnce()
+  view.controller.dispose()
+})
+
+it('claims an invitation before requesting match readiness with the assigned seat', async () => {
+  const seatRequests = []
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url, options = {}) => {
+      const target = new URL(url)
+      if (target.pathname === '/hosted/matches/claim') {
+        expect(JSON.parse(options.body)).toMatchObject({ code: 'ABCD' })
+        seatRequests.push('claim')
+        return Promise.resolve(
+          jsonResponse({ matchId, token: shortCode, name: 'Duel', players: 2 }),
+        )
+      }
+      if (target.searchParams.has('result'))
+        return Promise.resolve(jsonResponse({}))
+      expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+      seatRequests.push('readiness')
+      return Promise.resolve(
+        jsonResponse({ matchId, name: 'Duel', players: 2, playable: true }),
+      )
+    }),
+  )
+  const { runtime } = createMockRuntime((listeners) => {
+    listeners.open?.()
+    dispatchEngineState({ sessionState: 6, onlineGame: true })
+  })
+  window.Module = runtime
+  const view = mountHosted({ language: 'en' })
+  view.controller.activate(buttonByText(view.container, 'Join with a code'))
+  const input = view.container.querySelector('[data-hosted-seat-code]')
+  input.value = 'abcd'
+  input.dispatchEvent(new Event('input'))
+  view.controller.activate(view.container.querySelector('[data-hosted-play]'))
+  await flushAsync()
+
+  expect(seatRequests).toEqual(['claim', 'readiness'])
+  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
+    {
+      matchId,
+      endpoint: defaultPool,
+      token: shortCode,
+      name: 'Duel',
+      players: 2,
+    },
+  ])
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(view.onJoining).toHaveBeenCalledOnce()
+  view.controller.dispose()
+})
