@@ -219,30 +219,36 @@ it('waits for native confirmation of a dismissed stack and protects the last one
   expect(menu.select('[data-exchange-dismiss]').disabled).toBe(true)
 })
 
-it.each(['lost turn', 'changed troop count', 'last remaining troop'])(
-  'discards a stale dismissal after %s',
-  async (change) => {
-    const state = heroExchangeState({ troopsOnly: true, garrison: true })
-    state.heroExchange.heroes[0].army.slots[1] = {
-      ...pikeman,
-      id: 8,
-      name: 'Archer',
-      count: 2,
-    }
-    const menu = mountExchange(state, 'en')
-    menu.slot(0, 1).click()
-    menu.click('[data-exchange-actions]')
-    menu.click('[data-exchange-dismiss]')
+it.each([
+  'lost turn',
+  'changed troop count',
+  'last remaining troop',
+  'replaced hero',
+  'replaced troop type',
+])('discards a stale dismissal after %s', async (change) => {
+  const state = heroExchangeState({ troopsOnly: true, garrison: true })
+  state.heroExchange.heroes[0].army.slots[1] = {
+    ...pikeman,
+    id: 8,
+    name: 'Archer',
+    count: 2,
+  }
+  const menu = mountExchange(state, 'en')
+  menu.slot(0, 1).click()
+  menu.click('[data-exchange-actions]')
+  menu.click('[data-exchange-dismiss]')
 
-    const changedState = structuredClone(state)
-    const changedSlots = changedState.heroExchange.heroes[0].army.slots
-    if (change === 'lost turn') changedState.turn = false
-    if (change === 'changed troop count') changedSlots[1].count = 3
-    if (change === 'last remaining troop') changedSlots[0] = emptyStack()
-    menu.exchange.update(changedState)
-    await respondToConfirmation('Dismiss')
+  const changedState = structuredClone(state)
+  const changedHero = changedState.heroExchange.heroes[0]
+  const changedSlots = changedHero.army.slots
+  if (change === 'lost turn') changedState.turn = false
+  if (change === 'changed troop count') changedSlots[1].count = 3
+  if (change === 'last remaining troop') changedSlots[0] = emptyStack()
+  if (change === 'replaced hero') changedHero.id = 42
+  if (change === 'replaced troop type') changedSlots[1].id = 92
+  menu.exchange.update(changedState)
+  await respondToConfirmation('Dismiss')
 
-    expect(menu.command).not.toHaveBeenCalled()
-    expect(menu.slot(0, 1).textContent).toContain('Archer')
-  },
-)
+  expect(menu.command).not.toHaveBeenCalled()
+  expect(menu.slot(0, 1).textContent).toContain('Archer')
+})
