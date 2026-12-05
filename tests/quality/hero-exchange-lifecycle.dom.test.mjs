@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { requestMaterialConfirmation } from '../../web/ui/material-components.mjs'
 import {
   emptyStack,
   heroExchangeState,
@@ -6,11 +7,29 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 
-async function confirmPrompt(label) {
-  const prompt = document.querySelector('.MuiDialog-root [role="dialog"]')
-  const buttons = [...prompt.querySelectorAll('button')]
-  buttons.find((button) => button.textContent.trim() === label).click()
-  await vi.advanceTimersByTimeAsync(500)
+vi.mock(
+  import('../../web/ui/material-components.mjs'),
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    requestMaterialConfirmation: vi.fn(),
+  }),
+)
+
+function startConfirmation(openPrompt) {
+  const confirmation = Promise.withResolvers()
+  vi.mocked(requestMaterialConfirmation)
+    .mockClear()
+    .mockReturnValueOnce(confirmation.promise)
+  openPrompt()
+  return confirmation
+}
+
+async function confirmPrompt(confirmation, label) {
+  expect(requestMaterialConfirmation).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ confirmLabel: label }),
+  )
+  confirmation.resolve(true)
+  await confirmation.promise
 }
 
 it('clears stale selections, shrinks split quantities and toggles slot deselection', () => {
@@ -138,8 +157,8 @@ function joiningArmies() {
 
 it('re-enables Skip after a confirmed close receives no response', async () => {
   const { command, select, click } = mountExchange(joiningArmies(), 'en')
-  click('[data-exchange-skip]')
-  await confirmPrompt('Transfer nothing')
+  const confirmation = startConfirmation(() => click('[data-exchange-skip]'))
+  await confirmPrompt(confirmation, 'Transfer nothing')
   expect(command).toHaveBeenCalledWith(1)
   vi.advanceTimersByTime(4000)
   expect(select('[data-exchange-skip]').disabled).toBe(false)
@@ -150,7 +169,7 @@ it.each(['changed offer', 'reopened exchange', 'paused exchange'])(
   async (change) => {
     const state = joiningArmies()
     const { exchange, command, select, click } = mountExchange(state, 'en')
-    click('[data-exchange-skip]')
+    const previous = startConfirmation(() => click('[data-exchange-skip]'))
 
     const next = structuredClone(state)
     if (change === 'changed offer') {
@@ -162,13 +181,13 @@ it.each(['changed offer', 'reopened exchange', 'paused exchange'])(
     } else {
       expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
     }
-    await confirmPrompt('Transfer nothing')
+    await confirmPrompt(previous, 'Transfer nothing')
     expect(command).not.toHaveBeenCalled()
     exchange.update(next)
     expect(select('[data-exchange-skip]').disabled).toBe(false)
 
-    click('[data-exchange-skip]')
-    await confirmPrompt('Transfer nothing')
+    const current = startConfirmation(() => click('[data-exchange-skip]'))
+    await confirmPrompt(current, 'Transfer nothing')
     expect(command).toHaveBeenCalledExactlyOnceWith(1)
   },
 )
@@ -177,8 +196,10 @@ it('reports when dismissal receives no response', async () => {
   const { command, select, click, slot } = mountExchange(joiningArmies(), 'en')
   slot(1, 0).click()
   click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-dismiss]').click()
-  await confirmPrompt('Dismiss')
+  const confirmation = startConfirmation(() =>
+    select('.exchange-actions-menu [data-exchange-dismiss]').click(),
+  )
+  await confirmPrompt(confirmation, 'Dismiss')
   expect(command).toHaveBeenCalledWith(113, 24, 0, pikemen(3).id, 3)
   vi.advanceTimersByTime(8000)
   expect(select('.exchange-summary').textContent).toContain(

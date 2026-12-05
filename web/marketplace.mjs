@@ -49,6 +49,7 @@ export function createMarketplace({root, command, refresh}) {
  const resourceName = resource => getLanguage()==='en'?(englishNames[resource.key]||resource.name):resource.name;
  function renderResources(rows) {
   for(const grid of panel.querySelectorAll('.market-grid')) {
+   const selling=grid.dataset.side==='give';
    grid.replaceChildren(...rows.map(resource=>{
     const button = createUIElement('button');
     button.type = 'button';
@@ -59,7 +60,10 @@ export function createMarketplace({root, command, refresh}) {
      const icon = document.createElement('img');icon.src=url;icon.alt='';
      button.append(icon);
     }
-    const name=document.createElement('span');name.className='market-resource-name';const amount=document.createElement('small');amount.className='market-resource-amount';button.append(name,amount);
+    const name=document.createElement('span');name.className='market-resource-name';button.append(name);
+    if(selling){
+     const stock=document.createElement('small');stock.className='market-resource-amount';button.append(stock);
+    }
     return button;
    }));
   }
@@ -94,8 +98,7 @@ export function createMarketplace({root, command, refresh}) {
     const resource=rows[index], name=resourceName(resource);
     button.disabled=Boolean(pending)||(selling?resource.id===receive:resource.id===give);
     button.setAttribute('aria-pressed',String(resource.id===(selling?give:receive)));
-    button.querySelector('.market-resource-amount').textContent=selling?(resource.key==='gold'?new Intl.NumberFormat('fr-FR').format(resource.value).replace(/[\u00a0\u202f]/g,' '):compactResource(resource.value)):'';
-    button.querySelector('.market-resource-amount').hidden=!selling;
+    if(selling)button.querySelector('.market-resource-amount').textContent=resource.key==='gold'?new Intl.NumberFormat('fr-FR').format(resource.value).replace(/[\u00a0\u202f]/g,' '):compactResource(resource.value);
     button.querySelector('.market-resource-name').textContent=name;
     button.title=selling?`${name} · ${resource.value}`:name;
     button.setAttribute('aria-label',button.title);

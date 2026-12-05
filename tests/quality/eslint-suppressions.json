@@ -3646,7 +3646,7 @@
   },
   "web/marketplace.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 3
+      "count": 2
     },
     "goonk/no-set-timeout": {
       "count": 1

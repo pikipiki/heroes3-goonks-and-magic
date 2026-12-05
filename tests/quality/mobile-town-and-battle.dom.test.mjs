@@ -32,7 +32,7 @@ afterAll(() => {
   document.body.innerHTML = ''
 })
 
-it('handles town actions, recruitment, online lobby and dialog controls', () => {
+it('opens town services for the buildings confirmed by the engine', () => {
   sendState(
     {
       mode: 'town',
@@ -45,6 +45,8 @@ it('handles town actions, recruitment, online lobby and dialog controls', () => 
         { id: 2, key: 'core:mageGuild1', name: 'Guilde 1', built: true },
         { id: 3, key: 'core:marketplace', name: 'Marché', built: false },
         { id: 4, key: 'core:blacksmith', name: 'Forge', built: true },
+        { id: 5, key: 'core:mageGuild2', name: 'Guilde 2', built: true },
+        { id: 6, key: 'core:mageGuild3', name: 'Guilde 3', built: false },
       ],
       townWarMachine: { name: 'Baliste' },
       recruits: [{ level: 1, id: 1, name: 'Piquier' }],
@@ -63,7 +65,21 @@ it('handles town actions, recruitment, online lobby and dialog controls', () => 
   root.querySelector('[data-ui="town-view"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(54, 0, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 1, 0, 0, 0, 0)
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 4, 0, 0, 0, 0)
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 5, 0, 0, 0, 0)
+  for (const unavailableBuilding of [2, 3, 6]) {
+    expect(env.runtime._vcmiMobileCommand).not.toHaveBeenCalledWith(
+      39,
+      unavailableBuilding,
+      0,
+      0,
+      0,
+      0,
+    )
+  }
+})
 
+it('handles recruitment, online lobby and dialog controls', () => {
   sendState(
     {
       mode: 'recruit',

@@ -2358,7 +2358,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "557b32ba909b72bb433727495b5041582c9efc9e53452807a06d569049b41de1",
+      "sourceSHA256": "2e5bba7cdf15c85e34386a0e0740a6359b1dd1922a79750b15b069c83a1517a7",
       "evidence": [
         {
           "line": 12,
@@ -2377,20 +2377,20 @@
           "excerpt": "</div></div><footer class=\"market-view-actions\"><button type=\"button\" data-market=\"classic\"></button><button class=\"primary\" type=\"button\" data-market=\"trade\"></button><button clas"
         },
         {
-          "line": 59,
+          "line": 60,
           "excerpt": "const icon = document.createElement('img');icon.src=url;icon.alt='';"
         },
         {
-          "line": 62,
-          "excerpt": "const name=document.createElement('span');name.className='market-resource-name';const amount=document.createElement('small');amount.className='market-resource-amount';button.append"
+          "line": 63,
+          "excerpt": "const name=document.createElement('span');name.className='market-resource-name';button.append(name);"
         },
         {
-          "line": 114,
+          "line": 65,
+          "excerpt": "const stock=document.createElement('small');stock.className='market-resource-amount';button.append(stock);"
+        },
+        {
+          "line": 117,
           "excerpt": "if(index){const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');total.append(arrow);}"
-        },
-        {
-          "line": 115,
-          "excerpt": "const item=document.createElement('span');item.className='market-total-resource';"
         }
       ],
       "review": "source-reviewed"

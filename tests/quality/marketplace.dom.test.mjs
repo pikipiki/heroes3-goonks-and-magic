@@ -110,6 +110,29 @@ it('trades between two resources and confirms when the stock changes', () => {
   expect(view.total().textContent).toBe('Exchange completed.')
 })
 
+it.each(['fr', 'en'])(
+  'renders stock counts only in the give column in %s',
+  (language) => {
+    localeSession.language = language
+    const { market, panel } = mountMarket()
+    market.update(marketState())
+    const stock = panel.querySelector(
+      '[data-side="give"] [data-resource-id="6"] small',
+    )
+    const receive = panel.querySelector(
+      '[data-side="receive"] [data-resource-id="6"]',
+    )
+    expect(stock.textContent).toBe('25 000')
+    expect(receive.querySelector('.market-resource-amount')).toBeNull()
+    market.update(marketState({ resources: [20, 0, 10, 0, 0, 0, 24000, 3] }))
+    expect(
+      panel.querySelector('[data-side="give"] [data-resource-id="6"] small'),
+    ).toBe(stock)
+    expect(stock.textContent).toBe('24 000')
+    expect(receive.querySelector('.market-resource-amount')).toBeNull()
+  },
+)
+
 it('reports shortages, timeouts and off-turn trades, and uses fallback names', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const view = mountMarket()
