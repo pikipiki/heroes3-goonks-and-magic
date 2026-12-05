@@ -139,10 +139,12 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   locked.dispatchEvent(new Event('toggle'))
 
   const categorySelect = view.body.querySelector('[data-building-category]')
+  view.body.querySelector('.building-list').scrollTop = 73
   categorySelect.value = 'Économie'
   categorySelect.dispatchEvent(new Event('change', { bubbles: true }))
   await Promise.resolve()
   expect(view.body.textContent).toContain('No buildings in this category.')
+  expect(view.body.querySelector('.building-list').scrollTop).toBe(0)
 
   categorySelect.value = ''
   categorySelect.dispatchEvent(new Event('change', { bubbles: true }))

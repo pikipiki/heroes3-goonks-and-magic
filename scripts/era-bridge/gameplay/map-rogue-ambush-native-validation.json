@@ -66,7 +66,7 @@
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
-    "web/town-building-menu.mjs": "3c9b35fe822c786804d85bc4c4430c40088949ad83c05c0b86e7345c21a60753",
+    "web/town-building-menu.mjs": "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6",
     "web/town-building-summary.mjs": "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e",
     "web/ui/action-dock.mjs": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
     "web/ui/battle-controls.mjs": "f5574aed1ce6a39c581de98b2a1c466b8d4fe99de32ce4e9aff09ea8c2b49f5e",
@@ -1336,6 +1336,21 @@
     "proof": "docs/performance/battle-render-305.json",
     "scope": "Browser presentation and logging only; no combat rules, animation cadence, geometry, serialized fields, saved preferences or game data changed. Historical gameplay reports remain historical; only current source bindings are refreshed.",
     "currentEngineSha256": "fe1b351d67826547ec1f46b9975b80c10738825e8637c45b13934d575b0ae866"
+  },
+  "buildingListScrollFrontendRevalidation": {
+    "scope": "Read the scroll position from the building list owned by the active menu. Restore or reset that same list after re-render.",
+    "source": "web/town-building-menu.mjs",
+    "previousSourceSha256": "3c9b35fe822c786804d85bc4c4430c40088949ad83c05c0b86e7345c21a60753",
+    "sourceSha256": "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6",
+    "visualPairs": 24,
+    "matchingVisualPairs": 24,
+    "nativeConstructionRunnerSha256": "d5f793ab836b0faa1c5611e9a22fc7072511b9d920d3ecf32c8581e29482a626",
+    "historicalEngineReplay": {
+      "case": "rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true
+    }
   },
   "frontendConstructionRevalidation": {
     "scope": "Frontend construction dispatcher only; three attributes without current markup producers are removed. Original rogue ambush engine reports remain historical.",

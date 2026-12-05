@@ -228,6 +228,18 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     const reason=building.built?'':!building.allowed?constructionReason(building):!state.turn?tr('Available on your turn','Disponible à ton tour'):'';
     return `${building.built?'':`<div class="building-dock-cost" aria-label="${tr('Construction cost','Coût de construction')}">${cost(state,building)}</div>`}<button type="button" class="primary" data-building-action ${reason||construction!==undefined?'disabled':''}>${construction===building.id?tr('Building…','Construction en cours…'):building.built?tr('View','Voir'):isGrail(building)?tr('Install Grail','Installer le Graal'):tr('Build','Construire')}</button>${back}`;
   }
+  function changeCategory(event) {
+    if (!event.target.matches('[data-building-category]')) return;
+    const panel = event.currentTarget;
+    filter = event.target.value;
+    lockedOpen = false;
+    queueMicrotask(() => {
+      if (!panel.isConnected) return;
+      render(getState());
+      body.querySelector('.building-list').scrollTop = 0;
+      requestAnimationFrame(() => body.querySelector('.building-category-filter [role=combobox]')?.focus({preventScroll: true}));
+    });
+  }
   function render(state) {
     const buildings = buildingCards(visibleBuildings(state.buildings));
     const building = (unlockRoute ? state.buildings : buildings)?.find(item => item.id === selected);
@@ -246,7 +258,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     if(body.firstElementChild!==panel)body.replaceChildren(panel);useScreenControls(panel);
     const commands=actionsFor(state,building);if(commands&&sheet){commandDock=document.createElement('footer');commandDock.className='building-actions';renderMarkup(commandDock,commands);sheet.append(commandDock);useActionDock(commandDock,{surface:'plain'});}
     if(!building&&document.activeElement===backButton)sheet?.querySelector('[data-ui=close-sheet]')?.focus({preventScroll:true});
-    panel.addEventListener('change',event=>{if(!event.target.matches('[data-building-category]'))return;filter=event.target.value;lockedOpen=false;queueMicrotask(()=>{if(!panel.isConnected)return;render(getState());const list=body.querySelector('.building-list');if(list)list.scrollTop=0;requestAnimationFrame(()=>body.querySelector('.building-category-filter [role=combobox]')?.focus({preventScroll:true}));});},listen);
+    panel.addEventListener('change', changeCategory, listen);
     const goal=panel.querySelector('.building-project');goal?.addEventListener('toggle',()=>{projectExpanded=goal.open;},listen);
     const locked = panel.querySelector('.building-locked');
     if(locked&&locked.open!==lockedOpen)locked.open=lockedOpen;
@@ -275,7 +287,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
       } else if (buildingId !== undefined || button.hasAttribute('data-building-grail')) {
         selected = buildingId !== undefined ? Number(buildingId) : current.buildings?.find(isGrail)?.id;
         if (selected === undefined) { selected = null; return; }
-        listScroll = body.querySelector('.building-list')?.scrollTop??body.scrollTop;
+        listScroll = panel.querySelector('.building-list').scrollTop;
         render(current);
         body.scrollTop = 0;
         body.querySelector('.building-detail h3')?.focus({preventScroll:true});
@@ -390,7 +402,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     selected = null;
     render(getState());
     body.scrollTop = listScroll;
-    const list=body.querySelector('.building-list');if(list)list.scrollTop=listScroll;
+    body.querySelector('.building-list').scrollTop=listScroll;
     const tile = body.querySelector(`[data-building-id="${id}"]`);
     const target = tile?.getClientRects().length ? tile : body.querySelector('[data-building-grail]');
     target?.focus({preventScroll:true});

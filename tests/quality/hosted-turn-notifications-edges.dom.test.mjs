@@ -10,6 +10,7 @@ import {
   jsonResponse,
   matchId,
   mountHosted,
+  secondMatchId,
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
@@ -31,6 +32,43 @@ afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+})
+
+it('keeps the previous occupancy when a refreshed summary does not match the saved match', async () => {
+  const saved = [{ matchId, endpoint: defaultPool, token: shortCode }]
+  localStorage.setItem(storageKey, JSON.stringify(saved))
+  const responses = [
+    { matchId, players: 2, connectedPlayers: 1 },
+    { matchId: secondMatchId, players: 8, connectedPlayers: 7 },
+    { matchId, players: '8', connectedPlayers: 7 },
+    { matchId, players: 8, connectedPlayers: '7' },
+    { matchId, players: 2, connectedPlayers: 0 },
+  ]
+  const fetchMock = vi.fn((url) =>
+    Promise.resolve(
+      jsonResponse(
+        new URL(url).searchParams.has('preview')
+          ? responses.shift()
+          : { matchId, alertsEnabled: false },
+      ),
+    ),
+  )
+  vi.stubGlobal('fetch', fetchMock)
+  const { container, controller } = mountHosted({ requested: matchId })
+
+  await flushAsync()
+  expect(container.textContent).toContain('1/2 joueurs connectés')
+  for (const invalidSummary of responses.slice(0, -1)) {
+    await flushAsync(15000)
+    expect(container.textContent).toContain('1/2 joueurs connectés')
+    expect(container.textContent).not.toContain(
+      `${invalidSummary.connectedPlayers}/${invalidSummary.players}`,
+    )
+  }
+  await flushAsync(15000)
+  expect(container.textContent).toContain('0/2 joueurs connectés')
+  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual(saved)
+  controller.dispose()
 })
 
 it('handles connectHostedMatch socket-close, engine-ended, load-timeout and report rejection', async () => {

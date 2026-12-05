@@ -193,6 +193,7 @@ export const coveredModules = [
   'web/town-action-icons.mjs',
   'web/town-building-crops.mjs',
   'web/town-building-layout.mjs',
+  'web/town-building-menu.mjs',
   'web/town-building-names.mjs',
   'web/town-building-sizes.mjs',
   'web/town-building-summary.mjs',

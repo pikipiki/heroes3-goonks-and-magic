@@ -43,6 +43,7 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
   })
   await view.menu.open()
 
+  view.body.querySelector('.building-list').scrollTop = 73
   view.body.querySelector('[data-building-id="3"]').click()
   expect(view.sheet.dataset.buildingView).toBe('detail')
   expect(view.sheet.dataset.buildingProject).toBe('true')
@@ -78,6 +79,7 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
 
   view.sheet.querySelector('[data-building-back]').click()
   expect(view.sheet.dataset.buildingView).toBe('list')
+  expect(view.body.querySelector('.building-list').scrollTop).toBe(73)
 
   view.body.querySelector('[data-building-id="3"]').click()
   view.body.querySelector('[data-building-project-step="10"]').click()
