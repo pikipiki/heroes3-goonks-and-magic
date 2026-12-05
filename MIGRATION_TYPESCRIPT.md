@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 922 tests, cadrage des portraits d’échange sur iPad et 48 comparaisons téléphone avec le moteur natif |
+| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 922 tests, transfert natif entre héros vérifié et dimensions du commandant restaurées sur iPad |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 72,84 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 99,48 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09, intégration héros et captures avec le moteur natif |
-| Prochaine action | Reprendre le test d’échange natif au menu « Plus » puis mesurer les écarts iPad du commandant et de l’en-tête du héros. Poursuivre les modules frontend partiels, B00 et les portes G1 à G5 avant P02 |
+| Responsable actif | Codex, 5 décembre 2026, P01-09, parcours natif d’échange |
+| Prochaine action | Caractériser les branches et gardes restantes de `hero-exchange.mjs`, poursuivre les écarts visuels iPad et terminer B00 et les portes G1 à G5 avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

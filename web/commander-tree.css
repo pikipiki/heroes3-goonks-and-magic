@@ -110,6 +110,12 @@
   #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-choices{grid-area:2/3;align-self:start}
   #mobile-app .dialog-presentation[data-commander-picker=true]>.ui-action-dock{grid-area:3/3;grid-template-columns:minmax(0,1fr)}
  }
+ @container goonk-viewport (min-width:800px) and (min-height:760px) and (orientation:portrait){
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{height:150px}
+ }
+ @container goonk-viewport (min-width:800px) and (min-height:760px) and (orientation:landscape){
+  #mobile-app .dialog-presentation[data-commander-picker=true] .commander-summary{grid-template-rows:24px 130px 84px;align-content:start}
+ }
 }
 
 /* The specialization view focuses on its tree. Keep the native preview in the

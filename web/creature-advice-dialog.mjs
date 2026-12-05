@@ -53,10 +53,9 @@ export function openCreatureAdviceDialog({container,unit,advice,fr,select=null,b
    </table>
    ${teamNotes?`<section class="exchange-advice-notes"><h2 class="exchange-advice-notes__title">${fr?'Compatibilité équipe':'Team synergy'}</h2><ul class="exchange-advice-notes__list">${teamNotes}</ul></section>`:''}
   </div>
-  <footer class="exchange-advice-dialog__footer">
-   ${select?`<button type="button" class="primary" data-advice-select>${escape(select.label)}</button>`:''}
-   <button type="button" class="back-button" data-advice-close>${fr?'Fermer':'Close'}</button>
-  </footer>
+  ${select?`<footer class="exchange-advice-dialog__footer">
+   <button type="button" class="primary" data-advice-select>${escape(select.label)}</button>
+  </footer>`:''}
  `);
  // Light dismiss only for a gesture that starts once the dialog is open: the
  // native closedby="any" would also dismiss on the touch that opened it.

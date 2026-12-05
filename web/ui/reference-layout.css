@@ -563,7 +563,7 @@
  dialog.exchange-advice-dialog::backdrop{background:rgba(12,8,4,0.85);overflow:hidden;overscroll-behavior:contain}
  dialog.exchange-advice-dialog .exchange-advice-dialog__header{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #edca84;background:linear-gradient(180deg,rgba(116,28,23,0.9),rgba(65,13,11,0.9))}
  dialog.exchange-advice-dialog .exchange-advice-dialog__title{flex:1 1 auto;min-width:0;margin:0;font:var(--ui-font-title-compact);color:#fff2cf}
- dialog.exchange-advice-dialog .exchange-advice-dialog__close{flex:0 0 44px;width:44px;min-width:44px;min-height:44px;height:44px;padding:0;font:var(--ui-font-label);font-weight:400}
+ dialog.exchange-advice-dialog .exchange-advice-dialog__close{flex:0 0 48px;width:48px;min-width:48px;min-height:48px;height:48px;padding:0;font:var(--ui-font-label);font-weight:400}
  dialog.exchange-advice-dialog .exchange-advice-dialog__summary{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-bottom:1px solid rgba(237,202,132,0.35);background:rgba(20,12,6,0.45)}
  dialog.exchange-advice-dialog .exchange-advice-dialog__verdict{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid #edca84;font:var(--ui-font-body-small);white-space:nowrap}
  dialog.exchange-advice-dialog .exchange-advice-dialog__verdict--recommended{background:#183a24;border-color:#81c784;color:#e8f5e9}

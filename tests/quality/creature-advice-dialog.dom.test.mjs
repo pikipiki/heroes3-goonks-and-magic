@@ -75,6 +75,8 @@ it('renders creature advice triggers and handles select action in French', () =>
     belowTop: true,
     select: { label: 'Pick', onSelect },
   })
+  expect(dialog.querySelectorAll('[data-advice-close]')).toHaveLength(1)
+  expect(dialog.querySelector('footer [data-advice-select]')).not.toBeNull()
   dialog.querySelector('h1').click()
   const extraBtn = document.createElement('button')
   dialog.append(extraBtn)
@@ -122,7 +124,10 @@ it('dismisses creature advice dialogs across verdicts, locales and outside click
     },
     fr: false,
   })
+  expect(dlgNeutralEn.querySelector('footer')).toBeNull()
+  expect(dlgNeutralEn.querySelectorAll('[data-advice-close]')).toHaveLength(1)
   dlgNeutralEn.querySelector('[data-advice-close]').click()
+  expect(container.querySelector('dialog')).toBeNull()
 })
 
 it('dismisses creature advice dialogs on outside pointer clicks and replaces prior dialogs', () => {

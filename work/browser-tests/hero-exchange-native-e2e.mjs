@@ -58,6 +58,14 @@ try{
  await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn&&goonkMobileState.heroes?.length===2);
  const exchange=page.locator('[data-ui=hero-exchange]');
  const endTurn=page.locator('[data-ui=endturn]');
+ const more=page.locator('.mobile-nav > .ui-overflow-trigger');
+ const showExchange=async()=>{
+  if(await exchange.isVisible())return false;
+  await more.tap();
+  await page.getByRole('menu').waitFor({state:'visible'});
+  await exchange.waitFor({state:'visible'});
+  return true;
+ };
  const viewports=[{width:390,height:844},{width:844,height:390},{width:568,height:320}];
  const resize=async size=>{
   await page.setViewportSize(size);
@@ -91,11 +99,19 @@ try{
  await badges(true);
  for(const size of viewports){
   await resize(size);
-  const action=await exchange.boundingBox(),end=await endTurn.boundingBox();
-  assert(action.x+action.width<=end.x&&Math.abs(action.y-end.y)<1,'Exchange is on the left of End turn');
-  assert(action.height>=44&&end.height>=44&&end.y+end.height<=size.height+1,'Both actions fit and are tappable');
-  assert(action.width>=44&&end.width>=44,'The current control rail keeps both actions tappable');
+  const end=await endTurn.boundingBox();
+  assert(end&&end.width>=44&&end.height>=44&&end.y+end.height<=size.height+1,'End turn remains tappable');
+  const overflow=await showExchange();
+  const action=await exchange.boundingBox();
+  assert(action&&action.width>=44&&action.height>=44&&action.y+action.height<=size.height+1,'Exchange remains tappable');
+  if(overflow){
+   await page.keyboard.press('Escape');
+   await page.getByRole('menu').waitFor({state:'hidden'});
+  }else{
+   assert(action.x+action.width<=end.x&&Math.abs(action.y-end.y)<1,'The direct Exchange action is on the left of End turn');
+  }
  }
+ await showExchange();
  assert(await exchange.isEnabled(),'Adjacent heroes can meet this turn');
  await exchange.tap();
  await wait(()=>goonkMobileState.mode==='hero-exchange'&&goonkMobileState.heroExchange?.heroes.length===2);
@@ -117,6 +133,8 @@ try{
  await page.setViewportSize({width:844,height:390});
  await page.locator('[data-exchange-tab=troops]').tap();
  await slot(axeSide,0).tap();
+ await page.locator('[data-exchange-actions]').tap();
+ await page.locator('[data-exchange-split]').tap();
  await slot(otherSide,0).tap();
  const quantity=page.locator('[data-exchange-quantity]');
  assert.equal(await quantity.getAttribute('max'),'5','The source hero keeps at least one creature');
