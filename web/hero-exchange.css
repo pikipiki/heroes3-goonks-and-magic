@@ -168,6 +168,13 @@
 /* Reuse web/hero-equipment.css .hero-army-slots & .hero-army-slot; only add exchange-specific layout */
 .hero-exchange-page[data-army-view=true] .exchange-troop-grid {padding-top:6px}
 .hero-exchange-page[data-army-view=true] .hero-army-slot-name {overflow-wrap:normal;word-break:normal}
+@container goonk-viewport (min-width:800px) and (min-height:760px) {
+ #mobile-app .hero-exchange-page[data-army-view=true]:not([data-joining=true]) .exchange-slot .hero-army-slot-art {
+  width:72px;
+  height:72px;
+  flex-basis:72px;
+ }
+}
 #mobile-app .hero-exchange-page[data-army-view=true] .exchange-joining-list {
  display:grid;
  gap:6px;

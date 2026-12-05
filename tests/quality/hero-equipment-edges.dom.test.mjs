@@ -191,3 +191,43 @@ it('handles deployment modes, hidden document painting, cached hero icon atlas a
   view.panel.append(disabledButton)
   disabledButton.click()
 })
+
+it('keeps the requested troop selected until the native engine confirms deployment', () => {
+  const view = mountView('en')
+  view.equipment.update({ mode: 'map', turn: true })
+  view.equipment.showDeployment(1)
+  expect(view.command.mock.calls).toEqual([[55]])
+  const deployment = view.root.querySelector('.troop-deployment-page')
+  expect(deployment.hidden).toBe(true)
+  view.equipment.update({ mode: 'dialog', turn: true })
+  expect(deployment.hidden).toBe(true)
+
+  const troopDeployment = {
+    heroId: 7,
+    revision: 1,
+    troops: [
+      { slot: 0, name: 'Archer', count: 5, maximum: 4 },
+      { slot: 1, name: 'Pikeman', count: 10, maximum: 9 },
+    ],
+    targets: [{ direction: 0, x: 4, y: 5, available: true }],
+  }
+  view.equipment.update(sampleState({ troopDeployment }))
+  expect(deployment.hidden).toBe(false)
+  expect(deployment.querySelector('[data-deploy-troop]').value).toBe('1')
+  expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)
+
+  deployment.querySelector('[data-deploy-direction="0"]').click()
+  const confirm = deployment.querySelector('[data-deploy-confirm]')
+  confirm.click()
+  expect(view.command).toHaveBeenLastCalledWith(110, 7, 1, 1, 0, 0)
+  view.equipment.update(sampleState({ troopDeployment }))
+  expect(deployment.hidden).toBe(false)
+  expect(confirm.disabled).toBe(true)
+
+  view.equipment.update(
+    sampleState({ troopDeployment: { ...troopDeployment, revision: 2 } }),
+  )
+  expect(deployment.hidden).toBe(true)
+  expect(view.root.hasAttribute('data-troop-deployment')).toBe(false)
+  expect(view.command).toHaveBeenCalledTimes(2)
+})

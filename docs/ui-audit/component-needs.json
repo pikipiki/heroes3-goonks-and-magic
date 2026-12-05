@@ -981,38 +981,38 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "9144ec4ed6d979d8be03805eb0412bd8f0a642baea915bd0364df3408c2463fe",
+      "sourceSHA256": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
       "evidence": [
         {
-          "line": 73,
+          "line": 74,
           "excerpt": "const homeMenu = '<h1>Le royaume des Goonks</h1><p>Une aventure au bout des doigts.<br>Explore, construis et mène tes peluches au combat.</p><button class=\"primary\" data-action=\"20"
         },
         {
-          "line": 79,
+          "line": 80,
           "excerpt": "const root=document.createElement('section');root.id='mobile-app';root.dataset.mode='menu';root.setAttribute('aria-label','Heroes Goonk tactile');renderMarkup(root,`<header class=\""
         },
         {
-          "line": 81,
+          "line": 82,
           "excerpt": "const viewportFrame=document.createElement('div');viewportFrame.id='mobile-viewport';root.before(viewportFrame);viewportFrame.append(root);"
         },
         {
-          "line": 116,
+          "line": 117,
           "excerpt": "renderMarkup(menu,homeMenu+'<button type=\"button\" data-open-multiplayer>Multijoueur</button>');"
         },
         {
-          "line": 124,
+          "line": 125,
           "excerpt": "renderMarkup(menu,'<h1 tabindex=\"-1\">Multijoueur</h1><button type=\"button\" data-action=\"75\">Appareil de l’hôte</button><button type=\"button\" data-open-hosted-match>Serveur dédié</b"
         },
         {
-          "line": 142,
+          "line": 143,
           "excerpt": "const launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';launchStatus.hidden=true;launchStatus.setAttribute('role','status');root.querySelec"
         },
         {
-          "line": 143,
+          "line": 144,
           "excerpt": "function renderLaunch(value){const active=!!value;for(const button of root.querySelectorAll('.mobile-menu [data-action]')){button.disabled=active;if(active&&!value.failed&&Number(b"
         },
         {
-          "line": 191,
+          "line": 192,
           "excerpt": "root.addEventListener('error',event=>{const image=event.target;if(image.matches?.('img[data-native-portrait]')){const holder=document.createElement('span');renderMarkup(holder,crea"
         }
       ],
@@ -1054,7 +1054,7 @@
         "storage",
         "confirm"
       ],
-      "sourceSHA256": "f26fc20e7b6c759b84ccc7a27434601ad289aeee88c34ffc47e21811c4e8603d",
+      "sourceSHA256": "77779b061535a50ce9d64946eb1cee022e77f7a2bfc87ecda862f1670bb4703e",
       "evidence": [
         {
           "line": 27,
@@ -1077,11 +1077,11 @@
           "excerpt": "content.dataset.view='settings';renderMarkup(content,'<label class=\"language-setting setting-select\">Language<select data-language><option value=en>English</option><option value=fr"
         },
         {
-          "line": 118,
+          "line": 117,
           "excerpt": "return '<article class=\"game-cheat\"><h3>'+cheat.title+'</h3><p>'+cheat.description+'</p><code>'+cheat.code+'</code><button data-cheat=\"'+cheat.id+'\" '+(reason?'disabled':'')+' aria"
         },
         {
-          "line": 170,
+          "line": 168,
           "excerpt": "if(action==='new-game'){tab='new-game';render();content.dataset.view='new-game';renderMarkup(content,'<section class=\"ui-form-stack\"><h3>Retourner au menu principal ?</h3><p>The cu"
         }
       ],
@@ -1180,7 +1180,7 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "607c9f638297197e03c68858a0cf1dc440fb7ab8625795ae54ca59cc92d4bc0d",
+      "sourceSHA256": "6ffd9ae81eb156641cf72188a9b2673a8701af14ca6cb3a5fdf643f1fd4a5031",
       "evidence": [
         {
           "line": 27,
@@ -1203,15 +1203,15 @@
           "excerpt": "`<button type=\"button\" data-room-action=\"${action}\"${id ? ` data-room-id=\"${escape(id)}\"` : ''}${pressed === undefined ? '' : ` aria-pressed=\"${pressed}\"`}${disabled ? ' disabled' "
         },
         {
-          "line": 86,
+          "line": 85,
           "excerpt": "for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=im"
         },
         {
-          "line": 130,
+          "line": 129,
           "excerpt": "write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type=\"search\" data-online-player-search autocomplete=\"off\"></label>"
         },
         {
-          "line": 148,
+          "line": 147,
           "excerpt": "write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type=\"search\" data-online-scenario-search></label>"
         }
       ],
@@ -1292,7 +1292,7 @@
         "players",
         "choice"
       ],
-      "sourceSHA256": "b89eaa1d0ef35a927136bd1e2ad2476cec19059052d065c6d5007d62bf5b1f16",
+      "sourceSHA256": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
       "evidence": [
         {
           "line": 17,
@@ -1316,7 +1316,7 @@
         },
         {
           "line": 113,
-          "excerpt": "return `<button type=\"button\" data-choice-value=\"${esc(o.value)}\" aria-pressed=\"${o.value===s.value}\" ${o.disabled?'disabled':''}>${isFaction?art(s,o.value):'<img src=\"./web/h3-the"
+          "excerpt": "return `<button type=\"button\" data-choice-value=\"${esc(o.value)}\" ${isFaction?`aria-pressed=\"${o.value===s.value}\"`:''} ${o.disabled?'disabled':''}>${isFaction?art(s,o.value):'<img"
         },
         {
           "line": 130,
@@ -1355,7 +1355,7 @@
         "select",
         "feedback"
       ],
-      "sourceSHA256": "68762c59560df40afb5742b9687e6966cd890b38e5b6fd7c7fe8c6bf9ecf4dfb",
+      "sourceSHA256": "77f3531be96d9f35c1b35232c171daf8d76c94fef699d0e2f2f560a798e28e30",
       "evidence": [
         {
           "line": 4,
@@ -1406,39 +1406,39 @@
         "details",
         "transfer"
       ],
-      "sourceSHA256": "0f07594d1a5c526a788703dc6ce1a8dcd2f807152b804622b77783b185cde29e",
+      "sourceSHA256": "c3b2aa79e026d410adc9927c0f39d2998ec4d4738bf5538db4b495360f2d6674",
       "evidence": [
         {
-          "line": 10,
+          "line": 11,
           "excerpt": "const heroIcon=index=>Number.isInteger(index)?`<canvas class=\"hero-icon\" width=\"48\" height=\"48\" data-hero-icon=\"${index}\" aria-hidden=\"true\"></canvas>`:'';"
         },
         {
-          "line": 14,
+          "line": 15,
           "excerpt": "export function paintArtifactIcons(panel){"
         },
         {
-          "line": 26,
-          "excerpt": "export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){"
+          "line": 27,
+          "excerpt": "export function armySlotMarkup(slot,unit,{selected=false,target=false,disabled=false,extraClass='',attrs='',ariaLabel='',portrait=()=>'',fr=true}={}){"
         },
         {
           "line": 30,
+          "excerpt": "return `<button type=\"button\" class=\"hero-army-slot hero-army-empty${target?' can-target':''}${extraClass?' '+extraClass:''}\" ${attrs} aria-pressed=\"false\" aria-label=\"${label}\"${d"
+        },
+        {
+          "line": 38,
+          "excerpt": "return `<button type=\"button\" class=\"hero-army-slot${selected?' selected':''}${target?' can-target':''}${extraClass?' '+extraClass:''}\" ${attrs} aria-pressed=\"${selected}\" aria-lab"
+        },
+        {
+          "line": 55,
+          "excerpt": "export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){"
+        },
+        {
+          "line": 59,
           "excerpt": "const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');r"
         },
         {
-          "line": 39,
+          "line": 68,
           "excerpt": "function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot=="
-        },
-        {
-          "line": 76,
-          "excerpt": "<button type=\"button\" class=\"hero-army-slot hero-army-empty${isTarget?' can-target':''}\" data-army-slot=\"${slot}\" aria-pressed=\"false\" aria-label=\"${fr?`Emplacement libre #${slot+1"
-        },
-        {
-          "line": 85,
-          "excerpt": "<button type=\"button\" class=\"hero-army-slot${isSelected?' selected':''}${isTarget?' can-target':''}\" data-army-slot=\"${slot}\" aria-pressed=\"${isSelected}\" aria-label=\"${esc(`${unit"
-        },
-        {
-          "line": 109,
-          "excerpt": "<button class=\"army-upgrade-all\" data-hero-upgrade-all ${!state.turn||hero.owned===false||!items.some(Boolean)?'disabled':''}><img src=\"./web/h3-theme/troops.svg\" alt=\"\" aria-hidde"
         }
       ],
       "review": "source-reviewed"
@@ -1468,38 +1468,38 @@
         "quantity",
         "confirm"
       ],
-      "sourceSHA256": "52a8c292c820fd12e07b228970c5db4b57eb935c71e14aa3759433f52e3901ed",
+      "sourceSHA256": "a12e581823449e4a8915391676166e8a62e92eb237186e484a0d6deceeeeb937",
       "evidence": [
         {
-          "line": 9,
+          "line": 11,
           "excerpt": "export function createHeroExchange({root,command,refresh,portrait}){"
         },
         {
-          "line": 11,
+          "line": 13,
           "excerpt": "const panel=document.createElement('section');"
         },
         {
-          "line": 59,
-          "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${escape(label)}${troops&&slot.name?`, ${slot.count}`:''}\" class=\"exchange-slot${compatible?' can-receive':'"
-        },
-        {
-          "line": 61,
-          "excerpt": "${slot.name?(troops?`<span class=\"exchange-troop-art\">${portrait(slot)}<strong class=\"exchange-troop-count\">${slot.count}</strong></span>`:`<canvas width=\"64\" height=\"64\" data-arti"
-        },
-        {
           "line": 72,
+          "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${joinedText}\" class=\"exchange-slot hero-army-slot exchange-joining-card exchange-joining-done${compatible?'"
+        },
+        {
+          "line": 98,
+          "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${escape(label)}\" class=\"exchange-slot${compatible?' can-receive':''}\" data-exchange-slot=\"${side}:${slot.sl"
+        },
+        {
+          "line": 100,
+          "excerpt": "${slot.name?`<canvas width=\"64\" height=\"64\" data-artifact-icon=\"${slot.icon}\" aria-hidden=\"true\"></canvas>`:'<span aria-hidden=\"true\">＋</span>'}"
+        },
+        {
+          "line": 115,
           "excerpt": "<header>${hero.portrait?.w?`<canvas class=\"exchange-face\" width=\"48\" height=\"56\" data-exchange-face=\"${side}\" aria-hidden=\"true\"></canvas>`:''}"
         },
         {
-          "line": 91,
-          "excerpt": "<button type=\"button\" data-exchange-classic data-exchange-focus=\"classic\" ${pending||confirmFinish?'disabled':''}>${fr?'Classique':'Classic'}</button>"
-        },
-        {
-          "line": 92,
+          "line": 139,
           "excerpt": "<button type=\"button\" data-exchange-close data-exchange-focus=\"close\" aria-label=\"${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Fermer l’échange':'Close "
         },
         {
-          "line": 95,
+          "line": 142,
           "excerpt": "<button type=\"button\" data-exchange-tab=\"equipment\" data-exchange-focus=\"equipment\" aria-pressed=\"${!troops}\" ${pending?'disabled':''}>${fr?'Équipement':'Equipment'}</button>"
         }
       ],
@@ -1532,26 +1532,30 @@
         "resources",
         "actions"
       ],
-      "sourceSHA256": "a720b5b080d1bc66505362c990b5f4c1d00c3b35c6b23fe2a499590172612fda",
+      "sourceSHA256": "86c0d497246525b4e37ffa6e37e97002e2e33a57a1fa553ac604a5feaffd6488",
       "evidence": [
         {
-          "line": 26,
+          "line": 31,
+          "excerpt": "export function creatureRecruitAdvice(state,unit,language){"
+        },
+        {
+          "line": 43,
           "excerpt": "export function createCreaturePresentation({root,command,pointer,openRecruit,buildingArt,openBuildings}){"
         },
         {
-          "line": 51,
-          "excerpt": "if(key!==signature){if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;root"
+          "line": 81,
+          "excerpt": "if(key!==signature){if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amou"
         },
         {
-          "line": 60,
+          "line": 90,
           "excerpt": "const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class=\"creature-stage\"><canvas data-preview-creature=\"${unit?.id}\" ari"
         },
         {
-          "line": 67,
+          "line": 97,
           "excerpt": "renderMarkup(variants,choices.map(({u,index})=>`<button data-variant=\"${index}\" aria-pressed=\"${u.id===unit?.id}\">${creaturePortrait(u)}<span class=\"variant-name\">${esc(u.name)}</s"
         },
         {
-          "line": 75,
+          "line": 107,
           "excerpt": "else if(upgrades.length){const upgradePanel=createUIElement('section');upgradePanel.classList.add('creature-upgrades');upgradePanel.setAttribute('aria-label','Creature upgrades');r"
         }
       ],
@@ -1578,7 +1582,7 @@
         "ranking",
         "actions"
       ],
-      "sourceSHA256": "20eb1c70aa8af526b1b004d20acd7ea6559ffdccf0b6bba258107ec6508fde14",
+      "sourceSHA256": "daa210be2303edb10709485a52b1adedb91bad66c9905c40ec9a733f2be86bec",
       "evidence": [
         {
           "line": 8,
@@ -1626,23 +1630,23 @@
         "hero",
         "feedback"
       ],
-      "sourceSHA256": "7876da2fcc90e49bd510091fe3f0e4dd6cd23cd642b0f82ba4f08a49e3a3bece",
+      "sourceSHA256": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
       "evidence": [
         {
-          "line": 9,
+          "line": 10,
           "excerpt": "const icon=(id,label)=>Number.isInteger(id)?`<canvas width=\"48\" height=\"48\" data-guild-icon=\"${id}\" role=\"img\" aria-label=\"${esc(label)}\"></canvas>`:'';"
         },
         {
-          "line": 10,
+          "line": 11,
           "excerpt": "export function createThievesGuildView(panel){"
         },
         {
-          "line": 45,
+          "line": 46,
           "excerpt": "const playerField=(compare=false)=>`<label class=\"guild-player-field\"><span class=\"guild-field-label\">${compare?t('Compare with','Comparer avec'):t('Kingdom to inspect','Royaume à "
         },
         {
-          "line": 49,
-          "excerpt": "renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+`<nav class=\"guild-view-t"
+          "line": 50,
+          "excerpt": "renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+verticalTabsMarkup({class"
         }
       ],
       "review": "source-reviewed"
@@ -1672,39 +1676,39 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "5db60146b1bdf66e38ba9f7cdad55661556f498e478aad11e141801a2ac5e2c8",
+      "sourceSHA256": "0d5ae37c46c72c729c21ac51a0622fec787f815287144876b23dbeb9a21e9c57",
       "evidence": [
         {
-          "line": 66,
+          "line": 67,
           "excerpt": "export function nextBuildingPrerequisite(state, building) {"
         },
         {
-          "line": 70,
+          "line": 71,
           "excerpt": "export function createTownBuildingMenu({body, getState, asset, backButton, canOpen, openSheet, closeSheet, command, notify}) {"
         },
         {
-          "line": 91,
+          "line": 92,
           "excerpt": "<ol data-ui-stepper aria-label=\"${tr('Construction steps','Étapes de construction')}\">${steps.map(item=>`<li ${item.id===building?.id?'aria-current=\"step\"':''} ${item.built?'data-b"
         },
         {
-          "line": 152,
+          "line": 153,
           "excerpt": "return `<button type=\"button\" class=\"building-tile\" data-building-id=\"${building.id}\">${picture(state, building)}"
         },
         {
-          "line": 174,
-          "excerpt": "<button type=\"button\" id=\"building-tab-unbuilt\" aria-controls=\"construction-building-list\" data-building-tab=\"unbuilt\" aria-pressed=\"${tab==='unbuilt'}\">${count(tr('To build','À co"
-        },
-        {
-          "line": 175,
-          "excerpt": "<button type=\"button\" id=\"building-tab-built\" aria-controls=\"construction-building-list\" data-building-tab=\"built\" aria-pressed=\"${tab==='built'}\">${count(tr('Built','Construits'),"
-        },
-        {
-          "line": 177,
+          "line": 184,
           "excerpt": "<label class=\"building-category-filter\"><span class=\"building-control-label\">${tr('Category','Catégorie')}</span><select data-building-category aria-label=\"${tr('Building category'"
         },
         {
-          "line": 178,
+          "line": 185,
           "excerpt": "${grail?'<button type=\"button\" data-building-grail>Graal</button>':''}"
+        },
+        {
+          "line": 224,
+          "excerpt": "const back=`<button type=\"button\" data-building-back>${tr('Back','Retour')}</button>`;"
+        },
+        {
+          "line": 227,
+          "excerpt": "if(prerequisite)return `<button type=\"button\" class=\"primary\" data-building-prerequisite=\"${prerequisite.id}\"><span>${tr('Go to','Aller à')} ${escape(displayName(prerequisite))} ›<"
         }
       ],
       "review": "source-reviewed"
@@ -1735,26 +1739,26 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "06dc8c896b1414c6f6e4c164293c3834d36c3f7ec7df0c7e7bbe5e4982a8988d",
+      "sourceSHA256": "9ed51a5780a274a0bceb6fa8fdef670d8215289e1ba4ca1640d23330728e16bd",
       "evidence": [
         {
-          "line": 6,
+          "line": 7,
           "excerpt": "export function armyUpgradeAffordable(quote,resources=[]){return !!quote?.units?.length&&(quote.cost||[]).every((cost,i)=>cost>=0&&cost<=(resources[i]||0));}"
         },
         {
-          "line": 7,
+          "line": 8,
           "excerpt": "export function armyUpgradeUnavailableMessage(quote,language=getLanguage()){"
         },
         {
-          "line": 16,
+          "line": 17,
           "excerpt": "export function createArmyUpgrades({root,command,portrait=()=>''}){"
         },
         {
-          "line": 17,
+          "line": 18,
           "excerpt": "const panel=document.createElement('section');panel.className='progression-page army-upgrades-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog')"
         },
         {
-          "line": 25,
+          "line": 26,
           "excerpt": "renderMarkup(panel,`${screenHeaderMarkup({title:tr('Upgrade all','Tout améliorer'),titleId:'army-upgrades-title'})}<div class=\"progression-scroll\">${unavailable?`<p role=\"status\">$"
         }
       ],
@@ -1783,7 +1787,7 @@
         "transfer",
         "upgrade"
       ],
-      "sourceSHA256": "d85ad0ba9b296307a4abbbd69332d2e7da10d4b7474aba77486c4ecd6d272226",
+      "sourceSHA256": "4aadd82e1867deef924e400dec582a4ab022c7f4292548c5037a163468be5b7e",
       "evidence": [
         {
           "line": 9,
@@ -1814,7 +1818,7 @@
           "excerpt": "const splitLabel=document.createElement('label');splitLabel.className='army-split-toggle';"
         },
         {
-          "line": 32,
+          "line": 53,
           "excerpt": "const section=document.createElement('section');section.className='army-roster';section.setAttribute('aria-label',army.name);"
         }
       ],
@@ -1842,7 +1846,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "a9164f2a6fa4c6b7a4bdacbfe97ec768be1a5b5363a597f5f8387b6d4921394a",
+      "sourceSHA256": "1fbe22dc214ab94050f859997d3d3607592c9d8a6011c942b3e9eaed94ff05f1",
       "evidence": [
         {
           "line": 6,
@@ -1850,7 +1854,7 @@
         },
         {
           "line": 14,
-          "excerpt": "export function createTroopActions({root,command,portrait=()=>'',onLeave=()=>{}}){"
+          "excerpt": "export function createTroopActions({root,command,onLeave}){"
         },
         {
           "line": 15,
@@ -1936,7 +1940,7 @@
         "select",
         "confirm"
       ],
-      "sourceSHA256": "638b9cb84ee5965549ba205576d2d3a4bc638d979c85340ecf2c4d4d197c441a",
+      "sourceSHA256": "8d47b601ed79a007dcfffefdd4fed16fe1509ebffca90bc75b7fc8de6ad389c4",
       "evidence": [
         {
           "line": 8,
@@ -1956,7 +1960,7 @@
         },
         {
           "line": 20,
-          "excerpt": "const selector=panel.querySelector('[data-troop-select]'),troopKey=JSON.stringify(data.troops.map(t=>[t.slot,t.name,t.count]));if(selector._key!==troopKey){selector._key=troopKey;s"
+          "excerpt": "const selector=panel.querySelector('[data-troop-select]'),troopKey=JSON.stringify(data.troops.map(t=>[t.slot,t.name]));if(selector._key!==troopKey){selector._key=troopKey;selector."
         },
         {
           "line": 21,
@@ -2057,7 +2061,7 @@
         "skills",
         "result"
       ],
-      "sourceSHA256": "7dbc96d26f2bb0eb2d3580fffdcdfb70ae510b814841f107c8c2d356dd50f1ef",
+      "sourceSHA256": "b888a250f880a2b9a69e674adeebc9192678b0462bc6fb6334d299aaea0f9093",
       "evidence": [
         {
           "line": 13,
@@ -2232,39 +2236,39 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "dfe476e9a08a5579f2d95518d2b86ba99520ceb1f41c74fd0dd462a91759b536",
+      "sourceSHA256": "0474b1a96af0d2ae1de5d51918058ac23d660457e9252cbbf25c34be3c646c27",
       "evidence": [
         {
-          "line": 18,
+          "line": 19,
           "excerpt": "export function createMobileSpellbook({root,command}){"
         },
         {
-          "line": 20,
+          "line": 21,
           "excerpt": "const panel=document.createElement('section');panel.className='mobile-spellbook';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Spellbook');root.quer"
         },
         {
-          "line": 25,
+          "line": 26,
           "excerpt": "panel.addEventListener('error',event=>{const img=event.target;if(!img.matches?.('.spell-icon'))return;const spell=book.spells?.find(s=>s.id===Number(img.dataset.icon));const origin"
         },
         {
-          "line": 58,
+          "line": 59,
           "excerpt": "<button data-close-book aria-label=\"Close spellbook\">✕</button>"
         },
         {
-          "line": 61,
+          "line": 62,
           "excerpt": "<button data-reuse ${reuseDisabled?'disabled':''} ${reusing?'aria-busy=\"true\"':''} title=\"${esc(previous?previous.name:'No spell used yet')}\">"
         },
         {
-          "line": 66,
-          "excerpt": "${book.inCombat===false?`<nav class=\"spell-contexts\" aria-label=\"Spell types\"><button data-spell-context=\"0\" aria-pressed=\"${!book.combatSpells}\">Adventure spells</button><button d"
-        },
-        {
-          "line": 67,
+          "line": 68,
           "excerpt": "<label class=\"spell-school-picker\"><select data-school-select aria-label=\"${getLanguage()==='fr'?'École de magie':'Magic school'}\">${schools.map(([,name],index)=>`<option value=\"${"
         },
         {
-          "line": 70,
+          "line": 71,
           "excerpt": "${spells.map(spell=>`<button class=\"spell-row${spell.enabled?'':' is-unavailable'}\" data-spell=\"${spell.id}\" aria-pressed=\"${spell.id===selected}\">"
+        },
+        {
+          "line": 86,
+          "excerpt": "${book.readOnly?'':`<button class=\"spell-confirm primary\" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>`}"
         }
       ],
       "review": "source-reviewed"
@@ -2293,7 +2297,7 @@
         "card",
         "feedback"
       ],
-      "sourceSHA256": "51a708a849761606269dabfa9027a348d15630363c33ec933f00d1697e973cb4",
+      "sourceSHA256": "12da006ada7c643dc4a610cafa97a406320e6438f81f46aace2a3b530b5c7d27",
       "evidence": [
         {
           "line": 12,
@@ -2354,7 +2358,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "2681af4ebbacf31ba2c885d658d845f0b827e7db9c4452e715ed2bd7544a900c",
+      "sourceSHA256": "557b32ba909b72bb433727495b5041582c9efc9e53452807a06d569049b41de1",
       "evidence": [
         {
           "line": 12,
@@ -2370,7 +2374,7 @@
         },
         {
           "line": 22,
-          "excerpt": "</div><button class=\"primary\" type=\"button\" data-market=\"trade\"></button></div><footer class=\"market-view-actions\"><button type=\"button\" data-market=\"classic\"></button><button clas"
+          "excerpt": "</div></div><footer class=\"market-view-actions\"><button type=\"button\" data-market=\"classic\"></button><button class=\"primary\" type=\"button\" data-market=\"trade\"></button><button clas"
         },
         {
           "line": 59,
@@ -2416,38 +2420,38 @@
         "details",
         "feedback"
       ],
-      "sourceSHA256": "bf6a9a6a04f91c04c205975568647cde27324b4471eff7a0beb6a63bbe086eb2",
+      "sourceSHA256": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432",
       "evidence": [
         {
-          "line": 10,
+          "line": 12,
           "excerpt": "export function createMobileTavern({root, command, pointer}) {"
         },
         {
-          "line": 11,
+          "line": 13,
           "excerpt": "const panel = document.createElement('section');"
         },
         {
-          "line": 30,
+          "line": 32,
           "excerpt": "<button type=\"button\" data-tavern-close aria-label=\"${t('Fermer la taverne', 'Close tavern')}\">✕</button></header>"
         },
         {
-          "line": 33,
+          "line": 35,
           "excerpt": "<div class=\"tavern-identity\"><canvas width=\"116\" height=\"128\" data-tavern-portrait=\"${index}\" aria-hidden=\"true\"></canvas>"
         },
         {
-          "line": 36,
+          "line": 38,
           "excerpt": "<button type=\"button\" data-tavern-equipment=\"${index}\" aria-label=\"${t('Équipement de', 'Equipment of')} ${escape(hero.name)}\">${t('Équipement', 'Equipment')}</button>"
         },
         {
-          "line": 37,
+          "line": 39,
           "excerpt": "<button type=\"button\" class=\"primary\" data-tavern-recruit=\"${index}\" aria-label=\"${t('Recruter', 'Recruit')} ${escape(hero.name)}\" ${canRecruit && Number.isInteger(hero.id) ? '' : "
         },
         {
-          "line": 42,
+          "line": 44,
           "excerpt": "${tavern.thievesGuild ? `<button type=\"button\" data-tavern-extra=\"thievesGuild\">${t('Guilde des voleurs', 'Thieves’ Guild')}</button>` : ''}"
         },
         {
-          "line": 43,
+          "line": 45,
           "excerpt": "${tavern.invite ? `<button type=\"button\" data-tavern-extra=\"invite\">${t('Inviter un héros', 'Invite a hero')}</button>` : ''}"
         }
       ],
@@ -2476,38 +2480,38 @@
         "calendar",
         "actions"
       ],
-      "sourceSHA256": "c6e1682ef04fc54f30be4ca700eb7821ace6ca837aafbfff4dc1dec3eab692da",
+      "sourceSHA256": "59ade6e5f74c30f27201e0b2ce01cbd194ffddac8f3deb110c09554031a110d1",
       "evidence": [
         {
-          "line": 33,
+          "line": 34,
           "excerpt": "export function isGoonkTown(state){return state.townFaction==='goonk:goonk'||(state.buildings||[]).some(b=>String(b.key).startsWith('goonk:'));}"
         },
         {
-          "line": 34,
+          "line": 35,
           "excerpt": "export function townPortraitBuildings(width,height,buildings=[]){const result=[];for(const [site,variants,x,y,maxW,maxH]of TOWN_SITES){const building=[...variants].reverse().map(ke"
         },
         {
-          "line": 35,
+          "line": 36,
           "excerpt": "export function portraitTownFaction(state){if(isGoonkTown(state))return 'goonk';const key=String(state.townFaction||'').split(':').at(-1);return townBuildingArt[key]?key:null;}"
         },
         {
-          "line": 38,
+          "line": 39,
           "excerpt": "export function townBuildingCardImage(state,building,asset){"
         },
         {
-          "line": 44,
+          "line": 45,
           "excerpt": "export function eighthTownRecruitment(state){"
         },
         {
-          "line": 52,
+          "line": 53,
           "excerpt": "export function eighthTownViewport(width,height){return {x:0,y:0,width,height,badgeWidth:0};}"
         },
         {
-          "line": 53,
+          "line": 54,
           "excerpt": "export function factionPortraitBuildings(width,height,buildings,faction,{minimumRowHeight=0}={}){"
         },
         {
-          "line": 72,
+          "line": 73,
           "excerpt": "export function createTownPortrait({root,scene,asset,command,getState,openBuildings}){"
         }
       ],
@@ -2581,26 +2585,26 @@
         "details",
         "resources"
       ],
-      "sourceSHA256": "7b6f525cc5474f3d95e5d5969d5f10444ae12edb2de21fe854955bfb54b2daaa",
+      "sourceSHA256": "8c0b1e1bf6d6f7da5b9bcbc68c003512ee4df0c0a0d510a631035baf7017ffd4",
       "evidence": [
         {
-          "line": 5,
+          "line": 6,
           "excerpt": "export function recruitmentFamilies(state){return state.fortFamilies?.length?state.fortFamilies:(state.fortRows||[]).map(row=>({level:row.level,count:row.count,variants:(state.recr"
         },
         {
-          "line": 6,
+          "line": 7,
           "excerpt": "export function recruitMaximum(unit,resources=[]){if(!unit?.built)return 0;let count=Math.max(0,Math.floor(unit.count||0));for(const[i,cost]of(unit.cost||[]).entries())if(cost>0)co"
         },
         {
-          "line": 10,
+          "line": 11,
           "excerpt": "export function createRecruitmentHall({panel,command,prices,stats,openBuildings}){"
         },
         {
-          "line": 59,
+          "line": 57,
           "excerpt": "detail.dataset.unit=u.id;renderMarkup(detail,`<div class=\"hall-feature\"><div><div class=\"hall-feature-title\"><h3 title=\"${esc(u.name)}\">${esc(u.name)}</h3><span class=\"hall-unit-pr"
         },
         {
-          "line": 84,
+          "line": 81,
           "excerpt": "if(!old)savedScroll=null;if(old){restoreMovedActions(old);for(const canvas of old.querySelectorAll('canvas')){canvas.width=0;canvas.height=0;}old.remove();}const layout=createUIEle"
         }
       ],
@@ -2752,7 +2756,7 @@
         "storage",
         "actions"
       ],
-      "sourceSHA256": "24b6f94e3962ed9d293c8d8ae934039740da16d725363ae48526d021bcf6ec70",
+      "sourceSHA256": "45d4468507bdf23e739d00fb90e7f3a547d3ef9c4647f5e8cf709fc4bc57c71a",
       "evidence": [
         {
           "line": 7,
@@ -3004,7 +3008,7 @@
         "choice",
         "select"
       ],
-      "sourceSHA256": "2948941865ad69baa8e92e4073526a2a7ae49221628f0da8bbdde6e0e560cc0d",
+      "sourceSHA256": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
       "evidence": [
         {
           "line": 4,

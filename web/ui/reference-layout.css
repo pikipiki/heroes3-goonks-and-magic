@@ -552,6 +552,8 @@
  #mobile-app .exchange-advice-trigger{position:absolute;top:4px;right:4px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:30px;min-height:30px;padding:0;border:1px solid #edca84;border-radius:0;background:linear-gradient(180deg,#1f66ad,#123d6b);color:#f0f8ff;box-shadow:var(--ui-control-shadow);touch-action:manipulation}
  #mobile-app .exchange-advice-trigger:hover{background:linear-gradient(180deg,#2879c9,#184e87);border-color:#ffe9a8}
  #mobile-app .exchange-advice-trigger__icon{display:block;width:18px;height:18px}
+ #mobile-app .exchange-slot-cell:has(>.exchange-advice-trigger){flex-direction:column;gap:4px}
+ #mobile-app .exchange-slot-cell>.exchange-advice-trigger{position:static;align-self:flex-end;width:48px;min-width:48px;height:48px;min-height:48px}
 #mobile-app .creature-stage--advice{position:relative}
 #mobile-app .creature-advice-anchor{position:absolute;top:8px;right:8px;z-index:3;display:block}
 #mobile-app .creature-advice-anchor .exchange-advice-trigger{position:static}
