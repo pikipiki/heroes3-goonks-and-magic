@@ -40,7 +40,6 @@
 .exchange-toolbar {background:linear-gradient(#681f1680,#21170d60)}
 .exchange-toolbar h2 {margin:0;color:var(--gold);font-size:clamp(16px,4.5vw,23px);line-height:1.1}
 .exchange-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
-.exchange-tabs[hidden] {display:none}
 #mobile-app .hero-exchange-page button {min-height:44px;min-width:44px;padding:4px 7px;font-size:var(--ui-type-body2);font-weight:400;border-radius:0}
 #mobile-app .hero-exchange-page [data-exchange-close] {font-size:var(--ui-type-h2)}
 #mobile-app .exchange-tabs button[aria-pressed=true] {

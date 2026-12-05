@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 925 tests et garde de confirmation des renvois dans l’échange de troupes |
+| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 926 tests, démontage des portails MUI et matrice iPad de 352 cas |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 72,84 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 99,48 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09, branches du panneau d’échange |
-| Prochaine action | Caractériser les branches et gardes restantes de `hero-exchange.mjs`, poursuivre les écarts visuels iPad et terminer B00 et les portes G1 à G5 avant P02 |
+| Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
+| Responsable actif | Codex, 5 décembre 2026, P01-09, propriété DOM des modales et couverture des adaptateurs |
+| Prochaine action | Caractériser les six modules partiels et rapprocher les surfaces peintes des captures iPad pré-MUI avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure des 172 modules frontend qualifiés ou en cours (`963b9264`) de **99,09 % des lignes et 94,41 % des branches**. Le seuil bloquant des **237 modules qualifiés** est à 100 %. Branches frontend et contrôles G2/G4 à terminer |
-| Backend | B00 en cours sur `fd36d0e`. **42 tests Node réussis**, **99,48 % des lignes, 93,45 % des branches et 92,79 % des fonctions**. Six modules sur huit à 100 % des lignes, `hosted-match-pool` à 99,64 % et `server` à 97,64 %. L’audit npm passe avec `ws` 8.23.1. Le refactoring DDD suit la clôture des portes G1 à G5 |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure des 172 modules frontend qualifiés ou en cours (`88c1712f`) de **99,44 % des lignes et 94,81 % des branches**. Le seuil bloquant des **237 modules qualifiés** est à 100 %. Branches frontend et contrôles G2/G4 à terminer |
+| Backend | B00 en cours sur `e735609`. **44 tests Node réussis**, huit modules sur huit à **100 % des lignes**, **93,90 % des branches et 93,84 % des fonctions** en local. La CI Node 22 et l’audit npm passent. Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

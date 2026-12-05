@@ -100,6 +100,7 @@ it('renders English garrison, non-joining troopsOnly and ally donation constrain
   })
   const { exchange, select, slot } = mountExchange(garrisonState, 'en')
   expect(select('h2').textContent).toBe('Leave guards')
+  expect(select('.exchange-tabs')).toBeNull()
   slot(0, 0).click()
   expect(select('.exchange-summary').textContent).toContain(
     'Rearrange this garrison; its units cannot leave.',
@@ -137,6 +138,10 @@ it('renders English garrison, non-joining troopsOnly and ally donation constrain
     ],
   })
   exchange.update(allyState)
+  expect(
+    select('.exchange-tabs [data-exchange-tab="equipment"]'),
+  ).not.toBeNull()
+  expect(select('.exchange-tabs [data-exchange-tab="troops"]')).not.toBeNull()
   expect(select('.exchange-summary').textContent).toContain(
     'Each hero must keep at least one creature.',
   )
@@ -144,6 +149,8 @@ it('renders English garrison, non-joining troopsOnly and ally donation constrain
   expect(select('.exchange-summary').textContent).toContain(
     'Choose one of your units to give to your ally.',
   )
+  exchange.update(arrangeState)
+  expect(select('.exchange-tabs')).toBeNull()
 })
 
 it('covers English and French full-army joining cards, self-swap block and incompatible equipment', () => {

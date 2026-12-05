@@ -138,3 +138,44 @@ it('restores a native dialog to its new home and preserves attributes changed by
     boundary.dispose()
   }
 })
+
+it('releases closed modal portals and keeps the original native control and listener across reopenings', async () => {
+  vi.useFakeTimers()
+  const home = document.createElement('main')
+  const trigger = document.createElement('button')
+  const nativeRoot = document.createElement('section')
+  const nativeButton = document.createElement('button')
+  const onNativeClick = vi.fn()
+  nativeButton.addEventListener('click', onNativeClick)
+  nativeRoot.append(nativeButton)
+  home.append(trigger, nativeRoot)
+  document.body.append(home)
+  const boundary = createMaterialDialogBoundary(nativeRoot, {
+    container: home,
+    ariaLabel: 'Troop details',
+    transitionDuration: 0,
+  })
+  try {
+    for (let cycle = 1; cycle <= 3; cycle += 1) {
+      trigger.focus()
+      boundary.setOpen(true)
+      expect(home.querySelectorAll('.MuiModal-root')).toHaveLength(1)
+      expect(
+        nativeRoot.parentElement.hasAttribute('data-ui-dialog-paper-host'),
+      ).toBe(true)
+      nativeButton.click()
+      expect(onNativeClick).toHaveBeenCalledTimes(cycle)
+
+      boundary.setOpen(false)
+      await act(() => vi.advanceTimersByTimeAsync(100))
+      expect(home.querySelector('.MuiModal-root')).toBeNull()
+      expect(nativeRoot.parentElement).toBe(home)
+      expect(nativeRoot.querySelector('button')).toBe(nativeButton)
+      expect(document.activeElement).toBe(trigger)
+    }
+  } finally {
+    boundary.dispose()
+    vi.useRealTimers()
+  }
+  expect(home.querySelector('[data-ui-dialog-boundary]')).toBeNull()
+})
