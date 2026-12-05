@@ -16,6 +16,10 @@ import {
   installHostedFlowFixture,
 } from './hosted-flow-screen-cases.mjs'
 import {
+  hostedDeleteScreenCases,
+  assertHostedDeleteScreen,
+} from './hosted-delete-screen-cases.mjs'
+import {
   troopEquipmentScreenCases,
   assertTroopEquipmentScreen,
 } from './troop-equipment-screen-cases.mjs'
@@ -46,6 +50,7 @@ export const supplementalScreenSuites = {
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
   'hosted-flow': hostedFlowScreenCases,
+  'hosted-delete': hostedDeleteScreenCases,
   'troop-equipment': troopEquipmentScreenCases,
   'battle-inspection': battleInspectionScreenCases,
   henchman: henchmanScreenCases,
@@ -60,6 +65,7 @@ const supplementalAssertions = new Map([
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
   ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
+  ...hostedDeleteScreenCases.map(([screen]) => [screen, assertHostedDeleteScreen]),
   ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
   ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
   ...henchmanScreenCases.map(([screen]) => [screen, assertHenchmanScreen]),
@@ -86,7 +92,9 @@ export async function routeSupplementalScreenAssets(page, cases) {
   if (cases.some(([screen]) => screen.startsWith('campaign-media-'))) {
     await routeCampaignMedia(page)
   }
-  const hostedScreens = new Set(hostedFlowScreenCases.map(([screen]) => screen))
+  const hostedScreens = new Set(
+    [...hostedFlowScreenCases, ...hostedDeleteScreenCases].map(([screen]) => screen),
+  )
   if (cases.some(([screen]) => hostedScreens.has(screen))) {
     await installHostedFlowFixture(page)
   }

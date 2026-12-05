@@ -88,12 +88,14 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   const createMode = createUIElement('button');
   const joinMode = createUIElement('button');
   const libraryMode = createUIElement('button');
+  const libraryTitle = fr ? 'Mes parties' : 'My games';
+  const libraryLabel = document.createTextNode(libraryTitle);
   createMode.type = joinMode.type = libraryMode.type = 'button';
   createMode.dataset.nativeClick = joinMode.dataset.nativeClick = libraryMode.dataset.nativeClick = '';
   createMode.textContent = fr ? 'Créer une partie' : 'Create new game';
   joinMode.textContent = fr ? 'Rejoindre avec un code' : 'Join with a code';
-  libraryMode.textContent = fr ? 'Mes parties' : 'My games';
   libraryMode.className = 'primary';
+  libraryMode.append(libraryLabel);
   createMode.hidden = !poolEndpoint;
   modes.append(libraryMode, joinMode, createMode);
 
@@ -103,7 +105,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   library.className = 'hosted-game-library';
   renderMarkup(library,'<h3></h3><div class="hosted-game-list"></div>');
   library.querySelector('h3').tabIndex = -1;
-  library.querySelector('h3').textContent = fr ? 'Mes parties' : 'My games';
+  library.querySelector('h3').textContent = libraryTitle;
   const libraryEmptySlot = document.createElement('div');
   libraryEmptySlot.className = 'hosted-status-slot';
   const libraryEmptyLabel = fr ? 'Aucune partie mémorisée sur cet appareil.' : 'No games saved on this device.';
@@ -306,7 +308,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     if (disposed || !input.isConnected) return;
     const valid = Boolean(seatCode() || inviteCode());
     const seats = availableSeats();
-    libraryMode.textContent = (fr ? 'Mes parties' : 'My games') + (seats.length ? ` (${seats.length})` : '');
+    libraryLabel.data = libraryTitle + (seats.length ? ` (${seats.length})` : '');
     if (view === 'saved-list' && seats.length === 0) {
       if (!libraryEmptySlot.parentNode) {
         library.append(libraryEmptySlot);
