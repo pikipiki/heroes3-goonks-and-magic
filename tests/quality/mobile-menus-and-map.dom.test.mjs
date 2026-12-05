@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { setMapTwoClicks } from '../../web/map-click-preferences.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -217,4 +218,64 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   window.dispatchEvent(new Event('resize'))
   window.dispatchEvent(new Event('focus'))
   vi.advanceTimersByTime(600)
+})
+
+function tapMap() {
+  const scene = root.querySelector('#mobile-scene')
+  scene.setPointerCapture = vi.fn()
+  for (const type of ['pointerdown', 'pointerup']) {
+    const pointer = new MouseEvent(type, {
+      clientX: 120,
+      clientY: 180,
+      bubbles: true,
+    })
+    Object.defineProperty(pointer, 'pointerId', { value: 1 })
+    scene.dispatchEvent(pointer)
+  }
+}
+
+it.each([
+  ['the same hero on the same turn', {}, 0, true],
+  ['a different hero', { heroId: 7 }, 0, false],
+  ['the opponent’s turn', { turn: false }, 0, false],
+  ['an expired request', {}, 1501, false],
+])('uses a delayed map path only for %s', (reason, state, delay, moves) => {
+  setMapTwoClicks(false)
+  const initial = { ...sampleMapState, hasPath: false }
+  sendState(initial, env)
+  const command = env.runtime._vcmiMobileCommand
+  const pointer = env.runtime._vcmiMobilePointer
+  command.mockClear()
+  pointer.mockClear()
+
+  tapMap()
+  expect(pointer).toHaveBeenLastCalledWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  vi.advanceTimersByTime(delay)
+  sendState({ ...initial, ...state, hasPath: true }, env)
+  if (moves) {
+    expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+  } else {
+    expect(command).not.toHaveBeenCalled()
+  }
+})
+
+it('waits for the second tap when preview-before-move is enabled', () => {
+  setMapTwoClicks(true)
+  const initial = { ...sampleMapState, hasPath: false }
+  sendState(initial, env)
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+
+  tapMap()
+  sendState({ ...initial, hasPath: true }, env)
+  expect(command).not.toHaveBeenCalled()
+  tapMap()
+  expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+  setMapTwoClicks(false)
 })
