@@ -192,6 +192,60 @@ it('handles deployment modes, hidden document painting, cached hero icon atlas a
   disabledButton.click()
 })
 
+it('clamps a pending split when the native stack shrinks and ignores out-of-range input', () => {
+  const view = mountView('en')
+  const state = sampleState()
+  view.equipment.update(state)
+  view.panel.querySelector('[data-hero-tab="army"]').click()
+  const source = view.panel.querySelector('[data-army-slot="1"]')
+  source.click()
+  source.focus()
+  view.panel.querySelector('#hero-army-split').click()
+  const countInput = view.panel.querySelector('#hero-army-split-num')
+  expect(countInput.max).toBe('9')
+  expect(countInput.value).toBe('5')
+
+  countInput.value = '9'
+  countInput.dispatchEvent(new Event('input', { bubbles: true }))
+  countInput.value = '0'
+  countInput.dispatchEvent(new Event('input', { bubbles: true }))
+  const [army] = state.armies
+  const [archers, pikemen] = army.slots
+  view.equipment.update({
+    ...state,
+    armies: [{ ...army, slots: [archers, { ...pikemen, count: 4 }] }],
+  })
+
+  expect(document.activeElement).toBe(source)
+  expect(countInput.max).toBe('3')
+  expect(countInput.value).toBe('3')
+  expect(view.command).not.toHaveBeenCalled()
+  view.panel.querySelector('[data-army-slot="2"]').click()
+  expect(view.command).toHaveBeenCalledExactlyOnceWith(11, 7, 1, 7, 2, 3)
+})
+
+it.each([
+  { field: 'canAssemble', commandValue: '0' },
+  { field: 'canDisassemble', commandValue: '1' },
+])(
+  'locks artifact action $field when the turn ends',
+  ({ field, commandValue }) => {
+    const view = mountView('en')
+    const state = sampleState()
+    state.heroWindow.slots[0][field] = true
+    view.equipment.update(state)
+    view.panel.querySelector('[data-hero-slot="14"]').click()
+    const selector = `[data-hero-combine="${commandValue}"]`
+    expect(view.panel.querySelector(selector).disabled).toBe(false)
+
+    view.equipment.update({ ...state, turn: false })
+    const action = view.panel.querySelector(selector)
+    expect(action.disabled).toBe(true)
+    action.click()
+    expect(view.command).not.toHaveBeenCalled()
+  },
+)
+
 it('keeps the requested troop selected until the native engine confirms deployment', () => {
   const view = mountView('en')
   view.equipment.update({ mode: 'map', turn: true })
