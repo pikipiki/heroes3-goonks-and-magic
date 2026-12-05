@@ -24,6 +24,7 @@ const wording = {
       'Code inconnu ou invitation déjà utilisée',
       'Impossible de vérifier le code pour le moment',
       'Impossible de vérifier le code. Réessaie.',
+      'Impossible de vérifier le code. Réessaie.',
       'Appuie sur Alertes de tour pour les activer.',
     ],
   },
@@ -39,6 +40,7 @@ const wording = {
       'All seats are taken',
       'Unknown game code or already used invitation',
       'Could not verify the code right now',
+      'Could not verify the code. Try again.',
       'Could not verify the code. Try again.',
       'Tap Turn alerts to switch them on.',
     ],
@@ -69,6 +71,7 @@ it.each(Object.entries(wording))(
       jsonResponse({}, 401),
       jsonResponse({}, 500),
       jsonResponse({ matchId: 'bad' }, 200),
+      jsonResponse({ matchId }, 200),
       jsonResponse({
         matchId,
         token: shortCode,
@@ -115,7 +118,7 @@ it.each(Object.entries(wording))(
     view.controller.activate(
       view.container.querySelector('[data-code-kind="invite"]'),
     )
-    const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX']
+    const invitations = ['ABCD', 'EFGH', 'IJKL', 'MNOP', 'QRST', 'UVWX', 'XYZT']
     for (const [index, code] of invitations.entries()) {
       enterCode(code)
       expect(view.container.textContent).toContain(messages.pending)
@@ -172,7 +175,7 @@ it('retains the invitation claim identity when the same code is retried', async 
 
   view.controller.activate(alerts)
   await flushAsync()
-  expect(view.container.textContent).toContain(wording.en.results[5])
+  expect(view.container.textContent).toContain(wording.en.results.at(-1))
   expect(attempts).toHaveLength(2)
   const [firstRequest, retryRequest] = attempts
   expect(firstRequest.claimId).toBeTruthy()

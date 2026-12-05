@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+
+const companion = {
+  id: 2,
+  name: 'Archer',
+  slot: 0,
+  count: 15,
+  attack: 6,
+  defense: 5,
+  damageMin: 2,
+  damageMax: 3,
+  health: 10,
+  speed: 4,
+}
+const training = {
+  revision: 1,
+  bannerEnabled: true,
+  candidates: [
+    { ...companion, available: true },
+    { ...companion, id: 4, slot: 1, name: 'Griffin', available: false },
+  ],
+}
+const trained = {
+  ...training,
+  revision: 2,
+  unit: companion,
+  level: 4,
+  experience: 915,
+  nextLevel: 85,
+  bannerStyle: 1,
+  canReturnBanner: true,
+  stackExperienceEnabled: true,
+  stackExperience: 600,
+  rank: 2,
+  replacementLossPercent: 25,
+}
+
+export const henchmanScreenCases = [
+  ['hero-henchman-choose', training],
+  ['hero-henchman-banner', { ...trained, alive: true }],
+  [
+    'hero-henchman-resurrect',
+    {
+      ...trained,
+      alive: false,
+      canResurrect: false,
+      resurrectionCost: 500,
+    },
+  ],
+].map(([screen, henchman]) => [
+  screen,
+  {
+    mode: 'hero',
+    heroWindow: {
+      id: 1,
+      name: 'Sylvia',
+      className: 'Knight',
+      owned: true,
+      level: 4,
+      slots: [],
+      backpack: [],
+      henchman,
+    },
+  },
+  '[data-hero-tab="henchman"]',
+])
+
+export async function assertHenchmanScreen(page, screen, language) {
+  const panel = page.locator('.henchman-sheet')
+  const french = language === 'fr'
+  await panel
+    .getByRole('heading', {
+      name: french ? 'Compagnon' : 'Henchman',
+      exact: true,
+    })
+    .waitFor()
+
+  const candidate = panel.locator('[data-henchman-action="0"]')
+  assert.equal(await candidate.count(), 2)
+  assert(await candidate.first().isEnabled())
+  assert(await candidate.last().isDisabled())
+  if (screen === 'hero-henchman-choose') {
+    assert.equal(await panel.locator('.creature-stats').count(), 0)
+  } else {
+    const activeStyle = panel.locator(
+      '[data-henchman-action="4"][aria-pressed="true"]',
+    )
+    assert.equal(await activeStyle.textContent(), french ? 'Attaque' : 'Attack')
+    assert(await activeStyle.isDisabled())
+    assert(await panel.locator('[data-henchman-action="5"]').isEnabled())
+    const resurrect = panel.locator('[data-henchman-action="2"]')
+    if (screen === 'hero-henchman-resurrect') {
+      assert(await resurrect.isDisabled())
+      assert.match(await resurrect.innerText(), /500 (or|gold)/)
+    } else assert.equal(await resurrect.count(), 0)
+  }
+  assert.equal(
+    await page.evaluate(() => calls.some(([command]) => command === 112)),
+    false,
+  )
+}

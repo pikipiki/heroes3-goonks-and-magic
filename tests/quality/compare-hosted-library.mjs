@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { verifySavedGameCode } from './hosted-library-code-interactions.mjs'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const requireGameDependencies = createRequire(join(repository, 'package.json'))
@@ -79,11 +80,14 @@ async function serveFixture(page, source, mobile) {
         body: 'export const opfsList=async()=>({}), opfsUnlink=async()=>{}, opfsFlush=async()=>{};',
       })
     if (url.pathname === '/relay') {
-      assert.equal(url.searchParams.get('preview'), '1')
       assert.equal(
         route.request().headers().authorization,
         `Bearer ${savedGame.token}`,
       )
+      if (url.searchParams.get('alerts') === '1') {
+        return route.fulfill({ json: { matchId, alertsEnabled: false } })
+      }
+      assert.equal(url.searchParams.get('preview'), '1')
       return route.fulfill({ json: currentPresence })
     }
     if (!url.pathname.startsWith('/web/')) return route.abort()
@@ -180,6 +184,13 @@ async function capture(browser, source, viewport, language, populated) {
       animations: 'disabled',
       caret: 'hide',
     })
+    if (
+      source === repository &&
+      populated &&
+      [320, 844, 820, 1180, 1366].includes(dimensions.width)
+    ) {
+      await verifySavedGameCode(page, menu, savedGame, mobile)
+    }
     const close = menu.locator('[data-menu=close]:visible')
     await close.press('Enter')
     await library.waitFor({ state: 'detached' })

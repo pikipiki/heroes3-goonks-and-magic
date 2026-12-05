@@ -1,4 +1,6 @@
 import {touchGeometry,sameTouchGeometry,isPointerClick} from './touch-geometry.mjs';
+const handlesOwnPress=button=>button.dataset.directPress==='true'||button.hasAttribute('data-ui-accordion-summary');
+
 // Keep the original menu button through a touch, even when a status update
 // changes the layout. Its delayed click must never hit a different action.
 export function protectMenuButtons(root,activate,{context=()=>'',clock=()=>performance.now(),nativeClick=false}={}){
@@ -7,7 +9,7 @@ export function protectMenuButtons(root,activate,{context=()=>'',clock=()=>perfo
  const cancel=()=>{held=null;shieldUntil=clock()+900;};
  const doc=root.ownerDocument;doc.addEventListener('pointerdown',()=>{shieldUntil=-Infinity;},true);doc.addEventListener('click',e=>{if(clock()<shieldUntil&&!root.contains(e.target)&&(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen'))consume(e);},true);
  root.addEventListener('pointerdown',e=>{
-  shieldUntil=-Infinity;const button=e.target.closest?.('button');if(!button||!root.contains(button)||e.button>0||nativeClick||button.hasAttribute('data-native-click')||button.dataset.directPress==='true')return;
+  shieldUntil=-Infinity;const button=e.target.closest?.('button');if(!button||!root.contains(button)||e.button>0||nativeClick||button.hasAttribute('data-native-click')||handlesOwnPress(button))return;
   consume(e);if(e.isPrimary===false){cancel();return;}
   held={button,id:e.pointerId,x:e.clientX,y:e.clientY,disabled:button.disabled,context:context(),geometry:touchGeometry(button),rect:button.getBoundingClientRect()};try{button.setPointerCapture(e.pointerId);}catch{}
  },true);
@@ -23,7 +25,7 @@ export function protectMenuButtons(root,activate,{context=()=>'',clock=()=>perfo
   // visible dialog. A fresh pointerdown clears this shield for the next tap.
   if(clock()<shieldUntil&&(e.detail>0||e.pointerType==='touch'||e.pointerType==='pen')){consume(e);return;}
   const button=e.target.closest?.('button');
-  if(!button||!root.contains(button)||button.dataset.directPress==='true')return;
+  if(!button||!root.contains(button)||handlesOwnPress(button))return;
   consume(e);
   if(!button.disabled&&(nativeClick||!isPointerClick(e)||button.hasAttribute('data-native-click')))activate(button);
  },true);

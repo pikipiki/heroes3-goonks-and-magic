@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 import {
   buttonByText,
+  createMockRuntime,
   defaultPool,
   flushAsync,
   installDomStubs,
@@ -131,4 +132,58 @@ it('renders an empty list after the final saved access expires', async () => {
   expect(document.activeElement).toBe(heading)
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([])
   controller.dispose()
+})
+
+it('explains an expired resume in French while keeping the other saved game', async () => {
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  const fetchMatch = vi.fn((url, options) => {
+    const query = new URL(url).searchParams
+    if (options.method === 'POST' || query.has('alerts')) {
+      return Promise.resolve(jsonResponse({}))
+    }
+    if (options.headers.Authorization === `Bearer ${secondCode}`) {
+      return Promise.resolve(
+        jsonResponse({
+          matchId: secondMatchId,
+          players: 2,
+          connectedPlayers: 1,
+        }),
+      )
+    }
+    if (query.has('preview')) {
+      return Promise.resolve(
+        jsonResponse({ matchId, players: 2, connectedPlayers: 1 }),
+      )
+    }
+    return Promise.resolve(jsonResponse({}, 401))
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  const { container, controller, onJoining } = mountHosted({
+    language: 'fr',
+    requested: matchId,
+  })
+  try {
+    await flushAsync()
+    const resume = buttonByText(container, 'Reprendre la partie')
+    expect(resume.disabled).toBe(false)
+    expect(controller.activate(resume)).toBe(true)
+    await flushAsync()
+
+    expect(container.textContent).toContain(
+      'Cet accès a expiré. Saisis le code de ta place.',
+    )
+    expect(container.querySelector(`[data-saved-id="${matchId}"]`)).toBeNull()
+    expect(
+      container.querySelector(`[data-saved-id="${secondMatchId}"]`),
+    ).not.toBeNull()
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
+      savedGames[1],
+    ])
+    expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+    expect(onJoining).not.toHaveBeenCalled()
+  } finally {
+    controller.dispose()
+    delete window.Module
+  }
 })

@@ -3,10 +3,12 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   buttonByText,
   createMockRuntime,
+  defaultEndpoint,
   defaultPool,
   flushAsync,
   installDomStubs,
   jsonResponse,
+  legacyCode,
   mountHosted,
   shortCode,
   storageKey,
@@ -96,4 +98,54 @@ it('stops readiness polling when the hosted screen closes', async () => {
   expect(requests.filter(({ result }) => result === null)).toHaveLength(1)
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(localStorage.getItem(storageKey)).toBeNull()
+})
+
+it('retries an older personal code through the hosted pool and reports a terminal readiness refusal', async () => {
+  const readiness = []
+  const reports = []
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url, options) => {
+      expect(options.headers.Authorization).toBe(`Bearer ${legacyCode}`)
+      const request = new URL(url)
+      if (options.method === 'POST') {
+        reports.push(request.searchParams.get('result'))
+        return jsonResponse({})
+      }
+      readiness.push(request)
+      if (request.origin === new URL(defaultEndpoint).origin) {
+        return jsonResponse({}, 401)
+      }
+      return readiness.length === 2
+        ? jsonResponse({ poolStatus: 'starting' })
+        : jsonResponse({}, 400)
+    }),
+  )
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  mounted = mountHosted({ language: 'fr' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  controller.activate(container.querySelector('[data-code-kind="personal"]'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  const join = container.querySelector('[data-hosted-play]')
+
+  expect(controller.activate(join)).toBe(true)
+  await flushAsync()
+  expect(join.disabled).toBe(true)
+  expect(container.querySelector('.hosted-match-loading').textContent).toBe(
+    'Démarrage de la partie dédiée…',
+  )
+  await flushAsync(1500)
+  expect(readiness[0].href).toBe(defaultEndpoint)
+  expect(readiness[1].origin).toBe(new URL(defaultPool).origin)
+  expect(readiness[1].href).toBe(readiness[2].href)
+  expect(reports).toEqual(['request-error'])
+  expect(container.textContent).toContain('Partie indisponible.')
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(join.disabled).toBe(false)
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
 })

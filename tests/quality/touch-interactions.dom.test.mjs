@@ -172,6 +172,21 @@ it('handles menu pointer cancellations, wheel blocking and nativeClick mode', ()
   expect(activated).toEqual([nativeTarget])
 })
 
+it('leaves MUI accordion pointer and activation events to the component', () => {
+  const { root, button } = createMenuHarness()
+  const delegated = vi.fn()
+  const component = vi.fn()
+  button.dataset.uiAccordionSummary = ''
+  button.addEventListener('click', component)
+  protectMenuButtons(root, delegated)
+  expect(dispatchPointer(button, 'pointerdown').defaultPrevented).toBe(false)
+  dispatchPointer(button, 'pointerup')
+  button.click()
+  expect(component).toHaveBeenCalledOnce()
+  expect(delegated).not.toHaveBeenCalled()
+  expect(button.setPointerCapture).not.toHaveBeenCalled()
+})
+
 it('binds direct pointer release, keyboard fallback and guards compatibility clicks', () => {
   const button = document.createElement('button')
   document.body.append(button)

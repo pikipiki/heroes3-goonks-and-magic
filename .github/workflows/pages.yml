@@ -294,6 +294,28 @@ jobs:
           name: battle-inspection-visual-comparison
           path: ${{ runner.temp }}/goonk-battle-inspection-comparison
           if-no-files-found: ignore
+      - name: Compare henchman layouts
+        timeout-minutes: 10
+        env:
+          HENCHMAN_LAYOUT_REFERENCE: b8c94b1f345e62a7b5594bf08230a4e70902acc5
+        run: |
+          git fetch --no-tags --depth=1 origin "$HENCHMAN_LAYOUT_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-henchman-reference.XXXXXX")"
+          git archive "$HENCHMAN_LAYOUT_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
+      - name: Upload henchman visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: henchman-visual-comparison
+          path: ${{ runner.temp }}/goonk-henchman-comparison
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

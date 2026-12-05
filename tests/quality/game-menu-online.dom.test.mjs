@@ -142,6 +142,46 @@ it('ignores a completed access check after the player closes the hosted menu', a
   expect(localStorage.getItem('heroes-goonk.hosted-seat')).toBeNull()
 })
 
+it('lets MUI open and close the saved game personal code in the game menu', async () => {
+  const menu = await mountGameMenu({ hostedConfig })
+  localStorage.setItem(
+    'heroes-goonk.hosted-seat',
+    JSON.stringify([
+      {
+        endpoint: hostedConfig.endpoint,
+        matchId,
+        token: 'A'.repeat(43),
+        name: 'Saved game',
+      },
+    ]),
+  )
+  fetch.mockImplementation(async () =>
+    Response.json({ matchId, alertsEnabled: false }),
+  )
+  menu.sendState({ mode: 'menu' })
+  menu.emit('goonk-open-hosted-match')
+  const dialog = menu.dialog()
+  const library = [...dialog.querySelectorAll('button')].find(
+    (button) => button.textContent === 'My games (1)',
+  )
+  library.click()
+  dialog.querySelector(`[data-saved-id="${matchId}"]`).click()
+
+  const summary = dialog.querySelector(
+    '.hosted-game-options [data-ui-accordion-summary]',
+  )
+  expect(summary.getAttribute('aria-expanded')).toBe('false')
+  summary.click()
+  expect(summary.getAttribute('aria-expanded')).toBe('true')
+  expect(
+    dialog
+      .querySelector('.hosted-personal-code button')
+      .textContent.toLowerCase(),
+  ).toContain('copy')
+  summary.click()
+  expect(summary.getAttribute('aria-expanded')).toBe('false')
+})
+
 it.each([
   [
     'en',
