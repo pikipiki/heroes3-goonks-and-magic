@@ -106,8 +106,8 @@ jobs:
           name: hosted-library-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
           if-no-files-found: ignore
-      - name: Compare army upgrade quote layouts
-        timeout-minutes: 8
+      - name: Compare army upgrade and town construction layouts
+        timeout-minutes: 12
         env:
           ARMY_QUOTE_REFERENCE: dd7ec3d67c213c6366cf588eb54408c7828942f0
         run: |
@@ -121,12 +121,20 @@ jobs:
             npm run build:ui
           )
           node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
       - name: Upload army upgrade quote visual comparisons
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: army-upgrade-quote-visual-comparison
           path: ${{ runner.temp }}/goonk-army-quote-comparison
+          if-no-files-found: ignore
+      - name: Upload town construction visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: town-construction-visual-comparison
+          path: ${{ runner.temp }}/goonk-town-construction-comparison
           if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
         timeout-minutes: 38

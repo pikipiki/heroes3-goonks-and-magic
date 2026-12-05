@@ -1,4 +1,24 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
+import { constructionScreenCases } from './town-construction-screen-cases.mjs'
+
+export const matrixViewports = {
+  phone: [
+    { width: 320, height: 568 },
+    { width: 360, height: 640 },
+    { width: 430, height: 932 },
+    { width: 568, height: 280 },
+    { width: 716, height: 279 },
+    { width: 844, height: 390 },
+  ],
+  tablet: [
+    { width: 820, height: 1180 },
+    { width: 1180, height: 820 },
+  ],
+  desktop: [
+    { width: 1024, height: 768 },
+    { width: 1366, height: 768 },
+  ],
+}
 
 // Public model shapes, no saves and no native engine mutations.
 const unit={id:0,name:'Pikeman',count:15,attack:4,defense:5,damageMin:1,damageMax:3,health:10,speed:4,cost:[0,0,0,0,0,0,60,0],description:'A creature with a full description. '.repeat(12),abilities:['Immune to fear.','Protects nearby allies.']};
@@ -50,3 +70,13 @@ export const screenCases=[
  ...townServiceScreenCases,
 ];
 export const stateFor=entry=>({...base,...entry[1]});
+
+export function matrixCasesFor(format, selection) {
+  const requested = selection?.split(',')
+  const cases = format === 'desktop'
+    ? [['hosted-home', { mode: 'menu', day: 0 }, '#game-menu-toggle']]
+    : requested?.some((screen) => screen.startsWith('town-construction-'))
+      ? [...screenCases, ...constructionScreenCases]
+      : screenCases
+  return selection ? cases.filter(([screen]) => requested.includes(screen)) : cases
+}

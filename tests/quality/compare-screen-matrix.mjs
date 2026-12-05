@@ -3,6 +3,8 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
+import { matrixViewports } from '../../work/browser-tests/material-screen-cases.mjs'
+import { constructionScreenCases } from '../../work/browser-tests/town-construction-screen-cases.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -64,34 +66,67 @@ const mobileScreens = [
   'town-army-visitor',
   'town-army-split',
 ]
-const formats = {
-  phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
-  tablet: { widths: [820, 1180], screens: mobileScreens },
-  desktop: { widths: [1024, 1366], screens: ['hosted-home'] },
+const [referenceRoot, outputRoot, suite = 'gameplay'] = process.argv.slice(2)
+if (
+  !referenceRoot ||
+  !outputRoot ||
+  !['gameplay', 'construction'].includes(suite)
+) {
+  throw new Error(
+    'Usage: compare-screen-matrix.mjs <reference checkout> <output> [gameplay|construction]',
+  )
 }
+const screens =
+  suite === 'construction'
+    ? constructionScreenCases.map(([screen]) => screen)
+    : mobileScreens
+const formats = {
+  phone: { widths: matrixViewports.phone.map(({ width }) => width), screens },
+  tablet: { widths: matrixViewports.tablet.map(({ width }) => width), screens },
+}
+if (suite === 'gameplay')
+  formats.desktop = {
+    widths: matrixViewports.desktop.map(({ width }) => width),
+    screens: ['hosted-home'],
+  }
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
 async function captureScreens(source, destination) {
   await mkdir(destination, { recursive: false })
-  for (const [format, { screens }] of Object.entries(formats)) {
-    execFileSync(process.execPath, [runner], {
-      cwd: source,
-      env: {
-        ...process.env,
-        UI_CASES: screens.join(','),
-        UI_FORMAT: format,
-        UI_STABLE_MENU_CAPTURE: '1',
-        UI_CAPTURE_ALL: '1',
-        UI_CAPTURE_DIR: destination,
-        UI_REPORT_PREFIX: join(destination, format),
-        UI_COMPARE_BASELINE: '0',
-        UI_ENGINE: '',
-        UI_LANGUAGE: '',
-        UI_SIZE: '',
-      },
-      stdio: 'inherit',
-    })
+  for (const [format, { screens, widths }] of Object.entries(formats)) {
+    for (const width of widths) {
+      for (const language of languages) {
+        const label = `${format}-${width}-${language}`
+        console.log(`Capturing ${label} in ${destination}`)
+        try {
+          execFileSync(process.execPath, [runner], {
+            cwd: source,
+            env: {
+              ...process.env,
+              UI_CASES: screens.join(','),
+              UI_FORMAT: format,
+              UI_STABLE_MENU_CAPTURE: '1',
+              UI_CAPTURE_ALL: '1',
+              UI_CAPTURE_DIR: destination,
+              UI_REPORT_PREFIX: join(destination, label),
+              UI_COMPARE_BASELINE: '0',
+              UI_ENGINE: '',
+              UI_LANGUAGE: language,
+              UI_SIZE: String(width),
+            },
+            stdio: 'inherit',
+          })
+        } catch (error) {
+          throw new Error(
+            `Screen capture failed for ${label} in ${destination}.`,
+            {
+              cause: error,
+            },
+          )
+        }
+      }
+    }
   }
 }
 
@@ -142,12 +177,6 @@ async function compareScreens(expected, actual, output) {
   return results
 }
 
-const [referenceRoot, outputRoot] = process.argv.slice(2)
-if (!referenceRoot || !outputRoot) {
-  throw new Error(
-    'Usage: compare-screen-matrix.mjs <reference checkout> <output>',
-  )
-}
 const output = resolve(outputRoot)
 await mkdir(output, { recursive: true })
 const expected = join(output, 'expected')

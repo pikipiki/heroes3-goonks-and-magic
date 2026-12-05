@@ -33,68 +33,104 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('guards missing runtime/code, chooses scenario and handles busy/unavailable/expired seats', async () => {
-  const responses = [
-    jsonResponse({
-      matchId,
-      playable: false,
-      scenarioStatus: 'choose',
-      scenarios: [{ id: 's1', name: 'Map 1' }],
-    }),
-    jsonResponse({ ok: true }),
-    jsonResponse({ matchId, playable: false, scenarioStatus: 'choose' }),
-    jsonResponse({ matchId, playable: false, scenarioStatus: 'preparing' }),
-    jsonResponse({ matchId, playable: false, poolStatus: 'busy' }),
-    jsonResponse({ matchId, playable: false }),
-  ]
-  let callIndex = 0
-  const fetchMock = vi.fn((url, options = {}) => {
-    if (options.method === 'POST' && String(url).includes('attempt=')) {
-      return Promise.resolve(jsonResponse({ ok: true }))
-    }
-    return Promise.resolve(responses[callIndex++] ?? jsonResponse({}, 404))
-  })
-  vi.stubGlobal('fetch', fetchMock)
+it.each([
+  {
+    language: 'fr',
+    joinLabel: 'Rejoindre avec un code',
+    startLabel: 'Lancer avec ce scénario',
+    invalidCode: 'quatre lettres',
+    matchNumber: 'Ceci est le numéro de la partie.',
+    engineLoading: 'Le jeu se charge encore',
+    mapChoice: 'Choisis la carte',
+    starting: 'Le serveur démarre le scénario',
+    statuses: [
+      'L’hôte doit choisir un scénario.',
+      'Le serveur prépare la partie.',
+      'Une autre partie utilise le serveur.',
+      'Partie indisponible.',
+    ],
+  },
+  {
+    language: 'en',
+    joinLabel: 'Join with a code',
+    startLabel: 'Start with this scenario',
+    invalidCode: 'four-letter invitation code',
+    matchNumber: 'This is the match number.',
+    engineLoading: 'The game is still loading',
+    mapChoice: 'Choose the map for the server to start.',
+    starting: 'The server is starting the scenario.',
+    statuses: [
+      'The host must choose a scenario.',
+      'The server is preparing the match.',
+      'Another match is using the server.',
+      'Match unavailable.',
+    ],
+  },
+])(
+  'gates the native connection on hosted match readiness in $language',
+  async (scenario) => {
+    const responses = [
+      jsonResponse({
+        matchId,
+        playable: false,
+        scenarioStatus: 'choose',
+        scenarios: [{ id: 's1', name: 'Map 1' }],
+      }),
+      jsonResponse({ ok: true }),
+      jsonResponse({ matchId, playable: false, scenarioStatus: 'choose' }),
+      jsonResponse({ matchId, playable: false, scenarioStatus: 'preparing' }),
+      jsonResponse({ matchId, playable: false, poolStatus: 'busy' }),
+      jsonResponse({ matchId, playable: false }),
+    ]
+    let callIndex = 0
+    const fetchMock = vi.fn((url, options = {}) => {
+      if (options.method === 'POST' && String(url).includes('attempt=')) {
+        return Promise.resolve(jsonResponse({ ok: true }))
+      }
+      return Promise.resolve(responses[callIndex++] ?? jsonResponse({}, 404))
+    })
+    vi.stubGlobal('fetch', fetchMock)
 
-  const view = mountHosted({ language: 'fr' })
-  view.controller.activate(
-    buttonByText(view.container, 'Rejoindre avec un code'),
-  )
-  const joinButton = view.container.querySelector('[data-hosted-play]')
-  view.controller.activate(joinButton)
-  expect(view.container.textContent).toContain('quatre lettres')
+    const view = mountHosted({ language: scenario.language })
+    view.controller.activate(buttonByText(view.container, scenario.joinLabel))
+    const joinButton = view.container.querySelector('[data-hosted-play]')
+    view.controller.activate(joinButton)
+    expect(view.container.textContent).toContain(scenario.invalidCode)
 
-  const input = view.container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
-  view.controller.activate(joinButton)
-  expect(view.container.textContent).toContain('Le jeu se charge encore')
+    const input = view.container.querySelector('[data-hosted-seat-code]')
+    input.value = '#abcdef'
+    input.dispatchEvent(new Event('input'))
+    view.controller.activate(joinButton)
+    expect(view.container.textContent).toContain(scenario.matchNumber)
+    expect(fetchMock).not.toHaveBeenCalled()
 
-  const { runtime } = createMockRuntime()
-  window.Module = runtime
+    input.value = shortCode
+    input.dispatchEvent(new Event('input'))
+    view.controller.activate(joinButton)
+    expect(view.container.textContent).toContain(scenario.engineLoading)
 
-  view.controller.activate(joinButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain('Choisis la carte')
+    const { runtime } = createMockRuntime()
+    window.Module = runtime
 
-  const startButton = buttonByText(view.container, 'Lancer avec ce scénario')
-  view.controller.activate(startButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain('Le serveur démarre le scénario')
-
-  for (const expected of [
-    'L’hôte doit choisir un scénario.',
-    'Le serveur prépare la partie.',
-    'Une autre partie utilise le serveur.',
-    'Partie indisponible.',
-  ]) {
     view.controller.activate(joinButton)
     await flushAsync()
-    expect(view.container.textContent).toContain(expected)
-  }
+    expect(view.container.textContent).toContain(scenario.mapChoice)
 
-  view.controller.dispose()
-})
+    const startButton = buttonByText(view.container, scenario.startLabel)
+    view.controller.activate(startButton)
+    await flushAsync()
+    expect(view.container.textContent).toContain(scenario.starting)
+
+    for (const expected of scenario.statuses) {
+      view.controller.activate(joinButton)
+      await flushAsync()
+      expect(view.container.textContent).toContain(expected)
+    }
+
+    expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+    view.controller.dispose()
+  },
+)
 
 it('waits for the pilot scenario to start before opening a native connection', async () => {
   const scenario = { id: 'scenario-one', name: 'The King and Queen' }

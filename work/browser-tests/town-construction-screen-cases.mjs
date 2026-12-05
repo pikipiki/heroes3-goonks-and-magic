@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+
+const nest = {
+  id: 150,
+  key: 'goonk:dwellingLvl8',
+  name: "Adibou's Nest",
+  description: 'Allows recruitment of Adibou.',
+  cost: [0, 10, 0, 10, 10, 10, 10000],
+  allowed: true,
+  built: false,
+  state: 7,
+  missingPrerequisites: [],
+}
+const royalNest = {
+  id: 151,
+  key: 'goonk:dwellingUpLvl8',
+  name: "Adibou's Royal Nest",
+  description: 'Allows recruitment of Royal Adibou.',
+  cost: [0, 15, 0, 15, 15, 15, 15000],
+  allowed: false,
+  built: false,
+  state: 8,
+  missingPrerequisites: [nest.id],
+}
+const town = {
+  mode: 'town',
+  townId: 1,
+  armyTownId: 1,
+  townName: 'Goonkbourg',
+  townFaction: 'goonk',
+  buildings: [nest, royalNest],
+}
+const limitedTown = {
+  ...town,
+  resources: [20, 20, 20, 20, 20, 20, 10000],
+  buildings: [
+    { ...nest, allowed: false, built: true, state: 4 },
+    { ...royalNest, state: 6, missingPrerequisites: [] },
+  ],
+}
+
+export const constructionScreenCases = [
+  ['town-construction-list', town],
+  ['town-construction-built', limitedTown],
+  ['town-construction-ready', town],
+  ['town-construction-unaffordable', limitedTown],
+]
+
+export async function showTownConstructionScreen(page, screen) {
+  if (!screen.startsWith('town-construction-')) return
+  const activeSheet = page.locator(
+    '.mobile-sheet [data-ui=close-sheet]:visible',
+  )
+  if (await activeSheet.count()) await activeSheet.tap()
+  await page.evaluate(() => {
+    window.calls.length = 0
+  })
+
+  await page.locator('.mobile-nav [data-ui=build]:visible').tap()
+  const menu = page.locator('.building-menu')
+  await menu.waitFor()
+  const list = menu.locator('.building-list')
+  const available = menu.locator(`[data-building-id="${nest.id}"]`)
+  const locked = menu.locator(`[data-building-id="${royalNest.id}"]`)
+  const action = page.locator('[data-building-action]')
+
+  if (screen === 'town-construction-list') {
+    await list.waitFor()
+    await available.waitFor()
+    await menu.locator('.building-locked [data-ui-accordion-summary]').tap()
+    await menu.locator('.building-locked .MuiCollapse-entered').waitFor()
+    await locked.waitFor()
+  } else if (screen === 'town-construction-built') {
+    await menu.locator('[data-building-tab=built]').tap()
+    await available.waitFor()
+    assert.equal(await locked.count(), 0)
+  } else if (screen === 'town-construction-ready') {
+    await available.tap()
+    await action.waitFor()
+    assert(await action.isEnabled())
+  } else {
+    await locked.tap()
+    await action.waitFor()
+    assert(await action.isDisabled())
+    assert(await menu.locator('.building-reason').isVisible())
+  }
+
+  assert.deepEqual(await page.evaluate(() => window.calls), [])
+  await page.evaluate(async () => {
+    await Promise.all(
+      [...document.images].map((image) => image.decode().catch(() => {})),
+    )
+  })
+}

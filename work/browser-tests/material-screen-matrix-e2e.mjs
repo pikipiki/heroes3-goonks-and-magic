@@ -1,11 +1,9 @@
-import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
+import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
+import { showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
-const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
-const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
-const desktopViewports=[{width:1024,height:768},{width:1366,height:768}];
 const desktop=process.env.UI_FORMAT==='desktop';
-const viewports=desktop?desktopViewports:process.env.UI_FORMAT==='tablet'?tabletViewports:phoneViewports;
-const matrixCases=desktop?[['hosted-home',{mode:'menu',day:0},'#game-menu-toggle']]:screenCases;
+const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
+const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
 const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
 const fixtureSetup=desktop?'<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>':'<script type=module src=/web/mobile.mjs></script>';
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
@@ -26,7 +24,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;
  await p.setViewportSize(viewport);
  await loadMatrixFixture(p,fixtureUrl,language);
- for(const entry of matrixCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
+ for(const entry of matrixCases){
   const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-');
   if(isolatedWeeklyRoster){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language);}
   if(entry[0].startsWith('town-army-')){const close=p.locator('.mobile-sheet [data-ui=close-sheet]:visible');if(await close.count())await close.tap();}
@@ -61,7 +59,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
      }
     }
     if(await target.count()&&await target.isVisible()){
-     if(desktop)await target.click();
+     if(isolatedWeeklyRoster&&selector==='.mobile-calendar')await target.press('Enter');
+     else if(desktop)await target.click();
      else await target.tap();
      await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
      await p.waitForTimeout(50);
@@ -69,6 +68,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(stableMenu)await assertTownServiceScreen(p,entry[0]);
    await showTownArmyScreen(p,entry[0]);
+   if(entry[0].startsWith('town-construction-'))await showTownConstructionScreen(p,entry[0]);
    if(entry[0]==='hosted-home'){
     const hostedAction=p.locator('#game-menu [data-menu=hosted-match]');
     await hostedAction.waitFor({state:'visible'});
@@ -217,7 +217,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
      return {clientHeight,scrollHeight,scrolls,overflow:getComputedStyle(node).overflowY};
     });
     assert(scrollLayout.clientHeight>=16&&scrollLayout.overflow==='auto'&&scrollLayout.scrolls,'The war-machine description scrolls in its own panel when needed');
-    if(viewports===phoneViewports)assert(scrollLayout.scrollHeight>scrollLayout.clientHeight,'The long war-machine fixture exceeds the phone panel height');
+    if(viewports===matrixViewports.phone)assert(scrollLayout.scrollHeight>scrollLayout.clientHeight,'The long war-machine fixture exceeds the phone panel height');
     if(viewport.width>viewport.height){const panel=await p.locator('.hero-equipment-page').boundingBox();assert(panel&&Math.abs(box.y+box.height-panel.y-panel.height)<=6,'Description consumes all remaining landscape height');}
    }
   }catch(error){
