@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 061 tests, HTTP simulé par défaut, 1 672 paires vérifiées localement, 582 commentaires audités |
+| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 062 tests, HTTP simulé par défaut, 1 672 paires vérifiées localement, 592 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé agrégé de `web/mobile.mjs` atteint 98,49 % des lignes et 80,64 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Harnais mobile complet vérifié localement et poussé dans `4f787e46`. Guilde et calendrier corrigés dans `22fe1c46` et `6c3c2592`. 1 640 paires du comparateur et 32 du radar vérifiées. Adibou passe les deux parcours natifs. P01-05 vérifie le démontage des éléments inactifs de la barre de ressources. B00 caractérise les écritures de registre |
 | Responsable actif | Codex, 5 décembre 2026, P01-05 et P01-09 |
-| Prochaine action | Terminer le passage intégral des 1 672 paires avec la disposition épinglée, et confirmer la CI et les parcours Adibou. Poursuivre les variantes natives, les branches frontend atteignables et le classement des 886 commentaires restants |
+| Prochaine action | Terminer le passage intégral des 1 672 paires avec la disposition épinglée, et confirmer la CI et les parcours Adibou. Poursuivre les variantes natives, les branches frontend atteignables et le classement des 876 commentaires restants |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,87 % des lignes et 96,33 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours. Les tests caractérisent la concurrence entre création et rétention et les erreurs de transport. **79 tests** réussis localement sous Node 22 avec **100 % des lignes, 98,57 % des branches et 98,11 % des fonctions**. La [CI Linux de `f495b16`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47528807934) réussit également. Le refactoring DDD suit la clôture de toutes les portes |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,87 % des lignes et 96,34 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
+| Backend | B00 en cours. Les tests caractérisent la concurrence entre création et rétention et les erreurs de transport. **79 tests** réussis localement sous Node 22 avec **100 % des lignes, 98,48 % des branches et 98,58 % des fonctions**. La [CI Linux de `3af8677`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47530798889) réussit également. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 
@@ -55,7 +55,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
-| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 582 commentaires classés, aucun retrait |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 592 commentaires classés, aucun retrait |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.

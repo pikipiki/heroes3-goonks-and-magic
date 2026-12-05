@@ -72,6 +72,31 @@ it('prefers the native hero ID when another army has the same name', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
+it('keeps creature inspection available when the turn ends during a selection', () => {
+  const onManage = vi.fn()
+  const { panel, equipment, command, tab } = mountEquipment('fr', { onManage })
+  const currentArmy = armyState([pikemen, single])
+  equipment.update(currentArmy)
+  tab('army')
+  const slot = panel.querySelector('[data-army-slot="0"]')
+  const split = panel.querySelector('#hero-army-split')
+  const manage = panel.querySelector('[data-hero-manage-troops]')
+  const inspect = panel.querySelector('[data-hero-army-details]')
+  slot.click()
+  expect(split.disabled).toBe(false)
+  expect(manage.disabled).toBe(false)
+
+  equipment.update({ ...currentArmy, turn: false })
+  expect(slot.getAttribute('aria-pressed')).toBe('true')
+  expect(split.disabled).toBe(true)
+  expect(manage.disabled).toBe(true)
+  expect(inspect.disabled).toBe(false)
+  manage.click()
+  inspect.click()
+  expect(onManage).not.toHaveBeenCalled()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
+})
+
 it.each([
   ['en', 'Troop items', 'Troop equipment', 'Confirm equipment'],
   [

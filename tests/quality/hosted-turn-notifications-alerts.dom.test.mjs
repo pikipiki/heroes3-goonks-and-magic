@@ -114,6 +114,9 @@ function createAlertsFetchMock() {
           jsonResponse({ matchId: secondMatchId, alertsEnabled: true }),
         )
       }
+      if (alertLookups === 2) {
+        return Promise.resolve(jsonResponse({ matchId, alertsEnabled: 'true' }))
+      }
       return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
     }
     if (options.method === 'PUT') {
@@ -130,19 +133,23 @@ function createAlertsFetchMock() {
   })
 }
 
+function rememberAlertGame() {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({
+      endpoint: defaultEndpoint,
+      matchId,
+      token: shortCode,
+      name: 'Alert Map',
+    }),
+  )
+}
+
 it.each(['en', 'fr'])(
   'verifies and changes turn alerts with permission feedback in %s',
   async (language) => {
     const french = language === 'fr'
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify({
-        endpoint: defaultEndpoint,
-        matchId,
-        token: shortCode,
-        name: 'Alert Map',
-      }),
-    )
+    rememberAlertGame()
     const fetchMock = createAlertsFetchMock()
     vi.stubGlobal('fetch', fetchMock)
 
@@ -172,6 +179,14 @@ it.each(['en', 'fr'])(
       await flushAsync()
       expect(view.container.textContent).toContain(message)
     }
+
+    await clickAndExpect(
+      french
+        ? 'Le serveur n’a pas confirmé l’état des alertes.'
+        : 'The server could not confirm the alert status.',
+    )
+    expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
+    expect(subscribe).not.toHaveBeenCalled()
 
     await clickAndExpect(
       french
