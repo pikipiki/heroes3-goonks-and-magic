@@ -160,10 +160,6 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
    if(needsPaint)paintCreaturePortraits(slotsContainer);
    const upgradeAll=panel.querySelector('[data-hero-upgrade-all]');
    if(upgradeAll)upgradeAll.disabled=!state.turn||hero.owned===false||!nextSlots.some(Boolean);
-   const detailTitle=panel.querySelector('.hero-artifact-detail h3');
-   if(detailTitle)detailTitle.textContent=selectedUnit?(selectedUnit.name+' × '+selectedUnit.count):(fr?'Gestion des troupes':'Manage army');
-   const detailDesc=panel.querySelector('.hero-artifact-detail .hero-artifact-description');
-   if(detailDesc)detailDesc.textContent=hero.owned===false?(fr?'Consulte la fiche des troupes avant de recruter ce héros.':'Inspect this hero’s troops before recruiting them.'):selectedUnit?(selectedUnit.count>1?(fr?'Touche un emplacement libre pour déplacer, ou coche « Scinder » pour séparer les troupes.':'Tap another slot to move, or check « Split » to split the army.'):(fr?'Touche un autre emplacement pour déplacer ou fusionner.':'Tap another slot to move or merge.')):(fr?'Touche une troupe pour la réorganiser, la scinder ou voir sa fiche.':'Tap a unit stack to manage, split or view details.');
    const manageBtn=panel.querySelector('[data-hero-manage-troops]');
    if(manageBtn)manageBtn.disabled=!selectedUnit||!state.turn;
    const splitChk=panel.querySelector('#hero-army-split');

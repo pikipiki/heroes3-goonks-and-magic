@@ -22,6 +22,10 @@ afterEach(() => {
   localStorage.clear()
 })
 
+function dialogAllowsEscape(dialog) {
+  return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+}
+
 it('preserves both saved games while deletion is retried and removes only the acknowledged game', async () => {
   vi.useFakeTimers()
   installDomStubs()
@@ -77,11 +81,15 @@ it('preserves both saved games while deletion is retried and removes only the ac
     const dialog = view.container.querySelector('.hosted-delete-dialog')
     expect(remove.disabled).toBe(false)
     view.controller.activate(remove)
+    expect(dialogAllowsEscape(dialog)).toBe(true)
     view.controller.activate(confirm)
     await flushAsync(749)
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
     expect(confirm.disabled).toBe(true)
+    expect(dialog.querySelector('[data-delete-cancel]').disabled).toBe(true)
+    expect(dialogAllowsEscape(dialog)).toBe(false)
+    expect(dialog.open).toBe(true)
     expect(savedGames()).toEqual([requested, retained])
 
     await flushAsync(1)

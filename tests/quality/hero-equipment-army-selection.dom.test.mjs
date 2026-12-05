@@ -10,12 +10,20 @@ const single = { id: 2, name: 'Archer', count: 1 }
 it('updates army slots in place and keeps troop management on the selection', () => {
   const onManage = vi.fn()
   const view = mountEquipment('en', { onManage })
-  view.equipment.showArmy()
-  view.equipment.update(armyState([pikemen, single]))
-  view.equipment.showArmy()
+  view.equipment.update(
+    armyState([pikemen, single], {
+      slots: [{ slot: 0, name: 'Helm', description: 'Knowledge +2' }],
+    }),
+  )
+  view.panel.querySelector('[data-hero-slot="0"]').click()
+  expect(
+    view.panel.querySelector('.hero-artifact-description').textContent,
+  ).toBe('Knowledge +2')
+  view.tab('army')
   view.panel.querySelector('[data-army-slot="1"]').click()
   view.equipment.update(armyState([pikemen, single, null]))
   view.equipment.update(armyState([null, single, pikemen]))
+  expect(view.panel.querySelector('.hero-artifact-detail')).toBeNull()
   expect(
     view.panel.querySelector('[data-army-slot="0"]').getAttribute('aria-label'),
   ).toBe('Empty slot #1')
