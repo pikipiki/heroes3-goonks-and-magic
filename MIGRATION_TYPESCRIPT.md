@@ -13,7 +13,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé agrégé de `web/mobile.mjs` atteint 95,83 % des lignes et 77,09 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des quatre autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2. P01-05 bloque les nouveaux masquages en HTML statique. B00 relais à 100 % des lignes |
 | Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-05 |
-| Prochaine action | Reprendre les branches d’équipement, d’échange et les transitions du mobile. Poursuivre les autres références natives G2 et les contrôles des ponts et des chemins serveur restants. Vérifier la file Pages |
+| Prochaine action | Caractériser la confirmation et le placement tactique sur le champ de bataille mobile. Poursuivre les autres branches frontend, références natives G2 et chemins serveur restants. Vérifier la file Pages |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
