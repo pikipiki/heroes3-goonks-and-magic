@@ -88,6 +88,7 @@
  #mobile-app[data-sheet=build] .building-project .MuiStep-root{padding:4px;border:0}
 }
 @layer ui-composition {
+ #mobile-viewport #mobile-app .guild-view-tabs.MuiTabs-root .MuiTab-root{min-height:var(--ui-touch);height:auto}
  #mobile-app .guild-profile{grid-template-rows:minmax(0,1fr) auto;gap:12px}
  #mobile-app .guild-profile-card{padding:12px;gap:12px;justify-content:flex-start}
  #mobile-app .guild-profile-identity{justify-content:center;gap:12px;min-height:0}
@@ -202,6 +203,8 @@
 }
 @layer ui-composition {
  @container goonk-viewport (orientation:landscape){
+  #mobile-app[data-mode=town][data-ui-purchase=true]:not([data-sheet])>.mobile-top:has(>.mobile-calendar:not([hidden])){grid-template-columns:48px minmax(0,1fr) minmax(112px,auto)}
+  #mobile-app[data-mode=town][data-ui-purchase=true]:not([data-sheet])>.mobile-top>.mobile-calendar:not([hidden]){display:flex;grid-area:1/3;min-height:var(--ui-touch)}
   #mobile-viewport #mobile-app[data-ui-town-rail=true]{grid-template-rows:56px minmax(56px,1fr) auto}
   #mobile-viewport #mobile-app[data-ui-town-rail=true]>.mobile-nav.ui-action-dock{grid-area:3/2/4/3;padding:4px;gap:4px}
   #mobile-viewport #mobile-app[data-ui-town-rail=true]>.ui-rail-calendar:not([hidden]){display:flex;position:static;grid-column:2;grid-row:2;flex-direction:column;justify-content:center;align-items:center;align-self:stretch;width:calc(100% - 8px);height:calc(100% - 8px);min-height:48px;max-height:none;margin:4px;padding:4px;gap:4px;box-sizing:border-box}

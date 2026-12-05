@@ -9,6 +9,7 @@ import {
   jsonResponse,
   matchId,
   mountHosted,
+  secondMatchId,
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
@@ -108,7 +109,11 @@ function createAlertsFetchMock() {
     const query = String(url)
     if (query.includes('alerts=1')) {
       alertLookups++
-      if (alertLookups === 1) return Promise.resolve(jsonResponse({}, 500))
+      if (alertLookups === 1) {
+        return Promise.resolve(
+          jsonResponse({ matchId: secondMatchId, alertsEnabled: true }),
+        )
+      }
       return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
     }
     if (options.method === 'PUT') {
@@ -160,6 +165,7 @@ it.each(['en', 'fr'])(
       view.container,
       french ? 'Alertes de tour' : 'Turn alerts',
     )
+    expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
 
     async function clickAndExpect(message) {
       view.controller.activate(alertsButton)
