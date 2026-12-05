@@ -20,6 +20,11 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
             header = json.loads(data)
             header['name'] = sys.argv[1]
             data = json.dumps(header).encode()
+        if name == 'objects.json':
+            objects = json.loads(data)
+            town = next(item for item in objects if item.get('instanceName') == 'goonkTown')
+            town['options']['buildings']['allOf'].extend(['goonk:dwellingLvl8', 'goonk:dwellingUpLvl8'])
+            data = json.dumps(objects).encode()
         result.writestr(name, data)
 sys.stdout.buffer.write(out.getvalue())
 `,
@@ -100,6 +105,62 @@ async function openTown() {
   await command(5, 0)
   await wait(() => goonkMobileState.mode === 'town')
 }
+
+async function verifyRecruitment(resources) {
+  const dwelling = await page.evaluate(() =>
+    goonkMobileState.buildings.find(
+      (building) => building.key === 'goonk:dwellingLvl8' && building.built,
+    ),
+  )
+  assert(dwelling, 'The map fixture has a completed Adibou dwelling')
+  await page.locator('[data-ui=build]').filter({ visible: true }).tap()
+  await page.locator('[data-building-tab=built]').tap()
+  await page.locator(`[data-building-id="${dwelling.id}"]`).tap()
+  await page.locator('[data-building-action]').tap()
+  await wait(() => goonkMobileState.mode === 'recruit')
+
+  const creatures = await page.evaluate(() =>
+    goonkMobileState.previewUnits.map((creature) => ({
+      id: creature.id,
+      key: creature.key,
+    })),
+  )
+  assert.deepEqual(creatures.map((creature) => creature.key).sort(), [
+    'goonk:adibou',
+    'goonk:adibouRoyal',
+  ])
+  for (const creature of creatures) {
+    const option = page.locator('.recruit-variants [data-variant]').filter({
+      has: page.locator(`[data-creature-portrait="${creature.id}"]`),
+    })
+    await option.tap()
+    await wait(
+      (creatureId) => goonkMobileState.recruitUnit.id === creatureId,
+      creature.id,
+    )
+    assert.equal(await option.getAttribute('aria-pressed'), 'true')
+    assert(
+      await page
+        .locator(`[data-preview-creature="${creature.id}"]`)
+        .isVisible(),
+    )
+  }
+  const quantity = await page.locator('#recruit-number').boundingBox()
+  const actions = await page.locator('.ui-recruit-actions').boundingBox()
+  assert(quantity && actions)
+  assert(quantity.width >= 48 && quantity.height >= 48)
+  assert(quantity.y + quantity.height <= actions.y + 1)
+  await page.locator('[data-ui=cancel-recruit]').filter({ visible: true }).tap()
+  await wait(() => goonkMobileState.mode === 'town')
+  await page
+    .locator('.creature-presentation .recruit-variants')
+    .waitFor({ state: 'detached' })
+  assert.deepEqual(
+    await page.evaluate(() => goonkMobileState.resources),
+    resources,
+  )
+}
+
 try {
   await openTown()
   const guildState = () =>
@@ -139,18 +200,20 @@ try {
     ),
   )
   assert.deepEqual(result.tavern, initial.tavern)
+  await verifyRecruitment(result.resources)
   assert.deepEqual(errors, [])
   console.log(
     'PASS',
     engine,
-    'native town construction, exact cost once, built tavern unchanged',
+    'native construction charged once and evolution browsing left resources intact',
   )
 } catch (error) {
   console.error(
     await page.evaluate(() => ({
-      state: goonkMobileState?.mode,
-      selected: goonkMobileState?.selectedMap,
+      state: window.goonkMobileState?.mode,
+      selected: window.goonkMobileState?.selectedMap,
       nav: document.querySelector('.mobile-nav')?.innerText,
+      url: location.href,
     })),
   )
   throw error
