@@ -1,19 +1,241 @@
-import{chromium}from'playwright-core';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';
-const fixture=execFileSync('python3',['-c',`import zipfile,json,io
-out=io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap')as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED)as dst:
- for name in src.namelist():
-  data=src.read(name)
-  if name=='objects.json':
-   objects=json.loads(data)
-   for o in objects:
-    if o.get('instanceName')=='goonkHero':o['options']['artifacts']={'rightHand':'core:centaurAxe','spellbook':'core:spellBook'}
-   data=json.dumps(objects).encode()
-  dst.writestr(name,data)
-print('',end='')
-import sys
-sys.stdout.buffer.write(out.getvalue())`]);
-const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(120000);const wait=f=>p.waitForFunction(f,null,{timeout:120000}),cmd=(...a)=>p.evaluate(a=>Module._vcmiMobileCommand(...a),[...a,...Array(6-a.length).fill(0)]);
-try{await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8783')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');console.log('Native engine ready');await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/000-Goonk.vmap',new Uint8Array(bytes)),[...fixture]);await cmd(20,1);await wait(()=>goonkMobileState.maps?.some(m=>m.name.startsWith('000')));await cmd(24,await p.evaluate(()=>goonkMobileState.maps.find(m=>m.name.startsWith('000')).index));await p.waitForTimeout(300);await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);await p.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.slots.length===19);console.log('Native hero page ready');const start=await p.evaluate(()=>goonkMobileState.heroWindow),weapon=start.slots.find(a=>a.slot===3);assert(weapon?.name);const attack=start.primarySkills[0];await p.locator('[data-hero-slot="3"]').tap();await p.locator('[data-hero-move]').tap();await wait(()=>!!goonkMobileState.heroWindow?.picked);await p.locator('[data-hero-tab=backpack]').tap();const empty=await p.evaluate(()=>goonkMobileState.heroWindow.backpack.find(a=>!a.name&&a.allowed).slot);await p.locator('[data-hero-slot="'+empty+'"]').tap();await wait(()=>!goonkMobileState.heroWindow?.picked&&goonkMobileState.heroWindow?.backpack.some(a=>a.name));assert.equal(await p.evaluate(()=>goonkMobileState.heroWindow.primarySkills[0]),attack-2);console.log('PASS native equipment to backpack, exact attack bonus removed');
-const bagItem=await p.evaluate(()=>goonkMobileState.heroWindow.backpack.find(a=>a.name).slot);await p.locator('[data-hero-slot="'+bagItem+'"]').tap();await p.locator('[data-hero-move]').tap();await wait(()=>!!goonkMobileState.heroWindow?.picked);await p.locator('[data-hero-tab=worn]').tap();await p.locator('[data-hero-slot="3"]').tap();await wait(()=>!goonkMobileState.heroWindow?.picked&&!!goonkMobileState.heroWindow?.slots.find(a=>a.slot===3)?.name);assert.equal(await p.evaluate(()=>goonkMobileState.heroWindow.primarySkills[0]),attack);await p.locator('[data-hero-slot="3"]').tap();await p.locator('[data-hero-move]').tap();await wait(()=>!!goonkMobileState.heroWindow?.picked);await p.locator('[data-hero-cancel]').tap();await wait(()=>!goonkMobileState.heroWindow?.picked);assert.equal(await p.evaluate(()=>goonkMobileState.heroWindow.primarySkills[0]),attack);console.log('PASS native re-equip and cancel keep the artifact and restore bonuses');
-await p.setViewportSize({width:844,height:390});await p.waitForTimeout(180);await p.screenshot({path:'/private/tmp/hero-equipment-native-landscape.png'});await p.setViewportSize({width:390,height:844});await p.waitForTimeout(180);await p.screenshot({path:'/private/tmp/hero-equipment-native-portrait.png'});await p.locator('[data-hero-classic]').tap();assert(await p.locator('#mobile-scene').isVisible());await p.locator('[data-ui=hero-mobile]').tap();await p.locator('[data-hero-close]').tap();await wait(()=>goonkMobileState.mode==='map');assert.deepEqual(errors,[]);console.log('PASS native Back returns to the running game');}catch(e){console.log('STATE',JSON.stringify(await p.evaluate(()=>({mode:window.goonkMobileState?.mode,hero:window.goonkMobileState?.heroWindow}))));throw e;}finally{await b.close();}
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { chromium } from 'playwright-core'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const fixture = execFileSync('python3', [
+  '-c',
+  `import io, json, sys, zipfile
+out = io.BytesIO()
+with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as target:
+ for name in source.namelist():
+  data = source.read(name)
+  if name == 'header.json':
+   header = json.loads(data)
+   header['name'] = 'Hero equipment fixture'
+   data = json.dumps(header).encode()
+  if name == 'objects.json':
+   objects = json.loads(data)
+   hero = next(obj for obj in objects if obj.get('instanceName') == 'goonkHero')
+   hero['options']['artifacts'] = {'rightHand': 'core:centaurAxe', 'spellbook': 'core:spellBook'}
+   data = json.dumps(objects).encode()
+  target.writestr(name, data)
+sys.stdout.buffer.write(out.getvalue())`,
+])
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
+  args: ['--no-sandbox'],
+})
+const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
+const language = process.env.UI_LANGUAGE === 'fr' ? 'fr' : 'en'
+const capturePrefix = `/private/tmp/hero-equipment-native${language === 'fr' ? '-fr' : ''}`
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const page = await browser.newPage({ viewport: portrait, hasTouch: true })
+const errors = []
+page.on('pageerror', (error) => errors.push(error.message))
+page.setDefaultTimeout(15000)
+
+const wait = (predicate, argument) =>
+  page.waitForFunction(predicate, argument, { timeout: 120000 })
+const attack = () =>
+  page.evaluate(() => goonkMobileState.heroWindow.primarySkills[0])
+const slot = (number) => page.locator(`[data-hero-slot="${number}"]`)
+
+async function selectHeroSection(section) {
+  const button = page.locator(
+    section === 'classic'
+      ? '[data-hero-classic]'
+      : `[data-hero-tab="${section}"]`,
+  )
+  if (await button.isVisible()) {
+    await button.tap()
+    return
+  }
+  const sectionSelect = page.locator('.hero-bag-tabs .MuiSelect-select')
+  if (await sectionSelect.isVisible()) {
+    await sectionSelect.tap()
+    await page.locator(`.MuiMenuItem-root[data-value="${section}"]`).tap()
+    return
+  }
+  await page.locator('.mobile-top>[data-ui-hero-tabs]').tap()
+  await page.locator(`[data-ui-hero-tab="${section}"]`).tap()
+}
+
+try {
+  await page.addInitScript(
+    ({ encodedMap, language }) => {
+      localStorage.setItem('heroes-goonk.language', language)
+      let configuredModule
+      Object.defineProperty(window, 'Module', {
+        configurable: true,
+        get: () => configuredModule,
+        set: (module) => {
+          configuredModule = module
+          let callMain
+          Object.defineProperty(module, 'callMain', {
+            configurable: true,
+            set: (run) => {
+              callMain = run
+            },
+            get: () =>
+              function (...args) {
+                module.FS.writeFile(
+                  '/home/web_user/.local/share/vcmi/Maps/HeroEquipmentFixture.vmap',
+                  Uint8Array.from(atob(encodedMap), (character) =>
+                    character.charCodeAt(0),
+                  ),
+                )
+                return callMain.apply(module, args)
+              },
+          })
+        },
+      })
+    },
+    { encodedMap: fixture.toString('base64'), language },
+  )
+  await silenceTestAudio(page)
+  await page.goto(`${origin}/game.html?mobile=1`)
+  await wait(
+    () =>
+      window.goonkMobileState?.mode === 'menu' &&
+      window.goonkSessionRecovery?.phase === 'done',
+  )
+  await page.evaluate(() => Module._vcmiMobileCommand(20, 1, 0, 0, 0, 0))
+  await wait(
+    () =>
+      !goonkMobileState.mapsLoading &&
+      goonkMobileState.maps?.some(
+        (map) => map.name === 'Hero equipment fixture',
+      ),
+  )
+  const mapIndex = await page.evaluate(
+    () =>
+      goonkMobileState.maps.find((map) => map.name === 'Hero equipment fixture')
+        .index,
+  )
+  await page
+    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
+    .tap()
+  await page.locator(`.lobby-picker [data-choice-value="${mapIndex}"]`).tap()
+  await wait(
+    () =>
+      goonkMobileState.selectedMap === 'Hero equipment fixture' &&
+      goonkMobileState.lobbyReady,
+  )
+  await page.locator('.lobby-footer [data-ui=begin]').tap()
+  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
+  await page.locator('[data-ui=heroes]').tap()
+  await wait(
+    () =>
+      goonkMobileState.mode === 'hero' &&
+      goonkMobileState.heroWindow?.slots.length === 19,
+  )
+  if (
+    (await page
+      .locator('.hero-equipment-page')
+      .getAttribute('data-inventory')) !== 'worn'
+  ) {
+    await selectHeroSection('worn')
+  }
+
+  const startingAttack = await attack()
+  const weapon = await page.evaluate(() =>
+    goonkMobileState.heroWindow.slots.find((item) => item.slot === 3),
+  )
+  assert(weapon?.name)
+  await slot(3).tap()
+  await page.locator('[data-hero-move]').tap()
+  await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
+  await selectHeroSection('backpack')
+  const emptySlot = await page.evaluate(
+    () =>
+      goonkMobileState.heroWindow.backpack.find(
+        (item) => !item.name && item.allowed,
+      ).slot,
+  )
+  await slot(emptySlot).tap()
+  await wait(
+    (index) =>
+      !goonkMobileState.heroWindow?.picked &&
+      goonkMobileState.heroWindow?.backpack.some(
+        (item) => item.slot === index && item.name,
+      ),
+    emptySlot,
+  )
+  assert.equal(await attack(), startingAttack - 2)
+
+  await slot(emptySlot).tap()
+  await page.locator('[data-hero-move]').tap()
+  await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
+  await selectHeroSection('worn')
+  await slot(3).tap()
+  await wait(
+    () =>
+      !goonkMobileState.heroWindow?.picked &&
+      goonkMobileState.heroWindow?.slots.some(
+        (item) => item.slot === 3 && item.name,
+      ),
+  )
+  assert.equal(await attack(), startingAttack)
+  await slot(3).tap()
+  await page.locator('[data-hero-move]').tap()
+  await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
+  await page.locator('[data-hero-cancel]').tap()
+  await wait(() => !goonkMobileState.heroWindow?.picked)
+  assert.equal(await attack(), startingAttack)
+
+  for (const [label, viewport] of [
+    ['landscape', landscape],
+    ['portrait', portrait],
+  ]) {
+    await page.setViewportSize(viewport)
+    await wait(({ width, height }) => {
+      const app = document.querySelector('#mobile-app')
+      return (
+        Math.abs(app.clientWidth - width) < 2 &&
+        Math.abs(app.clientHeight - height) < 2
+      )
+    }, viewport)
+    await page.screenshot({
+      path: `${capturePrefix}-${label}.png`,
+    })
+    await selectHeroSection('classic')
+    const scene = page.locator('#mobile-scene')
+    await scene.waitFor({ state: 'visible' })
+    const mobileView = page.locator('[data-ui=hero-mobile]')
+    const buttonBounds = await mobileView.boundingBox()
+    const sceneBounds = await scene.boundingBox()
+    assert(
+      buttonBounds && sceneBounds,
+      `${label} classic view keeps its mobile switch visible`,
+    )
+    assert(buttonBounds.height >= 48 && buttonBounds.width >= 48)
+    assert.equal(
+      (await mobileView.textContent()).trim(),
+      language === 'fr' ? 'Vue mobile' : 'Mobile view',
+    )
+    assert(buttonBounds.x + buttonBounds.width <= viewport.width + 1)
+    assert(buttonBounds.y + buttonBounds.height <= viewport.height + 1)
+    if (label === 'portrait')
+      assert(buttonBounds.y >= sceneBounds.y + sceneBounds.height - 1)
+    await page.screenshot({
+      path: `${capturePrefix}-classic-${label}.png`,
+    })
+    await mobileView.tap()
+    await page.locator('.hero-equipment-page').waitFor({ state: 'visible' })
+  }
+  await page
+    .locator(
+      '[data-hero-close]:visible, [data-ui-hero-close]:visible, .ui-modal-rail-chrome [data-ui-rail-close]:visible',
+    )
+    .tap()
+  await wait(() => goonkMobileState.mode === 'map')
+  assert.deepEqual(errors, [])
+  console.log(
+    'PASS native artifact transfer, attack bonus, cancel and return to the map',
+  )
+} finally {
+  await browser.close()
+}

@@ -227,3 +227,29 @@
  #mobile-viewport #mobile-app .ui-hero-navigation .hero-commander-art>:is(img,canvas){grid-area:1/1;width:24px;height:24px;object-fit:contain}
  #mobile-viewport #mobile-app .ui-hero-navigation .hero-commander-art>[hidden]{display:none}
 }
+@layer ui-composition {
+ #mobile-viewport #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-top>.hero-mobile-switch {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:48px;
+  z-index:6;
+ }
+ @container goonk-viewport (orientation:portrait) {
+  #mobile-app[data-mode=hero][data-hero-view=classic] {
+   grid-template-rows:auto minmax(0,1fr) calc(64px + var(--safe-bottom));
+  }
+  #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-top>.hero-mobile-switch {
+   position:fixed;
+   inset-inline:8px;
+   bottom:calc(8px + var(--safe-bottom));
+  }
+ }
+ @container goonk-viewport (orientation:landscape) {
+  #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-top>.hero-mobile-switch {
+   position:fixed;
+   inset-inline-end:8px;
+   top:calc(var(--mobile-top-height,56px) + 8px);
+  }
+ }
+}

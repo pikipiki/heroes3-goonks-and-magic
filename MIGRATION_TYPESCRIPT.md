@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 938 tests, politique des scripts d’aperçu Netlify |
+| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 938 tests, aperçu Netlify et retour depuis la vue classique du héros |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,80 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09 et G5, démarrage du Deploy Preview Netlify |
-| Prochaine action | Vérifier le démarrage du Deploy Preview après correction de la politique des scripts. Poursuivre les cas résiduels de `web/mobile.mjs`, de l’équipement et des adaptateurs, puis la mesure des personnages pour G2 |
+| Responsable actif | Codex, 5 décembre 2026, P01-09, vue classique du héros et vérification de publication |
+| Prochaine action | Poursuivre la caractérisation du mobile, de l’équipement et des adaptateurs. Mesurer les personnages sur les surfaces résiduelles de G2. Vérifier les publications Pages sur les commits en attente |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
@@ -91,6 +91,7 @@ Garder un seul agent rédacteur par lot. À la fin de P01 et du pilote P02, rele
 - [Plan complet et critères de sortie](docs/typescript-migration/plan.md) : stratégie, lots, tests, risques, retour arrière.
 - [Inventaire initial](docs/typescript-migration/inventory-baseline.csv) : tous les `.mjs` et `.jsx` suivis à la base indiquée, avec empreintes ; les catégories restent à qualifier en P01.
 - [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) : Modern Web Guidance, Google/Airbnb, absence de useEffect, retrait DOM, couverture 100 %, Vitest, Storybook, Playwright et Netlify.
+- [Publication et aperçus P01-06](docs/typescript-migration/lots/P01-06.md) : contrôles bloquants Pages et démarrage Netlify dans les deux navigateurs.
 - [Évaluation du backend et DDD](docs/typescript-migration/backend-assessment.md) : constats, frontières et lots B00 à B06.
 - [Empreintes de goonk-country](docs/typescript-migration/reference-goonk-country.json) : référence exacte et périmètre lu.
 - [Commentaires, ADR et ratchet](docs/typescript-migration/comment-policy.md) : catégories, skill delete-comment et contrôle CI.
