@@ -1,5 +1,24 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
-import { constructionScreenCases } from './town-construction-screen-cases.mjs'
+import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
+import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
+
+export const supplementalScreenSuites = {
+  construction: constructionScreenCases,
+  campaigns: campaignScreenCases,
+}
+
+const supplementalAssertions = new Map([
+  ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
+  ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
+])
+
+export function isSupplementalScreen(screen) {
+  return supplementalAssertions.has(screen)
+}
+
+export async function assertSupplementalScreen(page, screen, language) {
+  await supplementalAssertions.get(screen)?.(page, screen, language)
+}
 
 export const matrixViewports = {
   phone: [
@@ -75,8 +94,8 @@ export function matrixCasesFor(format, selection) {
   const requested = selection?.split(',')
   const cases = format === 'desktop'
     ? [['hosted-home', { mode: 'menu', day: 0 }, '#game-menu-toggle']]
-    : requested?.some((screen) => screen.startsWith('town-construction-'))
-      ? [...screenCases, ...constructionScreenCases]
+    : requested
+      ? [...screenCases, ...Object.values(supplementalScreenSuites).flat()]
       : screenCases
   return selection ? cases.filter(([screen]) => requested.includes(screen)) : cases
 }

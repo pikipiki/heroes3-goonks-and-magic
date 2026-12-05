@@ -3,8 +3,10 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { matrixViewports } from '../../work/browser-tests/material-screen-cases.mjs'
-import { constructionScreenCases } from '../../work/browser-tests/town-construction-screen-cases.mjs'
+import {
+  matrixViewports,
+  supplementalScreenSuites,
+} from '../../work/browser-tests/material-screen-cases.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -70,16 +72,14 @@ const [referenceRoot, outputRoot, suite = 'gameplay'] = process.argv.slice(2)
 if (
   !referenceRoot ||
   !outputRoot ||
-  !['gameplay', 'construction'].includes(suite)
+  (suite !== 'gameplay' && !Object.hasOwn(supplementalScreenSuites, suite))
 ) {
   throw new Error(
-    'Usage: compare-screen-matrix.mjs <reference checkout> <output> [gameplay|construction]',
+    'Usage: compare-screen-matrix.mjs <reference checkout> <output> [gameplay|construction|campaigns]',
   )
 }
 const screens =
-  suite === 'construction'
-    ? constructionScreenCases.map(([screen]) => screen)
-    : mobileScreens
+  supplementalScreenSuites[suite]?.map(([screen]) => screen) ?? mobileScreens
 const formats = {
   phone: { widths: matrixViewports.phone.map(({ width }) => width), screens },
   tablet: { widths: matrixViewports.tablet.map(({ width }) => width), screens },

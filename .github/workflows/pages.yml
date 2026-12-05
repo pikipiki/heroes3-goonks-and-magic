@@ -107,6 +107,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
           if-no-files-found: ignore
       - name: Compare army upgrade and town construction layouts
+        id: army-layouts
         timeout-minutes: 12
         env:
           ARMY_QUOTE_REFERENCE: dd7ec3d67c213c6366cf588eb54408c7828942f0
@@ -122,6 +123,7 @@ jobs:
           )
           node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
+          printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload army upgrade quote visual comparisons
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -135,6 +137,18 @@ jobs:
         with:
           name: town-construction-visual-comparison
           path: ${{ runner.temp }}/goonk-town-construction-comparison
+          if-no-files-found: ignore
+      - name: Compare campaign catalogue and score layouts
+        timeout-minutes: 8
+        env:
+          CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
+      - name: Upload campaign visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-visual-comparison
+          path: ${{ runner.temp }}/goonk-campaign-comparison
           if-no-files-found: ignore
       - name: Compare session recovery layouts
         timeout-minutes: 8

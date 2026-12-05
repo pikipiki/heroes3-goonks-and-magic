@@ -1,5 +1,5 @@
 import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
-import { showTownConstructionScreen } from './town-construction-screen-cases.mjs'
+import { assertSupplementalScreen, isSupplementalScreen } from './material-screen-cases.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
@@ -25,7 +25,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  await p.setViewportSize(viewport);
  await loadMatrixFixture(p,fixtureUrl,language);
  for(const entry of matrixCases){
-  const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-'),isolatedScreen=isolatedWeeklyRoster||entry[0].startsWith('town-construction-');
+  const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-'),isolatedScreen=isolatedWeeklyRoster||isSupplementalScreen(entry[0]);
   if(isolatedScreen){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language,isolatedWeeklyRoster?undefined:{waitUntil:'commit'});}
   if(entry[0].startsWith('town-army-')){const close=p.locator('.mobile-sheet [data-ui=close-sheet]:visible');if(await close.count())await close.tap();}
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
@@ -68,7 +68,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(stableMenu)await assertTownServiceScreen(p,entry[0]);
    await showTownArmyScreen(p,entry[0]);
-   await showTownConstructionScreen(p,entry[0]);
+   await assertSupplementalScreen(p,entry[0],language);
    if(entry[0]==='hosted-home'){
     const hostedAction=p.locator('#game-menu [data-menu=hosted-match]');
     await hostedAction.waitFor({state:'visible'});
