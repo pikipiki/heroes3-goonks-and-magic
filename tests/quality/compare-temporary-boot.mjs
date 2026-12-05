@@ -5,6 +5,11 @@ import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import {
+  assertInstallResult,
+  beginInstallFixture,
+  showInstallPhase,
+} from './boot-install-fixture.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -19,7 +24,13 @@ if (!referenceRoot || !packagedRoot || !outputRoot) {
 const reference = resolve(referenceRoot)
 const site = resolve(packagedRoot)
 const output = resolve(outputRoot)
-const phases = ['engine', 'download', 'ready', 'failure']
+const temporaryPhases = ['engine', 'download', 'ready', 'failure']
+const installPhases = [
+  'install-download',
+  'install-ready',
+  'install-storage-quota',
+  'install-catalogue-error',
+]
 const viewports = [
   { width: 320, height: 568 },
   { width: 844, height: 390 },
@@ -87,11 +98,16 @@ async function capture(browser, source, viewport, phase) {
   })
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  const installation = installPhases.includes(phase)
+  let releaseDownload
   try {
     await silenceTestAudio(page)
     await serveFixture(page, source)
+    if (installation)
+      releaseDownload = await beginInstallFixture(page, origin, phase)
     await page.goto(origin + '/fixture')
-    await showPhase(page, phase)
+    if (installation) await showInstallPhase(page, phase)
+    else await showPhase(page, phase)
     const spinner = page.locator('#spinner')
     const notice = page.locator('.temporary-boot-ready')
     if (phase === 'ready') {
@@ -100,7 +116,8 @@ async function capture(browser, source, viewport, phase) {
       assert(await spinner.isHidden())
     } else {
       assert(await spinner.isVisible())
-      if (source === site) assert.equal(await notice.count(), 0)
+      if (source === site && !installation)
+        assert.equal(await notice.count(), 0)
       if (phase === 'failure')
         assert(
           await page.getByRole('button', { name: 'Réessayer' }).isVisible(),
@@ -114,6 +131,10 @@ async function capture(browser, source, viewport, phase) {
       animations: 'disabled',
       caret: 'hide',
     })
+    if (installation) {
+      releaseDownload()
+      await assertInstallResult(page, phase)
+    }
     if (phase === 'ready') {
       if (source === site)
         await page.evaluate(() => window.goonkTemporaryBoot.ready())
@@ -128,6 +149,7 @@ async function capture(browser, source, viewport, phase) {
     assert.deepEqual(errors, [])
     return screenshot
   } finally {
+    releaseDownload?.()
     await page.close()
   }
 }
@@ -138,7 +160,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
   const browser = await engine.launch({ headless: true })
   try {
     for (const viewport of viewports) {
-      for (const phase of phases) {
+      for (const phase of [...temporaryPhases, ...installPhases]) {
         const key = `${name}-${viewport.width}-${phase}`
         const expected = await capture(browser, reference, viewport, phase)
         const actual = await capture(browser, site, viewport, phase)
@@ -160,6 +182,6 @@ await writeFile(
 )
 const differences = results.filter(({ changedPixels }) => changedPixels > 0)
 console.log(
-  `${results.length} temporary boot comparisons, ${differences.length} differences.`,
+  `${results.length} startup and installation comparisons, ${differences.length} differences.`,
 )
 assert.deepEqual(differences, [])

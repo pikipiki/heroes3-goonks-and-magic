@@ -177,6 +177,31 @@ it('renders the hire army in French and queues one henchman action per revision'
   )
 })
 
+it('keeps a hireable hero’s artifacts read-only then uses the hired hero’s backpack', () => {
+  const { equipment, panel, tab, command } = mountEquipment('en')
+  const ring = { slot: 19, name: 'Ring', allowed: true }
+  const hiredHero = { owned: true, backpack: [ring] }
+  const hireableHero = { ...hiredHero, owned: false }
+  const ringSlot = () => panel.querySelector('[data-hero-slot="19"]')
+  const move = () => panel.querySelector('[data-hero-move]')
+  equipment.update(armyState([], hireableHero))
+  tab('backpack')
+  ringSlot().click()
+  expect(panel.querySelector('.hero-artifact-description').textContent).toBe(
+    'Select an item to read its effects.',
+  )
+  expect(move()).toBeNull()
+  expect(command).not.toHaveBeenCalled()
+
+  equipment.update(armyState([], hiredHero))
+  expect(panel.querySelector('.hero-artifact-description').textContent).toBe(
+    'Select an item to read its effects or move it.',
+  )
+  expect(move().disabled).toBe(false)
+  move().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(62, ring.slot)
+})
+
 it.each([
   ['fr', 'Donner la bannière portée'],
   ['en', 'Give held banner'],
