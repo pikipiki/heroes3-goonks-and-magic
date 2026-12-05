@@ -60,6 +60,34 @@ it('reorders a locked garrison internally without donating its creatures', () =>
   expect(command).toHaveBeenCalledOnce()
 })
 
+it('keeps an empty split amount invalid after the destination army updates', () => {
+  const state = heroExchangeState()
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  click('[data-exchange-tab="troops"]')
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  click('.exchange-actions-menu [data-exchange-split]')
+  slot(1, 1).click()
+  const quantity = select('[data-exchange-quantity]')
+  expect(Number(quantity.value)).toBeGreaterThan(0)
+  quantity.value = ''
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+
+  const updated = structuredClone(state)
+  updated.heroExchange.heroes[1].army.slots[0].count += 1
+  exchange.update(updated)
+  expect(select('[data-exchange-quantity]').value).toBe('')
+  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  click('[data-exchange-confirm]')
+  expect(command).not.toHaveBeenCalled()
+
+  click('[data-exchange-qty-delta="1"]')
+  expect(select('[data-exchange-quantity]').value).toBe('1')
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 1, 1)
+})
+
 it('allows a donation when an allied army makes room without swapping its units', () => {
   const state = heroExchangeState()
   state.heroExchange.heroes[0].army.slots[1] = {

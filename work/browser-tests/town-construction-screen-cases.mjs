@@ -46,6 +46,7 @@ export const constructionScreenCases = [
   ['town-construction-prerequisite', town],
   ['town-construction-prerequisite-ready', town],
   ['town-construction-unaffordable', limitedTown],
+  ['town-construction-project-progress', town],
 ]
 
 async function showRequiredBuilding(
@@ -76,6 +77,59 @@ async function showRequiredBuilding(
     requiredName,
   )
   assert(await menu.page().locator('[data-building-action]').isEnabled())
+}
+
+async function showProjectProgress(page, menu, available, locked, action) {
+  await showRequiredBuilding(menu, available, locked, true)
+  await action.tap()
+  await page.waitForFunction(
+    ({ nestId, royalNestId }) => {
+      const snapshot = window.goonkMobileState
+      if (
+        snapshot.buildings.some(
+          (building) => building.id === nestId && building.built,
+        )
+      )
+        return true
+      const buildings = snapshot.buildings.map((building) => {
+        if (building.id === nestId)
+          return { ...building, allowed: false, built: true, state: 4 }
+        if (building.id === royalNestId)
+          return {
+            ...building,
+            allowed: false,
+            state: 5,
+            missingPrerequisites: [],
+          }
+        return building
+      })
+      window.dispatchEvent(
+        new CustomEvent('goonk-state', { detail: { ...snapshot, buildings } }),
+      )
+      return false
+    },
+    { nestId: nest.id, royalNestId: royalNest.id },
+  )
+  await menu.waitFor({ state: 'hidden' })
+  await page.locator('.mobile-nav [data-ui=build]:visible').tap()
+  const project = menu.locator('.building-project')
+  const summary = project.locator('[data-ui-accordion-summary]')
+  await summary.waitFor()
+  if ((await summary.getAttribute('aria-expanded')) !== 'true')
+    await summary.tap()
+  await project
+    .locator(`.Mui-completed [data-building-project-step="${nest.id}"]`)
+    .waitFor()
+  await project
+    .locator(
+      `[aria-current="step"][data-building-project-step="${royalNest.id}"]`,
+    )
+    .waitFor()
+  assert(await action.isDisabled())
+  assert.deepEqual(
+    await page.evaluate(() => calls.map((command) => command.slice(0, 2))),
+    [[8, nest.id]],
+  )
 }
 
 export async function showTownConstructionScreen(page, screen) {
@@ -117,6 +171,8 @@ export async function showTownConstructionScreen(page, screen) {
       locked,
       screen === 'town-construction-prerequisite-ready',
     )
+  } else if (screen === 'town-construction-project-progress') {
+    await showProjectProgress(page, menu, available, locked, action)
   } else {
     await locked.tap()
     await action.waitFor()
@@ -124,7 +180,8 @@ export async function showTownConstructionScreen(page, screen) {
     assert(await menu.locator('.building-reason').isVisible())
   }
 
-  assert.deepEqual(await page.evaluate(() => window.calls), [])
+  if (screen !== 'town-construction-project-progress')
+    assert.deepEqual(await page.evaluate(() => window.calls), [])
   await page.evaluate(async () => {
     await Promise.all(
       [...document.images].map((image) => image.decode().catch(() => {})),

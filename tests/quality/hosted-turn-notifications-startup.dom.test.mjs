@@ -5,6 +5,7 @@ import {
   createMockRuntime,
   defaultEndpoint,
   defaultPool,
+  dispatchEngineState,
   flushAsync,
   installDomStubs,
   jsonResponse,
@@ -28,6 +29,7 @@ afterEach(() => {
   mounted?.controller.dispose()
   mounted = undefined
   delete window.Module
+  delete window.goonkGameMenuState
   installScreenComponents().dispose()
   document.body.replaceChildren()
   vi.clearAllTimers()
@@ -126,6 +128,83 @@ it('ignores a playable match response after the player closes the join panel', a
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+  expect(localStorage.getItem(storageKey)).toBeNull()
+})
+
+it('abandons a native reconnect when the player leaves during its first retry', async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValue(
+      jsonResponse({ matchId, playable: true, name: 'Retry game' }),
+    )
+  vi.stubGlobal('fetch', fetchMock)
+  const { runtime } = createMockRuntime((listeners) => listeners.close?.())
+  window.Module = runtime
+  dispatchEngineState({ sessionState: 0 })
+  mounted = mountHosted({ language: 'en', poolEndpoint: '' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(container.querySelector('[data-code-kind="personal"]'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  controller.activate(container.querySelector('[data-hosted-play]'))
+  await flushAsync()
+  expect(container.querySelector('.hosted-match-loading').textContent).toBe(
+    'Retrying the connection…',
+  )
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+
+  controller.dispose()
+  container.remove()
+  await flushAsync(1000)
+
+  expect(fetchMock).toHaveBeenCalledOnce()
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(onJoining).not.toHaveBeenCalled()
+  expect(localStorage.getItem(storageKey)).toBeNull()
+})
+
+it('reports a French native connection failure after the engine has time to disconnect', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi
+      .fn()
+      .mockResolvedValue(
+        jsonResponse({ matchId, playable: true, name: 'Retry game' }),
+      ),
+  )
+  let attempts = 0
+  const { runtime } = createMockRuntime((listeners) => {
+    attempts += 1
+    dispatchEngineState({ sessionState: attempts === 1 ? 0 : 2 })
+    listeners.error?.()
+  })
+  window.Module = runtime
+  mounted = mountHosted({ language: 'fr', poolEndpoint: '' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  controller.activate(container.querySelector('[data-code-kind="personal"]'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  const join = container.querySelector('[data-hosted-play]')
+  controller.activate(join)
+  await flushAsync(300)
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
+  expect(join.disabled).toBe(true)
+  expect(container.textContent).not.toContain(
+    'La connexion à la partie a été interrompue',
+  )
+
+  dispatchEngineState({ sessionState: 0 })
+  await flushAsync(1000)
+  expect(container.textContent).toContain(
+    'La connexion à la partie a été interrompue. Réessaie.',
+  )
+  expect(join.disabled).toBe(false)
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
   expect(onJoining).not.toHaveBeenCalled()
   expect(localStorage.getItem(storageKey)).toBeNull()
 })
