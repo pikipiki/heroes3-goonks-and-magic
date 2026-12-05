@@ -224,6 +224,10 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     await activeHeading.evaluate(heading=>heading.focus({preventScroll:true}));
    }
    await p.mouse.move(0,0);
+   if(entry[0]==='recruit'||entry[0]==='recruit-single')await p.locator('.recruitment-view .MuiSlider-root:visible').evaluate(async slider=>{
+    const animations=slider.getAnimations({subtree:true}).filter(animation=>Number.isFinite(animation.effect?.getComputedTiming().endTime));
+    await Promise.allSettled(animations.map(animation=>animation.finished));
+   });
    await p.evaluate(async focusedHeading=>{
     const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
     window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));

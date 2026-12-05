@@ -208,6 +208,7 @@ it.each([
     language: 'en',
     presence: '0/2 players connected · 1 AI',
     remove: 'Delete game from server',
+    finalResponse: new Response(null, { status: 204 }),
     outcomes: [
       'A player is connected. The game has been kept.',
       'Only the creator can delete this game.',
@@ -220,6 +221,7 @@ it.each([
     language: 'fr',
     presence: '0/2 joueurs connectés · 1 ordinateur',
     remove: 'Supprimer la partie du serveur',
+    finalResponse: jsonResponse({ error: 'match-not-found' }, 404),
     outcomes: [
       'Un joueur est connecté. La partie a été conservée.',
       'Seul le créateur peut supprimer cette partie.',
@@ -233,7 +235,13 @@ it.each([
   verifyServerDeletion,
 )
 
-async function verifyServerDeletion({ language, presence, remove, outcomes }) {
+async function verifyServerDeletion({
+  language,
+  presence,
+  remove,
+  outcomes,
+  finalResponse,
+}) {
   const savedSeat = {
     endpoint: defaultPool,
     matchId,
@@ -246,7 +254,7 @@ async function verifyServerDeletion({ language, presence, remove, outcomes }) {
     () => Promise.resolve(jsonResponse({}, 403)),
     () => Promise.resolve(jsonResponse({}, 500)),
     () => Promise.reject(new Error('offline')),
-    () => Promise.resolve(jsonResponse({ error: 'match-not-found' }, 404)),
+    () => Promise.resolve(finalResponse),
   ]
   let deleteIndex = 0
   const fetchMock = vi.fn((url, options = {}) => {

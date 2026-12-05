@@ -18,6 +18,8 @@ const mobileScreens = [
   'spellbook-readonly',
   'exchange',
   'hall',
+  'recruit',
+  'recruit-single',
   'mage-guild',
   'blacksmith',
 ]
