@@ -38,6 +38,8 @@ Cinq sources exécutables de l’inventaire initial restent sous le seuil. `src/
 
 Depuis `c2648ad6`, `work/browser-tests/static-server.mjs` sert le build empaqueté au parcours bloquant Pages. Il rejoint le périmètre actif de l’outillage en complément des trois scripts classés à la base. Les deux tests Vitest couvrent ses quatre métriques à 100 %. Le bilan de la table d’inventaire conserve les catégories de la base initiale.
 
+Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient au périmètre des tests actifs P09. Il vérifie le contrat du panneau d’armée sur le paquet public. Le harnais `army-bulk-native-e2e.mjs` et son empreinte restent rattachés aux preuves historiques.
+
 ### Ponts moteur JavaScript, workers et points d’entrée HTML
 
 | Chemin | Catégorie | Traitement |

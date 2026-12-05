@@ -91,6 +91,25 @@ it.each([
   )
 })
 
+it.each([
+  ['en', 'No compatible slot on the other hero.'],
+  ['fr', 'Aucun emplacement compatible chez l’autre héros.'],
+])(
+  'keeps an artifact in place when no destination is compatible (%s)',
+  (language, message) => {
+    const state = heroExchangeState()
+    state.heroExchange.heroes[0].slots[0].destinations = []
+    const { select, slot, click, command } = mountExchange(state, language)
+
+    slot(0, 3).click()
+    expect(select('.exchange-summary').textContent).toContain(message)
+    expect(select('[data-exchange-confirm]').disabled).toBe(true)
+    expect(slot(1, 3)).toBeNull()
+    click('[data-exchange-confirm]')
+    expect(command).not.toHaveBeenCalled()
+  },
+)
+
 it('renders English garrison, non-joining troopsOnly and ally donation constraints', () => {
   const garrisonState = heroExchangeState({
     troopsOnly: true,

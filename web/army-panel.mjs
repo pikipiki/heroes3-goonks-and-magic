@@ -34,7 +34,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   moreMenu.list.append(...actions.slice().reverse());
  }else tools.append(...actions);
  if(onBack){const back=createUIElement('button');back.type='button';back.className='army-back back-button';back.textContent=fr?'Retour':'Back';bindPress(back,onBack);tools.append(back);}dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
- let selection=null,pending=false,pendingTimer=null;const buttons=[];
+ let selection=null,pending=false,pendingTimer=null;const buttons=[],rosterByArmyId=new Map();
  const unlockControls=()=>{
   if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}
   pending=false;
@@ -50,6 +50,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
  split.addEventListener('change',()=>{amount.disabled=!split.checked||!selection||selection.unit.count<2;});
  for(const army of armies){
   const section=document.createElement('section');section.className='army-roster';section.setAttribute('aria-label',army.name);
+  rosterByArmyId.set(army.id,section);
   const heading=document.createElement('h3');heading.textContent=army.name;
   const grid=document.createElement('div');grid.className='army-grid';section.append(heading,grid);rosters.append(section);
   const destination=army;const source=armies.find(other=>other.id!==army.id);
@@ -82,11 +83,11 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   armies=nextArmies;unlockControls();
   split.disabled=false;amount.disabled=false;
   for(const army of armies){
-   const section=rosters.querySelector(`.army-roster[aria-label="${CSS.escape(army.name)}"]`);
+   const section=rosterByArmyId.get(army.id);
    const source=armies.find(other=>other.id!==army.id);
-   const transfer=section?.querySelector('.army-transfer-all');
+   const transfer=section.querySelector('.army-transfer-all');
    if(transfer){transfer.disabled=!source||bulkTransferSummary(source,army).count===0;transfer.removeAttribute('aria-busy');}
-   const upgrade=section?.querySelector('.army-upgrade-all');
+   const upgrade=section.querySelector('.army-upgrade-all');
    if(upgrade)upgrade.disabled=!army.slots?.some(Boolean);
    for(let slot=0;slot<7;slot++){
     const unit=army.slots?.[slot]||null;

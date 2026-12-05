@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 064 tests, HTTP simulé par défaut, 601 commentaires audités |
+| Mise à jour | 2026-12-05. 240 modules au seuil Vitest, 1 067 tests, HTTP simulé par défaut, 601 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé agrégé de `web/mobile.mjs` atteint 98,49 % des lignes et 80,64 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-09. Le comparateur des 1 672 paires donne un écart d’un pixel au calendrier sous macOS avant stabilisation. La CI Linux du lot précédent avait deux écarts d’un pixel dans l’armée du héros. Les 96 paires concernées repassent localement après synchronisation. P01-05 retire les commandes inactives du panneau d’armée et corrige ses cibles tactiles |
+| Lot en cours | P01-09. Les trois variantes d’armée rejoignent la matrice de 1 768 paires. Les 128 comparaisons isolées sont identiques. Le paquet public passe la scission et les transferts dans les deux sens en Chromium FR et WebKit EN. La fabrique rafraîchit les commandes par identifiant moteur |
 | Responsable actif | Codex, 5 décembre 2026, P01-05 et P01-09 |
-| Prochaine action | Épingler la disposition revue des trois variantes d’armée dans G2. Vérifier la CI Linux, la publication et les parcours Adibou. Continuer la caractérisation des cinq sources frontend partielles et des 867 commentaires restants |
+| Prochaine action | Terminer le rejeu intégral des 1 768 paires, vérifier la CI Linux, la publication et les parcours natifs d’Adibou et de l’armée. Continuer les cinq sources frontend partielles et les 867 commentaires restants |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,87 % des lignes et 96,36 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours. Les tests caractérisent la concurrence entre création et rétention et les erreurs de transport. **79 tests** réussis localement sous Node 22 avec **100 % des lignes, 98,57 % des branches et 98,58 % des fonctions**. La [CI Linux de `21c481c`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47531624419) confirme le refus des connexions sans sous-protocole WebSocket. Le refactoring DDD suit la clôture de toutes les portes |
+| Backend | B00 en cours. **79 tests** réussis localement sous Node 22 avec **100 % des lignes, 98,76 % des branches et 98,58 % des fonctions**. La [CI Linux de `53b2faa`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47533564809) confirme l’invalidation d’une autorisation délivrée avant le retrait d’une partie. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

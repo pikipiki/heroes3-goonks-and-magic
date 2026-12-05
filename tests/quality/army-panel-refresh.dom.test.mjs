@@ -129,6 +129,28 @@ it('refreshes slots in place and rejects a different roster shape', () => {
   expect(view.panel.refreshArmies()).toBe(false)
 })
 
+it('reenables transfer controls when the roster has been translated', () => {
+  const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
+  const roster = view.slot(1, 0).closest('.army-roster')
+  const toGarrison = roster.querySelector('.army-transfer-all')
+  const toHero = transferButton(view, 'Hero "Orrin"')
+  roster.setAttribute('aria-label', 'Garnison')
+
+  toHero.click()
+  expect(toGarrison.disabled).toBe(true)
+  const next = armies()
+  next[0].slots = []
+  next[1].slots = [unit(10, 'Pikemen', 15), unit(11, 'Archers', 1)]
+  expect(view.panel.refreshArmies(next)).toBe(true)
+
+  expect(roster.getAttribute('aria-label')).toBe('Garnison')
+  expect(toHero.disabled).toBe(true)
+  expect(toGarrison.disabled).toBe(false)
+  expect(roster.querySelector('.army-upgrade-all').disabled).toBe(true)
+  toGarrison.click()
+  expect(view.onTransferAll).toHaveBeenLastCalledWith(2, 1)
+})
+
 it('handles armies without slots, a missing portrait and a renamed roster', () => {
   localeSession.language = 'fr'
   const bare = [

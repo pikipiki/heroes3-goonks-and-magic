@@ -54,13 +54,64 @@ const town = {
   buildings: [],
 }
 
+const royalPikeman = { id: 20, name: 'Royal Pikeman', count: 40 }
+const garrison = {
+  id: 1,
+  name: town.townName,
+  slots: [royalPikeman, null, { id: 21, name: 'Archer', count: 1 }],
+}
+const visitingHero = {
+  id: 2,
+  name: 'Sylvia',
+  slots: [{ ...royalPikeman, count: 11 }],
+  needsLastStack: true,
+}
+const armyTown = {
+  ...town,
+  resources: [10, 11, 12, 13, 14, 15, 3000, 20],
+  armies: [garrison, visitingHero],
+}
+
 export const townServiceScreenCases = [
   ['thieves-rankings', thievesGuild],
   ['thieves-profiles', thievesGuild, '[data-guild-view=intelligence]'],
   ['thieves-radar', thievesGuild, '[data-guild-view=radar]'],
   ['weekly-roster-map', { ...town, mode: 'map' }, '.mobile-calendar'],
   ['weekly-roster-town', town, '.mobile-calendar'],
+  ['town-army-garrison', { ...armyTown, armies: [garrison] }],
+  ['town-army-visitor', armyTown],
+  ['town-army-split', armyTown],
 ]
+
+export async function showTownArmyScreen(page, screen) {
+  if (!screen.startsWith('town-army-')) return
+  const command = page.locator('[data-ui=army]')
+  if (!(await command.isVisible())) {
+    await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
+  }
+  await command.tap()
+
+  const panel = page.locator('.army-panel')
+  await panel.waitFor({ state: 'visible' })
+  if (screen === 'town-army-garrison') {
+    assert(await panel.locator('.army-absent').isVisible())
+  } else {
+    assert.equal(await panel.locator('.army-troop').count(), 14)
+  }
+  if (screen === 'town-army-split') {
+    const troop = panel.locator('[data-army="1"][data-slot="0"]')
+    await troop.tap()
+    await panel.locator('.army-split-toggle').tap()
+    assert.equal(await troop.getAttribute('aria-pressed'), 'true')
+    assert(await panel.locator('#army-split').isChecked())
+    assert.equal(
+      await panel
+        .locator('.army-transfer-tools input[type=number]')
+        .inputValue(),
+      '20',
+    )
+  }
+}
 
 export async function assertTownServiceScreen(page, screen) {
   if (screen.startsWith('thieves-')) {

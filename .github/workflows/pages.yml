@@ -90,7 +90,7 @@ jobs:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
-          MOBILE_COMPOSITION_REFERENCE: 6c3c2592358c1613b8e2fe5a291a8dc224edab88
+          MOBILE_COMPOSITION_REFERENCE: ed42a1581585c08314dd2897f8ea2cfa7bc9e269
           ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
         run: |
           git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
@@ -149,6 +149,8 @@ jobs:
           BROWSER=webkit node work/browser-tests/battle-target-picker-native-e2e.mjs
           ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/adibou-native-e2e.mjs
           ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/adibou-native-e2e.mjs
+          ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/town-army-transfer-packaged-e2e.mjs
       - name: Upload native Adibou checks
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

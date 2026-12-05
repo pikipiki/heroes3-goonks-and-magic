@@ -27,7 +27,18 @@ export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)
   return{screen,viewport:{width:innerWidth,height:innerHeight},language:document.documentElement.lang||navigator.language,failures};
  });
 }
-export async function finishMaterialTransitions(target) {
+export async function finishMatrixTransitions(page, screen) {
+  let boundary
+  if (screen === 'recruit' || screen === 'recruit-single') {
+    boundary = '.recruitment-view .MuiSlider-root:visible'
+  } else if (screen.startsWith('weekly-roster-')) {
+    boundary = '.mobile-calendar:visible, .MuiDialog-root:has(.weekly-roster)'
+  } else if (screen.startsWith('town-army-')) {
+    boundary = '.mobile-sheet:has(.army-panel):visible'
+  } else {
+    return
+  }
+  const target = page.locator(boundary)
   await target.evaluateAll(async (nodes) => {
     const animations = nodes.flatMap((node) => node.getAnimations({ subtree: true }))
     const finite = animations.filter((animation) =>

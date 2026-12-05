@@ -60,6 +60,9 @@ const mobileScreens = [
   'thieves-radar',
   'weekly-roster-map',
   'weekly-roster-town',
+  'town-army-garrison',
+  'town-army-visitor',
+  'town-army-split',
 ]
 const formats = {
   phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
@@ -162,4 +165,9 @@ await writeFile(
 console.log(
   `${results.length} screen comparisons, ${failures.length} differences.`,
 )
-if (failures.length) process.exitCode = 1
+if (failures.length) {
+  for (const { file, changedPixels } of failures) {
+    console.error(`${file}: ${changedPixels} differing pixels`)
+  }
+  process.exitCode = 1
+}
