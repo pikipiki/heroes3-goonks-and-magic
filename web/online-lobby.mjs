@@ -1,4 +1,4 @@
-import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {createUIElement,useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {isVisibleScenario,scenarioTitle} from './scenario-title.mjs';
 import {getLanguage} from './locale-state.mjs';
@@ -33,11 +33,13 @@ export function createOnlineLobby(root, command) {
   panel.setAttribute('aria-labelledby', 'online-lobby-title');
   renderMarkup(panel,'<header><div><h2 id="online-lobby-title"></h2><p data-online-account></p></div><button type="button" data-room-action="classic"></button></header><div class="online-lobby-body"></div><footer class="online-lobby-actions"></footer>');
   root.querySelector('.mobile-play').append(panel);
+  const header = panel.querySelector('header');
   const classic = panel.querySelector('[data-room-action=classic]');
   const body = panel.querySelector('.online-lobby-body');
   const footer = document.createElement('div');footer.className='ui-action-group';panel.querySelector('footer').append(footer);
   const title = panel.querySelector('h2');
   const account = panel.querySelector('[data-online-account]');
+  let closeButton;
   let state = {}, page = '', classicMode = false, sending = '', pendingTimer;
   let limit = 2, privateRoom = true, loadGame = false, roomView = '', pendingScenario;
   const requested = new Map();
@@ -50,7 +52,23 @@ export function createOnlineLobby(root, command) {
       renderMarkup(element,html);
     }
   };
-  const back = () => button(t('Back', 'Retour'), 'back');
+  function updateClose(visible, disabled) {
+    if (!visible) {
+      closeButton?.remove();
+      closeButton = undefined;
+      return;
+    }
+    if (!closeButton) {
+      closeButton = createUIElement('button');
+      closeButton.type = 'button';
+      closeButton.dataset.roomAction = 'back';
+      closeButton.dataset.uiHeaderClose = 'true';
+      closeButton.textContent = '✕';
+      header.append(closeButton);
+    }
+    closeButton.setAttribute('aria-label', t('Close', 'Fermer'));
+    closeButton.disabled = disabled;
+  }
   const roomList = (rooms, invited) => rooms.map(room => button(
     `${invited ? t('Invitation from ', 'Invitation de ') : ''}${room.host} · ${room.name || t('New game', 'Nouvelle partie')} · ${room.size}/${room.limit}`,
     'preview', {id: room.id, primary: invited}
@@ -92,8 +110,9 @@ export function createOnlineLobby(root, command) {
   function render() {
     panel.hidden = !page || classicMode;
     root.toggleAttribute('data-mobile-online', !panel.hidden);
-    if (panel.hidden) return;
     const view = page === 'match' && roomView ? roomView : page;
+    updateClose(!panel.hidden && view !== 'invite' && view !== 'scenario', view === 'create' && Boolean(state.onlineCreating || sending));
+    if (panel.hidden) return;
     panel.dataset.onlineView = view;
     title.textContent = {
       browser: t('Rooms and invitations', 'Salons et invitations'), create: t('Create a room', 'Créer un salon'),
@@ -108,20 +127,20 @@ export function createOnlineLobby(root, command) {
       const rooms = state.onlineRooms || [];
       write(body, `<section><h3>${t('Invitations', 'Invitations')}</h3><div class="online-list">${roomList(invitations, true) || `<p>${t('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
         <section><h3>${t('Public rooms', 'Salons publics')}</h3><div class="online-list">${roomList(rooms, false) || `<p>${t('No public rooms available.', 'Aucun salon public disponible.')}</p>`}</div></section>`);
-      write(footer, back() + button(t('Create game', 'Créer une partie'), 'create', {primary: true}));
+      write(footer, button(t('Create game', 'Créer une partie'), 'create', {primary: true}));
     } else if (view === 'create') {
       const busy = state.onlineCreating || !!sending;
       write(body, `<section><h3>${t('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${Array.from({length:7}, (_, index) => button(index + 2, 'limit', {pressed:limit === index + 2, disabled:busy, id:String(index + 2)})).join('')}</div></section>
         <section><h3>${t('Room access', 'Accès au salon')}</h3><div class="online-pair">${button(t('Private', 'Privé'), 'private', {pressed:privateRoom, disabled:busy})}${button(t('Public', 'Public'), 'public', {pressed:!privateRoom, disabled:busy})}</div></section>
         <section><h3>${t('Game mode', 'Mode de jeu')}</h3><div class="online-pair">${button(t('New game', 'Nouvelle partie'), 'new', {pressed:!loadGame, disabled:busy})}${button(t('Load game', 'Charger une partie'), 'load', {pressed:loadGame, disabled:busy})}</div></section>`);
-      write(footer, button(t('Back', 'Retour'), 'back', {disabled:busy}) + button(
+      write(footer, button(
         busy ? t('Creating room…', 'Création du salon…') : t('Create room', 'Créer le salon'),
         'confirm-room', {primary:true, disabled:busy}
       ));
     } else if (view === 'preview') {
       const room = state.onlinePreview;
       write(body, `<section><h3>${escape(room?.name || room?.host || '')}</h3><p>${escape(room ? `${room.host} · ${room.size}/${room.limit}` : '')}</p><p role="status">${escape(state.onlineJoinError || t('Ready to join.', 'Tu peux rejoindre le salon.'))}</p></section>`);
-      write(footer, back() + button(sending ? t('Joining…', 'Connexion…') : t('Join room', 'Rejoindre'), 'join', {
+      write(footer, button(sending ? t('Joining…', 'Connexion…') : t('Join room', 'Rejoindre'), 'join', {
         primary:true, disabled:!!sending || !!state.onlineJoinError || !room
       }));
     } else if (view === 'invite') {
@@ -165,10 +184,10 @@ export function createOnlineLobby(root, command) {
         <label class="online-cheats-option"><input type="checkbox" data-online-cheats ${state.onlineCheatsAllowed ? 'checked' : ''} ${!state.onlineHost || state.onlineLoading ? 'disabled' : ''}>${t('Allow cheats', 'Autoriser la triche')}</label>
         ${state.onlineHost && state.onlineLoading && state.onlineSaveAvailable ? button(t('Last online save', 'Dernière sauvegarde en ligne'), 'save') : ''}</section>`);
       const canStart = pendingScenario === undefined && count >= 2 && !!state.selectedMap && (state.onlineLoading ? state.onlineCanResume : state.onlineScenarioFits !== false);
-      write(footer, back() + (state.onlineHost ? button(
+      write(footer, state.onlineHost ? button(
         sending ? t('Starting…', 'Démarrage…') : state.onlineLoading ? t('Resume game', 'Reprendre') : t('Start game', 'Commencer'),
         'start', {primary:true, disabled:!canStart || !!sending}
-      ) : `<p>${t('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`));
+      ) : `<p>${t('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`);
     }
   }
 

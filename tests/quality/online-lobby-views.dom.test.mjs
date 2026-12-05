@@ -32,6 +32,49 @@ function setupOnlineLobby(language = 'en') {
   return { root, panel, lobby, command, roomAction, malloc, free }
 }
 
+it.each([
+  ['en', 'Close'],
+  ['fr', 'Fermer'],
+])(
+  'renders one working online lobby close control in %s',
+  (language, closeLabel) => {
+    const { panel, lobby, command } = setupOnlineLobby(language)
+
+    lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
+    installScreenComponents().refresh()
+    const close = panel.querySelector('header [data-room-action="back"]')
+    expect(panel.querySelectorAll('[data-room-action="back"]')).toHaveLength(1)
+    expect(close?.getAttribute('aria-label')).toBe(closeLabel)
+    close.click()
+    expect(command).toHaveBeenCalledExactlyOnceWith(0)
+    command.mockClear()
+
+    lobby.update({
+      mode: 'online-lobby',
+      onlinePage: 'create',
+      onlineCreating: true,
+    })
+    expect(close.disabled).toBe(true)
+    close.click()
+    expect(command).not.toHaveBeenCalled()
+
+    lobby.update({
+      mode: 'online-lobby',
+      onlinePage: 'match',
+      onlineHost: true,
+    })
+    panel.querySelector('[data-room-action="invite"]').click()
+    expect(panel.querySelector('[data-room-action="back"]')).toBeNull()
+    expect(panel.querySelector('[data-ui-header-close]')).toBeNull()
+    panel.querySelector('[data-room-action="room"]').click()
+    installScreenComponents().refresh()
+    expect(
+      panel.querySelectorAll('header [data-room-action="back"]'),
+    ).toHaveLength(1)
+    expect(command).not.toHaveBeenCalled()
+  },
+)
+
 it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', () => {
   vi.useFakeTimers()
   const { panel, lobby, command, roomAction, malloc, free } =

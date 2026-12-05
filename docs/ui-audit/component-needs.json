@@ -1180,7 +1180,7 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "6ffd9ae81eb156641cf72188a9b2673a8701af14ca6cb3a5fdf643f1fd4a5031",
+      "sourceSHA256": "711d884862d78e6a50ec0a384b9084e41587725f130d84f6fe46dbf1d5ced216",
       "evidence": [
         {
           "line": 27,
@@ -1195,23 +1195,23 @@
           "excerpt": "renderMarkup(panel,'<header><div><h2 id=\"online-lobby-title\"></h2><p data-online-account></p></div><button type=\"button\" data-room-action=\"classic\"></button></header><div class=\"on"
         },
         {
-          "line": 38,
+          "line": 39,
           "excerpt": "const footer = document.createElement('div');footer.className='ui-action-group';panel.querySelector('footer').append(footer);"
         },
         {
-          "line": 46,
+          "line": 48,
           "excerpt": "`<button type=\"button\" data-room-action=\"${action}\"${id ? ` data-room-id=\"${escape(id)}\"` : ''}${pressed === undefined ? '' : ` aria-pressed=\"${pressed}\"`}${disabled ? ' disabled' "
         },
         {
-          "line": 85,
+          "line": 103,
           "excerpt": "for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=im"
         },
         {
-          "line": 129,
+          "line": 148,
           "excerpt": "write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type=\"search\" data-online-player-search autocomplete=\"off\"></label>"
         },
         {
-          "line": 147,
+          "line": 166,
           "excerpt": "write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type=\"search\" data-online-scenario-search></label>"
         }
       ],
