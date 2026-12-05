@@ -159,6 +159,21 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
   expect(window.goonkAssetsReady).toBeInstanceOf(Promise)
 })
 
+it('retains a manifest fetch rejection for a native engine that starts later', async () => {
+  const manifest = Promise.withResolvers()
+  const fetch = vi.fn(() => manifest.promise)
+  await runInstallScenario({ fetch })
+  await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce())
+  const failure = new TypeError('Load failed')
+  manifest.reject(failure)
+  await vi.waitFor(() =>
+    expect(document.querySelector('#status').textContent).toContain(
+      'Load failed — Recharge la page',
+    ),
+  )
+  await expect(window.goonkAssetsReady).rejects.toBe(failure)
+})
+
 it('handles no-storage fallback, zero needed bytes and rejected storage estimate/cleanup', async () => {
   await runInstallScenario({
     navigator: {},

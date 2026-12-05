@@ -57,3 +57,4 @@ window.goonkAssetsReady=(async()=>{
  await holdGameStorage();
  return navigator.locks?navigator.locks.request('heroes-goonk-install',prepare):prepare();
 })().catch(error=>{status(error.message+' — Recharge la page pour réessayer.');throw error;});
+void window.goonkAssetsReady.catch(() => {});

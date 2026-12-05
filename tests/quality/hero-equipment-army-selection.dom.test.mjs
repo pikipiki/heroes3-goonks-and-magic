@@ -94,6 +94,25 @@ it('prefers the native hero ID when another army has the same name', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
+it('matches a legacy hero snapshot by name and keeps inspection on that army', () => {
+  const { panel, equipment, command, tab } = mountEquipment('en')
+  equipment.update({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { name: 'Orrin', owned: true, slots: [] },
+    armies: [
+      { id: 8, name: 'Garrison', slots: [pikemen] },
+      { id: 12, name: 'Orrin', slots: [single] },
+    ],
+  })
+  tab('army')
+  const slot = panel.querySelector('[data-army-slot="0"]')
+  expect(slot.getAttribute('aria-label')).toBe('Archer × 1')
+  slot.click()
+  panel.querySelector('[data-hero-army-details]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
+})
+
 it('keeps creature inspection available when the turn ends during a selection', () => {
   const onManage = vi.fn()
   const { panel, equipment, command, tab } = mountEquipment('fr', { onManage })

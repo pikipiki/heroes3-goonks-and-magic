@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import {
+  guardedGarrisonExchange,
+  heroExchangeState,
+  mountExchange,
+} from './hero-exchange-fixtures.mjs'
 
 it('preserves scroll positions, selected destination and focus during an army update', () => {
   const state = heroExchangeState()
@@ -33,4 +37,24 @@ it('preserves scroll positions, selected destination and focus during an army up
     expect(select(selector).scrollTop).toBe(offset)
   }
   expect(command).not.toHaveBeenCalled()
+})
+
+it('reorders a locked garrison internally without donating its creatures', () => {
+  const { click, command, exchange, select, slot } = mountExchange(
+    guardedGarrisonExchange(),
+    'en',
+  )
+  slot(0, 0).click()
+  slot(0, 1).click()
+  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+  expect(command).not.toHaveBeenCalled()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 2, 0, 1, 4, 1)
+
+  const updated = guardedGarrisonExchange()
+  updated.heroExchange.heroes[0].army.slots.reverse()
+  exchange.update(updated)
+  expect(slot(0, 1).textContent).toContain('Piquiers')
+  expect(slot(1, 0).textContent).toContain('Archers')
+  expect(command).toHaveBeenCalledOnce()
 })
