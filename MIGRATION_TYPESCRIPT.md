@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 1 016 tests, démontage du Bâtisseur et du bouton de réinitialisation de carte, 336 commentaires audités |
+| Mise à jour | 2026-12-05. 239 modules au seuil Vitest, 1 017 tests, cadrage natif rétabli pour l’achat d’une seule créature, 373 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **239 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. Le relevé ciblé de `web/mobile.mjs` atteint 96,06 % des lignes et 76,14 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2. P01-05 bloque les nouveaux masquages en HTML statique. B00 relais à 100 % des lignes |
 | Responsable actif | Codex, 5 décembre 2026, P01-09 et P01-05 |
-| Prochaine action | Reprendre les branches d’équipement et les transitions du mobile. Isoler l’écart d’achat à une seule créature sur iPad paysage avec le moteur natif. Vérifier la file Pages et poursuivre la caractérisation des ponts et des chemins serveur restants |
+| Prochaine action | Reprendre les branches d’équipement, d’échange et les transitions du mobile. Poursuivre les autres références natives G2 et les contrôles des ponts et des chemins serveur restants. Vérifier la file Pages |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Mesure agrégée des 172 modules frontend de **99,67 % des lignes et 95,41 % des branches**. Le seuil bloquant des **239 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Mesure agrégée des 172 modules frontend de **99,67 % des lignes et 95,42 % des branches**. Le seuil bloquant des **239 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
 | Backend | B00 en cours sur `431ffeb`. **59 tests** réussis sous Linux et Node 22, **100 % des lignes, 96,08 % des branches et 95,75 % des fonctions** sur les huit modules serveur. Le registre sérialise la suppression et la réservation. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -55,7 +55,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
-| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 336 commentaires classés, aucun retrait |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 373 commentaires classés, aucun retrait |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.

@@ -63,7 +63,7 @@
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
-    "web/recruitment-view.css": "1284a9e3bb4a3e10f5bdc7232381bdce2998ef806c7e1dad0197eec1d1090a16",
+    "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
     "web/town-building-menu.mjs": "3c9b35fe822c786804d85bc4c4430c40088949ad83c05c0b86e7345c21a60753",
@@ -1423,6 +1423,24 @@
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=rogue-ambush",
       "method": "Waited for continuation before new minimap visits as in battleTargetPickerFrontendRevalidation. The full JSON result matches the reference source replay.",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true
+    }
+  },
+  "solitaryPurchaseFrontendRevalidation": {
+    "previousSourceBinding": "1284a9e3bb4a3e10f5bdc7232381bdce2998ef806c7e1dad0197eec1d1090a16",
+    "source": "web/recruitment-view.css",
+    "sourceBinding": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
+    "visualReference": "7e7633ea31754d40959fa16eceb2ac69b747164f",
+    "visualRunner": "work/browser-tests/material-screen-matrix-e2e.mjs",
+    "visualRunnerSha256": "7cd6f6f95ce13bb46cbf06c5b082c0f15e3852637acf3329a7ef2cfe19d6c05e",
+    "fixtureCases": 64,
+    "realCreaturePairs": 6,
+    "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d",
+    "historicalEngineReplay": {
+      "environment": "CASES=rogue-ambush",
+      "method": "Waited for continuation before minimap visits and for the reward dialog after accepting the warning. The full JSON result is byte-identical to the previous successful replay.",
       "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
       "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
       "passed": true

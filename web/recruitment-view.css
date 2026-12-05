@@ -247,7 +247,13 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
  #mobile-app .recruitment-view>.ui-recruit-actions>button{min-width:0;min-height:48px;height:48px;font:var(--ui-font-label);white-space:normal}
  @container goonk-viewport (orientation:landscape){
   #mobile-app .creature-presentation.recruitment-view{grid-template-columns:clamp(72px,13cqw,120px) minmax(0,.7fr) minmax(0,1.3fr) var(--control-rail)}
-  #mobile-app .creature-presentation.recruitment-view[data-variant-count="1"]{grid-template-columns:minmax(0,.7fr) clamp(72px,13cqw,96px) minmax(0,1.7fr) var(--control-rail)}
+  #mobile-app .creature-presentation.recruitment-view[data-variant-count="1"]{
+   --recruit-stat-column:clamp(92px,14cqw,130px);
+   --recruit-reference-rail:clamp(244px,29cqw,340px);
+   --recruit-stage-width:calc((100cqw - var(--recruit-stat-column) - var(--recruit-reference-rail) - 23px) / 2.4);
+   grid-template-columns:max(0px,var(--recruit-stage-width)) var(--recruit-stat-column) minmax(0,1fr) var(--control-rail);
+   grid-template-rows:minmax(0,1fr)
+  }
   #mobile-app .recruitment-view>.ui-recruit-actions{left:auto;width:var(--control-rail)}
   #mobile-app .recruitment-view .creature-facts{min-height:0;overflow:auto;touch-action:pan-y}
   #mobile-app .recruitment-view .recruitment-sidebar{padding-top:max(72px,calc(var(--mobile-top-height,72px) + 4px));padding-bottom:60px;gap:2px}

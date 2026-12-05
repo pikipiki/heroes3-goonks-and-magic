@@ -7,10 +7,10 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 
-function joiningExchange() {
+function joiningExchange(language = 'fr') {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
   state.heroExchange.heroes[0].army.needsLastStack = false
-  const menu = mountExchange(state)
+  const menu = mountExchange(state, language)
   return { state, menu }
 }
 
@@ -41,29 +41,39 @@ it('allows inspection of a waiting stack and asks before leaving it behind', () 
   expect(menu.command).toHaveBeenLastCalledWith(1)
 })
 
-it('shows the arriving stack after transfer, then lets the player close the garrison reply', () => {
-  const { menu, state } = joiningExchange()
-  menu.slot(0, 0).click()
-  menu.slot(1, 0).click()
-  menu.click('[data-exchange-confirm]')
-  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
-    94,
-    0,
-    0,
-    0,
-    6,
-    pikeman.id,
-  )
-  const [waiting, recipient] = state.heroExchange.heroes
-  waiting.army.slots[0] = emptyStack()
-  recipient.army.slots[0] = pikemen(8)
-  menu.exchange.update(state)
-  expect(menu.select('.exchange-joining-done').textContent).toContain(
-    'Piquiers va rejoindre',
-  )
-  menu.click('[data-exchange-close]')
-  expect(menu.command).toHaveBeenLastCalledWith(1)
-})
+it.each([
+  ['fr', 'Piquiers va rejoindre'],
+  ['en', 'Piquiers will join'],
+])(
+  'shows the arriving stack after transfer in %s and lets the player close',
+  (language, joinedLabel) => {
+    const { menu, state } = joiningExchange(language)
+    menu.slot(0, 0).click()
+    menu.slot(1, 0).click()
+    menu.click('[data-exchange-confirm]')
+    expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+      94,
+      0,
+      0,
+      0,
+      6,
+      pikeman.id,
+    )
+    const [waiting, recipient] = state.heroExchange.heroes
+    waiting.army.slots[0] = emptyStack()
+    recipient.army.slots[0] = pikemen(7)
+    menu.exchange.update(state)
+    expect(menu.select('.exchange-joining-done').textContent).toContain(
+      joinedLabel,
+    )
+    expect(menu.select('[data-exchange-close]').disabled).toBe(true)
+
+    recipient.army.slots[0] = pikemen(8)
+    menu.exchange.update(state)
+    menu.click('[data-exchange-close]')
+    expect(menu.command).toHaveBeenLastCalledWith(1)
+  },
+)
 
 it('allows confirming an exchange when creatures remain in the waiting army', () => {
   const { menu, state } = joiningExchange()

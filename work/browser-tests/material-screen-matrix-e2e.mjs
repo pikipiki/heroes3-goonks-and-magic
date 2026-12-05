@@ -90,7 +90,19 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(!before&&entry[0]==='recruit-single'){
     const recruitment=p.locator('.recruitment-view');
-    assert(await recruitment.locator('.creature-stage canvas').isVisible(),'A solitary creature retains its animation');
+    const [stage,facts,description,quantity,actions]=await Promise.all([
+     recruitment.locator('.creature-stage canvas').boundingBox(),
+     recruitment.locator('.creature-facts').boundingBox(),
+     recruitment.locator('.recruit-description').boundingBox(),
+     recruitment.locator('#recruit-number').boundingBox(),
+     recruitment.locator('.ui-recruit-actions').boundingBox(),
+    ]);
+    assert(stage&&facts&&description&&quantity&&actions,'The solitary creature and purchase controls remain visible');
+    assert(quantity.width>=48&&quantity.height>=48&&quantity.y+quantity.height<=actions.y+1,'Quantity remains touchable above the purchase actions');
+    if(viewport.width>viewport.height){
+     assert(stage.x+stage.width<=facts.x+1&&facts.x+facts.width<=description.x+1,'The artwork, facts and description keep distinct columns');
+     assert(stage.height>=description.height-2,'The portrait uses the full height of its landscape column');
+    }
     assert.equal(await recruitment.locator('.recruit-variants,.creature-facts h3').count(),0,'Unneeded choices and name are absent');
    }
    if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
