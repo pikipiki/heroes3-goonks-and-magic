@@ -240,3 +240,48 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
   panel.querySelector('[data-hero-army-details]').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
+
+it('preserves the valid split quantity across invalid edits and stops splitting when the turn ends', () => {
+  const { panel, equipment, command, onManage } = setupArmyEquipment()
+  const state = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 21, name: 'Orrin', owned: true },
+    armies: [
+      {
+        id: 21,
+        name: 'Orrin',
+        slots: [
+          { id: 1, name: 'Pikeman', count: 10 },
+          { id: 2, name: 'Archer', count: 1 },
+          null,
+        ],
+      },
+    ],
+  }
+  const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
+  const split = () => panel.querySelector('#hero-army-split')
+  equipment.showArmy()
+  equipment.update(state)
+  slot(0).click()
+  split().click()
+  const amount = panel.querySelector('#hero-army-split-num')
+  for (const value of ['3', '0', '2.5', '10', '']) {
+    amount.value = value
+    amount.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+  slot(2).click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 21, 0, 21, 2, 3)
+
+  command.mockClear()
+  equipment.update({ ...state, turn: false })
+  slot(0).click()
+  slot(1).click()
+  expect(slot(1).getAttribute('aria-pressed')).toBe('true')
+  expect(split().disabled).toBe(true)
+  expect(panel.querySelector('[data-hero-manage-troops]').disabled).toBe(true)
+  expect(onManage).not.toHaveBeenCalled()
+  expect(command).not.toHaveBeenCalled()
+  panel.querySelector('[data-hero-army-details]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 1)
+})

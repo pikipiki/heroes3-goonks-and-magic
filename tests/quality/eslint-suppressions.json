@@ -3306,17 +3306,11 @@
     }
   },
   "web/cave-builder.mjs": {
-    "goonk/no-hidden-native-markup": {
-      "count": 1
-    },
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },
     "id-length": {
-      "count": 21
+      "count": 20
     },
     "no-restricted-syntax": {
       "count": 2

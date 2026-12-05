@@ -63,18 +63,24 @@ it('renders demolition choices, confirms action and handles timeout', () => {
   })
 
   builder.update({ mode: 'map' })
-  const host = root.querySelector('.cave-builder')
-  expect(host.hidden).toBe(true)
+  expect(root.querySelector('.cave-builder')).toBeNull()
 
   builder.update(sampleTownState)
-  expect(host.hidden).toBe(false)
-  host.querySelector('[data-builder-open]').click()
+  const host = root.querySelector('.cave-builder')
+  expect(host.querySelector('section')).toBeNull()
+  const launcher = host.querySelector('[data-builder-open]')
+  builder.update(structuredClone(sampleTownState))
+  expect(host.querySelector('[data-builder-open]')).toBe(launcher)
+  launcher.click()
   const panel = host.querySelector('section')
-  expect(panel.hidden).toBe(false)
+  expect(host.querySelector('[data-builder-open]')).toBeNull()
+  expect(document.activeElement).toBe(
+    panel.querySelector('[data-builder-close]'),
+  )
   expect(panel.textContent).toContain('Cette démolition met la ville en ruine.')
 
   const extraBtn = document.createElement('button')
-  host.append(extraBtn)
+  panel.append(extraBtn)
   extraBtn.click()
   const evacuate = panel.querySelector('[data-builder-op="0"][data-option="1"]')
   evacuate.click()
@@ -100,7 +106,42 @@ it('renders demolition choices, confirms action and handles timeout', () => {
   })
   panel.querySelector('h2').click()
   host.querySelector('[data-builder-close]').click()
-  expect(panel.hidden).toBe(true)
+  expect(host.querySelector('section')).toBeNull()
+  expect(document.activeElement).toBe(host.querySelector('[data-builder-open]'))
+})
+
+it('keeps one pending command through reopening and removes the builder on leaving town', () => {
+  vi.useFakeTimers()
+  const root = document.createElement('main')
+  document.body.append(root)
+  const command = vi.fn()
+  const builder = createCaveBuilder({ root, command })
+  builder.update(sampleTownState)
+  const click = (selector) => root.querySelector(selector).click()
+
+  click('[data-builder-open]')
+  click('[data-builder-op="0"]')
+  click('[data-builder-confirm]')
+  click('[data-builder-close]')
+  expect(root.querySelector('section')).toBeNull()
+  click('[data-builder-open]')
+  click('[data-builder-op="0"]')
+  expect(root.querySelector('[data-builder-confirm]').disabled).toBe(true)
+  expect(root.querySelector('[role=status]').textContent).toBe(
+    'En attente du jeu…',
+  )
+  expect(command).toHaveBeenCalledOnce()
+
+  builder.update({ mode: 'map' })
+  expect(root.querySelector('.cave-builder')).toBeNull()
+  vi.advanceTimersByTime(5000)
+  builder.update(sampleTownState)
+  click('[data-builder-open]')
+  expect(root.querySelector('[role=status]').textContent).toBe(
+    'Choisis une action.',
+  )
+  expect(root.querySelector('[data-builder-confirm]').disabled).toBe(true)
+  expect(command).toHaveBeenCalledOnce()
 })
 
 it('renders ruined town ghost recruitment and faction rebuild options', () => {
@@ -182,4 +223,35 @@ it('renders ruined town ghost recruitment and faction rebuild options', () => {
     },
   })
   expect(panel.textContent).toContain('Wait longer')
+})
+
+it('keeps native acknowledgement and cleanup working inside the Material dialog', () => {
+  vi.useFakeTimers()
+  vi.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue([
+    new DOMRect(0, 0, 320, 400),
+  ])
+  const root = document.createElement('main')
+  root.id = 'mobile-app'
+  document.body.append(root)
+
+  const receipt = structuredClone(sampleTownState)
+  receipt.caveBuilder.remaining = 1
+  const command = vi.fn(() => builder.update(receipt))
+  const builder = createCaveBuilder({ root, command })
+  builder.update(sampleTownState)
+  root.querySelector('[data-builder-open]').click()
+
+  const dialog = root.querySelector('.MuiDialog-root [role=dialog]')
+  expect(dialog).not.toBeNull()
+  dialog.querySelector('[data-builder-op="0"]').click()
+  dialog.querySelector('[data-builder-confirm]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(103, 7, 3, 0, 10, 1)
+  vi.advanceTimersByTime(5000)
+  expect(dialog.querySelector('[role=status]').textContent).toBe(
+    'Choisis une action.',
+  )
+
+  dialog.querySelector('[data-builder-close]').click()
+  expect(root.querySelector('.builder-scroll')).toBeNull()
+  expect(document.activeElement).toBe(root.querySelector('[data-builder-open]'))
 })
