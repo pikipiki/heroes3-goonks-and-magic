@@ -42,6 +42,7 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
    objects = json.loads(data)
    hero = next(obj for obj in objects if obj.get('instanceName') == 'goonkHero')
    hero['options']['artifacts'] = {'backpack': ['wake-of-gods.stackartifacts:warlordsBannerAttack']}
+   hero['options']['army'] = [unit for unit in hero['options']['army'] if unit['type'] != 'goonk:maillemaille']
    data = json.dumps(objects).encode()
   target.writestr(name, data)
 sys.stdout.buffer.write(out.getvalue())`,
@@ -124,6 +125,53 @@ async function startScenario() {
   return manifest.json()
 }
 
+async function verifySplitControls(sourceSlot) {
+  const army = await page.evaluate(() =>
+    goonkMobileState.armies.find(
+      (candidate) => candidate.id === goonkMobileState.heroWindow.id,
+    ),
+  )
+  const source = army?.slots[sourceSlot]
+  const destination = Array.from({ length: 7 }, (_unused, index) => index).find(
+    (index) => !army?.slots[index],
+  )
+  assert(source?.count > 2 && destination !== undefined)
+  const editor = page.locator('#hero-army-split-num')
+  const toggle = page.locator('.hero-army-split-toggle')
+  const selectSlot = (slot) =>
+    page.locator(`[data-army-slot="${slot}"] .hero-army-slot-num`).tap()
+
+  assert.equal(await editor.count(), 0)
+  await selectSlot(sourceSlot)
+  await toggle.tap()
+  await editor.waitFor()
+  await toggle.tap()
+  await editor.waitFor({ state: 'detached' })
+  await toggle.tap()
+  await editor.fill('2')
+  await selectSlot(destination)
+  await wait(
+    ({ armyId, sourceSlot, destination, previousCount, creatureId }) => {
+      const current = goonkMobileState.armies.find(
+        (candidate) => candidate.id === armyId,
+      )
+      return (
+        current?.slots[sourceSlot]?.count === previousCount - 2 &&
+        current.slots[destination]?.count === 2 &&
+        current.slots[destination]?.id === creatureId
+      )
+    },
+    {
+      armyId: army.id,
+      sourceSlot,
+      destination,
+      previousCount: source.count,
+      creatureId: source.id,
+    },
+  )
+  await editor.waitFor({ state: 'detached' })
+}
+
 try {
   const engine = await startScenario()
   const baseline = await troopEquipment()
@@ -190,6 +238,7 @@ try {
   const restored = await troopEquipment()
   assert.equal(selectedAttack(restored), troop.attack)
   await closeEquipment()
+  await verifySplitControls(troop.slot)
   await page
     .locator(
       '[data-hero-close]:visible, [data-ui-hero-close]:visible, .ui-modal-rail-chrome [data-ui-rail-close]:visible',

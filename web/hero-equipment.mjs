@@ -54,10 +54,11 @@ export function armySlotMarkup(slot,unit,{selected=false,target=false,disabled=f
 }
 export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){
  let henchmanPending=null;
+ let splitEditor;
  const troopEquipment=createTroopEquipment({root,command});
  const troopDeployment=createTroopDeployment({root,command});
  const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');root.querySelector('.mobile-play').append(panel);panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0};
- const switchView=value=>{classic=value;root.dataset.heroView=value?'classic':'mobile';panel.hidden=classic||state.mode!=='hero';onViewChange();};
+ const switchView=value=>{classic=value;root.dataset.heroView=value?'classic':'mobile';panel.hidden=classic||state.mode!=='hero';if(tab==='army')updateSplitEditor(findHeroArmy()?.slots?.[selectedArmySlot]);onViewChange();};
  const slots=()=>tab==='worn'?state.heroWindow?.slots||[]:tab==='backpack'?state.heroWindow?.backpack||[]:[];
  function findHeroArmy(hero=state.heroWindow||{}){
   const armies=state.armies||[];
@@ -109,6 +110,19 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
    </div>
    <button class="army-upgrade-all" data-hero-upgrade-all ${!state.turn||hero.owned===false||!items.some(Boolean)?'disabled':''}><img src="./web/h3-theme/troops.svg" alt="" aria-hidden="true"><span>${fr?'Tout améliorer':'Upgrade all'}</span></button>
   </div>`;
+ }
+ function removeSplitEditor(){splitEditor?.remove();splitEditor=undefined;}
+ function updateSplitEditor(selectedUnit){
+  if(!splitActive||panel.hidden){removeSplitEditor();return;}
+  if(!splitEditor){
+   splitEditor=document.createElement('div');splitEditor.className='hero-army-split-amount';
+   panel.querySelector('.hero-army-split-toggle').after(splitEditor);
+   renderMarkup(splitEditor,`<button type="button" data-hero-split-delta="-1">−</button>
+    <input type="number" id="hero-army-split-num" min="1" value="${splitAmount}">
+    <button type="button" data-hero-split-delta="1">+</button>`);
+  }
+  const quantity=splitEditor.querySelector('input');
+  quantity.max=String(selectedUnit?selectedUnit.count-1:1);quantity.value=String(splitAmount);
  }
  function render(){
   const prevInventory=panel.dataset.inventory;
@@ -164,10 +178,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
    if(manageBtn)manageBtn.disabled=!selectedUnit||!state.turn;
    const splitChk=panel.querySelector('#hero-army-split');
    if(splitChk){splitChk.checked=splitActive;splitChk.disabled=hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn;}
-   const splitBox=panel.querySelector('.hero-army-split-amount');
-   if(splitBox)splitBox.hidden=!splitActive;
-   const splitInput=panel.querySelector('#hero-army-split-num');
-   if(splitInput){splitInput.max=String(selectedUnit?selectedUnit.count-1:1);splitInput.value=String(splitAmount);}
+   updateSplitEditor(selectedUnit);
    const detailsBtn=panel.querySelector('[data-hero-army-details]');
    if(detailsBtn)detailsBtn.disabled=!selectedUnit;
    if(focusedArmySlot!==undefined)panel.querySelector(`[data-army-slot="${focusedArmySlot}"]`)?.focus({preventScroll:true});
@@ -185,6 +196,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
    </div>`;
   const hint=!item?.name&&!picked?(fr?'Choisis un objet pour lire ses effets.':'Choose an item to read its effects.'):hero.owned===false?'Select an item to read its effects.':backpack?'Select an item to read its effects or move it.':
    'Five slots hold accessories. Ballista, ammo cart, first aid tent and catapult have one slot each. The spellbook has its own slot.';
+  removeSplitEditor();
   renderMarkup(panel,`<header class="hero-card-head">
    <canvas class="hero-face" width="58" height="64" aria-hidden="true"></canvas>
    <div><h2>${esc(hero.name)}</h2><p>${fr?'Niveau':'Level'} ${hero.level??1} ${esc(hero.className)}</p>
@@ -213,11 +225,6 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
       <input type="checkbox" id="hero-army-split" ${splitActive?'checked':''} ${hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn?'disabled':''}>
       <span>${fr?'Scinder':'Split'}</span>
      </label>
-     <div class="hero-army-split-amount" ${!splitActive?'hidden':''}>
-      <button type="button" data-hero-split-delta="-1">−</button>
-      <input type="number" id="hero-army-split-num" min="1" max="${selectedUnit?selectedUnit.count-1:1}" value="${splitAmount}">
-      <button type="button" data-hero-split-delta="1">+</button>
-     </div>
      <button type="button" class="back-button" data-hero-army-back>${fr?'Retour':'Back'}</button>
     </div>
    `:`<section class="hero-artifact-detail" aria-live="polite">
@@ -229,6 +236,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
     </div>`}
    </section>`}`);
   if(isArmy){
+   updateSplitEditor(selectedUnit);
    panel._armyHeroId=hero.id;panel._armyLang=fr;
    panel._armyPrevSlots=Array.from({length:7},(_,i)=>armySlots[i]?{...armySlots[i]}:null);
    paintCreaturePortraits(panel);
@@ -342,7 +350,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
    render();
   }
  });
- return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}state=next;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){panel.hidden=true;signature='';classic=false;delete root.dataset.heroView;return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
+ return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}state=next;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){removeSplitEditor();panel.hidden=true;signature='';classic=false;delete root.dataset.heroView;return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
   if(heroAtlas){
    for(const canvas of panel.querySelectorAll('[data-hero-icon]')){
     if(canvas._heroIconAtlas===heroAtlas)continue;

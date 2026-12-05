@@ -8,6 +8,34 @@ import {
 
 const single = { id: 2, name: 'Archer', count: 1 }
 
+it('mounts split controls only while enabled and keeps keyboard focus on the toggle', () => {
+  const { panel, equipment, command, tab } = mountEquipment('en')
+  const toggle = () => panel.querySelector('#hero-army-split')
+  const quantity = () => panel.querySelector('#hero-army-split-num')
+  equipment.update(armyState([pikemen, single]))
+  tab('army')
+  expect(quantity()).toBeNull()
+  panel.querySelector('[data-army-slot="0"]').click()
+  toggle().focus()
+  toggle().click()
+  expect(document.activeElement).toBe(toggle())
+  expect(quantity().value).toBe('5')
+
+  equipment.update({ mode: 'creature' })
+  expect(quantity()).toBeNull()
+  equipment.update(armyState([pikemen, single]))
+  expect(quantity().value).toBe('5')
+  toggle().focus()
+  toggle().click()
+  expect(document.activeElement).toBe(toggle())
+  expect(quantity()).toBeNull()
+  toggle().click()
+  expect(quantity().value).toBe('5')
+  panel.querySelector('[data-army-slot="2"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 2, 5)
+  expect(quantity()).toBeNull()
+})
+
 it('keeps focus and split quantity when the army is rebuilt in French', () => {
   const { panel, equipment, command, tab } = mountEquipment('en')
   const selectedSlot = () => panel.querySelector('[data-army-slot="0"]')
