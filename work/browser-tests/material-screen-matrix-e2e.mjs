@@ -65,6 +65,18 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert.equal(bounds.commander.height,bounds.tabs.height,'Commander and army navigation share a height');
     assert(bounds.labels.every(n=>n.width<=n.cell),'Primary stat labels fit their cells');
    }
+   if(!before&&entry[0]==='recruit'){
+    const recruitment=p.locator('.recruitment-view');
+    const [stage,quantity,actions]=await Promise.all([
+     recruitment.locator('.creature-stage canvas').boundingBox(),
+     recruitment.locator('#recruit-number').boundingBox(),
+     recruitment.locator('.ui-recruit-actions').boundingBox(),
+    ]);
+    assert(stage&&quantity&&actions,'Recruitment art and purchase controls are visible');
+    assert(quantity.width>=48&&quantity.height>=48,'The quantity field has a complete touch target');
+    assert(quantity.y+quantity.height<=actions.y+1,'The field sits above the purchase actions');
+    assert(stage.width>=124&&stage.height>=128,'The animated portrait has room to paint');
+   }
    if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
     const overview=p.locator('.ui-creature-overview');
     const [frame,stage,facts,narrative]=await Promise.all([

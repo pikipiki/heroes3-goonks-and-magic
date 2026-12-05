@@ -63,7 +63,7 @@
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
-    "web/recruitment-view.css": "896dfbeb94bca619f3feb97b38d7d1903d6004925775b0d29804da6029878def",
+    "web/recruitment-view.css": "b55311350b8f3cffd374e985b7debcba17ed00cbd8e43c571cf8a2892c2fd333",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
     "web/town-building-menu.mjs": "3c9b35fe822c786804d85bc4c4430c40088949ad83c05c0b86e7345c21a60753",
@@ -1394,6 +1394,29 @@
       "fixtureCases": 64,
       "realCreaturePairs": 16,
       "maximumReductionCssPixels": 2,
+      "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d"
+    },
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
+      "method": "Waited for continuation before new minimap visits as in battleTargetPickerFrontendRevalidation. The full JSON result matches the reference source replay.",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true
+    }
+  },
+  "creaturePurchaseLayoutRevalidation": {
+    "scope": "Frontend purchase geometry restores the animated portrait and preserves the quantity and action targets. Native recruitment commands and rules are unchanged.",
+    "previousSourceSha256": "896dfbeb94bca619f3feb97b38d7d1903d6004925775b0d29804da6029878def",
+    "sourceSha256": "b55311350b8f3cffd374e985b7debcba17ed00cbd8e43c571cf8a2892c2fd333",
+    "currentVisualProof": {
+      "comparisonSource": "7e7633ea31754d40959fa16eceb2ac69b747164f",
+      "browserRunner": "work/browser-tests/material-screen-matrix-e2e.mjs",
+      "browserRunnerSha256": "b5abf0c2fe5475f5f672f742fcbbc8472fa09d613bd3bde3e5327f6fe8af612d",
+      "fixtureCases": 32,
+      "realCreaturePairs": 14,
+      "maximumReductionCssPixels": 2,
+      "quantityTargetCssPixels": 48,
       "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d"
     },
     "historicalEngineReplay": {
