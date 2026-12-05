@@ -33,6 +33,7 @@ export const screenCases=[
  ['mage-guild',{mode:'mage-guild',mageGuild:{town:1,levels:5,built:3,spells}}],
  ['tavern',{mode:'dialog',dialogKind:'tavern',tavern:{cost:2500,canRecruit:true,thievesGuild:true,invite:true,rumor:'A rumor from the barkeep.'},tavernHeroes:{0:{id:31,name:'Melodia',className:'Druid',level:1},1:{id:32,name:'Ryland',className:'Ranger',level:1}}}],
  ['blacksmith',{mode:'dialog',dialogKind:'blacksmith',blacksmith:{unit:{name:'Ammo Cart'},cost:1000,canBuy:true}}],
+ ['market',{mode:'market',marketQuotes:[[0,6,2,25]]},'[data-side=give] [data-resource-id="0"]','[data-side=receive] [data-resource-id="6"]'],
  ['commander',commanderState],
  ['commander-tree',commanderState,'[data-commander-tree]'],
  ['message',{mode:'dialog',dialogKind:'message',dialogPresentation:{title:'Game message',lines:[unit.description],choices:[],cancel:true}}],

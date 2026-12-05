@@ -25,6 +25,11 @@
  #mobile-app .market-grid[data-side=receive] button{grid-template-rows:auto}
  #mobile-app .market-grid[data-side=receive] button>img{grid-area:1/1}
  #mobile-app .market-grid[data-side=receive] button>.market-resource-name{align-self:center}
+ #mobile-app .market-grid button:not(:has(>img))>:is(.market-resource-name,.market-resource-amount){grid-column:1/-1;justify-self:center;text-align:center;white-space:normal}
+ @container goonk-viewport (max-width:340px) {
+  #mobile-app .market-grid[data-side=give] button:has(>img)>.market-resource-amount{grid-column:1/-1;justify-self:center}
+  #mobile-app .market-grid[data-side=give] button:has(>img)>img{grid-row:1}
+ }
  #mobile-app .ui-form-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
  #mobile-app .ui-form-stack :is(p,h3){margin:0}
  #mobile-app .ui-form-stack>.ui-action-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
