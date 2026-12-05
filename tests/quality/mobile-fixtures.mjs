@@ -55,6 +55,16 @@ export function setElementSize(element, width, height, top = 0, left = 0) {
 }
 
 function installBrowserGlobals(frames, resizeObservers) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request) => {
+      const resource = String(request)
+      if (/\/i18n-(?:dictionary|aliases)\.json$/u.test(resource)) {
+        return Response.json({})
+      }
+      throw new TypeError(`Unexpected request in mobile test: ${resource}`)
+    }),
+  )
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     frames.push(callback)
     return frames.length

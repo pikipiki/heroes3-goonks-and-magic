@@ -25,10 +25,6 @@ let root
 
 beforeAll(async () => {
   vi.useFakeTimers()
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async () => Response.json({})),
-  )
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
