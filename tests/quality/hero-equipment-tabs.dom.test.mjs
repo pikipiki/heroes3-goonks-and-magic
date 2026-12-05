@@ -108,6 +108,35 @@ it('paints artifact icons across atlas version updates and formats armySlotMarku
   expect(unitHtml).toContain('selected')
 })
 
+it('waits for the native army snapshot before opening a stack’s details', () => {
+  const { panel, equipment, command } = setupEquipment('en')
+  const state = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 21, name: 'Orrin', owned: true },
+  }
+  const firstSlot = () => panel.querySelector('[data-army-slot="0"]')
+  const details = () => panel.querySelector('[data-hero-army-details]')
+  equipment.update({ ...state, armies: [] })
+  panel.querySelector('[data-hero-tab="army"]').click()
+  expect(firstSlot().getAttribute('aria-label')).toBe('Empty slot #1')
+  firstSlot().click()
+  expect(details().disabled).toBe(true)
+  expect(command).not.toHaveBeenCalled()
+
+  const army = {
+    id: 21,
+    name: 'Orrin',
+    slots: [{ id: 2, name: 'Archer', count: 4 }],
+  }
+  equipment.update({ ...state, armies: [army] })
+  expect(firstSlot().getAttribute('aria-label')).toBe('Archer × 4')
+  firstSlot().click()
+  expect(details().disabled).toBe(false)
+  details().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, army.id, 0)
+})
+
 it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack and classic view', () => {
   const { panel, equipment, command, onViewChange, notify } =
     setupEquipment('fr')

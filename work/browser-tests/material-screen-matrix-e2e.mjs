@@ -22,9 +22,12 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
  await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await p.route(fixtureUrl,route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script>${fixtureSetup}<script type=module src=/web/game-menu.mjs></script>`}));
- await p.goto(fixtureUrl);await p.waitForSelector('#game-menu-toggle');
  for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of viewports){
- if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;await p.setViewportSize(viewport);await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
+ if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;
+ await p.setViewportSize(viewport);
+ await p.goto(fixtureUrl);
+ await p.waitForSelector('#game-menu-toggle');
+ await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
  for(const entry of matrixCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
