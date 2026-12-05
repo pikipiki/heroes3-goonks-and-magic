@@ -32,6 +32,7 @@ export const coveredModules = [
   'scripts/era-bridge/cli.mjs',
   'scripts/era-bridge/compatibility/build.mjs',
   'scripts/era-bridge/compatibility/erm-inventory.mjs',
+  'scripts/era-bridge/compatibility/inventory.mjs',
   'scripts/era-bridge/erm-options.mjs',
   'scripts/era-bridge/erm.mjs',
   'scripts/era-bridge/objects/bank-extras.mjs',
@@ -226,6 +227,7 @@ export const coveredModules = [
   'web/ui/vertical-tabs.mjs',
   'web/weekly-recruits.mjs',
   'web/wog-options.mjs',
+  'work/browser-tests/build-goonk.mjs',
   'work/browser-tests/server.mjs',
   'work/browser-tests/silent-audio.mjs',
 ]

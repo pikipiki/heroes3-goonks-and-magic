@@ -7,6 +7,7 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 function publicRuntimeAliases() {
   return {
     name: 'goonk-public-runtime-aliases',
+    enforce: 'pre',
     resolveId(source, importer) {
       if (
         source === '../opfs-worker.js' &&
@@ -30,6 +31,22 @@ function publicRuntimeAliases() {
         )
       }
       return null
+    },
+    transform(code, moduleId) {
+      if (
+        !moduleId.split('?')[0].endsWith('/work/browser-tests/build-goonk.mjs')
+      ) {
+        return null
+      }
+      return code
+        .replace(
+          "import sharp from 'sharp';",
+          "import sharp from '../../tests/quality/vitest-sharp-stub.mjs';",
+        )
+        .replace(
+          "import JSON5 from 'json5';",
+          "import JSON5 from '../../tests/quality/vitest-json5-stub.mjs';",
+        )
     },
   }
 }
