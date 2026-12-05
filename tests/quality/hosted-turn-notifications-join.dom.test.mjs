@@ -94,7 +94,7 @@ it('guards missing runtime/code, chooses scenario and handles busy/unavailable/e
   view.controller.dispose()
 })
 
-it('polls starting pool, retries socket failure and connects to hosted match', async () => {
+it('cancels the alert lookup before polling readiness and retrying a socket failure', async () => {
   localStorage.setItem(
     storageKey,
     JSON.stringify({
@@ -106,13 +106,23 @@ it('polls starting pool, retries socket failure and connects to hosted match', a
     }),
   )
   let readinessCalls = 0
+  let alertSignal
+  const alertLookup = Promise.withResolvers()
   const fetchMock = vi.fn((url, options = {}) => {
     const query = String(url)
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
     if (query.includes('preview=1'))
       return Promise.resolve(jsonResponse({}, 500))
-    if (query.includes('alerts=1'))
-      return Promise.resolve(jsonResponse({}, 500))
+    if (query.includes('alerts=1')) {
+      alertSignal = options.signal
+      alertSignal.addEventListener(
+        'abort',
+        () => alertLookup.reject(alertSignal.reason),
+        { once: true },
+      )
+      return alertLookup.promise
+    }
+    expect(alertSignal?.aborted).toBe(true)
     readinessCalls++
     if (readinessCalls === 1) {
       return Promise.resolve(jsonResponse({ poolStatus: 'starting' }))
@@ -146,6 +156,7 @@ it('polls starting pool, retries socket failure and connects to hosted match', a
   const onJoining = vi.fn()
   const view = mountHosted({ language: 'en', requested: matchId, onJoining })
   await flushAsync()
+  expect(alertSignal?.aborted).toBe(false)
   const resumeButton = buttonByText(view.container, 'Resume match')
   view.controller.activate(resumeButton)
   await flushAsync(2000)

@@ -196,16 +196,19 @@ it('verifies, enables, disables and handles permission errors for turn alerts', 
   view.controller.dispose()
 })
 
-it('handles 401 endpoint fallback and unverified alert status', async () => {
+it('retries an unverified alert status after an endpoint fallback and a network failure', async () => {
+  const subscribe = vi.fn()
   const fetchMock = vi
     .fn()
     .mockResolvedValueOnce(jsonResponse({}, 401))
     .mockResolvedValueOnce(jsonResponse({}, 500))
+    .mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValueOnce(jsonResponse({ matchId, alertsEnabled: false }))
   vi.stubGlobal('fetch', fetchMock)
   vi.stubGlobal('navigator', {
     serviceWorker: {
       getRegistration: () => Promise.reject(new Error('sw-off')),
-      ready: Promise.resolve({ pushManager: {} }),
+      ready: Promise.resolve({ pushManager: { subscribe } }),
     },
   })
 
@@ -224,6 +227,19 @@ it('handles 401 endpoint fallback and unverified alert status', async () => {
   expect(view.container.textContent).toContain(
     'The server could not confirm the alert status.',
   )
+  expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
+
+  view.controller.activate(alertsButton)
+  await flushAsync()
+  expect(alertsButton.hasAttribute('aria-checked')).toBe(false)
+
+  view.controller.activate(alertsButton)
+  await flushAsync()
+  expect(alertsButton.getAttribute('aria-checked')).toBe('false')
+  expect(view.container.textContent).toContain(
+    'Tap Turn alerts to switch them on.',
+  )
+  expect(subscribe).not.toHaveBeenCalled()
   view.controller.dispose()
 })
 
