@@ -142,6 +142,58 @@ it('navigates saved library, polls occupancy, forgets seats and navigates back',
   view.controller.dispose()
 })
 
+it('keeps the active game’s alert state when a previous game responds late', async () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify([
+      {
+        matchId,
+        endpoint: defaultEndpoint,
+        token: shortCode,
+        name: 'First game',
+      },
+      {
+        matchId: secondMatchId,
+        endpoint: defaultPool,
+        token: legacyCode,
+        name: 'Second game',
+      },
+    ]),
+  )
+  const previousStatus = Promise.withResolvers()
+  const fetchMock = vi.fn((url) => {
+    const request = new URL(url)
+    if (request.searchParams.get('alerts') !== '1') {
+      return Promise.resolve(jsonResponse({}, 404))
+    }
+    return request.hostname === new URL(defaultEndpoint).hostname
+      ? previousStatus.promise
+      : Promise.resolve(
+          jsonResponse({ matchId: secondMatchId, alertsEnabled: false }),
+        )
+  })
+  vi.stubGlobal('fetch', fetchMock)
+
+  const view = mountHosted({ language: 'en', requested: matchId })
+  await flushAsync()
+  const alerts = buttonByText(view.container, 'Turn alerts')
+  expect(alerts.hasAttribute('aria-checked')).toBe(false)
+  expect(view.controller.back()).toBe(true)
+  const secondGame = view.container.querySelector(
+    `[data-saved-id="${secondMatchId}"]`,
+  )
+  expect(view.controller.activate(secondGame)).toBe(true)
+  await flushAsync()
+  expect(alerts.getAttribute('aria-checked')).toBe('false')
+
+  previousStatus.resolve(jsonResponse({ matchId, alertsEnabled: true }))
+  await flushAsync()
+  expect(alerts.getAttribute('aria-checked')).toBe('false')
+  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(true)
+  expect(view.container.textContent).toContain('Second game')
+  view.controller.dispose()
+})
+
 it('handles server deletion outcomes and dialog lifecycle in English', async () => {
   localStorage.setItem(
     storageKey,

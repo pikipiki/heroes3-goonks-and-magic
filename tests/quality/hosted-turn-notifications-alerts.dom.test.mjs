@@ -226,3 +226,61 @@ it('handles 401 endpoint fallback and unverified alert status', async () => {
   )
   view.controller.dispose()
 })
+
+it('waits for explicit consent and ignores repeat presses while verifying or subscribing', async () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ endpoint: defaultEndpoint, matchId, token: shortCode }),
+  )
+  const alertCheck = Promise.withResolvers()
+  const subscription = Promise.withResolvers()
+  const subscribe = vi.fn(() => subscription.promise)
+  const getRegistration = vi.fn().mockResolvedValue({
+    active: true,
+    pushManager: { subscribe },
+  })
+  vi.stubGlobal('navigator', {
+    serviceWorker: { getRegistration, ready: new Promise(() => {}) },
+  })
+  vi.stubGlobal('Notification', { permission: 'granted' })
+  const fetchMock = vi.fn((url, options) => {
+    if (String(url).endsWith('?alerts=1')) return alertCheck.promise
+    return Promise.resolve(
+      jsonResponse({}, options?.method === 'PUT' ? 200 : 404),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMock)
+
+  const view = mountHosted({ language: 'fr', requested: matchId })
+  await flushAsync()
+  const alerts = buttonByText(view.container, 'Alertes de tour')
+  view.controller.activate(alerts)
+  view.controller.activate(alerts)
+  expect(subscribe).not.toHaveBeenCalled()
+  expect(
+    fetchMock.mock.calls.filter(([url]) => String(url).endsWith('?alerts=1')),
+  ).toHaveLength(1)
+
+  alertCheck.resolve(jsonResponse({ matchId, alertsEnabled: false }))
+  await flushAsync()
+  expect(alerts.getAttribute('aria-checked')).toBe('false')
+  expect(subscribe).not.toHaveBeenCalled()
+
+  view.controller.activate(alerts)
+  view.controller.activate(alerts)
+  expect(getRegistration).toHaveBeenCalledTimes(1)
+  expect(subscribe).toHaveBeenCalledTimes(1)
+  const savedSubscription = { endpoint: 'https://push.example/consented' }
+  subscription.resolve({ toJSON: () => savedSubscription })
+  await flushAsync()
+  const mutations = fetchMock.mock.calls.filter(
+    ([, options]) => options?.method === 'PUT',
+  )
+  expect(mutations).toHaveLength(1)
+  expect(JSON.parse(mutations[0][1].body)).toEqual({
+    subscription: savedSubscription,
+    language: 'fr',
+  })
+  expect(alerts.getAttribute('aria-checked')).toBe('true')
+  view.controller.dispose()
+})

@@ -43,6 +43,7 @@ import {
 
 it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', async () => {
   let observeCallback
+  const disconnect = vi.fn()
   vi.stubGlobal(
     'ResizeObserver',
     class MockResizeObserver {
@@ -50,7 +51,9 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
         observeCallback = callback
       }
       observe() {}
-      disconnect() {}
+      disconnect() {
+        disconnect()
+      }
     },
   )
   const host = await renderInGameTheme(
@@ -73,14 +76,22 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
     observeCallback()
   })
   vi.stubGlobal('ResizeObserver', undefined)
+  const added = vi.spyOn(window, 'addEventListener')
+  const removed = vi.spyOn(window, 'removeEventListener')
   await rerenderInGameTheme(
     createElement(FittedText, { maxFont: 12 }, 'Fallback Resize'),
+  )
+  expect(disconnect).toHaveBeenCalledTimes(1)
+  const [, resizeListener] = added.mock.calls.find(
+    ([event]) => event === 'resize',
   )
   await act(async () => {
     width = 50
     window.dispatchEvent(new Event('resize'))
   })
   expect(host.textContent).toContain('Fallback Resize')
+  await rerenderInGameTheme(createElement('span', null, 'Replacement'))
+  expect(removed).toHaveBeenCalledWith('resize', resizeListener)
 })
 
 it('renders heroes-kit shell, panels, art, evolution, stats, tables and dialogs', async () => {
