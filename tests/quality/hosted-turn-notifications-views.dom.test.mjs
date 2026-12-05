@@ -203,16 +203,44 @@ it('keeps the active game’s alert state when a previous game responds late', a
   view.controller.dispose()
 })
 
-it('handles server deletion outcomes and dialog lifecycle in English', async () => {
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify({
-      endpoint: defaultPool,
-      matchId,
-      token: shortCode,
-      players: 2,
-    }),
-  )
+it.each([
+  {
+    language: 'en',
+    presence: '0/2 players connected · 1 AI',
+    remove: 'Delete game from server',
+    outcomes: [
+      'A player is connected. The game has been kept.',
+      'Only the creator can delete this game.',
+      'The game could not be deleted. Try again.',
+      'Could not confirm deletion. Try again.',
+      'Game deleted from server.',
+    ],
+  },
+  {
+    language: 'fr',
+    presence: '0/2 joueurs connectés · 1 ordinateur',
+    remove: 'Supprimer la partie du serveur',
+    outcomes: [
+      'Un joueur est connecté. La partie a été conservée.',
+      'Seul le créateur peut supprimer cette partie.',
+      'La suppression n’a pas abouti. Réessaie.',
+      'Impossible de confirmer la suppression. Réessaie.',
+      'Partie supprimée du serveur.',
+    ],
+  },
+])(
+  'updates the local seat only after confirmed server deletion in $language',
+  verifyServerDeletion,
+)
+
+async function verifyServerDeletion({ language, presence, remove, outcomes }) {
+  const savedSeat = {
+    endpoint: defaultPool,
+    matchId,
+    token: shortCode,
+    players: 2,
+  }
+  localStorage.setItem(storageKey, JSON.stringify(savedSeat))
   const deleteResponses = [
     () => Promise.resolve(jsonResponse({ error: 'players-connected' }, 409)),
     () => Promise.resolve(jsonResponse({}, 403)),
@@ -241,11 +269,11 @@ it('handles server deletion outcomes and dialog lifecycle in English', async () 
   })
   vi.stubGlobal('fetch', fetchMock)
 
-  const view = mountHosted({ language: 'en', requested: matchId })
+  const view = mountHosted({ language, requested: matchId })
   await flushAsync()
-  expect(view.container.textContent).toContain('0/2 players connected · 1 AI')
+  expect(view.container.textContent).toContain(presence)
 
-  const removeButton = buttonByText(view.container, 'Delete game from server')
+  const removeButton = buttonByText(view.container, remove)
   expect(removeButton).toBeTruthy()
   expect(removeButton.disabled).toBe(false)
   const cancelButton = view.container.querySelector('[data-delete-cancel]')
@@ -257,20 +285,19 @@ it('handles server deletion outcomes and dialog lifecycle in English', async () 
   view.controller.activate(cancelButton)
   expect(dialog.hasAttribute('open')).toBe(false)
 
-  for (const expected of [
-    'A player is connected. The game has been kept.',
-    'Only the creator can delete this game.',
-    'The game could not be deleted. Try again.',
-    'Could not confirm deletion. Try again.',
-    'Game deleted from server.',
-  ]) {
+  for (const [index, expected] of outcomes.entries()) {
     view.controller.activate(removeButton)
     view.controller.activate(confirmButton)
+    view.controller.activate(confirmButton)
+    expect(dialog.getAttribute('aria-busy')).toBe('true')
     dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
     await flushAsync()
     expect(view.container.textContent).toContain(expected)
+    expect(deleteIndex).toBe(index + 1)
+    const savedSeats = JSON.parse(localStorage.getItem(storageKey))
+    expect(savedSeats).toEqual(index < outcomes.length - 1 ? savedSeat : [])
   }
 
   expect(view.controller.activate(document.createElement('button'))).toBe(false)
   view.controller.dispose()
-})
+}

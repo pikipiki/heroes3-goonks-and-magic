@@ -205,3 +205,40 @@ it('centers directly on a single castle and waits for a choice when there are tw
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
 })
+
+it('waits for native readiness before a host can resume an online match', () => {
+  const command = env.runtime._vcmiMobileCommand
+  const actions = root.querySelector('.mobile-nav')
+  const control = (name) => actions.querySelector(`[data-ui="${name}"]`)
+  const onlineRoom = {
+    mode: 'online-lobby',
+    onlineMatch: true,
+    onlineLoading: true,
+    selectedMap: 'Duel',
+  }
+
+  sendState({ ...onlineRoom, onlineHost: false })
+  expect(control('begin')).toBeNull()
+  expect(control('online-save')).toBeNull()
+  expect(control('back')).not.toBeNull()
+
+  sendState({ ...onlineRoom, onlineHost: true, onlineCanResume: false })
+  expect(control('begin').textContent).toContain('Reprendre')
+  expect(control('begin').disabled).toBe(true)
+  expect(control('online-save')).toBeNull()
+  expect(control('online-timer')).toBeNull()
+  command.mockClear()
+  control('begin').click()
+  expect(command).not.toHaveBeenCalled()
+
+  sendState({
+    ...onlineRoom,
+    onlineHost: true,
+    onlineCanResume: true,
+    onlineSaveAvailable: true,
+  })
+  expect(control('begin').disabled).toBe(false)
+  expect(control('online-save')).not.toBeNull()
+  control('begin').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
+})
