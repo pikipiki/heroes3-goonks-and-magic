@@ -123,6 +123,47 @@ it('ignores a prerequisite action when the engine has already built it', async (
   ).not.toBeNull()
 })
 
+it('ignores a project step removed by the engine before the displayed route updates', async () => {
+  const initialState = sampleTownState()
+  const view = await mountTownMenu({ initialState })
+  await view.menu.open()
+  view.body.querySelector(castleProject).click()
+  const fortStep = view.body.querySelector('[data-building-project-step="10"]')
+  const updatedState = replaceBuilding(initialState, 10, {
+    built: true,
+    state: 2,
+  })
+  view.setState(updatedState)
+  fortStep.click()
+  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
+    'Château',
+  )
+  expect(view.command).not.toHaveBeenCalled()
+
+  view.body.querySelector('[data-building-project-step="2"]').click()
+  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
+    'Citadelle',
+  )
+})
+
+it('keeps the previous accordion state during a detached native sheet update', async () => {
+  const initialState = sampleTownState()
+  const view = await mountTownMenu({ initialState })
+  await view.menu.open()
+  const locked = view.body.querySelector('.building-locked')
+  locked.open = true
+  locked.dispatchEvent(new Event('toggle'))
+
+  view.sheet.remove()
+  locked.open = false
+  locked.dispatchEvent(new Event('toggle'))
+  view.app.append(view.sheet)
+  view.menu.update(replaceBuilding(initialState, 2, { name: 'Citadelle II' }))
+
+  expect(view.body.querySelector('.building-locked').open).toBe(true)
+  expect(view.body.textContent).toContain('Citadelle II')
+})
+
 it('waits for the dwelling built from recruitment and keeps the selected creature as the return route', async () => {
   const initialState = replaceBuilding(sampleTownState({ mode: 'fort' }), 7, {
     allowed: true,
