@@ -23,7 +23,14 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
   const button=ui=>page.locator('[data-ui="'+ui+'"]:visible').first();
   const card=id=>page.locator('.mobile-sheet:not([hidden]) [data-building-id="'+id+'"]');
   const tab=name=>page.locator('[data-building-tab="'+name+'"]');
+  const buildingBack=page.locator('button[data-building-back]:visible');
+  const closeBuilding=page.locator('.mobile-sheet [data-ui="close-sheet"]:visible');
   const commands=()=>page.evaluate(()=>calls.map(args=>args.slice(0,2)));
+  const waitForBuiltBuilding=buildingId=>page.waitForFunction(expectedId=>{
+   if(window.goonkMobileState?.buildings?.some(building=>building.id===expectedId&&building.built))return true;
+   window.sendBuild();
+   return false;
+  },buildingId);
   const returnFromInspection=async()=>{
    await page.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...buildState,mode:'dialog'}})));
    await page.waitForFunction(()=>goonkMobileState.mode==='dialog');
@@ -58,16 +65,16 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    }
    await button('build').tap();
    assert.equal(await tab('unbuilt').getAttribute('aria-pressed'),'true');
-   assert.match(await card(0).innerText(),/Mage guild.*Learn spells/s);
+   assert.match(await card(0).innerText(),/Mage guild.*Learn new spells/s);
    assert.notEqual(await card(0).locator('.building-card-image').getAttribute('loading'),'lazy');
    assert.equal(await card(31).locator('strong').textContent(),'Adv. Goblin Barracks');
-   assert.equal(await card(31).locator('.building-summary').textContent(),'Recruit Hobgoblin Overlords.');
+   assert.equal(await card(31).locator('.building-summary').textContent(),'Recruit new creatures');
    assert.match(await card(5).locator('small').textContent(),/Construction forbidden in this town/);
    const beforeDetail=await commands();
    await card(5).tap();
    assert(await page.locator('[data-building-action]').isDisabled());
    assert.deepEqual(await commands(),beforeDetail,'Opening a building never constructs it');
-   await button('sheet-back').tap();
+   await buildingBack.tap();
    await tab('built').tap();
    assert.match(await card(16).innerText(),/Blacksmith.*2 variants/s);
    assert.equal(await card(17).count(),0);
@@ -84,16 +91,27 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    await returnFromInspection();
    await button('build').tap();
    await page.evaluate(()=>{buildState.turn=true;sendBuild();});
-   await page.locator('.building-locked summary').waitFor();
+   await page.locator('.building-locked [data-ui-accordion-summary]').waitFor();
    assert(await card(31).isHidden());
-   await page.locator('[data-building-filter="Recrutement"]').tap();
+   const category=page.locator('.building-category-filter [role=combobox]');
+   await category.tap();
+   await page.locator('[role=option][data-value="Recrutement"]').tap();
    assert(await card(31).isVisible());
-   await page.locator('[data-building-filter=""]').tap();
+   await category.tap();
+   await page.getByRole('option',{name:'All',exact:true}).tap();
    await card(0).tap();
    assert.deepEqual((await commands()).at(-1),[39,16]);
    await page.locator('[data-building-action]:enabled').tap();
    assert.deepEqual((await commands()).at(-1),[8,0],'Only the detail action constructs the building');
-   assert(await page.locator('.mobile-sheet').isHidden());
+   assert(await page.locator('[data-building-action]').isDisabled());
+   await page.evaluate(()=>{
+    Object.assign(buildState.buildings.find(building=>building.id===0),{built:true,allowed:false});
+    buildState.openTownHall=true;
+    sendBuild();
+    delete buildState.openTownHall;
+   });
+   await page.locator('.mobile-sheet').waitFor({state:'hidden'});
+   if(!await button('recruit-heroes').isVisible())await page.locator('.mobile-nav > .ui-overflow-trigger').tap();
    await button('recruit-heroes').tap();
    await page.waitForFunction(()=>document.querySelector('.toast-mobile').textContent==='The tavern is forbidden in this town.');
    assert.deepEqual((await commands()).at(-1),[8,0]);
@@ -111,7 +129,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
   });
   await page.locator('[data-hall-build]').tap();
   const buildingTitle=page.locator('.building-detail h3');
-  const goal=page.locator('.building-project strong');
+  const goal=page.locator('.building-project-head > span');
   assert.equal(await buildingTitle.textContent(),'Test dwelling');
   assert.equal(await goal.textContent(),'Test dwelling');
   assert.match(await page.locator('[data-building-prerequisite]').innerText(),/Mage Guild Level 1/);
@@ -119,7 +137,7 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
   await page.locator('[data-building-prerequisite]').tap();
   assert.equal(await buildingTitle.textContent(),'Mage Guild Level 1');
   assert.equal(await goal.textContent(),'Test dwelling');
-  await button('sheet-back').tap();
+  await buildingBack.tap();
   assert.equal(await buildingTitle.textContent(),'Test dwelling');
   await page.locator('[data-building-prerequisite]').tap();
   await page.locator('[data-building-action]').tap();
@@ -129,10 +147,13 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    Object.assign(buildState.buildings[1],{state:5,missingPrerequisites:[]});
    sendBuild();
   });
+  await waitForBuiltBuilding(0);
   await page.getByRole('heading',{name:'Test dwelling',exact:true}).waitFor();
-  assert(await page.locator('.building-project [data-built]').isVisible());
+  const steps=page.locator('.building-project [data-ui-accordion-summary]');
+  if(await steps.getAttribute('aria-expanded')!=='true')await steps.tap();
+  await page.locator('.building-project [data-building-project-step="0"] .MuiStepIcon-root.Mui-completed').waitFor();
   assert(await page.locator('[data-building-action]').isDisabled());
-  await button('sheet-back').tap();
+  await closeBuilding.tap();
   await page.locator('.mobile-sheet').waitFor({state:'hidden'});
   assert.equal(await page.locator('[data-family-select="25"]').getAttribute('aria-pressed'),'true');
   await page.evaluate(()=>{
@@ -147,9 +168,11 @@ for(const [kind,launcher] of Object.entries({chromium,webkit})){
    buildState.fortFamilies[0].variants[0].built=true;
    sendBuild();
   });
-  await page.locator('[data-building-return]').tap();
+  await waitForBuiltBuilding(31);
+  await closeBuilding.tap();
   await page.locator('.mobile-sheet').waitFor({state:'hidden'});
   assert.equal(await page.locator('[data-family-select="25"]').getAttribute('data-locked'),null);
   assert.deepEqual(errors,[]);
+  console.log(`PASS ${kind} fort construction prerequisites and recruitment unlock`);
  }finally{await browser.close();}
 }

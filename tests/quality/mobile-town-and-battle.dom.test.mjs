@@ -208,3 +208,54 @@ it('handles battle tactics, combat panel, target picker, inspection and stances'
   root.querySelector('[data-ui="battle-magic"]').click()
   root.querySelector('[data-ui="battle-retreat"]').click()
 })
+
+it('waits for spell cancellation and native readiness before switching to autocombat', () => {
+  sendState({ mode: 'map', turn: false }, env)
+  const command = env.runtime._vcmiMobileCommand
+  const manualBattle = { ...sampleBattleState, autoCombat: false }
+  const spellBattle = { ...manualBattle, spellTargeting: true }
+  sendState(spellBattle, env)
+  command.mockClear()
+
+  root.querySelector('[data-ui="battle-auto"]').click()
+  expect(command.mock.calls).toEqual([[14, 2, 0, 0, 0, 0]])
+  expect(root.querySelector('[data-ui="battle-auto"]').disabled).toBe(true)
+  expect(
+    root.querySelector('[data-ui="battle-auto"]').getAttribute('aria-busy'),
+  ).toBe('true')
+
+  sendState({ ...spellBattle, canAutoCombat: true }, env)
+  sendState(manualBattle, env)
+  expect(command).toHaveBeenCalledTimes(1)
+
+  const readyBattle = { ...manualBattle, canAutoCombat: true }
+  sendState(readyBattle, env)
+  expect(command.mock.calls).toEqual([
+    [14, 2, 0, 0, 0, 0],
+    [44, 1, 0, 0, 0, 0],
+  ])
+
+  sendState({ ...readyBattle, autoCombat: true }, env)
+  const autoButton = root.querySelector('[data-ui="battle-auto"]')
+  expect(autoButton.getAttribute('aria-busy')).toBe('false')
+  expect(autoButton.getAttribute('aria-pressed')).toBe('true')
+  autoButton.click()
+  expect(command).toHaveBeenLastCalledWith(44, 0, 0, 0, 0, 0)
+  sendState(readyBattle, env)
+})
+
+it('discards a queued stance when a spell cancellation crosses a round boundary', () => {
+  const manualBattle = { ...sampleBattleState, round: 3 }
+  sendState({ ...manualBattle, spellTargeting: true }, env)
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+
+  root.querySelector('[data-ui="defend"]').click()
+  expect(command.mock.calls).toEqual([[14, 2, 0, 0, 0, 0]])
+  expect(root.querySelector('[data-ui="defend"]').disabled).toBe(true)
+
+  sendState({ ...manualBattle, round: 4 }, env)
+  expect(command).toHaveBeenCalledTimes(1)
+  root.querySelector('[data-ui="defend"]').click()
+  expect(command).toHaveBeenLastCalledWith(13, 1, 4, 0, 0, 0)
+})
