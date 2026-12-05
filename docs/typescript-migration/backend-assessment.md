@@ -106,6 +106,8 @@ Le prévol natif refuse les chemins relatifs ou absents avant d’accéder au st
 
 La suppression d’une partie pendant la réservation d’une autre rend une réponse de report. La première place reste utilisable tant que le registre n’a pas fini d’écrire. Après la réservation, la suppression rejouée retire une seule partie et le premier code de la nouvelle partie fonctionne. **59 tests passent sous Linux et Node 22**, avec 100 % des lignes, 96,08 % des branches et 95,75 % des fonctions sur les huit modules.
 
+`7655ce7` maintient la première réservation d’invitation en attente dans le stockage. La même demande reçue pendant cette écriture renvoie un report et la place durable reste unique. La deuxième suppression du même match arrive avant la fin de la première. Les deux demandes réussissent et partagent un seul nettoyage de la sauvegarde. **59 tests passent sous Linux et Node 22**, avec **100 % des lignes, 96,47 % des branches et 95,75 % des fonctions**. Le pool atteint 94,04 % des branches. [CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47501382544).
+
 ## Scénarios de non régression backend
 
 - Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.

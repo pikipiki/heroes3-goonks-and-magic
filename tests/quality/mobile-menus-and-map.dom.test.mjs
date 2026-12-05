@@ -1,5 +1,10 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import {
+  mapTwoClicks,
+  setMapTwoClicks,
+} from '../../web/map-click-preferences.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -32,6 +37,55 @@ afterAll(() => {
   env.restore()
   document.body.innerHTML = ''
 })
+
+it.each([
+  {
+    language: 'fr',
+    waiting: 'Tour adverse en cours…',
+    route:
+      'Trajet choisi · 2 jour(s). Touche à nouveau la même destination pour partir.',
+    preview:
+      'Touche une case pour voir le trajet, puis la même case pour partir.',
+  },
+  {
+    language: 'en',
+    waiting: 'Enemy turn in progress…',
+    route: 'Path selected · 2 day(s). Tap the same destination again to move.',
+    preview: 'Tap a hex to preview the path, then tap it again to move.',
+  },
+])(
+  'announces the native turn, remaining time and route in $language',
+  ({ language, waiting, route, preview }) => {
+    const previousLanguage = localeSession.language
+    const previousPreference = mapTwoClicks()
+    const hint = root.querySelector('.scene-hint')
+    try {
+      localeSession.language = language
+      setMapTwoClicks(true)
+      const state = { ...sampleMapState, exchangePartners: [], hasPath: false }
+      sendState({ ...state, turn: false, turnRemainingMs: 65_200 }, env)
+      expect(hint.textContent).toBe('1:06 · ' + waiting)
+
+      sendState(
+        {
+          ...state,
+          turn: true,
+          turnRemainingMs: 100,
+          hasPath: true,
+          pathTurns: 2,
+        },
+        env,
+      )
+      expect(hint.textContent).toBe('0:01 · ' + route)
+
+      sendState({ ...state, turn: true, turnRemainingMs: undefined }, env)
+      expect(hint.textContent).toBe(preview)
+    } finally {
+      localeSession.language = previousLanguage
+      setMapTwoClicks(previousPreference)
+    }
+  },
+)
 
 it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menus', async () => {
   const command = env.runtime._vcmiMobileCommand

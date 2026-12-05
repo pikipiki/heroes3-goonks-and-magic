@@ -241,6 +241,35 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 
+it('splits the named hero’s army when an older native snapshot omits the hero ID', () => {
+  const { panel, equipment, command } = setupArmyEquipment()
+  equipment.showArmy()
+  equipment.update({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { name: 'Orrin', owned: true },
+    armies: [
+      {
+        id: 5,
+        name: 'Christian',
+        slots: [{ id: 1, name: 'Piquier', count: 2 }],
+      },
+      { id: 12, name: 'Orrin', slots: [{ id: 2, name: 'Archer', count: 10 }] },
+    ],
+  })
+
+  panel.querySelector('[data-army-slot="0"]').click()
+  panel.querySelector('#hero-army-split').click()
+  panel.querySelector('[data-hero-split-delta="1"]').click()
+  const quantity = panel.querySelector('#hero-army-split-num')
+  expect(quantity.value).toBe('6')
+  quantity.value = '7'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  panel.querySelector('[data-army-slot="1"]').click()
+
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 12, 0, 12, 1, 7)
+})
+
 it('preserves the valid split quantity across invalid edits and stops splitting when the turn ends', () => {
   const { panel, equipment, command, onManage } = setupArmyEquipment()
   const state = {

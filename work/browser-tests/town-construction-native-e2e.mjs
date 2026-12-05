@@ -106,19 +106,24 @@ async function openTown() {
   await wait(() => goonkMobileState.mode === 'town')
 }
 
-async function verifyRecruitment(resources) {
-  const dwelling = await page.evaluate(() =>
-    goonkMobileState.buildings.find(
-      (building) => building.key === 'goonk:dwellingLvl8' && building.built,
-    ),
+async function openDwelling(dwellingKey) {
+  const dwelling = await page.evaluate(
+    (key) =>
+      goonkMobileState.buildings.find(
+        (building) => building.key === key && building.built,
+      ),
+    dwellingKey,
   )
-  assert(dwelling, 'The map fixture has a completed Adibou dwelling')
+  assert(dwelling, `The map fixture has a completed ${dwellingKey} dwelling`)
   await page.locator('[data-ui=build]').filter({ visible: true }).tap()
   await page.locator('[data-building-tab=built]').tap()
   await page.locator(`[data-building-id="${dwelling.id}"]`).tap()
   await page.locator('[data-building-action]').tap()
   await wait(() => goonkMobileState.mode === 'recruit')
+}
 
+async function verifyEvolutionRecruitment(resources) {
+  await openDwelling('goonk:dwellingLvl8')
   const creatures = await page.evaluate(() =>
     goonkMobileState.previewUnits.map((creature) => ({
       id: creature.id,
@@ -145,6 +150,38 @@ async function verifyRecruitment(resources) {
         .isVisible(),
     )
   }
+  await verifyPurchaseControlsAndClose(resources)
+}
+
+async function verifySolitaryRecruitment(resources) {
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await openDwelling('goonk:dwellingLvl1')
+  await wait(() => goonkMobileState.recruitUnit?.key === 'goonk:paingpaing')
+  const panel = page.locator('.recruitment-view[data-variant-count="1"]')
+  const stageSelector =
+    '.recruitment-view .creature-stage canvas[data-preview-creature]'
+  await wait(
+    (selector) => document.querySelector(selector)?._previewVersion > 0,
+    stageSelector,
+  )
+  assert.equal(await panel.locator('.recruit-variants').count(), 0)
+  const [canvas, description] = await Promise.all([
+    panel.locator('.creature-stage canvas').boundingBox(),
+    panel.locator('.recruit-description').boundingBox(),
+  ])
+  assert(canvas && description)
+  assert(
+    Math.abs(canvas.width - 286.25) <= 2,
+    'The solitary portrait has its native iPad landscape width',
+  )
+  assert(
+    canvas.height >= description.height - 2,
+    'The animation fills the landscape column',
+  )
+  await verifyPurchaseControlsAndClose(resources)
+}
+
+async function verifyPurchaseControlsAndClose(resources) {
   const quantity = await page.locator('#recruit-number').boundingBox()
   const actions = await page.locator('.ui-recruit-actions').boundingBox()
   assert(quantity && actions)
@@ -152,9 +189,7 @@ async function verifyRecruitment(resources) {
   assert(quantity.y + quantity.height <= actions.y + 1)
   await page.locator('[data-ui=cancel-recruit]').filter({ visible: true }).tap()
   await wait(() => goonkMobileState.mode === 'town')
-  await page
-    .locator('.creature-presentation .recruit-variants')
-    .waitFor({ state: 'detached' })
+  await page.locator('.recruitment-view').waitFor({ state: 'detached' })
   assert.deepEqual(
     await page.evaluate(() => goonkMobileState.resources),
     resources,
@@ -200,12 +235,13 @@ try {
     ),
   )
   assert.deepEqual(result.tavern, initial.tavern)
-  await verifyRecruitment(result.resources)
+  await verifyEvolutionRecruitment(result.resources)
+  await verifySolitaryRecruitment(result.resources)
   assert.deepEqual(errors, [])
   console.log(
     'PASS',
     engine,
-    'native construction charged once and evolution browsing left resources intact',
+    'native construction charged once and both recruitment layouts left resources intact',
   )
 } catch (error) {
   console.error(
