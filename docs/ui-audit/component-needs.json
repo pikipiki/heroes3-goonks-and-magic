@@ -1054,34 +1054,34 @@
         "storage",
         "confirm"
       ],
-      "sourceSHA256": "77779b061535a50ce9d64946eb1cee022e77f7a2bfc87ecda862f1670bb4703e",
+      "sourceSHA256": "fcece0073ade02a2c352ac99f34acd8c07fd00e266bfacb86d8a984792fa20ad",
       "evidence": [
         {
-          "line": 27,
+          "line": 26,
           "excerpt": "const dialog=document.createElement('dialog');dialog.id='game-menu';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','game-menu-title');"
         },
         {
-          "line": 28,
-          "excerpt": "renderMarkup(dialog,'<header><button data-menu=\"back\" hidden>← Back</button><h2 id=\"game-menu-title\">Heroes Goonk</h2><button data-menu=\"close\" data-native-click aria-label=\"Fermer"
+          "line": 27,
+          "excerpt": "renderMarkup(dialog,'<header><h2 id=\"game-menu-title\">Heroes Goonk</h2><button data-menu=\"close\" data-native-click aria-label=\"Fermer le menu\">✕</button></header><p class=\"autosave"
         },
         {
-          "line": 30,
+          "line": 29,
           "excerpt": "const onlineTurn=document.createElement('p');"
         },
         {
-          "line": 79,
-          "excerpt": "if(content.dataset.storage!=='ready'){content.dataset.storage='ready';renderMarkup(content,storageGuide(location.hostname)+'<dl class=\"storage-sizes\"><div><dt>Fichiers du jeu</dt><"
+          "line": 62,
+          "excerpt": "renderMarkup(content,storageGuide(location.hostname)+'<dl class=\"storage-sizes\"><div><dt>Fichiers du jeu</dt><dd data-storage-game>Calcul en cours…</dd></div><div><dt>Sauvegardes</"
         },
         {
-          "line": 85,
+          "line": 111,
           "excerpt": "content.dataset.view='settings';renderMarkup(content,'<label class=\"language-setting setting-select\">Language<select data-language><option value=en>English</option><option value=fr"
         },
         {
-          "line": 117,
+          "line": 143,
           "excerpt": "return '<article class=\"game-cheat\"><h3>'+cheat.title+'</h3><p>'+cheat.description+'</p><code>'+cheat.code+'</code><button data-cheat=\"'+cheat.id+'\" '+(reason?'disabled':'')+' aria"
         },
         {
-          "line": 168,
+          "line": 194,
           "excerpt": "if(action==='new-game'){tab='new-game';render();content.dataset.view='new-game';renderMarkup(content,'<section class=\"ui-form-stack\"><h3>Retourner au menu principal ?</h3><p>The cu"
         }
       ],
