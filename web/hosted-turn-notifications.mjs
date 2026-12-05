@@ -258,8 +258,10 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     return codeKind === 'invite' && poolEndpoint && /^[A-Z]{4}$/.test(code) && new Set(code).size === 4 ? code : '';
   };
   const alertSeat = () => input.value.trim() ? {token: seatCode()} : {
-    token: normalizeSeatCode(saved?.token ?? ''), endpoint: saved?.endpoint,
+    token: normalizeSeatCode(saved?.token ?? ''), endpoint: saved?.endpoint, matchId: saved?.matchId,
   };
+  const sameAlertSeat = (state, seat) => state.token === seat.token &&
+    state.endpoint === seat.endpoint && state.matchId === seat.matchId;
   let alertsState = {};
   let backgroundRequests = new AbortController();
   let previousReport;
@@ -331,8 +333,9 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     personalCode.button.disabled = pending;
     resume.disabled = pending || !window.Module?._vcmiJoinHostedMatch;
     forget.disabled = pending;
-    const {token, endpoint} = alertSeat();
-    const {enabled, checking} = alertsState.token === token && alertsState.endpoint === endpoint ? alertsState : {};
+    const selectedSeat = alertSeat();
+    const {token} = selectedSeat;
+    const {enabled, checking} = sameAlertSeat(alertsState, selectedSeat) ? alertsState : {};
     const known = typeof enabled === 'boolean';
     const alertText = known
       ? (enabled ? (fr ? 'Activées' : 'On') : (fr ? 'Désactivées' : 'Off'))
@@ -364,12 +367,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   };
   async function refreshAlerts(force = false) {
     if (pending) return;
-    const {token, endpoint} = alertSeat();
-    if (!force && token === alertsState.token && endpoint === alertsState.endpoint) {
+    const selectedSeat = alertSeat();
+    if (!force && sameAlertSeat(alertsState, selectedSeat)) {
       render();
       return;
     }
-    const request = {token, endpoint, checking: Boolean(token)};
+    const {token, endpoint, matchId: expectedMatchId} = selectedSeat;
+    const request = {...selectedSeat, checking: Boolean(token)};
     alertsState = request;
     render();
     if (!token) return;
@@ -377,7 +381,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       const {response, target} = await hostedRequest(token, {signal: backgroundRequests.signal}, endpoint, '?alerts=1');
       if (!response.ok) return;
       const {matchId, alertsEnabled} = await response.json();
-      if (matchPattern.test(matchId) && typeof alertsEnabled === 'boolean') {
+      if (matchPattern.test(matchId) && (!expectedMatchId || expectedMatchId === matchId) &&
+          typeof alertsEnabled === 'boolean') {
         request.enabled = alertsEnabled;
         request.target = target;
       }
@@ -544,10 +549,10 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   }
 
   async function checkAlertsAfterClick() {
-    const {token, endpoint} = alertSeat();
+    const selectedSeat = alertSeat();
     status.textContent = '';
     await refreshAlerts(true);
-    if (!input.isConnected || alertsState.token !== token || alertsState.endpoint !== endpoint) return;
+    if (!input.isConnected || !sameAlertSeat(alertsState, selectedSeat)) return;
     if (alertsState.enabled === undefined) {
       showActionStatus(fr ? 'Le serveur n’a pas confirmé l’état des alertes. Réessaie.' :
         'The server could not confirm the alert status. Try again.');
@@ -559,11 +564,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
 
   async function toggleAlerts() {
     if (pending) return;
-    if (alertsState.checking) {
+    const selectedSeat = alertSeat();
+    const current = alertsState;
+    if (current.checking && sameAlertSeat(current, selectedSeat)) {
       alertsStatus.scrollIntoView({block: 'nearest'});
       return;
     }
-    const {token, endpoint} = alertSeat();
+    const {token} = selectedSeat;
     if (!token) {
       const invitation = inviteCode();
       input.blur();
@@ -589,8 +596,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       if (claimed) await checkAlertsAfterClick();
       return;
     }
-    const current = alertsState;
-    if (current.token !== token || current.endpoint !== endpoint || typeof current.enabled !== 'boolean') {
+    if (!sameAlertSeat(current, selectedSeat) || typeof current.enabled !== 'boolean') {
       await checkAlertsAfterClick();
       return;
     }

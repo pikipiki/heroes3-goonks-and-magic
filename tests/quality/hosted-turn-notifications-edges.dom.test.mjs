@@ -34,6 +34,48 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+it.each([
+  ['en', 'Turn alerts'],
+  ['fr', 'Alertes de tour'],
+])(
+  'requires an alert response for the saved match in %s',
+  async (language, label) => {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify([
+        {
+          matchId,
+          endpoint: defaultPool,
+          token: shortCode,
+          name: 'Saved game',
+        },
+      ]),
+    )
+    let alertChecks = 0
+    const fetchMock = vi.fn(async (url) => {
+      if (!String(url).includes('alerts=1')) return jsonResponse({}, 404)
+      alertChecks++
+      return alertChecks === 1
+        ? jsonResponse({ matchId: secondMatchId, alertsEnabled: true })
+        : jsonResponse({ matchId, alertsEnabled: false })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const view = mountHosted({ language, requested: matchId })
+    await flushAsync()
+    const alerts = buttonByText(view.container, label)
+    expect(alerts.hasAttribute('aria-checked')).toBe(false)
+
+    expect(view.controller.activate(alerts)).toBe(true)
+    await flushAsync()
+    expect(alertChecks).toBe(2)
+    expect(alerts.getAttribute('aria-checked')).toBe('false')
+    expect(fetchMock.mock.calls.every(([, options]) => !options?.method)).toBe(
+      true,
+    )
+    view.controller.dispose()
+  },
+)
+
 it('keeps the previous occupancy when a refreshed summary does not match the saved match', async () => {
   const saved = [{ matchId, endpoint: defaultPool, token: shortCode }]
   localStorage.setItem(storageKey, JSON.stringify(saved))

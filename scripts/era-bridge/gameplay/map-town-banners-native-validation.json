@@ -27,7 +27,7 @@
     "tests/fixtures/era-gameplay/map-town-banners-reference.json": "edfaa5e1dfd975924d976b3db130ca07e583ff625b148f6513ebdbbb5c278154",
     "tests/native/EraWogOptionsSerialization.test.cpp": "c6ae5d8f810a0fc0851f4bc6b50cc8dfb5921e87d460e292b743d6f444885878",
     "web/game-menu.css": "5c2c8a36b8f76f1c1c2c77ebe1450f3fbb1a0aff8d587e58a3b8190ae669123e",
-    "web/hosted-turn-notifications.mjs": "2ad008cb6bf7a76de9f88f708f8937ee288cfcee4e9de00c8ace14af66f33ffa",
+    "web/hosted-turn-notifications.mjs": "57856edb89a99f7453d57906e9e953a832c32a6c2515fcf29dc84a38b34f3e8f",
     "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
@@ -2976,6 +2976,19 @@
     "source": "web/game-menu.css",
     "previousSourceSha256": "41ff193c993367ef4d9420392b557ddd10cd1321df1a363435022ccb85b06084",
     "sourceSha256": "35db5b2f0a7a9f9fbb701261e1e076b3c34477a78e9083322bad1592600acab8",
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true
+    }
+  },
+  "hostedAlertMatchFrontendRevalidation": {
+    "scope": "Keep the alert state unverified when a response names a different saved match.",
+    "source": "web/hosted-turn-notifications.mjs",
+    "previousSourceSha256": "2ad008cb6bf7a76de9f88f708f8937ee288cfcee4e9de00c8ace14af66f33ffa",
+    "sourceSha256": "57856edb89a99f7453d57906e9e953a832c32a6c2515fcf29dc84a38b34f3e8f",
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=town-banners BANNER_FIGHT=1",
