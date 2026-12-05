@@ -140,6 +140,58 @@ it('drops an exchange choice when the turn ends before the player selects it', (
   expect(root.dataset.sheet).toBeUndefined()
 })
 
+it('routes the hero army’s management action to native deployment on confirmation', () => {
+  receiveState(map)
+  const command = env.runtime._vcmiMobileCommand
+  const heroId = 7
+  const initial = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: heroId, name: 'Catherine', owned: true },
+    armies: [{ id: heroId, name: 'Catherine', slots: [pikeman] }],
+    troopDeployment: {
+      heroId,
+      revision: 1,
+      origin: [5, 5],
+      troops: [{ slot: 0, name: pikeman.name, count: 8, maximum: 7 }],
+      targets: [
+        { direction: 0, x: 5, y: 4, available: true },
+        { direction: 1, x: 6, y: 4, available: false },
+      ],
+    },
+  }
+  receiveState(initial)
+  const hero = root.querySelector('.hero-equipment-page')
+  hero.querySelector('[data-hero-tab=army]').click()
+  hero.querySelector('[data-army-slot="0"]').click()
+  command.mockClear()
+  hero.querySelector('[data-hero-manage-troops]').click()
+
+  const actions = root.querySelector('.troop-actions-page')
+  const leave = actions.querySelector('[data-troop-action=leave]')
+  expect(leave.disabled).toBe(false)
+  leave.click()
+  expect(actions.isConnected).toBe(false)
+  expect(command).not.toHaveBeenCalled()
+
+  const deployment = root.querySelector('.troop-deployment-page')
+  const confirm = deployment.querySelector('[data-deploy-confirm]')
+  expect(confirm.disabled).toBe(true)
+  expect(deployment.querySelector('[data-deploy-direction="1"]').disabled).toBe(
+    true,
+  )
+  deployment.querySelector('[data-deploy-direction="0"]').click()
+  confirm.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(110, heroId, 0, 1, 0, 0)
+
+  const confirmed = structuredClone(initial)
+  confirmed.troopDeployment.revision = 2
+  confirmed.armies[0].slots[0].count = 7
+  receiveState(confirmed)
+  expect(deployment.isConnected).toBe(false)
+  expect(hero.querySelector('[data-army-slot="0"]').textContent).toContain('7')
+})
+
 it('waits for the native window token before painting the new map frame', () => {
   vi.stubGlobal('goonkNativeWindowToken', 21)
   const scene = root.querySelector('#mobile-scene')

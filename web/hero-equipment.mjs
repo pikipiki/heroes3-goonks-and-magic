@@ -253,7 +253,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   if(button.hasAttribute('data-hero-source-rebalance')){command(102,state.heroWindow.id);notify(getLanguage()==='fr'?'Actualisation des bonus demandée.':'Artifact refresh requested.');return;}
   if(button.hasAttribute('data-hero-upgrade-all')){const army=findHeroArmy();if(army)onUpgradeAll(army.id);return;}
   if(button.hasAttribute('data-hero-manage-troops')){const army=findHeroArmy();if(army&&selectedArmySlot!==null)onManage(army.id,selectedArmySlot);return;}
-  if(button.hasAttribute('data-hero-troop-equipment')){troopEquipment.show(selectedArmySlot);return;}
+  if(button.hasAttribute('data-hero-troop-equipment')){troopEquipment.show(selectedArmySlot,button);return;}
   if(button.hasAttribute('data-hero-commander')){command(85);return;}
   if(button.hasAttribute('data-hero-classic')){switchView(true);return;}
   if(button.hasAttribute('data-hero-close')||button.hasAttribute('data-hero-army-back')){command(63);return;}

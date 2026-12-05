@@ -2,7 +2,8 @@
 /* Textures extracted from the owner's Heroes III data; native dialog stays native. */
 :root{--ink:#fff0c2;--muted:#d0bf96;--panel:#302418;--line:#aa8c47;--pink:#dfc06e;--gold:#f4d57e}
 .goonk-mobile #mobile-app,#game-menu{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#241c13 url('./h3-theme/stone.png')}
-#mobile-app button,#game-menu button,#game-menu-toggle{font-family:Georgia,"Times New Roman",serif;color:#ffe9aa;border:2px solid #b89a56;border-radius:2px;background:linear-gradient(#ffe6a019,#0006),url('./h3-theme/stone.png');box-shadow:inset 1px 1px #f6dfa088,inset -2px -2px #100b07;text-shadow:1px 1px #000}
+#mobile-app button,#game-menu button,#game-menu-toggle{font-family:Georgia,"Times New Roman",serif;color:#ffe9aa;border:2px solid #b89a56;border-radius:2px;background:linear-gradient(#ffe6a019,#0006),url('./h3-theme/stone.png');box-shadow:inset 1px 1px #f6dfa088,inset -2px -2px #100b07}
+#mobile-app button,#game-menu button:not(.ui-header-close-control),html.goonk-mobile #game-menu button.ui-header-close-control,#game-menu-toggle{text-shadow:1px 1px #000}
 #mobile-app .primary,#game-menu .primary,#game-menu [aria-pressed=true],#mobile-app [aria-pressed=true]{background:linear-gradient(#9d291dcc,#431008ee),url('./h3-theme/stone.png');color:#fff0b2;border-color:#e3c677}
 #mobile-app button:active,#game-menu button:active{box-shadow:inset 2px 2px #100b07;transform:translateY(1px)}
 #mobile-app button:focus-visible,#game-menu button:focus-visible{outline:2px solid #fff0ad;outline-offset:2px}

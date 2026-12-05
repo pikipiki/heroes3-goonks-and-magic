@@ -85,13 +85,15 @@ it('manages troop equipment inspection, equipping, replacing, removing and timer
     root,
     command: (...args) => commands.push(args),
   })
-  const panel = root.querySelector('.troop-equipment-page')
 
   equipment.show(0)
+  expect(root.querySelector('.troop-equipment-page')).toBeNull()
   expect(equipment.paint()).toBe(false)
 
   equipment.update(sampleEquipmentState())
+  expect(root.querySelector('.troop-equipment-page')).toBeNull()
   equipment.show(9)
+  const panel = root.querySelector('.troop-equipment-page')
   expect(equipment.paint()).toBe(true)
 
   localeSession.language = 'fr'
@@ -118,7 +120,8 @@ it('manages troop equipment inspection, equipping, replacing, removing and timer
 
   const removedTroop = sampleEquipmentState({ troops: [] })
   equipment.update(removedTroop)
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
+  expect(root.hasAttribute('data-troop-equipment')).toBe(false)
 })
 
 it('handles troop equipment slot changes, invalid confirms, hero changes and missing document', async () => {
@@ -126,13 +129,13 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   const root = document.createElement('div')
   document.body.append(root)
   const equipment = createTroopEquipment({ root, command: vi.fn() })
-  const panel = root.querySelector('.troop-equipment-page')
 
   const baseState = sampleEquipmentState()
   baseState.troopEquipment.troops[1].inventory = undefined
   baseState.troopEquipment.troops[1].name = undefined
   equipment.update(baseState)
   equipment.show(1)
+  const panel = root.querySelector('.troop-equipment-page')
 
   const selector = panel.querySelector('[data-troop-select]')
   selector.focus()
@@ -149,11 +152,18 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   panel.append(extraBtn)
   extraBtn.click()
   panel.querySelector('[data-troop-back]').click()
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
 
-  equipment.show(0)
+  const removedOpener = document.createElement('button')
+  root.append(removedOpener)
+  equipment.show(0, removedOpener)
+  const reopened = root.querySelector('.troop-equipment-page')
+  equipment.show(0, removedOpener)
+  expect(root.querySelectorAll('.troop-equipment-page')).toHaveLength(1)
+  expect(reopened).not.toBe(panel)
+  removedOpener.remove()
   equipment.update(sampleEquipmentState({ heroId: 99 }))
-  expect(panel.hidden).toBe(true)
+  expect(reopened.isConnected).toBe(false)
   equipment.update({ mode: 'map' })
 
   installScreenComponents().dispose()
@@ -171,4 +181,37 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   expect(typeof noDocMod.createTroopEquipment).toBe('function')
   vi.doUnmock('../../web/ui/material-components.mjs')
   vi.doUnmock('../../web/progression-choices.mjs')
+})
+
+it('keeps the selection stable and clears waiting on a synchronous equipment receipt', () => {
+  vi.useFakeTimers()
+  const root = document.createElement('div')
+  document.body.append(root)
+  const initial = sampleEquipmentState()
+  const accepted = structuredClone(initial)
+  const troop = accepted.troopEquipment.troops[0]
+  troop.equipped = troop.inventory.shift()
+  const command = vi.fn(() => {
+    if (command.mock.calls.length === 1)
+      confirm.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    equipment.update(accepted)
+  })
+  const equipment = createTroopEquipment({ root, command })
+  equipment.update(initial)
+  equipment.show(0)
+  const panel = root.querySelector('.troop-equipment-page')
+  const confirm = panel.querySelector('[data-troop-confirm]')
+  panel.querySelector('[data-troop-item="51"]').click()
+  confirm.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(101, 12, 0, 2, 51, 50)
+  expect(panel.querySelector('.troop-current strong').textContent).toBe(
+    'Shield',
+  )
+  expect(confirm.disabled).toBe(true)
+  expect(panel.querySelector('[data-troop-select]').value).toBe('0')
+  panel.querySelector('[data-troop-back]').click()
+  confirm.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  vi.advanceTimersByTime(6000)
+  expect(root.querySelector('.troop-equipment-page')).toBeNull()
+  expect(command).toHaveBeenCalledOnce()
 })

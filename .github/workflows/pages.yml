@@ -184,6 +184,28 @@ jobs:
           name: troop-management-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-management-comparison
           if-no-files-found: ignore
+      - name: Compare troop equipment layouts
+        timeout-minutes: 12
+        env:
+          TROOP_EQUIPMENT_REFERENCE: bd30f9687d443c1b9611046fa5c1b9ade8b50a35
+        run: |
+          git fetch --no-tags --depth=1 origin "$TROOP_EQUIPMENT_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-troop-equipment-reference.XXXXXX")"
+          git archive "$TROOP_EQUIPMENT_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
+      - name: Upload troop equipment visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: troop-equipment-visual-comparison
+          path: ${{ runner.temp }}/goonk-troop-equipment-comparison
+          if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
         timeout-minutes: 14
         env:
@@ -301,6 +323,8 @@ jobs:
           TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
           TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
       - name: Upload native session recovery checks
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -314,6 +338,13 @@ jobs:
         with:
           name: troop-deployment-native-checks
           path: ${{ runner.temp }}/troop-deployment-native
+          if-no-files-found: ignore
+      - name: Upload native troop equipment checks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: troop-equipment-native-checks
+          path: ${{ runner.temp }}/troop-equipment-native
           if-no-files-found: ignore
       - name: Upload native army upgrade checks
         if: ${{ !cancelled() }}

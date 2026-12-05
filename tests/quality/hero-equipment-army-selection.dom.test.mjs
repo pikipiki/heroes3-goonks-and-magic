@@ -192,7 +192,8 @@ it.each([
     const equipped = equipment.querySelector('.troop-current strong')
     expect(equipped.textContent).toBe('Banner')
     equipment.querySelector('[data-troop-back]').click()
-    expect(equipment.hidden).toBe(true)
+    expect(equipment.isConnected).toBe(false)
+    expect(document.activeElement).toBe(open)
     expect(selectedSlot().getAttribute('aria-pressed')).toBe('true')
   },
 )

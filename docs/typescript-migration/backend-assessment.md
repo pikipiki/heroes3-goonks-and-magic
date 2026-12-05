@@ -178,3 +178,35 @@ Les **93 tests** passent sous Node 22.11 et sous Node 26.8 avec c8. Les huit sou
 ### B00 Entretien pendant la suppression d’une partie
 
 Le scénario en mémoire compare le passage de l’entretien avant et après l’écriture persistante qui marque la suppression d’une partie. La requête est un flux local et l’écriture est suspendue par une promesse. L’entretien termine la vérification d’une autre partie. Aucun nettoyage de la partie en cours de suppression ne se produit pendant l’écriture suspendue. La reprise de l’écriture laisse une seule suppression et conserve l’autre partie. La suite comprend **94 tests** et relève **1 064 branches sur 1 071** sous Node 22.11 et **1 225 branches sur 1 240** sous c8. Les 1 531 lignes et toutes les fonctions passent dans les deux mesures. Rapports `/tmp/goonk-dec5-relay-sweep-pending.lcov` et `/tmp/goonk-dec5-relay-sweep-pending-c8.log`.
+
+### B00 Entrée supprimée pendant un balayage
+
+Le balayage garde un itérateur sur le registre initial pendant qu’une promesse suspend le contrôle de la première partie. Le propriétaire supprime la deuxième partie via un flux HTTP en mémoire. La reprise du balayage ignore l’entrée devenue obsolète et vérifie la troisième partie. Le test vérifie exactement les lectures du stockage et le seul nettoyage de la partie supprimée. Sans la garde qui relit le registre, le runner Node signale l’accès à une entrée absente et la troisième partie est ignorée. L’essai mutant reste temporaire.
+
+Les **95 tests** du relais passent. Node 22.11 donne **1 531 lignes sur 1 531, 212 fonctions sur 212 et 1 064 branches sur 1 071** pour le même périmètre que précédemment. C8 donne **1 222 branches sur 1 237**, 1 531 lignes et 93 fonctions couvertes sur 1 531 et 93, après filtrage des huit sources applicatives. Les deux outils conservent leur nombre précédent de branches sans passage. La preuve cible une possibilité distincte au sein d’une branche déjà comptée. Rapports `/tmp/goonk-dec5-relay-obsolete-entry.log`, `/tmp/goonk-dec5-relay-obsolete-entry.lcov`, `/tmp/goonk-dec5-relay-obsolete-entry-mutation.log` et `/tmp/goonk-dec5-relay-obsolete-entry-c8`.
+
+### B00 Partie connectée au moment du balayage
+
+La fenêtre d’inactivité est dépassée pendant que deux joueurs occupent les sièges. Le test appelle le déclencheur du balayage, puis la consultation de présence. Le relais conserve les connexions et le siège hôte et ne lit pas le checkpoint. Dans une copie temporaire, enlever la garde dédiée à la partie active déclenche précisément la lecture interdite. Les **95 tests** passent. Node 22.11 visite désormais **1 065 branches sur 1 071** ainsi que les 1 531 lignes et 212 fonctions des huit sources. Rapports `/tmp/goonk-dec5-relay-connected-sweep{.log,.lcov,-mutation.log}`. La [CI `b9b3f90`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47565325152) a confirmé le sous-lot précédent.
+
+### B00 Collisions d’invitations dans le registre
+
+Un double du générateur d’identifiants et un registre en mémoire provoquent deux conflits. Le premier oppose deux parties. Le second touche deux sièges d’une partie de huit joueurs. Le relais renvoie 409 sans écrire le doublon et une nouvelle tentative avec un identifiant distinct réussit. Les deux mutations temporaires qui enlèvent séparément les gardes renvoient 201 à la place du 409 attendu. Les requêtes unitaires restent des flux locaux.
+
+Les **96 tests** réussissent. Node 22.11 relève **1 066 branches sur 1 073**, 1 531 lignes et 212 fonctions couvertes sur 1 531 et 212. La commande canonique c8 sous Node 26.8 relève **1 230 branches sur 1 243**, 1 531 lignes et 93 fonctions couvertes sur 1 531 et 93. Le nombre de branches instrumentées a changé sur ce parcours. Les rapports `/tmp/goonk-dec5-relay-invite-alias-final{.log,.lcov}`, `/tmp/goonk-dec5-relay-invite-alias-baseline.log` et les deux journaux de mutation conservent les résultats exacts.
+
+### B00 Démarrage natif sans port de jeu
+
+La configuration hébergée de test ne fournit ni liste de sièges ni port. Le superviseur charge la référence de sauvegarde avec le verrou de siège, transmet la liste vide au sélecteur de carte, puis refuse le lancement avant toute persistance. Le test utilise un stockage en mémoire et ne lance aucun processus natif sous cette configuration invalide. **97 tests** passent. Node 22.11 relève **1 066 branches sur 1 071** ainsi que les 1 531 lignes et 212 fonctions couvertes sur 1 531 et 212. Rapports `/tmp/goonk-dec5-relay-native-port{.log,.lcov}`.
+
+### B00 Alerte de rencontre après reprise
+
+Une rencontre envoie une alerte quand le premier checkpoint est durable. Le processus redémarre avec ce checkpoint, puis écrit une deuxième révision avec les mêmes marqueurs de rencontre et de tour. Le test vérifie l’écriture de la révision 2 et une seule alerte au défenseur, rattachée à la révision 1. Retirer la comparaison des marqueurs dans une copie temporaire fait apparaître une deuxième alerte et échouer le test.
+
+Les **97 tests** passent sous Node 22.11. Le rapport c8 couvre les huit sources, avec 1 531 lignes sur 1 531, 93 fonctions sur 93 et 99,19 % des branches. Voir `/tmp/goonk-dec5-relay-encounter-same-marker-all.log` et `/tmp/goonk-dec5-relay-encounter-same-marker-mutation.log`. La [CI du sous-lot `c041b3b`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47566259258) est verte. Reprendre les chemins de libération des réservations et les variantes de requêtes suivies dans le pool.
+
+### B00 Capacité du journal de connexion
+
+Le test envoie 501 tentatives à travers les flux locaux du pool avec une horloge fixe et un processus de jeu simulé. Le journal conserve la deuxième tentative et la plus récente, puis accepte leurs résultats dépourvus de mesures optionnelles. La première tentative reçoit le même code de réponse, mais ne génère plus d’entrée de diagnostic. Retirer la règle de capacité dans une copie temporaire fait apparaître une entrée en trop.
+
+Les **98 tests** passent sous Node 22.11. Le rapport c8 mesure **1 239 branches sur 1 247**, 1 531 lignes sur 1 531 et 93 fonctions sur 93 pour les huit sources. Voir `/tmp/goonk-dec5-relay-trace-retention{.log,/lcov.info,-mutation.log}`. La [CI de `683835e`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47567158112) a confirmé l’étape précédente. Restent les refus de demandes pendant la suppression d’une partie, la remise à disposition des réservations et les deux gardes de transport et de synchronisation.

@@ -1,4 +1,4 @@
-import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
+import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
 import { assertSupplementalScreen, isSupplementalScreen } from './material-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
@@ -7,8 +7,15 @@ const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'
 const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
 const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
+const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
+const stableConstruction=stableMenu&&matrixCases.some(([screen])=>screen.startsWith('town-construction-'));
+const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
+ ?await import('../../tests/quality/node_modules/playwright/index.mjs')
+ :await import('playwright-core');
 for(const[kind,engine]of Object.entries({chromium,webkit})){
- if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
+ if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
+ const args=kind==='chromium'&&stableConstruction?['--disable-lcd-text']:[];
+ const browser=await engine.launch({headless:true,args});try{
  const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
  if(stableMenu){
   await p.addInitScript(()=>{
@@ -229,40 +236,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   }
   const freezeArmyGlow=stableMenu&&['hero-army-selected','hero-army-split'].includes(entry[0]);
   if(freezeArmyGlow)await p.emulateMedia({reducedMotion:'reduce'});
-  if(stableMenu){
-   if(entry[0]==='tavern')await p.locator('.mobile-tavern').waitFor({state:'visible'});
-   if(entry[0].startsWith('spellbook-'))await p.locator('.mobile-spellbook').waitFor({state:'visible'});
-   if(entry[0]==='exchange')await p.locator('.hero-exchange-page').waitFor({state:'visible'});
-   if(entry[0]==='hall')await p.locator('.hall-layout').waitFor({state:'visible'});
-   if(entry[0]==='mage-guild')await p.locator('.mobile-mage-guild').waitFor({state:'visible'});
-   if(entry[0]==='blacksmith')await p.locator('.town-service[data-kind=blacksmith]').waitFor({state:'visible'});
-   const activeHeading=p.locator('.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible').last();
-   const hasActiveHeading=await activeHeading.count()>0;
-   const resetSpellbookScroll=hasActiveHeading&&entry[0].startsWith('spellbook-');
-   if(hasActiveHeading){
-    await activeHeading.evaluate(heading=>{heading.tabIndex=-1;});
-    if(resetSpellbookScroll){
-     const headingBox=await activeHeading.boundingBox();
-     assert(headingBox,'The active spellbook title must be visible');
-     await p.mouse.click(headingBox.x+headingBox.width/2,headingBox.y+headingBox.height/2);
-    }else await activeHeading.click();
-    await activeHeading.evaluate(heading=>heading.focus({preventScroll:true}));
-   }
-   await p.mouse.move(0,0);
-   await finishMatrixTransitions(p,entry[0]);
-   await p.evaluate(async ({focusedHeading,resetSpellbookScroll})=>{
-    const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
-    window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));
-    await document.fonts.ready;
-    if(!focusedHeading)document.activeElement?.blur();
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    if(resetSpellbookScroll){
-     window.scrollTo(0,0);
-     for(const viewportRoot of document.querySelectorAll('#mobile-viewport,#mobile-app'))viewportRoot.scrollTo(0,0);
-     await new Promise(resolve=>requestAnimationFrame(resolve));
-    }
-   },{focusedHeading:hasActiveHeading,resetSpellbookScroll});
-  }
+  if(stableMenu)await prepareStableMatrixCapture(p,entry[0],isolatedAdventureSetup);
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}

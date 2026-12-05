@@ -1,4 +1,4 @@
-@layer legacy-base, legacy-theme, legacy-upgrade, legacy-screen, mui, heroes-material, components, screen-layouts, ui-composition;
+@layer mui, legacy-base, legacy-theme, legacy-upgrade, legacy-screen, heroes-material, components, screen-layouts, ui-composition;
 @import url('./thieves-guild.css');
 @import url('./loading-state.css');
 @import url('./ui/material-components.css');

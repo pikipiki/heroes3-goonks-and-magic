@@ -3961,14 +3961,11 @@
     }
   },
   "web/troop-equipment.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },
     "id-length": {
-      "count": 24
+      "count": 19
     }
   },
   "web/ui/action-dock.mjs": {

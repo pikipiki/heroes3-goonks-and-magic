@@ -41,6 +41,28 @@ it('allows inspection of a waiting stack and asks before leaving it behind', () 
   expect(menu.command).toHaveBeenLastCalledWith(1)
 })
 
+it('allows retrying a hero exchange close after the engine fails to answer', () => {
+  const state = heroExchangeState()
+  const { click, command, exchange, panel, select } = mountExchange(state, 'fr')
+  const closeSelector = '[data-exchange-close]'
+
+  click(closeSelector)
+  vi.advanceTimersByTime(3999)
+  expect(select(closeSelector).disabled).toBe(true)
+  click(closeSelector)
+  expect(command).toHaveBeenCalledExactlyOnceWith(93)
+
+  vi.advanceTimersByTime(1)
+  expect(select(closeSelector).disabled).toBe(false)
+  click(closeSelector)
+  expect(command.mock.calls).toEqual([[93], [93]])
+  exchange.update({ mode: 'map' })
+  vi.advanceTimersByTime(4000)
+  expect(panel.hidden).toBe(true)
+  exchange.update(state)
+  expect(select(closeSelector).disabled).toBe(false)
+})
+
 it.each([
   ['fr', 'Piquiers va rejoindre'],
   ['en', 'Piquiers will join'],

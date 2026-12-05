@@ -15,6 +15,10 @@ import {
   assertHostedFlowScreen,
   installHostedFlowFixture,
 } from './hosted-flow-screen-cases.mjs'
+import {
+  troopEquipmentScreenCases,
+  assertTroopEquipmentScreen,
+} from './troop-equipment-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
@@ -22,6 +26,7 @@ export const supplementalScreenSuites = {
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
   'hosted-flow': hostedFlowScreenCases,
+  'troop-equipment': troopEquipmentScreenCases,
 }
 
 const supplementalAssertions = new Map([
@@ -30,6 +35,7 @@ const supplementalAssertions = new Map([
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
   ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
+  ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
 ])
 
 export function isSupplementalScreen(screen) {

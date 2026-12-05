@@ -95,35 +95,37 @@ const languages = ['fr', 'en']
 async function captureScreens(source, destination) {
   await mkdir(destination, { recursive: false })
   for (const [format, { screens, widths }] of Object.entries(formats)) {
+    const groups = screens.includes('setup') ? [screens, ['setup']] : [screens]
     for (const width of widths) {
       for (const language of languages) {
-        const label = `${format}-${width}-${language}`
-        console.log(`Capturing ${label} in ${destination}`)
-        try {
-          execFileSync(process.execPath, [runner], {
-            cwd: source,
-            env: {
-              ...process.env,
-              UI_CASES: screens.join(','),
-              UI_FORMAT: format,
-              UI_STABLE_MENU_CAPTURE: '1',
-              UI_CAPTURE_ALL: '1',
-              UI_CAPTURE_DIR: destination,
-              UI_REPORT_PREFIX: join(destination, label),
-              UI_COMPARE_BASELINE: '0',
-              UI_ENGINE: '',
-              UI_LANGUAGE: language,
-              UI_SIZE: String(width),
-            },
-            stdio: 'inherit',
-          })
-        } catch (error) {
-          throw new Error(
-            `Screen capture failed for ${label} in ${destination}.`,
-            {
-              cause: error,
-            },
-          )
+        for (const screenGroup of groups) {
+          const suffix = screenGroup[0] === 'setup' ? '-setup' : ''
+          const label = `${format}-${width}-${language}${suffix}`
+          console.log(`Capturing ${label} in ${destination}`)
+          try {
+            execFileSync(process.execPath, [runner], {
+              cwd: source,
+              env: {
+                ...process.env,
+                UI_CASES: screenGroup.join(','),
+                UI_FORMAT: format,
+                UI_STABLE_MENU_CAPTURE: '1',
+                UI_CAPTURE_ALL: '1',
+                UI_CAPTURE_DIR: destination,
+                UI_REPORT_PREFIX: join(destination, label),
+                UI_COMPARE_BASELINE: '0',
+                UI_ENGINE: '',
+                UI_LANGUAGE: language,
+                UI_SIZE: String(width),
+              },
+              stdio: 'inherit',
+            })
+          } catch (error) {
+            throw new Error(
+              `Screen capture failed for ${label} in ${destination}.`,
+              { cause: error },
+            )
+          }
         }
       }
     }

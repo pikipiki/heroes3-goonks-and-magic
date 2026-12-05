@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict'
+
 // Test-only inspection. Never imported by the public application.
 export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)){
  return evaluate(()=>{
@@ -52,4 +54,90 @@ export async function loadMatrixFixture(page, fixtureUrl, language, options) {
   await page.goto(fixtureUrl, options)
   await page.locator('#game-menu-toggle').waitFor({ state: 'attached', timeout: 15_000 })
   await page.evaluate(async (locale) => (await import('/web/i18n.mjs')).setLanguage(locale), language)
+}
+
+const stableScreenRoots = {
+  tavern: '.mobile-tavern',
+  spellbook: '.mobile-spellbook',
+  exchange: '.hero-exchange-page',
+  hall: '.hall-layout',
+  'mage-guild': '.mobile-mage-guild',
+  blacksmith: '.town-service[data-kind=blacksmith]',
+}
+
+export async function prepareStableMatrixCapture(
+  page,
+  screen,
+  isolatedAdventureSetup,
+) {
+  const screenRoot =
+    stableScreenRoots[screen.startsWith('spellbook-') ? 'spellbook' : screen]
+  if (screenRoot) await page.locator(screenRoot).waitFor({ state: 'visible' })
+  if (isolatedAdventureSetup) {
+    for (const setting of [
+      'mobile-map-select',
+      'mobile-faction-select',
+      'mobile-difficulty',
+    ]) {
+      await page
+        .locator(`.lobby-setting[data-setting="${setting}"] h3`)
+        .waitFor({ state: 'visible' })
+    }
+  }
+  const activeHeading = page
+    .locator(
+      '.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible',
+    )
+    .last()
+  const troopEquipmentFocused = screen.startsWith('hero-troop-items-')
+  const hasActiveHeading =
+    !troopEquipmentFocused && (await activeHeading.count()) > 0
+  const resetSpellbookScroll =
+    hasActiveHeading && screen.startsWith('spellbook-')
+  if (hasActiveHeading) {
+    await activeHeading.evaluate((heading) => {
+      heading.tabIndex = -1
+    })
+    if (resetSpellbookScroll) {
+      const headingBox = await activeHeading.boundingBox()
+      assert(headingBox, 'The active spellbook title must be visible')
+      await page.mouse.click(
+        headingBox.x + headingBox.width / 2,
+        headingBox.y + headingBox.height / 2,
+      )
+    } else await activeHeading.click()
+    await activeHeading.evaluate((heading) =>
+      heading.focus({ preventScroll: true }),
+    )
+  }
+  await page.mouse.move(0, 0)
+  await finishMatrixTransitions(page, screen)
+  await page.evaluate(
+    async ({ focusedHeading, resetSpellbookScroll }) => {
+      const detail = {
+        phase: 'waiting',
+        pending: false,
+        interval: 10000,
+        matrixCapture: true,
+      }
+      window.dispatchEvent(new CustomEvent('goonk-autosave-status', { detail }))
+      await document.fonts.ready
+      if (!focusedHeading) document.activeElement?.blur()
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      )
+      if (resetSpellbookScroll) {
+        window.scrollTo(0, 0)
+        for (const viewportRoot of document.querySelectorAll(
+          '#mobile-viewport,#mobile-app',
+        ))
+          viewportRoot.scrollTo(0, 0)
+        await new Promise((resolve) => requestAnimationFrame(resolve))
+      }
+    },
+    {
+      focusedHeading: hasActiveHeading || troopEquipmentFocused,
+      resetSpellbookScroll,
+    },
+  )
 }

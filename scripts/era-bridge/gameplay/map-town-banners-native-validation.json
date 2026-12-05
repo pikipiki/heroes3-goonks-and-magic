@@ -34,7 +34,7 @@
     "web/lobby.css": "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39",
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
     "web/mobile-tavern.mjs": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
-    "web/mobile.css": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
+    "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "web/mobile.mjs": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
     "web/scenario-filters.mjs": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
@@ -3100,6 +3100,20 @@
         "sourceSha256": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420"
       }
     ],
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "mobileStyleOrderFrontendRevalidation": {
+    "scope": "Declare the existing mobile CSS layer priority independently of when the first troop select is mounted.",
+    "source": "web/mobile.css",
+    "previousSourceSha256": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
+    "sourceSha256": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=town-banners BANNER_FIGHT=1",
