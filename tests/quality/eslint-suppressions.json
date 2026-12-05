@@ -3532,11 +3532,8 @@
     }
   },
   "web/hosted-turn-notifications.mjs": {
-    "goonk/no-hidden-native-markup": {
-      "count": 1
-    },
     "goonk/no-hidden-native-ui": {
-      "count": 19
+      "count": 18
     },
     "goonk/no-set-timeout": {
       "count": 3

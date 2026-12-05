@@ -105,12 +105,25 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   sendState({ mode: 'connecting' })
   expect(root.querySelector('.mobile-menu').dataset.kind).toBe('connecting')
 
-  sendState({
+  sendState({ mode: 'campaign' })
+  const campaignList = root.querySelector('.campaign-list')
+  expect(campaignList.querySelector('[data-campaign]')).toBeNull()
+  expect(campaignList.querySelector('p')).not.toBeNull()
+  command.mockClear()
+
+  const campaigns = {
     mode: 'campaign',
     campaigns: [{ index: 0, name: 'Long Live the Queen' }],
-  })
-  root.querySelector('[data-campaign="0"]').click()
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(52, 0, 0, 0, 0, 0)
+  }
+  sendState(campaigns)
+  const campaign = campaignList.querySelector('[data-campaign="0"]')
+  expect(campaign.textContent).toBe('Long Live the Queen')
+  expect(campaignList.querySelector('p')).toBeNull()
+  sendState(campaigns)
+  expect(campaignList.querySelector('[data-campaign="0"]')).toBe(campaign)
+  expect(command).not.toHaveBeenCalled()
+  campaign.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(52, 0, 0, 0, 0, 0)
 
   sendState({
     mode: 'lobby',

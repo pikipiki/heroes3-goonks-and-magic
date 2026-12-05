@@ -104,6 +104,38 @@ it('closes the hosted menu only after the engine confirms entry into the match',
   expect(new URLSearchParams(location.search).get('match')).toBe(matchId)
 })
 
+it('ignores a completed access check after the player closes the hosted menu', async () => {
+  const joinMatch = vi.fn()
+  const menu = await mountGameMenu({
+    hostedConfig,
+    engine: { _vcmiJoinHostedMatch: joinMatch },
+  })
+  const accessCheck = Promise.withResolvers()
+  fetch.mockClear().mockReturnValueOnce(accessCheck.promise)
+  menu.sendState({ mode: 'menu', sessionState: 0 })
+  menu.emit('goonk-open-hosted-match')
+  const dialog = menu.dialog()
+  dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
+  const loader = dialog.querySelector('.hosted-match-loading')
+  loader.scrollIntoView = vi.fn()
+  const input = dialog.querySelector('[data-hosted-seat-code]')
+  input.value = '0000-0000-0000'
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+  dialog.querySelector('[data-hosted-play]').click()
+  await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce())
+  expect(loader.hidden).toBe(false)
+
+  menu.action('close').click()
+  await vi.waitFor(() => expect(input.isConnected).toBe(false))
+  accessCheck.resolve(Response.json({ matchId, playable: true }))
+  await vi.waitFor(() => expect(loader.hidden).toBe(true))
+
+  expect(dialog.open).toBe(false)
+  expect(joinMatch).not.toHaveBeenCalled()
+  expect(new URLSearchParams(location.search).has('match')).toBe(false)
+  expect(localStorage.getItem('heroes-goonk.hosted-seat')).toBeNull()
+})
+
 it.each([
   [
     'en',

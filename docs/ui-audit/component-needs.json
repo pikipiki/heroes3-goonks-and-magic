@@ -1115,39 +1115,39 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "78af1bf52e5ac5b718cf349f1d2c877170cf85bb8dc467b4a8ad164588080ebe",
+      "sourceSHA256": "95ae3ef86b682de74f0c3f5be3e6aad5011a90f2926dd3c26ec224f37c0d7361",
       "evidence": [
         {
-          "line": 12,
+          "line": 13,
+          "excerpt": "const host = document.createElement('div');"
+        },
+        {
+          "line": 18,
           "excerpt": "export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, onLaunch) {"
         },
         {
-          "line": 15,
+          "line": 21,
           "excerpt": "const section = document.createElement('section');"
         },
         {
-          "line": 20,
+          "line": 25,
           "excerpt": "<label><span></span><select data-create-players></select><small data-player-help></small></label>"
         },
         {
-          "line": 21,
+          "line": 26,
           "excerpt": "<button type=\"button\" class=\"hosted-scenario-choice\" data-create-map data-native-click aria-haspopup=\"dialog\" aria-controls=\"hosted-map-picker\">"
         },
         {
-          "line": 25,
+          "line": 30,
           "excerpt": "<label data-create-timer-field hidden><span></span><select data-create-timer aria-describedby=\"hosted-timer-help\"></select><small id=\"hosted-timer-help\"></small></label>"
         },
         {
-          "line": 26,
+          "line": 31,
           "excerpt": "<label class=\"online-cheats-option\"><input type=\"checkbox\" data-create-cheats><span data-create-cheats-label></span></label>"
         },
         {
-          "line": 31,
+          "line": 36,
           "excerpt": "<button type=\"button\" class=\"primary\" data-create-match=\"submit\"></button>"
-        },
-        {
-          "line": 34,
-          "excerpt": "<dialog id=\"hosted-map-picker\" class=\"lobby-picker\" data-kind=\"map\" aria-labelledby=\"hosted-map-title\">"
         }
       ],
       "review": "source-reviewed"
@@ -1406,7 +1406,7 @@
         "details",
         "transfer"
       ],
-      "sourceSHA256": "c3b2aa79e026d410adc9927c0f39d2998ec4d4738bf5538db4b495360f2d6674",
+      "sourceSHA256": "b2d4921c7b6c3ee7e61c1eb3d407575a833f82b101546b2cdee55286cf54c98a",
       "evidence": [
         {
           "line": 11,
@@ -1437,7 +1437,7 @@
           "excerpt": "const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');r"
         },
         {
-          "line": 68,
+          "line": 72,
           "excerpt": "function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot=="
         }
       ],
@@ -1468,7 +1468,7 @@
         "quantity",
         "confirm"
       ],
-      "sourceSHA256": "f80efebbc5e661be91612bb657771a3a92be9592a691bbd4329d01f969ca862c",
+      "sourceSHA256": "8adc1bd162b8f326df68e7b9380d9c375caeaf9a113bc0ec093d398e80407395",
       "evidence": [
         {
           "line": 11,
@@ -1676,7 +1676,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "0d5ae37c46c72c729c21ac51a0622fec787f815287144876b23dbeb9a21e9c57",
+      "sourceSHA256": "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6",
       "evidence": [
         {
           "line": 67,
@@ -2539,26 +2539,26 @@
         "resources",
         "details"
       ],
-      "sourceSHA256": "0d9c244e0aa06dc3f48e548d6eeedb8981ee1741eb12681ae7bd11700a020be6",
+      "sourceSHA256": "a90cc5fc293849a8aa27cad7fa598b7ba72a70a116aca2ad6a55a2cf12490765",
       "evidence": [
         {
           "line": 5,
           "excerpt": "export function createNativeFort({root,getState,pointer}){"
         },
         {
-          "line": 6,
-          "excerpt": "const panel=document.createElement('section');panel.className='native-fort';panel.hidden=true;panel.setAttribute('aria-label','Créatures du château');"
-        },
-        {
           "line": 7,
-          "excerpt": "const help=document.createElement('p');help.className='native-fort-help';help.textContent='Choisis une créature pour recruter tes troupes.';"
+          "excerpt": "const panel=document.createElement('section');panel.className='native-fort';panel.setAttribute('aria-label','Créatures du château');"
         },
         {
           "line": 8,
-          "excerpt": "const grid=document.createElement('div');grid.className='native-fort-grid';panel.append(help,grid);root.querySelector('.mobile-play').append(panel);"
+          "excerpt": "const help=document.createElement('p');help.className='native-fort-help';help.textContent='Choisis une créature pour recruter tes troupes.';"
         },
         {
-          "line": 16,
+          "line": 9,
+          "excerpt": "const grid=document.createElement('div');grid.className='native-fort-grid';panel.append(help,grid);"
+        },
+        {
+          "line": 29,
           "excerpt": "const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');button.append(canvas);grid.append(button);"
         }
       ],
@@ -2927,7 +2927,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "2ad008cb6bf7a76de9f88f708f8937ee288cfcee4e9de00c8ace14af66f33ffa",
+      "sourceSHA256": "82f6363d193808c000ca433f50d7b12851807a2d7b9155b492d7a8799e0bca13",
       "evidence": [
         {
           "line": 19,
@@ -2954,12 +2954,12 @@
           "excerpt": "const library = document.createElement('section');"
         },
         {
-          "line": 109,
-          "excerpt": "const savedPanel = document.createElement('section');"
+          "line": 107,
+          "excerpt": "const libraryEmptySlot = document.createElement('div');"
         },
         {
-          "line": 112,
-          "excerpt": "const field = document.createElement('section');"
+          "line": 111,
+          "excerpt": "const savedPanel = document.createElement('section');"
         }
       ],
       "review": "source-reviewed"
@@ -3052,11 +3052,11 @@
         "accordion",
         "feedback"
       ],
-      "sourceSHA256": "43fa30d9d512fb81840bac8b246b409dd5ddd99d584d3f86bf599583b34ae1bd",
+      "sourceSHA256": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
       "evidence": [
         {
           "line": 7,
-          "excerpt": "export function mountScenarioFilters(root) {"
+          "excerpt": "export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {"
         },
         {
           "line": 10,
@@ -3081,10 +3081,6 @@
         {
           "line": 20,
           "excerpt": "<label><span></span><select data-filter=\"faction\"></select></label>"
-        },
-        {
-          "line": 23,
-          "excerpt": "<div class=\"scenario-filter-status\"><span role=\"status\"></span><button type=\"button\" data-filter-reset hidden></button></div>`);"
         }
       ],
       "review": "source-reviewed"
@@ -3789,26 +3785,34 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "9bd967e9559e3e1f4b39ed9b54dd80d6d27ce311dbb9ae2223e1c5352f8e6b31",
+      "sourceSHA256": "b12066234f31b3e3a40cc02c4de752395da8d8021e2363d99277a270406d763a",
       "evidence": [
         {
-          "line": 7,
+          "line": 8,
           "excerpt": "export function createCaveBuilder({root,command}){"
         },
         {
-          "line": 8,
-          "excerpt": "const host=document.createElement('div');host.className='cave-builder';host.hidden=true;"
-        },
-        {
           "line": 9,
-          "excerpt": "renderMarkup(host,'<button type=\"button\" data-builder-open>Bâtisseur</button><section hidden role=\"dialog\" aria-modal=\"true\" aria-label=\"Bâtisseur\"><header><h2>Bâtisseur</h2><butto"
+          "excerpt": "const host=document.createElement('div');host.className='cave-builder';"
         },
         {
           "line": 20,
+          "excerpt": "renderMarkup(host,'<button type=\"button\" data-builder-open>Bâtisseur</button>');"
+        },
+        {
+          "line": 24,
+          "excerpt": "panel=document.createElement('section');"
+        },
+        {
+          "line": 28,
+          "excerpt": "renderMarkup(panel,'<header><h2>Bâtisseur</h2><button type=\"button\" data-builder-close aria-label=\"Fermer\">✕</button></header><div class=\"builder-scroll\"></div><footer><p role=\"sta"
+        },
+        {
+          "line": 49,
           "excerpt": "`<p>${data.rebuildReady?'Choisis la faction de la ville reconstruite.':data.rebuildReason||'Reconstruction disponible au prochain tour indiqué : '+Number(data.rebuildReadyDay)+'.'}"
         },
         {
-          "line": 21,
+          "line": 50,
           "excerpt": "(data.buildings||[]).map(b=>`<article><h3>${esc(b.name)}</h3><p>Démolition : ${Number(b.gold)} or.</p>${b.minimumExperience||b.minimumArmyHealth?`<p>Conditions : ${Number(b.minimum"
         }
       ],

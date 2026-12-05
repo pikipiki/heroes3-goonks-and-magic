@@ -101,10 +101,12 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   createPanel.id = 'hosted-create-panel';
   const library = document.createElement('section');
   library.className = 'hosted-game-library';
-  renderMarkup(library,'<h3></h3><div class="hosted-game-list"></div><p data-library-empty hidden></p>');
+  renderMarkup(library,'<h3></h3><div class="hosted-game-list"></div>');
   library.querySelector('h3').tabIndex = -1;
   library.querySelector('h3').textContent = fr ? 'Mes parties' : 'My games';
-  library.querySelector('[data-library-empty]').textContent = fr ? 'Aucune partie mémorisée sur cet appareil.' : 'No games saved on this device.';
+  const libraryEmptySlot = document.createElement('div');
+  libraryEmptySlot.className = 'hosted-status-slot';
+  const libraryEmptyLabel = fr ? 'Aucune partie mémorisée sur cet appareil.' : 'No games saved on this device.';
   const gameList = library.querySelector('.hosted-game-list');
   const savedPanel = document.createElement('section');
   savedPanel.id = 'hosted-saved-panel';
@@ -300,10 +302,17 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     return {response, target};
   }
   const render = () => {
+    if (disposed || !input.isConnected) return;
     const valid = Boolean(seatCode() || inviteCode());
     const seats = availableSeats();
     libraryMode.textContent = (fr ? 'Mes parties' : 'My games') + (seats.length ? ` (${seats.length})` : '');
-    library.querySelector('[data-library-empty]').hidden = seats.length > 0;
+    if (view === 'saved-list' && seats.length === 0) {
+      if (!libraryEmptySlot.parentNode) {
+        library.append(libraryEmptySlot);
+        renderMarkup(libraryEmptySlot, '<p data-library-empty></p>');
+        libraryEmptySlot.firstElementChild.textContent = libraryEmptyLabel;
+      }
+    } else libraryEmptySlot.remove();
     const key = JSON.stringify(seats.map(item => [item.matchId, item.name, item.players, summaries.get(item.matchId)]));
     if (gameList.dataset.key !== key) {
       gameList.dataset.key = key;
