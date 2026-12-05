@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 236 modules au seuil Vitest, 908 tests, et contrôle ESLint des masquages natifs |
+| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 912 tests, contrôle ESLint des masquages natifs et avancée B00 |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **236 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Les 71 scripts actifs mesurés sont verrouillés sauf `banks.mjs` (99,74 % des branches, source liée à l’empreinte de l’inventaire ERA). Les sept modules frontend partiels restent en cours. `web/mobile.mjs` atteint 94,75 % des lignes et 71,29 % des branches. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-09. Branches atteignables du mobile et des six autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 98,49 % des lignes (`fc93239`) |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 71,29 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 99,08 % des lignes |
 | Responsable actif | Codex, 5 décembre 2026, P01-05 et P01-09 |
-| Prochaine action | Compléter les chemins d’orientation et de réveil de `web/mobile-viewport.mjs` avec les contrôles visuels, puis reprendre les acquittements et les commandes de `web/mobile.mjs`. Poursuivre les autres modules frontend, B00 et les portes G1 à G5 avant P02 |
+| Prochaine action | Compléter les acquittements de construction puis les commandes de combat de `web/mobile.mjs`. Poursuivre les autres modules frontend, les fins de couverture B00 et les portes G1 à G5 avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **236 modules qualifiés** est à 100 %. Mesure Node relais à **98,49 % des lignes** (`fc93239`). Branches frontend et contrôles G2/G4 à terminer |
-| Backend | B00 quasi-clos : **39 tests Node réussis** sur `fc93239` (**98,49 % lignes, 93,49 % branches, 91,83 % fonctions** ; **6 modules sur 8 à 100 % lignes** : `bake-hosted-catalogue`, `turn-push`, `hosted-scenarios`, `hosted-seats`, `checkpoint-store`, `native-match` ; `hosted-match-pool` 99,64 % ; `server` 91,73 %). Le refactoring DDD suit la clôture des portes G1 à G5 |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **237 modules qualifiés** est à 100 %. Branches frontend et contrôles G2/G4 à terminer |
+| Backend | B00 en cours sur `f198cff`. **40 tests Node réussis**, **99,08 % des lignes, 93,14 % des branches et 92,79 % des fonctions**. Six modules sur huit à 100 % des lignes, `hosted-match-pool` à 99,64 % et `server` à 95,28 %. L’audit npm est rétabli avec `ws` 8.23.1. Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 236 modules à 100 % dans Vitest. G1 à G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 237 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

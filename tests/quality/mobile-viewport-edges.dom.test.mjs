@@ -71,6 +71,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 it('uses default requestAnimationFrame schedulers and ignores subpixel zero pans', () => {
@@ -238,4 +239,64 @@ it('handles zoomed rotation, Android portrait/oversized clamps and non-overlappi
   androidHandle.update()
   expect(root.dataset.notchSide).toBe('right')
   androidHandle.dispose()
+})
+
+it('falls back to the physical orientation when the device viewport is inverted and layout measurements are missing', () => {
+  const root = { style: {}, dataset: {} }
+  const browser = makeFakeWindow({
+    orientation: 90,
+    innerWidth: 0,
+    innerHeight: 0,
+    visualViewport: { width: 380, height: 710, scale: 1 },
+  })
+  const handle = anchorMobileViewport(root, browser)
+  expect(root.dataset.orientation).toBe('landscape')
+  expect(root.style.width).toBe('710px')
+  expect(root.style.height).toBe('380px')
+  handle.dispose()
+})
+
+it('drops the remembered landscape dimensions when the keyboard stays open after rotation', () => {
+  const root = { style: {}, dataset: {} }
+  const browser = makeFakeWindow({
+    orientation: 90,
+    innerWidth: 820,
+    innerHeight: 390,
+    visualViewport: { width: 820, height: 390, scale: 1 },
+  })
+  const handle = anchorMobileViewport(root, browser)
+  expect(root.style.width).toBe('820px')
+
+  browser.document.activeElement = { tagName: 'INPUT' }
+  browser.orientation = 0
+  browser.innerWidth = 390
+  browser.innerHeight = 844
+  Object.assign(browser.visualViewport, { width: 390, height: 600 })
+  browser.emit('orientationchange')
+  expect(root.dataset.orientation).toBe('portrait')
+  expect(root.style.width).toBe('390px')
+  expect(root.style.height).toBe('600px')
+  handle.dispose()
+})
+
+it('ignores wake events in a background tab and resumes anchoring when it becomes visible', () => {
+  const root = { style: {}, dataset: {} }
+  const browser = makeFakeWindow({ scrollTo: vi.fn() })
+  const handle = anchorMobileViewport(root, browser)
+  browser.document.hidden = true
+  browser.innerWidth = 360
+  browser.emit('pageshow')
+  expect(browser.scrollTo).not.toHaveBeenCalled()
+  expect(root.style.width).toBe('390px')
+
+  browser.document.hidden = false
+  browser.document.emit('visibilitychange')
+  expect(browser.scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0)
+  expect(root.style.width).toBe('360px')
+  handle.dispose()
+})
+
+it('allows orientation detection without a browser global', () => {
+  vi.stubGlobal('window', undefined)
+  expect(isLandscapeOrientation()).toBe(false)
 })

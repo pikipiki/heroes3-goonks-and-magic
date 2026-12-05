@@ -160,6 +160,7 @@ export const coveredModules = [
   'web/mobile-layout.mjs',
   'web/mobile-press.mjs',
   'web/mobile-render.mjs',
+  'web/mobile-viewport.mjs',
   'web/mobile-tavern.mjs',
   'web/native-dialog.mjs',
   'web/offline-release.mjs',

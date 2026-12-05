@@ -27,7 +27,6 @@ export function isLandscapeOrientation(win=typeof window!=='undefined'?window:nu
  const winH=win?.innerHeight||0;
  if(winW>0&&winH>0)return winW>winH;
  if(win?.screen?.orientation?.type)return win.screen.orientation.type.startsWith('landscape');
- if(typeof win?.orientation==='number'&&win.orientation!==0)return Math.abs(win.orientation)===90;
  return false;
 }
 
@@ -56,17 +55,17 @@ export function anchorMobileViewport(root,win=window){
   const width=zoomed?layoutWidth:(viewport?.width??layoutWidth);
   const height=zoomed?layoutHeight:(viewport?.height??layoutHeight);
   if(!(width>0&&height>0))return;
-  const lw=layoutWidth||width||0;
-  const lh=layoutHeight||height||0;
+  const lw=layoutWidth||width;
+  const lh=layoutHeight||height;
   let isLandscape=isLandscapeOrientation(win,lw,lh);
   const isPortrait=!isLandscape;
   let finalWidth=width,finalHeight=height;
   // A correctly oriented visual viewport is the visible area (Safari toolbars
   // can make it shorter than innerHeight). Only repair inverted stale sizes.
   if((isLandscape&&width<height)||(isPortrait&&width>height)){
-   const candidates=[[lw,lh],[win.innerWidth,win.innerHeight],[height,width]];
+   const candidates=[[lw,lh],[win.innerWidth,win.innerHeight]];
    const aligned=candidates.find(([w,h])=>w>0&&h>0&&(isLandscape?w>=h:h>=w));
-   if(aligned)[finalWidth,finalHeight]=aligned;
+   [finalWidth,finalHeight]=aligned??[height,width];
   }
   // Safari can retain a height from before rotation even when both sizes have
   // the same orientation. Bound it by an independently aligned layout size.
