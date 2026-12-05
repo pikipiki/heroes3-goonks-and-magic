@@ -114,6 +114,49 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
   expect(command).toHaveBeenCalledWith(63)
 })
 
+it('waits for native counts when merging and splitting stacks of the same creature', () => {
+  const { panel, equipment, command, notify } = setupArmyEquipment('en')
+  const archer = { id: 2, name: 'Archer', count: 10 }
+  const makeState = (firstCount, secondCount) => ({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [
+      {
+        id: 5,
+        name: 'Orrin',
+        slots: [
+          { ...archer, count: firstCount },
+          { ...archer, count: secondCount },
+          { id: 1, name: 'Pikeman', count: 3 },
+        ],
+      },
+    ],
+  })
+  const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
+  equipment.showArmy()
+  equipment.update(makeState(10, 4))
+  slot(0).click()
+  slot(1).click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
+  expect(slot(1).getAttribute('aria-label')).toBe('Archer × 4')
+
+  command.mockClear()
+  equipment.update(makeState(6, 8))
+  slot(0).click()
+  panel.querySelector('#hero-army-split').click()
+  slot(2).click()
+  expect(notify).toHaveBeenCalledExactlyOnceWith(
+    'Choose an empty slot to split.',
+  )
+  expect(command).not.toHaveBeenCalled()
+  slot(1).click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
+  expect(slot(1).getAttribute('aria-label')).toBe('Archer × 8')
+  equipment.update(makeState(3, 11))
+  expect(slot(1).getAttribute('aria-label')).toBe('Archer × 11')
+})
+
 it('opens unowned hero-for-hire on skills tab and queues showDeployment from map mode', () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
 

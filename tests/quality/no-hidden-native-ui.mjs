@@ -1,5 +1,5 @@
 import { getPropertyName, getStaticValue } from '@eslint-community/eslint-utils'
-import { isHiddenDeclaration } from './dom-visibility.mjs'
+import { isHiddenDeclaration, isHiddenStyleText } from './dom-visibility.mjs'
 
 export default {
   meta: {
@@ -12,11 +12,15 @@ export default {
     const scope = (node) => context.sourceCode.getScope(node)
     const staticValue = (node) => getStaticValue(node, scope(node))
     const propertyName = (node) => getPropertyName(node, scope(node))
+    const couldBeTruthy = (node) =>
+      Boolean((staticValue(node) ?? { value: true }).value)
 
     function mayHideWithStyle(property, value) {
       const constant = staticValue(value)
       if (constant) {
-        return isHiddenDeclaration(property, constant.value)
+        return property === 'cssText'
+          ? isHiddenStyleText(constant.value)
+          : isHiddenDeclaration(property, constant.value)
       }
       if (value.type === 'ConditionalExpression') {
         return (
@@ -37,17 +41,13 @@ export default {
       return node.type === 'MemberExpression' && propertyName(node) === 'style'
     }
 
-    function couldBeTruthy(node) {
-      const constant = staticValue(node)
-      return !constant || Boolean(constant.value)
-    }
-
     return {
       AssignmentExpression(node) {
         if (node.left.type !== 'MemberExpression') return
         const property = propertyName(node.left)
         if (
           (property === 'hidden' && couldBeTruthy(node.right)) ||
+          (property === 'style' && mayHideWithStyle('cssText', node.right)) ||
           (isStyle(node.left.object) && mayHideWithStyle(property, node.right))
         ) {
           report(node)
@@ -60,6 +60,15 @@ export default {
         if (!name || name.type === 'SpreadElement') return
         const property = staticValue(name)?.value
         if (typeof property !== 'string') return
+        if (
+          method === 'setAttribute' &&
+          property.toLowerCase() === 'style' &&
+          value &&
+          value.type !== 'SpreadElement' &&
+          mayHideWithStyle('cssText', value)
+        ) {
+          report(node)
+        }
         if (property.toLowerCase() === 'hidden') {
           if (
             method === 'setAttribute' ||

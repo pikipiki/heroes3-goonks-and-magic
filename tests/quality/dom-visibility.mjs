@@ -11,6 +11,17 @@ export function isHiddenDeclaration(property, value) {
   return Object.hasOwn(hiddenValues, property) && hiddenValues[property] === value;
 }
 
+export function isHiddenStyleText(value) {
+  if (typeof value !== 'string') return false;
+  try {
+    return parse(value).some(node => node.type === 'decl' &&
+      isHiddenDeclaration(node.prop.toLowerCase(), node.value.trim().toLowerCase()));
+  } catch (error) {
+    if (error.name !== 'CssSyntaxError') throw error;
+    return false;
+  }
+}
+
 function parentScope(node) {
   const ancestry = [];
   for (let parent = node.parent; parent && parent.type !== 'root'; parent = parent.parent) {

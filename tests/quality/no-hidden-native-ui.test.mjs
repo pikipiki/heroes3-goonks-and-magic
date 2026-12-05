@@ -20,6 +20,10 @@ it.each([
   'panel.style.contentVisibility = active && "hidden"',
   'panel.style.setProperty("content-visibility", "hidden")',
   'panel["style"].setProperty("display", fallback || "none")',
+  'panel.style.cssText = "color: red; DISPLAY : NONE !important"',
+  'panel.style = "content-visibility: hidden"',
+  'panel.setAttribute("STYLE", active ? "display: grid" : "visibility: hidden")',
+  'panel.setAttribute("sty" + "le", `display: ${"none"}`)',
 ])('rejects native DOM masking in %s', (source) => {
   expect(linter.verify(source, config)).toEqual([
     expect.objectContaining({ ruleId: 'goonk/no-hidden-native-ui' }),
@@ -36,6 +40,9 @@ it.each([
   'panel.style.setProperty(...properties)',
   'panel.setAttribute("aria-hidden", "true")',
   'panel.setAttribute(attributeName, value)',
+  'panel.setAttribute("style", styleFromTheme)',
+  'panel.style.cssText = "display: grid; --label: \'display: none\'"',
+  'panel.style.cssText = "invalid style declaration"',
   'const record = { hidden: true }; document.hidden',
   'let visible = false; visible = true; renderVisible(panel)',
   'owner.removeChild(panel)',
