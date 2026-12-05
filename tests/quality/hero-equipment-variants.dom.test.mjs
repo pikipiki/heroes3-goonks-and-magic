@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import {
   armyState,
   mountEquipment,
@@ -19,6 +19,26 @@ const effects = [
   { kind: 12, delta: 1, remainingDays: 1 },
   { kind: 4, delta: 1.5, remainingDays: 1 },
 ]
+
+it('requests artifact rebalance only on the active turn and reports it in English', () => {
+  const notify = vi.fn()
+  const { command, equipment, panel } = mountEquipment('en', { notify })
+  const state = armyState([pikemen], { canRebalanceSourceArtifacts: true })
+  const rebalance = () => panel.querySelector('[data-hero-source-rebalance]')
+
+  equipment.update({ ...state, turn: false })
+  expect(rebalance().disabled).toBe(true)
+  rebalance().click()
+  expect(command).not.toHaveBeenCalled()
+  expect(notify).not.toHaveBeenCalled()
+
+  equipment.update(state)
+  expect(rebalance().textContent).toBe('Rebalance')
+  expect(rebalance().disabled).toBe(false)
+  rebalance().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(102, state.heroWindow.id)
+  expect(notify).toHaveBeenCalledExactlyOnceWith('Artifact refresh requested.')
+})
 
 it('describes specialties and campaign effects in French', () => {
   const view = mountEquipment('fr')

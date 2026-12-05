@@ -92,15 +92,16 @@ export async function prepareStableMatrixCapture(
   const troopEquipmentFocused = screen.startsWith('hero-troop-items-')
   const hasActiveHeading =
     !troopEquipmentFocused && (await activeHeading.count()) > 0
-  const resetSpellbookScroll =
-    hasActiveHeading && screen.startsWith('spellbook-')
+  const resetModalScroll =
+    hasActiveHeading &&
+    (screen.startsWith('spellbook-') || screen.startsWith('battle-inspection-'))
   if (hasActiveHeading) {
     await activeHeading.evaluate((heading) => {
       heading.tabIndex = -1
     })
-    if (resetSpellbookScroll) {
+    if (resetModalScroll) {
       const headingBox = await activeHeading.boundingBox()
-      assert(headingBox, 'The active spellbook title must be visible')
+      assert(headingBox, 'The active dialog title must be visible')
       await page.mouse.click(
         headingBox.x + headingBox.width / 2,
         headingBox.y + headingBox.height / 2,
@@ -113,7 +114,7 @@ export async function prepareStableMatrixCapture(
   await page.mouse.move(0, 0)
   await finishMatrixTransitions(page, screen)
   await page.evaluate(
-    async ({ focusedHeading, resetSpellbookScroll }) => {
+    async ({ focusedHeading, resetModalScroll }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -126,7 +127,7 @@ export async function prepareStableMatrixCapture(
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       )
-      if (resetSpellbookScroll) {
+      if (resetModalScroll) {
         window.scrollTo(0, 0)
         for (const viewportRoot of document.querySelectorAll(
           '#mobile-viewport,#mobile-app',
@@ -137,7 +138,7 @@ export async function prepareStableMatrixCapture(
     },
     {
       focusedHeading: hasActiveHeading || troopEquipmentFocused,
-      resetSpellbookScroll,
+      resetModalScroll,
     },
   )
 }

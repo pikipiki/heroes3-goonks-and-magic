@@ -251,6 +251,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-session-recovery-comparison
           if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
+        id: gameplay-layouts
         timeout-minutes: 38
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
@@ -273,12 +274,25 @@ jobs:
             npm run build:ui
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
+          printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload game menu visual comparisons
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: game-menu-visual-comparison
           path: ${{ runner.temp }}/goonk-menu-comparison
+          if-no-files-found: ignore
+      - name: Compare battle inspection layouts
+        timeout-minutes: 10
+        env:
+          GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
+      - name: Upload battle inspection visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: battle-inspection-visual-comparison
+          path: ${{ runner.temp }}/goonk-battle-inspection-comparison
           if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game

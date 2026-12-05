@@ -19,6 +19,10 @@ import {
   troopEquipmentScreenCases,
   assertTroopEquipmentScreen,
 } from './troop-equipment-screen-cases.mjs'
+import {
+  battleInspectionScreenCases,
+  assertBattleInspectionScreen,
+} from './battle-inspection-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
@@ -27,6 +31,7 @@ export const supplementalScreenSuites = {
   'troop-management': troopManagementScreenCases,
   'hosted-flow': hostedFlowScreenCases,
   'troop-equipment': troopEquipmentScreenCases,
+  'battle-inspection': battleInspectionScreenCases,
 }
 
 const supplementalAssertions = new Map([
@@ -36,6 +41,7 @@ const supplementalAssertions = new Map([
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
   ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
   ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
+  ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
 ])
 
 export function isSupplementalScreen(screen) {

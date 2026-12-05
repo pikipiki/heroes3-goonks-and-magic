@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 1 105 tests Vitest sur le candidat local, 240 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-05. 1 107 tests Vitest, 240 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 524 lignes sur 530 et 1 747 branches sur 2 155. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-03, P01-05 et P01-09. Le candidat d’équipement passe **1 768 comparaisons générales**, **192 de construction** et **96 d’équipement** localement. L’application et le retrait de la bannière passent sur le paquet sous Chromium FR et WebKit EN. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
+| Lot en cours | P01-03, P01-05 et P01-09. L’équipement, la reprise et l’inspection de combat sont vérifiés sur le paquet. Les **64 paires d’inspection** et **40 paires du code personnel** passent dans les deux navigateurs. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
 | Responsable actif | Codex, 5 décembre 2026, P01-03, P01-05, P01-09 et B00 |
 | Prochaine action | Confirmer sur GitHub Pages le candidat d’équipement et le lissage uniforme des captures Chromium Linux de construction. Poursuivre les cinq sources frontend partielles et B00 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,92 % des lignes et 96,54 % des branches**. Le seuil des **240 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours. **98 tests** réussis sous Node 22. Le relevé c8 couvre **100 % des lignes et fonctions et 99,35 % des branches**. Les nouveaux tests vérifient l’absence d’alerte de rencontre en double après reprise et la limite du journal de tentatives de connexion. Le refactoring DDD suit la clôture de toutes les portes |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,92 % des lignes et 96,59 % des branches**. Le seuil des **240 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages. Branches résiduelles et comparaisons de rendu à terminer |
+| Backend | B00 en cours. **100 tests** réussis sous Node 22. Le relevé c8 couvre **100 % des lignes et fonctions et 99,68 % des branches**. Les quatre entrées restantes du rapport correspondent à deux espaces avant `finally` et deux gardes sans accès par les appels actuels. Ces entrées restent dans le rapport. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

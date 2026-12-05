@@ -118,6 +118,57 @@ async function openBattle() {
     await command(35)
   await wait(() => goonkMobileState.canAct && !goonkMobileState.tacticsMode)
 }
+
+const combatSnapshot = () =>
+  page.evaluate(() => {
+    const { activeStack, battleUnits, heroMana, round } = goonkMobileState
+    return {
+      activeStack,
+      heroMana,
+      round,
+      units: battleUnits.map(
+        ({ stackId, count, x: positionX, y: positionY }) => ({
+          stackId,
+          count,
+          x: positionX,
+          y: positionY,
+        }),
+      ),
+    }
+  })
+
+async function inspectOpponent(tapAction) {
+  const before = await combatSnapshot()
+  const opponent = await page.evaluate(() =>
+    goonkMobileState.battleUnits.find(({ enemy }) => enemy),
+  )
+  assert(opponent)
+  await tapAction('battle-inspect')
+  await page.locator(`[data-inspect-stack="${opponent.stackId}"]`).tap()
+  await wait(
+    () =>
+      goonkMobileState.mode === 'creature' &&
+      goonkMobileState.creatureUnit?.inCombat,
+  )
+  const details = await page.evaluate(() => goonkMobileState.creatureUnit)
+  for (const property of [
+    'stackId',
+    'count',
+    'attack',
+    'defense',
+    'currentHealth',
+  ]) {
+    assert.equal(details[property], opponent[property], property)
+  }
+  await page
+    .locator('[data-presentation-close]:visible, [data-ui-rail-close]:visible')
+    .tap({ timeout: 5000 })
+  await wait(
+    () => goonkMobileState.mode === 'battle' && goonkMobileState.canAct,
+  )
+  assert.deepEqual(await combatSnapshot(), before)
+}
+
 try {
   await openBattle()
   const nav = page.locator('.mobile-nav')
@@ -127,6 +178,7 @@ try {
       await nav.locator('.ui-overflow-trigger').tap()
     await button.tap({ timeout: 5000 })
   }
+  await inspectOpponent(tapAction)
   await tapAction('battle-magic')
   await wait(() => goonkMobileState.mode === 'spellbook')
   const cost = await page.evaluate(
@@ -175,15 +227,17 @@ try {
   console.log(
     'PASS',
     engine,
-    'spell target list, legal selection and native acknowledgement',
+    'read-only combat inspection, legal spell selection and native acknowledgement',
   )
 } catch (error) {
   console.error(
     await page.evaluate(() => ({
-      state: goonkMobileState?.mode,
-      selected: goonkMobileState?.selectedMap,
+      state: window.goonkMobileState?.mode,
+      selected: window.goonkMobileState?.selectedMap,
+      recovery: window.goonkSessionRecovery?.phase,
       nav: document.querySelector('.mobile-nav')?.innerText,
     })),
+    errors,
   )
   throw error
 } finally {

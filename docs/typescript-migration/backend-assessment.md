@@ -210,3 +210,26 @@ Les **97 tests** passent sous Node 22.11. Le rapport c8 couvre les huit sources,
 Le test envoie 501 tentatives à travers les flux locaux du pool avec une horloge fixe et un processus de jeu simulé. Le journal conserve la deuxième tentative et la plus récente, puis accepte leurs résultats dépourvus de mesures optionnelles. La première tentative reçoit le même code de réponse, mais ne génère plus d’entrée de diagnostic. Retirer la règle de capacité dans une copie temporaire fait apparaître une entrée en trop.
 
 Les **98 tests** passent sous Node 22.11. Le rapport c8 mesure **1 239 branches sur 1 247**, 1 531 lignes sur 1 531 et 93 fonctions sur 93 pour les huit sources. Voir `/tmp/goonk-dec5-relay-trace-retention{.log,/lcov.info,-mutation.log}`. La [CI de `683835e`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47567158112) a confirmé l’étape précédente. Restent les refus de demandes pendant la suppression d’une partie, la remise à disposition des réservations et les deux gardes de transport et de synchronisation.
+
+### B00 Invitation pendant la suppression de partie
+
+Le stockage simulé suspend la première écriture qui marque la partie pour suppression. Pendant cette attente, une demande via son code d’invitation renvoie `409 retry`. Après confirmation de la suppression, la même demande renvoie `401 invalid-invite`. Le test vérifie l’unique suppression durable et zéro démarrage natif. Enlever la garde dans une copie temporaire change la première réponse en `409 host-offline` et fait échouer le contrôle.
+
+Les **99 tests** passent. C8 mesure **1 242 branches sur 1 249** et couvre toutes les lignes et fonctions des huit sources. Voir `/tmp/goonk-dec5-relay-claim-during-removal{.log,/lcov.info,-mutation.log}`. La [CI du sous-lot `64bd454`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47567755401) a confirmé le contrôle du journal.
+
+### B00 Reprise d’une invitation après conflit de version
+
+Un changement de version concurrent provoque un refus de l’écriture de l’invitation. Le relais relit le registre, répond `503 retry` et ne persiste aucun siège. La deuxième tentative écrit avec la nouvelle version. Une troisième demande avec le même identifiant rend exactement le résultat durable sans nouvelle écriture. Si le refus après conflit est retiré, le témoin renvoie prématurément 200 et le test échoue.
+
+Les **100 tests** réussissent. C8 mesure **1 243 branches sur 1 250** et 100 % des lignes et fonctions sur les huit sources. Le total de branches a augmenté de un. Voir `/tmp/goonk-dec5-relay-claim-registry-retry{.log,/lcov.info,-mutation.log}`. La [CI de `d386440`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47568201499) a confirmé le sous-lot précédent.
+
+Le scénario vérifie aussi le refus `400` d’un contenu JSON `null` et d’une demande dépourvue d’identifiant. Le test démarre avec une deuxième partie dans le registre et contrôle sa conservation à l’identique après confirmation de l’invitation. Une copie temporaire qui ne conserve que la partie modifiée échoue sur cette assertion. Les **100 tests** passent. C8 mesure **1 249 branches sur 1 253** et 100 % des lignes et fonctions. Rapports `/tmp/goonk-dec5-relay-claim-other-match{.log,/coverage-final.json,-mutation.log}`. La [CI de `d2e0e4b`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47568543307) est verte.
+
+| Entrée à zéro dans c8 | Source exacte et accès |
+| --- | --- |
+| `hosted-match-pool.mjs:75`, col. 5–6 | Un espace entre `}` et `finally`. Les assertions de reprise du registre vérifient les mises à jour et la libération. |
+| `hosted-match-pool.mjs:232`, col. 7–8 | Un espace entre `}` et `finally`. Deux tests vérifient les effets de fin de suppression et de nouvelle réservation. |
+| `native-match.mjs:79`, col. 18–34 | `return inFlight`. La sonde ne lance la synchronisation que si aucun appel n’est actif. La sortie du processus arrête la sonde, attend l’appel courant et lance ensuite les synchronisations séquentiellement. |
+| `server.mjs:67`, col. 69–76 | `: false` dans le choix du sous-protocole. La mise à niveau refuse déjà les demandes qui ne proposent pas `binary`, avant `handleUpgrade`. |
+
+Les quatre entrées demeurent incluses. Le rapport n’atteint pas le seuil strict de B00. Poursuivre la caractérisation des frontières actives avant tout nettoyage de branche ou évolution de l’outil de mesure.

@@ -114,12 +114,15 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   const frWidget = createHostedCodeCopy(true)
   const enWidget = createHostedCodeCopy(false)
   document.body.append(frWidget.element, enWidget.element)
+  expect(frWidget.element.querySelector('input')).toBeNull()
+  expect(enWidget.element.querySelector('input')).toBeNull()
 
   await frWidget.copy()
   frWidget.setCode()
   frWidget.setCode('ABCD-1234')
   frWidget.setCode('ABCD-1234')
   await frWidget.copy()
+  expect(frWidget.element.querySelector('input')).toBeNull()
   expect(frWidget.element.querySelector('[role=status]').textContent).toContain(
     'copié',
   )
@@ -139,9 +142,19 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
 
   writeText.mockRejectedValueOnce(new Error('denied'))
   await frWidget.copy()
+  const fallback = frWidget.element.querySelector('input')
+  expect(document.activeElement).toBe(fallback)
+  expect(fallback.value).toBe('NEXT-9999')
+  expect([fallback.selectionStart, fallback.selectionEnd]).toEqual([0, 9])
   expect(frWidget.element.querySelector('[role=status]').textContent).toContain(
     'sélectionné',
   )
+  writeText.mockRejectedValueOnce(new Error('denied again'))
+  await frWidget.copy()
+  expect(frWidget.element.querySelector('input')).toBe(fallback)
+  await frWidget.copy()
+  expect(frWidget.element.querySelector('input')).toBeNull()
+  expect(fallback.value).toBe('')
 
   enWidget.setCode('EN-1111')
   await enWidget.copy()
@@ -153,6 +166,8 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   expect(enWidget.element.querySelector('[role=status]').textContent).toContain(
     'selected',
   )
+  enWidget.setCode('EN-2222')
+  expect(enWidget.element.querySelector('input')).toBeNull()
 
   let rejectDetached = null
   writeText.mockImplementationOnce(

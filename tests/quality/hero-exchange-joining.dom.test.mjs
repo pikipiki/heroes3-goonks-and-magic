@@ -63,6 +63,34 @@ it('allows retrying a hero exchange close after the engine fails to answer', () 
   expect(select(closeSelector).disabled).toBe(false)
 })
 
+it('confirms an English troop merge between two heroes and waits for the updated armies', () => {
+  const state = heroExchangeState()
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  click('[data-exchange-tab="troops"]')
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  click('[data-exchange-split]')
+  slot(1, 0).click()
+  const quantity = select('[data-exchange-quantity]')
+  quantity.value = '3'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+
+  expect(select('.exchange-summary').textContent).toContain(
+    'The creatures will join the other hero.',
+  )
+  expect(command).not.toHaveBeenCalled()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 3, pikeman.id)
+  expect(select('[data-exchange-close]').disabled).toBe(true)
+
+  const [sender, recipient] = state.heroExchange.heroes
+  sender.army.slots[0] = pikemen(3)
+  recipient.army.slots[0] = pikemen(5)
+  exchange.update(state)
+  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledOnce()
+})
+
 it.each([
   ['fr', 'Piquiers va rejoindre'],
   ['en', 'Piquiers will join'],
