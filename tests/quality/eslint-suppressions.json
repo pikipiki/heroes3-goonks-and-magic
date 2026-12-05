@@ -6131,11 +6131,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/session-recovery-e2e.mjs": {
-    "id-length": {
-      "count": 5
-    }
-  },
   "work/browser-tests/setup-accordions-e2e.mjs": {
     "id-length": {
       "count": 12

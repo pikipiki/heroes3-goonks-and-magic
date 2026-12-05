@@ -112,13 +112,20 @@ it('remembers a newly created game and launches it with the saved host seat', as
 
 it('claims an invitation before requesting match readiness with the assigned seat', async () => {
   const seatRequests = []
+  const claimIds = []
   vi.stubGlobal(
     'fetch',
     vi.fn((url, options = {}) => {
       const target = new URL(url)
       if (target.pathname === '/hosted/matches/claim') {
-        expect(JSON.parse(options.body)).toMatchObject({ code: 'ABCD' })
+        const request = JSON.parse(options.body)
+        expect(request).toMatchObject({
+          code: 'ABCD',
+          claimId: expect.any(String),
+        })
+        claimIds.push(request.claimId)
         seatRequests.push('claim')
+        if (claimIds.length === 1) return Promise.resolve(jsonResponse({}, 503))
         return Promise.resolve(
           jsonResponse({ matchId, token: shortCode, name: 'Duel', players: 2 }),
         )
@@ -145,7 +152,13 @@ it('claims an invitation before requesting match readiness with the assigned sea
   view.controller.activate(view.container.querySelector('[data-hosted-play]'))
   await flushAsync()
 
-  expect(seatRequests).toEqual(['claim', 'readiness'])
+  expect(view.container.textContent).toContain(
+    'Waiting for the dedicated server…',
+  )
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  await flushAsync(750)
+  expect(seatRequests).toEqual(['claim', 'claim', 'readiness'])
+  expect(new Set(claimIds).size).toBe(1)
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
     {
       matchId,

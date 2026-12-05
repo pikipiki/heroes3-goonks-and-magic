@@ -85,7 +85,36 @@ it('shows progress, closes when done and cleans its timer', () => {
   expect(dialog.open).toBe(false)
   dispose()
   expect(win.clearInterval).toHaveBeenCalledWith(42)
+  expect(dialog.isConnected).toBe(false)
+  const stoppedCalls = command.mock.calls.length
+  wake.mockClear()
+  emitState(win, { mode: 'menu' })
+  expect(listener).toHaveBeenCalledTimes(2)
+  expect(command).toHaveBeenCalledTimes(stoppedCalls)
+  document.dispatchEvent(new Event('visibilitychange'))
+  win.dispatchEvent(new Event('pageshow'))
+  expect(wake).not.toHaveBeenCalled()
   delete document.hidden
+})
+
+it('releases the active recovery dialog and its MUI portal on disposal', async () => {
+  stubDialog()
+  const win = fakeWindow('https://game.test/', {
+    Module: {
+      FS: fakeFs({ 'last.vsgm1': { size: 2, mtime: 3 } }),
+    },
+  })
+  const { dispose } = installSessionRecovery({ win, doc: document })
+  const dialog = document.querySelector('dialog.session-recovery')
+  emitState(win, { mode: 'menu' })
+  expect(dialog.closest('.MuiDialog-root')).not.toBeNull()
+  expect(dialog.querySelector('button').textContent).toBe('Choose another game')
+
+  dispose()
+  await vi.waitFor(() => {
+    expect(dialog.isConnected).toBe(false)
+    expect(document.querySelector('.MuiDialog-root')).toBeNull()
+  })
 })
 
 it('reads URL flags, shows the scenario and lets the player leave or reload', () => {

@@ -114,6 +114,7 @@ it('restores a native dialog to its new home and preserves attributes changed by
   play.className = 'mobile-play'
   const nextHome = document.createElement('section')
   const nativeRoot = document.createElement('section')
+  nativeRoot.classList.add('MuiDialog-paper', 'native-panel')
   nativeRoot.setAttribute('aria-label', 'Original title')
   play.append(nativeRoot)
   document.body.append(play, nextHome)
@@ -125,6 +126,7 @@ it('restores a native dialog to its new home and preserves attributes changed by
     boundary.setOpen(true)
     expect(play.contains(boundary.dialogRoot)).toBe(true)
     expect(nativeRoot.getAttribute('aria-label')).toBe('Dialog title')
+    expect(nativeRoot.classList.contains('MuiDialog-paper')).toBe(true)
     boundary.setOpen(false)
     expect(nativeRoot.parentElement).toBe(play)
     nextHome.append(nativeRoot)
@@ -134,6 +136,10 @@ it('restores a native dialog to its new home and preserves attributes changed by
     boundary.dispose()
     expect(nativeRoot.parentElement).toBe(nextHome)
     expect(nativeRoot.getAttribute('aria-label')).toBe('Native title')
+    expect([...nativeRoot.classList]).toEqual([
+      'MuiDialog-paper',
+      'native-panel',
+    ])
   } finally {
     boundary.dispose()
   }

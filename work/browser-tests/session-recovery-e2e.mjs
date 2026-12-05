@@ -1,12 +1,229 @@
-import {chromium} from 'playwright-core';import assert from 'node:assert/strict';import fs from 'node:fs';
-const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
-const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});const p=await context.newPage();const errors=[],report={};p.on('pageerror',e=>errors.push(e.message));
-const wait=f=>p.waitForFunction(f,null,{timeout:180000}),click=name=>p.getByRole('button',{name,exact:true}).click();
-try{
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8768')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');console.log('PASS first launch without saves stays on menu');
- await click('Nouvelle aventure');await wait(()=>goonkMobileState.selectedMap==='Goonks'&&goonkMobileState.lobbyReady);await click('Commencer');await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);
- await wait(()=>goonkAutosaveStatus?.lastSaved);report.saved=await p.evaluate(()=>({hero:goonkMobileState.heroName,day:goonkMobileState.day,movement:goonkMobileState.movement,resources:goonkMobileState.resources,saved:goonkAutosaveStatus.lastSaved}));console.log('PASS real game autosaved',JSON.stringify(report.saved));
- await p.evaluate(()=>window.sameEngineMarker='keep-running-session');const cdp=await context.newCDPSession(p);await cdp.send('Page.setWebLifecycleState',{state:'frozen'});await new Promise(r=>setTimeout(r,1000));await cdp.send('Page.setWebLifecycleState',{state:'active'});await wait(()=>goonkMobileState.mode==='map');assert.equal(await p.evaluate(()=>window.sameEngineMarker),'keep-running-session');assert.equal(await p.evaluate(()=>goonkSessionRecovery.phase),'done');report.foregroundPreservedEngine=true;console.log('PASS foreground retains running engine');
- await p.reload();await wait(()=>window.goonkSessionRecovery?.phase==='done'&&window.goonkMobileState?.mode==='map'&&goonkMobileState.heroName);report.restored=await p.evaluate(()=>({hero:goonkMobileState.heroName,day:goonkMobileState.day,movement:goonkMobileState.movement,resources:goonkMobileState.resources,oldMarker:window.sameEngineMarker}));assert.equal(report.restored.hero,report.saved.hero);assert.equal(report.restored.day,report.saved.day);assert.equal(report.restored.movement,report.saved.movement);assert.equal(report.restored.oldMarker,undefined);console.log('PASS reload automatically resumes last saved game',JSON.stringify(report.restored));
- await p.screenshot({path:'/private/tmp/goonk-session-resumed.png'});report.errors=errors;assert.deepEqual(errors,[]);console.log('PASS no browser errors');
-}catch(error){report.failure=error.stack;await p.screenshot({path:'/private/tmp/goonk-session-failure.png'});throw error;}finally{fs.writeFileSync('/private/tmp/goonk-session-recovery-report.json',JSON.stringify(report,null,2));await browser.close();}
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { chromium } from 'playwright-core'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const engineName = process.env.UI_ENGINE || 'chromium'
+const language = process.env.UI_LANGUAGE || 'fr'
+const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8768'
+const output = process.env.RECOVERY_CAPTURE_DIR || '/tmp/goonk-session-recovery'
+const reference = process.env.RECOVERY_REFERENCE
+assert(
+  ['chromium', 'webkit'].includes(engineName),
+  'UI_ENGINE must be chromium or webkit',
+)
+assert(['fr', 'en'].includes(language), 'UI_LANGUAGE must be fr or en')
+
+const scenarioName = 'Session recovery fixture'
+const map = execFileSync('python3', [
+  '-c',
+  `import io, json, sys, zipfile
+out = io.BytesIO()
+with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as target:
+ for name in source.namelist():
+  data = source.read(name)
+  if name == 'header.json':
+   header = json.loads(data)
+   header['name'] = sys.argv[1]
+   data = json.dumps(header).encode()
+  target.writestr(name, data)
+sys.stdout.buffer.write(out.getvalue())`,
+  scenarioName,
+])
+
+const viewportOptions = {
+  viewport:
+    process.env.UI_ORIENTATION === 'landscape'
+      ? { width: 844, height: 390 }
+      : { width: 390, height: 844 },
+  hasTouch: true,
+}
+async function openBrowser() {
+  if (engineName === 'chromium') {
+    const browser = await chromium.launch({
+      executablePath: process.env.CHROME_PATH,
+      args: ['--no-sandbox'],
+    })
+    const context = await browser.newContext(viewportOptions)
+    return { context, closeBrowser: () => browser.close() }
+  }
+  const requireQuality = createRequire(
+    new URL('../../tests/quality/package.json', import.meta.url),
+  )
+  const { webkit } = requireQuality('playwright')
+  const profile = await mkdtemp(join(tmpdir(), 'goonk-recovery-profile-'))
+  const removeProfile = () => rm(profile, { recursive: true, force: true })
+  const context = await webkit
+    .launchPersistentContext(profile, {
+      ...viewportOptions,
+      acceptDownloads: false,
+    })
+    .catch(async (error) => {
+      await removeProfile()
+      throw error
+    })
+  return { context, closeBrowser: () => context.close().finally(removeProfile) }
+}
+
+const { context, closeBrowser } = await openBrowser()
+const page = await context.newPage()
+const errors = []
+const report = { engineName, language, viewport: page.viewportSize() }
+page.on('pageerror', (error) => errors.push(error.message))
+const wait = (predicate, argument) =>
+  page.waitForFunction(predicate, argument, { timeout: 90000 })
+
+async function startScenario() {
+  await page.evaluate(() => Module._vcmiMobileCommand(20, 1, 0, 0, 0, 0))
+  await wait(
+    (name) =>
+      !goonkMobileState.mapsLoading &&
+      goonkMobileState.maps?.some((entry) => entry.name === name),
+    scenarioName,
+  )
+  const index = await page.evaluate(
+    (name) => goonkMobileState.maps.find((entry) => entry.name === name).index,
+    scenarioName,
+  )
+  console.log('PASS recovery scenario is in the native catalogue')
+  await page
+    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
+    .tap()
+  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
+  await wait(
+    (name) =>
+      goonkMobileState.selectedMap === name && goonkMobileState.lobbyReady,
+    scenarioName,
+  )
+  await page.locator('.lobby-footer [data-ui=begin]').tap()
+  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
+  console.log('PASS native game started')
+}
+
+async function gameState() {
+  return page.evaluate(() => ({
+    hero: goonkMobileState.heroName,
+    day: goonkMobileState.day,
+    movement: goonkMobileState.movement,
+    resources: goonkMobileState.resources,
+  }))
+}
+
+try {
+  await mkdir(output, { recursive: true })
+  if (reference) {
+    assert.match(reference, /^[a-f0-9]{7,40}$/u)
+    const source = execFileSync('git', [
+      'show',
+      `${reference}:web/session-recovery.mjs`,
+    ])
+    await page.route('**/web/session-recovery.mjs*', (route) =>
+      route.fulfill({ contentType: 'text/javascript', body: source }),
+    )
+  }
+  await page.addInitScript(
+    ({ encodedMap, language }) => {
+      localStorage.setItem('heroes-goonk.language', language)
+      let configuredModule
+      Object.defineProperty(window, 'Module', {
+        configurable: true,
+        get: () => configuredModule,
+        set: (module) => {
+          configuredModule = module
+          let entryPoint
+          Object.defineProperty(module, 'callMain', {
+            configurable: true,
+            set: (run) => {
+              entryPoint = run
+            },
+            get: () =>
+              function (...args) {
+                module.FS.writeFile(
+                  '/home/web_user/.local/share/vcmi/Maps/RecoveryFixture.vmap',
+                  Uint8Array.from(atob(encodedMap), (character) =>
+                    character.charCodeAt(0),
+                  ),
+                )
+                return entryPoint.apply(module, args)
+              },
+          })
+        },
+      })
+    },
+    { encodedMap: map.toString('base64'), language },
+  )
+  await silenceTestAudio(page)
+  await page.goto(`${origin}/game.html?mobile=1`)
+  await wait(
+    () =>
+      window.goonkMobileState?.mode === 'menu' &&
+      window.goonkSessionRecovery?.phase === 'done',
+  )
+  report.storage = await page.evaluate(async () => ({
+    temporary: Module.goonkTemporaryStorage,
+    estimate: await navigator.storage.estimate(),
+  }))
+  assert.equal(
+    report.storage.temporary,
+    false,
+    'Recovery needs persistent game storage',
+  )
+  console.log('PASS first launch without saves stays on menu')
+  await startScenario()
+  await wait(() => goonkAutosaveStatus?.lastSaved)
+  report.saved = await gameState()
+  console.log('PASS real game autosaved')
+
+  await page.evaluate(() => {
+    window.sameEngineMarker = 'keep-running-session'
+  })
+  if (engineName === 'chromium') {
+    const protocol = await context.newCDPSession(page)
+    await protocol.send('Page.setWebLifecycleState', { state: 'frozen' })
+    await protocol.send('Page.setWebLifecycleState', { state: 'active' })
+    await wait(() => goonkMobileState.mode === 'map')
+    assert.equal(
+      await page.evaluate(() => window.sameEngineMarker),
+      'keep-running-session',
+    )
+    assert.equal(await page.evaluate(() => goonkSessionRecovery.phase), 'done')
+    report.foregroundPreservedEngine = true
+    console.log('PASS foreground retains running engine')
+  }
+
+  await page.reload()
+  await wait(
+    () =>
+      window.goonkSessionRecovery?.phase === 'done' &&
+      (window.goonkMobileState?.mode === 'menu' ||
+        (window.goonkMobileState?.mode === 'map' &&
+          window.goonkMobileState.heroName)),
+  )
+  assert.equal(await page.evaluate(() => goonkMobileState.mode), 'map')
+  report.restored = await gameState()
+  assert.deepEqual(report.restored, report.saved)
+  assert.equal(await page.evaluate(() => window.sameEngineMarker), undefined)
+  assert.equal(await page.locator('.session-recovery[open]').count(), 0)
+  assert.deepEqual(errors, [])
+  await page.screenshot({ path: join(output, 'resumed.png') })
+  console.log('PASS reload restores the saved game and closes recovery')
+} catch (error) {
+  report.failure = error.stack
+  report.state = await page.evaluate(() => ({
+    mode: window.goonkMobileState?.mode,
+    map: window.goonkMobileState?.selectedMap,
+    lobbyReady: window.goonkMobileState?.lobbyReady,
+    recovery: window.goonkSessionRecovery?.phase,
+    storageStatus: sessionStorage.getItem('heroes-goonk.storage-failed'),
+  }))
+  await page.screenshot({ path: join(output, 'failure.png') })
+  throw error
+} finally {
+  report.errors = errors
+  await writeFile(join(output, 'report.json'), JSON.stringify(report, null, 2))
+  await closeBrowser()
+}

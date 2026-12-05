@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 238 modules au seuil Vitest, 949 tests, Storybook sur iPad et 120 commentaires audités |
+| Mise à jour | 2026-12-05. 238 modules au seuil Vitest, 951 tests, démontage du panneau de reprise et 120 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **238 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 3 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,93 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **238 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 3 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. Le relevé ciblé de `web/mobile.mjs` atteint 96,06 % des lignes et 75,17 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09, P01-07 et B00, contrats natifs et reprise de connexion |
+| Responsable actif | Codex, 5 décembre 2026, P01-09, P01-05 et B00, reprise de session et ciblage tactile |
 | Prochaine action | Caractériser les six modules frontend partiels, les ponts et les chemins serveur restants. Mesurer les personnages sur les surfaces résiduelles de G2. Poursuivre l’audit des écrans de recrutement, d’hébergement et de combat |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,54 % des lignes et 94,94 % des branches**. Le seuil bloquant des **238 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours sur `d73971e`. **54 tests** réussis sous Linux et Node 22, **100 % des lignes**, **95,64 % des branches et 95,28 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture de toutes les portes |
+| Backend | B00 en cours sur `b8ffacb`. **55 tests** réussis sous Linux et Node 22, **100 % des lignes**, **95,57 % des branches et 95,75 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 
