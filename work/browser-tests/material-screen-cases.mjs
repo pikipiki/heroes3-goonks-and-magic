@@ -26,6 +26,7 @@ export const screenCases=[
  ['creature-upgrades',{mode:'creature',creatureUnit:unit,creatureUpgrades:[{...unit,id:1,name:'Halberdier',affordable:true}]}],
  ['hall',{mode:'fort',fortRows:[],fortFamilies:families,previewUnits:[]}],
  ['recruit',{mode:'recruit',recruitUnit:unit,previewUnits:[{...unit,upgradeRank:1},{...unit,id:1,name:'Royal Pikeman',upgradeRank:2},{...unit,id:2,name:'Ancestral Diamond Pikeman',upgradeRank:3}],recruitAmount:1,recruitMaximum:15}],
+ ['recruit-single',{mode:'recruit',recruitUnit:unit,previewUnits:[unit],recruitAmount:1,recruitMaximum:15}],
  ['spellbook-combat',{mode:'spellbook',spellbook:{mana:30,page:0,pages:1,school:-1,inCombat:true,spells}}],
  ['spellbook-adventure',{mode:'spellbook',spellbook:{mana:30,page:0,pages:2,school:-1,inCombat:false,spells}}],
  ['spellbook-readonly',{mode:'spellbook',spellbook:{mana:30,page:0,pages:2,school:-1,inCombat:false,readOnly:true,spells}}],

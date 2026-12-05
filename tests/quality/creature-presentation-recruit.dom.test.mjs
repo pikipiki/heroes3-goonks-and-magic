@@ -132,7 +132,8 @@ it('shows a single recruit without a variant chooser, in French', () => {
     mode: 'recruit',
     recruitUnit: { ...pikeman, nativeFlags: { flying: true }, shooter: true },
   })
-  expect(view.panel.querySelector('.recruit-variants').hidden).toBe(true)
+  expect(view.panel.querySelector('.recruit-variants')).toBeNull()
+  expect(view.panel.querySelector('.creature-facts h3')).toBeNull()
   expect(view.panel.querySelector('.recruit-traits').textContent).toBe(
     'VolanteTir à distance',
   )
@@ -166,6 +167,26 @@ it('shows a single recruit without a variant chooser, in French', () => {
   view.panel.append(stray)
   stray.click()
   expect(view.command).toHaveBeenLastCalledWith(33)
+})
+
+it('keeps native option order and omits the badge when a variant has no rank', () => {
+  const view = mount()
+  view.presentation.update(
+    recruitState(pikeman, {
+      previewUnits: [
+        halberdier,
+        { ...pikeman, preview: { x: 10, y: 20, w: 30, h: 40 } },
+      ],
+    }),
+  )
+
+  const choices = [...view.panel.querySelectorAll('[data-variant]')]
+  expect(choices.map((choice) => choice.dataset.variant)).toEqual(['0', '1'])
+  expect(choices[1].querySelector('.variant-rank')).toBeNull()
+  expect(choices[1].getAttribute('aria-pressed')).toBe('true')
+
+  view.click('[data-variant="1"]')
+  expect(view.pointer).toHaveBeenCalledExactlyOnceWith({ x: 25, y: 40 }, 1)
 })
 
 it('runs the fort gallery commands and remembers its scroll', () => {

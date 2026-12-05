@@ -76,6 +76,22 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert(quantity.width>=48&&quantity.height>=48,'The quantity field has a complete touch target');
     assert(quantity.y+quantity.height<=actions.y+1,'The field sits above the purchase actions');
     assert(stage.width>=124&&stage.height>=128,'The animated portrait has room to paint');
+    const thumbnails=await recruitment.locator('.recruit-variants .unit-portrait').evaluateAll(nodes=>nodes.map(node=>{
+     const artwork=node.getBoundingClientRect();
+     const button=node.closest('button');
+     const tile=button.getBoundingClientRect();
+     return {artwork:artwork.toJSON(),tile:tile.toJSON(),fit:getComputedStyle(node).objectFit};
+    }));
+    assert.equal(thumbnails.length,3,'Every available evolution has a portrait');
+    for(const {artwork,tile,fit} of thumbnails){
+     assert(artwork.width>=40&&Math.abs(artwork.width-artwork.height)<=1&&fit==='contain','Evolution portraits use a square surface with room to paint');
+     assert(artwork.left>=tile.left-1&&artwork.right<=tile.right+1&&artwork.top>=tile.top-1&&artwork.bottom<=tile.bottom+1,`Portraits fit their own controls (${JSON.stringify({artwork,tile})})`);
+    }
+   }
+   if(!before&&entry[0]==='recruit-single'){
+    const recruitment=p.locator('.recruitment-view');
+    assert(await recruitment.locator('.creature-stage canvas').isVisible(),'A solitary creature retains its animation');
+    assert.equal(await recruitment.locator('.recruit-variants,.creature-facts h3').count(),0,'Unneeded choices and name are absent');
    }
    if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
     const overview=p.locator('.ui-creature-overview');

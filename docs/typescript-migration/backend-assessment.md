@@ -102,6 +102,8 @@ Sur `d7b798f`, deux connexions à la même place restent comptées comme un joue
 
 Les étapes restantes de B00 portent sur les branches de transport et de fin de processus non exercées. La mise en place des ports TypeScript et la séparation de la composition attendent la clôture des portes du plan.
 
+Le prévol natif refuse les chemins relatifs ou absents avant d’accéder au stockage. Si le fichier local est tronqué entre son relevé de taille et sa lecture, le démarrage échoue et n’écrit aucun checkpoint. Le test provoque cette interruption sur un fichier temporaire et conserve les octets et la révision 7 du checkpoint distant. **58 tests passent sous Linux avec Node 22 sans privilèges root**, avec 100 % des lignes, 95,98 % des branches et 95,75 % des fonctions sur les huit modules. `native-match.mjs` atteint 98,36 % des branches.
+
 ## Scénarios de non régression backend
 
 - Création concurrente, limite de parties, réservation et conflit ETag ; aucune double allocation ni écrasement silencieux.

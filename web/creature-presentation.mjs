@@ -84,18 +84,22 @@ export function createCreaturePresentation({root,command,pointer,openRecruit,bui
 
     }else{
      const details=state.mode==='creature';
-     const facts=details?stats(unit||{}):`<h3>${esc(unit?.name)}</h3>${stats(unit||{})}`;
+     const facts=stats(unit||{});
      const price=details?'':`<div class="recruit-economy"><article class="recruit-stock"><span>${getLanguage()==='fr'?'Stock':'Available'}</span><strong>${unit?.count??0}</strong></article><article class="featured-price"></article></div>`;
      const narrative=details?`<div class="creature-narrative">${creatureNarrative(unit,getLanguage())}${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}${price}</div>`:'';
      const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details">${details?`<div class="creature-facts">${facts}</div>${narrative}`:`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price}</div>`);panel.append(featured);
      if(state.mode==='recruit'){
-      const variants=createUIElement('div');variants.classList.add('recruit-variants');
       const choices=(state.previewUnits?.length?state.previewUnits:[unit]).map((u,index)=>({u,index}));
       if(choices.every(({u})=>u.upgradeRank))choices.sort((a,b)=>a.u.upgradeRank-b.u.upgradeRank);
-      panel.dataset.variantCount=String(choices.length);variants.style.setProperty('--variant-count',String(choices.length));variants.style.setProperty('--variant-rows',String(Math.ceil(choices.length/2)));variants.hidden=choices.length<2;
-      variants.setAttribute('role','group');variants.setAttribute('aria-label',getLanguage()==='fr'?'Créatures et évolutions':'Creatures and evolutions');
-      renderMarkup(variants,choices.map(({u,index})=>`<button data-variant="${index}" aria-pressed="${u.id===unit?.id}">${creaturePortrait(u)}<span class="variant-name">${esc(u.name)}</span>${u.upgradeRank?`<small class="variant-rank">${['','I','II','III','IV','V','VI'][u.upgradeRank]||u.upgradeRank}</small>`:''}</button>`).join(''));
-      const visual=createUIElement('div');visual.classList.add('recruit-visual');visual.append(panel.querySelector('.creature-stage'),variants);
+      panel.dataset.variantCount=String(choices.length);
+      const visual=createUIElement('div');visual.classList.add('recruit-visual');visual.append(panel.querySelector('.creature-stage'));
+      if(choices.length>1){
+       const variants=createUIElement('div');variants.classList.add('recruit-variants');
+       variants.style.setProperty('--variant-count',String(choices.length));variants.style.setProperty('--variant-rows',String(Math.ceil(choices.length/2)));
+       variants.setAttribute('role','group');variants.setAttribute('aria-label',getLanguage()==='fr'?'Créatures et évolutions':'Creatures and evolutions');
+       renderMarkup(variants,choices.map(({u,index})=>`<button data-variant="${index}" aria-pressed="${u.id===unit?.id}">${creaturePortrait(u)}<span class="variant-name">${esc(u.name)}</span>${u.upgradeRank?`<small class="variant-rank">${['','I','II','III','IV','V','VI'][u.upgradeRank]||u.upgradeRank}</small>`:''}</button>`).join(''));
+       visual.append(variants);
+      }
       const controls=createUIElement('section');controls.classList.add('recruit-controls');
       amount.prepend(panel.querySelector('.recruit-economy'));
       controls.append(amount);

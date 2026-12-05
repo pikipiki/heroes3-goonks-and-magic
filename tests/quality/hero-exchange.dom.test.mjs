@@ -105,6 +105,39 @@ it('permits internal garrison moves while withdrawal is locked and replies with 
   expect(menu.select('[data-exchange-close]').disabled).toBe(true)
 })
 
+it('waits for the full native count when swapping two stacks in a garrison', () => {
+  const state = heroExchangeState({ troopsOnly: true, garrison: true })
+  const archers = { id: 2, name: 'Archers', count: 3 }
+  const garrison = state.heroExchange.heroes[0].army
+  garrison.slots[1] = archers
+
+  const { click, command, exchange, select, slot } = mountExchange(state)
+  slot(0, 0).click()
+  slot(0, 1).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Les deux troupes vont être échangées.',
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 2, 0, 1, 6, pikemen(6).id)
+  expect(select('[data-exchange-close]').disabled).toBe(true)
+
+  const partial = structuredClone(state)
+  partial.heroExchange.heroes[0].army.slots = [archers, pikemen(5)]
+  exchange.update(partial)
+  expect(select('[data-exchange-close]').disabled).toBe(true)
+
+  const complete = structuredClone(partial)
+  complete.heroExchange.heroes[0].army.slots[1] = pikemen(6)
+  exchange.update(complete)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfert terminé.',
+  )
+  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledTimes(1)
+})
+
 it('recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen', async () => {
   const state = heroExchangeState({ troopsOnly: true })
   const menu = mountExchange(state)

@@ -58,12 +58,12 @@
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
     "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
-    "web/creature-presentation.mjs": "86c0d497246525b4e37ffa6e37e97002e2e33a57a1fa553ac604a5feaffd6488",
+    "web/creature-presentation.mjs": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
     "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "9e28d17ea1f1478f549a2f997319b18567c28bad6293fec37025731eaae33b81",
-    "web/recruitment-view.css": "b55311350b8f3cffd374e985b7debcba17ed00cbd8e43c571cf8a2892c2fd333",
+    "web/recruitment-view.css": "1284a9e3bb4a3e10f5bdc7232381bdce2998ef806c7e1dad0197eec1d1090a16",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
     "web/town-building-menu.mjs": "3c9b35fe822c786804d85bc4c4430c40088949ad83c05c0b86e7345c21a60753",
@@ -1418,6 +1418,37 @@
       "maximumReductionCssPixels": 2,
       "quantityTargetCssPixels": 48,
       "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d"
+    },
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
+      "method": "Waited for continuation before new minimap visits as in battleTargetPickerFrontendRevalidation. The full JSON result matches the reference source replay.",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true
+    }
+  },
+  "purchaseThumbnailFrontendRevalidation": {
+    "scope": "Frontend-only purchase thumbnail geometry and single-variant DOM composition. All original native encounter evidence is retained.",
+    "previousSourceBindings": {
+      "web/recruitment-view.css": "b55311350b8f3cffd374e985b7debcba17ed00cbd8e43c571cf8a2892c2fd333",
+      "web/creature-presentation.mjs": "86c0d497246525b4e37ffa6e37e97002e2e33a57a1fa553ac604a5feaffd6488"
+    },
+    "sourceBindings": {
+      "web/recruitment-view.css": "1284a9e3bb4a3e10f5bdc7232381bdce2998ef806c7e1dad0197eec1d1090a16",
+      "web/creature-presentation.mjs": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e"
+    },
+    "currentVisualProof": {
+      "comparisonSource": "a272cab290a14983e2dc3c9283b2f636a0a05139",
+      "browserRunner": "work/browser-tests/material-screen-matrix-e2e.mjs",
+      "browserRunnerSha256": "088413f8b53bd487d0acea257328cca1f386d6666cd76c5658a13d23e557367d",
+      "fixtureCases": 64,
+      "realCreaturePairs": 28,
+      "measurementEngineSha256": "795810c396ddaa959d2369547eac4b86c017c04d489b51810732b944147e183d",
+      "selectionBrowsers": [
+        "Chromium",
+        "WebKit"
+      ]
     },
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
