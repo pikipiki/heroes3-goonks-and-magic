@@ -17,6 +17,8 @@ const mobileScreens = [
   'spellbook-adventure',
   'spellbook-readonly',
   'exchange',
+  'creature',
+  'creature-upgrades',
   'hall',
   'recruit',
   'recruit-single',
