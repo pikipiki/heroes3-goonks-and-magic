@@ -113,6 +113,22 @@ it('preselects the recommended slot and still requires explicit confirmation', (
   )
 })
 
+it('keeps the only creature when advice suggests placing it in an empty slot', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const [donor, recipient] = state.heroExchange.heroes
+  donor.army.slots = [pikemen(1), emptyStack()]
+  recipient.army.slots = [emptyStack()]
+  const menu = mountExchange(state)
+
+  menu.click('[data-exchange-advice="0:0"]')
+  const advice = menu.select('[data-advice-select]')
+  expect(advice).not.toBeNull()
+  advice.click()
+  expect(menu.select('[data-exchange-confirm]')).toBeNull()
+  expect(menu.slot(0, 0).textContent).toContain('Piquiers')
+  expect(menu.command).not.toHaveBeenCalled()
+})
+
 it('rejects invalid quantities and transfers only a valid split', () => {
   const state = heroExchangeState()
   const menu = mountExchange(state)

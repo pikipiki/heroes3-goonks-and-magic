@@ -125,76 +125,95 @@ function createAlertsFetchMock() {
   })
 }
 
-it('verifies, enables, disables and handles permission errors for turn alerts', async () => {
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify({
-      endpoint: defaultEndpoint,
-      matchId,
-      token: shortCode,
-      name: 'Alert Map',
-    }),
-  )
-  const fetchMock = createAlertsFetchMock()
-  vi.stubGlobal('fetch', fetchMock)
+it.each(['en', 'fr'])(
+  'verifies and changes turn alerts with permission feedback in %s',
+  async (language) => {
+    const french = language === 'fr'
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        endpoint: defaultEndpoint,
+        matchId,
+        token: shortCode,
+        name: 'Alert Map',
+      }),
+    )
+    const fetchMock = createAlertsFetchMock()
+    vi.stubGlobal('fetch', fetchMock)
 
-  const subscribe = vi.fn().mockResolvedValue({
-    toJSON: () => ({ endpoint: 'https://push.example/1' }),
-  })
-  let pushManager = null
-  vi.stubGlobal('navigator', {
-    serviceWorker: {
-      getRegistration: vi.fn(() =>
-        Promise.resolve(pushManager ? { active: true, pushManager } : null),
-      ),
-      ready: new Promise(() => {}),
-    },
-  })
+    const subscribe = vi.fn().mockResolvedValue({
+      toJSON: () => ({ endpoint: 'https://push.example/1' }),
+    })
+    let pushManager = null
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        getRegistration: vi.fn(() =>
+          Promise.resolve(pushManager ? { active: true, pushManager } : null),
+        ),
+        ready: new Promise(() => {}),
+      },
+    })
 
-  const view = mountHosted({ language: 'en', requested: matchId })
-  await flushAsync()
-  const alertsButton = buttonByText(view.container, 'Turn alerts')
+    const view = mountHosted({ language, requested: matchId })
+    await flushAsync()
+    const alertsButton = buttonByText(
+      view.container,
+      french ? 'Alertes de tour' : 'Turn alerts',
+    )
 
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain(
-    'Tap Turn alerts to switch them on.',
-  )
+    async function clickAndExpect(message) {
+      view.controller.activate(alertsButton)
+      await flushAsync()
+      expect(view.container.textContent).toContain(message)
+    }
 
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain('Notifications are unavailable')
+    await clickAndExpect(
+      french
+        ? 'Appuie sur Alertes de tour pour les activer.'
+        : 'Tap Turn alerts to switch them on.',
+    )
 
-  pushManager = { subscribe }
-  vi.stubGlobal('Notification', { permission: 'denied' })
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain(
-    'Allow notifications for this site',
-  )
+    await clickAndExpect(
+      french
+        ? 'Les notifications ne sont pas disponibles ici'
+        : 'Notifications are unavailable',
+    )
 
-  vi.stubGlobal('Notification', { permission: 'granted' })
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain(
-    'Check the seat code, connection',
-  )
+    pushManager = { subscribe }
+    vi.stubGlobal('Notification', { permission: 'denied' })
+    await clickAndExpect(
+      french
+        ? 'Autorise les notifications de ce site'
+        : 'Allow notifications for this site',
+    )
 
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain('Alerts enabled for this seat.')
+    vi.stubGlobal('Notification', { permission: 'granted' })
+    await clickAndExpect(
+      french
+        ? 'Vérifie le code, la connexion'
+        : 'Check the seat code, connection',
+    )
 
-  view.controller.activate(alertsButton)
-  await flushAsync()
-  expect(view.container.textContent).toContain('Alerts disabled for this seat.')
+    await clickAndExpect(
+      french
+        ? 'Alertes activées pour cette place.'
+        : 'Alerts enabled for this seat.',
+    )
 
-  const input = view.container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
-  await flushAsync()
-  expect(fetchMock).toHaveBeenCalled()
-  view.controller.dispose()
-})
+    await clickAndExpect(
+      french
+        ? 'Alertes désactivées pour cette place.'
+        : 'Alerts disabled for this seat.',
+    )
+
+    const input = view.container.querySelector('[data-hosted-seat-code]')
+    input.value = shortCode
+    input.dispatchEvent(new Event('input'))
+    await flushAsync()
+    expect(fetchMock).toHaveBeenCalled()
+    view.controller.dispose()
+  },
+)
 
 it('retries an unverified alert status after an endpoint fallback and a network failure', async () => {
   const subscribe = vi.fn()
