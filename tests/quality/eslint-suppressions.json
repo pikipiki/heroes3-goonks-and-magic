@@ -3182,9 +3182,6 @@
     }
   },
   "web/army-upgrades.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "goonk/no-set-timeout": {
       "count": 2
     },
@@ -4116,11 +4113,6 @@
   "work/browser-tests/army-upgrade-requirements-native-e2e.mjs": {
     "id-length": {
       "count": 13
-    }
-  },
-  "work/browser-tests/army-upgrades-native-e2e.mjs": {
-    "id-length": {
-      "count": 17
     }
   },
   "work/browser-tests/army-upgrades-ui-e2e.mjs": {

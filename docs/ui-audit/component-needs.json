@@ -1739,30 +1739,30 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "85d3a7a8c5f977432f87e926762945b4bffcab84fba8ad30ecd228b0b4ed9a21",
+      "sourceSHA256": "54b20c2c04507d7293bf1ad5fadf321901b1b9a967a7e7878ea2ed5b2a29ccab",
       "evidence": [
         {
-          "line": 7,
+          "line": 8,
           "excerpt": "export function armyUpgradeAffordable(quote,resources=[]){return !!quote?.units?.length&&(quote.cost||[]).every((cost,i)=>cost>=0&&cost<=(resources[i]||0));}"
         },
         {
-          "line": 8,
+          "line": 9,
           "excerpt": "export function armyUpgradeUnavailableMessage(quote,language=getLanguage()){"
         },
         {
-          "line": 17,
+          "line": 18,
           "excerpt": "export function createArmyUpgrades({root,command,portrait=()=>''}){"
         },
         {
-          "line": 18,
-          "excerpt": "const panel=document.createElement('section');panel.className='progression-page army-upgrades-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog')"
+          "line": 19,
+          "excerpt": "const panel=document.createElement('section');panel.className='progression-page army-upgrades-page';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');pane"
         },
         {
-          "line": 26,
+          "line": 32,
           "excerpt": "const confirmation=unavailable?'':`<button class=\"primary\" data-army-upgrade-confirm ${!quote||!affordable||!allowed||pending?'disabled':''}>${tr('Confirm upgrades','Confirmer les "
         },
         {
-          "line": 27,
+          "line": 33,
           "excerpt": "renderMarkup(panel,`${screenHeaderMarkup({title:tr('Upgrade all','Tout améliorer'),titleId:'army-upgrades-title'})}<div class=\"progression-scroll\">${unavailable?`<p role=\"status\">$"
         }
       ],

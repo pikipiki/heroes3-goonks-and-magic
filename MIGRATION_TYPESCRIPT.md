@@ -11,14 +11,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 2026-12-05. 1 078 tests Vitest, 240 modules au seuil, 904 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé agrégé de `web/mobile.mjs` atteint 98,49 % des lignes et 80,88 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-03 et P01-06. La matrice des **1 768 paires** passe localement sur `b8900cfc`. Le comparateur de « Mes parties » ajoute **80 paires** locales identiques et bloque la régression volontaire sur les 40 listes remplies |
-| Responsable actif | Codex, 5 décembre 2026, P01-03, P01-06 et B00 |
-| Prochaine action | Vérifier le passage Linux x86 et la publication. Continuer les cinq sources frontend partielles, les variantes G2 encore sans comparateur et les 564 commentaires restants |
+| Lot en cours | P01-05 et P01-09. Le devis d’armée est démonté à la fermeture, passe **80 paires** identiques et dispose d’un parcours de paiement bloquant sous Chromium et WebKit. La matrice locale précédente passe les **1 768 paires**. Le contrôle de « Mes parties » est poussé et attend son exécution Linux |
+| Responsable actif | Codex, 5 décembre 2026, P01-05, P01-09 et B00 |
+| Prochaine action | Vérifier le passage Linux x86 et la publication. Reprendre les contraintes d’échange dans les deux langues, versionner le comparateur du devis et poursuivre les cinq sources frontend partielles ainsi que les 564 commentaires restants |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **99,87 % des lignes et 96,46 % des branches**. Le seuil bloquant des **240 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours. **86 tests** réussis sous Node 22 avec **100 % des lignes et fonctions et 99,15 % des branches**. La consultation attend l’écriture du retrait concurrent. Le refactoring DDD suit la clôture de toutes les portes |
+| Backend | B00 en cours. **87 tests** réussis sous Node 22 avec **100 % des lignes et fonctions et 99,15 % des branches**. La [CI de `99a6584`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47541796306) confirme le refus de démarrer sans origine autorisée. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

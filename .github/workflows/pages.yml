@@ -173,6 +173,15 @@ jobs:
           ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/adibou-native-e2e.mjs
           ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/town-army-transfer-packaged-e2e.mjs
           ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
+          TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
+      - name: Upload native army upgrade checks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: army-upgrade-native-checks
+          path: ${{ runner.temp }}/army-upgrade-native
+          if-no-files-found: ignore
       - name: Upload native Adibou checks
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

@@ -1,4 +1,5 @@
 import {useScreenComponents,screenHeaderMarkup,resourceCostMarkup,renderMarkup} from './ui/material-components.mjs';
+import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {paintCreaturePortraits} from './creature-portraits.mjs';
 import {getLanguage} from './locale-state.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,9 +16,14 @@ export function armyUpgradeUnavailableMessage(quote,language=getLanguage()){
  return (messages[quote?.unavailableReason]||['No upgrades are available here.','Aucune amélioration disponible ici.'])[language==='fr'?1:0];
 }
 export function createArmyUpgrades({root,command,portrait=()=>''}){
- const panel=document.createElement('section');panel.className='progression-page army-upgrades-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','army-upgrades-title');root.append(panel);
+ const panel=document.createElement('section');panel.className='progression-page army-upgrades-page';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','army-upgrades-title');
  let state={},army=null,quote=null,pending=false,message='',opener,signature='',timer,failed=false,runningSeen=false;
- const close=()=>{if(pending)return;clearTimeout(timer);panel.hidden=true;army=null;signature='';if(opener?.isConnected)opener.focus({preventScroll:true});};
+ const close=()=>{
+  if(pending||army===null)return;
+  clearTimeout(timer);army=null;signature='';
+  panel.remove();useModalBoundary(panel);
+  if(opener?.isConnected)opener.focus({preventScroll:true});
+ };
  function render(){
   if(army===null)return;const affordable=armyUpgradeAffordable(quote,state.resources),allowed=state.turn&&state.heroWindow?.owned!==false,unavailable=!!quote&&!quote.error&&!quote.units?.length;
   const key=JSON.stringify([quote,pending?null:state.resources,state.resourceTypes,allowed,pending,message,getLanguage()]);if(key===signature)return;signature=key;
@@ -28,7 +34,7 @@ export function createArmyUpgrades({root,command,portrait=()=>''}){
   paintCreaturePortraits(panel);
  }
  panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.hasAttribute('data-army-upgrade-cancel'))close();else if(b.hasAttribute('data-army-upgrade-confirm')&&armyUpgradeAffordable(quote,state.resources)&&state.turn){pending=true;runningSeen=false;message='';clearTimeout(timer);command(122,army,quote.hash);timer=setTimeout(()=>{if(pending&&!runningSeen){pending=false;message=tr('Upgrade not accepted. Close and request a new quote.','Amélioration non acceptée. Ferme et demande un nouveau devis.');render();}},5000);render();}});
- return{show(id){if(army!==null||!state.turn)return;army=id;quote=null;pending=false;failed=false;message='';opener=document.activeElement;panel.hidden=false;render();panel.querySelector('[data-army-upgrade-cancel]').focus();command(121,id);timer=setTimeout(()=>{if(!quote){message=tr('No quote received. Close and try again.','Devis non reçu. Ferme puis réessaie.');render();}},5000);},update(next){state=next;if(army===null)return;const operation=state.armyUpgradeOperation,q=state.armyUpgradeQuote;if(pending&&operation?.armyId===army&&operation.hash===quote?.hash){if(operation.status==='running')runningSeen=true;if(operation.status==='done'&&runningSeen){pending=false;close();return;}if(operation.status==='failed'){pending=false;failed=true;quote=null;message=tr('Upgrade interrupted. Already completed evolutions are retained. Close and check the army.','Amélioration interrompue. Les évolutions déjà effectuées sont conservées. Ferme et vérifie l’armée.');}}
+ return{show(id){if(army!==null||!state.turn)return;army=id;quote=null;pending=false;failed=false;message='';opener=document.activeElement;root.append(panel);render();useScreenComponents(panel);panel.querySelector('[data-army-upgrade-cancel]').focus();command(121,id);timer=setTimeout(()=>{if(!quote){message=tr('No quote received. Close and try again.','Devis non reçu. Ferme puis réessaie.');render();}},5000);},update(next){state=next;if(army===null)return;const operation=state.armyUpgradeOperation,q=state.armyUpgradeQuote;if(pending&&operation?.armyId===army&&operation.hash===quote?.hash){if(operation.status==='running')runningSeen=true;if(operation.status==='done'&&runningSeen){pending=false;close();return;}if(operation.status==='failed'){pending=false;failed=true;quote=null;message=tr('Upgrade interrupted. Already completed evolutions are retained. Close and check the army.','Amélioration interrompue. Les évolutions déjà effectuées sont conservées. Ferme et vérifie l’armée.');}}
    if(q?.armyId===army){if(pending&&q.status!=='ready'&&q.hash!==quote?.hash){pending=false;message=tr('The army or cost changed. Review and confirm again.','L’armée ou le coût a changé. Vérifie puis confirme à nouveau.');}if(!pending&&!failed)quote=q;if(q.status==='unavailable'&&pending){pending=false;message=tr('Upgrade unavailable. Check the army and resources.','Amélioration indisponible. Vérifie l’armée et les ressources.');}}
    if(!state.turn&&!pending){close();return;}render();},close};
 }
