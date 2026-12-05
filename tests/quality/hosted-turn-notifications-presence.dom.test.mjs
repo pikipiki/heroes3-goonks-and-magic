@@ -95,6 +95,42 @@ it('forgets only the expired game from the saved games list', async () => {
   controller.dispose()
 })
 
+it('marks presence unverified after a network failure and restores it on the next poll', async () => {
+  localStorage.setItem(storageKey, JSON.stringify([savedGames[0]]))
+  const preview = (connectedPlayers) =>
+    jsonResponse({ matchId, players: 2, connectedPlayers })
+  const fetchPreview = vi
+    .fn()
+    .mockResolvedValueOnce(preview(1))
+    .mockRejectedValueOnce(new TypeError('Network unavailable'))
+    .mockResolvedValueOnce(preview(2))
+  vi.stubGlobal('fetch', fetchPreview)
+  const { container, controller } = mountHosted({ language: 'en' })
+  const game = () => container.querySelector(`[data-saved-id="${matchId}"]`)
+
+  try {
+    controller.activate(buttonByText(container, 'My games (1)'))
+    await flushAsync()
+    expect(game().textContent).toContain('1/2 players connected')
+
+    await flushAsync(15000)
+    expect(game().textContent).toContain('Presence unverified')
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
+      savedGames[0],
+    ])
+
+    await flushAsync(15000)
+    expect(game().textContent).toContain('2/2 players connected')
+    expect(fetchPreview).toHaveBeenCalledTimes(3)
+    for (const [url, options] of fetchPreview.mock.calls) {
+      expect(url).toBe(`${defaultPool}?preview=1`)
+      expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+    }
+  } finally {
+    controller.dispose()
+  }
+})
+
 it('mounts the empty message only in the empty games list', async () => {
   localStorage.removeItem(storageKey)
   const { container, controller } = mountHosted({ language: 'en' })

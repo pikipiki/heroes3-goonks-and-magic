@@ -247,41 +247,53 @@ it('claims an invitation before requesting match readiness with the assigned sea
   view.controller.dispose()
 })
 
-it('keeps a saved seat when a disposed panel receives a late presence rejection', async () => {
-  const savedSeat = {
-    endpoint: defaultPool,
-    matchId,
-    token: shortCode,
-    name: 'Duel',
-    players: 2,
-  }
-  localStorage.setItem(storageKey, JSON.stringify([savedSeat]))
-  const presence = Promise.withResolvers()
-  const fetchMatch = vi.fn((url) => {
-    const request = new URL(url)
-    if (request.searchParams.get('preview') === '1') return presence.promise
-    if (request.searchParams.get('alerts') === '1') {
-      return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
+it.each([
+  [
+    'unauthorized response',
+    (presence) => presence.resolve(jsonResponse({}, 401)),
+  ],
+  [
+    'network error',
+    (presence) => presence.reject(new TypeError('Network unavailable')),
+  ],
+])(
+  'keeps a saved seat after a disposed panel receives a late %s',
+  async (_label, complete) => {
+    const savedSeat = {
+      endpoint: defaultPool,
+      matchId,
+      token: shortCode,
+      name: 'Duel',
+      players: 2,
     }
-    return Promise.reject(
-      new Error('Unexpected request in the saved-seat test'),
+    localStorage.setItem(storageKey, JSON.stringify([savedSeat]))
+    const presence = Promise.withResolvers()
+    const fetchMatch = vi.fn((url) => {
+      const request = new URL(url)
+      if (request.searchParams.get('preview') === '1') return presence.promise
+      if (request.searchParams.get('alerts') === '1') {
+        return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
+      }
+      return Promise.reject(
+        new Error('Unexpected request in the saved-seat test'),
+      )
+    })
+    vi.stubGlobal('fetch', fetchMatch)
+
+    const view = mountHosted({ language: 'en', requested: matchId })
+    await flushAsync()
+    expect(view.container.textContent).toContain('Presence unverified')
+    const [[, presenceRequest]] = fetchMatch.mock.calls.filter(([url]) =>
+      String(url).endsWith('?preview=1'),
     )
-  })
-  vi.stubGlobal('fetch', fetchMatch)
+    expect(presenceRequest.signal.aborted).toBe(false)
 
-  const view = mountHosted({ language: 'en', requested: matchId })
-  await flushAsync()
-  expect(view.container.textContent).toContain('Presence unverified')
-  const [[, presenceRequest]] = fetchMatch.mock.calls.filter(([url]) =>
-    String(url).endsWith('?preview=1'),
-  )
-  expect(presenceRequest.signal.aborted).toBe(false)
+    view.controller.dispose()
+    expect(presenceRequest.signal.aborted).toBe(true)
+    complete(presence)
+    await flushAsync(15000)
 
-  view.controller.dispose()
-  expect(presenceRequest.signal.aborted).toBe(true)
-  presence.resolve(jsonResponse({}, 401))
-  await flushAsync(15000)
-
-  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedSeat])
-  expect(fetchMatch).toHaveBeenCalledTimes(2)
-})
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedSeat])
+    expect(fetchMatch).toHaveBeenCalledTimes(2)
+  },
+)
