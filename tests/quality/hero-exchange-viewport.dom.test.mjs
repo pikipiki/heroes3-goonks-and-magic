@@ -86,6 +86,8 @@ it('keeps an empty split amount invalid after the destination army updates', () 
   expect(select('[data-exchange-quantity]').value).toBe('1')
   click('[data-exchange-confirm]')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 1, 1)
+  expect(select('[data-exchange-quantity]')).toBeNull()
+  expect(select('[data-exchange-confirm]').disabled).toBe(true)
 })
 
 it('allows a donation when an allied army makes room without swapping its units', () => {

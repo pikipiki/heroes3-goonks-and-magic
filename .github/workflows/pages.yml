@@ -334,6 +334,18 @@ jobs:
             ${{ runner.temp }}/goonk-adventure-loading-comparison
             ${{ runner.temp }}/goonk-menu-launch-comparison
           if-no-files-found: ignore
+      - name: Compare hero exchange split layouts
+        timeout-minutes: 8
+        env:
+          HERO_EXCHANGE_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
+      - name: Upload hero exchange split visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-exchange-split-visual-comparison
+          path: ${{ runner.temp }}/goonk-hero-exchange-split-comparison
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

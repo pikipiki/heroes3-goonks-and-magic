@@ -37,6 +37,8 @@ export async function finishMatrixTransitions(page, screen) {
     boundary = '.mobile-calendar:visible, .MuiDialog-root:has(.weekly-roster)'
   } else if (screen.startsWith('town-army-')) {
     boundary = '.mobile-sheet:has(.army-panel):visible'
+  } else if (screen.startsWith('hero-exchange-split-')) {
+    boundary = '.hero-exchange-page:visible'
   } else {
     return
   }

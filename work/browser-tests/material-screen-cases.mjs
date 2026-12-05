@@ -35,6 +35,10 @@ import {
   menuLaunchScreenCases,
   assertMenuLaunchScreen,
 } from './menu-launch-screen-cases.mjs'
+import {
+  heroExchangeSplitScreenCases,
+  assertHeroExchangeSplitScreen,
+} from './hero-exchange-split-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
@@ -47,6 +51,7 @@ export const supplementalScreenSuites = {
   henchman: henchmanScreenCases,
   'adventure-loading': adventureLoadingScreenCases,
   'menu-launch': menuLaunchScreenCases,
+  'hero-exchange-split': heroExchangeSplitScreenCases,
 }
 
 const supplementalAssertions = new Map([
@@ -63,6 +68,10 @@ const supplementalAssertions = new Map([
     assertAdventureLoadingScreen,
   ]),
   ...menuLaunchScreenCases.map(([screen]) => [screen, assertMenuLaunchScreen]),
+  ...heroExchangeSplitScreenCases.map(([screen]) => [
+    screen,
+    assertHeroExchangeSplitScreen,
+  ]),
 ])
 
 export function isSupplementalScreen(screen) {
