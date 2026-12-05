@@ -59,7 +59,7 @@
     "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
-    "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
+    "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
@@ -1549,6 +1549,24 @@
     "historicalEngineReplay": {
       "environment": "CASES=rogue-ambush",
       "method": "Settle the native post-visit dialogue before moving the minimap during cooldown checks.",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "hostedFactionLayoutFrontendRevalidation": {
+    "scope": "Keep hosted faction cards inside the narrow landscape viewport.",
+    "sources": [
+      {
+        "source": "web/lobby-choices.css",
+        "previousSourceSha256": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
+        "sourceSha256": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420"
+      }
+    ],
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
       "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
       "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
       "matchesPreviousResult": true,

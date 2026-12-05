@@ -24,7 +24,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  await loadMatrixFixture(p,fixtureUrl,language);
  for(const entry of matrixCases){
   const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-'),isolatedScreen=isolatedWeeklyRoster||isSupplementalScreen(entry[0]);
-  if(isolatedScreen){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language,isolatedWeeklyRoster?undefined:{waitUntil:'commit'});}
+  if(isolatedScreen){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language,isolatedWeeklyRoster?undefined:{waitUntil:'domcontentloaded'});}
   if(entry[0].startsWith('town-army-')){const close=p.locator('.mobile-sheet [data-ui=close-sheet]:visible');if(await close.count())await close.tap();}
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
