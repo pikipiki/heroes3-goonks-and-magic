@@ -68,8 +68,8 @@ it('clears stale selections, shrinks split quantities and toggles slot deselecti
   expect(select('.exchange-summary h3')).toBeNull()
 })
 
-it('recovers from dismiss timeout, skip close timeout and commit-joined close timeout', async () => {
-  const state = heroExchangeState({
+function joiningArmies() {
+  return heroExchangeState({
     troopsOnly: true,
     joining: true,
     heroes: [
@@ -92,14 +92,19 @@ it('recovers from dismiss timeout, skip close timeout and commit-joined close ti
       },
     ],
   })
-  const { exchange, command, select, click, slot } = mountExchange(state, 'en')
+}
 
+it('re-enables Skip after a confirmed close receives no response', async () => {
+  const { command, select, click } = mountExchange(joiningArmies(), 'en')
   click('[data-exchange-skip]')
   await confirmPrompt('Transfer nothing')
   expect(command).toHaveBeenCalledWith(1)
   vi.advanceTimersByTime(4000)
   expect(select('[data-exchange-skip]').disabled).toBe(false)
+})
 
+it('reports when dismissal receives no response', async () => {
+  const { command, select, click, slot } = mountExchange(joiningArmies(), 'en')
   slot(1, 0).click()
   click('[data-exchange-actions]')
   select('.exchange-actions-menu [data-exchange-dismiss]').click()
@@ -109,7 +114,11 @@ it('recovers from dismiss timeout, skip close timeout and commit-joined close ti
   expect(select('.exchange-summary').textContent).toContain(
     'Dismissal not confirmed. Retry.',
   )
+})
 
+it('re-enables the final confirmation after troops join and the close times out', () => {
+  const state = joiningArmies()
+  const { exchange, select, click, slot } = mountExchange(state, 'en')
   slot(0, 0).click()
   slot(1, 0).click()
   click('[data-exchange-confirm]')

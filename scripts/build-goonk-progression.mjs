@@ -5,7 +5,7 @@ const write=(p,v)=>fs.writeFileSync(`${root}/Content/${p}`,JSON.stringify(v,null
 const en={},fr={};const text=(key,a,b)=>{const id='goonk.progression.'+key;en[id]=a;fr[id]=b;return '@'+id;};
 const families=[['paingpaing','Paingpaing','pink',1],['picpique','Picpique','lancer',2],['zinzeclair','Sonic','archer',3],['bubu','Bubu','fart',4],['glouglou','Bobope','vomit',5],['bobope','DioupDioup','blue',6],['maillemaille','Maille Maille','fire',7]];
 const limit=creature=>({type:'CREATURE_TYPE_LIMITER',creature:'goonk:'+creature,includeUpgrades:true});
-const bonus=(type,val,creature,extra={})=>({type,val,duration:'PERMANENT',...(creature?{limiters:limit(creature)}:{}),...extra});
+const bonus=(type,val,creature,extra={})=>({type,val,duration:'PERMANENT',limiters:limit(creature),...extra});
 const marker={type:'STACK_HEALTH',val:0,duration:'PERMANENT',hidden:true};
 const projects=[['vitality','Vitality: +15% base health','Vitalité : +15 % aux PV de base',c=>bonus('STACK_HEALTH',15,c,{valueType:'PERCENT_TO_BASE'})],['power','Power: +10% physical damage bonus','Puissance : +10 % de bonus aux dégâts physiques',c=>bonus('GENERAL_DAMAGE_PREMY',10,c)],['ward','Ward: magic damage reduced by 20%','Protection : dégâts magiques réduits de 20 %',c=>bonus('SPELL_DAMAGE_REDUCTION',20,c,{subtype:'any'})]];
 const towerRewards=families.flatMap(([id,name])=>projects.map(([key,a,b,make])=>({description:text(`tower.${id}.${key}`,`${name}\n${a}\n3000 gold + 3 gems`,`${name}\n${b}\n3 000 or + 3 gemmes`),resources:{gold:-3000,gems:-3},limiter:{resources:{gold:3000,gems:3}},bonuses:[make(id),marker]})));

@@ -1599,7 +1599,7 @@
   },
   "scripts/wasm-constant.mjs": {
     "id-length": {
-      "count": 10
+      "count": 9
     }
   },
   "src/ui/fitted-text.jsx": {

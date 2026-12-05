@@ -23,7 +23,7 @@ export function readDefFrame(bytes,index){
   }
  }
  const reserved=[[0,255,255],[255,150,255],[255,100,255],[255,50,255],[255,0,255],[255,255,0],[180,0,255],[0,255,0]],alpha=[0,64,64,128,128,0,128,64],rgba=Buffer.alloc(fullWidth*fullHeight*4);
- for(let i=0;i<indices.length;i++){const color=indices[i];if(!color)continue;const rgb=[...bytes.subarray(16+color*3,19+color*3)];if(rgb.length!==3)fail('missing palette');if(color<8&&rgb.every((v,j)=>Math.abs(v-reserved[color][j])<8))rgba[i*4+3]=alpha[color];else {bytes.copy(rgba,i*4,16+color*3,19+color*3);rgba[i*4+3]=255;}}
+ for(let i=0;i<indices.length;i++){const color=indices[i];if(!color)continue;const rgb=[...bytes.subarray(16+color*3,19+color*3)];if(color<8&&rgb.every((v,j)=>Math.abs(v-reserved[color][j])<8))rgba[i*4+3]=alpha[color];else {bytes.copy(rgba,i*4,16+color*3,19+color*3);rgba[i*4+3]=255;}}
  return {width:fullWidth,height:fullHeight,rgba,name:names[index]};
 }
 

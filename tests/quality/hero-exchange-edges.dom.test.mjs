@@ -203,7 +203,7 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   )
 })
 
-it('covers joining empty fallback, advice dialog without target, and stale advice selection', () => {
+it('provides a fallback description when joining has no troops', () => {
   const emptyJoining = heroExchangeState({
     troopsOnly: true,
     joining: true,
@@ -224,11 +224,12 @@ it('covers joining empty fallback, advice dialog without target, and stale advic
       },
     ],
   })
-  const firstMount = mountExchange(emptyJoining, 'en')
-  expect(firstMount.panel.textContent).toContain('Unit will join your army')
-  firstMount.exchange.update({ mode: 'map' })
+  const { panel } = mountExchange(emptyJoining, 'en')
+  expect(panel.textContent).toContain('Unit will join your army')
+})
 
-  const adviceState = heroExchangeState({
+function armyWithAdvice() {
+  return heroExchangeState({
     troopsOnly: true,
     joining: true,
     heroes: [
@@ -265,8 +266,10 @@ it('covers joining empty fallback, advice dialog without target, and stale advic
       },
     ],
   })
-  const { panel, exchange, select, click } = mountExchange(adviceState, 'en')
+}
 
+it('can cancel finishing and shows advice for a unit with no target', () => {
+  const { panel, select, click } = mountExchange(armyWithAdvice(), 'en')
   click('[data-exchange-close]')
   expect(select('.exchange-summary').textContent).toContain(
     'Finish without these units:',
@@ -277,7 +280,14 @@ it('covers joining empty fallback, advice dialog without target, and stale advic
   const noTargetDialog = panel.querySelector('dialog.exchange-advice-dialog')
   expect(noTargetDialog).not.toBeNull()
   noTargetDialog.querySelector('button').click()
+  expect(noTargetDialog.open).toBe(false)
+  noTargetDialog.dispatchEvent(new Event('close'))
+  expect(noTargetDialog.isConnected).toBe(false)
+})
 
+it('discards an advice selection after the native exchange takes over', () => {
+  const adviceState = armyWithAdvice()
+  const { panel, exchange, select } = mountExchange(adviceState, 'en')
   select('[data-exchange-advice="0:0"]').click()
   const staleClassic = structuredClone(adviceState)
   staleClassic.turn = false

@@ -1,0 +1,163 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv()
+  vi.stubGlobal('CSS', { escape: String })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 390, 844)
+  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  installScreenComponents().dispose()
+  env.restore()
+  vi.unstubAllGlobals()
+  document.body.replaceChildren()
+})
+
+const towns = [
+  { index: 4, name: 'Sainte-Croix' },
+  { index: 7, name: 'Steadwick' },
+]
+const map = { mode: 'map', turn: true, heroName: 'Catherine', towns }
+const pikeman = { id: 1, name: 'Piquier', count: 8, icon: 'pikeman.png' }
+const armies = [
+  { id: 0, name: 'Garnison', slots: [pikeman] },
+  { id: 1, name: 'Catherine', slots: [] },
+]
+const town = { mode: 'town', turn: true, armyTownId: 7, armies }
+
+function closePanel() {
+  root.querySelector('[data-ui="close-sheet"]').click()
+}
+
+function receiveState(state) {
+  sendState(state, env)
+  vi.advanceTimersByTime(450)
+  env.runFrame(500)
+  env.runFrame(520)
+}
+
+function chooseTown(action, name) {
+  root.querySelector(`[data-ui="${action}"]`).click()
+  const options = [...root.querySelectorAll('.sheet-body .mobile-card')]
+  expect(options.map((option) => option.textContent)).toEqual(
+    towns.map((entry) => entry.name),
+  )
+  options.find((option) => option.textContent === name).click()
+}
+
+function armySlot(army, slot) {
+  return root.querySelector(`[data-army="${army}"][data-slot="${slot}"]`)
+}
+
+it('distinguishes entering a selected castle from centering the map on it', () => {
+  receiveState(map)
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  chooseTown('towns', 'Steadwick')
+  expect(command).toHaveBeenCalledExactlyOnceWith(5, 7, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+
+  command.mockClear()
+  chooseTown('center-town', 'Sainte-Croix')
+  expect(command).toHaveBeenCalledExactlyOnceWith(56, 4, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+
+  vi.advanceTimersByTime(2000)
+  receiveState({ ...map, towns: [] })
+  command.mockClear()
+  root.querySelector('[data-ui="towns"]').click()
+  expect(root.querySelector('.sheet-body').textContent).toContain(
+    'Aucun élément disponible',
+  )
+  expect(command).not.toHaveBeenCalled()
+  closePanel()
+})
+
+it('rechecks the chosen exchange partner against the current engine state', () => {
+  const partners = [
+    { id: 9, name: 'Orrin' },
+    { id: 13, name: 'Cuthbert' },
+  ]
+  const command = env.runtime._vcmiMobileCommand
+  receiveState({ ...map, exchangePartners: partners })
+  root.querySelector('[data-ui="hero-exchange"]').click()
+  const obsolete = root.querySelector('.sheet-body .mobile-card')
+  receiveState({ ...map, exchangePartners: partners.slice(1) })
+  command.mockClear()
+  obsolete.click()
+  expect(command).not.toHaveBeenCalled()
+  expect(root.dataset.sheet).toBeUndefined()
+
+  receiveState({ ...map, exchangePartners: partners })
+  root.querySelector('[data-ui="hero-exchange"]').click()
+  root.querySelectorAll('.sheet-body .mobile-card')[1].click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(91, 13, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+})
+
+it('keeps the army panel and restores focus after the engine confirms a move', () => {
+  receiveState(town)
+  root.querySelector('[data-ui="army"]').click()
+  const command = env.runtime._vcmiMobileCommand
+  const panel = root.querySelector('.sheet-body').firstElementChild
+  const dialog = root.querySelector('.mobile-sheet')
+  command.mockClear()
+  armySlot(0, 0).click()
+  armySlot(1, 2).click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(10, 0, 0, 1, 2, 0)
+  expect(dialog.getAttribute('aria-busy')).toBe('true')
+
+  receiveState({
+    ...town,
+    armies: [
+      { ...armies[0], slots: [] },
+      { ...armies[1], slots: [null, null, pikeman] },
+    ],
+  })
+  expect(root.querySelector('.sheet-body').firstElementChild).toBe(panel)
+  expect(dialog.hasAttribute('aria-busy')).toBe(false)
+  expect(document.activeElement).toBe(armySlot(1, 2))
+  expect(armySlot(1, 2).textContent).toContain('Piquier')
+  closePanel()
+})
+
+it('reports when the engine fails to acknowledge a bulk transfer or a move', () => {
+  receiveState(town)
+  root.querySelector('[data-ui="army"]').click()
+  const dialog = root.querySelector('.mobile-sheet')
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  root.querySelectorAll('.army-transfer-all')[1].click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(58, 0, 1, 0, 0, 0)
+  expect(dialog.getAttribute('aria-busy')).toBe('true')
+  vi.advanceTimersByTime(8000)
+  expect(dialog.hasAttribute('aria-busy')).toBe(false)
+  expect(root.querySelector('.toast-mobile').textContent).toContain(
+    'Vérifie les emplacements disponibles',
+  )
+
+  armySlot(0, 0).click()
+  armySlot(1, 3).click()
+  expect(command).toHaveBeenLastCalledWith(10, 0, 0, 1, 3, 0)
+  vi.advanceTimersByTime(8000)
+  expect(dialog.hasAttribute('aria-busy')).toBe(false)
+  expect(root.querySelector('.toast-mobile').textContent).toContain(
+    'Vérifie la destination',
+  )
+  closePanel()
+})

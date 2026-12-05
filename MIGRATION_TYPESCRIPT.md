@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. Fin de caractérisation de **tous les scripts actifs G0** (**231 modules au seuil Vitest**, 201 fichiers / 874 tests) + avancée B00 relais (`fc93239` : **98,49 % lignes, 93,49 % branches**, 39 tests, **6/8 modules à 100 % lignes**) |
+| Mise à jour | 2026-12-05. 236 modules au seuil Vitest et caractérisation des transferts et échanges mobiles |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **231 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 63 `scripts/*`, 3 `work/browser-tests/*`, **201 fichiers / 874 tests**). Tous les scripts actifs G0 sont caractérisés (66 verrouillés à 100 % + 6 caractérisés à 100 % L avec 1–2 gardes mortes prouvées : `banks.mjs` 99,74 % B gelé SHA-256, `check-comments.mjs` 98,59 % B, `wasm-constant.mjs` 98,83 % S, `build-goonk-preview-focus.mjs` 96,29 % B, `build-goonk-progression.mjs` 95,83 % B, `def-frame.mjs` 94,73 % B). Les sept modules frontend partiels sont tous profondément caractérisés (`src/ui/runtime.mjs` 100 % L / 97,87 % B, `web/mobile-viewport.mjs` 100 % L / 95,91 % B, `web/hero-equipment.mjs` 100 % L / 98,30 % F, `web/town-building-menu.mjs` 99,26 % L / 97,77 % B, `web/hosted-turn-notifications.mjs` 98 % L / 94,36 % F, `web/mobile.mjs` 93,82 % L / 70,28 % B, `web/hero-exchange.mjs` 90,75 % L / 90,21 % B hors code mort prouvé). Trois ponts navigateur caractérisés avec V8 CDP, 48 comparaisons natives et garde qualité C++ ERA v1 livrée |
-| Lot en cours | P01. Compléments `web/mobile.mjs` (93,82 % L → ~97 %+), statuts sous preuve des branches mortes frontend/scripts, et clôture G2/G4 avant P02. B00 relais à **98,49 % lignes** (`fc93239`, 6/8 modules à 100 % lignes) |
-| Responsable actif | Relais ouvert — dernier passage Antigravity (Gemini), 5 décembre 2026 |
-| Prochaine action | Vérifier GitHub Pages sur ce SHA, compléter les branches atteignables de `web/mobile.mjs`, statuer sous preuve sur les gardes mortes des 7 modules frontend partiels et des 6 scripts caractérisés, vérifier `server.mjs` B00 si besoin, puis clôturer G2/G4 avant P02 |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **236 modules à 100 %** avec Vitest (13 `src/ui/*`, 152 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Les 71 scripts actifs mesurés sont verrouillés sauf `banks.mjs` (99,74 % des branches, source liée à l’empreinte de l’inventaire ERA). Les sept modules frontend partiels restent en cours. `web/mobile.mjs` atteint 94,75 % des lignes et 71,29 % des branches. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Lot en cours | P01-09. Branches atteignables du mobile et des six autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 98,49 % des lignes (`fc93239`) |
+| Responsable actif | Codex, 5 décembre 2026, reprise P01-09 sur les tests de l’interface mobile |
+| Prochaine action | Compléter les parcours natifs de `web/mobile.mjs`, en particulier l’acquittement d’une construction et les commandes de combat. Poursuivre les six autres modules frontend partiels et B00, renforcer G4 pour les fabriques natives et clôturer les portes G1 à G5 avant P02 |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **231 modules qualifiés** est à 100 % (tous les scripts actifs G0 caractérisés). Mesure Node relais à **98,49 %** (`fc93239`). Branches frontend restantes et scénarios G2/G4 à clôturer |
+| Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure globale frontend (`4f2d2844`) de **98,36 % des lignes et 90,74 % des branches**. Le seuil bloquant des **236 modules qualifiés** est à 100 %. Mesure Node relais à **98,49 % des lignes** (`fc93239`). Branches frontend et contrôles G2/G4 à terminer |
 | Backend | B00 quasi-clos : **39 tests Node réussis** sur `fc93239` (**98,49 % lignes, 93,49 % branches, 91,83 % fonctions** ; **6 modules sur 8 à 100 % lignes** : `bake-hosted-catalogue`, `turn-push`, `hosted-scenarios`, `hosted-seats`, `checkpoint-store`, `native-match` ; `hosted-match-pool` 99,64 % ; `server` 91,73 %). Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -45,7 +45,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 231 modules à 100 % dans Vitest. G1 à G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 qualifié et 236 modules à 100 % dans Vitest. G1 à G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

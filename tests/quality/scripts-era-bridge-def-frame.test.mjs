@@ -158,3 +158,16 @@ it('rejects malformed DEF headers, dimensions, run overruns and mismatched portr
     /Portrait name does not match/,
   )
 })
+
+it('rejects a truncated header, row offset and pixel payload at their checked reads', () => {
+  const [uncompressed, , packed] = sampleFrames()
+  expect(() => readDefFrame(Buffer.alloc(15), 0)).toThrow(
+    '32-bit read outside file',
+  )
+  const shortRowOffset = buildDef([{ ...packed, data: Buffer.from([2]) }])
+  expect(() => readDefFrame(shortRowOffset, 0)).toThrow(
+    '16-bit read outside file',
+  )
+  const shortPixels = buildDef([{ ...uncompressed, data: Buffer.from([0]) }])
+  expect(() => readDefFrame(shortPixels, 0)).toThrow('byte outside file')
+})

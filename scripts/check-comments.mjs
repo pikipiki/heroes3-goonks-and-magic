@@ -25,7 +25,7 @@ export function analyzeComments(source, filename) {
   for (const comment of comments) {
     masked += source.slice(offset, comment.start) + source.slice(comment.start, comment.end).replace(/[^\r\n]/g, ' ');
     offset = comment.end;
-    const last = comment.loc.end.line - (comment.loc.end.column === 0 ? 1 : 0);
+    const last = comment.loc.end.line;
     for (let line = comment.loc.start.line; line <= last; line++) {
       touched.add(line);
       if (comment.protection) protectedLines.add(line);
