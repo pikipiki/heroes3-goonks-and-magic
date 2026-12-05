@@ -140,8 +140,24 @@ function mount(){
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
  const loadingState=createLoadingState(root);
- const launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';launchStatus.hidden=true;launchStatus.setAttribute('role','status');root.querySelector('.mobile-play').append(launchStatus);
- function renderLaunch(value){const active=!!value;for(const button of root.querySelectorAll('.mobile-menu [data-action]')){button.disabled=active;if(active&&!value.failed&&Number(button.dataset.action)===value.action)button.setAttribute('aria-busy','true');else button.removeAttribute('aria-busy');}if(!value){launchStatus.hidden=true;delete launchStatus.dataset.phase;return;}launchStatus.hidden=false;const phase=value.action+':'+value.failed;if(launchStatus.dataset.phase===phase)return;launchStatus.dataset.phase=phase;renderMarkup(launchStatus,value.failed?'<h2>Game options did not open</h2><p>The game is not responding. Restart to try again. Your local saves and downloaded game files will be kept.</p><button data-ui="restart-launch">Restart and try again</button>':'<p>Opening game options…</p><progress aria-label="Opening game options"></progress>');}
+ let launchStatus=null;
+ function renderLaunch(value){
+  const active=!!value;
+  for(const button of root.querySelectorAll('.mobile-menu [data-action]')){
+   button.disabled=active;
+   if(active&&!value.failed&&Number(button.dataset.action)===value.action)button.setAttribute('aria-busy','true');
+   else button.removeAttribute('aria-busy');
+  }
+  if(!value){launchStatus?.remove();launchStatus=null;return;}
+  if(!launchStatus){
+   launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';
+   launchStatus.setAttribute('role','status');root.querySelector('.mobile-play').append(launchStatus);
+  }
+  const phase=value.action+':'+value.failed;
+  if(launchStatus.dataset.phase===phase)return;
+  launchStatus.dataset.phase=phase;
+  renderMarkup(launchStatus,value.failed?'<h2>Game options did not open</h2><p>The game is not responding. Restart to try again. Your local saves and downloaded game files will be kept.</p><button data-ui="restart-launch">Restart and try again</button>':'<p>Opening game options…</p><progress aria-label="Opening game options"></progress>');
+ }
  const launch=createMenuLaunch({onChange:value=>{if(value?.failed)feedback.clear();renderLaunch(value);}});setInterval(()=>{if(!document.hidden)launch.tick();},500);
  let pendingTownConstruction=null,newTownBuilding=null;
  const clearNewBuilding=()=>{newTownBuilding=null;portraitTown.highlight(null);};

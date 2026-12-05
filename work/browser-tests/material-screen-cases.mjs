@@ -31,6 +31,10 @@ import {
   adventureLoadingScreenCases,
   assertAdventureLoadingScreen,
 } from './adventure-loading-screen-cases.mjs'
+import {
+  menuLaunchScreenCases,
+  assertMenuLaunchScreen,
+} from './menu-launch-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
@@ -42,6 +46,7 @@ export const supplementalScreenSuites = {
   'battle-inspection': battleInspectionScreenCases,
   henchman: henchmanScreenCases,
   'adventure-loading': adventureLoadingScreenCases,
+  'menu-launch': menuLaunchScreenCases,
 }
 
 const supplementalAssertions = new Map([
@@ -57,6 +62,7 @@ const supplementalAssertions = new Map([
     screen,
     assertAdventureLoadingScreen,
   ]),
+  ...menuLaunchScreenCases.map(([screen]) => [screen, assertMenuLaunchScreen]),
 ])
 
 export function isSupplementalScreen(screen) {

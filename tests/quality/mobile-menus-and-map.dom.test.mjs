@@ -160,6 +160,30 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   expect(root.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
 })
 
+it('reuses launch status until the requested screen is ready and then unmounts it', () => {
+  const status = () => root.querySelector('.menu-launch-status')
+  const command = env.runtime._vcmiMobileCommand
+  sendState({ mode: 'menu' }, env)
+  command.mockClear()
+  expect(status()).toBeNull()
+  root.querySelector('[data-action="23"]').click()
+  const waiting = status()
+  expect(waiting.querySelector('[role=progressbar]')).not.toBeNull()
+  expect(command).toHaveBeenCalledExactlyOnceWith(23, 0, 0, 0, 0, 0)
+
+  sendState({ mode: 'connecting', launchAction: 23 }, env)
+  expect(status()).toBe(waiting)
+  sendState({ mode: 'load', lobbyReady: true }, env)
+  expect(status()).toBeNull()
+
+  sendState({ mode: 'menu' }, env)
+  root.querySelector('[data-action="20"]').click()
+  expect(status()).not.toBeNull()
+  expect(status()).not.toBe(waiting)
+  sendState({ mode: 'dialog', dialogKind: 'message' }, env)
+  expect(status()).toBeNull()
+})
+
 it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   sendState(sampleMapState, env)
 

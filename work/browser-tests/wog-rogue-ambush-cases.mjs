@@ -99,13 +99,16 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
  };
  const text=s=>(s.dialogPresentation?.lines||[]).join('\n');
  async function visit(target){
+  if((await state()).mode==='dialog')await settle();
+  await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.mapOverview);
   let view;
   for(let attempt=0;attempt<30;++attempt){
    const map=(await state()).mapOverview;
+   if(!map)continue;
    await page().evaluate(point=>Module._vcmiMobilePointer(point.x,point.y,5),{x:Math.round(map.rect.x+target.x*map.rect.w/map.width),y:Math.round(map.rect.y+target.y*map.rect.h/map.height)});
    await page().waitForTimeout(150);
    const current=(await state()).mapOverview;
-   if(current.viewport.x===Math.floor(target.x+.5-Math.floor(current.view.w/2)/32)&&current.viewport.y===Math.floor(target.y+.5-Math.floor(current.view.h/2)/32)){view=current.view;break;}
+   if(current?.viewport?.x===Math.floor(target.x+.5-Math.floor(current.view.w/2)/32)&&current.viewport.y===Math.floor(target.y+.5-Math.floor(current.view.h/2)/32)){view=current.view;break;}
   }
   assert(view,'Native minimap camera reached target');
   await page().evaluate(view=>Module._vcmiMobilePointer(view.x+Math.floor(view.w/2),view.y+Math.floor(view.h/2),1),view);
@@ -132,7 +135,7 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
    }else if(current.mode==='battle'){
     if(!encounter?.units){await command(15);await wait(()=>goonkMobileState.battleUnits?.some(u=>u.enemy));encounter.units=(await state()).battleUnits.filter(u=>u.enemy&&u.armySlot>=0);}
     if(current.canAutoCombat&&!current.autoCombat)await command(44,1);
-   }else if(current.mode==='map'&&!current.hasPath&&!current.heroMoving){await page().waitForTimeout(250);if((await state()).mode==='map')return{kind:'map',current:await state()};}
+   }else if(!stopAtReward&&current.mode==='map'&&!current.hasPath&&!current.heroMoving){await page().waitForTimeout(250);if((await state()).mode==='map')return{kind:'map',current:await state()};}
    await page().waitForTimeout(70);
   }
   throw Error('Native rogue visit did not settle');

@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+
+export const menuLaunchScreenCases = [
+  ['menu-launch-opening', { mode: 'menu' }],
+  ['menu-launch-retry', { mode: 'menu' }],
+]
+
+export async function assertMenuLaunchScreen(page, screen) {
+  const menu = page.locator('#mobile-app .mobile-menu')
+  const start = menu.locator('[data-action="20"]')
+  await start.tap()
+  await page.evaluate(() => {
+    const snapshot = window.goonkMobileState
+    window.dispatchEvent(
+      new CustomEvent('goonk-state', {
+        detail: { ...snapshot, mode: 'connecting', launchAction: 20 },
+      }),
+    )
+  })
+  const status = page.locator('.menu-launch-status')
+  await status.getByRole('progressbar').waitFor()
+  assert.equal(await status.count(), 1)
+  assert.equal(await menu.locator('[data-action="23"]').isVisible(), false)
+  assert.equal(
+    await page.evaluate(() => calls.filter(([action]) => action === 20).length),
+    1,
+  )
+
+  if (screen === 'menu-launch-retry') {
+    await page.evaluate(() => {
+      const currentTime = Date.now
+      Date.now = () => currentTime() + 26000
+    })
+    const restart = status.locator('[data-ui="restart-launch"]')
+    await restart.waitFor()
+    assert.equal(await status.getByRole('progressbar').count(), 0)
+    assert(await restart.isEnabled())
+  }
+}

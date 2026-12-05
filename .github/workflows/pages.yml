@@ -322,13 +322,17 @@ jobs:
         timeout-minutes: 8
         env:
           ADVENTURE_LOADING_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
-        run: node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
+        run: |
+          node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
+          node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
       - name: Upload adventure loading visual comparisons
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: adventure-loading-visual-comparison
-          path: ${{ runner.temp }}/goonk-adventure-loading-comparison
+          path: |
+            ${{ runner.temp }}/goonk-adventure-loading-comparison
+            ${{ runner.temp }}/goonk-menu-launch-comparison
           if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
@@ -357,6 +361,7 @@ jobs:
           curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
             cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
           node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
+          node work/browser-tests/menu-launch-e2e.mjs
           UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/session-recovery-e2e.mjs
           UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/session-recovery-e2e.mjs
           TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs

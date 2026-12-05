@@ -29,7 +29,7 @@
     "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
     "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
     "work/browser-tests/wog-options-stability-e2e.mjs": "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f",
-    "work/browser-tests/wog-rogue-ambush-cases.mjs": "2164a98ca6395a99531997a90f3010fcef432b4794b946f626f8e10fbe9a717a",
+    "work/browser-tests/wog-rogue-ambush-cases.mjs": "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3",
     "work/browser-tests/wog-rogue-ambush-fixture.py": "84d9cdd7a03641f96d630c2d85bd8fcca7b3cac4af150dc4769b81c19c9c0f03",
     "work/vcmi-wasm/client/ClientNetPackVisitors.h": "4ce771c0bd1c23dfeed2a89e32ed11efba0301da9b494f3913561e7644cd61b8",
     "work/vcmi-wasm/client/MobileBridge.cpp": "66f4622284ee6b2a0daaa1a261eb38e663bacd8349a14939d80b374ad050fa40",
@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
+    "web/mobile.mjs": "2fa2c9b143bd78f7d8414810d0fe29b5460bdb938b8b5c6878397c8d85be97ea",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1571,6 +1571,27 @@
       "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
       "matchesPreviousResult": true,
       "passed": true
+    }
+  },
+  "menuLaunchStatusRevalidation": {
+    "scope": "Mount the mobile launch status during the request and remove it when the first interactive screen arrives.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
+    "sourceSha256": "2fa2c9b143bd78f7d8414810d0fe29b5460bdb938b8b5c6878397c8d85be97ea",
+    "visualComparisons": 64,
+    "visualDifferencesOverTolerance": 0,
+    "lobbyStability": {
+      "cases": 48,
+      "reportSha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758"
+    },
+    "historicalEngineReplay": {
+      "environment": "CASES=rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true,
+      "method": "Wait for the expected reward and for the presented map before moving the minimap.",
+      "runnerSha256": "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3"
     }
   }
 }
