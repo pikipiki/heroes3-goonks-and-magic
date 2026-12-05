@@ -9,6 +9,7 @@ import {
   installDomStubs,
   jsonResponse,
   legacyCode,
+  matchId,
   mountHosted,
   shortCode,
   storageKey,
@@ -97,6 +98,35 @@ it('stops readiness polling when the hosted screen closes', async () => {
   await flushAsync(5000)
   expect(requests.filter(({ result }) => result === null)).toHaveLength(1)
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(localStorage.getItem(storageKey)).toBeNull()
+})
+
+it('ignores a playable match response after the player closes the join panel', async () => {
+  const { promise: readiness, resolve: deliverReadiness } =
+    Promise.withResolvers()
+  const fetchMock = vi.fn(() => readiness)
+  vi.stubGlobal('fetch', fetchMock)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  mounted = mountHosted({ language: 'en', poolEndpoint: '' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(container.querySelector('[data-code-kind="personal"]'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  const join = container.querySelector('[data-hosted-play]')
+  expect(controller.activate(join)).toBe(true)
+  await flushAsync()
+  expect(fetchMock).toHaveBeenCalledOnce()
+
+  controller.dispose()
+  container.remove()
+  deliverReadiness(jsonResponse({ matchId, playable: true, name: 'Late game' }))
+  await flushAsync()
+
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
   expect(localStorage.getItem(storageKey)).toBeNull()
 })
 

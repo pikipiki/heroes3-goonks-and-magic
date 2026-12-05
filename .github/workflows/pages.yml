@@ -318,6 +318,18 @@ jobs:
           name: henchman-visual-comparison
           path: ${{ runner.temp }}/goonk-henchman-comparison
           if-no-files-found: ignore
+      - name: Compare adventure loading layouts
+        timeout-minutes: 8
+        env:
+          ADVENTURE_LOADING_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
+      - name: Upload adventure loading visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: adventure-loading-visual-comparison
+          path: ${{ runner.temp }}/goonk-adventure-loading-comparison
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

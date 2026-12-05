@@ -3566,9 +3566,6 @@
     }
   },
   "web/loading-state.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "id-length": {
       "count": 1
     }

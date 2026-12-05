@@ -92,25 +92,35 @@ it('tracks loading state across startup, lobby reset, ready scenes and locales',
   const rootElement = document.createElement('main');
   document.body.append(rootElement);
   const loadingState = createLoadingState(rootElement);
-  const statusElement = rootElement.querySelector('[role=status]');
+  const status = () => rootElement.querySelector('[role=status]');
+  expect(status()).toBeNull();
   localeSession.language = 'fr';
   loadingState.update({mode: 'menu', sessionState: 1}, {starting: true});
   expect(rootElement.dataset.uiLoading).toBe('true');
-  expect(statusElement.hidden).toBe(false);
+  const statusElement = status();
   expect(statusElement.textContent).toContain('Chargement de l’aventure');
 
   loadingState.update({mode: 'dialog', sessionState: 5});
+  expect(status()).toBe(statusElement);
   expect(statusElement.dataset.language).toBe('fr');
 
   localeSession.language = 'en';
   loadingState.update({mode: 'campaign-loading', sessionState: 1});
+  expect(status()).toBe(statusElement);
   expect(statusElement.dataset.language).toBe('en');
   expect(statusElement.textContent).toContain('Loading adventure');
 
   loadingState.update({mode: 'dialog', dialogPresentation: {kind: 'info'}});
   expect(rootElement.dataset.uiLoading).toBe('false');
-  expect(statusElement.hidden).toBe(true);
+  expect(status()).toBeNull();
 
   loadingState.update({mode: 'lobby', sessionState: 1});
   expect(rootElement.dataset.uiLoading).toBe('false');
+  expect(status()).toBeNull();
+
+  loadingState.update({mode: 'loading', sessionState: 5});
+  expect(status()).not.toBe(statusElement);
+  expect(status().textContent).toContain('Loading adventure');
+  loadingState.update({mode: 'map', sessionState: 6});
+  expect(status()).toBeNull();
 });
