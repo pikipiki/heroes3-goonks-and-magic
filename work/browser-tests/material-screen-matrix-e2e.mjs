@@ -3,9 +3,17 @@ const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMP
 const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
 const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
 const viewports=process.env.UI_FORMAT==='tablet'?tabletViewports:phoneViewports;
+const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
  const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
+ if(stableMenu){
+  await p.addInitScript(()=>{
+   window.addEventListener('goonk-autosave-status',event=>{
+    if(event.detail?.matrixCapture!==true)event.stopImmediatePropagation();
+   },true);
+  });
+ }
  await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
  await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
  await p.route('**/matrix?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
@@ -188,6 +196,16 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }else{
     throw error;
    }
+  }
+  if(stableMenu){
+   await p.mouse.move(0,0);
+   await p.evaluate(async()=>{
+    const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
+    window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));
+    document.activeElement?.blur();
+    await document.fonts.ready;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   });
   }
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);

@@ -1,0 +1,111 @@
+import { execFileSync } from 'node:child_process'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { PNG } from 'pngjs'
+import { compareStorybookPixels } from './storybook-pixels.mjs'
+
+const root = fileURLToPath(new URL('../..', import.meta.url))
+const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
+const formats = {
+  phone: [320, 360, 430, 568, 716, 844],
+  tablet: [820, 1180],
+}
+const screens = ['settings', 'cheats', 'storage']
+const engines = ['chromium', 'webkit']
+const languages = ['fr', 'en']
+
+async function captureScreens(source, destination) {
+  await mkdir(destination, { recursive: false })
+  for (const format of Object.keys(formats)) {
+    execFileSync(process.execPath, [runner], {
+      cwd: source,
+      env: {
+        ...process.env,
+        UI_CASES: screens.join(','),
+        UI_FORMAT: format,
+        UI_STABLE_MENU_CAPTURE: '1',
+        UI_CAPTURE_ALL: '1',
+        UI_CAPTURE_DIR: destination,
+        UI_REPORT_PREFIX: join(destination, format),
+        UI_COMPARE_BASELINE: '0',
+        UI_ENGINE: '',
+        UI_LANGUAGE: '',
+        UI_SIZE: '',
+      },
+      stdio: 'inherit',
+    })
+  }
+}
+
+function expectedImages() {
+  return engines.flatMap((engine) =>
+    screens.flatMap((screen) =>
+      languages.flatMap((language) =>
+        Object.values(formats)
+          .flat()
+          .map(
+            (width) =>
+              `matrix-after-${engine}-${screen}-${language}-${width}.png`,
+          ),
+      ),
+    ),
+  )
+}
+
+async function checkCaptures(directory, images) {
+  const actual = (await readdir(directory)).filter((file) =>
+    file.endsWith('.png'),
+  )
+  const missing = images.filter((file) => !actual.includes(file))
+  const unexpected = actual.filter((file) => !images.includes(file))
+  if (missing.length || unexpected.length) {
+    throw new Error(
+      `Unexpected matrix screenshots in ${directory}: ${JSON.stringify({ missing, unexpected })}`,
+    )
+  }
+}
+
+async function compareScreens(expected, actual, output) {
+  const images = expectedImages()
+  await Promise.all([
+    checkCaptures(expected, images),
+    checkCaptures(actual, images),
+  ])
+  const results = []
+  for (const file of images) {
+    const [reference, current] = await Promise.all([
+      readFile(join(expected, file)),
+      readFile(join(actual, file)),
+    ])
+    const { changedPixels, diff } = compareStorybookPixels(reference, current)
+    if (changedPixels) await writeFile(join(output, file), PNG.sync.write(diff))
+    results.push({ file, changedPixels })
+  }
+  return results
+}
+
+const [referenceRoot, outputRoot] = process.argv.slice(2)
+if (!referenceRoot || !outputRoot) {
+  throw new Error(
+    'Usage: compare-screen-matrix.mjs <reference checkout> <output>',
+  )
+}
+const output = resolve(outputRoot)
+await mkdir(output, { recursive: true })
+const expected = join(output, 'expected')
+const actual = join(output, 'actual')
+const differences = join(output, 'differences')
+await mkdir(differences)
+await captureScreens(resolve(referenceRoot), expected)
+await captureScreens(root, actual)
+const results = await compareScreens(expected, actual, differences)
+const failures = results.filter(({ changedPixels }) => changedPixels > 0)
+await writeFile(
+  join(output, 'comparison.json'),
+  JSON.stringify({ results, failures }, null, 2) + '\n',
+)
+console.log(
+  `${results.length} screen comparisons, ${failures.length} differences.`,
+)
+if (failures.length) process.exitCode = 1
