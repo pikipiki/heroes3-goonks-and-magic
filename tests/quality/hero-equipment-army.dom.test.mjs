@@ -201,3 +201,42 @@ it('opens unowned hero-for-hire on skills tab and queues showDeployment from map
   expect(command).toHaveBeenCalledWith(41, 9, 0)
   equipment.showDeployment(0)
 })
+
+it('inspects the candidate’s own troops when the native hero record has no ID', () => {
+  const { panel, equipment, command, onManage, onUpgradeAll } =
+    setupArmyEquipment('fr')
+  const candidateArmy = {
+    id: 12,
+    name: 'Orrin',
+    slots: [{ id: 2, name: 'Archer', count: 4 }],
+  }
+  const state = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { name: 'Orrin', owned: false },
+    armies: [
+      {
+        id: 5,
+        name: 'Christian',
+        slots: [{ id: 1, name: 'Pikeman', count: 10 }],
+      },
+      candidateArmy,
+    ],
+  }
+  equipment.update(state)
+  panel.querySelector('[data-hero-tab="army"]').click()
+
+  const firstSlot = panel.querySelector('[data-army-slot="0"]')
+  expect(firstSlot.getAttribute('aria-label')).toBe('Archer × 4')
+  firstSlot.click()
+  expect(panel.querySelector('#hero-army-split').disabled).toBe(true)
+  expect(panel.querySelector('[data-hero-manage-troops]')).toBeNull()
+  panel.querySelector('[data-army-slot="1"]').click()
+  expect(firstSlot.getAttribute('aria-pressed')).toBe('true')
+  expect(command).not.toHaveBeenCalled()
+  expect(onManage).not.toHaveBeenCalled()
+  expect(onUpgradeAll).not.toHaveBeenCalled()
+
+  panel.querySelector('[data-hero-army-details]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
+})

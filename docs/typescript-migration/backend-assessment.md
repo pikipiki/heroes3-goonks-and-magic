@@ -96,6 +96,8 @@ Sur `b8ffacb`, 55 tests Node 22 réussissent sous Linux sans privilèges root. L
 - Le CLI du relais ne rend la partie jouable qu’une fois le checkpoint restauré et le moteur accessible. Le pool doit isoler le préfixe de chaque partie, permettre un aperçu sans réveil et nettoyer le dossier du moteur après interruption ou échec de démarrage.
 - La sélection de carte d’un service dédié précède le lancement. Le moteur reçoit les places et la carte attendues. Un arrêt SIGTERM laisse le dernier checkpoint validé.
 
+Sur `50da874`, les 56 tests passent en Node 22 sous Linux sans privilèges root. Les huit modules atteignent 100 % des lignes, 95,97 % des branches et 95,75 % des fonctions. Un conflit d’écriture lors de la réservation d’une place par invitation préserve le registre, laisse la partie disponible et permet de rejouer le même identifiant. Le pool atteint 93,32 % des branches.
+
 Les étapes restantes de B00 portent sur les branches de transport et de fin de processus non exercées. La mise en place des ports TypeScript et la séparation de la composition attendent la clôture des portes du plan.
 
 ## Scénarios de non régression backend
