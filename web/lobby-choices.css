@@ -134,7 +134,9 @@
 #game-menu .hosted-castle-list .lobby-choice-card{box-sizing:border-box;width:100%;min-width:0;margin:0}
 #game-menu .hosted-castle-list div.lobby-choice-card{border:2px ridge #ad8b50}
 @media(orientation:landscape) and (min-width:560px){
-  #game-menu .hosted-castle-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #game-menu .hosted-castle-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
 }
 
 #mobile-app .lobby-picker-empty[data-catalogue-loading]{display:none}

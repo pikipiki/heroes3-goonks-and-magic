@@ -10,12 +10,18 @@ import {
   troopManagementScreenCases,
   assertTroopManagementScreen,
 } from './troop-management-screen-cases.mjs'
+import {
+  hostedFlowScreenCases,
+  assertHostedFlowScreen,
+  installHostedFlowFixture,
+} from './hosted-flow-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   campaigns: campaignScreenCases,
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
+  'hosted-flow': hostedFlowScreenCases,
 }
 
 const supplementalAssertions = new Map([
@@ -23,6 +29,7 @@ const supplementalAssertions = new Map([
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
+  ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
 ])
 
 export function isSupplementalScreen(screen) {
@@ -36,6 +43,10 @@ export async function assertSupplementalScreen(page, screen, language) {
 export async function routeSupplementalScreenAssets(page, cases) {
   if (cases.some(([screen]) => screen.startsWith('campaign-media-'))) {
     await routeCampaignMedia(page)
+  }
+  const hostedScreens = new Set(hostedFlowScreenCases.map(([screen]) => screen))
+  if (cases.some(([screen]) => hostedScreens.has(screen))) {
+    await installHostedFlowFixture(page)
   }
 }
 
