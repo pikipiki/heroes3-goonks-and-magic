@@ -84,6 +84,28 @@ jobs:
       - name: Verify weekly recruits layout with large balances
         timeout-minutes: 5
         run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/weekly-context-rail-e2e.mjs
+      - name: Compare the hosted saved games library
+        timeout-minutes: 6
+        env:
+          HOSTED_LIBRARY_REFERENCE: 49841aef1da6d2c00dc04aeec72df710eb6eddf8
+        run: |
+          git fetch --no-tags --depth=1 origin "$HOSTED_LIBRARY_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-library-reference.XXXXXX")"
+          git archive "$HOSTED_LIBRARY_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
+      - name: Upload hosted saved games visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-library-visual-comparison
+          path: ${{ runner.temp }}/goonk-hosted-library-comparison
+          if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
         timeout-minutes: 38
         env:
