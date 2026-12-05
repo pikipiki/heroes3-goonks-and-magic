@@ -620,15 +620,10 @@ function mount(){
    }
    return;
   }
-  if(ui==='target'&&selectedPoint&&!spellRecovery.pending&&battleCapabilities(effectiveBattle()).move){
+  if(ui==='target'&&state.tacticsMode&&selectedPoint&&!spellRecovery.pending&&battleCapabilities(effectiveBattle()).move){
    const targetUnit=(state.battleUnits||[]).find(u=>Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16);
-   if(targetUnit&&!targetUnit.enemy&&!state.spellTargeting)return;
-   if(state.spellTargeting){
-    const cell=spellTargetCell(state,selectedPoint);
-    if(!cell)return;
-    director.confirm(state,cell);selectedPoint=null;controls();
-    command(14,3,cell.hex);
-   }else{director.confirm(state,selectedPoint);pointer(selectedPoint,1);selectedPoint=null;}
+   if(targetUnit&&!targetUnit.enemy)return;
+   director.confirm(state,selectedPoint);pointer(selectedPoint,1);selectedPoint=null;
    return;
   }if(ui==='spell')command(14);if(ui==='back')command(0);if(ui==='accept')command(1);if(ui==='demo'){command(21);notify('Carte Goonk choisie. Appuie sur Commencer.');}if(ui==='begin')command(22);
   if(ui==='end-tactics'&&battleCapabilities(effectiveBattle()).endTactics){selectedPoint=null;command(35);return;}if(ui==='next-tactics'&&battleCapabilities(effectiveBattle()).endTactics){selectedPoint=null;command(36);return;}if(ui==='tactic-units'&&battleCapabilities(effectiveBattle()).endTactics){battleTab='allies';showBattleTargets();return;}

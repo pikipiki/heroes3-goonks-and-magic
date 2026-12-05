@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "90512417fb86417e1860a36cae84af1fea8ccdbfa4b724acded114fa331ef265",
+    "web/mobile.mjs": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1566,6 +1566,22 @@
     ],
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "tacticalPlacementRevalidation": {
+    "scope": "Keep the tactical placement button bound to positioning and retain spell selection in combat.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "90512417fb86417e1860a36cae84af1fea8ccdbfa4b724acded114fa331ef265",
+    "sourceSha256": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+    "visualComparisons": 64,
+    "visualDifferencesOverTolerance": 0,
+    "matchingExistingSpacingFindings": 384,
+    "historicalEngineReplay": {
       "environment": "CASES=rogue-ambush",
       "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
       "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",

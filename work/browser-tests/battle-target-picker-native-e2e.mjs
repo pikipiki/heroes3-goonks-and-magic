@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { silenceTestAudio } from './silent-audio.mjs'
+import { placeTroopDuringTactics } from './battle-tactics-native-interaction.mjs'
 
 const requireQualityPackage = createRequire(
   new URL('../../tests/quality/package.json', import.meta.url),
@@ -25,7 +26,7 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
             for item in objects:
                 if item.get('instanceName') == 'goonkHero':
                     item.update({'x': 8, 'y': 9})
-                    item['options'].update({'type': 'core:christian', 'spellBook': ['core:magicArrow'], 'artifacts': {'spellbook': 'core:spellBook'}, 'army': [{'type': 'core:archer', 'amount': 20}]})
+                    item['options'].update({'type': 'core:christian', 'spellBook': ['core:magicArrow'], 'artifacts': {'spellbook': 'core:spellBook'}, 'secondarySkills': {'core:tactics': 'expert'}, 'army': [{'type': 'core:archer', 'amount': 20}]})
                 if item.get('instanceName') == 'trainingGuard':
                     item.update({'x': 12, 'y': 9})
                     item['options']['amount'] = 50
@@ -50,7 +51,10 @@ const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
 const browser = await (engine === 'webkit' ? webkit : chromium).launch({
   executablePath: process.env.CHROME_PATH,
 })
-const page = await browser.newPage({ viewport, hasTouch: true })
+const page = await browser.newPage({
+  viewport: { width: 844, height: 390 },
+  hasTouch: true,
+})
 const errors = []
 page.on('pageerror', (error) => errors.push(error.message))
 const wait = (predicate, argument) =>
@@ -114,8 +118,7 @@ async function openBattle() {
   await command(2)
   await wait(() => goonkMobileState.mode === 'battle')
   await command(15)
-  if (await page.evaluate(() => goonkMobileState.canEndTactics))
-    await command(35)
+  await placeTroopDuringTactics({ page, wait, viewport })
   await wait(() => goonkMobileState.canAct && !goonkMobileState.tacticsMode)
 }
 
@@ -191,6 +194,7 @@ try {
   await wait(
     () => goonkMobileState.mode === 'battle' && goonkMobileState.spellTargeting,
   )
+  assert.equal(await nav.locator('[data-ui=target]').count(), 0)
   await tapAction('targets')
   const confirm = nav.locator('[data-ui=target-picker-confirm]')
   const target = await page.evaluate(() =>
@@ -227,7 +231,7 @@ try {
   console.log(
     'PASS',
     engine,
-    'read-only combat inspection, legal spell selection and native acknowledgement',
+    'tactical placement, read-only inspection, legal spell and native acknowledgement',
   )
 } catch (error) {
   console.error(

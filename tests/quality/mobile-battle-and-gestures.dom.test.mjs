@@ -168,7 +168,7 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
     }),
     env,
   )
-  fireDynamicButton('target')
+  expect(root.querySelector('[data-ui="target"]')).toBeNull()
   fireDynamicButton('battle-action')
   fireDynamicButton('wait')
   fireDynamicButton('defend')
