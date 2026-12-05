@@ -225,7 +225,7 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
       name: 'Pikeman',
       level: 2,
       alive: true,
-      actions: [{ id: 1, label: 'Level up' }],
+      candidates: [{ slot: 2, id: 17, name: 'Archer', available: true }],
     },
     slots: [{ slot: 0, name: 'Sword', icon: 10 }],
     backpack: [],
@@ -246,11 +246,20 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
   expect(drawImage).toHaveBeenCalled()
 
   panel.querySelector('[data-hero-tab="henchman"]').click()
-  const henchBtn = panel.querySelector('[data-henchman-action]')
-  if (henchBtn) {
-    henchBtn.click()
-    expect(command).toHaveBeenCalled()
-  }
+  const companionCandidate = () =>
+    panel.querySelector('[data-henchman-action="0"]')
+  companionCandidate().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(112, 9, 0, 2, 17, 1)
+  expect(companionCandidate().disabled).toBe(true)
+  equipment.update({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { ...hero, id: 10, name: 'Orrin' },
+    armies: [],
+  })
+  expect(companionCandidate().disabled).toBe(false)
+  companionCandidate().click()
+  expect(command).toHaveBeenLastCalledWith(112, 10, 0, 2, 17, 1)
 
   equipment.update({ mode: 'map' })
   expect(equipment.paint({ width: 800, height: 600 })).toBe(false)
