@@ -103,6 +103,15 @@ jobs:
           name: game-menu-visual-comparison
           path: ${{ runner.temp }}/goonk-menu-comparison
           if-no-files-found: ignore
+      - name: Verify creature preview size during painting
+        timeout-minutes: 5
+        env:
+          UI_CASES: creature,creature-upgrades
+          UI_STABLE_MENU_CAPTURE: '1'
+        run: |
+          for format in phone tablet; do
+            UI_FORMAT="$format" UI_REPORT_PREFIX="$RUNNER_TEMP/goonk-creature-preview-$format" node work/browser-tests/material-screen-matrix-e2e.mjs
+          done
       - uses: actions/configure-pages@v5
       - name: Test and build the public game
         env:

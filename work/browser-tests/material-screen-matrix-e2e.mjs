@@ -74,6 +74,20 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert.equal(await inspection.locator(':scope>footer').count(),0,'Inspection omits the cast dock');
     assert(await inspection.locator('.spell-inspection-note').isVisible(),'The inspection notice stays visible');
    }
+   if(!before&&(entry[0]==='creature'||entry[0]==='creature-upgrades')){
+    const preview=p.locator('.creature-presentation .creature-stage canvas:visible');
+    const heightHistory=await preview.evaluate(async canvas=>{
+     await document.fonts.ready;
+     const heights=[];
+     for(let frame=0;frame<30;frame+=1){
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      heights.push(canvas.getBoundingClientRect().height);
+     }
+     return heights;
+    });
+    assert(Math.max(...heightHistory)-Math.min(...heightHistory)<=2,
+     'Painting must preserve creature preview height '+JSON.stringify({kind,language,viewport,heightHistory}));
+   }
    if(!before&&entry[0].startsWith('hero-army-')){
     assert(await p.locator('.mobile-calendar').isDisabled(),'Hero calendar is visible but never opens another modal');if(viewport.width<viewport.height)assert(await p.locator('.mobile-calendar').isVisible(),'Hero calendar stays visible');
     const bounds=await p.evaluate(()=>{
@@ -218,9 +232,14 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    if(entry[0]==='blacksmith')await p.locator('.town-service[data-kind=blacksmith]').waitFor({state:'visible'});
    const activeHeading=p.locator('.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible').last();
    const hasActiveHeading=await activeHeading.count()>0;
+   const resetSpellbookScroll=hasActiveHeading&&entry[0].startsWith('spellbook-');
    if(hasActiveHeading){
     await activeHeading.evaluate(heading=>{heading.tabIndex=-1;});
-    await activeHeading.click();
+    if(resetSpellbookScroll){
+     const headingBox=await activeHeading.boundingBox();
+     assert(headingBox,'The active spellbook title must be visible');
+     await p.mouse.click(headingBox.x+headingBox.width/2,headingBox.y+headingBox.height/2);
+    }else await activeHeading.click();
     await activeHeading.evaluate(heading=>heading.focus({preventScroll:true}));
    }
    await p.mouse.move(0,0);
@@ -228,13 +247,18 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     const animations=slider.getAnimations({subtree:true}).filter(animation=>Number.isFinite(animation.effect?.getComputedTiming().endTime));
     await Promise.allSettled(animations.map(animation=>animation.finished));
    });
-   await p.evaluate(async focusedHeading=>{
+   await p.evaluate(async ({focusedHeading,resetSpellbookScroll})=>{
     const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
     window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));
     await document.fonts.ready;
     if(!focusedHeading)document.activeElement?.blur();
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   },hasActiveHeading);
+    if(resetSpellbookScroll){
+     window.scrollTo(0,0);
+     for(const viewportRoot of document.querySelectorAll('#mobile-viewport,#mobile-app'))viewportRoot.scrollTo(0,0);
+     await new Promise(resolve=>requestAnimationFrame(resolve));
+    }
+   },{focusedHeading:hasActiveHeading,resetSpellbookScroll});
   }
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);

@@ -1532,7 +1532,7 @@
         "resources",
         "actions"
       ],
-      "sourceSHA256": "86c0d497246525b4e37ffa6e37e97002e2e33a57a1fa553ac604a5feaffd6488",
+      "sourceSHA256": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
       "evidence": [
         {
           "line": 31,
@@ -1551,11 +1551,11 @@
           "excerpt": "const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class=\"creature-stage\"><canvas data-preview-creature=\"${unit?.id}\" ari"
         },
         {
-          "line": 97,
+          "line": 100,
           "excerpt": "renderMarkup(variants,choices.map(({u,index})=>`<button data-variant=\"${index}\" aria-pressed=\"${u.id===unit?.id}\">${creaturePortrait(u)}<span class=\"variant-name\">${esc(u.name)}</s"
         },
         {
-          "line": 107,
+          "line": 111,
           "excerpt": "else if(upgrades.length){const upgradePanel=createUIElement('section');upgradePanel.classList.add('creature-upgrades');upgradePanel.setAttribute('aria-label','Creature upgrades');r"
         }
       ],
