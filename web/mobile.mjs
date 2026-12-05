@@ -465,10 +465,12 @@ function mount(){
    }else{statsContainer.hidden=true;}
   }
   let effectsLine=panel.querySelector('.battle-spell-effects');
-  if(!effectsLine){effectsLine=document.createElement('p');effectsLine.className='battle-spell-effects';statsContainer?.after(effectsLine);}
-  const effectsText=!state.autoCombat?(unitData?.spellEffects||[]).map(effect=>`${effect.name} · ${effect.turns<=0?(fr?'permanent':'permanent'):`${effect.turns} ${fr?'tours':'rounds'}`}`).join(' • '):'';
-  if(effectsLine.textContent!==effectsText)effectsLine.textContent=effectsText;
-  effectsLine.hidden=!effectsText;
+  const effectsText=state.autoCombat?'':(unitData?.spellEffects||[]).map(effect=>`${effect.name} · ${effect.turns<=0?'permanent':`${effect.turns} ${fr?'tours':'rounds'}`}`).join(' • ');
+  if(!effectsText)effectsLine?.remove();
+  else{
+   if(!effectsLine){effectsLine=document.createElement('p');effectsLine.className='battle-spell-effects';statsContainer?.after(effectsLine);}
+   if(effectsLine.textContent!==effectsText)effectsLine.textContent=effectsText;
+  }
   const shotHint=guidance.shotTargets.length?'Viseur bleu : touche l’ennemi pour tirer. ':'';
   const meleeHint=guidance.meleeTargets?.length?'Épées dorées : ennemis à portée de frappe. ':'';
   const healHint=guidance.beneficialTargets?.length?'Croix verte : alliés pouvant recevoir un soin ou sort bénéfique. ':'';

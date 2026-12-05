@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "7973ffea16e3e6c66e4a3b3ef5ee26ac730bf4bfa79bc0a4524ac8c68ff168b9",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "a8af54538f754f9a731e6b7fc09b7fae05c885c6ca5f55b3842383ffdb6b8d68",
+    "web/mobile.mjs": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1528,6 +1528,27 @@
     },
     "historicalEngineReplay": {
       "environment": "CASES=rogue-ambush",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "battleEffectsFrontendRevalidation": {
+    "scope": "Mount visible spell effects only while an active battle stack has effects to display. Remove the empty line during auto combat.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "a8af54538f754f9a731e6b7fc09b7fae05c885c6ca5f55b3842383ffdb6b8d68",
+    "sourceSha256": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
+    "visualComparisons": 64,
+    "visualDifferencesOverTolerance": 0,
+    "matchingExistingSpacingFindings": 384,
+    "lobbyStability": {
+      "cases": 48,
+      "reportSha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758"
+    },
+    "historicalEngineReplay": {
+      "environment": "CASES=rogue-ambush",
+      "method": "Settle the native post-visit dialogue before moving the minimap during cooldown checks.",
       "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
       "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
       "matchesPreviousResult": true,
