@@ -1,4 +1,4 @@
-import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
+import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{finishMatrixTransitions,inspectMaterialPage,loadMatrixFixture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
 const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
@@ -25,10 +25,10 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of viewports){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;
  await p.setViewportSize(viewport);
- await p.goto(fixtureUrl);
- await p.waitForSelector('#game-menu-toggle');
- await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
+ await loadMatrixFixture(p,fixtureUrl,language);
  for(const entry of matrixCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
+  const isolatedWeeklyRoster=stableMenu&&entry[0].startsWith('weekly-roster-');
+  if(isolatedWeeklyRoster){await p.emulateMedia({reducedMotion:'reduce'});await loadMatrixFixture(p,fixtureUrl,language);}
   if(entry[0].startsWith('town-army-')){const close=p.locator('.mobile-sheet [data-ui=close-sheet]:visible');if(await close.count())await close.tap();}
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
@@ -268,7 +268,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
-  if(freezeArmyGlow)await p.emulateMedia({reducedMotion:'no-preference'});
+  if(freezeArmyGlow||isolatedWeeklyRoster)await p.emulateMedia({reducedMotion:'no-preference'});
   assert.deepEqual(errors,[],entry[0]+' console errors');
   if(!before&&entry[0]==='hero-army-split'&&viewport.width>viewport.height&&viewport.height<=320){
    try{

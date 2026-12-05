@@ -1739,7 +1739,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "9ed51a5780a274a0bceb6fa8fdef670d8215289e1ba4ca1640d23330728e16bd",
+      "sourceSHA256": "85d3a7a8c5f977432f87e926762945b4bffcab84fba8ad30ecd228b0b4ed9a21",
       "evidence": [
         {
           "line": 7,
@@ -1759,6 +1759,10 @@
         },
         {
           "line": 26,
+          "excerpt": "const confirmation=unavailable?'':`<button class=\"primary\" data-army-upgrade-confirm ${!quote||!affordable||!allowed||pending?'disabled':''}>${tr('Confirm upgrades','Confirmer les "
+        },
+        {
+          "line": 27,
           "excerpt": "renderMarkup(panel,`${screenHeaderMarkup({title:tr('Upgrade all','Tout améliorer'),titleId:'army-upgrades-title'})}<div class=\"progression-scroll\">${unavailable?`<p role=\"status\">$"
         }
       ],

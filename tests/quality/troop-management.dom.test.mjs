@@ -265,6 +265,7 @@ it('handles army upgrade failures, stale quotes, unavailable status and error qu
     }),
   })
   expect(panel.textContent).toContain('not in a town')
+  expect(panel.querySelector('[data-army-upgrade-confirm]')).toBeNull()
   panel.querySelector('h2').click()
   const extraBtn = document.createElement('button')
   panel.append(extraBtn)

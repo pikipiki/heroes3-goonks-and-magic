@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { chromium, webkit } from 'playwright-core'
+import { finishMatrixTransitions } from './material-audit.mjs'
 import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
@@ -140,8 +141,10 @@ async function verifyRoster(page, viewport, language, browserName) {
   await page.locator('.mobile-calendar').tap()
   await page.locator('.weekly-roster table').waitFor({ state: 'visible' })
   await page.evaluate(() => document.fonts.ready)
+  await finishMatrixTransitions(page, 'weekly-roster-town')
   await assertPlacement(page, viewport, language)
   await page.screenshot({
+    animations: 'disabled',
     path: join(
       output,
       `${browserName}-${language}-${viewport.width}-weekly.png`,
@@ -159,8 +162,7 @@ async function verifyRoster(page, viewport, language, browserName) {
   )
 }
 
-mkdirSync(output, { recursive: true })
-for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
+async function verifyIsolatedRoster(engine, browserName, language, viewport) {
   const browser = await engine.launch({ headless: true })
   try {
     const page = await browser.newPage({
@@ -170,16 +172,26 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     await routeFixture(page)
-    for (const language of ['fr', 'en']) {
-      for (const viewport of viewports) {
-        await verifyRoster(page, viewport, language, browserName)
-      }
-    }
+    await verifyRoster(page, viewport, language, browserName)
     assert.deepEqual(errors, [])
-    console.log(
-      `PASS ${browserName}: weekly roster layout and native open/close in FR and EN`,
+  } catch (error) {
+    throw new Error(
+      `${browserName} ${language} ${viewport.width}×${viewport.height}: weekly roster failed`,
+      { cause: error },
     )
   } finally {
     await browser.close()
   }
+}
+
+mkdirSync(output, { recursive: true })
+for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
+  for (const language of ['fr', 'en']) {
+    for (const viewport of viewports) {
+      await verifyIsolatedRoster(engine, browserName, language, viewport)
+    }
+  }
+  console.log(
+    `PASS ${browserName}: weekly roster layout and native open/close in FR and EN`,
+  )
 }

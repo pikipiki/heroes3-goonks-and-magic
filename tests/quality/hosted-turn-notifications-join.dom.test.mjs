@@ -3,11 +3,13 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   buttonByText,
   createMockRuntime,
+  defaultEndpoint,
   defaultPool,
   dispatchEngineState,
   flushAsync,
   installDomStubs,
   jsonResponse,
+  legacyCode,
   matchId,
   mountHosted,
   shortCode,
@@ -92,6 +94,58 @@ it('guards missing runtime/code, chooses scenario and handles busy/unavailable/e
   }
 
   view.controller.dispose()
+})
+
+it('waits for the pilot scenario to start before opening a native connection', async () => {
+  const scenario = { id: 'scenario-one', name: 'The King and Queen' }
+  const readiness = Promise.withResolvers()
+  const fetchMock = vi.fn((_url, options) => {
+    if (options.method === 'POST') return readiness.promise
+    return Promise.resolve(
+      jsonResponse({
+        matchId,
+        playable: false,
+        scenarioStatus: 'choose',
+        scenarios: [scenario],
+      }),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMock)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  const { container, controller, onJoining } = mountHosted({ language: 'en' })
+  controller.activate(buttonByText(container, 'Join with a code'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  controller.activate(container.querySelector('[data-hosted-play]'))
+  await flushAsync()
+
+  const start = buttonByText(container, 'Start with this scenario')
+  expect(container.textContent).toContain(
+    'Choose the map for the server to start.',
+  )
+  expect(start.disabled).toBe(false)
+  controller.activate(start)
+  await flushAsync()
+  expect(start.disabled).toBe(true)
+  expect(fetchMock).toHaveBeenLastCalledWith(
+    defaultEndpoint,
+    expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ scenario: scenario.id }),
+    }),
+  )
+
+  readiness.resolve(jsonResponse({}, 202))
+  await flushAsync()
+  expect(start.hidden).toBe(true)
+  expect(container.textContent).toContain(
+    'The server is starting the scenario.',
+  )
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+  controller.dispose()
 })
 
 it('cancels the alert lookup before polling readiness and retrying a socket failure', async () => {

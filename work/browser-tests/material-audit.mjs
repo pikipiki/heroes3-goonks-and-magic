@@ -47,3 +47,9 @@ export async function finishMatrixTransitions(page, screen) {
     await Promise.allSettled(finite.map((animation) => animation.finished))
   })
 }
+
+export async function loadMatrixFixture(page, fixtureUrl, language) {
+  await page.goto(fixtureUrl)
+  await page.waitForSelector('#game-menu-toggle')
+  await page.evaluate(async (locale) => (await import('/web/i18n.mjs')).setLanguage(locale), language)
+}
