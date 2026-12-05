@@ -81,13 +81,16 @@ jobs:
         run: |
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
           node work/browser-tests/wog-options-stability-e2e.mjs
+      - name: Verify weekly recruits layout with large balances
+        timeout-minutes: 5
+        run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/weekly-context-rail-e2e.mjs
       - name: Compare game menu and gameplay screenshots
         timeout-minutes: 38
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
-          MOBILE_COMPOSITION_REFERENCE: 22fe1c46c380baaf49a71c5a4b9936a2edee25df
+          MOBILE_COMPOSITION_REFERENCE: 6c3c2592358c1613b8e2fe5a291a8dc224edab88
           ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
         run: |
           git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
