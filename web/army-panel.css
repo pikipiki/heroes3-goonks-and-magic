@@ -1,3 +1,11 @@
+@layer legacy-base {
+ #mobile-app .army-upgrades-page [data-army-upgrade-confirm]{background:revert-layer;color:revert-layer;box-shadow:revert-layer}
+ #mobile-app .army-upgrades-page .ui-header-close-control:disabled{opacity:revert-layer}
+}
+@layer legacy-theme {
+ #mobile-app .army-upgrades-page [data-army-upgrade-confirm]{background:revert-layer;color:revert-layer;box-shadow:revert-layer}
+ #mobile-app .army-upgrades-page .ui-header-close-control{text-shadow:revert-layer}
+}
 @layer legacy-screen {
 /* The banner is decorative. The full rectangular slot stays tappable. */
 #mobile-app[data-sheet=army] .mobile-sheet{inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -76,7 +84,7 @@
 #mobile-app[data-sheet=army] .army-upgrade-all img{width:clamp(12px,35cqh,24px);height:clamp(12px,35cqh,24px);flex:0 1 auto;min-height:0}
 #mobile-app[data-sheet=army] .army-upgrade-all span{font-size:clamp(10px,26cqh,14px);line-height:1.1}
 #mobile-app .hero-army-panel>.army-upgrade-all{width:100%}
-#mobile-app .army-upgrade-unit{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid var(--line)}
+#mobile-app .army-upgrade-unit{display:flex;align-items:center;gap:12px;padding:8px}
 #mobile-app .army-upgrade-unit :is(img,canvas){width:64px;height:75px;object-fit:contain;flex:0 0 64px}
 #mobile-app .army-upgrade-unit strong{display:block;margin-top:4px}
 #mobile-app .army-upgrade-cost{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}

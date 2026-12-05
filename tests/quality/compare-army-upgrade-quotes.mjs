@@ -29,6 +29,8 @@ const sizes = [
 ]
 const reasons = [
   'ready',
+  'insufficientResources',
+  'pending',
   'noTown',
   'wrongTown',
   'requiredBuilding',
@@ -73,12 +75,13 @@ const fixture = `<!doctype html><html class="goonk-mobile">
         commands.length = 0
       },
       reply(reason) {
+        const hasUnits = ['ready', 'insufficientResources', 'pending'].includes(reason)
         const response = {
           armyId: 1, hash: 60, status: 'ready',
-          units: reason === 'ready'
+          units: hasUnits
             ? [{fromName: 'Paingpaing', name: 'Paingpaing Emperor', count: 5}]
             : [],
-          cost: [0, 0, 0, 0, 0, 0, 300],
+          cost: [0, 0, 0, 0, 0, 0, reason === 'insufficientResources' ? 1300 : 300],
           unavailableReason: reason,
         }
         upgrades.update({...state, armyUpgradeQuote: response})
@@ -122,11 +125,31 @@ async function captureQuote(page, reason, viewport, verifyUnmount) {
     )
     .first()
   const confirm = page.locator('[data-army-upgrade-confirm]')
+  const commands = [[121, 1]]
   await dialog.waitFor()
   await page.evaluate((value) => window.quoteFixture.reply(value), reason)
   await cancel.waitFor()
-  if (reason === 'ready') assert(await confirm.isEnabled())
-  else assert.equal(await confirm.count(), 0)
+  if (reason === 'ready' || reason === 'pending') {
+    assert(await confirm.isEnabled())
+  } else if (reason === 'insufficientResources') {
+    assert(await confirm.isDisabled())
+    assert.match(
+      await dialog.getByRole('status').textContent(),
+      /Not enough resources|Ressources insuffisantes/,
+    )
+  } else {
+    assert.equal(await confirm.count(), 0)
+  }
+  if (reason === 'pending') {
+    await confirm.press('Enter')
+    commands.push([122, 1, 60])
+    assert(await confirm.isDisabled())
+    assert(await page.locator('[data-army-upgrade-cancel]').isDisabled())
+    assert.match(
+      await dialog.getByRole('status').textContent(),
+      /Upgrading|Amélioration en cours/,
+    )
+  }
   await page.mouse.move(0, 0)
   await page.evaluate(async () => {
     await document.fonts.ready
@@ -143,10 +166,11 @@ async function captureQuote(page, reason, viewport, verifyUnmount) {
     animations: 'disabled',
     caret: 'hide',
   })
-  const commands = [[121, 1]]
   if (reason === 'ready') {
     await confirm.press('Enter')
     commands.push([122, 1, 60])
+  }
+  if (reason === 'ready' || reason === 'pending') {
     await page.evaluate(() => window.quoteFixture.finish())
   } else {
     await cancel.click()

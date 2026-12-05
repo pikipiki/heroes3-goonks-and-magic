@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 1 111 tests Vitest, 240 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-05. 1 112 tests Vitest, 240 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 524 lignes sur 530 et 1 747 branches sur 2 155. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-03, P01-05 et P01-09. L’équipement, la reprise et l’inspection de combat sont vérifiés sur le paquet. Les **96 paires du compagnon** et les **80 paires de la bibliothèque** passent localement. Les interactions de copie sont vérifiées dans le comparateur de bibliothèque. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
+| Lot en cours | P01-03, P01-05 et P01-09. **112 paires de devis** et **32 paires de démarrage temporaire** sont identiques localement. Le parcours d’achat d’évolutions passe sur le paquet dans les deux navigateurs. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
 | Responsable actif | Codex, 5 décembre 2026, P01-03, P01-05, P01-09 et B00 |
-| Prochaine action | Suivre [le workflow de `b8c94b1f`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47570224642) après la validation Linux de la bibliothèque. Vérifier la construction et le prochain workflow après intégration du compagnon. Poursuivre la couverture des cinq sources frontend partielles et le cycle de vie des messages de démarrage |
+| Prochaine action | Vérifier les devis et la construction sous Linux après [l’échec de `b8c94b1f`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47570224642), puis suivre l’exécution des contrôles empaquetés et la publication GitHub Pages. Poursuivre la caractérisation du chargement d’une nouvelle partie et des cinq sources frontend partielles |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

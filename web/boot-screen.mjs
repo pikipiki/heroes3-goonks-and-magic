@@ -6,10 +6,6 @@ export const TEMPORARY_STARTUP_BYTES=405*1024*1024;
 export const temporaryProgress=(bytes,expected=TEMPORARY_STARTUP_BYTES)=>Math.min(99,Math.floor(bytes/expected*100));
 export function createTemporaryBoot(status){
  status.setAttribute('data-temporary-boot','');
- const readyStatus=createUIElement('div');
- readyStatus.className='temporary-boot-ready';
- readyStatus.setAttribute('role','status');
- document.body.append(readyStatus);
  let failed=false,finished=false,bar=null,detail=null,loaded=0,expected=TEMPORARY_STARTUP_BYTES;
  let stageOne=true;
  const monitor=setInterval(()=>{if(stageOne){const download=globalThis.goonkEngineProgress;detail.textContent=download?formatBytes(download.loaded)+' / '+formatBytes(download.total)+' · Engine data':'Downloading and compiling the engine…';}},500);
@@ -49,9 +45,14 @@ export function createTemporaryBoot(status){
    render();
   },
   ready(){
+   if(finished)return;
    finished=true;clearInterval(monitor);clearTimeout(watchdog);
    if(bar){bar.value=100;detail.textContent='100 % · '+formatBytes(loaded)+' téléchargés';}
+   const readyStatus=createUIElement('div');
+   readyStatus.className='temporary-boot-ready';
+   readyStatus.setAttribute('role','status');
    readyStatus.textContent='✓ Jeu chargé — prêt à jouer';
+   document.body.append(readyStatus);
    // Startup feedback must not cover the controls once play has begun.
    const dismiss=()=>{clearTimeout(timer);globalThis.removeEventListener?.('goonk-state',playing);readyStatus.remove();};
    const playing=event=>{if(event.detail?.mode&&!['menu','lobby'].includes(event.detail.mode))dismiss();};
