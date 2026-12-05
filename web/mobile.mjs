@@ -544,11 +544,6 @@ function mount(){
    command(14);
    return;
   }
-  if(ui==='battle-reuse-spell'){
-   if(canCancelSpell(state)||!battleCapabilities(effectiveBattle()).magic||!state.heroHasSpellbook||state.heroCanCast===false)return;
-   if(spellbook.reuseLast(state))command(14);
-   return;
-  }
   if(ui==='cast-creature-ability'||ui==='cast-hero-spell'){if(!battleCapabilities(effectiveBattle()).magic)return;closeSheet();command(14,ui==='cast-creature-ability'?1:0);return;}
   if(ui==='battle-auto'){if(canCancelSpell(state)){cancelSpell(44,1);return;}if(!battleTeamCapabilities(state).auto||pendingAuto!==null)return;autocombat.request(state,!state.autoCombat);return;}
   if(ui==='battle-retreat'||ui==='native-retreat'){if(canCancelSpell(state)&&state.canRetreat===true){cancelSpell(38);return;}if(!battleCapabilities(effectiveBattle()).combatReady||state.canRetreat===false)return;closeSheet();command(38);return;}

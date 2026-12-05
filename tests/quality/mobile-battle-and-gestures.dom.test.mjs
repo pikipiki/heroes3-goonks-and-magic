@@ -188,7 +188,6 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
     env,
   )
   fireDynamicButton('battle-magic')
-  fireDynamicButton('battle-reuse-spell')
   fireDynamicButton('cast-creature-ability')
   fireDynamicButton('cast-hero-spell')
   fireDynamicButton('cast-from-sheet')
