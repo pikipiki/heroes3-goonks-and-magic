@@ -6,17 +6,23 @@ import {
   assertCampaignMediaScreen,
   routeCampaignMedia,
 } from './campaign-media-screen-cases.mjs'
+import {
+  troopManagementScreenCases,
+  assertTroopManagementScreen,
+} from './troop-management-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   campaigns: campaignScreenCases,
   'campaign-media': campaignMediaScreenCases,
+  'troop-management': troopManagementScreenCases,
 }
 
 const supplementalAssertions = new Map([
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
+  ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
 ])
 
 export function isSupplementalScreen(screen) {

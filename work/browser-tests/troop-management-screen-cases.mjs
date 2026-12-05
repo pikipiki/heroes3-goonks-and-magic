@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict'
+
+const heroId = 1
+const unit = {
+  id: 0,
+  name: 'Pikeman',
+  count: 15,
+  attack: 4,
+  defense: 5,
+  damageMin: 1,
+  damageMax: 3,
+  health: 10,
+  speed: 4,
+  canDismiss: true,
+}
+const hero = {
+  mode: 'hero',
+  heroWindow: {
+    id: heroId,
+    name: 'Sylvia',
+    owned: true,
+    level: 1,
+    className: 'Knight',
+    mana: 10,
+    manaLimit: 20,
+    primarySkills: [2, 2, 1, 1],
+    slots: [],
+  },
+  armies: [
+    {
+      id: heroId,
+      name: 'Sylvia',
+      needsLastStack: true,
+      slots: [unit, { ...unit, id: 2, name: 'Archer', count: 3 }],
+    },
+  ],
+  troopDeployment: {
+    heroId,
+    revision: 21,
+    origin: [5, 5],
+    troops: [{ slot: 0, name: 'Pikeman', count: 15, maximum: 14 }],
+    targets: [
+      { direction: 0, x: 5, y: 4, available: true },
+      { direction: 1, x: 6, y: 4, available: false },
+    ],
+  },
+}
+
+export const troopManagementScreenCases = [
+  'hero-troop-actions',
+  'hero-troop-dismiss',
+  'hero-troop-deploy',
+  'hero-troop-deploy-ready',
+].map((screen) => [
+  screen,
+  hero,
+  '[data-hero-tab=army]',
+  '[data-army-slot="0"] .hero-army-slot-name',
+])
+
+export async function assertTroopManagementScreen(page, screen, language) {
+  const manage = page.locator('[data-hero-manage-troops]')
+  if (!(await manage.isVisible())) {
+    await page
+      .locator('.hero-army-dock-tools .ui-overflow-trigger')
+      .press('Enter')
+  }
+  await manage.tap()
+  const actions = page.locator('.troop-actions-page')
+  await actions
+    .getByRole('heading', {
+      name: language === 'fr' ? 'Gérer la troupe' : 'Manage troop',
+      exact: true,
+    })
+    .waitFor()
+  const leave = actions.locator('[data-troop-action=leave]')
+  const dismiss = actions.locator('[data-troop-action=dismiss]')
+  assert(await leave.isEnabled())
+  assert(await dismiss.isEnabled())
+
+  if (screen.startsWith('hero-troop-deploy')) {
+    await leave.press('Enter')
+    const deployment = page.locator('.troop-deployment-page')
+    await deployment
+      .getByRole('heading', {
+        name: language === 'fr' ? 'Laisser une troupe' : 'Leave troops',
+        exact: true,
+      })
+      .waitFor()
+    await actions.waitFor({ state: 'hidden' })
+    assert(await deployment.locator('[data-deploy-direction="1"]').isDisabled())
+    const confirm = deployment.locator('[data-deploy-confirm]')
+    assert(await confirm.isDisabled())
+    if (screen === 'hero-troop-deploy-ready') {
+      await deployment.locator('[data-deploy-direction="0"]').press('Enter')
+      assert(await confirm.isEnabled())
+    }
+    await focusPanel(page, deployment, '[data-deploy-count]')
+  } else {
+    if (screen === 'hero-troop-dismiss') {
+      await dismiss.press('Enter')
+      assert(await actions.locator('[data-troop-action=confirm]').isEnabled())
+    }
+    await focusPanel(page, actions, 'header [data-ui-header-close]')
+  }
+  assert.equal(
+    await page.evaluate(() =>
+      calls.some(([command]) => command === 110 || command === 113),
+    ),
+    false,
+  )
+}
+
+async function focusPanel(page, panel, selector) {
+  await page.mouse.move(2, 2)
+  await page.keyboard.press('Tab')
+  await panel.locator(selector).focus()
+  await panel.evaluate(async (element) => {
+    const finite = element
+      .getAnimations({ subtree: true })
+      .filter((animation) =>
+        Number.isFinite(animation.effect?.getComputedTiming().endTime),
+      )
+    await Promise.allSettled(finite.map((animation) => animation.finished))
+  })
+}

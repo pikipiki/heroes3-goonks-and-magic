@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import {
+  emptyStack,
   guardedGarrisonExchange,
   heroExchangeState,
   mountExchange,
@@ -56,5 +57,52 @@ it('reorders a locked garrison internally without donating its creatures', () =>
   exchange.update(updated)
   expect(slot(0, 1).textContent).toContain('Piquiers')
   expect(slot(1, 0).textContent).toContain('Archers')
+  expect(command).toHaveBeenCalledOnce()
+})
+
+it('allows a donation when an allied army makes room without swapping its units', () => {
+  const state = heroExchangeState()
+  state.heroExchange.heroes[0].army.slots[1] = {
+    id: 8,
+    name: 'Archer',
+    count: 2,
+  }
+  const ally = state.heroExchange.heroes[1]
+  ally.owned = false
+  ally.army.slots = Array.from({ length: 7 }, (unused, index) => ({
+    id: index + 2,
+    name: `Allied unit ${index + 1}`,
+    count: 3,
+  }))
+  const { click, command, exchange, select, slot } = mountExchange(state, 'fr')
+  click('[data-exchange-tab="troops"]')
+  slot(0, 0).click()
+  expect(slot(1, 0).disabled).toBe(true)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Aucun emplacement compatible chez l’autre héros.',
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  const vacancy = structuredClone(state)
+  vacancy.heroExchange.heroes[1].army.slots[6] = emptyStack()
+  exchange.update(vacancy)
+  expect(slot(1, 0).disabled).toBe(true)
+  expect(slot(1, 6).disabled).toBe(false)
+  slot(1, 6).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Les créatures vont rejoindre l’autre héros.',
+  )
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 6, 6, 1)
+
+  const accepted = structuredClone(vacancy)
+  accepted.heroExchange.heroes[1].army.slots[6] =
+    accepted.heroExchange.heroes[0].army.slots[0]
+  accepted.heroExchange.heroes[0].army.slots[0] = emptyStack()
+  exchange.update(accepted)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfert terminé.',
+  )
+  expect(slot(0, 1).textContent).toContain('Archer')
   expect(command).toHaveBeenCalledOnce()
 })

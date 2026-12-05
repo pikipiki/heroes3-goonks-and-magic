@@ -75,7 +75,7 @@ if (
   (suite !== 'gameplay' && !Object.hasOwn(supplementalScreenSuites, suite))
 ) {
   throw new Error(
-    'Usage: compare-screen-matrix.mjs <reference checkout> <output> [gameplay|construction|campaigns|campaign-media]',
+    `Usage: compare-screen-matrix.mjs <reference checkout> <output> [${['gameplay', ...Object.keys(supplementalScreenSuites)].join('|')}]`,
   )
 }
 const screens =
