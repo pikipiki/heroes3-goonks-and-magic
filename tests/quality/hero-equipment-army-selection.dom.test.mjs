@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import {
   armyState,
   mountEquipment,
@@ -6,6 +7,35 @@ import {
 } from './hero-equipment-variant-fixtures.mjs'
 
 const single = { id: 2, name: 'Archer', count: 1 }
+
+it('keeps focus and split quantity when the army is rebuilt in French', () => {
+  const { panel, equipment, command, tab } = mountEquipment('en')
+  const selectedSlot = () => panel.querySelector('[data-army-slot="0"]')
+  const splitAmount = () => panel.querySelector('#hero-army-split-num')
+  const initial = armyState([pikemen, single])
+  equipment.update(initial)
+  tab('army')
+  selectedSlot().click()
+  panel.querySelector('#hero-army-split').click()
+  splitAmount().value = '3'
+  splitAmount().dispatchEvent(new Event('input', { bubbles: true }))
+  selectedSlot().focus()
+
+  localeSession.language = 'fr'
+  equipment.update({
+    ...initial,
+    heroWindow: { ...initial.heroWindow, mana: 6 },
+  })
+
+  expect(panel.querySelector('[data-hero-manage-troops]').textContent).toBe(
+    'Gérer la troupe',
+  )
+  expect(panel.querySelector('#hero-army-split').checked).toBe(true)
+  expect(document.activeElement).toBe(selectedSlot())
+  expect(splitAmount().value).toBe('3')
+  panel.querySelector('[data-army-slot="2"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 2, 3)
+})
 
 it('updates army slots in place and keeps troop management on the selection', () => {
   const onManage = vi.fn()
