@@ -7,7 +7,16 @@ import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
-const mobileScreens = ['settings', 'cheats', 'storage', 'storage-blocked']
+const mobileScreens = [
+  'settings',
+  'cheats',
+  'storage',
+  'storage-blocked',
+  'tavern',
+  'spellbook-combat',
+  'spellbook-adventure',
+  'spellbook-readonly',
+]
 const formats = {
   phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
   tablet: { widths: [820, 1180], screens: mobileScreens },

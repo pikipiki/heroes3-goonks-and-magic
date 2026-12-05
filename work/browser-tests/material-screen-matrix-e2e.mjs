@@ -210,14 +210,23 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
   }
   if(stableMenu){
+   if(entry[0]==='tavern')await p.locator('.mobile-tavern').waitFor({state:'visible'});
+   if(entry[0].startsWith('spellbook-'))await p.locator('.mobile-spellbook').waitFor({state:'visible'});
+   const activeHeading=p.locator('.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible').last();
+   const hasActiveHeading=await activeHeading.count()>0;
+   if(hasActiveHeading){
+    await activeHeading.evaluate(heading=>{heading.tabIndex=-1;});
+    await activeHeading.click();
+    await activeHeading.evaluate(heading=>heading.focus({preventScroll:true}));
+   }
    await p.mouse.move(0,0);
-   await p.evaluate(async()=>{
+   await p.evaluate(async focusedHeading=>{
     const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
     window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));
-    document.activeElement?.blur();
     await document.fonts.ready;
+    if(!focusedHeading)document.activeElement?.blur();
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   });
+   },hasActiveHeading);
   }
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
