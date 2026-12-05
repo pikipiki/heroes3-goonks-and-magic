@@ -59,10 +59,14 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
  const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');root.querySelector('.mobile-play').append(panel);panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0};
  const switchView=value=>{classic=value;root.dataset.heroView=value?'classic':'mobile';panel.hidden=classic||state.mode!=='hero';onViewChange();};
  const slots=()=>tab==='worn'?state.heroWindow?.slots||[]:tab==='backpack'?state.heroWindow?.backpack||[]:[];
+ function findHeroArmy(hero=state.heroWindow||{}){
+  const armies=state.armies||[];
+  const byId=Number.isInteger(hero.id)?armies.find(army=>army.id===hero.id):undefined;
+  return byId||armies.find(army=>army.name===hero.name)||armies[0];
+ }
  function openCreatureDetails(slot){
   if(slot===null||slot===undefined)return;
-  const hero=state.heroWindow||{};
-  const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+  const heroArmy=findHeroArmy();
   if(heroArmy)command?.(41, heroArmy.id, slot);
  }
  function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot===14&&getLanguage()==='fr'?'Munitions':label;return `<button class="hero-artifact-slot${picked&&a.allowed?' can-receive':''}" data-hero-slot="${a.slot}" aria-pressed="${a.slot===selected}" ${picked&&!a.allowed?'disabled':''} aria-label="${esc(label+': '+(a.name||'Empty'))}" title="${esc(label+': '+(a.name||'Empty'))}"><small>${caption}${a.locked?' · Locked':''}</small>${a.name?`<canvas width="64" height="64" data-artifact-icon="${a.icon}" aria-hidden="true"></canvas><strong>${esc(a.name)}</strong>`:'<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'}</button>`;}
@@ -119,7 +123,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   const fr=getLanguage()==='fr';
   const backpack=tab==='backpack',skills=tab==='skills',isArmy=tab==='army',isHenchman=tab==='henchman';
   const bagCount=hero.backpack?.filter(a=>a.name).length||0;
-  const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+  const heroArmy=findHeroArmy(hero);
   const armySlots=heroArmy?.slots||[];
   const armyCount=armySlots.filter(s=>s&&s.count>0).length;
   const selectedUnit=Number.isInteger(selectedArmySlot)?armySlots[selectedArmySlot]:null;panel.dataset.armySelected=String(!!selectedUnit);
@@ -247,8 +251,8 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   }
   if(button.hasAttribute('data-hero-combine')){if(Number.isInteger(selected)&&!state.heroWindow?.picked){button.disabled=true;command(111,state.heroWindow.id,selected,Number(button.dataset.heroCombine));}return;}
   if(button.hasAttribute('data-hero-source-rebalance')){command(102,state.heroWindow.id);notify(getLanguage()==='fr'?'Actualisation des bonus demandée.':'Artifact refresh requested.');return;}
-  if(button.hasAttribute('data-hero-upgrade-all')){const army=(state.armies||[]).find(a=>a.id===state.heroWindow?.id)||state.armies?.[0];if(army)onUpgradeAll(army.id);return;}
-  if(button.hasAttribute('data-hero-manage-troops')){const hero=state.heroWindow||{};const army=(state.armies||[]).find(a=>a.id===hero.id)||state.armies?.[0];if(army&&selectedArmySlot!==null)onManage(army.id,selectedArmySlot);return;}
+  if(button.hasAttribute('data-hero-upgrade-all')){const army=findHeroArmy();if(army)onUpgradeAll(army.id);return;}
+  if(button.hasAttribute('data-hero-manage-troops')){const army=findHeroArmy();if(army&&selectedArmySlot!==null)onManage(army.id,selectedArmySlot);return;}
   if(button.hasAttribute('data-hero-troop-equipment')){troopEquipment.show(selectedArmySlot);return;}
   if(button.hasAttribute('data-hero-commander')){command(85);return;}
   if(button.hasAttribute('data-hero-classic')){switchView(true);return;}
@@ -256,8 +260,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   if(button.dataset.heroTab){tab=button.dataset.heroTab;selected=null;selectedArmySlot=null;splitActive=false;render();return;}
   if(button.dataset.heroSplitDelta!==undefined){
    const delta=Number(button.dataset.heroSplitDelta);
-   const hero=state.heroWindow||{};
-   const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+   const heroArmy=findHeroArmy();
    const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
    if(selUnit&&selUnit.count>1){
     splitAmount=Math.max(1,Math.min(selUnit.count-1,splitAmount+delta));
@@ -274,7 +277,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   if(button.dataset.armySlot!==undefined){
    const slot=Number(button.dataset.armySlot);
    const hero=state.heroWindow||{};
-   const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+   const heroArmy=findHeroArmy(hero);
    if(!heroArmy)return;
    const unit=heroArmy.slots?.[slot]||null;
    if(unit&&event.target.closest('.hero-army-slot-art')){selectedArmySlot=slot;openCreatureDetails(slot);return;}
@@ -327,8 +330,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
  panel.addEventListener('input',event=>{
   if(event.target.id==='hero-army-split-num'){
    const val=Number(event.target.value);
-   const hero=state.heroWindow||{};
-   const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+   const heroArmy=findHeroArmy();
    const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
    if(selUnit&&Number.isInteger(val)&&val>=1&&val<selUnit.count){
     splitAmount=val;
@@ -338,8 +340,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
  panel.addEventListener('change',event=>{
   if(event.target.id==='hero-army-split'){
    splitActive=event.target.checked;
-   const hero=state.heroWindow||{};
-   const heroArmy=(state.armies||[]).find(a=>(Number.isInteger(hero.id)&&a.id===hero.id)||a.name===hero.name)||(state.armies||[])[0];
+   const heroArmy=findHeroArmy();
    const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
    if(selUnit)splitAmount=Math.max(1,Math.floor(selUnit.count/2));
    render();

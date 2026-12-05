@@ -242,7 +242,8 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
 })
 
 it('splits the named hero’s army when an older native snapshot omits the hero ID', () => {
-  const { panel, equipment, command } = setupArmyEquipment()
+  const { panel, equipment, command, onManage, onUpgradeAll } =
+    setupArmyEquipment()
   equipment.showArmy()
   equipment.update({
     mode: 'hero',
@@ -258,7 +259,11 @@ it('splits the named hero’s army when an older native snapshot omits the hero 
     ],
   })
 
+  panel.querySelector('[data-hero-upgrade-all]').click()
+  expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(12)
   panel.querySelector('[data-army-slot="0"]').click()
+  panel.querySelector('[data-hero-manage-troops]').click()
+  expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
   panel.querySelector('#hero-army-split').click()
   panel.querySelector('[data-hero-split-delta="1"]').click()
   const quantity = panel.querySelector('#hero-army-split-num')

@@ -224,3 +224,32 @@ it('renders the hire army in French and queues one henchman action per revision'
     true,
   )
 })
+
+it('prefers the native hero ID when another army has the same name', () => {
+  const onManage = vi.fn()
+  const onUpgradeAll = vi.fn()
+  const { panel, equipment, command } = mountEquipment('en', {
+    onManage,
+    onUpgradeAll,
+  })
+  equipment.showArmy()
+  equipment.update({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 12, name: 'Orrin', owned: true },
+    armies: [
+      { id: 5, name: 'Orrin', slots: [{ id: 1, name: 'Pikeman', count: 2 }] },
+      { id: 12, name: 'Orrin', slots: [{ id: 2, name: 'Archer', count: 4 }] },
+    ],
+  })
+
+  const slot = panel.querySelector('[data-army-slot="0"]')
+  expect(slot.getAttribute('aria-label')).toBe('Archer × 4')
+  panel.querySelector('[data-hero-upgrade-all]').click()
+  expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(12)
+  slot.click()
+  panel.querySelector('[data-hero-manage-troops]').click()
+  expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
+  panel.querySelector('[data-hero-army-details]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
+})
