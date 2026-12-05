@@ -75,32 +75,45 @@ it.each([
   },
 )
 
-it('allows confirming an exchange when creatures remain in the waiting army', () => {
-  const { menu, state } = joiningExchange()
-  const archer = { ...pikeman, id: 8, name: 'Archer', count: 2 }
-  const [waiting, recipient] = state.heroExchange.heroes
-  recipient.army.slots[0] = archer
-  menu.exchange.update(state)
-  menu.slot(0, 0).click()
-  menu.slot(1, 0).click()
-  expect(menu.select('.exchange-summary').textContent).toContain('échangées')
-  menu.click('[data-exchange-confirm]')
-  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
-    94,
-    0,
-    0,
-    0,
-    6,
-    pikeman.id,
-  )
-  waiting.army.slots[0] = archer
-  recipient.army.slots[0] = pikemen(6)
-  menu.exchange.update(state)
-  expect(menu.select('[data-exchange-skip]')).toBeNull()
-  expect(menu.slot(0, 0).textContent).toContain('Archer')
-  menu.click('[data-exchange-commit-joined]')
-  expect(menu.command).toHaveBeenLastCalledWith(1)
-})
+it.each([
+  ['fr', 'Les deux troupes vont être échangées.', 'Échange effectué.'],
+  ['en', 'Both units will swap places.', 'Swap done.'],
+])(
+  'confirms an exchange with creatures remaining in %s',
+  (language, swapMessage, finishMessage) => {
+    const { menu, state } = joiningExchange(language)
+    const archer = { ...pikeman, id: 8, name: 'Archer', count: 2 }
+    const [waiting, recipient] = state.heroExchange.heroes
+    recipient.army.slots[0] = archer
+    menu.exchange.update(state)
+    menu.slot(0, 0).click()
+    menu.slot(1, 0).click()
+    expect(menu.select('.exchange-summary').textContent).toContain(swapMessage)
+    menu.click('[data-exchange-confirm]')
+    expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+      94,
+      0,
+      0,
+      0,
+      6,
+      pikeman.id,
+    )
+    waiting.army.slots[0] = archer
+    recipient.army.slots[0] = pikemen(6)
+    menu.exchange.update(state)
+    expect(menu.select('[data-exchange-skip]')).toBeNull()
+    expect(menu.slot(0, 0).textContent).toContain('Archer')
+    menu.slot(0, 0).click()
+    menu.slot(0, 0).click()
+    expect(menu.select('.exchange-summary').textContent).toContain(
+      finishMessage,
+    )
+    menu.click('[data-exchange-commit-joined]')
+    menu.click('[data-exchange-commit-joined]')
+    expect(menu.command).toHaveBeenCalledTimes(2)
+    expect(menu.command).toHaveBeenNthCalledWith(2, 1)
+  },
+)
 
 it('preselects the recommended slot and still requires explicit confirmation', () => {
   const { menu } = joiningExchange()

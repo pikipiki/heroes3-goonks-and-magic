@@ -81,7 +81,7 @@ jobs:
         run: |
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
           node work/browser-tests/wog-options-stability-e2e.mjs
-      - name: Compare game menu, tavern and spellbook screenshots
+      - name: Compare game menu, tavern, spellbook and hero exchange screenshots
         timeout-minutes: 8
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f

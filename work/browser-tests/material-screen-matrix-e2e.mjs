@@ -212,6 +212,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   if(stableMenu){
    if(entry[0]==='tavern')await p.locator('.mobile-tavern').waitFor({state:'visible'});
    if(entry[0].startsWith('spellbook-'))await p.locator('.mobile-spellbook').waitFor({state:'visible'});
+   if(entry[0]==='exchange')await p.locator('.hero-exchange-page').waitFor({state:'visible'});
    const activeHeading=p.locator('.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible').last();
    const hasActiveHeading=await activeHeading.count()>0;
    if(hasActiveHeading){
