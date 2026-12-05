@@ -3835,11 +3835,8 @@
     }
   },
   "web/scenario-filters.mjs": {
-    "goonk/no-hidden-native-markup": {
-      "count": 1
-    },
     "goonk/no-hidden-native-ui": {
-      "count": 4
+      "count": 3
     },
     "id-length": {
       "count": 5

@@ -55,8 +55,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   const catalogues = new Map();
   const loadingCatalogues = new Map();
   let loadingPicker = false;
-  const filters = mountScenarioFilters(picker);
-  picker.querySelector('[data-filter-reset]').dataset.nativeClick = '';
+  const filters = mountScenarioFilters(picker, { nativeResetClick: true });
   picker.querySelector('header button').setAttribute('aria-label', t('Close map picker', 'Fermer le choix de carte'));
   picker.querySelector('footer button').textContent = t('← Back', '← Retour');
   picker.querySelector('.lobby-picker-search span').textContent = t('Search maps', 'Chercher une carte');

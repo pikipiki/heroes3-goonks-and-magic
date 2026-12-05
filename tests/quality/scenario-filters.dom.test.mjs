@@ -85,7 +85,7 @@ it('builds sorted filter options for the scenario catalogue', () => {
   expect(root.querySelector('[data-ui-accordion-label]').textContent).toBe(
     'Filters',
   )
-  expect(root.querySelector('[data-filter-reset]').hidden).toBe(true)
+  expect(root.querySelector('[data-filter-reset]')).toBeNull()
   expect(root.querySelector('.lobby-picker-empty').hidden).toBe(true)
   expect(compositions).toEqual([1])
   expect(filters.compositionFiltered).toBe(false)
@@ -98,17 +98,21 @@ it('filters maps by search text and resets every filter', () => {
   search.dispatchEvent(new Event('input'))
   expect(visibleNames(root)).toEqual(['Île Étoilée'])
   expect(root.querySelector('[role=status]').textContent).toBe('1 map')
-  expect(root.querySelector('[data-filter-reset]').hidden).toBe(false)
+  const reset = root.querySelector('[data-filter-reset]')
+  expect(reset).not.toBeNull()
   search.value = ''
 
   choose('faction', 'fixed')
+  expect(root.querySelector('[data-filter-reset]')).toBe(reset)
   expect(visibleNames(root)).toEqual(['Grand Désert'])
   const summary = root.querySelector('[data-ui-accordion-summary]')
   const focus = vi.spyOn(summary, 'focus')
   root.querySelector('[data-filter-reset]').click()
   expect(focus).toHaveBeenCalledWith({ preventScroll: true })
   expect(visibleNames(root)).toHaveLength(5)
+  expect(root.querySelector('[data-filter-reset]')).toBeNull()
   choose('faction', 'fixed')
+  expect(root.querySelector('[data-filter-reset]')).not.toBe(reset)
   filters.reset()
   expect(field('faction').value).toBe('')
 })
@@ -176,12 +180,13 @@ it('keeps a still valid selection, translates labels and disables the panel', ()
   expect(root.querySelector('.lobby-picker-empty').textContent).toBe(
     'Aucune carte ne correspond à ces filtres.',
   )
-  expect(root.querySelector('[data-filter-reset]').textContent).toBe(
-    'Réinitialiser',
-  )
+  expect(root.querySelector('[data-filter-reset]')).toBeNull()
   filters.update(maps, { french: true })
   expect(root.querySelector('[role=status]').textContent).toBe('2 cartes')
   choose('size', 'M')
+  expect(root.querySelector('[data-filter-reset]').textContent).toBe(
+    'Réinitialiser',
+  )
   expect(root.querySelector('[data-ui-accordion-label]').textContent).toBe(
     'Filtres (1)',
   )
@@ -195,6 +200,7 @@ it('keeps a still valid selection, translates labels and disables the panel', ()
   expect(disclosure.open).toBe(false)
   expect(field('size').value).toBe('')
   expect(root.querySelector('input[type=search]').value).toBe('')
+  expect(root.querySelector('[data-filter-reset]')).toBeNull()
   filters.clear()
   expect(visibleNames(root)).toEqual(['One', 'Two'])
 })

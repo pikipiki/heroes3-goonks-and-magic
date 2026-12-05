@@ -1,10 +1,10 @@
-import {createMaterialSelects,renderMarkup} from './ui/material-components.mjs';
+import {createMaterialSelects,createUIElement,renderMarkup} from './ui/material-components.mjs';
 import {scenarioSize} from './scenario-details.mjs';
 
 const standardSizes = ['S', 'M', 'L', 'XL', 'H', 'XH', 'G'];
 const searchKey = text => text.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
-export function mountScenarioFilters(root) {
+export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
   const search = root.querySelector('input[type=search]');
   const empty = root.querySelector('.lobby-picker-empty');
   const panel = document.createElement('div');
@@ -20,12 +20,12 @@ export function mountScenarioFilters(root) {
         <label><span></span><select data-filter="faction"></select></label>
       </div>
     </details>
-    <div class="scenario-filter-status"><span role="status"></span><button type="button" data-filter-reset hidden></button></div>`);
+    <div class="scenario-filter-status"><span role="status"></span></div>`);
   search.closest('label').after(panel);
   const disclosure = panel.querySelector('[data-ui-accordion]');
   const summary = panel.querySelector('[data-ui-accordion-summary]');
   const count = panel.querySelector('[role=status]');
-  const reset = panel.querySelector('[data-filter-reset]');
+  const status = count.parentElement;
   const size = panel.querySelector('[data-filter=size]');
   const players = panel.querySelector('[data-filter=players]');
   const humans = panel.querySelector('[data-filter=humans]');
@@ -34,7 +34,7 @@ export function mountScenarioFilters(root) {
   const fields = [...panel.querySelectorAll('select')];
   const selects = createMaterialSelects(panel);
   const countsFor = map => map.humanCounts ?? (Number.isInteger(map.humans) ? [map.humans] : []);
-  let rows = [], fr = false;
+  let rows = [], fr = false, reset = null;
   const t = (en, french) => fr ? french : en;
 
   function apply() {
@@ -58,7 +58,20 @@ export function mountScenarioFilters(root) {
     summary.querySelector('[data-ui-accordion-label]').textContent = t('Filters', 'Filtres') + (active ? ` (${active})` : '');
     count.textContent = fr ? `${visible} ${visible === 1 ? 'carte' : 'cartes'}` : `${visible} ${visible === 1 ? 'map' : 'maps'}`;
     empty.hidden = visible > 0;
-    reset.hidden = !active && !query;
+    if (active || query) {
+      if (!reset) {
+        reset = createUIElement('button');
+        reset.dataset.filterReset = '';
+        if (nativeResetClick) reset.dataset.nativeClick = '';
+        reset.addEventListener('click', resetFilters);
+        status.append(reset);
+      }
+      const label = t('Reset', 'Réinitialiser');
+      if (reset.textContent !== label) reset.textContent = label;
+    } else if (reset) {
+      reset.remove();
+      reset = null;
+    }
   }
 
   function matchingHumans(map) {
@@ -91,7 +104,6 @@ export function mountScenarioFilters(root) {
     clear();
     summary.focus({preventScroll: true});
   }
-  reset.addEventListener('click', resetFilters);
   search.addEventListener('input', apply);
   panel.addEventListener('change', apply);
 
@@ -120,7 +132,6 @@ export function mountScenarioFilters(root) {
         countOptions(rows.flatMap(({map}) => countsFor(map).map(value => map.players - value))));
       setOptions(faction, t('Faction', 'Faction'), [['choice', t('Choice', 'Au choix')], ['fixed', t('Fixed', 'Imposée')]]);
       empty.textContent = t('No maps match your filters.', 'Aucune carte ne correspond à ces filtres.');
-      reset.textContent = t('Reset', 'Réinitialiser');
       apply();
     },
   };

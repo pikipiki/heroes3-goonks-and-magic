@@ -241,6 +241,7 @@ it('opens map picker, filters compositions, handles partial failures and delegat
 
   view.activate(mapButton)
   const resetButton = picker.querySelector('[data-filter-reset]')
+  expect(resetButton?.hasAttribute('data-native-click')).toBe(true)
   view.activate(resetButton)
   const sameChoice = picker.querySelector('[data-choice-value="beta-3"]')
   view.activate(sameChoice)
