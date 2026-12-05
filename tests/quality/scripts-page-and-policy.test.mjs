@@ -8,6 +8,7 @@ import { renderPage } from '../../scripts/page.mjs'
 import {
   applyScriptPolicy,
   authorizeExternalScripts,
+  bundledScriptSources,
   inlineScriptHashes,
   scriptPolicy,
 } from '../../scripts/script-policy.mjs'
@@ -143,6 +144,60 @@ it('renders game page with default, relay and hosted endpoints and validates unt
   process.env.GOONK_HOSTED_POOL_ENDPOINT =
     'http://evil.example/hosted/turn-notifications'
   expect(() => renderPage(dir)).toThrow(/dedicated match creation/)
+})
+
+const netlifyContext = {
+  NETLIFY: 'true',
+  CONTEXT: 'deploy-preview',
+  REVIEW_ID: '12',
+  DEPLOY_ID: '5b243e66dd6a547b4fee73ae',
+}
+const netlifyDomain = 'heroes3-goonks-and-magic.netlify.app'
+const bundledFiles = ['hosting-bootstrap.mjs', 'vcmiclient.demo.js']
+
+it('allows the packaged scripts on both addresses of the current Deploy Preview', () => {
+  const sources = bundledScriptSources(bundledFiles, netlifyContext)
+  for (const prefix of ['deploy-preview-12', netlifyContext.DEPLOY_ID]) {
+    const origin = `https://${prefix}--${netlifyDomain}`
+    expect(sources.filter((source) => source.startsWith(origin))).toEqual([
+      `${origin}/web/`,
+      `${origin}/hosting-bootstrap.mjs`,
+      `${origin}/vcmiclient.demo.js`,
+    ])
+  }
+  expect(sources).not.toContain(`https://deploy-preview-12--${netlifyDomain}/`)
+})
+
+it('keeps production and non-Netlify builds limited to their configured paths', () => {
+  const standardSources = bundledScriptSources(bundledFiles, {})
+  expect(standardSources).toContain(`https://${netlifyDomain}/web/`)
+  expect(standardSources).toContain(
+    'https://pikipiki.github.io/heroes3-goonks-and-magic/web/',
+  )
+  expect(
+    bundledScriptSources(bundledFiles, {
+      ...netlifyContext,
+      CONTEXT: 'production',
+    }),
+  ).toEqual(standardSources)
+  expect(
+    bundledScriptSources(bundledFiles, {
+      ...netlifyContext,
+      NETLIFY: undefined,
+    }),
+  ).toEqual(standardSources)
+  expect(
+    bundledScriptSources(bundledFiles, {
+      ...netlifyContext,
+      REVIEW_ID: '12.example',
+      DEPLOY_ID: 'foreign-origin',
+    }),
+  ).toEqual(standardSources)
+  expect(
+    bundledScriptSources(bundledFiles, {
+      GOONK_TEST_ORIGIN: 'http://127.0.0.1:8000/local',
+    }),
+  ).toContain('http://127.0.0.1:8000/web/')
 })
 
 it('inlines boot screen, computes CSP script policies and versions runtime imports', () => {

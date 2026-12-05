@@ -279,3 +279,46 @@ it('waits for the second tap when preview-before-move is enabled', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
   setMapTwoClicks(false)
 })
+
+it('ends only the active turn and restores the map from the world view', () => {
+  const command = env.runtime._vcmiMobileCommand
+  sendState({ ...sampleMapState, turn: false }, env)
+  command.mockClear()
+  const endTurn = () => root.querySelector('[data-ui="endturn"]')
+  expect(endTurn().disabled).toBe(true)
+  endTurn().click()
+  expect(command).not.toHaveBeenCalled()
+
+  sendState({ ...sampleMapState, worldView: true }, env)
+  expect(endTurn().disabled).toBe(false)
+  root.querySelector('[data-ui="center"]').click()
+  endTurn().click()
+  expect(command.mock.calls).toEqual([
+    [87, 0, 0, 0, 0, 0],
+    [3, 0, 0, 0, 0, 0],
+  ])
+})
+
+it('centers directly on a single castle and waits for a choice when there are two', () => {
+  const command = env.runtime._vcmiMobileCommand
+  const centerTown = () => root.querySelector('[data-ui="center-town"]')
+  sendState({ ...sampleMapState, towns: [sampleMapState.towns[1]] }, env)
+  command.mockClear()
+  centerTown().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
+  expect(root.dataset.sheet).not.toBe('town-focus')
+
+  sendState(sampleMapState, env)
+  command.mockClear()
+  centerTown().click()
+  expect(root.dataset.sheet).toBe('town-focus')
+  expect(command).not.toHaveBeenCalled()
+  const towns = [...root.querySelectorAll('.sheet-body .mobile-card')]
+  expect(towns.map((town) => town.textContent)).toEqual([
+    'Steadwick',
+    'Brettonia',
+  ])
+  towns[1].click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
+  expect(root.dataset.sheet).not.toBe('town-focus')
+})
