@@ -257,3 +257,43 @@ it.each([
     ).toHaveBeenCalledExactlyOnceWith(14, 4, wall.hex, 0, 0, 0)
   },
 )
+
+it('waits for the native actor to start or stop queued auto combat', () => {
+  const ready = {
+    ...battle,
+    autoCombat: false,
+    manualControl: true,
+    canAutoCombat: true,
+  }
+  openBattle('landscape', {
+    ...ready,
+    canAct: false,
+    canAutoCombat: false,
+    canQueueAutoCombat: true,
+  })
+  const auto = () => root.querySelector('[data-ui="battle-auto"]')
+  const hint = () => root.querySelector('.battle-selection').textContent
+  const command = environment.runtime._vcmiMobileCommand
+
+  auto().click()
+  auto().click()
+  expect(command).not.toHaveBeenCalled()
+  expect(auto().getAttribute('aria-busy')).toBe('true')
+  expect(hint()).toContain('Autocombat dès que ta troupe peut jouer')
+
+  sendState(ready, environment)
+  expect(command).toHaveBeenCalledExactlyOnceWith(44, 1, 0, 0, 0, 0)
+  sendState({ ...ready, autoCombat: true }, environment)
+  expect(auto().getAttribute('aria-busy')).toBe('false')
+  expect(auto().getAttribute('aria-pressed')).toBe('true')
+
+  auto().click()
+  expect(command).toHaveBeenLastCalledWith(44, 0, 0, 0, 0, 0)
+  sendState({ ...ready, manualControl: false, canAct: false }, environment)
+  expect(auto().getAttribute('aria-busy')).toBe('false')
+  expect(hint()).toContain('Attente de ton prochain tour')
+  expect(root.querySelector('[data-ui="wait"]').disabled).toBe(true)
+  sendState(ready, environment)
+  expect(root.querySelector('[data-ui="wait"]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledTimes(2)
+})
