@@ -8,17 +8,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 938 tests, aperçu Netlify et retour depuis la vue classique du héros |
+| Mise à jour | 2026-12-05. 237 modules au seuil Vitest, 939 tests, sélection MUI et mesures natives du commandant |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **237 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 68 `scripts/*`, 3 `work/browser-tests/*`). Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,80 % des branches. `banks.mjs` reste lié à l’empreinte de l’inventaire ERA. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
-| Responsable actif | Codex, 5 décembre 2026, P01-09, vue classique du héros et vérification de publication |
+| Responsable actif | Codex, 5 décembre 2026, P01-09 et B00, contrôles MUI et envoi de sauvegarde à l’arrêt |
 | Prochaine action | Poursuivre la caractérisation du mobile, de l’équipement et des adaptateurs. Mesurer les personnages sur les surfaces résiduelles de G2. Vérifier les publications Pages sur les commits en attente |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Mesure des 172 modules frontend qualifiés ou en cours de **99,46 % des lignes et 94,86 % des branches**. Le seuil bloquant des **237 modules qualifiés** est à 100 %. Branches frontend, comparaisons de rendu et preview distante à terminer |
-| Backend | B00 en cours sur `9913342`. **48 tests** réussis sous Linux et Node 22, **100 % des lignes**, **94,79 % des branches et 93,36 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture des portes G1 à G5 |
+| Backend | B00 en cours sur `4d03b18`. **50 tests** réussis sous Linux et Node 22, **100 % des lignes**, **95,19 % des branches et 93,84 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 

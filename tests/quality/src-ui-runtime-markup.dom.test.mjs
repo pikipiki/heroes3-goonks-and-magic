@@ -194,3 +194,53 @@ it('renders tabs, split buttons, steppers, accordions and handles stable updates
   host.remove()
   await Promise.resolve()
 })
+
+it('retains the focused tab while native state changes the selected tab or action', () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  const applyNativeChoice = (choice) => {
+    renderMarkup(
+      host,
+      `<div data-ui-tabs>
+        <button type="button" data-action="army" aria-pressed="${choice === 'army'}">Army</button>
+        <button type="button" data-action="items" aria-pressed="${choice === 'items'}">Items</button>
+      </div>
+      <div data-ui-split-button data-menu-label="Pick">
+        <button type="button" data-confirm>Confirm</button>
+        <select id="native-choice">
+          <option value="army" ${choice === 'army' ? 'selected' : ''}>Army</option>
+          <option value="items" ${choice === 'items' ? 'selected' : ''}>Items</option>
+        </select>
+      </div>`,
+      { stable: true },
+    )
+  }
+  applyNativeChoice('army')
+  const army = host.querySelector('[data-action="army"]')
+  const items = host.querySelector('[data-action="items"]')
+  const hiddenValue = host.querySelector('#native-choice')
+  const chosen = vi.fn()
+  const confirmed = vi.fn()
+  hiddenValue.addEventListener('change', () => chosen(hiddenValue.value))
+  host
+    .querySelector('[data-confirm]')
+    .addEventListener('click', () => confirmed(hiddenValue.value))
+  expect(army.getAttribute('aria-selected')).toBe('true')
+
+  army.focus()
+  applyNativeChoice('items')
+  expect(host.querySelector('[data-action="army"]')).toBe(army)
+  expect(document.activeElement).toBe(army)
+  expect(items.getAttribute('aria-selected')).toBe('true')
+  expect(hiddenValue.value).toBe('items')
+  expect(chosen).not.toHaveBeenCalled()
+  host.querySelector('[data-confirm]').click()
+  expect(confirmed).toHaveBeenCalledExactlyOnceWith('items')
+
+  act(() => host.querySelector('.ui-split-button__toggle').click())
+  const menuItems = document.querySelectorAll('[role="menuitem"]')
+  expect(menuItems[1].classList.contains('Mui-selected')).toBe(true)
+  act(() => menuItems[0].click())
+  expect(chosen).toHaveBeenCalledExactlyOnceWith('army')
+  expect(hiddenValue.value).toBe('army')
+})
