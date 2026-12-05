@@ -228,6 +228,28 @@ jobs:
           name: hosted-flow-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-flow-comparison
           if-no-files-found: ignore
+      - name: Compare hosted deletion layouts
+        timeout-minutes: 8
+        env:
+          HOSTED_DELETE_REFERENCE: 3cfbb8a115e8e8585a12be7132aeb4f9616825ac
+        run: |
+          git fetch --no-tags --depth=1 origin "$HOSTED_DELETE_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-delete-reference.XXXXXX")"
+          git archive "$HOSTED_DELETE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
+      - name: Upload hosted deletion visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-delete-visual-comparison
+          path: ${{ runner.temp }}/goonk-hosted-delete-comparison
+          if-no-files-found: ignore
       - name: Compare session recovery layouts
         timeout-minutes: 8
         env:
