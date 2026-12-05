@@ -25,11 +25,10 @@ function mountGameMenu(){
   const toggle=createUIElement('button');toggle.id='game-menu-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Menu du jeu');
   const brand=document.querySelector('#mobile-app .mobile-brand');if(brand)brand.replaceWith(toggle);else document.body.append(toggle);
   const dialog=document.createElement('dialog');dialog.id='game-menu';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','game-menu-title');
-  renderMarkup(dialog,'<header><button data-menu="back" hidden>← Back</button><h2 id="game-menu-title">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><nav aria-label="Rubriques du menu"><button data-menu="hosted-match" hidden></button><button data-menu="settings">Réglages</button><button data-menu="cheats">Codes de triche</button><button data-menu="save" translate="no">Save</button><button data-menu="storage">Stockage du jeu</button><button data-menu="new-game" class="new-game-in-session">New game</button></nav><div class="game-menu-body"></div><footer class="game-menu-return"><button data-menu="back">Back</button></footer><p class="game-menu-status" role="status"></p>');
+  renderMarkup(dialog,'<header><h2 id="game-menu-title">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><nav aria-label="Rubriques du menu"><button data-menu="hosted-match" hidden></button><button data-menu="settings">Réglages</button><button data-menu="cheats">Codes de triche</button><button data-menu="save" translate="no">Save</button><button data-menu="storage">Stockage du jeu</button><button data-menu="new-game" class="new-game-in-session">New game</button></nav><div class="game-menu-body"></div><footer class="game-menu-return"><button data-menu="back">Back</button></footer><p class="game-menu-status" role="status"></p>');
   (document.querySelector('#mobile-viewport')||document.body).append(dialog);
   const onlineTurn=document.createElement('p');
-  onlineTurn.className='desktop-online-turn';onlineTurn.hidden=true;onlineTurn.setAttribute('role','status');
-  document.body.append(onlineTurn);
+  onlineTurn.className='desktop-online-turn';onlineTurn.setAttribute('role','status');
   const content=dialog.querySelector('.game-menu-body'),status=dialog.querySelector('.game-menu-status'),saveButton=dialog.querySelector('[data-menu=save]');
   content.addEventListener('change',event=>{if(event.target.matches('[data-map-one-click]')){setMapTwoClicks(!event.target.checked);}if(event.target.matches('[data-battle-one-click]'))setBattleOneClick(event.target.checked);if(event.target.matches('[data-spell-one-click]'))setSpellOneClick(event.target.checked);if(event.target.matches('[data-battle-loss-estimates]'))setBattleLossEstimates(event.target.checked);if(event.target.matches('[data-default-battle-view]'))setDefaultBattleView(event.target.value);});
   const command=(action,value=0,preview=0)=>window.Module?._vcmiMobileCommand?.(action,value,preview,0,0,0);
@@ -55,7 +54,7 @@ function mountGameMenu(){
     hostedEntry.hidden=Boolean(window.goonkMobileActive)||!window.goonkHostedAlerts||state.mode!=='menu';
     hostedEntry.textContent=hostedTitle;
     dialog.querySelector('nav [data-menu=cheats]').hidden=state.cheatsAllowed===false;
-    dialog.querySelector('.game-menu-return').hidden=tab==='home'||tab==='new-game'||tab==='cheats';dialog.dataset.page=tab;dialog.querySelector('nav').hidden=tab!=='home';dialog.querySelector('[data-menu=back]').hidden=true;dialog.querySelector('#game-menu-title').textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab];dialog.querySelector('[data-menu=new-game]').hidden=tab!=='home'||!state.day;
+    dialog.querySelector('.game-menu-return').hidden=tab==='home'||tab==='new-game'||tab==='cheats';dialog.dataset.page=tab;dialog.querySelector('nav').hidden=tab!=='home';dialog.querySelector('#game-menu-title').textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab];dialog.querySelector('[data-menu=new-game]').hidden=tab!=='home'||!state.day;
     saveButton.hidden=tab!=='home'||!state.day;saveButton.textContent=getLanguage()==='fr'?'Sauvegarder':'Save';saveButton.disabled=!state.autosaveAllowed||!!state.heroMoving||window.goonkAutosaveStatus?.phase==='saving';saveButton.setAttribute('aria-busy',String(window.goonkAutosaveStatus?.phase==='saving'));
     dialog.querySelector('[data-menu=settings]').setAttribute('aria-pressed',String(tab==='settings'));
     dialog.querySelector('[data-menu=cheats]').setAttribute('aria-pressed',String(tab==='cheats'));dialog.querySelector('[data-menu=storage]').setAttribute('aria-pressed',String(tab==='storage'));
@@ -126,11 +125,11 @@ function mountGameMenu(){
   window.addEventListener('goonk-state',event=>{
     state=event.detail;movement.observe(state.mapSettings);
     const waiting=!isMobileLayout()&&state.onlineGame&&state.mode==='map'&&!state.turn;
-    onlineTurn.hidden=!waiting;
     if(waiting){
+      if(!onlineTurn.isConnected)document.body.append(onlineTurn);
       const text=getLanguage()==='fr'?'Tour de l’autre joueur…':'Waiting for the other player’s turn…';
       if(onlineTurn.textContent!==text)onlineTurn.textContent=text;
-    }else if(onlineTurn.textContent)onlineTurn.textContent='';
+    }else{onlineTurn.remove();onlineTurn.textContent='';}
     void turnNotifications.update(state);
     if(newGamePending&&['connecting','lobby','menu'].includes(state.mode)){newGamePending=false;dialog.close();}
     if(!initialAudioApplied){initialAudioApplied=true;if(muted){pendingAudio=true;command(28,1);}}

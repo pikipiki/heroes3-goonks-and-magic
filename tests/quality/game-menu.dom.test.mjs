@@ -72,8 +72,7 @@ it.each([
   'reports when another player is taking a turn and enables the engine bridge in %s',
   async (language, message) => {
     const menu = await mountGameMenu({ language })
-    const notice = document.querySelector('.desktop-online-turn')
-    expect(notice.hidden).toBe(true)
+    expect(document.querySelector('.desktop-online-turn')).toBeNull()
     const enable = window.Module._vcmiMobileEnable
     delete window.Module._vcmiMobileEnable
     await vi.advanceTimersByTimeAsync(250)
@@ -82,7 +81,8 @@ it.each([
     await vi.advanceTimersByTimeAsync(250)
     expect(menu.enable).toHaveBeenCalledWith(2)
     menu.sendState({ mode: 'map', onlineGame: true, turn: false })
-    expect(notice.hidden).toBe(false)
+    const notice = document.querySelector('.desktop-online-turn')
+    expect(notice.getAttribute('role')).toBe('status')
     expect(notice.textContent).toBe(message)
     const announcement = notice.firstChild
     menu.sendState({ mode: 'map', onlineGame: true, turn: false })
@@ -92,8 +92,7 @@ it.each([
       ready: true,
     })
     menu.sendState({ mode: 'map', onlineGame: true, turn: true })
-    expect(notice.hidden).toBe(true)
-    expect(notice.textContent).toBe('')
+    expect(document.querySelector('.desktop-online-turn')).toBeNull()
     await vi.advanceTimersByTimeAsync(750)
     expect(menu.enable).toHaveBeenCalledTimes(2)
   },

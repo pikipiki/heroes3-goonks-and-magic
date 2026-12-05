@@ -15,6 +15,8 @@ it('preserves application preferences and translates the save action when langua
   menu.action('settings').click()
   const dialog = menu.dialog()
   expect(dialog.dataset.page).toBe('settings')
+  expect(dialog.querySelector('header [data-menu="back"]')).toBeNull()
+  expect(dialog.querySelectorAll('[data-menu="back"]')).toHaveLength(1)
 
   changeControl(dialog, 'data-map-one-click', false)
   changeControl(dialog, 'data-battle-one-click', true)

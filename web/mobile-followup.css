@@ -203,7 +203,6 @@ html.goonk-mobile #mobile-app .creature-view-head{display:grid;grid-template-col
 html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head{grid-template-columns:minmax(0,1fr) minmax(85px,110px) minmax(80px,100px)}
 html.goonk-mobile #mobile-app .creature-view-head h2{min-width:0;overflow-wrap:anywhere;font-size:clamp(15px,4vw,21px)}
 html.goonk-mobile #mobile-app .creature-view-head button{min-width:0;width:100%;font-size:var(--ui-type-body2);padding:4px}
-#game-menu header>[data-menu=back]{display:none}
 #game-menu .game-menu-return{display:flex;justify-content:flex-end;flex:none;padding:6px 12px;border-top:1px solid #b59750}
 #game-menu .game-menu-return[hidden]{display:none}
 html.goonk-mobile #game-menu .game-menu-return button{width:100%;font-size:var(--ui-type-body1)}
