@@ -1,4 +1,4 @@
-import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen}from'./town-service-screen-cases.mjs';
+import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{finishMaterialTransitions,inspectMaterialPage}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen}from'./town-service-screen-cases.mjs';
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
 const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
@@ -227,6 +227,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     throw error;
    }
   }
+  const freezeArmyGlow=stableMenu&&['hero-army-selected','hero-army-split'].includes(entry[0]);
+  if(freezeArmyGlow)await p.emulateMedia({reducedMotion:'reduce'});
   if(stableMenu){
    if(entry[0]==='tavern')await p.locator('.mobile-tavern').waitFor({state:'visible'});
    if(entry[0].startsWith('spellbook-'))await p.locator('.mobile-spellbook').waitFor({state:'visible'});
@@ -247,10 +249,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     await activeHeading.evaluate(heading=>heading.focus({preventScroll:true}));
    }
    await p.mouse.move(0,0);
-   if(entry[0]==='recruit'||entry[0]==='recruit-single')await p.locator('.recruitment-view .MuiSlider-root:visible').evaluate(async slider=>{
-    const animations=slider.getAnimations({subtree:true}).filter(animation=>Number.isFinite(animation.effect?.getComputedTiming().endTime));
-    await Promise.allSettled(animations.map(animation=>animation.finished));
-   });
+   if(entry[0]==='recruit'||entry[0]==='recruit-single')await finishMaterialTransitions(p.locator('.recruitment-view .MuiSlider-root:visible'));
+   if(entry[0].startsWith('weekly-roster-'))await finishMaterialTransitions(p.locator('.mobile-calendar:visible, .MuiDialog-root:has(.weekly-roster)'));
    await p.evaluate(async ({focusedHeading,resetSpellbookScroll})=>{
     const detail={phase:'waiting',pending:false,interval:10000,matrixCapture:true};
     window.dispatchEvent(new CustomEvent('goonk-autosave-status',{detail}));
@@ -267,6 +267,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
+  if(freezeArmyGlow)await p.emulateMedia({reducedMotion:'no-preference'});
   assert.deepEqual(errors,[],entry[0]+' console errors');
   if(!before&&entry[0]==='hero-army-split'&&viewport.width>viewport.height&&viewport.height<=320){
    try{

@@ -1787,7 +1787,7 @@
         "transfer",
         "upgrade"
       ],
-      "sourceSHA256": "4aadd82e1867deef924e400dec582a4ab022c7f4292548c5037a163468be5b7e",
+      "sourceSHA256": "5b6278b20f3b9a88b458b8b0cf7d80d7e386ce407cd170e93cebd14d087ca29d",
       "evidence": [
         {
           "line": 9,
@@ -1818,7 +1818,7 @@
           "excerpt": "const splitLabel=document.createElement('label');splitLabel.className='army-split-toggle';"
         },
         {
-          "line": 53,
+          "line": 52,
           "excerpt": "const section=document.createElement('section');section.className='army-roster';section.setAttribute('aria-label',army.name);"
         }
       ],

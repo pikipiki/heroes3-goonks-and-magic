@@ -88,6 +88,10 @@
  #mobile-app[data-sheet=build] .building-project .MuiStep-root{padding:4px;border:0}
 }
 @layer ui-composition {
+ @container goonk-viewport (orientation:landscape){
+  #mobile-viewport #mobile-app[data-sheet=army] .mobile-sheet>footer button,
+  #mobile-viewport #mobile-app[data-sheet=army] .army-transfer-tools>.ui-overflow-trigger{min-height:var(--ui-touch);height:auto}
+ }
  #mobile-viewport #mobile-app .guild-view-tabs.MuiTabs-root .MuiTab-root{min-height:var(--ui-touch);height:auto}
  #mobile-app .guild-profile{grid-template-rows:minmax(0,1fr) auto;gap:12px}
  #mobile-app .guild-profile-card{padding:12px;gap:12px;justify-content:flex-start}

@@ -3166,9 +3166,6 @@
     }
   },
   "web/army-panel.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },

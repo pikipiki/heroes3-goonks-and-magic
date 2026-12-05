@@ -92,3 +92,22 @@ export function buttonByText(container, text) {
     (button) => button.textContent === text,
   )
 }
+
+export const presenceLabels = {
+  fr: {
+    connected: 'joueurs connectés',
+    computers: '2 ordinateurs',
+    hostOnly: 'Seul le créateur peut supprimer',
+    unavailable: 'Présence non vérifiée',
+    forget: 'Retirer de cet appareil',
+    removed: 'Code effacé sur cet appareil.',
+  },
+  en: {
+    connected: 'players connected',
+    computers: '2 AI',
+    hostOnly: 'Only the creator can delete this game from the server.',
+    unavailable: 'Presence unverified',
+    forget: 'Remove from this device',
+    removed: 'Saved code removed from this device.',
+  },
+}

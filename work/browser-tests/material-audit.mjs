@@ -27,3 +27,12 @@ export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)
   return{screen,viewport:{width:innerWidth,height:innerHeight},language:document.documentElement.lang||navigator.language,failures};
  });
 }
+export async function finishMaterialTransitions(target) {
+  await target.evaluateAll(async (nodes) => {
+    const animations = nodes.flatMap((node) => node.getAnimations({ subtree: true }))
+    const finite = animations.filter((animation) =>
+      Number.isFinite(animation.effect?.getComputedTiming().endTime),
+    )
+    await Promise.allSettled(finite.map((animation) => animation.finished))
+  })
+}

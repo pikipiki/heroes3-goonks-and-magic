@@ -17,21 +17,22 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
  const splitField=createUIField({type:'checkbox',disabled:true}),split=splitField.input;split.id='army-split';split.type='checkbox';split.disabled=true;splitLabel.append(splitField.element,fr?'Scinder':'Split');
  const amountField=createUIField({type:'number',disabled:true,value:1,min:1}),amount=amountField.input;amount.type='number';amount.min='1';amount.step='1';amount.value='1';amount.disabled=true;amount.enterKeyHint='done';amount.setAttribute('aria-label',fr?'Nombre de créatures à séparer':'Number of creatures to split');
  amount.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();amount.blur();}});
- const info=createUIElement('button');info.type='button';info.textContent=fr?'Fiche':'Details';info.disabled=true;info.hidden=!onInfo;
- const manage=createUIElement('button');manage.type='button';manage.textContent=fr?'Gérer':'Manage';manage.disabled=true;manage.hidden=readOnly||!onManage;
- const hasMore=Boolean(onBack&&(!manage.hidden||!info.hidden));
+ const actions=[];
+ const addAction=(label,handler)=>{
+  const button=createUIElement('button');button.type='button';button.textContent=label;button.disabled=true;
+  bindPress(button,()=>{if(selection&&!pending)handler(selection.army,selection.slot);});
+  actions.push(button);
+ };
+ if(!readOnly&&onManage)addAction(fr?'Gérer':'Manage',onManage);
+ if(onInfo)addAction(fr?'Fiche':'Details',onInfo);
  let moreButton=null,moreMenu=null;
  if(!readOnly)tools.append(splitLabel,amountField.element);
- if(hasMore){
+ if(onBack&&actions.length){
   moreButton=createUIElement('button');moreButton.type='button';moreButton.className='ui-overflow-trigger';moreButton.textContent=fr?'Plus':'More';moreButton.disabled=true;
   tools.append(moreButton);
   moreMenu=createPopupMenu({anchor:moreButton,container:tools,placement:'top-end',label:()=>fr?'Actions sur la troupe':'Troop actions'});
-  if(!info.hidden)moreMenu.list.append(info);
-  if(!manage.hidden)moreMenu.list.append(manage);
- }else{
-  if(!readOnly)tools.append(manage);
-  tools.append(info);
- }
+  moreMenu.list.append(...actions.slice().reverse());
+ }else tools.append(...actions);
  if(onBack){const back=createUIElement('button');back.type='button';back.className='army-back back-button';back.textContent=fr?'Retour':'Back';bindPress(back,onBack);tools.append(back);}dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
  let selection=null,pending=false,pendingTimer=null;const buttons=[];
  const unlockControls=()=>{
@@ -42,13 +43,11 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   for(const transfer of rosters.querySelectorAll('.army-transfer-all'))transfer.removeAttribute('aria-busy');
  };
  const select=record=>{
-  selection=record;split.disabled=!record||record.unit.count<2;if(split.disabled)split.checked=false;amount.disabled=!split.checked;amount.max=String(record?record.unit.count-1:1);amount.value=String(record?Math.max(1,Math.floor(record.unit.count/2)):1);info.disabled=!record||!onInfo;manage.disabled=!record;if(moreButton){moreButton.disabled=info.disabled&&manage.disabled;if(moreButton.disabled)moreMenu?.close(false);}
+  selection=record;split.disabled=!record||record.unit.count<2;if(split.disabled)split.checked=false;amount.disabled=!split.checked;amount.max=String(record?record.unit.count-1:1);amount.value=String(record?Math.max(1,Math.floor(record.unit.count/2)):1);for(const action of actions)action.disabled=!record;if(moreButton){moreButton.disabled=!record;if(moreButton.disabled)moreMenu.close(false);}
   status.textContent=readOnly?(record?`${record.unit.name} × ${record.unit.count}`:(fr?'Disponible à ton tour':'Available on your turn')):record?`${record.unit.name} × ${record.unit.count} · `+(fr?'Choisis la destination.':'Choose the destination.'):(fr?'Choisis une troupe, puis sa destination.':'Choose a unit, then choose its destination.');
   for(const item of buttons){const active=!!record&&item.army===record.army&&item.slot===record.slot;item.button.classList.toggle('selected',active);item.button.setAttribute('aria-pressed',String(active));}
  };
  split.addEventListener('change',()=>{amount.disabled=!split.checked||!selection||selection.unit.count<2;});
- bindPress(manage,()=>{if(selection&&!pending)onManage?.(selection.army,selection.slot);});
- bindPress(info,()=>{if(selection&&!pending)onInfo?.(selection.army,selection.slot);});
  for(const army of armies){
   const section=document.createElement('section');section.className='army-roster';section.setAttribute('aria-label',army.name);
   const heading=document.createElement('h3');heading.textContent=army.name;
@@ -69,7 +68,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
     if(selection.army===army.id&&selection.slot===slot){if(onInfo)onInfo(army.id,slot);else select(null);return;}
     const separated=split.checked?Number(amount.value):0;
     if(split.checked&&(currentUnit||!Number.isInteger(separated)||separated<1||separated>=selection.unit.count)){onMessage(currentUnit?(fr?'Choisis un emplacement libre pour scinder.':'Choose an empty slot to split.'):(fr?'Choisis une quantité entre 1 et '+(selection.unit.count-1)+'.':'Choose an amount between 1 and '+(selection.unit.count-1)+'.'));return;}
-    pending=true;split.disabled=true;amount.disabled=true;info.disabled=true;manage.disabled=true;status.textContent=fr?'Déplacement en cours…':'Moving…';
+    pending=true;split.disabled=true;amount.disabled=true;for(const action of actions)action.disabled=true;status.textContent=fr?'Déplacement en cours…':'Moving…';
     onMove({fromArmy:selection.army,fromSlot:selection.slot,toArmy:army.id,toSlot:slot,amount:separated});
    });
   }

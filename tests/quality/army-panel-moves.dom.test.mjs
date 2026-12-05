@@ -111,29 +111,31 @@ it('opens details and management from the More menu, in French', () => {
 })
 
 it('puts details and management in the dock without a back action', () => {
+  const view = mountArmy(renderArmyPanel, { onBack: undefined })
+  expect(view.panel.querySelector('.ui-overflow-trigger')).toBeNull()
+  const actions = [
+    ...view.panel.querySelectorAll('.army-transfer-tools > button'),
+  ]
+  expect(actions.map((button) => button.textContent)).toEqual([
+    'Manage',
+    'Details',
+  ])
+  expect(actions.every((button) => button.disabled)).toBe(true)
+  view.slot(1, 0).click()
+  actions.forEach((button) => button.click())
+  expect(view.onManage).toHaveBeenCalledExactlyOnceWith(1, 0)
+  expect(view.onInfo).toHaveBeenCalledExactlyOnceWith(1, 0)
+})
+
+it('omits controls with no command handler', () => {
   const view = mountArmy(renderArmyPanel, {
     onBack: undefined,
     onManage: undefined,
     onInfo: undefined,
   })
   expect(view.panel.querySelector('.ui-overflow-trigger')).toBeNull()
-  const buttons = [...view.panel.querySelectorAll('.army-transfer-tools > *')]
-  expect(
-    buttons.some(
-      (element) =>
-        element.textContent === 'Manage' || element.querySelector?.('button'),
-    ),
-  ).toBe(true)
   view.slot(1, 0).click()
-  const manage = [...view.panel.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Manage',
-  )
-  manage.click()
-  const details = [...view.panel.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Details',
-  )
-  expect(details.hidden).toBe(true)
-  details.click()
+  expect(view.panel.querySelector('.army-transfer-tools > button')).toBeNull()
 })
 
 it('shows a read-only roster outside the player turn', () => {

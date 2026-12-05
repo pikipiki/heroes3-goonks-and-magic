@@ -14,6 +14,7 @@ import {
   legacyCode,
   matchId,
   mountHosted,
+  presenceLabels,
   secondMatchId,
   shortCode,
   storageKey,
@@ -84,72 +85,74 @@ function createOccupancyFetchMock() {
   })
 }
 
-it('keeps saved seats when a presence check fails and still allows forgetting them', async () => {
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify([
-      {
-        endpoint: defaultPool,
-        matchId,
-        token: shortCode,
-        name: 'Erathia',
-        players: 4,
-      },
-      {
-        endpoint: defaultEndpoint,
-        matchId: secondMatchId,
-        token: legacyCode,
-        name: 'Legacy',
-        players: 2,
-      },
-    ]),
-  )
-  vi.stubGlobal('fetch', createOccupancyFetchMock())
+it.each(Object.keys(presenceLabels))(
+  'keeps saved seats when presence is unavailable (%s)',
+  async (language) => {
+    const labels = presenceLabels[language]
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify([
+        {
+          endpoint: defaultPool,
+          matchId,
+          token: shortCode,
+          name: 'Erathia',
+          players: 4,
+        },
+        {
+          endpoint: defaultEndpoint,
+          matchId: secondMatchId,
+          token: legacyCode,
+          name: 'Legacy',
+          players: 2,
+        },
+      ]),
+    )
+    vi.stubGlobal('fetch', createOccupancyFetchMock())
 
-  const view = mountHosted({ requested: matchId })
-  await flushAsync()
-  expect(view.container.textContent).toContain('1/4 joueurs connectés')
-  expect(view.container.textContent).toContain('2 ordinateurs')
+    const view = mountHosted({ requested: matchId, language })
+    await flushAsync()
+    expect(view.container.textContent).toContain(`1/4 ${labels.connected}`)
+    expect(view.container.textContent).toContain(labels.computers)
 
-  await flushAsync(15000)
-  expect(view.container.textContent).toContain(
-    'Seul le créateur peut supprimer',
-  )
-  expect(view.container.textContent).toContain('0/4 joueurs connectés')
+    await flushAsync(15000)
+    expect(view.container.textContent).toContain(labels.hostOnly)
+    expect(view.container.textContent).toContain(`0/4 ${labels.connected}`)
 
-  await flushAsync(15000)
-  expect(view.container.textContent).not.toContain('0/4 joueurs connectés')
-  expect(JSON.parse(localStorage.getItem(storageKey))).toHaveLength(2)
+    await flushAsync(15000)
+    expect(view.container.textContent).not.toContain(`0/4 ${labels.connected}`)
+    expect(JSON.parse(localStorage.getItem(storageKey))).toHaveLength(2)
 
-  expect(view.controller.back()).toBe(true)
-  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
-    false,
-  )
-  await flushAsync()
-  expect(view.container.textContent).toContain('Présence non vérifiée')
+    expect(view.controller.back()).toBe(true)
+    expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
+      false,
+    )
+    await flushAsync()
+    expect(view.container.textContent).toContain(labels.unavailable)
 
-  const savedButton = view.container.querySelector(
-    `[data-saved-id="${matchId}"]`,
-  )
-  expect(view.controller.activate(savedButton)).toBe(true)
-  await flushAsync()
-  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
-    false,
-  )
+    const savedButton = view.container.querySelector(
+      `[data-saved-id="${matchId}"]`,
+    )
+    expect(view.controller.activate(savedButton)).toBe(true)
+    await flushAsync()
+    expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
+      false,
+    )
 
-  const legacyButton = view.container.querySelector(
-    `[data-saved-id="${secondMatchId}"]`,
-  )
-  view.controller.activate(legacyButton)
-  await flushAsync()
-  const forgetButton = buttonByText(view.container, 'Retirer de cet appareil')
-  view.controller.activate(forgetButton)
-  expect(view.container.textContent).toContain('Code effacé sur cet appareil.')
+    const legacyButton = view.container.querySelector(
+      `[data-saved-id="${secondMatchId}"]`,
+    )
+    view.controller.activate(legacyButton)
+    await flushAsync()
+    const forgetButton = buttonByText(view.container, labels.forget)
+    view.controller.activate(forgetButton)
+    expect(view.container.textContent).toContain(labels.removed)
 
-  expect(view.controller.back()).toBe(true)
-  expect(view.controller.back()).toBe(false)
-  view.controller.dispose()
-})
+    expect(view.controller.back()).toBe(true)
+    expect(view.controller.back()).toBe(false)
+    view.controller.dispose()
+  },
+)
 
 it('keeps the active game’s alert state when a previous game responds late', async () => {
   localStorage.setItem(
