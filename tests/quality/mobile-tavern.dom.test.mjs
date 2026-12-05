@@ -135,7 +135,7 @@ it('guards stale buttons and explains unavailable recruitment in French', () => 
   view.tavern.update(
     tavernState({}, { thievesGuild: undefined, invite: undefined, rumor: '' }),
   )
-  expect(view.panel.querySelector('.tavern-extras').textContent.trim()).toBe('')
+  expect(view.panel.querySelector('.tavern-extras')).toBeNull()
   stale({ 'data-tavern-extra': 'invite' })
   view.panel.querySelector('h2').click()
   view.tavern.update(

@@ -33,7 +33,7 @@
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/lobby.css": "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39",
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
-    "web/mobile-tavern.mjs": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432",
+    "web/mobile-tavern.mjs": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
     "web/mobile.css": "e80bbecbd0d024201f7013421ee10a0baa29579e51b141aa44f5871608314de8",
     "web/mobile.mjs": "fba1967457bb03583e6c0ddcaadc72213e64eb7f410b8308695c91c0781a388d",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
@@ -2911,6 +2911,26 @@
       "Chromium",
       "WebKit"
     ],
+    "passed": true
+  },
+  "tavernEmptyActionsRevalidation": {
+    "scope": "Frontend only. The tavern omits its empty extra-actions footer. Native gameplay, activation flags, report measurements and engine fingerprints retain their historical scope.",
+    "previousBindings": {
+      "web/mobile-tavern.mjs": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432"
+    },
+    "tests": [
+      "tests/quality/mobile-tavern.dom.test.mjs",
+      "work/browser-tests/goonk-hero-portraits-e2e.mjs",
+      "work/browser-tests/tavern-army-details-native-e2e.mjs",
+      "work/browser-tests/material-screen-matrix-e2e.mjs"
+    ],
+    "browsers": [
+      "Chromium",
+      "WebKit"
+    ],
+    "visualComparisons": 32,
+    "visualDifferencesOverTolerance": 0,
+    "maximumChannelTolerance": 1,
     "passed": true
   }
 }

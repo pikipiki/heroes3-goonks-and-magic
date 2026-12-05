@@ -26,10 +26,10 @@ try {
    return route.fulfill({contentType:'text/html', body:`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css"><canvas id="canvas" width="800" height="600"></canvas><script>window.calls=[];window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};window.goonkAssetsReady=Promise.resolve();window.goonkAssetURLs=[];</script><script type="module" src="/web/mobile.mjs"></script>`});
   });
   await (await import('./silent-audio.mjs')).silenceTestAudio(page);
-  await page.goto('http://portrait.test/hero-portrait?mobile=1');
-  await page.waitForSelector('#mobile-app');
   for (const language of ['fr','en']) for (const [width,height] of [[390,844],[844,390],[568,280]]) {
    await page.setViewportSize({width,height});
+   await page.goto('http://localhost/hero-portrait?mobile=1');
+   await page.waitForSelector('#mobile-app');
    await page.evaluate(async ({language}) => {
     const {setLanguage} = await import('/web/i18n.mjs');
     setLanguage(language);
@@ -52,8 +52,19 @@ try {
    report.push({baseline,language,width,height,metrics});
   }
   if(!baseline){
+   await page.evaluate(()=>{
+    fixture={...fixture,tavern:{cost:2500,canRecruit:true}};
+    dispatchEvent(new CustomEvent('goonk-state',{detail:fixture}));
+   });
+   await page.locator('.tavern-extras').waitFor({state:'detached'});
+   assert.equal(await page.locator('[data-tavern-equipment]:visible').count(),2);
    await page.evaluate(()=>{fixture={...fixture,turn:false,tavernHeroes:{...fixture.tavernHeroes,0:{...fixture.tavernHeroes[0],name:'Melodia'}}};dispatchEvent(new CustomEvent('goonk-state',{detail:fixture}));});
-   await page.waitForFunction(()=>!document.querySelector('[data-tavern-portrait="0"]').classList.contains('tavern-identity__portrait--hd'));
+   await page.waitForFunction(()=>{
+    const canvas=document.querySelector('[data-tavern-portrait="0"]');
+    if(!canvas||canvas.classList.contains('tavern-identity__portrait--hd'))return false;
+    const [red,green,blue,alpha]=canvas.getContext('2d').getImageData(canvas.width/2,canvas.height/2,1,1).data;
+    return red===255&&green===0&&blue===0&&alpha===255;
+   });
    assert(await page.locator('[data-tavern-recruit="0"]').isDisabled());
    const pixel=await page.locator('[data-tavern-portrait="0"]').evaluate(c=>[...c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data]);
    assert.deepEqual(pixel,[255,0,0,255],'Other factions retain their native portrait');

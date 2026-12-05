@@ -2420,7 +2420,7 @@
         "details",
         "feedback"
       ],
-      "sourceSHA256": "8bb811fdfbf4170785f952ad71bbda2f492c4a3d42c51430e1937cbe61eac432",
+      "sourceSHA256": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
       "evidence": [
         {
           "line": 12,
@@ -2431,28 +2431,28 @@
           "excerpt": "const panel = document.createElement('section');"
         },
         {
+          "line": 31,
+          "excerpt": "tavern.thievesGuild ? `<button type=\"button\" data-tavern-extra=\"thievesGuild\">${t('Guilde des voleurs', 'Thieves’ Guild')}</button>` : '',"
+        },
+        {
           "line": 32,
+          "excerpt": "tavern.invite ? `<button type=\"button\" data-tavern-extra=\"invite\">${t('Inviter un héros', 'Invite a hero')}</button>` : '',"
+        },
+        {
+          "line": 37,
           "excerpt": "<button type=\"button\" data-tavern-close aria-label=\"${t('Fermer la taverne', 'Close tavern')}\">✕</button></header>"
         },
         {
-          "line": 35,
+          "line": 40,
           "excerpt": "<div class=\"tavern-identity\"><canvas width=\"116\" height=\"128\" data-tavern-portrait=\"${index}\" aria-hidden=\"true\"></canvas>"
         },
         {
-          "line": 38,
+          "line": 43,
           "excerpt": "<button type=\"button\" data-tavern-equipment=\"${index}\" aria-label=\"${t('Équipement de', 'Equipment of')} ${escape(hero.name)}\">${t('Équipement', 'Equipment')}</button>"
         },
         {
-          "line": 39,
-          "excerpt": "<button type=\"button\" class=\"primary\" data-tavern-recruit=\"${index}\" aria-label=\"${t('Recruter', 'Recruit')} ${escape(hero.name)}\" ${canRecruit && Number.isInteger(hero.id) ? '' : "
-        },
-        {
           "line": 44,
-          "excerpt": "${tavern.thievesGuild ? `<button type=\"button\" data-tavern-extra=\"thievesGuild\">${t('Guilde des voleurs', 'Thieves’ Guild')}</button>` : ''}"
-        },
-        {
-          "line": 45,
-          "excerpt": "${tavern.invite ? `<button type=\"button\" data-tavern-extra=\"invite\">${t('Inviter un héros', 'Invite a hero')}</button>` : ''}"
+          "excerpt": "<button type=\"button\" class=\"primary\" data-tavern-recruit=\"${index}\" aria-label=\"${t('Recruter', 'Recruit')} ${escape(hero.name)}\" ${canRecruit && Number.isInteger(hero.id) ? '' : "
         }
       ],
       "review": "source-reviewed"
@@ -2711,7 +2711,7 @@
         "feedback",
         "actions"
       ],
-      "sourceSHA256": "bcb715cf9b8f40256759e55bd47d6484a65446e2794e7da65380cb80005b0ab1",
+      "sourceSHA256": "570c785c45bb6554bccf5cd66e3601619ea8ed1ca60a693aad0586bddac01151",
       "evidence": [
         {
           "line": 7,
