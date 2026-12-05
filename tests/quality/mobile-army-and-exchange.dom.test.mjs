@@ -78,6 +78,13 @@ it('distinguishes entering a selected castle from centering the map on it', () =
   expect(root.dataset.sheet).toBeUndefined()
 
   vi.advanceTimersByTime(2000)
+  receiveState({ ...map, towns: [towns[1]] })
+  command.mockClear()
+  root.querySelector('[data-ui="towns"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(5, 7, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+
+  receiveState(town)
   receiveState({ ...map, towns: [] })
   command.mockClear()
   root.querySelector('[data-ui="towns"]').click()

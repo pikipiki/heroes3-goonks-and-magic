@@ -225,6 +225,41 @@ it('clamps a pending split when the native stack shrinks and ignores out-of-rang
 })
 
 it.each([
+  {
+    name: 'recruitable hero outside the player turn',
+    owned: false,
+    turn: false,
+    opens: true,
+  },
+  {
+    name: 'owned hero outside the player turn',
+    owned: true,
+    turn: false,
+    opens: false,
+  },
+  {
+    name: 'owned hero during the player turn',
+    owned: true,
+    turn: true,
+    opens: true,
+  },
+])('uses the native spellbook command for $name', ({ owned, turn, opens }) => {
+  const view = mountView('en')
+  const state = sampleState({ turn })
+  state.heroWindow.owned = owned
+  state.heroWindow.slots.push({ slot: 17, name: 'Spellbook', icon: 12 })
+  view.equipment.update(state)
+  view.panel.querySelector('[data-hero-tab="worn"]').click()
+  view.panel.querySelector('[data-hero-slot="17"]').click()
+  if (opens) {
+    expect(view.command).toHaveBeenCalledExactlyOnceWith(62, 17)
+  } else {
+    expect(view.command).not.toHaveBeenCalled()
+    expect(view.panel.querySelector('[data-hero-move]').disabled).toBe(true)
+  }
+})
+
+it.each([
   { field: 'canAssemble', commandValue: '0' },
   { field: 'canDisassemble', commandValue: '1' },
 ])(

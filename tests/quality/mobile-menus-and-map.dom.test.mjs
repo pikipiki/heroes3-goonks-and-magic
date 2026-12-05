@@ -129,6 +129,7 @@ const sampleMapState = {
   mapOverview: {
     view: { x: 6, y: 6, w: 598, h: 550 },
     rect: { x: 610, y: 26, w: 144, h: 144 },
+    viewport: { x: 24, y: 36, w: 48, h: 36 },
     width: 144,
     height: 144,
     level: 0,
@@ -178,35 +179,33 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   const scene = root.querySelector('#mobile-scene')
   scene.setPointerCapture = vi.fn()
   scene.hasPointerCapture = vi.fn(() => false)
-  const pointerDown = new MouseEvent('pointerdown', {
-    clientX: 120,
-    clientY: 180,
-    bubbles: true,
-  })
-  pointerDown.pointerId = 1
-  const pointerMove = new MouseEvent('pointermove', {
-    clientX: 122,
-    clientY: 182,
-    bubbles: true,
-  })
-  pointerMove.pointerId = 1
-  const pointerUp = new MouseEvent('pointerup', {
-    clientX: 122,
-    clientY: 182,
-    bubbles: true,
-  })
-  pointerUp.pointerId = 1
-  scene.dispatchEvent(pointerDown)
-  scene.dispatchEvent(pointerMove)
-  scene.dispatchEvent(pointerUp)
+  const gestures = [
+    ['pointerdown', 120, 180],
+    ['pointermove', 122, 182],
+    ['pointerup', 122, 182],
+  ]
+  for (const [type, clientX, clientY] of gestures) {
+    const pointer = new MouseEvent(type, { clientX, clientY, bubbles: true })
+    pointer.pointerId = 1
+    scene.dispatchEvent(pointer)
+  }
   expect(env.runtime._vcmiMobilePointer).toHaveBeenCalled()
 
   const overview = root.querySelector('#mobile-overview')
+  const overviewPointer = env.runtime._vcmiMobilePointer
+  overviewPointer.mockClear()
   overview.dispatchEvent(
     new MouseEvent('pointerdown', { clientX: 50, clientY: 50, bubbles: true }),
   )
+  expect(overviewPointer).toHaveBeenCalledExactlyOnceWith(640, 27, 5)
   overview.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+  )
+  expect(overviewPointer).toHaveBeenCalledTimes(2)
+  expect(overviewPointer).toHaveBeenLastCalledWith(
+    expect.any(Number),
+    expect.any(Number),
+    5,
   )
 
   window.dispatchEvent(new Event('resize'))
