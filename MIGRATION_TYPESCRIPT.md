@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-05. 238 modules au seuil Vitest, 947 tests, rendu natif FR/EN et 52 commentaires audités |
+| Mise à jour | 2026-12-05. 238 modules au seuil Vitest, 947 tests, Storybook sur iPad et 72 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **238 modules à 100 %** avec Vitest (13 `src/ui/*`, 153 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 3 `work/browser-tests/*`). `banks.mjs` passe les quatre seuils et son inventaire ERA est reproduit. Six modules frontend restent partiels. `web/mobile.mjs` atteint 94,75 % des lignes et 73,93 % des branches. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-09. Branches atteignables du mobile et des cinq autres modules frontend partiels, preuve de couverture des adaptateurs et référentiel visuel G2/G4. B00 relais à 100 % des lignes |
@@ -18,7 +18,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0 qualifié. G1 à G5 à clôturer. Dernière mesure agrégée des 172 modules frontend de **99,46 % des lignes et 94,92 % des branches**. Le seuil bloquant des **238 modules qualifiés** est à 100 %. Le démarrage de l’aperçu Netlify est vérifié sous Chromium et WebKit. Branches résiduelles et comparaisons de rendu à terminer |
-| Backend | B00 en cours sur `c48308c`. **51 tests** réussis sous Linux et Node 22, **100 % des lignes**, **95,41 % des branches et 93,84 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture des portes G1 à G5 |
+| Backend | B00 en cours sur `c862fb3`. **52 tests** réussis sous Linux et Node 22 sur la reprise du registre, **100 % des lignes**, **95,33 % des branches et 94,31 % des fonctions** sur les huit modules serveur. Les trois métriques sont à 100 % pour le stockage et les places. Le refactoring DDD suit la clôture des portes G1 à G5 |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
 
@@ -55,7 +55,7 @@ Un seul assistant écrit sur un même lot à la fois. Un nom dans cette fiche es
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | À faire |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 en cours. B01 à B06 à faire |
-| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 52 commentaires classés, aucun retrait |
+| C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 en cours. 72 commentaires classés, aucun retrait |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
