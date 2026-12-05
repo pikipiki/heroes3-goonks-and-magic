@@ -201,6 +201,9 @@ describe('createWeeklyRecruits', () => {
     };
     panel.open(singleTownState);
     expect(body.innerHTML).toContain('Goonk &lt;A&gt;');
+    expect(body.innerHTML).toContain(
+      '<aside data-ui-rail-context data-ui-header-calendar data-days="5" data-compact-title>',
+    );
     expect(body.innerHTML).toContain('Portail d’invocation');
     expect(body.innerHTML).toContain('+3');
     expect(body.innerHTML).toContain('—');

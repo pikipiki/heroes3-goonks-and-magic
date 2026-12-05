@@ -30,7 +30,7 @@ export function createWeeklyRecruits(body){
   const townControl=towns.length>1?`<label class="weekly-town">${fr?'Ville':'Town'} <select>${towns.map(item=>`<option value="${item.id}" ${item.id===townId?'selected':''}>${escape(item.name)}</option>`).join('')}</select></label>`:`<h3>${escape(town.name)}</h3>`;
   const focused=body.contains(document.activeElement)&&document.activeElement.matches('select');
   const scroll=body.scrollTop;
-  renderMarkup(body,`<section class="weekly-roster ui-context-layout" data-ui-close-only><aside data-ui-rail-context>${townControl}<span hidden data-ui-header-calendar data-days="${date?.untilNextWeek||0}" data-compact-title></span></aside><div data-ui-main-panel>
+  renderMarkup(body,`<section class="weekly-roster ui-context-layout" data-ui-close-only><aside data-ui-rail-context data-ui-header-calendar data-days="${date?.untilNextWeek||0}" data-compact-title>${townControl}</aside><div data-ui-main-panel>
    <table aria-label="${fr?'Recrues par niveau':'Recruits by level'}"><thead><tr><th scope="col">${fr?'Créatures':'Creatures'}</th><th scope="col">${fr?'En stock':'In stock'}</th><th scope="col">${fr?'Semaine suivante':'Next week'}</th></tr></thead><tbody>${rows}</tbody></table></div>
    <div data-ui-rail-notes><p class="weekly-note">${fr?'🔒 Forme verrouillée. Stock partagé entre les formes débloquées d’une même ligne.':'🔒 Locked tier. Stock shared across unlocked tiers of the same line.'}</p>
    <p class="weekly-note">${fr?'Prévision selon les bâtiments actuels et les bonus connus. Les semaines spéciales peuvent la modifier.':'Estimate based on current buildings and known bonuses. Special weeks may alter this.'}</p></div></section>`);

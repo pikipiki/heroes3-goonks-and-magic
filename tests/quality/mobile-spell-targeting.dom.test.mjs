@@ -1,4 +1,4 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -7,8 +7,24 @@ import {
 } from './mobile-fixtures.mjs'
 
 let environment
+let app
+let scene
 
-afterEach(() => {
+beforeAll(async () => {
+  vi.useFakeTimers()
+  environment = installMobileEnv()
+  await import('../../web/mobile.mjs')
+  app = document.querySelector('#mobile-app')
+  scene = app.querySelector('#mobile-scene')
+  setElementSize(app, 844, 390)
+  setElementSize(scene, 640, 320, 48, 0)
+  scene.setPointerCapture = vi.fn()
+  scene.hasPointerCapture = vi.fn(() => true)
+  scene.releasePointerCapture = vi.fn()
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
   installScreenComponents().dispose()
   environment.restore()
   vi.useRealTimers()
@@ -45,59 +61,68 @@ function tapNativePosition(surface, position, source) {
   }
 }
 
-it('rejects an illegal spell target and sends one command for a legal target', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv()
-  await import('../../web/mobile.mjs')
-  const app = document.querySelector('#mobile-app')
-  const scene = app.querySelector('#mobile-scene')
-  setElementSize(app, 844, 390)
-  setElementSize(scene, 640, 320, 48, 0)
-  scene.setPointerCapture = vi.fn()
-  scene.hasPointerCapture = vi.fn(() => true)
-  scene.releasePointerCapture = vi.fn()
-  const illegal = { hex: 12, x: 220, y: 240, spellTarget: false }
-  const legal = { hex: 36, x: 440, y: 240, spellTarget: true }
-  const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 220, y: 240 }
-  const enemy = {
-    stackId: 2,
-    id: 2,
-    name: 'Goblin',
-    count: 4,
-    enemy: true,
-    x: 440,
-    y: 240,
-  }
-  sendState(
-    {
-      mode: 'battle',
-      round: 1,
-      turn: true,
-      canAct: true,
-      heroHasSpellbook: true,
-      heroCanCast: true,
-      activeStack: 1,
-      activeUnit: ally,
-      spellTargeting: true,
-      selectedSpell: 'Projectile magique',
-      battleUnits: [ally, enemy],
-      battleCells: [illegal, legal],
-    },
-    environment,
-  )
-  vi.advanceTimersByTime(450)
-  environment.runFrame(500)
-  environment.runFrame(520)
+it.each(['scene', 'picker'])(
+  'rejects illegal spell targets and commits the legal hex once via the %s',
+  (inputMethod) => {
+    sendState({ mode: 'map', turn: true }, environment)
+    vi.advanceTimersByTime(1000)
+    const illegal = { hex: 12, x: 220, y: 240, spellTarget: false }
+    const legal = { hex: 36, x: 440, y: 240, spellTarget: true }
+    const ally = {
+      stackId: 1,
+      id: 1,
+      name: 'Archer',
+      count: 10,
+      x: 220,
+      y: 240,
+    }
+    const enemy = {
+      stackId: 2,
+      id: 2,
+      name: 'Goblin',
+      count: 4,
+      enemy: true,
+      x: 440,
+      y: 240,
+    }
+    sendState(
+      {
+        mode: 'battle',
+        round: 1,
+        turn: true,
+        canAct: true,
+        heroHasSpellbook: true,
+        heroCanCast: true,
+        activeStack: 1,
+        activeUnit: ally,
+        spellTargeting: true,
+        selectedSpell: 'Projectile magique',
+        battleUnits: [ally, enemy],
+        battleCells: [illegal, legal],
+      },
+      environment,
+    )
+    vi.advanceTimersByTime(450)
+    environment.runFrame(500)
+    environment.runFrame(520)
 
-  const command = environment.runtime._vcmiMobileCommand
-  command.mockClear()
-  tapNativePosition(scene, illegal, environment.canvas)
-  expect(command).not.toHaveBeenCalled()
-  expect(app.querySelector('.toast-mobile').textContent).toContain(
-    'This spell cannot target that unit or hex.',
-  )
+    const command = environment.runtime._vcmiMobileCommand
+    command.mockClear()
+    tapNativePosition(scene, illegal, environment.canvas)
+    expect(command).not.toHaveBeenCalled()
+    expect(app.querySelector('.toast-mobile').textContent).toContain(
+      'This spell cannot target that unit or hex.',
+    )
 
-  tapNativePosition(scene, legal, environment.canvas)
-  tapNativePosition(scene, legal, environment.canvas)
-  expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 36, 0, 0, 0)
-})
+    if (inputMethod === 'picker') {
+      app.querySelector('[data-ui="targets"]').click()
+      expect(app.querySelector('[data-target-select]').value).toBe('440,240')
+      app.querySelector('[data-ui="target-picker-confirm"]').click()
+      expect(app.querySelector('[data-ui="target-picker-confirm"]')).toBeNull()
+    } else {
+      tapNativePosition(scene, legal, environment.canvas)
+    }
+    tapNativePosition(scene, legal, environment.canvas)
+    expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, legal.hex, 0, 0, 0)
+  },
+)

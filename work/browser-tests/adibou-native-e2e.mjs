@@ -29,16 +29,19 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as src,zipfile.ZipFile(out,'w',zipfi
   dst.writestr(name,data)
 sys.stdout.buffer.write(out.getvalue())`]);
 const engine=process.env.ADIBOU_BROWSER==='webkit'?webkit:chromium;
+const language=process.env.ADIBOU_LANGUAGE||'en';
+const adibouNames=['Adibou',language==='fr'?'Adibou royal':'Royal Adibou'];
 const browser=await engine.launch({headless:true,...(engine===chromium?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}:{})});
 let page;
 try{
  page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});await silenceTestAudio(page);
- await page.addInitScript(language=>localStorage.setItem('heroes-goonk.language',language),process.env.ADIBOU_LANGUAGE||'en');
+ await page.addInitScript(selectedLanguage=>localStorage.setItem('heroes-goonk.language',selectedLanguage),language);
  page.on('pageerror',error=>report.errors.push(error.message));
  const wait=(fn,timeout=180000)=>page.waitForFunction(fn,null,{timeout});
  const cmd=(...args)=>page.evaluate(args=>Module._vcmiMobileCommand(...args),[...args,...Array(6-args.length).fill(0)]);
- await page.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8794')+'/game.html?mobile=1');
+ await page.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8794')+'/?mobile=1');
  await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');
+ assert.equal(await page.locator('html').getAttribute('lang'),language);
  console.log('Native engine ready');
  await page.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',new Uint8Array(bytes)),[...map]);
  await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);
@@ -48,7 +51,7 @@ try{
  await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');
  const army=await page.evaluate(baseline=>goonkMobileState.armies.find(a=>a.slots.some(s=>s?.key===(baseline?'goonk:planeswalker':'goonk:adibou'))),baseline);
  assert(army,'Goonk garrison contains both eighth-tier forms');
- for(const [slot,name]of[[0,'Adibou'],[1,'Adibou royal']]){
+ for(const [slot,name]of adibouNames.entries()){
   await cmd(41,army.id,slot);await wait(()=>goonkMobileState.mode==='creature');
   if(!baseline)assert.equal(await page.evaluate(()=>goonkMobileState.creatureUnit.name),name);
   for(const [width,height]of[[390,844],[844,390]]){
@@ -72,7 +75,7 @@ try{
  }
  await cmd(54);await wait(()=>goonkMobileState.mode==='fort'&&goonkMobileState.fortFamilies?.length===8);
  const family=await page.evaluate(()=>goonkMobileState.fortFamilies[7]);assert.equal(family.variants.length,2);
- if(!baseline)assert.deepEqual(family.variants.map(u=>u.name),['Adibou','Adibou royal']);
+ if(!baseline)assert.deepEqual(family.variants.map(unit=>unit.name),adibouNames);
  for(const unit of family.variants){await page.locator(`[data-family-select="${unit.id}"]`).tap();await page.waitForFunction(id=>goonkMobileState.fortSelectedId===id,unit.id);}
  await page.waitForTimeout(800);
  await page.screenshot({path:path.join(out,(baseline?'before':'after')+'-hall.png')});

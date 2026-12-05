@@ -87,15 +87,16 @@ jobs:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
+          MOBILE_COMPOSITION_REFERENCE: 22fe1c46c380baaf49a71c5a4b9936a2edee25df
           ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
         run: |
-          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
+          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
           reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-menu-reference.XXXXXX")"
           git archive "$MENU_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
             tar -xf - -C "$reference_dir"
           git show "$CREATURE_LAYOUT_REFERENCE:web/mobile-upgrade.css" > "$reference_dir/web/mobile-upgrade.css"
           git show "$MARKET_LAYOUT_REFERENCE:web/marketplace.mjs" > "$reference_dir/web/marketplace.mjs"
-          git show "$MARKET_LAYOUT_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
+          git show "$MOBILE_COMPOSITION_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
           git show "$ONLINE_LOBBY_REFERENCE:web/online-lobby.mjs" > "$reference_dir/web/online-lobby.mjs"
           (
             cd "$reference_dir"
@@ -143,6 +144,15 @@ jobs:
           BROWSER=webkit node work/browser-tests/town-construction-native-e2e.mjs
           BROWSER=chromium node work/browser-tests/battle-target-picker-native-e2e.mjs
           BROWSER=webkit node work/browser-tests/battle-target-picker-native-e2e.mjs
+          ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/adibou-native-e2e.mjs
+          ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/adibou-native-e2e.mjs
+      - name: Upload native Adibou checks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: adibou-native-checks
+          path: ${{ runner.temp }}/adibou-native
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

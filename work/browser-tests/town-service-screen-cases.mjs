@@ -57,6 +57,7 @@ const town = {
 export const townServiceScreenCases = [
   ['thieves-rankings', thievesGuild],
   ['thieves-profiles', thievesGuild, '[data-guild-view=intelligence]'],
+  ['thieves-radar', thievesGuild, '[data-guild-view=radar]'],
   ['weekly-roster-map', { ...town, mode: 'map' }, '.mobile-calendar'],
   ['weekly-roster-town', town, '.mobile-calendar'],
 ]
@@ -66,13 +67,16 @@ export async function assertTownServiceScreen(page, screen) {
     const tabs = page.locator(
       '.town-service[data-kind=thieves-guild] .guild-view-tabs',
     )
-    const activeTab =
-      screen === 'thieves-rankings' ? 'rankings' : 'intelligence'
+    const activeTabs = {
+      'thieves-rankings': 'rankings',
+      'thieves-profiles': 'intelligence',
+      'thieves-radar': 'radar',
+    }
     assert.equal(
       await tabs
         .locator('[aria-selected=true]')
         .getAttribute('data-guild-view'),
-      activeTab,
+      activeTabs[screen],
       'The expected guild view is selected',
     )
     const tabHeights = await tabs
@@ -84,6 +88,9 @@ export async function assertTownServiceScreen(page, screen) {
       tabHeights.length === 3 && tabHeights.every((height) => height >= 48),
       'All guild tabs provide a 48px touch target',
     )
+    if (screen === 'thieves-radar') {
+      await page.locator('.guild-radar-chart svg').waitFor({ state: 'visible' })
+    }
   }
   if (screen.startsWith('weekly-roster-')) {
     assert(
