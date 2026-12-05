@@ -136,6 +136,28 @@ jobs:
           name: town-construction-visual-comparison
           path: ${{ runner.temp }}/goonk-town-construction-comparison
           if-no-files-found: ignore
+      - name: Compare session recovery layouts
+        timeout-minutes: 8
+        env:
+          SESSION_RECOVERY_REFERENCE: 79bc46215ff73a779b4ba5cb4b36eb481c2b25b0
+        run: |
+          git fetch --no-tags --depth=1 origin "$SESSION_RECOVERY_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-session-recovery-reference.XXXXXX")"
+          git archive "$SESSION_RECOVERY_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
+      - name: Upload session recovery visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: session-recovery-visual-comparison
+          path: ${{ runner.temp }}/goonk-session-recovery-comparison
+          if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
         timeout-minutes: 38
         env:
