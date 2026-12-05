@@ -119,6 +119,10 @@ it('keeps the original native listener after a stable button style and state upd
   const button = host.querySelector('button')
   const onChoice = vi.fn()
   button.addEventListener('click', onChoice)
+  button.className = 'previous town-shortcut town-shortcut'
+  expect(
+    [...button.classList].filter((name) => name === 'town-shortcut'),
+  ).toEqual(['town-shortcut'])
   expect(button.disabled).toBe(true)
   button.click()
   expect(onChoice).not.toHaveBeenCalled()
@@ -129,6 +133,7 @@ it('keeps the original native listener after a stable button style and state upd
   expect(host.querySelector('button')).toBe(button)
   expect(button.classList.contains('previous')).toBe(false)
   expect(button.classList.contains('updated')).toBe(true)
+  expect(button.classList.contains('town-shortcut')).toBe(true)
   expect(button.disabled).toBe(false)
   button.click()
   expect(onChoice).toHaveBeenCalledTimes(1)

@@ -1,18 +1,185 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{screenCases,stateFor}from'./material-screen-cases.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
-const output=process.env.REVIEW_OUTPUT||'/tmp/goonk-weekly-context308';fs.mkdirSync(output,{recursive:true});
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
-  await page.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
-  await page.route('**/hero-fixture?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script>'}));
-  await page.goto('http://localhost/hero-fixture?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)})));
-  for(const language of['fr','en'])for(const viewport of[{width:716,height:279},{width:844,height:390},{width:390,height:844}]){
-   await page.reload();await page.waitForSelector('#mobile-app');await page.evaluate(()=>window.send=model=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)})));await page.setViewportSize(viewport);await page.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
-   await page.evaluate(()=>send({mode:'town',turn:true,day:1,townId:1,armyTownId:1,townName:'Goonkbourg',resources:[99999,99999,99999,99999,99999,99999,99999999,99999],weeklyRecruitsReady:true,towns:[{id:1,name:'Goonkbourg',weeklyRecruits:Array.from({length:7},(_,i)=>({count:10+i,growth:7+i,forms:[{id:i,name:'Créature avec un nom long '+i,built:true},{id:i+10,name:'Créature évoluée '+i,built:true}]}))}],buildings:[]}));await page.waitForTimeout(150);await page.locator('.mobile-calendar').tap();await page.locator('.weekly-roster table').waitFor();await page.waitForTimeout(250);
-   const layout=await page.locator('.weekly-roster').evaluate(n=>{const p=n.closest('.MuiDialog-paper');return{paper:p.getBoundingClientRect().toJSON(),context:n.querySelector('[data-ui-rail-context]').getBoundingClientRect().toJSON(),main:n.querySelector('[data-ui-main-panel]').getBoundingClientRect().toJSON(),scroll:n.querySelector('[data-ui-main-panel]').scrollHeight,rows:n.querySelectorAll('tbody tr').length}});assert.equal(layout.rows,7);const header=await page.locator('.mobile-sheet .sheet-head').evaluate(n=>({h:n.getBoundingClientRect().height,title:n.querySelector('h2').getBoundingClientRect().toJSON(),rows:[...new Set([...n.querySelectorAll('.mobile-resource')].map(c=>Math.round(c.getBoundingClientRect().y)))].length}));if(viewport.width>viewport.height){assert.equal(header.h,68);assert.equal(header.rows,3);assert.match(await page.locator('.ui-header-calendar:visible').innerText(),language==='fr'?/Recrues\s+7 j/:/Recruits\s+7d/);}else{assert.equal(header.h,56);assert.equal(await page.locator('.mobile-sheet .sheet-head .ui-purchase-resources:visible').count(),0);assert.equal(await page.locator('.mobile-sheet .sheet-head .ui-header-calendar:visible').count(),0);assert.equal(await page.locator('.mobile-sheet .ui-modal-rail-chrome[data-ui-portrait=true]:visible').count(),1,'Portrait kingdom context belongs to the active Dialog');}assert(header.title.height>0&&header.title.width>100,'Original modal title remains visible');const goldLeft=await page.locator('.mobile-sheet .sheet-head .ui-purchase-resources').evaluate(n=>{const x=k=>n.querySelector('[data-resource='+k+'] img').getBoundingClientRect().x;return Math.abs(x('gold')-x('sulfur'))});assert(goldLeft<1,'Gold stays in the sulfur column');const resources=await page.locator('.mobile-sheet .sheet-head .ui-purchase-resources').evaluate(n=>({strip:n.getBoundingClientRect().toJSON(),close:n.closest('header').querySelector('[data-ui=close-sheet]').getBoundingClientRect().toJSON(),cells:[...n.children].map(c=>({r:c.getBoundingClientRect().toJSON(),q:c.querySelector('.resource-quantity').getBoundingClientRect().toJSON()}))}));if(viewport.width>viewport.height){assert(resources.strip.right<=resources.close.x-8,JSON.stringify(resources));for(const c of resources.cells)assert(c.q.right<=c.r.right+1,JSON.stringify(resources));}assert.equal(await page.locator('.mobile-sheet [data-ui=sheet-back]:visible').count(),0);if(viewport.width>viewport.height){assert(layout.context.x>viewport.width/2,JSON.stringify(layout));assert(layout.main.y<=layout.paper.y+16,JSON.stringify(layout));assert(layout.main.bottom>=layout.paper.bottom-16,JSON.stringify(layout));assert(layout.scroll>layout.main.height);}else assert(layout.context.y<layout.main.y);
-   await page.screenshot({path:path.join(output,`${name}-${language}-${viewport.width}-weekly.png`)});await page.locator('[data-ui=close-sheet]:visible').tap();await page.waitForTimeout(250);
+import assert from 'node:assert/strict'
+import { mkdirSync, existsSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+import { chromium, webkit } from 'playwright-core'
+import { screenCases, stateFor } from './material-screen-cases.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-weekly-context308'
+const fixture = 'http://localhost/weekly-fixture?mobile=1'
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+  { width: 1180, height: 820 },
+]
+const town = stateFor(
+  screenCases.find(([screen]) => screen === 'weekly-roster-town'),
+)
+const highBalances = [99999, 99999, 99999, 99999, 99999, 99999, 99999999, 99999]
+const state = { ...town, day: 1, resources: highBalances }
+
+async function routeFixture(page) {
+  await silenceTestAudio(page)
+  await page.route('**/web/**', (route) => {
+    const file = resolve(
+      'web',
+      new URL(route.request().url()).pathname.split('/web/')[1],
+    )
+    return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
+  })
+  await page.route('**/opfs-worker.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
+    }),
+  )
+  await page.route(fixture, (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="stylesheet" href="/web/mobile.css">
+      <link rel="stylesheet" href="/web/h3-theme.css">
+      <link rel="stylesheet" href="/web/mobile-upgrade.css">
+      <link rel="stylesheet" href="/web/game-menu.css">
+      <canvas id="canvas" width="800" height="600"></canvas>
+      <script>window.calls=[];window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}}</script>
+      <script type="module" src="/web/mobile.mjs"></script>
+      <script type="module" src="/web/game-menu.mjs"></script>`,
+    }),
+  )
+}
+
+async function assertBalances(strip) {
+  const balances = await strip
+    .locator('.mobile-resource')
+    .evaluateAll((cells) =>
+      cells.map((cell) => {
+        const quantity = cell.querySelector('.resource-quantity')
+        const range = document.createRange()
+        range.selectNodeContents(quantity)
+        const bounds = range.getBoundingClientRect()
+        const column = cell.getBoundingClientRect()
+        return {
+          text: quantity.textContent,
+          fits:
+            bounds.left >= column.left - 1 && bounds.right <= column.right + 1,
+        }
+      }),
+    )
+  assert.deepEqual(
+    balances.map(({ text }) => Number(text.replace(/[\s,]/gu, ''))),
+    highBalances,
+  )
+  assert(
+    balances.every(({ fits }) => fits),
+    JSON.stringify(balances),
+  )
+}
+
+async function assertPlacement(page, viewport, language) {
+  const sheet = page.locator('.mobile-sheet:visible')
+  const header = sheet.locator('.sheet-head')
+  const body = sheet.locator('[data-ui-main-panel]')
+  const close = header.locator('[data-ui="close-sheet"]')
+  const [headerBounds, menuBounds, closeBounds, bodyBounds] = await Promise.all(
+    [
+      header.boundingBox(),
+      page.locator('.mobile-top').boundingBox(),
+      close.boundingBox(),
+      body.boundingBox(),
+    ],
+  )
+  assert(headerBounds && menuBounds && closeBounds && bodyBounds)
+  assert(closeBounds.width >= 48 && closeBounds.height >= 48)
+  assert.equal(await sheet.locator('tbody tr').count(), 7)
+  assert.equal(await sheet.locator('[data-ui="sheet-back"]:visible').count(), 0)
+  assert.equal(await sheet.locator('.ui-modal-rail-chrome:visible').count(), 0)
+  if (viewport.width < viewport.height) {
+    assert(headerBounds.y >= menuBounds.y + menuBounds.height)
+    assert(bodyBounds.y >= headerBounds.y + headerBounds.height - 1)
+    assert.equal(
+      await header.locator('.ui-purchase-resources:visible').count(),
+      0,
+    )
+    await assertBalances(page.locator('.mobile-top > .mobile-resources'))
+  } else {
+    assert(headerBounds.x > viewport.width / 2)
+    assert(bodyBounds.x + bodyBounds.width <= headerBounds.x + 1)
+    assert(
+      bodyBounds.y < 16 &&
+        bodyBounds.y + bodyBounds.height > viewport.height - 16,
+    )
+    if (viewport.height < 500) {
+      assert(
+        await body.evaluate((panel) => panel.scrollHeight > panel.clientHeight),
+      )
+    }
+    const calendar = header.locator('.ui-header-calendar:visible')
+    assert.match(
+      await calendar.innerText(),
+      language === 'fr' ? /Recrues\s+7 j/ : /Recruits\s+7d/,
+    )
+    await assertBalances(header.locator('.ui-purchase-resources'))
   }
-  assert.deepEqual(errors,[]);console.log('PASS',name,'Weekly context on right, creature table full landscape height, seven rows scrollable, portrait order and MUI close, FR/EN');
- }finally{await browser.close();}
+}
+
+async function verifyRoster(page, viewport, language, browserName) {
+  await page.setViewportSize(viewport)
+  await page.goto(fixture)
+  await page.locator('#game-menu-toggle').waitFor({ state: 'visible' })
+  await page.evaluate(
+    async ({ currentLanguage, currentState }) => {
+      const { setLanguage } = await import('/web/i18n.mjs')
+      setLanguage(currentLanguage)
+      dispatchEvent(new CustomEvent('goonk-state', { detail: currentState }))
+    },
+    { currentLanguage: language, currentState: state },
+  )
+  await page.locator('.mobile-calendar').tap()
+  await page.locator('.weekly-roster table').waitFor({ state: 'visible' })
+  await page.evaluate(() => document.fonts.ready)
+  await assertPlacement(page, viewport, language)
+  await page.screenshot({
+    path: join(
+      output,
+      `${browserName}-${language}-${viewport.width}-weekly.png`,
+    ),
+  })
+  await page.locator('.mobile-sheet [data-ui="close-sheet"]:visible').tap()
+  await page.locator('.weekly-roster table').waitFor({ state: 'hidden' })
+  assert.deepEqual(
+    await page.evaluate(() =>
+      window.calls
+        .filter(([command]) => command === 88)
+        .map(([, argument]) => argument),
+    ),
+    [1, 0],
+  )
+}
+
+mkdirSync(output, { recursive: true })
+for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
+  const browser = await engine.launch({ headless: true })
+  try {
+    const page = await browser.newPage({
+      hasTouch: true,
+      serviceWorkers: 'block',
+    })
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await routeFixture(page)
+    for (const language of ['fr', 'en']) {
+      for (const viewport of viewports) {
+        await verifyRoster(page, viewport, language, browserName)
+      }
+    }
+    assert.deepEqual(errors, [])
+    console.log(
+      `PASS ${browserName}: weekly roster layout and native open/close in FR and EN`,
+    )
+  } finally {
+    await browser.close()
+  }
 }

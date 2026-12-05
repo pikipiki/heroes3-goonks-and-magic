@@ -160,6 +160,20 @@
   #mobile-viewport #mobile-app[data-mode=town]>.mobile-nav.ui-navigation.ui-action-dock>button>.town-action-icon{width:20px;height:20px;flex:0 0 20px}
  }
 }
+@layer ui-composition {
+ @container goonk-viewport (orientation:portrait){
+  #mobile-app[data-sheet=weekly-recruits] .MuiDialog-root:has(.mobile-sheet .weekly-roster){clip-path:inset(var(--ui-kingdom-chrome-height,56px) 0 0)}
+  #mobile-app[data-sheet=weekly-recruits] .mobile-sheet.MuiDialog-paper{margin-block-start:var(--ui-kingdom-chrome-height,56px);max-block-size:calc(100% - var(--ui-kingdom-chrome-height,56px))}
+ }
+ @container goonk-viewport (orientation:portrait) and (max-width:500px){
+  #mobile-app[data-sheet=weekly-recruits]>.mobile-top>.mobile-resources:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:14px;align-content:center;column-gap:4px;padding-inline:0}
+  #mobile-app[data-sheet=weekly-recruits]>.mobile-top .mobile-resource{flex-direction:row;justify-content:flex-start;gap:2px;white-space:nowrap}
+  #mobile-app[data-sheet=weekly-recruits]>.mobile-top .mobile-resource img{width:12px;height:12px}
+ }
+ @container goonk-viewport (orientation:landscape){
+  #mobile-app[data-sheet=weekly-recruits] .ui-purchase-header>.ui-purchase-resources .mobile-resource img{min-inline-size:12px;flex-shrink:1}
+ }
+}
 
 /* The short landscape kingdom rail has separate calendar, hero and action rows. */
 @layer ui-composition {
