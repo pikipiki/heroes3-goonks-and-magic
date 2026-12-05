@@ -34,6 +34,7 @@ afterAll(() => {
 })
 
 it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menus', async () => {
+  const command = env.runtime._vcmiMobileCommand
   expect(root).toBeTruthy()
   vi.advanceTimersByTime(300)
   expect(env.runtime._vcmiMobileEnable).toHaveBeenCalledWith(1)
@@ -70,24 +71,17 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
       { index: 1, name: 'XL Map', width: 144, castleChoice: true },
     ],
   })
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
+  expect(command).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   const difficulty = root.querySelector('#mobile-difficulty')
   difficulty.value = '2'
   difficulty.dispatchEvent(new Event('change'))
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
+  expect(command).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
 
   const faction = root.querySelector('#mobile-faction-select')
   faction.value = '-1'
   faction.dispatchEvent(new Event('change'))
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(
-    37,
-    -1,
-    0,
-    0,
-    0,
-    0,
-  )
+  expect(command).toHaveBeenCalledWith(37, -1, 0, 0, 0, 0)
 
   sendState({
     mode: 'load',
@@ -220,13 +214,13 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   vi.advanceTimersByTime(600)
 })
 
-function tapMap() {
+function tapMap(clientX = 120, clientY = 180) {
   const scene = root.querySelector('#mobile-scene')
   scene.setPointerCapture = vi.fn()
   for (const type of ['pointerdown', 'pointerup']) {
     const pointer = new MouseEvent(type, {
-      clientX: 120,
-      clientY: 180,
+      clientX,
+      clientY,
       bubbles: true,
     })
     Object.defineProperty(pointer, 'pointerId', { value: 1 })
@@ -265,20 +259,30 @@ it.each([
   }
 })
 
-it('waits for the second tap when preview-before-move is enabled', () => {
-  setMapTwoClicks(true)
-  const initial = { ...sampleMapState, hasPath: false }
-  sendState(initial, env)
-  const command = env.runtime._vcmiMobileCommand
-  command.mockClear()
-
-  tapMap()
-  sendState({ ...initial, hasPath: true }, env)
-  expect(command).not.toHaveBeenCalled()
-  tapMap()
-  expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
-  setMapTwoClicks(false)
-})
+it.each([120, 200])(
+  'confirms a preview only on the same tile at x=%i',
+  (targetX) => {
+    setMapTwoClicks(true)
+    const command = env.runtime._vcmiMobileCommand
+    const pointer = env.runtime._vcmiMobilePointer
+    const initial = { ...sampleMapState, hasPath: false }
+    sendState(initial, env)
+    command.mockClear()
+    pointer.mockClear()
+    tapMap()
+    sendState({ ...initial, hasPath: true }, env)
+    expect(command).not.toHaveBeenCalled()
+    tapMap(targetX)
+    if (targetX === 120) {
+      expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+    } else {
+      expect(command).not.toHaveBeenCalled()
+      expect(pointer.mock.calls.map((call) => call[2])).toEqual([4, 4])
+      expect(pointer.mock.calls[0][0]).not.toBe(pointer.mock.calls[1][0])
+    }
+    setMapTwoClicks(false)
+  },
+)
 
 it('ends only the active turn and restores the map from the world view', () => {
   const command = env.runtime._vcmiMobileCommand

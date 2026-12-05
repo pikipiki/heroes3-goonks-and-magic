@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
-import { chromium, webkit } from 'playwright-core'
+import { createRequire } from 'node:module'
 import { creatureTownFixture } from './creature-town-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+const requireQualityPackage = createRequire(
+  new URL('../../tests/quality/package.json', import.meta.url),
+)
+const { chromium, webkit } = requireQualityPackage('playwright')
 const engine = process.env.TEST_BROWSER === 'webkit' ? webkit : chromium
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8996'
 const language = process.env.UI_LANGUAGE === 'en' ? 'en' : 'fr'
@@ -29,7 +33,7 @@ async function openTavern() {
       window.tavernTestNativeState = event.detail
     })
   }, language)
-  await page.goto(`${origin}/game.html?mobile=1`)
+  await page.goto(`${origin}/?mobile=1`)
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
@@ -125,7 +129,9 @@ async function demonstrateCandidate(index) {
     )
     assert.equal(await page.locator('[data-upgrade]').count(), 0)
     await page
-      .locator('[data-presentation-close]:visible, [data-ui-rail-close]:visible')
+      .locator(
+        '[data-presentation-close]:visible, [data-ui-rail-close]:visible',
+      )
       .tap()
     await wait(() => goonkMobileState.mode === 'hero')
     assert.equal(
@@ -167,6 +173,17 @@ try {
   await demonstrateCandidate(1)
   assert.deepEqual(await tavernState(), original)
   assert.deepEqual(errors, [])
+} catch (error) {
+  const state = await page
+    .evaluate(() => ({
+      isolated: window.crossOriginIsolated,
+      mode: window.goonkMobileState?.mode,
+      dialog: window.goonkMobileState?.dialogKind,
+      recovery: window.goonkSessionRecovery?.phase,
+    }))
+    .catch(() => null)
+  console.error('Candidate army browser state', engine.name(), state, errors)
+  throw error
 } finally {
   await browser.close()
 }

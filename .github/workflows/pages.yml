@@ -84,6 +84,25 @@ jobs:
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: npm test && npm run prepare:web && npm run build:web && npm run verify:web
+      - name: Verify the packaged game in Chromium and WebKit
+        timeout-minutes: 8
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '0'
+        run: |
+          system_temp=$(node -p 'require("node:os").tmpdir()')
+          GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
+          export GOONK_AUDIT_OUTPUT
+          export GOONK_TEST_SITE_ROOT="$GOONK_AUDIT_OUTPUT"
+          npm run build:web
+          node work/browser-tests/static-server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
+            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/tavern-army-details-native-e2e.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
