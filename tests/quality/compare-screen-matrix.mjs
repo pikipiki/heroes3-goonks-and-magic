@@ -7,17 +7,18 @@ import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
+const mobileScreens = ['settings', 'cheats', 'storage', 'storage-blocked']
 const formats = {
-  phone: [320, 360, 430, 568, 716, 844],
-  tablet: [820, 1180],
+  phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
+  tablet: { widths: [820, 1180], screens: mobileScreens },
+  desktop: { widths: [1024, 1366], screens: ['hosted-home'] },
 }
-const screens = ['settings', 'cheats', 'storage', 'storage-blocked']
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
 async function captureScreens(source, destination) {
   await mkdir(destination, { recursive: false })
-  for (const format of Object.keys(formats)) {
+  for (const [format, { screens }] of Object.entries(formats)) {
     execFileSync(process.execPath, [runner], {
       cwd: source,
       env: {
@@ -40,14 +41,14 @@ async function captureScreens(source, destination) {
 
 function expectedImages() {
   return engines.flatMap((engine) =>
-    screens.flatMap((screen) =>
-      languages.flatMap((language) =>
-        Object.values(formats)
-          .flat()
-          .map(
+    Object.values(formats).flatMap(({ screens, widths }) =>
+      screens.flatMap((screen) =>
+        languages.flatMap((language) =>
+          widths.map(
             (width) =>
               `matrix-after-${engine}-${screen}-${language}-${width}.png`,
           ),
+        ),
       ),
     ),
   )

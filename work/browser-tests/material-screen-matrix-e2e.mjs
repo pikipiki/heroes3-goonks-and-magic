@@ -2,11 +2,16 @@ import {chromium,webkit,errors as playwrightErrors}from'playwright-core';import 
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const phoneViewports=[{width:320,height:568},{width:360,height:640},{width:430,height:932},{width:568,height:280},{width:716,height:279},{width:844,height:390}];
 const tabletViewports=[{width:820,height:1180},{width:1180,height:820}];
-const viewports=process.env.UI_FORMAT==='tablet'?tabletViewports:phoneViewports;
+const desktopViewports=[{width:1024,height:768},{width:1366,height:768}];
+const desktop=process.env.UI_FORMAT==='desktop';
+const viewports=desktop?desktopViewports:process.env.UI_FORMAT==='tablet'?tabletViewports:phoneViewports;
+const matrixCases=desktop?[['hosted-home',{mode:'menu',day:0},'#game-menu-toggle']]:screenCases;
+const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
+const fixtureSetup=desktop?'<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>':'<script type=module src=/web/mobile.mjs></script>';
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;const browser=await engine.launch({headless:true});try{
- const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
+ const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
  if(stableMenu){
   await p.addInitScript(()=>{
    window.addEventListener('goonk-autosave-status',event=>{
@@ -16,11 +21,11 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  }
  await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
  await p.route('**/opfs-worker.js',route=>route.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
- await p.route('**/matrix?mobile=1',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>`}));
- await p.goto('http://localhost/matrix?mobile=1');await p.waitForSelector('#game-menu-toggle');
+ await p.route(fixtureUrl,route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${['mobile','battle-result','loading','game-menu','h3-theme','session-recovery','mobile-upgrade','marketplace','online-login','online-lobby'].map(name=>'<link rel=stylesheet href=/web/'+name+'.css>').join('')}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};</script>${fixtureSetup}<script type=module src=/web/game-menu.mjs></script>`}));
+ await p.goto(fixtureUrl);await p.waitForSelector('#game-menu-toggle');
  for(const language of(process.env.UI_LANGUAGE?[process.env.UI_LANGUAGE]:['fr','en']))for(const viewport of viewports){
  if(process.env.UI_SIZE&&Number(process.env.UI_SIZE)!==viewport.width)continue;await p.setViewportSize(viewport);await p.evaluate(async language=>(await import('/web/i18n.mjs')).setLanguage(language),language);
- for(const entry of screenCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
+ for(const entry of matrixCases.filter(entry=>!process.env.UI_CASES||process.env.UI_CASES.split(',').includes(entry[0]))){
   await p.evaluate(({state,reset})=>{for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();if(reset)dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map'}}));dispatchEvent(new CustomEvent('goonk-state',{detail:state}));},{state:stateFor(entry),reset:stateFor(entry).dialogKind==='commander'||entry[0].startsWith('hero-worn')});await p.waitForTimeout(120);
   const scenarioFailures=[];
   try{
@@ -52,10 +57,17 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
      }
     }
     if(await target.count()&&await target.isVisible()){
-     await target.tap({timeout:3000});
+     if(desktop)await target.click({timeout:3000});
+     else await target.tap({timeout:3000});
      await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
      await p.waitForTimeout(50);
     }
+   }
+   if(entry[0]==='hosted-home'){
+    const hostedAction=p.locator('#game-menu [data-menu=hosted-match]');
+    await hostedAction.waitFor({state:'visible'});
+    assert.equal(await hostedAction.getAttribute('data-mui-component'),'Button');
+    assert.equal(await hostedAction.textContent(),language==='fr'?'Multijoueur sur serveur dédié':'Multiplayer on a dedicated server');
    }
    if(!before&&entry[0]==='spellbook-readonly'){
     const inspection=p.locator('.mobile-spellbook[data-read-only=true]');
