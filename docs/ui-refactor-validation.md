@@ -14,11 +14,13 @@ Les 27 compositions React métier restent disponibles pour les nouveaux écrans.
 
 ## Vérifications
 
-- `material-screen-matrix-e2e.mjs` : 38 états × 6 formats × 2 langues × Chromium/WebKit, captures et contrôle des actions, textes, cibles tactiles et chevauchements.
-- `material-real-prototypes-e2e.mjs` : douze écrans natifs × quatre formats avant/après, sans sauvegarde utilisateur, avec mesures des surfaces de personnages. Ce relevé natif ne constitue pas une capture des 185 variantes de l’inventaire.
+- `material-screen-matrix-e2e.mjs` capture les états déclarés dans `material-screen-cases.mjs`. La matrice contrôle les actions, le texte, les cibles tactiles et les chevauchements en français et anglais sur Chromium et WebKit. Utiliser `UI_FORMAT=tablet` pour les deux orientations iPad.
+- `material-real-prototypes-e2e.mjs` capture douze écrans avec une partie de test et une graine fixe. Le mode par défaut couvre quatre formats téléphone. `REAL_UI_FORMAT=tablet` couvre 820 × 1180 et 1180 × 820. `REAL_UI_BROWSER=webkit` utilise WebKit, et la valeur par défaut est Chromium.
 - `ui-native-controls-e2e.mjs` : champs, quantités, cases, changements de disponibilité, événement unique, ripple réel et progression du téléchargement.
 - `ui-screen-adapters-e2e.mjs`, `army-upgrades-ui-e2e.mjs`, `material-menu-lifecycle-e2e.mjs` : commandes, annulation, focus, contrôles d’amélioration et cycles de vie.
 - `heroes-design-system-e2e.mjs`, `game-components-e2e.mjs` et `game-components-boundaries-e2e.mjs` : bibliothèque, cas limites et interactions des compositions.
 - `node --test tests/*.test.mjs` et hook de composants partagés. Les fichiers natifs non validés présents dans le workspace ne sont pas inclus dans ce changement UI.
 
-Les rapports et captures se trouvent hors du dépôt. `build-ui-review.mjs` vérifie la présence de 48 paires natives, le même nombre de surfaces de personnages et l’absence de diminution supérieure à deux pixels ; il construit une revue MUI locale avec les images réelles.
+Pour chaque comparaison, lancer l’aperçu avec `node docs/design-prototypes/material3/serve-real.mjs`. Exécuter `material-real-prototypes-e2e.mjs` avec `REAL_UI_REF=7e7633ea31754d40959fa16eceb2ac69b747164f` pour la référence, puis sans cette variable pour la version courante. Utiliser les mêmes valeurs de `REAL_UI_FORMAT` et `REAL_UI_BROWSER` et deux dossiers `REAL_UI_CAPTURE_OUTPUT` distincts hors du dépôt.
+
+Lancer ensuite `node scripts/build-ui-review.mjs` avec `UI_REVIEW_BEFORE` et `UI_REVIEW_AFTER` pointant sur ces dossiers. La revue exige 48 paires téléphone ou 24 paires iPad, avec le même moteur, la même graine et les mêmes héros de taverne. Elle signale les surfaces de personnage réduites de plus de deux pixels. Les images restent locales dans `HEROES_KIT_OUTPUT`.

@@ -1,4 +1,4 @@
-import {chromium} from 'playwright-core';
+import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -9,11 +9,18 @@ const origin=process.env.REAL_UI_ORIGIN||'http://127.0.0.1:8941';
 const output=process.env.REAL_UI_CAPTURE_OUTPUT||'/tmp/heroes-real-ui-captures';fs.mkdirSync(output,{recursive:true});
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const nativeSeed=11543;
-const report={scope:'Real native game and production UI factories; CSS-only design preview',nativeSeed,engineArchive:'outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz',engineArchiveSha256:sha(fs.readFileSync('outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz')),prototypeCssSha256:sha(fs.readFileSync('docs/design-prototypes/material3/real-prototype.css')),samples:[],errors:[]};
+const formats={phone:[[360,640],[320,568],[640,360],[568,280]],tablet:[[820,1180],[1180,820]]};
+const format=process.env.REAL_UI_FORMAT||'phone';
+const engines={chromium,webkit};
+const browserName=process.env.REAL_UI_BROWSER||'chromium';
+assert(Object.hasOwn(formats,format),'REAL_UI_FORMAT must be phone or tablet');
+assert(Object.hasOwn(engines,browserName),'REAL_UI_BROWSER must be chromium or webkit');
+const report={scope:'Real native game and production UI factories; CSS-only design preview',format,browser:browserName,nativeSeed,engineArchive:'outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz',engineArchiveSha256:sha(fs.readFileSync('outputs/vcmi-wasm-goonk-0.4.272-engine.tar.gz')),prototypeCssSha256:sha(fs.readFileSync('docs/design-prototypes/material3/real-prototype.css')),samples:[],errors:[]};
 const screens=[['town','Château'],['fort','Hall de recrutement'],['hero','Armée du héros'],['equipment','Équipement du héros'],['skills','Compétences du héros'],['marketplace','Marché'],['mageGuild1','Guilde des mages'],['tavern','Recrutement des héros'],['blacksmith','Machines de guerre'],['spellbook','Grimoire'],['map','Carte d’aventure'],['settings','Paramètres']];
-const browser=await chromium.launch({headless:true});
+const browser=await engines[browserName].launch({headless:true});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:1000}});await silenceTestAudio(page);
+ const viewport=format==='tablet'?{width:1440,height:1440}:{width:1280,height:1000};
+ const page=await browser.newPage({viewport});await silenceTestAudio(page);
  await page.addInitScript((seed)=>{
   sessionStorage.setItem('heroes-goonk.storage-failed','true');
   let engine;
@@ -47,8 +54,15 @@ try{
  for(const [screen,label]of screens.filter(([screen])=>!process.env.REAL_UI_SCREENS||process.env.REAL_UI_SCREENS.split(',').includes(screen))){
   await page.evaluate(screen=>realPrototype.openScreen(screen),screen);
   await page.waitForTimeout(900);
-  for(const [width,height]of [[360,640],[320,568],[640,360],[568,280]]){
-   await page.selectOption('#size',width+','+height);await page.waitForTimeout(180);
+  for(const [width,height]of formats[format]){
+   await page.evaluate(({width,height})=>{
+    const stage=document.querySelector('#stage');
+    const frame=document.querySelector('#game');
+    stage.style.maxWidth=`${Math.max(1100,width+24)}px`;
+    frame.style.width=`${width}px`;
+    frame.style.height=`${height}px`;
+   },{width,height});
+   await frame.locator('html').evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
    for(const design of (process.env.REAL_UI_DESIGNS||'current,heroes').split(',')){
     await page.selectOption('#design',design);await page.waitForTimeout(180);
     const metadata=await frame.locator('html').evaluate((html)=>{

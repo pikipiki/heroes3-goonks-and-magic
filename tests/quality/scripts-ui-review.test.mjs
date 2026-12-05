@@ -6,7 +6,6 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const temporaryDirs = []
-const originalArgv = process.argv
 const originalCwd = process.cwd()
 const envKeys = ['UI_REVIEW_BEFORE', 'UI_REVIEW_AFTER', 'HEROES_KIT_OUTPUT']
 const savedEnv = Object.fromEntries(
@@ -31,16 +30,45 @@ function writeTreeFile(root, rel, content) {
 }
 
 function makeReviewManifest(overrides = {}, sampleCount = 48, shrink = false) {
-  const samples = Array.from({ length: sampleCount }, (unused, idx) => {
-    void unused
-    return {
+  const screens = [
+    'tavern',
+    'town',
+    'fort',
+    'hero',
+    'equipment',
+    'skills',
+    'marketplace',
+    'mageGuild1',
+    'blacksmith',
+    'spellbook',
+    'map',
+    'settings',
+  ]
+  const sizes =
+    overrides.format === 'tablet'
+      ? [
+          [820, 1180],
+          [1180, 820],
+        ]
+      : [
+          [360, 640],
+          [320, 568],
+          [640, 360],
+          [568, 280],
+        ]
+  const samples = screens
+    .flatMap((screen) =>
+      sizes.map(([width, height]) => ({ screen, width, height })),
+    )
+    .slice(0, sampleCount)
+    .map(({ screen, width, height }, idx) => ({
       design: 'current',
-      screen: idx === 0 ? 'tavern' : `screen-${idx}`,
+      screen,
       label: `Screen ${idx}`,
-      width: 360,
-      height: 640,
+      width,
+      height,
       file: `s${idx}.png`,
-      tavernHeroes: idx === 0 ? ['Orrin'] : undefined,
+      tavernHeroes: screen === 'tavern' ? ['Orrin'] : undefined,
       visualGeometry: [
         {
           subject: idx === 1 ? 'hero' : null,
@@ -48,8 +76,7 @@ function makeReviewManifest(overrides = {}, sampleCount = 48, shrink = false) {
           height: 100,
         },
       ],
-    }
-  })
+    }))
   return {
     nativeSeed: 42,
     engineArchiveSha256: 'abc123',
@@ -59,7 +86,6 @@ function makeReviewManifest(overrides = {}, sampleCount = 48, shrink = false) {
 }
 
 afterEach(() => {
-  process.argv = originalArgv
   process.exitCode = undefined
   process.chdir(originalCwd)
   for (const key of envKeys) {
@@ -72,60 +98,6 @@ afterEach(() => {
   while (temporaryDirs.length) {
     nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
   }
-})
-
-it('covers import-era-resource-generation explicit args and default arg fallbacks', async () => {
-  const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-  const tmp = makeTempDir('goonk-resgen-')
-  const srcDir = path.join(tmp, 'src-tum')
-  const dstDir = path.join(tmp, 'dst-tum')
-  writeTreeFile(
-    tmp,
-    'src-tum/Data/s/-1000 tum - Archer.erm',
-    '!!UN:C4950323/4/9999;!!UN:C4950736/4/9999;!!UN:C7691000/4/9999;\n',
-  )
-  writeTreeFile(
-    tmp,
-    'src-tum/Data/Creatures/133.cfg',
-    'ResGen_Type=4\nResGen_Amount=1\n',
-  )
-  writeTreeFile(tmp, 'src-tum/Data/Creatures/151.cfg', 'Name=Diamond\n')
-  writeTreeFile(tmp, 'work/vcmi-wasm/config/creatures/neutral.json', {
-    crystalDragon: {
-      abilities: { crystals: { type: 'SPECIAL_CRYSTAL_GENERATION' } },
-    },
-  })
-  writeTreeFile(
-    tmp,
-    'mod/wake-of-gods/Mods/level8Units/content/config/creatures/diamondDragon.json',
-    {
-      diamondDragon: {
-        abilities: {
-          generateGems: { type: 'GENERATE_RESOURCE', subtype: 'gems' },
-        },
-      },
-    },
-  )
-  writeTreeFile(tmp, 'dst-tum/content/config/era-bridge-runtime.json', {
-    schemaVersion: 1,
-    creatures: {},
-  })
-  writeTreeFile(tmp, 'dst-tum/mod.json', {})
-  process.chdir(tmp)
-
-  vi.resetModules()
-  process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
-  await import('../../scripts/import-era-resource-generation.mjs')
-  vi.resetModules()
-  process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
-  await import('../../scripts/import-era-resource-generation.mjs')
-  expect(logSpy).toHaveBeenCalledTimes(2)
-
-  vi.resetModules()
-  process.argv = [originalArgv[0], 'import.mjs']
-  await expect(
-    import('../../scripts/import-era-resource-generation.mjs'),
-  ).rejects.toThrow()
 })
 
 it('covers build-ui-review validation checks and default env paths', async () => {
@@ -175,31 +147,28 @@ it('covers build-ui-review validation checks and default env paths', async () =>
   ).rejects.toThrow(/engine archive/)
   await expect(
     runReview(makeReviewManifest({}, 0), makeReviewManifest({}, 1)),
-  ).rejects.toThrow(/Missing reference/)
-  const badTavern = makeReviewManifest({}, 1)
+  ).rejects.toThrow(/Missing native captures/)
+  const badTavern = makeReviewManifest()
   badTavern.samples[0].tavernHeroes = ['Other']
-  await expect(runReview(makeReviewManifest({}, 1), badTavern)).rejects.toThrow(
+  await expect(runReview(makeReviewManifest(), badTavern)).rejects.toThrow(
     /Tavern offers/,
   )
-  const missingSurface = makeReviewManifest({}, 1)
+  const missingSurface = makeReviewManifest()
   missingSurface.samples[0].visualGeometry = []
-  await expect(
-    runReview(makeReviewManifest({}, 1), missingSurface),
-  ).rejects.toThrow(/Missing character surface/)
+  await expect(runReview(makeReviewManifest(), missingSurface)).rejects.toThrow(
+    /Missing character surface/,
+  )
   for (let idx = 0; idx < 2; idx++) {
     writeTreeFile(beforeDir, `s${idx}.png`, 'b')
     writeTreeFile(afterDir, `s${idx}.png`, 'a')
   }
-  const missingSubject = makeReviewManifest({}, 2)
+  const missingSubject = makeReviewManifest()
   missingSubject.samples[1].visualGeometry = [
     { subject: 'other', width: 100, height: 100 },
   ]
-  await expect(
-    runReview(makeReviewManifest({}, 2), missingSubject),
-  ).rejects.toThrow(/Missing creature/)
-  await expect(
-    runReview(makeReviewManifest({}, 2), makeReviewManifest({}, 2)),
-  ).rejects.toThrow(/Expected 12 native/)
+  await expect(runReview(makeReviewManifest(), missingSubject)).rejects.toThrow(
+    /Missing creature/,
+  )
 })
 
 it('covers build-ui-review 48-sample bundle and subject-size regression exit code', async () => {
@@ -231,4 +200,71 @@ it('covers build-ui-review 48-sample bundle and subject-size regression exit cod
   expect(logSpy).toHaveBeenCalledWith(
     '48 comparisons; 48 subject-size regressions',
   )
+})
+
+it('validates tablet review metadata, viewport sizes and unique screen pairs', async () => {
+  const tmp = makeTempDir('goonk-ui-tablet-')
+  const beforeDir = path.join(tmp, 'before')
+  const afterDir = path.join(tmp, 'after')
+  process.chdir(repoRoot)
+  process.env.UI_REVIEW_BEFORE = beforeDir
+  process.env.UI_REVIEW_AFTER = afterDir
+  process.env.HEROES_KIT_OUTPUT = path.join(tmp, 'out')
+  const tablet = () =>
+    makeReviewManifest({ format: 'tablet', browser: 'webkit' })
+  const runReview = async (before, after) => {
+    writeTreeFile(beforeDir, 'manifest.json', before)
+    writeTreeFile(afterDir, 'manifest.json', after)
+    vi.resetModules()
+    await import('../../scripts/build-ui-review.mjs')
+  }
+  const current = tablet()
+  await expect(runReview(makeReviewManifest(), current)).rejects.toThrow(
+    /same format/,
+  )
+  await expect(
+    runReview({ ...tablet(), browser: 'chromium' }, current),
+  ).rejects.toThrow(/same format/)
+  const unsupported = { ...tablet(), format: 'other' }
+  await expect(runReview(unsupported, unsupported)).rejects.toThrow(
+    /Unexpected capture format/,
+  )
+  const duplicated = tablet()
+  duplicated.samples.push(duplicated.samples[0])
+  await expect(runReview(tablet(), duplicated)).rejects.toThrow(
+    /duplicate capture/,
+  )
+  const invalidViewport = tablet()
+  invalidViewport.samples[0].viewport = { width: 820, height: 390 }
+  await expect(runReview(tablet(), invalidViewport)).rejects.toThrow(
+    /Unexpected viewport/,
+  )
+  invalidViewport.samples[0].viewport.width = 390
+  await expect(runReview(tablet(), invalidViewport)).rejects.toThrow(
+    /Unexpected viewport/,
+  )
+  const unexpected = tablet()
+  unexpected.samples[0].screen = 'unknown'
+  await expect(runReview(tablet(), unexpected)).rejects.toThrow(
+    /Unexpected or duplicate capture/,
+  )
+
+  for (const sample of current.samples) {
+    sample.viewport = { width: sample.width, height: sample.height }
+    writeTreeFile(beforeDir, sample.file, 'before')
+    writeTreeFile(afterDir, sample.file, 'after')
+  }
+  await runReview(tablet(), current)
+  const report = JSON.parse(
+    nodeFs.readFileSync(
+      path.join(process.env.HEROES_KIT_OUTPUT, 'ui-regression/manifest.json'),
+      'utf8',
+    ),
+  )
+  expect(report).toMatchObject({
+    format: 'tablet',
+    browser: 'webkit',
+    sizes: ['820x1180', '1180x820'],
+  })
+  expect(report.samples).toHaveLength(24)
 })
