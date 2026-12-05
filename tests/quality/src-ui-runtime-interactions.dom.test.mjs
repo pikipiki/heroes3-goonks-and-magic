@@ -152,6 +152,12 @@ it('restores a native dialog to its new home and preserves attributes changed by
     expect(play.contains(boundary.dialogRoot)).toBe(true)
     expect(nativeRoot.getAttribute('aria-label')).toBe('Dialog title')
     expect(nativeRoot.classList.contains('MuiDialog-paper')).toBe(true)
+    const dialog = boundary.dialogRoot
+    const adoptedClasses = [...nativeRoot.classList]
+    boundary.update({ ariaLabel: 'Updated dialog title' })
+    expect(boundary.dialogRoot).toBe(dialog)
+    expect(nativeRoot.getAttribute('aria-label')).toBe('Updated dialog title')
+    expect([...nativeRoot.classList]).toEqual(adoptedClasses)
     boundary.setOpen(false)
     expect(nativeRoot.parentElement).toBe(play)
     nextHome.append(nativeRoot)

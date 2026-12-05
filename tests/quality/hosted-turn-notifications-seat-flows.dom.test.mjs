@@ -8,8 +8,10 @@ import {
   flushAsync,
   installDomStubs,
   jsonResponse,
+  legacyCode,
   matchId,
   mountHosted,
+  secondMatchId,
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
@@ -31,6 +33,22 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const duelCatalogue = {
+  scenarios: [
+    {
+      id: 'duel',
+      name: 'Duel',
+      width: 36,
+      castles: [[], []],
+      seats: [
+        { color: 0, human: true, computer: true },
+        { color: 1, human: true, computer: true },
+      ],
+    },
+  ],
+  turnMinutes: [0],
+}
+
 it('remembers a newly created game and launches it with the saved host seat', async () => {
   const fetchMatch = vi.fn((url, options = {}) => {
     if (String(url).includes('/hosted/matches')) {
@@ -42,23 +60,7 @@ it('remembers a newly created game and launches it with the saved host seat', as
           ),
         )
       }
-      return Promise.resolve(
-        jsonResponse({
-          scenarios: [
-            {
-              id: 'duel',
-              name: 'Duel',
-              width: 36,
-              castles: [[], []],
-              seats: [
-                { color: 0, human: true, computer: true },
-                { color: 1, human: true, computer: true },
-              ],
-            },
-          ],
-          turnMinutes: [0],
-        }),
-      )
+      return Promise.resolve(jsonResponse(duelCatalogue))
     }
     if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
     return Promise.resolve(
@@ -108,6 +110,78 @@ it('remembers a newly created game and launches it with the saved host seat', as
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(view.onJoining).toHaveBeenCalledOnce()
   view.controller.dispose()
+})
+
+it('records a late match creation while the saved game view is open', async () => {
+  const savedGame = {
+    endpoint: defaultPool,
+    matchId: secondMatchId,
+    token: legacyCode,
+    name: 'Existing game',
+    players: 2,
+  }
+  localStorage.setItem(storageKey, JSON.stringify([savedGame]))
+  const creation = Promise.withResolvers()
+  const fetchMatch = vi.fn((url, options = {}) => {
+    const target = new URL(url)
+    if (target.pathname === '/hosted/matches') {
+      if (options.method === 'POST') return creation.promise
+      return Promise.resolve(jsonResponse(duelCatalogue))
+    }
+    const knownMatch = options.headers.Authorization === `Bearer ${legacyCode}`
+    return Promise.resolve(
+      jsonResponse({
+        matchId: knownMatch ? secondMatchId : matchId,
+        alertsEnabled: false,
+        players: 2,
+        connectedPlayers: 0,
+      }),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  const { container, controller, onJoining } = mountHosted({ language: 'en' })
+  try {
+    controller.activate(buttonByText(container, 'Create new game'))
+    await flushAsync()
+    controller.activate(container.querySelector('[data-create-match="submit"]'))
+    await flushAsync()
+    expect(fetchMatch).toHaveBeenCalledWith(
+      new URL('/hosted/matches', defaultPool),
+      expect.objectContaining({ method: 'POST' }),
+    )
+    expect(controller.back()).toBe(true)
+    controller.activate(buttonByText(container, 'My games (1)'))
+    controller.activate(
+      container.querySelector(`[data-saved-id="${secondMatchId}"]`),
+    )
+    await flushAsync()
+    expect(container.querySelector('#hosted-saved-panel').hidden).toBe(false)
+
+    creation.resolve(
+      jsonResponse({ matchId, hostToken: shortCode, roomCode: 'ABCD' }, 201),
+    )
+    await flushAsync()
+    expect(container.querySelector('#hosted-saved-panel').hidden).toBe(false)
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
+      {
+        endpoint: defaultPool,
+        matchId,
+        token: shortCode,
+        name: 'Duel',
+        players: 2,
+      },
+      savedGame,
+    ])
+    expect(fetchMatch).toHaveBeenCalledWith(
+      `${defaultPool}?alerts=1`,
+      expect.objectContaining({
+        headers: { Authorization: `Bearer ${shortCode}` },
+      }),
+    )
+    expect(onJoining).not.toHaveBeenCalled()
+  } finally {
+    controller.dispose()
+  }
 })
 
 it('claims an invitation before requesting match readiness with the assigned seat', async () => {

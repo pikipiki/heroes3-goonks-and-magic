@@ -24,6 +24,7 @@ const mobileScreens = [
   'recruit-single',
   'mage-guild',
   'blacksmith',
+  'market',
 ]
 const formats = {
   phone: { widths: [320, 360, 430, 568, 716, 844], screens: mobileScreens },
