@@ -17,7 +17,7 @@
     "tests/native/EraIncomeRules.test.cpp": "a6cb1b4ad63300b014b0266ae642a4a2fa5cf2f35976a22758a6fe729337c535",
     "web/lobby-choices.mjs": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mithril-enhancements.mjs": "94915edc9e191dfc78fd35217c1605c17ca564a92f2f2d52b4928509b42c5c02",
+    "web/mithril-enhancements.mjs": "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739",
     "work/browser-tests/lobby-income-e2e.mjs": "57a917c7ed4798567233aa1a4c48acd28fe6965f7bd0667bc73ffa0a8d355a73",
     "work/browser-tests/lobby-visual-e2e.mjs": "9e80de4c779084d5772ceef04f4ce55e268fdab1d050e3f838d420441eb72d7c",
     "work/browser-tests/native-ui-actions.mjs": "01d7ce13668520252cb39a7b5f76733517823cf72658c469ec8d3298a55f6ee6",
@@ -1296,6 +1296,19 @@
       "runner": "work/browser-tests/lobby-income-e2e.mjs",
       "browserCases": 20,
       "nativeEngine": false
+    }
+  },
+  "mithrilPriceListDomRevalidation": {
+    "scope": "Only the price-list mount and close were changed. The single native scenario below was rerun on its archived engine. Historical engine and result hashes are preserved.",
+    "previousBindings": {
+      "sourceBindings/web/mithril-enhancements.mjs": "94915edc9e191dfc78fd35217c1605c17ca564a92f2f2d52b4928509b42c5c02"
+    },
+    "replay": {
+      "runner": "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs",
+      "scenario": "85-mithril",
+      "engineSha256": "4c3eb6638eeb3398164618cf413b7f451894ead66345660d96b5acf2135d92b3",
+      "resultSha256": "d303b360dd02a8c9633573272749c4b25b1eea8143edc107fa8fa171c5c392a0",
+      "passed": true
     }
   }
 }

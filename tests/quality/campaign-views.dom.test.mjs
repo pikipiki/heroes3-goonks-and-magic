@@ -80,6 +80,7 @@ const sampleScenarioState = {
 it('renders campaign scenario controls, clears .mobile-nav and dispatches commands', async () => {
   const { play, nav, commands, setup } = createCampaignHarness()
   expect(setup.active).toBe(false)
+  expect(play.querySelector('.campaign-setup')).toBeNull()
   expect(setup.paint({ width: 800, height: 600 })).toBe(false)
 
   setup.update(sampleScenarioState)
@@ -122,7 +123,6 @@ it('renders campaign scenario controls, clears .mobile-nav and dispatches comman
 
 it('handles fixed difficulty, intro, loading and closing states in campaign setup', async () => {
   const { play, commands, setup } = createCampaignHarness()
-  const panel = play.querySelector('.campaign-setup')
 
   setup.update({
     ...sampleScenarioState,
@@ -135,6 +135,7 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
       canStart: false,
     },
   })
+  const panel = play.querySelector('.campaign-setup')
   expect(panel.textContent).toContain('Set by the campaign')
 
   setup.update(sampleScenarioState)
@@ -169,9 +170,16 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
   expect(panel.textContent).toContain('Loading the adventure')
 
   setup.update({ mode: 'campaign-scenario', campaignScenario: { selected: 0 } })
+  const previous = panel.querySelector('[data-campaign-back]')
   setup.update({ mode: 'map' })
   await Promise.resolve()
   expect(setup.active).toBe(false)
+  expect(panel.isConnected).toBe(false)
+  expect(play.querySelector('.campaign-setup')).toBeNull()
+  setup.update(sampleScenarioState)
+  expect(play.querySelector('.campaign-setup')).not.toBe(panel)
+  previous.click()
+  expect(commands.at(-1)).toEqual([68])
 })
 
 it('renders thumbnails for image or movie media, opens modal viewer and cleans up', async () => {

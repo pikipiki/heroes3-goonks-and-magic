@@ -13,6 +13,7 @@ const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8768'
 const entryURL = `${origin}/?mobile=1`
 const output = process.env.RECOVERY_CAPTURE_DIR || '/tmp/goonk-session-recovery'
 const reference = process.env.RECOVERY_REFERENCE
+const coldInstallTimeout = 240000
 assert(
   ['chromium', 'webkit'].includes(engineName),
   'UI_ENGINE must be chromium or webkit',
@@ -44,22 +45,20 @@ const viewportOptions = {
   hasTouch: true,
 }
 async function openBrowser() {
-  if (engineName === 'chromium') {
-    const browser = await chromium.launch({
-      executablePath: process.env.CHROME_PATH,
-      args: ['--no-sandbox'],
-    })
-    const context = await browser.newContext(viewportOptions)
-    return { context, closeBrowser: () => browser.close() }
-  }
   const requireQuality = createRequire(
     new URL('../../tests/quality/package.json', import.meta.url),
   )
   const { webkit } = requireQuality('playwright')
+  const browserType = engineName === 'chromium' ? chromium : webkit
+  const launchOptions =
+    engineName === 'chromium'
+      ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] }
+      : {}
   const profile = await mkdtemp(join(tmpdir(), 'goonk-recovery-profile-'))
   const removeProfile = () => rm(profile, { recursive: true, force: true })
-  const context = await webkit
+  const context = await browserType
     .launchPersistentContext(profile, {
+      ...launchOptions,
       ...viewportOptions,
       acceptDownloads: false,
     })
@@ -131,10 +130,12 @@ try {
   }, language)
   await silenceTestAudio(page)
   await page.goto(entryURL)
-  await wait(
+  await page.waitForFunction(
     () =>
       window.goonkSessionRecovery?.phase === 'done' &&
       ['menu', 'map'].includes(window.goonkMobileState?.mode),
+    undefined,
+    { timeout: coldInstallTimeout },
   )
   assert.equal(
     await page.evaluate(() => goonkMobileState.mode),
@@ -207,6 +208,9 @@ try {
     lobbyReady: window.goonkMobileState?.lobbyReady,
     recovery: window.goonkSessionRecovery?.phase,
     storageStatus: sessionStorage.getItem('heroes-goonk.storage-failed'),
+    installSummary: document.querySelector('[data-loading-summary]')
+      ?.textContent,
+    installDetail: document.querySelector('[data-loading-detail]')?.textContent,
   }))
   await page.screenshot({ path: join(output, 'failure.png') })
   throw error

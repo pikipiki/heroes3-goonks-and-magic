@@ -25,6 +25,19 @@ export function renderMithrilOffers(data,{pending=false,canAct=false,selectedTer
  ${offer.active?`<p>${offer.days?`${offer.days} ${fr?'jours restants':'days remaining'}`:(fr?'Amélioré':'Enhanced')}</p>`:`<button data-mithril-buy="${offer.id}" data-mithril-choice="${offer.choice??0}" ${pending||!canAct||!offer.available?'disabled':''}>${fr?'Améliorer':'Enhance'} · ${offer.cost} Mithril</button>`}
  </article>`).join('')}</div>${data.offers?.length?'':`<p>${fr?'Aucun site améliorable accessible. Les mines et logements doivent appartenir à ton équipe ; place un héros à côté des autres sites.':'No eligible site is accessible. Mines and dwellings must belong to your team; move a hero next to other sites.'}</p>`}`;
 }
+
+function renderMithrilInformation(information, pricesOpen) {
+ if (!information) return '';
+ const priceList = pricesOpen && information.prices?.length
+  ? `<section id="mithril-price-list"><h3>${esc(information.title)}</h3><p>${esc(information.help)}</p><ol>${information.prices.map(row=>`<li>${esc(row)}</li>`).join('')}</ol></section>`
+  : '';
+ const attributes = priceList ? ' aria-controls="mithril-price-list"' : '';
+ const toggle = information.prices?.length
+  ? `<button data-mithril-prices aria-expanded="${Boolean(priceList)}"${attributes}>${esc(information.title)}</button>`
+  : '';
+ return `<section class="mithril-information"><p>${esc(information.total)}</p>${toggle}${priceList}</section>`;
+}
+
 export function createMithrilEnhancements({root,command}){
  const button=createUIElement('button');button.dataset.mithrilOpen='';button.textContent='Mithril';button.hidden=true;
  root.querySelector('.scene-tools').append(button);
@@ -53,8 +66,8 @@ export function createMithrilEnhancements({root,command}){
   panel.hidden=false;
   const next=JSON.stringify([state.mithril,state.turn,pending,getLanguage(),selectedTerrains,pricesOpen]);if(signature===next)return;signature=next;
   const content=panel.querySelector('.mithril-content'),scroll=content.scrollTop;
-  const info=state.mithril.information,fr=getLanguage()==='fr';
-  const information=info?`<section class="mithril-information"><p>${esc(info.total)}</p>${info.prices?.length?`<button data-mithril-prices aria-expanded="${pricesOpen}" aria-controls="mithril-price-list">${esc(info.title)}</button><section id="mithril-price-list" ${pricesOpen?'':'hidden'}><h3>${esc(info.title)}</h3><p>${esc(info.help)}</p><ol>${info.prices.map(row=>`<li>${esc(row)}</li>`).join('')}</ol></section>`:''}</section>`:'';
+  const fr=getLanguage()==='fr';
+  const information=renderMithrilInformation(state.mithril.information,pricesOpen);
   panel.querySelector('[data-mithril-close]').setAttribute('aria-label',fr?'Fermer':'Close');
   renderMarkup(content,information+(state.mithrilEnabled?renderMithrilOffers(state.mithril,{pending:pending!==null,canAct:state.turn,selectedTerrains}):''));content.scrollTop=scroll;
  }

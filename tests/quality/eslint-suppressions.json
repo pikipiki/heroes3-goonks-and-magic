@@ -3281,11 +3281,8 @@
     }
   },
   "web/campaign-setup.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "id-length": {
-      "count": 17
+      "count": 5
     }
   },
   "web/cave-builder.mjs": {

@@ -7,8 +7,7 @@
  #mobile-app .mithril-content h3{font:var(--ui-font-title-compact)}
  #mobile-app .mithril-information{display:grid;gap:var(--ui-space-3);min-width:0}
  #mobile-app .mithril-information>[data-mithril-prices]{justify-self:start;max-width:100%}
- #mobile-app #mithril-price-list:not([hidden]){display:grid;gap:var(--ui-space-3);padding:var(--ui-space-4);border:1px solid var(--ui-outline);background:var(--ui-surface-container);min-width:0;box-sizing:border-box}
- #mobile-app #mithril-price-list[hidden]{display:none}
+ #mobile-app #mithril-price-list{display:grid;gap:var(--ui-space-3);padding:var(--ui-space-4);border:1px solid var(--ui-outline);background:var(--ui-surface-container);min-width:0;box-sizing:border-box}
  #mobile-app #mithril-price-list ol{display:grid;gap:var(--ui-space-3);padding:0 0 0 var(--ui-space-6);font:var(--ui-font-body-medium)}
  #mobile-app #mithril-price-list li{padding-left:var(--ui-space-1)}
  #mobile-app .mithril-offers{display:grid;gap:var(--ui-space-4);align-content:start;min-width:0}

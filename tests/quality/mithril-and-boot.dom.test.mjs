@@ -163,8 +163,11 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     mithril: sampleMithrilData,
   })
 
+  expect(panel.querySelector('#mithril-price-list')).toBeNull()
   panel.querySelector('[data-mithril-prices]').click()
+  expect(panel.querySelector('#mithril-price-list')).not.toBeNull()
   panel.querySelector('[data-mithril-prices]').click()
+  expect(panel.querySelector('#mithril-price-list')).toBeNull()
   const terrainSelect = panel.querySelector('[data-mithril-terrain="4"]')
   terrainSelect.value = '2'
   terrainSelect.dispatchEvent(new Event('change', { bubbles: true }))

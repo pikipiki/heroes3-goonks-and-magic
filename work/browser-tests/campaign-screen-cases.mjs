@@ -13,6 +13,28 @@ const score = {
 export const campaignScreenCases = [
   ['campaign-empty', { mode: 'campaign', campaigns: [] }],
   [
+    'campaign-setup-scenario',
+    {
+      mode: 'campaign-scenario',
+      campaignScenario: {
+        name: score.name,
+        selected: 0,
+        scenarioName: 'Homecoming',
+        scenarioDescription: 'Defend the coast before advancing inland.',
+        difficulty: 1,
+        chooseDifficulty: false,
+        canStart: false,
+        scenarios: [
+          { id: 0, name: 'Homecoming', available: true },
+          { id: 1, name: 'The next chapter', available: false },
+        ],
+        bonuses: [{ id: 0, description: '14 Pikemen' }],
+      },
+    },
+  ],
+  ['campaign-setup-intro', { mode: 'campaign-intro' }],
+  ['campaign-setup-loading', { mode: 'campaign-loading' }],
+  [
     'campaign-score-victory',
     {
       mode: 'dialog',
@@ -41,7 +63,38 @@ export const campaignScreenCases = [
   ],
 ]
 
+async function assertCampaignSetup(page, screen) {
+  const panel = page.locator('.campaign-setup')
+  await panel.waitFor()
+  if (screen === 'campaign-setup-intro') {
+    await panel.locator('.campaign-video').waitFor()
+    await panel.locator('[data-campaign-continue]').waitFor()
+    return
+  }
+  if (screen === 'campaign-setup-loading') {
+    await page.getByRole('progressbar').filter({ visible: true }).waitFor()
+    assert.equal(await panel.locator('[data-campaign-start]').count(), 0)
+    return
+  }
+  await panel.getByRole('heading', { name: 'Homecoming' }).waitFor()
+  assert.equal(
+    await panel.locator('[data-campaign-start]').isDisabled(),
+    true,
+    'Starting the scenario requires a bonus',
+  )
+  assert.equal(
+    await panel.locator('option[value="1"]').getAttribute('disabled'),
+    '',
+    'The next chapter remains locked in the native select',
+  )
+  await panel.locator('[data-campaign-bonus="0"]').waitFor()
+}
+
 export async function assertCampaignScreen(page, screen, language) {
+  if (screen.startsWith('campaign-setup-')) {
+    await assertCampaignSetup(page, screen)
+    return
+  }
   if (screen === 'campaign-empty') {
     const catalogue = page.locator('.campaign-list')
     await catalogue.locator('p').waitFor()

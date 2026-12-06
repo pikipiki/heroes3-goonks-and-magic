@@ -1355,19 +1355,19 @@
         "select",
         "feedback"
       ],
-      "sourceSHA256": "77f3531be96d9f35c1b35232c171daf8d76c94fef699d0e2f2f560a798e28e30",
+      "sourceSHA256": "6a9fb19290581a6b007101b77dc65a394054ec01b2b1812822e9ba28ab1d4714",
       "evidence": [
         {
-          "line": 4,
+          "line": 36,
           "excerpt": "export function createCampaignSetup({root,command}){"
         },
         {
-          "line": 5,
-          "excerpt": "const panel=document.createElement('section');panel.className='campaign-setup';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Campaign setup');root.q"
+          "line": 40,
+          "excerpt": "renderMarkup(panel,`<header><div><small>Campaign</small><h1>${esc(data.name||(intro?'Campaign introduction':'Starting scenario…'))}</h1></div>${!intro&&!loading?'<button data-campa"
         },
         {
-          "line": 7,
-          "excerpt": "renderMarkup(panel,`<header><div><small>Campaign</small><h1>${esc(data.name||(intro?'Campaign introduction':'Starting scenario…'))}</h1></div>${!intro&&!loading?'<button data-campa"
+          "line": 67,
+          "excerpt": "panel = document.createElement('section');"
         }
       ],
       "review": "source-reviewed"
@@ -1997,7 +1997,7 @@
         "feedback",
         "accordion"
       ],
-      "sourceSHA256": "94915edc9e191dfc78fd35217c1605c17ca564a92f2f2d52b4928509b42c5c02",
+      "sourceSHA256": "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739",
       "evidence": [
         {
           "line": 4,
@@ -2016,20 +2016,20 @@
           "excerpt": "${offer.active?`<p>${offer.days?`${offer.days} ${fr?'jours restants':'days remaining'}`:(fr?'Amélioré':'Enhanced')}</p>`:`<button data-mithril-buy=\"${offer.id}\" data-mithril-choice"
         },
         {
-          "line": 28,
+          "line": 36,
+          "excerpt": "? `<button data-mithril-prices aria-expanded=\"${Boolean(priceList)}\"${attributes}>${esc(information.title)}</button>`"
+        },
+        {
+          "line": 41,
           "excerpt": "export function createMithrilEnhancements({root,command}){"
         },
         {
-          "line": 31,
+          "line": 44,
           "excerpt": "const panel=document.createElement('section');panel.className='mithril-panel';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('a"
         },
         {
-          "line": 32,
+          "line": 45,
           "excerpt": "renderMarkup(panel,'<header><h2 id=\"mithril-title\">Mithril</h2><button data-mithril-close aria-label=\"Fermer\">✕</button></header><div class=\"mithril-content\"></div>');"
-        },
-        {
-          "line": 57,
-          "excerpt": "const information=info?`<section class=\"mithril-information\"><p>${esc(info.total)}</p>${info.prices?.length?`<button data-mithril-prices aria-expanded=\"${pricesOpen}\" aria-controls"
         }
       ],
       "review": "source-reviewed"

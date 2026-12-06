@@ -3,7 +3,6 @@
 #mobile-app:is([data-mode=campaign-scenario],[data-mode=campaign-intro],[data-mode=campaign-loading]) .mobile-play{grid-column:1/-1;grid-row:2}
 #mobile-app:is([data-mode=campaign-scenario],[data-mode=campaign-intro],[data-mode=campaign-loading]) :is(.mobile-nav,.scene-tools,.scene-hint,#mobile-scene){display:none}
 #mobile-app .campaign-setup{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#ffebbb;background:#291d13 url('./h3-theme/stone.png');overflow:hidden;z-index:4}
-#mobile-app .campaign-setup[hidden]{display:none}
 #mobile-app .campaign-setup>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:2px ridge #ba9855;background:#301c11}
 #mobile-app .campaign-setup>header small{font-size:var(--ui-type-caption);color:#d6bc84}
 #mobile-app .campaign-setup h1{font-size:var(--ui-type-h2);line-height:1.2;margin:3px 0;color:#ffe5a2}
