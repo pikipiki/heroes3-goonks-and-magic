@@ -152,3 +152,69 @@ it('waits for the native tactics receipt before offering placement controls', ()
   endPlacement().click()
   expect(command).toHaveBeenCalledExactlyOnceWith(35, 0, 0, 0, 0, 0)
 })
+
+it('marks a clear archery target in English and sends a single native attack', () => {
+  const previousLanguage = localeSession.language
+  localeSession.language = 'en'
+  try {
+    vi.advanceTimersByTime(600)
+    const battle = buildRichBattleState()
+    const [archer, enemy, blockedEnemy] = battle.battleUnits
+    const target = { ...enemy, canShootAt: true }
+    const shoot = { hex: 25, x: target.x, y: target.y, actionLabel: 'Shoot' }
+    const command = environment.runtime._vcmiMobileCommand
+    openBattleSurface(environment, app, 'landscape', {
+      ...battle,
+      battleUnits: [archer, target, blockedEnemy],
+      battleCells: [battle.battleCells[0], shoot],
+    })
+
+    app.querySelector('[data-ui="targets"]').click()
+    const confirmation = app.querySelector('[data-ui="target-picker-confirm"]')
+    expect(confirmation.querySelector('.ranged-indicator').textContent).toBe(
+      '◎ Shoot without moving',
+    )
+    expect(command).not.toHaveBeenCalled()
+    confirmation.click()
+    expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, shoot.hex, 0, 0, 0)
+  } finally {
+    localeSession.language = previousLanguage
+  }
+})
+
+it('distinguishes English ally spells from unavailable targets before casting', () => {
+  const previousLanguage = localeSession.language
+  localeSession.language = 'en'
+  try {
+    vi.advanceTimersByTime(600)
+    const battle = buildRichBattleState()
+    const [archer, enemy] = battle.battleUnits
+    const valid = { hex: 12, x: archer.x, y: archer.y, spellTarget: true }
+    const invalid = { hex: 25, x: enemy.x, y: enemy.y, spellTarget: false }
+    openBattleSurface(environment, app, 'landscape', {
+      ...battle,
+      spellTargeting: true,
+      selectedSpell: 'Shield',
+      battleUnits: [archer, enemy],
+      battleCells: [valid, invalid],
+    })
+
+    const unavailable = app.querySelector(
+      `[data-battle-target="${enemy.x},${enemy.y}"]`,
+    )
+    expect(unavailable.disabled).toBe(true)
+    expect(unavailable.textContent).toContain('⊘ Cannot target')
+    app.querySelector('[data-ui="targets"]').click()
+    const confirm = app.querySelector('[data-ui="target-picker-confirm"]')
+    expect(confirm.textContent).toContain('Cast · 1. Archer')
+    expect(confirm.querySelector('.spell-ally-indicator').textContent).toBe(
+      '+ Spell · Ally',
+    )
+    const command = environment.runtime._vcmiMobileCommand
+    expect(command).not.toHaveBeenCalled()
+    confirm.click()
+    expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, valid.hex, 0, 0, 0)
+  } finally {
+    localeSession.language = previousLanguage
+  }
+})

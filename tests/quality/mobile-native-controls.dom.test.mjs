@@ -154,3 +154,26 @@ it('opens the first available hero’s army when the map has no selected hero', 
     'Pikeman',
   )
 })
+
+it('toggles the English landscape battle camera without issuing a battle order', () => {
+  localeSession.language = 'en'
+  sendState({ mode: 'map' }, environment)
+  setElementSize(application, 844, 390)
+  setElementSize(application.querySelector('#mobile-scene'), 740, 330, 48, 0)
+  sendState(buildRichBattleState(), environment)
+  const command = environment.runtime._vcmiMobileCommand
+  command.mockClear()
+  const camera = application.querySelector('[data-ui="battle-view"]')
+  expect(camera.textContent).toBe('Zoom in')
+  expect(application.dataset.battleCamera).toBe('whole')
+
+  camera.click()
+  expect(camera.textContent).toBe('Full view')
+  expect(application.dataset.battleCamera).toBe('close')
+  expect(camera.getAttribute('aria-pressed')).toBe('false')
+  camera.click()
+  expect(camera.textContent).toBe('Zoom in')
+  expect(application.dataset.battleCamera).toBe('whole')
+  expect(camera.getAttribute('aria-pressed')).toBe('true')
+  expect(command).not.toHaveBeenCalled()
+})
