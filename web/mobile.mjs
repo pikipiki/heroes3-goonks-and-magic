@@ -474,8 +474,8 @@ function mount(){
 
 
   if(kind==='army'){if(!refresh)openSheet(kind,'Organiser les armées');armySelection=null;armySignature=JSON.stringify(state.armies||[]);
-   renderArmyPanel({body,onUpgradeAll:id=>armyUpgrades.show(id),onManage:(army,slot)=>troopActions.show(army,slot),onBack:closeSheet,armies:state.armies||[],portrait,showVisitorPlaceholder:state.mode==='town'||Number.isInteger(state.armyTownId),readOnly:!state.turn,onTransferAll:(from,to)=>{command(58,from,to);waitForArmyReceipt('Aucun changement confirmé. Vérifie les emplacements disponibles.');},onInfo:(army,slot)=>{if(!heroTransition.pending)command(41,army,slot);}, onMessage:notify,onMove:({fromArmy,fromSlot,toArmy,toSlot,amount})=>{
-    command(amount?11:10,fromArmy,fromSlot,toArmy,toSlot,amount);armyFocus={army:String(toArmy),slot:String(toSlot)};waitForArmyReceipt('Aucun changement confirmé. Vérifie la destination et réessaie.');
+   renderArmyPanel({body,onUpgradeAll:id=>armyUpgrades.show(id),onManage:(army,slot)=>troopActions.show(army,slot),onBack:closeSheet,armies:state.armies||[],portrait,showVisitorPlaceholder:state.mode==='town'||Number.isInteger(state.armyTownId),readOnly:!state.turn,onTransferAll:(from,to)=>{waitForArmyReceipt('Aucun changement confirmé. Vérifie les emplacements disponibles.');command(58,from,to);},onInfo:(army,slot)=>{if(!heroTransition.pending)command(41,army,slot);}, onMessage:notify,onMove:({fromArmy,fromSlot,toArmy,toSlot,amount})=>{
+    armyFocus={army:String(toArmy),slot:String(toSlot)};waitForArmyReceipt('Aucun changement confirmé. Vérifie la destination et réessaie.');command(amount?11:10,fromArmy,fromSlot,toArmy,toSlot,amount);
    }});
   }
  }
