@@ -105,6 +105,55 @@ it('drops an unconfirmed map move when the player switches to double-click mode'
   setMapTwoClicks(false)
 })
 
+it('keeps a second tap on the same tile pending until the native path arrives', () => {
+  setMapTwoClicks(true)
+  try {
+    const initial = { ...sampleMapState, hasPath: false }
+    sendState(initial, env)
+    const command = env.runtime._vcmiMobileCommand
+    const pointer = env.runtime._vcmiMobilePointer
+    command.mockClear()
+    pointer.mockClear()
+
+    tapMap()
+    sendState(initial, env)
+    tapMap()
+    vi.advanceTimersByTime(500)
+    sendState(initial, env)
+    expect(pointer.mock.calls.map((call) => call[2])).toEqual([4])
+    expect(command).not.toHaveBeenCalled()
+
+    sendState({ ...initial, hasPath: true }, env)
+    sendState({ ...initial, hasPath: true }, env)
+    expect(command).toHaveBeenCalledExactlyOnceWith(2, 0, 0, 0, 0, 0)
+  } finally {
+    setMapTwoClicks(false)
+  }
+})
+
+it('drops an early confirmation after the player selects a different destination', () => {
+  setMapTwoClicks(true)
+  try {
+    const initial = { ...sampleMapState, hasPath: false }
+    sendState(initial, env)
+    const command = env.runtime._vcmiMobileCommand
+    const pointer = env.runtime._vcmiMobilePointer
+    command.mockClear()
+    pointer.mockClear()
+
+    tapMap()
+    tapMap()
+    tapMap(200)
+    sendState({ ...initial, hasPath: true }, env)
+
+    expect(pointer.mock.calls.map((call) => call[2])).toEqual([4, 4])
+    expect(pointer.mock.calls[0][0]).not.toBe(pointer.mock.calls[1][0])
+    expect(command).not.toHaveBeenCalled()
+  } finally {
+    setMapTwoClicks(false)
+  }
+})
+
 it.each([120, 200])(
   'confirms a preview only on the same tile at x=%i',
   (targetX) => {
