@@ -225,7 +225,6 @@ export function createHeroExchange({root,command,refresh,portrait}){
    return;
   }
   if(!button||button.disabled||closing)return;
-  if(button.hasAttribute('data-exchange-classic')){setView(true);return;}
   if(button.hasAttribute('data-exchange-split')){
    splitMode=!splitMode;
    const selected=itemAt(source);

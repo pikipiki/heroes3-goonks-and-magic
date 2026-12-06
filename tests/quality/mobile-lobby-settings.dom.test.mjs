@@ -73,6 +73,59 @@ it('waits for the native difficulty and faction receipts independently', () => {
   expect(command).toHaveBeenCalledTimes(2)
 })
 
+it('keeps the random map form on screen during native hotseat setup', () => {
+  const map = { index: 4, name: 'Dragon Pass', width: 144, castleChoice: true }
+  const lobby = {
+    mode: 'lobby',
+    lobbyReady: true,
+    selectedMap: map.name,
+    maps: [map],
+    selectedFaction: 0,
+    difficulty: 1,
+    lobbyHumanCount: 1,
+    factions: [{ id: 0, name: 'Castle' }],
+  }
+  sessionStorage.removeItem('heroes-goonk.lobby-draft')
+  sendState({ mode: 'menu' }, environment)
+  sendState(lobby, environment)
+  const app = document.querySelector('#mobile-app')
+  const command = environment.runtime._vcmiMobileCommand
+  const form = menu.querySelector('.custom-game-options')
+  const humans = form.querySelector('[data-custom-humans]')
+  const generate = form.querySelector('[data-custom-generate]')
+  form.querySelector('[data-ui-accordion-summary]').click()
+  humans.value = '2'
+  humans.dispatchEvent(new Event('change', { bubbles: true }))
+  command.mockClear()
+  generate.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
+  expect(generate.disabled).toBe(true)
+
+  sendState({ mode: 'menu' }, environment)
+  expect(app.dataset.mode).toBe('lobby')
+  expect(form.isConnected).toBe(true)
+  expect(command).toHaveBeenLastCalledWith(20, 2, 0, 0, 0, 0)
+  sendState({ ...lobby, lobbyHumanCount: 2, selectedMap: '' }, environment)
+  expect(command).toHaveBeenLastCalledWith(24, map.index, 0, 0, 0, 0)
+  expect(humans.value).toBe('2')
+
+  sendState({ ...lobby, lobbyHumanCount: 2 }, environment)
+  expect(command).toHaveBeenLastCalledWith(48, 2, 2, 144, 0, 0)
+  sendState(
+    {
+      ...lobby,
+      customMap: true,
+      customMapOptions: { players: 2, humans: 2, size: 144, levels: 1 },
+    },
+    environment,
+  )
+  expect(command).toHaveBeenLastCalledWith(22, 0, 0, 0, 0, 0)
+  sendState({ mode: 'map', turn: true }, environment)
+  expect(app.dataset.mode).toBe('map')
+  expect(command).toHaveBeenCalledTimes(5)
+  sessionStorage.removeItem('heroes-goonk.lobby-draft')
+})
+
 it('keeps the save picker usable after an automatic save cannot be deleted', async () => {
   const { runtime } = environment
   runtime.goonkTemporaryStorage = true
@@ -115,6 +168,37 @@ it('keeps the save picker usable after an automatic save cannot be deleted', asy
     delete runtime.FS
     delete runtime.goonkTemporaryStorage
   }
+})
+
+it('keeps a standard adventure launch pending through a superseded menu snapshot', async () => {
+  const map = { index: 4, name: 'Dragon Pass', width: 144, castleChoice: true }
+  sendState({ mode: 'menu' }, environment)
+  sendState(
+    {
+      mode: 'lobby',
+      lobbyReady: true,
+      selectedMap: map.name,
+      maps: [map],
+    },
+    environment,
+  )
+  const app = document.querySelector('#mobile-app')
+  const command = environment.runtime._vcmiMobileCommand
+  const start = menu.querySelector('[data-ui="begin"]')
+  command.mockClear()
+  start.click()
+  await Promise.resolve()
+  expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
+  expect(start.getAttribute('aria-busy')).toBe('true')
+  sendState({ mode: 'menu' }, environment)
+  expect(app.dataset.mode).toBe('lobby')
+  expect(start.disabled).toBe(true)
+  start.click()
+
+  sendState({ mode: 'map', turn: true, day: 1 }, environment)
+  expect(app.dataset.mode).toBe('map')
+  expect(start.hasAttribute('aria-busy')).toBe(false)
+  expect(command).toHaveBeenCalledOnce()
 })
 
 it('offers a single restart for a stalled menu launch once the game is visible again', () => {

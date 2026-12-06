@@ -3,6 +3,7 @@ import {
   battleOneClick,
   setBattleOneClick,
 } from '../../web/battle-preferences.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
@@ -88,4 +89,66 @@ it('explains direct movement, the exhausted magic turn and the selected enemy in
   } finally {
     setBattleOneClick(previousPreference)
   }
+})
+
+it.each([
+  ['en', 'Heal / Buff', 'Target'],
+  ['fr', 'Soin / Bénéfique', 'Cibler'],
+])(
+  'marks an allied target with a native healing action in %s',
+  (language, badge, targetLabel) => {
+    const previousLanguage = localeSession.language
+    localeSession.language = language
+    try {
+      vi.advanceTimersByTime(600)
+      const battle = buildRichBattleState()
+      const ally = { ...battle.activeUnit, stackId: 4, name: 'Pikeman', x: 292 }
+      const healCell = { hex: 23, x: ally.x, y: ally.y, actionLabel: 'Heal' }
+      openBattleSurface(environment, app, 'landscape', {
+        ...battle,
+        battleUnits: [...battle.battleUnits, ally],
+        battleCells: [...battle.battleCells, healCell],
+      })
+      app.querySelector('[data-ui="targets"]').click()
+      app.querySelector('[data-ui="battle-allies"]').click()
+      const select = app.querySelector('[data-target-select]')
+      select.value = `${ally.x},${ally.y}`
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+
+      const target = app.querySelector('[data-ui="target-picker-confirm"]')
+      expect(target.textContent).toContain(`${targetLabel} · 2. Pikeman`)
+      expect(
+        target.querySelector('.spell-ally-indicator').textContent,
+      ).toContain(badge)
+      expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
+      target.click()
+      expect(
+        environment.runtime._vcmiMobileCommand,
+      ).toHaveBeenCalledExactlyOnceWith(14, 4, healCell.hex, 0, 0, 0)
+    } finally {
+      localeSession.language = previousLanguage
+    }
+  },
+)
+
+it('waits for the native tactics receipt before offering placement controls', () => {
+  const pending = buildRichBattleState({
+    round: 0,
+    tacticsMode: true,
+    canEndTactics: false,
+  })
+  openBattleSurface(environment, app, 'landscape', pending)
+  const endPlacement = () => app.querySelector('[data-ui="end-tactics"]')
+  expect(app.querySelector('.battle-selection').textContent).toContain(
+    'Placement en cours de validation',
+  )
+  expect(endPlacement().disabled).toBe(true)
+  endPlacement().click()
+  const command = environment.runtime._vcmiMobileCommand
+  expect(command).not.toHaveBeenCalled()
+
+  sendState({ ...pending, canEndTactics: true }, environment)
+  expect(endPlacement().disabled).toBe(false)
+  endPlacement().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(35, 0, 0, 0, 0, 0)
 })

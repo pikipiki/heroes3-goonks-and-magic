@@ -429,7 +429,7 @@ function mount(){
  function showList(kind,refresh=false){
   if(kind==='towns'&&state.towns?.length===1){command(5,state.towns[0].index);return;}
   if(kind==='heroes'){if(state.mode==='map'&&(state.heroName||state.heroes?.length)){closeSheet();if(!state.heroName)command(4,state.heroes[0].index);heroEquipment.showArmy();command(55);}else notify('Select a hero on the map first.');return;}
-  if(kind==='heroes'||kind==='towns'){openSheet(kind,kind==='heroes'?'Tes héros':'Tes villes');for(const item of state[kind]||[]){const el=createUIElement('button');el.className='mobile-card';el.style.width='100%';el.textContent=item.name+(kind==='heroes'?` · ${item.movement} points`:'');setClickHandler(el,()=>{command(kind==='heroes'?4:5,item.index);closeSheet();});body.append(el);}if(!body.children.length)body.textContent='Aucun élément disponible.';}
+  if(kind==='towns'){openSheet(kind,'Tes villes');for(const item of state.towns||[]){const el=createUIElement('button');el.className='mobile-card';el.style.width='100%';el.textContent=item.name;setClickHandler(el,()=>{command(5,item.index);closeSheet();});body.append(el);}if(!body.children.length)body.textContent='Aucun élément disponible.';}
   if(kind==='build'&&state.mode==='town'){void townBuildings.open();return;}
   if(kind==='recruit'){openRecruit();return;}
 
@@ -500,7 +500,7 @@ function mount(){
   const description=guidance.ready?`Créature active : ${guidance.actor.name} × ${guidance.actor.count}. ${guidance.cells.length} cases accessibles. ${shotHint}${meleeHint}${healHint}`.trim():state.spellTargeting?spellHint:'Champ de bataille';const accessibleDescription=[description,enemyLossDescription(effectiveBattle())].filter(Boolean).join('. ');if(scene.getAttribute('aria-label')!==accessibleDescription)scene.setAttribute('aria-label',accessibleDescription);
   const precision=panel.querySelector('.battle-precision');precision.hidden=!selectedPoint;precision.classList.toggle('battle-preview-only',!battleMove);precision.querySelector('.battle-arrows').hidden=!battleMove;
   const list=panel.querySelector('.battle-unit-list');list.hidden=battleMove;
-  for(const button of panel.querySelectorAll('.battle-tools button')){button.setAttribute('aria-pressed',String(button.dataset.ui==='battle-'+(battleMove?'move':battleTab)));button.disabled=button.dataset.ui==='battle-magic'?!!spellRecovery.pending||(!magicCancel&&(!cap.magic||(!state.heroHasSpellbook||state.heroCanCast===false))):button.dataset.ui==='battle-move'?!cap.move:button.dataset.ui==='battle-retreat'?!cap.combatReady||state.canRetreat===false:false;}for(const button of panel.querySelectorAll('[data-battle-step]')){const [dx,dy]=button.dataset.battleStep.split(',').map(Number),base=selectedPoint||state.focus||{x:300,y:300},candidate={x:base.x+dx,y:base.y+dy},snapped=battleHex(candidate);button.disabled=!state.canAct||Math.hypot(candidate.x-snapped.x,candidate.y-snapped.y)>1;}
+  magicButton.setAttribute('aria-pressed','false');magicButton.disabled=!!spellRecovery.pending||(!magicCancel&&(!cap.magic||(!state.heroHasSpellbook||state.heroCanCast===false)));for(const button of panel.querySelectorAll('[data-battle-step]')){const [dx,dy]=button.dataset.battleStep.split(',').map(Number),base=selectedPoint||state.focus||{x:300,y:300},candidate={x:base.x+dx,y:base.y+dy},snapped=battleHex(candidate);button.disabled=!state.canAct||Math.hypot(candidate.x-snapped.x,candidate.y-snapped.y)>1;}
   const html=(state.battleUnits||[]).filter(u=>(battleTab==='allies'?!u.enemy:u.enemy)).map(u=>`<button class="battle-unit" ${guidance.invalidSpellTargets.includes(u)?'disabled':''} data-battle-target="${u.x},${u.y}" ${!battleCapabilities(effectiveBattle()).move?'disabled':''} aria-pressed="${!!selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16}">${u.siege?'<span class="siege-target-icon" aria-hidden="true">◎</span>':`<canvas width="90" height="90" data-unit-preview="${u.x},${u.y}" aria-hidden="true"></canvas>`}<span>${escape(u.name)}<small>${u.siege?(getLanguage()==='fr'?'Cible de rempart':'Wall target'):'× '+u.count}</small>${battleTargetBadge(u,guidance)}</span></button>`).join('');if(list._sourceMarkup!==html){list._sourceMarkup=html;renderMarkup(list,html);}
  }
  function battleTargetBadge(unit,guidance){
@@ -515,7 +515,6 @@ function mount(){
   return '';
  }
  function previewBattleTarget(target){
-  if(!target){selectedPoint=null;return;}
   selectedPoint={x:target.x,y:target.y};focus={x:target.x,y:target.y};battleMove=false;pointer(selectedPoint,0);
  }
  function showBattleTargets(){
