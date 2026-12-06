@@ -124,6 +124,8 @@ it.each([
     exchange.update(next)
     expect(select('dialog.exchange-advice-dialog')).toBeNull()
     expect(dialog.isConnected).toBe(false)
+    dialog.querySelector('[data-advice-select]').click()
+    expect(select('.exchange-summary h3')).toBeNull()
     expect(command).not.toHaveBeenCalled()
 
     exchange.update(state)
@@ -133,7 +135,10 @@ it.each([
     const reopened = select('dialog.exchange-advice-dialog')
     expect(reopened).not.toBe(dialog)
     expect(reopened.open).toBe(true)
-    click('[data-advice-close]')
+    dialog.dispatchEvent(new Event('close'))
+    expect(select('dialog.exchange-advice-dialog')).toBe(reopened)
+    exchange.update(next)
+    expect(reopened.isConnected).toBe(false)
     expect(command).not.toHaveBeenCalled()
   },
 )

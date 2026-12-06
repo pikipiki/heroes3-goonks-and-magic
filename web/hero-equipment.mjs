@@ -65,6 +65,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const byId=Number.isInteger(hero.id)?armies.find(army=>army.id===hero.id):undefined;
   return byId||armies.find(army=>army.name===hero.name)||armies[0];
  }
+ const selectedTroop=army=>selectedArmySlot===null?null:army?.slots?.[selectedArmySlot]??null;
  function openCreatureDetails(slot){
   const heroArmy=findHeroArmy();
   if(heroArmy)command?.(41, heroArmy.id, slot);
@@ -139,7 +140,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const heroArmy=findHeroArmy(hero);
   const armySlots=heroArmy?.slots||[];
   const armyCount=armySlots.filter(s=>s&&s.count>0).length;
-  const selectedUnit=Number.isInteger(selectedArmySlot)?armySlots[selectedArmySlot]:null;panel.dataset.armySelected=String(!!selectedUnit);
+  const selectedUnit=selectedTroop(heroArmy);panel.dataset.armySelected=String(!!selectedUnit);
   if(splitActive&&(!selectedUnit||selectedUnit.count<2||!state.turn||hero.owned===false)){
    if(splitEditor?.contains(document.activeElement))focusedArmySlot=String(selectedArmySlot);
    splitActive=false;
@@ -265,7 +266,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(button.dataset.heroSplitDelta!==undefined){
    const delta=Number(button.dataset.heroSplitDelta);
    const heroArmy=findHeroArmy();
-   const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
+   const selUnit=selectedTroop(heroArmy);
    if(selUnit&&selUnit.count>1){
     splitAmount=Math.max(1,Math.min(selUnit.count-1,splitAmount+delta));
     render();
@@ -300,7 +301,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    }
    if(hero.owned!==false&&state.turn){
     if(splitActive&&splitAmount>0){
-     const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
+     const selUnit=selectedTroop(heroArmy);
      if(unit&&selUnit&&unit.id!==selUnit.id){
       notify(getLanguage()==='fr'?'Choisis un emplacement libre pour scinder.':'Choose an empty slot to split.');
       return;
@@ -308,10 +309,10 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
      command(11,heroArmy.id,selectedArmySlot,heroArmy.id,slot,splitAmount);
      selectedArmySlot=null;splitActive=false;render();
     }else{
-     const fromUnit=heroArmy.slots?.[selectedArmySlot]||null,toUnit=heroArmy.slots?.[slot]||null;
-     if(heroArmy.slots&&fromUnit&&(!toUnit||fromUnit.id!==toUnit.id)){
+     const fromUnit=selectedTroop(heroArmy);
+     if(fromUnit&&(!unit||fromUnit.id!==unit.id)){
       heroArmy.slots[slot]=fromUnit;
-      heroArmy.slots[selectedArmySlot]=toUnit;
+      heroArmy.slots[selectedArmySlot]=unit;
      }
      command(10,heroArmy.id,selectedArmySlot,heroArmy.id,slot,0);
      selectedArmySlot=null;render();
@@ -335,7 +336,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(event.target.id==='hero-army-split-num'){
    const val=Number(event.target.value);
    const heroArmy=findHeroArmy();
-   const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
+   const selUnit=selectedTroop(heroArmy);
    if(selUnit&&Number.isInteger(val)&&val>=1&&val<selUnit.count){
     splitAmount=val;
    }
@@ -345,7 +346,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(event.target.id==='hero-army-split'){
    splitActive=event.target.checked;
    const heroArmy=findHeroArmy();
-   const selUnit=Number.isInteger(selectedArmySlot)?heroArmy?.slots?.[selectedArmySlot]:null;
+   const selUnit=selectedTroop(heroArmy);
    if(selUnit)splitAmount=Math.max(1,Math.floor(selUnit.count/2));
    render();
   }

@@ -51,6 +51,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   refresh();
  }
  function render(){
+  disposeAdvice();
   const troops=tab==='troops',item=itemAt(source),target=itemAt(destination);
   panel.dataset.armyView=String(troops);panel.dataset.joining=String(joining);
   const targetHero=heroes[destination?.side];
@@ -206,18 +207,15 @@ export function createHeroExchange({root,command,refresh,portrait}){
   const advice=adviseCreatureExchange(unit,heroes[1].roster,fr?'fr':'en');
   if(!advice)return;
   const targetEntry=advice.targetSlot!==null?heroes[1].roster.find(entry=>entry.slot===advice.targetSlot):null;
-  const canPreselect=Boolean(!pending&&targetEntry&&heroes[1].owned&&(!targetEntry.name||heroes[1].withdrawAllowed!==false)&&maximum(unit,1,targetEntry,side)>0);
+  const transferQuantity=!pending&&targetEntry&&heroes[1].owned&&(!targetEntry.name||heroes[1].withdrawAllowed!==false)
+   ?maximum(unit,1,targetEntry,side):0;
   disposeAdvice();
-  const dialog=openCreatureAdviceDialog({container:panel,unit,advice,fr,select:canPreselect?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
+  const dialog=openCreatureAdviceDialog({container:panel,unit,advice,fr,select:transferQuantity>0?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
+   if(adviceDialog!==dialog)return;
    source={side,slot:unit.slot,id:unit.id};
-   const limit=maximum(unit,1,targetEntry);
-   if(limit>0){
-    destination={side:1,slot:targetEntry.slot,id:targetEntry.id};
-    quantity=limit;
-    splitMode=false;
-   }else{
-    clearSelection();
-   }
+   destination={side:1,slot:targetEntry.slot,id:targetEntry.id};
+   quantity=transferQuantity;
+   splitMode=false;
    render();
   }}:null});
   adviceDialog=dialog;
