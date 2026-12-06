@@ -103,3 +103,29 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   expect(list.scrollBy).toHaveBeenCalledTimes(2)
   expect(command).not.toHaveBeenCalled()
 })
+
+it('accepts a hero selection only while multiple choices belong to the active player', () => {
+  const button = () => navigation.querySelector('[data-hero-index="1"]')
+  const command = environment.runtime._vcmiMobileCommand
+  sendState({ ...sampleMapState, turn: false }, environment)
+  command.mockClear()
+  expect(button().disabled).toBe(true)
+  button().click()
+  expect(command).not.toHaveBeenCalled()
+
+  sendState(sampleMapState, environment)
+  expect(button().disabled).toBe(false)
+  button().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(4, 1, 0, 0, 0, 0)
+
+  const previous = button()
+  sendState(
+    { ...sampleMapState, heroes: [sampleMapState.heroes[0]] },
+    environment,
+  )
+  expect(button()).toBeNull()
+  expect(previous.isConnected).toBe(false)
+  expect(navigation.querySelector('[data-hero-index="0"]').disabled).toBe(true)
+  previous.click()
+  expect(command).toHaveBeenCalledTimes(1)
+})

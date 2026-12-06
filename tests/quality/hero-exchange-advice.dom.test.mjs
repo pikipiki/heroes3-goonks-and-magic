@@ -46,3 +46,28 @@ it('keeps the comparison readable on the opponent’s turn without a selection a
   expect(dialog.open).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
+
+it('reopens advice with the current number of troops after a native receipt', () => {
+  const state = heroExchangeState()
+  const { click, command, exchange, select } = mountExchange(state, 'en')
+  click('[data-exchange-tab="troops"]')
+  click('[data-exchange-advice="0:0"]')
+  const preselect = select('[data-advice-select]')
+  const updated = structuredClone(state)
+  updated.heroExchange.heroes[0].army.slots[0].count = 3
+  exchange.update(updated)
+
+  expect(preselect.isConnected).toBe(false)
+  expect(select('dialog.exchange-advice-dialog')).toBeNull()
+  expect(command).not.toHaveBeenCalled()
+  click('[data-exchange-advice="0:0"]')
+  const refreshed = select('dialog.exchange-advice-dialog')
+  expect(refreshed.textContent).toContain('Piquiers × 3')
+  refreshed.querySelector('[data-advice-select]').click()
+  expect(select('.exchange-summary h3').textContent).toBe('Piquiers × 3')
+  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+  expect(command).not.toHaveBeenCalled()
+
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
+})
