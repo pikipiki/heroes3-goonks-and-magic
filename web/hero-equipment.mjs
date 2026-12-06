@@ -178,10 +178,9 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    const manageBtn=panel.querySelector('[data-hero-manage-troops]');
    if(manageBtn)manageBtn.disabled=!selectedUnit||!state.turn;
    const splitChk=panel.querySelector('#hero-army-split');
-   if(splitChk){splitChk.checked=splitActive;splitChk.disabled=hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn;}
+   splitChk.checked=splitActive;splitChk.disabled=hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn;
    updateSplitEditor(selectedUnit);
-   const detailsBtn=panel.querySelector('[data-hero-army-details]');
-   if(detailsBtn)detailsBtn.disabled=!selectedUnit;
+   panel.querySelector('[data-hero-army-details]').disabled=!selectedUnit;
    if(focusedArmySlot!==undefined)panel.querySelector(`[data-army-slot="${focusedArmySlot}"]`)?.focus({preventScroll:true});
    return;
   }

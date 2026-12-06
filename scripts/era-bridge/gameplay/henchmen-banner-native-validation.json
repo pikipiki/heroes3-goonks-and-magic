@@ -477,5 +477,17 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "heroArmyControlRefreshRevalidation": {
+    "scope": "Refresh permanent split and details controls while retaining the optional management control.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "2ce1b177bb00e2e45ad234ef3b8fd46f22dfa6ce078aacbea5d8f1319863e247",
+    "sourceSha256": "79ed95e5c57391190ccc964bd040ca394ed3ccb82c4ded18657c3b8e6cf071b7",
+    "visualComparisons": 96,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }

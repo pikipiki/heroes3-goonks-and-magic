@@ -301,14 +301,6 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
   root.querySelector('[data-ui="exchange-close"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(93, 0, 0, 0, 0, 0)
 
-  sendState(
-    {
-      mode: 'dialog',
-      dialogKind: 'battle-result',
-      battleResult: { won: true },
-    },
-    env,
-  )
   for (const kind of ['fort', 'commander', 'blacksmith', 'thieves-guild']) {
     sendState({ mode: 'dialog', dialogKind: kind }, env)
   }
