@@ -209,7 +209,8 @@ it('toggles the English portrait camera through the native bridge', () => {
   localeSession.language = 'en'
   sendState({ mode: 'map' }, environment)
   setElementSize(application, 390, 844)
-  setElementSize(application.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  const scene = application.querySelector('#mobile-scene')
+  setElementSize(scene, 390, 620, 48, 0)
   sendState(buildRichBattleState(), environment)
   const command = environment.runtime._vcmiMobileCommand
   const button = application.querySelector('[data-ui="battle-view"]')
@@ -220,6 +221,11 @@ it('toggles the English portrait camera through the native bridge', () => {
   expect(button.textContent).toBe('Classic view')
   expect(button.getAttribute('aria-pressed')).toBe('true')
   expect(application.dataset.verticalBattle).toBe('true')
+  const context = scene.getContext('2d')
+  context.drawImage.mockClear()
+  environment.runFrame(1200)
+  expect(context.fillRect).toHaveBeenLastCalledWith(0, 0, 390, 620)
+  expect(context.drawImage).not.toHaveBeenCalled()
   button.click()
   expect(button.textContent).toBe('Vertical view')
   expect(button.getAttribute('aria-pressed')).toBe('false')
@@ -243,4 +249,25 @@ it('confirms the native commander dialog through its English fallback control', 
   command.mockClear()
   confirm.click()
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
+})
+
+it('waits for the marketplace to be present in the town receipt', () => {
+  localeSession.language = 'en'
+  const town = { mode: 'town', turn: true, townName: 'Steadwick' }
+  sendState(town, environment)
+  vi.advanceTimersByTime(450)
+  environment.runFrame(1500)
+  environment.runFrame(1520)
+  const command = environment.runtime._vcmiMobileCommand
+  command.mockClear()
+  navigationButton('town-market').click()
+  expect(application.querySelector('.toast-mobile').textContent).toBe(
+    'Build this structure first.',
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  const marketplace = { id: 8, key: 'core:marketplace', built: true }
+  sendState({ ...town, buildings: [marketplace] }, environment)
+  navigationButton('town-market').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(39, 8, 0, 0, 0, 0)
 })

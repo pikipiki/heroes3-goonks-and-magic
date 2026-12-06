@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -294,4 +295,29 @@ it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and w
   })
   window.dispatchEvent(new Event('pageshow'))
   vi.advanceTimersByTime(600)
+})
+
+it('keeps combat zoom on its camera control during a two-finger gesture', () => {
+  const scene = openBattleSurface(
+    env,
+    root,
+    'landscape',
+    buildRichBattleState(),
+  )
+  const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
+    env.runtime
+  const capture = scene.setPointerCapture
+  capture.mockClear()
+  scene.dispatchEvent(makePointer('pointerdown', 210, 180, 1))
+  scene.dispatchEvent(makePointer('pointerdown', 330, 180, 2))
+  expect(capture.mock.calls).toEqual([[1], [2]])
+  scene.dispatchEvent(makePointer('pointermove', 430, 180, 2))
+  scene.dispatchEvent(makePointer('pointerup', 430, 180, 2))
+  scene.dispatchEvent(makePointer('pointerup', 210, 180, 1))
+  expect(root.dataset.battleCamera).toBe('whole')
+  expect(pointer).not.toHaveBeenCalled()
+  expect(command).not.toHaveBeenCalled()
+
+  root.querySelector('[data-ui="battle-view"]').click()
+  expect(root.dataset.battleCamera).toBe('close')
 })

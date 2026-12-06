@@ -251,3 +251,45 @@ it('labels an English enemy spell target and preserves its native hex', () => {
     localeSession.language = previousLanguage
   }
 })
+
+it('refreshes accessible combat estimates when the matching preference changes in another tab', () => {
+  const previousLanguage = localeSession.language
+  const key = 'heroes-goonk.battle-loss-estimates'
+  const original = localStorage.getItem(key)
+  const dispatchPreference = (changedKey) =>
+    window.dispatchEvent(new StorageEvent('storage', { key: changedKey }))
+  localeSession.language = 'en'
+  try {
+    localStorage.setItem(key, 'false')
+    dispatchPreference(key)
+    const battle = buildRichBattleState()
+    const [archer, enemy] = battle.battleUnits
+    openBattleSurface(environment, app, 'landscape', {
+      ...battle,
+      battleUnits: [
+        archer,
+        { ...enemy, attackLosses: { actor: archer.stackId, min: 2, max: 4 } },
+      ],
+    })
+    const scene = app.querySelector('#mobile-scene')
+    const originalDescription = scene.getAttribute('aria-label')
+    expect(originalDescription).not.toContain('Gobelin : −2–4')
+
+    localStorage.setItem(key, 'true')
+    dispatchPreference('unrelated-preference')
+    expect(scene.getAttribute('aria-label')).toBe(originalDescription)
+    dispatchPreference(key)
+    expect(scene.getAttribute('aria-label')).toContain('Gobelin : −2–4')
+    localStorage.setItem(key, 'false')
+    dispatchPreference(key)
+    expect(scene.getAttribute('aria-label')).toBe(originalDescription)
+    sendState({ mode: 'map', turn: true }, environment)
+    dispatchPreference(key)
+    expect(app.querySelector('.battle-panel')).toBeNull()
+  } finally {
+    if (original === null) localStorage.removeItem(key)
+    else localStorage.setItem(key, original)
+    dispatchPreference(key)
+    localeSession.language = previousLanguage
+  }
+})
