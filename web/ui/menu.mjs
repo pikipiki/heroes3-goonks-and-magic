@@ -25,7 +25,7 @@ export function createPopupMenu({anchor,container=anchor.parentElement,role='men
  function show(){
   if(anchor.disabled)return;if(open){close();return;}session.active?.close(false);open=true;session.active=api;session.shieldUntil=performance.now()+900;
   list.setAttribute('aria-label',typeof label==='function'?label():label);anchor.setAttribute('aria-expanded','true');material.show();
-  const index=Math.max(0,options().findIndex(item=>item.getAttribute('aria-selected')==='true'));focus(index);focusFrame=requestAnimationFrame(()=>{if(open&&!host.contains(document.activeElement))focus(index);});
+  const index=Math.max(0,options().findIndex(item=>item.getAttribute('aria-selected')==='true'));focus(index);focusFrame=requestAnimationFrame(()=>{if(open&&!list.contains(document.activeElement))focus(index);});
  }
  host.addEventListener('pointerdown',event=>{if(event.target===host){event.preventDefault();event.stopPropagation();close();}});
  list.addEventListener('click',()=>close(false));

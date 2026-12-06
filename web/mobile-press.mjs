@@ -1,7 +1,8 @@
 import {touchGeometry,sameTouchGeometry,isPointerClick} from './touch-geometry.mjs';
-const delegatedClickGuards=new WeakMap();
+const clickGuards=new WeakMap();
 export function notifyProtectedKeyboardActivation(root,event){
- delegatedClickGuards.get(root)?.keydown(event);
+ clickGuards.get(root)?.keydown(event);
+ clickGuards.get(event.target)?.keydown(event);
 }
 // Older iOS can send a trusted MouseEvent with detail=0 after a touch.
 // Keyboard-generated detail=0 clicks stay usable after their keydown.
@@ -14,6 +15,7 @@ function compatibilityClickGuard(clock){
 export function bindPress(button,activate,{clock=()=>Date.now()}={}){
  button.dataset.directPress='true';
  let press=null;const clicks=compatibilityClickGuard(clock);button.addEventListener('keydown',event=>clicks.keydown(event));
+ clickGuards.set(button,clicks);
  button.addEventListener('pointerdown',event=>{if(button.disabled||event.isPrimary===false||event.button>0)return;clicks.start();press={id:event.pointerId,x:event.clientX,y:event.clientY,geometry:touchGeometry(button)};try{button.setPointerCapture(event.pointerId);}catch{}});
  button.addEventListener('pointercancel',()=>{press=null;});
  button.addEventListener('pointerup',event=>{if(!press||press.id!==event.pointerId)return;const start=press;press=null;try{if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch{}const r=button.getBoundingClientRect();if(button.disabled||!sameTouchGeometry(button,start.geometry)||Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;event.preventDefault();event.stopPropagation();activate();});
@@ -24,7 +26,7 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
 // autosave/state update. A delayed compatibility click cannot hit a new button.
 export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}){
  let held=null,activating=false;const clicks=compatibilityClickGuard(clock);
- delegatedClickGuards.set(root,clicks);
+ clickGuards.set(root,clicks);
  root.addEventListener('keydown',event=>clicks.keydown(event),true);
  root.addEventListener('pointerdown',event=>{
   if(event.isPrimary!==false&&!(event.button>0))clicks.start();

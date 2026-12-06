@@ -7,13 +7,15 @@ export function guardOnlineNameKeyboard(window) {
   // Register before SDL so its capture listeners cannot cancel native text input.
   const intercept = event => {
     const deployment=window.document.querySelector('.troop-deployment-page:not([hidden])');
-    if(deployment){
-      if(event.type==='keydown'&&(event.key==='Enter'||event.key===' ')){
+    const activation=event.key==='Enter'||event.key===' ';
+    const armyAction=activation&&window.document.activeElement?.matches('.hero-army-dock-tools button');
+    if(deployment||armyAction){
+      if(event.type==='keydown'&&activation){
         notifyProtectedKeyboardActivation(window.document.getElementById('mobile-app'),event);
         releasePopupClickShield();
       }
       event.stopImmediatePropagation();
-      if(event.key==='Escape'){
+      if(deployment&&event.key==='Escape'){
         event.preventDefault();
         if(event.type==='keydown')deployment.querySelector('[data-deploy-back]')?.click();
       }

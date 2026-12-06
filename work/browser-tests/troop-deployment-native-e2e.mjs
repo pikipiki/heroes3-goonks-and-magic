@@ -101,14 +101,16 @@ try {
   const panel = page.locator('.troop-deployment-page')
   const manage = page.locator('[data-hero-manage-troops]')
   const more = page.locator('.hero-army-dock-tools .ui-overflow-trigger')
-  const open = async () => {
+  const open = async (activation = 'touch') => {
+    const activate = (button) =>
+      activation === 'touch' ? button.tap() : button.press(activation)
     const usesOverflow = !(await manage.isVisible())
     if (usesOverflow) {
       await more.focus()
-      await more.tap()
+      await activate(more)
       await manage.waitFor()
     }
-    await manage.tap()
+    await activate(manage)
     await page.locator('[data-troop-action=leave]').tap()
     await panel.waitFor()
     return usesOverflow ? more : manage
@@ -118,7 +120,7 @@ try {
     .locator(`[data-army-slot="${troop.slot}"] .hero-army-slot-name`)
     .tap()
   for (const activation of ['touch', 'Enter', 'Space']) {
-    const opener = await open()
+    const opener = await open(activation)
     assert.equal(
       await panel.locator('[data-deploy-troop]').inputValue(),
       String(troop.slot),

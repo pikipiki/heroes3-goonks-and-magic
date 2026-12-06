@@ -6,7 +6,6 @@ import {
 import { createTranslator, translate, setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { protectTouchClicks } from '../../web/mobile-press.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -93,30 +92,6 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
   }
   listeners.keydown(idleEvt)
   expect(idleEvt.stopImmediatePropagation).not.toHaveBeenCalled()
-})
-
-it('preserves native button activation while keeping deployment keys from the engine', () => {
-  const listeners = new Map()
-  guardOnlineNameKeyboard({
-    document,
-    addEventListener: (type, handler) => listeners.set(type, handler),
-  })
-  const root = document.createElement('main')
-  root.id = 'mobile-app'
-  root.innerHTML = '<section class="troop-deployment-page"></section>'
-  document.body.append(root)
-  listeners.get('keydown')(
-    new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }),
-  )
-  protectTouchClicks(root)
-
-  for (const key of ['Enter', ' ']) {
-    const activation = new KeyboardEvent('keydown', { key, cancelable: true })
-    const stop = vi.spyOn(activation, 'stopImmediatePropagation')
-    listeners.get('keydown')(activation)
-    expect(stop).toHaveBeenCalledOnce()
-    expect(activation.defaultPrevented).toBe(false)
-  }
 })
 
 it('renders online login panel, validates names, submits via WASM and resets timer', () => {

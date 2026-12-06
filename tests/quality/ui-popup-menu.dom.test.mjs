@@ -81,6 +81,32 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', () => 
   menuB.dispose()
 })
 
+it('preserves the option focused before the opening frame runs', () => {
+  const frames = vi.fn()
+  vi.stubGlobal('requestAnimationFrame', frames)
+  const { anchor } = makeAnchorPair()
+  const menu = createPopupMenu({ anchor })
+  const details = document.createElement('button')
+  const manage = document.createElement('button')
+  details.textContent = 'Details'
+  manage.textContent = 'Manage troop'
+  menu.setItems([details, manage])
+  menu.show()
+  expect(document.activeElement).toBe(details)
+  manage.focus()
+  const [openingFrame] = frames.mock.calls.at(-1)
+  openingFrame()
+  expect(document.activeElement).toBe(manage)
+
+  const restoreFocus = vi.spyOn(details, 'focus')
+  const activeElement = vi.spyOn(document, 'activeElement', 'get')
+  activeElement.mockReturnValue(anchor)
+  openingFrame()
+  activeElement.mockRestore()
+  expect(restoreFocus).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+  menu.dispose()
+})
+
 function makeAnchorPair() {
   const container = document.createElement('div')
   const anchor = document.createElement('button')
