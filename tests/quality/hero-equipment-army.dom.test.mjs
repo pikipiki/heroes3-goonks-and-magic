@@ -1,6 +1,37 @@
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 
+it('keeps the classic view active across native updates and restores the current army in mobile view', () => {
+  const { panel, equipment, command } = setupArmyEquipment()
+  const troop = { id: 2, name: 'Archer', count: 10 }
+  const state = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [{ id: 5, slots: [troop] }],
+  }
+  equipment.update(state)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  panel.querySelector('[data-hero-classic]').click()
+  expect(panel.hidden).toBe(true)
+  expect(panel.closest('[data-hero-view]').dataset.heroView).toBe('classic')
+
+  equipment.update({
+    ...state,
+    armies: [{ id: 5, slots: [{ ...troop, count: 7 }] }],
+  })
+  expect(panel.hidden).toBe(true)
+  expect(panel.closest('[data-hero-view]').dataset.heroView).toBe('classic')
+
+  equipment.showMobile()
+  expect(panel.hidden).toBe(false)
+  expect(panel.closest('[data-hero-view]').dataset.heroView).toBe('mobile')
+  expect(
+    panel.querySelector('[data-army-slot="0"]').getAttribute('aria-label'),
+  ).toBe('Archer × 7')
+  expect(command).not.toHaveBeenCalled()
+})
+
 it('manages hero army tab, incremental updates, swaps, splits, details and upgrade-all', () => {
   const { panel, equipment, command, notify, onManage, onUpgradeAll } =
     setupArmyEquipment('fr')

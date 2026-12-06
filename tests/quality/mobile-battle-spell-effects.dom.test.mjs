@@ -86,3 +86,97 @@ it.each([
     expect(effects()).toBeNull()
   },
 )
+
+it.each([
+  {
+    language: 'fr',
+    preparing: 'Préparation du combat',
+    tactics: 'Placement des troupes',
+    fighting: 'Combat en cours',
+    commander: 'Commandant',
+    health: 'PV',
+    damage: 'Dégâts',
+    speed: 'Vitesse',
+  },
+  {
+    language: 'en',
+    preparing: 'Combat preparation',
+    tactics: 'Placing army',
+    fighting: 'Battle in progress',
+    commander: 'Commander',
+    health: 'HP',
+    damage: 'Damage',
+    speed: 'Speed',
+  },
+])(
+  'uses native status labels and late commander stats in $language',
+  ({
+    language,
+    preparing,
+    tactics,
+    fighting,
+    commander,
+    health,
+    damage,
+    speed,
+  }) => {
+    localeSession.language = language
+    sendState({ mode: 'map' }, environment)
+    const waiting = {
+      mode: 'battle',
+      round: 0,
+      turn: true,
+      canAct: false,
+      battleUnits: [],
+    }
+    const title = () => app.querySelector('.battle-turn').textContent
+    const inspect = () =>
+      app.querySelector('[data-ui="battle-inspect-current"]')
+    const stats = () => app.querySelector('.battle-unit-stats')
+
+    sendState(waiting, environment)
+    expect(title()).toBe(preparing)
+    expect(inspect().disabled).toBe(true)
+    expect(stats().hidden).toBe(true)
+    sendState(
+      { ...waiting, tacticsMode: true, canEndTactics: true },
+      environment,
+    )
+    expect(title()).toBe(tactics)
+    sendState({ ...waiting, round: 1 }, environment)
+    expect(title()).toBe(fighting)
+
+    const unit = {
+      stackId: 7,
+      id: 1,
+      commander: true,
+      count: 1,
+      attack: 6,
+      defense: 5,
+      damage: 4,
+      health: 15,
+      x: 124,
+      y: 238,
+    }
+    sendState(
+      {
+        ...waiting,
+        round: 1,
+        canAct: true,
+        activeUnit: unit,
+        activeStack: unit.stackId,
+        battleUnits: [unit],
+      },
+      environment,
+    )
+    expect(title()).toBe(`👑 ${commander}`)
+    expect(app.querySelector('.battle-unit-sub').textContent).toBe(
+      `× 1 · 15/15 ${health}`,
+    )
+    expect(stats().hidden).toBe(false)
+    expect(stats().querySelector(`[title="${damage}"]`).textContent).toBe(
+      '💥 4',
+    )
+    expect(stats().querySelector(`[title="${speed}"]`).textContent).toBe('💨 —')
+  },
+)

@@ -1,6 +1,45 @@
 import { expect, it, vi } from 'vitest'
 import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
 
+it('shows occupied backpack slots by name and sends both artifact IDs for a swap', () => {
+  const state = heroExchangeState()
+  const [sender, receiver] = state.heroExchange.heroes
+  sender.slots = [
+    {
+      slot: 19,
+      id: 30,
+      name: 'Dagger',
+      icon: 11,
+      backpack: true,
+      destinations: [20],
+    },
+  ]
+  receiver.slots = [
+    {
+      slot: 20,
+      id: 31,
+      name: 'Shield',
+      icon: 12,
+      backpack: true,
+      destinations: [19],
+    },
+  ]
+  const { click, command, select, slot } = mountExchange(state, 'en')
+
+  const dagger = slot(0, 19)
+  const shield = slot(1, 20)
+  expect(dagger.querySelector('strong').textContent).toBe('Dagger')
+  expect(dagger.querySelector('.ui-visually-hidden')).toBeNull()
+  expect(shield.getAttribute('aria-label')).toBe('Orrin, Shield')
+  dagger.click()
+  slot(1, 20).click()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Both items will swap heroes.',
+  )
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(92, 0, 19, 20, 30, 31)
+})
+
 it('keeps the split quantity within the source army limit with a destination selected', () => {
   const { click, command, select, slot } = mountExchange(heroExchangeState())
   click('[data-exchange-tab="troops"]')

@@ -109,6 +109,22 @@ it('passes the chosen option from the real MUI list to the native select adapter
   expect(onChange).toHaveBeenCalledExactlyOnceWith('tower')
 })
 
+it('keeps the exchange slot named by its text when native markup omits an aria-label', () => {
+  const host = document.createElement('div')
+  document.body.append(host)
+  renderMarkup(host, '<button data-exchange-slot="0">Pikemen</button>')
+  const slot = host.querySelector('button')
+  const selectTroop = vi.fn()
+  slot.addEventListener('click', selectTroop)
+
+  expect(slot.textContent).toBe('Pikemen')
+  expect(slot.getAttribute('data-mui-component')).toBe('Button')
+  slot.focus()
+  expect(document.activeElement).toBe(slot)
+  act(() => slot.click())
+  expect(selectTroop).toHaveBeenCalledOnce()
+})
+
 it('keeps the original native listener after a stable button style and state update', () => {
   const host = document.createElement('div')
   document.body.append(host)

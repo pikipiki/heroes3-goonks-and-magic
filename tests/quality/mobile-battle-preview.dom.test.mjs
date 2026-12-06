@@ -145,3 +145,39 @@ it('drops the selected portrait when a target disappears from the native roster'
   expect(detail.clearRect).toHaveBeenCalledWith(0, 0, 128, 128)
   expect(detail.drawImage).not.toHaveBeenCalled()
 })
+
+it('keeps combat framed and submits no order during a two-finger gesture', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  sendState(buildRichBattleState(), env)
+  const scene = root.querySelector('#mobile-scene')
+  expect(root.dataset.battleLayout).toBe('native')
+  const capture = vi.fn()
+  scene.setPointerCapture = capture
+  const context = scene.getContext('2d')
+  const lastBattleFrame = () =>
+    context.drawImage.mock.calls.findLast(([canvas]) => canvas === env.canvas)
+  const originalFrame = lastBattleFrame()
+  expect(originalFrame).toBeDefined()
+  const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
+    env.runtime
+  command.mockClear()
+  pointer.mockClear()
+
+  function gesture(type, pointerId, clientX) {
+    const event = new MouseEvent(type, { clientX, clientY: 210, bubbles: true })
+    Object.defineProperty(event, 'pointerId', { value: pointerId })
+    scene.dispatchEvent(event)
+  }
+
+  gesture('pointerdown', 1, 200)
+  gesture('pointerdown', 2, 300)
+  gesture('pointermove', 2, 430)
+  gesture('pointermove', 1, 120)
+  gesture('pointerup', 2, 430)
+  gesture('pointerup', 1, 120)
+  env.runFrame(300)
+  expect(capture.mock.calls).toEqual([[1], [2]])
+  expect(lastBattleFrame()).toEqual(originalFrame)
+  expect(command).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+})

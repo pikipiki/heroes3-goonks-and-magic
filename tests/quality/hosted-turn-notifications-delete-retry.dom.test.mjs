@@ -100,6 +100,10 @@ it('preserves both saved games while deletion is retried and removes only the ac
     expect(dialogAllowsEscape(dialog)).toBe(false)
     expect(dialog.open).toBe(true)
     expect(savedGames()).toEqual([requested, retained])
+    const code = view.container.querySelector('[data-hosted-seat-code]')
+    vi.mocked(fetch).mockClear()
+    code.dispatchEvent(new Event('change', { bubbles: true }))
+    expect(fetch).not.toHaveBeenCalled()
 
     await flushAsync(1)
     expect(deletion).toHaveBeenCalledTimes(2)
