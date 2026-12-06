@@ -9,7 +9,11 @@ import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
 
 let environment
 let app
@@ -98,4 +102,46 @@ it('leaves the portrait follow camera passive during the native animation', () =
   Object.defineProperty(cancel, 'pointerId', { value: 10 })
   scene.dispatchEvent(cancel)
   expect(pointer).not.toHaveBeenCalled()
+})
+
+it('preserves the battle panel scroll when the header changes without a viewport resize', () => {
+  const battle = buildRichBattleState()
+  openBattleSurface(environment, app, 'landscape', battle)
+  const panel = app.querySelector('.battle-panel')
+  const header = app.querySelector('.mobile-top')
+  setElementSize(header, 844, 48)
+  window.dispatchEvent(new Event('resize'))
+  environment.runFrame(550)
+
+  panel.scrollTop = 73
+  setElementSize(header, 844, 64)
+  window.dispatchEvent(new Event('resize'))
+  environment.runFrame(570)
+  expect(app.style.getPropertyValue('--mobile-top-height')).toBe('64px')
+  expect(panel.scrollTop).toBe(73)
+
+  setElementSize(app, 800, 390)
+  window.dispatchEvent(new Event('resize'))
+  environment.runFrame(590)
+  expect(panel.scrollTop).toBe(0)
+  expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
+})
+
+it('leaves the padding outside the battle canvas inert in landscape', () => {
+  const battle = buildRichBattleState()
+  const scene = openBattleSurface(environment, app, 'landscape', battle)
+  const pointer = environment.runtime._vcmiMobilePointer
+  const command = environment.runtime._vcmiMobileCommand
+  const bounds = scene.getBoundingClientRect()
+  for (const type of ['pointerdown', 'pointerup']) {
+    const event = new MouseEvent(type, {
+      bubbles: true,
+      clientX: bounds.left + 1,
+      clientY: bounds.top + bounds.height / 2,
+    })
+    Object.defineProperty(event, 'pointerId', { value: 12 })
+    scene.dispatchEvent(event)
+  }
+  expect(pointer).not.toHaveBeenCalled()
+  expect(command).not.toHaveBeenCalled()
 })
