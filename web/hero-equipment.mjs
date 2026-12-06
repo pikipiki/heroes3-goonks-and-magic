@@ -141,6 +141,10 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const heroArmy=findHeroArmy(hero);
   const armySlots=heroArmy?.slots||[];
   const armyCount=armySlots.filter(s=>s&&s.count>0).length;
+  const armyHeroKey=hero.id??hero.name;
+  if(isArmy&&prevInventory==='army'&&panel._armyHeroKey!==armyHeroKey){
+   selectedArmySlot=null;splitActive=false;
+  }
   const selectedUnit=selectedTroop(heroArmy);panel.dataset.armySelected=String(!!selectedUnit);
   if(splitActive&&(!selectedUnit||selectedUnit.count<2||!state.turn||hero.owned===false)){
    if(splitEditor?.contains(document.activeElement))focusedArmySlot=String(selectedArmySlot);
@@ -152,7 +156,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   }
   const slotsContainer=isArmy&&prevInventory==='army'?panel.querySelector('.hero-army-slots'):null;
   const nextSlots=isArmy?Array.from({length:7},(_,i)=>armySlots[i]||null):null;
-  if(slotsContainer&&panel._armyHeroId===hero.id&&panel._armyLang===fr&&panel._armyOwned===owned){
+  if(slotsContainer&&panel._armyHeroKey===armyHeroKey&&panel._armyLang===fr&&panel._armyOwned===owned){
    const prevSlots=panel._armyPrevSlots;
    let needsPaint=false;
    for(const existing of slotsContainer.querySelectorAll('[data-army-slot]')){
@@ -239,7 +243,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    </section>`}`);
   if(isArmy){
    updateSplitEditor(selectedUnit);
-   panel._armyHeroId=hero.id;panel._armyLang=fr;panel._armyOwned=owned;
+   panel._armyHeroKey=armyHeroKey;panel._armyLang=fr;panel._armyOwned=owned;
    panel._armyPrevSlots=Array.from({length:7},(_,i)=>armySlots[i]?{...armySlots[i]}:null);
    paintCreaturePortraits(panel);
   }

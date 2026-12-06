@@ -501,5 +501,18 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "heroArmyIdentityRevalidation": {
+    "scope": "Reset split selection when the hero army sheet changes heroes and preserve it on return from creature details for the same hero.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "474c19735aaec3e5e42c82717e7f77c4727a4951cacf1b98cecb34524133c750",
+    "sourceSha256": "ed3069d4602ab60fd5fae737b0aad11b5e1a7ab8dcd8ddd1477d1884e670a1f1",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "browserScenarios": 16,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }
