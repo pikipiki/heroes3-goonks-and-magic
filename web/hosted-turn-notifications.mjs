@@ -732,8 +732,15 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
           body: JSON.stringify({scenario})}, endpoint);
         if (!response.ok) throw new Error('Scenario rejected.');
         removeScenarioControls();
-        status.textContent = fr ? 'Le serveur démarre le scénario. Réessaie de rejoindre dans un instant.' :
+        removeLoadingNotice();
+        const receipt = fr ? 'Le serveur démarre le scénario. Réessaie de rejoindre dans un instant.' :
           'The server is starting the scenario. Try joining again in a moment.';
+        status.textContent = receipt;
+        requestAnimationFrame(() => {
+          if (disposed || !status.isConnected || !status.textContent.startsWith(receipt)) return;
+          const overflow = status.getBoundingClientRect().bottom - container.getBoundingClientRect().bottom;
+          if (overflow > 0) container.scrollTop += overflow;
+        });
         return;
       }
       if (invitation) {

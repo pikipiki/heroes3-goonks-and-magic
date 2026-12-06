@@ -27,7 +27,7 @@
     "tests/fixtures/era-gameplay/map-town-banners-reference.json": "edfaa5e1dfd975924d976b3db130ca07e583ff625b148f6513ebdbbb5c278154",
     "tests/native/EraWogOptionsSerialization.test.cpp": "c6ae5d8f810a0fc0851f4bc6b50cc8dfb5921e87d460e292b743d6f444885878",
     "web/game-menu.css": "5c2c8a36b8f76f1c1c2c77ebe1450f3fbb1a0aff8d587e58a3b8190ae669123e",
-    "web/hosted-turn-notifications.mjs": "582517ebab9fd28a43f8cf916ebef5ad7365223c648cd33769c4f528de1f4313",
+    "web/hosted-turn-notifications.mjs": "f2d9c10ea15cbbc4854b45c88e67e9e73da67b038e350fcdf818e176176f8960",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
@@ -3229,6 +3229,22 @@
     "previousSourceSha256": "6d665eff34c692c2cdfb0cd9aba35cf9da172a597d30cf2da86829ae926026e5",
     "sourceSha256": "582517ebab9fd28a43f8cf916ebef5ad7365223c648cd33769c4f528de1f4313",
     "visualComparisons": 48,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "scenarioReceiptPositionRevalidation": {
+    "scope": "Keep the acknowledged scenario start receipt visible after removing the scenario controls.",
+    "source": "web/hosted-turn-notifications.mjs",
+    "previousSourceSha256": "582517ebab9fd28a43f8cf916ebef5ad7365223c648cd33769c4f528de1f4313",
+    "sourceSha256": "f2d9c10ea15cbbc4854b45c88e67e9e73da67b038e350fcdf818e176176f8960",
+    "visualComparisons": 8,
     "visualDifferencesOverTolerance": 0,
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
