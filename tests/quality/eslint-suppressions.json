@@ -3766,6 +3766,9 @@
     }
   },
   "web/recruitment-families.mjs": {
+    "goonk/no-hidden-native-template": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 3
     },
@@ -3859,6 +3862,9 @@
     }
   },
   "web/storage-page.mjs": {
+    "goonk/no-hidden-native-template": {
+      "count": 1
+    },
     "goonk/no-hidden-native-ui": {
       "count": 4
     },

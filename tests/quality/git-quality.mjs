@@ -18,6 +18,10 @@ const nativeVisibilityRuleFiles = new Map([
     'tests/quality/no-hidden-native-markup.mjs',
     'goonk/no-hidden-native-markup',
   ],
+  [
+    'tests/quality/no-hidden-native-template.mjs',
+    'goonk/no-hidden-native-template',
+  ],
 ])
 
 export function git(args) {

@@ -1,5 +1,6 @@
 import typescriptParser from '@typescript-eslint/parser';
 import noHiddenNativeMarkup from './no-hidden-native-markup.mjs';
+import noHiddenNativeTemplate from './no-hidden-native-template.mjs';
 import noHiddenNativeUi from './no-hidden-native-ui.mjs';
 import noHiddenReactUi from './no-hidden-react-ui.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
@@ -29,6 +30,7 @@ export default [{
     goonk: {rules: {
       'no-use-effect': noUseEffect,
       'no-hidden-native-markup': noHiddenNativeMarkup,
+      'no-hidden-native-template': noHiddenNativeTemplate,
       'no-hidden-native-ui': noHiddenNativeUi,
       'no-hidden-react-ui': noHiddenReactUi,
       'no-set-timeout': noSetTimeout,
@@ -46,7 +48,7 @@ export default [{
   rules: {'goonk/no-set-timeout': 'error'},
 }, {
   files: ['{src,web}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-  rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-ui': 'error'},
+  rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-template': 'error', 'goonk/no-hidden-native-ui': 'error'},
 }, {
   files: ['src/**/*.{jsx,tsx}'],
   rules: {'goonk/no-hidden-react-ui': 'error'},
