@@ -56,7 +56,7 @@
     "tests/era-creature-prices.test.mjs": "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2",
     "src/ui/components.mjs": "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7",
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
-    "src/ui/runtime.mjs": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
+    "src/ui/runtime.mjs": "9646de5eb7bbcd46a9d3313706f1e70c99783a97f359a3b9d96dfd3db782949c",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
@@ -1828,6 +1828,25 @@
     "sourceSha256": "48458b30a9367aab65bcb34dd2c9c1180349fd58b82e4747fca7d33e16bc7bdc",
     "visualComparisons": 64,
     "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "muiRefAdapterRevalidation": {
+    "scope": "Use Material UI\u2019s supplied ref adapter when bridging the native dialog to its container and paper.",
+    "source": "src/ui/runtime.mjs",
+    "previousSourceSha256": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
+    "sourceSha256": "9646de5eb7bbcd46a9d3313706f1e70c99783a97f359a3b9d96dfd3db782949c",
+    "servedBundleSha256": "af3d29685095e78f5a0566cbd7d6c7c678eb8e01d1e22e491b24096e6f562700",
+    "visualComparisons": 160,
+    "visualDifferencesOverTolerance": 0,
+    "wogStabilityCases": 48,
+    "wogStabilitySha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758",
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=rogue-ambush BANNER_FIGHT=1",

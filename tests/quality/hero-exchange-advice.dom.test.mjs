@@ -71,3 +71,31 @@ it('reopens advice with the current number of troops after a native receipt', ()
   click('[data-exchange-confirm]')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
 })
+
+it.each([
+  ['fr', 'Conseillé : fusionner'],
+  ['en', 'Recommended: merge'],
+])(
+  'only offers a preselection in %s when there are troops to transfer',
+  (language, heading) => {
+    const state = heroExchangeState()
+    state.heroExchange.heroes[0].army.slots[0].count = 1
+    const { click, command, exchange, select } = mountExchange(state, language)
+    click('[data-exchange-tab="troops"]')
+    click('[data-exchange-advice="0:0"]')
+    const advice = select('dialog.exchange-advice-dialog')
+    expect(advice.textContent).toContain(heading)
+    expect(advice.querySelector('[data-advice-select]')).toBeNull()
+    click('[data-advice-close]')
+    expect(command).not.toHaveBeenCalled()
+
+    const receipt = structuredClone(state)
+    receipt.heroExchange.heroes[0].army.slots[0].count = 2
+    exchange.update(receipt)
+    click('[data-exchange-advice="0:0"]')
+    click('[data-advice-select]')
+    expect(command).not.toHaveBeenCalled()
+    click('[data-exchange-confirm]')
+    expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
+  },
+)

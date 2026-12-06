@@ -204,9 +204,10 @@ it('keeps the only creature when advice suggests placing it in an empty slot', (
   const menu = mountExchange(state)
 
   menu.click('[data-exchange-advice="0:0"]')
-  const advice = menu.select('[data-advice-select]')
-  expect(advice).not.toBeNull()
-  advice.click()
+  const advice = menu.select('dialog.exchange-advice-dialog')
+  expect(advice.textContent).toContain('ajouter dans un emplacement libre')
+  expect(advice.querySelector('[data-advice-select]')).toBeNull()
+  menu.click('[data-advice-close]')
   expect(menu.select('[data-exchange-confirm]')).toBeNull()
   expect(menu.slot(0, 0).textContent).toContain('Piquiers')
   expect(menu.command).not.toHaveBeenCalled()

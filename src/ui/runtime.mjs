@@ -2,6 +2,7 @@ import React,{createElement as h,useState,useRef,useCallback,useLayoutEffect} fr
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {StyledEngineProvider,ThemeProvider} from '@mui/material/styles';
+import {setRef} from '@mui/material/utils';
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import Box from '@mui/material/Box';
@@ -206,7 +207,6 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
  let options={...initialOptions},react=null,host=null,anchor=null,open=false,disposed=false,paperHost=null,modalRoot=null;
  const originalAttributes=new Map(),appliedAttributes=new Map(),addedClasses=new Set();
  const originalStyles=new Map(['opacity','visibility','transition'].map(key=>[key,[nativeRoot.style.getPropertyValue(key),nativeRoot.style.getPropertyPriority(key)]]));
- const assignRef=(ref,node)=>{if(typeof ref==='function')ref(node);else if(ref)ref.current=node;};
  const container=()=>options.container||(anchor?.parentElement?.matches('.mobile-play,#mobile-app')?anchor.parentElement:nativeRoot.closest('#mobile-app'))||anchor?.parentElement||nativeRoot.ownerDocument.body;
  const applyAttribute=(key,value)=>{
   if(value===undefined||value===null)return;
@@ -234,7 +234,7 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
    applyAttribute('role',role);applyAttribute('tabindex',tabIndex);
    for(const[key,value]of Object.entries(other))if(key.startsWith('aria-')||key.startsWith('data-'))applyAttribute(key,value);
   });
-  return h('div',{'data-ui-dialog-paper-host':'',style:{display:'contents'},ref:node=>{paperHost=node;assignRef(ref,node?nativeRoot:null);}});
+  return h('div',{'data-ui-dialog-paper-host':'',style:{display:'contents'},ref:node=>{paperHost=node;setRef(ref,node?nativeRoot:null);}});
  });
  const NativeContainer=React.forwardRef(function NativeDialogContainer(props,ref){
   const {children,ownerState,style,onFocus,tabIndex,...other}=props;
@@ -243,7 +243,7 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
   // Adopted children keep their original React owner. Forward Escape into the
   // real Modal event tree, whose manager alone decides which dialog may close.
   useLayoutEffect(()=>{const escape=event=>{if(event.key!=='Escape'||!modalRoot)return;const owner=event.target.closest?.('.MuiModal-root');if(owner&&owner!==modalRoot)return;event.stopPropagation();event.preventDefault();modalRoot.dispatchEvent(new KeyboardEvent('keydown',{key:event.key,code:event.code,bubbles:true,cancelable:true,shiftKey:event.shiftKey,ctrlKey:event.ctrlKey,altKey:event.altKey,metaKey:event.metaKey}));};nativeRoot.addEventListener('keydown',escape,true);return()=>nativeRoot.removeEventListener('keydown',escape,true);},[]);
-  return h('div',{...other,style:{display:'contents'},ref:node=>assignRef(ref,node?nativeRoot:null)},children);
+  return h('div',{...other,style:{display:'contents'},ref:node=>setRef(ref,node?nativeRoot:null)},children);
  });
  const renderDialog=()=>{
   if(!react)return;

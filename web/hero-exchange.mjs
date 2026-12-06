@@ -27,13 +27,13 @@ export function createHeroExchange({root,command,refresh,portrait}){
  const troopSwap=(item,target)=>!!target.name&&target.id!==item.id;
  const mustKeepOne=hero=>hero.army.needsLastStack&&hero.roster.filter(slot=>slot.name).length===1;
  const canDismissTroop=(hero,item)=>tab==='troops'&&turn&&!pending&&item?.name&&hero?.owned&&hero.withdrawAllowed!==false&&!mustKeepOne(hero);
- function maximum(item,side,target){
-  if(!turn||!item||(source.side===side&&(!troopsOnly||tab!=='troops'||item.slot===target.slot)))return 0;
+ function maximum(item,side,target,sourceSide=source?.side){
+  if(!turn||!item||(sourceSide===side&&(!troopsOnly||tab!=='troops'||item.slot===target.slot)))return 0;
   if(tab==='equipment')return item.destinations?.includes(target.slot)?1:0;
-  const hero=heroes[source.side],swap=troopSwap(item,target);
+  const hero=heroes[sourceSide],swap=troopSwap(item,target);
   if(!hero.owned||swap&&!heroes[side].owned)return 0;
-  if(source.side!==side&&(hero.withdrawAllowed===false||swap&&heroes[side].withdrawAllowed===false))return 0;
-  const keepOne=mustKeepOne(hero)&&!swap&&source.side!==side;
+  if(sourceSide!==side&&(hero.withdrawAllowed===false||swap&&heroes[side].withdrawAllowed===false))return 0;
+  const keepOne=mustKeepOne(hero)&&!swap&&sourceSide!==side;
   return item.count-(keepOne?1:0);
  }
  function clearSelection(){
@@ -204,7 +204,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   const advice=adviseCreatureExchange(unit,heroes[1].roster,fr?'fr':'en');
   if(!advice)return;
   const targetEntry=advice.targetSlot!==null?heroes[1].roster.find(entry=>entry.slot===advice.targetSlot):null;
-  const canPreselect=Boolean(turn&&!pending&&targetEntry&&heroes[side]?.owned&&heroes[1]?.owned&&heroes[side]?.withdrawAllowed!==false&&(!targetEntry.name||heroes[1]?.withdrawAllowed!==false));
+  const canPreselect=Boolean(!pending&&targetEntry&&heroes[1].owned&&(!targetEntry.name||heroes[1].withdrawAllowed!==false)&&maximum(unit,1,targetEntry,side)>0);
   openCreatureAdviceDialog({container:panel,unit,advice,fr,select:canPreselect?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
    source={side,slot:unit.slot,id:unit.id};
    const limit=maximum(unit,1,targetEntry);
