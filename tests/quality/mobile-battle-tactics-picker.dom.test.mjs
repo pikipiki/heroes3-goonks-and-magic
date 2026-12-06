@@ -110,3 +110,26 @@ it('refreshes inspection rights and removes defeated stacks while the sheet is o
   inspect(1).click()
   expect(command).toHaveBeenCalledExactlyOnceWith(114, 1, 0, 0, 0, 0)
 })
+
+it('previews a melee target and waits for confirmation after the target picker closes', () => {
+  const battle = buildRichBattleState()
+  const melee = { ...battle.activeUnit, name: 'Swordsman', shooter: false }
+  const [, enemy, blockedEnemy] = battle.battleUnits
+  openBattleSurface(environment, root, 'landscape', {
+    ...battle,
+    activeUnit: melee,
+    battleUnits: [melee, enemy, blockedEnemy],
+  })
+  const command = environment.runtime._vcmiMobileCommand
+  root.querySelector('[data-ui="targets"]').click()
+  const picker = root.querySelector('[data-ui="target-picker-confirm"]')
+  expect(picker.textContent).toContain(enemy.name)
+  root.querySelector('[data-ui="target-picker-back"]').click()
+  expect(root.dataset.targetPicker).toBeUndefined()
+  expect(root.querySelector('.battle-selection').textContent).toBe(
+    'Melee attack · Confirm to strike.',
+  )
+  expect(command).not.toHaveBeenCalled()
+  root.querySelector('[data-ui="battle-action"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, 25, 0, 0, 0)
+})

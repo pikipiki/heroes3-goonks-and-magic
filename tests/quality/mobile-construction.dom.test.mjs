@@ -249,3 +249,32 @@ it('recruits the highest built evolution once and reports the native stock chang
   expect(command).toHaveBeenCalledTimes(1)
   root.querySelector('[data-ui="close-sheet"]').click()
 })
+
+it('closes the recruitment preview from its footer and keeps the existing stock', async () => {
+  const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
+  const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
+  const command = env.runtime._vcmiMobileCommand
+  sendState(hall, env)
+  const trigger = root.querySelector('[data-recruit-all]')
+  trigger.focus()
+  command.mockClear()
+  trigger.click()
+
+  const footer = root.querySelector('.recruit-batch-actions')
+  const cancel = footer.querySelector('[data-ui="close-sheet"]')
+  expect(cancel.textContent).toBe('Annuler')
+  cancel.click()
+  expect(footer.isConnected).toBe(false)
+  expect(root.dataset.sheet).toBeUndefined()
+  expect(document.activeElement).toBe(trigger)
+  await vi.advanceTimersByTimeAsync(2_200)
+  expect(command).not.toHaveBeenCalled()
+
+  trigger.click()
+  expect(root.dataset.sheet).toBe('recruit-all')
+  expect(root.querySelector('.recruit-all-roster p').textContent).toBe(
+    '2 disponibles',
+  )
+  root.querySelector('.sheet-head [data-ui="close-sheet"]').click()
+  expect(command).not.toHaveBeenCalled()
+})
