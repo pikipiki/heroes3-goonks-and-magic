@@ -10,6 +10,8 @@
     "test": "vitest run",
     "precoverage": "npm --prefix ../.. run build:ui",
     "coverage": "vitest run --coverage && node verify-coverage.mjs",
+    "precoverage:inventory": "npm --prefix ../.. run build:ui",
+    "coverage:inventory": "node coverage-inventory.mjs",
     "baseline": "node baseline.mjs",
     "lint": "node lint.mjs",
     "lint:staged": "node check-staged-lint.mjs",

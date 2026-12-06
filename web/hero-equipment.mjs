@@ -129,7 +129,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   const grid=panel.querySelector('.hero-equipment-grid');
   const navScrollLeft=panel.querySelector('.hero-bag-tabs')?.scrollLeft||0;
   const rebalanceFocused=panel.querySelector('[data-hero-source-rebalance]')===document.activeElement;
-  const focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
+  let focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
   if(grid)scrollPositions[prevInventory||tab]=grid.scrollTop;
   panel.dataset.inventory=tab;
   const hero=state.heroWindow||{},picked=hero.picked,items=slots(),item=items.find(a=>a.slot===selected);
@@ -141,6 +141,11 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   const armySlots=heroArmy?.slots||[];
   const armyCount=armySlots.filter(s=>s&&s.count>0).length;
   const selectedUnit=Number.isInteger(selectedArmySlot)?armySlots[selectedArmySlot]:null;panel.dataset.armySelected=String(!!selectedUnit);
+  if(splitActive&&(!selectedUnit||selectedUnit.count<2)){
+   if(splitEditor?.contains(document.activeElement))focusedArmySlot=String(selectedArmySlot);
+   splitActive=false;
+   if(!selectedUnit)selectedArmySlot=null;
+  }
   if(selectedUnit&&selectedUnit.count>1){
    splitAmount=Math.max(1,Math.min(selectedUnit.count-1,splitAmount));
   }

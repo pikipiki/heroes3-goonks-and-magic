@@ -20,6 +20,8 @@ Quatre façades actives ne contiennent que des réexports ou des imports CSS. V8
 
 Cinq sources exécutables de l’inventaire initial restent sous le seuil. `src/ui/runtime.mjs`, `web/hero-equipment.mjs`, `web/hero-exchange.mjs`, `web/hosted-turn-notifications.mjs` et `web/mobile.mjs`. La couverture des ponts JavaScript, des ajouts hors inventaire initial et du relais backend se suit dans les lots correspondants.
 
+`npm --prefix tests/quality run coverage:inventory` rejoue Vitest sur les sources actives de l’inventaire initial et les modules du seuil courant. Le répertoire temporaire indiqué en sortie contient le LCOV, le résumé V8 et `active-scope.json`. Ce dernier rattache les mesures au checkout et aux quatre groupes du registre, conserve les façades et nomme chaque source incomplète. Les catalogues générés ne font pas partie des totaux actifs. La vérification des modules déjà qualifiés reste à 100 % sur les quatre mesures. Les rapports du moteur et du relais restent nécessaires à G1.
+
 ## Sorties générées reproductibles
 
 | Sortie | Suivie Git | Générateur first-party | Reproduction |

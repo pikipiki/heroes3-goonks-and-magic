@@ -2,7 +2,8 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {coveredModules} from './covered-modules.mjs';
 
-const coverage = JSON.parse(readFileSync(new URL('./coverage/coverage-summary.json', import.meta.url), 'utf8'));
+const report = process.argv[2] ?? new URL('./coverage/coverage-summary.json', import.meta.url);
+const coverage = JSON.parse(readFileSync(report, 'utf8'));
 const root = new URL('../..', import.meta.url);
 for (const coveredModule of coveredModules) {
   const modulePath = fileURLToPath(new URL(coveredModule, root));

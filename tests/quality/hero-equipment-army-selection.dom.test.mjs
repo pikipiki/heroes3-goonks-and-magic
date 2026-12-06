@@ -131,6 +131,52 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(command).not.toHaveBeenCalled()
 })
 
+it.each([
+  { remainingCount: 1, focusedQuantity: true },
+  { remainingCount: 0, focusedQuantity: true },
+  { remainingCount: 1, focusedQuantity: false },
+])(
+  'ends the split at $remainingCount creatures with quantity focus $focusedQuantity',
+  ({ remainingCount, focusedQuantity }) => {
+    const { panel, equipment, command, tab } = mountEquipment('en')
+    const source = () => panel.querySelector('[data-army-slot="0"]')
+    const split = () => panel.querySelector('#hero-army-split')
+    const quantity = () => panel.querySelector('#hero-army-split-num')
+
+    equipment.update(armyState([pikemen, single]))
+    tab('army')
+    source().click()
+    split().click()
+    expect(quantity().value).toBe('5')
+    const upgrade = panel.querySelector('[data-hero-upgrade-all]')
+    const focusOrigin = focusedQuantity ? quantity() : upgrade
+    focusOrigin.focus()
+    expect(document.activeElement).toBe(focusOrigin)
+    quantity().value = '3'
+    quantity().dispatchEvent(new Event('input', { bubbles: true }))
+
+    const remaining = remainingCount
+      ? { ...pikemen, count: remainingCount }
+      : null
+    equipment.update(armyState([remaining, single]))
+    expect(split().checked).toBe(false)
+    expect(split().disabled).toBe(true)
+    expect(quantity()).toBeNull()
+    expect(document.activeElement).toBe(focusedQuantity ? source() : upgrade)
+    expect(command).not.toHaveBeenCalled()
+
+    equipment.update(armyState([pikemen, single]))
+    expect(quantity()).toBeNull()
+    if (!remainingCount) {
+      expect(split().disabled).toBe(true)
+      source().click()
+    }
+    expect(split().disabled).toBe(false)
+    split().click()
+    expect(quantity().value).toBe('5')
+  },
+)
+
 it('prefers the native hero ID when another army has the same name', () => {
   const onManage = vi.fn()
   const onUpgradeAll = vi.fn()

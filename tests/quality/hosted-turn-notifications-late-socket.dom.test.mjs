@@ -1,0 +1,79 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  buttonByText,
+  createMockRuntime,
+  dispatchEngineState,
+  flushAsync,
+  installDomStubs,
+  jsonResponse,
+  matchId,
+  mountHosted,
+  shortCode,
+  storageKey,
+} from './hosted-turn-notifications-fixtures.mjs'
+
+let mounted
+
+afterEach(() => {
+  mounted?.controller.dispose()
+  delete window.Module
+  delete window.goonkGameMenuState
+  installScreenComponents().dispose()
+  document.body.replaceChildren()
+  localStorage.clear()
+  sessionStorage.clear()
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+it('keeps a confirmed hosted session when a stale socket callback arrives', async () => {
+  vi.useFakeTimers()
+  installDomStubs()
+  const endpoint = 'http://127.0.0.1:8780/relay'
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({
+      matchId,
+      endpoint,
+      token: shortCode,
+      name: 'Local match',
+    }),
+  )
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => jsonResponse({ matchId, playable: true })),
+  )
+  const { runtime, listeners } = createMockRuntime()
+  window.Module = runtime
+  mounted = mountHosted({
+    endpoint,
+    poolEndpoint: endpoint,
+    requested: matchId,
+  })
+  await flushAsync()
+  mounted.controller.activate(
+    buttonByText(mounted.container, 'Reprendre la partie'),
+  )
+  await flushAsync()
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+
+  const { error: lateSocketError } = listeners
+  listeners.open()
+  dispatchEngineState({ mode: 'connecting' })
+  expect(mounted.onJoining).not.toHaveBeenCalled()
+  dispatchEngineState({ sessionState: 6, onlineGame: true })
+  await flushAsync()
+  expect(mounted.onJoining).toHaveBeenCalledOnce()
+  expect(runtime.websocket.url).toBe('ws://default')
+  expect(runtime.websocket.subprotocol).toBe('binary')
+
+  runtime.websocket.url = 'ws://next-session'
+  lateSocketError()
+  await flushAsync(90_000)
+  expect(runtime.websocket.url).toBe('ws://next-session')
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(mounted.onJoining).toHaveBeenCalledOnce()
+})
