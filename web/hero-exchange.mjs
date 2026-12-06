@@ -282,7 +282,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    });
    if(confirmed&&heroes===offeredExchange&&!held&&!closing&&!panel.hidden){
     closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
     finishExchange();
    }
    return;
@@ -291,13 +291,13 @@ export function createHeroExchange({root,command,refresh,portrait}){
   if(button.hasAttribute('data-exchange-commit-joined')){
    if(pending)return;
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
    finishExchange();return;
   }
   if(button.hasAttribute('data-exchange-close')||button.hasAttribute('data-exchange-commit-finish')){
    if(joining&&!confirmFinish&&heroes[0].roster.some(u=>u.name&&u.count>0)){confirmFinish=true;render();panel.querySelector('[data-exchange-cancel-finish]')?.focus();return;}
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
+   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
    finishExchange();return;
   }
   if(button.hasAttribute('data-exchange-confirm')){

@@ -429,5 +429,17 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "staleArmySelectionRevalidation": {
+    "scope": "Clear the selected slot when a native receipt removes its troop and keep keyboard focus.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "a52bdda6bebdc30f0cc0abe2cde790168431ce6466ced225bd36f9a1296585de",
+    "sourceSha256": "ecd78e08b5fa6b68934fb6dff01c1309f45b16e24174aba3c0bb13e2a188e036",
+    "visualComparisons": 96,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }

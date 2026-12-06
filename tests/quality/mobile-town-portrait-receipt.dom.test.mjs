@@ -42,7 +42,12 @@ it('releases the new building focus after opening that building in the town port
     openTownHall: true,
     buildings: [guild],
   })
-  sendState(town, environment)
+  sendState({ ...town, openTownHall: false }, environment)
+  await loadAll()
+  await vi.advanceTimersByTimeAsync(450)
+  environment.runFrame(450)
+  expect(application.dataset.sheet).toBeUndefined()
+  application.querySelector('[data-ui="build"]').click()
   await loadAll()
   await vi.advanceTimersByTimeAsync(1600)
   expect(application.dataset.sheet).toBe('build')

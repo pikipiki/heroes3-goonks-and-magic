@@ -129,6 +129,13 @@ it('keeps focus and clears the French controls when a selected troop disappears'
   expect(panel.querySelector('[data-hero-manage-troops]').disabled).toBe(true)
   inspect.click()
   expect(command).not.toHaveBeenCalled()
+
+  const remaining = panel.querySelector('[data-army-slot="1"]')
+  remaining.click()
+  expect(command).not.toHaveBeenCalled()
+  expect(remaining.getAttribute('aria-pressed')).toBe('true')
+  inspect.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 1)
 })
 
 it.each([

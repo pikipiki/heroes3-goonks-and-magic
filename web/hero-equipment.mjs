@@ -143,8 +143,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(splitActive&&(!selectedUnit||selectedUnit.count<2||!state.turn||hero.owned===false)){
    if(splitEditor?.contains(document.activeElement))focusedArmySlot=String(selectedArmySlot);
    splitActive=false;
-   if(!selectedUnit)selectedArmySlot=null;
   }
+  if(!selectedUnit)selectedArmySlot=null;
   if(selectedUnit&&selectedUnit.count>1){
    splitAmount=Math.max(1,Math.min(selectedUnit.count-1,splitAmount));
   }
