@@ -141,7 +141,7 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   const armySlots=heroArmy?.slots||[];
   const armyCount=armySlots.filter(s=>s&&s.count>0).length;
   const selectedUnit=Number.isInteger(selectedArmySlot)?armySlots[selectedArmySlot]:null;panel.dataset.armySelected=String(!!selectedUnit);
-  if(splitActive&&(!selectedUnit||selectedUnit.count<2)){
+  if(splitActive&&(!selectedUnit||selectedUnit.count<2||!state.turn||hero.owned===false)){
    if(splitEditor?.contains(document.activeElement))focusedArmySlot=String(selectedArmySlot);
    splitActive=false;
    if(!selectedUnit)selectedArmySlot=null;
