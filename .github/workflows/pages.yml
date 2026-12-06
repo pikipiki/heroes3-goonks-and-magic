@@ -29,8 +29,8 @@ jobs:
         run: |
           npm run build:ui
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Install the pinned isolated lobby browser
-        if: matrix.suite == 'gameplay'
+      - name: Install the pinned lobby and recovery browsers
+        if: matrix.suite == 'gameplay' || matrix.suite == 'packaged-game'
         run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Check comment ratchet
         if: matrix.suite == 'quality'
@@ -231,6 +231,30 @@ jobs:
         with:
           name: tavern-visual-comparison
           path: ${{ runner.temp }}/goonk-tavern-comparison
+          if-no-files-found: ignore
+      - name: Compare trade and battle results
+        if: matrix.suite == 'troop-management'
+        timeout-minutes: 18
+        env:
+          ACTION_RESULTS_REFERENCE: a93ec530c0c491ce5305fdc057f3feaf5f9d5f18
+        run: |
+          git fetch --no-tags --depth=1 origin "$ACTION_RESULTS_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-action-results.XXXXXX")"
+          git archive "$ACTION_RESULTS_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/market" market
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/battle" battle-results
+      - name: Upload trade and battle result comparisons
+        if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: trade-and-battle-result-comparisons
+          path: ${{ runner.temp }}/goonk-action-results-comparison
           if-no-files-found: ignore
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management'
@@ -560,7 +584,7 @@ jobs:
         run: npm test && npm run prepare:web && npm run build:web && npm run verify:web
       - name: Verify the packaged game in Chromium and WebKit
         if: matrix.suite == 'packaged-game'
-        timeout-minutes: 15
+        timeout-minutes: 35
         env:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767

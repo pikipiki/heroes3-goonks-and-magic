@@ -1,5 +1,65 @@
 import assert from 'node:assert/strict'
 
+const attacker = { name: 'Sylvia', winner: false }
+const defender = { name: 'Orrin', winner: true }
+const loss = { id: 0, name: 'Pikeman', count: 15 }
+
+export const battleResultScreenCases = [
+  [
+    'battle-result-defeat',
+    {
+      mode: 'dialog',
+      dialogKind: 'battle-result',
+      battleResult: {
+        won: false,
+        description: 'The army retreats after a hard-fought battle.',
+        sides: [
+          { ...attacker, losses: [loss, { id: 2, name: 'Archer', count: 5 }] },
+          { ...defender, losses: [{ ...loss, count: 1 }] },
+        ],
+      },
+    },
+  ],
+  [
+    'battle-result-no-losses',
+    {
+      mode: 'dialog',
+      dialogKind: 'battle-result',
+      battleResult: {
+        won: true,
+        description: 'The defenders have surrendered.',
+        sides: [
+          { ...attacker, winner: true, losses: [] },
+          { ...defender, winner: false, losses: [] },
+        ],
+      },
+    },
+  ],
+]
+
+export async function assertBattleResultScreen(page, screen) {
+  const result = page.locator('.battle-result')
+  const losses = result.locator('.result-losses')
+  await result.waitFor()
+  await result.locator('header h2').waitFor()
+  assert.equal(await losses.count(), 2)
+  const counts = await losses.evaluateAll((lists) =>
+    lists.map((list) => list.querySelectorAll('article').length),
+  )
+  if (screen === 'battle-result-defeat') {
+    assert.deepEqual(counts, [2, 1])
+    assert.deepEqual(await losses.locator('article strong').allTextContents(), [
+      '−15',
+      '−5',
+      '−1',
+    ])
+  } else {
+    assert.deepEqual(counts, [0, 0])
+    assert.equal(await losses.locator('p').count(), 2)
+  }
+  assert(await result.locator('[data-result-confirm]').isEnabled())
+}
+
 export async function assertBattleResultRemount(page, state) {
   const panel = page.locator('.battle-result')
   const confirm = panel.locator('[data-result-confirm]')

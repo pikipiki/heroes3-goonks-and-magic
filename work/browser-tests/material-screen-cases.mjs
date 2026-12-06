@@ -59,10 +59,16 @@ import {
   onlineLoginScreenCases,
   assertOnlineLoginScreen,
 } from './online-login-screen-cases.mjs'
+import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mjs'
+import {
+  battleResultScreenCases,
+  assertBattleResultScreen,
+} from './battle-result-screen-cases.mjs'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   tavern: tavernScreenCases,
+  market: marketScreenCases,
   campaigns: campaignScreenCases,
   'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
@@ -73,6 +79,7 @@ export const supplementalScreenSuites = {
   'troop-equipment': troopEquipmentScreenCases,
   'battle-inspection': battleInspectionScreenCases,
   'battle-camera': battleCameraScreenCases,
+  'battle-results': battleResultScreenCases,
   henchman: henchmanScreenCases,
   'adventure-loading': adventureLoadingScreenCases,
   'menu-launch': menuLaunchScreenCases,
@@ -84,6 +91,7 @@ export const supplementalScreenSuites = {
 const supplementalAssertions = new Map([
   ...onlineNoticeScreenCases.map(([screen]) => [screen, assertOnlineNotice]),
   ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
+  ...marketScreenCases.map(([screen]) => [screen, assertMarketScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
@@ -95,6 +103,7 @@ const supplementalAssertions = new Map([
   ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
   ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
   ...battleCameraScreenCases.map(([screen]) => [screen, assertBattleCameraScreen]),
+  ...battleResultScreenCases.map(([screen]) => [screen, assertBattleResultScreen]),
   ...henchmanScreenCases.map(([screen]) => [screen, assertHenchmanScreen]),
   ...adventureLoadingScreenCases.map(([screen]) => [
     screen,
