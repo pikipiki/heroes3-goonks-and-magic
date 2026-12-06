@@ -15,7 +15,7 @@
 .mobile-menu{background:linear-gradient(#21140666,#1b100be6),var(--welcome-image) center/cover}.mobile-menu h1{font-family:Georgia,"Times New Roman",serif;text-shadow:2px 2px #000}.mobile-menu select,.mobile-recruit-amount input[type=number],.amount-row input[type=number]{font-family:Georgia,"Times New Roman",serif;background:#1c150c;color:#ffedba;border:2px inset #a38a55;border-radius:0}.mobile-recruit-amount input[type=range],.sheet-body input[type=range]{accent-color:#bca15a}
 #town-overview{background:#302418 url('./h3-theme/stone.png')}.scene-hint,.toast-mobile{border:1px solid #b59750;border-radius:0;background:#24180aee;color:#fff0c2}.scene-tools button{background:#302418 url('./h3-theme/stone.png');border-color:#b59750}.recruit-summary{color:#f4d57e}
 #game-menu p,#game-menu code,.sheet-body p{color:var(--muted)}#game-menu::backdrop{background:#100b06d9}.goonk-mobile #spinner{background:#1c150c url('./h3-theme/stone.png')}
-.recruit-close{flex:0 0 44px;min-width:44px;min-height:44px;padding:4px}.mobile-top:has(.recruit-close:not([hidden])) .mobile-resources{font-size:var(--ui-type-micro)}
+#mobile-app[data-mode=recruit] .mobile-top .mobile-resources{font-size:var(--ui-type-micro)}
 #mobile-app[data-mode=recruit] .scene-tools{display:none}
 @container goonk-viewport (orientation:landscape) and (max-height:600px){.mobile-sheet{inset:var(--mobile-top-height,45px) 0 0 25%}#mobile-app[data-mode=recruit] #mobile-scene{height:calc(100% - 56px);margin-top:56px}.mobile-recruit-amount{top:66px}}
 .map-center{display:none}#mobile-app[data-mode=map] .map-center{display:block}
@@ -97,7 +97,7 @@
 #mobile-app[data-has-resources=true] .mobile-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:minmax(40px,auto) auto;column-gap:6px;row-gap:0;padding:3px 8px}
 #mobile-app[data-has-resources=true] .mobile-title,#mobile-app[data-mode=map] .mobile-title,#mobile-app[data-mode=fort] .mobile-title{display:none}
 #mobile-app[data-has-resources=true] .mobile-resources{grid-column:2;grid-row:1;width:100%;max-width:calc(50px * var(--resource-count,7));grid-template-columns:repeat(var(--resource-count,7),minmax(20px,1fr));overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
-#mobile-app[data-has-resources=true] :is(.dialog-close,.recruit-close){grid-column:3;grid-row:1;width:44px;min-width:44px;min-height:44px;font-size:var(--ui-type-h2)}
+#mobile-app[data-has-resources=true] .dialog-close{grid-column:3;grid-row:1;width:44px;min-width:44px;min-height:44px;font-size:var(--ui-type-h2)}
 .mobile-resources .resource-quantity{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @container goonk-viewport (max-width:360px) and (orientation:portrait),(orientation:landscape) and (max-height:600px){
  .mobile-resource img{height:16px;width:20px}
@@ -112,7 +112,7 @@
 #save-toast{pointer-events:none}
 #mobile-app button,#game-menu button{min-height:52px;min-width:48px;touch-action:manipulation}
 #mobile-app .sheet-head{min-height:64px;flex:0 0 auto;gap:12px}
-#mobile-app .sheet-head button,#mobile-app .dialog-close,#mobile-app .recruit-close,#game-menu header button{width:56px;min-width:56px;min-height:56px;padding:0;font-size:var(--ui-type-icon)}
+#mobile-app .sheet-head button,#mobile-app .dialog-close,#game-menu header button{width:56px;min-width:56px;min-height:56px;padding:0;font-size:var(--ui-type-icon)}
 #mobile-app .sheet-body{padding:16px;scroll-padding:16px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 #mobile-app .mobile-nav button{min-height:56px;font-size:var(--ui-type-body1)}
 #mobile-app .army-grid{gap:10px}#mobile-app .army-grid button{min-height:90px;font-size:var(--ui-type-body1)}

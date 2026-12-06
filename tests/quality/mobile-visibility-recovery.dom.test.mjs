@@ -35,19 +35,36 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
   expect(context.drawImage).toHaveBeenCalled()
 
   window.dispatchEvent(new Event('focus'))
-  application.scrollTop = 45
+  const scrollTargets = [document.documentElement, document.body, application]
+  for (const element of scrollTargets) {
+    element.scrollTop = 45
+    element.scrollLeft = 28
+  }
   context.drawImage.mockClear()
   visibility.mockReturnValue(true)
   document.dispatchEvent(new Event('visibilitychange'))
   vi.advanceTimersByTime(600)
   environment.runFrame(1600)
   expect(context.drawImage).not.toHaveBeenCalled()
-  expect(application.scrollTop).toBe(45)
+  expect(
+    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
+  ).toEqual(scrollTargets.map(() => [45, 28]))
 
   visibility.mockReturnValue(false)
   document.dispatchEvent(new Event('visibilitychange'))
   environment.runFrame(1620)
   environment.runFrame(1640)
   expect(context.drawImage).toHaveBeenCalled()
-  expect(application.scrollTop).toBe(0)
+  expect(
+    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
+  ).toEqual(scrollTargets.map(() => [0, 0]))
+
+  for (const element of scrollTargets) {
+    element.scrollTop = 12
+    element.scrollLeft = 9
+  }
+  vi.advanceTimersByTime(60)
+  expect(
+    scrollTargets.map((element) => [element.scrollTop, element.scrollLeft]),
+  ).toEqual(scrollTargets.map(() => [0, 0]))
 })

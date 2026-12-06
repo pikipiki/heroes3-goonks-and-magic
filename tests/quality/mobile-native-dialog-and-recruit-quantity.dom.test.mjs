@@ -102,6 +102,31 @@ it('ignores recruitment quantities outside the available stock', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(31, 5, 0, 0, 0, 0)
 })
 
+it('keeps only the active cancellation control while recruiting', () => {
+  const command = env.runtime._vcmiMobileCommand
+  sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+  sendState(
+    {
+      mode: 'recruit',
+      turn: true,
+      recruitAmount: 1,
+      recruitMaximum: 5,
+      recruitUnit: { id: 1, name: 'Piquier' },
+    },
+    env,
+  )
+  const actions = root.querySelectorAll('[data-ui="cancel-recruit"]')
+  expect(actions).toHaveLength(1)
+  const [close] = actions
+  expect(close.closest('.creature-presentation')).not.toBeNull()
+  command.mockClear()
+  close.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(33, 0, 0, 0, 0, 0)
+
+  sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+  expect(root.querySelector('[data-ui="cancel-recruit"]')).toBeNull()
+})
+
 it('zooms the native castle panorama and restores the entire town', () => {
   sendState({ mode: 'map', turn: true }, env)
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)

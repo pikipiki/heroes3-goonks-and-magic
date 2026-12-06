@@ -25,15 +25,21 @@ it('casts a ground spell only at an empty hex authorized by the engine', async (
   const root = document.querySelector('#mobile-app')
   const allowed = { hex: 56, x: 256, y: 238, spellTarget: true }
   const denied = { hex: 58, x: 344, y: 238, spellTarget: false }
+  const waitingForPermission = { hex: 59, x: 388, y: 294 }
   const battle = buildRichBattleState({
     spellTargeting: true,
     selectedSpell: 'Fire Wall',
-    battleCells: [allowed, denied],
+    battleCells: [allowed, denied, waitingForPermission],
   })
   const surface = openBattleSurface(environment, root, 'landscape', battle)
   surface.setPointerCapture = vi.fn()
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
+
+  tapBattleCell(environment, surface, waitingForPermission)
+  expect(command).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+  expect(root.querySelector('.toast-mobile').hidden).toBe(true)
 
   tapBattleCell(environment, surface, denied)
   expect(root.querySelector('.toast-mobile').textContent).toBe(

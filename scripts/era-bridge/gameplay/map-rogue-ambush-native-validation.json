@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "6924d65c9eb4a42924a7ac621f8d3ca057147fb9e2954046f10c0a395b187728",
+    "web/mobile.mjs": "a27864285502bfba7f52fb18717b966d8d5433c80229e5fc6edc09f499dc00a7",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1986,5 +1986,46 @@
       "matchesPreviousResult": true,
       "passed": true
     }
+  },
+  "recruitCloseDuplicateRevalidation": {
+    "scope": "Keep one recruitment cancellation control in the active panel and retain the mode-specific resource typography.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "6924d65c9eb4a42924a7ac621f8d3ca057147fb9e2954046f10c0a395b187728",
+    "sourceSha256": "0f4ce0864958829da3ff0329dd415ecb68f347ae3845f2951ff4ba31ba78ece1",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    },
+    "browserScenarios": 16,
+    "nativeRecruitmentCancelScenarios": 2,
+    "servedStyles": {
+      "web/h3-theme.css": "623f93236cc9992b3897796de6b192246c4ee637e3d6843a365b3bbe22589b3f",
+      "web/mobile-upgrade.css": "7e4c8532ac94957d054dd5cbf77f75c44d2b2f349badcd3509b4b874e5e83914",
+      "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
+      "web/ui/reference-layout.css": "8c1be9b6da9e11744b22b47105fdfdbde31219f3cece7e50f08ede8d196573a3"
+    }
+  },
+  "mobileWakeScrollRevalidation": {
+    "scope": "Reuse document and game scroll reset on wake and on the deferred recovery callbacks.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "0f4ce0864958829da3ff0329dd415ecb68f347ae3845f2951ff4ba31ba78ece1",
+    "sourceSha256": "a27864285502bfba7f52fb18717b966d8d5433c80229e5fc6edc09f499dc00a7",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    },
+    "browserScenarios": 16
   }
 }

@@ -77,7 +77,7 @@ if(typeof Image!=='undefined'){const icon=new Image();icon.src=new URL('./h3-the
 function mount(){
  installAutosave();void warmTownActionIcons();
  if(!window.goonkMobileActive)return;document.documentElement.classList.add('goonk-mobile');
- const root=document.createElement('section');root.id='mobile-app';root.dataset.mode='menu';root.setAttribute('aria-label','Heroes Goonk tactile');renderMarkup(root,`<header class="mobile-top"><span class="mobile-brand">GOONK</span><div class="mobile-title">Préparation de l’aventure</div><div class="mobile-resources" hidden></div><button class="battle-view" data-ui="battle-view" aria-label="Changer la vue du combat" hidden>Vue entière</button><div class="battle-team-actions" role="group" aria-label="Commandes de l’équipe" hidden><button data-ui="battle-auto" aria-pressed="false" aria-label="Activer l’autocombat">▶</button><button data-ui="battle-retreat">Retraite</button></div><button class="hero-mobile-switch" data-ui="hero-mobile">Vue mobile</button><button class="recruit-close" data-ui="cancel-recruit" aria-label="Fermer le recrutement" hidden>✕</button></header><main class="mobile-play"><canvas id="mobile-scene" aria-label="Scène de jeu tactile"></canvas><div class="scene-tools"><button data-ui="zoom-out" aria-label="Dézoomer">−</button><button data-ui="zoom-in" aria-label="Zoomer">+</button><button data-ui="overview" aria-label="Vue d’ensemble">Vue</button><button data-ui="center" class="map-center" aria-label="Recentrer sur le héros">◎ Héros</button><button data-ui="center-town" class="map-castle" aria-label="Recentrer sur le château">♜ Château</button></div><section class="mobile-recruit-amount" hidden><label><span data-recruit-quantity-label>Quantité</span><input id="recruit-number" aria-label="Quantité à recruter" type="number" min="0" step="1"></label><input id="recruit-range" aria-label="Ajuster le recrutement" type="range" min="0" step="1"><p class="recruit-summary"></p></section><canvas id="mobile-overview" width="192" height="130" aria-label="Vue d’ensemble du champ de bataille" hidden></canvas><p class="scene-hint" aria-live="polite"></p><button class="town-view" data-town-preview hidden>Vue entière</button><section id="town-overview" hidden></section><div class="mobile-menu"></div></main><section class="battle-panel" hidden><div class="battle-panel-card"><button type="button" class="battle-unit-inspect" data-ui="battle-inspect-current" aria-label="Creature details"><canvas id="battle-creature-detail" width="128" height="128" aria-label="Créature sélectionnée" hidden></canvas><span aria-hidden="true">ⓘ</span></button><div class="battle-unit-info"><h2 class="battle-turn"></h2><div class="battle-unit-sub"></div></div><div class="battle-unit-stats" hidden></div></div><p class="battle-selection" aria-live="polite"></p><div class="battle-tools"><button data-ui="battle-magic">Magie</button></div><div class="battle-unit-list"></div><section class="battle-precision" hidden><canvas id="battle-detail" width="264" height="264" aria-label="Loupe de la case choisie"></canvas><div class="battle-arrows"><button data-battle-step="-22,-42" aria-label="Case en haut à gauche">↖</button><button data-battle-step="22,-42" aria-label="Case en haut à droite">↗</button><button data-battle-step="-44,0" aria-label="Case à gauche">←</button><button data-battle-step="44,0" aria-label="Case à droite">→</button><button data-battle-step="-22,42" aria-label="Case en bas à gauche">↙</button><button data-battle-step="22,42" aria-label="Case en bas à droite">↘</button></div></section></section><nav class="mobile-nav" aria-label="Actions du jeu"></nav><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><header class="sheet-head"><button data-ui="sheet-back">← Back</button><h2 id="sheet-title"></h2><button data-ui="close-sheet" aria-label="Fermer le panneau">✕</button></header><div class="sheet-body"></div></section><div class="toast-mobile" role="status" hidden></div>`);document.body.append(root);standardizeBackButtons();
+ const root=document.createElement('section');root.id='mobile-app';root.dataset.mode='menu';root.setAttribute('aria-label','Heroes Goonk tactile');renderMarkup(root,`<header class="mobile-top"><span class="mobile-brand">GOONK</span><div class="mobile-title">Préparation de l’aventure</div><div class="mobile-resources" hidden></div><button class="battle-view" data-ui="battle-view" aria-label="Changer la vue du combat" hidden>Vue entière</button><div class="battle-team-actions" role="group" aria-label="Commandes de l’équipe" hidden><button data-ui="battle-auto" aria-pressed="false" aria-label="Activer l’autocombat">▶</button><button data-ui="battle-retreat">Retraite</button></div><button class="hero-mobile-switch" data-ui="hero-mobile">Vue mobile</button></header><main class="mobile-play"><canvas id="mobile-scene" aria-label="Scène de jeu tactile"></canvas><div class="scene-tools"><button data-ui="zoom-out" aria-label="Dézoomer">−</button><button data-ui="zoom-in" aria-label="Zoomer">+</button><button data-ui="overview" aria-label="Vue d’ensemble">Vue</button><button data-ui="center" class="map-center" aria-label="Recentrer sur le héros">◎ Héros</button><button data-ui="center-town" class="map-castle" aria-label="Recentrer sur le château">♜ Château</button></div><section class="mobile-recruit-amount" hidden><label><span data-recruit-quantity-label>Quantité</span><input id="recruit-number" aria-label="Quantité à recruter" type="number" min="0" step="1"></label><input id="recruit-range" aria-label="Ajuster le recrutement" type="range" min="0" step="1"><p class="recruit-summary"></p></section><canvas id="mobile-overview" width="192" height="130" aria-label="Vue d’ensemble du champ de bataille" hidden></canvas><p class="scene-hint" aria-live="polite"></p><button class="town-view" data-town-preview hidden>Vue entière</button><section id="town-overview" hidden></section><div class="mobile-menu"></div></main><section class="battle-panel" hidden><div class="battle-panel-card"><button type="button" class="battle-unit-inspect" data-ui="battle-inspect-current" aria-label="Creature details"><canvas id="battle-creature-detail" width="128" height="128" aria-label="Créature sélectionnée" hidden></canvas><span aria-hidden="true">ⓘ</span></button><div class="battle-unit-info"><h2 class="battle-turn"></h2><div class="battle-unit-sub"></div></div><div class="battle-unit-stats" hidden></div></div><p class="battle-selection" aria-live="polite"></p><div class="battle-tools"><button data-ui="battle-magic">Magie</button></div><div class="battle-unit-list"></div><section class="battle-precision" hidden><canvas id="battle-detail" width="264" height="264" aria-label="Loupe de la case choisie"></canvas><div class="battle-arrows"><button data-battle-step="-22,-42" aria-label="Case en haut à gauche">↖</button><button data-battle-step="22,-42" aria-label="Case en haut à droite">↗</button><button data-battle-step="-44,0" aria-label="Case à gauche">←</button><button data-battle-step="44,0" aria-label="Case à droite">→</button><button data-battle-step="-22,42" aria-label="Case en bas à gauche">↙</button><button data-battle-step="22,42" aria-label="Case en bas à droite">↘</button></div></section></section><nav class="mobile-nav" aria-label="Actions du jeu"></nav><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><header class="sheet-head"><button data-ui="sheet-back">← Back</button><h2 id="sheet-title"></h2><button data-ui="close-sheet" aria-label="Fermer le panneau">✕</button></header><div class="sheet-body"></div></section><div class="toast-mobile" role="status" hidden></div>`);document.body.append(root);standardizeBackButtons();
  // One safe-area frame contains every absolute page and the shared controls.
  const viewportFrame=document.createElement('div');viewportFrame.id='mobile-viewport';root.before(viewportFrame);viewportFrame.append(root);
  const viewportAnchor=anchorMobileViewport(viewportFrame);
@@ -348,7 +348,6 @@ function mount(){
   if(state.mode==='battle'&&(change||changedActor||changedPhase)){selectedPoint=null;battleMove=false;const actor=battleGuidance(state).actor;if(actor){focus=state.focus||actor;battleCamera={...focus};}}
   battleResult.update(state);dialogPresentation.update(state);
   tavern.update(state);townServices.update(state);caveBuilder.update(state);
-  root.querySelector('.recruit-close').hidden=state.mode!=='recruit';
   if(sheetKind==='battle-inspection'&&state.mode==='battle')showBattleInspection(true);
   creatureView.update(state);spellbook.update(state);mageGuild.update(state);heroEquipment.update(state);troopActions.update(state);armyUpgrades.update(state);mithrilEnhancements.update(state);heroExchange.update(state);campaignSetup.update(state);marketplace.update(state);onlineLogin.update(state);onlineLobby.update(state);
   if(detailReturn==='army'&&['map','town'].includes(state.mode)){detailReturn='';showList('army');}
@@ -705,27 +704,26 @@ function mount(){
  }
  requestAnimationFrame(frame);
  const resize=coalesceViewportResize(()=>({width:root.clientWidth,height:root.clientHeight,sceneWidth:scene.clientWidth,sceneHeight:scene.clientHeight,top:Math.ceil((root.querySelector('.mobile-top').getBoundingClientRect().bottom-root.getBoundingClientRect().top)/4)*4}),size=>{if(state.mode==='battle')syncBattleSelection();const selected=state.mode==='battle'?selectedPoint:null;const panel=battlePanel,viewportKey=size.width+':'+size.height;if(panel._viewportKey!==viewportKey){panel._viewportKey=viewportKey;panel.scrollTop=0;panel.scrollLeft=0;}resetGestures();selectedPoint=selected;focus=state.mode==='battle'?(selected||battleCamera):null;root.style.setProperty('--mobile-top-height',size.top+'px');});
+ const resetDocumentScroll=()=>{
+  try{
+   window.scrollTo(0,0);
+   for(const element of [document.documentElement,document.body,root].filter(Boolean)){
+    element.scrollTop=0;
+    element.scrollLeft=0;
+   }
+  }catch(_){}
+ };
  const onWake=()=>{
   if(document.hidden){resetGestures();return;}
   resetGestures();
   viewportAnchor.update();
   sceneSize.release(scene);
-  try{
-   window.scrollTo(0,0);
-   if(document.documentElement){document.documentElement.scrollTop=0;document.documentElement.scrollLeft=0;}
-   if(document.body){document.body.scrollTop=0;document.body.scrollLeft=0;}
-   root.scrollTop=0;root.scrollLeft=0;
-  }catch(_){}
+  resetDocumentScroll();
   resize();
   for(const delay of [60,150,300,500]){
    setTimeout(()=>{
     if(document.hidden)return;
-    try{
-     window.scrollTo(0,0);
-     if(document.documentElement){document.documentElement.scrollTop=0;document.documentElement.scrollLeft=0;}
-     if(document.body){document.body.scrollTop=0;document.body.scrollLeft=0;}
-     root.scrollTop=0;root.scrollLeft=0;
-    }catch(_){}
+    resetDocumentScroll();
     resize();
    },delay);
   }
