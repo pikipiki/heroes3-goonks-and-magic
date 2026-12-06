@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 const read=n=>JSON.parse(fs.readFileSync(n));
 test('native source127 preserves warning, reward, daily limit and old saves',()=>{
  const p=read('scripts/era-bridge/gameplay/map-rogue-ambush-native-validation.json');
  assert(p.activation);assert.equal(p.completeRules,false);assert.equal(p.profilesAdmitted,false);assert.equal(p.originalRuntimeObserved,false);
- for(const[n,h]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(n)).digest('hex'),h,n);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.sourceAudit.trackedFilesChecked,3043);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(p.serialization.saveVersion,940);assert.equal(p.serialization.previousSaveVersion,939);assert.equal(p.serialization.choiceCount,32);assert.equal(p.serialization.optionIndex,31);
  for(const r of Object.values(p.reports)){assert(r.passed);assert.equal(r.engineSha256,p.engineSha256);assert.deepEqual(r.errors,[]);}

@@ -585,24 +585,24 @@ self.onmessage = (event) => onmessage(event).catch(console.error);
           return;
         }
 
+        const finish = (error) => {
+          queue.active = false;
+          callback(error);
+          if (!queue.active && queue.delayed.length > 0) {
+            const { populate, callback } = queue.delayed.shift();
+            OPFS.syncfs(mount, populate, callback);
+          }
+        };
         queue.active = true;
-        OPFS.getLocalSet(mount, (err, local) => {
-          if (err) return callback(err);
+        OPFS.getLocalSet(mount, (error, local) => {
+          if (error) return finish(error);
 
-          OPFS.getRemoteSet(mount, (err, remote) => {
-            if (err) return callback(err);
+          OPFS.getRemoteSet(mount, (error, remote) => {
+            if (error) return finish(error);
 
-            var src = populate ? remote : local;
-            var dst = populate ? local : remote;
-
-            OPFS.reconcile(mount, src, dst, (err) => {
-              queue.active = false;
-              callback(err);
-              if (!queue.active && queue.delayed.length > 0) {
-                const { populate, callback } = queue.delayed.shift();
-                OPFS.syncfs(mount, populate, callback);
-              }
-            });
+            const src = populate ? remote : local;
+            const dst = populate ? local : remote;
+            OPFS.reconcile(mount, src, dst, finish);
           });
         });
       },
@@ -639,6 +639,7 @@ self.onmessage = (event) => onmessage(event).catch(console.error);
       },
       getRemoteSet: (mount, callback) => {
         OPFS.callWorker('list', { root: mount.opts.root }, (err, entries) => {
+          if (err) return callback(err);
           const normalized = {}
           for (const [path, entry] of Object.entries(entries)) {
             if (mount.opts.folder) {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file));
 test('source127 reference distinguishes static contracts from playable admission',()=>{
  const r=read('tests/fixtures/era-gameplay/map-rogue-ambush-reference.json');
@@ -13,7 +14,7 @@ test('source127 reference distinguishes static contracts from playable admission
 test('native off-map armies survive queries and release before the original visit resumes',()=>{
  const p=read('scripts/era-bridge/gameplay/temporary-battle-armies-native-validation.json');
  for(const key of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved'])assert.equal(p[key],false);
- for(const[file,sha]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.sourceAudit.trackedFilesChecked,3040);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(p.serialization.previousSaveVersion,938);assert.equal(p.serialization.saveVersion,939);assert.equal(p.serialization.choiceCount,31);assert.equal(p.archive.runtimeFiles.length,10);
  assert.equal(Object.keys(p.reports).length,5);

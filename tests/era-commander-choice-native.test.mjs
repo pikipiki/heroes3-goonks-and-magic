@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 test('pending original commander choices survive native reload without awarding the acquired level twice',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/commander-choices-native-validation.json'));
  for(const flag of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved','rule118Activated'])assert.equal(p[flag],false);
  assert.equal(p.serialization.saveVersion,942);assert.equal(p.serialization.previousSaveVersion,941);assert.equal(p.serialization.choiceCount,32);
- for(const [file,hash]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.sourceAudit.trackedFilesChecked,3045);assert.deepEqual(p.sourceAudit.mismatches,[]);assert.equal(p.nativeBuild.exitCode,0);
  assert.equal(Object.keys(p.checkpoints).length,6);
  for(const [name,r]of Object.entries(p.checkpoints)){

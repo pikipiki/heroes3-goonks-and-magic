@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file));
 test('source239 pins the town entrance, placement, guardian record and signed count contracts',()=>{
  const r=read('tests/fixtures/era-gameplay/map-town-banners-reference.json');assert.equal(r.originalRuntimeObserved,false);assert.equal(r.reaEvidence,false);assert.equal(r.sourceScriptSha256,'94db153050a700920454bc4e3a16eeae4e74d8c7b2aa85299abaa51633256c63');
@@ -12,7 +13,7 @@ test('source239 pins the town entrance, placement, guardian record and signed co
 });
 test('native town banners preserve placement, hidden guards, difficulty, calendar and old save boundaries',()=>{
  const p=read('scripts/era-bridge/gameplay/map-town-banners-native-validation.json');for(const key of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved'])assert.equal(p[key],false);
- for(const[file,sha]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.sourceAudit.trackedFilesChecked,3039);assert.deepEqual(p.sourceAudit.mismatches,[]);assert.equal(p.serialization.saveVersion,938);assert.equal(p.serialization.previousSaveVersion,937);assert.equal(p.serialization.choiceCount,31);assert.equal(p.archive.runtimeFiles.length,10);
  for(const result of Object.values(p.reports)){assert(result.passed);assert.equal(result.engineSha256,p.engineSha256);assert.deepEqual(result.errors,[]);assert(result.scenarios.length);}
  for(const d of [0,1,2,3,4]){

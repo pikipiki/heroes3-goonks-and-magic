@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file));
 test('original commander words preserve baseline, acquired rank, automatic actors and saved state',()=>{
  const p=read('scripts/era-bridge/gameplay/commander-experience-native-validation.json');
  for(const flag of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved','reaEvidence'])assert.equal(p[flag],false);
  assert(p.nativeReceiversAvailable);assert.equal(p.serialization.saveVersion,941);assert.equal(p.serialization.previousSaveVersion,940);assert.equal(p.serialization.choiceCount,32);assert.equal(p.serialization.packetType,279);
- for(const [file,hash]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.sourceAudit.trackedFilesChecked,3043);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(Object.keys(p.reports).length,20);
  for(const r of Object.values(p.reports)){assert(r.passed);assert.equal(r.engineSha256,p.engineSha256);assert.deepEqual(r.errors,[]);assert(r.scenarios[0].checkpointReload);}

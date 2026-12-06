@@ -2622,7 +2622,7 @@
   },
   "tests/era-rogue-ambush-native.test.mjs": {
     "id-length": {
-      "count": 9
+      "count": 7
     }
   },
   "tests/era-rogue-ambush-rules-native.test.mjs": {

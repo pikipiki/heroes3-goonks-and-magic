@@ -14,6 +14,8 @@ import { collectWorkerCoverage } from './worker-coverage.mjs'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'
+import { verifyStorageResynchronization } from './libopfs-bridge-resynchronization.mjs'
+import { verifyStorageBatches } from './libopfs-bridge-batches.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -240,6 +242,8 @@ async function runLibopfsBridgeCheck() {
     await verifyStorageMount(page)
     await verifyStorageContention(page)
     await verifyStorageFailures(page)
+    await verifyStorageResynchronization(page)
+    await verifyStorageBatches(page)
     assert.deepEqual(imported.file, [12, 34])
     assert.deepEqual(imported.profiles, [
       { directory: false, multiple: true, accept: '' },

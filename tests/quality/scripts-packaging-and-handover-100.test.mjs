@@ -132,7 +132,7 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
 
   nodeFs.mkdirSync(path.join(tmp, 'outputs'), { recursive: true })
   nodeFs.writeFileSync(
-    path.join(tmp, 'outputs/vcmi-wasm-goonk-0.4.311-engine.tar.gz'),
+    path.join(tmp, 'outputs/vcmi-wasm-goonk-0.4.313-opfs-engine.tar.gz'),
     'tar-bytes',
   )
   nodeFs.mkdirSync(path.join(tmp, 'game-data'), { recursive: true })

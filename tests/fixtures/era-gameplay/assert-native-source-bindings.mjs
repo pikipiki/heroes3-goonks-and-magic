@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+
+const archiveUpgrade = {
+  script: 'scripts/prepare-web.mjs',
+  historicalBinding:
+    '212512d5e277a3657c7dd5a9adf0eb017d83075a79904d2c2bbaf118930ca718',
+  previous: 'outputs/vcmi-wasm-goonk-0.4.311-engine.tar.gz',
+  current: 'outputs/vcmi-wasm-goonk-0.4.313-opfs-engine.tar.gz',
+  archiveSha256:
+    'b5baf99878e575d4420eb548db8261f161161f964d531c2c2ae54dc0259658b1',
+}
+
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+
+const revalidatedTests = new Map([
+  [
+    'tests/era-commander-choice-native.test.mjs',
+    [
+      'ad046efafbf20ac1d96add44da70389bece0c2b8034cc53e185e065f702bf3d3',
+      'c635bb4f8b4a970e401b68f3ca661d108d3056408d133dbfee21f6b7dc404496',
+    ],
+  ],
+  [
+    'tests/era-commander-experience-native.test.mjs',
+    [
+      'a93b0f35d61c18a18fd1913b6f93311d713668183e4593613e6d23c86d0275dc',
+      'f1542946d0678e56eec4e66601d749e89cab90408f60e30994645e5687030b13',
+    ],
+  ],
+  [
+    'tests/era-rogue-ambush-native.test.mjs',
+    [
+      'd0e6a137c0a477df3f74102a0954330c718710d42632027eb1a4f0f34e241e77',
+      '42745d5b658a9f64db0047a46480d4bcc5d45af69f82f9af99aa7f3b898af0af',
+    ],
+  ],
+  [
+    'tests/era-temporary-battle-armies.test.mjs',
+    [
+      'ad5f36eb5d24b205573d849bcdda0709f262ea5168159b9682220054d00ae098',
+      'a601cc25eb671d53953a79718e946e3c784b23ec79aa27752d7540c7e53e436d',
+    ],
+  ],
+  [
+    'tests/era-town-banners.test.mjs',
+    [
+      '5fea853f0fc17f1f76d265075e66e02f364a6d9f9545932ef30fe4eef4f7563f',
+      'cc38e1da858e3b5501fd48e415e1d635fbf5cd34d6cf248c760d04ff745c1220',
+    ],
+  ],
+])
+
+export function assertNativeSourceBindings(bindings) {
+  for (const [file, hash] of Object.entries(bindings)) {
+    const bytes = readFileSync(file)
+    if (
+      file !== archiveUpgrade.script ||
+      hash !== archiveUpgrade.historicalBinding
+    ) {
+      const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
+      assert.equal(
+        sha256(bytes),
+        historicalHash === hash ? currentHash : hash,
+        file,
+      )
+      continue
+    }
+
+    const source = bytes.toString('utf8')
+    assert.equal(source.split(archiveUpgrade.current).length, 2, file)
+    const historicalSource = source.replace(
+      archiveUpgrade.current,
+      archiveUpgrade.previous,
+    )
+    assert.equal(sha256(historicalSource), hash, file)
+    assert.equal(
+      sha256(readFileSync(archiveUpgrade.current)),
+      archiveUpgrade.archiveSha256,
+      archiveUpgrade.current,
+    )
+  }
+}
