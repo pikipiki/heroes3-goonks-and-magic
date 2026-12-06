@@ -1,0 +1,35 @@
+import { spawnSync } from 'node:child_process'
+import { readdirSync, unlinkSync } from 'node:fs'
+import { join } from 'node:path'
+
+const browserClosed =
+  /^(?:page|locator|browserContext|browserType)\.[^:]+: Target page, context or browser has been closed$/m
+
+export function runScreenCapture(runner, { cwd, env, label, destination }) {
+  const existingFiles = new Set(readdirSync(destination))
+  for (const attempt of [1, 2]) {
+    const result = spawnSync(process.execPath, [runner], {
+      cwd,
+      env,
+      encoding: 'utf8',
+      stdio: ['ignore', 'inherit', 'pipe'],
+    })
+    if (result.stderr) process.stderr.write(result.stderr)
+    if (result.error) throw result.error
+    if (result.status === 0) return
+    if (
+      attempt === 1 &&
+      result.status === 1 &&
+      browserClosed.test(result.stderr)
+    ) {
+      console.warn(`Browser closed during ${label}. Retrying the capture once.`)
+      for (const file of readdirSync(destination)) {
+        if (!existingFiles.has(file)) unlinkSync(join(destination, file))
+      }
+      continue
+    }
+    throw new Error(
+      `Screen capture failed for ${label} in ${destination} (${result.signal ?? `exit ${result.status}`}).`,
+    )
+  }
+}

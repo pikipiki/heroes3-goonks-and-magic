@@ -237,6 +237,7 @@ export const coveredModules = [
   'web/wog-options.mjs',
   'work/browser-tests/build-goonk.mjs',
   'work/browser-tests/server.mjs',
+  'work/browser-tests/screen-capture-process.mjs',
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
 ]

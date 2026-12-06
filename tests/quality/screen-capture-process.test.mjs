@@ -1,0 +1,78 @@
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
+
+vi.mock(import('node:child_process'), () => ({ spawnSync: vi.fn() }))
+
+const closed = {
+  status: 1,
+  stderr: 'locator.count: Target page, context or browser has been closed\n',
+}
+const succeeded = { status: 0, stderr: '' }
+const scenarioFailure = { status: 1, stderr: 'Scenario assertion failed\n' }
+const stopped = { status: null, signal: 'SIGTERM', stderr: '' }
+const startError = new Error('Node could not start the capture process')
+let destination
+
+beforeEach(() => {
+  destination = mkdtempSync(join(tmpdir(), 'goonk-capture-retry-'))
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  vi.mocked(spawnSync).mockReset()
+})
+
+afterEach(() => {
+  rmSync(destination, { recursive: true, force: true })
+  vi.restoreAllMocks()
+})
+
+function capture() {
+  runScreenCapture('browser-fixture.mjs', {
+    cwd: destination,
+    env: { UI_ENGINE: 'webkit' },
+    label: 'tablet-820-fr',
+    destination,
+  })
+}
+
+it('restarts a closed browser once and discards the incomplete batch only', () => {
+  writeFileSync(join(destination, 'previous-batch.png'), '')
+  vi.mocked(spawnSync)
+    .mockImplementationOnce(() => {
+      writeFileSync(join(destination, 'incomplete-batch.png'), '')
+      return closed
+    })
+    .mockImplementationOnce(() => {
+      expect(readdirSync(destination)).toEqual(['previous-batch.png'])
+      writeFileSync(join(destination, 'complete-batch.png'), '')
+      return succeeded
+    })
+
+  capture()
+  expect(console.warn).toHaveBeenCalledOnce()
+  expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(closed.stderr)
+  expect(spawnSync).toHaveBeenCalledTimes(2)
+  expect(spawnSync.mock.calls[0]).toEqual(spawnSync.mock.calls[1])
+  expect(readdirSync(destination).sort()).toEqual([
+    'complete-batch.png',
+    'previous-batch.png',
+  ])
+})
+
+it.each([
+  [[closed, closed], 2, 'exit 1'],
+  [[scenarioFailure], 1, 'exit 1'],
+  [[stopped], 1, 'SIGTERM'],
+  [[{ error: startError, stderr: '' }], 1, startError.message],
+])(
+  'propagates the capture error after the allowed attempts',
+  (results, attempts, message) => {
+    for (const result of results)
+      vi.mocked(spawnSync).mockReturnValueOnce(result)
+    expect(capture).toThrow(message)
+    expect(spawnSync).toHaveBeenCalledTimes(attempts)
+  },
+)

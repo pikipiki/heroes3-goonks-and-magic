@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +7,7 @@ import {
   supplementalScreenSuites,
 } from '../../work/browser-tests/material-screen-cases.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
@@ -102,30 +102,24 @@ async function captureScreens(source, destination) {
           const suffix = screenGroup[0] === 'setup' ? '-setup' : ''
           const label = `${format}-${width}-${language}${suffix}`
           console.log(`Capturing ${label} in ${destination}`)
-          try {
-            execFileSync(process.execPath, [runner], {
-              cwd: source,
-              env: {
-                ...process.env,
-                UI_CASES: screenGroup.join(','),
-                UI_FORMAT: format,
-                UI_STABLE_MENU_CAPTURE: '1',
-                UI_CAPTURE_ALL: '1',
-                UI_CAPTURE_DIR: destination,
-                UI_REPORT_PREFIX: join(destination, label),
-                UI_COMPARE_BASELINE: '0',
-                UI_ENGINE: '',
-                UI_LANGUAGE: language,
-                UI_SIZE: String(width),
-              },
-              stdio: 'inherit',
-            })
-          } catch (error) {
-            throw new Error(
-              `Screen capture failed for ${label} in ${destination}.`,
-              { cause: error },
-            )
-          }
+          runScreenCapture(runner, {
+            cwd: source,
+            destination,
+            label,
+            env: {
+              ...process.env,
+              UI_CASES: screenGroup.join(','),
+              UI_FORMAT: format,
+              UI_STABLE_MENU_CAPTURE: '1',
+              UI_CAPTURE_ALL: '1',
+              UI_CAPTURE_DIR: destination,
+              UI_REPORT_PREFIX: join(destination, label),
+              UI_COMPARE_BASELINE: '0',
+              UI_ENGINE: '',
+              UI_LANGUAGE: language,
+              UI_SIZE: String(width),
+            },
+          })
         }
       }
     }

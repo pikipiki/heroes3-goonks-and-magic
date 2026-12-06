@@ -14,7 +14,7 @@ Ce registre qualifie l’ensemble des 1 500 entrées suivies de [inventory-basel
 
 ## Rapprochement de la couverture au 5 décembre 2026
 
-Parmi les 233 sources actives de l’inventaire initial, 224 figurent dans `tests/quality/covered-modules.mjs` et atteignent le seuil de 100 %. Le total de 240 fichiers du seuil inclut aussi seize fichiers hors de cette catégorie initiale, dont les contrôles ajoutés pendant P01, les modules de données et quelques scripts testés en dehors du périmètre de migration.
+Parmi les 233 sources actives de l’inventaire initial, 224 figurent dans `tests/quality/covered-modules.mjs` et atteignent le seuil de 100 %. Le total de 241 fichiers du seuil inclut aussi dix-sept fichiers hors de cette catégorie initiale, dont les contrôles ajoutés pendant P01, les modules de données et quelques scripts testés en dehors du périmètre de migration.
 
 Quatre façades actives ne contiennent que des réexports ou des imports CSS. V8 confirme zéro instruction sur `src/ui/components.mjs`, `src/ui/game-components.mjs`, `web/ui/components.mjs` et `web/ui/material-components.mjs`. Le test `ui-facade-contracts.dom.test.mjs` maintient ce contrat syntaxique et vérifie les objets exportés aux points d’entrée de production. Les composants et adaptateurs réexportés gardent leurs propres mesures. Les quatre façades restent dans l’inventaire de migration.
 
@@ -37,6 +37,8 @@ Cinq sources exécutables de l’inventaire initial restent sous le seuil. `src/
 ## Fichiers actifs hors `.mjs`/`.jsx` et ajouts post-`af811174`
 
 Depuis `c2648ad6`, `work/browser-tests/static-server.mjs` sert le build empaqueté au parcours bloquant Pages. Il rejoint le périmètre actif de l’outillage en complément des trois scripts classés à la base. Les deux tests Vitest couvrent ses quatre métriques à 100 %. Le bilan de la table d’inventaire conserve les catégories de la base initiale.
+
+`work/browser-tests/screen-capture-process.mjs` appartient au périmètre actif de l’outillage des comparaisons d’images. Il est couvert à 100 % sur les quatre mesures par cinq tests qui vérifient la relance bornée et la propagation des échecs.
 
 Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient au périmètre des tests actifs P09. Il vérifie le contrat du panneau d’armée sur le paquet public. Le harnais `army-bulk-native-e2e.mjs` et son empreinte restent rattachés aux preuves historiques.
 
