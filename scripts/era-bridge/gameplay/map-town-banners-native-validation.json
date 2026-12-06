@@ -28,8 +28,8 @@
     "tests/native/EraWogOptionsSerialization.test.cpp": "c6ae5d8f810a0fc0851f4bc6b50cc8dfb5921e87d460e292b743d6f444885878",
     "web/game-menu.css": "5c2c8a36b8f76f1c1c2c77ebe1450f3fbb1a0aff8d587e58a3b8190ae669123e",
     "web/hosted-turn-notifications.mjs": "5ddc7a81a7927e173ef321bf1d9e22ccb391ee9cd0e63ea0c699723e4c645b2c",
-    "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
-    "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+    "web/lobby-choices.css": "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9",
+    "web/lobby-choices.mjs": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/lobby.css": "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39",
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
@@ -37,7 +37,7 @@
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
-    "web/scenario-filters.mjs": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
+    "web/scenario-filters.mjs": "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
     "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
     "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26",
@@ -2632,7 +2632,7 @@
       "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
       "web/wog-options.css": "ae979f23a6b57aba80a6a347749ac9d10a58e7629f3f2e44f61ed7166bfbd6f5",
       "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
-      "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+      "web/lobby-choices.mjs": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
       "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
       "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
       "web/ui/scroll-anchor.mjs": "5ef9390f5a11e97101bcf7968dfe27a0960267929295a3b58514740c5fbbccda",
@@ -3852,6 +3852,27 @@
       "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
       "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
       "passed": true
+    }
+  },
+  "catalogueEmptyStatusRevalidation": {
+    "sourceBindings": {
+      "web/scenario-filters.mjs": {
+        "previousSha256": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
+        "currentSha256": "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2"
+      },
+      "web/lobby-choices.css": {
+        "previousSha256": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
+        "currentSha256": "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9"
+      },
+      "web/lobby-choices.mjs": {
+        "previousSha256": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+        "currentSha256": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d"
+      }
+    },
+    "replay": {
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true,
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26"
     }
   }
 }

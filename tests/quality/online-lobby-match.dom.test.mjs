@@ -98,6 +98,10 @@ it('selects default preferred scenario, opens scenario picker and confirms map c
   expect(panel.dataset.onlineView).toBe('match')
 
   lobby.openScenarios()
+  expectEmptyCatalogueAfterLoading(lobby, panel, settled)
+})
+
+function expectEmptyCatalogueAfterLoading(lobby, panel, settled) {
   const loading = {
     ...settled,
     onlineScenarioIndex: 0,
@@ -106,10 +110,15 @@ it('selects default preferred scenario, opens scenario picker and confirms map c
   }
   lobby.update(loading)
   lobby.update(loading)
+  expect(panel.querySelector('.lobby-picker-empty')).toBeNull()
   expect(panel.querySelector('[data-online-scenario-loading]').hidden).toBe(
     false,
   )
-})
+  lobby.update({ ...loading, mapsLoading: false })
+  expect(panel.querySelector('.lobby-picker-empty').textContent).toBe(
+    'No maps match your filters.',
+  )
+}
 
 const fallbackMatch = {
   mode: 'online-lobby',

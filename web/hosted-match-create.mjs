@@ -41,7 +41,6 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       <div class="lobby-picker-content">
         <label class="lobby-picker-search"><span></span><input type="search"></label>
         <div class="lobby-picker-grid" role="group" aria-labelledby="hosted-map-title"></div>
-        <p class="lobby-picker-empty" hidden></p>
       </div>
       <footer><button type="button" data-picker-close data-native-click></button></footer>
     </dialog>`);

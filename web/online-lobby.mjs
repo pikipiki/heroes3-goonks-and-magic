@@ -94,6 +94,7 @@ export function createOnlineLobby(root, command) {
       ...map, humans, castleChoices: map.humanCastleChoices,
     }));
     const list = body.querySelector('[data-online-scenarios]');
+    scenarioFilters.setCatalogueLoading(!!state.mapsLoading && !scenarios.length);
     const markup = scenarios.map(map => button(scenarioTitle(map.name), 'choose-scenario', {
       details: scenarioDetails(map, fr), id: String(map.index),
       pressed: map.index === state.onlineScenarioIndex, disabled: !!sending,
@@ -104,7 +105,6 @@ export function createOnlineLobby(root, command) {
       scenarioFilters.update([...list.children].map((row, index) => ({row, map: scenarios[index]})), {french: fr});
     }
     body.querySelector('[data-online-scenario-loading]').hidden = !state.mapsLoading;
-    body.querySelector('.lobby-picker-empty').toggleAttribute('data-catalogue-loading', !!state.mapsLoading && !scenarios.length);
   }
 
   function render() {
@@ -164,7 +164,7 @@ export function createOnlineLobby(root, command) {
     } else if (view === 'scenario') {
       if (!body.querySelector('[data-online-scenario-search]')) {
         write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type="search" data-online-scenario-search></label>
-          <div class="online-list" data-online-scenarios></div><p class="lobby-picker-empty" hidden></p>
+          <div class="online-list" data-online-scenarios></div>
           <p data-online-scenario-loading role="status" hidden>${t('Loading scenarios…', 'Chargement des scénarios…')}</p>`);
         scenarioFilters = mountScenarioFilters(body);
       }

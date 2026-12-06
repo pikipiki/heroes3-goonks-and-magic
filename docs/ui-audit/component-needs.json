@@ -1115,7 +1115,7 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "95ae3ef86b682de74f0c3f5be3e6aad5011a90f2926dd3c26ec224f37c0d7361",
+      "sourceSHA256": "42f9f034ff79181af5788fc28f6f917d095d7e072094f9a99691e3d500f6e4c1",
       "evidence": [
         {
           "line": 13,
@@ -1180,7 +1180,7 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "711d884862d78e6a50ec0a384b9084e41587725f130d84f6fe46dbf1d5ced216",
+      "sourceSHA256": "e9d45100775053beae15bbef5bcee34b70f11e29d5bccb6372cd7d562ccd401e",
       "evidence": [
         {
           "line": 27,
@@ -1203,7 +1203,7 @@
           "excerpt": "`<button type=\"button\" data-room-action=\"${action}\"${id ? ` data-room-id=\"${escape(id)}\"` : ''}${pressed === undefined ? '' : ` aria-pressed=\"${pressed}\"`}${disabled ? ' disabled' "
         },
         {
-          "line": 103,
+          "line": 104,
           "excerpt": "for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=im"
         },
         {
@@ -1292,7 +1292,7 @@
         "players",
         "choice"
       ],
-      "sourceSHA256": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+      "sourceSHA256": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
       "evidence": [
         {
           "line": 17,
@@ -1315,15 +1315,15 @@
           "excerpt": "if(!dialog?.isConnected){dialog=document.createElement('dialog');dialog.className='lobby-picker';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','lobby-picker-tit"
         },
         {
-          "line": 113,
+          "line": 112,
           "excerpt": "return `<button type=\"button\" data-choice-value=\"${esc(o.value)}\" ${isFaction?`aria-pressed=\"${o.value===s.value}\"`:''} ${o.disabled?'disabled':''}>${isFaction?art(s,o.value):'<img"
         },
         {
-          "line": 130,
+          "line": 129,
           "excerpt": "for(const s of menu.querySelectorAll('select:not(.lobby-picker select)')){let c=controls.get(s);if(!c){c=document.createElement('section');c.className='lobby-setting';c.tabIndex=-1"
         },
         {
-          "line": 135,
+          "line": 134,
           "excerpt": "renderMarkup(c,'<h3></h3><button type=\"button\" class=\"lobby-choice-card\" aria-haspopup=\"dialog\"><img class=\"lobby-map-emblem\" src=\"./web/h3-theme/adventure-map.svg\" alt=\"\"><span><s"
         }
       ],
@@ -3064,7 +3064,7 @@
         "accordion",
         "feedback"
       ],
-      "sourceSHA256": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
+      "sourceSHA256": "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2",
       "evidence": [
         {
           "line": 14,
@@ -3093,6 +3093,10 @@
         {
           "line": 39,
           "excerpt": "export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {"
+        },
+        {
+          "line": 78,
+          "excerpt": "emptyStatus = document.createElement('div');"
         }
       ],
       "review": "source-reviewed"

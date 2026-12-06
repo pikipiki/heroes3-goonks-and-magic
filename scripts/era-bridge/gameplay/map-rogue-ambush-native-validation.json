@@ -59,8 +59,8 @@
     "src/ui/runtime.mjs": "a7ab10cf6e76193927369a046e7f055a40df5ea344918282cdb8f69b073cddb9",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
-    "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
-    "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+    "web/lobby-choices.css": "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9",
+    "web/lobby-choices.mjs": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
@@ -2219,5 +2219,22 @@
     "visualPairs": 64,
     "browserRemountScenarios": 16,
     "result": "The guild radar is disposed when the town services close and the selected view reopens. The strict ERA replay preserves the previous result."
+  },
+  "catalogueEmptyStatusRevalidation": {
+    "sourceBindings": {
+      "web/lobby-choices.css": {
+        "previousSha256": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
+        "currentSha256": "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9"
+      },
+      "web/lobby-choices.mjs": {
+        "previousSha256": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
+        "currentSha256": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d"
+      }
+    },
+    "replay": {
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "passed": true,
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d"
+    }
   }
 }

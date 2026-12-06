@@ -11,7 +11,7 @@ afterEach(() => {
 function mountPicker() {
   const root = document.createElement('section')
   root.innerHTML =
-    '<label><input type="search"></label><ul></ul><p class="lobby-picker-empty"></p>'
+    '<label><input type="search"></label><ul class="lobby-picker-grid"></ul>'
   document.body.append(root)
   const filters = mountScenarioFilters(root)
   const field = (name) => root.querySelector(`[data-filter=${name}]`)
@@ -86,7 +86,7 @@ it('builds sorted filter options for the scenario catalogue', () => {
     'Filters',
   )
   expect(root.querySelector('[data-filter-reset]')).toBeNull()
-  expect(root.querySelector('.lobby-picker-empty').hidden).toBe(true)
+  expect(root.querySelector('.lobby-picker-empty')).toBeNull()
   expect(compositions).toEqual([1])
   expect(filters.compositionFiltered).toBe(false)
 })
@@ -146,8 +146,12 @@ it('filters maps by size, players, humans, computers and faction', () => {
   expect(visibleNames(root)).toEqual(['Île Étoilée'])
   choose('players', 2)
   expect(visibleNames(root)).toEqual([])
-  expect(root.querySelector('.lobby-picker-empty').hidden).toBe(false)
+  const notice = root.querySelector('.lobby-picker-empty')
+  expect(notice.textContent).toBe('No maps match your filters.')
   expect(root.querySelector('[role=status]').textContent).toBe('0 maps')
+  choose('players', '')
+  expect(root.querySelector('.lobby-picker-empty')).toBeNull()
+  expect(notice.isConnected).toBe(false)
 })
 
 it('keeps a still valid selection, translates labels and disables the panel', () => {
@@ -177,9 +181,13 @@ it('keeps a still valid selection, translates labels and disables the panel', ()
   expect(field('size').previousElementSibling.textContent).toBe('Taille')
   expect(field('faction').options[1].textContent).toBe('Au choix')
   expect(root.querySelector('[role=status]').textContent).toBe('1 carte')
+  const search = root.querySelector('input[type=search]')
+  search.value = 'Introuvable'
+  search.dispatchEvent(new Event('input'))
   expect(root.querySelector('.lobby-picker-empty').textContent).toBe(
     'Aucune carte ne correspond à ces filtres.',
   )
+  filters.clear()
   expect(root.querySelector('[data-filter-reset]')).toBeNull()
   filters.update(maps, { french: true })
   expect(root.querySelector('[role=status]').textContent).toBe('2 cartes')
@@ -218,4 +226,10 @@ it('keeps the scenario panel detached while opening a non-map picker first', () 
   filters.update(choices, { enabled: false })
   expect(root.querySelector('.scenario-filters')).toBeNull()
   expect(visibleNames(root)).toEqual(['Castle'])
+  const search = root.querySelector('input[type=search]')
+  search.value = 'Missing'
+  search.dispatchEvent(new Event('input'))
+  expect(root.querySelector('.lobby-picker-empty').textContent).toBe(
+    'No matching choices.',
+  )
 })

@@ -38,9 +38,10 @@ function createFilterPanel(search, apply) {
 
 export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
   const search = root.querySelector('input[type=search]');
-  const empty = root.querySelector('.lobby-picker-empty');
+  const list = root.querySelector('.lobby-picker-grid,[data-online-scenarios]');
   const countsFor = map => map.humanCounts ?? (Number.isInteger(map.humans) ? [map.humans] : []);
   let rows = [], frenchLanguage = false, controls, reset = null;
+  let visibleCount, catalogueLoading = false, emptyStatus;
   const translate = (english, french) => frenchLanguage ? french : english;
   const currentFields = () => controls?.fields ?? inactiveFields;
 
@@ -62,8 +63,27 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
         showComposition?.(humanCount);
       }
     }
-    empty.hidden = visible > 0;
+    visibleCount = visible;
+    renderEmptyStatus();
     if (controls) updateFilterStatus(query, visible);
+  }
+
+  function renderEmptyStatus() {
+    if (visibleCount !== 0 || catalogueLoading) {
+      emptyStatus?.remove();
+      emptyStatus = undefined;
+      return;
+    }
+    if (!emptyStatus) {
+      emptyStatus = document.createElement('div');
+      list.after(emptyStatus);
+    }
+    const text = controls
+      ? translate('No maps match your filters.', 'Aucune carte ne correspond à ces filtres.')
+      : translate('No matching choices.', 'Aucun choix correspondant.');
+    if (emptyStatus.textContent !== text) {
+      renderMarkup(emptyStatus, `<p class="lobby-picker-empty">${text}</p>`);
+    }
   }
 
   function updateFilterStatus(query, visible) {
@@ -133,6 +153,10 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
       return Boolean(humans.value || computers.value);
     },
     reset: resetFilters,
+    setCatalogueLoading(loading) {
+      catalogueLoading = loading;
+      renderEmptyStatus();
+    },
     update(entries, {french = false, enabled = true} = {}) {
       frenchLanguage = french;
       rows = entries.map(({row, map = {}, showComposition}) => ({
@@ -159,7 +183,6 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
       setOptions(computers, translate('Computers', 'Ordinateurs'),
         countOptions(rows.flatMap(({map}) => countsFor(map).map(value => map.players - value))));
       setOptions(faction, 'Faction', [['choice', translate('Choice', 'Au choix')], ['fixed', translate('Fixed', 'Imposée')]]);
-      empty.textContent = translate('No maps match your filters.', 'Aucune carte ne correspond à ces filtres.');
       apply();
     },
   };
