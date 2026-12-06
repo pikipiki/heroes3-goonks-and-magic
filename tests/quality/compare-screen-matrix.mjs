@@ -98,12 +98,17 @@ async function captureScreens(source, destination, captureSource) {
     const recoveryScreens = screens.filter((screen) =>
       screen.startsWith('hosted-recovery-'),
     )
+    const isolatedScreens = screens.filter(
+      (screen) => screen === 'town-army-split',
+    )
     const standardScreens = screens.filter(
-      (screen) => !recoveryScreens.includes(screen),
+      (screen) =>
+        !recoveryScreens.includes(screen) && !isolatedScreens.includes(screen),
     )
     const groups = [
       standardScreens,
       ...(screens.includes('setup') ? [['setup']] : []),
+      ...isolatedScreens.map((screen) => [screen]),
       recoveryScreens,
     ].filter((group) => group.length)
     for (const width of widths) {

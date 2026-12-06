@@ -10,12 +10,13 @@ const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 const checkCurrentInteractions=!before&&process.env.UI_MATRIX_CAPTURE_SOURCE!=='reference';
 const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
 const stableConstruction=stableMenu&&matrixCases.some(([screen])=>screen.startsWith('town-construction-'));
+const isolatedTownArmySplit=stableMenu&&process.env.UI_CASES==='town-army-split';
 const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
  ?await import('../../tests/quality/node_modules/playwright/index.mjs')
  :await import('playwright-core');
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
- const args=kind==='chromium'&&stableConstruction?['--disable-lcd-text']:[];
+ const args=kind==='chromium'&&(stableConstruction||isolatedTownArmySplit)?['--disable-lcd-text']:[];
  const browser=await engine.launch({headless:true,args});try{
  const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
  if(stableMenu){
