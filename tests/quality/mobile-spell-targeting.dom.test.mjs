@@ -126,3 +126,53 @@ it.each(['scene', 'picker'])(
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, legal.hex, 0, 0, 0)
   },
 )
+
+it('drops a queued defence on spell cancellation timeout and lets the player retry', () => {
+  sendState({ mode: 'map', turn: true }, environment)
+  const activeUnit = {
+    stackId: 7,
+    id: 2,
+    name: 'Archer',
+    count: 10,
+    x: 220,
+    y: 240,
+  }
+  const targeting = {
+    mode: 'battle',
+    turn: true,
+    round: 2,
+    canAct: true,
+    activeStack: activeUnit.stackId,
+    activeUnit,
+    battleUnits: [activeUnit],
+    spellTargeting: true,
+  }
+  const acknowledged = { ...targeting, spellTargeting: false }
+  const defend = () => app.querySelector('[data-ui=defend]')
+  sendState(targeting, environment)
+  const command = environment.runtime._vcmiMobileCommand
+  command.mockClear()
+
+  defend().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
+  expect(defend().disabled).toBe(true)
+  vi.advanceTimersByTime(4_999)
+  expect(defend().disabled).toBe(true)
+  vi.advanceTimersByTime(251)
+  expect(defend().disabled).toBe(false)
+  expect(app.querySelector('.toast-mobile').textContent).toContain(
+    'Spell cancellation was not confirmed.',
+  )
+
+  sendState(acknowledged, environment)
+  expect(command).toHaveBeenCalledTimes(1)
+  sendState(targeting, environment)
+  defend().click()
+  expect(command).toHaveBeenCalledTimes(2)
+  expect(command).toHaveBeenLastCalledWith(14, 2, 0, 0, 0, 0)
+
+  sendState(acknowledged, environment)
+  sendState(acknowledged, environment)
+  expect(command).toHaveBeenCalledTimes(3)
+  expect(command).toHaveBeenLastCalledWith(13, 7, 2, 0, 0, 0)
+})
