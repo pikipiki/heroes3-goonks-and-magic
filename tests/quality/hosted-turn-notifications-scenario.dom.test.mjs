@@ -29,6 +29,12 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+function findScenarioSelect(container) {
+  return [...container.querySelectorAll('label')]
+    .find((label) => label.textContent.startsWith('Hosted match scenario'))
+    ?.querySelector('select')
+}
+
 async function prepareScenario() {
   const scenario = { id: 'scenario-one', name: 'The King and Queen' }
   const readiness = Promise.withResolvers()
@@ -48,10 +54,7 @@ async function prepareScenario() {
   window.Module = runtime
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
   controller.activate(buttonByText(container, 'Join with a code'))
-  const scenarioSelect = () =>
-    [...container.querySelectorAll('label')]
-      .find((label) => label.textContent.startsWith('Hosted match scenario'))
-      ?.querySelector('select')
+  const scenarioSelect = () => findScenarioSelect(container)
   expect(scenarioSelect()).toBeUndefined()
   expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
   const input = container.querySelector('[data-hosted-seat-code]')
@@ -172,4 +175,62 @@ it.each([
   expect(viewBounds).not.toHaveBeenCalled()
   expect(receiptBounds).not.toHaveBeenCalled()
   menu.controller.dispose()
+})
+
+it('refreshes the available scenarios and starts the new selection only once', async () => {
+  const firstScenario = { id: 'scenario-one', name: 'The King and Queen' }
+  const replacement = { id: 'scenario-two', name: 'A New Beginning' }
+  const scenariosFor = (scenario) =>
+    jsonResponse({
+      matchId,
+      playable: false,
+      scenarioStatus: 'choose',
+      scenarios: [scenario],
+    })
+  const launch = Promise.withResolvers()
+  const fetchMatch = vi
+    .fn()
+    .mockResolvedValueOnce(scenariosFor(firstScenario))
+    .mockResolvedValueOnce(scenariosFor(replacement))
+    .mockReturnValueOnce(launch.promise)
+  vi.stubGlobal('fetch', fetchMatch)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  const { container, controller, onJoining } = mountHosted({ language: 'en' })
+  controller.activate(buttonByText(container, 'Join with a code'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  const join = container.querySelector('[data-hosted-play]')
+  controller.activate(join)
+  await flushAsync()
+
+  const start = buttonByText(container, 'Start with this scenario')
+  const select = findScenarioSelect(container)
+  expect(select.value).toBe(firstScenario.id)
+  controller.activate(join)
+  await flushAsync()
+  expect(findScenarioSelect(container)).toBe(select)
+  expect([...select.options].map((option) => option.value)).toEqual([
+    replacement.id,
+  ])
+  expect(select.value).toBe(replacement.id)
+
+  controller.activate(start)
+  controller.activate(start)
+  await flushAsync()
+  expect(fetchMatch).toHaveBeenCalledTimes(3)
+  expect(fetchMatch).toHaveBeenLastCalledWith(
+    defaultEndpoint,
+    expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ scenario: replacement.id }),
+    }),
+  )
+  launch.resolve(jsonResponse({}, 202))
+  await flushAsync()
+  expect(start.isConnected).toBe(false)
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+  controller.dispose()
 })

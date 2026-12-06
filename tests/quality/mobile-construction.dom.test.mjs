@@ -38,6 +38,16 @@ const building = {
   cost: [0, 0, 0, 0, 0, 0, 2000],
 }
 const built = { ...building, allowed: false, built: true, state: 2 }
+const adibou = {
+  id: 190,
+  level: 7,
+  rank: 0,
+  name: 'Adibou',
+  built: true,
+  count: 2,
+  cost: [0, 0, 0, 0, 0, 0, 3500],
+}
+const royalAdibou = { ...adibou, id: 191, rank: 1, name: 'Adibou royal' }
 
 async function openConstruction(townId) {
   const town = sampleTownState({
@@ -101,20 +111,8 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
     name: 'Nid royal d’Adibou',
     cost: [0, 15, 0, 15, 15, 15, 15000],
   }
-  const adibou = {
-    id: 190,
-    level: 7,
-    rank: 0,
-    name: 'Adibou',
-    built: true,
-    count: 2,
-    cost: [0, 0, 0, 0, 0, 0, 3500],
-  }
   const royal = {
-    ...adibou,
-    id: 191,
-    rank: 1,
-    name: 'Adibou royal',
+    ...royalAdibou,
     built: false,
     requiredBuildingId: royalNest.id,
   }
@@ -142,4 +140,39 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
   expect(root.dataset.sheet).toBeUndefined()
   expect(card.getAttribute('aria-pressed')).toBe('true')
   expect(document.activeElement).toBe(card)
+})
+
+it('recruits the highest built evolution once and reports the native stock change', async () => {
+  const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
+  const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
+  const command = env.runtime._vcmiMobileCommand
+
+  sendState(hall, env)
+  command.mockClear()
+  root.querySelector('[data-recruit-all]').click()
+  expect(root.dataset.sheet).toBe('recruit-all')
+  expect(
+    Array.from(
+      root.querySelectorAll('.recruit-all-roster h3'),
+      (heading) => heading.textContent,
+    ),
+  ).toEqual([royalAdibou.name])
+  expect(command).not.toHaveBeenCalled()
+
+  const confirm = root.querySelector('[data-ui="confirm-recruit-all"]')
+  confirm.click()
+  expect(confirm.disabled).toBe(true)
+  confirm.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(53, 0, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBe('recruit-all')
+
+  sendState({ ...hall, fortFamilies: [{ ...family, count: 0 }] }, env)
+  await vi.advanceTimersByTimeAsync(350)
+  expect(root.dataset.sheet).toBe('recruitment-summary')
+  expect(root.querySelector('.recruit-all-roster p').textContent).toMatch(
+    /2 (recruited|recrutées) · 0 (available|disponibles)/,
+  )
+  expect(root.querySelector('[data-ui="confirm-recruit-all"]')).toBeNull()
+  expect(command).toHaveBeenCalledTimes(1)
+  root.querySelector('[data-ui="close-sheet"]').click()
 })
