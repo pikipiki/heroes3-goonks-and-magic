@@ -12,6 +12,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
 import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mjs'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
+import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 
 const workerPath = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/opfs-worker.js', import.meta.url),
@@ -138,6 +139,7 @@ async function verifyBridge(page, browserName, origin) {
   })
   await verifyStorageBoundaries(page)
   await verifyStorageMetadata(page)
+  await verifyStorageMount(page, true)
   if (output) {
     const coverage = await page.coverage.stopJSCoverage()
     const wrapper = coverage.find(
