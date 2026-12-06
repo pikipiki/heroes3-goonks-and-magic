@@ -112,6 +112,32 @@ it.each([
 )
 
 it.each([
+  ['en', 'No compatible slot.'],
+  ['fr', 'Aucun emplacement compatible.'],
+])(
+  'keeps troops in place when the ally has no compatible slot (%s)',
+  (language, notice) => {
+    const state = heroExchangeState({ troopsOnly: true })
+    const [donor, ally] = state.heroExchange.heroes
+    donor.army = { needsLastStack: false, slots: [pikemen(4)] }
+    ally.owned = false
+    ally.army.slots = Array.from({ length: 7 }, () => ({
+      ...pikemen(3),
+      id: 2,
+      name: 'Archers',
+    }))
+    const { command, select, slot } = mountExchange(state, language)
+
+    slot(0, 0).click()
+    expect(select('.exchange-summary').textContent).toContain(notice)
+    expect(slot(1, 0).disabled).toBe(true)
+    slot(1, 0).click()
+    expect(select('[data-exchange-confirm]')).toBeNull()
+    expect(command).not.toHaveBeenCalled()
+  },
+)
+
+it.each([
   {
     language: 'en',
     guardTitle: 'Leave guards',
