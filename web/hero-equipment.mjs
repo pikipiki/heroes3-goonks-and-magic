@@ -133,7 +133,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   panel.dataset.inventory=tab;
   const hero=state.heroWindow||{},picked=hero.picked,items=slots(),item=items.find(a=>a.slot===selected);
   panel.dataset.artifactSelected=String(!!item?.name||!!picked);
-  const fr=getLanguage()==='fr';
+  const fr=getLanguage()==='fr',owned=hero.owned!==false;
   const backpack=tab==='backpack',skills=tab==='skills',isArmy=tab==='army',isHenchman=tab==='henchman';
   const bagCount=hero.backpack?.filter(a=>a.name).length||0;
   const heroArmy=findHeroArmy(hero);
@@ -150,7 +150,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   }
   const slotsContainer=isArmy&&prevInventory==='army'?panel.querySelector('.hero-army-slots'):null;
   const nextSlots=isArmy?Array.from({length:7},(_,i)=>armySlots[i]||null):null;
-  if(slotsContainer&&panel._armyHeroId===hero.id&&panel._armyLang===fr){
+  if(slotsContainer&&panel._armyHeroId===hero.id&&panel._armyLang===fr&&panel._armyOwned===owned){
    const prevSlots=panel._armyPrevSlots||[];
    let needsPaint=false;
    for(let slot=0;slot<7;slot++){
@@ -241,7 +241,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    </section>`}`);
   if(isArmy){
    updateSplitEditor(selectedUnit);
-   panel._armyHeroId=hero.id;panel._armyLang=fr;
+   panel._armyHeroId=hero.id;panel._armyLang=fr;panel._armyOwned=owned;
    panel._armyPrevSlots=Array.from({length:7},(_,i)=>armySlots[i]?{...armySlots[i]}:null);
    paintCreaturePortraits(panel);
   }

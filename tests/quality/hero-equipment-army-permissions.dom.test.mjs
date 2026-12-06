@@ -30,9 +30,7 @@ it.each(['en', 'fr'])(
     command.mockClear()
 
     equipment.update(makeState(true, false, [pikeman, archer]))
-    panel.querySelector('[data-hero-tab=skills]').click()
-    panel.querySelector('[data-hero-tab=army]').click()
-    slot(0).click()
+    expect(slot(0).getAttribute('aria-pressed')).toBe('true')
     expect(manage().disabled).toBe(true)
     expect(split().disabled).toBe(true)
     slot(1).click()
@@ -46,6 +44,17 @@ it.each(['en', 'fr'])(
     expect(split().disabled).toBe(false)
     manage().click()
     expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 1)
+
+    const oldManage = manage()
+    slot(1).focus()
+    equipment.update(makeState(false, true, [pikeman, archer]))
+    expect(manage()).toBeNull()
+    expect(oldManage.isConnected).toBe(false)
+    expect(document.activeElement).toBe(slot(1))
+    expect(inspect().disabled).toBe(false)
+    expect(panel.querySelector('[data-hero-classic]')).toBeNull()
+    oldManage.click()
+    expect(onManage).toHaveBeenCalledTimes(1)
 
     equipment.update(makeState(true, true, []))
     expect(inspect().disabled).toBe(true)
