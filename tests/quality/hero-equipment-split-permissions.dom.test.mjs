@@ -84,3 +84,38 @@ it('waits for the native army after splitting into a matching stack', () => {
   expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 5')
   expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 5')
 })
+
+it('merges equal troop types without swapping their provisional counts', () => {
+  const { panel, equipment, command } = setupArmyEquipment()
+  const pikeman = { id: 1, name: 'Piquier' }
+  const army = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [
+      {
+        id: 5,
+        slots: [
+          { ...pikeman, count: 8 },
+          { ...pikeman, count: 2 },
+        ],
+      },
+    ],
+  }
+  const slot = (index) => panel.querySelector(`[data-army-slot="${index}"]`)
+  equipment.update(army)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  slot(0).click()
+  slot(1).click()
+
+  expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
+  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')
+  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 2')
+
+  equipment.update({
+    ...army,
+    armies: [{ id: 5, slots: [null, { ...pikeman, count: 10 }] }],
+  })
+  expect(slot(0).getAttribute('aria-label')).toBe('Emplacement libre #1')
+  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 10')
+})

@@ -21,6 +21,36 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
+it('waits for the scenario catalogue before defaulting to a smaller map', () => {
+  const command = environment.runtime._vcmiMobileCommand
+  const start = () => menu.querySelector('[data-ui="begin"]')
+  const scenario = { index: 4, name: 'Dragon Pass', width: 72 }
+  const lobby = {
+    mode: 'lobby',
+    lobbyReady: true,
+    maps: [scenario],
+    selectedMap: '',
+    difficulty: 1,
+  }
+  sendState({ mode: 'menu' }, environment)
+  command.mockClear()
+
+  sendState({ ...lobby, mapsLoading: true }, environment)
+  expect(start().disabled).toBe(true)
+  expect(menu.querySelector('.lobby-status').textContent).toBe(
+    'Loading scenarios…',
+  )
+  expect(command).not.toHaveBeenCalled()
+
+  sendState({ ...lobby, mapsLoading: false }, environment)
+  expect(command).toHaveBeenCalledExactlyOnceWith(24, 4, 0, 0, 0, 0)
+  expect(start().disabled).toBe(true)
+  sendState({ ...lobby, selectedMap: scenario.name }, environment)
+  expect(start().disabled).toBe(false)
+  expect(menu.querySelector('#mobile-map-select').value).toBe('4')
+  expect(command).toHaveBeenCalledTimes(1)
+})
+
 it('waits for the native difficulty and faction receipts independently', () => {
   const map = { index: 0, name: 'Dragon Pass', width: 144, castleChoice: true }
   const lobby = {
