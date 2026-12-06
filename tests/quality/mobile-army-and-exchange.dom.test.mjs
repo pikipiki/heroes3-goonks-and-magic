@@ -211,6 +211,11 @@ it('waits for the native window token before painting the new map frame', () => 
     window.goonkNativeWindowToken = 22
     env.runFrame(540)
     expect(context.drawImage).not.toHaveBeenCalled()
+
+    delete window.goonkNativeWindowToken
+    env.runFrame(560)
+    expect(context.drawImage).toHaveBeenCalled()
+    expect(context.drawImage.mock.calls[0][0]).toBe(env.canvas)
   } finally {
     delete window.goonkNativeWindowToken
   }

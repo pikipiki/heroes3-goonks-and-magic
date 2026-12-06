@@ -326,8 +326,11 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
     }else{
      const fromUnit=selectedTroop(heroArmy);
      if(fromUnit&&(!unit||fromUnit.id!==unit.id)){
-      heroArmy.slots[slot]=fromUnit;
-      heroArmy.slots[fromSlot]=unit;
+      const previewSlots=heroArmy.slots.slice();
+      previewSlots[slot]=fromUnit;
+      previewSlots[fromSlot]=unit;
+      state={...state,armies:state.armies.map(army=>army===heroArmy?{...army,slots:previewSlots}:army)};
+      signature='';
      }
      selectedArmySlot=null;
      command(10,heroArmy.id,fromSlot,heroArmy.id,slot,0);

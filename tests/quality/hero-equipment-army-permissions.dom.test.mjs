@@ -124,3 +124,55 @@ it('moves a selected troop into a free slot in the owned army', () => {
   expect(source.getAttribute('aria-label')).toBe('Empty slot #1')
   expect(destination.getAttribute('aria-label')).toBe('Pikeman × 10')
 })
+
+it('restores the original army after an unchanged native response rejects a move', () => {
+  const { panel, equipment, command } = setupArmyEquipment('en')
+  const pikeman = { id: 1, name: 'Pikeman', count: 10 }
+  const archer = { id: 2, name: 'Archer', count: 6 }
+  const initial = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [
+      { id: 5, slots: [pikeman, archer] },
+      { id: 8, slots: [] },
+    ],
+  }
+  const order = structuredClone(initial)
+  equipment.update(order)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  const source = panel.querySelector('[data-army-slot="0"]')
+  const destination = panel.querySelector('[data-army-slot="1"]')
+  source.click()
+  destination.click()
+
+  expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
+  expect(source.ariaLabel).toBe('Archer × 6')
+  expect(destination.ariaLabel).toBe('Pikeman × 10')
+
+  equipment.update(structuredClone(initial))
+  expect(source.ariaLabel).toBe('Pikeman × 10')
+  expect(destination.ariaLabel).toBe('Archer × 6')
+  expect(order).toEqual(initial)
+})
+
+it('shows empty army slots while waiting for the hero record', () => {
+  const { panel, equipment, command } = setupArmyEquipment('en')
+  const snapshot = { mode: 'hero', turn: true }
+  equipment.update(snapshot)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  const slot = panel.querySelector('[data-army-slot="0"]')
+  slot.click()
+  expect(slot.ariaLabel).toBe('Empty slot #1')
+  expect(slot.ariaPressed).toBe('false')
+  expect(command).not.toHaveBeenCalled()
+
+  equipment.update({
+    ...snapshot,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
+  })
+  const readySlot = panel.querySelector('[data-army-slot="0"]')
+  expect(readySlot.ariaLabel).toBe('Pikeman × 10')
+  expect(readySlot.ariaPressed).toBe('false')
+})
