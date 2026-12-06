@@ -65,3 +65,33 @@ it.each(['pointerup', 'pointercancel'])(
     expect(command).not.toHaveBeenCalled()
   },
 )
+
+it.each(['pointermove', 'pointerup'])(
+  'discards a contact when the viewport changes before %s',
+  (nextEvent) => {
+    sendState({ mode: 'menu' }, environment)
+    setElementSize(scene, 390, 620, 48, 0)
+    sendState({ ...sampleMapState, hasPath: false }, environment)
+    environment.runFrame(500)
+    const pointer = environment.runtime._vcmiMobilePointer
+    const pan = environment.runtime._vcmiMobilePan
+    pointer.mockClear()
+    pan.mockClear()
+
+    sendPointer('pointerdown', 21)
+    setElementSize(scene, 380, 600, 60, 0)
+    sendPointer(nextEvent, 21)
+    environment.runFrame(520)
+    sendPointer('pointerup', 21)
+    expect(pointer).not.toHaveBeenCalled()
+    expect(pan).not.toHaveBeenCalled()
+
+    sendPointer('pointerdown', 42)
+    sendPointer('pointerup', 42)
+    expect(pointer).toHaveBeenCalledExactlyOnceWith(
+      expect.any(Number),
+      expect.any(Number),
+      4,
+    )
+  },
+)

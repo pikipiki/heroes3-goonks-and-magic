@@ -306,15 +306,20 @@ export function createHeroExchange({root,command,refresh,portrait}){
    beginClose();return;
   }
   if(button.hasAttribute('data-exchange-confirm')){
+   if(pending)return;
    const item=itemAt(source),target=itemAt(destination);
    if(!item||!target||quantity<1||quantity>maximum(item,destination.side,target))return;
    if(joining)joinExchanged=true;
    const troops=tab==='troops';
    const expectedCount=troops?(troopSwap(item,target)?quantity:(target.count||0)+quantity):undefined;
    waitForReceipt({side:destination.side,slot:target.slot,id:item.id,count:expectedCount},fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.');
+   message='';
    if(troops)command(94,source.side+(troopsOnly&&source.side===destination.side?2:0),item.slot,target.slot,quantity,item.id);
    else command(92,source.side,item.slot,target.slot,item.id,target.id??-1);
-  }else if(button.hasAttribute('data-exchange-reset')){
+   if(pending)render();
+   return;
+  }
+  if(button.hasAttribute('data-exchange-reset')){
    if(splitMode)splitMode=false;
    else clearSelection();
   }else if(button.dataset.exchangeTab){
