@@ -7,6 +7,7 @@ import {
   harnessScript,
   readStorageWorker,
   verifyStorageFailures,
+  verifyWasmfsBackend,
   writeCoverage,
 } from './libopfs-bridge-fixture.mjs'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
@@ -269,8 +270,15 @@ async function runLibopfsBridgeCheck() {
 
     const workerCoverage = await readStorageWorker(collector, origin)
     await page.evaluate(() => window.OPFS.quit())
+    const alternatePage = await browser.newPage()
+    const wasmfs = await verifyWasmfsBackend(
+      alternatePage,
+      origin,
+      libopfsSource,
+      output,
+    )
     const detail = output
-      ? await writeCoverage(page, output, workerCoverage, origin)
+      ? await writeCoverage(page, { output, origin, workerCoverage, wasmfs })
       : ''
     console.log(`PASS chromium libopfs bridge${detail}`)
   } finally {

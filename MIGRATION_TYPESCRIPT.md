@@ -12,8 +12,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **247 modules à 100 %** avec Vitest (14 `src/ui/*`, 158 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 6 `work/browser-tests/*`). Les cinq modules du rattrapage frontend et toutes les autres sources JS frontend actives atteignent 100 %. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** concordent, puis les comparaisons ciblées de l’échange, de l’armée et de la sélection sur la carte passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `d00e941e`. Contentions et refus OPFS mesurés dans les cinq sources |
-| Prochaine action | Exercer le contrat de compilation WASMFS, les erreurs de synchronisation Emscripten et les preuves restantes G1, G2, G4 et G5. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
+| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `194ca506`. Contrat WASMFS vérifié et correctif de synchronisation en compilation |
+| Prochaine action | Intégrer le scénario de reprise Emscripten dès validation de la compilation WebAssembly, puis poursuivre G1, G2, G4 et G5. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

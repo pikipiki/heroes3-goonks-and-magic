@@ -183,10 +183,23 @@ export async function exerciseFileImport(page) {
   })
 }
 
-export async function writeCoverage(page, output, workerCoverage, origin) {
-  const { source, ...trace } = (await page.coverage.stopJSCoverage()).find(
+async function readBridgeTrace(page, origin) {
+  const result = (await page.coverage.stopJSCoverage()).find(
     ({ url }) => url === origin + '/libopfs.js',
   )
+  assert(result, 'No coverage entry for the Emscripten bridge')
+  const { source, ...trace } = result
+  return {
+    ...trace,
+    sourceSha256: createHash('sha256').update(source).digest('hex'),
+  }
+}
+
+export async function writeCoverage(
+  page,
+  { output, origin, workerCoverage, wasmfs },
+) {
+  const trace = await readBridgeTrace(page, origin)
   const executedFunctions = trace.functions.filter(({ ranges }) =>
     ranges.some(({ count }) => count > 0),
   ).length
@@ -197,14 +210,50 @@ export async function writeCoverage(page, output, workerCoverage, origin) {
       {
         ...trace,
         executedFunctions,
-        sourceSha256: createHash('sha256').update(source).digest('hex'),
         worker: workerCoverage,
+        wasmfs,
       },
       null,
       2,
     ),
   )
   return ` (${executedFunctions}/${trace.functions.length} functions executed)`
+}
+
+export async function verifyWasmfsBackend(page, origin, source, output) {
+  await page.route(origin + '/', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }),
+  )
+  await page.route(origin + '/libopfs.js', (route) =>
+    route.fulfill({ path: source, contentType: 'text/javascript' }),
+  )
+  if (output) await page.coverage.startJSCoverage()
+  await page.goto(origin)
+  await page.evaluate(() => {
+    window.WASMFS = true
+    window.addToLibrary = (definitions) => {
+      window.fixtureDefinitions = definitions
+    }
+    window.fixtureBackendCalls = 0
+    window._wasmfs_create_opfs_backend = () => {
+      window.fixtureBackendCalls++
+      return 7168
+    }
+  })
+  await page.addScriptTag({ url: '/libopfs.js' })
+  assert.deepEqual(
+    await page.evaluate(() => ({
+      dependencies: window.fixtureDefinitions.$OPFS__deps,
+      backend: window.fixtureDefinitions.$OPFS.createBackend(),
+      nativeCalls: window.fixtureBackendCalls,
+    })),
+    {
+      dependencies: ['wasmfs_create_opfs_backend'],
+      backend: 7168,
+      nativeCalls: 1,
+    },
+  )
+  return output ? readBridgeTrace(page, origin) : undefined
 }
 
 export async function readStorageWorker(collector, origin) {

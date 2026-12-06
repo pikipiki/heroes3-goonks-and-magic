@@ -68,6 +68,8 @@ for (const name of ['dialogs', 'opfs-worker', 'libopfs']) {
     await readFile(join(directory, name + '.json'), 'utf8'),
   )
   await reportSource(coverageMap, file, source, ast, trace.wrapper ?? trace)
+  if (name === 'libopfs')
+    await reportSource(coverageMap, file, source, ast, trace.wasmfs)
   if (name !== 'dialogs') {
     const blob = workerSource(ast, file)
     const blobFile = join(output, name + '.blob.js')
