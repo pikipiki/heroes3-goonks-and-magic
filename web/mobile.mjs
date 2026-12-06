@@ -291,7 +291,7 @@ function mount(){
   const hasResources=renderResources(root.querySelector('.mobile-resources'),state.resources,state.resourceTypes);root.dataset.hasResources=String(hasResources&&!['battle','hero','hero-exchange'].includes(state.mode));updateCalendar(state,sheetKind==='weekly-recruits');
   menu.hidden=!['menu','lobby','load','campaign','connecting'].includes(state.mode);
   if(state.mode==='connecting'&&menu.dataset.kind!=='connecting'){menu.dataset.kind='connecting';renderMarkup(menu,'<h1>Opening game options</h1><p>Preparing your game…</p>');}
-  if(['lobby','load'].includes(state.mode)&&menu.dataset.kind!==state.mode){menu.dataset.kind=state.mode;renderMarkup(menu,'<div class="lobby-scroll"><header class="lobby-intro"><img src="./web/h3-theme/town-fort.png" alt=""><div><p class="lobby-eyebrow">Heroes Goonk</p><h1>Ton aventure</h1><p id="lobby-choice" aria-live="polite">Choisis la carte et la difficulté.</p></div></header><section class="lobby-panel lobby-adventure"><h2>Adventure settings</h2><div class="lobby-panel-body"><label>Carte<select id="mobile-map-select" aria-label="Carte"></select></label><label class="faction-choice">Château<select id="mobile-faction-select" aria-label="Château"></select></label><label>Difficulté<select id="mobile-difficulty" aria-label="Difficulté"><option value="0">Facile</option><option value="1" selected>Normale</option><option value="2">Difficile</option><option value="3">Expert</option><option value="4">Impossible</option></select></label></div></section><div class="lobby-extra-options"></div></div><footer class="lobby-footer"><button type="button" data-delete-solo-autosave hidden>Supprimer la sauvegarde automatique</button><p class="lobby-status" aria-live="polite"></p><div><button data-ui="back">← Back</button><button class="primary" data-ui="begin">Commencer</button></div></footer>');menu.querySelector('#mobile-map-select').onchange=e=>{lobbyDefaultRequested=true;requestedMapName=(state.maps||[]).find(m=>m.index===Number(e.target.value))?.name;e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(state.mode==='load'?27:24,Number(e.target.value));update(state,true);};menu.querySelector('#mobile-difficulty').onchange=e=>{pendingDifficulty=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(25,pendingDifficulty);};menu.querySelector('#mobile-faction-select').onchange=e=>{pendingFaction=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(37,pendingFaction);update(state,true);};}
+  if(['lobby','load'].includes(state.mode)&&menu.dataset.kind!==state.mode){menu.dataset.kind=state.mode;renderMarkup(menu,'<div class="lobby-scroll"><header class="lobby-intro"><img src="./web/h3-theme/town-fort.png" alt=""><div><p class="lobby-eyebrow">Heroes Goonk</p><h1>Ton aventure</h1><p id="lobby-choice" aria-live="polite">Choisis la carte et la difficulté.</p></div></header><section class="lobby-panel lobby-adventure"><h2>Adventure settings</h2><div class="lobby-panel-body"><label>Carte<select id="mobile-map-select" aria-label="Carte"></select></label><label class="faction-choice">Château<select id="mobile-faction-select" aria-label="Château"></select></label><label>Difficulté<select id="mobile-difficulty" aria-label="Difficulté"><option value="0">Facile</option><option value="1" selected>Normale</option><option value="2">Difficile</option><option value="3">Expert</option><option value="4">Impossible</option></select></label></div></section><div class="lobby-extra-options"></div></div><footer class="lobby-footer"><p class="lobby-status" aria-live="polite"></p><div><button data-ui="back">← Back</button><button class="primary" data-ui="begin">Commencer</button></div></footer>');menu.querySelector('#mobile-map-select').onchange=e=>{lobbyDefaultRequested=true;requestedMapName=(state.maps||[]).find(m=>m.index===Number(e.target.value))?.name;e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(state.mode==='load'?27:24,Number(e.target.value));update(state,true);};menu.querySelector('#mobile-difficulty').onchange=e=>{pendingDifficulty=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(25,pendingDifficulty);};menu.querySelector('#mobile-faction-select').onchange=e=>{pendingFaction=Number(e.target.value);e.target.disabled=true;e.target.dataset.updating='true';menu.querySelector('[data-ui=begin]').disabled=true;command(37,pendingFaction);update(state,true);};}
   if(['lobby','load'].includes(state.mode)){const factionSelect=menu.querySelector('#mobile-faction-select');factionSelect.parentElement.hidden=state.mode==='load'||!(state.factions?.length);const factionsHTML=(state.allowRandomFaction?'<option value="-1">Aléatoire</option>':'')+(state.factions||[]).map(f=>`<option value="${f.id}">${escape(f.name)}</option>`).join('');if(factionSelect._sourceMarkup!==factionsHTML){factionSelect._sourceMarkup=factionsHTML;renderMarkup(factionSelect,factionsHTML);}factionSelect.value=String(pendingFaction??state.selectedFaction);factionSelect.disabled=(lobbyOptions.pending||wogOptions.pending)||pendingFaction!==null||!state.lobbyReady;factionSelect.dataset.updating=String(pendingFaction!==null);if(state.difficulty!==undefined)menu.querySelector('#mobile-difficulty').value=String(pendingDifficulty??state.difficulty);menu.querySelector('#mobile-difficulty').disabled=(lobbyOptions.pending||wogOptions.pending)||pendingDifficulty!==null||!state.lobbyReady;menu.querySelector('#mobile-difficulty').dataset.updating=String(pendingDifficulty!==null);const lobbyTitle=translate(state.mode==='load'?'Reprendre la partie':'Ton aventure');if(menu.querySelector('h1').textContent!==lobbyTitle)menu.querySelector('h1').textContent=lobbyTitle;menu.querySelector('#mobile-difficulty').parentElement.hidden=state.mode==='load';const select=menu.querySelector('#mobile-map-select');
    const maps=state.mode==='load'?(state.maps||[]):(state.maps||[]).filter(isVisibleScenario);
    const mapOptions=maps.map(m=>`<option value="${m.index}">${escape(state.mode==='load'?savedGameTitle(m):scenarioTitle(m.name))}</option>`).join('');
@@ -299,26 +299,35 @@ function mount(){
    const selected=state.mode==='load'?maps.find(m=>m.index===state.selectedIndex):maps.find(m=>m.name===state.selectedMap);
    const pending=maps.find(m=>m.name===requestedMapName);
    select.value=String(pending?.index??(!state.customMap?selected?.index:undefined)??'');
-   const deleteSave=menu.querySelector('[data-delete-solo-autosave]');
-   deleteSave.hidden=state.mode!=='load'||!/^saves[\\/]goonk-auto(?:\.vsgm1)?$/i.test(selected?.file||'');
-   deleteSave.disabled=deletingSoloAutosave;
-   setClickHandler(deleteSave,async()=>{
-    if(deletingSoloAutosave)return;
-    deletingSoloAutosave=true;
-    update(state,true);
-    try{
-     const fr=getLanguage()==='fr';
-     const confirmed=await requestMaterialConfirmation({container:root,title:fr?'Sauvegarde automatique':'Autosave',message:fr?'Supprimer cette sauvegarde automatique ?':'Delete this autosave?',confirmLabel:fr?'Supprimer':'Delete',cancelLabel:fr?'Annuler':'Cancel'});
-     if(!confirmed){deletingSoloAutosave=false;update(state,true);if(deleteSave.isConnected&&!deleteSave.hidden)deleteSave.focus({preventScroll:true});return;}
-     await deleteSoloAutosave(window.Module);
-     location.replace(restartLaunchURL(location.href,23));
-    }catch{
-     deletingSoloAutosave=false;
-     update(state,true);
-     const fr=getLanguage()==='fr';
-     await requestMaterialNotice({container:root,title:fr?'Sauvegarde automatique':'Autosave',message:fr?'Impossible de supprimer cette sauvegarde.':'Could not delete this autosave.',closeLabel:fr?'Fermer':'Close'});
+   const canDeleteSave=state.mode==='load'&&(!pending||pending===selected)&&/^saves[\\/]goonk-auto(?:\.vsgm1)?$/i.test(selected?.file||'');
+   let deleteSave=menu.querySelector('[data-delete-solo-autosave]');
+   if(canDeleteSave){
+    if(!deleteSave){
+     deleteSave=createUIElement('button');
+     deleteSave.type='button';
+     deleteSave.dataset.deleteSoloAutosave='';
+     deleteSave.textContent='Supprimer la sauvegarde automatique';
+     menu.querySelector('.lobby-footer').prepend(deleteSave);
     }
-   });
+    deleteSave.disabled=deletingSoloAutosave;
+    setClickHandler(deleteSave,async()=>{
+     if(deletingSoloAutosave)return;
+     deletingSoloAutosave=true;
+     update(state,true);
+     try{
+      const fr=getLanguage()==='fr';
+      const confirmed=await requestMaterialConfirmation({container:root,title:fr?'Sauvegarde automatique':'Autosave',message:fr?'Supprimer cette sauvegarde automatique ?':'Delete this autosave?',confirmLabel:fr?'Supprimer':'Delete',cancelLabel:fr?'Annuler':'Cancel'});
+      if(!confirmed){deletingSoloAutosave=false;update(state,true);if(deleteSave.isConnected)deleteSave.focus({preventScroll:true});return;}
+      await deleteSoloAutosave(window.Module);
+      location.replace(restartLaunchURL(location.href,23));
+     }catch{
+      deletingSoloAutosave=false;
+      update(state,true);
+      const fr=getLanguage()==='fr';
+      await requestMaterialNotice({container:root,title:fr?'Sauvegarde automatique':'Autosave',message:fr?'Impossible de supprimer cette sauvegarde.':'Could not delete this autosave.',closeLabel:fr?'Fermer':'Close'});
+     }
+    });
+   }else deleteSave?.remove();
    const choice=menu.querySelector('#lobby-choice'),mapLabel=state.mode==='load'?(savedGameTitle(selected)||state.selectedMap):scenarioTitle(state.selectedMap),choiceText=mapLabel||'Choisis la carte et la difficulté.';
    if(choice._sourceText!==choiceText){choice._sourceText=choiceText;choice.textContent=choiceText;}
    const hiddenSelection=state.mode==='lobby'&&!isVisibleScenario({name:state.selectedMap});

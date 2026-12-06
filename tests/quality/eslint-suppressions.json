@@ -3693,16 +3693,16 @@
   },
   "web/mobile.mjs": {
     "goonk/no-hidden-native-markup": {
-      "count": 2
+      "count": 1
     },
     "goonk/no-hidden-native-ui": {
-      "count": 30
+      "count": 29
     },
     "goonk/no-set-timeout": {
       "count": 5
     },
     "id-length": {
-      "count": 118
+      "count": 106
     },
     "max-lines": {
       "count": 1

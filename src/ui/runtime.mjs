@@ -132,7 +132,7 @@ function NativeSplitButton({props,confirmNode,selectNode}){
   ),
   h('input',{...selectProps,ref:selectRef,type:'hidden',value,readOnly:true}),
   h(Menu,{anchorEl:groupRef.current,open:open&&Boolean(groupRef.current),onClose:()=>setOpen(false),anchorOrigin:{vertical:'top',horizontal:'right'},transformOrigin:{vertical:'bottom',horizontal:'right'}},
-   options.map((opt,index)=>h(MenuItem,{key:opt.value||index,selected:opt.value===value,disabled:opt.disabled,onClick:()=>{setOpen(false);setValue(opt.value);if(selectRef.current){selectRef.current.value=opt.value;selectRef.current.dispatchEvent(new Event('change',{bubbles:true}));}}},opt.label))
+   options.map((opt,index)=>h(MenuItem,{key:opt.value||index,selected:opt.value===value,disabled:opt.disabled,onClick:()=>{setOpen(false);setValue(opt.value);const selector=selectRef.current;selector.value=opt.value;selector.dispatchEvent(new Event('change',{bubbles:true}));}},opt.label))
   )
  );
 }
