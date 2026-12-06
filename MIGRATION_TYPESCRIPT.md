@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 301 tests Vitest, 241 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 303 tests Vitest, 242 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **241 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Cinq modules frontend restent partiels. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
-| Lot en cours | P01-03, P01-05 et P01-09. **128 paires de combat** et **64 paires de la fiche du héros** passent. Le rejeu des **1 768 paires de la matrice générale** tourne en local. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Codex, 6 décembre 2026, P01-09 après `4a04a6bc`. Priorité aux cinq modules frontend de G1, puis au reste du périmètre actif et à G2 à G5 |
-| Prochaine action | Caractériser la reprise d’une partie mémorisée dont le serveur attend le choix d’un scénario, puis traiter les branches résiduelles avec le [rapport reproductible](docs/typescript-migration/g0-scope-registry.md#rapprochement-de-la-couverture-au-5-décembre-2026). Relever la matrice générale en cours et la publication dans [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **242 modules à 100 %** avec Vitest (13 `src/ui/*`, 155 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Quatre modules frontend restent partiels. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Lot en cours | P01-03, P01-05 et P01-09. La reprise du salon atteint **703 branches sur 703** dans ses tests ciblés. Les **48 paires du parcours par code** sont identiques et **16 parcours de reprise par place mémorisée** passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
+| Responsable actif | Codex, 6 décembre 2026, P01-09 après `e5351f6d`. Mesure intégrée de la couverture, puis échange, fiche du héros, interface mobile et runtime MUI |
+| Prochaine action | Terminer les validations des candidats de fermeture d’échange et de sélection de troupe après un reçu natif. Continuer les branches résiduelles avec le [rapport reproductible](docs/typescript-migration/g0-scope-registry.md#rapprochement-de-la-couverture-au-5-décembre-2026), puis le reste du périmètre actif. Suivre la publication dans [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes et 98,80 % des branches**, soit **191 branches à traiter**, sur 173 sources frontend actives, dont quatre façades. Le seuil des **241 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes et 98,83 % des branches**, soit **187 branches à traiter**, sur 173 sources frontend actives, dont quatre façades. Le seuil des **242 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
 | Backend | B00 en cours. **101 tests** réussis sous Node 22. Le relevé c8 couvre **100 % des lignes et fonctions et 99,68 % des branches** (1 251 sur 1 255). Les quatre entrées à zéro demeurent dans le rapport. Le dernier test vérifie l’ordre des sauvegardes lors d’un arrêt. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -49,7 +49,7 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées, 241 modules à 100 % dans Vitest. G1, G2, G4 et G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées, 242 modules à 100 % dans Vitest. G1, G2, G4 et G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

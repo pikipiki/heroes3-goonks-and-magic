@@ -125,6 +125,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   let view = null, disposed = false, presenceTimer, polling = false;
   const summaries = new Map();
   function showMode(mode) {
+    removeScenarioControls();
     view = mode;
     modes.hidden = intro.hidden = Boolean(mode);
     status.textContent = '';
@@ -164,7 +165,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     scenarioControls.start.remove();
     scenarioControls = undefined;
   }
-  function showScenarioControls(scenarios) {
+  function showScenarioControls(scenarios, remembered) {
     if (!scenarioControls) {
       const chooser = document.createElement('label');
       const select = document.createElement('select');
@@ -176,6 +177,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       status.before(chooser, start);
       scenarioControls = {chooser, select, start};
     }
+    scenarioControls.remembered = remembered;
     scenarioControls.select.replaceChildren(...scenarios.map(scenario => new Option(scenario.name, scenario.id)));
   }
   const savedActions = document.createElement('div');
@@ -389,7 +391,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       : (fr ? 'Rejoins une partie ou sélectionne une partie mémorisée pour régler les alertes.'
         : 'Join a game or select a saved game to manage turn alerts.');
     if (scenarioControls) {
-      scenarioControls.start.disabled = !valid || !scenarioControls.select.value || pending;
+      scenarioControls.start.disabled = !(valid || scenarioControls.remembered) || !scenarioControls.select.value || pending;
       scenarioControls.select.disabled = pending;
     }
     join.disabled = input.disabled = joinMode.disabled = libraryMode.disabled = pending;
@@ -681,7 +683,6 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   }
 
   async function joinMatch({scenario, remembered} = {}) {
-    if (!remembered && view === 'saved' && !input.value.trim()) remembered = saved;
     let token = remembered ? normalizeSeatCode(remembered.token) : seatCode();
     const invitation = !remembered && inviteCode();
     const runtime = window.Module;
@@ -730,7 +731,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       await previousReport;
       if (scenario) {
         const {response} = await hostedRequest(token, {method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({scenario})}, endpoint);
+          body: JSON.stringify({scenario})}, remembered?.endpoint ?? endpoint);
         if (!response.ok) throw new Error('Scenario rejected.');
         removeScenarioControls();
         removeLoadingNotice();
@@ -781,7 +782,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         throw new Error('Wrong or unavailable match.');
       if (playable !== true && scenarioStatus) {
         if (Array.isArray(scenarios) && scenarios.length) {
-          showScenarioControls(scenarios);
+          showScenarioControls(scenarios, view === 'saved' ? remembered : undefined);
           status.textContent = fr ? 'Choisis la carte que le serveur doit démarrer.' : 'Choose the map for the server to start.';
         } else {
           removeScenarioControls();
@@ -882,7 +883,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     if (button === creation?.button) showMode('create');
     if (creationAction?.(button)) return true;
     if (scenarioControls && button === scenarioControls.start) {
-      void joinMatch({scenario: scenarioControls.select.value});
+      void joinMatch({scenario: scenarioControls.select.value, remembered: scenarioControls.remembered});
       return true;
     }
     if (button === resume) {

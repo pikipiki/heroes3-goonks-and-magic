@@ -139,6 +139,7 @@ export const coveredModules = [
   'web/hosted-code-copy.mjs',
   'web/hosted-match-create.mjs',
   'web/hosted-match-request.mjs',
+  'web/hosted-turn-notifications.mjs',
   'web/hosting-bootstrap.mjs',
   'web/i18n.mjs',
   'web/image-outline.mjs',

@@ -4,12 +4,15 @@ import {
   buttonByText,
   createMockRuntime,
   defaultEndpoint,
+  defaultPool,
   flushAsync,
   installDomStubs,
   jsonResponse,
   legacyCode,
   matchId,
   mountHosted,
+  shortCode,
+  storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
 
 beforeEach(() => {
@@ -233,4 +236,79 @@ it('refreshes the available scenarios and starts the new selection only once', a
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()
   controller.dispose()
+})
+
+it('starts the requested scenario using the saved seat and its relay', async () => {
+  const scenario = { id: 'scenario-one', name: 'The King and Queen' }
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ endpoint: defaultPool, matchId, token: shortCode }),
+  )
+  const scenarioRequests = []
+  const fetchMatch = vi.fn(async (url, options) => {
+    const request = new URL(url)
+    if (request.searchParams.has('preview')) {
+      return jsonResponse({ matchId, players: 2, connectedPlayers: 0 })
+    }
+    if (request.searchParams.has('alerts')) {
+      return jsonResponse({ matchId, alertsEnabled: false })
+    }
+    if (options.method === 'POST' && options.body) {
+      scenarioRequests.push({
+        endpoint: request.href,
+        authorization: options.headers.Authorization,
+        input: JSON.parse(options.body),
+      })
+      return jsonResponse({}, 202)
+    }
+    if (options.method === 'POST') return jsonResponse({})
+    return jsonResponse({
+      matchId,
+      playable: false,
+      scenarioStatus: 'choose',
+      scenarios: [scenario],
+    })
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  const { container, controller, onJoining } = mountHosted({
+    language: 'en',
+    requested: matchId,
+  })
+
+  try {
+    controller.activate(buttonByText(container, 'Resume match'))
+    await flushAsync()
+    expect(container.querySelector('[data-hosted-seat-code]').value).toBe('')
+    const start = buttonByText(container, 'Start with this scenario')
+    expect(findScenarioSelect(container).value).toBe(scenario.id)
+    expect(start.closest('[hidden]')).toBeNull()
+    expect(start.disabled).toBe(false)
+
+    controller.activate(start)
+    await flushAsync()
+    expect(start.isConnected).toBe(false)
+    expect(scenarioRequests).toEqual([
+      {
+        endpoint: defaultPool,
+        authorization: `Bearer ${shortCode}`,
+        input: { scenario: scenario.id },
+      },
+    ])
+    expect(container.textContent).toContain(
+      'The server is starting the scenario.',
+    )
+    expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+    expect(onJoining).not.toHaveBeenCalled()
+
+    controller.activate(buttonByText(container, 'Resume match'))
+    await flushAsync()
+    const nextStart = buttonByText(container, 'Start with this scenario')
+    expect(nextStart.disabled).toBe(false)
+    expect(controller.back()).toBe(true)
+    expect(nextStart.isConnected).toBe(false)
+  } finally {
+    controller.dispose()
+  }
 })

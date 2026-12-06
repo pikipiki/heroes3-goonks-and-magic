@@ -4,6 +4,7 @@ import {
   buttonByText,
   createMockRuntime,
   defaultEndpoint,
+  defaultPool,
   dispatchEngineState,
   flushAsync,
   installDomStubs,
@@ -105,6 +106,40 @@ it('keeps the saved list open when another tab removes the selected seat', async
   } finally {
     controller.dispose()
   }
+})
+
+it('ignores a queued resume action after the saved seat expires', async () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ endpoint: defaultPool, matchId, token: shortCode }),
+  )
+  const presence = Promise.withResolvers()
+  const fetchMatch = vi.fn(async (url) =>
+    new URL(url).searchParams.has('preview')
+      ? presence.promise
+      : jsonResponse({ matchId, alertsEnabled: false }),
+  )
+  vi.stubGlobal('fetch', fetchMatch)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  mounted = mountHosted({ language: 'en', requested: matchId })
+  const { container, controller, onJoining } = mounted
+  await flushAsync()
+  const resume = buttonByText(container, 'Resume match')
+  expect(resume.closest('[hidden]')).toBeNull()
+  expect(resume.disabled).toBe(false)
+
+  presence.resolve(jsonResponse({}, 401))
+  await flushAsync()
+  expect(resume.closest('[hidden]')).not.toBeNull()
+  expect(container.textContent).toContain('No games saved on this device.')
+  fetchMatch.mockClear()
+
+  expect(controller.activate(resume)).toBe(true)
+  await flushAsync()
+  expect(fetchMatch).not.toHaveBeenCalled()
+  expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
 })
 
 it('retains a newly created game when the engine is still starting', async () => {
