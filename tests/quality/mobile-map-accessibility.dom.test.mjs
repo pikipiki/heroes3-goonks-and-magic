@@ -1,0 +1,88 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import {
+  installMobileEnv,
+  sampleMapState,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv({ language: 'fr' })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 390, 844)
+  setElementSize(root.querySelector('.mobile-top'), 390, 48)
+  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
+  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  vi.advanceTimersByTime(500)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  env.restore()
+  document.body.replaceChildren()
+})
+
+it('labels the English aerial view and restores hero centering after its receipt', () => {
+  const command = env.runtime._vcmiMobileCommand
+  const center = root.querySelector('[data-ui="center"]')
+  const previousLanguage = localeSession.language
+  try {
+    localeSession.language = 'en'
+    sendState({ ...sampleMapState, worldView: true }, env)
+    expect(center.textContent).toBe('🗺️ Normal view')
+    expect(center.getAttribute('aria-label')).toBe(
+      'Exit aerial view and return to hero',
+    )
+    command.mockClear()
+    center.click()
+    expect(command).toHaveBeenCalledExactlyOnceWith(87, 0, 0, 0, 0, 0)
+    sendState({ ...sampleMapState, worldView: false }, env)
+    expect(center.textContent).toBe('◎ Hero')
+    expect(center.getAttribute('aria-label')).toBe('Center on hero')
+  } finally {
+    localeSession.language = previousLanguage
+  }
+})
+
+it('leaves overview keys alone until the map has a drawable region', () => {
+  const overview = root.querySelector('#mobile-overview')
+  const pointer = env.runtime._vcmiMobilePointer
+  const keydown = (key) => {
+    const event = new KeyboardEvent('keydown', {
+      key,
+      bubbles: true,
+      cancelable: true,
+    })
+    overview.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  sendState({ mode: 'menu' }, env)
+  pointer.mockClear()
+  expect(keydown('ArrowRight')).toBe(false)
+
+  sendState({ ...sampleMapState, mapOverview: undefined }, env)
+  expect(keydown('Tab')).toBe(false)
+  expect(keydown('ArrowRight')).toBe(true)
+  expect(pointer).not.toHaveBeenCalled()
+
+  sendState(sampleMapState, env)
+  env.runFrame(2500)
+  expect(keydown('ArrowRight')).toBe(true)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(
+    expect.any(Number),
+    expect.any(Number),
+    5,
+  )
+})

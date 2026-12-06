@@ -165,3 +165,35 @@ it('ignores backdrop clicks and duplicate confirmations in prompts and cleans up
   await Promise.resolve()
   expect(connectedButton.isConnected).toBe(false)
 })
+
+it('releases each confirmation portal and restores focus before opening another', async () => {
+  const scene = document.createElement('main')
+  const opener = document.createElement('button')
+  opener.textContent = 'Manage army'
+  scene.append(opener)
+  document.body.append(scene)
+  opener.focus()
+
+  for (const response of ['Cancel', 'Confirm', 'Cancel']) {
+    const result = requestMaterialConfirmation({
+      container: scene,
+      title: 'Manage army',
+      message: 'Keep these changes?',
+      confirmLabel: 'Confirm',
+      cancelLabel: 'Cancel',
+    })
+    const dialog = scene.querySelector('[role="dialog"]')
+    expect(dialog.contains(document.activeElement)).toBe(true)
+    expect(scene.querySelectorAll('[data-ui-material-prompt]')).toHaveLength(1)
+
+    const action = [...dialog.querySelectorAll('button')].find(
+      (button) => button.textContent === response,
+    )
+    action.click()
+    expect(await result).toBe(response === 'Confirm')
+    expect(scene.querySelector('[data-ui-material-prompt]')).toBeNull()
+    expect(scene.querySelector('[role="dialog"]')).toBeNull()
+    expect(scene.querySelector('.MuiBackdrop-root')).toBeNull()
+    expect(document.activeElement).toBe(opener)
+  }
+})

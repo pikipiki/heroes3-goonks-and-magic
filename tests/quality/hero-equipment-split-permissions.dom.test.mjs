@@ -42,3 +42,45 @@ it.each([
   split().click()
   expect(quantity().value).toBe('4')
 })
+
+it('waits for the native army after splitting into a matching stack', () => {
+  const { panel, equipment, command } = setupArmyEquipment()
+  const ready = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [
+      {
+        id: 5,
+        slots: [
+          { id: 1, name: 'Piquier', count: 8 },
+          { id: 1, name: 'Piquier', count: 2 },
+        ],
+      },
+    ],
+  }
+  const slot = (index) => panel.querySelector(`[data-army-slot="${index}"]`)
+  equipment.update(ready)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  slot(0).click()
+  panel.querySelector('#hero-army-split').click()
+
+  const quantity = panel.querySelector('#hero-army-split-num')
+  quantity.value = '3'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  quantity.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(command).not.toHaveBeenCalled()
+  slot(1).click()
+
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
+  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')
+  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 2')
+  expect(panel.querySelector('#hero-army-split-num')).toBeNull()
+
+  const receipt = structuredClone(ready)
+  receipt.armies[0].slots[0].count = 5
+  receipt.armies[0].slots[1].count = 5
+  equipment.update(receipt)
+  expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 5')
+  expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 5')
+})
