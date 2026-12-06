@@ -107,3 +107,60 @@ it('preserves both saved games while deletion is retried and removes only the ac
     view.controller.dispose()
   }
 })
+
+it('removes the saved code after a late deletion receipt without updating the detached menu', async () => {
+  vi.useFakeTimers()
+  installDomStubs()
+  const savedGame = {
+    endpoint: defaultPool,
+    matchId,
+    token: shortCode,
+    name: 'Sunrise',
+    players: 2,
+  }
+  localStorage.setItem(storageKey, JSON.stringify([savedGame]))
+  const acknowledgement = Promise.withResolvers()
+  const requests = vi.fn((url, options) => {
+    if (options.method === 'DELETE') return acknowledgement.promise
+    return Promise.resolve(
+      String(url).includes('preview=1')
+        ? jsonResponse({
+            matchId,
+            players: 2,
+            connectedPlayers: 0,
+            computerPlayers: 0,
+            canDelete: true,
+            isHost: true,
+          })
+        : jsonResponse({ matchId, alertsEnabled: false }),
+    )
+  })
+  vi.stubGlobal('fetch', requests)
+
+  const view = mountHosted({ language: 'en', requested: matchId })
+  try {
+    await flushAsync()
+    const remove = buttonByText(view.container, 'Delete game from server')
+    const confirm = view.container.querySelector('[data-delete-confirm]')
+    expect(remove.disabled).toBe(false)
+    view.controller.activate(remove)
+    view.controller.activate(confirm)
+    expect(confirm.disabled).toBe(true)
+    expect(requests.mock.calls.at(-1)[1].method).toBe('DELETE')
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedGame])
+
+    view.controller.dispose()
+    view.container.remove()
+    requests.mockClear()
+    Element.prototype.scrollIntoView.mockClear()
+    acknowledgement.resolve(jsonResponse({}))
+    await flushAsync()
+
+    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([])
+    expect(view.container.isConnected).toBe(false)
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
+    expect(requests).not.toHaveBeenCalled()
+  } finally {
+    view.controller.dispose()
+  }
+})

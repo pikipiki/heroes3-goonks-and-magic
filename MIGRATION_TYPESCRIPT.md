@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 125 tests Vitest, 240 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 126 tests Vitest, 240 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **240 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 4 `work/browser-tests/*`). Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 533 lignes sur 533 et 1 765 branches sur 2 143. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **224 paires de la fiche du héros**, **64 paires de suppression d’une partie hébergée** et **64 paires du combat et du grimoire** concordent localement. L’inspection et le ciblage d’un sort passent sur le vrai paquet dans les deux navigateurs. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
 | Responsable actif | Codex, 6 décembre 2026, P01-03, P01-05, P01-09 et B00 |
-| Prochaine action | Reprendre les branches accessibles du salon et du runtime MUI. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47582487589) et [le workflow de `94d95c64`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47584190694) |
+| Prochaine action | Vérifier les comparaisons des alertes de tour et de la suppression d’une partie hébergée. Reprendre les branches accessibles du salon et du runtime MUI. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47582487589) |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
