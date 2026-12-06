@@ -3,10 +3,10 @@ import { setBattleOneClick } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+  openBattleSurface,
+  tapBattleCell,
+} from './mobile-battle-surface-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 const actor = { stackId: 7, id: 1, name: 'Archer', count: 10, x: 124, y: 238 }
 const destination = { hex: 56, x: 256, y: 238, reachable: true }
@@ -50,60 +50,10 @@ beforeEach(() => {
   vi.advanceTimersByTime(1000)
 })
 
-function openBattle(orientation, state) {
-  sendState({ mode: 'map', turn: true }, environment)
-  const portrait = orientation === 'portrait'
-  setElementSize(root, portrait ? 390 : 844, portrait ? 844 : 390)
-  const scene = root.querySelector('#mobile-scene')
-  const strategy = root.querySelector('#battle-strategic-scene')
-  setElementSize(scene, portrait ? 390 : 740, portrait ? 490 : 330, 48, 0)
-  setElementSize(strategy, 390, 271, 48, 0)
-  sendState(state, environment)
-  vi.advanceTimersByTime(450)
-  environment.runFrame(500)
-  environment.runFrame(520)
-  expect(root.dataset.battleLayout).toBe(portrait ? 'dual' : 'native')
-  environment.runtime._vcmiMobileCommand.mockClear()
-  environment.runtime._vcmiMobilePointer.mockClear()
-  return portrait ? strategy : scene
-}
-
-function tapCell(surface, cell) {
-  const [
-    ,
-    sourceX,
-    sourceY,
-    sourceWidth,
-    sourceHeight,
-    destinationX,
-    destinationY,
-    destinationWidth,
-    destinationHeight,
-  ] = surface
-    .getContext('2d')
-    .drawImage.mock.calls.findLast(([canvas]) => canvas === environment.canvas)
-  const viewport = surface.getBoundingClientRect()
-  for (const type of ['pointerdown', 'pointerup']) {
-    const pointer = new MouseEvent(type, {
-      bubbles: true,
-      clientX:
-        viewport.left +
-        destinationX +
-        ((cell.x - sourceX) * destinationWidth) / sourceWidth,
-      clientY:
-        viewport.top +
-        destinationY +
-        ((cell.y - sourceY) * destinationHeight) / sourceHeight,
-    })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    surface.dispatchEvent(pointer)
-  }
-}
-
 it.each(['portrait', 'landscape'])(
   'sends a single native move when the player confirms a preview in %s',
   (orientation) => {
-    const surface = openBattle(orientation, {
+    const surface = openBattleSurface(environment, root, orientation, {
       ...battle,
       battleCells: [{ ...destination, actionLabel: 'Move' }],
     })
@@ -111,7 +61,7 @@ it.each(['portrait', 'landscape'])(
     const move = () => root.querySelector('[data-ui="battle-action"]')
     expect(move().disabled).toBe(true)
 
-    tapCell(surface, destination)
+    tapBattleCell(environment, surface, destination)
     expect(
       environment.runtime._vcmiMobilePointer,
     ).toHaveBeenCalledExactlyOnceWith(destination.x, destination.y, 0)
@@ -135,7 +85,7 @@ it.each(['portrait', 'landscape'])(
 it.each(['portrait', 'landscape'])(
   'places a troop through the tactical control in %s',
   (orientation) => {
-    const surface = openBattle(orientation, {
+    const surface = openBattleSurface(environment, root, orientation, {
       ...battle,
       round: 0,
       tacticsMode: true,
@@ -147,7 +97,7 @@ it.each(['portrait', 'landscape'])(
     const place = () => root.querySelector('[data-ui="target"]')
     expect(place().disabled).toBe(true)
 
-    tapCell(surface, destination)
+    tapBattleCell(environment, surface, destination)
     expect(pointer).toHaveBeenCalledExactlyOnceWith(
       destination.x,
       destination.y,
@@ -170,21 +120,21 @@ it.each(['portrait', 'landscape'])(
     setBattleOneClick(true)
     try {
       const blocked = { hex: 58, x: 344, y: 238, reachable: false }
-      const surface = openBattle(orientation, {
+      const surface = openBattleSurface(environment, root, orientation, {
         ...battle,
         battleCells: [{ ...destination, actionLabel: 'Move' }, blocked],
       })
       const command = environment.runtime._vcmiMobileCommand
       const pointer = environment.runtime._vcmiMobilePointer
-      tapCell(surface, blocked)
+      tapBattleCell(environment, surface, blocked)
       expect(command).not.toHaveBeenCalled()
       expect(pointer).not.toHaveBeenCalled()
       expect(root.querySelector('.toast-mobile').textContent).toContain(
         'hors de portée ou bloquée',
       )
 
-      tapCell(surface, destination)
-      tapCell(surface, destination)
+      tapBattleCell(environment, surface, destination)
+      tapBattleCell(environment, surface, destination)
       expect(command).toHaveBeenCalledExactlyOnceWith(
         14,
         4,
@@ -226,7 +176,7 @@ it.each([
       siegeTarget: true,
       actionLabel: 'Attack',
     }
-    openBattle('landscape', {
+    openBattleSurface(environment, root, 'landscape', {
       ...battle,
       activeUnit,
       battleUnits: [activeUnit, enemy],
@@ -258,42 +208,91 @@ it.each([
   },
 )
 
-it('waits for the native actor to start or stop queued auto combat', () => {
-  const ready = {
-    ...battle,
-    autoCombat: false,
-    manualControl: true,
-    canAutoCombat: true,
+it.each([
+  ['fr', 'Attente de ton prochain tour'],
+  ['en', 'Waiting for your next turn'],
+])(
+  'waits for the native actor after stopping auto combat in %s',
+  (language, waitingHint) => {
+    localeSession.language = language
+    const ready = {
+      ...battle,
+      autoCombat: false,
+      manualControl: true,
+      canAutoCombat: true,
+    }
+    openBattleSurface(environment, root, 'landscape', {
+      ...ready,
+      canAct: false,
+      canAutoCombat: false,
+      canQueueAutoCombat: true,
+    })
+    const auto = () => root.querySelector('[data-ui="battle-auto"]')
+    const hint = () => root.querySelector('.battle-selection').textContent
+    const command = environment.runtime._vcmiMobileCommand
+
+    auto().click()
+    auto().click()
+    expect(command).not.toHaveBeenCalled()
+    expect(auto().getAttribute('aria-busy')).toBe('true')
+    expect(hint()).toContain('Autocombat dès que ta troupe peut jouer')
+
+    sendState(ready, environment)
+    expect(command).toHaveBeenCalledExactlyOnceWith(44, 1, 0, 0, 0, 0)
+    sendState({ ...ready, autoCombat: true }, environment)
+    expect(auto().getAttribute('aria-busy')).toBe('false')
+    expect(auto().getAttribute('aria-pressed')).toBe('true')
+
+    auto().click()
+    expect(command).toHaveBeenLastCalledWith(44, 0, 0, 0, 0, 0)
+    sendState({ ...ready, manualControl: false, canAct: false }, environment)
+    expect(auto().getAttribute('aria-busy')).toBe('false')
+    expect(hint()).toContain(waitingHint)
+    expect(root.querySelector('[data-ui="wait"]').disabled).toBe(true)
+    sendState(ready, environment)
+    expect(root.querySelector('[data-ui="wait"]').disabled).toBe(false)
+    expect(command).toHaveBeenCalledTimes(2)
+  },
+)
+
+it('refuses an unreachable enemy before submitting a valid attack', () => {
+  const enemy = {
+    stackId: 8,
+    name: 'Pikeman',
+    count: 10,
+    x: 344,
+    y: 238,
+    enemy: true,
   }
-  openBattle('landscape', {
-    ...ready,
-    canAct: false,
-    canAutoCombat: false,
-    canQueueAutoCombat: true,
-  })
-  const auto = () => root.querySelector('[data-ui="battle-auto"]')
-  const hint = () => root.querySelector('.battle-selection').textContent
-  const command = environment.runtime._vcmiMobileCommand
-
-  auto().click()
-  auto().click()
+  const waitingBattle = {
+    ...battle,
+    battleUnits: [actor, { ...enemy, canShootAt: false, canMeleeAt: false }],
+  }
+  const surface = openBattleSurface(
+    environment,
+    root,
+    'landscape',
+    waitingBattle,
+  )
+  const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
+    environment.runtime
+  tapBattleCell(environment, surface, enemy)
+  expect(root.querySelector('.toast-mobile').textContent).toContain(
+    'Target out of range',
+  )
   expect(command).not.toHaveBeenCalled()
-  expect(auto().getAttribute('aria-busy')).toBe('true')
-  expect(hint()).toContain('Autocombat dès que ta troupe peut jouer')
+  expect(pointer).not.toHaveBeenCalled()
 
-  sendState(ready, environment)
-  expect(command).toHaveBeenCalledExactlyOnceWith(44, 1, 0, 0, 0, 0)
-  sendState({ ...ready, autoCombat: true }, environment)
-  expect(auto().getAttribute('aria-busy')).toBe('false')
-  expect(auto().getAttribute('aria-pressed')).toBe('true')
-
-  auto().click()
-  expect(command).toHaveBeenLastCalledWith(44, 0, 0, 0, 0, 0)
-  sendState({ ...ready, manualControl: false, canAct: false }, environment)
-  expect(auto().getAttribute('aria-busy')).toBe('false')
-  expect(hint()).toContain('Attente de ton prochain tour')
-  expect(root.querySelector('[data-ui="wait"]').disabled).toBe(true)
-  sendState(ready, environment)
-  expect(root.querySelector('[data-ui="wait"]').disabled).toBe(false)
-  expect(command).toHaveBeenCalledTimes(2)
+  const enemyCell = { hex: 58, x: enemy.x, y: enemy.y, actionLabel: 'Attack' }
+  sendState(
+    {
+      ...waitingBattle,
+      battleUnits: [actor, { ...enemy, canMeleeAt: true }],
+      battleCells: [enemyCell],
+    },
+    environment,
+  )
+  environment.runFrame(550)
+  tapBattleCell(environment, surface, enemy)
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, enemyCell.hex, 0, 0, 0)
 })

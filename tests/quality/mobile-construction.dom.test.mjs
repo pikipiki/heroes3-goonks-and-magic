@@ -50,11 +50,12 @@ const adibou = {
 }
 const royalAdibou = { ...adibou, id: 191, rank: 1, name: 'Adibou royal' }
 
-async function openConstruction(townId) {
+async function openConstruction(townId, overrides = {}) {
   const town = sampleTownState({
     armyTownId: townId,
     openTownHall: true,
     buildings: [building],
+    ...overrides,
   })
   sendState(town, env)
   await vi.advanceTimersByTimeAsync(1600)
@@ -102,6 +103,54 @@ it('leaves the construction list usable when the confirmation arrives after expi
     /^(Construire|Build)$/,
   )
   root.querySelector('[data-ui="close-sheet"]').click()
+})
+
+it('clears the new building only when the player taps its position in the classic town', async () => {
+  const scene = root.querySelector('#mobile-scene')
+  setElementSize(root, 844, 390)
+  setElementSize(scene, 800, 374, 48, 0)
+  scene.setPointerCapture = vi.fn()
+  try {
+    const town = await openConstruction(25, { townFaction: undefined })
+    const result = {
+      ...town,
+      buildings: [{ ...built, rect: { x: 320, y: 120, w: 60, h: 60 } }],
+    }
+    sendState(result, env)
+    await vi.advanceTimersByTimeAsync(450)
+    env.runFrame(500)
+    const pointer = env.runtime._vcmiMobilePointer
+    pointer.mockClear()
+
+    for (const [horizontal, vertical] of [
+      [300, 150],
+      [400, 150],
+      [350, 100],
+      [350, 200],
+      [350, 150],
+    ]) {
+      for (const type of ['pointerdown', 'pointerup']) {
+        const event = new MouseEvent(type, {
+          bubbles: true,
+          clientX: horizontal,
+          clientY: vertical + 48,
+        })
+        Object.defineProperty(event, 'pointerId', { value: 1 })
+        scene.dispatchEvent(event)
+      }
+      expect(pointer).toHaveBeenLastCalledWith(horizontal, vertical, 1)
+      sendState(result, env)
+      await vi.advanceTimersByTimeAsync(1600)
+      expect(root.dataset.sheet).toBe(
+        horizontal === 350 && vertical === 150 ? 'build' : undefined,
+      )
+    }
+    expect(pointer).toHaveBeenCalledTimes(5)
+    root.querySelector('[data-ui="close-sheet"]').click()
+  } finally {
+    setElementSize(root, 390, 844)
+    setElementSize(scene, 390, 620, 48, 0)
+  }
 })
 
 it('routes locked Royal Adibou to its dwelling and returns to the selected card', async () => {

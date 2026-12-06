@@ -52,7 +52,12 @@ async function openSavedGame(page, french, alertsEnabled) {
   await menu
     .getByRole('button', { name: french ? 'Mes parties (1)' : 'My games (1)' })
     .press('Enter')
-  await menu.locator(`[data-saved-id="${savedGame.matchId}"]`).press('Enter')
+  await menu
+    .locator(`[data-saved-id="${savedGame.matchId}"]`)
+    .filter({
+      hasText: french ? '0/2 joueurs connectés' : '0/2 players connected',
+    })
+    .press('Enter')
   return menu
 }
 
