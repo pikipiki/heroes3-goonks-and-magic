@@ -185,3 +185,52 @@ it('does not turn a cancelled two-finger gesture into a map drag', () => {
     4,
   )
 })
+
+it('cancels the map contact when the canvas collapses before release', () => {
+  sendState({ mode: 'menu' }, environment)
+  setElementSize(scene, 390, 620, 48, 0)
+  const baseRect = scene.getBoundingClientRect
+  let renderedHeight = 0.75
+  scene.getBoundingClientRect = () => ({
+    ...baseRect(),
+    top: 223.75,
+    height: renderedHeight,
+    bottom: 223.75 + renderedHeight,
+  })
+  try {
+    sendState({ ...sampleMapState, hasPath: false }, environment)
+    environment.runFrame(500)
+    const pointer = environment.runtime._vcmiMobilePointer
+    const pan = environment.runtime._vcmiMobilePan
+    pointer.mockClear()
+    pan.mockClear()
+    scene.setPointerCapture.mockClear()
+
+    renderedHeight = 0
+    sendPointer('pointerdown', 10)
+    expect(scene.setPointerCapture).not.toHaveBeenCalled()
+    renderedHeight = 0.75
+    sendPointer('pointerdown', 21)
+    expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(21)
+    renderedHeight = 0
+    sendPointer('pointermove', 21)
+    renderedHeight = 0.75
+    sendPointer('pointerup', 21)
+
+    environment.runFrame(515)
+    sendPointer('pointerdown', 33)
+    renderedHeight = 0
+    sendPointer('pointerup', 33)
+
+    expect(pointer).not.toHaveBeenCalled()
+    expect(pan).not.toHaveBeenCalled()
+  } finally {
+    scene.getBoundingClientRect = baseRect
+  }
+  environment.runFrame(520)
+  sendPointer('pointerdown', 42)
+  sendPointer('pointerup', 42)
+  expect(
+    environment.runtime._vcmiMobilePointer,
+  ).toHaveBeenCalledExactlyOnceWith(expect.any(Number), expect.any(Number), 4)
+})

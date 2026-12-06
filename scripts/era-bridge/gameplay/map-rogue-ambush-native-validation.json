@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "34e5a50b0618ac2d6fded1d3695ff10cd3b109cf50c86953da898e571a89b2dc",
+    "web/mobile.mjs": "eb5c3ce55a3405741af17c1d9047c80a906e6fa511634e0ce2ccc9298bcca109",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1838,7 +1838,7 @@
     }
   },
   "muiRefAdapterRevalidation": {
-    "scope": "Use Material UI’s supplied ref adapter when bridging the native dialog to its container and paper.",
+    "scope": "Use Material UI\u2019s supplied ref adapter when bridging the native dialog to its container and paper.",
     "source": "src/ui/runtime.mjs",
     "previousSourceSha256": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
     "sourceSha256": "9646de5eb7bbcd46a9d3313706f1e70c99783a97f359a3b9d96dfd3db782949c",
@@ -2178,5 +2178,16 @@
     "browserGestureSequences": 32,
     "wogStabilityCases": 48,
     "result": "The two tracked contacts keep their pinch; a third contact cannot issue a tile action. The strict ERA replay preserves the previous result."
+  },
+  "collapsedCanvasRevalidation": {
+    "date": "2026-12-06",
+    "source": "web/mobile.mjs",
+    "previousSha256": "34e5a50b0618ac2d6fded1d3695ff10cd3b109cf50c86953da898e571a89b2dc",
+    "sha256": "eb5c3ce55a3405741af17c1d9047c80a906e6fa511634e0ce2ccc9298bcca109",
+    "nativeResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+    "visualPairs": 128,
+    "browserGestureSequences": 32,
+    "wogStabilityCases": 48,
+    "result": "A contact cancelled by a collapsed canvas cannot issue a stale tile action. The strict ERA replay preserves the previous result."
   }
 }
