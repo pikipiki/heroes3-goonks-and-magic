@@ -453,5 +453,17 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "heroArmyRetentionRevalidation": {
+    "scope": "Restore the active inventory scroll and use the existing selected stack when the split control is shown.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "86e2ff9895212d0dfaf5e19ff82864c3666a2b6568fc8ce309809aa01a20d92b",
+    "sourceSha256": "60e54447dd401c2723a9eee95d5eb832e5562e80c65233cfc85b194fa01dd378",
+    "visualComparisons": 96,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }

@@ -195,6 +195,49 @@ it('drops the selected portrait when a target disappears from the native roster'
   expect(detail.drawImage).not.toHaveBeenCalled()
 })
 
+it('uses the allied creature data when the active unit arrives without a stack identifier', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  const battle = buildRichBattleState()
+  const [friend, opponent] = battle.battleUnits
+  const ally = { ...friend, count: undefined }
+  const enemy = { ...opponent, id: ally.id, attack: 23 }
+  const active = { id: ally.id, name: ally.name }
+
+  sendState(
+    {
+      ...battle,
+      round: undefined,
+      canAct: false,
+      activeUnit: null,
+      activeStack: undefined,
+      battleUnits: undefined,
+    },
+    env,
+  )
+  expect(root.querySelector('.battle-turn').textContent).toBe(
+    'Préparation du combat',
+  )
+  expect(root.querySelector('.battle-selection').textContent).toMatch(/^Tour 1/)
+
+  sendState(
+    {
+      ...battle,
+      activeUnit: active,
+      battleUnits: [enemy, ally],
+      targetUnit: enemy,
+    },
+    env,
+  )
+  expect(root.querySelector('.battle-turn').textContent).toBe(ally.name)
+  expect(root.querySelector('.battle-unit-sub').textContent).toBe('10/10 PV')
+  expect(
+    root.querySelector('.battle-unit-stats [title="Attaque"]').textContent,
+  ).toBe('⚔️ 6')
+  expect(root.querySelector('.scene-hint').textContent).toContain(
+    'Gobelin × 15 — Confirme ton action.',
+  )
+})
+
 it('keeps combat framed and submits no order during a two-finger gesture', () => {
   sendState({ mode: 'map', turn: true }, env)
   sendState(buildRichBattleState(), env)

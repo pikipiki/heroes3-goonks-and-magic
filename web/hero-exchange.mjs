@@ -175,9 +175,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
     return btn;
    };
    const menuItems=[];
-   if(troops&&item?.name)menuItems.push(makeMenuItem(fr?'Fiche':'Details',{'data-exchange-details':'','data-exchange-focus':'details'},'',!!pending));
+   menuItems.push(makeMenuItem(fr?'Fiche':'Details',{'data-exchange-details':'','data-exchange-focus':'details'},'',!!pending));
    if(canSplit)menuItems.push(makeMenuItem(fr?'Scinder':'Split',{'data-exchange-split':'','data-exchange-focus':'split'},'',!!pending));
-   if(troops&&item?.name&&heroes[source.side]?.owned)menuItems.push(makeMenuItem(fr?'Faire partir':'Dismiss',{'data-exchange-dismiss':'','data-exchange-focus':'dismiss'},'danger',!canDismiss||!!pending));
+   if(heroes[source.side]?.owned)menuItems.push(makeMenuItem(fr?'Faire partir':'Dismiss',{'data-exchange-dismiss':'','data-exchange-focus':'dismiss'},'danger',!canDismiss||!!pending));
    actionsMenu=createPopupMenu({anchor:actionsBtn,container:panel,placement:'top-end',className:'exchange-actions-menu',label:()=>fr?'Actions sur la troupe':'Unit actions'});
    actionsMenu.setItems(menuItems);
    actionsMenu.list.addEventListener('click',event=>{const b=event.target.closest('button');if(b){event.stopPropagation();handleButton(b);}});
@@ -226,12 +226,10 @@ export function createHeroExchange({root,command,refresh,portrait}){
   }
   if(button.disabled||closing)return;
   if(button.hasAttribute('data-exchange-split')){
-   splitMode=!splitMode;
+   splitMode=true;
    const selected=itemAt(source);
-   if(splitMode&&selected){
-    const max=destination?maximum(selected,destination.side,itemAt(destination)):Math.max(1,selected.count-(tab==='troops'&&mustKeepOne(heroes[source.side])?1:0));
-    if(quantity<1||quantity>=max)quantity=Math.max(1,Math.floor(max/2));
-   }
+   const max=Math.max(1,selected.count-(mustKeepOne(heroes[source.side])?1:0));
+   if(quantity<1||quantity>=max)quantity=Math.max(1,Math.floor(max/2));
    render();
    return;
   }

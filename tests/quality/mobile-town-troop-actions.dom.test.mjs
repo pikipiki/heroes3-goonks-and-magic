@@ -64,3 +64,53 @@ it('opens garrison troop management and makes inspection a separate native comma
   menuAction('Fiche').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 8, 0, 0, 0, 0)
 })
+
+it('waits for the garrison roster and reconciles a split without replacing its controls', () => {
+  const command = environment.runtime._vcmiMobileCommand
+  const town = { mode: 'town', turn: true, armyTownId: 7 }
+  sendState({ mode: 'map', turn: true }, environment)
+  vi.advanceTimersByTime(600)
+  sendState(town, environment)
+
+  mobile.querySelector('[data-ui="army"]').click()
+  const body = mobile.querySelector('.sheet-body')
+  const slot = (number) =>
+    body.querySelector(`[data-army="8"][data-slot="${number}"]`)
+  expect(slot(0)).toBeNull()
+  expect(body.querySelector('.army-absent')).not.toBeNull()
+  expect(body.querySelector('.ui-overflow-trigger').disabled).toBe(true)
+  command.mockClear()
+
+  const pikeman = { id: 0, name: 'Piquier', count: 8 }
+  const garrison = { id: 8, name: 'Garnison', slots: [pikeman] }
+  sendState({ ...town, armies: [garrison] }, environment)
+  const originalSlot = slot(1)
+  slot(0).click()
+  body.querySelector('#army-split').click()
+  expect(
+    body.querySelector('[aria-label="Nombre de créatures à séparer"]').value,
+  ).toBe('4')
+  originalSlot.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(11, 8, 0, 8, 1, 4)
+  expect(mobile.querySelector('.mobile-sheet').getAttribute('aria-busy')).toBe(
+    'true',
+  )
+
+  const split = { ...pikeman, count: 4 }
+  sendState(
+    { ...town, armies: [{ ...garrison, slots: [split, split] }] },
+    environment,
+  )
+  expect(slot(1)).toBe(originalSlot)
+  expect(originalSlot.getAttribute('aria-label')).toContain('Piquier, 4')
+  expect(document.activeElement).toBe(originalSlot)
+  expect(mobile.querySelector('.mobile-sheet').hasAttribute('aria-busy')).toBe(
+    false,
+  )
+
+  sendState(town, environment)
+  expect(slot(0)).toBeNull()
+  expect(originalSlot.isConnected).toBe(false)
+  expect(body.querySelector('.ui-overflow-trigger').disabled).toBe(true)
+  expect(command).toHaveBeenCalledTimes(1)
+})

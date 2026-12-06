@@ -7,6 +7,8 @@ function createCanvas2DContext(canvas) {
     save: vi.fn(),
     restore: vi.fn(),
     setTransform: vi.fn(),
+    transform: vi.fn(),
+    getTransform: () => ({ a: 1, d: 1 }),
     clearRect: vi.fn(),
     drawImage: vi.fn(),
     fillRect: vi.fn(),

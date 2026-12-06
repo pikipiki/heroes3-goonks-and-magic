@@ -69,6 +69,32 @@ it('waits for the destination receipt after the engine updates the waiting army 
   expect(command.mock.calls).toEqual([[94, 0, 0, 0, 6, pikemen(6).id], [1]])
 })
 
+it('keeps the French actions disabled while the receiving slot is rearranged', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const recipient = state.heroExchange.heroes[1]
+  const { click, command, exchange, select, slot } = mountExchange(state)
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, pikemen(6).id)
+
+  recipient.army.slots[0] = { id: 8, name: 'Archer', count: 2 }
+  exchange.update(state)
+  const actions = select('[data-exchange-actions]')
+  expect(actions.textContent).toBe('Transfert en cours…')
+  expect(actions.disabled).toBe(true)
+  actions.click()
+  expect(command).toHaveBeenCalledTimes(1)
+
+  recipient.army.slots[0] = pikemen(7)
+  exchange.update(state)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfert terminé.',
+  )
+  expect(select('[data-exchange-actions]')).toBeNull()
+  expect(select('[data-exchange-close]').disabled).toBe(false)
+})
+
 it('blocks inspection while the receiving slot changes during an outstanding transfer', () => {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
   const [waiting, recipient] = state.heroExchange.heroes

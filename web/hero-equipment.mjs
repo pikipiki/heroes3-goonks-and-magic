@@ -121,7 +121,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
     <button type="button" data-hero-split-delta="1">+</button>`);
   }
   const quantity=splitEditor.querySelector('input');
-  quantity.max=String(selectedUnit?selectedUnit.count-1:1);quantity.value=String(splitAmount);
+  quantity.max=String(selectedUnit.count-1);quantity.value=String(splitAmount);
  }
  function render(){
   const prevInventory=panel.dataset.inventory;
@@ -129,7 +129,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const navScrollLeft=panel.querySelector('.hero-bag-tabs')?.scrollLeft||0;
   const rebalanceFocused=panel.querySelector('[data-hero-source-rebalance]')===document.activeElement;
   let focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
-  if(grid)scrollPositions[prevInventory||tab]=grid.scrollTop;
+  if(grid)scrollPositions[prevInventory]=grid.scrollTop;
   panel.dataset.inventory=tab;
   const hero=state.heroWindow||{},picked=hero.picked,items=slots(),item=items.find(a=>a.slot===selected);
   panel.dataset.artifactSelected=String(!!item?.name||!!picked);
@@ -151,7 +151,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const slotsContainer=isArmy&&prevInventory==='army'?panel.querySelector('.hero-army-slots'):null;
   const nextSlots=isArmy?Array.from({length:7},(_,i)=>armySlots[i]||null):null;
   if(slotsContainer&&panel._armyHeroId===hero.id&&panel._armyLang===fr&&panel._armyOwned===owned){
-   const prevSlots=panel._armyPrevSlots||[];
+   const prevSlots=panel._armyPrevSlots;
    let needsPaint=false;
    for(let slot=0;slot<7;slot++){
     const unit=nextSlots[slot],prev=prevSlots[slot]||null;
