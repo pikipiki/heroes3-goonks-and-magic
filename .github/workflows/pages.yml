@@ -432,6 +432,9 @@ jobs:
           UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/session-recovery-e2e.mjs
           TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/tavern-army-details-native-e2e.mjs
+          mkdir -p "$RUNNER_TEMP/hero-army-details-native"
+          BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/hero-army-details-native-e2e.mjs
+          BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/hero-army-details-native-e2e.mjs
           TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/hero-spellbook-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/hero-spellbook-native-e2e.mjs
           BROWSER=chromium node work/browser-tests/town-construction-native-e2e.mjs
@@ -468,6 +471,13 @@ jobs:
         with:
           name: troop-deployment-native-checks
           path: ${{ runner.temp }}/troop-deployment-native
+          if-no-files-found: ignore
+      - name: Upload native hero army inspection captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-army-details-native
+          path: ${{ runner.temp }}/hero-army-details-native
           if-no-files-found: ignore
       - name: Upload native troop equipment checks
         if: ${{ !cancelled() }}
