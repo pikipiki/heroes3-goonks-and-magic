@@ -103,13 +103,10 @@ it('validates names and gives control back on a new login snapshot from WASM', (
   document.body.append(root)
   const commands = []
   const login = createOnlineLogin(root, (...args) => commands.push(args))
-  const panel = play.querySelector('.online-login')
-  const form = panel.querySelector('form')
-  const input = panel.querySelector('[data-online-name]')
 
   expect(login.active).toBe(false)
+  expect(play.querySelector('.online-login')).toBeNull()
   window.dispatchEvent(new Event('goonk-language'))
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
 
   localeSession.language = 'fr'
   const readyState = {
@@ -119,13 +116,18 @@ it('validates names and gives control back on a new login snapshot from WASM', (
   }
   login.update(readyState)
   expect(login.active).toBe(true)
+  const panel = play.querySelector('.online-login')
+  const form = panel.querySelector('form')
+  const input = panel.querySelector('[data-online-name]')
+  input.click()
+  expect(commands).toEqual([])
   panel.querySelector('[data-close]').click()
   expect(commands).toEqual([[76]])
 
   input.value = 'ab'
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
   input.value = 'Hero1234'
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
 
   const heap = new Uint8Array(256)
   const calls = []
@@ -135,13 +137,13 @@ it('validates names and gives control back on a new login snapshot from WASM', (
     _free: vi.fn(),
     _vcmiOnlineLogin: (...args) => calls.push(args),
   }
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
   expect(calls).toEqual([])
 
   window.Module._malloc.mockReturnValue(32)
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
   expect(calls).toEqual([[32, 8]])
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
 
   localeSession.language = 'en'
   window.dispatchEvent(new Event('goonk-language'))
@@ -158,9 +160,23 @@ it('validates names and gives control back on a new login snapshot from WASM', (
   )
 
   login.update({ mode: 'online-login', onlineHasAccount: true })
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  expect(panel.querySelector('[data-online-name]')).toBeNull()
+  panel
+    .querySelector('form')
+    .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
   login.update({ mode: 'map' })
   expect(login.active).toBe(false)
+  expect(panel.isConnected).toBe(false)
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+  expect(calls).toEqual([
+    [32, 8],
+    [32, 0],
+  ])
+  login.update(readyState)
+  const nextInput = play.querySelector('[data-online-name]')
+  expect(nextInput).not.toBe(input)
+  expect(nextInput.value).toBe('Hero1234')
+  login.update({ mode: 'map' })
 })
 
 it('translates phrases, protects localized names, swaps HP/PV and observes DOM mutations', async () => {

@@ -38,3 +38,36 @@ export async function assertOnlineLoginScreen(page, screen, language) {
     assert.match(await panel.locator('[role=status]').innerText(), /503/)
   }
 }
+
+export async function assertOnlineLoginRemount(page, state) {
+  const panel = page.locator('.online-login')
+  const playerName = panel.locator('[data-online-name]')
+  await playerName.fill('Player123')
+  await page.evaluate((current) => {
+    dispatchEvent(
+      new CustomEvent('goonk-state', {
+        detail: { ...current, onlineHasAccount: true, onlineStatus: '' },
+      }),
+    )
+  }, state)
+  await playerName.waitFor({ state: 'detached' })
+  const previousClose = await panel
+    .locator('header [data-close]')
+    .elementHandle()
+  await page.evaluate(() => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: { mode: 'menu' } }))
+  })
+  await panel.waitFor({ state: 'detached' })
+  await previousClose.evaluate((button) => {
+    const callsBefore = window.calls.length
+    button.click()
+    if (window.calls.length !== callsBefore)
+      throw new Error('Removed login button sent an engine command')
+  })
+  await page.evaluate((current) => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: current }))
+  }, state)
+  await playerName.waitFor({ state: 'visible' })
+  assert.equal(await panel.count(), 1)
+  assert.equal(await playerName.inputValue(), 'Player123')
+}

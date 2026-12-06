@@ -1238,31 +1238,31 @@
         "actions",
         "feedback"
       ],
-      "sourceSHA256": "445b0211984cb9852675da8ed504dba6945490e9488e7af361f1d48805b5b9c5",
+      "sourceSHA256": "7ef9e3184e1996ba9dc51ada2eb08df1f21b82ea16272aead056c1295e2dbb24",
       "evidence": [
         {
           "line": 6,
           "excerpt": "export function guardOnlineNameKeyboard(window) {"
         },
         {
-          "line": 33,
+          "line": 48,
+          "excerpt": "? '<label><span></span><input name=\"player-name\" data-online-name type=\"text\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"none\" spellcheck=\"false\" aria-describedby=\"online"
+        },
+        {
+          "line": 50,
+          "excerpt": "return `<form class=\"ui-screen-layout\"><header><h2>Connexion</h2><button type=\"button\" data-close aria-label=\"Back\">✕</button></header>"
+        },
+        {
+          "line": 52,
+          "excerpt": "${nameMarkup}<p role=\"status\" aria-live=\"polite\"></p></div><footer class=\"ui-action-dock\"><button type=\"submit\" class=\"primary\"></button></footer></form>`"
+        },
+        {
+          "line": 85,
           "excerpt": "export function createOnlineLogin(root, command) {"
         },
         {
-          "line": 34,
-          "excerpt": "const panel = document.createElement('section');"
-        },
-        {
-          "line": 37,
-          "excerpt": "renderMarkup(panel,`<form class=\"ui-screen-layout\"><header><h2>Connexion</h2><button type=\"button\" data-close aria-label=\"Back\">✕</button></header>"
-        },
-        {
-          "line": 39,
-          "excerpt": "<label><span></span><input name=\"player-name\" data-online-name type=\"text\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"none\" spellcheck=\"false\" aria-describedby=\"online-na"
-        },
-        {
-          "line": 40,
-          "excerpt": "<p role=\"status\" aria-live=\"polite\"></p></div><footer class=\"ui-action-dock\"><button type=\"submit\" class=\"primary\"></button></footer></form>`);"
+          "line": 87,
+          "excerpt": "const panel = document.createElement('section')"
         }
       ],
       "review": "source-reviewed"

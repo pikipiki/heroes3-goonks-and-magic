@@ -3733,11 +3733,6 @@
       "count": 1
     }
   },
-  "web/online-login.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 3
-    }
-  },
   "web/progression-choices.mjs": {
     "goonk/no-hidden-native-ui": {
       "count": 3
