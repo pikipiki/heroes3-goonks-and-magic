@@ -57,3 +57,26 @@ it('routes commander choices and closing to the native engine across view change
   panel.querySelector('[data-dialog-confirm]').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })
+
+it('closes the classic commander with the mobile back command only once', () => {
+  const command = env.runtime._vcmiMobileCommand
+  sendState({ mode: 'map', turn: true }, env)
+  sendState(
+    {
+      mode: 'dialog',
+      dialogKind: 'commander',
+      dialogPresentation: { title: 'Commander', choices: [] },
+    },
+    env,
+  )
+  const root = document.querySelector('#mobile-app')
+  root.querySelector('[data-dialog-classic]').click()
+  const classicBack = root.querySelector('[data-ui="presentation-back"]')
+  expect(classicBack.disabled).toBe(false)
+  command.mockClear()
+  classicBack.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
+
+  sendState({ mode: 'hero', turn: true, heroWindow: { id: 8 } }, env)
+  expect(root.querySelector('[data-ui="presentation-back"]')).toBeNull()
+})

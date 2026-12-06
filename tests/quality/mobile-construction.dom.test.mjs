@@ -92,3 +92,54 @@ it('leaves the construction list usable when the confirmation arrives after expi
   )
   root.querySelector('[data-ui="close-sheet"]').click()
 })
+
+it('routes locked Royal Adibou to its dwelling and returns to the selected card', async () => {
+  const royalNest = {
+    ...building,
+    id: 151,
+    key: 'goonk:dwellingUpLvl8',
+    name: 'Nid royal d’Adibou',
+    cost: [0, 15, 0, 15, 15, 15, 15000],
+  }
+  const adibou = {
+    id: 190,
+    level: 7,
+    rank: 0,
+    name: 'Adibou',
+    built: true,
+    count: 2,
+    cost: [0, 0, 0, 0, 0, 0, 3500],
+  }
+  const royal = {
+    ...adibou,
+    id: 191,
+    rank: 1,
+    name: 'Adibou royal',
+    built: false,
+    requiredBuildingId: royalNest.id,
+  }
+  const hall = sampleTownState({
+    mode: 'fort',
+    buildings: [royalNest],
+    fortFamilies: [{ level: 7, count: 2, variants: [adibou, royal] }],
+  })
+  const command = env.runtime._vcmiMobileCommand
+  sendState(hall, env)
+  root.querySelector('[data-family-select="191"]').click()
+  command.mockClear()
+  const unlock = root.querySelector('[data-hall-build]')
+  expect(unlock.hidden).toBe(false)
+  unlock.click()
+  await vi.advanceTimersByTimeAsync(1600)
+  expect(root.dataset.sheet).toBe('build')
+  expect(root.querySelector('.building-detail h3').textContent).toBe(
+    royalNest.name,
+  )
+  expect(command.mock.calls.some(([code]) => code === 8)).toBe(false)
+  root.querySelector('[data-ui="close-sheet"]').click()
+  env.runFrame()
+  const card = root.querySelector('[data-family-select="191"]')
+  expect(root.dataset.sheet).toBeUndefined()
+  expect(card.getAttribute('aria-pressed')).toBe('true')
+  expect(document.activeElement).toBe(card)
+})
