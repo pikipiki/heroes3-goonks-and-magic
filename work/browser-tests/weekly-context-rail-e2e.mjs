@@ -162,6 +162,35 @@ async function verifyRoster(page, viewport, language, browserName) {
   )
 }
 
+async function verifyCalendarRemount(page) {
+  const calendar = page.locator('.mobile-calendar')
+  const previous = await calendar.elementHandle()
+  await page.evaluate((currentState) => {
+    dispatchEvent(
+      new CustomEvent('goonk-state', {
+        detail: { ...currentState, day: 0 },
+      }),
+    )
+  }, state)
+  await calendar.waitFor({ state: 'detached' })
+  await previous.evaluate((button) => button.click())
+  await page.evaluate((currentState) => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: currentState }))
+  }, state)
+  await calendar.waitFor({ state: 'visible' })
+  assert.equal(await calendar.count(), 1)
+  assert.equal(await previous.evaluate((button) => button.isConnected), false)
+  assert.equal(await calendar.getAttribute('aria-expanded'), 'false')
+  assert.deepEqual(
+    await page.evaluate(() =>
+      window.calls
+        .filter(([command]) => command === 88)
+        .map(([, argument]) => argument),
+    ),
+    [1, 0],
+  )
+}
+
 async function verifyIsolatedRoster(engine, browserName, language, viewport) {
   const browser = await engine.launch({ headless: true })
   try {
@@ -173,6 +202,7 @@ async function verifyIsolatedRoster(engine, browserName, language, viewport) {
     page.on('pageerror', (error) => errors.push(error.message))
     await routeFixture(page)
     await verifyRoster(page, viewport, language, browserName)
+    await verifyCalendarRemount(page)
     assert.deepEqual(errors, [])
   } catch (error) {
     throw new Error(
@@ -192,6 +222,6 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
     }
   }
   console.log(
-    `PASS ${browserName}: weekly roster layout and native open/close in FR and EN`,
+    `PASS ${browserName}: weekly roster layout, open/close and calendar remount in FR and EN`,
   )
 }

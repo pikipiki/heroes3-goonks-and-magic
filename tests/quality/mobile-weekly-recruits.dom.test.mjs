@@ -75,7 +75,7 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
 })
 
 it('preserves the town selection sheet when the forecast shortcut is activated', () => {
-  sendState(sampleMapState, environment)
+  sendState({ ...sampleMapState, day: 3 }, environment)
   const command = environment.runtime._vcmiMobileCommand
   const calendar = app.querySelector('.mobile-calendar')
   const towns = app.querySelector('[data-ui="towns"]')

@@ -2890,27 +2890,31 @@
         "calendar",
         "resources"
       ],
-      "sourceSHA256": "3682c7847de2bddf82ebf808076432c980d29bdbb053be2d4ae53ee3993c6c7e",
+      "sourceSHA256": "0a76340facf3d94f7ab741185dd1a5e540b43a72a8bc7e13e09484c6127df432",
       "evidence": [
         {
-          "line": 4,
-          "excerpt": "export function gameDate(day){"
+          "line": 3,
+          "excerpt": "export function gameDate(day) {"
         },
         {
-          "line": 10,
-          "excerpt": "export function createGameCalendar(root){"
-        },
-        {
-          "line": 12,
-          "excerpt": "const date=document.createElement('span'),next=document.createElement('span');"
-        },
-        {
-          "line": 13,
-          "excerpt": "const compactDate=document.createElement('span'),cue=document.createElement('span');"
+          "line": 17,
+          "excerpt": "const date = document.createElement('span')"
         },
         {
           "line": 18,
-          "excerpt": "const location=document.createElement('span');location.className='calendar-location';"
+          "excerpt": "const compactDate = document.createElement('span'),"
+        },
+        {
+          "line": 19,
+          "excerpt": "cue = document.createElement('span')"
+        },
+        {
+          "line": 28,
+          "excerpt": "const location = document.createElement('span')"
+        },
+        {
+          "line": 35,
+          "excerpt": "export function createGameCalendar(root) {"
         }
       ],
       "review": "source-reviewed"
