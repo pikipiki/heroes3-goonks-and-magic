@@ -176,3 +176,79 @@ it('drops a queued defence on spell cancellation timeout and lets the player ret
   expect(command).toHaveBeenCalledTimes(3)
   expect(command).toHaveBeenLastCalledWith(13, 7, 2, 0, 0, 0)
 })
+
+it('blocks a stale spell target and accepts a new legal target from the picker', async () => {
+  sendState({ mode: 'map', turn: true }, environment)
+  vi.advanceTimersByTime(1000)
+  const ally = { stackId: 7, id: 2, name: 'Archer', count: 10, x: 220, y: 240 }
+  const enemy = {
+    stackId: 8,
+    id: 3,
+    name: 'Goblin',
+    count: 4,
+    enemy: true,
+    x: 440,
+    y: 240,
+  }
+  const allyHex = { hex: 12, x: ally.x, y: ally.y, spellTarget: true }
+  const enemyHex = { hex: 36, x: enemy.x, y: enemy.y, spellTarget: false }
+  const battle = {
+    mode: 'battle',
+    round: 1,
+    turn: true,
+    canAct: true,
+    heroHasSpellbook: true,
+    heroCanCast: true,
+    activeStack: ally.stackId,
+    activeUnit: ally,
+    spellTargeting: true,
+    selectedSpell: 'Dissipation',
+    battleUnits: [ally, enemy],
+    battleCells: [allyHex, enemyHex],
+  }
+  sendState(battle, environment)
+  const panel = app.querySelector('.battle-panel')
+  const confirm = () => app.querySelector('[data-ui="target-picker-confirm"]')
+  const command = environment.runtime._vcmiMobileCommand
+  command.mockClear()
+  app.querySelector('[data-ui="targets"]').click()
+  expect(panel.isConnected).toBe(false)
+  expect(confirm().disabled).toBe(false)
+
+  sendState(
+    {
+      ...battle,
+      battleCells: [
+        { ...allyHex, spellTarget: false },
+        { ...enemyHex, spellTarget: true },
+      ],
+    },
+    environment,
+  )
+  expect(confirm().disabled).toBe(true)
+  confirm().click()
+  expect(command).not.toHaveBeenCalled()
+
+  const toggle = app.querySelector(
+    '.target-picker-split .ui-split-button__toggle',
+  )
+  setElementSize(toggle.parentElement, 240, 56, 240)
+  toggle.click()
+  const options = await vi.waitFor(() => {
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    return [...document.querySelectorAll('.MuiMenu-root [role="menuitem"]')]
+  })
+  const invalid = options.find((option) =>
+    option.textContent.includes(ally.name),
+  )
+  const valid = options.find((option) =>
+    option.textContent.includes(enemy.name),
+  )
+  expect(invalid.getAttribute('aria-disabled')).toBe('true')
+  valid.click()
+  await vi.waitFor(() => expect(confirm().disabled).toBe(false))
+  confirm().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, enemyHex.hex, 0, 0, 0)
+  expect(confirm()).toBeNull()
+  expect(app.querySelector('.battle-panel')).toBe(panel)
+})
