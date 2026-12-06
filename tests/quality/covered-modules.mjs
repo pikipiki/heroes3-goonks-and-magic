@@ -245,4 +245,5 @@ export const coveredModules = [
   'work/browser-tests/screen-capture-process.mjs',
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
+  'work/browser-tests/worker-coverage.mjs',
 ]

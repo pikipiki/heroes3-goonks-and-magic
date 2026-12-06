@@ -112,6 +112,7 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   vi.advanceTimersByTime(300)
   expect(env.runtime._vcmiMobileEnable).toHaveBeenCalledWith(1)
 
+  sendState({ mode: 'menu' }, env)
   const hostedEvent = vi.fn()
   window.addEventListener('goonk-open-hosted-match', hostedEvent)
   root.querySelector('[data-open-multiplayer]').click()

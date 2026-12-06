@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "a5716777263efaedaa09c8a0e5bb4cae681f1b41551d905cd1d60cb09fdb6c79",
+    "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -2199,5 +2199,15 @@
     "visualPairs": 160,
     "wogStabilityCases": 48,
     "result": "The browser initialization and gameplay surfaces remain equivalent on the supported engines. The strict ERA replay preserves the previous result."
+  },
+  "inactiveMenuRevalidation": {
+    "date": "2026-12-06",
+    "source": "web/mobile.mjs",
+    "previousSha256": "a5716777263efaedaa09c8a0e5bb4cae681f1b41551d905cd1d60cb09fdb6c79",
+    "sha256": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
+    "nativeResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+    "visualPairs": 160,
+    "wogStabilityCases": 48,
+    "result": "The menu is detached while the map owns the screen and rebuilt on return. The strict ERA replay preserves the previous result."
   }
 }
