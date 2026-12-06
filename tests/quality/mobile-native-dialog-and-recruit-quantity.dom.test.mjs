@@ -71,3 +71,30 @@ it('ignores recruitment quantities outside the available stock', () => {
   quantity.dispatchEvent(new Event('input'))
   expect(command).toHaveBeenCalledExactlyOnceWith(31, 5, 0, 0, 0, 0)
 })
+
+it('zooms the native castle panorama and restores the entire town', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+  vi.advanceTimersByTime(450)
+  env.runFrame(500)
+  const scene = root.querySelector('#mobile-scene')
+  const draws = scene.getContext('2d').drawImage.mock.calls
+  const nativeFrame = () =>
+    draws.findLast(([source]) => source === env.canvas).slice(1, 5)
+  expect(nativeFrame()).toEqual([0, 0, 800, 374])
+
+  const zoom = root.querySelector('.town-zoom-control')
+  expect(zoom.hidden).toBe(false)
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  zoom.click()
+  env.runFrame(520)
+  expect(nativeFrame()[2]).toBeLessThan(800)
+  expect(zoom.textContent).toBe('− Zoom out')
+
+  zoom.click()
+  env.runFrame(540)
+  expect(nativeFrame()).toEqual([0, 0, 800, 374])
+  expect(zoom.textContent).toBe('＋ Zoom in')
+  expect(command).not.toHaveBeenCalled()
+})

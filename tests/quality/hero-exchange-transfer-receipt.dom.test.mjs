@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import {
+  emptyStack,
+  heroExchangeState,
+  mountExchange,
+  pikemen,
+} from './hero-exchange-fixtures.mjs'
 
 it('keeps the French transfer pending until the received stack has the requested count', () => {
   const state = heroExchangeState({ troopsOnly: true })
@@ -37,4 +42,55 @@ it('keeps the French transfer pending until the received stack has the requested
   )
   expect(select('[data-exchange-close]').disabled).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
+})
+
+it('waits for the destination receipt after the engine updates the waiting army first', () => {
+  const state = heroExchangeState({ joining: true, troopsOnly: true })
+  const [waiting, recipient] = state.heroExchange.heroes
+  waiting.army.needsLastStack = false
+  waiting.army.slots[1] = { id: 8, name: 'Archer', count: 2 }
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 6, pikemen(6).id)
+
+  waiting.army.slots[0] = emptyStack()
+  exchange.update(state)
+  const finish = () => select('[data-exchange-commit-joined]')
+  expect(finish().disabled).toBe(true)
+  finish().click()
+  expect(command).toHaveBeenCalledTimes(1)
+
+  recipient.army.slots[0] = pikemen(8)
+  exchange.update(state)
+  expect(finish().disabled).toBe(false)
+  finish().click()
+  expect(command.mock.calls).toEqual([[94, 0, 0, 0, 6, pikemen(6).id], [1]])
+})
+
+it('blocks inspection while the receiving slot changes during an outstanding transfer', () => {
+  const state = heroExchangeState({ joining: true, troopsOnly: true })
+  const [waiting, recipient] = state.heroExchange.heroes
+  waiting.army.needsLastStack = false
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 6, pikemen(6).id)
+
+  recipient.army.slots[0] = { id: 8, name: 'Archer', count: 2 }
+  exchange.update(state)
+  const details = () => select('[data-exchange-details]')
+  expect(details().disabled).toBe(true)
+  details().click()
+  expect(command).toHaveBeenCalledTimes(1)
+
+  waiting.army.slots[0] = emptyStack()
+  recipient.army.slots[0] = pikemen(8)
+  exchange.update(state)
+  expect(details()).toBeNull()
+  expect(select('.exchange-joining-done').textContent).toContain(
+    'Piquiers will join',
+  )
 })

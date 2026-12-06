@@ -507,7 +507,7 @@ function mount(){
   const precision=panel.querySelector('.battle-precision');precision.hidden=!selectedPoint;precision.classList.toggle('battle-preview-only',!battleMove);precision.querySelector('.battle-arrows').hidden=!battleMove;
   const list=panel.querySelector('.battle-unit-list');list.hidden=battleMove;
   magicButton.setAttribute('aria-pressed','false');magicButton.disabled=!!spellRecovery.pending||(!magicCancel&&(!cap.magic||(!state.heroHasSpellbook||state.heroCanCast===false)));for(const button of panel.querySelectorAll('[data-battle-step]')){const [dx,dy]=button.dataset.battleStep.split(',').map(Number),base=selectedPoint||state.focus||{x:300,y:300},candidate={x:base.x+dx,y:base.y+dy},snapped=battleHex(candidate);button.disabled=!state.canAct||Math.hypot(candidate.x-snapped.x,candidate.y-snapped.y)>1;}
-  const html=(state.battleUnits||[]).filter(u=>(battleTab==='allies'?!u.enemy:u.enemy)).map(u=>`<button class="battle-unit" ${guidance.invalidSpellTargets.includes(u)?'disabled':''} data-battle-target="${u.x},${u.y}" ${!battleCapabilities(effectiveBattle()).move?'disabled':''} aria-pressed="${!!selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16}">${u.siege?'<span class="siege-target-icon" aria-hidden="true">◎</span>':`<canvas width="90" height="90" data-unit-preview="${u.x},${u.y}" aria-hidden="true"></canvas>`}<span>${escape(u.name)}<small>${u.siege?(getLanguage()==='fr'?'Cible de rempart':'Wall target'):'× '+u.count}</small>${battleTargetBadge(u,guidance)}</span></button>`).join('');if(list._sourceMarkup!==html){list._sourceMarkup=html;renderMarkup(list,html);}
+  const html=(state.battleUnits||[]).filter(u=>(battleTab==='allies'?!u.enemy:u.enemy)).map(u=>`<button class="battle-unit" ${guidance.invalidSpellTargets.includes(u)?'disabled':''} data-battle-target="${u.x},${u.y}" ${!battleCapabilities(effectiveBattle()).move?'disabled':''} aria-pressed="${!!selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16}"><canvas width="90" height="90" data-unit-preview="${u.x},${u.y}" aria-hidden="true"></canvas><span>${escape(u.name)}<small>× ${u.count}</small>${battleTargetBadge(u,guidance)}</span></button>`).join('');if(list._sourceMarkup!==html){list._sourceMarkup=html;renderMarkup(list,html);}
  }
  function battleTargetBadge(unit,guidance){
   const fr=getLanguage()==='fr';
@@ -540,7 +540,7 @@ function mount(){
 
   if(ui==='battle-inspect'){if(canInspectBattle(state))showBattleInspection();return;}
   if(button.dataset.inspectStack!==undefined){const id=Number(button.dataset.inspectStack);if(canInspectBattle(state)&&inspectionUnits(state).some(u=>u.stackId===id))command(114,id);return;}
-  if(ui==='battle-enemies'||ui==='battle-allies'){battleMove=false;battleTab=ui.split('-')[1];showBattleTargets();return;}if(ui==='battle-move'){battleMove=true;selectedPoint=battleHex(state.focus||selectedPoint||{x:300,y:300});focus=selectedPoint;pointer(selectedPoint,0);renderBattlePanel();controls();return;}
+  if(ui==='battle-enemies'||ui==='battle-allies'){battleMove=false;battleTab=ui.split('-')[1];showBattleTargets();return;}
   if(ui==='battle-magic'){
    if(canCancelSpell(state)){cancelSpell();return;}
    if(!battleCapabilities(effectiveBattle()).magic)return;
@@ -550,8 +550,7 @@ function mount(){
   }
   if(ui==='cast-creature-ability'||ui==='cast-hero-spell'){if(!battleCapabilities(effectiveBattle()).magic)return;closeSheet();command(14,ui==='cast-creature-ability'?1:0);return;}
   if(ui==='battle-auto'){if(canCancelSpell(state)){cancelSpell(44,1);return;}if(!battleTeamCapabilities(state).auto||pendingAuto!==null)return;autocombat.request(state,!state.autoCombat);return;}
-  if(ui==='battle-retreat'||ui==='native-retreat'){if(canCancelSpell(state)&&state.canRetreat===true){cancelSpell(38);return;}if(!battleCapabilities(effectiveBattle()).combatReady||state.canRetreat===false)return;closeSheet();command(38);return;}
-  if(['native-options','native-surrender'].includes(ui)){closeSheet();pointer({x:{'native-options':20,'native-retreat':125,'native-surrender':75}[ui],y:575},1);return;}
+  if(ui==='battle-retreat'){if(canCancelSpell(state)&&state.canRetreat===true){cancelSpell(38);return;}if(!battleCapabilities(effectiveBattle()).combatReady||state.canRetreat===false)return;closeSheet();command(38);return;}
   if(ui==='creature-info'&&state.mode==='recruit'&&state.recruitUnit?.description){
    openSheet('creature-info',state.recruitUnit.name);
    const description=document.createElement('p');
@@ -635,7 +634,7 @@ function mount(){
    battleMove=false;
    battleTab='enemies';
    showBattleTargets();return;
-  }if(ui==='cast-from-sheet'){if(!battleCapabilities(effectiveBattle()).magic){closeSheet();notify('La magie est disponible après le placement, pendant ton tour.');return;}closeSheet();command(14,0);return;}
+  }
   if(ui==='commander-mobile'){dialogPresentation.show();return;}if(ui==='town-view'){townWhole=!townWhole;focus=null;resetGestures();townZoom.textContent=townWhole?'＋ Zoom in':'− Zoom out';controls();return;}if(ui==='center'){if(state.mode==='map'&&state.worldView){zoom=1;focus=null;resetGestures();command(87);return;}zoom=1;focus=null;resetGestures();command(6);if(sheetKind)closeSheet();}if(ui==='center-town'){if(state.mode==='map'&&state.towns?.length){zoom=1;focus=null;resetGestures();if(state.towns.length===1)command(56,state.towns[0].index);else{openSheet('town-focus','Choose a castle');for(const town of state.towns){const b=createUIElement('button');b.className='mobile-card';b.textContent=town.name;setClickHandler(b,()=>{command(56,town.index);closeSheet();});body.append(b);}}}return;}if(ui==='save'&&state.mode==='map'&&state.turn){command(7);closeSheet();notify('Sauvegarde demandée : Goonk-mobile');}if(ui==='endturn'&&state.mode==='map'&&state.turn){command(3);return;}
  });
  root.addEventListener('goonk-open-army',()=>{command(63);showList('army');});

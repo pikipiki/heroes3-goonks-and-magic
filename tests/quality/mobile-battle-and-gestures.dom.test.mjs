@@ -60,7 +60,7 @@ afterAll(() => {
   document.body.innerHTML = ''
 })
 
-it('covers battle target picker, spells, inspection refresh, siege, and precision steps', () => {
+it('covers battle target picker, spells, inspection refresh, and siege', () => {
   const battleState = buildRichBattleState()
   sendState(battleState, env)
 
@@ -76,10 +76,6 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
   select.dispatchEvent(new Event('change', { bubbles: true }))
   root.querySelector('[data-ui="target-picker-back"]').click()
   expect(root.dataset.targetPicker).toBeUndefined()
-
-  fireDynamicButton('battle-move')
-  root.querySelector('[data-battle-step="44,0"]').click()
-  fireDynamicButton('battle-action')
 
   root.querySelector('[data-ui="battle-inspect"]').click()
   sendState({ ...battleState, round: 3 }, env)
@@ -127,9 +123,6 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
   fireDynamicButton('battle-magic')
   fireDynamicButton('cast-creature-ability')
   fireDynamicButton('cast-hero-spell')
-  fireDynamicButton('cast-from-sheet')
-  fireDynamicButton('native-options')
-  fireDynamicButton('native-surrender')
   fireDynamicButton('', { 'data-battle-target': '420,260' })
   expect(root.querySelector('[data-ui="creature-spell"]')).toBeNull()
 
