@@ -51,6 +51,17 @@ export const henchmanScreenCases = [
       resurrectionCost: 500,
     },
   ],
+  [
+    'hero-henchman-resurrect-available',
+    {
+      ...trained,
+      alive: false,
+      canResurrect: true,
+      reviveAnywhere: true,
+      resurrectionCost: 500,
+      returnToArmy: false,
+    },
+  ],
 ].map(([screen, henchman]) => [
   screen,
   {
@@ -106,9 +117,24 @@ export async function assertHenchmanScreen(page, screen, language) {
     assert(await activeStyle.isDisabled())
     assert(await panel.locator('[data-henchman-action="5"]').isEnabled())
     const resurrect = panel.locator('[data-henchman-action="2"]')
-    if (screen === 'hero-henchman-resurrect') {
-      assert(await resurrect.isDisabled())
+    if (screen.startsWith('hero-henchman-resurrect')) {
+      const available = screen === 'hero-henchman-resurrect-available'
+      assert.equal(await resurrect.isEnabled(), available)
       assert.match(await resurrect.innerText(), /500 (or|gold)/)
+      if (available) {
+        assert.match(
+          await panel.innerText(),
+          french
+            ? /Tu peux ressusciter ton compagnon ici/
+            : /You can resurrect your henchman here/,
+        )
+        assert.match(
+          await panel.innerText(),
+          french
+            ? /le précédent compagnon quitte le héros/
+            : /the previous henchman leaves the hero/,
+        )
+      }
     } else assert.equal(await resurrect.count(), 0)
   }
   assert.equal(
