@@ -123,3 +123,34 @@ it('waits for the tavern to be built before issuing its native command', () => {
   navigationButton('recruit-heroes').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(39, 8, 0, 0, 0, 0)
 })
+
+it('opens the first available hero’s army when the map has no selected hero', () => {
+  localeSession.language = 'en'
+  const command = environment.runtime._vcmiMobileCommand
+  const hero = { index: 5, name: 'Orrin', movement: 150 }
+  sendState({ mode: 'map', turn: true, heroes: [hero] }, environment)
+  command.mockClear()
+
+  const troops = navigationButton('heroes')
+  expect(troops.disabled).toBe(false)
+  troops.click()
+  expect(command.mock.calls).toEqual([
+    [4, 5, 0, 0, 0, 0],
+    [55, 0, 0, 0, 0, 0],
+  ])
+
+  sendState(
+    {
+      mode: 'hero',
+      turn: true,
+      heroWindow: { id: 21, name: hero.name, owned: true },
+      armies: [{ id: 21, slots: [{ id: 1, name: 'Pikeman', count: 6 }] }],
+    },
+    environment,
+  )
+  const sheet = application.querySelector('.hero-equipment-page')
+  expect(sheet.dataset.inventory).toBe('army')
+  expect(sheet.querySelector('[data-army-slot="0"]').textContent).toContain(
+    'Pikeman',
+  )
+})

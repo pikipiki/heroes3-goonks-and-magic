@@ -86,3 +86,18 @@ it('leaves overview keys alone until the map has a drawable region', () => {
     5,
   )
 })
+
+it('keeps the map zoom label in sync with the current magnification', () => {
+  sendState({ mode: 'menu' }, env)
+  sendState(sampleMapState, env)
+  env.runFrame(3000)
+  const overview = root.querySelector('[data-ui="overview"]')
+  expect(overview.getAttribute('aria-label')).toBe('Vue large')
+
+  overview.click()
+  env.runFrame(3020)
+  expect(overview.getAttribute('aria-label')).toBe('Vue normale')
+  overview.click()
+  env.runFrame(3040)
+  expect(overview.getAttribute('aria-label')).toBe('Vue large')
+})
