@@ -117,12 +117,21 @@ function verifyStorageHelpLifecycle() {
   helpButton.click()
 }
 
+function verifyStorageCancellation(clearAction, confirmation) {
+  expect(confirmation()).toBeNull()
+  clearAction().click()
+  const cancelledPrompt = confirmation()
+  const cancelledCommand = document.querySelector('#confirm-clear')
+  expect(clearAction()).toBeNull()
+  expect(document.activeElement).toBe(cancelledCommand)
+  document.querySelector('#cancel-clear').click()
+  expect(confirmation()).toBeNull()
+  expect(document.activeElement).toBe(clearAction())
+  cancelledCommand.click()
+  return cancelledPrompt
+}
+
 it('renders storage manager page, toggles help, clears game data and handles errors', async () => {
-  const flushTimers = async () => {
-    await Promise.resolve()
-    await Promise.resolve()
-    await Promise.resolve()
-  }
   const listMock = vi
     .fn()
     .mockResolvedValueOnce({
@@ -160,18 +169,17 @@ it('renders storage manager page, toggles help, clears game data and handles err
     opfsFlush: flushMock,
   }))
   await import('../../web/storage-page.mjs')
-  await flushTimers()
 
   verifyStorageHelpLifecycle()
 
-  const clearBtn = document.querySelector('#clear-game')
-  const confirmBox = document.querySelector('#clear-confirm')
-  clearBtn.click()
-  expect(confirmBox.hidden).toBe(false)
-  document.querySelector('#cancel-clear').click()
-  expect(confirmBox.hidden).toBe(true)
+  const clearAction = () => document.querySelector('#clear-game')
+  const confirmation = () => document.querySelector('#clear-confirm')
+  await vi.waitFor(() => expect(clearAction()?.disabled).toBe(false))
+  const cancelledPrompt = verifyStorageCancellation(clearAction, confirmation)
+  expect(listMock).toHaveBeenCalledTimes(1)
 
-  clearBtn.click()
+  clearAction().click()
+  expect(confirmation()).not.toBe(cancelledPrompt)
   const confirmBtn = document.querySelector('#confirm-clear')
   confirmBtn.click()
   confirmBtn.disabled = false
@@ -181,16 +189,19 @@ it('renders storage manager page, toggles help, clears game data and handles err
       'données supprimées',
     )
   })
+  expect(confirmation()).toBeNull()
+  expect(clearAction()?.isConnected).toBe(true)
 
   listMock.mockRejectedValueOnce(new Error('unlink-boom'))
-  clearBtn.disabled = false
-  clearBtn.click()
-  confirmBtn.click()
+  clearAction().disabled = false
+  clearAction().click()
+  document.querySelector('#confirm-clear').click()
   await vi.waitFor(() => {
     expect(document.querySelector('#storage-status').textContent).toContain(
       'indisponible',
     )
   })
+  expect(confirmation()?.isConnected).toBe(true)
   vi.doUnmock('../../work/vcmi-wasm/lib/html5/opfs-worker.js')
 })
 

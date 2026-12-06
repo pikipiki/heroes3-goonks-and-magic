@@ -2675,23 +2675,27 @@
         "actions",
         "confirm"
       ],
-      "sourceSHA256": "aea9b3ce7d9430f5401a70dadf509992f89aa262f687c5defd8502e1cdd0f256",
+      "sourceSHA256": "63b79d72c1d853b3e6b2ab6aec94121dcabe7d7cdd57eafd6b052cdbd4b2022e",
       "evidence": [
         {
-          "line": 8,
-          "excerpt": "const root=document.querySelector('#storage-manager');renderMarkup(root,`<header><h1>${GAME_NAME}</h1><p>Stockage sur cet appareil</p></header>${storageGuide(location.hostname)}<dl"
+          "line": 31,
+          "excerpt": "const content = document.createElement('div')"
         },
         {
-          "line": 9,
-          "excerpt": "const content=document.createElement('div');content.className='storage-content';"
+          "line": 36,
+          "excerpt": "const footer = document.createElement('footer'),"
         },
         {
-          "line": 11,
-          "excerpt": "const footer=document.createElement('footer'),link=root.querySelector('.storage-return');decorateButton(link);footer.append(link);root.append(content,footer);useScreenComponents(ro"
+          "line": 53,
+          "excerpt": "browserHelp = document.createElement('div')"
         },
         {
-          "line": 23,
-          "excerpt": "browserHelp = document.createElement('div');"
+          "line": 80,
+          "excerpt": "`<button id=\"clear-game\" type=\"button\" ${canClear ? '' : 'disabled'}>Libérer l’espace du jeu</button>${clearDescription}`,"
+        },
+        {
+          "line": 89,
+          "excerpt": "`${clearDescription}<div id=\"clear-confirm\"><p><strong>Supprimer les fichiers téléchargés de Heroes Goonk ?</strong><br>Les sauvegardes sont conservées.</p><button id=\"confirm-clea"
         }
       ],
       "review": "source-reviewed"

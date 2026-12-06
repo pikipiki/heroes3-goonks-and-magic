@@ -3858,17 +3858,6 @@
       "count": 10
     }
   },
-  "web/storage-page.mjs": {
-    "goonk/no-hidden-native-template": {
-      "count": 1
-    },
-    "goonk/no-hidden-native-ui": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 3
-    }
-  },
   "web/temporary-assets.mjs": {
     "max-lines-per-function": {
       "count": 1
