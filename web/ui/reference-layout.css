@@ -464,8 +464,8 @@
  #mobile-app .ui-split-button>.ui-split-button__toggle{flex:0 0 48px;width:48px;min-width:48px;min-height:56px;padding:0;font-size:18px;border-left:1px solid #edca84}
  #mobile-app .target-split-art{width:44px;height:44px;flex:0 0 44px;object-fit:contain;border:1px solid rgba(237,202,132,0.5);background:#17110b}
  #mobile-app .target-split-copy{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1 1 auto}
- #mobile-app .target-split-copy>strong{font:var(--ui-font-label);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
- #mobile-app .target-split-copy>small{font:var(--ui-font-resource);line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ #mobile-app .target-split-copy>strong{font:var(--ui-font-label);line-height:16px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%}
+ #mobile-app .target-split-copy>small{font:var(--ui-font-resource);line-height:14px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%}
  #game-menu.MuiDialog-paper{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
  #game-menu>.autosave-status{flex:none;margin:0;padding:10px 16px 6px}
  #game-menu>nav{flex:none;margin-top:0}
@@ -493,7 +493,7 @@
  }
  @container goonk-viewport (orientation:portrait){
   #mobile-viewport #mobile-app[data-sheet=army] .mobile-sheet{inset:var(--mobile-top-height,56px) 0 0 0;padding-bottom:0}
-  #mobile-viewport #mobile-app[data-mode=battle][data-target-picker]>.mobile-nav{height:auto;min-height:0;max-height:40cqh;padding:4px;gap:6px}
+  #mobile-viewport #mobile-app[data-mode=battle][data-target-picker]>.mobile-nav{height:auto;min-height:0;max-height:40cqh;padding:4px;gap:4px}
   #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav{padding:4px calc(env(safe-area-inset-bottom,0px) * 0.38);gap:4px;grid-template-rows:auto 56px;height:auto}
   #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav>button{min-height:56px;height:56px}
   #mobile-viewport #mobile-app[data-mode=map] .scene-tools{left:4px}
