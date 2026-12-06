@@ -22,10 +22,19 @@ async function exerciseFiles(page) {
       await input.onchange({ target: { files: [] } })
       const fallback = await bridge.opfsRead(root, '/fallback.sav', 0, 1)
       const entries = await bridge.opfsList(root)
+      await bridge.opfsWrite(
+        root,
+        '/existing.dat',
+        0,
+        Uint8Array.of(81, 19, 20),
+        2,
+      )
+      const truncated = await bridge.opfsRead(root, '/existing.dat', 0)
       return {
         fallback: [...fallback.contents],
         emptyLength: entries[root + '/empty.sav'].length,
         existingLength: entries[root + '/existing.dat'].length,
+        truncated: [...truncated.contents],
       }
     } finally {
       HTMLInputElement.prototype.click = originalClick
@@ -92,6 +101,7 @@ export async function verifyStorageImports(page) {
     fallback: [47],
     emptyLength: 0,
     existingLength: 1,
+    truncated: [81, 19],
   })
   assert.deepEqual(await exerciseArchiveEntries(page), {
     correctArchive: true,

@@ -39,6 +39,7 @@ export async function verifyStorageAutopersist(page) {
       const node = mounted.node_ops.mknod('/saves', 'checkpoint.bin', 0o100666)
       const stream = { node }
       node.stream_ops.close(stream)
+      delete node.memfs_stream_ops.close
       await firstPersisted.promise
       const before = await bridge.opfsList(root)
       const payload = Uint8Array.of(81, 19, 20)

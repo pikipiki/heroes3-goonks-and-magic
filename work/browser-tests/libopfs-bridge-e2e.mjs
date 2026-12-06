@@ -11,6 +11,10 @@ import {
   writeCoverage,
 } from './libopfs-bridge-fixture.mjs'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
+import {
+  startStorageWorkerScript,
+  installStorageWorkerBootstrap,
+} from './storage-worker-bootstrap.mjs'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'
@@ -23,6 +27,11 @@ import { verifyStorageEntries } from './libopfs-bridge-entries.mjs'
 import { verifyStoragePersistedFiles } from './opfs-bridge-persisted-files.mjs'
 import { verifyStorageReconcileFailures } from './libopfs-bridge-reconcile-failures.mjs'
 import { verifyStoragePermissionLoss } from './opfs-bridge-permission-loss.mjs'
+import { verifyStorageAbsoluteMount } from './libopfs-bridge-absolute-mount.mjs'
+import { verifyStorageMetadataRace } from './opfs-bridge-metadata-race.mjs'
+import { verifyStorageFlushRefusal } from './libopfs-bridge-flush-refusal.mjs'
+import { verifyStorageDeleteRefusal } from './libopfs-bridge-delete-refusal.mjs'
+import { exerciseRestore } from './libopfs-bridge-restore.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -158,71 +167,58 @@ async function exerciseSyncCycle(page) {
   })
 }
 
-async function exerciseRestore(page) {
-  return page.evaluate(async () => {
-    window.resetFakeFs()
-    const syncOnce = (mount) =>
-      new Promise((resolve, reject) => {
-        window.OPFS.syncfs(mount, true, (error) =>
-          error ? reject(error) : resolve(),
-        )
-      })
-    const freshMount = {
-      opts: {
-        root: '/vcmi-test',
-        folder: '/vcmi-test/saves',
-        autoPersist: false,
-      },
-      mountpoint: '/saves',
-    }
-    window.OPFS.mount(freshMount)
-    window.FS.mkdirTree('/saves/stale', 0o040755)
-    window.FS.writeFile('/saves/stale/old.sav', new Uint8Array([7]))
-    await syncOnce(freshMount)
-    const removedStale =
-      !window.FS._nodes.has('/saves/stale') &&
-      !window.FS._nodes.has('/saves/stale/old.sav')
-    const originalWrite = window.FS.writeFile
-    window.FS.writeFile = (path, ...args) => {
-      if (path === '/saves/auto.bin')
-        throw new Error('Permission changed before restoring the save')
-      return originalWrite(path, ...args)
-    }
-    window.FS.unlink('/saves/auto.bin')
-    let reconcileError
-    try {
-      await syncOnce(freshMount)
-    } catch (error) {
-      reconcileError = error.message
-    } finally {
-      window.FS.writeFile = originalWrite
-    }
-    await syncOnce(freshMount)
-    const populatedPaths = [...window.FS._nodes.keys()].sort()
-    const lazyPaths = window.lazyInstalled.map((entry) => entry.path)
-
-    const outsideError = await new Promise((resolve) => {
-      window.OPFS.loadRemoteEntry(freshMount, '/elsewhere/x', (err) =>
-        resolve(err ? err.message : null),
-      )
-    })
-    return {
-      removedStale,
-      reconcileError,
-      bytes: Array.from(window.FS._nodes.get('/saves/auto.bin').contents),
-      populatedPaths,
-      lazyPaths,
-      outsideError,
-      atExit: window.registeredAtExit,
-    }
-  })
-}
-
 const expectedImportProfiles = [
   { directory: false, multiple: true, accept: '' },
   { directory: true, multiple: true, accept: '' },
   { directory: false, multiple: false, accept: '.zip' },
 ]
+
+async function verifyBridgeScenarios(page) {
+  const direct = await exerciseDirectApi(page)
+  const synced = await exerciseSyncCycle(page)
+  const restored = await exerciseRestore(page)
+  const imported = await exerciseFileImport(page)
+  await verifyStorageMetadata(page)
+  await verifyStorageMount(page)
+  await verifyStorageContention(page)
+  await verifyStorageFailures(page)
+  await verifyStorageResynchronization(page)
+  await verifyStorageBatches(page)
+  await verifyStorageAutopersist(page)
+  await verifyStorageImports(page)
+  await verifyStorageProtocol(page)
+  await verifyStorageEntries(page)
+  await verifyStoragePersistedFiles(page)
+  await verifyStorageReconcileFailures(page)
+  await verifyStoragePermissionLoss(page)
+  await verifyStorageAbsoluteMount(page)
+  await verifyStorageMetadataRace(page)
+  await verifyStorageFlushRefusal(page)
+  await verifyStorageDeleteRefusal(page)
+  assert.deepEqual(imported.file, [12, 34])
+  assert.deepEqual(imported.profiles, expectedImportProfiles)
+  assert.equal(imported.rejectedCount, true)
+
+  assert.equal(direct.missingRootThrown, true)
+  assert(direct.uninitializedRootError.includes('directory not found'))
+  assert.deepEqual(direct.readBytes, [2, 3])
+  assert(direct.directKeys.some((key) => key.endsWith('/sub/first.dat')))
+  assert.equal(synced.aliasMode, 0o120777)
+  assert.equal(synced.removedLocalPaths, true)
+  assert.equal(restored.removedStale, true)
+  assert.equal(
+    restored.reconcileError,
+    'Permission changed before restoring the save',
+  )
+  assert(synced.progressCount > 0)
+  assert.deepEqual(restored.bytes, [9, 8, 7])
+  assert(restored.populatedPaths.includes('/saves/auto.bin'))
+  assert(restored.populatedPaths.includes('/saves/nested/asset.lazy'))
+  assert(!restored.populatedPaths.includes('/saves/nested/game.sav'))
+  assert(restored.lazyPaths.includes('/saves/nested/asset.lazy'))
+  assert.equal(restored.outsideError, 'path is not in the mount point')
+  assert.deepEqual(restored.atExit, ['OPFS.quit();'])
+}
 
 async function runLibopfsBridgeCheck() {
   const browser = await chromium.launch({ headless: true })
@@ -237,7 +233,10 @@ async function runLibopfsBridgeCheck() {
     )
     const output = process.env.LIBOPFS_BRIDGE_COVERAGE
     const collector = output ? await collectWorkerCoverage(page) : null
-    if (output) await page.coverage.startJSCoverage()
+    if (output) {
+      await installStorageWorkerBootstrap(page)
+      await page.coverage.startJSCoverage()
+    }
     await page.goto(origin)
     await page.addScriptTag({ content: harnessScript })
     await page.addScriptTag({ url: '/libopfs.js' })
@@ -245,50 +244,11 @@ async function runLibopfsBridgeCheck() {
       await page.evaluate(() => {
         window.OPFS.getWorker()
       })
-      await collector.ready
+      await startStorageWorkerScript(page, collector)
     }
-    const direct = await exerciseDirectApi(page)
-    const synced = await exerciseSyncCycle(page)
-    const restored = await exerciseRestore(page)
-    const imported = await exerciseFileImport(page)
-    await verifyStorageMetadata(page)
-    await verifyStorageMount(page)
-    await verifyStorageContention(page)
-    await verifyStorageFailures(page)
-    await verifyStorageResynchronization(page)
-    await verifyStorageBatches(page)
-    await verifyStorageAutopersist(page)
-    await verifyStorageImports(page)
-    await verifyStorageProtocol(page)
-    await verifyStorageEntries(page)
-    await verifyStoragePersistedFiles(page)
-    await verifyStorageReconcileFailures(page)
-    await verifyStoragePermissionLoss(page)
-    assert.deepEqual(imported.file, [12, 34])
-    assert.deepEqual(imported.profiles, expectedImportProfiles)
-    assert.equal(imported.rejectedCount, true)
+    await verifyBridgeScenarios(page)
 
-    assert.equal(direct.missingRootThrown, true)
-    assert(direct.uninitializedRootError.includes('directory not found'))
-    assert.deepEqual(direct.readBytes, [2, 3])
-    assert(direct.directKeys.some((key) => key.endsWith('/sub/first.dat')))
-    assert.equal(synced.aliasMode, 0o120777)
-    assert.equal(synced.removedLocalPaths, true)
-    assert.equal(restored.removedStale, true)
-    assert.equal(
-      restored.reconcileError,
-      'Permission changed before restoring the save',
-    )
-    assert(synced.progressCount > 0)
-    assert.deepEqual(restored.bytes, [9, 8, 7])
-    assert(restored.populatedPaths.includes('/saves/auto.bin'))
-    assert(restored.populatedPaths.includes('/saves/nested/asset.lazy'))
-    assert(!restored.populatedPaths.includes('/saves/nested/game.sav'))
-    assert(restored.lazyPaths.includes('/saves/nested/asset.lazy'))
-    assert.equal(restored.outsideError, 'path is not in the mount point')
-    assert.deepEqual(restored.atExit, ['OPFS.quit();'])
-
-    const workerCoverage = await readStorageWorker(collector, origin)
+    const workerCoverage = await readStorageWorker(collector)
     await page.evaluate(() => window.OPFS.quit())
     const alternatePage = await browser.newPage()
     const wasmfs = await verifyWasmfsBackend(

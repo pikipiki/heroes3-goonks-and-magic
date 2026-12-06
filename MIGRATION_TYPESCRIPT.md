@@ -12,12 +12,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **247 modules à 100 %** avec Vitest (14 `src/ui/*`, 158 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 6 `work/browser-tests/*`). Les cinq modules du rattrapage frontend et toutes les autres sources JS frontend actives atteignent 100 %. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** concordent, puis les comparaisons ciblées de l’échange, de l’armée et de la sélection sur la carte passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `9978545d`. Guilde démontée, mesure CDP stabilisée, 24 branches restantes |
-| Prochaine action | Exercer les 24 branches restantes des ponts ou prouver les gardes redondantes, puis compléter G1, G2, G4 et G5. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
+| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `6e845790`. Les ponts navigateur sont à 100 % et le moteur WebAssembly a été recompilé |
+| Prochaine action | Confirmer le seuil des ponts sur Linux, poursuivre les comparaisons G2, démonter le calendrier quand il est inactif pour G4 et suivre la publication G5 sur [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml) |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes, des instructions, des fonctions et des branches** sur 173 sources frontend actives, dont quatre façades. Le seuil des **247 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
+| Porte avant migration | G0 et G3 qualifiées. G1 qualifiée localement, rapport CDP Linux attendu. G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes, des instructions, des fonctions et des branches** sur 173 sources frontend actives, dont quatre façades. Le seuil des **247 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
 | Backend | B00 qualifié à `ea25acd`. **101 tests** réussis sous Node 22. C8 confirme **100 %** par fichier sur les quatre mesures, dont **1 250/1 250 branches**. Le seuil passe aussi dans la [CI Linux du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125). Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -49,7 +49,7 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées, 247 modules à 100 % dans Vitest. G1, G2, G4 et G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées. G1 à 100 % localement, rapport Linux attendu. G2, G4 et G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

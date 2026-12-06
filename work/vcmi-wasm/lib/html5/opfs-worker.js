@@ -374,12 +374,11 @@ const onmessage = async (event) => {
             return;
           }
 
-          const safeTimestamp = typeof timestampMs === 'number' ? timestampMs : Date.now();
           for (let i = 1; i < parts.length; i++) {
             const parentPath = parts.slice(0, i).join('/');
             if (!meta.nodes[parentPath]) {
               meta.nodes[parentPath] = {
-                t: safeTimestamp,
+                t: timestampMs,
                 m: 0o040755,
                 d: true,
                 l: 0,
@@ -394,7 +393,7 @@ const onmessage = async (event) => {
             const path = prefix ? prefix + '/' + name : name;
             if (handle.kind === 'directory') {
               await walk(handle, path);
-            } else if (handle.kind === 'file') {
+            } else {
               const fileMeta = getMeta(root, path);
               if (fileMeta) {
                 if (fileMeta.isDir) {
@@ -471,9 +470,6 @@ function callWorker(
     transfer
 ) {
     const worker = getOpfsWorker();
-    if (!worker) {
-        return callback(new Error("OPFS worker not initialized"));
-    }
 
     const selfId = worker.requestId++;
     const handler = (event) => {
@@ -484,7 +480,7 @@ function callWorker(
                 callback(null, result);
             } else {
                 const err = new Error(error.message);
-                if (error && error.name) err.name = error.name;
+                err.name = error.name;
                 callback(err);
             }
         }

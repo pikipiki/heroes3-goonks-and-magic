@@ -10,6 +10,10 @@ import { chromium } from 'playwright-core'
 import { webkit } from '../../tests/quality/node_modules/playwright/index.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
+import {
+  startStorageWorkerScript,
+  installStorageWorkerBootstrap,
+} from './storage-worker-bootstrap.mjs'
 import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mjs'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
@@ -17,6 +21,7 @@ import { verifyStorageContention } from './opfs-bridge-contention.mjs'
 import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
 import { verifyStoragePersistedFiles } from './opfs-bridge-persisted-files.mjs'
 import { verifyStoragePermissionLoss } from './opfs-bridge-permission-loss.mjs'
+import { verifyStorageMetadataRace } from './opfs-bridge-metadata-race.mjs'
 
 const workerPath = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/opfs-worker.js', import.meta.url),
@@ -27,7 +32,7 @@ function coverageWithFingerprint({ source, ...coverage }) {
   return { ...coverage, sourceSha256 }
 }
 
-async function openEmptyStorage(page) {
+async function openEmptyStorage(page, collector) {
   await page.evaluate(async () => {
     const rootDirectory = await navigator.storage.getDirectory()
     const existing = []
@@ -37,8 +42,10 @@ async function openEmptyStorage(page) {
         'OPFS characterization requires a disposable empty origin',
       )
     const { opfsList } = await import('/opfs-worker.js')
-    await opfsList('/bridge-fixture')
+    globalThis.storageFixtureOpening = opfsList('/bridge-fixture')
   })
+  if (collector) await startStorageWorkerScript(page, collector)
+  await page.evaluate(() => globalThis.storageFixtureOpening)
 }
 
 async function exerciseStorage(page) {
@@ -129,7 +136,10 @@ async function verifyBridge(page, browserName, origin) {
   )
   const output = browserName === 'chromium' && process.env.OPFS_BRIDGE_COVERAGE
   const workerCoverage = output ? await collectWorkerCoverage(page) : null
-  if (output) await page.coverage.startJSCoverage()
+  if (output) {
+    await installStorageWorkerBootstrap(page)
+    await page.coverage.startJSCoverage()
+  }
   await page.goto(origin)
   const availability = await page.evaluate(async () => {
     try {
@@ -140,8 +150,7 @@ async function verifyBridge(page, browserName, origin) {
     }
   })
   assert.equal(availability, null, `${browserName} should expose native OPFS`)
-  await openEmptyStorage(page)
-  await workerCoverage?.ready
+  await openEmptyStorage(page, workerCoverage)
   assert.deepEqual(await exerciseStorage(page), expectedStorage)
   await verifyStorageBoundaries(page)
   await verifyStorageMetadata(page)
@@ -150,6 +159,7 @@ async function verifyBridge(page, browserName, origin) {
   await verifyStoragePersistedFiles(page)
   if (browserName === 'chromium') {
     await verifyStoragePermissionLoss(page)
+    await verifyStorageMetadataRace(page)
     await verifyStorageContention(page)
   }
   if (output) {
@@ -162,8 +172,8 @@ async function verifyBridge(page, browserName, origin) {
         ranges.some(({ count }) => count > 0),
       ),
     )
-    const worker = (await workerCoverage.read()).find(({ url }) =>
-      url.startsWith(`blob:${origin}/`),
+    const worker = (await workerCoverage.read()).find(({ source }) =>
+      source.includes('OPFS_TIMESTAMPS_FILE'),
     )
     assert(
       worker?.functions.some(({ ranges }) =>

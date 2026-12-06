@@ -4,6 +4,7 @@ const expectedEntries = {
   materializations: 1,
   loaded: [12, 14],
   unsupported: { error: 'node type not supported' },
+  unsupportedLoad: { error: 'node type not supported' },
   ignoredError: null,
   symbolicPresent: true,
   outsideWrite: { error: 'path is not in the mount point' },
@@ -45,6 +46,7 @@ export async function verifyStorageEntries(page) {
       mode: 0o120777,
       mtime: timestamp,
     })
+    const unsupportedLoad = await invoke('loadLocalEntry', '/saves/symbolic')
     const ignored = await invoke('removeLocalEntry', '/saves/symbolic')
     const mount = { opts: { root }, mountpoint: '/saves' }
     const outsideWrite = await invoke('storeRemoteEntry', mount, '/elsewhere', {
@@ -74,6 +76,7 @@ export async function verifyStorageEntries(page) {
       materializations,
       loaded: [...loaded.value.contents],
       unsupported,
+      unsupportedLoad,
       ignoredError: ignored.error ?? null,
       symbolicPresent: filesystem._nodes.has('/saves/symbolic'),
       outsideWrite,

@@ -256,11 +256,11 @@ export async function verifyWasmfsBackend(page, origin, source, output) {
   return output ? readBridgeTrace(page, origin) : undefined
 }
 
-export async function readStorageWorker(collector, origin) {
+export async function readStorageWorker(collector) {
   if (!collector) return undefined
 
-  const { source, ...trace } = (await collector.read()).find(({ url }) =>
-    url.startsWith(`blob:${origin}/`),
+  const { source, ...trace } = (await collector.read()).find(({ source }) =>
+    source.includes('OPFS_TIMESTAMPS_FILE'),
   )
   assert(source.includes('OPFS_TIMESTAMPS_FILE'))
   assert(

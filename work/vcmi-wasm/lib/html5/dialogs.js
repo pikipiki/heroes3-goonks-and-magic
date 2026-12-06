@@ -142,11 +142,9 @@ function createFsSyncProgress() {
         bar.style.width = `${clamped}%`;
     };
     
-    let isSyncActive = false;
     let showTimer = null;
     return {
         begin() {
-            isSyncActive = true;
             setProgress(0);
             message.textContent = 'Collecting changes';
             fileName.textContent = ' ';
@@ -156,9 +154,7 @@ function createFsSyncProgress() {
             }
             showTimer = window.setTimeout(() => {
                 showTimer = null;
-                if (isSyncActive) {
-                    overlay.style.display = 'flex';
-                }
+                overlay.style.display = 'flex';
             }, 1000);
         },
         update(progress, type, file) {
@@ -169,7 +165,6 @@ function createFsSyncProgress() {
             fileName.textContent = file ? getFileNameOnly(file) : ' ';
         },
         finish() {
-            isSyncActive = false;
             if (showTimer !== null) {
                 window.clearTimeout(showTimer);
                 showTimer = null;

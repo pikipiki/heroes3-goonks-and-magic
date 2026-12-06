@@ -45,7 +45,13 @@ export async function verifyStoragePermissionLoss(page) {
       const denied = await readFailure('/denied.sav')
       const interrupted = await readFailure('/interrupted.sav')
       const healthy = await bridge.opfsRead(root, '/healthy.sav', 0, 1)
-      return { denied, interrupted, healthy: [...healthy.contents] }
+      const entries = await bridge.opfsList(root)
+      return {
+        denied,
+        interrupted,
+        healthy: [...healthy.contents],
+        healthyLength: entries[root + '/healthy.sav'].length,
+      }
     })
   } finally {
     await worker.evaluate(() => {
@@ -66,4 +72,5 @@ export async function verifyStoragePermissionLoss(page) {
     message: 'Access was interrupted',
   })
   assert.deepEqual(observed.healthy, [99])
+  assert.equal(observed.healthyLength, 1)
 }
