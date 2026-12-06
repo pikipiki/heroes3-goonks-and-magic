@@ -4,98 +4,12 @@ import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
+import { exerciseFileImport, harnessScript } from './libopfs-bridge-fixture.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/libopfs.js', import.meta.url),
 )
-
-const harnessScript = `
-window.WASMFS = false
-window.registeredAtExit = []
-window.addAtExit = (entry) => window.registeredAtExit.push(entry)
-window.addToLibrary = (entries) => {
-  window.OPFS = entries.$OPFS
-  if (entries.$OPFS__postset) entries.$OPFS__postset()
-}
-window.PATH = {
-  join2: (left, right) => (left.endsWith('/') ? left + right : left + '/' + right),
-}
-const DIR_MODE = 0o040755
-const FILE_MODE = 0o100666
-const SYM_MODE = 0o120777
-window.resetFakeFs = () => {
-  const nodes = new Map([['/saves', { mode: DIR_MODE, mtime: new Date(1000), contents: null }]])
-  const lazyInstalled = []
-  window.lazyInstalled = lazyInstalled
-  window.Module = {
-    isLazyAsset: (path) => path.endsWith('.lazy'),
-    installLazyAsset: (path, entry) => {
-      lazyInstalled.push({ path, hasBlob: Boolean(entry.blob) })
-      nodes.set(path, { mode: entry.mode, mtime: entry.timestamp, contents: new Uint8Array() })
-    },
-  }
-  window.FS = {
-    isDir: (mode) => (mode & 0o170000) === 0o040000,
-    isFile: (mode) => (mode & 0o170000) === 0o100000,
-    readdir: (dirPath) => {
-      const prefix = dirPath.endsWith('/') ? dirPath : dirPath + '/'
-      const names = new Set(['.', '..'])
-      for (const candidate of nodes.keys()) {
-        if (!candidate.startsWith(prefix)) continue
-        const tail = candidate.slice(prefix.length)
-        if (!tail.includes('/')) names.add(tail)
-      }
-      return [...names]
-    },
-    stat: (path) => {
-      const node = nodes.get(path)
-      if (!node) throw new Error('ENOENT ' + path)
-      return { mode: node.mode, mtime: node.mtime }
-    },
-    lookupPath: (path) => {
-      const node = nodes.get(path)
-      if (!node) throw new Error('ENOENT ' + path)
-      return { node }
-    },
-    mkdirTree: (path, mode) => nodes.set(path, { mode: mode || DIR_MODE, mtime: new Date(), contents: null }),
-    writeFile: (path, contents) => nodes.set(path, { mode: FILE_MODE, mtime: new Date(), contents }),
-    chmod: (path, mode) => { const node = nodes.get(path); if (node) node.mode = mode },
-    utime: (path, atime, mtime) => { const node = nodes.get(path); if (node) node.mtime = new Date(mtime) },
-    rmdir: (path) => nodes.delete(path),
-    unlink: (path) => nodes.delete(path),
-    _nodes: nodes,
-  }
-  window.MEMFS = {
-    mount: (mount) => ({
-      mount,
-      node_ops: {
-        mknod: (parent, name, mode) => {
-          const full = parent + '/' + name
-          const node = {
-            path: full,
-            mode,
-            mtime: new Date(),
-            contents: new Uint8Array(),
-            stream_ops: {
-              write: (stream, buffer) => { stream.node.contents = buffer; return buffer.length },
-              close: () => 0,
-            },
-          }
-          nodes.set(full, node)
-          return node
-        },
-        rmdir: (path) => nodes.delete(path),
-        symlink: (path) => nodes.set(path, { mode: SYM_MODE, mtime: new Date(), contents: null }),
-        unlink: (path) => nodes.delete(path),
-        rename: () => 0,
-      },
-    }),
-    getFileDataAsTypedArray: (node) => node.contents || new Uint8Array(),
-  }
-}
-window.resetFakeFs()
-`
 
 async function exerciseDirectApi(page) {
   return page.evaluate(async () => {
@@ -190,6 +104,16 @@ async function exerciseSyncCycle(page) {
     )
     createdNode.stream_ops.close(stream)
     mounted.node_ops.rename('/saves/a', '/saves/b')
+    window.FS.mkdirTree('/saves/obsolete', 0o040755)
+    window.FS.writeFile('/saves/obsolete.bin', new Uint8Array([33]))
+    mounted.node_ops.rmdir('/saves/obsolete')
+    mounted.node_ops.unlink('/saves/obsolete.bin')
+    mounted.node_ops.symlink('/saves/alias')
+    const aliasMode = window.FS.stat('/saves/alias').mode
+    const removedLocalPaths =
+      !window.FS._nodes.has('/saves/obsolete') &&
+      !window.FS._nodes.has('/saves/obsolete.bin')
+    mounted.node_ops.unlink('/saves/alias')
 
     const syncOnce = (targetMount, populate) =>
       new Promise((resolve, reject) => {
@@ -212,7 +136,19 @@ async function exerciseSyncCycle(page) {
     window.FS.unlink('/saves/nested/game.sav')
     await syncOnce(mount, false)
 
+    return { aliasMode, removedLocalPaths, progressCount: progressLog.length }
+  })
+}
+
+async function exerciseRestore(page) {
+  return page.evaluate(async () => {
     window.resetFakeFs()
+    const syncOnce = (mount) =>
+      new Promise((resolve, reject) => {
+        window.OPFS.syncfs(mount, true, (error) =>
+          error ? reject(error) : resolve(),
+        )
+      })
     const freshMount = {
       opts: {
         root: '/vcmi-test',
@@ -222,7 +158,28 @@ async function exerciseSyncCycle(page) {
       mountpoint: '/saves',
     }
     window.OPFS.mount(freshMount)
-    await syncOnce(freshMount, true)
+    window.FS.mkdirTree('/saves/stale', 0o040755)
+    window.FS.writeFile('/saves/stale/old.sav', new Uint8Array([7]))
+    await syncOnce(freshMount)
+    const removedStale =
+      !window.FS._nodes.has('/saves/stale') &&
+      !window.FS._nodes.has('/saves/stale/old.sav')
+    const originalWrite = window.FS.writeFile
+    window.FS.writeFile = (path, ...args) => {
+      if (path === '/saves/auto.bin')
+        throw new Error('Permission changed before restoring the save')
+      return originalWrite(path, ...args)
+    }
+    window.FS.unlink('/saves/auto.bin')
+    let reconcileError
+    try {
+      await syncOnce(freshMount)
+    } catch (error) {
+      reconcileError = error.message
+    } finally {
+      window.FS.writeFile = originalWrite
+    }
+    await syncOnce(freshMount)
     const populatedPaths = [...window.FS._nodes.keys()].sort()
     const lazyPaths = window.lazyInstalled.map((entry) => entry.path)
 
@@ -233,7 +190,9 @@ async function exerciseSyncCycle(page) {
     })
     window.OPFS.quit()
     return {
-      progressCount: progressLog.length,
+      removedStale,
+      reconcileError,
+      bytes: Array.from(window.FS._nodes.get('/saves/auto.bin').contents),
       populatedPaths,
       lazyPaths,
       outsideError,
@@ -260,18 +219,35 @@ async function runLibopfsBridgeCheck() {
     await page.addScriptTag({ url: '/libopfs.js' })
     const direct = await exerciseDirectApi(page)
     const synced = await exerciseSyncCycle(page)
+    const restored = await exerciseRestore(page)
+    const imported = await exerciseFileImport(page)
+    assert.deepEqual(imported.file, [12, 34])
+    assert.deepEqual(imported.profiles, [
+      { directory: false, multiple: true, accept: '' },
+      { directory: true, multiple: true, accept: '' },
+      { directory: false, multiple: false, accept: '.zip' },
+    ])
+    assert.equal(imported.rejectedCount, true)
 
     assert.equal(direct.missingRootThrown, true)
     assert(direct.uninitializedRootError.includes('directory not found'))
     assert.deepEqual(direct.readBytes, [2, 3])
     assert(direct.directKeys.some((key) => key.endsWith('/sub/first.dat')))
+    assert.equal(synced.aliasMode, 0o120777)
+    assert.equal(synced.removedLocalPaths, true)
+    assert.equal(restored.removedStale, true)
+    assert.equal(
+      restored.reconcileError,
+      'Permission changed before restoring the save',
+    )
     assert(synced.progressCount > 0)
-    assert(synced.populatedPaths.includes('/saves/auto.bin'))
-    assert(synced.populatedPaths.includes('/saves/nested/asset.lazy'))
-    assert(!synced.populatedPaths.includes('/saves/nested/game.sav'))
-    assert(synced.lazyPaths.includes('/saves/nested/asset.lazy'))
-    assert.equal(synced.outsideError, 'path is not in the mount point')
-    assert.deepEqual(synced.atExit, ['OPFS.quit();'])
+    assert.deepEqual(restored.bytes, [9, 8, 7])
+    assert(restored.populatedPaths.includes('/saves/auto.bin'))
+    assert(restored.populatedPaths.includes('/saves/nested/asset.lazy'))
+    assert(!restored.populatedPaths.includes('/saves/nested/game.sav'))
+    assert(restored.lazyPaths.includes('/saves/nested/asset.lazy'))
+    assert.equal(restored.outsideError, 'path is not in the mount point')
+    assert.deepEqual(restored.atExit, ['OPFS.quit();'])
 
     if (output) {
       const coverage = await page.coverage.stopJSCoverage()

@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 419 tests Vitest, 246 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 422 tests Vitest, 247 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **247 modules à 100 %** avec Vitest (14 `src/ui/*`, 158 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 6 `work/browser-tests/*`). Les cinq modules du rattrapage frontend et toutes les autres sources JS frontend actives atteignent 100 %. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** concordent, puis les comparaisons ciblées de l’échange, de l’armée et de la sélection sur la carte passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `4ad4e33d`. Démontage du menu vérifié et couverture conservée à 100 % |
-| Prochaine action | Intégrer le test de collecte CDP et finaliser G1 sur le relais Node. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
+| Responsable actif | Codex, 6 décembre 2026, P01-05 et P01-09 après `049a4c8e`. Restauration et import OPFS vérifiés, mesures V8 rapprochées des sources |
+| Prochaine action | Poursuivre les branches du stockage OPFS et intégrer le lot final B00 du relais Node. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

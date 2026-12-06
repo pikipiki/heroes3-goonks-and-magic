@@ -11,6 +11,14 @@ const dialogSource = fileURLToPath(
 )
 
 async function exerciseProgress(page) {
+  assert.deepEqual(
+    await page.evaluate(() => [
+      getFileNameOnly(undefined),
+      getFileNameOnly('/home/web_user/Saves/checkpoint.dat'),
+      getFileNameOnly('checkpoint.dat'),
+    ]),
+    ['', 'checkpoint.dat', 'checkpoint.dat'],
+  )
   const overlay = page.locator('.fs-sync-overlay')
   const status = overlay.locator('.fs-sync-message')
   const filename = overlay.locator('.fs-sync-file')
