@@ -75,7 +75,7 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   expect(statusThree.textContent).toContain('could not finish loading')
 })
 
-it('completes boot handoff and hides the spinner when boot attribute is present', async () => {
+it('completes boot handoff and removes the spinner when boot attribute is present', async () => {
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     callback()
     return 1
@@ -102,7 +102,8 @@ it('completes boot handoff and hides the spinner when boot attribute is present'
       detail: { mode: 'menu', rect: { w: 300, h: 200 } },
     }),
   )
-  expect(spinner.style.display).toBe('none')
+  expect(spinner.isConnected).toBe(false)
+  expect(document.querySelector('#spinner')).toBeNull()
   expect(readySpy).toHaveBeenCalledTimes(1)
 })
 

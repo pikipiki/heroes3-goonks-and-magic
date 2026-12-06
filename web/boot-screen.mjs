@@ -80,8 +80,7 @@ export function createBootHandoff({finish,schedule=callback=>requestAnimationFra
 if(typeof window!=='undefined'&&document.body?.hasAttribute('data-goonk-boot')){
  const handoff=createBootHandoff({finish:()=>{
   document.body.removeAttribute('data-goonk-boot');
-  const spinner=document.querySelector('#spinner');
-  if(spinner)spinner.style.display='none';
+  document.querySelector('#spinner')?.remove();
   window.removeEventListener('goonk-state',receive);
   window.goonkTemporaryBoot?.ready();
  }});

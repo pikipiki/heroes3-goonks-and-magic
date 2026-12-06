@@ -1,5 +1,6 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
+import { assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
 import {
@@ -77,9 +78,11 @@ export const supplementalScreenSuites = {
   'menu-launch': menuLaunchScreenCases,
   'hero-exchange-split': heroExchangeSplitScreenCases,
   'online-login': onlineLoginScreenCases,
+  'online-notices': onlineNoticeScreenCases,
 }
 
 const supplementalAssertions = new Map([
+  ...onlineNoticeScreenCases.map(([screen]) => [screen, assertOnlineNotice]),
   ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),

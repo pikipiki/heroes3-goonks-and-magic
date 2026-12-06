@@ -114,6 +114,7 @@ async function capture(browser, source, viewport, phase) {
       await notice.waitFor()
       assert.equal(await notice.textContent(), '✓ Jeu chargé — prêt à jouer')
       assert(await spinner.isHidden())
+      if (source === site) assert.equal(await spinner.count(), 0)
     } else {
       assert(await spinner.isVisible())
       if (source === site && !installation)
@@ -125,7 +126,7 @@ async function capture(browser, source, viewport, phase) {
     }
     await page.evaluate(async () => {
       await document.fonts.ready
-      await document.querySelector('.spinner-logo').decode()
+      await document.querySelector('.spinner-logo')?.decode()
     })
     const screenshot = await page.screenshot({
       animations: 'disabled',

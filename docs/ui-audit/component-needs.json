@@ -1180,7 +1180,7 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "e9d45100775053beae15bbef5bcee34b70f11e29d5bccb6372cd7d562ccd401e",
+      "sourceSHA256": "6ac3752d73940b3e3365f7ea48ea2104c991964fbb8848a65bfe075da1b34896",
       "evidence": [
         {
           "line": 27,
@@ -1203,16 +1203,16 @@
           "excerpt": "`<button type=\"button\" data-room-action=\"${action}\"${id ? ` data-room-id=\"${escape(id)}\"` : ''}${pressed === undefined ? '' : ` aria-pressed=\"${pressed}\"`}${disabled ? ' disabled' "
         },
         {
-          "line": 104,
+          "line": 84,
+          "excerpt": "slot = document.createElement('div');"
+        },
+        {
+          "line": 119,
           "excerpt": "for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=im"
         },
         {
-          "line": 148,
+          "line": 164,
           "excerpt": "write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type=\"search\" data-online-player-search autocomplete=\"off\"></label>"
-        },
-        {
-          "line": 166,
-          "excerpt": "write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type=\"search\" data-online-scenario-search></label>"
         }
       ],
       "review": "source-reviewed"
@@ -2768,22 +2768,22 @@
         "storage",
         "actions"
       ],
-      "sourceSHA256": "45d4468507bdf23e739d00fb90e7f3a547d3ef9c4647f5e8cf709fc4bc57c71a",
+      "sourceSHA256": "47ab21b890b4564a711a5afb62bb76f2e3a262f06f2c5c309a60027109769bb8",
       "evidence": [
         {
           "line": 7,
           "excerpt": "export function createTemporaryBoot(status){"
         },
         {
-          "line": 19,
+          "line": 15,
           "excerpt": "renderMarkup(status,`<small class=\"temporary-boot-step\">Étape ${step} sur 2</small><p>${escapeUI(label)}</p><progress aria-label=\"${escapeUI(label)}\" ${determinate?'max=\"100\" value"
         },
         {
-          "line": 65,
+          "line": 66,
           "excerpt": "renderMarkup(status,'<p>The engine could not finish loading. Check your connection, then retry.</p><button type=\"button\">Réessayer</button>');"
         },
         {
-          "line": 75,
+          "line": 76,
           "excerpt": "export function createBootHandoff({finish,schedule=callback=>requestAnimationFrame(callback)}){let queued=false,done=false;return{"
         }
       ],

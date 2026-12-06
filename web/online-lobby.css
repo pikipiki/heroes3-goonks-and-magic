@@ -25,6 +25,7 @@ html.goonk-mobile #mobile-app[data-mobile-online] {
 }
 .online-lobby-body section:last-child {margin-bottom:0}
 .online-lobby-body ul {margin:0;padding-inline-start:20px}
+.online-lobby__notice {display:contents}
 .online-lobby .online-list {display:grid;gap:6px;min-width:0}
 .online-lobby .online-list button {width:100%;text-align:start;overflow-wrap:anywhere}
 .online-lobby label {display:grid;gap:6px}

@@ -80,24 +80,29 @@ async function assertBalances(strip) {
 }
 
 async function assertPlacement(page, viewport, language) {
-  const sheet = page.locator('.mobile-sheet:visible')
+  const sheet = page.locator('.mobile-sheet:visible:has(.weekly-roster)')
   const header = sheet.locator('.sheet-head')
   const body = sheet.locator('[data-ui-main-panel]')
   const close = header.locator('[data-ui="close-sheet"]')
-  const [headerBounds, menuBounds, closeBounds, bodyBounds] = await Promise.all(
-    [
-      header.boundingBox(),
-      page.locator('.mobile-top').boundingBox(),
-      close.boundingBox(),
-      body.boundingBox(),
-    ],
+  await Promise.all([header.waitFor(), close.waitFor(), body.waitFor()])
+  const [headerBounds, closeBounds, bodyBounds] = await Promise.all([
+    header.boundingBox(),
+    close.boundingBox(),
+    body.boundingBox(),
+  ])
+  assert(
+    headerBounds && closeBounds && bodyBounds,
+    JSON.stringify({ headerBounds, closeBounds, bodyBounds }),
   )
-  assert(headerBounds && menuBounds && closeBounds && bodyBounds)
   assert(closeBounds.width >= 48 && closeBounds.height >= 48)
   assert.equal(await sheet.locator('tbody tr').count(), 7)
   assert.equal(await sheet.locator('[data-ui="sheet-back"]:visible').count(), 0)
   assert.equal(await sheet.locator('.ui-modal-rail-chrome:visible').count(), 0)
   if (viewport.width < viewport.height) {
+    const menu = page.locator('.mobile-top')
+    await menu.waitFor()
+    const menuBounds = await menu.boundingBox()
+    assert(menuBounds, 'The kingdom bar remains visible in portrait')
     assert(headerBounds.y >= menuBounds.y + menuBounds.height)
     assert(bodyBounds.y >= headerBounds.y + headerBounds.height - 1)
     assert.equal(

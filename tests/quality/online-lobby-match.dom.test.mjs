@@ -111,10 +111,11 @@ function expectEmptyCatalogueAfterLoading(lobby, panel, settled) {
   lobby.update(loading)
   lobby.update(loading)
   expect(panel.querySelector('.lobby-picker-empty')).toBeNull()
-  expect(panel.querySelector('[data-online-scenario-loading]').hidden).toBe(
-    false,
-  )
+  const notice = panel.querySelector('[data-online-scenario-loading]')
+  expect(notice.textContent).toBe('Loading scenarios…')
   lobby.update({ ...loading, mapsLoading: false })
+  expect(panel.querySelector('[data-online-scenario-loading]')).toBeNull()
+  expect(notice.isConnected).toBe(false)
   expect(panel.querySelector('.lobby-picker-empty').textContent).toBe(
     'No maps match your filters.',
   )

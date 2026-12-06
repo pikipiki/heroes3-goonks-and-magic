@@ -3271,9 +3271,6 @@
     }
   },
   "web/boot-screen.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "goonk/no-set-timeout": {
       "count": 2
     }
@@ -3704,7 +3701,7 @@
   },
   "web/online-lobby.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 6
+      "count": 4
     },
     "goonk/no-set-timeout": {
       "count": 1

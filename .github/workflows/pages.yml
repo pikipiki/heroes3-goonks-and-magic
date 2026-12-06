@@ -525,6 +525,29 @@ jobs:
           name: online-login-visual-comparison
           path: ${{ runner.temp }}/goonk-online-login-comparison
           if-no-files-found: ignore
+      - name: Compare online catalogue and invite feedback
+        if: matrix.suite == 'hosted'
+        timeout-minutes: 12
+        env:
+          ONLINE_NOTICE_REFERENCE: b90ff4002b67f3e72d9cf7a551f2b13197204321
+        run: |
+          git fetch --no-tags --depth=1 origin "$ONLINE_NOTICE_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-online-notice-reference.XXXXXX")"
+          git archive "$ONLINE_NOTICE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
+      - name: Upload online catalogue and invite visual comparisons
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: online-notices-visual-comparison
+          path: ${{ runner.temp }}/goonk-online-notice-comparison
+          if-no-files-found: ignore
       - uses: actions/configure-pages@v5
         if: matrix.suite == 'packaged-game'
       - name: Test and build the public game

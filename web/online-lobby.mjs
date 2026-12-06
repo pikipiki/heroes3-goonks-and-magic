@@ -74,6 +74,20 @@ export function createOnlineLobby(root, command) {
     'preview', {id: room.id, primary: invited}
   )).join('');
 
+  function updateNotice(parent, attribute, message) {
+    let slot = parent.querySelector(':scope > .online-lobby__notice');
+    if (!message) {
+      slot?.remove();
+      return;
+    }
+    if (!slot) {
+      slot = document.createElement('div');
+      slot.className = 'online-lobby__notice';
+      parent.append(slot);
+    }
+    write(slot, `<p ${attribute}>${escape(message)}</p>`);
+  }
+
   function filterPlayers() {
     const search = body.querySelector('input');
     const query = search.value.trim().toLocaleLowerCase();
@@ -82,7 +96,8 @@ export function createOnlineLobby(root, command) {
       row.hidden = !row.dataset.inviteName.toLocaleLowerCase().includes(query);
       found ||= !row.hidden;
     }
-    body.querySelector('[data-no-players]').hidden = found;
+    updateNotice(search.closest('section'), 'data-no-players', found ? '' :
+      t('No matching players online.', 'Aucun joueur en ligne ne correspond.'));
   }
 
   let defaultScenario = false;
@@ -104,7 +119,8 @@ export function createOnlineLobby(root, command) {
       for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=image.height=80;image.alt='';row.prepend(image);showScenarioPreview(image,map.path);}}
       scenarioFilters.update([...list.children].map((row, index) => ({row, map: scenarios[index]})), {french: fr});
     }
-    body.querySelector('[data-online-scenario-loading]').hidden = !state.mapsLoading;
+    updateNotice(body, 'data-online-scenario-loading role="status"', state.mapsLoading
+      ? t('Loading scenarios…', 'Chargement des scénarios…') : '');
   }
 
   function render() {
@@ -146,7 +162,7 @@ export function createOnlineLobby(root, command) {
     } else if (view === 'invite') {
       if (!body.querySelector('[data-online-player-search]')) {
         write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
-          <div class="online-list" data-online-players></div><p data-no-players>${t('No matching players online.', 'Aucun joueur en ligne ne correspond.')}</p></section>`);
+          <div class="online-list" data-online-players></div></section>`);
         body.querySelector('input').addEventListener('input', filterPlayers);
       }
       const list = body.querySelector('[data-online-players]');
@@ -164,8 +180,7 @@ export function createOnlineLobby(root, command) {
     } else if (view === 'scenario') {
       if (!body.querySelector('[data-online-scenario-search]')) {
         write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type="search" data-online-scenario-search></label>
-          <div class="online-list" data-online-scenarios></div>
-          <p data-online-scenario-loading role="status" hidden>${t('Loading scenarios…', 'Chargement des scénarios…')}</p>`);
+          <div class="online-list" data-online-scenarios></div>`);
         scenarioFilters = mountScenarioFilters(body);
       }
       renderScenarios();

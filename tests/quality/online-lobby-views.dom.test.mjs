@@ -189,13 +189,15 @@ it('configures create-room options, handles busy states and sends invite searche
   const search = panel.querySelector('[data-online-player-search]')
   search.value = 'char'
   search.dispatchEvent(new Event('input'))
-  expect(panel.querySelector('[data-no-players]').hidden).toBe(true)
+  expect(panel.querySelector('[data-no-players]')).toBeNull()
   panel.querySelector('[data-room-id="u2"]').click()
   expect(roomAction).toHaveBeenCalledWith(1, 16, 2)
   expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
   search.value = 'zzz'
   search.dispatchEvent(new Event('input'))
-  expect(panel.querySelector('[data-no-players]').hidden).toBe(false)
+  expect(panel.querySelector('[data-no-players]').textContent).toBe(
+    'No matching players online.',
+  )
   panel.querySelector('[data-room-action="room"]').click()
   expect(panel.dataset.onlineView).toBe('match')
 
@@ -206,7 +208,9 @@ it('configures create-room options, handles busy states and sends invite searche
     onlinePlayers: ['Self'],
   })
   panel.querySelector('[data-room-action="invite"]').click()
-  expect(panel.querySelector('[data-no-players]').hidden).toBe(false)
+  expect(panel.querySelector('[data-no-players]').textContent).toBe(
+    'No matching players online.',
+  )
 
   delete window.Module._vcmiOnlineRoomAction
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
