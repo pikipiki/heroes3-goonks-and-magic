@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 139 tests Vitest, 241 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 141 tests Vitest, 241 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **241 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 532 lignes sur 532 et 1 769 branches sur 2 141. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **192 paires du menu hébergé** passent avec et sans la création de parties, ainsi que les **1 768 paires de la matrice générale** avec le réglage de la caméra. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
 | Responsable actif | Codex, 6 décembre 2026, P01-03, P01-05, P01-09 et B00 |
-| Prochaine action | Caractériser la réception tardive de l’armée dans la fiche d’équipement et les branches restantes du runtime MUI. Vérifier la [publication Linux en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47589332924) et le workflow des contrôles de caméra |
+| Prochaine action | Vérifier les 224 comparaisons du parcours hébergé avec et sans création, puis approfondir les branches restantes du runtime MUI et de la fiche du héros. Suivre la [file GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml) |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

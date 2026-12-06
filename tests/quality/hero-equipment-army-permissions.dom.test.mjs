@@ -56,3 +56,43 @@ it.each(['en', 'fr'])(
     )
   },
 )
+
+it('waits for the native army before offering inspection and troop management', () => {
+  const { panel, equipment, command, onManage, onUpgradeAll } =
+    setupArmyEquipment('en')
+  const hero = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+  }
+  equipment.update(hero)
+  panel.querySelector('[data-hero-tab="army"]').click()
+  const firstSlot = panel.querySelector('[data-army-slot="0"]')
+  const inspect = panel.querySelector('[data-hero-army-details]')
+  const manage = panel.querySelector('[data-hero-manage-troops]')
+  const upgrade = panel.querySelector('[data-hero-upgrade-all]')
+
+  firstSlot.click()
+  expect(firstSlot.getAttribute('aria-label')).toBe('Empty slot #1')
+  expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
+  expect([inspect.disabled, manage.disabled, upgrade.disabled]).toEqual([
+    true,
+    true,
+    true,
+  ])
+  expect(command).not.toHaveBeenCalled()
+
+  equipment.update({
+    ...hero,
+    armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
+  })
+  expect(firstSlot.getAttribute('aria-label')).toBe('Pikeman × 10')
+  expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
+  firstSlot.click()
+  manage.click()
+  upgrade.click()
+  inspect.click()
+  expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 0)
+  expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(5)
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
+})
