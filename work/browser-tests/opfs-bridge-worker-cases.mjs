@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+
+export async function verifyStorageBoundaries(page) {
+  const result = await page.evaluate(async () => {
+    const root = '/worker-boundaries'
+    const file = '/Saves/boundary.vsgm1'
+    const worker = await import('/opfs-worker.js')
+    const errorName = (operation) =>
+      operation.then(
+        () => null,
+        (error) => error.name,
+      )
+
+    const unavailableRoot = await errorName(worker.opfsFlush(root))
+    await worker.opfsList(root)
+    const emptyFlush = await worker.opfsFlush(root)
+    await worker.opfsWrite(root, file, 3, Uint8Array.of(7, 8))
+    const extended = await worker.opfsRead(root, file, 0)
+    await worker.opfsWrite(root, file, 1, Uint8Array.of(9), 3)
+    const truncated = await worker.opfsRead(root, file, 0, 100)
+    const beyondEnd = await worker.opfsRead(root, file, 12, 1)
+    await worker.opfsWriteParts(root, [{ path: file, offset: 0 }])
+    const stillReadable = await worker.opfsReadParts(root, [
+      [],
+      [{ path: file, offset: 0, length: 3 }],
+    ])
+    const failures = await Promise.all([
+      errorName(worker.opfsWrite(root, '/Saves', 0, Uint8Array.of(1), 1)),
+      errorName(worker.opfsWriteParts(root, [{ path: '/Saves', offset: 0 }])),
+      errorName(
+        worker.opfsReadParts(root, [[{ path: '/missing', offset: 0 }]]),
+      ),
+      errorName(worker.opfsList(root + file)),
+      errorName(worker.opfsUnlink(root, '/missing')),
+    ])
+    return {
+      unavailableRoot,
+      emptyFlush,
+      extended: [...extended.contents],
+      truncated: [...truncated.contents],
+      beyondEnd: [...beyondEnd.contents],
+      stillReadable: stillReadable.map((contents) => [...contents]),
+      failures,
+    }
+  })
+
+  assert.deepEqual(result, {
+    unavailableRoot: 'Error',
+    emptyFlush: { flushed: true },
+    extended: [0, 0, 0, 7, 8],
+    truncated: [0, 9, 0],
+    beyondEnd: [],
+    stillReadable: [[], [0, 9, 0]],
+    failures: [
+      'TypeMismatchError',
+      'TypeMismatchError',
+      'NotFoundError',
+      'TypeMismatchError',
+      'NotFoundError',
+    ],
+  })
+}
