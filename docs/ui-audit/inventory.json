@@ -199,6 +199,10 @@
         {
           "report": "docs/ui-audit/verification.json",
           "scope": "Cas exécutés dans la matrice ou les suites complémentaires ; ne certifie pas les variantes sans scénario individuel."
+        },
+        {
+          "report": "docs/typescript-migration/lots/P01-03.md",
+          "scope": "128 comparaisons de transfert et de fin d’échange. Don, scission et retour sur la carte vérifiés sur le moteur."
         }
       ]
     },
@@ -306,6 +310,10 @@
         {
           "report": "docs/ui-audit/verification.json",
           "scope": "Cas exécutés dans la matrice ou les suites complémentaires ; ne certifie pas les variantes sans scénario individuel."
+        },
+        {
+          "report": "docs/typescript-migration/lots/P01-03.md",
+          "scope": "128 comparaisons de la garnison, du héros en visite et de la scission, avec reçus de transfert et fermeture vérifiés sur le moteur."
         }
       ]
     },
@@ -580,6 +588,10 @@
         {
           "report": "docs/ui-audit/verification.json",
           "scope": "Cas exécutés dans la matrice ou les suites complémentaires ; ne certifie pas les variantes sans scénario individuel."
+        },
+        {
+          "report": "docs/typescript-migration/lots/P01-03.md",
+          "scope": "96 comparaisons de six états sur quatre tailles dans Chromium et WebKit à DPR 2, référence 79bc4621. Confirmation Linux en cours."
         }
       ]
     },
