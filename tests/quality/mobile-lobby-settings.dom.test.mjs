@@ -239,8 +239,12 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   const retry = () => document.querySelector('[data-ui="restart-launch"]')
   const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
   try {
+    const queuedLoad = menu.querySelector('[data-action="23"]').cloneNode()
     newGame.click()
     newGame.click()
+    menu.append(queuedLoad)
+    queuedLoad.click()
+    queuedLoad.remove()
     expect(command).toHaveBeenCalledExactlyOnceWith(20, 0, 0, 0, 0, 0)
     expect(newGame.disabled).toBe(true)
     vi.advanceTimersByTime(26_000)

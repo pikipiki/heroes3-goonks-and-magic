@@ -157,3 +157,31 @@ it('leaves a pinch in progress when a third finger taps the map', () => {
     4,
   )
 })
+
+it('does not turn a cancelled two-finger gesture into a map drag', () => {
+  sendState({ mode: 'menu' }, environment)
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(500)
+  const pointer = environment.runtime._vcmiMobilePointer
+  const pan = environment.runtime._vcmiMobilePan
+  pointer.mockClear()
+  pan.mockClear()
+
+  sendPointer('pointerdown', 21, 100)
+  sendPointer('pointerdown', 42, 220)
+  sendPointer('pointercancel', 21, 100)
+  sendPointer('pointermove', 42, 275)
+  sendPointer('pointerup', 42, 275)
+  environment.runFrame(520)
+  expect(pan).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+
+  sendPointer('pointerdown', 75)
+  sendPointer('pointerup', 75)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+})

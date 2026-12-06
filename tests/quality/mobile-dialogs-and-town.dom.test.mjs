@@ -85,6 +85,11 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   })
   const deleteBtn = root.querySelector('[data-delete-solo-autosave]')
   deleteBtn.click()
+  expect(deleteBtn.disabled).toBe(true)
+  deleteBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  expect(
+    document.querySelectorAll('.MuiDialog-root [role="dialog"]'),
+  ).toHaveLength(1)
   await clickDialogButton('Annuler')
   expect(deleteBtn.disabled).toBe(false)
 

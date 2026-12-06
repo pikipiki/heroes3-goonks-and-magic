@@ -219,7 +219,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
  });
  function showAdviceDialog(side,slotIndex){
   const unit=heroes[side]?.roster?.find(entry=>entry.slot===slotIndex);
-  if(!unit?.name||!heroes[1]?.roster)return;
+  if(tab!=='troops'||!unit?.name||!heroes[1]?.roster)return;
   const advice=adviseCreatureExchange(unit,heroes[1].roster,fr?'fr':'en');
   if(!advice)return;
   const targetEntry=advice.targetSlot!==null?heroes[1].roster.find(entry=>entry.slot===advice.targetSlot):null;
@@ -333,7 +333,8 @@ export function createHeroExchange({root,command,refresh,portrait}){
    panel.querySelector('.exchange-inventories').scrollTop=0;
   }else if(button.dataset.exchangeSlot){
    const [side,slot]=button.dataset.exchangeSlot.split(':').map(Number);
-   const item=slots(side).find(entry=>entry.slot===slot);
+   const item=slots(side)?.find(entry=>entry.slot===slot);
+   if(!item)return;
    const selection={side,slot,id:item.id};
    if(source?.side===side&&source.slot===slot&&source.id===item.id){
     clearSelection();
