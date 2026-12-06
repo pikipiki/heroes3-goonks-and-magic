@@ -2589,7 +2589,7 @@
         "details",
         "resources"
       ],
-      "sourceSHA256": "8c0b1e1bf6d6f7da5b9bcbc68c003512ee4df0c0a0d510a631035baf7017ffd4",
+      "sourceSHA256": "56009a8fb1a7065eff320d0abe77087ab03ddbaddf916bbdf64233060632c685",
       "evidence": [
         {
           "line": 6,
@@ -2608,7 +2608,7 @@
           "excerpt": "detail.dataset.unit=u.id;renderMarkup(detail,`<div class=\"hall-feature\"><div><div class=\"hall-feature-title\"><h3 title=\"${esc(u.name)}\">${esc(u.name)}</h3><span class=\"hall-unit-pr"
         },
         {
-          "line": 81,
+          "line": 79,
           "excerpt": "if(!old)savedScroll=null;if(old){restoreMovedActions(old);for(const canvas of old.querySelectorAll('canvas')){canvas.width=0;canvas.height=0;}old.remove();}const layout=createUIEle"
         }
       ],

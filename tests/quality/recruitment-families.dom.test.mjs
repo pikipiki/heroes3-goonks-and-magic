@@ -154,6 +154,7 @@ it('renders families, adjusts quantities, purchases, unlocks dwellings and handl
   vi.useFakeTimers()
   const { panel, command, hall, openBuildings } = setupHall()
   hall.update(makeState())
+  expect(panel.querySelector('.hall-stock')).toBeNull()
   expect(hall.canvases.length).toBe(3)
   vi.advanceTimersByTime(350)
   expect(command).toHaveBeenCalledWith(60, 0, 1)

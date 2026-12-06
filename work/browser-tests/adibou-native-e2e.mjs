@@ -75,7 +75,7 @@ try{
   await cmd(43);await wait(()=>goonkMobileState.mode==='town');
  }
  await cmd(54);await wait(()=>goonkMobileState.mode==='fort'&&goonkMobileState.fortFamilies?.length===8);
- if(!baseline)assert.equal(await page.locator('.recruit-choices').count(),0);
+ if(!baseline)assert.equal(await page.locator('.recruit-choices,.hall-stock').count(),0);
  const family=await page.evaluate(()=>goonkMobileState.fortFamilies[7]);assert.equal(family.variants.length,2);
  if(!baseline)assert.deepEqual(family.variants.map(unit=>unit.name),adibouNames);
  for(const unit of family.variants){await page.locator(`[data-family-select="${unit.id}"]`).tap();await page.waitForFunction(id=>goonkMobileState.fortSelectedId===id,unit.id);}
