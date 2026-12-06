@@ -84,3 +84,56 @@ it.each([
     expect(command).toHaveBeenCalledTimes(1)
   },
 )
+
+it('shows the quoted evolution and closes the quote when the player loses their turn', () => {
+  const command = environment.runtime._vcmiMobileCommand
+  const initial = {
+    mode: 'town',
+    turn: true,
+    armies: [garrison],
+    resources: [0, 0, 0, 0, 0, 0, 2_000],
+  }
+  sendState({ mode: 'map', turn: true }, environment)
+  sendState(initial, environment)
+  mobile.querySelector('[data-ui=army]').click()
+  command.mockClear()
+  mobile.querySelector('.sheet-body .army-upgrade-all').click()
+
+  const halberdier = {
+    id: 1,
+    fromName: 'Piquier',
+    name: 'Hallebardier',
+    count: pikemen.count,
+  }
+  const armyUpgradeQuote = {
+    armyId: garrison.id,
+    hash: 51,
+    status: 'ready',
+    units: [halberdier],
+    cost: [0, 0, 0, 0, 0, 0, 400],
+  }
+  const quote = mobile.querySelector('.army-upgrades-page')
+  sendState(
+    { ...initial, armyUpgradeQuote: { ...armyUpgradeQuote, armyId: hero.id } },
+    environment,
+  )
+  expect(quote.querySelector('.army-upgrade-unit')).toBeNull()
+  expect(quote.querySelector('[data-army-upgrade-confirm]').disabled).toBe(true)
+
+  sendState({ ...initial, armyUpgradeQuote }, environment)
+  const evolution = quote.querySelector('.army-upgrade-unit')
+  expect(evolution.textContent).toContain('Piquier × 8')
+  expect(evolution.textContent).toContain('Hallebardier × 8')
+  expect(
+    evolution
+      .querySelector('[data-creature-portrait="1"]')
+      .getAttribute('aria-label'),
+  ).toBe('Hallebardier')
+  expect(quote.querySelector('[data-army-upgrade-confirm]').disabled).toBe(
+    false,
+  )
+
+  sendState({ ...initial, armyUpgradeQuote, turn: false }, environment)
+  expect(quote.isConnected).toBe(false)
+  expect(command).toHaveBeenCalledExactlyOnceWith(121, garrison.id, 0, 0, 0, 0)
+})
