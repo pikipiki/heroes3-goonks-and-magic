@@ -39,6 +39,10 @@ export const henchmanScreenCases = [
   ['hero-henchman-choose', training],
   ['hero-henchman-banner', { ...trained, alive: true }],
   [
+    'hero-henchman-held-banner',
+    { ...trained, alive: true, bannerStyle: -1, canEquipHeldBanner: true },
+  ],
+  [
     'hero-henchman-resurrect',
     {
       ...trained,
@@ -59,6 +63,9 @@ export const henchmanScreenCases = [
       level: 4,
       slots: [],
       backpack: [],
+      ...(henchman.canEquipHeldBanner
+        ? { picked: { name: 'Warlord’s Banner', icon: 28 } }
+        : {}),
       henchman,
     },
   },
@@ -77,10 +84,20 @@ export async function assertHenchmanScreen(page, screen, language) {
 
   const candidate = panel.locator('[data-henchman-action="0"]')
   assert.equal(await candidate.count(), 2)
-  assert(await candidate.first().isEnabled())
+  const heldBanner = screen === 'hero-henchman-held-banner'
+  assert.equal(await candidate.first().isEnabled(), !heldBanner)
   assert(await candidate.last().isDisabled())
   if (screen === 'hero-henchman-choose') {
     assert.equal(await panel.locator('.creature-stats').count(), 0)
+  } else if (heldBanner) {
+    const give = panel.locator('[data-henchman-action="6"]')
+    assert.equal(
+      await give.textContent(),
+      french ? 'Donner la bannière portée' : 'Give held banner',
+    )
+    assert(await give.isEnabled())
+    assert(await panel.locator('[data-henchman-action="1"]').isDisabled())
+    assert(await panel.locator('[data-henchman-action="3"]').isDisabled())
   } else {
     const activeStyle = panel.locator(
       '[data-henchman-action="4"][aria-pressed="true"]',
