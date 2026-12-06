@@ -147,6 +147,10 @@ it('ignores a playable match response after the player closes the join panel', a
   window.Module = runtime
   mounted = mountHosted({ language: 'en', poolEndpoint: '' })
   const { container, controller, onJoining } = mounted
+  expect(
+    container.querySelector('[aria-controls="hosted-create-panel"]'),
+  ).toBeNull()
+  expect(container.querySelector('#hosted-create-panel')).toBeNull()
   controller.activate(buttonByText(container, 'Join with a code'))
   controller.activate(container.querySelector('[data-code-kind="personal"]'))
   const input = container.querySelector('[data-hosted-seat-code]')

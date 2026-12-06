@@ -2927,7 +2927,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "82f6363d193808c000ca433f50d7b12851807a2d7b9155b492d7a8799e0bca13",
+      "sourceSHA256": "6d665eff34c692c2cdfb0cd9aba35cf9da172a597d30cf2da86829ae926026e5",
       "evidence": [
         {
           "line": 19,
@@ -2946,19 +2946,19 @@
           "excerpt": "const modes = document.createElement('div');"
         },
         {
-          "line": 100,
-          "excerpt": "const createPanel = document.createElement('div');"
+          "line": 88,
+          "excerpt": "const creation = poolEndpoint ? {button: createUIElement('button'), panel: document.createElement('div')} : null;"
         },
         {
-          "line": 102,
+          "line": 109,
           "excerpt": "const library = document.createElement('section');"
         },
         {
-          "line": 107,
+          "line": 114,
           "excerpt": "const libraryEmptySlot = document.createElement('div');"
         },
         {
-          "line": 111,
+          "line": 118,
           "excerpt": "const savedPanel = document.createElement('section');"
         }
       ],

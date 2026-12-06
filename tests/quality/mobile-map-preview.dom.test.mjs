@@ -34,10 +34,11 @@ afterAll(() => {
   document.body.innerHTML = ''
 })
 
-function tapMap(clientX = 120, clientY = 180) {
+function tapMap(clientX = 120, clientY = 180, holdTime = 0) {
   const scene = root.querySelector('#mobile-scene')
   scene.setPointerCapture = vi.fn()
   for (const type of ['pointerdown', 'pointerup']) {
+    if (type === 'pointerup' && holdTime) vi.advanceTimersByTime(holdTime)
     const pointer = new MouseEvent(type, {
       clientX,
       clientY,
@@ -152,6 +153,43 @@ it('drops an early confirmation after the player selects a different destination
   } finally {
     setMapTwoClicks(false)
   }
+})
+
+it('waits for the player’s turn before previewing a destination by touch', () => {
+  setMapTwoClicks(false)
+  sendState({ ...sampleMapState, turn: false, hasPath: false }, env)
+  const command = env.runtime._vcmiMobileCommand
+  const pointer = env.runtime._vcmiMobilePointer
+  command.mockClear()
+  pointer.mockClear()
+
+  tapMap()
+  expect(command).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+
+  sendState({ ...sampleMapState, turn: true, hasPath: false }, env)
+  tapMap()
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([4])
+})
+
+it('opens and closes native map inspection without sending a move order', () => {
+  setMapTwoClicks(false)
+  sendState({ ...sampleMapState, hasPath: false }, env)
+  const command = env.runtime._vcmiMobileCommand
+  const pointer = env.runtime._vcmiMobilePointer
+  command.mockClear()
+  pointer.mockClear()
+
+  tapMap(120, 180, 551)
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([2])
+  vi.advanceTimersByTime(1699)
+  expect(pointer).toHaveBeenCalledTimes(1)
+  vi.advanceTimersByTime(1)
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([2, 3])
+  expect(pointer.mock.calls[0].slice(0, 2)).toEqual(
+    pointer.mock.calls[1].slice(0, 2),
+  )
+  expect(command).not.toHaveBeenCalled()
 })
 
 it.each([120, 200])(

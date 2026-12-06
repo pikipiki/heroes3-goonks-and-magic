@@ -85,22 +85,27 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   layout.className = 'hosted-match-settings';
   const modes = document.createElement('div');
   modes.className = 'hosted-match-actions';
-  const createMode = createUIElement('button');
+  const creation = poolEndpoint ? {button: createUIElement('button'), panel: document.createElement('div')} : null;
   const joinMode = createUIElement('button');
   const libraryMode = createUIElement('button');
   const libraryTitle = fr ? 'Mes parties' : 'My games';
   const libraryLabel = document.createTextNode(libraryTitle);
-  createMode.type = joinMode.type = libraryMode.type = 'button';
-  createMode.dataset.nativeClick = joinMode.dataset.nativeClick = libraryMode.dataset.nativeClick = '';
-  createMode.textContent = fr ? 'Créer une partie' : 'Create new game';
+  joinMode.type = libraryMode.type = 'button';
+  joinMode.dataset.nativeClick = libraryMode.dataset.nativeClick = '';
   joinMode.textContent = fr ? 'Rejoindre avec un code' : 'Join with a code';
   libraryMode.className = 'primary';
   libraryMode.append(libraryLabel);
-  createMode.hidden = !poolEndpoint;
-  modes.append(libraryMode, joinMode, createMode);
+  modes.append(libraryMode, joinMode);
 
-  const createPanel = document.createElement('div');
-  createPanel.id = 'hosted-create-panel';
+  if (creation) {
+    const {button, panel} = creation;
+    button.type = 'button';
+    button.dataset.nativeClick = '';
+    button.textContent = fr ? 'Créer une partie' : 'Create new game';
+    panel.id = 'hosted-create-panel';
+    button.setAttribute('aria-controls', panel.id);
+    modes.append(button);
+  }
   const library = document.createElement('section');
   library.className = 'hosted-game-library';
   renderMarkup(library,'<h3></h3><div class="hosted-game-list"></div>');
@@ -115,7 +120,6 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   savedPanel.className = 'hosted-match-settings';
   const field = document.createElement('section');
   field.id = 'hosted-join-panel';
-  createMode.setAttribute('aria-controls', createPanel.id);
   joinMode.setAttribute('aria-controls', field.id);
   let view = null, disposed = false, presenceTimer, polling = false;
   const summaries = new Map();
@@ -124,11 +128,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     modes.hidden = intro.hidden = Boolean(mode);
     status.textContent = '';
     container.scrollTop = 0;
-    createPanel.hidden = mode !== 'create';
+    if (creation) {
+      creation.panel.hidden = mode !== 'create';
+      creation.button.setAttribute('aria-expanded', String(!creation.panel.hidden));
+    }
     field.hidden = mode !== 'join';
     library.hidden = mode !== 'saved-list';
     savedPanel.hidden = mode !== 'saved';
-    createMode.setAttribute('aria-expanded', String(!createPanel.hidden));
     joinMode.setAttribute('aria-expanded', String(!field.hidden));
     libraryMode.setAttribute('aria-expanded', String(!library.hidden));
     render();
@@ -231,7 +237,9 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   let codeKind = 'invite';
   join.textContent = fr ? 'Rejoindre la partie' : 'Join match';
   const {serviceWorker} = navigator;
-  layout.append(modes, intro, createPanel, library, savedPanel, field, status, deleteDialog);
+  layout.append(modes, intro);
+  if (creation) layout.append(creation.panel);
+  layout.append(library, savedPanel, field, status, deleteDialog);
   container.append(layout);
   useScreenComponents(deleteDialog);
 
@@ -276,7 +284,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     saved = {endpoint: target, matchId, token: normalizeSeatCode(token), name: name || previous?.name, players: players || previous?.players};
     try { localStorage.setItem(rememberedSeatKey, JSON.stringify([saved, ...seats.filter(item => !sameMatch(item, saved))].slice(0, 101))); } catch {}
   }
-  const creationAction = mountHostedMatchCreation(createPanel, createMode, poolEndpoint, fr,
+  const creationAction = creation && mountHostedMatchCreation(creation.panel, creation.button, poolEndpoint, fr,
     (matchId, token, name, players) => {
       remember(matchId, token, poolEndpoint, name, players);
       createdSeat = saved;
@@ -368,7 +376,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         : 'Join a game or select a saved game to manage turn alerts.');
     start.disabled = !valid || !select.value || pending;
     select.disabled = pending;
-    join.disabled = input.disabled = createMode.disabled = joinMode.disabled = libraryMode.disabled = pending;
+    join.disabled = input.disabled = joinMode.disabled = libraryMode.disabled = pending;
+    if (creation) creation.button.disabled = pending;
     for (const button of codeKinds.children) {button.disabled = pending;button.setAttribute('aria-pressed', String(button.dataset.codeKind === codeKind));}
     field.querySelector('label span').textContent = codeKind === 'invite' ? (fr ? 'Code d’invitation' : 'Invitation code') : (fr ? 'Code personnel de reprise' : 'Personal resume code');
     const inputType = codeKind === 'invite' ? 'text' : 'password';
@@ -686,7 +695,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         loadingNotice = document.createElement('p');
         loadingNotice.className = 'hosted-match-loading';
         loadingNotice.setAttribute('role', 'status');
-        layout.insertBefore(loadingNotice, createPanel);
+        layout.insertBefore(loadingNotice, creation?.panel ?? library);
       }
       if (loadingNotice.textContent !== message) loadingNotice.textContent = message;
       if (['saved', 'join'].includes(view)) loadingNotice.scrollIntoView({block: 'nearest'});
@@ -849,7 +858,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     }
     if (button === cancelDelete) {if (!pending) deleteDialog.close();return true;}
     if (button === confirmDelete) {void deleteSelected();return true;}
-    if (button === createMode) showMode('create');
+    if (button === creation?.button) showMode('create');
     if (creationAction?.(button)) return true;
     if (button === start) {
       void joinMatch({scenario: select.value});
