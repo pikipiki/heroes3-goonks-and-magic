@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 151 tests Vitest, 241 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 152 tests Vitest, 241 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **241 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 532 lignes sur 532 et 1 779 branches sur 2 141. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **241 modules à 100 %** avec Vitest (13 `src/ui/*`, 154 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Cinq modules frontend restent partiels. Le relevé de `web/mobile.mjs` couvre 532 lignes sur 532 et 1 786 branches sur 2 141. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **224 paires de construction**, **288 paires du menu hébergé**, **128 paires du compagnon** et **96 paires d’inspection de bataille** passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
 | Responsable actif | Codex, 6 décembre 2026, P01-03, P01-05, P01-09 et B00 |
-| Prochaine action | Terminer la mesure de couverture du générateur de carte sur mobile, puis poursuivre les branches frontend partielles. Contrôler l’inspection animée, les devis d’armée et la construction dans la [file GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml) |
+| Prochaine action | Poursuivre les branches frontend partielles à partir des états natifs du jeu. Contrôler l’inspection animée, les devis d’armée et la construction dans la [file GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml) |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **100 % des lignes et 97,21 % des branches**. Le seuil des **241 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages. Branches résiduelles et comparaisons de rendu à terminer |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Dernière mesure des 172 modules frontend de **100 % des lignes et 97,26 % des branches**. Le seuil des **241 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages. Branches résiduelles et comparaisons de rendu à terminer |
 | Backend | B00 en cours. **101 tests** réussis sous Node 22. Le relevé c8 couvre **100 % des lignes et fonctions et 99,68 % des branches** (1 251 sur 1 255). Les quatre entrées à zéro demeurent dans le rapport. Le dernier test vérifie l’ordre des sauvegardes lors d’un arrêt. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
