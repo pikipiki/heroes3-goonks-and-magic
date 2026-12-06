@@ -29,10 +29,38 @@ const encounter = {
 export const heroExchangeSplitScreenCases = [
   ['hero-exchange-split-editing', encounter],
   ['hero-exchange-split-pending', encounter],
+  [
+    'hero-exchange-finish-with-waiting-troops',
+    {
+      ...encounter,
+      heroExchange: { ...encounter.heroExchange, joining: true },
+    },
+  ],
 ]
 
-export async function assertHeroExchangeSplitScreen(page, screen) {
+async function assertFinishWithWaitingTroops(page, panel, language) {
+  await panel.locator('[data-exchange-close]:visible').tap()
+  await panel
+    .getByRole('button', {
+      name: language === 'fr' ? 'Confirmer et terminer' : 'Confirm and finish',
+    })
+    .waitFor()
+  assert.equal(await panel.locator('[data-exchange-close]:visible').count(), 0)
+  assert.match(
+    await panel.locator('.exchange-summary').textContent(),
+    language === 'fr'
+      ? /Terminer sans ces troupes/
+      : /Finish without these units/,
+  )
+  assert.deepEqual(await page.evaluate(() => calls), [])
+}
+
+export async function assertHeroExchangeSplitScreen(page, screen, language) {
   const panel = page.locator('.hero-exchange-page')
+  if (screen === 'hero-exchange-finish-with-waiting-troops') {
+    await assertFinishWithWaitingTroops(page, panel, language)
+    return
+  }
   await panel.locator('[data-exchange-slot="0:0"]').tap()
   await panel.locator('[data-exchange-actions]').tap()
   await panel.locator('.exchange-actions-menu [data-exchange-split]').tap()

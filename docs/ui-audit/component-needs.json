@@ -1468,7 +1468,7 @@
         "quantity",
         "confirm"
       ],
-      "sourceSHA256": "8adc1bd162b8f326df68e7b9380d9c375caeaf9a113bc0ec093d398e80407395",
+      "sourceSHA256": "750ee10420abdbb144222922ef6908cf104b6ffc28af1713217512c5e3c06e3e",
       "evidence": [
         {
           "line": 11,
@@ -1496,7 +1496,7 @@
         },
         {
           "line": 140,
-          "excerpt": "<button type=\"button\" data-exchange-close data-exchange-focus=\"close\" aria-label=\"${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Fermer l’échange':'Close "
+          "excerpt": "${confirmFinish?'':`<button type=\"button\" data-exchange-close data-exchange-focus=\"close\" aria-label=\"${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Ferme"
         },
         {
           "line": 143,
