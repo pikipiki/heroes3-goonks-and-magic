@@ -155,6 +155,10 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 9, 0, 0, 0, 0)
   root.querySelector('[data-ui="center-town"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(56, 0, 0, 0, 0, 0)
+  root.dispatchEvent(new Event('goonk-open-army'))
+  expect(root.dataset.sheet).toBe('army')
+  root.querySelector('[data-ui="center"]').click()
+  expect(root.dataset.sheet).toBeUndefined()
   root.querySelector('[data-ui="heroes"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(55, 0, 0, 0, 0, 0)
 

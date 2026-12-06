@@ -181,7 +181,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     <div class="exchange-actions">
      <button type="button" data-exchange-reset data-exchange-focus="reset" ${pending?'disabled':''}>${splitMode?(fr?'Sans scinder':'No split'):(fr?'Désélection':'Deselect')}</button>
      ${splitMode||target?`<button type="button" class="primary" data-exchange-confirm data-exchange-focus="confirm" ${disabled?'disabled':''}>${pending?(fr?'Transfert en cours…':'Transferring…'):splitMode?(fr?'Confirmer':'Confirm'):swap?(fr?'Confirmer l’échange':'Confirm exchange'):(fr?'Confirmer le transfert':'Confirm transfer')}</button>`:joining&&source?.side===0?`<button type="button" class="primary" data-exchange-details data-exchange-focus="details" ${pending?'disabled':''}>${fr?'Fiche':'Details'}</button>`:troops?`<button type="button" class="primary" data-exchange-actions data-exchange-focus="actions" ${pending?'disabled':''}>${pending?(fr?'Transfert en cours…':'Transferring…'):(fr?'Actions':'Actions')}</button>`:`<button type="button" class="primary" data-exchange-confirm data-exchange-focus="confirm" disabled>${fr?'Confirmer le transfert':'Confirm transfer'}</button>`}
-    </div>`:hasWaiting?(joinExchanged?`<div class="exchange-actions"><button type="button" class="primary" data-exchange-commit-joined data-exchange-focus="commit-joined" ${pending?'disabled':''}>${fr?'Confirmer l’échange':'Confirm exchange'}</button></div>`:`<div class="exchange-actions"><button type="button" data-exchange-skip data-exchange-focus="skip" ${pending?'disabled':''}>${fr?'Ne rien transférer':'Transfer nothing'}</button></div>`):''}
+    </div>`:hasWaiting?(joinExchanged||pending?.transferredBetweenArmies?`<div class="exchange-actions"><button type="button" class="primary" data-exchange-commit-joined data-exchange-focus="commit-joined" ${pending?'disabled':''}>${fr?'Confirmer l’échange':'Confirm exchange'}</button></div>`:`<div class="exchange-actions"><button type="button" data-exchange-skip data-exchange-focus="skip" ${pending?'disabled':''}>${fr?'Ne rien transférer':'Transfer nothing'}</button></div>`):''}
   </footer>`);
   const actionsBtn=panel.querySelector('[data-exchange-actions]');
   if(actionsBtn){
@@ -314,10 +314,10 @@ export function createHeroExchange({root,command,refresh,portrait}){
    if(pending)return;
    const item=itemAt(source),target=itemAt(destination);
    if(!item||!target||quantity<1||quantity>maximum(item,destination.side,target))return;
-   if(joining)joinExchanged=true;
    const troops=tab==='troops';
    const expectedCount=troops?(troopSwap(item,target)?quantity:(target.count||0)+quantity):undefined;
-   waitForReceipt({side:destination.side,slot:target.slot,id:item.id,count:expectedCount},fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.');
+   const transferredBetweenArmies=joining&&source.side!==destination.side;
+   waitForReceipt({side:destination.side,slot:target.slot,id:item.id,count:expectedCount,transferredBetweenArmies},fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.');
    message='';
    if(troops)command(94,source.side+(troopsOnly&&source.side===destination.side?2:0),item.slot,target.slot,quantity,item.id);
    else command(92,source.side,item.slot,target.slot,item.id,target.id??-1);
@@ -389,6 +389,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     if(pending.count===0&&!receipt?.name){
      clearTimeout(pending.timer);pending=null;clearSelection();message=fr?'Troupe renvoyée.':'Unit dismissed.';
     }else if(receipt&&(pending.count===undefined||receipt.count===pending.count)){
+     if(pending.transferredBetweenArmies)joinExchanged=true;
      clearTimeout(pending.timer);pending=null;clearSelection();message=fr?'Transfert terminé.':'Transfer complete.';
     }
    }
