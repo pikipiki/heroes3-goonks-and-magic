@@ -1,5 +1,10 @@
 import { expect, it, vi } from 'vitest'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import {
+  emptyStack,
+  heroExchangeState,
+  mountExchange,
+  pikemen,
+} from './hero-exchange-fixtures.mjs'
 
 it('shows occupied backpack slots by name and sends both artifact IDs for a swap', () => {
   const state = heroExchangeState()
@@ -139,6 +144,26 @@ it('retains inspection but drops dismissal when the selected army stops belongin
   expect(select('.exchange-actions-menu [data-exchange-split]')).toBeNull()
   click(details)
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
+})
+
+it('keeps the only stack in the hero army when the player taps the completed recruitment card', () => {
+  const state = heroExchangeState({ joining: true, troopsOnly: true })
+  const [waiting, recipient] = state.heroExchange.heroes
+  const lastStack = pikemen(1)
+  waiting.army.slots = [emptyStack()]
+  recipient.army.slots = [lastStack, emptyStack()]
+  const { click, command, select, slot } = mountExchange(state, 'en')
+
+  slot(1, 0).click()
+  expect(slot(0, 0).classList.contains('exchange-joining-done')).toBe(true)
+  slot(0, 0).click()
+  expect(slot(1, 0).getAttribute('aria-pressed')).toBe('true')
+  expect(select('[data-exchange-confirm]')).toBeNull()
+  expect(command).not.toHaveBeenCalled()
+
+  slot(1, 1).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 3, 0, 1, 1, lastStack.id)
 })
 
 it.each([
