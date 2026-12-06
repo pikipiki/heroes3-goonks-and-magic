@@ -3,6 +3,7 @@ import { assertSupplementalScreen, isSupplementalScreen } from './material-scree
 import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
+import { assertCampaignClose } from './campaign-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
@@ -247,6 +248,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   if(checkCurrentInteractions&&['blacksmith','thieves-radar'].includes(entry[0]))await assertTownServiceRemount(p,entry[0],stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='login-error')await assertOnlineLoginRemount(p,stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='battle-result')await assertBattleResultRemount(p,stateFor(entry));
+  if(checkCurrentInteractions&&entry[0]==='campaign-setup-scenario')await assertCampaignClose(p);
   if(checkCurrentInteractions&&entry[0]==='hero-army-split'){
    const current=stateFor(entry),quantity=p.locator('#hero-army-split-num'),split=p.locator('#hero-army-split');
    const troop=p.locator('.hero-army-slots [data-army-slot="0"]');

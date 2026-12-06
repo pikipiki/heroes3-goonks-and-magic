@@ -29,3 +29,11 @@
 @container goonk-viewport (orientation:landscape){#mobile-app .campaign-body{grid-template-columns:minmax(0,1fr) minmax(260px,1.4fr);grid-template-rows:minmax(0,1fr)}#mobile-app .campaign-regions{border-bottom:0;border-right:2px ridge #ad8e50}#mobile-app .campaign-setup>header{padding:5px 10px}#mobile-app .campaign-setup h1{font-size:var(--ui-type-titleSmall)}#mobile-app .campaign-setup>footer{flex-direction:row;align-items:center;justify-content:space-between}#mobile-app .campaign-setup>footer .primary{width:45%}#mobile-app .campaign-setup>footer p{max-width:50%}}
 
 }
+
+@layer ui-composition {
+ @container goonk-viewport (orientation:landscape) {
+  #mobile-app[data-mode=campaign-scenario] .campaign-setup > .ui-screen-header {
+   margin-block-start: var(--mobile-top-height, 56px);
+  }
+ }
+}

@@ -128,3 +128,25 @@ export async function assertCampaignScreen(page, screen, language) {
       )
       .waitFor()
 }
+
+export async function assertCampaignClose(page) {
+  const close = page.locator('.campaign-setup [data-campaign-back]')
+  await close.waitFor()
+  const button = await close.boundingBox()
+  const kingdomBar = await page.locator('.mobile-top').boundingBox()
+  assert(button && kingdomBar, 'Campaign close and kingdom bar are visible')
+  assert(
+    button.y >= kingdomBar.y + kingdomBar.height - 1,
+    'Campaign close clears the kingdom bar',
+  )
+  assert(
+    button.width >= 48 && button.height >= 48,
+    'Campaign close is usable by touch',
+  )
+  await close.tap()
+  assert.equal(await page.evaluate(() => calls.at(-1)?.[0]), 0)
+  await page.evaluate(() => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: { mode: 'menu' } }))
+  })
+  await page.locator('.campaign-setup').waitFor({ state: 'detached' })
+}
