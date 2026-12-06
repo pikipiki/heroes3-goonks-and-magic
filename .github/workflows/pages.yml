@@ -188,7 +188,11 @@ jobs:
         timeout-minutes: 12
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
-        run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
+          CAMPAIGN_RAIL_REFERENCE: 21df1717ca57a11876915a9e44cae1a25d94e888
+        run: |
+          git fetch --no-tags --depth=1 origin "$CAMPAIGN_RAIL_REFERENCE"
+          git show "$CAMPAIGN_RAIL_REFERENCE:web/campaign-setup.css" > "$CAMPAIGN_LAYOUT_REFERENCE/web/campaign-setup.css"
+          node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
       - name: Upload campaign visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@v4
@@ -413,6 +417,7 @@ jobs:
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
+          CAMPAIGN_RAIL_REFERENCE: 21df1717ca57a11876915a9e44cae1a25d94e888
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
           MOBILE_COMPOSITION_REFERENCE: ed42a1581585c08314dd2897f8ea2cfa7bc9e269
           ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
@@ -420,11 +425,12 @@ jobs:
           BATTLE_TARGET_BEFORE: 93490a39552c21d5d599ce1e44e6afbe9ce4e7b5
           BATTLE_TARGET_REFERENCE: 31af85b001b03975e3bfa013ef44aabd4bb4c436
         run: |
-          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE" "$BATTLE_SPACING_REFERENCE" "$BATTLE_TARGET_BEFORE" "$BATTLE_TARGET_REFERENCE"
+          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$CAMPAIGN_RAIL_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE" "$BATTLE_SPACING_REFERENCE" "$BATTLE_TARGET_BEFORE" "$BATTLE_TARGET_REFERENCE"
           reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-menu-reference.XXXXXX")"
           git archive "$MENU_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
             tar -xf - -C "$reference_dir"
           git show "$CREATURE_LAYOUT_REFERENCE:web/mobile-upgrade.css" > "$reference_dir/web/mobile-upgrade.css"
+          git show "$CAMPAIGN_RAIL_REFERENCE:web/campaign-setup.css" > "$reference_dir/web/campaign-setup.css"
           git show "$MARKET_LAYOUT_REFERENCE:web/marketplace.mjs" > "$reference_dir/web/marketplace.mjs"
           git show "$MOBILE_COMPOSITION_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
           git show "$ONLINE_LOBBY_REFERENCE:web/online-lobby.mjs" > "$reference_dir/web/online-lobby.mjs"
