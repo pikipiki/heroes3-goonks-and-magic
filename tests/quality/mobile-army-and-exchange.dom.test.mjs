@@ -214,6 +214,34 @@ it('waits for the native window token before painting the new map frame', () => 
   }
 })
 
+it('uses the HD canvas for Adibou and falls back when a native portrait fails', () => {
+  receiveState(map)
+  const adibou = { ...pikeman, id: 190, key: 'goonk:adibou', name: 'Adibou' }
+  const nativeUnit = { ...pikeman, key: 'custom:guard', name: 'Guard' }
+  const hero = { id: 7, name: 'Catherine', owned: true }
+  receiveState({
+    mode: 'hero',
+    turn: true,
+    heroWindow: hero,
+    armies: [{ id: hero.id, slots: [adibou, nativeUnit] }],
+  })
+  root.querySelector('[data-hero-tab="army"]').click()
+  const selectedArmy = root.querySelector('.hero-equipment-page')
+  const adibouCard = selectedArmy.querySelector('[data-army-slot="0"]')
+  const guardCard = selectedArmy.querySelector('[data-army-slot="1"]')
+  expect(adibouCard.querySelector('canvas').getAttribute('aria-label')).toBe(
+    'Adibou',
+  )
+  expect(adibouCard.querySelector('img')).toBeNull()
+  const picture = guardCard.querySelector('img[data-native-portrait]')
+  expect(picture.getAttribute('src')).toBe('/assets/sprites2x/pikeman.png')
+  picture.dispatchEvent(new Event('error'))
+  expect(picture.isConnected).toBe(false)
+  expect(guardCard.querySelector('canvas').getAttribute('aria-label')).toBe(
+    'Guard',
+  )
+})
+
 it('keeps the army panel and restores focus after the engine confirms a move', () => {
   receiveState(town)
   root.querySelector('[data-ui="army"]').click()

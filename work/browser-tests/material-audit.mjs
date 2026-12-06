@@ -43,6 +43,8 @@ export async function finishMatrixTransitions(page, screen) {
     boundary = '.mobile-calendar:visible, .MuiDialog-root:has(.weekly-roster)'
   } else if (screen.startsWith('town-army-')) {
     boundary = '.mobile-sheet:has(.army-panel):visible'
+  } else if (screen.startsWith('town-construction-')) {
+    boundary = '.MuiModal-root:has(.building-menu):visible'
   } else if (screen.startsWith('hero-exchange-split-')) {
     boundary = '.hero-exchange-page:visible'
   } else if (screen.startsWith('battle-inspection-')) {
@@ -94,6 +96,21 @@ async function focusInspectionTitle(page, heading) {
   await heading.evaluate((title) => title.focus({ preventScroll: true }))
 }
 
+async function focusActiveHeading(page, heading, resetModalScroll) {
+  await heading.evaluate((title) => {
+    title.tabIndex = -1
+  })
+  if (resetModalScroll) {
+    const headingBox = await heading.boundingBox()
+    assert(headingBox, 'The active dialog title must be visible')
+    await page.mouse.click(
+      headingBox.x + headingBox.width / 2,
+      headingBox.y + headingBox.height / 2,
+    )
+  } else await heading.click()
+  await heading.evaluate((title) => title.focus({ preventScroll: true }))
+}
+
 export async function prepareStableMatrixCapture(
   page,
   screen,
@@ -118,28 +135,18 @@ export async function prepareStableMatrixCapture(
       '.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible',
     )
     .last()
+  if (screen.startsWith('town-construction-')) {
+    await finishMatrixTransitions(page, screen)
+    await activeHeading.waitFor({ state: 'visible' })
+  }
   const troopEquipmentFocused = screen.startsWith('hero-troop-items-')
   const hasActiveHeading =
     !troopEquipmentFocused && (await activeHeading.count()) > 0
   const resetModalScroll =
     hasActiveHeading &&
     (screen.startsWith('spellbook-') || screen.startsWith('battle-inspection-'))
-  if (hasActiveHeading) {
-    await activeHeading.evaluate((heading) => {
-      heading.tabIndex = -1
-    })
-    if (resetModalScroll) {
-      const headingBox = await activeHeading.boundingBox()
-      assert(headingBox, 'The active dialog title must be visible')
-      await page.mouse.click(
-        headingBox.x + headingBox.width / 2,
-        headingBox.y + headingBox.height / 2,
-      )
-    } else await activeHeading.click()
-    await activeHeading.evaluate((heading) =>
-      heading.focus({ preventScroll: true }),
-    )
-  }
+  if (hasActiveHeading)
+    await focusActiveHeading(page, activeHeading, resetModalScroll)
   await page.mouse.move(0, 0)
   await finishMatrixTransitions(page, screen)
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))

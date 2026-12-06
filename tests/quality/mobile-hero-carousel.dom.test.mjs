@@ -4,6 +4,7 @@ import {
   installMobileEnv,
   sampleMapState,
   sendState,
+  setElementSize,
 } from './mobile-fixtures.mjs'
 
 let environment
@@ -14,6 +15,46 @@ beforeAll(async () => {
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
   navigation = document.querySelector('.mobile-nav')
+})
+
+it('batches a map drag into one native pan and releases the gesture without selecting a tile', () => {
+  const app = document.querySelector('#mobile-app')
+  const map = app.querySelector('#mobile-scene')
+  setElementSize(app, 390, 844)
+  setElementSize(map, 390, 620, 48, 0)
+  map.setPointerCapture = vi.fn()
+  const {
+    _vcmiMobileCommand: command,
+    _vcmiMobilePan: pan,
+    _vcmiMobilePointer: pointer,
+  } = environment.runtime
+  sendState(sampleMapState, environment)
+  command.mockClear()
+  pan.mockClear()
+  pointer.mockClear()
+
+  for (const [type, horizontal, vertical] of [
+    ['pointerdown', 120, 180],
+    ['pointermove', 140, 180],
+    ['pointermove', 155, 192],
+    ['pointerup', 155, 192],
+  ]) {
+    const event = new MouseEvent(type, {
+      bubbles: true,
+      clientX: horizontal,
+      clientY: vertical,
+    })
+    Object.defineProperty(event, 'pointerId', { value: 1 })
+    map.dispatchEvent(event)
+  }
+  expect(pan).not.toHaveBeenCalled()
+  environment.runFrame(550)
+  expect(pan).toHaveBeenCalledOnce()
+  const [[horizontal, vertical]] = pan.mock.calls
+  expect(horizontal).toBeLessThan(0)
+  expect(vertical).toBeLessThan(0)
+  expect(pointer).not.toHaveBeenCalled()
+  expect(command).not.toHaveBeenCalled()
 })
 
 afterAll(() => {
