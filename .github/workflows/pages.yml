@@ -213,6 +213,28 @@ jobs:
           name: troop-equipment-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-equipment-comparison
           if-no-files-found: ignore
+      - name: Compare commander level-up layouts
+        timeout-minutes: 8
+        env:
+          COMMANDER_LEVEL_REFERENCE: 800aa3fd6084b5903c5c4b7c3f6079eb6593721b
+        run: |
+          git fetch --no-tags --depth=1 origin "$COMMANDER_LEVEL_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-commander-level-reference.XXXXXX")"
+          git archive "$COMMANDER_LEVEL_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
+      - name: Upload commander level-up visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: commander-level-visual-comparison
+          path: ${{ runner.temp }}/goonk-commander-level-comparison
+          if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
         timeout-minutes: 20
         env:

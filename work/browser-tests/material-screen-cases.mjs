@@ -2,6 +2,10 @@ import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
 import {
+  commanderLevelScreenCases,
+  assertCommanderLevelScreen,
+} from './commander-level-screen-cases.mjs'
+import {
   campaignMediaScreenCases,
   assertCampaignMediaScreen,
   routeCampaignMedia,
@@ -53,6 +57,7 @@ import {
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   campaigns: campaignScreenCases,
+  'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
   'hosted-flow': hostedFlowScreenCases,
@@ -70,6 +75,7 @@ export const supplementalScreenSuites = {
 const supplementalAssertions = new Map([
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
+  ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
   ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
