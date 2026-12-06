@@ -123,6 +123,19 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
   expect(turn.textContent).toBe('Piquier')
   expect(stats.hidden).toBe(false)
   expect(stats.querySelector('[title="Dégâts"]').textContent).toBe('💥 4')
+
+  const legacyTroop = {
+    stackId: pikeman.stackId,
+    name: pikeman.name,
+    x: pikeman.x,
+    y: pikeman.y,
+    attack: pikeman.attack,
+    defense: pikeman.defense,
+  }
+  sendState({ ...battle, activeUnit: legacyTroop, battleUnits: undefined }, env)
+  expect(turn.textContent).toBe('Piquier')
+  expect(stats.hidden).toBe(false)
+  expect(stats.querySelector('[title="Dégâts"]').textContent).toBe('💥 —')
 })
 
 it('drops the selected portrait when a target disappears from the native roster', () => {

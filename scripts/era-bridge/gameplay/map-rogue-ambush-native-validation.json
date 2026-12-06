@@ -56,7 +56,7 @@
     "tests/era-creature-prices.test.mjs": "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2",
     "src/ui/components.mjs": "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7",
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
-    "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
+    "src/ui/runtime.mjs": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
@@ -1793,6 +1793,25 @@
     "visualComparisons": 64,
     "visualDifferencesOverTolerance": 0,
     "browserFocusCases": 20,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "muiClassContractRevalidation": {
+    "scope": "Use the supplied class prop for native settings and the installed Material UI dialog paper class.",
+    "source": "src/ui/runtime.mjs",
+    "previousSourceSha256": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
+    "sourceSha256": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
+    "servedBundleSha256": "c3ecb640311244a984515e70c399feab0f2738dc5331abce1fdeeb3dcc527dca",
+    "visualComparisons": 160,
+    "visualDifferencesOverTolerance": 0,
+    "wogStabilityCases": 48,
+    "wogStabilitySha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758",
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=rogue-ambush BANNER_FIGHT=1",

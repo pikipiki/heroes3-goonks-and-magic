@@ -15,7 +15,7 @@
     "package.json": "2fb83832a1ab1e038fec42e6997f2521a1fe832103fa58c639e903cf713593bb",
     "scripts/era-bridge/gameplay/map-rules.json": "a7946c8a311b8642a257f9d93f2192b9e7d22a0b361da870f56160f02423115e",
     "scripts/prepare-web.mjs": "212512d5e277a3657c7dd5a9adf0eb017d83075a79904d2c2bbaf118930ca718",
-    "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
+    "src/ui/runtime.mjs": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "tests/era-creature-prices.test.mjs": "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2",
     "tests/era-map-darkness.test.mjs": "61b2412ef2281826ad17612fc0e0df8f6ab2371d496ab1caf4f7016eb92fd285",
@@ -2638,7 +2638,7 @@
       "web/ui/scroll-anchor.mjs": "5ef9390f5a11e97101bcf7968dfe27a0960267929295a3b58514740c5fbbccda",
       "work/browser-tests/wog-options-components-e2e.mjs": "8af6981da9d84397eead91fcb6b78c21b205e6c96bfd605ecdcfc80a4547e816",
       "work/browser-tests/wog-options-stability-e2e.mjs": "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f",
-      "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
+      "src/ui/runtime.mjs": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
       "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
       "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
       "web/ui/material-components.mjs": "7d6c4e36d5d50f85c74068412f5a6342cab68d38664310ad754f79ce4181dd0d",
@@ -3417,6 +3417,25 @@
     "visualComparisons": 64,
     "visualDifferencesOverTolerance": 0,
     "browserFocusCases": 20,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "muiClassContractRevalidation": {
+    "scope": "Use the supplied class prop for native settings and the installed Material UI dialog paper class.",
+    "source": "src/ui/runtime.mjs",
+    "previousSourceSha256": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
+    "sourceSha256": "5330edeb780107dc67ffacb57a87826685e9ee0dea2561698f80449b3d686d2c",
+    "servedBundleSha256": "c3ecb640311244a984515e70c399feab0f2738dc5331abce1fdeeb3dcc527dca",
+    "visualComparisons": 160,
+    "visualDifferencesOverTolerance": 0,
+    "wogStabilityCases": 48,
+    "wogStabilitySha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758",
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=town-banners BANNER_FIGHT=1",

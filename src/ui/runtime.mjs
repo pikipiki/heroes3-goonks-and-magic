@@ -169,7 +169,7 @@ function element(node,index){if(node.nodeType===3)return node.textContent;if(nod
  const choice=node.tagName==='LABEL'&&node.querySelector(':scope>input[type=radio],:scope>input[type=checkbox]');if(choice)return h(ChoiceField,{key:props.key,input:propsFor(choice),labelProps:props,label:[...node.childNodes].filter(child=>child!==choice).map(element)});
  const children=[...node.childNodes].map(element);if(node.tagName==='BUTTON'){const icon=/^[✕×✖−+☰▶■]$/u.test(node.textContent.trim())&&!!node.getAttribute('aria-label');props['data-mui-component']=icon?'IconButton':'Button';props.variant=node.classList.contains('primary')||node.dataset.uiVariant==='filled'?'contained':'outlined';if(icon)delete props.variant;const tooltip=node.matches('[data-exchange-slot]')?(props['aria-label']||node.textContent.trim()):undefined;return h(NativeButton,{key:props.key,component:icon?IconButton:Button,props,children,tooltip});}
  if(node.matches('.ui-form-stack'))return h(Stack,{...props,component:node.localName,spacing:2,useFlexGap:true},...children);
- if(node.matches('.map-movement-settings,.battle-view-setting'))return h(Stack,{...props,component:node.localName,spacing:1,useFlexGap:true,className:((props.className||'')+' ui-form-section')},...children);
+ if(node.matches('.map-movement-settings,.battle-view-setting'))return h(Stack,{...props,component:node.localName,spacing:1,useFlexGap:true,className:props.className+' ui-form-section'},...children);
  if(node.tagName==='HEADER')return h(Toolbar,{...props,component:'header',disableGutters:true,variant:'dense'},...children);
  if(node.tagName==='FOOTER')return h(Stack,{...props,component:'footer',direction:'row',spacing:1,useFlexGap:true},...children);
  if(/^H[1-6]$/.test(node.tagName))return h(Typography,{...props,component:node.localName,variant:node.tagName==='H1'?'h1':node.tagName==='H2'?'h2':'h3'},...children);
@@ -230,7 +230,7 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
    // A lower Modal may have aria-hidden the source before it was adopted.
    // The real Modal wrapper now owns isolation; its active paper must be read.
    applyAttribute('aria-hidden','false');
-   for(const name of String(className||'').split(/\s+/).filter(Boolean))if(!nativeRoot.classList.contains(name)){nativeRoot.classList.add(name);addedClasses.add(name);}
+   for(const name of className.split(/\s+/).filter(Boolean))if(!nativeRoot.classList.contains(name)){nativeRoot.classList.add(name);addedClasses.add(name);}
    applyAttribute('role',role);applyAttribute('tabindex',tabIndex);
    for(const[key,value]of Object.entries(other))if(key.startsWith('aria-')||key.startsWith('data-'))applyAttribute(key,value);
   });

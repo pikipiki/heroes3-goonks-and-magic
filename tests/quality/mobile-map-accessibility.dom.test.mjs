@@ -1,4 +1,8 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import {
+  battleLossEstimates,
+  setBattleLossEstimates,
+} from '../../web/battle-preferences.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -109,6 +113,26 @@ it('keeps the map zoom label in sync with the current magnification', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(87, 0, 0, 0, 0, 0)
   sendState(sampleMapState, env)
   expect(overview.getAttribute('aria-label')).toBe('Vue large')
+})
+
+it('keeps the map canvas and hero focus when changing battle loss estimates', () => {
+  sendState(sampleMapState, env)
+  const command = env.runtime._vcmiMobileCommand
+  const scene = root.querySelector('#mobile-scene')
+  const center = root.querySelector('[data-ui="center"]')
+  const preference = battleLossEstimates()
+  center.focus()
+  command.mockClear()
+  try {
+    setBattleLossEstimates(!preference)
+    expect(battleLossEstimates()).toBe(!preference)
+    expect(root.querySelector('#mobile-scene')).toBe(scene)
+    expect(scene.getAttribute('aria-label')).toBe('Scène de jeu tactile')
+    expect(document.activeElement).toBe(center)
+    expect(command).not.toHaveBeenCalled()
+  } finally {
+    setBattleLossEstimates(preference)
+  }
 })
 
 it('explains an empty town list before opening the first town on the map', () => {
