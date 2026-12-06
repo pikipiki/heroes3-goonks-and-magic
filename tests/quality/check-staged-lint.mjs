@@ -5,7 +5,9 @@ import {
   git,
   lintable,
   newNativeVisibilityRules,
+  newTimerDiagnostics,
   repository,
+  timerRule,
 } from './git-quality.mjs'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
@@ -38,12 +40,16 @@ for (const file of changedSources(['--cached']).filter((path) =>
   })
   const diagnostics = Map.groupBy(result.messages, ({ ruleId }) => ruleId)
   for (const [rule, messages] of diagnostics) {
-    if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) continue
-    for (const { line, column, message } of messages) {
+    let rejected = messages
+    if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) {
+      if (rule !== timerRule) continue
+      rejected = await newTimerDiagnostics(eslint, file, messages, 'HEAD', true)
+    }
+    for (const { line, column, message } of rejected) {
       console.error(
         `${file}:${line}:${column} ${message}${rule ? ` (${rule})` : ''}`,
       )
     }
-    process.exitCode = 1
+    if (rejected.length) process.exitCode = 1
   }
 }

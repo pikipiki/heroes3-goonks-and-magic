@@ -12,6 +12,7 @@ export const sourceScopes = [
   'prettier.config.mjs',
 ]
 export const lintable = /\.(?:[cm]?[jt]s|[jt]sx)$/u
+export const timerRule = 'goonk/no-set-timeout'
 const nativeVisibilityRuleFiles = new Map([
   ['tests/quality/no-hidden-native-ui.mjs', 'goonk/no-hidden-native-ui'],
   [
@@ -66,4 +67,78 @@ export function changedSources(comparison) {
   ])
     .split('\0')
     .filter(Boolean)
+}
+
+export async function newTimerDiagnostics(
+  eslint,
+  filePath,
+  messages,
+  base,
+  staged = false,
+) {
+  if (!messages.length) return []
+
+  const patch = git([
+    'diff',
+    '--no-ext-diff',
+    '--no-textconv',
+    '--no-color',
+    '--inter-hunk-context=0',
+    '--unified=0',
+    ...(staged ? ['--cached'] : []),
+    base,
+    '--',
+    filePath,
+  ])
+  const hunks = [
+    ...patch.matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gmu),
+  ].map(
+    ([, priorLine, priorLength = '1', currentLine, currentLength = '1']) => {
+      const currentStart = Number(currentLine) + Number(currentLength === '0')
+      const currentEnd = currentStart + Number(currentLength)
+      const priorEnd =
+        Number(priorLine) + Number(priorLength) + Number(priorLength === '0')
+      return { currentStart, currentEnd, offset: priorEnd - currentEnd }
+    },
+  )
+
+  function unchangedLine(line) {
+    let offset = 0
+    for (const hunk of hunks) {
+      if (line < hunk.currentStart) break
+      if (line < hunk.currentEnd) return undefined
+      offset = hunk.offset
+    }
+    return line + offset
+  }
+
+  const [previous] = await eslint.lintText(
+    git(['show', `${base}:${filePath}`]),
+    { filePath },
+  )
+  const previousTimers = previous.messages.filter(
+    ({ ruleId }) => ruleId === timerRule,
+  )
+  return messages.filter((message) => {
+    const endLine = message.endLine ?? message.line
+    const changedSpan = hunks.some(
+      ({ currentStart, currentEnd }) =>
+        currentStart <= endLine && currentEnd > message.line,
+    )
+    if (changedSpan) return true
+    const firstLine = unchangedLine(message.line)
+    const lastLine = unchangedLine(endLine)
+    return (
+      firstLine === undefined ||
+      lastLine === undefined ||
+      !previousTimers.some(
+        (prior) =>
+          prior.line === firstLine &&
+          prior.endLine === lastLine &&
+          prior.column === message.column &&
+          prior.endColumn === message.endColumn &&
+          prior.endLine - prior.line === endLine - message.line,
+      )
+    )
+  })
 }

@@ -25,10 +25,11 @@ function write(filename, source) {
   writeFileSync(file, source)
 }
 
-function qualityCheck(script) {
+function qualityCheck(script, environment = process.env) {
   return spawnSync(process.execPath, [`tests/quality/${script}.mjs`], {
     cwd: fixtureRoot,
     encoding: 'utf8',
+    env: environment,
   })
 }
 
@@ -48,6 +49,7 @@ beforeEach(() => {
     quality + '/git-quality.mjs',
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',
+    quality + '/lint.mjs',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }
@@ -119,6 +121,74 @@ it('rejects new timers in staged React components and Node scripts', () => {
   write(script, 'export const deadline = AbortSignal.timeout(50)\n')
   command('add', component, script)
   expect(qualityCheck('check-staged-lint').status).toBe(0)
+})
+
+it('permits unchanged legacy timers and rejects a replacement at equal counts', () => {
+  const config = pathToFileURL(
+    join(checkout, 'tests/quality/eslint.config.mjs'),
+  )
+  const file = 'web/legacy.mjs'
+  const baseline = 'tests/quality/eslint-suppressions.json'
+  write(
+    'tests/quality/eslint.config.mjs',
+    `export { default } from ${JSON.stringify(config.href)}\n`,
+  )
+  write('tests/quality/no-set-timeout.mjs', 'export default {}\n')
+  write(baseline, '{"web/legacy.mjs":{"goonk/no-set-timeout":{"count":1}}}\n')
+  write(
+    file,
+    'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\n\nsetTimeout(reportReady, 50)\n\nready()\n',
+  )
+  command('add', file, baseline, 'tests/quality/no-set-timeout.mjs')
+  command(
+    '-c',
+    'user.name=Quality Test',
+    '-c',
+    'user.email=quality@localhost',
+    'commit',
+    '-qm',
+    'Inherit a timer',
+  )
+  const environment = {
+    ...process.env,
+    QUALITY_BASE: command('rev-parse', 'HEAD').toString().trim(),
+  }
+
+  write(
+    file,
+    'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\nsetTimeout(reportReady, 50)\n\nready()\n',
+  )
+  command('add', file)
+  expect(qualityCheck('check-staged-lint').status).toBe(0)
+  expect(qualityCheck('lint', environment).status).toBe(0)
+
+  write(
+    file,
+    'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\n\nready()\nwindow["set" + "Timeout"](reload, 10)\n',
+  )
+  command('add', file)
+  for (const result of [
+    qualityCheck('check-staged-lint'),
+    qualityCheck('lint', environment),
+  ]) {
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(`${file}:5:`)
+    expect(result.stderr).toContain('(goonk/no-set-timeout)')
+  }
+
+  write(
+    file,
+    'const schedulerName = "set" + "Timeout"\nglobalThis[schedulerName](ready)\n\nready()\n',
+  )
+  command('add', file)
+  for (const result of [
+    qualityCheck('check-staged-lint'),
+    qualityCheck('lint', environment),
+  ]) {
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain(`${file}:2:`)
+    expect(result.stderr).toContain('(goonk/no-set-timeout)')
+  }
 })
 
 it('allows initial native visibility suppressions only with unchanged application sources', () => {
