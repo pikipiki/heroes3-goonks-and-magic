@@ -2723,7 +2723,7 @@
         "feedback",
         "actions"
       ],
-      "sourceSHA256": "264f4aa4c30183b10e14cd159469ba5bbec250925303806fe0f4ecd19be365f6",
+      "sourceSHA256": "b56698b56062ea76cbac616d3e7f502587bd2bbd5c5ad53fbe38b6001a6e964f",
       "evidence": [
         {
           "line": 7,
@@ -2734,16 +2734,16 @@
           "excerpt": "export function createSessionRecovery({listSaves,command,onStatus=()=>{},manual=false,newGame=false,campaign=false,hosted=false,custom=null,skipResume=false,onRestart=()=>{},onMenu"
         },
         {
-          "line": 102,
+          "line": 115,
+          "excerpt": "renderMarkup(footer,'<button type=\"button\"><span></span></button>');"
+        },
+        {
+          "line": 126,
           "excerpt": "export function installSessionRecovery({win=window,doc=document}={}){"
         },
         {
-          "line": 103,
+          "line": 127,
           "excerpt": "const dialog=doc.createElement('dialog');dialog.className='session-recovery';dialog.setAttribute('aria-labelledby','session-recovery-title');"
-        },
-        {
-          "line": 104,
-          "excerpt": "renderMarkup(dialog,'<header><h2 id=\"session-recovery-title\"></h2></header><div class=\"session-recovery-content\"><p class=\"session-recovery-message\" role=\"status\" aria-live=\"polite"
         }
       ],
       "review": "source-reviewed"

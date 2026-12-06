@@ -172,10 +172,10 @@ async function capture(browser, source, { viewport, language, phase }) {
       language === 'fr' ? 'Reprise de ta partie' : 'Resume your game'
     assert.equal(await dialog.locator('h2').textContent(), heading)
     const chooseAnother = dialog.locator('button')
-    assert.equal(
-      await chooseAnother.isVisible(),
-      !['starting', 'returning'].includes(phase),
-    )
+    const canChooseAnother = !['starting', 'returning'].includes(phase)
+    assert.equal(await chooseAnother.isVisible(), canChooseAnother)
+    if (source === root)
+      assert.equal(await chooseAnother.count(), Number(canChooseAnother))
     assert.equal(
       await dialog.locator('p').textContent(),
       recoveryStatus(language, phase),
@@ -194,6 +194,7 @@ async function capture(browser, source, { viewport, language, phase }) {
     if (['failed', 'ready', 'returning'].includes(phase)) {
       if (phase !== 'returning') await chooseAnother.click()
       await waitForPhase(page, 'returning')
+      if (source === root) await chooseAnother.waitFor({ state: 'detached' })
       await send(page, { mode: 'menu' })
       await waitForPhase(page, 'dismissed')
       await dialog.waitFor({ state: 'hidden' })

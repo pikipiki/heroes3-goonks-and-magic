@@ -3804,9 +3804,6 @@
     }
   },
   "web/session-recovery.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 9
     }

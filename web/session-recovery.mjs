@@ -99,11 +99,36 @@ function recoveryMessage({ error, phase, scenario }) {
    );
  }
 }
+function createRecoveryDismissButton(dialog) {
+ const footer=dialog.querySelector('footer');
+ let button;
+ return (info,dismiss)=>{
+  if(!info.canDismiss){
+   if(button){
+    setClickHandler(button,null);
+    renderMarkup(footer,'');
+    button=undefined;
+   }
+   return;
+  }
+  if(!button){
+   renderMarkup(footer,'<button type="button"><span></span></button>');
+   button=footer.querySelector('button');
+   setClickHandler(button,dismiss);
+   useScreenComponents(dialog);
+  }
+  button.querySelector('span').textContent=info.requiresReload
+   ? uiText('Reload and return to menu','Recharger le jeu et revenir au menu')
+   : uiText('Choose another game','Choisir une autre partie');
+ };
+}
+
 export function installSessionRecovery({win=window,doc=document}={}){
  const dialog=doc.createElement('dialog');dialog.className='session-recovery';dialog.setAttribute('aria-labelledby','session-recovery-title');
- renderMarkup(dialog,'<header><h2 id="session-recovery-title"></h2></header><div class="session-recovery-content"><p class="session-recovery-message" role="status" aria-live="polite"></p></div><footer><button type="button"><span></span></button></footer>');
+ renderMarkup(dialog,'<header><h2 id="session-recovery-title"></h2></header><div class="session-recovery-content"><p class="session-recovery-message" role="status" aria-live="polite"></p></div><footer></footer>');
  dialog.querySelector('h2').textContent=uiText('Resume your game','Reprise de ta partie');
- doc.body.append(dialog);useScreenComponents(dialog);const message=dialog.querySelector('p'),button=dialog.querySelector('button'),buttonLabel=button.querySelector('span');
+ doc.body.append(dialog);useScreenComponents(dialog);const message=dialog.querySelector('p');
+ const renderDismiss=createRecoveryDismissButton(dialog);
  const url=new URL(win.location.href),manual=url.searchParams.get('choose-save')==='1',newGame=url.searchParams.get('new-game')==='1',campaign=url.searchParams.get('new-campaign')==='1';if(campaign){url.searchParams.delete('new-campaign');win.history.replaceState(null,'',url.href);}if(newGame){url.searchParams.delete('new-game');win.history.replaceState(null,'',url.href);}if(manual){url.searchParams.delete('choose-save');win.history.replaceState(null,'',url.href);}
  let custom=null;try{const value=JSON.parse(url.searchParams.get('custom-game'));if(Array.isArray(value)&&value.length===5&&value.every(Number.isInteger)&&value[0]>=2&&value[0]<=8&&value[1]>=1&&value[1]<=value[0]&&[36,72,108,144].includes(value[2]))custom=value;}catch{}if(custom){url.searchParams.delete('custom-game');win.history.replaceState(null,'',url.href);}
  const skipResume=url.searchParams.has('skip-autoresume');
@@ -114,12 +139,12 @@ export function installSessionRecovery({win=window,doc=document}={}){
   win.location.replace(next.href);
  },onMenu:state=>win.dispatchEvent(new CustomEvent('goonk-state',{detail:state})),listSaves:()=>listLocalSaves(win.Module?.FS),command:(a,b=0,c=0,d=0,e=0,f=0)=>win.Module?._vcmiMobileCommand?.(a,b,c,d,e,f),onStatus:info=>{
   win.goonkSessionRecovery=info;
-  const show=info.busy||info.phase==='failed';dialog.dataset.busy=String(info.busy);button.hidden=!info.canDismiss;
-  buttonLabel.textContent=info.requiresReload?uiText('Reload and return to menu','Recharger le jeu et revenir au menu'):uiText('Choose another game','Choisir une autre partie');
+  const show=info.busy||info.phase==='failed';dialog.dataset.busy=String(info.busy);
+  renderDismiss({...info,canDismiss:show&&info.canDismiss},()=>recovery.dismiss());
   message.textContent=recoveryMessage(info);
   if(show&&!dialog.open)dialog.showModal();else if(!show&&dialog.open)dialog.close();
  }});
- setClickHandler(button,()=>recovery.dismiss());dialog.addEventListener('cancel',event=>{event.preventDefault();recovery.dismiss();});dialog.addEventListener('keydown',event=>{if(event.key!=='Escape')event.stopPropagation();});
+ dialog.addEventListener('cancel',event=>{event.preventDefault();recovery.dismiss();});dialog.addEventListener('keydown',event=>{if(event.key!=='Escape')event.stopPropagation();});
  // Run before the mobile lobby's default selection; it must not race the resume choice.
  const lifecycle=new AbortController();
  win.addEventListener('goonk-state',event=>{recovery.update(event.detail);if(recovery.intercept)event.stopImmediatePropagation();},{capture:true,signal:lifecycle.signal});
