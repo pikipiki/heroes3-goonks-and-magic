@@ -75,3 +75,33 @@ it('locks random map actions until native confirmation and recovers from timeout
   expect(status()).toBe('Starting took too long. You can retry.')
   expect(command).toHaveBeenCalledTimes(3)
 })
+
+it('keeps the adventure locked until a WoG rule is acknowledged by the engine', () => {
+  const wogLobby = {
+    ...lobby,
+    wogOptionsEditable: true,
+    wogOptions: [-1, -1, -1, -1, -1, -1],
+  }
+  sendState(wogLobby, environment)
+  const command = environment.runtime._vcmiMobileCommand
+  const form = mobile.querySelector('.wog-options')
+  const start = () => mobile.querySelector('[data-ui=begin]')
+  const eightTiers = form.querySelector('input[data-wog-option="5"][value="1"]')
+  const commander = form.querySelector('input[data-wog-option="0"][value="0"]')
+  expect(start().disabled).toBe(false)
+  command.mockClear()
+
+  eightTiers.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(109, 5, 1, 0, 0, 0)
+  expect(form.getAttribute('aria-busy')).toBe('true')
+  expect(start().disabled).toBe(true)
+  expect(commander.disabled).toBe(true)
+  commander.click()
+  expect(command).toHaveBeenCalledOnce()
+
+  sendState({ ...wogLobby, wogOptions: [-1, -1, -1, -1, -1, 1] }, environment)
+  expect(form.getAttribute('aria-busy')).toBe('false')
+  expect(eightTiers.checked).toBe(true)
+  expect(start().disabled).toBe(false)
+  expect(commander.disabled).toBe(false)
+})
