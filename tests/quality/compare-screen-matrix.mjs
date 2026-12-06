@@ -92,7 +92,7 @@ if (suite === 'gameplay')
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
-async function captureScreens(source, destination) {
+async function captureScreens(source, destination, captureSource) {
   await mkdir(destination, { recursive: false })
   for (const [format, { screens, widths }] of Object.entries(formats)) {
     const recoveryScreens = screens.filter((screen) =>
@@ -126,6 +126,7 @@ async function captureScreens(source, destination) {
               UI_CAPTURE_DIR: destination,
               UI_REPORT_PREFIX: join(destination, label),
               UI_COMPARE_BASELINE: '0',
+              UI_MATRIX_CAPTURE_SOURCE: captureSource,
               UI_ENGINE: '',
               UI_LANGUAGE: language,
               UI_SIZE: String(width),
@@ -190,8 +191,8 @@ const expected = join(output, 'expected')
 const actual = join(output, 'actual')
 const differences = join(output, 'differences')
 await mkdir(differences)
-await captureScreens(resolve(referenceRoot), expected)
-await captureScreens(root, actual)
+await captureScreens(resolve(referenceRoot), expected, 'reference')
+await captureScreens(root, actual, 'candidate')
 const results = await compareScreens(expected, actual, differences)
 const failures = results.filter(({ changedPixels }) => changedPixels > 0)
 await writeFile(

@@ -7,6 +7,7 @@ const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'
 const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);
 const fixtureUrl=`http://localhost/matrix?${desktop?'desktop':'mobile'}=1`;
 const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
+const checkCurrentInteractions=!before&&process.env.UI_MATRIX_CAPTURE_SOURCE!=='reference';
 const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
 const stableConstruction=stableMenu&&matrixCases.some(([screen])=>screen.startsWith('town-construction-'));
 const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
@@ -240,7 +241,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
-  if(!before&&entry[0]==='hero-army-split'){
+  if(checkCurrentInteractions&&entry[0]==='hero-army-split'){
    const current=stateFor(entry),quantity=p.locator('#hero-army-split-num'),split=p.locator('#hero-army-split');
    const troop=p.locator('.hero-army-slots [data-army-slot="0"]');
    await quantity.focus();

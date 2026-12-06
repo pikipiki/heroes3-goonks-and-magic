@@ -106,3 +106,61 @@ it('keeps the saved list open when another tab removes the selected seat', async
     controller.dispose()
   }
 })
+
+it('retains a newly created game when the engine is still starting', async () => {
+  const fetchMatch = vi.fn(async (url, options = {}) => {
+    const request = new URL(url)
+    if (request.pathname === '/hosted/matches') {
+      if (options.method === 'POST') {
+        expect(JSON.parse(options.body).scenario).toBe('duel')
+        return jsonResponse({ matchId, hostToken: shortCode, roomCode: 'DUEL' })
+      }
+      return jsonResponse({
+        scenarios: [
+          {
+            id: 'duel',
+            name: 'Duel',
+            castles: [[{ id: 0, name: 'Castle' }], []],
+            seats: [
+              { color: 0, human: true, computer: true },
+              { color: 1, human: true, computer: true },
+            ],
+          },
+        ],
+      })
+    }
+    expect(request.pathname).toBe('/hosted/turn')
+    expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+    return jsonResponse({ matchId, playable: true, name: 'Duel' })
+  })
+  vi.stubGlobal('fetch', fetchMatch)
+  mounted = mountHosted({ language: 'en' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Create new game'))
+  await flushAsync()
+  controller.activate(container.querySelector('[data-create-match="submit"]'))
+  await flushAsync()
+  const launch = buttonByText(container, 'Launch game')
+  expect(launch.disabled).toBe(false)
+  fetchMatch.mockClear()
+
+  controller.activate(launch)
+  await flushAsync()
+  expect(container.textContent).toContain(
+    'The game is still loading. Try again in a moment.',
+  )
+  expect(launch.disabled).toBe(false)
+  expect(fetchMatch).not.toHaveBeenCalled()
+  expect(onJoining).not.toHaveBeenCalled()
+  expect(JSON.parse(localStorage.getItem(storageKey))[0].matchId).toBe(matchId)
+
+  const { runtime } = createMockRuntime((listeners) => {
+    listeners.open?.()
+    dispatchEngineState({ sessionState: 6, onlineGame: true })
+  })
+  window.Module = runtime
+  controller.activate(launch)
+  await flushAsync()
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(onJoining).toHaveBeenCalledOnce()
+})
