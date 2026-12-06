@@ -35,9 +35,64 @@ const activeBattle = {
 export const battleInspectionScreenCases = [
   ['battle-inspection-ready', activeBattle],
   ['battle-inspection-waiting', activeBattle],
+  [
+    'battle-inspection-illegal-spell-target',
+    {
+      ...activeBattle,
+      heroHasSpellbook: true,
+      spellTargeting: true,
+      selectedSpell: 'Magic Arrow',
+      battleCells: [
+        { hex: 12, x: ally.x, y: ally.y, spellTarget: false },
+        { hex: 36, x: enemy.x, y: enemy.y, spellTarget: true },
+      ],
+    },
+  ],
 ]
 
+async function assertIllegalSpellTarget(page, language) {
+  const nav = page.locator('.mobile-nav')
+  const targets = nav.locator('[data-ui="targets"]')
+  if (!(await targets.isVisible())) {
+    await nav.locator('.ui-overflow-trigger').tap()
+  }
+  await targets.tap()
+  const confirm = nav.locator('[data-ui="target-picker-confirm"]')
+  await confirm.waitFor()
+  assert(await confirm.isEnabled())
+  const enemyName = language === 'fr' ? 'Gobelin' : 'Goblin'
+  assert((await confirm.textContent()).includes(enemyName))
+  assert.equal(
+    await nav.locator('[data-target-select]').inputValue(),
+    '450,366',
+  )
+  await nav.locator('.ui-split-button__toggle').press('Enter')
+  const menu = page.getByRole('menu')
+  const unavailable = menu.getByRole('menuitem', {
+    name: language === 'fr' ? /Arbalétrier/ : /Archer/,
+  })
+  await unavailable.waitFor()
+  assert(await unavailable.isDisabled())
+  assert.match(
+    await unavailable.textContent(),
+    language === 'fr' ? /Sort impossible/ : /Cannot target/,
+  )
+  assert(
+    await menu
+      .getByRole('menuitem', { name: new RegExp(enemyName) })
+      .isEnabled(),
+  )
+  assert.equal(
+    await page.evaluate(() => calls.some(([command]) => command === 14)),
+    false,
+  )
+}
+
 export async function assertBattleInspectionScreen(page, screen, language) {
+  if (screen === 'battle-inspection-illegal-spell-target') {
+    await assertIllegalSpellTarget(page, language)
+    return
+  }
   const inspect = page.locator('.mobile-nav [data-ui="battle-inspect"]')
   if (!(await inspect.isVisible())) {
     await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
