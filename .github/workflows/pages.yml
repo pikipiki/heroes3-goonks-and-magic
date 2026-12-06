@@ -7,18 +7,33 @@ permissions:
   contents: read
   pages: read
 concurrency:
-  group: github-pages
+  group: github-pages-qualification
   cancel-in-progress: false
 jobs:
   build:
+    name: Verify ${{ matrix.suite }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [quality, town-campaign, troop-management, hosted, gameplay, packaged-game]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci
+      - name: Install migration test dependencies
+        run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Build the shared UI and install game test browsers
+        run: |
+          npm run build:ui
+          node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Install the pinned isolated lobby browser
+        if: matrix.suite == 'gameplay'
+        run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Check comment ratchet
+        if: matrix.suite == 'quality'
         env:
           COMMENT_BASE: ${{ github.event.before }}
         run: |
@@ -29,10 +44,10 @@ jobs:
             node scripts/check-comments.mjs check
           fi
       - name: Check migration quality and coverage
+        if: matrix.suite == 'quality'
         env:
           QUALITY_BASE: ${{ github.event.before }}
         run: |
-          npm ci --prefix tests/quality --ignore-scripts
           npm --prefix tests/quality run lint
           if [ -n "$QUALITY_BASE" ]; then
             npm --prefix tests/quality run check:format -- --base "$QUALITY_BASE"
@@ -41,12 +56,14 @@ jobs:
           git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
           npm --prefix tests/quality run check:dom
       - name: Upload migration coverage
+        if: matrix.suite == 'quality'
         uses: actions/upload-artifact@v4
         with:
           name: migration-coverage
           path: tests/quality/coverage
           if-no-files-found: error
       - name: Check Storybook components
+        if: matrix.suite == 'quality'
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: |
@@ -54,6 +71,7 @@ jobs:
           npm --prefix tests/quality run build-storybook
           npm --prefix tests/quality run test:storybook
       - name: Compare Storybook screenshots
+        if: matrix.suite == 'quality'
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
           STORYBOOK_REFERENCE: 4ebc2a679519f646e87d7d8342d1f9f501c54cbf
@@ -70,18 +88,18 @@ jobs:
           )
           npm --prefix tests/quality run visual:storybook -- "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
       - name: Upload Storybook visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'quality' }}
         uses: actions/upload-artifact@v4
         with:
           name: storybook-visual-comparison
           path: ${{ runner.temp }}/goonk-storybook-comparison
           if-no-files-found: ignore
       - name: Verify the WoG setup while native settings are pending
+        if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: |
-          node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-          node work/browser-tests/wog-options-stability-e2e.mjs
+        run: node work/browser-tests/wog-options-stability-e2e.mjs
       - name: Verify native storage bridges and collect coverage
+        if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: |
           mkdir -p "$RUNNER_TEMP/storage-bridge-coverage"
@@ -90,19 +108,22 @@ jobs:
           STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/storage-progress-e2e.mjs
           node tests/quality/report-storage-bridge-coverage.mjs "$RUNNER_TEMP/storage-bridge-coverage" --check
       - name: Upload storage bridge coverage
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'quality' }}
         uses: actions/upload-artifact@v4
         with:
           name: storage-bridge-coverage
           path: ${{ runner.temp }}/storage-bridge-coverage
           if-no-files-found: error
       - name: Verify spellbook reuse after native acknowledgements
+        if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: node work/browser-tests/spell-reuse-transition-e2e.mjs
       - name: Verify weekly recruits layout with large balances
+        if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/weekly-context-rail-e2e.mjs
       - name: Compare the hosted saved games library
+        if: matrix.suite == 'hosted'
         timeout-minutes: 6
         env:
           HOSTED_LIBRARY_REFERENCE: 49841aef1da6d2c00dc04aeec72df710eb6eddf8
@@ -118,13 +139,14 @@ jobs:
           )
           node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
       - name: Upload hosted saved games visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: hosted-library-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
           if-no-files-found: ignore
       - name: Compare army upgrade quote layouts
+        if: matrix.suite == 'town-campaign'
         id: army-layouts
         timeout-minutes: 12
         env:
@@ -142,49 +164,53 @@ jobs:
           node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload army upgrade quote visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@v4
         with:
           name: army-upgrade-quote-visual-comparison
           path: ${{ runner.temp }}/goonk-army-quote-comparison
           if-no-files-found: ignore
       - name: Compare town construction layouts
+        if: matrix.suite == 'town-campaign'
         timeout-minutes: 20
         env:
           ARMY_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
       - name: Upload town construction visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@v4
         with:
           name: town-construction-visual-comparison
           path: ${{ runner.temp }}/goonk-town-construction-comparison
           if-no-files-found: ignore
       - name: Compare campaign catalogue and score layouts
+        if: matrix.suite == 'town-campaign'
         timeout-minutes: 12
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
       - name: Upload campaign visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@v4
         with:
           name: campaign-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-comparison
           if-no-files-found: ignore
       - name: Compare campaign media layouts
+        if: matrix.suite == 'town-campaign'
         timeout-minutes: 12
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
       - name: Upload campaign media visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@v4
         with:
           name: campaign-media-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-media-comparison
           if-no-files-found: ignore
       - name: Compare troop management layouts
+        if: matrix.suite == 'troop-management'
         timeout-minutes: 12
         env:
           TROOP_LAYOUT_REFERENCE: fb0ad548e2a4a144a8b77111bb853bbb7d01ecc1
@@ -200,13 +226,14 @@ jobs:
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
       - name: Upload troop management visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@v4
         with:
           name: troop-management-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-management-comparison
           if-no-files-found: ignore
       - name: Compare troop equipment layouts
+        if: matrix.suite == 'troop-management'
         timeout-minutes: 12
         env:
           TROOP_EQUIPMENT_REFERENCE: bd30f9687d443c1b9611046fa5c1b9ade8b50a35
@@ -222,13 +249,14 @@ jobs:
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
       - name: Upload troop equipment visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@v4
         with:
           name: troop-equipment-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-equipment-comparison
           if-no-files-found: ignore
       - name: Compare commander level-up layouts
+        if: matrix.suite == 'troop-management'
         timeout-minutes: 8
         env:
           COMMANDER_LEVEL_REFERENCE: 800aa3fd6084b5903c5c4b7c3f6079eb6593721b
@@ -244,13 +272,14 @@ jobs:
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
       - name: Upload commander level-up visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@v4
         with:
           name: commander-level-visual-comparison
           path: ${{ runner.temp }}/goonk-commander-level-comparison
           if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
+        if: matrix.suite == 'hosted'
         timeout-minutes: 20
         env:
           HOSTED_FLOW_REFERENCE: fcbccaf3aa5012deec6433381feefb4d34a2c954
@@ -266,13 +295,14 @@ jobs:
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
       - name: Upload hosted creation and entry visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: hosted-flow-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-flow-comparison
           if-no-files-found: ignore
       - name: Compare hosted deletion layouts
+        if: matrix.suite == 'hosted'
         timeout-minutes: 8
         env:
           HOSTED_DELETE_REFERENCE: 3cfbb8a115e8e8585a12be7132aeb4f9616825ac
@@ -289,23 +319,25 @@ jobs:
           echo "HOSTED_SAVED_LAYOUT_REFERENCE=$reference_dir" >> "$GITHUB_ENV"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
       - name: Upload hosted deletion visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: hosted-delete-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-delete-comparison
           if-no-files-found: ignore
       - name: Compare hosted turn alert layouts
+        if: matrix.suite == 'hosted'
         timeout-minutes: 8
         run: node tests/quality/compare-screen-matrix.mjs "$HOSTED_SAVED_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
       - name: Upload hosted turn alert visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: hosted-alerts-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-alerts-comparison
           if-no-files-found: ignore
       - name: Compare session recovery layouts
+        if: matrix.suite == 'hosted'
         timeout-minutes: 8
         env:
           SESSION_RECOVERY_REFERENCE: 79bc46215ff73a779b4ba5cb4b36eb481c2b25b0
@@ -321,13 +353,14 @@ jobs:
           )
           node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
       - name: Upload session recovery visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: session-recovery-visual-comparison
           path: ${{ runner.temp }}/goonk-session-recovery-comparison
           if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
+        if: matrix.suite == 'gameplay'
         id: gameplay-layouts
         timeout-minutes: 48
         env:
@@ -359,37 +392,40 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload game menu visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
         uses: actions/upload-artifact@v4
         with:
           name: game-menu-visual-comparison
           path: ${{ runner.temp }}/goonk-menu-comparison
           if-no-files-found: ignore
       - name: Compare vertical battle camera layouts
+        if: matrix.suite == 'gameplay'
         timeout-minutes: 8
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
       - name: Upload vertical battle visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
         uses: actions/upload-artifact@v4
         with:
           name: battle-camera-visual-comparison
           path: ${{ runner.temp }}/goonk-battle-camera-comparison
           if-no-files-found: ignore
       - name: Compare battle inspection layouts
+        if: matrix.suite == 'gameplay'
         timeout-minutes: 10
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
       - name: Upload battle inspection visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
         uses: actions/upload-artifact@v4
         with:
           name: battle-inspection-visual-comparison
           path: ${{ runner.temp }}/goonk-battle-inspection-comparison
           if-no-files-found: ignore
       - name: Compare henchman layouts
+        if: matrix.suite == 'packaged-game'
         id: henchman-layouts
         timeout-minutes: 10
         env:
@@ -407,13 +443,14 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload henchman visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: henchman-visual-comparison
           path: ${{ runner.temp }}/goonk-henchman-comparison
           if-no-files-found: ignore
       - name: Compare adventure loading layouts
+        if: matrix.suite == 'packaged-game'
         timeout-minutes: 8
         env:
           ADVENTURE_LOADING_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
@@ -421,7 +458,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
           node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
       - name: Upload adventure loading visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: adventure-loading-visual-comparison
@@ -430,18 +467,20 @@ jobs:
             ${{ runner.temp }}/goonk-menu-launch-comparison
           if-no-files-found: ignore
       - name: Compare hero exchange split layouts
+        if: matrix.suite == 'packaged-game'
         timeout-minutes: 8
         env:
           HERO_EXCHANGE_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
         run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
       - name: Upload hero exchange split visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: hero-exchange-split-visual-comparison
           path: ${{ runner.temp }}/goonk-hero-exchange-split-comparison
           if-no-files-found: ignore
       - name: Compare online login layouts
+        if: matrix.suite == 'hosted'
         timeout-minutes: 8
         env:
           ONLINE_LOGIN_REFERENCE: 64f134549cd4bd263acdbfec43d5a811e866d9d3
@@ -457,14 +496,16 @@ jobs:
           )
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
       - name: Upload online login visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
         with:
           name: online-login-visual-comparison
           path: ${{ runner.temp }}/goonk-online-login-comparison
           if-no-files-found: ignore
       - uses: actions/configure-pages@v5
+        if: matrix.suite == 'packaged-game'
       - name: Test and build the public game
+        if: matrix.suite == 'packaged-game'
         env:
           GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
@@ -472,6 +513,7 @@ jobs:
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: npm test && npm run prepare:web && npm run build:web && npm run verify:web
       - name: Verify the packaged game in Chromium and WebKit
+        if: matrix.suite == 'packaged-game'
         timeout-minutes: 15
         env:
           PORT: '8767'
@@ -515,59 +557,63 @@ jobs:
           TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
           TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
       - name: Upload temporary boot visual comparisons
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: temporary-boot-visual-comparison
           path: ${{ runner.temp }}/goonk-temporary-boot-comparison
           if-no-files-found: ignore
       - name: Upload native session recovery checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: session-recovery-native-checks
           path: ${{ runner.temp }}/session-recovery-native
           if-no-files-found: ignore
       - name: Upload native troop deployment checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: troop-deployment-native-checks
           path: ${{ runner.temp }}/troop-deployment-native
           if-no-files-found: ignore
       - name: Upload native hero army inspection captures
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: hero-army-details-native
           path: ${{ runner.temp }}/hero-army-details-native
           if-no-files-found: ignore
       - name: Upload native troop equipment checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: troop-equipment-native-checks
           path: ${{ runner.temp }}/troop-equipment-native
           if-no-files-found: ignore
       - name: Upload native army upgrade checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: army-upgrade-native-checks
           path: ${{ runner.temp }}/army-upgrade-native
           if-no-files-found: ignore
       - name: Upload native Adibou checks
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4
         with:
           name: adibou-native-checks
           path: ${{ runner.temp }}/adibou-native
           if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v4
+        if: matrix.suite == 'packaged-game'
         with:
           path: dist
   deploy:
     needs: build
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       pages: write
