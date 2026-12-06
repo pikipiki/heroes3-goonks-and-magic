@@ -698,9 +698,8 @@ function mount(){
    const cell=spellTargetCell(state,unit||point);
    selectedPoint=cell?{x:cell.x,y:cell.y}:null;
    battleMove=false;
-   if(cell?.spellTarget===true){
-    const action=contextualBattleAction(state,cell);
-    if(action.enabled)quickBattleOrder(cell,action.hex,3,time);
+   if(cell?.spellTarget===true&&Number.isInteger(cell.hex)){
+    quickBattleOrder(cell,cell.hex,3,time);
     return;
    }
    if(!cell){notify('This spell cannot target that unit or hex.');}

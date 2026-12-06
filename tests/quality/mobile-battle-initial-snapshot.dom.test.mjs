@@ -98,10 +98,15 @@ it('leaves the portrait follow camera passive during the native animation', () =
   sendState({ ...battle, battleCamera: { active: false } }, environment)
   scene.dispatchEvent(touch)
   expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(10)
-  const cancel = new Event('pointercancel')
-  Object.defineProperty(cancel, 'pointerId', { value: 10 })
-  scene.dispatchEvent(cancel)
+  const release = new MouseEvent('pointerup', {
+    bubbles: true,
+    clientX: 120,
+    clientY: 210,
+  })
+  Object.defineProperty(release, 'pointerId', { value: 10 })
+  scene.dispatchEvent(release)
   expect(pointer).not.toHaveBeenCalled()
+  expect(command).not.toHaveBeenCalled()
 })
 
 it('preserves the battle panel scroll when the header changes without a viewport resize', () => {
