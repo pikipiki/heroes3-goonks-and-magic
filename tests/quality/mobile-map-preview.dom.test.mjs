@@ -42,18 +42,18 @@ afterAll(() => {
   document.body.innerHTML = ''
 })
 
+function sendMapPointer(type, clientX, clientY) {
+  const pointer = new MouseEvent(type, { clientX, clientY, bubbles: true })
+  Object.defineProperty(pointer, 'pointerId', { value: 1 })
+  root.querySelector('#mobile-scene').dispatchEvent(pointer)
+}
+
 function tapMap(clientX = 120, clientY = 180, holdTime = 0) {
   const scene = root.querySelector('#mobile-scene')
   scene.setPointerCapture = vi.fn()
   for (const type of ['pointerdown', 'pointerup']) {
     if (type === 'pointerup' && holdTime) vi.advanceTimersByTime(holdTime)
-    const pointer = new MouseEvent(type, {
-      clientX,
-      clientY,
-      bubbles: true,
-    })
-    Object.defineProperty(pointer, 'pointerId', { value: 1 })
-    scene.dispatchEvent(pointer)
+    sendMapPointer(type, clientX, clientY)
   }
 }
 
@@ -229,6 +229,36 @@ it('recomposes map controls when only the visual viewport reports rotation', () 
 
   expect(nav.dataset.uiLayout).toBe('regular')
   expect(command).not.toHaveBeenCalled()
+})
+
+it('releases a captured map gesture if the canvas moves before the next pointer movement', () => {
+  const state = { ...sampleMapState, hasPath: false }
+  sendState(state, env)
+  const scene = root.querySelector('#mobile-scene')
+  const capture = vi.fn()
+  const release = vi.fn()
+  scene.setPointerCapture = capture
+  scene.hasPointerCapture = () => true
+  scene.releasePointerCapture = release
+  const { _vcmiMobilePan: pan, _vcmiMobilePointer: pointer } = env.runtime
+  pan.mockClear()
+  pointer.mockClear()
+  sendMapPointer('pointermove', 120, 180)
+  expect(capture).not.toHaveBeenCalled()
+  sendMapPointer('pointerdown', 120, 180)
+  expect(capture).toHaveBeenCalledExactlyOnceWith(1)
+
+  setElementSize(scene, 390, 620, 72, 0)
+  sendMapPointer('pointermove', 150, 210)
+  expect(release).toHaveBeenCalledExactlyOnceWith(1)
+  sendMapPointer('pointerup', 150, 210)
+  expect(pan).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState(state, env)
+  tapMap()
+  expect(pointer.mock.calls.map((call) => call[2])).toEqual([4])
 })
 
 it('opens and closes native map inspection without sending a move order', () => {

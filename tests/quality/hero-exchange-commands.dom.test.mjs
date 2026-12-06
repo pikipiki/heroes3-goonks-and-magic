@@ -97,6 +97,29 @@ it('waits for the requested destination count when a split joins an existing sta
   )
 })
 
+it('lets the player prepare a split of a stack when another stack can stay with the hero', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  state.heroExchange.heroes[0].army.slots[1] = {
+    id: 3,
+    name: 'Archers',
+    count: 4,
+  }
+  const { click, command, select, slot } = mountExchange(state)
+  const quantity = () => select('[data-exchange-quantity]')
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  click('.exchange-actions-menu [data-exchange-split]')
+  expect(quantity().max).toBe('6')
+  click('[data-exchange-qty-delta="1"]')
+  expect(quantity().value).toBe('2')
+  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  expect(command).not.toHaveBeenCalled()
+
+  slot(1, 1).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 2, 1)
+})
+
 it('retains inspection but drops dismissal when the selected army stops belonging to the player', () => {
   const state = heroExchangeState({ troopsOnly: true })
   const { click, command, exchange, select, slot } = mountExchange(state)

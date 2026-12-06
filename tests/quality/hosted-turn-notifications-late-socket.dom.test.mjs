@@ -120,3 +120,38 @@ it.each(['ready', 'rejected'])(
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
   },
 )
+
+it('ignores a socket opening after the loading screen is disposed and cancels retry on disconnect', async () => {
+  vi.useFakeTimers()
+  installDomStubs()
+  const fetchMatch = vi.fn(async () =>
+    jsonResponse({ matchId, playable: true }),
+  )
+  vi.stubGlobal('fetch', fetchMatch)
+  const { runtime, listeners } = createMockRuntime()
+  window.Module = runtime
+  mounted = mountHosted({ language: 'en' })
+  const { container, controller, onJoining } = mounted
+  controller.activate(buttonByText(container, 'Join with a code'))
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  controller.activate(container.querySelector('[data-hosted-play]'))
+  await flushAsync()
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(
+    container.querySelector('.hosted-match-loading').textContent,
+  ).toContain('Connecting')
+
+  controller.dispose()
+  container.remove()
+  listeners.open()
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  listeners.close()
+  await flushAsync(6000)
+  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(runtime.websocket.url).toBe('ws://default')
+  expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+  expect(fetchMatch).toHaveBeenCalledOnce()
+  expect(onJoining).not.toHaveBeenCalled()
+})

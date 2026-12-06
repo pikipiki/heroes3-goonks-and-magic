@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -176,3 +177,90 @@ it('recruits the highest built evolution once and reports the native stock chang
   expect(command).toHaveBeenCalledTimes(1)
   root.querySelector('[data-ui="close-sheet"]').click()
 })
+
+it.each([
+  { language: 'fr', purchase: 'Recruter', maximum: 'Tout' },
+  { language: 'en', purchase: 'Recruit', maximum: 'All' },
+])(
+  'keeps the typed quantity and waits for the full garrison receipt in $language',
+  ({ language, purchase, maximum }) => {
+    localeSession.language = language
+    const slots = [
+      { ...adibou, count: 2 },
+      { ...royalAdibou, count: 6 },
+      { ...adibou, count: 3 },
+    ]
+    const town = sampleTownState({ armies: [{ id: 5, slots }] })
+    const shop = {
+      ...town,
+      mode: 'recruit',
+      recruitUnit: adibou,
+      recruitAmount: 1,
+      recruitMaximum: 5,
+    }
+    const confirm = () => root.querySelector('[data-ui="confirm-recruit"]')
+    const max = () => root.querySelector('[data-ui="max-recruit"]')
+    const toast = () => root.querySelector('.toast-mobile')
+    const command = env.runtime._vcmiMobileCommand
+    const showTown = (snapshot) => {
+      sendState(snapshot, env)
+      vi.advanceTimersByTime(450)
+      env.runFrame(500)
+      env.runFrame(520)
+      expect(root.dataset.mode).toBe('town')
+    }
+
+    showTown(town)
+    sendState(
+      { ...shop, turn: false, recruitAmount: 0, recruitMaximum: 0 },
+      env,
+    )
+    expect(confirm().textContent).toBe(purchase)
+    expect(confirm().disabled).toBe(true)
+    expect(max().textContent).toBe(maximum)
+    expect(max().disabled).toBe(true)
+    const amount = root.querySelector('#recruit-number')
+    expect(amount.disabled).toBe(true)
+
+    sendState(shop, env)
+    expect(amount.disabled).toBe(false)
+    expect(amount.max).toBe('5')
+    amount.focus()
+    amount.value = '2.5'
+    sendState({ ...shop, recruitAmount: 2 }, env)
+    expect(amount.value).toBe('2.5')
+    command.mockClear()
+    confirm().click()
+    expect(command).not.toHaveBeenCalled()
+    amount.value = '0'
+    confirm().click()
+    expect(command).not.toHaveBeenCalled()
+    amount.value = '2'
+    confirm().click()
+    expect(command.mock.calls).toEqual([
+      [31, 2, 0, 0, 0, 0],
+      [32, 0, 0, 0, 0, 0],
+    ])
+
+    const receipt = (total) => ({
+      ...town,
+      armies: [
+        {
+          id: 5,
+          slots: [
+            { ...adibou, count: total - 3 },
+            { ...royalAdibou, count: 8 },
+            slots[2],
+          ],
+        },
+      ],
+    })
+    showTown(receipt(6))
+    expect(toast().textContent).not.toContain('Recrutement confirmé')
+    showTown(receipt(7))
+    expect(toast().textContent).toContain('Recrutement confirmé : 2 Adibou')
+    vi.advanceTimersByTime(3000)
+    showTown(receipt(7))
+    expect(toast().hidden).toBe(true)
+  },
+)
