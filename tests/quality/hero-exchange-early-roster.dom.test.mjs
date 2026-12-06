@@ -35,3 +35,25 @@ it('waits for the native receiving slot before preselecting a recommended donati
   click('[data-exchange-confirm]')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 6, pikemen(6).id)
 })
+
+it('retains the chosen transfer when the receiving hero name arrives', () => {
+  const state = heroExchangeState()
+  delete state.heroExchange.heroes[1].name
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  const recipient = () =>
+    select('.exchange-inventories > section:nth-child(2) h3')
+  expect(recipient().textContent).toBe('')
+  slot(0, 3).click()
+  slot(1, 3).click()
+  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+
+  const named = structuredClone(state)
+  named.heroExchange.heroes[1].name = 'Orrin'
+  exchange.update(named)
+  expect(recipient().textContent).toBe('Orrin')
+  expect(select('.exchange-route').textContent).toContain('Orrin')
+  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+  expect(command).not.toHaveBeenCalled()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(92, 0, 3, 3, 30, -1)
+})
