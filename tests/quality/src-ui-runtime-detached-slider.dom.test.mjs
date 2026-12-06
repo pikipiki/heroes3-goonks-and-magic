@@ -1,0 +1,59 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { disposeMaterialRoot, renderMarkup } from '../../src/ui/runtime.mjs'
+
+const sliderBridge = vi.hoisted(() => ({ change: undefined }))
+
+vi.mock('@mui/material/Slider', async () => {
+  const { createElement } = await import('react')
+  function CallbackSlider({ slotProps, onChange, value }) {
+    sliderBridge.change = onChange
+    return createElement('input', {
+      ...slotProps.input,
+      type: 'range',
+      defaultValue: value,
+    })
+  }
+  return { default: CallbackSlider }
+})
+
+afterEach(() => {
+  for (const host of document.body.children) disposeMaterialRoot(host)
+  document.body.replaceChildren()
+  sliderBridge.change = undefined
+})
+
+it('ignores a delayed slider callback after the native field was replaced', () => {
+  const host = document.createElement('main')
+  document.body.append(host)
+  renderMarkup(host, '<input type="range" id="volume" value="30">')
+  const previous = host.querySelector('#volume')
+  const previousInput = vi.fn()
+  const previousChange = vi.fn()
+  previous.addEventListener('input', previousInput)
+  previous.addEventListener('change', previousChange)
+  const delayedChange = sliderBridge.change
+  delayedChange(new Event('input'), 40)
+  expect(previous.value).toBe('40')
+  expect(previousInput).toHaveBeenCalledOnce()
+  expect(previousChange).toHaveBeenCalledOnce()
+
+  renderMarkup(host, '<input type="range" id="volume" value="50">')
+  const current = host.querySelector('#volume')
+  const currentInput = vi.fn()
+  const currentChange = vi.fn()
+  current.addEventListener('input', currentInput)
+  current.addEventListener('change', currentChange)
+  expect(previous.isConnected).toBe(false)
+  delayedChange(new Event('input'), 70)
+  expect(previous.value).toBe('40')
+  expect(previousInput).toHaveBeenCalledOnce()
+  expect(previousChange).toHaveBeenCalledOnce()
+  expect(current.value).toBe('50')
+  expect(currentInput).not.toHaveBeenCalled()
+  expect(currentChange).not.toHaveBeenCalled()
+
+  sliderBridge.change(new Event('input'), 60)
+  expect(current.value).toBe('60')
+  expect(currentInput).toHaveBeenCalledOnce()
+  expect(currentChange).toHaveBeenCalledOnce()
+})

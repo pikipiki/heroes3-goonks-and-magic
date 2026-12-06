@@ -51,10 +51,10 @@ const roots=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup;
 // A button moved into a menu still belongs to its original render root.
 // A later menu snapshot must never adopt it and pull it back during cleanup.
 function remember(root){snapshots.set(root,[root,...root.querySelectorAll('*')].map(parent=>({parent,children:[...parent.childNodes].filter(child=>{const owner=owners.get(child);if(owner&&owner!==root)return false;owners.set(child,root);return true;})})));}
-function restore(root){for(const {parent,children}of snapshots.get(root)||[])for(const child of children)parent.append(child);}
+function restore(root){for(const {parent,children}of snapshots.get(root))for(const child of children)parent.append(child);}
 function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!root.isConnected)disposeMaterialRoot(root);});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
 const Themed=({children})=>h(StyledEngineProvider,{enableCssLayer:true},h(ThemeProvider,{theme:heroesTheme},children));
-function render(root,element){watch();let react=roots.get(root);if(!react){react=createRoot(root);roots.set(root,react);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
+function render(root,element){watch();let react=roots.get(root);if(!react){react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
 function propsFor(node){const props={};for(const attr of node.attributes){if(attr.name==='style'){const style={};for(const key of node.style)style[key.startsWith('--')?key:key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=node.style.getPropertyValue(key);props.style=style;}else{const key=({class:'className',for:'htmlFor',tabindex:'tabIndex',readonly:'readOnly',maxlength:'maxLength',colspan:'colSpan',rowspan:'rowSpan',autofocus:'autoFocus'})[attr.name]||attr.name;if(['disabled','hidden','multiple','required','checked','selected','open'].includes(key))props[key]=true;else props[key]=attr.value;}}
  if(node.tagName==='INPUT'){if('value'in props){props.defaultValue=props.value;delete props.value;}if('checked'in props){props.defaultChecked=props.checked;delete props.checked;}}
  return props;}

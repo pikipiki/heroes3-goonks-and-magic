@@ -56,7 +56,7 @@
     "tests/era-creature-prices.test.mjs": "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2",
     "src/ui/components.mjs": "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7",
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
-    "src/ui/runtime.mjs": "41b2e5334612f140618fca5257c7340b37635ec5fdec1088313afe66979a407b",
+    "src/ui/runtime.mjs": "a7ab10cf6e76193927369a046e7f055a40df5ea344918282cdb8f69b073cddb9",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
@@ -2062,5 +2062,23 @@
       "passed": true
     },
     "browserScenarios": 16
+  },
+  "muiRootSnapshotRevalidation": {
+    "scope": "Initialize the DOM restoration snapshot when registering an active MUI root.",
+    "source": "src/ui/runtime.mjs",
+    "previousSourceSha256": "41b2e5334612f140618fca5257c7340b37635ec5fdec1088313afe66979a407b",
+    "sourceSha256": "a7ab10cf6e76193927369a046e7f055a40df5ea344918282cdb8f69b073cddb9",
+    "servedBundleSha256": "b6785b8ddd90393ab02e0bc9aed5712ec62062101c3e2ed11be98d3cdc591074",
+    "visualComparisons": 160,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    },
+    "wogStabilityScenarios": 48
   }
 }

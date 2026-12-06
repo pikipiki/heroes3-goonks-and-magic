@@ -77,6 +77,7 @@ export const coveredModules = [
   'src/ui/game/shared.jsx',
   'src/ui/heroes-kit.mjs',
   'src/ui/radar-runtime.mjs',
+  'src/ui/runtime.mjs',
   'src/ui/split-button.mjs',
   'src/ui/theme.mjs',
   'src/ui/upward-select.mjs',
