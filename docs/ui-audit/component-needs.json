@@ -2362,14 +2362,14 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "2e5bba7cdf15c85e34386a0e0740a6359b1dd1922a79750b15b069c83a1517a7",
+      "sourceSHA256": "303ca2edf2899ca42aff5b297c048b9ee9efe7086f61a5a2a2933385124031b7",
       "evidence": [
         {
           "line": 12,
           "excerpt": "export function createMarketplace({root, command, refresh}) {"
         },
         {
-          "line": 13,
+          "line": 14,
           "excerpt": "const panel = document.createElement('section');"
         },
         {
@@ -2381,19 +2381,19 @@
           "excerpt": "</div></div><footer class=\"market-view-actions\"><button type=\"button\" data-market=\"classic\"></button><button class=\"primary\" type=\"button\" data-market=\"trade\"></button><button clas"
         },
         {
-          "line": 60,
+          "line": 79,
           "excerpt": "const icon = document.createElement('img');icon.src=url;icon.alt='';"
         },
         {
-          "line": 63,
+          "line": 82,
           "excerpt": "const name=document.createElement('span');name.className='market-resource-name';button.append(name);"
         },
         {
-          "line": 65,
+          "line": 84,
           "excerpt": "const stock=document.createElement('small');stock.className='market-resource-amount';button.append(stock);"
         },
         {
-          "line": 117,
+          "line": 137,
           "excerpt": "if(index){const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');total.append(arrow);}"
         }
       ],

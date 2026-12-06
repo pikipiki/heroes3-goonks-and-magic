@@ -231,17 +231,17 @@ it('returns from the classic marketplace to the English mobile controls', () => 
   sendState({ mode: 'market', turn: true }, environment)
   const command = environment.runtime._vcmiMobileCommand
   const marketplace = application.querySelector('.market-page')
-  expect(marketplace.hidden).toBe(false)
+  expect(marketplace.isConnected).toBe(true)
   command.mockClear()
 
   marketplace.querySelector('[data-market="classic"]').click()
   expect(application.dataset.marketView).toBe('classic')
-  expect(marketplace.hidden).toBe(true)
+  expect(application.querySelector('.market-page')).toBeNull()
   const mobile = navigationButton('market-mobile')
   expect(mobile.textContent).toBe('Mobile view')
   mobile.click()
   expect(application.dataset.marketView).toBe('mobile')
-  expect(marketplace.hidden).toBe(false)
+  expect(application.querySelector('.market-page')).toBe(marketplace)
   expect(command).not.toHaveBeenCalled()
 })
 

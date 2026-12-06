@@ -13,6 +13,8 @@ class QuietImage {
   }
 }
 
+const installedMarkets = new Set()
+
 beforeEach(() => {
   vi.stubGlobal('Image', QuietImage)
 })
@@ -21,8 +23,8 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   localeSession.language = 'en'
-  for (const panel of document.querySelectorAll('.market-page'))
-    panel.hidden = true
+  for (const market of installedMarkets) market.update({ mode: 'map' })
+  installedMarkets.clear()
   installScreenComponents().dispose()
   document.body.innerHTML = ''
 })
@@ -34,6 +36,9 @@ function mountMarket() {
   const command = vi.fn()
   const refresh = vi.fn()
   const market = createMarketplace({ root, command, refresh })
+  installedMarkets.add(market)
+  expect(root.querySelector('.market-page')).toBeNull()
+  market.update(marketState())
   const panel = root.querySelector('.market-page')
   const pick = (side, resourceId) =>
     panel
@@ -71,7 +76,7 @@ it('trades between two resources and confirms when the stock changes', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const view = mountMarket()
   view.market.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.root.querySelector('.market-page')).toBeNull()
   expect(view.root.dataset.marketView).toBeUndefined()
   view.market.update(marketState())
   expect(view.market.active).toBe(true)
@@ -190,12 +195,25 @@ it('switches to the classic screen, closes and follows the language', () => {
   const view = mountMarket()
   window.dispatchEvent(new Event('goonk-language'))
   view.market.update(marketState())
+  view.pick('give', 0)
+  view.pick('receive', 6)
+  const staleTrade = view.control('trade')
+  const staleClose = view.control('close')
+  const staleAmount = view.amount()
   view.control('classic').click()
-  expect(view.panel.hidden).toBe(true)
+  expect(view.root.querySelector('.market-page')).toBeNull()
   expect(view.root.dataset.marketView).toBe('classic')
   expect(view.refresh).toHaveBeenCalledOnce()
+  staleTrade.click()
+  staleClose.click()
+  staleAmount.value = '3'
+  staleAmount.dispatchEvent(new Event('input'))
+  staleAmount.dispatchEvent(new Event('change'))
+  expect(view.command).not.toHaveBeenCalled()
   view.market.showMobile()
-  expect(view.panel.hidden).toBe(false)
+  expect(view.root.querySelector('.market-page')).toBe(view.panel)
+  expect(view.amount()).not.toBe(staleAmount)
+  expect(view.amount().value).toBe('1')
   view.control('close').click()
   expect(view.command).toHaveBeenCalledWith(74)
   localeSession.language = 'fr'
@@ -205,9 +223,10 @@ it('switches to the classic screen, closes and follows the language', () => {
     view.panel.querySelector('[data-side="give"] [data-resource-id="0"]')
       .textContent,
   ).toMatch(/Bois/)
-  view.market.update({ mode: 'map' })
-  view.panel.querySelector('[data-market="close"]').click()
   view.panel.querySelector('h2').click()
+  const removedClose = view.control('close')
+  view.market.update({ mode: 'map' })
+  removedClose.click()
   expect(view.command).toHaveBeenCalledOnce()
   view.market.update(
     marketState({

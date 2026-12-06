@@ -10,28 +10,47 @@ const words = {
 };
 
 export function createMarketplace({root, command, refresh}) {
+ const playArea = root.querySelector('.mobile-play');
  const panel = document.createElement('section');
- panel.className = 'market-page';useScreenComponents(panel);
- panel.hidden = true;
+ panel.className = 'market-page';
  panel.setAttribute('aria-labelledby','market-title');
- renderMarkup(panel,`<header class="market-header"><img src="./web/h3-theme/resource-gold.png" alt=""><h2 id="market-title"></h2></header>
+ const markup = `<header class="market-header"><img src="./web/h3-theme/resource-gold.png" alt=""><h2 id="market-title"></h2></header>
  <div class="market-sides"><section aria-labelledby="market-give"><h3 id="market-give"></h3><div class="market-grid" data-side="give"></div></section>
  <section aria-labelledby="market-receive"><h3 id="market-receive"></h3><div class="market-grid" data-side="receive"></div></section></div>
  <section class="market-deal"><div class="market-total" role="status" aria-live="polite"></div><div class="market-order"><div class="market-stepper">
  <button type="button" data-market="minus">−</button><input type="number" inputmode="numeric" min="1" step="1"><button type="button" data-market="plus">+</button><button type="button" data-market="max"></button>
- </div></div><footer class="market-view-actions"><button type="button" data-market="classic"></button><button class="primary" type="button" data-market="trade"></button><button class="primary" type="button" data-market="close">← Back</button></footer></section>`);
- root.querySelector('.mobile-play').append(panel);
+ </div></div><footer class="market-view-actions"><button type="button" data-market="classic"></button><button class="primary" type="button" data-market="trade"></button><button class="primary" type="button" data-market="close">← Back</button></footer></section>`;
+ const active = () => panel.isConnected;
  const find = s => panel.querySelector(s);
- const amount = find('input'), total = find('.market-total');
- const controls = Object.fromEntries([...panel.querySelectorAll('[data-market]')].map(button=>[button.dataset.market,button]));
+ let amount, total, controls;
  const warmedIcons=new Map();
  const warmIcon=url=>{if(!url||warmedIcons.has(url))return;const image=new Image();warmedIcons.set(url,image);image.src=url;image.decode?.().catch(()=>{});};
  for(const resource of resourceDescriptors(Array(7).fill(0)))warmIcon(resourceIconURL(resource));
  let totalKey='';
  let state = {}, give = null, receive = null, lots = 1, classic = false, pending = null, timer, status = '', signature = '';
 
+ function mountPanel() {
+  playArea.append(panel);
+  renderMarkup(panel,markup);
+  useScreenComponents(panel);
+  amount = find('input');
+  total = find('.market-total');
+  controls = Object.fromEntries([...panel.querySelectorAll('[data-market]')].map(button=>[button.dataset.market,button]));
+  amount.addEventListener('input', updateLots);
+  amount.addEventListener('change', restoreLots);
+  signature = totalKey = '';
+ }
+ function unmountPanel() {
+  amount.removeEventListener('input', updateLots);
+  amount.removeEventListener('change', restoreLots);
+  renderMarkup(panel,'');
+  panel.remove();
+  amount = total = controls = undefined;
+ }
  function view() {
-  panel.hidden = state.mode !== 'market' || classic;
+  if(state.mode === 'market' && !classic) {
+   if(!active()) mountPanel();
+  } else if(active()) unmountPanel();
   if(state.mode === 'market') root.dataset.marketView = classic?'classic':'mobile';
   else delete root.dataset.marketView;
  }
@@ -69,6 +88,7 @@ export function createMarketplace({root, command, refresh}) {
   }
  }
  function render() {
+  if(!active())return;
   const text = words[getLanguage()], rows=resources(), {quote,max}=terms();
   if(max) lots=Math.min(max,Math.max(1,lots));
   const nextSignature = JSON.stringify(rows.map(({id,key,icon,scope})=>[id,key,icon,scope]));
@@ -132,7 +152,7 @@ export function createMarketplace({root, command, refresh}) {
  }
  panel.addEventListener('click',event=>{
   const button=event.target.closest('button');
-  if(!button||button.disabled||state.mode!=='market')return;
+  if(!button||button.disabled)return;
   if(button.dataset.resourceId!==undefined){
    const side=button.closest('[data-side]').dataset.side, id=Number(button.dataset.resourceId);
    if(side==='give')give=id;
@@ -158,15 +178,15 @@ export function createMarketplace({root, command, refresh}) {
   }
   render();
  });
- amount.addEventListener('input',()=>{
+ function updateLots(){
   const n=Number(amount.value),{max}=terms();
   if(!Number.isInteger(n)||n<1||n>max){controls.trade.disabled=true;return;}
   lots=n;status='';render();
- });
- amount.addEventListener('change',()=>{amount.value=lots;render();});
- window.addEventListener('goonk-language',()=>{if(!panel.hidden)render();});
+ }
+ function restoreLots(){amount.value=lots;render();}
+ window.addEventListener('goonk-language',render);
  return {
-  get active(){return !panel.hidden;},
+  get active(){return active();},
   showMobile(){classic=false;view();render();refresh();},
   update(next){
    const changed=next.mode!==state.mode;
