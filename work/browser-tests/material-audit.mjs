@@ -41,6 +41,8 @@ export async function finishMatrixTransitions(page, screen) {
     boundary = '.hero-exchange-page:visible'
   } else if (screen.startsWith('battle-inspection-')) {
     boundary = '.MuiModal-root:has(.battle-inspection-help):visible'
+  } else if (screen.startsWith('battle-camera-')) {
+    boundary = '#mobile-app[data-mode=battle] > .mobile-top'
   } else {
     return
   }

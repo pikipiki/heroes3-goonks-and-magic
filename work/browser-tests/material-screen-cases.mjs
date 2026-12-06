@@ -30,6 +30,10 @@ import {
   assertBattleInspectionScreen,
 } from './battle-inspection-screen-cases.mjs'
 import {
+  battleCameraScreenCases,
+  assertBattleCameraScreen,
+} from './battle-camera-screen-cases.mjs'
+import {
   henchmanScreenCases,
   assertHenchmanScreen,
 } from './henchman-screen-cases.mjs'
@@ -56,6 +60,7 @@ export const supplementalScreenSuites = {
   'hosted-delete': hostedDeleteScreenCases,
   'troop-equipment': troopEquipmentScreenCases,
   'battle-inspection': battleInspectionScreenCases,
+  'battle-camera': battleCameraScreenCases,
   henchman: henchmanScreenCases,
   'adventure-loading': adventureLoadingScreenCases,
   'menu-launch': menuLaunchScreenCases,
@@ -72,6 +77,7 @@ const supplementalAssertions = new Map([
   ...hostedDeleteScreenCases.map(([screen]) => [screen, assertHostedDeleteScreen]),
   ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
   ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
+  ...battleCameraScreenCases.map(([screen]) => [screen, assertBattleCameraScreen]),
   ...henchmanScreenCases.map(([screen]) => [screen, assertHenchmanScreen]),
   ...adventureLoadingScreenCases.map(([screen]) => [
     screen,

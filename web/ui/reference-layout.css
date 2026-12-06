@@ -118,7 +118,7 @@
   #mobile-app .battle-panel-card>.battle-unit-stats{grid-column:2;grid-row:2;width:max-content;justify-self:start;align-self:start;display:grid;grid-template-columns:repeat(2,auto);gap:2px 8px}
   #mobile-app .battle-panel-card>.battle-spell-effects{grid-column:3;grid-row:2;justify-self:stretch;align-self:start;width:100%;min-width:0;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-height:26px;font-size:11px;line-height:13px;text-align:left;white-space:normal}
   #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav{padding:4px 0;gap:4px}
-  #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:6px}
+  #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:4px}
  }
  @container goonk-viewport (orientation:landscape){
   #mobile-app .creature-presentation :is(canvas,img){width:100%;height:100%;max-height:none;object-fit:contain}
@@ -135,7 +135,7 @@
   #mobile-viewport #mobile-app[data-mode=battle]{grid-template-columns:minmax(0,calc(100cqh * 800 / 556)) minmax(var(--control-rail,244px),1fr)}
   #mobile-viewport #mobile-app[data-mode=battle]>.mobile-top{padding:4px 0;gap:4px}
   #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav{padding:4px 0;gap:4px}
-  #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:6px}
+  #mobile-viewport #mobile-app[data-mode=battle]>.mobile-nav>button{flex-direction:row;gap:4px}
  }
  #mobile-app .exchange-summary{min-height:44px}
  #mobile-app .exchange-troop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
