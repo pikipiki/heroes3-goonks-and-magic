@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { exerciseFileImport, harnessScript } from './libopfs-bridge-fixture.mjs'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
+import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -268,6 +269,7 @@ async function runLibopfsBridgeCheck() {
     const synced = await exerciseSyncCycle(page)
     const restored = await exerciseRestore(page)
     const imported = await exerciseFileImport(page)
+    await verifyStorageMetadata(page)
     assert.deepEqual(imported.file, [12, 34])
     assert.deepEqual(imported.profiles, [
       { directory: false, multiple: true, accept: '' },
