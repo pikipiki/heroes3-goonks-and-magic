@@ -1,3 +1,7 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { writeFile } from 'node:fs/promises'
+
 export const harnessScript = `
 window.WASMFS = false
 window.registeredAtExit = []
@@ -85,6 +89,54 @@ window.resetFakeFs = () => {
 window.resetFakeFs()
 `
 
+export async function verifyStorageFailures(page) {
+  const result = await page.evaluate(async () => {
+    const root = '/rejected-operations'
+    const path = '/Saves/kept.sav'
+    const missingRoot = root + '/uninitialized'
+    const bridge = window.OPFS
+    const rejection = (operation) =>
+      operation.then(
+        () => null,
+        (error) => error.message,
+      )
+    await bridge.opfsList(root)
+    await bridge.opfsWrite(root, path, 0, Uint8Array.of(42), 1)
+    await bridge.opfsFlush(root)
+
+    const unavailable = await Promise.all([
+      rejection(bridge.opfsRead(missingRoot, path, 0, 1)),
+      rejection(bridge.opfsFlush(missingRoot)),
+      rejection(bridge.opfsUnlink(missingRoot, path)),
+    ])
+    const invalidWrite = await rejection(
+      bridge.opfsWrite(root, '/Saves', 0, Uint8Array.of(1), 1),
+    )
+    const invalidList = await rejection(bridge.opfsList(root + path))
+    const repeatedRemoval = await bridge.opfsUnlink(root, [
+      '/Saves/already-missing.sav',
+      '/Saves/still-missing.sav',
+    ])
+    const kept = await bridge.opfsRead(root, path, 0, 1)
+    return {
+      unavailable,
+      invalidWrite,
+      invalidList,
+      repeatedRemoval,
+      kept: [...kept.contents],
+    }
+  })
+
+  assert.equal(result.unavailable.length, 3)
+  for (const error of result.unavailable) {
+    assert.match(error, /directory not found/)
+  }
+  assert.match(result.invalidWrite, /not an entry of requested type/i)
+  assert.match(result.invalidList, /not an entry of requested type/i)
+  assert.deepEqual(result.repeatedRemoval, { deleted: true })
+  assert.deepEqual(result.kept, [42])
+}
+
 export async function exerciseFileImport(page) {
   return page.evaluate(async () => {
     const { click } = HTMLInputElement.prototype
@@ -129,4 +181,44 @@ export async function exerciseFileImport(page) {
       HTMLInputElement.prototype.click = click
     }
   })
+}
+
+export async function writeCoverage(page, output, workerCoverage, origin) {
+  const { source, ...trace } = (await page.coverage.stopJSCoverage()).find(
+    ({ url }) => url === origin + '/libopfs.js',
+  )
+  const executedFunctions = trace.functions.filter(({ ranges }) =>
+    ranges.some(({ count }) => count > 0),
+  ).length
+  assert(executedFunctions > 25)
+  await writeFile(
+    output,
+    JSON.stringify(
+      {
+        ...trace,
+        executedFunctions,
+        sourceSha256: createHash('sha256').update(source).digest('hex'),
+        worker: workerCoverage,
+      },
+      null,
+      2,
+    ),
+  )
+  return ` (${executedFunctions}/${trace.functions.length} functions executed)`
+}
+
+export async function readStorageWorker(collector, origin) {
+  if (!collector) return undefined
+
+  const { source, ...trace } = (await collector.read()).find(({ url }) =>
+    url.startsWith(`blob:${origin}/`),
+  )
+  assert(source.includes('OPFS_TIMESTAMPS_FILE'))
+  assert(
+    trace.functions.some(({ ranges }) => ranges.some(({ count }) => count > 0)),
+  )
+  return {
+    ...trace,
+    sourceSha256: createHash('sha256').update(source).digest('hex'),
+  }
 }
