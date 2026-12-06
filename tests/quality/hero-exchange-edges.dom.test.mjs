@@ -203,6 +203,30 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   )
 })
 
+it('requires a new dismissal confirmation when the native troop count changes', async () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  state.heroExchange.heroes[0].army.slots[1] = pikemen(2)
+  const { exchange, command, select, click, slot } = mountExchange(state, 'en')
+  const prompt = () => {
+    click('[data-exchange-actions]')
+    select('.exchange-actions-menu [data-exchange-dismiss]').click()
+    return document.querySelector('.MuiDialog-root [role="dialog"]')
+  }
+
+  slot(0, 0).click()
+  expect(prompt().textContent).toContain('Piquiers × 6')
+  const updated = structuredClone(state)
+  updated.heroExchange.heroes[0].army.slots[0] = pikemen(4)
+  exchange.update(updated)
+  await confirmDialog('Dismiss')
+
+  expect(command).not.toHaveBeenCalled()
+  expect(select('.exchange-summary h3').textContent).toBe('Piquiers × 4')
+  expect(prompt().textContent).toContain('Piquiers × 4')
+  await confirmDialog('Dismiss')
+  expect(command).toHaveBeenCalledExactlyOnceWith(113, 21, 0, pikemen(4).id, 4)
+})
+
 it('provides a fallback description when joining has no troops', () => {
   const emptyJoining = heroExchangeState({
     troopsOnly: true,

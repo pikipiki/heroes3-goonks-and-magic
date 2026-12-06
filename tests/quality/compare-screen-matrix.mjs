@@ -95,11 +95,22 @@ const languages = ['fr', 'en']
 async function captureScreens(source, destination) {
   await mkdir(destination, { recursive: false })
   for (const [format, { screens, widths }] of Object.entries(formats)) {
-    const groups = screens.includes('setup') ? [screens, ['setup']] : [screens]
+    const recoveryScreens = screens.filter((screen) =>
+      screen.startsWith('hosted-recovery-'),
+    )
+    const standardScreens = screens.filter(
+      (screen) => !recoveryScreens.includes(screen),
+    )
+    const groups = [
+      standardScreens,
+      ...(screens.includes('setup') ? [['setup']] : []),
+      recoveryScreens,
+    ].filter((group) => group.length)
     for (const width of widths) {
       for (const language of languages) {
         for (const screenGroup of groups) {
-          const suffix = screenGroup[0] === 'setup' ? '-setup' : ''
+          const suffix =
+            screenGroup === standardScreens ? '' : `-${screenGroup[0]}`
           const label = `${format}-${width}-${language}${suffix}`
           console.log(`Capturing ${label} in ${destination}`)
           runScreenCapture(runner, {

@@ -106,7 +106,8 @@ export async function routeSupplementalScreenAssets(page, cases) {
     [...hostedFlowScreenCases, ...hostedAlertsScreenCases, ...hostedDeleteScreenCases].map(([screen]) => screen),
   )
   if (cases.some(([screen]) => hostedScreens.has(screen))) {
-    await installHostedFlowFixture(page)
+    const canCreate = cases.some(([screen]) => !screen.startsWith('hosted-recovery-'))
+    await installHostedFlowFixture(page, canCreate)
   }
 }
 

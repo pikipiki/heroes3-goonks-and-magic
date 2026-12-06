@@ -25,16 +25,44 @@ export const hostedFlowScreenCases = [
   'hosted-create-ready',
   'hosted-join-invitation',
   'hosted-join-checking',
+  'hosted-recovery-menu',
+  'hosted-recovery-personal-code',
 ].map((screen) => [screen, { mode: 'menu' }])
 
-export function installHostedFlowFixture(page) {
-  return page.addInitScript(() => {
+export function installHostedFlowFixture(page, canCreate) {
+  return page.addInitScript((creationEnabled) => {
     window.goonkHostedAlerts = {
       endpoint: '/relay',
-      poolEndpoint: 'http://localhost/relay',
+      ...(creationEnabled ? { poolEndpoint: 'http://localhost/relay' } : {}),
       publicKey: 'AA',
     }
+  }, canCreate)
+}
+
+async function assertHostedRecovery(menu, screen, french) {
+  assert.equal(await menu.locator('#hosted-create-panel').isVisible(), false)
+  assert.equal(
+    await menu.locator('[aria-controls="hosted-create-panel"]').isVisible(),
+    false,
+  )
+  await menu
+    .getByRole('button', {
+      name: french ? 'Mes parties' : 'My games',
+      exact: true,
+    })
+    .waitFor()
+  const join = menu.getByRole('button', {
+    name: french ? 'Rejoindre avec un code' : 'Join with a code',
+    exact: true,
   })
+  await join.waitFor()
+  if (screen === 'hosted-recovery-personal-code') {
+    await join.press('Enter')
+    await menu.locator('[data-code-kind=personal]').press('Enter')
+    const input = menu.locator('[data-hosted-seat-code]')
+    await input.waitFor()
+    assert.equal(await input.getAttribute('type'), 'password')
+  }
 }
 
 async function assertHostedJoin(page, menu, screen, french) {
@@ -104,6 +132,12 @@ export async function assertHostedFlowScreen(page, screen, language) {
   await page.locator('[data-open-multiplayer]').press('Enter')
   await page.locator('[data-open-hosted-match]').press('Enter')
   const menu = page.locator('#game-menu')
+
+  if (screen.startsWith('hosted-recovery-')) {
+    await assertHostedRecovery(menu, screen, french)
+    assert.deepEqual(queries, [])
+    return
+  }
 
   if (screen.startsWith('hosted-join-')) {
     await assertHostedJoin(page, menu, screen, french)
