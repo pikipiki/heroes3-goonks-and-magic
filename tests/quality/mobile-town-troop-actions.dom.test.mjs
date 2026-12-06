@@ -63,6 +63,11 @@ it('opens garrison troop management and makes inspection a separate native comma
   if (more.getAttribute('aria-expanded') !== 'true') more.click()
   menuAction('Fiche').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 8, 0, 0, 0, 0)
+
+  if (more.getAttribute('aria-expanded') !== 'true') more.click()
+  expect(more.getAttribute('aria-expanded')).toBe('true')
+  menuAction('Fiche').click()
+  expect(command).toHaveBeenCalledOnce()
 })
 
 it('waits for the garrison roster and reconciles a split without replacing its controls', () => {

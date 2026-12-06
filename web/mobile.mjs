@@ -190,7 +190,7 @@ function mount(){
  const asset=icon=>{if(!icon)return '';const entries=window.goonkAssetURLs||[];if(entries!==assetEntries){assetEntries=entries;assetLookup.clear();}const key=icon.toLowerCase();if(assetLookup.has(key))return assetLookup.get(key);const match=entries.find(e=>e.path.toLowerCase().endsWith('/sprites2x/'+key))||entries.find(e=>e.path.toLowerCase().endsWith('/sprites/'+key));const url=match?.url||'';assetLookup.set(key,url);return url;};
  const townServices=createTownServices({root,command});
  const caveBuilder=createCaveBuilder({root,command});
- const creatureView=createCreaturePresentation({root,command,pointer,buildingArt:(state,building)=>townBuildings.artURL(state,building),openBuildings:(id,name,unitId)=>townBuildings.open({id,name,unitId})});
+ const creatureView=createCreaturePresentation({root,command,pointer,openBuildings:(id,name,unitId)=>townBuildings.open({id,name,unitId})});
  const spellbook=createMobileSpellbook({root,command});
  const mageGuild=createMageGuild({root,command,pointer,asset,resetView:()=>{zoom=1;focus=null;resetGestures();}});
  const campaignSetup=createCampaignSetup({root,command});
@@ -200,7 +200,7 @@ function mount(){
  const mithrilEnhancements=createMithrilEnhancements({root,command});
  const tavern=createMobileTavern({root,command,pointer});
  const nativeFort=createNativeFort({root,getState:()=>state,pointer});
- const portraitTown=createTownPortrait({root,scene,asset,command,getState:()=>state,openBuildings:(id,name,unitId)=>townBuildings.open({id,name,unitId})});
+ const portraitTown=createTownPortrait({root,scene,asset,command,getState:()=>state});
  const portrait=unit=>{if(hasHDCreaturePortrait(unit))return creaturePortrait(unit);const url=asset(unit?.icon);return url?`<img data-native-portrait="${Number(unit.id)}" src="${escape(url)}" alt="${escape(unit.name)}">`:creaturePortrait(unit);};
  const heroExchange=createHeroExchange({root,command,refresh:controls,portrait});
  root.addEventListener('error',event=>{const image=event.target;if(image.matches?.('img[data-native-portrait]')){const holder=document.createElement('span');renderMarkup(holder,creaturePortrait({id:Number(image.dataset.nativePortrait),name:image.alt}));image.replaceWith(holder.firstElementChild);}},true);
