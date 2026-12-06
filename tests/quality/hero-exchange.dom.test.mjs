@@ -160,8 +160,10 @@ it('recovers a timed-out transfer and stops accepting actions when the exchange 
 
 it('paints hero portraits and preserves the engine-owned classic exchange', () => {
   const state = heroExchangeState()
+  state.heroExchange.heroes[0].name = "Lys d'Erathia"
   state.heroExchange.heroes[0].portrait = { x: 8, y: 12, w: 40, h: 60 }
   const menu = mountExchange(state)
+  expect(menu.panel.textContent).toContain("Lys d'Erathia")
   const context = canvasContext()
   const canvas = document.createElement('canvas')
   canvas.width = 800

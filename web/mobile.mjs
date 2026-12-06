@@ -196,7 +196,7 @@ function mount(){
  const campaignSetup=createCampaignSetup({root,command});
  const troopActions=createTroopActions({root,command,onLeave:slot=>heroEquipment.showDeployment(slot)});
  const armyUpgrades=createArmyUpgrades({root,command,portrait:u=>portrait(u)});
- const heroEquipment=createHeroEquipment({root,command,pointer,onUpgradeAll:id=>armyUpgrades.show(id),onViewChange:()=>controls(),portrait:u=>portrait(u),notify,onManage:(army,slot)=>troopActions.show(army,slot)});
+ const heroEquipment=createHeroEquipment({root,command,onUpgradeAll:id=>armyUpgrades.show(id),onViewChange:()=>controls(),portrait:u=>portrait(u),notify,onManage:(army,slot)=>troopActions.show(army,slot)});
  const mithrilEnhancements=createMithrilEnhancements({root,command});
  const tavern=createMobileTavern({root,command,pointer});
  const nativeFort=createNativeFort({root,getState:()=>state,pointer});

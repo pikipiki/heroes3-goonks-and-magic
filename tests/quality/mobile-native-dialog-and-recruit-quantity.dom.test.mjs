@@ -49,17 +49,20 @@ it('draws the native dialog in its published bounds when there is no mobile pres
 })
 
 it('ignores recruitment quantities outside the available stock', () => {
-  sendState(
-    {
-      mode: 'recruit',
-      turn: true,
-      recruitAmount: 2,
-      recruitMaximum: 5,
-      recruitUnit: { id: 1, name: 'Piquier' },
-    },
-    env,
-  )
+  const recruiting = {
+    mode: 'recruit',
+    turn: true,
+    recruitAmount: 2,
+    recruitMaximum: 5,
+    recruitUnit: { id: 1, name: 'Piquier' },
+  }
+  sendState(recruiting, env)
   const quantity = root.querySelector('#recruit-number')
+  const summary = root.querySelector('.recruit-summary')
+  const renderedSummary = summary.firstChild
+  expect(renderedSummary).not.toBeNull()
+  sendState({ ...recruiting }, env)
+  expect(summary.firstChild).toBe(renderedSummary)
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
   quantity.value = '6'

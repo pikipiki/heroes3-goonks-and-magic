@@ -981,7 +981,7 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "274f0fb500b12e4a517d0b4fee2cab66d774b4549a9a18a1b2d593b30f82aeb6",
+      "sourceSHA256": "5d9ad3036f3075ac137a3c3daa1910fd90d763a906457d7675f41b89577eed75",
       "evidence": [
         {
           "line": 74,
@@ -1406,7 +1406,7 @@
         "details",
         "transfer"
       ],
-      "sourceSHA256": "3d087e7bf21f86b168d6322343a7445a91300aee10e074955c5dd07d00ec1f31",
+      "sourceSHA256": "a52bdda6bebdc30f0cc0abe2cde790168431ce6466ced225bd36f9a1296585de",
       "evidence": [
         {
           "line": 11,
@@ -1430,14 +1430,14 @@
         },
         {
           "line": 55,
-          "excerpt": "export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){"
+          "excerpt": "export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){"
         },
         {
           "line": 60,
           "excerpt": "const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');r"
         },
         {
-          "line": 73,
+          "line": 72,
           "excerpt": "function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot=="
         }
       ],

@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
@@ -193,3 +194,31 @@ it.each([
     expect(close().disabled).toBe(false)
   },
 )
+
+it('rejects invalid quantities and transfers only a valid split', () => {
+  const state = heroExchangeState()
+  const menu = mountExchange(state)
+  menu.click('[data-exchange-tab="troops"]')
+  menu.slot(0, 0).click()
+  menu.click('[data-exchange-actions]')
+  menu.click('[data-exchange-split]')
+  menu.slot(1, 0).click()
+  const quantity = menu.select('[data-exchange-quantity]')
+  expect(quantity.max).toBe('5')
+  quantity.value = '6'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(menu.select('[data-exchange-confirm]').disabled).toBe(true)
+  quantity.value = '3'
+  quantity.dispatchEvent(new Event('input', { bubbles: true }))
+  menu.click('[data-exchange-qty-delta="1"]')
+  expect(menu.select('[data-exchange-quantity]').value).toBe('4')
+  menu.click('[data-exchange-confirm]')
+  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
+    94,
+    0,
+    0,
+    0,
+    4,
+    pikeman.id,
+  )
+})

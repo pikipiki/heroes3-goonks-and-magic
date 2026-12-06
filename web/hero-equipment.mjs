@@ -52,7 +52,7 @@ export function armySlotMarkup(slot,unit,{selected=false,target=false,disabled=f
   </div>
  </button>`;
 }
-export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){
+export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){
  let henchmanPending=null;
  let splitEditor;
  const troopEquipment=createTroopEquipment({root,command});
@@ -66,7 +66,6 @@ export function createHeroEquipment({root,command,pointer=()=>{},onViewChange=()
   return byId||armies.find(army=>army.name===hero.name)||armies[0];
  }
  function openCreatureDetails(slot){
-  if(slot===null||slot===undefined)return;
   const heroArmy=findHeroArmy();
   if(heroArmy)command?.(41, heroArmy.id, slot);
  }

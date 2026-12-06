@@ -164,6 +164,14 @@ it.each([
     menu.click('[data-exchange-commit-joined]')
     expect(menu.command).toHaveBeenCalledTimes(2)
     expect(menu.command).toHaveBeenNthCalledWith(2, 1)
+
+    vi.advanceTimersByTime(4000)
+    expect(menu.select('[data-exchange-close]').disabled).toBe(false)
+    expect(menu.select('.exchange-summary').textContent).toContain(
+      finishMessage,
+    )
+    menu.click('[data-exchange-commit-joined]')
+    expect(menu.command.mock.calls.slice(1)).toEqual([[1], [1]])
   },
 )
 
@@ -204,34 +212,6 @@ it('keeps the only creature when advice suggests placing it in an empty slot', (
   expect(menu.command).not.toHaveBeenCalled()
 })
 
-it('rejects invalid quantities and transfers only a valid split', () => {
-  const state = heroExchangeState()
-  const menu = mountExchange(state)
-  menu.click('[data-exchange-tab="troops"]')
-  menu.slot(0, 0).click()
-  menu.click('[data-exchange-actions]')
-  menu.click('[data-exchange-split]')
-  menu.slot(1, 0).click()
-  const quantity = menu.select('[data-exchange-quantity]')
-  expect(quantity.max).toBe('5')
-  quantity.value = '6'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(menu.select('[data-exchange-confirm]').disabled).toBe(true)
-  quantity.value = '3'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  menu.click('[data-exchange-qty-delta="1"]')
-  expect(menu.select('[data-exchange-quantity]').value).toBe('4')
-  menu.click('[data-exchange-confirm]')
-  expect(menu.command).toHaveBeenCalledExactlyOnceWith(
-    94,
-    0,
-    0,
-    0,
-    4,
-    pikeman.id,
-  )
-})
-
 it('allows retrying the close action if the native garrison reply is delayed', async () => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })
   const menu = mountExchange(state)
@@ -253,6 +233,12 @@ it('keeps waiting creatures on cancellation and explicitly confirms skipping the
   await respondToConfirmation('Ne rien transférer')
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(1)
   expect(menu.slot(0, 0).disabled).toBe(true)
+
+  vi.advanceTimersByTime(4000)
+  expect(menu.slot(0, 0).disabled).toBe(false)
+  menu.click('[data-exchange-skip]')
+  await respondToConfirmation('Ne rien transférer')
+  expect(menu.command.mock.calls).toEqual([[1], [1]])
 })
 
 it('waits for native confirmation of a dismissed stack and protects the last one', async () => {

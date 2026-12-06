@@ -51,6 +51,12 @@ it('releases the new building focus after opening that building in the town port
   const command = environment.runtime._vcmiMobileCommand
   expect(command).toHaveBeenLastCalledWith(8, 1, 0, 0, 0, 0)
 
+  sendState({ ...town, openTownHall: false }, environment)
+  expect(application.dataset.sheet).toBe('build')
+  expect(application.querySelector('.toast-mobile').textContent).not.toContain(
+    'New building:',
+  )
+
   const builtTown = {
     ...town,
     buildings: [{ ...guild, allowed: false, built: true, state: 2 }],
