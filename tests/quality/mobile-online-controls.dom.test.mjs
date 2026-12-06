@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -85,3 +86,45 @@ it('lets the host choose a timer and switches to saved-match controls only when 
   control('online-save').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(80, 0, 0, 0, 0, 0)
 })
+
+it.each([
+  ['fr', 'Reprendre'],
+  ['en', 'Resume game'],
+])(
+  'waits for native readiness before a host can resume an online match in %s',
+  (language, resumeLabel) => {
+    localeSession.language = language
+    const command = environment.runtime._vcmiMobileCommand
+    const onlineRoom = {
+      mode: 'online-lobby',
+      onlineMatch: true,
+      onlineLoading: true,
+      selectedMap: 'Duel',
+    }
+
+    sendState({ ...onlineRoom, onlineHost: false })
+    expect(control('begin')).toBeNull()
+    expect(control('online-save')).toBeNull()
+    expect(control('back')).not.toBeNull()
+
+    sendState({ ...onlineRoom, onlineHost: true, onlineCanResume: false })
+    expect(control('begin').textContent).toContain(resumeLabel)
+    expect(control('begin').disabled).toBe(true)
+    expect(control('online-save')).toBeNull()
+    expect(control('online-timer')).toBeNull()
+    command.mockClear()
+    control('begin').click()
+    expect(command).not.toHaveBeenCalled()
+
+    sendState({
+      ...onlineRoom,
+      onlineHost: true,
+      onlineCanResume: true,
+      onlineSaveAvailable: true,
+    })
+    expect(control('begin').disabled).toBe(false)
+    expect(control('online-save')).not.toBeNull()
+    control('begin').click()
+    expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
+  },
+)

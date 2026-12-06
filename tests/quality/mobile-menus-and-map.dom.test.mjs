@@ -44,6 +44,9 @@ it.each([
     waiting: 'Tour adverse en cours…',
     route:
       'Trajet choisi · 2 jour(s). Touche à nouveau la même destination pour partir.',
+    routeWithoutDuration:
+      'Trajet choisi. Touche à nouveau la même destination pour partir.',
+    exchange: 'Utilise Échanger pour transférer des objets ou des troupes.',
     preview:
       'Touche une case pour voir le trajet, puis la même case pour partir.',
   },
@@ -51,11 +54,14 @@ it.each([
     language: 'en',
     waiting: 'Enemy turn in progress…',
     route: 'Path selected · 2 day(s). Tap the same destination again to move.',
+    routeWithoutDuration:
+      'Path selected. Tap the same destination again to move.',
+    exchange: 'Use Exchange to transfer items or troops.',
     preview: 'Tap a hex to preview the path, then tap it again to move.',
   },
 ])(
   'announces the native turn, remaining time and route in $language',
-  ({ language, waiting, route, preview }) => {
+  ({ language, waiting, route, routeWithoutDuration, preview, exchange }) => {
     const previousLanguage = localeSession.language
     const previousPreference = mapTwoClicks()
     const hint = root.querySelector('.scene-hint')
@@ -77,6 +83,19 @@ it.each([
         env,
       )
       expect(hint.textContent).toBe('0:01 · ' + route)
+
+      sendState({ ...state, turn: true, hasPath: true, pathTurns: 0 }, env)
+      expect(hint.textContent).toBe('2:05 · ' + routeWithoutDuration)
+
+      sendState(
+        {
+          ...state,
+          turn: true,
+          exchangePartners: sampleMapState.exchangePartners,
+        },
+        env,
+      )
+      expect(hint.textContent).toBe('2:05 · ' + exchange)
 
       sendState({ ...state, turn: true, turnRemainingMs: undefined }, env)
       expect(hint.textContent).toBe(preview)
@@ -295,41 +314,4 @@ it('centers directly on a single castle and waits for a choice when there are tw
   towns[1].click()
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
-})
-
-it('waits for native readiness before a host can resume an online match', () => {
-  const command = env.runtime._vcmiMobileCommand
-  const actions = root.querySelector('.mobile-nav')
-  const control = (name) => actions.querySelector(`[data-ui="${name}"]`)
-  const onlineRoom = {
-    mode: 'online-lobby',
-    onlineMatch: true,
-    onlineLoading: true,
-    selectedMap: 'Duel',
-  }
-
-  sendState({ ...onlineRoom, onlineHost: false })
-  expect(control('begin')).toBeNull()
-  expect(control('online-save')).toBeNull()
-  expect(control('back')).not.toBeNull()
-
-  sendState({ ...onlineRoom, onlineHost: true, onlineCanResume: false })
-  expect(control('begin').textContent).toContain('Reprendre')
-  expect(control('begin').disabled).toBe(true)
-  expect(control('online-save')).toBeNull()
-  expect(control('online-timer')).toBeNull()
-  command.mockClear()
-  control('begin').click()
-  expect(command).not.toHaveBeenCalled()
-
-  sendState({
-    ...onlineRoom,
-    onlineHost: true,
-    onlineCanResume: true,
-    onlineSaveAvailable: true,
-  })
-  expect(control('begin').disabled).toBe(false)
-  expect(control('online-save')).not.toBeNull()
-  control('begin').click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
 })

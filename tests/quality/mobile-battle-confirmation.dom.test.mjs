@@ -114,6 +114,24 @@ it.each(['portrait', 'landscape'])(
   },
 )
 
+it('selects only the player’s own stack during tactical deployment', () => {
+  const enemy = { stackId: 8, x: 432, y: 238, name: 'Pikeman', enemy: true }
+  const surface = openBattleSurface(environment, root, 'landscape', {
+    ...battle,
+    round: 0,
+    tacticsMode: true,
+    canEndTactics: true,
+    battleUnits: [actor, enemy],
+  })
+  const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
+    environment.runtime
+  tapBattleCell(environment, surface, enemy)
+  expect(pointer).not.toHaveBeenCalled()
+  tapBattleCell(environment, surface, actor)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(actor.x, actor.y, 1)
+  expect(command).not.toHaveBeenCalled()
+})
+
 it.each(['portrait', 'landscape'])(
   'moves immediately only to a reachable cell in %s with one-click movement',
   (orientation) => {

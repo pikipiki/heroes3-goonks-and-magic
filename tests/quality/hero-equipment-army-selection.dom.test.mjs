@@ -286,6 +286,7 @@ it.each([
     expect(equipment.hidden).toBe(false)
     expect(equipment.querySelector('h2').textContent).toBe(title)
     expect(equipment.querySelector('[data-troop-select]').value).toBe('2')
+    expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)
     expect(confirm.disabled).toBe(true)
     equipment.querySelector('[data-troop-item="13"]').click()
     expect(confirm.textContent).toBe(confirmLabel)
