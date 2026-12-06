@@ -17,8 +17,9 @@ export function createThievesGuildView(panel){
   for(const section of panel.querySelectorAll('[data-guild-section]'))section.hidden=section.dataset.guildSection!==view;
   if(view==='radar')radar();
  }
+ function releaseRadar(){disposeRadar?.();disposeRadar=null;}
  function radar(){
-  disposeRadar?.();disposeRadar=null;
+  releaseRadar();
   const host=panel.querySelector('[data-guild-radar]');if(!host)return;
   const players=data.players||[],selected=[players.find(player=>player.color===color),players.find(player=>player.color===comparison&&player.color!==color)].filter(Boolean);
   const rows=(data.rows||[]).filter(row=>selected.length>0&&selected.every(player=>Number.isInteger(row.ranks?.[player.color])&&row.ranks[player.color]>=1&&row.ranks[player.color]<=players.length));
@@ -40,8 +41,8 @@ export function createThievesGuildView(panel){
  }
  panel.addEventListener('click',event=>{const tab=event.target.closest('.guild-view-tabs [data-guild-view]');if(!tab||panel.dataset.kind!=='thieves-guild')return;view=tab.dataset.guildView;showView();});
  panel.addEventListener('change',event=>{if(event.target.matches('[data-guild-compare]')){comparison=event.target.value===''?null:Number(event.target.value);radar();return;}if(!event.target.matches('[data-guild-player]'))return;color=Number(event.target.value);if(comparison===color){comparison=null;const compare=panel.querySelector('[data-guild-compare]');if(compare)compare.value='';}panel.querySelectorAll('[data-guild-player]').forEach(input=>{input.value=String(color);});selects?.update();profile();radar();});
- return{update(next){
-  disposeRadar?.();disposeRadar=null;data=next||{};language=getLanguage()==='fr'?'fr':'en';const players=data.players||[];if(!players.some(player=>player.color===color))color=players[0]?.color??null;
+ return{deactivate(){releaseRadar();selects=undefined;},update(next){
+  releaseRadar();data=next||{};language=getLanguage()==='fr'?'fr':'en';const players=data.players||[];if(!players.some(player=>player.color===color))color=players[0]?.color??null;
   if(!players.some(player=>player.color===comparison)||comparison===color)comparison=null;
   const playerField=(compare=false)=>`<label class="guild-player-field"><span class="guild-field-label">${compare?t('Compare with','Comparer avec'):t('Kingdom to inspect','Royaume à consulter')}</span><select ${compare?'data-guild-compare':'data-guild-player'} aria-label="${compare?t('Compare with','Comparer avec'):t('Kingdom to inspect','Royaume à consulter')}" ${players.length?'':'disabled'}>${compare?`<option value="" ${comparison===null?'selected':''}>${t('No comparison','Sans comparaison')}</option>`:''}${players.map(player=>`<option value="${player.color}" ${(compare?comparison:color)===player.color?'selected':''}>${esc(colorName(player))}</option>`).join('')}</select></label>`;
   const flag=player=>`<span class="kingdom-flag" data-color="${player.color}" aria-hidden="true"></span>`;

@@ -150,3 +150,31 @@ export async function assertTownServiceScreen(page, screen) {
     )
   }
 }
+
+export async function assertTownServiceRemount(page, screen, state) {
+  const panel = page.locator('.town-service')
+  const previousClose = await panel
+    .locator('header [data-service-back]')
+    .elementHandle()
+  await page.evaluate(() => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: { mode: 'town' } }))
+  })
+  await panel.waitFor({ state: 'detached' })
+  await previousClose.evaluate((button) => {
+    const callsBefore = window.calls.length
+    button.click()
+    if (window.calls.length !== callsBefore)
+      throw new Error('Removed service button sent an engine command')
+  })
+  await page.evaluate((current) => {
+    dispatchEvent(new CustomEvent('goonk-state', { detail: current }))
+  }, state)
+  await panel.waitFor({ state: 'visible' })
+  assert.equal(await panel.count(), 1)
+  const heading = panel.locator('header h2')
+  assert.equal(
+    await panel.getAttribute('aria-labelledby'),
+    await heading.getAttribute('id'),
+  )
+  await assertTownServiceScreen(page, screen)
+}

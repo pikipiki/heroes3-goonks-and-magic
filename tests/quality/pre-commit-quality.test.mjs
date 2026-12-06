@@ -9,7 +9,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
 const checkout = fileURLToPath(new URL('../..', import.meta.url))
@@ -93,6 +93,32 @@ it('blocks newly introduced suppressions', () => {
   const failure = qualityCheck('check-staged-lint')
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('New lint suppression')
+})
+
+it('rejects new timers in staged React components and Node scripts', () => {
+  const config = pathToFileURL(
+    join(checkout, 'tests/quality/eslint.config.mjs'),
+  )
+  write(
+    'tests/quality/eslint.config.mjs',
+    `export { default } from ${JSON.stringify(config.href)}\n`,
+  )
+  const component = 'src/components/TimerProbe.tsx'
+  const script = 'scripts/timer-probe.mts'
+  write(component, 'globalThis["set" + "Timeout"](reportReady, 50)\n')
+  write(script, 'import { setTimeout as delay } from "node:timers/promises"\n')
+  command('add', component, script)
+
+  const failure = qualityCheck('check-staged-lint')
+  expect(failure.status).toBe(1)
+  expect(failure.stderr).toContain(component)
+  expect(failure.stderr).toContain(script)
+  expect(failure.stderr.match(/\(goonk\/no-set-timeout\)/g)).toHaveLength(2)
+
+  write(component, 'document.addEventListener("game-ready", reportReady)\n')
+  write(script, 'export const deadline = AbortSignal.timeout(50)\n')
+  command('add', component, script)
+  expect(qualityCheck('check-staged-lint').status).toBe(0)
 })
 
 it('allows initial native visibility suppressions only with unchanged application sources', () => {

@@ -64,7 +64,7 @@
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
-    "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
+    "web/thieves-guild-view.mjs": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
     "web/town-building-menu.mjs": "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6",
     "web/town-building-summary.mjs": "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e",
@@ -2209,5 +2209,15 @@
     "visualPairs": 160,
     "wogStabilityCases": 48,
     "result": "The menu is detached while the map owns the screen and rebuilt on return. The strict ERA replay preserves the previous result."
+  },
+  "townServicesUnmountRevalidation": {
+    "date": "2026-12-06",
+    "source": "web/thieves-guild-view.mjs",
+    "previousSha256": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
+    "sha256": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
+    "nativeResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+    "visualPairs": 64,
+    "browserRemountScenarios": 16,
+    "result": "The guild radar is disposed when the town services close and the selected view reopens. The strict ERA replay preserves the previous result."
   }
 }

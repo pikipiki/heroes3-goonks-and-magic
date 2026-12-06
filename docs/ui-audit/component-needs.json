@@ -1582,23 +1582,23 @@
         "ranking",
         "actions"
       ],
-      "sourceSHA256": "daa210be2303edb10709485a52b1adedb91bad66c9905c40ec9a733f2be86bec",
+      "sourceSHA256": "b13288db3d6797f0bc5bb228dbc65a04319bd8439c48d573004e4142531e92f5",
       "evidence": [
         {
-          "line": 8,
-          "excerpt": "export function createTownServices({root,command}){"
-        },
-        {
-          "line": 9,
-          "excerpt": "const panel=document.createElement('section');panel.className='town-service';useScreenComponents(panel);panel.hidden=true;root.querySelector('.mobile-play').append(panel);"
-        },
-        {
           "line": 15,
-          "excerpt": "const head=title=>`<header><h2>${esc(title)}</h2><button type=\"button\" data-service-back aria-label=\"Close\">✕</button></header>`;"
+          "excerpt": "export function createTownServices({ root, command }) {"
         },
         {
           "line": 17,
-          "excerpt": "renderMarkup(panel,`${head('Blacksmith')}<div class=\"service-art\"><canvas width=\"640\" height=\"480\" aria-label=\"${esc(data?.unit?.name||'War machine')}\"></canvas></div><section clas"
+          "excerpt": "const panel = document.createElement('section')"
+        },
+        {
+          "line": 58,
+          "excerpt": "`<header><h2>${esc(title)}</h2><button type=\"button\" data-service-back aria-label=\"Close\">✕</button></header>`"
+        },
+        {
+          "line": 63,
+          "excerpt": "`${head('Blacksmith')}<div class=\"service-art\"><canvas width=\"640\" height=\"480\" aria-label=\"${esc(data?.unit?.name || 'War machine')}\"></canvas></div><section class=\"service-descri"
         }
       ],
       "review": "source-reviewed"
@@ -1630,7 +1630,7 @@
         "hero",
         "feedback"
       ],
-      "sourceSHA256": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
+      "sourceSHA256": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
       "evidence": [
         {
           "line": 10,
@@ -1641,11 +1641,11 @@
           "excerpt": "export function createThievesGuildView(panel){"
         },
         {
-          "line": 46,
+          "line": 47,
           "excerpt": "const playerField=(compare=false)=>`<label class=\"guild-player-field\"><span class=\"guild-field-label\">${compare?t('Compare with','Comparer avec'):t('Kingdom to inspect','Royaume à "
         },
         {
-          "line": 50,
+          "line": 51,
           "excerpt": "renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+verticalTabsMarkup({class"
         }
       ],
