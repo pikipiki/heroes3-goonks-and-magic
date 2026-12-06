@@ -163,3 +163,25 @@ it('checks current availability before handling queued town and recruitment acti
   deliverControl(maximum)
   expect(command).toHaveBeenCalledExactlyOnceWith(31, 0, 0, 0, 0, 0)
 })
+
+it('does not focus the original adventure command after its owner removes it', () => {
+  const snapshot = {
+    mode: 'map',
+    turn: true,
+    heroName: 'Catherine',
+    hasPath: true,
+  }
+  sendState(snapshot, env)
+  const move = root.querySelector('[data-ui="move"]')
+  move.focus()
+  expect(document.activeElement).toBe(move)
+  root.dispatchEvent(new Event('goonk-open-army'))
+  expect(root.dataset.sheet).toBe('army')
+  move.remove()
+  expect(move.isConnected).toBe(false)
+  const restore = vi.spyOn(move, 'focus')
+
+  root.querySelector('[data-ui="close-sheet"]').click()
+  expect(root.dataset.sheet).toBeUndefined()
+  expect(restore).not.toHaveBeenCalled()
+})

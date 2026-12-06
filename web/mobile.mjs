@@ -73,7 +73,7 @@ isMobileLayout();
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const homeMenu = '<h1>Le royaume des Goonks</h1><p>Une aventure au bout des doigts.<br>Explore, construis et mène tes peluches au combat.</p><button class="primary" data-action="20">Nouvelle aventure</button><button data-action="23">Charger une partie</button><button data-action="47">Mode campagne</button>';
 // Decode the magic-book shortcut while the game starts, before the town opens.
-if(typeof Image!=='undefined'){const icon=new Image();icon.src=new URL('./h3-theme/commander/magic.svg',import.meta.url).href;icon.decode?.().catch(()=>{});}
+const spellShortcut=new Image();spellShortcut.src=new URL('./h3-theme/commander/magic.svg',import.meta.url).href;spellShortcut.decode?.().catch(()=>{});
 function mount(){
  installAutosave();void warmTownActionIcons();
  if(!window.goonkMobileActive)return;document.documentElement.classList.add('goonk-mobile');
@@ -775,7 +775,7 @@ function mount(){
  };
  let lastRootLandscape=root.clientWidth>root.clientHeight;
  const syncOrientationControls=()=>{const land=root.clientWidth>root.clientHeight;if(land!==lastRootLandscape){lastRootLandscape=land;controls();}};
- window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);window.addEventListener('focus',onWake);window.addEventListener('pageshow',onWake);document.addEventListener('visibilitychange',onWake);if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{syncOrientationControls();resize();});ro.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)ro.observe(topEl);}resize();
+ window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);window.addEventListener('focus',onWake);window.addEventListener('pageshow',onWake);document.addEventListener('visibilitychange',onWake);const viewportObserver=new ResizeObserver(()=>{syncOrientationControls();resize();});viewportObserver.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)viewportObserver.observe(topEl);resize();
 
  window.goonkAssetsReady?.then(()=>{const image=(window.goonkAssetURLs||[]).find(x=>x.path.endsWith('/goonk/town.png'));if(image)menu.style.setProperty('--welcome-image',`url("${image.url}")`);});
  controls();window.dispatchEvent(new Event('goonk-mobile-mounted'));

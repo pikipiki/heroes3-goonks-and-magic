@@ -174,7 +174,11 @@ it.each([
     expect(confirm().textContent).toContain(empty)
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
-    root.querySelector('[data-ui="target-picker-back"]').click()
+
+    fireDynamicButton('target-picker-confirm')
+    expect(root.dataset.targetPicker).toBeUndefined()
+    expect(pointer).not.toHaveBeenCalled()
+    expect(command).not.toHaveBeenCalled()
   },
 )
 
