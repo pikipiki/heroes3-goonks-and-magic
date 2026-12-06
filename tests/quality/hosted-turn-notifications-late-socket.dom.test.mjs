@@ -7,6 +7,7 @@ import {
   flushAsync,
   installDomStubs,
   jsonResponse,
+  legacyCode,
   matchId,
   mountHosted,
   shortCode,
@@ -77,3 +78,41 @@ it('keeps a confirmed hosted session when a stale socket callback arrives', asyn
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(mounted.onJoining).toHaveBeenCalledOnce()
 })
+
+it.each(['ready', 'rejected'])(
+  'ignores a %s hosted lookup after the menu is removed',
+  async (result) => {
+    vi.useFakeTimers()
+    installDomStubs()
+    const lookup = Promise.withResolvers()
+    const request = vi.fn(() => lookup.promise)
+    vi.stubGlobal('fetch', request)
+    const { runtime } = createMockRuntime()
+    window.Module = runtime
+    mounted = mountHosted({ language: 'en' })
+    const { container, controller, onJoining } = mounted
+    controller.activate(buttonByText(container, 'Join with a code'))
+    const input = container.querySelector('[data-hosted-seat-code]')
+    input.value = legacyCode
+    input.dispatchEvent(new Event('input'))
+    controller.activate(container.querySelector('[data-hosted-play]'))
+    await flushAsync()
+    expect(request).toHaveBeenCalledOnce()
+    expect(container.querySelector('.hosted-match-loading')).not.toBeNull()
+
+    controller.dispose()
+    container.remove()
+    Element.prototype.scrollIntoView.mockClear()
+    if (result === 'ready')
+      lookup.resolve(jsonResponse({ matchId, playable: true }))
+    else lookup.reject(new Error('Lost connection to the server'))
+    await flushAsync()
+
+    expect(container.querySelector('.hosted-match-loading')).toBeNull()
+    expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
+    expect(onJoining).not.toHaveBeenCalled()
+    expect(request).toHaveBeenCalledOnce()
+    expect(localStorage.getItem(storageKey)).toBeNull()
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
+  },
+)

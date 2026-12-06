@@ -26,6 +26,17 @@ function dialogAllowsEscape(dialog) {
   return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
 }
 
+function deletableMatchPreview(identifier) {
+  return jsonResponse({
+    matchId: identifier,
+    players: 2,
+    connectedPlayers: 0,
+    computerPlayers: 0,
+    canDelete: true,
+    isHost: true,
+  })
+}
+
 it('preserves both saved games while deletion is retried and removes only the acknowledged game', async () => {
   vi.useFakeTimers()
   installDomStubs()
@@ -59,14 +70,7 @@ it('preserves both saved games while deletion is retried and removes only the ac
           : matchId
       return Promise.resolve(
         String(url).includes('preview=1')
-          ? jsonResponse({
-              matchId: identifier,
-              players: 2,
-              connectedPlayers: 0,
-              computerPlayers: 0,
-              canDelete: true,
-              isHost: true,
-            })
+          ? deletableMatchPreview(identifier)
           : jsonResponse({ matchId: identifier, alertsEnabled: false }),
       )
     }),
@@ -87,7 +91,12 @@ it('preserves both saved games while deletion is retried and removes only the ac
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
     expect(confirm.disabled).toBe(true)
-    expect(dialog.querySelector('[data-delete-cancel]').disabled).toBe(true)
+    const cancel = dialog.querySelector('[data-delete-cancel]')
+    expect(cancel.disabled).toBe(true)
+    view.controller.activate(remove)
+    view.controller.activate(cancel)
+    view.controller.activate(confirm)
+    expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialogAllowsEscape(dialog)).toBe(false)
     expect(dialog.open).toBe(true)
     expect(savedGames()).toEqual([requested, retained])
@@ -124,14 +133,7 @@ it('removes the saved code after a late deletion receipt without updating the de
     if (options.method === 'DELETE') return acknowledgement.promise
     return Promise.resolve(
       String(url).includes('preview=1')
-        ? jsonResponse({
-            matchId,
-            players: 2,
-            connectedPlayers: 0,
-            computerPlayers: 0,
-            canDelete: true,
-            isHost: true,
-          })
+        ? deletableMatchPreview(matchId)
         : jsonResponse({ matchId, alertsEnabled: false }),
     )
   })
