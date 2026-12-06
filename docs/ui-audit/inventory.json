@@ -202,7 +202,7 @@
         },
         {
           "report": "docs/typescript-migration/lots/P01-03.md",
-          "scope": "128 comparaisons de transfert et de fin d’échange. Don, scission et retour sur la carte vérifiés sur le moteur."
+          "scope": "128 comparaisons de transfert et de fin d’échange. 32 transitions verrouillées durant l’attente de campagne. Don, scission et retour sur la carte vérifiés sur le moteur."
         }
       ]
     },

@@ -22,7 +22,18 @@ export function createHeroExchange({root,command,refresh,portrait}){
  // Native garrison windows (troops only) answer a server CGarrisonDialogQuery
  // through their OK button: action 1 presses it so the reply is sent. Action 93
  // closes the window without replying, which leaves the player blocked.
- const finishExchange=()=>command(troopsOnly?1:93);
+ let closeTimer;
+ const lockControls=()=>{for(const control of panel.querySelectorAll('button,input'))control.disabled=true;};
+ function beginClose(){
+  closing=true;lockControls();
+  clearTimeout(closeTimer);
+  closeTimer=setTimeout(()=>{closing=false;if(!held)render();},4000);
+  command(troopsOnly?1:93);
+ }
+ function waitForReceipt(expected,error){
+  const timer=setTimeout(()=>{pending=null;message=error;if(!held)render();},8000);
+  pending={...expected,timer};
+ }
  const itemAt=selection=>slots(selection?.side)?.find(item=>item.slot===selection.slot&&item.id===selection.id);
  const troopSwap=(item,target)=>!!target.name&&target.id!==item.id;
  const mustKeepOne=hero=>hero.army.needsLastStack&&hero.roster.filter(slot=>slot.name).length===1;
@@ -190,7 +201,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   panel.querySelectorAll('.exchange-troop-grid').forEach((el,i)=>{if(gridScrolls[i])el.scrollTop=gridScrolls[i];});
   const previous=focused?panel.querySelector(`[data-exchange-focus="${focused}"]`):focusedSlot?panel.querySelector(`[data-exchange-slot="${focusedSlot}"]`):null;
   if(previous&&!previous.disabled)previous.focus({preventScroll:true});
-  if(closing)for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
+  if(closing||held)lockControls();
  }
 
  panel.addEventListener('input',event=>{
@@ -222,12 +233,12 @@ export function createHeroExchange({root,command,refresh,portrait}){
   dialog.addEventListener('close',()=>{if(adviceDialog===dialog)adviceDialog=null;},{once:true});
  }
  async function handleButton(button){
+  if(button.disabled||closing||held)return;
   if(button.hasAttribute('data-exchange-advice')){
    const [side,slot]=button.dataset.exchangeAdvice.split(':').map(Number);
    showAdviceDialog(side,slot);
    return;
   }
-  if(button.disabled||closing)return;
   if(button.hasAttribute('data-exchange-split')){
    splitMode=true;
    const selected=itemAt(source);
@@ -265,8 +276,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    const currentHero=heroes[selection.side];
    const currentTroop=itemAt(selection);
    if(!canDismissTroop(currentHero,currentTroop)||currentHero.id!==hero.id||currentTroop.count!==selected.count)return;
-   const timer=setTimeout(()=>{pending=null;message=fr?'Renvoi non confirmé. Réessaie.':'Dismissal not confirmed. Retry.';render();},8000);
-   pending={timer,side:selection.side,slot:selected.slot,id:selected.id,count:0};
+   waitForReceipt({side:selection.side,slot:selected.slot,id:selected.id,count:0},fr?'Renvoi non confirmé. Réessaie.':'Dismissal not confirmed. Retry.');
    command(113,hero.id,selected.slot,selected.id,selected.count);
    clearSelection();
    render();
@@ -282,24 +292,18 @@ export function createHeroExchange({root,command,refresh,portrait}){
     cancelLabel:fr?'Annuler':'Cancel'
    });
    if(confirmed&&heroes===offeredExchange&&!held&&!closing&&!panel.hidden){
-    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
-    finishExchange();
+    beginClose();
    }
    return;
   }
   if(button.hasAttribute('data-exchange-cancel-finish')){confirmFinish=false;render();return;}
   if(button.hasAttribute('data-exchange-commit-joined')){
    if(pending)return;
-   closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
-   finishExchange();return;
+   beginClose();return;
   }
   if(button.hasAttribute('data-exchange-close')||button.hasAttribute('data-exchange-commit-finish')){
    if(joining&&!confirmFinish&&heroes[0].roster.some(u=>u.name&&u.count>0)){confirmFinish=true;render();panel.querySelector('[data-exchange-cancel-finish]')?.focus();return;}
-   closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
-   clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{closing=false;render();},4000);
-   finishExchange();return;
+   beginClose();return;
   }
   if(button.hasAttribute('data-exchange-confirm')){
    const item=itemAt(source),target=itemAt(destination);
@@ -307,8 +311,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    if(joining)joinExchanged=true;
    const troops=tab==='troops';
    const expectedCount=troops?(troopSwap(item,target)?quantity:(target.count||0)+quantity):undefined;
-   const timer=setTimeout(()=>{pending=null;message=fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.';render();},8000);
-   pending={timer,side:destination.side,slot:target.slot,id:item.id,count:expectedCount};
+   waitForReceipt({side:destination.side,slot:target.slot,id:item.id,count:expectedCount},fr?'Transfert non confirmé. Réessaie.':'Transfer not confirmed. Retry.');
    if(troops)command(94,source.side+(troopsOnly&&source.side===destination.side?2:0),item.slot,target.slot,quantity,item.id);
    else command(92,source.side,item.slot,target.slot,item.id,target.id??-1);
   }else if(button.hasAttribute('data-exchange-reset')){
@@ -343,7 +346,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
 
  return {
   hold(next){
-   if(troopsOnly&&!panel.hidden&&next.mode==='map'&&next.campaignPending){disposeAdvice();held=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;return true;}
+   if(troopsOnly&&!panel.hidden&&next.mode==='map'&&next.campaignPending){disposeAdvice();held=true;lockControls();return true;}
    return false;
   },
   get classic(){return classic;},
@@ -352,7 +355,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    if(state.mode!=='hero-exchange'||state.heroExchange?.heroes?.length!==2){
     disposeAdvice();
     if(pending)clearTimeout(pending.timer);
-    clearTimeout(panel._closeTimer);
+    clearTimeout(closeTimer);
     if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
     joining=false;confirmFinish=false;joinExchanged=false;heroes=[];clearSelection();pending=null;message='';lastJoiningName='';signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;closing=false;tab='equipment';
     panel.hidden=true;
