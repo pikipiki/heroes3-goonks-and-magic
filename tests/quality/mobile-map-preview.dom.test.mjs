@@ -10,10 +10,18 @@ import {
 
 let env
 let root
+const browserViewport = Object.assign(new EventTarget(), {
+  width: 390,
+  height: 844,
+  offsetLeft: 0,
+  offsetTop: 0,
+  scale: 1,
+})
 
 beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv({ language: 'fr' })
+  vi.stubGlobal('visualViewport', browserViewport)
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
   setElementSize(root, 390, 844)
@@ -170,6 +178,57 @@ it('waits for the player’s turn before previewing a destination by touch', () 
   sendState({ ...sampleMapState, turn: true, hasPath: false }, env)
   tapMap()
   expect(pointer.mock.calls.map((call) => call[2])).toEqual([4])
+})
+
+it('drops a center-button release when the active hero changes mid-gesture', () => {
+  sendState(sampleMapState, env)
+  const command = env.runtime._vcmiMobileCommand
+  const centerHero = root.querySelector('[data-ui="center"]')
+  setElementSize(centerHero, 80, 48, 48, 10)
+  const touch = (type) => {
+    const pointer = new MouseEvent(type, {
+      clientX: 36,
+      clientY: 72,
+      bubbles: true,
+      cancelable: true,
+    })
+    Object.defineProperty(pointer, 'pointerId', { value: 1 })
+    centerHero.dispatchEvent(pointer)
+  }
+  command.mockClear()
+
+  touch('pointerdown')
+  sendState({ ...sampleMapState, heroId: 7 }, env)
+  expect(root.querySelector('[data-ui="center"]')).toBe(centerHero)
+  touch('pointerup')
+  expect(command).not.toHaveBeenCalled()
+
+  touch('pointerdown')
+  touch('pointerup')
+  expect(command).toHaveBeenCalledExactlyOnceWith(6, 0, 0, 0, 0, 0)
+})
+
+it('recomposes map controls when only the visual viewport reports rotation', () => {
+  sendState(sampleMapState, env)
+  const nav = root.querySelector('.mobile-nav')
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  expect(nav.dataset.uiLayout).toBe('regular')
+
+  try {
+    setElementSize(root, 844, 390)
+    Object.assign(browserViewport, { width: 844, height: 390 })
+    browserViewport.dispatchEvent(new Event('resize'))
+    expect(nav.dataset.uiLayout).toBe('compact')
+    expect(nav.querySelector('[data-ui="move"]').disabled).toBe(false)
+  } finally {
+    setElementSize(root, 390, 844)
+    Object.assign(browserViewport, { width: 390, height: 844 })
+    browserViewport.dispatchEvent(new Event('resize'))
+  }
+
+  expect(nav.dataset.uiLayout).toBe('regular')
+  expect(command).not.toHaveBeenCalled()
 })
 
 it('opens and closes native map inspection without sending a move order', () => {
