@@ -160,7 +160,6 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
 
   fireDynamicButton('save')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(7, 0, 0, 0, 0, 0)
-  fireDynamicButton('equipment')
   fireDynamicButton('weekly-recruits')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 1, 0, 0, 0, 0)
   root.querySelector('[data-ui="close-sheet"]').click()
@@ -196,7 +195,7 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   vi.advanceTimersByTime(3000)
 })
 
-it('handles town recruitment validation, confirmation, and creature info sheet', () => {
+it('buys through the recruitment hall and validates standalone dwelling recruitment', () => {
   const townState = {
     mode: 'town',
     turn: true,
@@ -217,22 +216,26 @@ it('handles town recruitment validation, confirmation, and creature info sheet',
   root.querySelector('[data-ui="recruit-heroes"]').click()
   expect(root.querySelector('.toast-mobile').textContent).toContain('interdite')
 
-  fireDynamicButton('recruit')
-  expect(root.querySelector('.toast-mobile').textContent).toContain(
-    'Aucune recrue',
-  )
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+  root.querySelector('[data-ui="town-fort"]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(54, 0, 0, 0, 0, 0)
 
+  const hallTroop = { level: 1, id: 1, name: 'Pikeman', count: 5, built: true }
   sendState(
     {
       ...townState,
-      openTownHall: false,
-      recruits: [{ level: 1, id: 1, name: 'Pikeman' }],
+      mode: 'fort',
+      fortFamilies: [{ level: 1, count: 5, variants: [hallTroop] }],
     },
     env,
   )
-  flushTownTransition()
-  fireDynamicButton('recruit')
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(30, 1, 0, 0, 0, 0)
+  command.mockClear()
+  root.querySelector('[data-hall-buy]').click()
+  expect(command.mock.calls).toEqual([
+    [60, 1, 1, 0, 0, 0],
+    [61, 1, 1, 1, 0, 0],
+  ])
 
   sendState(
     {
@@ -244,9 +247,9 @@ it('handles town recruitment validation, confirmation, and creature info sheet',
     },
     env,
   )
-  fireDynamicButton('creature-info')
-  expect(root.dataset.sheet).toBe('creature-info')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  expect(root.querySelector('.recruit-description').textContent).toContain(
+    'Garde loyal.',
+  )
 
   root.querySelector('#recruit-number').value = '99'
   root.querySelector('[data-ui="confirm-recruit"]').click()
@@ -312,7 +315,7 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
   for (const mode of ['hero', 'fort', 'custom-unknown'])
     sendState({ mode }, env)
   const actions =
-    'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back native-equipment commander-mobile demo'
+    'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile demo'
   for (const uiName of actions.split(' ')) fireDynamicButton(uiName)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(43, 0, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(21, 0, 0, 0, 0, 0)

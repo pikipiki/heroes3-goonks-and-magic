@@ -202,11 +202,9 @@ it('runs the fort gallery commands and remembers its scroll', () => {
   view.click('[data-recruit-all]')
   expect(recruitAll).toHaveBeenCalledOnce()
   const extra = document.createElement('button')
-  extra.dataset.recruit = '3'
   extra.dataset.typeInfo = '7'
   view.panel.append(extra)
   extra.click()
-  expect(view.openRecruit).toHaveBeenCalledWith(3)
   expect(view.command).toHaveBeenLastCalledWith(42, 7)
   expect(doubles.hall.rememberScroll).toHaveBeenCalledOnce()
   const layout = document.createElement('div')
@@ -231,9 +229,9 @@ it('runs the fort gallery commands and remembers its scroll', () => {
   expect(doubles.hall.rememberScroll).toHaveBeenCalledTimes(2)
   const disabled = document.createElement('button')
   disabled.disabled = true
-  disabled.dataset.recruit = '1'
+  disabled.dataset.typeInfo = '1'
   view.panel.append(disabled)
   disabled.click()
   view.panel.querySelector('h2').click()
-  expect(view.openRecruit).toHaveBeenCalledOnce()
+  expect(view.command).toHaveBeenCalledTimes(2)
 })

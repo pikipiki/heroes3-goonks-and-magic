@@ -36,18 +36,16 @@ export function mountPresentation(createCreaturePresentation, reduced = false) {
   document.body.append(root)
   const command = vi.fn()
   const pointer = vi.fn()
-  const openRecruit = vi.fn()
   const presentation = createCreaturePresentation({
     root,
     command,
     pointer,
-    openRecruit,
     buildingArt: vi.fn(),
     openBuildings: vi.fn(),
   })
   const panel = root.querySelector('.creature-presentation')
   const click = (selector) => panel.querySelector(selector).click()
-  return { root, command, pointer, openRecruit, presentation, panel, click }
+  return { root, command, pointer, presentation, panel, click }
 }
 
 export const pikeman = {

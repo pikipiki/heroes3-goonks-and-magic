@@ -58,11 +58,11 @@
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
     "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
-    "web/creature-presentation.mjs": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18",
+    "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "5d9ad3036f3075ac137a3c3daa1910fd90d763a906457d7675f41b89577eed75",
+    "web/mobile.mjs": "feb29163922ff6d4fbbd42474127b1bc999ac22a0e400e28d712cac766a4c09b",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1754,6 +1754,27 @@
       "web/hero-equipment.mjs": "a52bdda6bebdc30f0cc0abe2cde790168431ce6466ced225bd36f9a1296585de"
     },
     "visualComparisons": 64,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "unusedRecruitmentActionsRevalidation": {
+    "scope": "Remove unproduced recruitment and equipment actions. Keep the hall purchase and native dwelling routes.",
+    "previousSourceSha256": {
+      "web/mobile.mjs": "5d9ad3036f3075ac137a3c3daa1910fd90d763a906457d7675f41b89577eed75",
+      "web/creature-presentation.mjs": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18"
+    },
+    "sourceSha256": {
+      "web/mobile.mjs": "feb29163922ff6d4fbbd42474127b1bc999ac22a0e400e28d712cac766a4c09b",
+      "web/creature-presentation.mjs": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d"
+    },
+    "visualComparisons": 160,
     "visualDifferencesOverTolerance": 0,
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",

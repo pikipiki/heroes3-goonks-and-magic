@@ -9,10 +9,22 @@ import {
 
 let env
 let root
+const reducedMotion = { matches: false }
 
 beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv()
+  const systemMedia = matchMedia.getMockImplementation()
+  matchMedia.mockImplementation((query) =>
+    query === '(prefers-reduced-motion: reduce)'
+      ? {
+          ...systemMedia(query),
+          get matches() {
+            return reducedMotion.matches
+          },
+        }
+      : systemMedia(query),
+  )
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
   setElementSize(root, 844, 390)
@@ -204,4 +216,33 @@ it('keeps combat framed and submits no order during a two-finger gesture', () =>
   expect(lastBattleFrame()).toEqual(originalFrame)
   expect(command).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
+})
+
+it('reframes a zoomed battle immediately with reduced motion enabled', () => {
+  const scene = root.querySelector('#mobile-scene')
+  const context = scene.getContext('2d')
+  const nativeFrame = () =>
+    context.drawImage.mock.calls.findLast(([canvas]) => canvas === env.canvas)
+  sendState({ mode: 'map', turn: true }, env)
+  const battle = buildRichBattleState()
+  sendState(battle, env)
+  root.querySelector('.battle-view').click()
+  env.runFrame(400)
+  const previousFrame = nativeFrame()
+
+  reducedMotion.matches = true
+  try {
+    const rangedAlly = { ...battle.activeUnit, x: 634, y: 430 }
+    sendState(
+      { ...battle, activeUnit: rangedAlly, battleUnits: [rangedAlly] },
+      env,
+    )
+    expect(nativeFrame()).not.toEqual(previousFrame)
+    const reframed = nativeFrame()
+    env.runFrame(420)
+    env.runFrame(440)
+    expect(nativeFrame()).toEqual(reframed)
+  } finally {
+    reducedMotion.matches = false
+  }
 })

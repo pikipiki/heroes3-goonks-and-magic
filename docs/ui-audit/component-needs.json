@@ -981,7 +981,7 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "5d9ad3036f3075ac137a3c3daa1910fd90d763a906457d7675f41b89577eed75",
+      "sourceSHA256": "feb29163922ff6d4fbbd42474127b1bc999ac22a0e400e28d712cac766a4c09b",
       "evidence": [
         {
           "line": 74,
@@ -1532,7 +1532,7 @@
         "resources",
         "actions"
       ],
-      "sourceSHA256": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18",
+      "sourceSHA256": "52fea1faddbb1ca080115e3950e67a4f424202eb97037eca6c275e7b6ac36c7d",
       "evidence": [
         {
           "line": 31,
@@ -1540,22 +1540,22 @@
         },
         {
           "line": 43,
-          "excerpt": "export function createCreaturePresentation({root,command,pointer,openRecruit,buildingArt,openBuildings}){"
+          "excerpt": "export function createCreaturePresentation({root,command,pointer,buildingArt,openBuildings}){"
         },
         {
-          "line": 81,
+          "line": 80,
           "excerpt": "if(key!==signature){if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amou"
         },
         {
-          "line": 90,
+          "line": 89,
           "excerpt": "const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class=\"creature-stage\"><canvas data-preview-creature=\"${unit?.id}\" ari"
         },
         {
-          "line": 100,
+          "line": 99,
           "excerpt": "renderMarkup(variants,choices.map(({u,index})=>`<button data-variant=\"${index}\" aria-pressed=\"${u.id===unit?.id}\">${creaturePortrait(u)}<span class=\"variant-name\">${esc(u.name)}</s"
         },
         {
-          "line": 111,
+          "line": 110,
           "excerpt": "else if(upgrades.length){const upgradePanel=createUIElement('section');upgradePanel.classList.add('creature-upgrades');upgradePanel.setAttribute('aria-label','Creature upgrades');r"
         }
       ],

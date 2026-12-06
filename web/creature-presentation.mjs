@@ -40,7 +40,7 @@ export function creatureRecruitAdvice(state,unit,language){
  const advice=adviseCreatureExchange(candidate,roster,language);
  return advice&&advice.action!=='merge'?{candidate,advice}:null;
 }
-export function createCreaturePresentation({root,command,pointer,openRecruit,buildingArt,openBuildings}){
+export function createCreaturePresentation({root,command,pointer,buildingArt,openBuildings}){
  const panel=createUIElement('section');panel.classList.add('creature-presentation');useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Creature overview');root.querySelector('.mobile-play').append(panel);
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  const hall=createRecruitmentHall({panel,command,prices,stats,buildingArt,openBuildings});
@@ -65,7 +65,6 @@ export function createCreaturePresentation({root,command,pointer,openRecruit,bui
  for(const event of ['pointerup','click','focusin'])panel.addEventListener(event,()=>{iconsDirty=true;},{capture:true,passive:true});
  panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b||b.disabled)return;
   if(b.hasAttribute('data-recruit-all'))root.dispatchEvent(new CustomEvent('goonk-recruit-all'));
-  if(b.dataset.recruit!==undefined)openRecruit(Number(b.dataset.recruit));
   if(b.dataset.typeInfo!==undefined){
    if(state.mode==='fort')hall.rememberScroll();
    command(42,Number(b.dataset.typeInfo));
