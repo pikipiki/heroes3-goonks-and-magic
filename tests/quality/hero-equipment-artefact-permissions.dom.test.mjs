@@ -38,3 +38,23 @@ it('allows moving a picked artefact only to an allowed slot and keeps an absent 
   expect(panel.querySelector('[data-hero-slot]')).toBeNull()
   expect(command).toHaveBeenCalledOnce()
 })
+
+it('renders only native equipment positions with integer slot identifiers', () => {
+  const { panel, equipment, command } = setupArmyEquipment('en')
+  const hero = {
+    id: 5,
+    name: 'Orrin',
+    picked: { id: 2, name: 'Helm' },
+    slots: [
+      { slot: 0.5, name: '', allowed: true },
+      { slot: 1, name: '', allowed: true },
+    ],
+  }
+
+  equipment.update({ mode: 'hero', turn: true, heroWindow: hero })
+  expect(panel.querySelector('[data-hero-slot="0.5"]')).toBeNull()
+  const shoulders = panel.querySelector('[data-hero-slot="1"]')
+  expect(shoulders.ariaLabel).toBe('Shoulders: Empty')
+  shoulders.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(62, 1)
+})

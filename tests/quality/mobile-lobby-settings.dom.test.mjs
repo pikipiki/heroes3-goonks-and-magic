@@ -268,6 +268,14 @@ it('offers a single restart for a stalled menu launch once the game is visible a
     'https://example.test/game/?mobile=1&new-game=1',
   )
   expect(command).toHaveBeenCalledOnce()
+
+  sendState({ mode: 'map', turn: true }, environment)
+  const obsoleteRestart = restart.cloneNode(false)
+  obsoleteRestart.disabled = false
+  menu.append(obsoleteRestart)
+  obsoleteRestart.click()
+  obsoleteRestart.remove()
+  expect(assign).toHaveBeenCalledOnce()
 })
 
 it.each([

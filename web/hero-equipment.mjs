@@ -72,7 +72,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  }
  const selectedTroop=army=>selectedArmySlot===null?null:army?.slots?.[selectedArmySlot]??null;
  const openCreatureDetails=(armyId,slot)=>command?.(41,armyId,slot);
- function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot===14&&getLanguage()==='fr'?'Munitions':label;return `<button class="hero-artifact-slot${picked&&a.allowed?' can-receive':''}" data-hero-slot="${a.slot}" aria-pressed="${a.slot===selected}" ${picked&&!a.allowed?'disabled':''} aria-label="${esc(label+': '+(a.name||'Empty'))}" title="${esc(label+': '+(a.name||'Empty'))}"><small>${caption}${a.locked?' · Locked':''}</small>${a.name?`<canvas width="64" height="64" data-artifact-icon="${a.icon}" aria-hidden="true"></canvas><strong>${esc(a.name)}</strong>`:'<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'}</button>`;}
+ function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]:'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot===14&&getLanguage()==='fr'?'Munitions':label;return `<button class="hero-artifact-slot${picked&&a.allowed?' can-receive':''}" data-hero-slot="${a.slot}" aria-pressed="${a.slot===selected}" ${picked&&!a.allowed?'disabled':''} aria-label="${esc(label+': '+(a.name||'Empty'))}" title="${esc(label+': '+(a.name||'Empty'))}"><small>${caption}${a.locked?' · Locked':''}</small>${a.name?`<canvas width="64" height="64" data-artifact-icon="${a.icon}" aria-hidden="true"></canvas><strong>${esc(a.name)}</strong>`:'<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'}</button>`;}
  function renderSkills(hero){
   const description=text=>esc(text?.replace(/[{}]/g,''));
   const specialty=hero.specialty?.name?`<section class="hero-specialty">
@@ -206,7 +206,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const contents=isHenchman?renderHenchmanSheet(hero,{portrait,canAct:state.turn&&hero.owned!==false,pending:!!henchmanPending}):isArmy?renderArmy(hero,heroArmy):skills?renderSkills(hero):backpack?`<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${items.map(slotMarkup).join('')}`:
    `<div class="hero-body-layout">
     <div class="hero-body-stage" aria-label="Equipment on the hero’s body">
-     <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${items.filter(a=>a.slot>=0&&a.slot<=8).map(slotMarkup).join('')}
+     <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${items.filter(artefact=>Number.isInteger(artefact.slot)&&artefact.slot>=0&&artefact.slot<=8).map(slotMarkup).join('')}
     </div>
     <section class="hero-extra-equipment"><h3>Accessories &amp; war machines</h3><div>${extra}</div></section>
    </div>`;

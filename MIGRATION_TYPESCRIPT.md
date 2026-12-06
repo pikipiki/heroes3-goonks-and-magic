@@ -8,16 +8,16 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-06. 1 404 tests Vitest, 243 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-06. 1 417 tests Vitest, 245 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
-| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **243 modules à 100 %** avec Vitest (14 `src/ui/*`, 155 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Trois modules frontend restent partiels. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
+| Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **245 modules à 100 %** avec Vitest (14 `src/ui/*`, 157 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 5 `work/browser-tests/*`). Seul `web/mobile.mjs` reste partiel. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** concordent, puis les comparaisons ciblées de l’échange, de l’armée et de la sélection sur la carte passent. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Codex, 6 décembre 2026, P01-09 après `9c43301e`. Gestes sur surface repliée vérifiés et inventaire à 24 branches restantes |
-| Prochaine action | Vérifier les identifiants d’emplacements d’artefacts et les derniers gardes de l’échange, puis poursuivre les branches mobiles. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
+| Responsable actif | Codex, 6 décembre 2026, P01-09 après `6a0d2a86`. Fiche du héros et échange à 100 % avec seuils bloquants. Quatre branches restantes |
+| Prochaine action | Intégrer le candidat qui couvre les quatre dernières branches mobiles et vérifier le périmètre complet. Suivre [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
-| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes et des fonctions et 99,85 % des branches**, soit **24 branches à traiter**, sur 173 sources frontend actives, dont quatre façades. Le seuil des **243 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
+| Porte avant migration | G0 et G3 qualifiées. G1, G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes, des instructions et des fonctions et 99,97 % des branches**, soit **4 branches à traiter**, sur 173 sources frontend actives, dont quatre façades. Le seuil des **245 modules qualifiés** est à 100 % sur les quatre mesures. G5 suit uniquement GitHub Pages |
 | Backend | B00 en cours. **101 tests** réussis sous Node 22. Le relevé c8 couvre **100 % des lignes et fonctions et 99,68 % des branches** (1 251 sur 1 255). Les quatre entrées à zéro demeurent dans le rapport. Le dernier test vérifie l’ordre des sauvegardes lors d’un arrêt. Le refactoring DDD suit la clôture de toutes les portes |
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
@@ -49,7 +49,7 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées, 243 modules à 100 % dans Vitest. G1, G2, G4 et G5 à clôturer |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G3 qualifiées, 245 modules à 100 % dans Vitest. G1, G2, G4 et G5 à clôturer |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |

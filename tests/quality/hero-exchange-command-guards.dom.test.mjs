@@ -78,3 +78,36 @@ it('does not confirm a deferred transfer after the native destination disappears
   click('[data-exchange-reset]')
   expect(select('.exchange-summary h3')).toBeNull()
 })
+
+it('does not send an order for a delayed quantity change after clearing the selection', () => {
+  const { panel, command, select, click, slot } = mountExchange(
+    heroExchangeState({ troopsOnly: true }),
+    'en',
+  )
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  click('[data-exchange-split]')
+  const increase = select('[data-exchange-qty-delta="1"]')
+  expect(increase.disabled).toBe(false)
+  click('[data-exchange-reset]')
+  click('[data-exchange-reset]')
+  expect(select('[data-exchange-quantity]')).toBeNull()
+
+  deliverDeferredControl(panel, increase)
+  expect(command).not.toHaveBeenCalled()
+  expect(select('.exchange-summary h3')).toBeNull()
+})
+
+it('preserves the current selection when ancillary controls bubble to the exchange', () => {
+  const { panel, command, select, slot } = mountExchange(
+    heroExchangeState({ troopsOnly: true }),
+    'en',
+  )
+  slot(0, 0).click()
+  const ancillaryButton = document.createElement('button')
+  ancillaryButton.textContent = 'Help'
+  deliverDeferredControl(panel, ancillaryButton)
+  expect(command).not.toHaveBeenCalled()
+  expect(select('.exchange-summary h3').textContent).toContain('Piquiers')
+  expect(slot(0, 0).ariaPressed).toBe('true')
+})

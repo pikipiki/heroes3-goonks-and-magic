@@ -150,3 +150,23 @@ it('lets the catapult select a wall from the native siege cells outside the troo
     0,
   )
 })
+
+it('can issue a tactical placement while the engine has not sent a unit roster', () => {
+  vi.advanceTimersByTime(700)
+  const snapshot = buildRichBattleState({
+    tacticsMode: true,
+    canEndTactics: true,
+    battleUnits: undefined,
+  })
+  const surface = openBattleSurface(env, root, 'landscape', snapshot)
+  const pointer = env.runtime._vcmiMobilePointer
+  surface.setPointerCapture = vi.fn()
+  tapBattleCell(env, surface, { x: 234, y: 280 })
+  const target = root.querySelector('[data-ui="target"]')
+  expect(target.disabled).toBe(false)
+  target.click()
+  expect(pointer.mock.calls).toEqual([
+    [234, 280, 0],
+    [234, 280, 1],
+  ])
+})

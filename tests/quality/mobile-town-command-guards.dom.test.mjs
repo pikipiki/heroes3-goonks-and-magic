@@ -1,0 +1,165 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
+
+let env
+let root
+
+function fireDynamicButton(uiName) {
+  const button = document.createElement('button')
+  button.dataset.ui = uiName
+  root.append(button)
+  button.click()
+  button.remove()
+}
+
+function flushTownTransition() {
+  vi.advanceTimersByTime(450)
+  env.runFrame(500)
+  env.runFrame(520)
+}
+
+beforeAll(async () => {
+  vi.useFakeTimers()
+  env = installMobileEnv({ language: 'fr' })
+  await import('../../web/mobile.mjs')
+  root = document.querySelector('#mobile-app')
+  setElementSize(root, 390, 844)
+  setElementSize(root.querySelector('.mobile-top'), 390, 48)
+  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
+  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  vi.advanceTimersByTime(500)
+})
+
+afterAll(() => {
+  vi.clearAllTimers()
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  installScreenComponents().dispose()
+  env.restore()
+  document.body.innerHTML = ''
+})
+
+it('returns from a building detail to the list before closing the construction sheet', async () => {
+  sendState({ mode: 'map', turn: true }, env)
+  sendState(
+    {
+      mode: 'town',
+      turn: true,
+      townName: 'Steadwick',
+      townFaction: 'core:castle',
+      armyTownId: 25,
+      buildings: [
+        {
+          id: 5,
+          key: 'core:tavern',
+          name: 'Taverne',
+          state: 3,
+          allowed: true,
+          built: false,
+        },
+      ],
+    },
+    env,
+  )
+  flushTownTransition()
+  root.querySelector('[data-ui="build"]').click()
+  await vi.advanceTimersByTimeAsync(1700)
+  expect(root.dataset.sheet).toBe('build')
+  root.querySelector('[data-building-id="5"]').click()
+  expect(root.querySelector('.building-detail')).not.toBeNull()
+
+  const back = root.querySelector('[data-ui="sheet-back"]')
+  back.click()
+  expect(root.dataset.sheet).toBe('build')
+  expect(root.querySelector('.building-detail')).toBeNull()
+  expect(root.querySelector('[data-building-id="5"]')).not.toBeNull()
+  back.click()
+  expect(root.dataset.sheet).toBeUndefined()
+})
+
+it('rejects a queued adventure action when the hero and castle disappear', () => {
+  const snapshot = {
+    mode: 'map',
+    turn: true,
+    heroName: 'Catherine',
+    heroes: [{ index: 0, name: 'Catherine' }],
+    towns: [{ index: 0, name: 'Steadwick' }],
+    exchangePartners: [{ id: 9, name: 'Orrin' }],
+  }
+  sendState(snapshot, env)
+  sendState(
+    {
+      ...snapshot,
+      heroName: '',
+      heroes: [],
+      towns: [],
+      exchangePartners: [],
+    },
+    env,
+  )
+  const command = env.runtime._vcmiMobileCommand
+  command.mockClear()
+
+  fireDynamicButton('hero-exchange')
+  fireDynamicButton('center-town')
+  fireDynamicButton('heroes')
+  expect(command).not.toHaveBeenCalled()
+  expect(root.dataset.sheet).toBeUndefined()
+  expect(root.querySelector('.toast-mobile').textContent).toBe(
+    'Select a hero on the map first.',
+  )
+})
+
+it('checks current availability before handling queued town and recruitment actions', () => {
+  const town = {
+    mode: 'town',
+    turn: true,
+    townName: 'Steadwick',
+    townFaction: 'core:castle',
+    buildings: [{ id: 4, key: 'core:blacksmith', built: true }],
+  }
+  const offer = {
+    mode: 'recruit',
+    turn: true,
+    recruitAmount: 3,
+    recruitMaximum: 10,
+    recruitUnit: { id: 1, name: 'Piquier' },
+  }
+  const deliverControl = (previous) => {
+    const button = previous.cloneNode(false)
+    button.disabled = false
+    root.append(button)
+    button.click()
+    button.remove()
+  }
+  const command = env.runtime._vcmiMobileCommand
+  sendState(town, env)
+  vi.advanceTimersByTime(450)
+  env.runFrame(500)
+  const forge = root.querySelector('[data-ui="town-blacksmith"]')
+  expect(forge.disabled).toBe(false)
+  sendState({ ...town, buildings: [] }, env)
+  vi.advanceTimersByTime(450)
+  env.runFrame(550)
+  command.mockClear()
+  deliverControl(forge)
+  expect(command).not.toHaveBeenCalled()
+
+  sendState(offer, env)
+  const recruit = root.querySelector('[data-ui="confirm-recruit"]')
+  const maximum = root.querySelector('[data-ui="max-recruit"]')
+  expect(recruit.disabled).toBe(false)
+  expect(maximum.disabled).toBe(false)
+  sendState({ ...offer, turn: false, recruitMaximum: undefined }, env)
+  deliverControl(recruit)
+  expect(command).not.toHaveBeenCalled()
+  deliverControl(maximum)
+  expect(command).toHaveBeenCalledExactlyOnceWith(31, 0, 0, 0, 0, 0)
+})

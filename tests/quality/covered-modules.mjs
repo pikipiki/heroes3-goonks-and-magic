@@ -133,6 +133,8 @@ export const coveredModules = [
   'web/game-text.mjs',
   'web/goonk-hd-portraits.mjs',
   'web/henchman-sheet.mjs',
+  'web/hero-equipment.mjs',
+  'web/hero-exchange.mjs',
   'web/hero-movement.mjs',
   'web/hero-transition.mjs',
   'web/high-score-presentation.mjs',

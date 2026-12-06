@@ -49,7 +49,10 @@ it('waits for the destination receipt after the engine updates the waiting army 
   const [waiting, recipient] = state.heroExchange.heroes
   waiting.army.needsLastStack = false
   waiting.army.slots[1] = { id: 8, name: 'Archer', count: 2 }
-  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  const { click, command, exchange, panel, select, slot } = mountExchange(
+    state,
+    'en',
+  )
   slot(0, 0).click()
   slot(1, 0).click()
   click('[data-exchange-confirm]')
@@ -60,6 +63,11 @@ it('waits for the destination receipt after the engine updates the waiting army 
   const finish = () => select('[data-exchange-commit-joined]')
   expect(finish().disabled).toBe(true)
   finish().click()
+  const queuedFinish = finish().cloneNode(false)
+  queuedFinish.disabled = false
+  panel.append(queuedFinish)
+  queuedFinish.click()
+  queuedFinish.remove()
   expect(command).toHaveBeenCalledTimes(1)
 
   recipient.army.slots[0] = pikemen(8)
