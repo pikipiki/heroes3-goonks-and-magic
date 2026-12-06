@@ -3745,23 +3745,39 @@
         "animation",
         "actions"
       ],
-      "sourceSHA256": "5b05192a40362a1ef3b33bd9f544a4ea9091e15ba2910b66ce6218d2e8f90b27",
+      "sourceSHA256": "c4c33b77faab9f95e7879e6c4d06160f7f72165e168eb72dcd3bb5e23102b6b0",
       "evidence": [
         {
-          "line": 4,
-          "excerpt": "export function createBattleResult({root,command}){"
-        },
-        {
-          "line": 5,
-          "excerpt": "const panel=document.createElement('section');panel.className='battle-result';useScreenComponents(panel);panel.hidden=true;root.append(panel);let data,key='',captureAfter=0,pending"
-        },
-        {
-          "line": 6,
-          "excerpt": "const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=plainGameText(value);return el;};"
-        },
-        {
           "line": 8,
-          "excerpt": "return{update(state){data=state.mode==='dialog'&&state.dialogKind==='battle-result'?state.battleResult:null;panel.hidden=!data;root.toggleAttribute('data-battle-result',!!data);if("
+          "excerpt": "export function createBattleResult({ root, command }) {"
+        },
+        {
+          "line": 9,
+          "excerpt": "const panel = document.createElement('section')"
+        },
+        {
+          "line": 78,
+          "excerpt": "const element = document.createElement(tag)"
+        },
+        {
+          "line": 85,
+          "excerpt": "const header = document.createElement('header')"
+        },
+        {
+          "line": 89,
+          "excerpt": "const sides = document.createElement('div')"
+        },
+        {
+          "line": 92,
+          "excerpt": "const section = document.createElement('section'),"
+        },
+        {
+          "line": 93,
+          "excerpt": "portrait = document.createElement('canvas')"
+        },
+        {
+          "line": 97,
+          "excerpt": "const heading = document.createElement('header')"
         }
       ],
       "review": "source-reviewed"

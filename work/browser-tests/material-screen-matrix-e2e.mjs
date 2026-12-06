@@ -2,6 +2,7 @@ import fs from'node:fs';import path from'node:path';import assert from'node:asse
 import { assertSupplementalScreen, isSupplementalScreen } from './material-screen-cases.mjs'
 import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
+import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
@@ -246,6 +247,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
   if(checkCurrentInteractions&&['blacksmith','thieves-radar'].includes(entry[0]))await assertTownServiceRemount(p,entry[0],stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='login-error')await assertOnlineLoginRemount(p,stateFor(entry));
+  if(checkCurrentInteractions&&entry[0]==='battle-result')await assertBattleResultRemount(p,stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='hero-army-split'){
    const current=stateFor(entry),quantity=p.locator('#hero-army-split-num'),split=p.locator('#hero-army-split');
    const troop=p.locator('.hero-army-slots [data-army-slot="0"]');
