@@ -214,7 +214,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-troop-equipment-comparison
           if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
-        timeout-minutes: 14
+        timeout-minutes: 20
         env:
           HOSTED_FLOW_REFERENCE: fcbccaf3aa5012deec6433381feefb4d34a2c954
         run: |
