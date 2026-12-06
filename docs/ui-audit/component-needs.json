@@ -981,7 +981,7 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "b1afbb7ef41433c42bd334249b22adee290bc803c0c2d5b9f64b3d2619bb820f",
+      "sourceSHA256": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c",
       "evidence": [
         {
           "line": 74,
@@ -1004,15 +1004,15 @@
           "excerpt": "renderMarkup(menu,'<h1 tabindex=\"-1\">Multijoueur</h1><button type=\"button\" data-action=\"75\">Appareil de l’hôte</button><button type=\"button\" data-open-hosted-match>Serveur dédié</b"
         },
         {
-          "line": 143,
-          "excerpt": "const launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';launchStatus.hidden=true;launchStatus.setAttribute('role','status');root.querySelec"
+          "line": 153,
+          "excerpt": "launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';"
         },
         {
-          "line": 144,
-          "excerpt": "function renderLaunch(value){const active=!!value;for(const button of root.querySelectorAll('.mobile-menu [data-action]')){button.disabled=active;if(active&&!value.failed&&Number(b"
+          "line": 159,
+          "excerpt": "renderMarkup(launchStatus,value.failed?'<h2>Game options did not open</h2><p>The game is not responding. Restart to try again. Your local saves and downloaded game files will be ke"
         },
         {
-          "line": 192,
+          "line": 208,
           "excerpt": "root.addEventListener('error',event=>{const image=event.target;if(image.matches?.('img[data-native-portrait]')){const holder=document.createElement('span');renderMarkup(holder,crea"
         }
       ],
@@ -1532,7 +1532,7 @@
         "resources",
         "actions"
       ],
-      "sourceSHA256": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
+      "sourceSHA256": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18",
       "evidence": [
         {
           "line": 31,

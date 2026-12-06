@@ -54,6 +54,7 @@ try{
  for(const [slot,name]of adibouNames.entries()){
   await cmd(41,army.id,slot);await wait(()=>goonkMobileState.mode==='creature');
   if(!baseline)assert.equal(await page.evaluate(()=>goonkMobileState.creatureUnit.name),name);
+  if(!baseline)assert.equal(await page.locator('.recruit-choices').count(),0);
   for(const [width,height]of[[390,844],[844,390]]){
    await page.setViewportSize({width,height});await page.waitForTimeout(600);
    const file=`${baseline?'before':'after'}-${slot}-${width}.png`;await page.screenshot({path:path.join(out,file)});report.captures.push(file);
@@ -74,6 +75,7 @@ try{
   await cmd(43);await wait(()=>goonkMobileState.mode==='town');
  }
  await cmd(54);await wait(()=>goonkMobileState.mode==='fort'&&goonkMobileState.fortFamilies?.length===8);
+ if(!baseline)assert.equal(await page.locator('.recruit-choices').count(),0);
  const family=await page.evaluate(()=>goonkMobileState.fortFamilies[7]);assert.equal(family.variants.length,2);
  if(!baseline)assert.deepEqual(family.variants.map(unit=>unit.name),adibouNames);
  for(const unit of family.variants){await page.locator(`[data-family-select="${unit.id}"]`).tap();await page.waitForFunction(id=>goonkMobileState.fortSelectedId===id,unit.id);}

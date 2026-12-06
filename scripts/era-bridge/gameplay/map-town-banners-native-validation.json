@@ -35,7 +35,7 @@
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
     "web/mobile-tavern.mjs": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
-    "web/mobile.mjs": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+    "web/mobile.mjs": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
     "web/scenario-filters.mjs": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
@@ -2631,7 +2631,7 @@
     "sourceBindings": {
       "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
       "web/wog-options.css": "ae979f23a6b57aba80a6a347749ac9d10a58e7629f3f2e44f61ed7166bfbd6f5",
-      "web/mobile.mjs": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+      "web/mobile.mjs": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c",
       "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
       "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
       "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
@@ -3180,6 +3180,26 @@
       "reportSha256": "493de682d226c2dcf352969e6bd89a7226c80f5738a5320c9e414edbbe875758"
     },
     "historicalEngineReplay": {
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "unusedRecruitNavigationRevalidation": {
+    "scope": "Remove the empty recruitment navigation and retain the hall, quantity field and native animation.",
+    "sources": [
+      {
+        "source": "web/mobile.mjs",
+        "previousSourceSha256": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+        "sourceSha256": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c"
+      }
+    ],
+    "visualComparisons": 80,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=town-banners BANNER_FIGHT=1",
       "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
       "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",

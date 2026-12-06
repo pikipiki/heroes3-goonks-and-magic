@@ -95,6 +95,7 @@ it('handles recruitment, online lobby and dialog controls', () => {
     env,
   )
   const numberInput = root.querySelector('#recruit-number')
+  expect(root.querySelector('.recruit-choices')).toBeNull()
   numberInput.value = '5'
   numberInput.dispatchEvent(new Event('input'))
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(31, 5, 0, 0, 0, 0)
@@ -102,6 +103,10 @@ it('handles recruitment, online lobby and dialog controls', () => {
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(32, 0, 0, 0, 0, 0)
   root.querySelector('[data-ui="max-recruit"]').click()
   root.querySelector('[data-ui="cancel-recruit"]').click()
+
+  sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
+  expect(root.querySelector('.recruit-choices')).toBeNull()
+  expect(root.querySelector('#recruit-number')).toBe(numberInput)
 
   sendState({
     mode: 'online-lobby',

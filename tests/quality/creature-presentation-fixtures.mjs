@@ -32,7 +32,7 @@ export function mountPresentation(createCreaturePresentation, reduced = false) {
   vi.stubGlobal('matchMedia', () => ({ matches: reduced }))
   const root = document.createElement('div')
   root.innerHTML =
-    '<div class="mobile-play"><div class="recruit-choices"></div><div class="mobile-recruit-amount"><input id="recruit-number"></div></div><nav class="mobile-nav"><button>Recruit</button></nav>'
+    '<div class="mobile-play"><div class="mobile-recruit-amount"><input id="recruit-number"></div></div><nav class="mobile-nav"><button>Recruit</button></nav>'
   document.body.append(root)
   const command = vi.fn()
   const pointer = vi.fn()

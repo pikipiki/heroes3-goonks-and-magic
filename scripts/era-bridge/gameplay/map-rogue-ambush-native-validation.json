@@ -58,11 +58,11 @@
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
     "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
-    "web/creature-presentation.mjs": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
+    "web/creature-presentation.mjs": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+    "web/mobile.mjs": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1623,6 +1623,31 @@
       "passed": true,
       "method": "Wait for the expected reward and for the presented map before moving the minimap.",
       "runnerSha256": "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3"
+    }
+  },
+  "unusedRecruitNavigationRevalidation": {
+    "scope": "Remove the empty recruitment navigation and retain the hall, quantity field and native animation.",
+    "sources": [
+      {
+        "source": "web/mobile.mjs",
+        "previousSourceSha256": "b2107a47ad7182c8bc79873f7242d81d0c643d07888deb5a81934c54e1763b92",
+        "sourceSha256": "97e9ca9e84cccdfb0c21c8789aa5ee55d3984f4b21281062f5b103dca8877b0c"
+      },
+      {
+        "source": "web/creature-presentation.mjs",
+        "previousSourceSha256": "0c86e942adb3ed1e8104a9a3eee0c82e54cf4ce9850041d1f31eb09f9128f16e",
+        "sourceSha256": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18"
+      }
+    ],
+    "visualComparisons": 80,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
     }
   }
 }
