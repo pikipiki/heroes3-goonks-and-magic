@@ -33,7 +33,7 @@
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/lobby.css": "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39",
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
-    "web/mobile-tavern.mjs": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
+    "web/mobile-tavern.mjs": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
@@ -3873,6 +3873,18 @@
       "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
       "passed": true,
       "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26"
+    }
+  },
+  "tavernUnmountRevalidation": {
+    "scope": "Remove the tavern from the DOM when the native game returns another view.",
+    "previousSourceSha256": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
+    "sourceSha256": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true
     }
   }
 }

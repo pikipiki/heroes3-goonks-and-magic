@@ -209,6 +209,29 @@ jobs:
           name: campaign-media-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-media-comparison
           if-no-files-found: ignore
+      - name: Compare tavern empty, disabled and rumor layouts
+        if: matrix.suite == 'town-campaign'
+        timeout-minutes: 12
+        env:
+          TAVERN_REFERENCE: 7babc35578801d8d2b0682dc7905f5443ca5fc44
+        run: |
+          git fetch --no-tags --depth=1 origin "$TAVERN_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-tavern-reference.XXXXXX")"
+          git archive "$TAVERN_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
+      - name: Upload tavern visual comparisons
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tavern-visual-comparison
+          path: ${{ runner.temp }}/goonk-tavern-comparison
+          if-no-files-found: ignore
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management'
         timeout-minutes: 12
@@ -609,6 +632,17 @@ jobs:
         if: matrix.suite == 'packaged-game'
         with:
           path: dist
+      - name: Record packaged public file checksums
+        if: matrix.suite == 'packaged-game'
+        run: |
+          cd dist
+          sha256sum index.html game.html asset-manifest.json engine-build.json web/mobile.mjs > "$RUNNER_TEMP/goonk-pages-sha256.txt"
+      - uses: actions/upload-artifact@v4
+        if: matrix.suite == 'packaged-game'
+        with:
+          name: pages-public-checksums
+          path: ${{ runner.temp }}/goonk-pages-sha256.txt
+          if-no-files-found: error
   deploy:
     needs: build
     concurrency:
@@ -616,14 +650,37 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-public-checksums
+          path: ${{ runner.temp }}/expected-pages
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
         with:
           timeout: 1800000
+      - name: Verify the deployed public files
+        timeout-minutes: 5
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/goonk-pages-published"
+          cd "$RUNNER_TEMP/goonk-pages-published"
+          expected="$RUNNER_TEMP/expected-pages/goonk-pages-sha256.txt"
+          for attempt in 1 2 3 4 5 6; do
+            while read -r checksum file; do
+              mkdir -p "$(dirname "$file")"
+              curl --proto '=https' --fail --silent --show-error --max-time 7 \
+                --output "$file" "${PAGES_URL%/}/$file?revision=$GITHUB_SHA&attempt=$attempt" || rm -f "$file"
+            done < "$expected"
+            if sha256sum --check "$expected"; then exit 0; fi
+            if [ "$attempt" -lt 6 ]; then sleep 5; fi
+          done
+          exit 1

@@ -55,6 +55,7 @@ it('provides a single tavern close action and restores the map controls on the n
   expect(nav.querySelector('[data-ui="move"]')).toBeNull()
 
   sendState(sampleMapState, environment)
-  expect(tavern.hidden).toBe(true)
+  expect(tavern.isConnected).toBe(false)
+  expect(app.querySelector('.mobile-tavern')).toBeNull()
   expect(nav.querySelector('[data-ui="move"]')).not.toBeNull()
 })

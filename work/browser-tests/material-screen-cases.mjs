@@ -1,4 +1,5 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
+import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
 import {
@@ -60,6 +61,7 @@ import {
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,
+  tavern: tavernScreenCases,
   campaigns: campaignScreenCases,
   'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
@@ -78,6 +80,7 @@ export const supplementalScreenSuites = {
 }
 
 const supplementalAssertions = new Map([
+  ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),

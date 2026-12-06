@@ -62,14 +62,21 @@ function mountTavern() {
   const command = vi.fn()
   const pointer = vi.fn()
   const tavern = createMobileTavern({ root, command, pointer })
-  const panel = root.querySelector('.mobile-tavern')
-  return { root, command, pointer, tavern, panel }
+  return {
+    root,
+    command,
+    pointer,
+    tavern,
+    get panel() {
+      return root.querySelector('.mobile-tavern')
+    },
+  }
 }
 
 it('renders heroes, cost, extras and sends tavern commands', () => {
   const view = mountTavern()
   view.tavern.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel).toBeNull()
   view.tavern.update(tavernState())
   expect(view.root.hasAttribute('data-mobile-tavern')).toBe(true)
   expect(view.panel.querySelector('.tavern-cost').textContent).toMatch(
@@ -150,11 +157,15 @@ it('guards stale buttons and explains unavailable recruitment in French', () => 
   expect(view.panel.querySelector('[data-tavern-recruit="0"]').disabled).toBe(
     true,
   )
+  const closedPanel = view.panel
+  const previousClose = closedPanel.querySelector('[data-tavern-close]')
   view.tavern.update({ mode: 'map', tavern: {} })
-  stale({ 'data-tavern-close': '' })
+  expect(view.panel).toBeNull()
+  view.tavern.update(tavernState())
+  expect(view.panel).not.toBe(closedPanel)
+  previousClose.click()
   expect(view.command).not.toHaveBeenCalled()
   expect(view.pointer).not.toHaveBeenCalled()
-  expect(view.panel.childElementCount).toBe(1)
 })
 
 it('paints HD portraits or native crops at the display density', () => {

@@ -1,4 +1,5 @@
 import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {plainGameText} from './game-text.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {canCloseTavern} from './native-dialog.mjs';
@@ -10,12 +11,25 @@ const escape = value => plainGameText(value).replace(/[&<>"']/g, character => ({
 })[character]);
 
 export function createMobileTavern({root, command, pointer}) {
-  const panel = document.createElement('section');
-  panel.className = 'mobile-tavern';useScreenComponents(panel);
-  panel.hidden = true;
-  panel.setAttribute('aria-labelledby', 'mobile-tavern-title');
-  root.querySelector('.mobile-play').append(panel);
-  let state, signature, portraits = [];
+  const play = root.querySelector('.mobile-play');
+  let state, panel, signature, portraits = [];
+
+  function mountPanel() {
+    panel = document.createElement('section');
+    panel.className = 'mobile-tavern';
+    panel.setAttribute('aria-labelledby', 'mobile-tavern-title');
+    panel.addEventListener('click', handleAction);
+    play.append(panel);
+  }
+
+  function unmountPanel() {
+    panel.removeEventListener('click', handleAction);
+    useModalBoundary(panel).setOpen(false);
+    panel.remove();
+    panel = undefined;
+    signature = undefined;
+    portraits = [];
+  }
 
   function render() {
     const fr = getLanguage() === 'fr';
@@ -51,9 +65,9 @@ export function createMobileTavern({root, command, pointer}) {
     }));
   }
 
-  panel.addEventListener('click', event => {
+  function handleAction(event) {
     const button = event.target.closest('button');
-    if (!button || button.disabled || panel.hidden) return;
+    if (!button || button.disabled) return;
     const {tavernEquipment, tavernRecruit, tavernExtra} = button.dataset;
     if (button.hasAttribute('data-tavern-close')) command(40);
     else if (tavernEquipment !== undefined && state.tavernHeroes?.[tavernEquipment]) command(72, Number(tavernEquipment));
@@ -64,26 +78,28 @@ export function createMobileTavern({root, command, pointer}) {
       const area = state.tavern?.[tavernExtra];
       if (area) pointer({x: Math.floor(area.x + area.w / 2), y: Math.floor(area.y + area.h / 2)}, 1);
     }
-  });
+  }
 
   return {
     update(next) {
       state = next;
-      panel.hidden = !canCloseTavern(next);
-      root.toggleAttribute('data-mobile-tavern', !panel.hidden);
-      if (panel.hidden) {
-        if (signature === undefined) return;
-        signature = undefined;
-        portraits = [];
-        panel.replaceChildren();
+      const active = canCloseTavern(next);
+      root.toggleAttribute('data-mobile-tavern', active);
+      if (!active) {
+        if (panel) unmountPanel();
         return;
       }
+      if (!panel) mountPanel();
       const key = JSON.stringify([getLanguage(), next.turn, next.tavern, next.tavernHeroes]);
-      if (key !== signature) { signature = key; render(); }
+      if (key !== signature) {
+        signature = key;
+        render();
+        useScreenComponents(panel);
+      }
     },
     paint(source) {
-      if (panel.hidden) return false;
-      const sx = source.width / 800, sy = source.height / 600;
+      if (!panel) return false;
+      const scaleX = source.width / 800, scaleY = source.height / 600;
       for (const {canvas, context, hero} of portraits) {
         const {rect} = hero;
         const key = heroPortraits[plainGameText(hero.name)];
@@ -104,7 +120,7 @@ export function createMobileTavern({root, command, pointer}) {
           continue;
         }
         if (rect?.w > 0 && rect.h > 0) {
-          context.drawImage(source, rect.x * sx, rect.y * sy, rect.w * sx, rect.h * sy, 0, 0, canvas.width, canvas.height);
+          context.drawImage(source, rect.x * scaleX, rect.y * scaleY, rect.w * scaleX, rect.h * scaleY, 0, 0, canvas.width, canvas.height);
         }
       }
       return true;

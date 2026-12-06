@@ -2424,38 +2424,38 @@
         "details",
         "feedback"
       ],
-      "sourceSHA256": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
+      "sourceSHA256": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
       "evidence": [
         {
-          "line": 12,
+          "line": 13,
           "excerpt": "export function createMobileTavern({root, command, pointer}) {"
         },
         {
-          "line": 13,
-          "excerpt": "const panel = document.createElement('section');"
+          "line": 18,
+          "excerpt": "panel = document.createElement('section');"
         },
         {
-          "line": 31,
+          "line": 45,
           "excerpt": "tavern.thievesGuild ? `<button type=\"button\" data-tavern-extra=\"thievesGuild\">${t('Guilde des voleurs', 'Thieves’ Guild')}</button>` : '',"
         },
         {
-          "line": 32,
+          "line": 46,
           "excerpt": "tavern.invite ? `<button type=\"button\" data-tavern-extra=\"invite\">${t('Inviter un héros', 'Invite a hero')}</button>` : '',"
         },
         {
-          "line": 37,
+          "line": 51,
           "excerpt": "<button type=\"button\" data-tavern-close aria-label=\"${t('Fermer la taverne', 'Close tavern')}\">✕</button></header>"
         },
         {
-          "line": 40,
+          "line": 54,
           "excerpt": "<div class=\"tavern-identity\"><canvas width=\"116\" height=\"128\" data-tavern-portrait=\"${index}\" aria-hidden=\"true\"></canvas>"
         },
         {
-          "line": 43,
+          "line": 57,
           "excerpt": "<button type=\"button\" data-tavern-equipment=\"${index}\" aria-label=\"${t('Équipement de', 'Equipment of')} ${escape(hero.name)}\">${t('Équipement', 'Equipment')}</button>"
         },
         {
-          "line": 44,
+          "line": 58,
           "excerpt": "<button type=\"button\" class=\"primary\" data-tavern-recruit=\"${index}\" aria-label=\"${t('Recruter', 'Recruit')} ${escape(hero.name)}\" ${canRecruit && Number.isInteger(hero.id) ? '' : "
         }
       ],

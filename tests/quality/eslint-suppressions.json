@@ -3651,11 +3651,8 @@
     }
   },
   "web/mobile-tavern.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    },
     "id-length": {
-      "count": 5
+      "count": 3
     },
     "max-lines-per-function": {
       "count": 1
