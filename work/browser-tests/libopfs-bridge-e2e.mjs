@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { exerciseFileImport, harnessScript } from './libopfs-bridge-fixture.mjs'
+import { collectWorkerCoverage } from './worker-coverage.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -188,7 +189,6 @@ async function exerciseRestore(page) {
         resolve(err ? err.message : null),
       )
     })
-    window.OPFS.quit()
     return {
       removedStale,
       reconcileError,
@@ -199,6 +199,46 @@ async function exerciseRestore(page) {
       atExit: window.registeredAtExit,
     }
   })
+}
+
+async function writeCoverage(page, output, workerCoverage) {
+  const { source, ...trace } = (await page.coverage.stopJSCoverage()).find(
+    ({ url }) => url === origin + '/libopfs.js',
+  )
+  const executedFunctions = trace.functions.filter(({ ranges }) =>
+    ranges.some(({ count }) => count > 0),
+  ).length
+  assert(executedFunctions > 25)
+  await writeFile(
+    output,
+    JSON.stringify(
+      {
+        ...trace,
+        executedFunctions,
+        sourceSha256: createHash('sha256').update(source).digest('hex'),
+        worker: workerCoverage,
+      },
+      null,
+      2,
+    ),
+  )
+  return ` (${executedFunctions}/${trace.functions.length} functions executed)`
+}
+
+async function readStorageWorker(collector) {
+  if (!collector) return undefined
+
+  const { source, ...trace } = (await collector.read()).find(({ url }) =>
+    url.startsWith(`blob:${origin}/`),
+  )
+  assert(source.includes('OPFS_TIMESTAMPS_FILE'))
+  assert(
+    trace.functions.some(({ ranges }) => ranges.some(({ count }) => count > 0)),
+  )
+  return {
+    ...trace,
+    sourceSha256: createHash('sha256').update(source).digest('hex'),
+  }
 }
 
 async function runLibopfsBridgeCheck() {
@@ -213,10 +253,17 @@ async function runLibopfsBridgeCheck() {
       route.fulfill({ path: libopfsSource, contentType: 'text/javascript' }),
     )
     const output = process.env.LIBOPFS_BRIDGE_COVERAGE
+    const collector = output ? await collectWorkerCoverage(page) : null
     if (output) await page.coverage.startJSCoverage()
     await page.goto(origin)
     await page.addScriptTag({ content: harnessScript })
     await page.addScriptTag({ url: '/libopfs.js' })
+    if (collector) {
+      await page.evaluate(() => {
+        window.OPFS.getWorker()
+      })
+      await collector.ready
+    }
     const direct = await exerciseDirectApi(page)
     const synced = await exerciseSyncCycle(page)
     const restored = await exerciseRestore(page)
@@ -249,29 +296,12 @@ async function runLibopfsBridgeCheck() {
     assert.equal(restored.outsideError, 'path is not in the mount point')
     assert.deepEqual(restored.atExit, ['OPFS.quit();'])
 
-    if (output) {
-      const coverage = await page.coverage.stopJSCoverage()
-      const result = coverage.find(({ url }) => url === origin + '/libopfs.js')
-      const executed = result?.functions.filter(({ ranges }) =>
-        ranges.some(({ count }) => count > 0),
-      )
-      assert(executed?.length > 25)
-      const { source, ...ranges } = result
-      const sourceSha256 = createHash('sha256').update(source).digest('hex')
-      await writeFile(
-        output,
-        JSON.stringify(
-          { ...ranges, executedFunctions: executed.length, sourceSha256 },
-          null,
-          2,
-        ),
-      )
-      console.log(
-        `PASS chromium libopfs bridge (${executed.length}/${result.functions.length} functions executed)`,
-      )
-    } else {
-      console.log('PASS chromium libopfs bridge')
-    }
+    const workerCoverage = await readStorageWorker(collector)
+    await page.evaluate(() => window.OPFS.quit())
+    const detail = output
+      ? await writeCoverage(page, output, workerCoverage)
+      : ''
+    console.log(`PASS chromium libopfs bridge${detail}`)
   } finally {
     await browser.close()
   }

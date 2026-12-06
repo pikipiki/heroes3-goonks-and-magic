@@ -81,6 +81,20 @@ jobs:
         run: |
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
           node work/browser-tests/wog-options-stability-e2e.mjs
+      - name: Verify native storage bridges and collect coverage
+        timeout-minutes: 5
+        run: |
+          mkdir -p "$RUNNER_TEMP/storage-bridge-coverage"
+          OPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/opfs-worker.json" node work/browser-tests/opfs-bridge-e2e.mjs
+          LIBOPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/libopfs.json" node work/browser-tests/libopfs-bridge-e2e.mjs
+          STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/storage-progress-e2e.mjs
+      - name: Upload storage bridge coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: storage-bridge-coverage
+          path: ${{ runner.temp }}/storage-bridge-coverage
+          if-no-files-found: error
       - name: Verify spellbook reuse after native acknowledgements
         timeout-minutes: 5
         run: node work/browser-tests/spell-reuse-transition-e2e.mjs
