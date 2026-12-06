@@ -57,9 +57,21 @@ export async function finishMatrixTransitions(page, screen) {
 }
 
 export async function loadMatrixFixture(page, fixtureUrl, language, options) {
-  await page.goto(fixtureUrl, options)
-  await page.locator('#game-menu-toggle').waitFor({ state: 'attached', timeout: 15_000 })
-  await page.evaluate(async (locale) => (await import('/web/i18n.mjs')).setLanguage(locale), language)
+  for (const attempt of [1, 2]) {
+    await page.goto(fixtureUrl, options)
+    await page.locator('#game-menu-toggle').waitFor({ state: 'attached', timeout: 15_000 })
+    try {
+      await page.evaluate(async (locale) => (await import('/web/i18n.mjs')).setLanguage(locale), language)
+      return
+    } catch (error) {
+      if (
+        attempt === 2 ||
+        !(error instanceof Error) ||
+        !/^page\.evaluate: Execution context was destroyed, most likely because of a navigation\.$/m.test(error.message)
+      ) throw error
+      console.warn('Fixture navigated during language setup. Reloading it once.')
+    }
+  }
 }
 
 const stableScreenRoots = {
