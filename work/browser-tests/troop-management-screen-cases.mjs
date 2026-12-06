@@ -51,9 +51,21 @@ export const troopManagementScreenCases = [
   'hero-troop-dismiss',
   'hero-troop-deploy',
   'hero-troop-deploy-ready',
+  'hero-troop-no-deployment-tile',
 ].map((screen) => [
   screen,
-  hero,
+  screen === 'hero-troop-no-deployment-tile'
+    ? {
+        ...hero,
+        troopDeployment: {
+          ...hero.troopDeployment,
+          targets: hero.troopDeployment.targets.map((tile) => ({
+            ...tile,
+            available: false,
+          })),
+        },
+      }
+    : hero,
   '[data-hero-tab=army]',
   '[data-army-slot="0"] .hero-army-slot-name',
 ])
@@ -75,8 +87,16 @@ export async function assertTroopManagementScreen(page, screen, language) {
     .waitFor()
   const leave = actions.locator('[data-troop-action=leave]')
   const dismiss = actions.locator('[data-troop-action=dismiss]')
-  assert(await leave.isEnabled())
+  const noTile = screen === 'hero-troop-no-deployment-tile'
+  assert.equal(await leave.isEnabled(), !noTile)
   assert(await dismiss.isEnabled())
+  if (noTile) {
+    assert.match(
+      await actions.innerText(),
+      language === 'fr' ? /une case adjacente libre/ : /an empty adjacent tile/,
+    )
+    assert.equal(await page.locator('.troop-deployment-page').count(), 0)
+  }
 
   if (screen.startsWith('hero-troop-deploy')) {
     await leave.press('Enter')
