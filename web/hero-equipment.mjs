@@ -66,10 +66,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   return byId||armies.find(army=>army.name===hero.name)||armies[0];
  }
  const selectedTroop=army=>selectedArmySlot===null?null:army?.slots?.[selectedArmySlot]??null;
- function openCreatureDetails(slot){
-  const heroArmy=findHeroArmy();
-  if(heroArmy)command?.(41, heroArmy.id, slot);
- }
+ const openCreatureDetails=(armyId,slot)=>command?.(41,armyId,slot);
  function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot===14&&getLanguage()==='fr'?'Munitions':label;return `<button class="hero-artifact-slot${picked&&a.allowed?' can-receive':''}" data-hero-slot="${a.slot}" aria-pressed="${a.slot===selected}" ${picked&&!a.allowed?'disabled':''} aria-label="${esc(label+': '+(a.name||'Empty'))}" title="${esc(label+': '+(a.name||'Empty'))}"><small>${caption}${a.locked?' · Locked':''}</small>${a.name?`<canvas width="64" height="64" data-artifact-icon="${a.icon}" aria-hidden="true"></canvas><strong>${esc(a.name)}</strong>`:'<span class="hero-empty" aria-hidden="true">＋</span><strong>Empty</strong>'}</button>`;}
  function renderSkills(hero){
   const description=text=>esc(text?.replace(/[{}]/g,''));
@@ -274,9 +271,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    return;
   }
   if(button.hasAttribute('data-hero-army-details')){
-   if(selectedArmySlot!==null){
-    openCreatureDetails(selectedArmySlot);
-   }
+   const army=findHeroArmy();
+   if(selectedTroop(army))openCreatureDetails(army.id,selectedArmySlot);
    return;
   }
   if(button.dataset.armySlot!==undefined){
@@ -285,7 +281,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    const heroArmy=findHeroArmy(hero);
    if(!heroArmy)return;
    const unit=heroArmy.slots?.[slot]||null;
-   if(unit&&event.target.closest('.hero-army-slot-art')){selectedArmySlot=slot;openCreatureDetails(slot);return;}
+   if(unit&&event.target.closest('.hero-army-slot-art')){selectedArmySlot=slot;openCreatureDetails(heroArmy.id,slot);return;}
    if(selectedArmySlot===null){
     if(unit){
      selectedArmySlot=slot;
@@ -296,7 +292,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
     return;
    }
    if(selectedArmySlot===slot){
-    openCreatureDetails(slot);
+    openCreatureDetails(heroArmy.id,slot);
     return;
    }
    if(hero.owned!==false&&state.turn){
