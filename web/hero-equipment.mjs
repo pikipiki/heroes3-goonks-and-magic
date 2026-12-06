@@ -314,23 +314,25 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
     return;
    }
    if(hero.owned!==false&&state.turn){
+    const fromSlot=selectedArmySlot;
     if(splitActive&&splitAmount>0){
      const selUnit=selectedTroop(heroArmy);
      if(unit&&selUnit&&unit.id!==selUnit.id){
       notify(getLanguage()==='fr'?'Choisis un emplacement libre pour scinder.':'Choose an empty slot to split.');
       return;
      }
-     command(11,heroArmy.id,selectedArmySlot,heroArmy.id,slot,splitAmount);
-     selectedArmySlot=null;splitActive=false;render();
+     selectedArmySlot=null;splitActive=false;
+     command(11,heroArmy.id,fromSlot,heroArmy.id,slot,splitAmount);
     }else{
      const fromUnit=selectedTroop(heroArmy);
      if(fromUnit&&(!unit||fromUnit.id!==unit.id)){
       heroArmy.slots[slot]=fromUnit;
-      heroArmy.slots[selectedArmySlot]=unit;
+      heroArmy.slots[fromSlot]=unit;
      }
-     command(10,heroArmy.id,selectedArmySlot,heroArmy.id,slot,0);
-     selectedArmySlot=null;render();
+     selectedArmySlot=null;
+     command(10,heroArmy.id,fromSlot,heroArmy.id,slot,0);
     }
+    if(state.mode==='hero')render();
    }else{
     if(unit){selectedArmySlot=slot;render();}
    }

@@ -540,5 +540,17 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "heroArmyReceiptRevalidation": {
+    "scope": "Clear the troop selection before dispatch and preserve a native screen close during a troop move or split.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "01d39548928f2232afd4efaae50d302fb6a8c38ed7739eaea2c18e8e6cf14ad0",
+    "sourceSha256": "c80e0d68034bca6c96bf8d22b1213e825fec4d30893294f6dbb5a6594cb2d6cc",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }
