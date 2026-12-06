@@ -283,9 +283,16 @@ it('refreshes accessible combat estimates when the matching preference changes i
     localStorage.setItem(key, 'false')
     dispatchPreference(key)
     expect(scene.getAttribute('aria-label')).toBe(originalDescription)
+    localStorage.setItem(key, 'true')
+    dispatchPreference(key)
+    expect(scene.getAttribute('aria-label')).toContain('Gobelin : −2–4')
     sendState({ mode: 'map', turn: true }, environment)
     dispatchPreference(key)
     expect(app.querySelector('.battle-panel')).toBeNull()
+    expect(scene.getAttribute('aria-label')).toBe('Touch game scene')
+    localeSession.language = 'fr'
+    sendState({ mode: 'map', turn: true }, environment)
+    expect(scene.getAttribute('aria-label')).toBe('Scène de jeu tactile')
   } finally {
     if (original === null) localStorage.removeItem(key)
     else localStorage.setItem(key, original)
