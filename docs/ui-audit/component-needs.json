@@ -1238,30 +1238,30 @@
         "actions",
         "feedback"
       ],
-      "sourceSHA256": "9e81c2b82f7a0f7b6c58f8607db7da88afb2dd1f328fd7f0da1f707adf81ce3c",
+      "sourceSHA256": "445b0211984cb9852675da8ed504dba6945490e9488e7af361f1d48805b5b9c5",
       "evidence": [
         {
-          "line": 4,
+          "line": 6,
           "excerpt": "export function guardOnlineNameKeyboard(window) {"
         },
         {
-          "line": 25,
+          "line": 33,
           "excerpt": "export function createOnlineLogin(root, command) {"
         },
         {
-          "line": 26,
+          "line": 34,
           "excerpt": "const panel = document.createElement('section');"
         },
         {
-          "line": 29,
+          "line": 37,
           "excerpt": "renderMarkup(panel,`<form class=\"ui-screen-layout\"><header><h2>Connexion</h2><button type=\"button\" data-close aria-label=\"Back\">✕</button></header>"
         },
         {
-          "line": 31,
+          "line": 39,
           "excerpt": "<label><span></span><input name=\"player-name\" data-online-name type=\"text\" autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"none\" spellcheck=\"false\" aria-describedby=\"online-na"
         },
         {
-          "line": 32,
+          "line": 40,
           "excerpt": "<p role=\"status\" aria-live=\"polite\"></p></div><footer class=\"ui-action-dock\"><button type=\"submit\" class=\"primary\"></button></footer></form>`);"
         }
       ],

@@ -85,16 +85,14 @@ export function createOnlineLogin(root, command) {
       module._free(pointer);
     }
     render();
-    setTimeout(() => {
-      submitting = false;
-      if (!panel.hidden) render();
-    }, 1200);
   });
   window.addEventListener('goonk-language', () => {if (!panel.hidden) render();});
   return {
     get active() { return !panel.hidden; },
     update(next) {
-      if (next.mode !== 'online-login') submitting = false;
+      if (next.mode !== 'online-login' || (next !== state && typeof next.onlinePending === 'boolean')) {
+        submitting = false;
+      }
       state = next;
       panel.hidden = state.mode !== 'online-login';
       if (!panel.hidden) render();

@@ -3736,9 +3736,6 @@
   "web/online-login.mjs": {
     "goonk/no-hidden-native-ui": {
       "count": 3
-    },
-    "goonk/no-set-timeout": {
-      "count": 1
     }
   },
   "web/progression-choices.mjs": {

@@ -94,7 +94,7 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
   expect(idleEvt.stopImmediatePropagation).not.toHaveBeenCalled()
 })
 
-it('renders online login panel, validates names, submits via WASM and resets timer', () => {
+it('validates names and gives control back on a new login snapshot from WASM', () => {
   vi.useFakeTimers()
   const root = document.createElement('div')
   const play = document.createElement('div')
@@ -112,7 +112,12 @@ it('renders online login panel, validates names, submits via WASM and resets tim
   form.dispatchEvent(new Event('submit', { cancelable: true }))
 
   localeSession.language = 'fr'
-  login.update({ mode: 'online-login', onlineStatus: 'Ready' })
+  const readyState = {
+    mode: 'online-login',
+    onlineStatus: 'Ready',
+    onlinePending: false,
+  }
+  login.update(readyState)
   expect(login.active).toBe(true)
   panel.querySelector('[data-close]').click()
   expect(commands).toEqual([[76]])
@@ -140,13 +145,21 @@ it('renders online login panel, validates names, submits via WASM and resets tim
 
   localeSession.language = 'en'
   window.dispatchEvent(new Event('goonk-language'))
-  vi.advanceTimersByTime(1200)
+  login.update(readyState)
+  const submit = panel.querySelector('[type=submit]')
+  expect(submit.disabled).toBe(true)
+  login.update({ ...readyState, onlinePending: true })
+  expect(submit.disabled).toBe(true)
+  login.update({ ...readyState, onlineStatus: 'Connection refused' })
   expect(panel.querySelector('[type=submit]').textContent).toBe('Connect')
+  expect(submit.disabled).toBe(false)
+  expect(panel.querySelector('[role=status]').textContent).toBe(
+    'Connection refused',
+  )
 
   login.update({ mode: 'online-login', onlineHasAccount: true })
   form.dispatchEvent(new Event('submit', { cancelable: true }))
   login.update({ mode: 'map' })
-  vi.advanceTimersByTime(1200)
   expect(login.active).toBe(false)
 })
 
