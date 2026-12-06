@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "55ef75c348c335b9420e3c99f9a99752928074f6d53e9ae2d5383698d15bc5e0",
+    "web/mobile.mjs": "1d6705dd32afc133ef5532a6de989ae86e7ddc96eed9d89b46a195fab785a9c8",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -2045,5 +2045,22 @@
     },
     "browserScenarios": 16,
     "nativeTransferScenarios": 3
+  },
+  "battleCameraControlRevalidation": {
+    "scope": "Mount the battle camera control only during combat and keep keyboard and touch activation available after reopening the view.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "55ef75c348c335b9420e3c99f9a99752928074f6d53e9ae2d5383698d15bc5e0",
+    "sourceSha256": "1d6705dd32afc133ef5532a6de989ae86e7ddc96eed9d89b46a195fab785a9c8",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    },
+    "browserScenarios": 16
   }
 }
