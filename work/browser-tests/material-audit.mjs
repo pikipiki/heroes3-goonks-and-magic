@@ -30,6 +30,12 @@ export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)
  });
 }
 export async function finishMatrixTransitions(page, screen) {
+  if (screen === 'hero-army-split') {
+    await page
+      .locator('.hero-army-split-toggle .MuiTouchRipple-ripple')
+      .waitFor({ state: 'detached' })
+    return
+  }
   let boundary
   if (screen === 'recruit' || screen === 'recruit-single') {
     boundary = '.recruitment-view .MuiSlider-root:visible'

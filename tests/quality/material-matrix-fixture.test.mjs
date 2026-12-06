@@ -1,5 +1,8 @@
 import { expect, it, vi } from 'vitest'
-import { loadMatrixFixture } from '../../work/browser-tests/material-audit.mjs'
+import {
+  finishMatrixTransitions,
+  loadMatrixFixture,
+} from '../../work/browser-tests/material-audit.mjs'
 
 const fixtureUrl = 'http://fixture.example.test/matrix'
 const navigationOptions = { waitUntil: 'domcontentloaded' }
@@ -80,4 +83,24 @@ it.each([
   page.evaluate.mockRejectedValueOnce(failure)
   await expect(loadMatrixFixture(page, fixtureUrl, 'en')).rejects.toBe(failure)
   expect(page.goto).toHaveBeenCalledOnce()
+})
+
+it('waits for the split checkbox ripple to be removed before capturing', async () => {
+  const rippleFinished = Promise.withResolvers()
+  const waitFor = vi.fn(() => rippleFinished.promise)
+  const page = { locator: vi.fn(() => ({ waitFor })) }
+  const captured = vi.fn()
+
+  const capture = finishMatrixTransitions(page, 'hero-army-split').then(
+    captured,
+  )
+  await Promise.resolve()
+  expect(captured).not.toHaveBeenCalled()
+  expect(page.locator).toHaveBeenCalledExactlyOnceWith(
+    '.hero-army-split-toggle .MuiTouchRipple-ripple',
+  )
+  expect(waitFor).toHaveBeenCalledExactlyOnceWith({ state: 'detached' })
+  rippleFinished.resolve()
+  await capture
+  expect(captured).toHaveBeenCalledOnce()
 })
