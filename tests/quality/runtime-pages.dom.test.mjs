@@ -96,6 +96,27 @@ it('batches game asset mounting and falls back cleanly on errors or non-matching
   expect(workerCalls.at(-1).type).toBe('release-mount')
 })
 
+function verifyStorageHelpLifecycle() {
+  const helpButton = document.querySelector('[data-menu=storage-help]')
+  const helpBox = () => document.querySelector('#storage-browser-help')
+  expect(helpBox()).toBeNull()
+  expect(helpButton.getAttribute('aria-expanded')).toBe('false')
+  helpButton.click()
+  const firstHelp = helpBox()
+  expect(firstHelp.textContent).toContain('Safari')
+  expect(helpButton.getAttribute('aria-expanded')).toBe('true')
+  expect(helpButton.getAttribute('aria-controls')).toBe(firstHelp.id)
+  helpButton.click()
+  expect(helpBox()).toBeNull()
+  expect(firstHelp.isConnected).toBe(false)
+  expect(helpButton.getAttribute('aria-expanded')).toBe('false')
+  expect(helpButton.hasAttribute('aria-controls')).toBe(false)
+  helpButton.click()
+  expect(helpBox()?.isConnected).toBe(true)
+  expect(helpBox()).not.toBe(firstHelp)
+  helpButton.click()
+}
+
 it('renders storage manager page, toggles help, clears game data and handles errors', async () => {
   const flushTimers = async () => {
     await Promise.resolve()
@@ -141,12 +162,7 @@ it('renders storage manager page, toggles help, clears game data and handles err
   await import('../../web/storage-page.mjs')
   await flushTimers()
 
-  const helpBtn = document.querySelector('[data-menu=storage-help]')
-  const helpBox = document.querySelector('#storage-browser-help')
-  helpBtn.click()
-  expect(helpBox.hidden).toBe(false)
-  helpBtn.click()
-  expect(helpBox.hidden).toBe(true)
+  verifyStorageHelpLifecycle()
 
   const clearBtn = document.querySelector('#clear-game')
   const confirmBox = document.querySelector('#clear-confirm')

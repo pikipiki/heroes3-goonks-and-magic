@@ -2675,19 +2675,23 @@
         "actions",
         "confirm"
       ],
-      "sourceSHA256": "e475c60489d4018a0928c045c38fa077831021943c2eee98ded9d7d68afa18bb",
+      "sourceSHA256": "aea9b3ce7d9430f5401a70dadf509992f89aa262f687c5defd8502e1cdd0f256",
       "evidence": [
         {
-          "line": 7,
-          "excerpt": "const root=document.querySelector('#storage-manager');renderMarkup(root,`<header><h1>${GAME_NAME}</h1><p>Stockage sur cet appareil</p></header>${storageGuide(location.hostname)}<di"
+          "line": 8,
+          "excerpt": "const root=document.querySelector('#storage-manager');renderMarkup(root,`<header><h1>${GAME_NAME}</h1><p>Stockage sur cet appareil</p></header>${storageGuide(location.hostname)}<dl"
         },
         {
-          "line": 8,
+          "line": 9,
           "excerpt": "const content=document.createElement('div');content.className='storage-content';"
         },
         {
-          "line": 10,
+          "line": 11,
           "excerpt": "const footer=document.createElement('footer'),link=root.querySelector('.storage-return');decorateButton(link);footer.append(link);root.append(content,footer);useScreenComponents(ro"
+        },
+        {
+          "line": 23,
+          "excerpt": "browserHelp = document.createElement('div');"
         }
       ],
       "review": "source-reviewed"
