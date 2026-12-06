@@ -37,7 +37,7 @@
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
-    "web/scenario-filters.mjs": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
+    "web/scenario-filters.mjs": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
     "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
     "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26",
@@ -49,7 +49,7 @@
     "work/browser-tests/lobby-visual-e2e.mjs": "9e80de4c779084d5772ceef04f4ce55e268fdab1d050e3f838d420441eb72d7c",
     "work/browser-tests/native-save-json-proof.mjs": "9af43a86a9917fa29f7d68190bcd2e7026c861d9208fa40d543a01c4022601a5",
     "work/browser-tests/native-ui-actions.mjs": "01d7ce13668520252cb39a7b5f76733517823cf72658c469ec8d3298a55f6ee6",
-    "work/browser-tests/setup-accordions-e2e.mjs": "6a55d2b396efaf6c9aec49e0e3d7d00f5df3a5cb4fa56e20561d433bab48b7e7",
+    "work/browser-tests/setup-accordions-e2e.mjs": "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a",
     "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
     "work/browser-tests/wog-map-level-artifact-cases.mjs": "a58f4a0941334d07259b9d6eeb998a145b2d9fbfcab9592fe0ae27b2dcf6c9bf",
     "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": "d770e44e1784eae9a99010308c65941b5ddc3c3143967d665a9ed20dc8a290ed",
@@ -3834,5 +3834,24 @@
     "visualPairs": 160,
     "wogStabilityCases": 48,
     "result": "The menu is detached while the map owns the screen and rebuilt on return. The strict ERA replay preserves the previous result."
+  },
+  "scenarioFilterPanelRevalidation": {
+    "scope": "Remove the map filter panel when choosing a castle. Recreate it when returning to maps.",
+    "previousSourceSha256": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
+    "sourceSha256": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
+    "setupAccordionsReplay": {
+      "previousRunnerSha256": "6a55d2b396efaf6c9aec49e0e3d7d00f5df3a5cb4fa56e20561d433bab48b7e7",
+      "runnerSha256": "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a",
+      "browsers": ["chromium", "webkit"],
+      "languages": ["fr", "en"],
+      "passed": true
+    },
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true
+    }
   }
 }

@@ -3064,35 +3064,35 @@
         "accordion",
         "feedback"
       ],
-      "sourceSHA256": "e70a8db0ad5404a109ede0fd8b45db50a2e6c5ac66b042cfa5c5e2e5dfc7d6d5",
+      "sourceSHA256": "9e7edd293fb5cab21c5d629dee508c46bd2f97970280fd8d133aa8c3ad898566",
       "evidence": [
         {
-          "line": 7,
-          "excerpt": "export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {"
-        },
-        {
-          "line": 10,
+          "line": 14,
           "excerpt": "const panel = document.createElement('div');"
         },
         {
-          "line": 16,
+          "line": 21,
           "excerpt": "<label><span></span><select data-filter=\"humans\"></select></label>"
         },
         {
-          "line": 17,
+          "line": 22,
           "excerpt": "<label><span></span><select data-filter=\"computers\"></select></label>"
         },
         {
-          "line": 18,
+          "line": 23,
           "excerpt": "<label><span></span><select data-filter=\"size\"></select></label>"
         },
         {
-          "line": 19,
+          "line": 24,
           "excerpt": "<label><span></span><select data-filter=\"players\"></select></label>"
         },
         {
-          "line": 20,
+          "line": 25,
           "excerpt": "<label><span></span><select data-filter=\"faction\"></select></label>"
+        },
+        {
+          "line": 39,
+          "excerpt": "export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {"
         }
       ],
       "review": "source-reviewed"

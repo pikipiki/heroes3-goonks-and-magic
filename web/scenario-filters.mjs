@@ -4,11 +4,16 @@ import {scenarioSize} from './scenario-details.mjs';
 const standardSizes = ['S', 'M', 'L', 'XL', 'H', 'XH', 'G'];
 const searchKey = text => text.toLocaleLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
-export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
-  const search = root.querySelector('input[type=search]');
-  const empty = root.querySelector('.lobby-picker-empty');
+const inactiveField = {value: ''};
+const inactiveFields = {
+  size: inactiveField, players: inactiveField, humans: inactiveField,
+  computers: inactiveField, faction: inactiveField,
+};
+
+function createFilterPanel(search, apply) {
   const panel = document.createElement('div');
   panel.className = 'scenario-filters';
+  search.closest('label').after(panel);
   renderMarkup(panel,`
     <details data-ui-accordion class="scenario-filter-disclosure">
       <summary data-filter-summary></summary>
@@ -21,24 +26,27 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
       </div>
     </details>
     <div class="scenario-filter-status"><span role="status"></span></div>`);
-  search.closest('label').after(panel);
-  const disclosure = panel.querySelector('[data-ui-accordion]');
-  const summary = panel.querySelector('[data-ui-accordion-summary]');
-  const count = panel.querySelector('[role=status]');
-  const status = count.parentElement;
-  const size = panel.querySelector('[data-filter=size]');
-  const players = panel.querySelector('[data-filter=players]');
-  const humans = panel.querySelector('[data-filter=humans]');
-  const computers = panel.querySelector('[data-filter=computers]');
-  const faction = panel.querySelector('[data-filter=faction]');
-  const fields = [...panel.querySelectorAll('select')];
-  const selects = createMaterialSelects(panel);
+  panel.addEventListener('change', apply);
+  return {
+    panel,
+    summary: panel.querySelector('[data-ui-accordion-summary]'),
+    count: panel.querySelector('[role=status]'),
+    fields: Object.fromEntries([...panel.querySelectorAll('select')].map(field => [field.dataset.filter, field])),
+    selects: createMaterialSelects(panel),
+  };
+}
+
+export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
+  const search = root.querySelector('input[type=search]');
+  const empty = root.querySelector('.lobby-picker-empty');
   const countsFor = map => map.humanCounts ?? (Number.isInteger(map.humans) ? [map.humans] : []);
-  let rows = [], fr = false, reset = null;
-  const t = (en, french) => fr ? french : en;
+  let rows = [], frenchLanguage = false, controls, reset = null;
+  const translate = (english, french) => frenchLanguage ? french : english;
+  const currentFields = () => controls?.fields ?? inactiveFields;
 
   function apply() {
-    selects.update();
+    controls?.selects.update();
+    const {size, players, humans, computers, faction} = currentFields();
     const query = searchKey(search.value.trim());
     let visible = 0;
     for (const {row, name, map, showComposition} of rows) {
@@ -54,84 +62,104 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
         showComposition?.(humanCount);
       }
     }
-    const active = fields.filter(select => select.value).length;
-    summary.querySelector('[data-ui-accordion-label]').textContent = t('Filters', 'Filtres') + (active ? ` (${active})` : '');
-    count.textContent = fr ? `${visible} ${visible === 1 ? 'carte' : 'cartes'}` : `${visible} ${visible === 1 ? 'map' : 'maps'}`;
     empty.hidden = visible > 0;
+    if (controls) updateFilterStatus(query, visible);
+  }
+
+  function updateFilterStatus(query, visible) {
+    const {summary, count, fields} = controls;
+    const active = Object.values(fields).filter(select => select.value).length;
+    summary.querySelector('[data-ui-accordion-label]').textContent = translate('Filters', 'Filtres') + (active ? ` (${active})` : '');
+    count.textContent = frenchLanguage ? `${visible} ${visible === 1 ? 'carte' : 'cartes'}` : `${visible} ${visible === 1 ? 'map' : 'maps'}`;
     if (active || query) {
       if (!reset) {
         reset = createUIElement('button');
         reset.dataset.filterReset = '';
         if (nativeResetClick) reset.dataset.nativeClick = '';
         reset.addEventListener('click', resetFilters);
-        status.append(reset);
+        count.parentElement.append(reset);
       }
-      const label = t('Reset', 'Réinitialiser');
+      const label = translate('Reset', 'Réinitialiser');
       if (reset.textContent !== label) reset.textContent = label;
     } else if (reset) {
-      reset.remove();
-      reset = null;
+      removeReset();
     }
   }
 
+  function removeReset() {
+    reset.removeEventListener('click', resetFilters);
+    reset.remove();
+    reset = null;
+  }
+
   function matchingHumans(map) {
+    const {humans, computers} = currentFields();
     return countsFor(map).find(value =>
       (!humans.value || Number(humans.value) === value) &&
       (!computers.value || Number(computers.value) === map.players - value));
   }
 
   function countOptions(values) {
-    return [...new Set(values.filter(Number.isInteger))].sort((a, b) => a - b).map(value => [value, value]);
+    return [...new Set(values.filter(Number.isInteger))].sort((first, second) => first - second).map(value => [value, value]);
   }
 
   function setOptions(select, label, options) {
-    const any = t('Any', 'Indifférent');
-    const key = JSON.stringify([label, any, options]);
+    const defaultLabel = translate('Any', 'Indifférent');
+    const key = JSON.stringify([label, defaultLabel, options]);
     if (select.dataset.options === key) return;
     const selected = select.value;
     select.dataset.options = key;
     select.previousElementSibling.textContent = label;
-    select.replaceChildren(new Option(any, ''), ...options.map(([value, text]) => new Option(text, value)));
+    select.replaceChildren(new Option(defaultLabel, ''), ...options.map(([value, text]) => new Option(text, value)));
     select.value = options.some(([value]) => String(value) === selected) ? selected : '';
   }
 
   function clear() {
     search.value = '';
-    for (const field of fields) field.value = '';
+    if (controls) for (const field of Object.values(controls.fields)) field.value = '';
     apply();
   }
   function resetFilters() {
     clear();
-    summary.focus({preventScroll: true});
+    controls.summary.focus({preventScroll: true});
   }
   search.addEventListener('input', apply);
-  panel.addEventListener('change', apply);
 
   return {
     clear,
     matchingHumans,
-    get compositionFiltered() { return Boolean(humans.value || computers.value); },
+    get compositionFiltered() {
+      const {humans, computers} = currentFields();
+      return Boolean(humans.value || computers.value);
+    },
     reset: resetFilters,
     update(entries, {french = false, enabled = true} = {}) {
-      fr = french;
+      frenchLanguage = french;
       rows = entries.map(({row, map = {}, showComposition}) => ({
         row, map, showComposition, name: searchKey(row.querySelector('.lobby-choice-name').textContent),
       }));
-      panel.hidden = !enabled;
       if (!enabled) {
-        disclosure.open = false;
+        if (controls) {
+          controls.selects.close();
+          controls.panel.removeEventListener('change', apply);
+          controls.panel.remove();
+          controls = undefined;
+        }
+        if (reset) removeReset();
         clear();
         return;
       }
+      controls ??= createFilterPanel(search, apply);
+      const {size, players, humans, computers, faction} = controls.fields;
       const sizes = [...new Set(rows.map(({map}) => scenarioSize(map)).filter(Boolean))];
       const ordered = standardSizes.filter(value => sizes.includes(value)).concat(sizes.filter(value => !standardSizes.includes(value)));
-      setOptions(size, t('Size', 'Taille'), ordered.map(value => [value, value]));
-      setOptions(players, t('Players', 'Joueurs'), countOptions(rows.map(({map}) => map.players)));
-      setOptions(humans, t('Humans', 'Humains'), countOptions(rows.flatMap(({map}) => countsFor(map))));
-      setOptions(computers, t('Computers', 'Ordinateurs'),
+      setOptions(size, translate('Size', 'Taille'), ordered.map(value => [value, value]));
+      setOptions(players, translate('Players', 'Joueurs'), countOptions(rows.map(({map}) => map.players)));
+      setOptions(humans, translate('Humans', 'Humains'), countOptions(rows.flatMap(({map}) => countsFor(map))));
+      setOptions(computers, translate('Computers', 'Ordinateurs'),
         countOptions(rows.flatMap(({map}) => countsFor(map).map(value => map.players - value))));
-      setOptions(faction, t('Faction', 'Faction'), [['choice', t('Choice', 'Au choix')], ['fixed', t('Fixed', 'Imposée')]]);
-      empty.textContent = t('No maps match your filters.', 'Aucune carte ne correspond à ces filtres.');
+      setOptions(faction, 'Faction', [['choice', translate('Choice', 'Au choix')], ['fixed', translate('Fixed', 'Imposée')]]);
+      empty.textContent = translate('No maps match your filters.', 'Aucune carte ne correspond à ces filtres.');
       apply();
     },
   };

@@ -193,14 +193,29 @@ it('keeps a still valid selection, translates labels and disables the panel', ()
 
   const panel = root.querySelector('.scenario-filters')
   const disclosure = panel.querySelector('[data-ui-accordion]')
+  const reset = root.querySelector('[data-filter-reset]')
   disclosure.open = true
   root.querySelector('input[type=search]').value = 'two'
   filters.update(maps, { enabled: false })
-  expect(panel.hidden).toBe(true)
-  expect(disclosure.open).toBe(false)
-  expect(field('size').value).toBe('')
+  expect(root.querySelector('.scenario-filters')).toBeNull()
   expect(root.querySelector('input[type=search]').value).toBe('')
   expect(root.querySelector('[data-filter-reset]')).toBeNull()
   filters.clear()
   expect(visibleNames(root)).toEqual(['One', 'Two'])
+  filters.update(maps)
+  expect(root.querySelector('.scenario-filters')).not.toBe(panel)
+  expect(root.querySelector('[data-ui-accordion]').open).toBe(false)
+  expect(field('size').value).toBe('')
+  choose('size', 'M')
+  reset.click()
+  expect(visibleNames(root)).toEqual(['Two'])
+})
+
+it('keeps the scenario panel detached while opening a non-map picker first', () => {
+  const { root, filters } = mountPicker()
+  const choices = [entry(root, 'Castle')]
+  expect(root.querySelector('.scenario-filters')).toBeNull()
+  filters.update(choices, { enabled: false })
+  expect(root.querySelector('.scenario-filters')).toBeNull()
+  expect(visibleNames(root)).toEqual(['Castle'])
 })
