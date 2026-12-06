@@ -356,6 +356,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
     joining=false;confirmFinish=false;joinExchanged=false;heroes=[];clearSelection();pending=null;message='';lastJoiningName='';signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;closing=false;tab='equipment';
     panel.hidden=true;
+    if(panel.firstChild)renderMarkup(panel,'');
     delete root.dataset.exchangeView;
     return;
    }
