@@ -117,6 +117,7 @@ async function showProjectProgress(page, menu, available, locked, action) {
   await summary.waitFor()
   if ((await summary.getAttribute('aria-expanded')) !== 'true')
     await summary.tap()
+  await project.locator('.MuiCollapse-entered').waitFor()
   await project
     .locator(`.Mui-completed [data-building-project-step="${nest.id}"]`)
     .waitFor()
