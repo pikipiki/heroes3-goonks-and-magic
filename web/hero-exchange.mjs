@@ -195,7 +195,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   if(!input.matches('[data-exchange-quantity]'))return;
   const value=input.valueAsNumber;
   quantity=Number.isInteger(value)?value:0;
-  const confirmBtn=panel.querySelector('[data-exchange-confirm]')||actionsMenu?.list.querySelector('[data-exchange-confirm]');
+  const confirmBtn=panel.querySelector('[data-exchange-confirm]');
   if(confirmBtn)confirmBtn.disabled=!input.validity.valid||quantity<1||!destination;
  });
  function showAdviceDialog(side,slotIndex){
@@ -224,7 +224,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    showAdviceDialog(side,slot);
    return;
   }
-  if(!button||button.disabled||closing)return;
+  if(button.disabled||closing)return;
   if(button.hasAttribute('data-exchange-split')){
    splitMode=!splitMode;
    const selected=itemAt(source);
@@ -289,7 +289,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   }
   if(button.hasAttribute('data-exchange-cancel-finish')){confirmFinish=false;render();return;}
   if(button.hasAttribute('data-exchange-commit-joined')){
-   if(closing||pending)return;
+   if(pending)return;
    closing=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;
    clearTimeout(panel._closeTimer);panel._closeTimer=setTimeout(()=>{if(closing){closing=false;render();}},4000);
    finishExchange();return;

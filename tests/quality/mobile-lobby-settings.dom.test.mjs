@@ -21,6 +21,44 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
+it('waits for the selected manual save before enabling a load', () => {
+  const command = environment.runtime._vcmiMobileCommand
+  const automatic = {
+    index: 2,
+    name: 'goonk-auto',
+    file: 'saves/goonk-auto.vsgm1',
+  }
+  const manual = { index: 3, name: 'Duel', file: 'saves/duel.vsgm1' }
+  const list = {
+    mode: 'load',
+    lobbyReady: true,
+    maps: [automatic, manual],
+    selectedIndex: automatic.index,
+    selectedMap: automatic.name,
+  }
+  sendState(list, environment)
+  const choice = menu.querySelector('#mobile-map-select')
+  const start = () => menu.querySelector('[data-ui="begin"]')
+  expect(menu.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
+  command.mockClear()
+
+  choice.value = String(manual.index)
+  choice.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(command).toHaveBeenCalledExactlyOnceWith(27, manual.index, 0, 0, 0, 0)
+  sendState(list, environment)
+  expect(choice.value).toBe(String(manual.index))
+  expect(start().disabled).toBe(true)
+
+  sendState(
+    { ...list, selectedIndex: manual.index, selectedMap: manual.name },
+    environment,
+  )
+  expect(menu.querySelector('[data-delete-solo-autosave]').hidden).toBe(true)
+  expect(start().disabled).toBe(false)
+  expect(start().textContent).toBe('Load game')
+  expect(command).toHaveBeenCalledTimes(1)
+})
+
 it('waits for the scenario catalogue before defaulting to a smaller map', () => {
   const command = environment.runtime._vcmiMobileCommand
   const start = () => menu.querySelector('[data-ui="begin"]')
