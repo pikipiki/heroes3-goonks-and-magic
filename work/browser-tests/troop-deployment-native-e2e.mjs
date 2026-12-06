@@ -102,26 +102,33 @@ try {
   const manage = page.locator('[data-hero-manage-troops]')
   const more = page.locator('.hero-army-dock-tools .ui-overflow-trigger')
   const open = async () => {
-    if (!(await manage.isVisible())) {
+    const usesOverflow = !(await manage.isVisible())
+    if (usesOverflow) {
+      await more.focus()
       await more.tap()
       await manage.waitFor()
     }
     await manage.tap()
     await page.locator('[data-troop-action=leave]').tap()
     await panel.waitFor()
+    return usesOverflow ? more : manage
   }
   assert.equal(await panel.count(), 0)
   await page
     .locator(`[data-army-slot="${troop.slot}"] .hero-army-slot-name`)
     .tap()
-  await open()
+  const opener = await open()
   assert.equal(
     await panel.locator('[data-deploy-troop]').inputValue(),
     String(troop.slot),
   )
   await panel.locator('[data-deploy-back]').tap()
   await panel.waitFor({ state: 'detached' })
-  await more.waitFor()
+  await opener.waitFor()
+  assert(
+    await opener.evaluate((button) => document.activeElement === button),
+    'Cancel returns focus to the army action that opened deployment',
+  )
   assert.deepEqual(
     await page.evaluate(() => goonkMobileState.troopDeployment),
     before,
