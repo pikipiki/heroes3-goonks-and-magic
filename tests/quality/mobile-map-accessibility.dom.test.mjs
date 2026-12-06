@@ -91,6 +91,27 @@ it('leaves overview keys alone until the map has a drawable region', () => {
   )
 })
 
+it('ignores a tap in the minimap border and centers the playable region', () => {
+  const overview = root.querySelector('#mobile-overview')
+  const pointer = env.runtime._vcmiMobilePointer
+  const mapOverview = {
+    ...sampleMapState.mapOverview,
+    rect: { ...sampleMapState.mapOverview.rect, h: 96 },
+  }
+  sendState({ ...sampleMapState, mapOverview }, env)
+  expect(overview.hidden).toBe(false)
+  pointer.mockClear()
+
+  const tap = (clientY) =>
+    overview.dispatchEvent(
+      new MouseEvent('pointerdown', { clientX: 120, clientY, bubbles: true }),
+    )
+  tap(54)
+  expect(pointer).not.toHaveBeenCalled()
+  tap(168)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(682, 74, 5)
+})
+
 it('keeps the map zoom label in sync with the current magnification', () => {
   sendState({ mode: 'menu' }, env)
   sendState(sampleMapState, env)

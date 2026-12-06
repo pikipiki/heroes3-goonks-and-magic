@@ -394,6 +394,7 @@ function mount(){
   // The shared modal boundary owns background isolation and restores the
   // original inert state before focus returns to the revealed game panel.
   normalizeReturnControls(document.body);
+  renderMarkup(body,'');
   if(weekly){command(88,0);updateCalendar(state);}
   const restore=()=>{
    if(sheetKind)return;

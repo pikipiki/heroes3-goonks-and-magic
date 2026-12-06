@@ -19,7 +19,7 @@ export function openBattleSurface(environment, root, orientation, state) {
   return portrait ? strategy : scene
 }
 
-export function tapBattleCell(environment, surface, cell) {
+export function tapBattleCell(environment, surface, cell, hold = 0) {
   const [
     ,
     sourceX,
@@ -48,5 +48,6 @@ export function tapBattleCell(environment, surface, cell) {
     })
     Object.defineProperty(pointer, 'pointerId', { value: 1 })
     surface.dispatchEvent(pointer)
+    if (type === 'pointerdown' && hold > 0) vi.advanceTimersByTime(hold)
   }
 }
