@@ -9,7 +9,7 @@ const mountedFiles = {
 
 const expectedSnapshot = {
   written: 5,
-  contents: [[0, 11, 13, 14], [23], []],
+  contents: [[0, 11, 13, 14], [23], [12], []],
   directory: true,
   length: 5,
   timestamp: 5000,
@@ -57,6 +57,7 @@ export async function verifyStorageMount(page, retainedMount = false) {
           { path: otherPath, offset: 0 },
           { path: mapPath, offset: 9, length: 1 },
         ],
+        [{ path: mapPath, offset: 2, length: 1 }],
         [],
       ],
     })

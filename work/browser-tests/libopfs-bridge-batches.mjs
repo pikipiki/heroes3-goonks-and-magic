@@ -9,7 +9,8 @@ export async function verifyStorageBatches(page) {
     window.resetFakeFs()
     bridge.mount(mount)
     bridge.syncFsIgnore = null
-    bridge.syncFsOnProgress = null
+    const progress = []
+    bridge.syncFsOnProgress = (percent) => progress.push(percent)
 
     const sync = () =>
       new Promise((resolve, reject) => {
@@ -20,14 +21,14 @@ export async function verifyStorageBatches(page) {
 
     await sync()
     const initiallyEmpty = Object.keys(await bridge.opfsList(root)).length === 0
-    for (let index = 0; index < 70; index++) {
-      const name = `save-${String(index).padStart(2, '0')}.dat`
+    for (let index = 0; index < 105; index++) {
+      const name = `save-${String(index).padStart(3, '0')}.dat`
       window.FS.writeFile('/saves/' + name, Uint8Array.of(index, 255 - index))
     }
 
     await sync()
     const listed = await bridge.opfsList(root)
-    const last = await bridge.opfsRead(root, '/saves/save-69.dat', 0, 2)
+    const last = await bridge.opfsRead(root, '/saves/save-104.dat', 0, 2)
     const outsidePath = root + '/outside.dat'
     await bridge.opfsWrite(root, '/outside.dat', 0, Uint8Array.of(81), 1)
     await bridge.opfsFlush(root)
@@ -45,7 +46,8 @@ export async function verifyStorageBatches(page) {
       initiallyEmpty,
       batchFiles: Object.values(listed).filter((entry) => !entry.isDir).length,
       last: [...last.contents],
-      scopedLast: scoped['/mount/save-69.dat'].length,
+      progress: [...progress],
+      scopedLast: scoped['/mount/save-104.dat'].length,
       excludedFromScope: !Object.hasOwn(scoped, '/mount/outside.dat'),
       outside: unscoped['/mount/outside.dat'].path === outsidePath,
     }
@@ -53,8 +55,9 @@ export async function verifyStorageBatches(page) {
 
   assert.deepEqual(result, {
     initiallyEmpty: true,
-    batchFiles: 70,
-    last: [69, 186],
+    batchFiles: 105,
+    last: [104, 151],
+    progress: Array.from({ length: 101 }, (unused, index) => index),
     scopedLast: 2,
     excludedFromScope: true,
     outside: true,

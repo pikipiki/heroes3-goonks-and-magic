@@ -65,7 +65,7 @@ it('reparents the same native mage guild surface and restores it on the next tow
   expect(command).toHaveBeenLastCalledWith(0, 0, 0, 0, 0, 0)
   sendState(townState, environment)
   expect(scene.parentElement).toBe(sceneHome)
-  expect(guild.hidden).toBe(true)
+  expect(mobile.querySelector('.mobile-mage-guild')).toBeNull()
   sendState(guildState, environment)
   expect(mobile.dataset.mageGuildView).toBe('mobile')
   expect(guild.querySelector('[data-guild-spell]')).not.toBeNull()

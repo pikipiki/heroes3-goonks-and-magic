@@ -19,6 +19,12 @@ export async function verifyStorageProtocol(page) {
     const timestamp = new Date(5000)
     const path = 'Maps'
     const unknown = await request('invalid-test-command')
+    const emptyMessage = await new Promise((resolve) => {
+      worker.addEventListener('message', ({ data }) => resolve(data.error), {
+        once: true,
+      })
+      worker.postMessage(null)
+    })
     const missingRead = await request('read', { root, path })
     const missingDeletion = await request('unlink', { root, path })
     const missingDirectory = await request('write', {
@@ -39,6 +45,7 @@ export async function verifyStorageProtocol(page) {
     const afterRemoval = await request('list', { root })
     return {
       unknown,
+      emptyMessage,
       errors: [missingRead, missingDeletion, missingDirectory],
       rootListing,
       written,
@@ -51,6 +58,10 @@ export async function verifyStorageProtocol(page) {
     unknown: {
       name: 'Error',
       message: 'unknown OPFS worker message type: invalid-test-command',
+    },
+    emptyMessage: {
+      name: 'Error',
+      message: 'unknown OPFS worker message type: undefined',
     },
     errors: Array.from({ length: 3 }, () => ({
       name: 'Error',

@@ -2301,38 +2301,38 @@
         "card",
         "feedback"
       ],
-      "sourceSHA256": "12da006ada7c643dc4a610cafa97a406320e6438f81f46aace2a3b530b5c7d27",
+      "sourceSHA256": "e9bbd06367224b2060c8bfb4f567f125432ffbbf78dc137c8751540f9688b861",
       "evidence": [
         {
           "line": 12,
           "excerpt": "export function createMageGuild({root, command, pointer, resetView, asset}) {"
         },
         {
-          "line": 13,
+          "line": 14,
           "excerpt": "const panel = document.createElement('section');"
         },
         {
-          "line": 33,
+          "line": 32,
           "excerpt": "const header = `<header>${illustration ? `<img class=\"mage-guild-title-art\" src=\"${escapeText(illustration)}\" alt=\"\">` : ''}<h2>${title}</h2><button type=\"button\" data-guild-view>$"
         },
         {
-          "line": 34,
+          "line": 33,
           "excerpt": "<button type=\"button\" data-guild-close aria-label=\"${t('Fermer', 'Close')}\">✕</button></header>`;"
         },
         {
-          "line": 52,
+          "line": 51,
           "excerpt": "<div class=\"mage-guild-level-field\" translate=\"no\"><select data-guild-level-select aria-label=\"${t('Niveau de magie','Spell level')}\">${Array.from({length:floorCount},(_,i)=>{const"
         },
         {
-          "line": 61,
+          "line": 60,
           "excerpt": "${guild.allSpells ? `<div class=\"mage-guild-empty\"><button type=\"button\" data-guild-all>${t('Tous les sorts', 'All spells')}</button></div>` :"
         },
         {
-          "line": 64,
+          "line": 63,
           "excerpt": "${visible.map(spell => `<button type=\"button\" data-guild-spell=\"${spell.id}\" aria-pressed=\"${spell.id === selected.id}\">"
         },
         {
-          "line": 69,
+          "line": 68,
           "excerpt": "${guild.canResearch || !selected.description ? `<button type=\"button\" data-guild-inspect=\"${selected.id}\">"
         }
       ],

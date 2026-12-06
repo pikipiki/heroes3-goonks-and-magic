@@ -62,7 +62,7 @@ it('collects only blob worker sources and detaches after reading precise coverag
     'Target.setAutoAttach',
     {
       autoAttach: true,
-      waitForDebuggerOnStart: false,
+      waitForDebuggerOnStart: true,
       flatten: false,
     },
   )
@@ -70,29 +70,46 @@ it('collects only blob worker sources and detaches after reading precise coverag
   protocol.attach('service_worker', 'blob:example/service-worker', 'service')
   protocol.attach('worker', 'https://example.test/worker.js', 'script-worker')
   protocol.unsolicitedReply(200)
-  expect(protocol.commands).toEqual([])
   protocol.attach('worker', 'blob:example/bridge', 'bridge')
   expect(await coverage.ready).toBe('bridge')
   expect(await coverage.read()).toEqual([
     { ...blobScript, source: 'writeSave()' },
   ])
   expect(protocol.commands).toEqual([
-    { id: 1, method: 'Profiler.enable', params: {}, sessionId: 'bridge' },
+    {
+      id: 1,
+      method: 'Runtime.runIfWaitingForDebugger',
+      params: {},
+      sessionId: 'service',
+    },
     {
       id: 2,
+      method: 'Runtime.runIfWaitingForDebugger',
+      params: {},
+      sessionId: 'script-worker',
+    },
+    { id: 3, method: 'Profiler.enable', params: {}, sessionId: 'bridge' },
+    {
+      id: 4,
       method: 'Profiler.startPreciseCoverage',
       params: { callCount: true, detailed: true },
       sessionId: 'bridge',
     },
     {
-      id: 3,
+      id: 5,
+      method: 'Runtime.runIfWaitingForDebugger',
+      params: {},
+      sessionId: 'bridge',
+    },
+    {
+      id: 6,
       method: 'Profiler.takePreciseCoverage',
       params: {},
       sessionId: 'bridge',
     },
-    { id: 4, method: 'Debugger.enable', params: {}, sessionId: 'bridge' },
+    { id: 7, method: 'Debugger.enable', params: {}, sessionId: 'bridge' },
     {
-      id: 5,
+      id: 8,
       method: 'Debugger.getScriptSource',
       params: { scriptId: '23' },
       sessionId: 'bridge',
@@ -102,15 +119,20 @@ it('collects only blob worker sources and detaches after reading precise coverag
 })
 
 it('propagates the error reported while enabling instrumentation for a blob worker', async () => {
-  const protocol = fakeProtocol(async () => ({
-    error: { message: 'Profiler is unavailable' },
-  }))
+  const protocol = fakeProtocol(async ({ method }) =>
+    method === 'Profiler.enable'
+      ? { error: { message: 'Profiler is unavailable' } }
+      : { result: {} },
+  )
   const coverage = await collectWorkerCoverage(protocol.page)
   protocol.attach('worker', 'blob:example/failure', 'bridge')
 
   await expect(coverage.ready).rejects.toThrow('Profiler is unavailable')
   await expect(coverage.read()).rejects.toThrow('Profiler is unavailable')
-  expect(protocol.commands).toHaveLength(1)
+  expect(protocol.commands.map(({ method }) => method)).toEqual([
+    'Profiler.enable',
+    'Runtime.runIfWaitingForDebugger',
+  ])
 })
 
 it('propagates an outer transport failure and ignores a callback after its request is removed', async () => {
@@ -122,5 +144,5 @@ it('propagates an outer transport failure and ignores a callback after its reque
 
   await expect(coverage.ready).rejects.toThrow('Target disconnected')
   protocol.unsolicitedReply(1)
-  expect(protocol.commands).toHaveLength(1)
+  expect(protocol.commands).toHaveLength(2)
 })

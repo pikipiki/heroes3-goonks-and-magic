@@ -31,6 +31,8 @@ function mountGuild() {
     resetView,
     asset: (name) => (name.endsWith('mageGuild2.png') ? 'guild-2.png' : ''),
   })
+  expect(root.querySelector('.mobile-mage-guild')).toBeNull()
+  guild.update(guildState())
   const panel = root.querySelector('.mobile-mage-guild')
   const click = (selector) => panel.querySelector(selector).click()
   const level = (value) => {
@@ -68,7 +70,7 @@ const guildState = (extra = {}) => ({
 it('shows the spells of each guild level and inspects them', () => {
   const view = mountGuild()
   view.guild.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.root.querySelector('.mobile-mage-guild')).toBeNull()
   view.guild.update(guildState())
   expect(view.guild.active).toBe(true)
   expect(view.root.dataset.mageGuildView).toBe('mobile')
@@ -208,14 +210,16 @@ it('switches to the classic native view and back', () => {
   view.guild.update(guildState())
   expect(viewport.mount).toHaveBeenCalledTimes(3)
   view.guild.update({ mode: 'map' })
+  expect(view.root.querySelector('.mobile-mage-guild')).toBeNull()
   expect(view.root.dataset.mageGuildView).toBeUndefined()
   view.guild.update(guildState())
   expect(view.guild.active).toBe(false)
   view.guild.update({ mode: 'town' })
   view.guild.update(guildState())
   expect(view.guild.active).toBe(true)
+  const removedClose = view.panel.querySelector('[data-guild-close]')
   view.guild.update({ mode: 'town' })
-  view.panel.querySelector('[data-guild-close]').click()
+  removedClose.click()
   expect(view.command).not.toHaveBeenCalled()
   const disabled = document.createElement('button')
   disabled.disabled = true

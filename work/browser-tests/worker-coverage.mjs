@@ -28,15 +28,21 @@ export async function collectWorkerCoverage(page) {
   }
 
   session.on('Target.attachedToTarget', ({sessionId, targetInfo}) => {
-    if (targetInfo.type !== 'worker' || !targetInfo.url.startsWith('blob:')) return;
     const start = async () => {
-      await send(sessionId, 'Profiler.enable');
-      await send(sessionId, 'Profiler.startPreciseCoverage', {callCount: true, detailed: true});
-      return sessionId;
+      const capture = targetInfo.type === 'worker' && targetInfo.url.startsWith('blob:');
+      try {
+        if (capture) {
+          await send(sessionId, 'Profiler.enable');
+          await send(sessionId, 'Profiler.startPreciseCoverage', {callCount: true, detailed: true});
+        }
+      } finally {
+        await send(sessionId, 'Runtime.runIfWaitingForDebugger');
+      }
+      if (capture) workerReady.resolve(sessionId);
     };
-    start().then(workerReady.resolve, workerReady.reject);
+    start().catch(workerReady.reject);
   });
-  await session.send('Target.setAutoAttach', {autoAttach: true, waitForDebuggerOnStart: false, flatten: false});
+  await session.send('Target.setAutoAttach', {autoAttach: true, waitForDebuggerOnStart: true, flatten: false});
 
   return {
     ready: workerReady.promise,

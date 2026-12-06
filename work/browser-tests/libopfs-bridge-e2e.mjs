@@ -20,6 +20,9 @@ import { verifyStorageAutopersist } from './libopfs-bridge-autopersist.mjs'
 import { verifyStorageImports } from './libopfs-bridge-imports.mjs'
 import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
 import { verifyStorageEntries } from './libopfs-bridge-entries.mjs'
+import { verifyStoragePersistedFiles } from './opfs-bridge-persisted-files.mjs'
+import { verifyStorageReconcileFailures } from './libopfs-bridge-reconcile-failures.mjs'
+import { verifyStoragePermissionLoss } from './opfs-bridge-permission-loss.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -215,6 +218,12 @@ async function exerciseRestore(page) {
   })
 }
 
+const expectedImportProfiles = [
+  { directory: false, multiple: true, accept: '' },
+  { directory: true, multiple: true, accept: '' },
+  { directory: false, multiple: false, accept: '.zip' },
+]
+
 async function runLibopfsBridgeCheck() {
   const browser = await chromium.launch({ headless: true })
   try {
@@ -252,12 +261,11 @@ async function runLibopfsBridgeCheck() {
     await verifyStorageImports(page)
     await verifyStorageProtocol(page)
     await verifyStorageEntries(page)
+    await verifyStoragePersistedFiles(page)
+    await verifyStorageReconcileFailures(page)
+    await verifyStoragePermissionLoss(page)
     assert.deepEqual(imported.file, [12, 34])
-    assert.deepEqual(imported.profiles, [
-      { directory: false, multiple: true, accept: '' },
-      { directory: true, multiple: true, accept: '' },
-      { directory: false, multiple: false, accept: '.zip' },
-    ])
+    assert.deepEqual(imported.profiles, expectedImportProfiles)
     assert.equal(imported.rejectedCount, true)
 
     assert.equal(direct.missingRootThrown, true)

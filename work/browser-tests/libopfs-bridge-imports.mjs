@@ -19,6 +19,7 @@ async function exerciseFiles(page) {
       const sample = new File([Uint8Array.of(47)], '/fallback.sav')
       const empty = new File([], '/empty.sav')
       await input.onchange({ target: { files: [sample, empty] } })
+      await input.onchange({ target: { files: [] } })
       const fallback = await bridge.opfsRead(root, '/fallback.sav', 0, 1)
       const entries = await bridge.opfsList(root)
       return {

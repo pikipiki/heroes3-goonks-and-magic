@@ -10,10 +10,9 @@ const escapeText = value => plainGameText(value).replace(/[&<>"']/g, char => ({
 }[char]));
 
 export function createMageGuild({root, command, pointer, resetView, asset}) {
+  const playArea = root.querySelector('.mobile-play');
   const panel = document.createElement('section');
-  panel.className = 'mobile-mage-guild';useScreenComponents(panel);
-  panel.hidden = true;
-  root.querySelector('.mobile-play').append(panel);
+  panel.className = 'mobile-mage-guild';
 
   const nativeViewport = createNativeViewport(root.querySelector('#mobile-scene'), {className:'mage-guild-native-viewport ui-screen-content'});
   let guild, level = 1, selectedId, signature = '', classic = false;
@@ -73,7 +72,7 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
 `);
   }
 
-  window.addEventListener('goonk-language',()=>{ if (guild && !panel.hidden) render(); });
+  window.addEventListener('goonk-language',()=>{ if (panel.isConnected) render(); });
 
   panel.addEventListener('change',event=>{
     if(!event.target.matches('[data-guild-level-select]'))return;
@@ -84,7 +83,7 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
   }, true);
   panel.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (!button || button.disabled || panel.hidden) return;
+    if (!button || button.disabled) return;
     if (button.hasAttribute('data-guild-close')) command(0);
     if (button.hasAttribute('data-guild-view')) {
       classic = !classic;
@@ -107,12 +106,15 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
 
   return {
     update(state) {
-      panel.hidden = state.mode !== 'mage-guild';
-      if (panel.hidden) {
+      if (state.mode !== 'mage-guild') {
         nativeViewport.restore();
+        if (panel.isConnected) {
+          renderMarkup(panel, '');
+          panel.remove();
+          signature = '';
+        }
         if (state.mode === 'town' && classic) {
           classic = false;
-          signature = '';
         }
         delete root.dataset.mageGuildView;
         return;
@@ -122,10 +124,17 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
       if (next.town !== guild?.town || level > Math.max(1, next.levels)) { level = 1; selectedId = undefined; }
       guild = next;
       const key = JSON.stringify([guild,getLanguage()]);
+      if (!panel.isConnected) {
+        playArea.append(panel);
+        render();
+        useScreenComponents(panel);
+        signature = key;
+        return;
+      }
       if (key === signature) { if(classic) nativeViewport.mount(panel); return; }
       signature = key;
       render();
     },
-    get active() { return !panel.hidden && !classic; },
+    get active() { return panel.isConnected && !classic; },
   };
 }

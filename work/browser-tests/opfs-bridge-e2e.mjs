@@ -15,6 +15,8 @@ import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'
 import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
+import { verifyStoragePersistedFiles } from './opfs-bridge-persisted-files.mjs'
+import { verifyStoragePermissionLoss } from './opfs-bridge-permission-loss.mjs'
 
 const workerPath = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/opfs-worker.js', import.meta.url),
@@ -145,7 +147,11 @@ async function verifyBridge(page, browserName, origin) {
   await verifyStorageMetadata(page)
   await verifyStorageMount(page, true)
   await verifyStorageProtocol(page)
-  if (browserName === 'chromium') await verifyStorageContention(page)
+  await verifyStoragePersistedFiles(page)
+  if (browserName === 'chromium') {
+    await verifyStoragePermissionLoss(page)
+    await verifyStorageContention(page)
+  }
   if (output) {
     const coverage = await page.coverage.stopJSCoverage()
     const wrapper = coverage.find(
