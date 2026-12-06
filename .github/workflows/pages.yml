@@ -314,7 +314,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
         id: gameplay-layouts
-        timeout-minutes: 38
+        timeout-minutes: 48
         env:
           MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
           CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382

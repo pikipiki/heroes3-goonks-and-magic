@@ -124,3 +124,36 @@ it('does not turn a remaining pinch contact into a map drag or click', () => {
     4,
   )
 })
+
+it('leaves a pinch in progress when a third finger taps the map', () => {
+  sendState({ mode: 'menu' }, environment)
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(500)
+  const pointer = environment.runtime._vcmiMobilePointer
+  const pan = environment.runtime._vcmiMobilePan
+  pointer.mockClear()
+  pan.mockClear()
+
+  sendPointer('pointerdown', 21, 100)
+  sendPointer('pointerdown', 42, 220)
+  sendPointer('pointerdown', 63, 180)
+  sendPointer('pointerup', 63, 180)
+  expect(pointer).not.toHaveBeenCalled()
+
+  sendPointer('pointermove', 42, 250)
+  sendPointer('pointermove', 42, 280)
+  sendPointer('pointerup', 21, 100)
+  sendPointer('pointerup', 42, 280)
+  environment.runFrame(520)
+  expect(pan).not.toHaveBeenCalled()
+  expect(pointer).not.toHaveBeenCalled()
+
+  sendPointer('pointerdown', 75)
+  sendPointer('pointerup', 75)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+})
