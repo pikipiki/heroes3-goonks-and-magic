@@ -108,14 +108,15 @@ it('covers English equipment swaps, missing target id fallback, and duplicate up
 
 it('covers English split controls, quantity steppers without destination, and troop swap summary', () => {
   const state = buildEquipmentAndTroopState()
-  const { select, click, slot } = mountExchange(state, 'en')
+  const { command, select, click, slot } = mountExchange(state, 'en')
 
   click('[data-exchange-tab="troops"]')
   slot(0, 0).click()
   click('[data-exchange-actions]')
-  select('.exchange-actions-menu').dispatchEvent(
-    new MouseEvent('click', { bubbles: true }),
-  )
+  select('.exchange-actions-menu [role="menu"]').click()
+  expect(select('[data-exchange-actions]').ariaExpanded).toBe('false')
+  expect(command).not.toHaveBeenCalled()
+  click('[data-exchange-actions]')
   select('.exchange-actions-menu [data-exchange-split]').click()
   const qtyInput = select('[data-exchange-quantity]')
   qtyInput.value = 'abc'

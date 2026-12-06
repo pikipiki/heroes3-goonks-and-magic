@@ -35,6 +35,40 @@ afterAll(() => {
 const navigationButton = (action) =>
   application.querySelector(`.mobile-nav [data-ui="${action}"]`)
 
+it('returns from the classic online lobby to the same mobile room list', () => {
+  localeSession.language = 'en'
+  const runtime = environment.runtime
+  runtime._vcmiOnlineRoomAction = vi.fn()
+  const browser = {
+    mode: 'online-lobby',
+    onlinePage: 'browser',
+    onlineCanCreate: true,
+    onlineAccount: 'Guest',
+  }
+  const panel = application.querySelector('.online-lobby')
+  try {
+    sendState(browser, environment)
+    expect(panel.hidden).toBe(false)
+    expect(panel.querySelector('h2').textContent).toBe('Rooms and invitations')
+
+    panel.querySelector('[data-room-action="classic"]').click()
+    sendState(browser, environment)
+    expect(panel.hidden).toBe(true)
+    const mobileView = navigationButton('online-mobile')
+    expect(mobileView.textContent).toBe('Mobile view')
+    mobileView.click()
+
+    expect(panel.hidden).toBe(false)
+    expect(panel.querySelector('[data-online-account]').textContent).toBe(
+      'Guest',
+    )
+    expect(runtime._vcmiOnlineRoomAction).not.toHaveBeenCalled()
+  } finally {
+    delete runtime._vcmiOnlineRoomAction
+    sendState({ mode: 'map' }, environment)
+  }
+})
+
 it.each([
   ['en', 'Already waited', 'Wait'],
   ['fr', 'Déjà attendu', 'Attendre'],

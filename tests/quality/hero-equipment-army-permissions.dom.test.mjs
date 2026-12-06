@@ -96,3 +96,22 @@ it('waits for the native army before offering inspection and troop management', 
   expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(5)
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
 })
+
+it('moves a selected troop into a free slot in the owned army', () => {
+  const { panel, equipment, command } = setupArmyEquipment('en')
+  equipment.update({
+    mode: 'hero',
+    turn: true,
+    heroWindow: { id: 5, name: 'Orrin', owned: true },
+    armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
+  })
+  panel.querySelector('[data-hero-tab="army"]').click()
+  const source = panel.querySelector('[data-army-slot="0"]')
+  const destination = panel.querySelector('[data-army-slot="1"]')
+  source.click()
+  destination.click()
+
+  expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
+  expect(source.getAttribute('aria-label')).toBe('Empty slot #1')
+  expect(destination.getAttribute('aria-label')).toBe('Pikeman × 10')
+})

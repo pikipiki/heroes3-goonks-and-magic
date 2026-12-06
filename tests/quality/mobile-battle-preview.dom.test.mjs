@@ -89,6 +89,30 @@ it('keeps painting a friendly battle preview when the native active stack is mis
   )
 })
 
+it('shows preparation until the engine publishes a troop with fixed damage', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  const battle = buildRichBattleState()
+  sendState(
+    { ...battle, round: 0, activeUnit: null, activeStack: -1, battleUnits: [] },
+    env,
+  )
+  const turn = root.querySelector('.battle-turn')
+  const stats = root.querySelector('.battle-unit-stats')
+  expect(turn.textContent).toBe('Préparation du combat')
+  expect(stats.hidden).toBe(true)
+
+  const pikeman = {
+    ...battle.activeUnit,
+    name: 'Piquier',
+    damageMin: 4,
+    damageMax: 4,
+  }
+  sendState({ ...battle, activeUnit: pikeman, battleUnits: [pikeman] }, env)
+  expect(turn.textContent).toBe('Piquier')
+  expect(stats.hidden).toBe(false)
+  expect(stats.querySelector('[title="Dégâts"]').textContent).toBe('💥 4')
+})
+
 it('drops the selected portrait when a target disappears from the native roster', () => {
   sendState({ mode: 'map', turn: true }, env)
   const battle = buildRichBattleState()
