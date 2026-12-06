@@ -30,6 +30,11 @@ export function createHeroExchange({root,command,refresh,portrait}){
   closeTimer=setTimeout(()=>{closing=false;if(!held)render();},4000);
   command(troopsOnly?1:93);
  }
+ function resetExchangeInteraction(){
+  clearTimeout(pending?.timer);pending=null;
+  clearTimeout(closeTimer);closing=false;
+  clearSelection();joinExchanged=false;lastJoiningName='';message='';
+ }
  function waitForReceipt(expected,error){
   const timer=setTimeout(()=>{pending=null;message=error;if(!held)render();},8000);
   pending={...expected,timer};
@@ -359,10 +364,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
   update(state){
    if(state.mode!=='hero-exchange'||state.heroExchange?.heroes?.length!==2){
     disposeAdvice();
-    if(pending)clearTimeout(pending.timer);
-    clearTimeout(closeTimer);
+    resetExchangeInteraction();
     if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
-    joining=false;confirmFinish=false;joinExchanged=false;heroes=[];clearSelection();pending=null;message='';lastJoiningName='';signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;closing=false;tab='equipment';
+    joining=false;confirmFinish=false;heroes=[];signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;tab='equipment';
     panel.hidden=true;
     if(panel.firstChild)renderMarkup(panel,'');
     delete root.dataset.exchangeView;
@@ -375,6 +379,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
    joining=state.heroExchange.joining===true;confirmFinish=false;troopsOnly=state.heroExchange.troopsOnly===true;if(troopsOnly)tab='troops';
    panel.dataset.troopsOnly=String(troopsOnly);panel.dataset.armyView=String(tab==='troops');garrison=state.heroExchange.garrison===true;
    panel.setAttribute('aria-label',troopsOnly?(fr?'Répartir les troupes':'Arrange army'):(fr?'Échange entre héros':'Hero exchange'));
+   if(heroes.some((hero,side)=>hero.id!==state.heroExchange.heroes[side].id))resetExchangeInteraction();
    heroes=state.heroExchange.heroes.map((hero,side)=>({...hero,name:troopsOnly&&side===0&&!state.heroExchange.garrison?(joining?(fr?'Créatures à accueillir':'Joining creatures'):(fr?'Créatures proposées':'Available creatures')):hero.name,roster:hero.army.slots.map((unit,slot)=>({...unit,slot}))}));
    if(joining){const waiting=heroes[0]?.roster?.find(u=>u.name&&u.count>0);if(waiting)lastJoiningName=waiting.name;}else lastJoiningName='';
    turn=state.turn;

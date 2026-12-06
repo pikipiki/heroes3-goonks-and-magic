@@ -219,6 +219,8 @@ it.each([
       select('.exchange-tabs [data-exchange-tab="equipment"]'),
     ).not.toBeNull()
     expect(select('.exchange-tabs [data-exchange-tab="troops"]')).not.toBeNull()
+    expect(select('.exchange-summary').textContent).toContain(donationNotice)
+    slot(0, 0).click()
     expect(select('.exchange-summary').textContent).toContain(lastStackNotice)
     expect(select('[data-exchange-confirm]')).toBeNull()
     slot(0, 0).click()

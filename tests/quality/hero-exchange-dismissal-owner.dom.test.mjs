@@ -36,8 +36,9 @@ it('requires a new dismissal confirmation after the army owner changes', async (
 
   await confirmDismissal(originalConfirmation)
   expect(command).not.toHaveBeenCalled()
-  expect(select('.exchange-summary h3').textContent).toBe('Piquiers × 6')
+  expect(select('.exchange-summary h3')).toBeNull()
 
+  slot(0, 0).click()
   await confirmDismissal(openDismissal())
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 42, 0, pikemen(6).id, 6)
 })

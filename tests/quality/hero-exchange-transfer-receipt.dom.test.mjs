@@ -120,3 +120,43 @@ it('blocks inspection while the receiving slot changes during an outstanding tra
     'Piquiers will join',
   )
 })
+
+it('requires a new destination when another hero takes over the receiving army', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  const confirm = '[data-exchange-confirm]'
+  slot(0, 0).click()
+  slot(1, 0).click()
+  expect(select(confirm).disabled).toBe(false)
+
+  const replacement = structuredClone(state)
+  replacement.heroExchange.heroes[1].id = 32
+  exchange.update(replacement)
+  expect(select(confirm)).toBeNull()
+  expect(slot(0, 0).ariaPressed).toBe('false')
+  expect(slot(1, 0).ariaPressed).toBe('false')
+  expect(command).not.toHaveBeenCalled()
+
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click(confirm)
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, pikemen(6).id)
+})
+
+it('does not confirm a queued transfer from a replacement army snapshot', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click('[data-exchange-confirm]')
+
+  const replacement = structuredClone(state)
+  replacement.heroExchange.heroes[1].id = 32
+  replacement.heroExchange.heroes[1].army.slots[0] = pikemen(7)
+  exchange.update(replacement)
+  expect(select('.exchange-summary').textContent).not.toContain(
+    'Transfer complete.',
+  )
+  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, pikemen(6).id)
+})
