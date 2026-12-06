@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -86,4 +87,61 @@ it('keeps painting a friendly battle preview when the native active stack is mis
     124,
     124,
   )
+})
+
+it('drops the selected portrait when a target disappears from the native roster', () => {
+  sendState({ mode: 'map', turn: true }, env)
+  const battle = buildRichBattleState()
+  const [ally, enemy] = battle.battleUnits
+  const atlas = document.createElement('canvas')
+  vi.stubGlobal('goonkBattleAtlas', atlas)
+  vi.stubGlobal(
+    'goonkBattleAtlasIds',
+    new Map([
+      [ally.stackId, 0],
+      [enemy.stackId, 1],
+    ]),
+  )
+  const setup = { ...battle, battleUnits: [ally, enemy] }
+  sendState(setup, env)
+  const detail = root.querySelector('#battle-creature-detail').getContext('2d')
+  root.querySelector('[data-ui="targets"]').click()
+  env.runFrame(250)
+  const portrait = root.querySelector('.target-split-art')
+  expect(portrait.dataset.unitPreview).toBe(`${enemy.x},${enemy.y}`)
+  expect(portrait.getContext('2d').drawImage).toHaveBeenLastCalledWith(
+    atlas,
+    136,
+    8,
+    112,
+    112,
+    1,
+    1,
+    88,
+    88,
+  )
+
+  sendState({ ...setup, battleUnits: [ally] }, env)
+  expect(portrait.isConnected).toBe(false)
+  const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
+  expect(confirm.disabled).toBe(true)
+  root.querySelector('[data-ui="target-picker-back"]').click()
+  env.runFrame(270)
+  expect(detail.drawImage).toHaveBeenLastCalledWith(
+    atlas,
+    8,
+    8,
+    112,
+    112,
+    2,
+    2,
+    124,
+    124,
+  )
+
+  detail.drawImage.mockClear()
+  detail.clearRect.mockClear()
+  sendState({ ...setup, battleUnits: [], activeUnit: null }, env)
+  expect(detail.clearRect).toHaveBeenCalledWith(0, 0, 128, 128)
+  expect(detail.drawImage).not.toHaveBeenCalled()
 })

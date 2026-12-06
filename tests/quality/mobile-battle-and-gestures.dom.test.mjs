@@ -1,5 +1,7 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -26,76 +28,6 @@ function makePointer(type, clientX, clientY, pointerId = 1) {
   return event
 }
 
-function buildRichBattleState(overrides = {}) {
-  const ally = {
-    stackId: 1,
-    id: 1,
-    name: 'Archer',
-    count: 10,
-    enemy: false,
-    x: 160,
-    y: 260,
-    attack: 6,
-    defense: 3,
-    damageMin: 2,
-    damageMax: 3,
-    speed: 4,
-    currentHealth: 10,
-    maximumHealth: 10,
-    shooter: true,
-    canHealOrBuff: true,
-    spellEffects: [{ name: 'Hâte', turns: 0 }],
-  }
-  const enemy = {
-    stackId: 2,
-    id: 2,
-    name: 'Gobelin',
-    count: 15,
-    enemy: true,
-    x: 420,
-    y: 260,
-    attack: 4,
-    defense: 2,
-    damageMin: 1,
-    damageMax: 2,
-    speed: 5,
-    currentHealth: 5,
-    maximumHealth: 5,
-    canShootAt: false,
-    canMeleeAt: true,
-  }
-  const blockedEnemy = {
-    stackId: 3,
-    id: 3,
-    name: 'Orc',
-    count: 8,
-    enemy: true,
-    x: 620,
-    y: 260,
-    canShootAt: false,
-    canMeleeAt: false,
-  }
-  return {
-    mode: 'battle',
-    turn: true,
-    round: 2,
-    canAct: true,
-    canWait: true,
-    canRetreat: true,
-    heroHasSpellbook: true,
-    heroCanCast: true,
-    activeStack: 1,
-    activeUnit: ally,
-    battleUnits: [ally, enemy, blockedEnemy],
-    battleCells: [
-      { hex: 20, x: 248, y: 260, reachable: true, actionLabel: 'Move' },
-      { hex: 21, x: 336, y: 260, reachable: false },
-      { hex: 25, x: 420, y: 260, reachable: false, actionLabel: 'Attack' },
-    ],
-    ...overrides,
-  }
-}
-
 beforeAll(async () => {
   vi.useFakeTimers()
   env = installMobileEnv({ language: 'fr' })
@@ -111,6 +43,10 @@ beforeAll(async () => {
   scene.hasPointerCapture = vi.fn(() => true)
   scene.releasePointerCapture = vi.fn()
   vi.advanceTimersByTime(500)
+})
+
+beforeEach(() => {
+  localeSession.language = 'fr'
 })
 
 afterAll(() => {
@@ -204,30 +140,74 @@ it('covers battle target picker, spells, inspection refresh, siege, and precisio
   window.dispatchEvent(new Event('goonk-map-click-preference'))
 })
 
-it('clears the available target when the engine removes the last opposing stack', () => {
-  sendState({ mode: 'map', turn: true }, env)
-  const state = buildRichBattleState()
-  const [ally, enemy] = state.battleUnits
-  const command = env.runtime._vcmiMobileCommand
-  const confirm = () => root.querySelector('[data-ui="target-picker-confirm"]')
-  sendState(
-    { ...state, battleUnits: [ally, { ...enemy, damageMin: 3, damageMax: 3 }] },
-    env,
-  )
-  root.querySelector('[data-ui="targets"]').click()
-  expect(confirm().textContent).toContain('Gobelin × 15')
-  expect(confirm().querySelector('.target-split-stats').textContent).toContain(
-    '💥 3 💨 5',
-  )
+it.each([
+  { language: 'fr', attack: 'Attaquer', empty: 'Aucune cible' },
+  { language: 'en', attack: 'Attack', empty: 'No target' },
+])(
+  'clears the target after the last opposing stack leaves in $language',
+  ({ language, attack, empty }) => {
+    localeSession.language = language
+    sendState({ mode: 'map', turn: true }, env)
+    const state = buildRichBattleState()
+    const [ally, enemy] = state.battleUnits
+    const command = env.runtime._vcmiMobileCommand
+    const confirm = () =>
+      root.querySelector('[data-ui="target-picker-confirm"]')
+    sendState(
+      {
+        ...state,
+        battleUnits: [ally, { ...enemy, damageMin: 3, damageMax: 3 }],
+      },
+      env,
+    )
+    root.querySelector('[data-ui="targets"]').click()
+    expect(confirm().textContent).toContain(attack)
+    expect(confirm().textContent).toContain('Gobelin × 15')
+    expect(
+      confirm().querySelector('.target-split-stats').textContent,
+    ).toContain('💥 3 💨 5')
 
-  sendState({ ...state, battleUnits: [ally] }, env)
-  expect(confirm().textContent).toContain('Aucune cible')
-  expect(confirm().disabled).toBe(true)
-  command.mockClear()
-  confirm().click()
-  expect(command).not.toHaveBeenCalled()
-  root.querySelector('[data-ui="target-picker-back"]').click()
-})
+    sendState({ ...state, battleUnits: [ally] }, env)
+    expect(confirm().textContent).toContain(empty)
+    expect(confirm().disabled).toBe(true)
+    command.mockClear()
+    confirm().click()
+    expect(command).not.toHaveBeenCalled()
+    root.querySelector('[data-ui="target-picker-back"]').click()
+  },
+)
+
+it.each([
+  { language: 'fr', phase: 'À placer', target: 'Cibler' },
+  { language: 'en', phase: 'To place', target: 'Target' },
+])(
+  'selects an allied unit from the tactics picker in $language',
+  ({ language, phase, target }) => {
+    localeSession.language = language
+    sendState({ mode: 'map', turn: true }, env)
+    const state = buildRichBattleState({
+      tacticsMode: true,
+      canEndTactics: true,
+    })
+    const ally = state.activeUnit
+    sendState(state, env)
+    expect(root.querySelector('.battle-turn').textContent).toContain(phase)
+    const pointer = env.runtime._vcmiMobilePointer
+    pointer.mockClear()
+    root.querySelector('[data-ui="tactic-units"]').click()
+    const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
+    expect(confirm.textContent).toContain(`${target} · 1. ${ally.name}`)
+    expect(root.querySelector('[data-target-select]').value).toBe(
+      `${ally.x},${ally.y}`,
+    )
+    confirm.click()
+    expect(pointer.mock.calls).toEqual([
+      [ally.x, ally.y, 0],
+      [ally.x, ally.y, 1],
+    ])
+    expect(root.querySelector('[data-ui="target-picker-confirm"]')).toBeNull()
+  },
+)
 
 it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and wake events', () => {
   vi.advanceTimersByTime(2100)
