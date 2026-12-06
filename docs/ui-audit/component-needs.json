@@ -2240,38 +2240,38 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "74d1e7c207a616fd46b61404ec9f4fdf5e8775a08951d8ed8147d7213da562ad",
+      "sourceSHA256": "67c508d7f83666f92ef7b07bf574cd508f7839ce82ec439120ed90ca3f22487f",
       "evidence": [
         {
-          "line": 19,
+          "line": 20,
           "excerpt": "export function createMobileSpellbook({root,command}){"
         },
         {
-          "line": 21,
-          "excerpt": "const panel=document.createElement('section');panel.className='mobile-spellbook';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Spellbook');root.quer"
+          "line": 23,
+          "excerpt": "const panel=document.createElement('section');panel.className='mobile-spellbook';panel.setAttribute('aria-label','Spellbook');"
         },
         {
-          "line": 26,
+          "line": 28,
           "excerpt": "panel.addEventListener('error',event=>{const img=event.target;if(!img.matches?.('.spell-icon'))return;const spell=book.spells?.find(s=>s.id===Number(img.dataset.icon));const origin"
         },
         {
-          "line": 59,
+          "line": 84,
           "excerpt": "<button data-close-book aria-label=\"Close spellbook\">✕</button>"
         },
         {
-          "line": 62,
+          "line": 87,
           "excerpt": "<button data-reuse ${reuseDisabled?'disabled':''} ${reusing?'aria-busy=\"true\"':''} title=\"${esc(previous?previous.name:'No spell used yet')}\">"
         },
         {
-          "line": 68,
+          "line": 93,
           "excerpt": "<label class=\"spell-school-picker\"><select data-school-select aria-label=\"${getLanguage()==='fr'?'École de magie':'Magic school'}\">${schools.map(([,name],index)=>`<option value=\"${"
         },
         {
-          "line": 71,
+          "line": 96,
           "excerpt": "${spells.map(spell=>`<button class=\"spell-row${spell.enabled?'':' is-unavailable'}\" data-spell=\"${spell.id}\" aria-pressed=\"${spell.id===selected}\">"
         },
         {
-          "line": 86,
+          "line": 111,
           "excerpt": "<button class=\"spell-confirm primary\" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>"
         }
       ],

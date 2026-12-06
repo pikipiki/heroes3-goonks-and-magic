@@ -188,6 +188,7 @@ async function closeBook() {
     .locator('[data-close-book]:visible, [data-ui-rail-close]:visible')
     .tap()
   await wait(() => goonkMobileState.mode === 'hero')
+  await page.locator('.mobile-spellbook').waitFor({ state: 'detached' })
   assert(await page.locator('.hero-equipment-page').isVisible())
 }
 

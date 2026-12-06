@@ -28,10 +28,11 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('stays hidden outside the spellbook and renders the combat book', () => {
+it('mounts the combat book only when it is open', () => {
   const book = mount()
   book.spellbook.update({ mode: 'map' })
   expect(book.spellbook.active).toBe(false)
+  expect(book.panel).toBeNull()
   expect(scroll.reset).toHaveBeenCalled()
   book.spellbook.update(
     bookState(
@@ -75,6 +76,14 @@ it('stays hidden outside the spellbook and renders the combat book', () => {
     ),
   )
   expect(scroll.accept.mock.calls.length).toBe(calls + 1)
+  const previous = book.panel.querySelector('[data-close-book]')
+  book.spellbook.update({ mode: 'battle' })
+  expect(book.panel).toBeNull()
+  expect(previous.isConnected).toBe(false)
+  previous.click()
+  expect(book.command).not.toHaveBeenCalled()
+  book.spellbook.update(bookState())
+  expect(book.panel.querySelector('[data-close-book]')).not.toBe(previous)
 })
 
 it('selects spells, warns about mana or availability and casts', () => {

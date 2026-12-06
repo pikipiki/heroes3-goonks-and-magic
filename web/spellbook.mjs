@@ -1,4 +1,5 @@
 import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {verticalTabsMarkup} from './ui/vertical-tabs.mjs';
 import {createSpellScroll} from './spell-scroll.mjs';
 import {spellOneClick} from './battle-preferences.mjs';
@@ -18,7 +19,8 @@ const icon = spell => `<span class="spell-symbol" aria-hidden="true"><img class=
 
 export function createMobileSpellbook({root,command}){
  warmSpellIcons();
- const panel=document.createElement('section');panel.className='mobile-spellbook';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Spellbook');root.querySelector('.mobile-play').append(panel);
+ const playArea=root.querySelector('.mobile-play');
+ const panel=document.createElement('section');panel.className='mobile-spellbook';panel.setAttribute('aria-label','Spellbook');
  let signature='',state={},book={},pending=null,reusing=null,navigation=null,selected=null;const used=new Map();
  const scrollBook=createSpellScroll(command);
  const hero=()=>state.heroId??state.heroName??'current';
@@ -47,13 +49,36 @@ export function createMobileSpellbook({root,command}){
   const previous=used.get(hero()),spells=book.spells||[];if(!spells.some(s=>s.id===selected))selected=(spells.find(s=>s.enabled)||spells[0])?.id;const active=spells.find(s=>s.id===selected);
   const reuseDisabled=book.readOnly||!previous||book.mana<previous.cost||!!reusing;
   panel.dataset.hasReuse=String(!book.readOnly&&!!previous);
+  renderMarkup(panel, spellbookMarkup({book,spells,active,selected,previous,reusing,reuseDisabled,schoolLabels}));
+  panel.querySelector('.spell-list').scrollTop=scroll;
+ }
+ return{update(next){const wasBook=state.mode==='spellbook';state=next;const mana=next.spellbook?.mana??next.heroMana;
+  if(pending&&hero()===pending.hero&&Number.isFinite(mana)&&mana<pending.mana){used.set(pending.hero,{...pending});pending=null;signature='';}
+  // Closing the book and ending targeting can both precede the mana update.
+  // Keep the candidate through battle snapshots; reopening without a mana debit
+  // confirms cancellation and must not replace the last successfully used spell.
+  if(pending&&(hero()!==pending.hero||(next.mode==='spellbook'&&!wasBook)||!['spellbook','battle'].includes(next.mode)))pending=null;
+  if(next.mode!=='spellbook'){
+   if(panel.isConnected){useModalBoundary(panel).setOpen(false);renderMarkup(panel,'');panel.remove();}
+   signature='';reusing=null;selected=null;scrollBook.reset();return;
+  }
+  if(!panel.isConnected)playArea.append(panel);
+  book=scrollBook.accept(next.spellbook||{},hero());const previous=used.get(hero());
+  const key=JSON.stringify([book,previous,reusing]);if(key===signature)return;signature=key;
+  render();
+  useScreenComponents(panel);
+  if(reusing)queueMicrotask(advanceReuse);
+ },get active(){return panel.isConnected;}};
+}
+
+function spellbookMarkup({book,spells,active,selected,previous,reusing,reuseDisabled,schoolLabels}){
   const target=targets[active?.target];
   const warning=book.mana<active?.cost?'Not enough mana':'Spell unavailable now';
   const power=book.inCombat===true?book.heroSpellPower:undefined;
   const powerText=power&&Number.isFinite(power.original)&&Number.isFinite(power.effective)&&power.original!==power.effective?`${getLanguage()==='fr'?'Puissance':'Power'} ${power.original} → ${power.effective}`:'';
   const manaLimit=Number.isFinite(book.manaLimit)?` / ${book.manaLimit}`:'';
   const castLabel=book.inCombat===false?(book.combatSpells?'View spell':'Cast spell'):active?.target==='none'?'Cast spell':'Choose target';
-  renderMarkup(panel,`
+  return `
    <header>
     <h2>Spellbook <small>${book.mana??0}${manaLimit} mana</small>${powerText?`<small class="spell-effective-power">${esc(powerText)}</small>`:''}</h2>
     <button data-close-book aria-label="Close spellbook">✕</button>
@@ -84,19 +109,5 @@ export function createMobileSpellbook({root,command}){
    </div>
    ${book.readOnly?'':`<footer>
     <button class="spell-confirm primary" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>
-   </footer>`}`);
-  panel.querySelector('.spell-list').scrollTop=scroll;
- }
- return{update(next){const wasBook=state.mode==='spellbook';state=next;const mana=next.spellbook?.mana??next.heroMana;
-  if(pending&&hero()===pending.hero&&Number.isFinite(mana)&&mana<pending.mana){used.set(pending.hero,{...pending});pending=null;signature='';}
-  // Closing the book and ending targeting can both precede the mana update.
-  // Keep the candidate through battle snapshots; reopening without a mana debit
-  // confirms cancellation and must not replace the last successfully used spell.
-  if(pending&&(hero()!==pending.hero||(next.mode==='spellbook'&&!wasBook)||!['spellbook','battle'].includes(next.mode)))pending=null;
-  panel.hidden=next.mode!=='spellbook';if(panel.hidden){signature='';reusing=null;selected=null;scrollBook.reset();return;}
-  book=scrollBook.accept(next.spellbook||{},hero());const previous=used.get(hero());
-  const key=JSON.stringify([book,previous,reusing]);if(key===signature)return;signature=key;
-  render();
-  if(reusing)queueMicrotask(advanceReuse);
- },get active(){return !panel.hidden;}};
+   </footer>`}`;
 }

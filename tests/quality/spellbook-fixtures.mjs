@@ -38,9 +38,17 @@ export function mountSpellbook(createMobileSpellbook) {
   document.body.append(root)
   const command = vi.fn()
   const spellbook = createMobileSpellbook({ root, command })
-  const panel = root.querySelector('.mobile-spellbook')
-  const click = (selector) => panel.querySelector(selector).click()
-  return { root, command, spellbook, panel, click }
+  const panel = () => root.querySelector('.mobile-spellbook')
+  const click = (selector) => panel().querySelector(selector).click()
+  return {
+    root,
+    command,
+    spellbook,
+    get panel() {
+      return panel()
+    },
+    click,
+  }
 }
 
 export function bookState(extra = {}, book = {}) {

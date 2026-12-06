@@ -192,6 +192,7 @@ it('abandons a reuse when the spell is unavailable and guards the reuse button',
   await flush()
   expect(book.command).toHaveBeenCalledTimes(1)
   const fresh = mount()
+  fresh.spellbook.update(bookState())
   inject(fresh.panel, { 'data-reuse': '' })
   expect(fresh.command).not.toHaveBeenCalled()
 })
