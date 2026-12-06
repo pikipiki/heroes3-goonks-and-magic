@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 
 const catalogueRoute = 'http://localhost/hosted/matches?*'
 const readinessRoute = 'http://localhost/relay?attempt=*'
+const recoveryRoute = 'http://localhost/relay'
 const seatCode = '0000-0000-0000'
+const recoverySeatCode = 'A'.repeat(43)
 const factions = [
   { id: 0, key: 'core:castle', name: 'Castle' },
   { id: 1, key: 'core:rampart', name: 'Rampart' },
@@ -27,6 +29,8 @@ export const hostedFlowScreenCases = [
   'hosted-join-checking',
   'hosted-recovery-menu',
   'hosted-recovery-personal-code',
+  'hosted-recovery-scenario-choice',
+  'hosted-recovery-scenario-started',
 ].map((screen) => [screen, { mode: 'menu' }])
 
 export function installHostedFlowFixture(page, canCreate) {
@@ -56,13 +60,93 @@ async function assertHostedRecovery(menu, screen, french) {
     exact: true,
   })
   await join.waitFor()
-  if (screen === 'hosted-recovery-personal-code') {
-    await join.press('Enter')
-    await menu.locator('[data-code-kind=personal]').press('Enter')
-    const input = menu.locator('[data-hosted-seat-code]')
-    await input.waitFor()
-    assert.equal(await input.getAttribute('type'), 'password')
+  if (screen === 'hosted-recovery-menu') return
+  await join.press('Enter')
+  await menu.locator('[data-code-kind=personal]').press('Enter')
+  const input = menu.locator('[data-hosted-seat-code]')
+  await input.waitFor()
+  assert.equal(await input.getAttribute('type'), 'password')
+  if (screen === 'hosted-recovery-personal-code') return
+  await assertHostedScenario(menu, screen, french, input)
+}
+
+async function assertHostedScenario(menu, screen, french, input) {
+  const page = menu.page()
+  const requests = []
+  await page.unroute(recoveryRoute)
+  await page.route(recoveryRoute, (route) => {
+    const request = route.request()
+    requests.push([request.method(), request.postDataJSON()])
+    if (request.method() === 'POST') return route.fulfill({ json: {} })
+    return route.fulfill({
+      json: {
+        matchId: '11111111-2222-3333-4444-555555555555',
+        playable: false,
+        scenarioStatus: 'choose',
+        scenarios: [
+          { id: 'scenario-one', name: 'The King and Queen' },
+          { id: 'scenario-two', name: 'Dragon Pass' },
+        ],
+      },
+    })
+  })
+  await page.evaluate(() => {
+    Module._vcmiJoinHostedMatch = () => window.calls.push(['connect'])
+  })
+  await input.fill(recoverySeatCode)
+  await menu.locator('[data-hosted-play]').press('Enter')
+  const chooser = menu.locator('label').filter({
+    hasText: french ? 'Scénario de la partie dédiée' : 'Hosted match scenario',
+  })
+  const start = menu.getByRole('button', {
+    name: french ? 'Lancer avec ce scénario' : 'Start with this scenario',
+  })
+  await start.waitFor()
+  await chooser.getByRole('combobox').press('Enter')
+  await page.getByRole('option', { name: 'Dragon Pass', exact: true }).click()
+  assert.equal(await chooser.locator('select').inputValue(), 'scenario-two')
+  if (screen === 'hosted-recovery-scenario-started') {
+    await start.press('Enter')
+    const message = french
+      ? 'Le serveur démarre le scénario.'
+      : 'The server is starting the scenario.'
+    const receipt = menu.getByText(message)
+    await receipt.waitFor()
+    assert.equal(await chooser.isVisible(), false)
+    if ((await chooser.count()) === 0) {
+      assert(
+        await receipt.evaluate(async (element) => {
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          )
+          const bounds = element.getBoundingClientRect()
+          const visible = element
+            .closest('.game-menu-body')
+            .getBoundingClientRect()
+          return (
+            bounds.top >= Math.max(0, visible.top) - 1 &&
+            bounds.bottom <= Math.min(innerHeight, visible.bottom) + 1
+          )
+        }),
+        'The scenario receipt remains visible after the controls are removed',
+      )
+    }
+    assert.deepEqual(requests, [
+      ['GET', null],
+      ['POST', { scenario: 'scenario-two' }],
+    ])
+  } else {
+    assert(await start.isEnabled())
+    assert.deepEqual(requests, [['GET', null]])
   }
+  assert.deepEqual(await page.evaluate(() => window.calls), [])
+  await page.getByRole('listbox').waitFor({ state: 'hidden' })
+  await menu.locator('.game-menu-body').evaluate(async (body) => {
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    )
+    body.scrollTop = body.scrollHeight
+  })
 }
 
 async function assertHostedJoin(page, menu, screen, french) {
