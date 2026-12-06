@@ -29,59 +29,82 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+async function prepareScenario() {
+  const scenario = { id: 'scenario-one', name: 'The King and Queen' }
+  const readiness = Promise.withResolvers()
+  const fetchMock = vi.fn((_url, options) => {
+    if (options.method === 'POST') return readiness.promise
+    return Promise.resolve(
+      jsonResponse({
+        matchId,
+        playable: false,
+        scenarioStatus: 'choose',
+        scenarios: [scenario],
+      }),
+    )
+  })
+  vi.stubGlobal('fetch', fetchMock)
+  const { runtime } = createMockRuntime()
+  window.Module = runtime
+  const { container, controller, onJoining } = mountHosted({ language: 'en' })
+  controller.activate(buttonByText(container, 'Join with a code'))
+  const scenarioSelect = () =>
+    [...container.querySelectorAll('label')]
+      .find((label) => label.textContent.startsWith('Hosted match scenario'))
+      ?.querySelector('select')
+  expect(scenarioSelect()).toBeUndefined()
+  expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
+  const input = container.querySelector('[data-hosted-seat-code]')
+  input.value = legacyCode
+  input.dispatchEvent(new Event('input'))
+  controller.activate(container.querySelector('[data-hosted-play]'))
+  await flushAsync()
+
+  const start = buttonByText(container, 'Start with this scenario')
+  expect(scenarioSelect().value).toBe(scenario.id)
+  expect(container.textContent).toContain(
+    'Choose the map for the server to start.',
+  )
+  expect(start.disabled).toBe(false)
+  controller.activate(start)
+  await flushAsync()
+  expect(start.disabled).toBe(true)
+  expect(fetchMock).toHaveBeenLastCalledWith(
+    defaultEndpoint,
+    expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ scenario: scenario.id }),
+    }),
+  )
+
+  return {
+    container,
+    controller,
+    start,
+    scenarioSelect,
+    input,
+    readiness,
+    runtime,
+    onJoining,
+  }
+}
+
 it.each([
   { receiptTop: 290, expectedScroll: 50 },
   { receiptTop: 230, expectedScroll: 0 },
 ])(
   'waits for the pilot scenario and reveals the receipt at $receiptTop px',
   async ({ receiptTop, expectedScroll }) => {
-    const scenario = { id: 'scenario-one', name: 'The King and Queen' }
-    const readiness = Promise.withResolvers()
-    const fetchMock = vi.fn((_url, options) => {
-      if (options.method === 'POST') return readiness.promise
-      return Promise.resolve(
-        jsonResponse({
-          matchId,
-          playable: false,
-          scenarioStatus: 'choose',
-          scenarios: [scenario],
-        }),
-      )
-    })
-    vi.stubGlobal('fetch', fetchMock)
-    const { runtime } = createMockRuntime()
-    window.Module = runtime
-    const { container, controller, onJoining } = mountHosted({ language: 'en' })
-    controller.activate(buttonByText(container, 'Join with a code'))
-    const scenarioSelect = () =>
-      [...container.querySelectorAll('label')]
-        .find((label) => label.textContent.startsWith('Hosted match scenario'))
-        ?.querySelector('select')
-    expect(scenarioSelect()).toBeUndefined()
-    expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
-    const input = container.querySelector('[data-hosted-seat-code]')
-    input.value = legacyCode
-    input.dispatchEvent(new Event('input'))
-    controller.activate(container.querySelector('[data-hosted-play]'))
-    await flushAsync()
-
-    const start = buttonByText(container, 'Start with this scenario')
-    expect(scenarioSelect().value).toBe(scenario.id)
-    expect(container.textContent).toContain(
-      'Choose the map for the server to start.',
-    )
-    expect(start.disabled).toBe(false)
-    controller.activate(start)
-    await flushAsync()
-    expect(start.disabled).toBe(true)
-    expect(fetchMock).toHaveBeenLastCalledWith(
-      defaultEndpoint,
-      expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ scenario: scenario.id }),
-      }),
-    )
-
+    const {
+      container,
+      controller,
+      start,
+      scenarioSelect,
+      input,
+      readiness,
+      runtime,
+      onJoining,
+    } = await prepareScenario()
     const status = start.nextElementSibling
     expect(status.getAttribute('role')).toBe('status')
     vi.spyOn(container, 'getBoundingClientRect').mockReturnValue(
@@ -113,3 +136,40 @@ it.each([
     controller.dispose()
   },
 )
+
+it.each([
+  [
+    'the player changes the seat code',
+    ({ input }) => {
+      input.value = ''
+      input.dispatchEvent(new Event('input'))
+    },
+  ],
+  ['the menu is disposed', ({ controller }) => controller.dispose()],
+  ['the menu is detached', ({ container }) => container.remove()],
+])('abandons receipt scrolling when %s', async (_label, invalidateReceipt) => {
+  const menu = await prepareScenario()
+  const status = menu.start.nextElementSibling
+  const viewBounds = vi
+    .spyOn(menu.container, 'getBoundingClientRect')
+    .mockReturnValue(new DOMRect(0, 0, 320, 280))
+  const receiptBounds = vi
+    .spyOn(status, 'getBoundingClientRect')
+    .mockReturnValue(new DOMRect(0, 290, 320, 40))
+  const frames = []
+  vi.stubGlobal('requestAnimationFrame', (callback) => frames.push(callback))
+
+  menu.readiness.resolve(jsonResponse({}, 202))
+  await flushAsync()
+  expect(status.textContent).toContain('The server is starting the scenario.')
+  expect(frames.length).toBeGreaterThan(0)
+  invalidateReceipt(menu)
+  viewBounds.mockClear()
+  receiptBounds.mockClear()
+  for (const frame of frames.splice(0)) frame(performance.now())
+
+  expect(menu.container.scrollTop).toBe(0)
+  expect(viewBounds).not.toHaveBeenCalled()
+  expect(receiptBounds).not.toHaveBeenCalled()
+  menu.controller.dispose()
+})
