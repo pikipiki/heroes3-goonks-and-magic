@@ -378,7 +378,7 @@ function mount(){
  const ready=setInterval(()=>{enable();if(window.goonkMobileState)clearInterval(ready);},250);
  function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();for(const id of pointers.keys()){try{if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);}catch{}}pointers.clear();gesture=null;initialDistance=0;selectedPoint=null;layout=null;paintedGeometry=null;}
  function paintPortraitBattle(tracking){
-  const w=scene.clientWidth,h=scene.clientHeight;if(!verticalActive()||!w||!h)return false;
+  const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return false;
   const pixels=sceneSize.fit(scene,w,h,Math.min(devicePixelRatio||1,2));ctx.setTransform(pixels.x,0,0,pixels.y,0,0);
   const next=paintVerticalBattle(ctx,w,h,state,selectedPoint,window.goonkBattlePlanes,window.goonkBattleAtlas,window.goonkBattleAtlasIds,window.goonkBattleSpriteBounds,tracking||director.frame(state,selectedPoint));
   if(!next)return false;verticalGeometry=next;layout={scale:next.scale};paintedGeometry=touchGeometry(scene);overview.hidden=true;return true;
@@ -603,7 +603,7 @@ function mount(){
     const action=contextualBattleAction(state,selectedPoint);
     if(!action.enabled)return;
     director.confirm(state,selectedPoint);selectedPoint=null;controls();
-    command(14,state.spellTargeting?3:4,action.hex);
+    command(14,4,action.hex);
    }
    return;
   }

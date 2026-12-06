@@ -51,9 +51,18 @@ it('keeps native border controls outside the spell targeting area', () => {
   tapBattleCell(environment, surface, border)
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
-  expect(
-    app.querySelector('[data-ui="battle-magic"]').getAttribute('aria-label'),
-  ).toBe('Cancel selected spell')
+  const magic = () =>
+    app.querySelector('.battle-tools [data-ui="battle-magic"]')
+  expect(magic().getAttribute('aria-label')).toBe('Cancel selected spell')
+  expect(magic().disabled).toBe(false)
+  magic().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
+  expect(magic().disabled).toBe(true)
+
+  sendState(battle, environment)
+  expect(magic().getAttribute('aria-label')).toBe('Magic')
+  expect(magic().disabled).toBe(false)
+  expect(command).toHaveBeenCalledOnce()
 })
 
 it('does not send a hex selection while the enemy turn is playing', () => {
