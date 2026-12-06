@@ -164,8 +164,15 @@ it.each([
     sendState({ ...state, battleUnits: [ally] }, env)
     expect(confirm().textContent).toContain(empty)
     expect(confirm().disabled).toBe(true)
+    const target = root.querySelector('[data-target-select]')
+    const pointer = env.runtime._vcmiMobilePointer
+    expect(target.value).toBe('')
+    pointer.mockClear()
     command.mockClear()
+    target.dispatchEvent(new Event('change', { bubbles: true }))
     confirm().click()
+    expect(confirm().textContent).toContain(empty)
+    expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
     root.querySelector('[data-ui="target-picker-back"]').click()
   },

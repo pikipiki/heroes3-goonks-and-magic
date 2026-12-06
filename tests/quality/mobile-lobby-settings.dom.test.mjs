@@ -265,3 +265,44 @@ it('offers a single restart for a stalled menu launch once the game is visible a
   )
   expect(command).toHaveBeenCalledOnce()
 })
+
+it.each([
+  { mode: 'lobby', action: 24, index: 4 },
+  { mode: 'load', action: 27, index: 0 },
+])('ignores a cleared scenario choice in $mode', ({ mode, action, index }) => {
+  const command = environment.runtime._vcmiMobileCommand
+  const scenario = {
+    index,
+    name: 'Dragon Pass',
+    width: 144,
+    file: 'Saves/Dragon Pass.vsgm1',
+  }
+  const options = {
+    mode,
+    lobbyReady: true,
+    difficulty: 1,
+    maps: [scenario],
+    selectedMap: scenario.name,
+    selectedIndex: scenario.index,
+  }
+  sendState({ mode: 'menu' }, environment)
+  sendState(options, environment)
+  command.mockClear()
+
+  const select = menu.querySelector('#mobile-map-select')
+  select.value = ''
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(command).not.toHaveBeenCalled()
+  expect(select.dataset.updating).not.toBe('true')
+
+  select.value = String(scenario.index)
+  select.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(command).toHaveBeenCalledExactlyOnceWith(
+    action,
+    scenario.index,
+    0,
+    0,
+    0,
+    0,
+  )
+})
