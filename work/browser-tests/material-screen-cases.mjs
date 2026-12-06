@@ -16,9 +16,11 @@ import {
   installHostedFlowFixture,
 } from './hosted-flow-screen-cases.mjs'
 import {
+  hostedAlertsScreenCases,
+  assertHostedAlertsScreen,
   hostedDeleteScreenCases,
   assertHostedDeleteScreen,
-} from './hosted-delete-screen-cases.mjs'
+} from './hosted-saved-screen-cases.mjs'
 import {
   troopEquipmentScreenCases,
   assertTroopEquipmentScreen,
@@ -50,6 +52,7 @@ export const supplementalScreenSuites = {
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
   'hosted-flow': hostedFlowScreenCases,
+  'hosted-alerts': hostedAlertsScreenCases,
   'hosted-delete': hostedDeleteScreenCases,
   'troop-equipment': troopEquipmentScreenCases,
   'battle-inspection': battleInspectionScreenCases,
@@ -65,6 +68,7 @@ const supplementalAssertions = new Map([
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
   ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
+  ...hostedAlertsScreenCases.map(([screen]) => [screen, assertHostedAlertsScreen]),
   ...hostedDeleteScreenCases.map(([screen]) => [screen, assertHostedDeleteScreen]),
   ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
   ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
@@ -93,7 +97,7 @@ export async function routeSupplementalScreenAssets(page, cases) {
     await routeCampaignMedia(page)
   }
   const hostedScreens = new Set(
-    [...hostedFlowScreenCases, ...hostedDeleteScreenCases].map(([screen]) => screen),
+    [...hostedFlowScreenCases, ...hostedAlertsScreenCases, ...hostedDeleteScreenCases].map(([screen]) => screen),
   )
   if (cases.some(([screen]) => hostedScreens.has(screen))) {
     await installHostedFlowFixture(page)

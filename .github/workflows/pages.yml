@@ -245,6 +245,7 @@ jobs:
             npm ci --ignore-scripts
             npm run build:ui
           )
+          echo "HOSTED_SAVED_LAYOUT_REFERENCE=$reference_dir" >> "$GITHUB_ENV"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
       - name: Upload hosted deletion visual comparisons
         if: ${{ !cancelled() }}
@@ -252,6 +253,16 @@ jobs:
         with:
           name: hosted-delete-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-delete-comparison
+          if-no-files-found: ignore
+      - name: Compare hosted turn alert layouts
+        timeout-minutes: 8
+        run: node tests/quality/compare-screen-matrix.mjs "$HOSTED_SAVED_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
+      - name: Upload hosted turn alert visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-alerts-visual-comparison
+          path: ${{ runner.temp }}/goonk-hosted-alerts-comparison
           if-no-files-found: ignore
       - name: Compare session recovery layouts
         timeout-minutes: 8

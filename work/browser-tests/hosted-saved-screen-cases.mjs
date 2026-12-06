@@ -15,8 +15,12 @@ export const hostedDeleteScreenCases = [
   'hosted-delete-pending',
 ].map((screen) => [screen, { mode: 'menu' }])
 
-export async function assertHostedDeleteScreen(page, screen, language) {
-  const french = language === 'fr'
+export const hostedAlertsScreenCases = [
+  'hosted-alerts-enabled',
+  'hosted-alerts-permission-denied',
+].map((screen) => [screen, { mode: 'menu' }])
+
+async function openSavedGame(page, french, alertsEnabled) {
   const menu = page.locator('#game-menu')
   await page.evaluate(
     ({ storageKey, savedGame }) => {
@@ -39,11 +43,9 @@ export async function assertHostedDeleteScreen(page, screen, language) {
             canDelete: true,
             isHost: true,
           }
-        : { matchId: savedGame.matchId, alertsEnabled: false },
+        : { matchId: savedGame.matchId, alertsEnabled },
     })
   })
-  await page.unroute(deleteRoute)
-  await page.route(deleteRoute, () => {})
 
   await page.locator('[data-open-multiplayer]').press('Enter')
   await page.locator('[data-open-hosted-match]').press('Enter')
@@ -51,6 +53,81 @@ export async function assertHostedDeleteScreen(page, screen, language) {
     .getByRole('button', { name: french ? 'Mes parties (1)' : 'My games (1)' })
     .press('Enter')
   await menu.locator(`[data-saved-id="${savedGame.matchId}"]`).press('Enter')
+  return menu
+}
+
+export async function assertHostedAlertsScreen(page, screen, language) {
+  const french = language === 'fr'
+  const alertsEnabled = screen === 'hosted-alerts-enabled'
+  if (!alertsEnabled) {
+    await page.evaluate(() => {
+      const registration = {
+        active: true,
+        pushManager: {
+          subscribe: async () => {
+            window.alertSubscriptions += 1
+            throw new Error('Permission must be checked before subscribing')
+          },
+        },
+      }
+      window.alertSubscriptions = 0
+      Object.defineProperty(navigator, 'serviceWorker', {
+        configurable: true,
+        value: {
+          getRegistration: async () => registration,
+          ready: Promise.resolve(registration),
+        },
+      })
+      Object.defineProperty(window, 'Notification', {
+        configurable: true,
+        value: { permission: 'denied' },
+      })
+    })
+  }
+
+  const menu = await openSavedGame(page, french, alertsEnabled)
+  const alertDisclosure = menu.getByRole('button', {
+    name: french ? 'Code personnel et alertes' : 'Personal code and alerts',
+    expanded: false,
+  })
+  await alertDisclosure.press('Enter')
+  const alertToggle = page.getByRole('switch', {
+    name: french ? 'Alertes de tour' : 'Turn alerts',
+    checked: alertsEnabled,
+  })
+  await menu
+    .locator('.MuiCollapse-entered')
+    .filter({ has: alertToggle })
+    .waitFor()
+
+  let captureAnchor = alertToggle
+  if (!alertsEnabled) {
+    await alertToggle.press('Enter')
+    captureAnchor = menu.getByText(
+      french
+        ? 'Autorise les notifications de ce site dans les réglages du navigateur.'
+        : 'Allow notifications for this site in your browser settings.',
+      { exact: true },
+    )
+    await captureAnchor.waitFor()
+    assert.equal(await page.evaluate(() => window.alertSubscriptions), 0)
+    assert.equal(await alertToggle.getAttribute('aria-checked'), 'false')
+  }
+  await captureAnchor.evaluate(async (node) => {
+    await document.fonts.ready
+    document.activeElement?.blur()
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    )
+    node.scrollIntoView({ block: 'center', behavior: 'instant' })
+  })
+}
+
+export async function assertHostedDeleteScreen(page, screen, language) {
+  const french = language === 'fr'
+  await page.unroute(deleteRoute)
+  await page.route(deleteRoute, () => {})
+  const menu = await openSavedGame(page, french, false)
   await menu
     .getByRole('button', {
       name: french ? 'Gérer cette partie' : 'Manage this game',
