@@ -110,3 +110,24 @@ it('keeps the map zoom label in sync with the current magnification', () => {
   sendState(sampleMapState, env)
   expect(overview.getAttribute('aria-label')).toBe('Vue large')
 })
+
+it('explains an empty town list before opening the first town on the map', () => {
+  const command = env.runtime._vcmiMobileCommand
+  const towns = () => root.querySelector('[data-ui="towns"]')
+  const map = { ...sampleMapState, towns: undefined }
+  sendState(map, env)
+  command.mockClear()
+  towns().click()
+  expect(root.dataset.sheet).toBe('towns')
+  expect(root.querySelector('.sheet-body').textContent).toBe(
+    'Aucun élément disponible.',
+  )
+  expect(command).not.toHaveBeenCalled()
+  root.querySelector('[data-ui="close-sheet"]').click()
+
+  const [town] = sampleMapState.towns
+  sendState({ ...map, towns: [town] }, env)
+  towns().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(5, town.index, 0, 0, 0, 0)
+  expect(root.dataset.sheet).toBeUndefined()
+})

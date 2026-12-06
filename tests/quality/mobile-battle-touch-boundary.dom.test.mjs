@@ -218,3 +218,36 @@ it('distinguishes English ally spells from unavailable targets before casting', 
     localeSession.language = previousLanguage
   }
 })
+
+it('labels an English enemy spell target and preserves its native hex', () => {
+  const previousLanguage = localeSession.language
+  localeSession.language = 'en'
+  try {
+    vi.advanceTimersByTime(600)
+    const battle = buildRichBattleState()
+    const [archer, enemy] = battle.battleUnits
+    openBattleSurface(environment, app, 'landscape', {
+      ...battle,
+      spellTargeting: true,
+      selectedSpell: 'Magic Arrow',
+      battleUnits: [archer, enemy],
+      battleCells: [
+        { hex: 12, x: archer.x, y: archer.y, spellTarget: false },
+        { hex: 25, x: enemy.x, y: enemy.y, spellTarget: true },
+      ],
+    })
+
+    app.querySelector('[data-ui="targets"]').click()
+    const confirm = app.querySelector('[data-ui="target-picker-confirm"]')
+    expect(confirm.textContent).toContain('Gobelin × 15')
+    expect(confirm.querySelector('.spell-enemy-indicator').textContent).toBe(
+      '◇ Spell · Enemy',
+    )
+    confirm.click()
+    expect(
+      environment.runtime._vcmiMobileCommand,
+    ).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
+  } finally {
+    localeSession.language = previousLanguage
+  }
+})

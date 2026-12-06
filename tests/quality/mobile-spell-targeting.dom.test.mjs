@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -175,6 +176,37 @@ it('drops a queued defence on spell cancellation timeout and lets the player ret
   sendState(acknowledged, environment)
   expect(command).toHaveBeenCalledTimes(3)
   expect(command).toHaveBeenLastCalledWith(13, 7, 2, 0, 0, 0)
+})
+
+it('drops queued waiting when the native spell receipt says the stack already waited', () => {
+  sendState({ mode: 'map', turn: true }, environment)
+  const targeting = buildRichBattleState({ spellTargeting: true })
+  sendState(targeting, environment)
+  const command = environment.runtime._vcmiMobileCommand
+  const wait = () => app.querySelector('[data-ui="wait"]')
+  command.mockClear()
+
+  wait().click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
+  const receipt = { ...targeting, spellTargeting: false, canWait: false }
+  sendState(receipt, environment)
+  expect(command).toHaveBeenCalledTimes(1)
+  expect(wait().disabled).toBe(true)
+
+  const round = receipt.round + 1
+  sendState({ ...receipt, round, canWait: true }, environment)
+  expect(wait().disabled).toBe(false)
+  expect(command).toHaveBeenCalledTimes(1)
+  wait().click()
+  expect(command).toHaveBeenNthCalledWith(
+    2,
+    12,
+    receipt.activeStack,
+    round,
+    0,
+    0,
+    0,
+  )
 })
 
 it('blocks a stale spell target and accepts a new legal target from the picker', async () => {
