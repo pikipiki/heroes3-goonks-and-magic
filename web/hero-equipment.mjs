@@ -153,12 +153,11 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(slotsContainer&&panel._armyHeroId===hero.id&&panel._armyLang===fr&&panel._armyOwned===owned){
    const prevSlots=panel._armyPrevSlots;
    let needsPaint=false;
-   for(let slot=0;slot<7;slot++){
+   for(const existing of slotsContainer.querySelectorAll('[data-army-slot]')){
+    const slot=Number(existing.dataset.armySlot);
     const unit=nextSlots[slot],prev=prevSlots[slot]||null;
     const isSelected=selectedArmySlot===slot;
     const isTarget=hero.owned!==false&&state.turn&&selectedArmySlot!==null&&selectedArmySlot!==slot;
-    const existing=slotsContainer.querySelector(`[data-army-slot="${slot}"]`);
-    if(!existing)continue;
     existing.classList.toggle('hero-army-empty',!unit);
     existing.classList.toggle('selected',isSelected);
     existing.classList.toggle('can-target',isTarget);
@@ -168,16 +167,14 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
      existing.setAttribute('aria-label',label);
      const tpl=document.createElement('template');
      tpl.innerHTML=armySlotMarkup(slot,unit,{selected:isSelected,target:isTarget,attrs:`data-army-slot="${slot}"`,portrait,fr});
-     const nextContent=tpl.content.firstElementChild?.querySelector('.hero-army-slot-content,.hero-army-empty-content');
-     const curContent=existing.querySelector('.hero-army-slot-content,.hero-army-empty-content');
-     if(nextContent&&curContent)curContent.replaceWith(nextContent);
+     const contentSelector='.hero-army-slot-content,.hero-army-empty-content';
+     existing.querySelector(contentSelector).replaceWith(tpl.content.firstElementChild.querySelector(contentSelector));
      needsPaint=true;
     }
    }
    panel._armyPrevSlots=nextSlots.map(u=>u?{...u}:null);
    if(needsPaint)paintCreaturePortraits(slotsContainer);
-   const upgradeAll=panel.querySelector('[data-hero-upgrade-all]');
-   if(upgradeAll)upgradeAll.disabled=!state.turn||hero.owned===false||!nextSlots.some(Boolean);
+   panel.querySelector('[data-hero-upgrade-all]').disabled=!state.turn||hero.owned===false||!nextSlots.some(Boolean);
    const manageBtn=panel.querySelector('[data-hero-manage-troops]');
    if(manageBtn)manageBtn.disabled=!selectedUnit||!state.turn;
    const splitChk=panel.querySelector('#hero-army-split');

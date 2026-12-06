@@ -981,7 +981,7 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "48458b30a9367aab65bcb34dd2c9c1180349fd58b82e4747fca7d33e16bc7bdc",
+      "sourceSHA256": "5dcc7e57d043f08f635c8630eb9953755fefb540f782cd36323f642eaa312182",
       "evidence": [
         {
           "line": 74,
@@ -996,23 +996,23 @@
           "excerpt": "const viewportFrame=document.createElement('div');viewportFrame.id='mobile-viewport';root.before(viewportFrame);viewportFrame.append(root);"
         },
         {
-          "line": 117,
+          "line": 115,
           "excerpt": "renderMarkup(menu,homeMenu+'<button type=\"button\" data-open-multiplayer>Multijoueur</button>');"
         },
         {
-          "line": 125,
+          "line": 123,
           "excerpt": "renderMarkup(menu,'<h1 tabindex=\"-1\">Multijoueur</h1><button type=\"button\" data-action=\"75\">Appareil de l’hôte</button><button type=\"button\" data-open-hosted-match>Serveur dédié</b"
         },
         {
-          "line": 153,
+          "line": 151,
           "excerpt": "launchStatus=document.createElement('section');launchStatus.className='menu-launch-status';"
         },
         {
-          "line": 159,
+          "line": 157,
           "excerpt": "renderMarkup(launchStatus,value.failed?'<h2>Game options did not open</h2><p>The game is not responding. Restart to try again. Your local saves and downloaded game files will be ke"
         },
         {
-          "line": 208,
+          "line": 206,
           "excerpt": "root.addEventListener('error',event=>{const image=event.target;if(image.matches?.('img[data-native-portrait]')){const holder=document.createElement('span');renderMarkup(holder,crea"
         }
       ],
@@ -1406,7 +1406,7 @@
         "details",
         "transfer"
       ],
-      "sourceSHA256": "60e54447dd401c2723a9eee95d5eb832e5562e80c65233cfc85b194fa01dd378",
+      "sourceSHA256": "2ce1b177bb00e2e45ad234ef3b8fd46f22dfa6ce078aacbea5d8f1319863e247",
       "evidence": [
         {
           "line": 11,
@@ -1468,7 +1468,7 @@
         "quantity",
         "confirm"
       ],
-      "sourceSHA256": "9c8e1ce6591339dff7f5d59cfd9ef01b8b915add3d48444c27bf27a63c01c52a",
+      "sourceSHA256": "c09ef0b4019d9ef34622f461ecb0e7dd8fee393506b5f7a309e5463078f421e3",
       "evidence": [
         {
           "line": 11,
@@ -1479,27 +1479,27 @@
           "excerpt": "const panel=document.createElement('section');"
         },
         {
-          "line": 73,
+          "line": 75,
           "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${joinedText}\" class=\"exchange-slot hero-army-slot exchange-joining-card exchange-joining-done${compatible?'"
         },
         {
-          "line": 99,
+          "line": 101,
           "excerpt": "return `<button type=\"button\" aria-label=\"${escape(heroes[side].name)}, ${escape(label)}\" class=\"exchange-slot${compatible?' can-receive':''}\" data-exchange-slot=\"${side}:${slot.sl"
         },
         {
-          "line": 101,
+          "line": 103,
           "excerpt": "${slot.name?`<canvas width=\"64\" height=\"64\" data-artifact-icon=\"${slot.icon}\" aria-hidden=\"true\"></canvas>`:'<span aria-hidden=\"true\">＋</span>'}"
         },
         {
-          "line": 116,
+          "line": 118,
           "excerpt": "<header>${hero.portrait?.w?`<canvas class=\"exchange-face\" width=\"48\" height=\"56\" data-exchange-face=\"${side}\" aria-hidden=\"true\"></canvas>`:''}"
         },
         {
-          "line": 140,
+          "line": 142,
           "excerpt": "${confirmFinish?'':`<button type=\"button\" data-exchange-close data-exchange-focus=\"close\" aria-label=\"${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Ferme"
         },
         {
-          "line": 143,
+          "line": 145,
           "excerpt": "<button type=\"button\" data-exchange-tab=\"equipment\" data-exchange-focus=\"equipment\" aria-pressed=\"${!troops}\" ${pending?'disabled':''}>${fr?'Équipement':'Equipment'}</button>"
         }
       ],

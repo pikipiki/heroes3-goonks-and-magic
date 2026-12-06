@@ -73,3 +73,26 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     [88, 0, 0, 0, 0, 0],
   ])
 })
+
+it('preserves the town selection sheet when the forecast shortcut is activated', () => {
+  sendState(sampleMapState, environment)
+  const command = environment.runtime._vcmiMobileCommand
+  const calendar = app.querySelector('.mobile-calendar')
+  const towns = app.querySelector('[data-ui="towns"]')
+  command.mockClear()
+  towns.click()
+  expect(app.dataset.sheet).toBe('towns')
+  const firstTown = app.querySelector('.sheet-body .mobile-card')
+  expect(firstTown.textContent).toBe('Steadwick')
+
+  calendar.click()
+  expect(app.dataset.sheet).toBe('towns')
+  expect(firstTown.isConnected).toBe(true)
+  expect(command).not.toHaveBeenCalled()
+
+  app.querySelector('.mobile-sheet [data-ui="close-sheet"]').click()
+  calendar.click()
+  expect(app.dataset.sheet).toBe('weekly-recruits')
+  expect(command).toHaveBeenCalledExactlyOnceWith(88, 1, 0, 0, 0, 0)
+  app.querySelector('.mobile-sheet [data-ui="close-sheet"]').click()
+})

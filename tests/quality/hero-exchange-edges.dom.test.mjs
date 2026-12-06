@@ -318,7 +318,6 @@ it('discards an advice selection after the native exchange takes over', () => {
   staleClassic.turn = false
   staleClassic.heroExchange.classicOnly = true
   exchange.update(staleClassic)
-  const adviceDialog = panel.querySelector('dialog.exchange-advice-dialog')
-  adviceDialog.querySelector('.primary').click()
+  expect(panel.querySelector('dialog.exchange-advice-dialog')).toBeNull()
   expect(select('.exchange-summary h3')).toBeNull()
 })

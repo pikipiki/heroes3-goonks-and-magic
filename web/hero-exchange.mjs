@@ -17,7 +17,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
  root.querySelector('.mobile-play').append(panel);
  let joining=false,confirmFinish=false,joinExchanged=false;let garrison=false,heroes=[],classic=false,turn=false,classicOnly=false,troopsOnly=false,signature='',tab='equipment';
  let source=null,destination=null,quantity=1,splitMode=false,pending=null,message='',lastJoiningName='';
- let held=false,closing=false,actionsMenu=null;
+ let held=false,closing=false,actionsMenu=null,adviceDialog=null;
  const slots=side=>tab==='troops'?heroes[side]?.roster:heroes[side]?.slots;
  // Native garrison windows (troops only) answer a server CGarrisonDialogQuery
  // through their OK button: action 1 presses it so the reply is sent. Action 93
@@ -42,7 +42,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
   quantity=1;
   splitMode=false;
  }
+ const disposeAdvice=()=>{adviceDialog?.remove();adviceDialog=null;};
  function setView(value){
+  if(value)disposeAdvice();
   classic=value;
   panel.hidden=classic;
   root.dataset.exchangeView=classic?'classic':'mobile';
@@ -205,7 +207,8 @@ export function createHeroExchange({root,command,refresh,portrait}){
   if(!advice)return;
   const targetEntry=advice.targetSlot!==null?heroes[1].roster.find(entry=>entry.slot===advice.targetSlot):null;
   const canPreselect=Boolean(!pending&&targetEntry&&heroes[1].owned&&(!targetEntry.name||heroes[1].withdrawAllowed!==false)&&maximum(unit,1,targetEntry,side)>0);
-  openCreatureAdviceDialog({container:panel,unit,advice,fr,select:canPreselect?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
+  disposeAdvice();
+  const dialog=openCreatureAdviceDialog({container:panel,unit,advice,fr,select:canPreselect?{label:fr?'Sélectionner cet échange':'Select this swap',onSelect(){
    source={side,slot:unit.slot,id:unit.id};
    const limit=maximum(unit,1,targetEntry);
    if(limit>0){
@@ -217,6 +220,8 @@ export function createHeroExchange({root,command,refresh,portrait}){
    }
    render();
   }}:null});
+  adviceDialog=dialog;
+  dialog.addEventListener('close',()=>{if(adviceDialog===dialog)adviceDialog=null;},{once:true});
  }
  async function handleButton(button){
   if(button.hasAttribute('data-exchange-advice')){
@@ -340,13 +345,14 @@ export function createHeroExchange({root,command,refresh,portrait}){
 
  return {
   hold(next){
-   if(troopsOnly&&!panel.hidden&&next.mode==='map'&&next.campaignPending){held=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;return true;}
+   if(troopsOnly&&!panel.hidden&&next.mode==='map'&&next.campaignPending){disposeAdvice();held=true;for(const control of panel.querySelectorAll('button,input'))control.disabled=true;return true;}
    return false;
   },
   get classic(){return classic;},
   showMobile(){if(!classicOnly){setView(false);render();}},
   update(state){
    if(state.mode!=='hero-exchange'||state.heroExchange?.heroes?.length!==2){
+    disposeAdvice();
     if(pending)clearTimeout(pending.timer);
     clearTimeout(panel._closeTimer);
     if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}

@@ -44,6 +44,8 @@ it('keeps the comparison readable on the opponent’s turn without a selection a
   expect(dialog.open).toBe(true)
   dialog.querySelector('[data-advice-close]').click()
   expect(dialog.open).toBe(false)
+  dialog.dispatchEvent(new Event('close'))
+  expect(dialog.isConnected).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
 
@@ -97,5 +99,41 @@ it.each([
     expect(command).not.toHaveBeenCalled()
     click('[data-exchange-confirm]')
     expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
+  },
+)
+
+it.each([
+  [
+    'native exchange',
+    { mode: 'hero-exchange', turn: false, classicOnly: true },
+  ],
+  ['map', { mode: 'map', turn: true }],
+])(
+  'unmounts open advice when the bridge switches to %s',
+  (transition, receipt) => {
+    const state = heroExchangeState()
+    const { click, command, exchange, select } = mountExchange(state, 'en')
+    click('[data-exchange-tab="troops"]')
+    click('[data-exchange-advice="0:0"]')
+    const dialog = select('dialog.exchange-advice-dialog')
+    expect(dialog.open).toBe(true)
+    const next = {
+      ...receipt,
+      heroExchange: { ...state.heroExchange, classicOnly: receipt.classicOnly },
+    }
+    exchange.update(next)
+    expect(select('dialog.exchange-advice-dialog')).toBeNull()
+    expect(dialog.isConnected).toBe(false)
+    expect(command).not.toHaveBeenCalled()
+
+    exchange.update(state)
+    exchange.showMobile()
+    click('[data-exchange-tab="troops"]')
+    click('[data-exchange-advice="0:0"]')
+    const reopened = select('dialog.exchange-advice-dialog')
+    expect(reopened).not.toBe(dialog)
+    expect(reopened.open).toBe(true)
+    click('[data-advice-close]')
+    expect(command).not.toHaveBeenCalled()
   },
 )

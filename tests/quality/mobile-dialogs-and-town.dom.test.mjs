@@ -315,8 +315,7 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
   for (const mode of ['hero', 'fort', 'custom-unknown'])
     sendState({ mode }, env)
   const actions =
-    'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile demo'
+    'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile'
   for (const uiName of actions.split(' ')) fireDynamicButton(uiName)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(43, 0, 0, 0, 0, 0)
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(21, 0, 0, 0, 0, 0)
 })
