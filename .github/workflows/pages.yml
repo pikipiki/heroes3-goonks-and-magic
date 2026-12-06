@@ -295,8 +295,9 @@ jobs:
           MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
           MOBILE_COMPOSITION_REFERENCE: ed42a1581585c08314dd2897f8ea2cfa7bc9e269
           ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
+          BATTLE_SPACING_REFERENCE: 2ce404cde58a15e2bf8f12c6f85ca5e971728d7e
         run: |
-          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE"
+          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE" "$BATTLE_SPACING_REFERENCE"
           reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-menu-reference.XXXXXX")"
           git archive "$MENU_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
             tar -xf - -C "$reference_dir"
@@ -304,6 +305,7 @@ jobs:
           git show "$MARKET_LAYOUT_REFERENCE:web/marketplace.mjs" > "$reference_dir/web/marketplace.mjs"
           git show "$MOBILE_COMPOSITION_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
           git show "$ONLINE_LOBBY_REFERENCE:web/online-lobby.mjs" > "$reference_dir/web/online-lobby.mjs"
+          git show "$BATTLE_SPACING_REFERENCE:web/ui/reference-layout.css" > "$reference_dir/web/ui/reference-layout.css"
           (
             cd "$reference_dir"
             npm ci --ignore-scripts
@@ -317,6 +319,18 @@ jobs:
         with:
           name: game-menu-visual-comparison
           path: ${{ runner.temp }}/goonk-menu-comparison
+          if-no-files-found: ignore
+      - name: Compare vertical battle camera layouts
+        timeout-minutes: 8
+        env:
+          GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
+        run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
+      - name: Upload vertical battle visual comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: battle-camera-visual-comparison
+          path: ${{ runner.temp }}/goonk-battle-camera-comparison
           if-no-files-found: ignore
       - name: Compare battle inspection layouts
         timeout-minutes: 10
