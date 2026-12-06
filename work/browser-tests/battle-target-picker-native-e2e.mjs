@@ -140,6 +140,43 @@ const combatSnapshot = () =>
     }
   })
 
+async function verifyVerticalBattleView() {
+  const before = await combatSnapshot()
+  const portrait = { width: 390, height: 844 }
+  const landscape = { width: 844, height: 390 }
+  const toggle = page.locator('.battle-view')
+  const assertVertical = (active) =>
+    wait(
+      (expected) =>
+        document.querySelector('#mobile-app').dataset.verticalBattle ===
+        String(expected),
+      active,
+    )
+
+  await page.setViewportSize(portrait)
+  await toggle
+    .filter({ hasText: language === 'fr' ? 'Vue verticale' : 'Vertical view' })
+    .tap({ timeout: 5000 })
+  await assertVertical(true)
+  await wait(
+    () =>
+      window.goonkBattlePlanes?.version > 0 &&
+      window.goonkBattleSpriteBounds?.length > 1,
+  )
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true')
+  await page.setViewportSize(landscape)
+  await assertVertical(false)
+  await page.setViewportSize(portrait)
+  await assertVertical(true)
+  await toggle
+    .filter({ hasText: language === 'fr' ? 'Vue classique' : 'Classic view' })
+    .tap({ timeout: 5000 })
+  await assertVertical(false)
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false')
+  await page.setViewportSize(viewport)
+  assert.deepEqual(await combatSnapshot(), before)
+}
+
 async function inspectOpponent(tapAction) {
   const before = await combatSnapshot()
   const opponent = await page.evaluate(() =>
@@ -174,6 +211,7 @@ async function inspectOpponent(tapAction) {
 
 try {
   await openBattle()
+  await verifyVerticalBattleView()
   const nav = page.locator('.mobile-nav')
   const tapAction = async (label) => {
     const button = nav.locator(`[data-ui=${label}]`)
@@ -231,7 +269,7 @@ try {
   console.log(
     'PASS',
     engine,
-    'tactical placement, read-only inspection, legal spell and native acknowledgement',
+    'tactical placement, camera rotation, read-only inspection and native spell acknowledgement',
   )
 } catch (error) {
   console.error(
