@@ -16,6 +16,10 @@ import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'
 import { verifyStorageResynchronization } from './libopfs-bridge-resynchronization.mjs'
 import { verifyStorageBatches } from './libopfs-bridge-batches.mjs'
+import { verifyStorageAutopersist } from './libopfs-bridge-autopersist.mjs'
+import { verifyStorageImports } from './libopfs-bridge-imports.mjs'
+import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
+import { verifyStorageEntries } from './libopfs-bridge-entries.mjs'
 
 const origin = 'http://127.0.0.1:8768'
 const libopfsSource = fileURLToPath(
@@ -244,6 +248,10 @@ async function runLibopfsBridgeCheck() {
     await verifyStorageFailures(page)
     await verifyStorageResynchronization(page)
     await verifyStorageBatches(page)
+    await verifyStorageAutopersist(page)
+    await verifyStorageImports(page)
+    await verifyStorageProtocol(page)
+    await verifyStorageEntries(page)
     assert.deepEqual(imported.file, [12, 34])
     assert.deepEqual(imported.profiles, [
       { directory: false, multiple: true, accept: '' },

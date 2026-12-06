@@ -14,6 +14,7 @@ import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mjs'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'
+import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
 
 const workerPath = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/opfs-worker.js', import.meta.url),
@@ -98,6 +99,21 @@ async function exerciseStorage(page) {
   })
 }
 
+const expectedStorage = {
+  singleBytes: 4,
+  splitBytes: 4,
+  singleRead: [34, 56],
+  groupedReads: [[10, 30, 40], [12]],
+  flushed: { flushed: true },
+  files: [
+    ['/bridge-fixture/Maps/test.vmap', 4],
+    ['/bridge-fixture/Saves/test.vsgm1', 4],
+  ],
+  keptMap: true,
+  removedSave: true,
+  missingFile: true,
+}
+
 async function verifyBridge(page, browserName, origin) {
   await silenceTestAudio(page)
   await page.route(origin + '/', (route) =>
@@ -124,23 +140,11 @@ async function verifyBridge(page, browserName, origin) {
   assert.equal(availability, null, `${browserName} should expose native OPFS`)
   await openEmptyStorage(page)
   await workerCoverage?.ready
-  assert.deepEqual(await exerciseStorage(page), {
-    singleBytes: 4,
-    splitBytes: 4,
-    singleRead: [34, 56],
-    groupedReads: [[10, 30, 40], [12]],
-    flushed: { flushed: true },
-    files: [
-      ['/bridge-fixture/Maps/test.vmap', 4],
-      ['/bridge-fixture/Saves/test.vsgm1', 4],
-    ],
-    keptMap: true,
-    removedSave: true,
-    missingFile: true,
-  })
+  assert.deepEqual(await exerciseStorage(page), expectedStorage)
   await verifyStorageBoundaries(page)
   await verifyStorageMetadata(page)
   await verifyStorageMount(page, true)
+  await verifyStorageProtocol(page)
   if (browserName === 'chromium') await verifyStorageContention(page)
   if (output) {
     const coverage = await page.coverage.stopJSCoverage()
