@@ -152,6 +152,7 @@ function commandsForPhase(phase) {
 async function capture(browser, source, { viewport, language, phase }) {
   const page = await browser.newPage({
     viewport,
+    deviceScaleFactor: 2,
     hasTouch: true,
     reducedMotion: 'reduce',
   })
