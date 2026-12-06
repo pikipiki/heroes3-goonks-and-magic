@@ -1,11 +1,17 @@
 import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {getLanguage} from './locale-state.mjs';
+import {notifyProtectedKeyboardActivation} from './mobile-press.mjs';
+import {releasePopupClickShield} from './ui/menu.mjs';
 
 export function guardOnlineNameKeyboard(window) {
   // Register before SDL so its capture listeners cannot cancel native text input.
   const intercept = event => {
     const deployment=window.document.querySelector('.troop-deployment-page:not([hidden])');
     if(deployment){
+      if(event.type==='keydown'&&(event.key==='Enter'||event.key===' ')){
+        notifyProtectedKeyboardActivation(window.document.getElementById('mobile-app'),event);
+        releasePopupClickShield();
+      }
       event.stopImmediatePropagation();
       if(event.key==='Escape'){
         event.preventDefault();

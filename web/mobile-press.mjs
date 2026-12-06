@@ -1,4 +1,8 @@
 import {touchGeometry,sameTouchGeometry,isPointerClick} from './touch-geometry.mjs';
+const delegatedClickGuards=new WeakMap();
+export function notifyProtectedKeyboardActivation(root,event){
+ delegatedClickGuards.get(root)?.keydown(event);
+}
 // Older iOS can send a trusted MouseEvent with detail=0 after a touch.
 // Keyboard-generated detail=0 clicks stay usable after their keydown.
 function compatibilityClickGuard(clock){
@@ -20,6 +24,7 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
 // autosave/state update. A delayed compatibility click cannot hit a new button.
 export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}){
  let held=null,activating=false;const clicks=compatibilityClickGuard(clock);
+ delegatedClickGuards.set(root,clicks);
  root.addEventListener('keydown',event=>clicks.keydown(event),true);
  root.addEventListener('pointerdown',event=>{
   if(event.isPrimary!==false&&!(event.button>0))clicks.start();

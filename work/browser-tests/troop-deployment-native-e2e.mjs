@@ -117,22 +117,26 @@ try {
   await page
     .locator(`[data-army-slot="${troop.slot}"] .hero-army-slot-name`)
     .tap()
-  const opener = await open()
-  assert.equal(
-    await panel.locator('[data-deploy-troop]').inputValue(),
-    String(troop.slot),
-  )
-  await panel.locator('[data-deploy-back]').tap()
-  await panel.waitFor({ state: 'detached' })
-  await opener.waitFor()
-  assert(
-    await opener.evaluate((button) => document.activeElement === button),
-    'Cancel returns focus to the army action that opened deployment',
-  )
-  assert.deepEqual(
-    await page.evaluate(() => goonkMobileState.troopDeployment),
-    before,
-  )
+  for (const activation of ['touch', 'Enter', 'Space']) {
+    const opener = await open()
+    assert.equal(
+      await panel.locator('[data-deploy-troop]').inputValue(),
+      String(troop.slot),
+    )
+    const back = panel.locator('[data-deploy-back]')
+    if (activation === 'touch') await back.tap()
+    else await back.press(activation)
+    await panel.waitFor({ state: 'detached' })
+    await opener.waitFor()
+    assert(
+      await opener.evaluate((button) => document.activeElement === button),
+      'Cancel returns focus to the army action that opened deployment',
+    )
+    assert.deepEqual(
+      await page.evaluate(() => goonkMobileState.troopDeployment),
+      before,
+    )
+  }
 
   await open()
   await panel.locator(`[data-deploy-direction="${target.direction}"]`).tap()

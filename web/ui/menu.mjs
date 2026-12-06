@@ -2,11 +2,12 @@ import {createMaterialMenu} from './mui-runtime.mjs';
 import {bindPress} from '../mobile-press.mjs';
 const sessionKey=Symbol.for('heroes-goonk.ui-menu');
 const session=globalThis[sessionKey]??={active:null,shieldUntil:0,installed:false,serial:0};
+export function releasePopupClickShield(){session.shieldUntil=0;}
 export function closeDetachedMenu(){if(session.active&&!session.active.anchor.isConnected)session.active.close(false);}
 function installEvents(){
  if(session.installed)return;session.installed=true;
- document.addEventListener('pointerdown',()=>{session.shieldUntil=0;},true);
- document.addEventListener('keydown',event=>{session.shieldUntil=0;if(session.active&&event.key==='Escape'){event.preventDefault();event.stopPropagation();session.active.close();}},true);
+ document.addEventListener('pointerdown',releasePopupClickShield,true);
+ document.addEventListener('keydown',event=>{releasePopupClickShield();if(session.active&&event.key==='Escape'){event.preventDefault();event.stopPropagation();session.active.close();}},true);
  document.addEventListener('click',event=>{if(event.isTrusted&&performance.now()<session.shieldUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
  document.addEventListener('cancel',event=>{if(session.active&&event.target.contains(session.active.anchor)){event.preventDefault();session.active.close();}},true);
  document.addEventListener('close',event=>{if(session.active&&event.target.contains(session.active.anchor))session.active.close(false);},true);
