@@ -249,3 +249,59 @@ it('retries an unverified alert status after an endpoint fallback and a network 
   expect(subscribe).not.toHaveBeenCalled()
   view.controller.dispose()
 })
+
+it.each(['a different personal code', 'a closed menu'])(
+  'ignores the manual alert response after %s',
+  async (change) => {
+    const firstLookup = Promise.withResolvers()
+    const nextLookup = Promise.withResolvers()
+    const fetchMock = vi
+      .fn()
+      .mockReturnValueOnce(firstLookup.promise)
+      .mockReturnValueOnce(nextLookup.promise)
+    vi.stubGlobal('fetch', fetchMock)
+    const { controller, container } = mountHosted({ language: 'en' })
+    try {
+      controller.activate(buttonByText(container, 'Join with a code'))
+      const input = container.querySelector('[data-hosted-seat-code]')
+      const alerts = buttonByText(container, 'Turn alerts')
+      const requestAlertStatus = (code) => {
+        input.value = code
+        input.dispatchEvent(new Event('input'))
+        controller.activate(alerts)
+      }
+
+      requestAlertStatus(shortCode)
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      const firstRequest = fetchMock.mock.calls[0][1]
+      expect(firstRequest.headers.Authorization).toBe(`Bearer ${shortCode}`)
+
+      if (change === 'a closed menu') {
+        controller.dispose()
+        container.remove()
+        expect(firstRequest.signal.aborted).toBe(true)
+      } else {
+        requestAlertStatus('EFGH5678JKMN')
+        expect(fetchMock).toHaveBeenCalledTimes(2)
+        expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe(
+          'Bearer EFGH5678JKMN',
+        )
+      }
+
+      firstLookup.resolve(jsonResponse({ matchId, alertsEnabled: false }))
+      await flushAsync()
+      expect(alerts.hasAttribute('aria-checked')).toBe(false)
+      expect(container.textContent).not.toContain('Tap Turn alerts')
+
+      if (change !== 'a closed menu') {
+        nextLookup.resolve(
+          jsonResponse({ matchId: secondMatchId, alertsEnabled: true }),
+        )
+        await flushAsync()
+        expect(alerts.getAttribute('aria-checked')).toBe('true')
+      }
+    } finally {
+      controller.dispose()
+    }
+  },
+)
