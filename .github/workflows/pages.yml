@@ -88,6 +88,7 @@ jobs:
           OPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/opfs-worker.json" node work/browser-tests/opfs-bridge-e2e.mjs
           LIBOPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/libopfs.json" node work/browser-tests/libopfs-bridge-e2e.mjs
           STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/storage-progress-e2e.mjs
+          node tests/quality/report-storage-bridge-coverage.mjs "$RUNNER_TEMP/storage-bridge-coverage"
       - name: Upload storage bridge coverage
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
