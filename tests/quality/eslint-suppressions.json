@@ -3522,7 +3522,7 @@
   },
   "web/hosted-turn-notifications.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 15
+      "count": 7
     },
     "goonk/no-set-timeout": {
       "count": 3

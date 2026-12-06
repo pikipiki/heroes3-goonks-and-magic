@@ -156,9 +156,27 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     loadingNotice?.remove();
     loadingNotice = undefined;
   }
-  const chooser = document.createElement('label');
-  const select = document.createElement('select');
-  const start = createUIElement('button');
+  let scenarioControls;
+  function removeScenarioControls() {
+    if (!scenarioControls) return;
+    scenarioControls.chooser.remove();
+    scenarioControls.start.remove();
+    scenarioControls = undefined;
+  }
+  function showScenarioControls(scenarios) {
+    if (!scenarioControls) {
+      const chooser = document.createElement('label');
+      const select = document.createElement('select');
+      const start = createUIElement('button');
+      chooser.append(fr ? 'Scénario de la partie dédiée' : 'Hosted match scenario', select);
+      start.type = 'button';
+      start.textContent = fr ? 'Lancer avec ce scénario' : 'Start with this scenario';
+      select.addEventListener('change', render);
+      status.before(chooser, start);
+      scenarioControls = {chooser, select, start};
+    }
+    scenarioControls.select.replaceChildren(...scenarios.map(scenario => new Option(scenario.name, scenario.id)));
+  }
   const savedActions = document.createElement('div');
   const resume = createUIElement('button');
   const personalCode = createHostedCodeCopy(fr);
@@ -205,11 +223,6 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   const intro = document.createElement('p');
   intro.textContent = 'Le serveur garde la partie disponible quand l’hôte ferme le jeu.';
   savedPanel.append(savedActions);
-  chooser.append(fr ? 'Scénario de la partie dédiée' : 'Hosted match scenario', select);
-  start.type = 'button';
-  start.textContent = fr ? 'Lancer avec ce scénario' : 'Start with this scenario';
-  chooser.hidden = start.hidden = true;
-  status.before(chooser, start);
   field.querySelector('label span').textContent = fr ? 'Code d’invitation ou code personnel' : 'Invitation or personal code';
   const alertsLabel = fr ? 'Alertes de tour' : 'Turn alerts';
   alerts.textContent = alertsLabel;
@@ -374,8 +387,10 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         : 'Alert status for this seat. Switch on to receive alerts on this device. Switching off stops them on all devices.')
       : (fr ? 'Rejoins une partie ou sélectionne une partie mémorisée pour régler les alertes.'
         : 'Join a game or select a saved game to manage turn alerts.');
-    start.disabled = !valid || !select.value || pending;
-    select.disabled = pending;
+    if (scenarioControls) {
+      scenarioControls.start.disabled = !valid || !scenarioControls.select.value || pending;
+      scenarioControls.select.disabled = pending;
+    }
     join.disabled = input.disabled = joinMode.disabled = libraryMode.disabled = pending;
     if (creation) creation.button.disabled = pending;
     for (const button of codeKinds.children) {button.disabled = pending;button.setAttribute('aria-pressed', String(button.dataset.codeKind === codeKind));}
@@ -507,14 +522,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     }
   }
   const codeChanged = () => {
-    chooser.hidden = start.hidden = true;
+    removeScenarioControls();
     status.textContent = '';
     if (seatCode()) codeKind = 'personal';
     if (view === 'saved') void refreshAlerts();
     else render();
   };
   for (const type of ['input', 'change']) input.addEventListener(type, codeChanged);
-  select.addEventListener('change', render);
   serviceWorker?.getRegistration().then(registration => {
     if (registration?.active) manager = registration.pushManager;
   }).catch(() => {});
@@ -670,7 +684,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     let token = remembered ? normalizeSeatCode(remembered.token) : seatCode();
     const invitation = !remembered && inviteCode();
     const runtime = window.Module;
-    if (pending || (scenario && start.disabled)) return;
+    if (pending || (scenario && scenarioControls.start.disabled)) return;
     if (!token && !invitation) {
       input.blur();
       showActionStatus(codeHint());
@@ -717,7 +731,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         const {response} = await hostedRequest(token, {method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({scenario})}, endpoint);
         if (!response.ok) throw new Error('Scenario rejected.');
-        chooser.hidden = start.hidden = true;
+        removeScenarioControls();
         status.textContent = fr ? 'Le serveur démarre le scénario. Réessaie de rejoindre dans un instant.' :
           'The server is starting the scenario. Try joining again in a moment.';
         return;
@@ -759,11 +773,10 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         throw new Error('Wrong or unavailable match.');
       if (playable !== true && scenarioStatus) {
         if (Array.isArray(scenarios) && scenarios.length) {
-          select.replaceChildren(...scenarios.map(scenario => new Option(scenario.name, scenario.id)));
-          chooser.hidden = start.hidden = false;
+          showScenarioControls(scenarios);
           status.textContent = fr ? 'Choisis la carte que le serveur doit démarrer.' : 'Choose the map for the server to start.';
         } else {
-          chooser.hidden = start.hidden = true;
+          removeScenarioControls();
           status.textContent = scenarioStatus === 'choose'
             ? (fr ? 'L’hôte doit choisir un scénario.' : 'The host must choose a scenario.')
             : (fr ? 'Le serveur prépare la partie. Réessaie dans un instant.' : 'The server is preparing the match. Try again in a moment.');
@@ -860,8 +873,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     if (button === confirmDelete) {void deleteSelected();return true;}
     if (button === creation?.button) showMode('create');
     if (creationAction?.(button)) return true;
-    if (button === start) {
-      void joinMatch({scenario: select.value});
+    if (scenarioControls && button === scenarioControls.start) {
+      void joinMatch({scenario: scenarioControls.select.value});
       return true;
     }
     if (button === resume) {
