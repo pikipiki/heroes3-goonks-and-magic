@@ -514,5 +514,18 @@
       "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
       "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
     }
+  },
+  "heroArmyBindingRevalidation": {
+    "scope": "Wait for the army identified by the inspected hero while retaining name matching for snapshots without a native hero ID.",
+    "source": "web/hero-equipment.mjs",
+    "previousSourceSha256": "ed3069d4602ab60fd5fae737b0aad11b5e1a7ab8dcd8ddd1477d1884e670a1f1",
+    "sourceSha256": "facab1458e1d31a03237e17e2aaaf509fb41bb0846807979c2d2129fb5cb1770",
+    "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "browserScenarios": 16,
+    "historicalEngineReplay": {
+      "engineSha256": "273b49ce4f483104f38085021eea39e4be610486b2d4ec5a546e9b4af94ccc9e",
+      "resultSha256": "a93fff28e85e6d1a3c3df35e3a6d6af0c14b5963aa0265fbb1c911972b9a7cc5"
+    }
   }
 }

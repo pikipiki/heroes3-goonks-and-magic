@@ -38,3 +38,25 @@ it('preserves the receipt when the engine confirms a transfer synchronously', ()
   )
   expect(select('[data-exchange-close]').disabled).toBe(false)
 })
+
+it('keeps the original order pending if the turn ends before its receipt', () => {
+  const { click, command, exchange, select, state } = prepareTransfer()
+  click(confirm)
+  expect(select(confirm).disabled).toBe(true)
+
+  exchange.update({ ...state, turn: false })
+  const actions = select('[data-exchange-actions]')
+  expect(actions.textContent).toBe('Transferring…')
+  expect(actions.disabled).toBe(true)
+  expect(select('[data-exchange-close]').disabled).toBe(true)
+
+  const receipt = structuredClone(state)
+  receipt.heroExchange.heroes[0].army.slots[0] = pikemen(1)
+  receipt.heroExchange.heroes[1].army.slots[0] = pikemen(7)
+  exchange.update({ ...receipt, turn: false })
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfer complete.',
+  )
+  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, 1)
+})

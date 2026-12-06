@@ -66,8 +66,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  const slots=()=>tab==='worn'?state.heroWindow?.slots||[]:tab==='backpack'?state.heroWindow?.backpack||[]:[];
  function findHeroArmy(hero=state.heroWindow||{}){
   const armies=state.armies||[];
-  const byId=Number.isInteger(hero.id)?armies.find(army=>army.id===hero.id):undefined;
-  return byId||armies.find(army=>army.name===hero.name)||armies[0];
+  if(Number.isInteger(hero.id))return armies.find(army=>army.id===hero.id);
+  return armies.find(army=>army.name===hero.name)||armies[0];
  }
  const selectedTroop=army=>selectedArmySlot===null?null:army?.slots?.[selectedArmySlot]??null;
  const openCreatureDetails=(armyId,slot)=>command?.(41,armyId,slot);
