@@ -31,6 +31,11 @@ const activeBattle = {
   battleUnits: [ally, enemy],
   battleCells: [],
 }
+const catapult = { ...ally, key: 'core:catapult', name: 'Catapult' }
+const wallTargets = [
+  { x: 542, y: 280, hex: 28, actionLabel: 'Attack', siegeTarget: true },
+  { x: 586, y: 280, hex: 29, actionLabel: 'Attack', siegeTarget: true },
+]
 
 export const battleInspectionScreenCases = [
   ['battle-inspection-ready', activeBattle],
@@ -48,15 +53,29 @@ export const battleInspectionScreenCases = [
       ],
     },
   ],
+  [
+    'battle-inspection-wall-target',
+    {
+      ...activeBattle,
+      activeUnit: catapult,
+      battleUnits: [catapult, enemy],
+      battleCells: wallTargets,
+    },
+  ],
 ]
 
-async function assertIllegalSpellTarget(page, language) {
+async function openBattleTargetPicker(page) {
   const nav = page.locator('.mobile-nav')
   const targets = nav.locator('[data-ui="targets"]')
   if (!(await targets.isVisible())) {
     await nav.locator('.ui-overflow-trigger').tap()
   }
   await targets.tap()
+  return nav
+}
+
+async function assertIllegalSpellTarget(page, language) {
+  const nav = await openBattleTargetPicker(page)
   const confirm = nav.locator('[data-ui="target-picker-confirm"]')
   await confirm.waitFor()
   assert(await confirm.isEnabled())
@@ -88,7 +107,36 @@ async function assertIllegalSpellTarget(page, language) {
   )
 }
 
+async function assertWallTarget(page, language) {
+  const nav = await openBattleTargetPicker(page)
+  const target = nav.locator('[data-target-select]')
+  assert.equal(await target.inputValue(), '542,280')
+  await nav.locator('.ui-split-button__toggle').press('Enter')
+  const french = language === 'fr'
+  const wallName = french ? /Section de rempart 2/ : /Wall section 2/
+  const secondWall = page.getByRole('menuitem', { name: wallName })
+  await secondWall.tap()
+  await secondWall.waitFor({ state: 'detached' })
+  assert.equal(await target.inputValue(), '586,280')
+
+  const confirm = nav.locator('[data-ui="target-picker-confirm"]')
+  assert(await confirm.isEnabled())
+  assert(await confirm.locator('.siege-target-icon').isVisible())
+  assert.match(
+    await confirm.textContent(),
+    french ? /Attaquer.*Section de rempart 2/ : /Attack.*Wall section 2/,
+  )
+  assert.equal(
+    await page.evaluate(() => calls.some(([command]) => command === 14)),
+    false,
+  )
+}
+
 export async function assertBattleInspectionScreen(page, screen, language) {
+  if (screen === 'battle-inspection-wall-target') {
+    await assertWallTarget(page, language)
+    return
+  }
   if (screen === 'battle-inspection-illegal-spell-target') {
     await assertIllegalSpellTarget(page, language)
     return

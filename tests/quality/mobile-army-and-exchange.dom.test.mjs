@@ -84,15 +84,17 @@ it('distinguishes entering a selected castle from centering the map on it', () =
   expect(command).toHaveBeenCalledExactlyOnceWith(5, 7, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBeUndefined()
 
-  receiveState(town)
-  receiveState({ ...map, towns: [] })
-  command.mockClear()
-  root.querySelector('[data-ui="towns"]').click()
-  expect(root.querySelector('.sheet-body').textContent).toContain(
-    'Aucun élément disponible',
-  )
-  expect(command).not.toHaveBeenCalled()
-  closePanel()
+  for (const emptyTowns of [[], undefined]) {
+    receiveState(town)
+    receiveState({ ...map, towns: emptyTowns })
+    command.mockClear()
+    root.querySelector('[data-ui="towns"]').click()
+    expect(root.querySelector('.sheet-body').textContent).toContain(
+      'Aucun élément disponible',
+    )
+    expect(command).not.toHaveBeenCalled()
+    closePanel()
+  }
 })
 
 it('rechecks the chosen exchange partner against the current engine state', () => {
@@ -301,6 +303,7 @@ it('replaces the town army when the visiting hero leaves or returns', () => {
   const body = root.querySelector('.sheet-body')
   const previous = body.querySelector('.army-panel')
   armySlot(0, 0).click()
+  armySlot(0, 0).focus()
   expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('true')
   command.mockClear()
 
@@ -312,6 +315,7 @@ it('replaces the town army when the visiting hero leaves or returns', () => {
   expect(armySlot(1, 0)).toBeNull()
   expect(body.querySelector('.army-transfer-all').disabled).toBe(true)
   expect(armySlot(0, 0).getAttribute('aria-pressed')).toBe('false')
+  expect(document.activeElement).toBe(armySlot(0, 0))
 
   receiveState(town)
 
@@ -319,6 +323,7 @@ it('replaces the town army when the visiting hero leaves or returns', () => {
   expect(body.querySelector('.army-absent')).toBeNull()
   expect(armySlot(1, 0)).not.toBeNull()
   expect(body.querySelectorAll('.army-transfer-all')[1].disabled).toBe(false)
+  expect(document.activeElement).toBe(armySlot(0, 0))
   expect(command).not.toHaveBeenCalled()
   closePanel()
 })

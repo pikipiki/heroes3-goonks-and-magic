@@ -36,9 +36,15 @@ it('waits for the selected manual save before enabling a load', () => {
     selectedIndex: automatic.index,
     selectedMap: automatic.name,
   }
+  const start = () => menu.querySelector('[data-ui="begin"]')
+  sendState({ mode: 'load', lobbyReady: true }, environment)
+  expect(menu.querySelector('.lobby-choice-card').disabled).toBe(true)
+  expect(menu.querySelector('#mobile-map-select').options).toHaveLength(0)
+  expect(start().disabled).toBe(true)
+
   sendState(list, environment)
   const choice = menu.querySelector('#mobile-map-select')
-  const start = () => menu.querySelector('[data-ui="begin"]')
+  expect(menu.querySelector('.lobby-choice-card').disabled).toBe(false)
   expect(menu.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
   command.mockClear()
 
