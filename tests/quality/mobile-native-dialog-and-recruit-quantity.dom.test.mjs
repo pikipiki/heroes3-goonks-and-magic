@@ -50,6 +50,31 @@ it('draws the native dialog in its published bounds when there is no mobile pres
   ])
 })
 
+it('zooms a native dialog in place and preserves its original canvas bounds', () => {
+  const scene = root.querySelector('#mobile-scene')
+  const context = scene.getContext('2d')
+  const zoom = root.querySelector('[data-ui="overview"]')
+  const command = env.runtime._vcmiMobileCommand
+  const canvasFrame = () =>
+    context.drawImage.mock.calls.findLast(([source]) => source === env.canvas)
+  sendState({ mode: 'map', turn: false }, env)
+  sendState({ mode: 'dialog', rect: { x: 110, y: 145, w: 360, h: 240 } }, env)
+  vi.advanceTimersByTime(450)
+  env.runFrame(560)
+  const original = canvasFrame()
+  command.mockClear()
+  expect(original.slice(1, 5)).toEqual([110, 145, 360, 240])
+
+  zoom.click()
+  env.runFrame(580)
+  expect(canvasFrame()[3]).toBeLessThan(original[3])
+  expect(canvasFrame()[4]).toBeLessThan(original[4])
+  zoom.click()
+  env.runFrame(600)
+  expect(canvasFrame()).toEqual(original)
+  expect(command).not.toHaveBeenCalled()
+})
+
 it('ignores recruitment quantities outside the available stock', () => {
   const recruiting = {
     mode: 'recruit',

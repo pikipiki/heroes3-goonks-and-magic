@@ -142,3 +142,35 @@ it.each([
     expect(command).not.toHaveBeenCalled()
   },
 )
+
+it('keeps advice readable during a transfer and restores selection on receipt', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
+  slot(0, 0).click()
+  slot(1, 0).click()
+  click('[data-exchange-confirm]')
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, 1)
+
+  click('[data-exchange-advice="0:0"]')
+  const pending = select('dialog.exchange-advice-dialog')
+  expect(pending.textContent).toContain('Recommended: merge')
+  expect(pending.querySelector('[data-advice-select]')).toBeNull()
+  click('[data-advice-close]')
+  expect(command).toHaveBeenCalledTimes(1)
+
+  const receipt = structuredClone(state)
+  const [sender, recipient] = receipt.heroExchange.heroes
+  sender.army.slots[0].count = 1
+  recipient.army.slots[0].count = 7
+  exchange.update(receipt)
+  expect(pending.isConnected).toBe(false)
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfer complete.',
+  )
+  sender.army.slots[0].count = 2
+  exchange.update(receipt)
+  click('[data-exchange-advice="0:0"]')
+  const refreshed = select('dialog.exchange-advice-dialog')
+  expect(refreshed.querySelector('[data-advice-select]').disabled).toBe(false)
+  expect(command).toHaveBeenCalledTimes(1)
+})

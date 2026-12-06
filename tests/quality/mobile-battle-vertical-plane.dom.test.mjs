@@ -85,6 +85,23 @@ function expectGesturesToLeaveBattleUntouched(
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
 }
 
+function expectCollapsedBattleToIgnoreTouch(
+  scene,
+  enemyPoint,
+  pointer,
+  command,
+) {
+  const { clientWidth: width, clientHeight: height } = scene
+  const canvas = scene.getContext('2d')
+  const drawn = canvas.drawImage.mock.calls.length
+  setElementSize(scene, 0, height, 48, 0)
+  tapProjectedCell(scene, enemyPoint)
+  expect(canvas.drawImage).toHaveBeenCalledTimes(drawn)
+  expect(pointer).not.toHaveBeenCalled()
+  expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
+  setElementSize(scene, width, height, 48, 0)
+}
+
 it('waits for the native battle planes before accepting targets on the vertical field', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
@@ -158,6 +175,9 @@ it('waits for the native battle planes before accepting targets on the vertical 
     pointer,
     command,
   )
+
+  expectCollapsedBattleToIgnoreTouch(scene, enemyPoint, pointer, command)
+  environment.runFrame(540)
 
   tapProjectedCell(scene, project(moveCell))
   expect(pointer).toHaveBeenLastCalledWith(moveCell.x, moveCell.y, 0)
