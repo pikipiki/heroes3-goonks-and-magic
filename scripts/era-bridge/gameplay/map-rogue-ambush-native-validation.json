@@ -62,7 +62,7 @@
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
     "web/lobby-choices.mjs": "6d9c558cbb4fe4b7d22aef8d179c0aad3f4b9ba203aa492e97e0a8e6aa3db301",
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
-    "web/mobile.mjs": "72867a66eac76cfa0d837a749b1a85bdcc7dee5106121486d0ea78ceab0ac523",
+    "web/mobile.mjs": "455232da0b6e7731aa438d093d262b6d5e7cac3ef7b36439c5e149273180cc64",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
     "web/thieves-guild-view.mjs": "0553c468d4d6f1eaaea4ad733c1a8b16ea1d78a053a18248959757794cdc0fe8",
     "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
@@ -1910,6 +1910,22 @@
     "previousSourceSha256": "81c999b685816ee5c1c126bd5dd656acecfe590a413ea68ff832dc358d43c132",
     "sourceSha256": "72867a66eac76cfa0d837a749b1a85bdcc7dee5106121486d0ea78ceab0ac523",
     "visualComparisons": 128,
+    "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "quickBattleActionRevalidation": {
+    "scope": "Dispatch a single validated battle action from the touch preview using the gesture timestamp.",
+    "source": "web/mobile.mjs",
+    "previousSourceSha256": "72867a66eac76cfa0d837a749b1a85bdcc7dee5106121486d0ea78ceab0ac523",
+    "sourceSha256": "455232da0b6e7731aa438d093d262b6d5e7cac3ef7b36439c5e149273180cc64",
+    "visualComparisons": 96,
     "visualDifferencesOverTolerance": 0,
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",

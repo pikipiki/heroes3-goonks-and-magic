@@ -647,23 +647,26 @@ function mount(){
  let quickOrderUntil=0,pendingMapMove=null;
  window.addEventListener('goonk-battle-click-preference',()=>{if(state.mode==='battle'){selectedPoint=null;controls();renderBattlePanel();}});
  window.addEventListener('goonk-map-click-preference',()=>{pendingMapMove=null;if(state.mode==='map')selectedPoint=null;});
- function quickBattleOrder(point,spell=false){
-  if(Date.now()<quickOrderUntil)return;
-  const action=contextualBattleAction(state,point);if(!action.enabled)return;
-  quickOrderUntil=Date.now()+600;director.confirm(state,point);selectedPoint=null;controls();command(14,spell?3:4,action.hex);
+ function quickBattleOrder(point,hex,action,time){
+  quickOrderUntil=time+600;director.confirm(state,point);selectedPoint=null;controls();command(14,action,hex);
  }
- function selectBattlePoint(point){if(spellRecovery.pending||Date.now()<quickOrderUntil)return;if(point.y<86||point.y>558||point.x<58||point.x>742){if(!state.spellTargeting)pointer(point,1);return;}if(!battleCapabilities(effectiveBattle()).move)return;const unit=(state.battleUnits||[]).find(u=>(verticalActive()?Math.hypot(u.x-point.x,u.y-point.y)<22:Math.abs(u.x-point.x)<25&&point.y>=u.y-58&&point.y<=u.y+16));if(state.spellTargeting){
+ function selectBattlePoint(point){const time=Date.now();if(spellRecovery.pending||time<quickOrderUntil)return;if(point.y<86||point.y>558||point.x<58||point.x>742){if(!state.spellTargeting)pointer(point,1);return;}if(!battleCapabilities(effectiveBattle()).move)return;const unit=(state.battleUnits||[]).find(u=>(verticalActive()?Math.hypot(u.x-point.x,u.y-point.y)<22:Math.abs(u.x-point.x)<25&&point.y>=u.y-58&&point.y<=u.y+16));if(state.spellTargeting){
    const cell=spellTargetCell(state,unit||point);
    selectedPoint=cell?{x:cell.x,y:cell.y}:null;
    battleMove=false;
-   if(cell?.spellTarget===true){quickBattleOrder(cell,true);return;}
+   if(cell?.spellTarget===true){
+    const action=contextualBattleAction(state,cell);
+    if(action.enabled)quickBattleOrder(cell,action.hex,3,time);
+    return;
+   }
    if(!cell){notify('This spell cannot target that unit or hex.');}
    renderBattlePanel();controls();return;
   }if(state.tacticsMode&&unit){if(!unit.enemy)pointer({x:unit.x,y:unit.y},1);return;}const previousPoint=battleMove?selectedPoint:null;selectedPoint=unit?{x:unit.x,y:unit.y}:battleHex(point);const cell=(state.battleCells||[]).find(c=>c.x===selectedPoint.x&&c.y===selectedPoint.y);if(unit?.enemy&&!cell?.actionLabel&&unit.canShootAt===false&&unit.canMeleeAt===false){selectedPoint=null;notify('Target out of range. Move closer before attacking.');return;}if(!unit&&cell&&!cell.reachable&&!cell.actionLabel){selectedPoint=null;notify('Cette case est hors de portée ou bloquée.');return;}
   const attackingWall=cell?.siegeTarget&&cell.actionLabel==='Attack';
   battleMove=!attackingWall&&(!unit||unit.stackId===state.activeStack);
   const confirmingMove=previousPoint&&previousPoint.x===selectedPoint.x&&previousPoint.y===selectedPoint.y;
-  if(contextualBattleAction(state,selectedPoint).enabled&&(!battleMove||battleOneClick()||confirmingMove)){quickBattleOrder(selectedPoint);return;}
+  const action=contextualBattleAction(state,selectedPoint);
+  if(action.enabled&&(!battleMove||battleOneClick()||confirmingMove)){quickBattleOrder(selectedPoint,action.hex,4,time);return;}
   pointer(selectedPoint,0);renderBattlePanel();controls();}
  scene.addEventListener('pointerdown',event=>{event.preventDefault();if(verticalActive())paintPortraitBattle();if(state.mode==='battle'&&dualBattle.active&&state.battleCamera?.active)return;if(!sameTouchGeometry(scene,paintedGeometry))return;const local=localPointer(scene,event);if(!local)return;scene.setPointerCapture(event.pointerId);pointers.set(event.pointerId,{x:local.x,y:local.y});if(pointers.size===2){const [a,b]=[...pointers.values()];initialDistance=Math.hypot(a.x-b.x,a.y-b.y);gesture=null;return;}gesture={startX:local.x,startY:local.y,x:local.x,y:local.y,time:Date.now(),moved:false,geometry:touchGeometry(scene)};});
  scene.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId))return;if(!sameTouchGeometry(scene,paintedGeometry)){resetGestures();return;}const local=localPointer(scene,event);if(!local)return;pointers.set(event.pointerId,{x:local.x,y:local.y});if(pointers.size===2){if(state.mode==='battle')return;const [a,b]=[...pointers.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);if(initialDistance>0)zoom=Math.max(.5,Math.min(4,zoom*distance/initialDistance));initialDistance=distance;return;}if(verticalActive()){if(gesture)gesture.moved ||= Math.hypot(local.x-gesture.startX,local.y-gesture.startY)>9;return;}if(!gesture||!layout)return;const dx=local.x-gesture.x,dy=local.y-gesture.y;gesture.moved ||= Math.hypot(local.x-gesture.startX,local.y-gesture.startY)>9;gesture.x=local.x;gesture.y=local.y;if(gesture.moved){if(state.mode==='map')(()=>{const d=mapDrag(dx,dy,layout.scale);mapPan.add(d.x,d.y);})();else if((state.mode!=='town'||!townWhole)&&(state.mode!=='battle'||(!state.battleCamera?.active&&(dualBattle.active||nativeBattleClose(scene.clientWidth,scene.clientHeight,battleView))))){focus={x:(focus?.x??layout.x+layout.w/2)-dx/layout.scale,y:(focus?.y??layout.y+layout.h/2)-dy/layout.scale};if(state.mode==='battle'){battleCamera={...focus};director.explore(focus);}}}});
