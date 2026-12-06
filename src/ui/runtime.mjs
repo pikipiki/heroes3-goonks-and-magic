@@ -96,15 +96,15 @@ const adapterClasses=value=>[...new Set(String(value||'').split(/\s+/).filter(na
 // Legacy adapters decorate buttons after mounting. Keep those classes in the
 // React props too: a MUI focus/ripple update must not remove their layout and
 // move the touch target between pointerdown and pointerup.
-function NativeButton({component:Component,props,children}){
- const [classes,setClasses]=useState(adapterClasses(props.className)),current=useRef(classes),nodeRef=useRef(null),base=useRef(adapterClasses(props.className));
+function NativeButton({component:Component,props:{disabled,...attributes},children,tooltip}){
+ const [classes,setClasses]=useState(adapterClasses(attributes.className)),current=useRef(classes),nodeRef=useRef(null),base=useRef(adapterClasses(attributes.className));
  const ref=useCallback(node=>{nodeRef.current=node;if(!node)return;
   Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{const next=adapterClasses(value);if(next===current.current)return;current.current=next;flushSync(()=>setClasses(next));}});
  },[]);
- useLayoutEffect(()=>{const next=adapterClasses(props.className);if(next!==base.current){const old=new Set(base.current.split(' ')),extras=current.current.split(' ').filter(value=>value&&!old.has(value));base.current=next;const combined=adapterClasses(next+' '+extras.join(' '));current.current=combined;setClasses(combined);}},[props.className]);
- useLayoutEffect(()=>{if(nodeRef.current){nodeRef.current.disabled=!!props.disabled;nodeRef.current.classList.toggle('Mui-disabled',!!props.disabled);}},[props.disabled]);
- const {disabled,...attributes}=props;
- return h(Component,{...attributes,className:classes,ref},...children);
+ useLayoutEffect(()=>{const next=adapterClasses(attributes.className);if(next!==base.current){const old=new Set(base.current.split(' ')),extras=current.current.split(' ').filter(value=>value&&!old.has(value));base.current=next;const combined=adapterClasses(next+' '+extras.join(' '));current.current=combined;setClasses(combined);}},[attributes.className]);
+ useLayoutEffect(()=>{if(nodeRef.current){nodeRef.current.disabled=!!disabled;nodeRef.current.classList.toggle('Mui-disabled',!!disabled);}},[disabled]);
+ const button=h(Component,{'aria-describedby':undefined,...attributes,className:classes,ref},...children);
+ return tooltip?h(Tooltip,{title:tooltip,describeChild:true},button):button;
 }
 // Shared navigation primitives retain native game click commands.
 function NativeTabs({props,items}){
@@ -167,7 +167,7 @@ function element(node,index){if(node.nodeType===3)return node.textContent;if(nod
  if(node.hasAttribute('data-ui-stepper'))return h(NativeStepper,{key:props.key,props,items:[...node.children]});
  if(node.tagName==='DETAILS'){const summary=node.querySelector(':scope>summary');return h(NativeAccordion,{key:props.key,props,summary,content:[...node.childNodes].filter(child=>child!==summary)});}
  const choice=node.tagName==='LABEL'&&node.querySelector(':scope>input[type=radio],:scope>input[type=checkbox]');if(choice)return h(ChoiceField,{key:props.key,input:propsFor(choice),labelProps:props,label:[...node.childNodes].filter(child=>child!==choice).map(element)});
- const children=[...node.childNodes].map(element);if(node.tagName==='BUTTON'){const icon=/^[✕×✖−+☰▶■]$/u.test(node.textContent.trim())&&!!node.getAttribute('aria-label');props['data-mui-component']=icon?'IconButton':'Button';props.variant=node.classList.contains('primary')||node.dataset.uiVariant==='filled'?'contained':'outlined';if(icon)delete props.variant;const control=h(NativeButton,{key:props.key,component:icon?IconButton:Button,props,children});return node.matches('[data-exchange-slot]')?h(Tooltip,{key:props.key,title:props['aria-label']||node.textContent.trim(),describeChild:true},control):control;}
+ const children=[...node.childNodes].map(element);if(node.tagName==='BUTTON'){const icon=/^[✕×✖−+☰▶■]$/u.test(node.textContent.trim())&&!!node.getAttribute('aria-label');props['data-mui-component']=icon?'IconButton':'Button';props.variant=node.classList.contains('primary')||node.dataset.uiVariant==='filled'?'contained':'outlined';if(icon)delete props.variant;const tooltip=node.matches('[data-exchange-slot]')?(props['aria-label']||node.textContent.trim()):undefined;return h(NativeButton,{key:props.key,component:icon?IconButton:Button,props,children,tooltip});}
  if(node.matches('.ui-form-stack'))return h(Stack,{...props,component:node.localName,spacing:2,useFlexGap:true},...children);
  if(node.matches('.map-movement-settings,.battle-view-setting'))return h(Stack,{...props,component:node.localName,spacing:1,useFlexGap:true,className:((props.className||'')+' ui-form-section')},...children);
  if(node.tagName==='HEADER')return h(Toolbar,{...props,component:'header',disableGutters:true,variant:'dense'},...children);

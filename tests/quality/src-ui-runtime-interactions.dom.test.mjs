@@ -109,21 +109,55 @@ it('passes the chosen option from the real MUI list to the native select adapter
   expect(onChange).toHaveBeenCalledExactlyOnceWith('tower')
 })
 
-it('keeps the exchange slot named by its text when native markup omits an aria-label', () => {
-  const host = document.createElement('div')
-  document.body.append(host)
-  renderMarkup(host, '<button data-exchange-slot="0">Pikemen</button>')
-  const slot = host.querySelector('button')
-  const selectTroop = vi.fn()
-  slot.addEventListener('click', selectTroop)
+it.each([
+  { attributes: '', description: 'Pikemen', describedBy: null },
+  {
+    attributes: 'aria-label="Orrin, Pikemen" aria-describedby="instructions"',
+    description: 'Orrin, Pikemen',
+    describedBy: 'instructions',
+  },
+])(
+  'shows the exchange tooltip $description and preserves the native button',
+  async ({ attributes, description, describedBy }) => {
+    vi.useFakeTimers()
+    const host = document.createElement('div')
+    document.body.append(host)
+    renderMarkup(
+      host,
+      `<button data-exchange-slot="0" ${attributes}>Pikemen</button><p id="instructions">Select a troop to transfer</p>`,
+    )
+    const slot = host.querySelector('button')
+    const selectTroop = vi.fn()
+    slot.addEventListener('click', selectTroop)
 
-  expect(slot.textContent).toBe('Pikemen')
-  expect(slot.getAttribute('data-mui-component')).toBe('Button')
-  slot.focus()
-  expect(document.activeElement).toBe(slot)
-  act(() => slot.click())
-  expect(selectTroop).toHaveBeenCalledOnce()
-})
+    try {
+      expect(slot.textContent).toBe('Pikemen')
+      expect(slot.getAttribute('data-mui-component')).toBe('Button')
+      act(() => slot.focus())
+      act(() =>
+        slot.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })),
+      )
+      await act(() => vi.advanceTimersByTimeAsync(200))
+      const tip = document.querySelector('[role="tooltip"]')
+      expect(tip?.textContent).toBe(description)
+      expect(slot.getAttribute('aria-describedby')).toBe(describedBy)
+      expect(document.activeElement).toBe(slot)
+      act(() =>
+        slot.dispatchEvent(
+          new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }),
+        ),
+      )
+      await act(() => vi.advanceTimersByTimeAsync(300))
+      expect(document.querySelector('[role="tooltip"]')).toBeNull()
+      expect(document.activeElement).toBe(slot)
+      act(() => slot.click())
+      expect(selectTroop).toHaveBeenCalledOnce()
+    } finally {
+      disposeMaterialRoot(host)
+      vi.useRealTimers()
+    }
+  },
+)
 
 it('keeps the original native listener after a stable button style and state update', () => {
   const host = document.createElement('div')

@@ -56,7 +56,7 @@
     "tests/era-creature-prices.test.mjs": "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2",
     "src/ui/components.mjs": "b2094fb642525c7da3de24767d29c556af20b7ac1e85d1d3955394794e4eaac7",
     "src/ui/radar-runtime.mjs": "47bf73dd0e5685edce635822854d050e49b8347e0aee72a70ea5c1ab1c4e69c1",
-    "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e",
+    "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d",
     "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
     "web/creature-presentation.mjs": "3df5f064094f4d2a46f1d00b9fedb7d410e791628aa75289599c3c84f906eb18",
     "web/lobby-choices.css": "e6ee58bc3caad2ff14fa49a0004917742d09ba8d1ff98d1f7524393ba3dd6420",
@@ -1641,6 +1641,23 @@
     ],
     "visualComparisons": 80,
     "visualDifferencesOverTolerance": 0,
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=rogue-ambush BANNER_FIGHT=1",
+      "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d",
+      "resultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+      "matchesPreviousResult": true,
+      "passed": true
+    }
+  },
+  "exchangeTooltipRuntimeRevalidation": {
+    "scope": "Restored Material UI exchange tooltips and guarded late hosted socket opening. Original engine and gameplay reports retained.",
+    "previousBindings": {
+      "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e"
+    },
+    "sourceBindings": {
+      "src/ui/runtime.mjs": "33009587d1dea0ee06f291700cb6dabc1787a9f7ca2fd32c93ad721da4080c1d"
+    },
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=rogue-ambush BANNER_FIGHT=1",

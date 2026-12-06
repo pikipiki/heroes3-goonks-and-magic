@@ -30,7 +30,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('keeps a confirmed hosted session when a stale socket callback arrives', async () => {
+it('keeps a confirmed hosted session when stale socket callbacks arrive', async () => {
   vi.useFakeTimers()
   installDomStubs()
   const endpoint = 'http://127.0.0.1:8780/relay'
@@ -61,7 +61,7 @@ it('keeps a confirmed hosted session when a stale socket callback arrives', asyn
   await flushAsync()
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
-  const { error: lateSocketError } = listeners
+  const { open: lateSocketOpen, error: lateSocketError } = listeners
   listeners.open()
   dispatchEngineState({ mode: 'connecting' })
   expect(mounted.onJoining).not.toHaveBeenCalled()
@@ -72,9 +72,13 @@ it('keeps a confirmed hosted session when a stale socket callback arrives', asyn
   expect(runtime.websocket.subprotocol).toBe('binary')
 
   runtime.websocket.url = 'ws://next-session'
+  runtime.websocket.subprotocol = 'next-session'
+  lateSocketOpen()
   lateSocketError()
+  expect(mounted.container.querySelector('.hosted-match-loading')).toBeNull()
   await flushAsync(90_000)
   expect(runtime.websocket.url).toBe('ws://next-session')
+  expect(runtime.websocket.subprotocol).toBe('next-session')
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(mounted.onJoining).toHaveBeenCalledOnce()
 })

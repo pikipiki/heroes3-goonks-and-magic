@@ -62,6 +62,62 @@ it('keeps the split quantity within the source army limit with a destination sel
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 4, 1)
 })
 
+it('waits for the requested destination count when a split joins an existing stack', () => {
+  const state = heroExchangeState()
+  const { click, command, exchange, select, slot } = mountExchange(state)
+  const confirm = '[data-exchange-confirm]'
+  click('[data-exchange-tab="troops"]')
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  click('.exchange-actions-menu [data-exchange-split]')
+  slot(1, 0).click()
+  click('[data-exchange-qty-delta="1"]')
+  click(confirm)
+  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
+
+  const partial = structuredClone(state)
+  const [sender, receiver] = partial.heroExchange.heroes
+  sender.army.slots[0].count = 5
+  receiver.army.slots[0].count = 3
+  exchange.update(partial)
+  expect(select(confirm).disabled).toBe(true)
+  expect(select('.exchange-summary').textContent).not.toContain(
+    'Transfert terminé.',
+  )
+  click(confirm)
+  expect(command).toHaveBeenCalledOnce()
+
+  const acknowledged = structuredClone(partial)
+  acknowledged.heroExchange.heroes[0].army.slots[0].count = 4
+  acknowledged.heroExchange.heroes[1].army.slots[0].count = 4
+  exchange.update(acknowledged)
+  expect(select(confirm)).toBeNull()
+  expect(select('.exchange-summary').textContent).toContain(
+    'Transfert terminé.',
+  )
+})
+
+it('retains inspection but drops dismissal when the selected army stops belonging to the player', () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const { click, command, exchange, select, slot } = mountExchange(state)
+  slot(0, 0).click()
+  click('[data-exchange-actions]')
+  const dismiss = '.exchange-actions-menu [data-exchange-dismiss]'
+  const details = '.exchange-actions-menu [data-exchange-details]'
+  expect(select(dismiss)).not.toBeNull()
+  expect(select(details)).not.toBeNull()
+
+  const readOnly = structuredClone(state)
+  readOnly.heroExchange.heroes[0].owned = false
+  exchange.update(readOnly)
+  expect(slot(0, 0).getAttribute('aria-pressed')).toBe('true')
+  click('[data-exchange-actions]')
+  expect(select(dismiss)).toBeNull()
+  expect(select('.exchange-actions-menu [data-exchange-split]')).toBeNull()
+  click(details)
+  expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
+})
+
 it.each([
   { view: 'hero exchange', troopsOnly: false, closeCommand: 93 },
   { view: 'army arrangement', troopsOnly: true, closeCommand: 1 },

@@ -61,6 +61,7 @@ function connectHostedMatch(runtime, destination, token, onLoading, trace) {
     try {
       window.addEventListener('goonk-state', update);
       sockets.on('open', () => {
+        if (finished) return;
         opened = true;
         restoreSettings();
         timeLimit(90000);
