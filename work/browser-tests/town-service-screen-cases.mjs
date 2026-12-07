@@ -101,9 +101,10 @@ export async function showTownArmyScreen(page, screen) {
   if (screen === 'town-army-split') {
     const troop = panel.locator('[data-army="1"][data-slot="0"]')
     await troop.tap()
-    await panel.locator('.army-split-toggle').tap()
+    const splitToggle = panel.locator('#army-split')
+    await splitToggle.press('Space')
     assert.equal(await troop.getAttribute('aria-pressed'), 'true')
-    assert(await panel.locator('#army-split').isChecked())
+    assert(await splitToggle.isChecked())
     assert.equal(
       await panel
         .locator('.army-transfer-tools input[type=number]')

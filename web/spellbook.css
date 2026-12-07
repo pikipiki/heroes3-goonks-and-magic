@@ -24,7 +24,7 @@ html.goonk-mobile #mobile-app[data-mode=spellbook]{grid-template-columns:minmax(
 #mobile-app .mobile-spellbook [data-reuse]{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:44px;padding:1px 6px;overflow:hidden}
 .mobile-spellbook [data-reuse]>span{display:grid;min-width:0;text-align:left}
 .mobile-spellbook [data-reuse] small{font-size:var(--ui-type-micro);line-height:1.15}
-.mobile-spellbook [data-reuse] strong{font-size:var(--ui-type-body2);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mobile-spellbook [data-reuse] strong{font-size:var(--ui-type-body2);line-height:1.2;white-space:normal;overflow-wrap:normal;word-break:normal}
 .mobile-spellbook .last-spell-icon{width:33px;height:33px;object-fit:contain;flex:0 0 33px}
 .mobile-spellbook .spell-contexts,.mobile-spellbook .spell-schools{display:grid;gap:3px;min-width:0}
 .mobile-spellbook .spell-contexts{grid-area:contexts;grid-template-columns:repeat(2,minmax(0,1fr))}
