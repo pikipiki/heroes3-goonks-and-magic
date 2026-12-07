@@ -172,6 +172,7 @@ export const coveredModules = [
   'web/offline-release.mjs',
   'web/online-lobby.mjs',
   'web/online-login.mjs',
+  'web/online-room-entry.mjs',
   'web/progression-choices.mjs',
   'web/recruitment-batch.mjs',
   'web/recruitment-families.mjs',

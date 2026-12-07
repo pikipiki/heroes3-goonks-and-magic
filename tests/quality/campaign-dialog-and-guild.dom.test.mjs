@@ -237,6 +237,7 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
     primaryIcons: [1, 2, 3, 4],
   })
   panel.querySelector('[data-guild-view="intelligence"]').click()
+  expect(panel.querySelector('[data-guild-radar]')).toBeNull()
   const playerSelect = panel.querySelector('[data-guild-player]')
   playerSelect.value = '99'
   playerSelect.dispatchEvent(new Event('change', { bubbles: true }))
@@ -283,7 +284,8 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
   panel
     .querySelector('[data-guild-compare]')
     .dispatchEvent(new Event('change', { bubbles: true }))
-  panel.querySelector('[data-guild-radar]').remove()
+  expect(panel.querySelector('[data-guild-radar]')).toBeNull()
+  panel.querySelector('.guild-radar-summary').remove()
   panel.querySelector('[data-guild-view="radar"]').click()
 })
 

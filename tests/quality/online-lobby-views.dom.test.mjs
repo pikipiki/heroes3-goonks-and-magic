@@ -28,6 +28,8 @@ function setupOnlineLobby(language = 'en') {
     _vcmiOnlineRoomAction: roomAction,
   }
   const lobby = createOnlineLobby(root, command)
+  expect(root.querySelector('.online-lobby')).toBeNull()
+  lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const panel = root.querySelector('.online-lobby')
   return { root, panel, lobby, command, roomAction, malloc, free }
 }
@@ -77,11 +79,12 @@ it.each([
 
 it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', () => {
   vi.useFakeTimers()
-  const { panel, lobby, command, roomAction, malloc, free } =
+  const { root, panel, lobby, command, roomAction, malloc, free } =
     setupOnlineLobby('en')
 
   lobby.update({ mode: 'map' })
   expect(lobby.active).toBe(false)
+  expect(root.querySelector('.online-lobby')).toBeNull()
 
   lobby.update({
     mode: 'online-lobby',
@@ -108,10 +111,16 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
   panel.querySelector('[data-room-id="pub-1"]').click()
   window.Module._vcmiOnlineRoomAction = savedAction
 
+  const create = panel.querySelector('[data-room-action="create"]')
   panel.querySelector('[data-room-action="classic"]').click()
   expect(lobby.classic).toBe(true)
+  expect(root.querySelector('.online-lobby')).toBeNull()
+  expect(root.hasAttribute('data-mobile-online')).toBe(false)
+  create.click()
+  expect(command).not.toHaveBeenCalled()
   lobby.show()
   expect(lobby.classic).toBe(false)
+  expect(root.querySelector('.online-lobby')).toBe(panel)
 
   panel.querySelector('[data-room-action="back"]').click()
   panel.querySelector('[data-room-action="create"]').click()
@@ -172,7 +181,7 @@ it('configures create-room options, handles busy states and sends invite searche
     onlinePage: 'create',
     onlineCreating: true,
   })
-  expect(panel.querySelector('[data-room-action="classic"]').hidden).toBe(true)
+  expect(panel.querySelector('[data-room-action="classic"]')).toBeNull()
 
   lobby.update({
     mode: 'online-lobby',
@@ -188,13 +197,13 @@ it('configures create-room options, handles busy states and sends invite searche
   panel.querySelector('[data-room-action="invite"]').click()
   const search = panel.querySelector('[data-online-player-search]')
   search.value = 'char'
-  search.dispatchEvent(new Event('input'))
+  search.dispatchEvent(new Event('input', { bubbles: true }))
   expect(panel.querySelector('[data-no-players]')).toBeNull()
   panel.querySelector('[data-room-id="u2"]').click()
   expect(roomAction).toHaveBeenCalledWith(1, 16, 2)
   expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
   search.value = 'zzz'
-  search.dispatchEvent(new Event('input'))
+  search.dispatchEvent(new Event('input', { bubbles: true }))
   expect(panel.querySelector('[data-no-players]').textContent).toBe(
     'No matching players online.',
   )

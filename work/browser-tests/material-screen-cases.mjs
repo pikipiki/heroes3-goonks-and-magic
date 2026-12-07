@@ -1,6 +1,6 @@
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
-import { assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
+import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { assertCampaignClose, assertCampaignScreen, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
@@ -150,6 +150,7 @@ export async function assertSupplementalScreen(page, screen, language) {
 
 export async function assertScreenReceipt(page, entry) {
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
+  if (entry[0] === 'online-create') await assertOnlineLobbyRemount(page, stateFor(entry))
   if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
 }
 

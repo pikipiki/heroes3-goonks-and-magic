@@ -59,3 +59,47 @@ export async function assertOnlineNotice(page, screen, language) {
   await search.blur()
   assert.equal(await lobby.locator('[data-room-id=guest]').isVisible(), false)
 }
+
+export async function assertOnlineLobbyRemount(page, screenState) {
+  const lobby = page.locator('.online-lobby')
+  const fourPlayers = lobby.locator(
+    '[data-room-action=limit][data-room-id="4"]',
+  )
+  await fourPlayers.tap()
+  assert.equal(await fourPlayers.getAttribute('aria-pressed'), 'true')
+  for (const previousView of ['classic', 'map']) {
+    const previousConfirm = await lobby
+      .locator('[data-room-action=confirm-room]')
+      .elementHandle()
+    assert(previousConfirm)
+    const orders = await page.evaluate(() => calls.length)
+    if (previousView === 'classic') {
+      const classic = lobby.locator('[data-room-action=classic]')
+      if (!(await classic.isVisible()))
+        await lobby.locator('.ui-overflow-trigger').tap()
+      await classic.tap()
+    } else await publishOnlineState(page, { mode: 'map' })
+
+    await lobby.waitFor({ state: 'detached' })
+    await previousConfirm.evaluate((button) => button.click())
+    assert.equal(await page.evaluate(() => calls.length), orders)
+    await previousConfirm.dispose()
+    await publishOnlineState(page, screenState)
+    if (previousView === 'classic') {
+      assert.equal(await lobby.count(), 0)
+      await page.locator('.mobile-nav [data-ui=online-mobile]').tap()
+      assert.equal(await fourPlayers.getAttribute('aria-pressed'), 'true')
+    } else {
+      assert.equal(await fourPlayers.getAttribute('aria-pressed'), 'false')
+    }
+    assert.equal(await lobby.count(), 1)
+  }
+}
+
+async function publishOnlineState(page, detail) {
+  await page.evaluate(
+    (snapshot) =>
+      dispatchEvent(new CustomEvent('goonk-state', { detail: snapshot })),
+    detail,
+  )
+}

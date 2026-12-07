@@ -62,6 +62,7 @@ const mobileScreens = [
   'thieves-rankings',
   'thieves-profiles',
   'thieves-radar',
+  'thieves-radar-limited',
   'weekly-roster-map',
   'weekly-roster-town',
   'town-army-garrison',

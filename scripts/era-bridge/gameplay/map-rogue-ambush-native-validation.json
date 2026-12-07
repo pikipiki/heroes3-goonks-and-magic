@@ -64,8 +64,8 @@
     "web/lobby-options.mjs": "3eae8b2e45ca16a109f950081b87d1e07365a74da66d9f72d3ed5ecf165a84a2",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
     "web/recruitment-view.css": "a4858d59a0ce601872defc1cd8d2726ad5f292f68c13e73d4b8dc9cec389bfaa",
-    "web/thieves-guild-view.mjs": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
-    "web/thieves-guild.css": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
+    "web/thieves-guild-view.mjs": "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098",
+    "web/thieves-guild.css": "f698f65a1bad75264f425d7eecf1ecd95a158072fbc458119516eebba5293eb2",
     "web/town-building-menu.mjs": "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6",
     "web/town-building-summary.mjs": "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e",
     "web/ui/action-dock.mjs": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
@@ -2236,5 +2236,21 @@
       "passed": true,
       "engineSha256": "c7cbb427abcc639a704f0bb379c1681383a65c92a879c682abe42babda8df33d"
     }
+  },
+  "thievesRadarUnmountRevalidation": {
+    "date": "2026-12-07",
+    "sources": {
+      "web/thieves-guild-view.mjs": {
+        "previousSha256": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
+        "sha256": "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098"
+      },
+      "web/thieves-guild.css": {
+        "previousSha256": "f8dcb8e2aea8aac0d3d3a1a5e20eaa8b5f2c2b1c8aa01e2d9fa560779797f86a",
+        "sha256": "f698f65a1bad75264f425d7eecf1ecd95a158072fbc458119516eebba5293eb2"
+      }
+    },
+    "nativeResultSha256": "c7e4d207ca5ccce711df8ccc9eef9740c54c7f6e65f480254b78b11f5b077d8b",
+    "visualPairs": 128,
+    "result": "The radar is detached when its tab closes or has fewer than three known rankings. The strict ERA replay preserves the previous result."
   }
 }

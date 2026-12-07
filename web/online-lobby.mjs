@@ -1,13 +1,11 @@
-import {createUIElement,useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {createUIElement,useScreenComponents,renderMarkup,restoreMovedActions,escapeUI as escape} from './ui/material-components.mjs';
+import {onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle} from './online-room-entry.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {isVisibleScenario,scenarioTitle} from './scenario-title.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {scenarioDetails} from './scenario-details.mjs';
 import {mountScenarioFilters} from './scenario-filters.mjs';
 
-const escape = value => String(value ?? '').replace(/[&<>"']/g, character => (
-  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]
-));
 const turnLimits = [0, 1, 2, 3, 5, 10];
 
 function sendRoomAction(action, id) {
@@ -26,28 +24,44 @@ function sendRoomAction(action, id) {
 
 export function createOnlineLobby(root, command) {
   const panel = document.createElement('section');
-  panel.className = 'online-lobby';useScreenComponents(panel);
+  panel.className = 'online-lobby';
   // This panel renders both languages itself; player and scenario names are literal.
   panel.setAttribute('translate', 'no');
-  panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'online-lobby-title');
-  renderMarkup(panel,'<header><div><h2 id="online-lobby-title"></h2><p data-online-account></p></div><button type="button" data-room-action="classic"></button></header><div class="online-lobby-body"></div><footer class="online-lobby-actions"></footer>');
-  root.querySelector('.mobile-play').append(panel);
-  const header = panel.querySelector('header');
-  const classic = panel.querySelector('[data-room-action=classic]');
-  const body = panel.querySelector('.online-lobby-body');
-  const footer = document.createElement('div');footer.className='ui-action-group';panel.querySelector('footer').append(footer);
-  const title = panel.querySelector('h2');
-  const account = panel.querySelector('[data-online-account]');
+  const play = root.querySelector('.mobile-play');
+  let header, classic, body, footer, title, account;
+  let scrollTop = 0;
+
+  function mountPanel() {
+    play.append(panel);
+    renderMarkup(panel, '<header><div><h2 id="online-lobby-title"></h2><p data-online-account></p></div></header><div class="online-lobby-body"></div><footer class="online-lobby-actions"></footer>');
+    header = panel.querySelector('header');
+    body = panel.querySelector('.online-lobby-body');
+    footer = document.createElement('div');
+    footer.className = 'ui-action-group';
+    panel.querySelector('footer').append(footer);
+    title = header.querySelector('h2');
+    account = header.querySelector('[data-online-account]');
+  }
+
+  function unmountPanel() {
+    scrollTop = body.scrollTop;
+    updateClose(false, false);
+    renderMarkup(panel, '');
+    panel.remove();
+    header = classic = body = footer = title = account = scenarioFilters = undefined;
+  }
   let closeButton;
   let state = {}, page = '', classicMode = false, sending = '', pendingTimer;
   let limit = 2, privateRoom = true, loadGame = false, roomView = '', pendingScenario;
   const requested = new Map();
   const t = (english, french) => getLanguage() === 'fr' ? french : english;
-  const button = (label, action, {primary = false, disabled = false, pressed, id, details} = {}) =>
-    `<button type="button" data-room-action="${action}"${id ? ` data-room-id="${escape(id)}"` : ''}${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${details ? `<span class="lobby-choice-name">${escape(label)}</span><small class="online-scenario-details">${escape(details)}</small>` : escape(label)}</button>`;
   const write = (element, html) => {
     if (element.dataset.markup !== html) {
+      if (element === footer && classic) {
+        restoreMovedActions(footer);
+        header.insertBefore(classic, closeButton);
+      }
       element.dataset.markup = html;
       renderMarkup(element,html);
     }
@@ -69,11 +83,20 @@ export function createOnlineLobby(root, command) {
     closeButton.setAttribute('aria-label', t('Close', 'Fermer'));
     closeButton.disabled = disabled;
   }
-  const roomList = (rooms, invited) => rooms.map(room => button(
-    `${invited ? t('Invitation from ', 'Invitation de ') : ''}${room.host} · ${room.name || t('New game', 'Nouvelle partie')} · ${room.size}/${room.limit}`,
-    'preview', {id: room.id, primary: invited}
-  )).join('');
-
+  function updateClassic(visible) {
+    if (!visible) {
+      classic?.remove();
+      classic = undefined;
+      return;
+    }
+    if (!classic) {
+      classic = createUIElement('button');
+      classic.type = 'button';
+      classic.dataset.roomAction = 'classic';
+      header.insertBefore(classic, closeButton);
+    }
+    classic.textContent = t('Classic view', 'Vue classique');
+  }
   function updateNotice(parent, attribute, message) {
     let slot = parent.querySelector(':scope > .online-lobby__notice');
     if (!message) {
@@ -124,46 +147,28 @@ export function createOnlineLobby(root, command) {
   }
 
   function render() {
-    panel.hidden = !page || classicMode;
-    root.toggleAttribute('data-mobile-online', !panel.hidden);
+    const active = Boolean(page) && !classicMode;
+    root.toggleAttribute('data-mobile-online', active);
+    const mounted = panel.parentElement === play;
+    if (!active) {
+      if (mounted) unmountPanel();
+      return;
+    }
+    if (!mounted) mountPanel();
     const view = page === 'match' && roomView ? roomView : page;
-    updateClose(!panel.hidden && view !== 'invite' && view !== 'scenario', view === 'create' && Boolean(state.onlineCreating || sending));
-    if (panel.hidden) return;
+    updateClose(view !== 'invite' && view !== 'scenario', view === 'create' && Boolean(state.onlineCreating || sending));
     panel.dataset.onlineView = view;
-    title.textContent = {
-      browser: t('Rooms and invitations', 'Salons et invitations'), create: t('Create a room', 'Créer un salon'),
-      preview: t('Join a room', 'Rejoindre un salon'), match: t('Your room', 'Ton salon'),
-      invite: t('Invite players', 'Inviter des joueurs'), scenario: t('Choose a scenario', 'Choisir un scénario')
-    }[view];
+    title.textContent = onlineRoomTitle(view, t);
     account.textContent = state.onlineAccount || '';
-    classic.textContent = t('Classic view', 'Vue classique');
-    classic.hidden = view === 'invite' || view === 'scenario' || !!sending || !!state.onlineCreating;
-    if (view === 'browser') {
-      const invitations = state.onlineInvites || [];
-      const rooms = state.onlineRooms || [];
-      write(body, `<section><h3>${t('Invitations', 'Invitations')}</h3><div class="online-list">${roomList(invitations, true) || `<p>${t('Invitations from your friends will appear here.', 'Les invitations de tes amis apparaîtront ici.')}</p>`}</div></section>
-        <section><h3>${t('Public rooms', 'Salons publics')}</h3><div class="online-list">${roomList(rooms, false) || `<p>${t('No public rooms available.', 'Aucun salon public disponible.')}</p>`}</div></section>`);
-      write(footer, button(t('Create game', 'Créer une partie'), 'create', {primary: true}));
-    } else if (view === 'create') {
-      const busy = state.onlineCreating || !!sending;
-      write(body, `<section><h3>${t('Players, including you', 'Joueurs, toi compris')}</h3><div class="online-player-count">${Array.from({length:7}, (_, index) => button(index + 2, 'limit', {pressed:limit === index + 2, disabled:busy, id:String(index + 2)})).join('')}</div></section>
-        <section><h3>${t('Room access', 'Accès au salon')}</h3><div class="online-pair">${button(t('Private', 'Privé'), 'private', {pressed:privateRoom, disabled:busy})}${button(t('Public', 'Public'), 'public', {pressed:!privateRoom, disabled:busy})}</div></section>
-        <section><h3>${t('Game mode', 'Mode de jeu')}</h3><div class="online-pair">${button(t('New game', 'Nouvelle partie'), 'new', {pressed:!loadGame, disabled:busy})}${button(t('Load game', 'Charger une partie'), 'load', {pressed:loadGame, disabled:busy})}</div></section>`);
-      write(footer, button(
-        busy ? t('Creating room…', 'Création du salon…') : t('Create room', 'Créer le salon'),
-        'confirm-room', {primary:true, disabled:busy}
-      ));
-    } else if (view === 'preview') {
-      const room = state.onlinePreview;
-      write(body, `<section><h3>${escape(room?.name || room?.host || '')}</h3><p>${escape(room ? `${room.host} · ${room.size}/${room.limit}` : '')}</p><p role="status">${escape(state.onlineJoinError || t('Ready to join.', 'Tu peux rejoindre le salon.'))}</p></section>`);
-      write(footer, button(sending ? t('Joining…', 'Connexion…') : t('Join room', 'Rejoindre'), 'join', {
-        primary:true, disabled:!!sending || !!state.onlineJoinError || !room
-      }));
+    updateClassic(view !== 'invite' && view !== 'scenario' && !sending && !state.onlineCreating);
+    if (['browser','create','preview'].includes(view)) {
+      const markup = onlineRoomEntryMarkup(view, {state, translate:t, sending, limit, privateRoom, loadGame});
+      write(body, markup.body);
+      write(footer, markup.footer);
     } else if (view === 'invite') {
       if (!body.querySelector('[data-online-player-search]')) {
         write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
           <div class="online-list" data-online-players></div></section>`);
-        body.querySelector('input').addEventListener('input', filterPlayers);
       }
       const list = body.querySelector('[data-online-players]');
       const candidates = (state.onlineInviteCandidates || []).filter(player => !state.onlinePlayers?.includes(player.name));
@@ -204,6 +209,10 @@ export function createOnlineLobby(root, command) {
         'start', {primary:true, disabled:!canStart || !!sending}
       ) : `<p>${t('Waiting for the host to start.', 'En attente du lancement par l’hôte.')}</p>`);
     }
+    if (!mounted) {
+      body.scrollTop = scrollTop;
+      useScreenComponents(panel);
+    }
   }
 
   function begin(action, ...args) {
@@ -224,7 +233,7 @@ export function createOnlineLobby(root, command) {
 
   panel.addEventListener('click', event => {
     const target = event.target.closest('[data-room-action]');
-    if (!target || target.disabled) return;
+    if (panel.parentElement !== play || !target || target.disabled) return;
     const {roomAction: action, roomId: id} = target.dataset;
     switch (action) {
       case 'classic': classicMode = true; render(); break;
@@ -253,12 +262,16 @@ export function createOnlineLobby(root, command) {
     }
   });
 
+  panel.addEventListener('input', event => {
+    if (event.target.matches('[data-online-player-search]')) filterPlayers();
+  });
+
   panel.addEventListener('change', event => {
     if (event.target.matches('[data-online-faction]')) command(37, Number(event.target.value));
     if (event.target.matches('[data-online-cheats]') && state.onlineHost && !state.onlineLoading) command(97, event.target.checked ? 1 : 0);
   });
   return {
-    get active() { return !panel.hidden; },
+    get active() { return panel.parentElement === play; },
     get classic() { return classicMode && !!page; },
     show() { classicMode = false; render(); },
     openScenarios,
@@ -275,7 +288,8 @@ export function createOnlineLobby(root, command) {
         if (!newPage) classicMode = false;
         if (newPage === 'create') { limit = 2; privateRoom = true; loadGame = false; }
         page = newPage;
-        body.scrollTop = 0;
+        if (body) body.scrollTop = 0;
+        scrollTop = 0;
       }
       if (pendingScenario !== undefined && pendingScenario === next.onlineScenarioIndex) {
         clearTimeout(pendingTimer);

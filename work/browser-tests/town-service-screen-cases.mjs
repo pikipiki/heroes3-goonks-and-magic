@@ -31,6 +31,11 @@ const thievesGuild = {
   thievesGuild: { primaryIcons: [0, 1, 2, 3], players, rows },
 }
 
+const limitedIntelligence = {
+  ...thievesGuild,
+  thievesGuild: { ...thievesGuild.thievesGuild, rows: rows.slice(0, 2) },
+}
+
 const weeklyRecruits = Array.from({ length: 7 }, (_unused, tier) => ({
   count: 10 + tier,
   growth: 7 + tier,
@@ -76,6 +81,7 @@ export const townServiceScreenCases = [
   ['thieves-rankings', thievesGuild],
   ['thieves-profiles', thievesGuild, '[data-guild-view=intelligence]'],
   ['thieves-radar', thievesGuild, '[data-guild-view=radar]'],
+  ['thieves-radar-limited', limitedIntelligence, '[data-guild-view=radar]'],
   ['weekly-roster-map', { ...town, mode: 'map' }, '.mobile-calendar'],
   ['weekly-roster-town', town, '.mobile-calendar'],
   ['town-army-garrison', { ...armyTown, armies: [garrison] }],
@@ -123,6 +129,7 @@ export async function assertTownServiceScreen(page, screen) {
       'thieves-rankings': 'rankings',
       'thieves-profiles': 'intelligence',
       'thieves-radar': 'radar',
+      'thieves-radar-limited': 'radar',
     }
     assert.equal(
       await tabs
@@ -142,6 +149,15 @@ export async function assertTownServiceScreen(page, screen) {
     )
     if (screen === 'thieves-radar') {
       await page.locator('.guild-radar-chart svg').waitFor({ state: 'visible' })
+    }
+    if (screen === 'thieves-radar-limited') {
+      const chart = page.locator('.guild-radar-chart')
+      const facts = page.locator('.guild-radar-known-facts li')
+      assert.equal(await facts.count(), 2)
+      assert.equal(await chart.isVisible(), false)
+      if (process.env.UI_MATRIX_CAPTURE_SOURCE !== 'reference') {
+        assert.equal(await chart.count(), 0)
+      }
     }
   }
   if (screen.startsWith('weekly-roster-')) {

@@ -25,6 +25,7 @@ function setupMatchLobby(language = 'en') {
     _vcmiOnlineRoomAction: vi.fn(),
   }
   const lobby = createOnlineLobby(root, command)
+  lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const panel = root.querySelector('.online-lobby')
   return { panel, lobby, command }
 }
@@ -88,6 +89,10 @@ it('selects default preferred scenario, opens scenario picker and confirms map c
   lobby.update(settled)
   panel.querySelector('[data-room-action="scenario"]').click()
   expect(panel.dataset.onlineView).toBe('scenario')
+  const scenarioSearch = panel.querySelector('[data-online-scenario-search]')
+  scenarioSearch.value = 'Small'
+  scenarioSearch.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(panel.querySelector('[data-no-players]')).toBeNull()
   panel.querySelector('[data-room-id="1"]').click()
   expect(panel.dataset.onlineView).toBe('match')
 
@@ -180,6 +185,15 @@ it('handles match host/guest controls, fallback scenario selection, timer, cheat
   cheatsBox.dispatchEvent(new Event('change', { bubbles: true }))
   expect(command).toHaveBeenCalledWith(97, 0)
   expect(command).toHaveBeenCalledWith(97, 1)
+
+  panel.querySelector('[data-room-action="classic"]').click()
+  expect(panel.isConnected).toBe(false)
+  command.mockClear()
+  factionSelect.dispatchEvent(new Event('change', { bubbles: true }))
+  cheatsBox.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(command).not.toHaveBeenCalled()
+  lobby.show()
+  expect(panel.isConnected).toBe(true)
 
   panel.querySelector('[data-room-action="timer"]').click()
   expect(command).toHaveBeenCalledWith(79, 3)

@@ -3695,18 +3695,15 @@
   },
   "web/online-lobby.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 4
+      "count": 1
     },
     "goonk/no-set-timeout": {
       "count": 1
     },
     "id-length": {
-      "count": 5
+      "count": 4
     },
     "max-lines-per-function": {
-      "count": 2
-    },
-    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -3817,7 +3814,7 @@
   },
   "web/thieves-guild-view.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 4

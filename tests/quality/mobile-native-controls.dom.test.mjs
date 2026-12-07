@@ -50,20 +50,20 @@ it.each([
       onlineCanCreate: true,
       onlineAccount: 'Guest',
     }
-    const panel = application.querySelector('.online-lobby')
     try {
       sendState(browser, environment)
-      expect(panel.hidden).toBe(false)
+      const panel = application.querySelector('.online-lobby')
+      expect(panel.isConnected).toBe(true)
       expect(panel.querySelector('h2').textContent).toBe(heading)
 
       panel.querySelector('[data-room-action="classic"]').click()
       sendState(browser, environment)
-      expect(panel.hidden).toBe(true)
+      expect(application.querySelector('.online-lobby')).toBeNull()
       const mobileView = navigationButton('online-mobile')
       expect(mobileView.textContent).toBe(returnLabel)
       mobileView.click()
 
-      expect(panel.hidden).toBe(false)
+      expect(application.querySelector('.online-lobby')).toBe(panel)
       expect(panel.querySelector('[data-online-account]').textContent).toBe(
         'Guest',
       )

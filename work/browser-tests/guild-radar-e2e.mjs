@@ -27,15 +27,16 @@ for(const engine of [chromium,webkit]){
    assert.equal(await p.locator('[data-guild-series="0"]').innerText(),language==='fr'?'Rose':'Pink');
    await p.screenshot({path:`${output}/${engine.name()}-${language}-${viewport.width}x${viewport.height}.png`});
    await p.locator('[data-guild-view="rankings"]').click();
+   assert.equal(await p.locator('.guild-radar-chart').count(),0);
    assert.equal(await p.locator('.guild-rankings thead th').count(),9);
    assert(await p.locator('.guild-rankings').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
    assert.equal(await p.locator('.guild-rankings tbody tr').count(),9);
    await p.locator('[data-guild-view="intelligence"]').click();assert.match(await p.locator('.guild-profile').innerText(),/Catherine/);
-   await p.locator('[data-service-back]').click();await p.waitForFunction(()=>getComputedStyle(document.querySelector('.town-service[data-kind="thieves-guild"]')).display==='none');
+   await p.locator('[data-service-back]').click();await p.locator('.town-service[data-kind="thieves-guild"]').waitFor({state:'detached'});
   }
   await p.evaluate(()=>service.update({mode:'dialog',dialogKind:'thieves-guild',thievesGuild:{players:[{color:0},{color:1}],rows:[{label:'Gold',ranks:{0:1}},{label:'Heroes',ranks:{0:2}},{label:'Towns',ranks:{0:1}}]}}));
   await p.locator('[data-guild-view="radar"]').click();await p.locator('[data-guild-compare]').evaluate(e=>{e.value='1';e.dispatchEvent(new Event('change',{bubbles:true}));});
-  assert(await p.locator('.guild-radar-chart').isHidden());assert.equal(await p.locator('.guild-radar-known-facts li').count(),3,'Limited intelligence retains all available facts without inventing a radar');
+  assert.equal(await p.locator('.guild-radar-chart').count(),0);assert.equal(await p.locator('.guild-radar-known-facts li').count(),3,'Limited intelligence retains all available facts without inventing a radar');
   assert.deepEqual(errors,[]);console.log(`PASS ${engine.name()}: guild radar/table/details, 8 players, unknown ranks, portrait/landscape, close visibility`);
  }finally{await browser.close();}
 }

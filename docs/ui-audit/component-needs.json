@@ -1180,39 +1180,39 @@
         "copy",
         "feedback"
       ],
-      "sourceSHA256": "6ac3752d73940b3e3365f7ea48ea2104c991964fbb8848a65bfe075da1b34896",
+      "sourceSHA256": "027ddeef1bb7cafb9bcb6f836283282402bfa12a665f5a6d496f901644684e49",
       "evidence": [
         {
-          "line": 27,
+          "line": 25,
           "excerpt": "export function createOnlineLobby(root, command) {"
         },
         {
-          "line": 28,
+          "line": 26,
           "excerpt": "const panel = document.createElement('section');"
         },
         {
-          "line": 34,
-          "excerpt": "renderMarkup(panel,'<header><div><h2 id=\"online-lobby-title\"></h2><p data-online-account></p></div><button type=\"button\" data-room-action=\"classic\"></button></header><div class=\"on"
+          "line": 40,
+          "excerpt": "footer = document.createElement('div');"
         },
         {
-          "line": 39,
-          "excerpt": "const footer = document.createElement('div');footer.className='ui-action-group';panel.querySelector('footer').append(footer);"
-        },
-        {
-          "line": 48,
-          "excerpt": "`<button type=\"button\" data-room-action=\"${action}\"${id ? ` data-room-id=\"${escape(id)}\"` : ''}${pressed === undefined ? '' : ` aria-pressed=\"${pressed}\"`}${disabled ? ' disabled' "
-        },
-        {
-          "line": 84,
+          "line": 107,
           "excerpt": "slot = document.createElement('div');"
         },
         {
-          "line": 119,
+          "line": 142,
           "excerpt": "for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=im"
         },
         {
-          "line": 164,
+          "line": 170,
           "excerpt": "write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type=\"search\" data-online-player-search autocomplete=\"off\"></label>"
+        },
+        {
+          "line": 187,
+          "excerpt": "write(body, `<label>${t('Search maps', 'Chercher une carte')}<input type=\"search\" data-online-scenario-search></label>"
+        },
+        {
+          "line": 202,
+          "excerpt": "${state.onlineFactions?.length > 1 ? `<label>${t('Your castle', 'Ton château')}<select data-online-faction>${(state.onlineRandomFaction ? [{id:-1,name:t('Random','Aléatoire')}] : ["
         }
       ],
       "review": "source-reviewed"
@@ -1630,7 +1630,7 @@
         "hero",
         "feedback"
       ],
-      "sourceSHA256": "b2384439ce45fc7be5451d76513ce5c7738da0d95695a98329c7b13c1c1485dc",
+      "sourceSHA256": "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098",
       "evidence": [
         {
           "line": 10,
@@ -1641,11 +1641,15 @@
           "excerpt": "export function createThievesGuildView(panel){"
         },
         {
-          "line": 47,
+          "line": 37,
+          "excerpt": "const host=document.createElement('div');"
+        },
+        {
+          "line": 57,
           "excerpt": "const playerField=(compare=false)=>`<label class=\"guild-player-field\"><span class=\"guild-field-label\">${compare?t('Compare with','Comparer avec'):t('Kingdom to inspect','Royaume à "
         },
         {
-          "line": 51,
+          "line": 61,
           "excerpt": "renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+verticalTabsMarkup({class"
         }
       ],

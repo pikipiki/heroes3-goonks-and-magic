@@ -65,7 +65,6 @@ html.goonk-mobile #mobile-viewport #mobile-app .town-service[data-kind=thieves-g
 #mobile-viewport #mobile-app .guild-radar :is(.guild-radar-explanation,.guild-radar-status,.guild-radar-legend){font:var(--ui-font-label);margin:8px 0;color:var(--ui-on-surface)}
 #mobile-viewport #mobile-app .guild-radar-legend{white-space:normal}
 #mobile-viewport #mobile-app .guild-radar-chart{height:300px;width:100%;min-width:0}
-#mobile-viewport #mobile-app .guild-radar-chart[hidden]{display:none}
 #mobile-viewport #mobile-app .guild-radar-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 #mobile-viewport #mobile-app .guild-radar-legend [data-guild-series="0"]{color:#f8d575}
