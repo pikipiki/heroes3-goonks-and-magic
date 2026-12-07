@@ -17,9 +17,34 @@ async function waitForLoadingPhase(page, sessionState) {
     await Promise.all(
       Array.from(container.querySelectorAll('img'), (image) => image.decode()),
     )
-    container.getBoundingClientRect()
     await document.fonts.ready
+    const top = container.closest('.mobile-top')
+    delete top.dataset.matrixPosition
+    delete top.dataset.matrixStableFrames
   })
+  await page.waitForFunction(
+    () => {
+      const top = document.querySelector('#mobile-app > .mobile-top')
+      const status = document.querySelector('.mobile-loading-status')
+      if (!top || !status) return false
+      const boxes = [
+        top.getBoundingClientRect(),
+        status.getBoundingClientRect(),
+      ]
+      const position = boxes
+        .flatMap((box) => [box.x, box.y, box.width, box.height])
+        .join(',')
+      const stableFrames =
+        position === top.dataset.matrixPosition
+          ? Number(top.dataset.matrixStableFrames) + 1
+          : 0
+      top.dataset.matrixPosition = position
+      top.dataset.matrixStableFrames = String(stableFrames)
+      return stableFrames >= 6
+    },
+    undefined,
+    { timeout: 5000 },
+  )
 }
 
 export async function assertAdventureLoadingScreen(page, screen, language) {
