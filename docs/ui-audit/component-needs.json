@@ -2252,7 +2252,7 @@
         "confirm",
         "feedback"
       ],
-      "sourceSHA256": "67c508d7f83666f92ef7b07bf574cd508f7839ce82ec439120ed90ca3f22487f",
+      "sourceSHA256": "40e0bf84fd5cacb47e2e9c229f30a3c41174ba3c4baf3ba353d7ff5dba18ad0d",
       "evidence": [
         {
           "line": 20,
@@ -2263,27 +2263,27 @@
           "excerpt": "const panel=document.createElement('section');panel.className='mobile-spellbook';panel.setAttribute('aria-label','Spellbook');"
         },
         {
-          "line": 28,
-          "excerpt": "panel.addEventListener('error',event=>{const img=event.target;if(!img.matches?.('.spell-icon'))return;const spell=book.spells?.find(s=>s.id===Number(img.dataset.icon));const origin"
+          "line": 34,
+          "excerpt": "const canvas = document.createElement('canvas');"
         },
         {
-          "line": 84,
+          "line": 97,
           "excerpt": "<button data-close-book aria-label=\"Close spellbook\">✕</button>"
         },
         {
-          "line": 87,
+          "line": 100,
           "excerpt": "<button data-reuse ${reuseDisabled?'disabled':''} ${reusing?'aria-busy=\"true\"':''} title=\"${esc(previous?previous.name:'No spell used yet')}\">"
         },
         {
-          "line": 93,
+          "line": 106,
           "excerpt": "<label class=\"spell-school-picker\"><select data-school-select aria-label=\"${getLanguage()==='fr'?'École de magie':'Magic school'}\">${schools.map(([,name],index)=>`<option value=\"${"
         },
         {
-          "line": 96,
+          "line": 109,
           "excerpt": "${spells.map(spell=>`<button class=\"spell-row${spell.enabled?'':' is-unavailable'}\" data-spell=\"${spell.id}\" aria-pressed=\"${spell.id===selected}\">"
         },
         {
-          "line": 111,
+          "line": 124,
           "excerpt": "<button class=\"spell-confirm primary\" data-cast-spell ${active?.enabled?'':'disabled'}>${castLabel}${active?` · ${active.cost} mana`:''}</button>"
         }
       ],

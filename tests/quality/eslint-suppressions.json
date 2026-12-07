@@ -3803,11 +3803,8 @@
     }
   },
   "web/spellbook.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
-      "count": 10
+      "count": 9
     }
   },
   "web/temporary-assets.mjs": {
@@ -3940,7 +3937,7 @@
   },
   "web/ui/rail-chrome.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 3
+      "count": 2
     }
   },
   "web/ui/screen.mjs": {

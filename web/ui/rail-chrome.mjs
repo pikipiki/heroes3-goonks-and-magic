@@ -27,7 +27,7 @@ export function useRailChrome(app){
    record.resourceObserver?.disconnect();
    if(!record.close.isConnected)record.close=createRailClose(record);
    const bar=createMaterialElement('div');bar.classList.add('ui-modal-rail-chrome');
-   const menu=createMaterialElement('button');menu.type='button';menu.textContent='≡';menu.dataset.uiModalMenu='';decorateButton(menu,{icon:true});menu.setAttribute('aria-label',uiText('Menu','Menu'));menu.addEventListener('click',()=>chrome.querySelector('#game-menu-toggle')?.click());
+   const menu=createMaterialElement('button');menu.type='button';menu.textContent='≡';menu.dataset.uiModalMenu='';decorateButton(menu,{icon:true});menu.setAttribute('aria-label',uiText('Menu','Menu'));menu.addEventListener('click',()=>{if(menu.isConnected)chrome.querySelector('#game-menu-toggle')?.click();});
    const resources=createMaterialElement('div');resources.classList.add('ui-purchase-resources');
    const calendar=createMaterialElement('div');calendar.classList.add('ui-header-calendar');calendar.dataset.uiRailCalendar='';record.calendar=calendar;bar.append(menu,resources,calendar,record.close);record.modalChrome=bar;record.resources=resources;
    const nativeResources=chrome.querySelector('.mobile-resources');
@@ -36,11 +36,14 @@ export function useRailChrome(app){
   record.modalChrome.dataset.uiPortrait=String(!!portraitHeader);
   if(record.modalChrome.parentElement!==paper)paper.append(record.modalChrome);
   if(record.close.parentElement!==record.modalChrome)record.modalChrome.append(record.close);
-  if(record.modalChrome.hidden)record.modalChrome.hidden=false;
   const nativeResources=chrome.querySelector('.mobile-resources');if(nativeResources)renderAvailableResources(record.resources,nativeResources);renderRecruitCalendar(record.calendar,landscape&&source?NaN:Number(chrome.querySelector('.mobile-calendar')?.dataset.recruitDays));
  }else{
-  if(record.modalChrome&&!record.modalChrome.hidden)record.modalChrome.hidden=true;
   if(record.close.parentElement!==chrome)chrome.append(record.close);
+  if(record.modalChrome){
+   record.resourceObserver?.disconnect();
+   record.modalChrome.remove();
+   record.modalChrome=record.resourceObserver=record.resources=record.calendar=undefined;
+  }
  }
  const active=landscape&&!!source;app.dataset.uiRailChrome=String(active);if(record.close.hidden===active)record.close.hidden=!active;
  if(active){source.setAttribute('data-ui-rail-exit','');source.tabIndex=-1;header.classList.add('ui-rail-title');if(record.close.disabled!==source.disabled)record.close.disabled=source.disabled;record.close.setAttribute('aria-label',uiText('Close','Fermer'));}

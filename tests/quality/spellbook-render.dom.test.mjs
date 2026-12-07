@@ -193,12 +193,12 @@ it('renders adventure browsing, French labels, empty books and read-only inspect
   ).not.toBeNull()
 })
 
-it('replaces a missing icon with the native capture or hides it', () => {
+it('replaces a missing icon with the native capture or removes it', () => {
   const book = mount()
   book.spellbook.update(bookState())
   const icon = () => book.panel.querySelector('[data-spell="15"] .spell-icon')
   icon().dispatchEvent(new Event('error'))
-  expect(icon()).not.toBeNull()
+  expect(icon()).toBeNull()
   const original = document.createElement('canvas')
   original.id = 'canvas'
   document.body.append(original)
@@ -206,16 +206,17 @@ it('replaces a missing icon with the native capture or hides it', () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
     drawImage,
   })
+  book.spellbook.update(bookState({}, { mana: 29 }))
   icon().dispatchEvent(new Event('error'))
   expect(drawImage).toHaveBeenCalledWith(original, 10, 20, 65, 64, 0, 0, 65, 64)
   expect(book.panel.querySelector('[data-spell="15"] canvas')).not.toBeNull()
   const other = book.panel.querySelector('[data-spell="30"] .spell-icon')
   other.dispatchEvent(new Event('error'))
-  expect(other.hidden).toBe(true)
+  expect(other.isConnected).toBe(false)
   const unknown = book.panel.querySelector('[data-spell="41"] .spell-icon')
   unknown.dataset.icon = '999'
   unknown.dispatchEvent(new Event('error'))
-  expect(unknown.hidden).toBe(true)
+  expect(unknown.isConnected).toBe(false)
   book.panel.querySelector('h2').dispatchEvent(new Event('error'))
 })
 

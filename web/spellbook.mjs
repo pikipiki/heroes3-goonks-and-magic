@@ -25,7 +25,20 @@ export function createMobileSpellbook({root,command}){
  const scrollBook=createSpellScroll(command);
  const hero=()=>state.heroId??state.heroName??'current';
  function choose(spell){if(pending||book.readOnly)return;pending={...spell,hero:hero(),mana:book.mana,school:book.school,page:spell.nativePage??book.page,combatSpells:book.combatSpells};reusing=null;scrollBook.choose(spell,()=>command(49,spell.id));}
- panel.addEventListener('error',event=>{const img=event.target;if(!img.matches?.('.spell-icon'))return;const spell=book.spells?.find(s=>s.id===Number(img.dataset.icon));const original=document.querySelector('#canvas');if(spell&&original&&Number.isFinite(spell.x)&&Number.isFinite(spell.y)){const canvas=document.createElement('canvas');canvas.width=65;canvas.height=64;canvas.setAttribute('aria-hidden','true');canvas.getContext('2d').drawImage(original,spell.x,spell.y,65,64,0,0,65,64);img.replaceWith(canvas);}else img.hidden=true;},true);
+ panel.addEventListener('error', event => {
+  const image = event.target;
+  if (!image.matches?.('.spell-icon')) return;
+  const spell = book.spells?.find(candidate => candidate.id === Number(image.dataset.icon));
+  const original = document.querySelector('#canvas');
+  if (spell && original && Number.isFinite(spell.x) && Number.isFinite(spell.y)) {
+   const canvas = document.createElement('canvas');
+   canvas.width = 65;
+   canvas.height = 64;
+   canvas.setAttribute('aria-hidden', 'true');
+   canvas.getContext('2d').drawImage(original, spell.x, spell.y, 65, 64, 0, 0, 65, 64);
+   image.replaceWith(canvas);
+  } else image.remove();
+ }, true);
  panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.spell!==undefined){const spell=book.spells?.find(s=>s.id===Number(b.dataset.spell));if(spell){selected=spell.id;if(book.inCombat===true&&spellOneClick()&&!book.readOnly&&spell.enabled){choose(spell);return;}signature='';render();panel.querySelector('[data-spell="'+selected+'"]')?.focus({preventScroll:true});}return;}
   if(b.dataset.castSpell!==undefined){const spell=book.spells?.find(s=>s.id===selected);if(spell?.enabled)choose(spell);return;}

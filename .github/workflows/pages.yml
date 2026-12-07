@@ -288,6 +288,29 @@ jobs:
           name: trade-and-battle-result-comparisons
           path: ${{ runner.temp }}/goonk-action-results-comparison
           if-no-files-found: ignore
+      - name: Compare spellbook availability and missing artwork
+        if: matrix.suite == 'troop-management'
+        timeout-minutes: 12
+        env:
+          SPELLBOOK_STATES_REFERENCE: bf3fc3c1f4ee96488d9cac1f1779ef24833c19ad
+        run: |
+          git fetch --no-tags --depth=1 origin "$SPELLBOOK_STATES_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-spellbook-reference.XXXXXX")"
+          git archive "$SPELLBOOK_STATES_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
+      - name: Upload spellbook availability and artwork comparisons
+        if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: spellbook-states-visual-comparison
+          path: ${{ runner.temp }}/goonk-spellbook-comparison
+          if-no-files-found: ignore
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management'
         timeout-minutes: 12

@@ -72,6 +72,10 @@ import {
   assertMithrilPriceScreen,
 } from './mithril-price-screen-cases.mjs'
 import {
+  assertSpellbookStateScreen,
+  spellbookStateScreenCases,
+} from './spellbook-state-screen-cases.mjs'
+import {
   battleResultScreenCases,
   assertBattleResultScreen,
 } from './battle-result-screen-cases.mjs'
@@ -83,6 +87,7 @@ export const supplementalScreenSuites = {
   'mage-guild': mageGuildScreenCases,
   progression: progressionScreenCases,
   'mithril-prices': mithrilPriceScreenCases,
+  'spellbook-states': spellbookStateScreenCases,
   campaigns: campaignScreenCases,
   'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
@@ -109,6 +114,7 @@ const supplementalAssertions = new Map([
   ...mageGuildScreenCases.map(([screen]) => [screen, assertMageGuildScreen]),
   ...progressionScreenCases.map(([screen]) => [screen, assertProgressionScreen]),
   ...mithrilPriceScreenCases.map(([screen]) => [screen, assertMithrilPriceScreen]),
+  ...spellbookStateScreenCases.map(([screen]) => [screen, assertSpellbookStateScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
