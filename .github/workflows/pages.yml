@@ -340,7 +340,7 @@ jobs:
         if: matrix.suite == 'troop-management'
         timeout-minutes: 12
         env:
-          TROOP_EQUIPMENT_REFERENCE: bd30f9687d443c1b9611046fa5c1b9ade8b50a35
+          TROOP_EQUIPMENT_REFERENCE: 6c8f0a5e9210ed0bae6848fb58a8f7d380105191
         run: |
           git fetch --no-tags --depth=1 origin "$TROOP_EQUIPMENT_REFERENCE"
           reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-troop-equipment-reference.XXXXXX")"
