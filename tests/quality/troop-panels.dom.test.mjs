@@ -124,6 +124,39 @@ it('manages troop equipment inspection, equipping, replacing, removing and timer
   expect(root.hasAttribute('data-troop-equipment')).toBe(false)
 })
 
+it('explains why equipment cannot be confirmed and enables it after selection', () => {
+  localeSession.language = 'fr'
+  const root = document.createElement('div')
+  document.body.append(root)
+  const command = vi.fn()
+  const equipment = createTroopEquipment({ root, command })
+  const state = sampleEquipmentState()
+  const troop = state.troopEquipment.troops[0]
+  const [item] = troop.inventory
+  troop.inventory = []
+  equipment.update(state)
+  equipment.show(0)
+  const confirm = root.querySelector('[data-troop-confirm]')
+  const status = root.querySelector('#troop-equipment-status')
+  expect(confirm.disabled).toBe(true)
+  expect(status.textContent).toContain('aucun objet de troupe')
+
+  troop.inventory = [{ ...item, allowed: false }]
+  equipment.update(state)
+  expect(confirm.disabled).toBe(true)
+  expect(status.textContent).toContain('Aucun de ces objets')
+
+  troop.inventory[0].allowed = true
+  equipment.update(state)
+  root.querySelector('[data-troop-item]').click()
+  expect(confirm.disabled).toBe(false)
+  expect(status.textContent).toContain(item.name)
+  confirm.click()
+  expect(command).toHaveBeenCalledOnce()
+  expect(status.textContent).toContain('En attente du jeu')
+  equipment.update({ mode: 'map' })
+})
+
 it('handles troop equipment slot changes, invalid confirms, hero changes and missing document', async () => {
   localeSession.language = 'en'
   const root = document.createElement('div')

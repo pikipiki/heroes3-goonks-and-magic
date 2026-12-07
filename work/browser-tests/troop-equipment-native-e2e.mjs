@@ -12,6 +12,7 @@ import {
   selectNativeOption,
 } from './native-ui-actions.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
+import { verifyRankProgression } from './troop-rank-native-check.mjs'
 
 const browserName =
   process.env.TEST_BROWSER === 'webkit' ? 'webkit' : 'chromium'
@@ -43,6 +44,8 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
    hero = next(obj for obj in objects if obj.get('instanceName') == 'goonkHero')
    hero['options']['artifacts'] = {'backpack': ['wake-of-gods.stackartifacts:warlordsBannerAttack']}
    hero['options']['army'] = [unit for unit in hero['options']['army'] if unit['type'] != 'goonk:maillemaille']
+   rank_unit = next(unit for unit in hero['options']['army'] if unit['type'] != 'goonk:glouglou')
+   rank_unit['type'] = 'core:archer'
    data = json.dumps(objects).encode()
   target.writestr(name, data)
 sys.stdout.buffer.write(out.getvalue())`,
@@ -64,6 +67,7 @@ async function startScenario() {
   await silenceTestAudio(page)
   await page.addInitScript((locale) => {
     localStorage.setItem('heroes-goonk.language', locale)
+    sessionStorage.setItem('heroes-goonk.storage-failed', 'true')
   }, language)
   const manifest = await page.request.get(`${origin}/engine-build.json`)
   assert(manifest.ok())
@@ -112,6 +116,8 @@ async function startScenario() {
       goonkMobileState.lobbyReady && goonkMobileState.selectedMap === name,
     mapName,
   )
+  await page.evaluate(() => Module._vcmiMobileCommand(109, 1, 1, 0, 0, 0))
+  await wait(() => goonkMobileState.wogOptions?.[1] === 1)
   await page.locator('.lobby-footer [data-ui=begin]').tap()
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
   await (await revealNativeAction(page, '[data-ui=heroes]')).tap()
@@ -181,6 +187,17 @@ try {
     /Attack|Attaque/i.test(item.name),
   )
   assert(banner, 'The attack banner is in the troop inventory')
+  const archer = baseline.troops.find((unit) => unit.key === 'core:archer')
+  assert(archer, 'The fixture starts with an Archer that has rank abilities')
+  const ranks = await verifyRankProgression({
+    page,
+    troop: archer,
+    output,
+    viewport,
+  })
+  assert(ranks.some((rank) => rank.bonuses.length > 0))
+  await selectHeroTab(page, 'worn')
+  await selectHeroTab(page, 'army')
 
   const panel = page.locator('.troop-equipment-page')
   const openEquipment = async () => {
@@ -257,6 +274,7 @@ try {
         language,
         viewport,
         engine,
+        ranks,
         attack: {
           initial: troop.attack,
           equipped: selectedAttack(equipped),
@@ -268,6 +286,19 @@ try {
       2,
     ),
   )
+} catch (error) {
+  const state = await page
+    .evaluate(() => ({
+      path: location.pathname,
+      isolated: crossOriginIsolated,
+      hostingStatus: document.querySelector('#hosting-status')?.textContent,
+      mode: window.goonkMobileState?.mode,
+      recovery: window.goonkSessionRecovery?.phase,
+      lobbyReady: window.goonkMobileState?.lobbyReady,
+    }))
+    .catch(() => null)
+  console.error(JSON.stringify({ state, errors }))
+  throw error
 } finally {
   await browser.close()
 }

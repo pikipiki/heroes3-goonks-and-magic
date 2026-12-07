@@ -53,6 +53,52 @@ const creatureState = (unit, extra = {}) => ({
 const narrative = (view) =>
   view.panel.querySelector('.creature-description').textContent
 
+it('explains stack experience and refreshes it even when the rank stays the same', () => {
+  const view = mount()
+  const unit = {
+    ...pikeman,
+    experienceRank: 4,
+    experiencePerUnit: 80,
+    experienceEnabled: true,
+    experienceToNextRank: 30,
+    experienceBonuses: ['Attack {+2}'],
+    experienceRanks: [
+      { rank: 0, threshold: 0, bonuses: [] },
+      { rank: 4, threshold: 70, bonuses: ['Attack {+2}'] },
+      { rank: 5, threshold: 110, bonuses: ['Attack {+3}', 'Extra strike'] },
+    ],
+  }
+  const experience = () =>
+    view.panel.querySelector('[data-creature-experience]')
+  view.presentation.update(creatureState(unit))
+  expect(experience().textContent).toContain('XP to next rank · 30')
+  expect(experience().textContent).toContain('Rank 4 / 10')
+  expect(experience().querySelector('li strong').textContent).toBe('+2')
+  expect(
+    experience().querySelector('[aria-current="step"]').textContent,
+  ).toContain('Rank 4 · Current')
+  expect(experience().textContent).toContain('Rank 5 · 110 XP')
+  expect(experience().textContent).toContain('Extra strike')
+  expect(experience().textContent).toContain('Effects removed or replaced')
+
+  view.presentation.update(creatureState({ ...unit, experiencePerUnit: 90 }))
+  expect(experience().textContent).toContain('XP per creature · 90')
+
+  localeSession.language = 'fr'
+  view.presentation.update(
+    creatureState({
+      ...unit,
+      experienceRank: 10,
+      experienceBonuses: [],
+    }),
+  )
+  expect(experience().textContent).toContain('Rang maximal atteint.')
+  expect(experience().textContent).toContain('Rang 10 / 10')
+  expect(experience().textContent).toContain('Aucun bonus de rang actif')
+  view.presentation.update(creatureState({ ...unit, experienceEnabled: false }))
+  expect(experience()).toBeNull()
+})
+
 it('describes a creature from its flags, abilities and active spells', () => {
   const view = mount()
   view.presentation.update({ mode: 'map' })

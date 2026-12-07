@@ -4,6 +4,21 @@ import {plainGameText} from './game-text.mjs';
 import {paintProgressionArtifacts} from './progression-choices.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(a,b)=>getLanguage()==='fr'?b:a;
+function equipmentStatus({pending, remove, choice, equipped, canAct, items}) {
+ if (pending) return tr('Waiting for the game…', 'En attente du jeu…');
+ if (!canAct) return tr('You can change equipment during your turn.', 'Tu peux changer l’équipement pendant ton tour.');
+ if (remove) return tr('The item returns to your backpack.', 'L’objet retourne dans ton sac.');
+ if (choice?.allowed) return (equipped ? tr('Replace ', 'Remplacer ') + equipped.name + tr(' with ', ' par ') : tr('Equip ', 'Équiper ')) + choice.name;
+ if (!items.length) return tr(
+  'There are no troop items in this hero’s backpack. Ordinary hero artifacts go in hero equipment. Find a WoG troop item or buy a banner from the banner outfitter.',
+  'Ce héros n’a aucun objet de troupe dans son sac. Les artefacts de héros s’équipent sur le héros. Trouve un objet de troupe WoG ou achète une bannière au marchand.',
+ );
+ if (!items.some(item => item.allowed)) return tr(
+  'None of these items can be equipped on this troop. Select another troop to check its equipment.',
+  'Aucun de ces objets ne peut être équipé sur cette troupe. Choisis une autre troupe pour vérifier son équipement.',
+ );
+ return tr('Select an available item, then confirm.', 'Choisis un objet disponible, puis confirme.');
+}
 if(typeof document!=='undefined'){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./ui/troop-equipment-layout.css',import.meta.url).href;document.head.append(link);}
 export function createTroopEquipment({root,command}){
  let panel,data,heroId=null,slot=0,picked=null,pending=null,timer=null;
@@ -29,9 +44,8 @@ export function createTroopEquipment({root,command}){
   const inventory=panel.querySelector('.troop-inventory'),items=t.inventory||[],valid=new Set(items.map(a=>String(a.id)));
   for(const b of inventory.querySelectorAll('[data-troop-item]'))if(!valid.has(b.dataset.troopItem))b.remove();
   for(const item of items){let b=inventory.querySelector(`[data-troop-item="${item.id}"]`);if(!b){b=createUIElement('button');b.className='progression-offer';b.dataset.troopItem=item.id;renderMarkup(b,`<canvas width="64" height="64" data-progression-icon="${item.icon}" aria-hidden="true"></canvas><strong>${esc(item.name)}</strong><span>${esc(plainGameText(item.description))}</span>`);inventory.append(b);}b.disabled=!!pending||!item.allowed;b.setAttribute('aria-pressed',String(picked===item.id));}
-  set(panel.querySelector('.troop-empty'),items.length?'':tr('Buy a banner at the banner outfitter, or find a WoG troop item.','Achète une bannière au marchand, ou trouve un objet de troupe WoG.'));
   const choice=items.find(a=>a.id===picked),remove=picked==='remove',canAct=data.canAct&&!pending;const button=panel.querySelector('[data-troop-confirm]');button.disabled=!canAct||!(remove?t.equipped&&t.canRemove:choice?.allowed);set(button,remove?tr('Confirm removal','Confirmer le retrait'):t.equipped?tr('Confirm replacement','Confirmer le remplacement'):tr('Confirm equipment','Confirmer l’équipement'));
-  set(panel.querySelector('.progression-summary'),pending?tr('Waiting for the game…','En attente du jeu…'):remove?tr('The item returns to your backpack.','L’objet retourne dans ton sac.'):choice?(t.equipped?tr('Replace ','Remplacer ')+t.equipped.name+tr(' with ',' par '):tr('Equip ','Équiper '))+choice.name:tr('Select an item. Its effect applies only to this troop.','Choisis un objet. Son effet s’applique uniquement à cette troupe.'));
+  set(panel.querySelector('.progression-summary'),equipmentStatus({pending,remove,choice,equipped:t.equipped,canAct:data.canAct,items}));
   const removeButton=panel.querySelector('[data-troop-remove]');if(removeButton)removeButton.disabled=!canAct||!t.canRemove;paintProgressionArtifacts(panel);
  }
  function changeTroop(event){
@@ -67,7 +81,7 @@ export function createTroopEquipment({root,command}){
   panel.setAttribute('aria-modal','true');
   panel.setAttribute('aria-labelledby','troop-equipment-title');
   root.append(panel);
-  renderMarkup(panel,'<header><h2 id="troop-equipment-title"></h2></header><div class="progression-scroll"><label class="progression-family"><span data-troop-label></span><select data-troop-select></select></label><section class="troop-current"></section><h3 data-inventory-title></h3><p class="troop-empty"></p><div class="troop-inventory"></div><p class="progression-summary" aria-live="polite"></p></div><footer><button class="primary" data-troop-confirm></button><button data-troop-back></button></footer>');
+  renderMarkup(panel,'<header><h2 id="troop-equipment-title"></h2></header><div class="progression-scroll"><label class="progression-family"><span data-troop-label></span><select data-troop-select></select></label><section class="troop-current"></section><h3 data-inventory-title></h3><div class="troop-inventory"></div><p id="troop-equipment-status" class="progression-summary" aria-live="polite"></p></div><footer><button class="primary" data-troop-confirm aria-describedby="troop-equipment-status"></button><button data-troop-back></button></footer>');
   panel.addEventListener('change',changeTroop);
   panel.addEventListener('click',clickEquipment);
  }

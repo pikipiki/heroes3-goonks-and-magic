@@ -1,5 +1,9 @@
 /* Inspection and recruitment consume the same artwork/stat/narrative regions. */
 @layer ui-composition {
+ .creature-experience .MuiRating-root{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap}
+ .creature-experience__progression :is(dt,dd){margin:0}
+ .creature-experience__progression dl>div+div{margin-block-start:var(--ui-space-3)}
+ .creature-experience__progression [aria-current=step]{color:var(--ui-focus)}
  @container goonk-viewport (orientation:landscape){
   #mobile-app[data-mode=creature] .ui-creature-overview{display:grid;grid-template-columns:clamp(156px,38cqw,320px) minmax(0,1fr) var(--control-rail,220px);grid-template-rows:auto minmax(0,1fr) min-content;gap:8px;padding:8px;min-height:0;min-width:0;overflow:hidden}
   #mobile-app[data-mode=creature] .ui-creature-overview :is(.featured-creature,.creature-details){display:contents}

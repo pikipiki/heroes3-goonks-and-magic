@@ -621,6 +621,80 @@ void mobileStackExperience(JsonNode & node,const CStackInstance * stack)
  node["experiencePerUnit"].Integer()=static_cast<si64>(stack->getAverageExperience());
  node["experienceRank"].Integer()=stack->getExpRank();
 }
+constexpr int mobileMaximumStackRank = 10;
+
+JsonNode mobileStackRankBonuses(const CStackInstance & stack)
+{
+ JsonNode result;
+ auto & descriptions = result.Vector();
+ const auto bonuses = stack.getBonuses(Selector::sourceTypeSel(BonusSource::STACK_EXPERIENCE));
+ std::set<std::string> seen;
+ for(const auto & bonus : *bonuses)
+ {
+  if(bonus->hidden)
+   continue;
+  const auto description = bonus->description.empty()
+   ? LIBRARY->bth->bonusToString(bonus)
+   : bonus->description.toString();
+  if(!description.empty() && seen.insert(description).second)
+   descriptions.emplace_back(description);
+ }
+ return result;
+}
+
+const JsonNode & mobileStackRankProgression(const CStackInstance & stack, const std::shared_ptr<CStackWindow> & window)
+{
+ struct RankPreview final : CStackInstance
+ {
+  RankPreview(const CStackInstance & source, int rank)
+   : CStackInstance(source.cb, BonusNodeType::STACK_INSTANCE, true), previewRank(rank)
+  {
+   setType(source.getCreature());
+   setCount(1);
+  }
+  int getExpRank() const override { return previewRank; }
+  int previewRank;
+ };
+
+ static std::weak_ptr<CStackWindow> cachedWindow;
+ static const CCreature * cachedCreature = nullptr;
+ static std::string cachedLanguage;
+ static JsonNode progression;
+ const auto language = LIBRARY->generaltexth->getPreferredLanguage();
+ if(cachedWindow.lock() == window && cachedCreature == stack.getCreature() && cachedLanguage == language)
+  return progression;
+
+ auto & ranks = progression.Vector();
+ ranks.clear();
+ for(int rank = 0; rank <= mobileMaximumStackRank; ++rank)
+ {
+  const RankPreview preview(stack, rank);
+  JsonNode entry;
+  entry["rank"].Integer() = rank;
+  entry["threshold"].Integer() = rank == 0 ? 0 : stack.getExperienceThreshold(rank);
+  entry["bonuses"] = mobileStackRankBonuses(preview);
+  ranks.push_back(std::move(entry));
+ }
+ cachedWindow = window;
+ cachedCreature = stack.getCreature();
+ cachedLanguage = language;
+ return progression;
+}
+
+void mobileStackExperienceDetails(JsonNode & node, const CStackInstance & stack, const std::shared_ptr<CStackWindow> & window)
+{
+ if(!stack.canGainExperience())
+ {
+  node["experienceEnabled"].Bool() = false;
+  return;
+ }
+ node["experienceEnabled"].Bool() = true;
+ const auto rank = stack.getExpRank();
+ if(rank < mobileMaximumStackRank)
+  node["experienceToNextRank"].Integer() = stack.getExperienceThreshold(rank + 1) - stack.getAverageExperience();
+ node["experienceBonuses"] = mobileStackRankBonuses(stack);
+ node["experienceRanks"] = mobileStackRankProgression(stack, window);
+}
 JsonNode troopEquipmentSnapshot(const CGHeroInstance & hero, bool canAct)
 {
  JsonNode result;result["heroId"].Integer()=hero.id.getNum();result["heroName"].String()=hero.getNameTranslated();result["canAct"].Bool()=canAct;
@@ -1409,6 +1483,9 @@ void publishMobileState(){
   for(const auto & description : creatureWindow->getMobileAbilities())
    item["abilities"].Vector().emplace_back(description);
   if(auto stack=creatureWindow->getMobileStack()){mobileStackExperience(item,stack);const bool shooter=stack->hasBonusOfType(BonusType::SHOOTER);item["shooter"].Bool()=shooter;item["shots"].Integer()=stack->valOfBonuses(BonusType::SHOTS);item["attack"].Integer()=stack->getAttack(shooter);item["defense"].Integer()=stack->getDefense(shooter);item["health"].Integer()=stack->getMaxHealth();item["speed"].Integer()=stack->getMovementRange();item["damageMin"].Integer()=stack->getMinDamage(shooter);item["damageMax"].Integer()=stack->getMaxDamage(shooter);}
+  if(n["mode"].String()=="creature")
+   if(const auto stack=creatureWindow->getMobileStack())
+    mobileStackExperienceDetails(item, *stack, creatureWindow);
   if(n["mode"].String()=="creature"&&p&&p->cb&&!CPlayerInterface::battleInt)if(const auto stack=creatureWindow->getMobileStack())if(const auto armyObject=stack->getArmy())if(armyObject->getOwner()==p->playerID){
    const auto slot=armyObject->findStack(stack);UpgradeInfo upgrades(stack->getCreature()->getId());p->cb->fillUpgradeInfo(armyObject,slot,upgrades);
    for(const auto id:upgrades.getAvailableUpgrades()){

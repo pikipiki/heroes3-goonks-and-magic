@@ -1,4 +1,4 @@
-import {useScreenComponents,renderMarkup,createUIElement,useCreatureOverview,creatureStatsMarkup} from './ui/material-components.mjs';
+import {useScreenComponents,renderMarkup,createUIElement,useCreatureOverview,creatureStatsMarkup,ratingMarkup} from './ui/material-components.mjs';
 import{hdCreaturePortrait,paintHDCreature}from'./goonk-hd-portraits.mjs';
 import{createRecruitmentHall}from'./recruitment-families.mjs';
 import{bindPress}from'./mobile-press.mjs';
@@ -22,6 +22,59 @@ function creatureNarrative(unit,language){
  if(flags.nonLiving)parts.push(fr?'Créature non vivante.':'Non-living creature.');
  if(unit?.description)return '<p class="creature-description">'+esc(unit.description)+'</p>';
  return '<p class="creature-description">'+esc(parts.join(' ')||(fr?'Les caractéristiques ci-dessus décrivent cette créature.':'The attributes above describe this creature.'))+'</p>';
+}
+function experienceBonusList(bonuses) {
+ return '<ul>' + bonuses.map(description =>
+  '<li>' + esc(description).replace(/\{([^{}]+)\}/g, '<strong>$1</strong>') + '</li>').join('') + '</ul>';
+}
+function experienceProgression(ranks, currentRank, formatter, isFrench) {
+ if (!ranks?.length) return '';
+ let previousBonuses = [];
+ const rows = ranks.map(({rank, threshold, bonuses}) => {
+  const gained = bonuses.filter(bonus => !previousBonuses.includes(bonus));
+  const lost = previousBonuses.filter(bonus => !bonuses.includes(bonus));
+  previousBonuses = bonuses;
+  const current = rank === currentRank;
+  const title = (isFrench ? 'Rang ' : 'Rank ') + rank +
+   (current ? (isFrench ? ' · Actuel' : ' · Current') : '');
+  const changes = [
+   gained.length ? experienceBonusList(gained) : '',
+   lost.length ? '<p>' + (isFrench ? 'Effets retirés ou remplacés' : 'Effects removed or replaced') +
+    '</p>' + experienceBonusList(lost) : '',
+  ].join('');
+  return '<div><dt' + (current ? ' aria-current="step"' : '') + '><strong>' + esc(title) +
+   '</strong> · ' + formatter.format(threshold) + ' XP</dt><dd>' +
+   (changes || (isFrench ? 'Aucun changement de pouvoir.' : 'No change in powers.')) + '</dd></div>';
+ }).join('');
+ return '<details data-ui-accordion class="creature-experience__progression"><summary>' +
+  (isFrench ? 'Progression des rangs et pouvoirs' : 'Rank progression and powers') +
+  '</summary><dl>' + rows + '</dl></details>';
+}
+function experienceSection(unit, language) {
+ const perCreature = unit?.experiencePerUnit;
+ if (unit?.experienceEnabled === false || !Number.isInteger(perCreature)) return '';
+ const isFrench = language === 'fr';
+ const formatter = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US');
+ const nextRank = unit.experienceRank >= 10
+  ? (isFrench ? 'Rang maximal atteint.' : 'Maximum rank reached.')
+  : Number.isInteger(unit.experienceToNextRank)
+   ? (isFrench ? 'XP jusqu’au prochain rang' : 'XP to next rank') + ' · ' + formatter.format(unit.experienceToNextRank)
+   : '';
+ const bonuses = unit.experienceBonuses;
+ const label = (isFrench ? 'Rang ' : 'Rank ') + unit.experienceRank + ' / 10';
+ const rank = ratingMarkup({value:unit.experienceRank,max:10,label});
+ const bonusList = bonuses?.length ? '<p>' +
+  (isFrench ? 'Bonus du rang actuel' : 'Current rank bonuses') + '</p>' + experienceBonusList(bonuses) : '';
+ const explanation = bonuses && !bonuses.length
+  ? (isFrench ? 'Aucun bonus de rang actif pour cette troupe.' : 'This troop has no active rank bonuses.')
+  : '';
+ return '<section class="creature-abilities creature-experience" data-creature-experience><h4>' +
+  (isFrench ? 'Expérience de la troupe' : 'Troop experience') + '</h4><p><strong>' +
+  esc(label) + '</strong></p>' + rank + '<p>' +
+  (isFrench ? 'XP par créature' : 'XP per creature') + ' · ' + formatter.format(perCreature) +
+  '</p>' + (nextRank ? '<p>' + nextRank + '</p>' : '') + bonusList +
+  (explanation ? '<p>' + explanation + '</p>' : '') +
+  experienceProgression(unit.experienceRanks,unit.experienceRank,formatter,isFrench) + '</section>';
 }
 const stats=creatureStatsMarkup;
 const prices=(u,amount=1,metadata=[])=>resourceDescriptors(u.cost||[],metadata).filter(r=>r.value>0).map(r=>{const url=resourceIconURL(r,window.goonkAssetURLs||[]);return `<span class="creature-price">${url?`<img src="${esc(url)}" alt="${esc(r.name)}">`:`<span>${esc(r.name)}</span>`}<span>${r.key==='gold'?new Intl.NumberFormat('fr-FR').format(r.value*amount).replace(/[\u00a0\u202f]/g,' '):compactResource(r.value*amount)}</span></span>`;}).join('');
@@ -76,7 +129,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
  return{
   focusHallUnit:hall.focusUnit,
   update(next){state=next;const active=['fort','recruit','creature'].includes(state.mode);if(state.mode!=='recruit'&&navigation.parentElement===panel){navigation.classList.remove('ui-recruit-actions');root.append(navigation);}panel.hidden=!active;root.dataset.creatureView=active?state.mode:'';panel.classList.toggle('recruitment-view',state.mode==='recruit');useCreatureOverview(panel,{mode:state.mode});if(!active){if(signature){hall.reset();amount.hidden=true;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);for(const c of canvases){c.width=0;c.height=0;}canvases=[];panel.replaceChildren();signature='';}return;}
-   const unit=state.mode==='creature'?state.creatureUnit:state.recruitUnit,rows=state.fortRows||[],upgrades=state.creatureUpgrades||[],key=state.mode==='fort'?JSON.stringify(['fort',getLanguage()]):state.mode==='recruit'?JSON.stringify(['recruit',getLanguage(),(state.previewUnits?.length?state.previewUnits:[unit]).map(u=>[u?.id,u?.name,u?.upgradeRank])]):JSON.stringify([state.mode,unit?.id,(state.previewUnits||[]).map(u=>u.id),rows.map(u=>[u.id,u.built]),unit?.count,unit?.experienceRank,unit?.shooter,unit?.description,unit?.abilities,unit?.nativeFlags,getLanguage(),upgrades.map(u=>[u.id,u.cost,u.affordable])]);
+   const unit=state.mode==='creature'?state.creatureUnit:state.recruitUnit,rows=state.fortRows||[],upgrades=state.creatureUpgrades||[],key=state.mode==='fort'?JSON.stringify(['fort',getLanguage()]):state.mode==='recruit'?JSON.stringify(['recruit',getLanguage(),(state.previewUnits?.length?state.previewUnits:[unit]).map(u=>[u?.id,u?.name,u?.upgradeRank])]):JSON.stringify([state.mode,unit?.id,(state.previewUnits||[]).map(u=>u.id),rows.map(u=>[u.id,u.built]),unit?.count,unit?.experienceRank,unit?.experiencePerUnit,unit?.experienceEnabled,unit?.experienceToNextRank,unit?.experienceBonuses,unit?.experienceRanks,unit?.shooter,unit?.description,unit?.abilities,unit?.nativeFlags,getLanguage(),upgrades.map(u=>[u.id,u.cost,u.affordable])]);
    if(key!==signature){if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);const preserved=new Map(canvases.filter(c=>c.width&&c.height).map(c=>{const image=document.createElement('canvas');image.width=c.width;image.height=c.height;image.getContext('2d').drawImage(c,0,0);return [c.dataset.previewCreature,image];}));renderMarkup(panel,`<header class="creature-view-head"><h2>${state.mode==='fort'?(getLanguage()==='fr'?'Salle de recrutement':'Recruitment hall'):esc(unit?.name||(getLanguage()==='fr'?'Créature':'Creature'))}</h2>${state.mode==='fort'?'<button class="primary" data-recruit-all>'+(getLanguage()==='fr'?'Tout recruter':'Recruit all')+'</button>':''}${state.mode==='recruit'?'':'<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>'}</header>`);
     if(state.mode==='fort'){
      // The family gallery owns its responsive roster and selection.
@@ -85,7 +138,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
      const details=state.mode==='creature';
      const facts=stats(unit||{});
      const price=details?'':`<div class="recruit-economy"><article class="recruit-stock"><span>${getLanguage()==='fr'?'Stock':'Available'}</span><strong>${unit?.count??0}</strong></article><article class="featured-price"></article></div>`;
-     const narrative=details?`<div class="creature-narrative">${creatureNarrative(unit,getLanguage())}${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}${price}</div>`:'';
+     const narrative=details?`<div class="creature-narrative">${creatureNarrative(unit,getLanguage())}${experienceSection(unit,getLanguage())}${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}${price}</div>`:'';
      const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details">${details?`<div class="creature-facts">${facts}</div>${narrative}`:`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price}</div>`);panel.append(featured);
      if(state.mode==='recruit'){
       const choices=(state.previewUnits?.length?state.previewUnits:[unit]).map((u,index)=>({u,index}));
