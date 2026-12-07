@@ -1,4 +1,5 @@
 import {useScreenComponents,screenHeaderMarkup,renderMarkup} from './ui/material-components.mjs';
+import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage,translate} from './i18n.mjs';
 import {plainGameText} from './game-text.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8,27 +9,124 @@ export function paintProgressionArtifacts(root){
  const atlas=window.goonkArtifactAtlas,ids=window.goonkArtifactIds;if(!atlas||!ids)return;
  for(const c of root.querySelectorAll('[data-progression-icon]')){const id=Number(c.dataset.progressionIcon),i=ids.get(id);if(i===undefined||c._atlas===atlas&&c._id===id)continue;c.getContext('2d').drawImage(atlas,i%8*96,Math.floor(i/8)*96,96,96,0,0,64,64);c._atlas=atlas;c._id=id;}
 }
-export function createProgressionChoices({root,command}){
- const panel=document.createElement('section');panel.className='progression-page progression-choices';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','progression-title');root.append(panel);
- let state,data,identity='',family=null,requested=null,signature='';
- const selected=()=>data?.choices?.findIndex(c=>c.selected)??-1;
- function select(index){if(!data.choices[index]?.selectable)return;requested=selected()===index?null:index;command(98,index,data.queryId);patch();}
- panel.addEventListener('change',e=>{if(e.target.matches('[data-progression-family]')){family=Number(e.target.value);const i=data.choices.findIndex(c=>c.familyId===family);if(i>=0)select(i);patch();}});
- panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.progressionChoice!==undefined)select(Number(b.dataset.progressionChoice));if(b.hasAttribute('data-progression-confirm')){const i=selected();if(i>=0&&requested===null){b.disabled=true;command(99,i,data.queryId);}}if(b.hasAttribute('data-progression-cancel'))command(100,0,data.queryId);});
- function build(){
-  const families=[...new Map(data.choices.filter(c=>Number.isInteger(c.familyId)).map(c=>[c.familyId,c.familyName])).entries()];
-  renderMarkup(panel,`${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title'})}<div class="progression-scroll"><details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(plainGameText((data.lines||[]).filter(l=>l!=='or').join('\n')))}</p></details>${families.length?`<label class="progression-family">${tr('Goonk family','Famille de Goonks')}<select data-progression-family>${families.map(([id,name])=>`<option value="${id}">${esc(name)}</option>`).join('')}</select></label>`:''}<div class="progression-offers">${data.choices.map((c,i)=>`<button type="button" data-progression-choice="${i}" class="progression-offer">${Number.isInteger(c.icon)?`<canvas width="64" height="64" data-progression-icon="${c.icon}" aria-hidden="true"></canvas>`:''}<span>${esc(Number.isInteger(c.familyId)?c.label.split('\n').slice(1).join('\n'):c.label)}</span><strong class="progression-choice-status"></strong></button>`).join('')}</div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${tr('Confirm purchase','Confirmer l’achat')}</button><button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button></footer>`);
+function buildProgressionShell(panel, data) {
+ const families = [...new Map(data.choices.filter(choice => Number.isInteger(choice.familyId)).map(choice => [choice.familyId,choice.familyName]))];
+ const familyField = families.length ? `<label class="progression-family">${tr('Goonk family','Famille de Goonks')}<select data-progression-family>${families.map(([familyId,name])=>`<option value="${familyId}">${esc(name)}</option>`).join('')}</select></label>` : '';
+ const rules = plainGameText((data.lines || []).filter(line => line !== 'or').join('\n'));
+ renderMarkup(panel, `${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title'})}<div class="progression-scroll"><details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(rules)}</p></details>${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${tr('Confirm purchase','Confirmer l’achat')}</button><button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button></footer>`);
+}
+
+function renderFamilyOffers(panel, choices, family) {
+ const offers = choices.map((choice, index) => {
+  const hasFamily = Number.isInteger(choice.familyId);
+  if (hasFamily && choice.familyId !== family) return '';
+  const label = hasFamily ? choice.label.split('\n').slice(1).join('\n') : choice.label;
+  const icon = Number.isInteger(choice.icon) ? `<canvas width="64" height="64" data-progression-icon="${choice.icon}" aria-hidden="true"></canvas>` : '';
+  return `<button type="button" data-progression-choice="${index}" class="progression-offer">${icon}<span>${esc(label)}</span><strong class="progression-choice-status"></strong></button>`;
+ }).join('');
+ renderMarkup(panel.querySelector('.progression-offers'), offers);
+}
+
+function patchProgression(panel, data, family, requested, selected) {
+ const choice = data.choices[selected], field = panel.querySelector('[data-progression-family]');
+ if (field && document.activeElement !== field) field.value = String(family);
+ for (const button of panel.querySelectorAll('[data-progression-choice]')) {
+  const option = data.choices[Number(button.dataset.progressionChoice)];
+  button.disabled = !option.selectable;
+  button.setAttribute('aria-pressed', String(Boolean(option.selected)));
+  const label = button.querySelector('.progression-choice-status');
+  const value = option.selected ? tr('✓ Selected','✓ Sélectionnée') : tr('Choose','Choisir');
+  if (label.textContent !== value) label.textContent = value;
  }
- function patch(){
-  const i=selected(),choice=data.choices[i],select=panel.querySelector('[data-progression-family]');if(select&&document.activeElement!==select)select.value=String(family);
-  for(const [index,c]of data.choices.entries()){const b=panel.querySelector(`[data-progression-choice="${index}"]`),active=c.selected;b.hidden=Number.isInteger(c.familyId)&&c.familyId!==family;b.disabled=!c.selectable;b.setAttribute('aria-pressed',String(!!active));const label=b.querySelector('.progression-choice-status'),value=active?tr('✓ Selected','✓ Sélectionnée'):tr('Choose','Choisir');if(label.textContent!==value)label.textContent=value;}
-  const summary=panel.querySelector('.progression-summary'),label=requested!==null?tr('Selecting…','Sélection…'):choice?translate(choice.label):tr('Choose an improvement.','Choisis une amélioration.');if(summary.textContent!==label)summary.textContent=label;
-  panel.querySelector('[data-progression-confirm]').disabled=requested!==null||!choice||Number.isInteger(choice.familyId)&&choice.familyId!==family;
+ const summary = panel.querySelector('.progression-summary');
+ const label = requested !== null ? tr('Selecting…','Sélection…') : choice ? translate(choice.label) : tr('Choose an improvement.','Choisis une amélioration.');
+ if (summary.textContent !== label) summary.textContent = label;
+ panel.querySelector('[data-progression-confirm]').disabled = requested !== null || !choice || Number.isInteger(choice.familyId) && choice.familyId !== family;
+}
+
+function mountProgressionPanel(root, handleChange, handleClick) {
+  const panel = document.createElement('section');
+  panel.className = 'progression-page progression-choices';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-modal','true');
+  panel.setAttribute('aria-labelledby','progression-title');
+  panel.addEventListener('change', handleChange);
+  panel.addEventListener('click', handleClick);
+  root.append(panel);
+  useScreenComponents(panel);
+  return panel;
+}
+
+export function createProgressionChoices({root, command}) {
+ let panel, data, identity = '', family = null, requested = null, signature = '';
+ const selected = () => data.choices.findIndex(choice => choice.selected);
+ const patch = () => {
+  if (panel) patchProgression(panel, data, family, requested, selected());
+ };
+ function select(index) {
+  if (!data.choices[index]?.selectable) return;
+  requested = selected() === index ? null : index;
+  command(98, index, data.queryId);
+  patch();
  }
- return {update(next){state=next;data=next.mode==='dialog'&&next.dialogPresentation?.progression?next.dialogPresentation:null;panel.hidden=!data;root.toggleAttribute('data-progression-choice',!!data);if(!data){identity='';signature='';requested=null;return false;}
-  const id=next.windowToken+':'+data.queryId,structure=JSON.stringify([getLanguage(),data.progression,data.choices.map(c=>[c.label,c.familyId,c.familyName,c.icon])]);
-  if(identity!==id){identity=id;family=data.choices.find(c=>c.selected)?.familyId??data.choices[0]?.familyId??null;requested=null;signature='';}
-  if(requested!==null&&selected()===requested)requested=null;
-  if(signature!==structure){signature=structure;build();}patch();return true;
- },paint(){if(panel.hidden)return false;paintProgressionArtifacts(panel);return true;}};
+ function handleChange(event) {
+  if (!event.target.matches('[data-progression-family]')) return;
+  family = Number(event.target.value);
+  renderFamilyOffers(panel, data.choices, family);
+  const index = data.choices.findIndex(choice => choice.familyId === family);
+  if (index >= 0) select(index);
+  patch();
+ }
+ function handleClick(event) {
+  const button = event.target.closest('button');
+  if (!button || button.disabled) return;
+  if (button.dataset.progressionChoice !== undefined) select(Number(button.dataset.progressionChoice));
+  if (button.hasAttribute('data-progression-confirm') && selected() >= 0 && requested === null) {
+   button.disabled = true;
+   command(99, selected(), data.queryId);
+  }
+  if (button.hasAttribute('data-progression-cancel')) command(100, 0, data.queryId);
+ }
+ function unmountPanel() {
+  panel.removeEventListener('change', handleChange);
+  panel.removeEventListener('click', handleClick);
+  useModalBoundary(panel).setOpen(false);
+  renderMarkup(panel, '');
+  panel.remove();
+  panel = undefined;
+  identity = signature = '';
+  requested = null;
+ }
+ return {
+  update(next) {
+   data = next.mode === 'dialog' && next.dialogPresentation?.progression ? next.dialogPresentation : null;
+   root.toggleAttribute('data-progression-choice', Boolean(data));
+   if (!data) {
+    if (panel) unmountPanel();
+    return false;
+   }
+   if (!panel) panel = mountProgressionPanel(root, handleChange, handleClick);
+   const query = next.windowToken + ':' + data.queryId;
+   const structure = JSON.stringify([getLanguage(), data.progression, data.choices.map(choice => [choice.label,choice.familyId,choice.familyName,choice.icon])]);
+   if (identity !== query) {
+    identity = query;
+    family = data.choices.find(choice => choice.selected)?.familyId ?? data.choices[0]?.familyId ?? null;
+    requested = null;
+    signature = '';
+   }
+   if (requested !== null && selected() === requested) requested = null;
+   if (signature !== structure) {
+    signature = structure;
+    buildProgressionShell(panel, data);
+    renderFamilyOffers(panel, data.choices, family);
+   }
+   patch();
+   return true;
+  },
+  paint() {
+   if (!panel) return false;
+   paintProgressionArtifacts(panel);
+   return true;
+  },
+ };
 }

@@ -2126,27 +2126,39 @@
         "select",
         "confirm"
       ],
-      "sourceSHA256": "079816c9331d400e06b5a9ce1a118afede11f520b45fd8b107212dea5edf8946",
+      "sourceSHA256": "61341f0306df0850dd0fad9c14ce5c75bbb7c4719982606502b64d905fd76912",
       "evidence": [
         {
-          "line": 6,
+          "line": 7,
           "excerpt": "if(typeof document!=='undefined'){const s=document.createElement('link');s.rel='stylesheet';s.href=new URL('./progression.css',import.meta.url).href;document.head.append(s);}"
         },
         {
-          "line": 7,
+          "line": 8,
           "excerpt": "export function paintProgressionArtifacts(root){"
         },
         {
-          "line": 11,
-          "excerpt": "export function createProgressionChoices({root,command}){"
+          "line": 14,
+          "excerpt": "const familyField = families.length ? `<label class=\"progression-family\">${tr('Goonk family','Famille de Goonks')}<select data-progression-family>${families.map(([familyId,name])=>"
         },
         {
-          "line": 12,
-          "excerpt": "const panel=document.createElement('section');panel.className='progression-page progression-choices';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog'"
+          "line": 16,
+          "excerpt": "renderMarkup(panel, `${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title'})}<div class=\"progression-scroll\"><details class=\"progression-rules\"><su"
         },
         {
-          "line": 20,
-          "excerpt": "renderMarkup(panel,`${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title'})}<div class=\"progression-scroll\"><details class=\"progression-rules\"><sum"
+          "line": 24,
+          "excerpt": "const icon = Number.isInteger(choice.icon) ? `<canvas width=\"64\" height=\"64\" data-progression-icon=\"${choice.icon}\" aria-hidden=\"true\"></canvas>` : '';"
+        },
+        {
+          "line": 25,
+          "excerpt": "return `<button type=\"button\" data-progression-choice=\"${index}\" class=\"progression-offer\">${icon}<span>${esc(label)}</span><strong class=\"progression-choice-status\"></strong></but"
+        },
+        {
+          "line": 47,
+          "excerpt": "export function createProgressionChoices({root, command}) {"
+        },
+        {
+          "line": 78,
+          "excerpt": "panel = document.createElement('section');"
         }
       ],
       "review": "source-reviewed"
@@ -2301,7 +2313,7 @@
         "card",
         "feedback"
       ],
-      "sourceSHA256": "e9bbd06367224b2060c8bfb4f567f125432ffbbf78dc137c8751540f9688b861",
+      "sourceSHA256": "eb126b65b4e8aff31a1e065cb7e9f00881f613e4f68bb33d2f4195b888d7d8e7",
       "evidence": [
         {
           "line": 12,

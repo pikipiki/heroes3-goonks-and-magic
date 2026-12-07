@@ -36,7 +36,7 @@
     "web/mobile-tavern.mjs": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
     "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
-    "web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a",
+    "web/progression.css": "468d85b23cf6daf1bebf7d56e5ce04be70bd6c64d1019c1c008385ae0b3719ab",
     "web/scenario-filters.mjs": "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
     "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
@@ -3879,6 +3879,19 @@
     "scope": "Remove the tavern from the DOM when the native game returns another view.",
     "previousSourceSha256": "b7297ca18e1dceb9bd66fbb27ef5fab7612391cb97c6aac60ffbb6508d7c1f19",
     "sourceSha256": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
+    "historicalEngineReplay": {
+      "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
+      "environment": "CASES=town-banners BANNER_FIGHT=1",
+      "engineSha256": "962ad98c204cb32cdea635d943c86e2ab2d491d764e89c39182a4d17ffde5e26",
+      "resultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
+      "passed": true
+    }
+  },
+  "progressionDomRevalidation": {
+    "scope": "Remove inactive progression choices from the DOM and drop the corresponding CSS hide rules. Historical reports and engine hashes are preserved.",
+    "previousBindings": {
+      "sourceBindings/web/progression.css": "a38a207bea52bdc2d0fc6bffd319e96240c0ddee729c295466355ea7d4fdea6a"
+    },
     "historicalEngineReplay": {
       "runner": "work/browser-tests/wog-henchmen-native-e2e.mjs",
       "environment": "CASES=town-banners BANNER_FIGHT=1",

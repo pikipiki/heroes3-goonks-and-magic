@@ -213,6 +213,34 @@ jobs:
           name: campaign-media-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-media-comparison
           if-no-files-found: ignore
+      - name: Compare spell library, creature progression and Mithril layouts
+        if: matrix.suite == 'town-campaign'
+        timeout-minutes: 22
+        env:
+          TOWN_SERVICES_REFERENCE: 8b29b390a81e03717955ac304e3daa31730505ad
+          MITHRIL_PRICES_REFERENCE: df6a416594bbf24075acc97e7fe0b1ce2d63993b
+        run: |
+          git fetch --no-tags --depth=1 origin "$TOWN_SERVICES_REFERENCE" "$MITHRIL_PRICES_REFERENCE"
+          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-progression-reference.XXXXXX")"
+          git archive "$TOWN_SERVICES_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
+            tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/guild" mage-guild
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/progression" progression
+          git show "$MITHRIL_PRICES_REFERENCE:web/mithril-enhancements.mjs" > "$reference_dir/web/mithril-enhancements.mjs"
+          git show "$MITHRIL_PRICES_REFERENCE:web/ui/mithril-layout.css" > "$reference_dir/web/ui/mithril-layout.css"
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/mithril" mithril-prices
+      - name: Upload spell library, progression and Mithril visual comparisons
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: spell-library-and-progression-visual-comparisons
+          path: ${{ runner.temp }}/goonk-progression-and-guild
+          if-no-files-found: ignore
       - name: Compare tavern empty, disabled and rumor layouts
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 12

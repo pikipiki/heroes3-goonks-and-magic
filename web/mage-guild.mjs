@@ -79,7 +79,7 @@ export function createMageGuild({root, command, pointer, resetView, asset}) {
     level=Number(event.target.value);selectedId=undefined;render();
   });
   panel.addEventListener('error', event => {
-    if (event.target instanceof HTMLImageElement) event.target.hidden = true;
+    if (event.target instanceof HTMLImageElement) event.target.remove();
   }, true);
   panel.addEventListener('click', event => {
     const button = event.target.closest('button');

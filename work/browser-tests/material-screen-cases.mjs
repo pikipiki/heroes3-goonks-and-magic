@@ -2,7 +2,7 @@ import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
 import { assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
-import { campaignScreenCases, assertCampaignScreen } from './campaign-screen-cases.mjs'
+import { assertCampaignClose, assertCampaignScreen, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
   commanderLevelScreenCases,
   assertCommanderLevelScreen,
@@ -61,6 +61,17 @@ import {
 } from './online-login-screen-cases.mjs'
 import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mjs'
 import {
+  mageGuildScreenCases,
+  assertMageGuildScreen,
+} from './mage-guild-screen-cases.mjs'
+import {
+  assertProgressionReceipt, assertProgressionScreen, progressionScreenCases,
+} from './progression-screen-cases.mjs'
+import {
+  mithrilPriceScreenCases,
+  assertMithrilPriceScreen,
+} from './mithril-price-screen-cases.mjs'
+import {
   battleResultScreenCases,
   assertBattleResultScreen,
 } from './battle-result-screen-cases.mjs'
@@ -69,6 +80,9 @@ export const supplementalScreenSuites = {
   construction: constructionScreenCases,
   tavern: tavernScreenCases,
   market: marketScreenCases,
+  'mage-guild': mageGuildScreenCases,
+  progression: progressionScreenCases,
+  'mithril-prices': mithrilPriceScreenCases,
   campaigns: campaignScreenCases,
   'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
@@ -92,6 +106,9 @@ const supplementalAssertions = new Map([
   ...onlineNoticeScreenCases.map(([screen]) => [screen, assertOnlineNotice]),
   ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
   ...marketScreenCases.map(([screen]) => [screen, assertMarketScreen]),
+  ...mageGuildScreenCases.map(([screen]) => [screen, assertMageGuildScreen]),
+  ...progressionScreenCases.map(([screen]) => [screen, assertProgressionScreen]),
+  ...mithrilPriceScreenCases.map(([screen]) => [screen, assertMithrilPriceScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
   ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
@@ -123,6 +140,11 @@ export function isSupplementalScreen(screen) {
 
 export async function assertSupplementalScreen(page, screen, language) {
   await supplementalAssertions.get(screen)?.(page, screen, language)
+}
+
+export async function assertScreenReceipt(page, entry) {
+  if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
+  if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
 }
 
 export async function routeSupplementalScreenAssets(page, cases) {

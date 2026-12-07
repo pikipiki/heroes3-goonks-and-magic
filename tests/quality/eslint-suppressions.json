@@ -3582,9 +3582,6 @@
     }
   },
   "web/mage-guild.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 4
     },
@@ -3714,11 +3711,8 @@
     }
   },
   "web/progression-choices.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 3
-    },
     "id-length": {
-      "count": 28
+      "count": 9
     }
   },
   "web/recruitment-batch.mjs": {
