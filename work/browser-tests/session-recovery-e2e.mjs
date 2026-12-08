@@ -166,6 +166,33 @@ try {
   await wait(() => goonkAutosaveStatus?.lastSaved)
   report.saved = await gameState()
   console.log('PASS real game autosaved')
+  const savedNames = await page.evaluate(() => {
+    try {
+      return Module.FS.readdir('/home/web_user/.local/share/vcmi/Saves')
+    } catch {
+      return []
+    }
+  })
+  assert(
+    savedNames.some((name) => /goonk-auto\.vsgm1$/iu.test(name)),
+    `Autosave missing before reload: ${savedNames.join(',')}`,
+  )
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        Module.OPFS.callWorker(
+          'flush',
+          { root: '/home/web_user/.local/share/vcmi' },
+          (error) => (error ? reject(error) : resolve()),
+        )
+      }),
+  )
+  await page.evaluate(() => {
+    const worker = globalThis.opfsWorker
+    if (!worker) return
+    worker.terminate()
+    globalThis.opfsWorker = undefined
+  })
 
   await page.evaluate(() => {
     window.sameEngineMarker = 'keep-running-session'
@@ -188,9 +215,8 @@ try {
   await wait(
     () =>
       window.goonkSessionRecovery?.phase === 'done' &&
-      (window.goonkMobileState?.mode === 'menu' ||
-        (window.goonkMobileState?.mode === 'map' &&
-          window.goonkMobileState.heroName)),
+      window.goonkMobileState?.mode === 'map' &&
+      window.goonkMobileState.heroName,
   )
   assert.equal(await page.evaluate(() => goonkMobileState.mode), 'map')
   report.restored = await gameState()

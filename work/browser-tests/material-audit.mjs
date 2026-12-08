@@ -107,7 +107,7 @@ async function focusActiveHeading(page, heading, resetModalScroll) {
       headingBox.x + headingBox.width / 2,
       headingBox.y + headingBox.height / 2,
     )
-  } else await heading.click()
+  } else await heading.evaluate((title) => title.focus({ preventScroll: true }))
   await heading.evaluate((title) => title.focus({ preventScroll: true }))
 }
 
