@@ -83,8 +83,26 @@ it('explains stack experience and refreshes it even when the rank stays the same
 
   view.presentation.update(creatureState({ ...unit, experiencePerUnit: 90 }))
   expect(experience().textContent).toContain('XP per creature · 90')
+  view.presentation.update(
+    creatureState({ ...unit, experienceRank: 10, experienceBonuses: [] }),
+  )
+  expect(experience().textContent).toContain('Maximum rank reached.')
+  expect(experience().textContent).toContain(
+    'This troop has no active rank bonuses.',
+  )
+  view.presentation.update(
+    creatureState({ ...pikeman, experienceRank: 1, experiencePerUnit: 15 }),
+  )
+  expect(experience().textContent).toContain('XP per creature · 15')
+  expect(experience().textContent).not.toContain('XP to next rank')
 
   localeSession.language = 'fr'
+  view.presentation.update(creatureState(unit))
+  expect(experience().textContent).toContain('XP jusqu’au prochain rang · 30')
+  expect(experience().textContent).toContain('Bonus du rang actuel')
+  expect(experience().textContent).toContain('Rang 4 · Actuel')
+  expect(experience().textContent).toContain('Effets retirés ou remplacés')
+  expect(experience().textContent).toContain('Aucun changement de pouvoir')
   view.presentation.update(
     creatureState({
       ...unit,

@@ -142,6 +142,12 @@ it('explains why equipment cannot be confirmed and enables it after selection', 
   expect(status.textContent).toContain('aucun objet de troupe')
 
   troop.inventory = [{ ...item, allowed: false }]
+  state.troopEquipment.canAct = false
+  equipment.update(state)
+  expect(confirm.disabled).toBe(true)
+  expect(status.textContent).toContain('pendant ton tour')
+
+  state.troopEquipment.canAct = true
   equipment.update(state)
   expect(confirm.disabled).toBe(true)
   expect(status.textContent).toContain('Aucun de ces objets')

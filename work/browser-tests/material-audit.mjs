@@ -145,7 +145,9 @@ export async function prepareStableMatrixCapture(
   const resetModalScroll =
     hasActiveHeading &&
     (screen.startsWith('spellbook-') || screen.startsWith('battle-inspection-'))
-  if (hasActiveHeading)
+  if (hasActiveHeading && screen.startsWith('town-construction-'))
+    await focusInspectionTitle(page, activeHeading)
+  else if (hasActiveHeading)
     await focusActiveHeading(page, activeHeading, resetModalScroll)
   await page.mouse.move(0, 0)
   await finishMatrixTransitions(page, screen)
