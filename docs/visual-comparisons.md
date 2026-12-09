@@ -26,7 +26,7 @@ Visual-change: all
 - Pour une suite déclarée, les écarts sont publiés dans l’artefact de l’étape, puis la publication continue.
 - Pour un écran nouveau qui n’existe pas encore dans la référence, l’échec de capture de la référence est toléré si la suite est déclarée. La passe candidate doit quand même réussir.
 - **Toute suite non déclarée dont un écran change bloque le déploiement.** C’est la protection contre les régressions.
-- Réservez `all` aux refontes globales, par exemple un changement de thème ou de bordure partagée. Indiquez dans le relais ce qui a été vérifié à la main.
+- `all` reconstruit la référence à partir du commit lui-même : les comparaisons ne bloquent plus rien, et ce commit devient la nouvelle base une fois déployé. Réservez `all` au réamorçage et aux refontes globales, par exemple un changement de thème ou de bordure partagée. Indiquez dans le relais ce qui a été vérifié à la main.
 
 Le module `tests/quality/visual-changes.mjs` lit ces déclarations dans `GOONK_VISUAL_CHANGES`. Les scripts de comparaison l’utilisent pour leur code de sortie.
 

@@ -42,13 +42,22 @@ jobs:
             echo 'No successful GitHub Pages run to compare against.' >&2
             exit 1
           fi
+          visual_changes="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
+            sed -n 's/^[Vv]isual-[Cc]hange:[[:space:]]*//p' | tr ',\n' '  ' | xargs)"
+          if printf '%s\n' $visual_changes | grep -qx all; then
+            reference_sha="$GITHUB_SHA"
+            echo 'Visual-change: all rebuilds the reference from this commit.'
+          fi
           git fetch --no-tags --depth=1 origin "$reference_sha"
           reference_dir="$RUNNER_TEMP/goonk-visual-reference"
           mkdir -p "$reference_dir"
           git archive "$reference_sha" package.json package-lock.json scripts/build-ui.mjs src web tests/quality |
             tar -xf - -C "$reference_dir"
-          visual_changes="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
-            sed -n 's/^[Vv]isual-[Cc]hange:[[:space:]]*//p' | tr ',\n' '  ' | xargs)"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
           printf 'Visual reference: %s\nDeclared visual changes: %s\n' "$reference_sha" "${visual_changes:-none}"
           {
             printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
@@ -61,6 +70,7 @@ jobs:
           COMMENT_BASE: ${{ github.event.before }}
         run: |
           if [ -n "$COMMENT_BASE" ] && [ "$COMMENT_BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$COMMENT_BASE"
             node scripts/check-comments.mjs check --base "$COMMENT_BASE"
           else
             node scripts/check-comments.mjs check
