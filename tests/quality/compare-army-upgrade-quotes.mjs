@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -292,5 +293,5 @@ console.log(
 )
 if (differences.length) {
   console.error(differences)
-  process.exitCode = 1
+  process.exitCode = visualExitCode('army-quotes', differences.length)
 }

@@ -4,6 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: read
 concurrency:
@@ -32,13 +33,34 @@ jobs:
       - name: Install the pinned lobby and recovery browsers
         if: matrix.suite == 'gameplay' || matrix.suite == 'packaged-game'
         run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Build the last deployed version as visual reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // empty')"
+          if [ -z "$reference_sha" ]; then
+            echo 'No successful GitHub Pages run to compare against.' >&2
+            exit 1
+          fi
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          reference_dir="$RUNNER_TEMP/goonk-visual-reference"
+          mkdir -p "$reference_dir"
+          git archive "$reference_sha" package.json package-lock.json scripts/build-ui.mjs src web tests/quality |
+            tar -xf - -C "$reference_dir"
+          visual_changes="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
+            sed -n 's/^[Vv]isual-[Cc]hange:[[:space:]]*//p' | tr ',\n' '  ' | xargs)"
+          printf 'Visual reference: %s\nDeclared visual changes: %s\n' "$reference_sha" "${visual_changes:-none}"
+          {
+            printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
+            printf 'GOONK_VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
+            printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
+          } >> "$GITHUB_ENV"
       - name: Check comment ratchet
         if: matrix.suite == 'quality'
         env:
           COMMENT_BASE: ${{ github.event.before }}
         run: |
           if [ -n "$COMMENT_BASE" ] && [ "$COMMENT_BASE" != "0000000000000000000000000000000000000000" ]; then
-            git fetch --no-tags --depth=1 origin "$COMMENT_BASE"
             node scripts/check-comments.mjs check --base "$COMMENT_BASE"
           else
             node scripts/check-comments.mjs check
@@ -74,15 +96,10 @@ jobs:
         if: matrix.suite == 'quality'
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
-          STORYBOOK_REFERENCE: 4ebc2a679519f646e87d7d8342d1f9f501c54cbf
         run: |
-          git fetch --no-tags --depth=1 origin "$STORYBOOK_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-storybook-reference.XXXXXX")"
-          git archive "$STORYBOOK_REFERENCE" package.json package-lock.json src web/h3-theme web/ui/tokens.css tests/quality |
-            tar -xf - -C "$reference_dir"
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           (
             cd "$reference_dir"
-            npm ci --ignore-scripts
             npm ci --prefix tests/quality --ignore-scripts
             npm --prefix tests/quality run build-storybook
           )
@@ -125,18 +142,8 @@ jobs:
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted'
         timeout-minutes: 6
-        env:
-          HOSTED_LIBRARY_REFERENCE: 49841aef1da6d2c00dc04aeec72df710eb6eddf8
         run: |
-          git fetch --no-tags --depth=1 origin "$HOSTED_LIBRARY_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-library-reference.XXXXXX")"
-          git archive "$HOSTED_LIBRARY_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
       - name: Upload hosted saved games visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -149,18 +156,8 @@ jobs:
         if: matrix.suite == 'town-campaign'
         id: army-layouts
         timeout-minutes: 12
-        env:
-          ARMY_QUOTE_REFERENCE: dd7ec3d67c213c6366cf588eb54408c7828942f0
         run: |
-          git fetch --no-tags --depth=1 origin "$ARMY_QUOTE_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-army-quote-reference.XXXXXX")"
-          git archive "$ARMY_QUOTE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload army upgrade quote visual comparisons
@@ -174,7 +171,7 @@ jobs:
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 20
         env:
-          ARMY_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
+          ARMY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
       - name: Upload town construction visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -187,11 +184,8 @@ jobs:
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 12
         env:
-          CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
-          CAMPAIGN_RAIL_REFERENCE: 21df1717ca57a11876915a9e44cae1a25d94e888
+          CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
-          git fetch --no-tags --depth=1 origin "$CAMPAIGN_RAIL_REFERENCE"
-          git show "$CAMPAIGN_RAIL_REFERENCE:web/campaign-setup.css" > "$CAMPAIGN_LAYOUT_REFERENCE/web/campaign-setup.css"
           node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
       - name: Upload campaign visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -204,7 +198,7 @@ jobs:
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 12
         env:
-          CAMPAIGN_LAYOUT_REFERENCE: ${{ steps.army-layouts.outputs.reference }}
+          CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
       - name: Upload campaign media visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -216,23 +210,10 @@ jobs:
       - name: Compare spell library, creature progression and Mithril layouts
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 22
-        env:
-          TOWN_SERVICES_REFERENCE: 8b29b390a81e03717955ac304e3daa31730505ad
-          MITHRIL_PRICES_REFERENCE: df6a416594bbf24075acc97e7fe0b1ce2d63993b
         run: |
-          git fetch --no-tags --depth=1 origin "$TOWN_SERVICES_REFERENCE" "$MITHRIL_PRICES_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-progression-reference.XXXXXX")"
-          git archive "$TOWN_SERVICES_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/guild" mage-guild
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/progression" progression
-          git show "$MITHRIL_PRICES_REFERENCE:web/mithril-enhancements.mjs" > "$reference_dir/web/mithril-enhancements.mjs"
-          git show "$MITHRIL_PRICES_REFERENCE:web/ui/mithril-layout.css" > "$reference_dir/web/ui/mithril-layout.css"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/mithril" mithril-prices
       - name: Upload spell library, progression and Mithril visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -244,18 +225,8 @@ jobs:
       - name: Compare tavern empty, disabled and rumor layouts
         if: matrix.suite == 'town-campaign'
         timeout-minutes: 12
-        env:
-          TAVERN_REFERENCE: 7babc35578801d8d2b0682dc7905f5443ca5fc44
         run: |
-          git fetch --no-tags --depth=1 origin "$TAVERN_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-tavern-reference.XXXXXX")"
-          git archive "$TAVERN_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
       - name: Upload tavern visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
@@ -267,20 +238,8 @@ jobs:
       - name: Compare trade and battle results
         if: matrix.suite == 'troop-management'
         timeout-minutes: 18
-        env:
-          ACTION_RESULTS_REFERENCE: a93ec530c0c491ce5305fdc057f3feaf5f9d5f18
-          MARKET_SCROLL_REFERENCE: 769259eb49e7b1c7a9549325153c7ada75ff0672
         run: |
-          git fetch --no-tags --depth=1 origin "$ACTION_RESULTS_REFERENCE" "$MARKET_SCROLL_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-action-results.XXXXXX")"
-          git archive "$ACTION_RESULTS_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          git show "$MARKET_SCROLL_REFERENCE:web/marketplace.css" > "$reference_dir/web/marketplace.css"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/market" market
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/battle" battle-results
       - name: Upload trade and battle result comparisons
@@ -293,20 +252,8 @@ jobs:
       - name: Compare spellbook availability, artwork and spell reuse
         if: matrix.suite == 'troop-management'
         timeout-minutes: 12
-        env:
-          SPELLBOOK_STATES_REFERENCE: dd64e8f9c1a42714de9b67e9c5a7a97f539f9e2b
-          SPELLBOOK_WRAP_REFERENCE: a43a2ef15ad51eedcef19e0024eebcdb662d8d93
         run: |
-          git fetch --no-tags --depth=1 origin "$SPELLBOOK_STATES_REFERENCE" "$SPELLBOOK_WRAP_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-spellbook-reference.XXXXXX")"
-          git archive "$SPELLBOOK_STATES_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          git show "$SPELLBOOK_WRAP_REFERENCE:web/spellbook.css" > "$reference_dir/web/spellbook.css"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
       - name: Upload spellbook comparison reports
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
@@ -318,18 +265,8 @@ jobs:
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management'
         timeout-minutes: 20
-        env:
-          TROOP_LAYOUT_REFERENCE: fb0ad548e2a4a144a8b77111bb853bbb7d01ecc1
         run: |
-          git fetch --no-tags --depth=1 origin "$TROOP_LAYOUT_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-troop-layout-reference.XXXXXX")"
-          git archive "$TROOP_LAYOUT_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
       - name: Upload troop management visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
@@ -341,18 +278,8 @@ jobs:
       - name: Compare troop equipment layouts
         if: matrix.suite == 'troop-management'
         timeout-minutes: 12
-        env:
-          TROOP_EQUIPMENT_REFERENCE: 6c8f0a5e9210ed0bae6848fb58a8f7d380105191
         run: |
-          git fetch --no-tags --depth=1 origin "$TROOP_EQUIPMENT_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-troop-equipment-reference.XXXXXX")"
-          git archive "$TROOP_EQUIPMENT_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
       - name: Upload troop equipment visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
@@ -364,18 +291,8 @@ jobs:
       - name: Compare commander level-up layouts
         if: matrix.suite == 'troop-management'
         timeout-minutes: 8
-        env:
-          COMMANDER_LEVEL_REFERENCE: 800aa3fd6084b5903c5c4b7c3f6079eb6593721b
         run: |
-          git fetch --no-tags --depth=1 origin "$COMMANDER_LEVEL_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-commander-level-reference.XXXXXX")"
-          git archive "$COMMANDER_LEVEL_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
       - name: Upload commander level-up visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
@@ -387,18 +304,8 @@ jobs:
       - name: Compare hosted creation and entry layouts
         if: matrix.suite == 'hosted'
         timeout-minutes: 20
-        env:
-          HOSTED_FLOW_REFERENCE: fcbccaf3aa5012deec6433381feefb4d34a2c954
         run: |
-          git fetch --no-tags --depth=1 origin "$HOSTED_FLOW_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-flow-reference.XXXXXX")"
-          git archive "$HOSTED_FLOW_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
       - name: Upload hosted creation and entry visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -410,18 +317,8 @@ jobs:
       - name: Compare hosted deletion layouts
         if: matrix.suite == 'hosted'
         timeout-minutes: 8
-        env:
-          HOSTED_DELETE_REFERENCE: 3cfbb8a115e8e8585a12be7132aeb4f9616825ac
         run: |
-          git fetch --no-tags --depth=1 origin "$HOSTED_DELETE_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-hosted-delete-reference.XXXXXX")"
-          git archive "$HOSTED_DELETE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           echo "HOSTED_SAVED_LAYOUT_REFERENCE=$reference_dir" >> "$GITHUB_ENV"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
       - name: Upload hosted deletion visual comparisons
@@ -445,18 +342,8 @@ jobs:
       - name: Compare session recovery layouts
         if: matrix.suite == 'hosted'
         timeout-minutes: 8
-        env:
-          SESSION_RECOVERY_REFERENCE: 79bc46215ff73a779b4ba5cb4b36eb481c2b25b0
         run: |
-          git fetch --no-tags --depth=1 origin "$SESSION_RECOVERY_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-session-recovery-reference.XXXXXX")"
-          git archive "$SESSION_RECOVERY_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
       - name: Upload session recovery visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -469,36 +356,8 @@ jobs:
         if: matrix.suite == 'gameplay'
         id: gameplay-layouts
         timeout-minutes: 48
-        env:
-          MENU_REFERENCE: 8850dab3f94503a71e02259af2bd79a7b62a838f
-          CREATURE_LAYOUT_REFERENCE: 3fb92cfb4d48f6f2613d636f8ecda7af530bf382
-          CAMPAIGN_RAIL_REFERENCE: 21df1717ca57a11876915a9e44cae1a25d94e888
-          MARKET_LAYOUT_REFERENCE: 2e0d165f463a41530573ca268df393b0897c44a5
-          MARKET_SCROLL_REFERENCE: 769259eb49e7b1c7a9549325153c7ada75ff0672
-          MOBILE_COMPOSITION_REFERENCE: ed42a1581585c08314dd2897f8ea2cfa7bc9e269
-          ONLINE_LOBBY_REFERENCE: af5649cb9deaa789a9025d1ce422f32263f94d6f
-          BATTLE_SPACING_REFERENCE: 2ce404cde58a15e2bf8f12c6f85ca5e971728d7e
-          BATTLE_TARGET_BEFORE: 93490a39552c21d5d599ce1e44e6afbe9ce4e7b5
-          BATTLE_TARGET_REFERENCE: 31af85b001b03975e3bfa013ef44aabd4bb4c436
         run: |
-          git fetch --no-tags --depth=1 origin "$MENU_REFERENCE" "$CREATURE_LAYOUT_REFERENCE" "$CAMPAIGN_RAIL_REFERENCE" "$MARKET_LAYOUT_REFERENCE" "$MARKET_SCROLL_REFERENCE" "$MOBILE_COMPOSITION_REFERENCE" "$ONLINE_LOBBY_REFERENCE" "$BATTLE_SPACING_REFERENCE" "$BATTLE_TARGET_BEFORE" "$BATTLE_TARGET_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-menu-reference.XXXXXX")"
-          git archive "$MENU_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          git show "$CREATURE_LAYOUT_REFERENCE:web/mobile-upgrade.css" > "$reference_dir/web/mobile-upgrade.css"
-          git show "$CAMPAIGN_RAIL_REFERENCE:web/campaign-setup.css" > "$reference_dir/web/campaign-setup.css"
-          git show "$MARKET_LAYOUT_REFERENCE:web/marketplace.mjs" > "$reference_dir/web/marketplace.mjs"
-          git show "$MARKET_SCROLL_REFERENCE:web/marketplace.css" > "$reference_dir/web/marketplace.css"
-          git show "$MOBILE_COMPOSITION_REFERENCE:web/ui/phone-composition.css" > "$reference_dir/web/ui/phone-composition.css"
-          git show "$ONLINE_LOBBY_REFERENCE:web/online-lobby.mjs" > "$reference_dir/web/online-lobby.mjs"
-          git show "$BATTLE_SPACING_REFERENCE:web/ui/reference-layout.css" > "$reference_dir/web/ui/reference-layout.css"
-          git diff "$BATTLE_TARGET_BEFORE" "$BATTLE_TARGET_REFERENCE" -- web/ui/reference-layout.css |
-            git -C "$reference_dir" apply
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload game menu visual comparisons
@@ -512,7 +371,7 @@ jobs:
         if: matrix.suite == 'gameplay'
         timeout-minutes: 8
         env:
-          GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
+          GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
       - name: Upload vertical battle visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
@@ -525,7 +384,7 @@ jobs:
         if: matrix.suite == 'gameplay'
         timeout-minutes: 10
         env:
-          GAMEPLAY_LAYOUT_REFERENCE: ${{ steps.gameplay-layouts.outputs.reference }}
+          GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
       - name: Upload battle inspection visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
@@ -538,18 +397,8 @@ jobs:
         if: matrix.suite == 'packaged-game'
         id: henchman-layouts
         timeout-minutes: 10
-        env:
-          HENCHMAN_LAYOUT_REFERENCE: b8c94b1f345e62a7b5594bf08230a4e70902acc5
         run: |
-          git fetch --no-tags --depth=1 origin "$HENCHMAN_LAYOUT_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-henchman-reference.XXXXXX")"
-          git archive "$HENCHMAN_LAYOUT_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload henchman visual comparisons
@@ -563,7 +412,7 @@ jobs:
         if: matrix.suite == 'packaged-game'
         timeout-minutes: 8
         env:
-          ADVENTURE_LOADING_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
+          ADVENTURE_LOADING_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
           node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
           node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
@@ -580,7 +429,7 @@ jobs:
         if: matrix.suite == 'packaged-game'
         timeout-minutes: 8
         env:
-          HERO_EXCHANGE_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
+          HERO_EXCHANGE_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
       - name: Upload hero exchange split visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
@@ -592,18 +441,8 @@ jobs:
       - name: Compare online login layouts
         if: matrix.suite == 'hosted'
         timeout-minutes: 8
-        env:
-          ONLINE_LOGIN_REFERENCE: 64f134549cd4bd263acdbfec43d5a811e866d9d3
         run: |
-          git fetch --no-tags --depth=1 origin "$ONLINE_LOGIN_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-online-login-reference.XXXXXX")"
-          git archive "$ONLINE_LOGIN_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
       - name: Upload online login visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -615,18 +454,8 @@ jobs:
       - name: Compare online catalogue and invite feedback
         if: matrix.suite == 'hosted'
         timeout-minutes: 12
-        env:
-          ONLINE_NOTICE_REFERENCE: b90ff4002b67f3e72d9cf7a551f2b13197204321
         run: |
-          git fetch --no-tags --depth=1 origin "$ONLINE_NOTICE_REFERENCE"
-          reference_dir="$(mktemp -d "$RUNNER_TEMP/goonk-online-notice-reference.XXXXXX")"
-          git archive "$ONLINE_NOTICE_REFERENCE" package.json package-lock.json scripts/build-ui.mjs src web |
-            tar -xf - -C "$reference_dir"
-          (
-            cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
-          )
+          reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
       - name: Upload online catalogue and invite visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -652,7 +481,7 @@ jobs:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
-          TEMPORARY_BOOT_REFERENCE: ${{ steps.henchman-layouts.outputs.reference }}
+          TEMPORARY_BOOT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
           system_temp=$(node -p 'require("node:os").tmpdir()')
           GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")

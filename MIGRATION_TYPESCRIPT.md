@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-09. Marché sans chevauchement sur petits téléphones, épinglé dans les références Pages ; captures sans survol résiduel, délai Playwright de 15 s ; captures sans contour de focus ni ripple MUI, bruit de rendu de 8 niveaux toléré. 1 430 tests Vitest, 248 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-09. Références visuelles Pages = dernier déploiement vert, changements voulus déclarés par `Visual-change:`. Marché sans chevauchement sur petits téléphones, épinglé dans les références Pages ; captures sans survol résiduel, délai Playwright de 15 s ; captures sans contour de focus ni ripple MUI, bruit de rendu de 8 niveaux toléré. 1 430 tests Vitest, 248 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **248 modules à 100 %** avec Vitest (14 `src/ui/*`, 159 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 6 `work/browser-tests/*`). Les cinq modules du rattrapage frontend et toutes les autres sources JS frontend actives atteignent 100 %. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** ont passé sous Linux. La prochaine exécution attend **1 800 paires** avec les renseignements limités de la guilde. Les [58 écrans de l’audit](docs/typescript-migration/lots/P01-03.md#correspondance-entre-le-catalogue-et-les-contrôles-g2) sont reliés aux cas couverts et aux variantes qui restent à qualifier. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
@@ -97,6 +97,7 @@ Garder un seul agent rédacteur par lot. À la fin de P01 et du pilote P02, rele
 - [Plan complet et critères de sortie](docs/typescript-migration/plan.md) : stratégie, lots, tests, risques, retour arrière.
 - [Inventaire initial](docs/typescript-migration/inventory-baseline.csv) : tous les `.mjs` et `.jsx` suivis à la base indiquée, avec empreintes ; les catégories restent à qualifier en P01.
 - [Exigences qualité bloquantes](docs/typescript-migration/quality-gates.md) pour le lint, les tests, le cycle de vie du DOM et GitHub Pages.
+- [Comparaisons visuelles](docs/visual-comparisons.md) : référence = dernier déploiement vert, ligne `Visual-change:` pour un changement voulu, bruits de capture neutralisés.
 - [Publication P01-06](docs/typescript-migration/lots/P01-06.md) pour les contrôles bloquants Pages et l’historique des aperçus.
 - [Évaluation du backend et DDD](docs/typescript-migration/backend-assessment.md) : constats, frontières et lots B00 à B06.
 - [Empreintes de goonk-country](docs/typescript-migration/reference-goonk-country.json) : référence exacte et périmètre lu.

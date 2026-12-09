@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { visualExitCode } from './visual-changes.mjs'
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url))
 const origin = 'http://storybook.test'
@@ -170,4 +171,4 @@ await writeFile(
 console.log(
   `${comparisons.length} Storybook comparisons, ${failures.length} differences.`,
 )
-process.exitCode = failures.length ? 1 : 0
+process.exitCode = visualExitCode('storybook', failures.length)

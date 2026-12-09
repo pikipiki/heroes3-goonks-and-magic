@@ -5,6 +5,7 @@ import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { verifySavedGameCode } from './hosted-library-code-interactions.mjs'
 
@@ -277,5 +278,5 @@ console.log(
 )
 if (differences.length) {
   console.error(differences)
-  process.exitCode = 1
+  process.exitCode = visualExitCode('hosted-library', differences.length)
 }

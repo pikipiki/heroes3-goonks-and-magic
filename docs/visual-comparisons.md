@@ -1,0 +1,52 @@
+# Comparaisons visuelles de GitHub Pages
+
+Ce guide s’applique à tous les assistants et contributeurs : Claude, Codex, Antigravity, Gemini, Cursor et les humains. Le workflow `.github/workflows/pages.yml` bloque la publication quand un écran change sans l’avoir annoncé. Ce document explique contre quoi chaque commit est comparé et comment déclarer un changement voulu.
+
+## Référence : le dernier déploiement réussi
+
+- Une étape commune, « Build the last deployed version as visual reference », cherche le dernier run Pages réussi sur `main` avec `gh run list`.
+- Elle construit ce commit une seule fois dans `$GOONK_VISUAL_REFERENCE`. Son SHA est dans `$GOONK_VISUAL_REFERENCE_SHA`.
+- Toutes les comparaisons utilisent ce répertoire : matrice d’écrans, Storybook, bibliothèque hébergée, devis d’amélioration, reprise de session et démarrage temporaire.
+- **N’épinglez jamais de SHA de référence dans `pages.yml`**, ni de fichier copié depuis un ancien commit. Un commit est comparé uniquement à ce qui est en ligne. Seuls ses propres changements apparaissent comme écarts.
+- Si plusieurs commits attendent leur déploiement, ils sont comparés ensemble au dernier vert. Les déclarations de tous ces commits comptent.
+- Le premier run réussi après un commit devient la nouvelle référence. Il n’y a rien à mettre à jour à la main.
+
+## Déclarer un changement visuel voulu
+
+Ajoutez au message du commit une ligne de ce type, en début de ligne :
+
+```text
+Visual-change: market
+Visual-change: market, gameplay
+Visual-change: all
+```
+
+- Le nom est celui de la suite passée au script de comparaison. Pour `compare-screen-matrix.mjs`, c’est le troisième argument (`market`, `campaigns`, `hero-exchange-split`, etc.). Sans argument, c’est `gameplay`, qui correspond aux écrans du menu de jeu.
+- Les autres noms sont `storybook`, `hosted-library`, `army-quotes`, `session-recovery` et `temporary-boot`.
+- Pour une suite déclarée, les écarts sont publiés dans l’artefact de l’étape, puis la publication continue.
+- Pour un écran nouveau qui n’existe pas encore dans la référence, l’échec de capture de la référence est toléré si la suite est déclarée. La passe candidate doit quand même réussir.
+- **Toute suite non déclarée dont un écran change bloque le déploiement.** C’est la protection contre les régressions.
+- Réservez `all` aux refontes globales, par exemple un changement de thème ou de bordure partagée. Indiquez dans le relais ce qui a été vérifié à la main.
+
+Le module `tests/quality/visual-changes.mjs` lit ces déclarations dans `GOONK_VISUAL_CHANGES`. Les scripts de comparaison l’utilisent pour leur code de sortie.
+
+## Bruits neutralisés une fois pour toutes
+
+Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils communs :
+
+- **Tolérance de couleur** : jusqu’à 8 niveaux par canal RVB, avec l’alpha strict (`tests/quality/storybook-pixels.mjs`). Elle absorbe l’anticrénelage et les dégradés, mais pas un changement de couleur visible.
+- **Capture sans état d’interaction** : `work/browser-tests/material-screen-matrix-e2e.mjs` passe à Playwright une feuille propre à la capture. Elle retire les contours de focus et masque les ondes MUI. Sur mobile, la souris virtuelle sort de la fenêtre avant chaque capture pour supprimer le survol. Cette feuille n’est jamais servie au jeu.
+- **Délais** : délai Playwright par défaut de 15 s dans le runner de la matrice, parce que les serveurs GitHub sont plus lents qu’un poste local.
+
+Si un écart apparaît alors que le code de l’écran n’a pas changé, reproduisez-le localement en capturant deux fois la même révision. Si l’écart persiste, il vient de l’outil de capture : corrigez la cause dans le runner commun, pas dans l’écran.
+
+## Reproduire localement
+
+```bash
+node tests/quality/compare-screen-matrix.mjs <répertoire-de-référence> <répertoire-de-sortie> [suite]
+```
+
+- Le répertoire de référence est un export du commit à comparer, avec `npm ci` et `npm run build:ui`. Le runner de capture vient toujours de la version courante.
+- Passer la version courante comme référence vérifie la stabilité des captures : le résultat attendu est 0 écart.
+- `GOONK_VISUAL_CHANGES=market` simule une déclaration.
+- Les sorties contiennent `expected/`, `actual/`, `differences/` et `comparison.json`. Gardez-les hors de Git.

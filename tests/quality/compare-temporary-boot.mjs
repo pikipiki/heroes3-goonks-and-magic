@@ -10,6 +10,7 @@ import {
   beginInstallFixture,
   showInstallPhase,
 } from './boot-install-fixture.mjs'
+import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -185,4 +186,7 @@ const differences = results.filter(({ changedPixels }) => changedPixels > 0)
 console.log(
   `${results.length} startup and installation comparisons, ${differences.length} differences.`,
 )
-assert.deepEqual(differences, [])
+if (differences.length) {
+  console.error(differences)
+  process.exitCode = visualExitCode('temporary-boot', differences.length)
+}

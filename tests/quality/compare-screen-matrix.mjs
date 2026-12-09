@@ -8,6 +8,7 @@ import {
 } from '../../work/browser-tests/material-screen-cases.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
+import { isDeclaredVisualChange, visualExitCode } from './visual-changes.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
@@ -197,20 +198,33 @@ const expected = join(output, 'expected')
 const actual = join(output, 'actual')
 const differences = join(output, 'differences')
 await mkdir(differences)
-await captureScreens(resolve(referenceRoot), expected, 'reference')
+const referenceCaptured = await captureScreens(
+  resolve(referenceRoot),
+  expected,
+  'reference',
+).then(
+  () => true,
+  (error) => {
+    if (!isDeclaredVisualChange(suite)) throw error
+    console.warn(`Reference capture skipped for ${suite}: ${error.message}`)
+    return false
+  },
+)
 await captureScreens(root, actual, 'candidate')
-const results = await compareScreens(expected, actual, differences)
-const failures = results.filter(({ changedPixels }) => changedPixels > 0)
-await writeFile(
-  join(output, 'comparison.json'),
-  JSON.stringify({ results, failures }, null, 2) + '\n',
-)
-console.log(
-  `${results.length} screen comparisons, ${failures.length} differences.`,
-)
-if (failures.length) {
+if (referenceCaptured) await reportComparison()
+
+async function reportComparison() {
+  const results = await compareScreens(expected, actual, differences)
+  const failures = results.filter(({ changedPixels }) => changedPixels > 0)
+  await writeFile(
+    join(output, 'comparison.json'),
+    JSON.stringify({ results, failures }, null, 2) + '\n',
+  )
+  console.log(
+    `${results.length} screen comparisons, ${failures.length} differences.`,
+  )
   for (const { file, changedPixels } of failures) {
     console.error(`${file}: ${changedPixels} differing pixels`)
   }
-  process.exitCode = 1
+  process.exitCode = visualExitCode(suite, failures.length)
 }
