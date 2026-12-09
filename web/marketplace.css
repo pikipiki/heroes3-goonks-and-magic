@@ -21,10 +21,10 @@ html.goonk-mobile #mobile-app[data-market-view=mobile] {
 #mobile-app .market-page button {min-width:44px;min-height:44px;padding:3px 5px;font-size:var(--ui-type-body2)}
 #mobile-app .market-page [data-market=close] {font-size:var(--ui-type-statLarge)}
 .market-sides {
- display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;min-height:0;
+ display:grid;grid-template-rows:repeat(2,minmax(min-content,1fr));gap:8px;min-height:0;overflow-y:auto;overscroll-behavior:contain;
 }
 .market-sides>section {
- display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;
+ display:grid;grid-template-rows:auto minmax(min-content,1fr);min-height:0;min-width:0;
  border:1px solid #b7934d;background:#20150fd9;padding:6px;
 }
 .market-sides h3 {margin:0 0 4px;color:#ffe5a4;font-size:var(--ui-type-titleSmall)}
