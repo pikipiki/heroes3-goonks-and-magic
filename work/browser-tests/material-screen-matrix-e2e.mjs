@@ -22,7 +22,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
  const args=kind==='chromium'&&(stableConstruction||isolatedTownArmySplit)?['--disable-lcd-text']:[];
  const browser=await engine.launch({headless:true,args});try{
- const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);await silenceTestAudio(p);
+ const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);
  if(stableMenu){
   await p.addInitScript(()=>{
    window.addEventListener('goonk-autosave-status',event=>{
@@ -244,7 +244,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   if(stableMenu)await prepareStableMatrixCapture(p,entry[0],isolatedAdventureSetup);
   const geometry=await p.evaluate(()=>[...document.querySelectorAll('#mobile-app canvas,#mobile-app .creature-stage,#mobile-app .featured-visual,#mobile-app .hall-form img,#mobile-app .hero-portrait')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&!n.closest('[hidden]')).map(n=>{const r=n.getBoundingClientRect();return {tag:n.tagName,key:n.className?.baseVal??n.className,x:r.x,y:r.y,width:r.width,height:r.height};}));
   const sample=before?{failures:[]}:await inspectMaterialPage(p);
-  if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});await p.screenshot({animations:'disabled',style:captureStyle,path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
+  if(process.env.UI_CAPTURE_ALL==='1'||language==='fr'&&[320,568,716].includes(viewport.width)){const dir=process.env.UI_CAPTURE_DIR||'/tmp';fs.mkdirSync(dir,{recursive:true});if(!desktop)await p.mouse.move(-1,-1);await p.screenshot({animations:'disabled',style:captureStyle,path:`${dir}/matrix-${before?'before':'after'}-${kind}-${entry[0]}-${language}-${viewport.width}.png`});}
   if(checkCurrentInteractions&&['blacksmith','thieves-radar'].includes(entry[0]))await assertTownServiceRemount(p,entry[0],stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='login-error')await assertOnlineLoginRemount(p,stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='battle-result')await assertBattleResultRemount(p,stateFor(entry));

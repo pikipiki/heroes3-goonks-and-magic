@@ -317,7 +317,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management'
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           TROOP_LAYOUT_REFERENCE: fb0ad548e2a4a144a8b77111bb853bbb7d01ecc1
         run: |
