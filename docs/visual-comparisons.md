@@ -40,6 +40,22 @@ Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils c
 
 Si un écart apparaît alors que le code de l’écran n’a pas changé, reproduisez-le localement en capturant deux fois la même révision. Si l’écart persiste, il vient de l’outil de capture : corrigez la cause dans le runner commun, pas dans l’écran.
 
+## Réplique locale de la CI
+
+Avant de pousser, `tests/quality/ci-local.mjs` exécute sur le poste les mêmes étapes que `pages.yml`. Il relit le workflow lui-même, donc il ne peut pas en diverger.
+
+```bash
+npm --prefix tests/quality run ci:local -- --suite packaged-game
+```
+
+- `--suite <nom>` (répétable) choisit parmi `quality`, `town-campaign`, `troop-management`, `hosted`, `gameplay` et `packaged-game`. Sans cette option, les six suites passent l’une après l’autre ; comptez plusieurs heures.
+- `--step <texte>` limite l’exécution aux étapes dont le nom contient ce texte. La référence visuelle est toujours construite. Les étapes de construction préalables, comme « Test and build the public game », ne sont pas rejouées : un filtre trop étroit peut donc tester un moteur ancien.
+- `--list` affiche les étapes d’une suite. `--keep-going` continue après une étape en échec.
+- Le script teste l’arbre de travail, modifications non commitées comprises. Les lignes `Visual-change:` des commits locaux non poussés sont prises en compte, de même que `GOONK_VISUAL_CHANGES`.
+- Le port d’une étape qui déclare `PORT` est remplacé par un port libre quand il est occupé. Les sorties vont dans le dossier temporaire du système, sous `goonk-ci-local/`. L’historique des résultats est dans `history.log`.
+- Les étapes `uses:` (checkout, artefacts) et les installations sont ignorées. Elles supposent les navigateurs Playwright déjà installés, ainsi que `gh` connecté et `ruby` disponibles.
+- Les rendus macOS et Linux diffèrent légèrement. Comme la référence et la version courante sont capturées sur la même machine, la comparaison locale reste valable, mais un écart propre à Linux n’apparaît qu’en CI.
+
 ## Reproduire localement
 
 ```bash

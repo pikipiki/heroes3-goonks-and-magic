@@ -13,6 +13,7 @@
     "precoverage:inventory": "npm --prefix ../.. run build:ui",
     "coverage:inventory": "node coverage-inventory.mjs",
     "baseline": "node baseline.mjs",
+    "ci:local": "node ci-local.mjs",
     "lint": "node lint.mjs",
     "lint:staged": "node check-staged-lint.mjs",
     "check:format": "node check-format.mjs",
