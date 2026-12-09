@@ -11,6 +11,12 @@ Ce guide s’applique à tous les assistants et contributeurs : Claude, Codex, A
 - Si plusieurs commits attendent leur déploiement, ils sont comparés ensemble au dernier vert. Les déclarations de tous ces commits comptent.
 - Le premier run réussi après un commit devient la nouvelle référence. Il n’y a rien à mettre à jour à la main.
 
+## Captures réutilisées et comparaisons sautées
+
+- Chaque job publie ses captures candidates dans l’artefact `visual-baseline-<suite>`, gardé 30 jours. Le run suivant télécharge celui du dernier run vert et s’en sert comme référence (`$GOONK_VISUAL_BASELINE`). Il ne capture donc plus que la version courante, ce qui divise environ par deux la durée des comparaisons de la matrice. Si une capture manque, par exemple pour un écran nouveau ou un premier run, la référence est recapturée depuis `$GOONK_VISUAL_REFERENCE`.
+- Si aucun fichier visuel n’a changé depuis le dernier run vert, les étapes `Compare …` sont sautées (`GOONK_VISUAL_SKIP=1`) et les captures précédentes sont republiées telles quelles. Sont considérés comme visuels `web/`, `src/`, `work/browser-tests/`, `tests/quality/`, `scripts/build-ui*`, `package.json`, `package-lock.json` et `pages.yml`. Un commit de documentation ou du moteur C++ ne relance donc que les contrôles fonctionnels.
+- Une ligne `Visual-change:` n’est reconnue que si elle contient uniquement des noms de suites séparés par des virgules.
+
 ## Déclarer un changement visuel voulu
 
 Ajoutez au message du commit une ligne de ce type, en début de ligne :

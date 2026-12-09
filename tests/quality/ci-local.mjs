@@ -40,7 +40,7 @@ function parseArguments(argv) {
 function stepApplies(step, suite) {
   const condition = String(step.if ?? '')
     .replace(/^\$\{\{|\}\}$/g, '')
-    .replace(/!cancelled\(\)\s*&&/, '')
+    .replace(/!cancelled\(\)(\s*&&)?/, '')
     .trim()
   if (!condition) return true
   const suites = [...condition.matchAll(/matrix\.suite == '([^']+)'/g)].map(
@@ -70,6 +70,7 @@ function expressionValue(expression, context) {
   if (name === 'github.token') return context.token()
   if (name === 'github.event.before') return git('rev-parse', 'origin/main')
   if (name === 'runner.temp') return context.env.RUNNER_TEMP
+  if (name === 'matrix.suite') return context.suite
   if (name.startsWith('env.')) return context.env[name.slice(4)] ?? ''
   if (name.startsWith('vars.')) return process.env[name.slice(5)] ?? ''
   throw new Error(`Unsupported expression: ${expression}`)
@@ -95,7 +96,12 @@ function localVisualChanges(referenceSha) {
   const messages = git('log', '--format=%B', `${referenceSha}..HEAD`)
   const declared = messages
     .split('\n')
-    .map((line) => line.match(/^visual-change:\s*(.*)$/i)?.[1] ?? '')
+    .map(
+      (line) =>
+        line.match(
+          /^visual-change:\s*([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)\s*$/i,
+        )?.[1] ?? '',
+    )
     .flatMap((line) => line.split(/[\s,]+/))
     .filter(Boolean)
   const extra = (process.env.GOONK_VISUAL_CHANGES ?? '').split(/[\s,]+/)
@@ -159,6 +165,7 @@ function createContext(suite) {
   writeFileSync(envFile, '')
   let cachedToken = ''
   return {
+    suite,
     envFile,
     outputFile,
     token: () =>
@@ -168,6 +175,7 @@ function createContext(suite) {
     env: {
       ...process.env,
       CI: 'true',
+      GOONK_VISUAL_BASELINE_DISABLED: '1',
       GITHUB_ACTIONS: 'false',
       GITHUB_ENV: envFile,
       GITHUB_OUTPUT: outputFile,
@@ -183,7 +191,7 @@ function runSuite(suite, steps, options) {
   const context = createContext(suite)
   const failures = []
   for (const step of steps) {
-    if (!stepApplies(step, suite) || !isLocalStep(step)) continue
+    if (!isLocalStep(step) || !stepApplies(step, suite)) continue
     const selected =
       !options.steps.length ||
       step.name === referenceStep ||
@@ -208,7 +216,7 @@ if (options.list) {
   for (const suite of suites) {
     console.log(`\n${suite}`)
     for (const step of build.steps) {
-      if (stepApplies(step, suite) && isLocalStep(step))
+      if (isLocalStep(step) && stepApplies(step, suite))
         console.log(`  ${step.name}`)
     }
   }

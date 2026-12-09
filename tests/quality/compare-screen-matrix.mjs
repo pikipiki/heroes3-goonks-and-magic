@@ -1,5 +1,5 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import {
@@ -198,11 +198,7 @@ const expected = join(output, 'expected')
 const actual = join(output, 'actual')
 const differences = join(output, 'differences')
 await mkdir(differences)
-const referenceCaptured = await captureScreens(
-  resolve(referenceRoot),
-  expected,
-  'reference',
-).then(
+const referenceCaptured = await prepareReference().then(
   () => true,
   (error) => {
     if (!isDeclaredVisualChange(suite)) throw error
@@ -212,6 +208,27 @@ const referenceCaptured = await captureScreens(
 )
 await captureScreens(root, actual, 'candidate')
 if (referenceCaptured) await reportComparison()
+
+async function prepareReference() {
+  if (await reuseBaseline()) return
+  await captureScreens(resolve(referenceRoot), expected, 'reference')
+}
+
+async function reuseBaseline() {
+  const baselineRoot = process.env.GOONK_VISUAL_BASELINE
+  const runnerTemp = process.env.RUNNER_TEMP
+  if (!baselineRoot || !runnerTemp) return false
+  const source = join(baselineRoot, relative(runnerTemp, output), 'actual')
+  const images = expectedImages()
+  const available = new Set(await readdir(source).catch(() => []))
+  if (!images.every((file) => available.has(file))) return false
+  await mkdir(expected)
+  for (const file of images) {
+    await copyFile(join(source, file), join(expected, file))
+  }
+  console.log(`Reference screenshots reused from ${source}`)
+  return true
+}
 
 async function reportComparison() {
   const results = await compareScreens(expected, actual, differences)

@@ -36,17 +36,38 @@ jobs:
       - name: Build the last deployed version as visual reference
         env:
           GH_TOKEN: ${{ github.token }}
+          GOONK_SUITE: ${{ matrix.suite }}
         run: |
-          reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // empty')"
+          reference_run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
+          read -r reference_run_id reference_sha <<< "$reference_run"
           if [ -z "$reference_sha" ]; then
             echo 'No successful GitHub Pages run to compare against.' >&2
             exit 1
           fi
-          visual_changes="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
-            sed -n 's/^[Vv]isual-[Cc]hange:[[:space:]]*//p' | tr ',\n' '  ' | xargs)"
+          compare_json="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA")"
+          visual_changes="$(jq -r '.commits[].commit.message' <<< "$compare_json" |
+            grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' |
+            sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
           if printf '%s\n' $visual_changes | grep -qx all; then
             reference_sha="$GITHUB_SHA"
             echo 'Visual-change: all rebuilds the reference from this commit.'
+          fi
+          : > "$RUNNER_TEMP/goonk-visual-root.txt"
+          baseline_dir="$RUNNER_TEMP/goonk-visual-baseline"
+          baseline_ready=0
+          if [ "${GOONK_VISUAL_BASELINE_DISABLED:-}" != 1 ] &&
+            gh run download "$reference_run_id" --repo "$GITHUB_REPOSITORY" -n "visual-baseline-$GOONK_SUITE" -D "$baseline_dir"; then
+            baseline_ready=1
+            printf 'GOONK_VISUAL_BASELINE=%s\n' "$baseline_dir" >> "$GITHUB_ENV"
+          else
+            echo 'No reusable screenshots from the last green run; the reference will be captured.'
+          fi
+          changed_count="$(jq '.files | length' <<< "$compare_json")"
+          if [ "$baseline_ready" = 1 ] && [ "$changed_count" -lt 300 ] &&
+            ! jq -r '.files[].filename' <<< "$compare_json" | grep -qE '^(web/|src/|work/browser-tests/|tests/quality/|scripts/build-ui|package(-lock)?\.json$|\.github/workflows/pages\.yml$)'; then
+            echo 'No visual source changed since the last green run: screenshot comparisons are skipped.'
+            cp -R "$baseline_dir"/. "$RUNNER_TEMP"/
+            printf 'GOONK_VISUAL_SKIP=1\n' >> "$GITHUB_ENV"
           fi
           git fetch --no-tags --depth=1 origin "$reference_sha"
           reference_dir="$RUNNER_TEMP/goonk-visual-reference"
@@ -103,7 +124,7 @@ jobs:
           npm --prefix tests/quality run build-storybook
           npm --prefix tests/quality run test:storybook
       - name: Compare Storybook screenshots
-        if: matrix.suite == 'quality'
+        if: matrix.suite == 'quality' && env.GOONK_VISUAL_SKIP != '1'
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: |
@@ -150,7 +171,7 @@ jobs:
         timeout-minutes: 5
         run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/weekly-context-rail-e2e.mjs
       - name: Compare the hosted saved games library
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 6
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -163,7 +184,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
           if-no-files-found: ignore
       - name: Compare army upgrade quote layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         id: army-layouts
         timeout-minutes: 12
         run: |
@@ -178,7 +199,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-army-quote-comparison
           if-no-files-found: ignore
       - name: Compare town construction layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 20
         env:
           ARMY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -191,7 +212,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-town-construction-comparison
           if-no-files-found: ignore
       - name: Compare campaign catalogue and score layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -205,7 +226,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-campaign-comparison
           if-no-files-found: ignore
       - name: Compare campaign media layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -218,7 +239,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-campaign-media-comparison
           if-no-files-found: ignore
       - name: Compare spell library, creature progression and Mithril layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 22
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -233,7 +254,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-progression-and-guild
           if-no-files-found: ignore
       - name: Compare tavern empty, disabled and rumor layouts
-        if: matrix.suite == 'town-campaign'
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -246,7 +267,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-tavern-comparison
           if-no-files-found: ignore
       - name: Compare trade and battle results
-        if: matrix.suite == 'troop-management'
+        if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 18
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -260,7 +281,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-action-results-comparison
           if-no-files-found: ignore
       - name: Compare spellbook availability, artwork and spell reuse
-        if: matrix.suite == 'troop-management'
+        if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -273,7 +294,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-spellbook-comparison
           if-no-files-found: ignore
       - name: Compare troop management layouts
-        if: matrix.suite == 'troop-management'
+        if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -286,7 +307,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-troop-management-comparison
           if-no-files-found: ignore
       - name: Compare troop equipment layouts
-        if: matrix.suite == 'troop-management'
+        if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -299,7 +320,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-troop-equipment-comparison
           if-no-files-found: ignore
       - name: Compare commander level-up layouts
-        if: matrix.suite == 'troop-management'
+        if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -312,7 +333,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-commander-level-comparison
           if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -325,7 +346,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-hosted-flow-comparison
           if-no-files-found: ignore
       - name: Compare hosted deletion layouts
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -339,9 +360,9 @@ jobs:
           path: ${{ runner.temp }}/goonk-hosted-delete-comparison
           if-no-files-found: ignore
       - name: Compare hosted turn alert layouts
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
-        run: node tests/quality/compare-screen-matrix.mjs "$HOSTED_SAVED_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
+        run: node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
       - name: Upload hosted turn alert visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@v4
@@ -350,7 +371,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-hosted-alerts-comparison
           if-no-files-found: ignore
       - name: Compare session recovery layouts
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -363,7 +384,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-session-recovery-comparison
           if-no-files-found: ignore
       - name: Compare game menu and gameplay screenshots
-        if: matrix.suite == 'gameplay'
+        if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
         id: gameplay-layouts
         timeout-minutes: 48
         run: |
@@ -378,7 +399,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-menu-comparison
           if-no-files-found: ignore
       - name: Compare vertical battle camera layouts
-        if: matrix.suite == 'gameplay'
+        if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -391,7 +412,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-battle-camera-comparison
           if-no-files-found: ignore
       - name: Compare battle inspection layouts
-        if: matrix.suite == 'gameplay'
+        if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 10
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -404,7 +425,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-battle-inspection-comparison
           if-no-files-found: ignore
       - name: Compare henchman layouts
-        if: matrix.suite == 'packaged-game'
+        if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
         id: henchman-layouts
         timeout-minutes: 10
         run: |
@@ -419,7 +440,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-henchman-comparison
           if-no-files-found: ignore
       - name: Compare adventure loading layouts
-        if: matrix.suite == 'packaged-game'
+        if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         env:
           ADVENTURE_LOADING_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -436,7 +457,7 @@ jobs:
             ${{ runner.temp }}/goonk-menu-launch-comparison
           if-no-files-found: ignore
       - name: Compare hero exchange split layouts
-        if: matrix.suite == 'packaged-game'
+        if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         env:
           HERO_EXCHANGE_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
@@ -449,7 +470,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-hero-exchange-split-comparison
           if-no-files-found: ignore
       - name: Compare online login layouts
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 8
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -462,7 +483,7 @@ jobs:
           path: ${{ runner.temp }}/goonk-online-login-comparison
           if-no-files-found: ignore
       - name: Compare online catalogue and invite feedback
-        if: matrix.suite == 'hosted'
+        if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
@@ -592,6 +613,18 @@ jobs:
           name: pages-public-checksums
           path: ${{ runner.temp }}/goonk-pages-sha256.txt
           if-no-files-found: error
+      - name: Upload screenshots for the next visual reference
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/goonk-visual-root.txt
+            ${{ runner.temp }}/goonk-*/**/actual/*.png
+            !${{ runner.temp }}/goonk-visual-baseline/**
+            !${{ runner.temp }}/goonk-visual-reference/**
+          retention-days: 30
+          if-no-files-found: ignore
   deploy:
     needs: build
     concurrency:
