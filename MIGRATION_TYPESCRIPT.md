@@ -8,12 +8,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 2026-12-08. 1 430 tests Vitest, 248 modules au seuil et 1 468 commentaires audités |
+| Mise à jour | 2026-12-09. Captures matricielles stabilisées (focus, ripple, défilement) et bruit de rendu de 8 niveaux toléré. 1 430 tests Vitest, 248 modules au seuil et 1 468 commentaires audités |
 | État | Préparation de la migration en cours avec les tests |
 | Périmètre réalisé | P00 à P00-03, P01-01a, mesure P01-01b et [qualification G0 complète](docs/typescript-migration/g0-scope-registry.md). **248 modules à 100 %** avec Vitest (14 `src/ui/*`, 159 `web/*` dont 27 `web/ui/*`, 69 `scripts/*`, 6 `work/browser-tests/*`). Les cinq modules du rattrapage frontend et toutes les autres sources JS frontend actives atteignent 100 %. La règle des masquages natifs est bloquante. Trois ponts navigateur sont caractérisés avec V8 CDP. La garde qualité C++ ERA v1 est livrée |
 | Lot en cours | P01-03, P01-05 et P01-09. **1 768 paires de la matrice générale** ont passé sous Linux. La prochaine exécution attend **1 800 paires** avec les renseignements limités de la guilde. Les [58 écrans de l’audit](docs/typescript-migration/lots/P01-03.md#correspondance-entre-le-catalogue-et-les-contrôles-g2) sont reliés aux cas couverts et aux variantes qui restent à qualifier. La [publication de `79bc4621`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/47547308329) reste la dernière confirmée |
-| Responsable actif | Disponible pour reprise. Dernier commit déjà poussé `e5deb66d`. Le [relais reprise WebKit](docs/typescript-migration/lots/P01-09.md#relais-du-8-décembre--reprise-webkit-et-titre-stockage) décrit les deux jobs encore en échec |
-| Prochaine action | Après le push de ce correctif, contrôler les jobs paquet et jeu sur [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). Les lots locaux restent hors commit |
+| Responsable actif | Disponible pour reprise. Claude a poussé le correctif des captures le 9 décembre. Le [relais captures stables](docs/typescript-migration/lots/P01-09.md#relais-du-9-décembre--captures-stables-et-bruit-de-rendu) décrit les causes des échecs Pages |
+| Prochaine action | Contrôler les jobs jeu, hébergement, troupes et paquet du nouveau SHA sur [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml). Les lots locaux restent hors commit |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
 | Dernier relais | [P01-09](docs/typescript-migration/lots/P01-09.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |

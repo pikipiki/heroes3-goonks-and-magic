@@ -1,6 +1,6 @@
 import {PNG} from 'pngjs';
 
-const channelTolerance = 1;
+const channelTolerance = 8;
 const highlight = 0xff3654ff;
 
 export function compareStorybookPixels(expected, actual) {

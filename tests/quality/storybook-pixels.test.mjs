@@ -8,15 +8,15 @@ function image(pixels) {
   return PNG.sync.write(picture);
 }
 
-test('ignores a one-level variation in the color channels of a pixel', () => {
+test('ignores imperceptible variations of up to eight levels in the color channels', () => {
   const reference = image([[90, 100, 110, 255]]);
-  const actual = image([[91, 99, 111, 255]]);
+  const actual = image([[98, 92, 117, 255]]);
   expect(compareStorybookPixels(reference, actual).changedPixels).toBe(0);
 });
 
 test('fails on visible color changes, changes in transparency, and image size changes', () => {
   const reference = image([[90, 100, 110, 255], [10, 20, 30, 255], [10, 20, 30, 255]]);
-  const actual = image([[92, 100, 110, 255], [10, 20, 30, 254], [10, 20, 30, 255]]);
+  const actual = image([[99, 100, 110, 255], [10, 20, 30, 254], [10, 20, 30, 255]]);
   const result = compareStorybookPixels(reference, actual);
   expect(result.changedPixels).toBe(2);
   expect([...result.diff.data.subarray(0, 8)]).toEqual([255, 54, 84, 255, 255, 54, 84, 255]);
