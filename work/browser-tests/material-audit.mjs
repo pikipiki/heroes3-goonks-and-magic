@@ -154,7 +154,7 @@ export async function prepareStableMatrixCapture(
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))
     await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
-    async ({ focusedHeading, resetModalScroll }) => {
+    async ({ focusedHeading }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -167,18 +167,13 @@ export async function prepareStableMatrixCapture(
       await new Promise((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve)),
       )
-      if (resetModalScroll) {
-        window.scrollTo(0, 0)
-        for (const viewportRoot of document.querySelectorAll(
-          '#mobile-viewport,#mobile-app',
-        ))
-          viewportRoot.scrollTo(0, 0)
-        await new Promise((resolve) => requestAnimationFrame(resolve))
-      }
+      window.scrollTo(0, 0)
+      for (const viewportRoot of document.querySelectorAll(
+        '#mobile-viewport,#mobile-app',
+      ))
+        viewportRoot.scrollTo(0, 0)
+      await new Promise((resolve) => requestAnimationFrame(resolve))
     },
-    {
-      focusedHeading: hasActiveHeading || troopEquipmentFocused,
-      resetModalScroll,
-    },
+    { focusedHeading: hasActiveHeading || troopEquipmentFocused },
   )
 }
