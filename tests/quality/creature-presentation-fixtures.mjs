@@ -29,7 +29,11 @@ export function hallDouble() {
 }
 
 export function mountPresentation(createCreaturePresentation, reduced = false) {
-  vi.stubGlobal('matchMedia', () => ({ matches: reduced }))
+  vi.stubGlobal('matchMedia', () => ({
+    matches: reduced,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }))
   const root = document.createElement('div')
   root.innerHTML =
     '<div class="mobile-play"><div class="mobile-recruit-amount"><input id="recruit-number"></div></div><nav class="mobile-nav"><button>Recruit</button></nav>'

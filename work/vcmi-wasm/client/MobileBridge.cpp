@@ -642,6 +642,18 @@ JsonNode mobileStackRankBonuses(const CStackInstance & stack)
  return result;
 }
 
+JsonNode mobileStackRankStats(const CStackInstance & preview)
+{
+ JsonNode stats;
+ stats["attack"].Integer() = preview.getAttack(false);
+ stats["defense"].Integer() = preview.getDefense(false);
+ stats["damageMin"].Integer() = preview.getMinDamage(false);
+ stats["damageMax"].Integer() = preview.getMaxDamage(false);
+ stats["health"].Integer() = preview.getMaxHealth();
+ stats["speed"].Integer() = preview.getMovementRange();
+ return stats;
+}
+
 const JsonNode & mobileStackRankProgression(const CStackInstance & stack, const std::shared_ptr<CStackWindow> & window)
 {
  struct RankPreview final : CStackInstance
@@ -664,15 +676,23 @@ const JsonNode & mobileStackRankProgression(const CStackInstance & stack, const 
  if(cachedWindow.lock() == window && cachedCreature == stack.getCreature() && cachedLanguage == language)
   return progression;
 
+ const auto player = GAME ? GAME->interface() : nullptr;
+ auto * callback = player ? player->cb.get() : nullptr;
+ const auto * game = callback ? &static_cast<IGameInfoCallback *>(callback)->gameState() : nullptr;
  auto & ranks = progression.Vector();
  ranks.clear();
  for(int rank = 0; rank <= mobileMaximumStackRank; ++rank)
  {
-  const RankPreview preview(stack, rank);
+  RankPreview preview(stack, rank);
+  if(game)
+   preview.attachToSource(game->globalEffects);
   JsonNode entry;
   entry["rank"].Integer() = rank;
   entry["threshold"].Integer() = rank == 0 ? 0 : stack.getExperienceThreshold(rank);
   entry["bonuses"] = mobileStackRankBonuses(preview);
+  entry["stats"] = mobileStackRankStats(preview);
+  if(game)
+   preview.detachFromSource(game->globalEffects);
   ranks.push_back(std::move(entry));
  }
  cachedWindow = window;

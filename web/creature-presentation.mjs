@@ -7,6 +7,7 @@ import{getLanguage}from'./locale-state.mjs';
 import{adviseCreatureExchange}from'./creature-exchange-advisor.mjs';
 import{adviceTriggerMarkup,openCreatureAdviceDialog}from'./creature-advice-dialog.mjs';
 import{resourceDescriptors,resourceIconURL,compactResource}from'./resources.mjs';
+import{mountRankPreview,rankNumberFormatter,rankPreviewAvailable}from'./creature-rank-preview.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function abilitySection(abilities, language){
  if(!abilities?.length)return '<p class="creature-no-abilities">'+(language==='fr'?'Aucune capacité spéciale.':'No special abilities.')+'</p>';
@@ -27,54 +28,31 @@ function experienceBonusList(bonuses) {
  return '<ul>' + bonuses.map(description =>
   '<li>' + esc(description).replace(/\{([^{}]+)\}/g, '<strong>$1</strong>') + '</li>').join('') + '</ul>';
 }
-function experienceProgression(ranks, currentRank, formatter, isFrench) {
- if (!ranks?.length) return '';
- let previousBonuses = [];
- const rows = ranks.map(({rank, threshold, bonuses}) => {
-  const gained = bonuses.filter(bonus => !previousBonuses.includes(bonus));
-  const lost = previousBonuses.filter(bonus => !bonuses.includes(bonus));
-  previousBonuses = bonuses;
-  const current = rank === currentRank;
-  const title = (isFrench ? 'Rang ' : 'Rank ') + rank +
-   (current ? (isFrench ? ' · Actuel' : ' · Current') : '');
-  const changes = [
-   gained.length ? experienceBonusList(gained) : '',
-   lost.length ? '<p>' + (isFrench ? 'Effets retirés ou remplacés' : 'Effects removed or replaced') +
-    '</p>' + experienceBonusList(lost) : '',
-  ].join('');
-  return '<div><dt' + (current ? ' aria-current="step"' : '') + '><strong>' + esc(title) +
-   '</strong> · ' + formatter.format(threshold) + ' XP</dt><dd>' +
-   (changes || (isFrench ? 'Aucun changement de pouvoir.' : 'No change in powers.')) + '</dd></div>';
- }).join('');
- return '<details data-ui-accordion class="creature-experience__progression"><summary>' +
-  (isFrench ? 'Progression des rangs et pouvoirs' : 'Rank progression and powers') +
-  '</summary><dl>' + rows + '</dl></details>';
+function experienceProgressMarkup(unit, formatter, isFrench) {
+ const ranks = unit.experienceRanks;
+ const rankEntry = rank => ranks?.find(entry => entry.rank === rank);
+ const current = rankEntry(unit.experienceRank), next = rankEntry(unit.experienceRank + 1);
+ if (unit.experienceRank >= 10) return '<span class="creature-rank__xp-text">' + (isFrench ? 'Rang maximal atteint.' : 'Maximum rank reached.') + '</span>';
+ if (!Number.isInteger(next?.threshold)) return '<span class="creature-rank__xp-text">' + formatter.format(unit.experiencePerUnit) + ' XP</span>';
+ const start = Number.isInteger(current?.threshold) ? current.threshold : 0;
+ const label = (isFrench ? 'XP vers le rang ' : 'XP to rank ') + (unit.experienceRank + 1);
+ return '<span class="creature-rank__xp-text">' + formatter.format(unit.experiencePerUnit) + ' / ' + formatter.format(next.threshold) + ' XP</span>' +
+  '<progress class="creature-rank__xp" value="' + Math.max(0, unit.experiencePerUnit - start) + '" max="' + Math.max(1, next.threshold - start) + '" aria-label="' + esc(label) + '"></progress>';
 }
 function experienceSection(unit, language) {
  const perCreature = unit?.experiencePerUnit;
  if (unit?.experienceEnabled === false || !Number.isInteger(perCreature)) return '';
  const isFrench = language === 'fr';
- const formatter = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US');
- const nextRank = unit.experienceRank >= 10
-  ? (isFrench ? 'Rang maximal atteint.' : 'Maximum rank reached.')
-  : Number.isInteger(unit.experienceToNextRank)
-   ? (isFrench ? 'XP jusqu’au prochain rang' : 'XP to next rank') + ' · ' + formatter.format(unit.experienceToNextRank)
-   : '';
- const bonuses = unit.experienceBonuses;
+ const formatter = rankNumberFormatter(isFrench);
  const label = (isFrench ? 'Rang ' : 'Rank ') + unit.experienceRank + ' / 10';
- const rank = ratingMarkup({value:unit.experienceRank,max:10,label});
+ const bonuses = unit.experienceBonuses;
  const bonusList = bonuses?.length ? '<p>' +
   (isFrench ? 'Bonus du rang actuel' : 'Current rank bonuses') + '</p>' + experienceBonusList(bonuses) : '';
- const explanation = bonuses && !bonuses.length
-  ? (isFrench ? 'Aucun bonus de rang actif pour cette troupe.' : 'This troop has no active rank bonuses.')
-  : '';
+ const preview = rankPreviewAvailable(unit.experienceRanks) ? '<div class="creature-rank__host" data-rank-preview-host></div>' : '';
  return '<section class="creature-abilities creature-experience" data-creature-experience><h4>' +
-  (isFrench ? 'Expérience de la troupe' : 'Troop experience') + '</h4><p><strong>' +
-  esc(label) + '</strong></p>' + rank + '<p>' +
-  (isFrench ? 'XP par créature' : 'XP per creature') + ' · ' + formatter.format(perCreature) +
-  '</p>' + (nextRank ? '<p>' + nextRank + '</p>' : '') + bonusList +
-  (explanation ? '<p>' + explanation + '</p>' : '') +
-  experienceProgression(unit.experienceRanks,unit.experienceRank,formatter,isFrench) + '</section>';
+  (isFrench ? 'Expérience de la troupe' : 'Troop experience') + '</h4><p class="creature-rank__head"><strong>' +
+  esc(label) + '</strong>' + experienceProgressMarkup(unit, formatter, isFrench) + '</p>' +
+  ratingMarkup({value:unit.experienceRank,max:10,label}) + bonusList + preview + '</section>';
 }
 const stats=creatureStatsMarkup;
 const prices=(u,amount=1,metadata=[])=>resourceDescriptors(u.cost||[],metadata).filter(r=>r.value>0).map(r=>{const url=resourceIconURL(r,window.goonkAssetURLs||[]);return `<span class="creature-price">${url?`<img src="${esc(url)}" alt="${esc(r.name)}">`:`<span>${esc(r.name)}</span>`}<span>${r.key==='gold'?new Intl.NumberFormat('fr-FR').format(r.value*amount).replace(/[\u00a0\u202f]/g,' '):compactResource(r.value*amount)}</span></span>`;}).join('');
@@ -162,7 +140,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
      }
      else if(upgrades.length){const upgradePanel=createUIElement('section');upgradePanel.classList.add('creature-upgrades');upgradePanel.setAttribute('aria-label','Creature upgrades');renderMarkup(upgradePanel,'<h3>Upgrade this stack</h3><div class="upgrade-options" style="--upgrade-count:'+upgrades.length+'">'+upgrades.map(u=>`<article class="creature-upgrade"><div class="upgrade-creature">${creaturePortrait(u)}<strong>${esc(u.name)} × ${unit?.count??1}</strong></div><div class="upgrade-price"><span>Total cost</span>${prices(u,1,state.resourceTypes)}</div><button data-upgrade="${u.id}" aria-label="Upgrade to ${esc(u.name)}" ${!u.affordable?'disabled':''}>${u.affordable?'Upgrade':'Not enough resources'}</button></article>`).join('')+'</div>');panel.append(upgradePanel);}
     }
-    if(state.mode==='creature')useCreatureOverview(panel,{mode:state.mode});
+    if(state.mode==='creature'){useCreatureOverview(panel,{mode:state.mode});mountRankPreview(panel.querySelector('[data-rank-preview-host]'),{ranks:unit?.experienceRanks,currentRank:unit?.experienceRank,language:getLanguage(),unit});}
     const close=panel.querySelector('[data-presentation-close]');if(close)bindPress(close,()=>command(43));
     canvases=[...panel.querySelectorAll('[data-preview-creature]')];for(const c of canvases){const old=preserved.get(c.dataset.previewCreature);if(old){c.width=old.width;c.height=old.height;c.getContext('2d').drawImage(old,0,0);}}
    }

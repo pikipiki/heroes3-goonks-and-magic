@@ -81,17 +81,17 @@ function NativeRange({input}){
  const initial={value:Number(input.defaultValue??50),min:Number(input.min??0),max:Number(input.max??100),step:input.step==='any'?null:Number(input.step??1),disabled:Boolean(input.disabled)};
  const [value,setValue]=useState(initial),nativeRef=useRef(null);
  const ref=useCallback(node=>{nativeRef.current=node;if(!node)return;fields.set(node,()=>{const next={value:Number(node.value),min:Number(node.min||0),max:Number(node.max||100),step:node.step==='any'?null:Number(node.step||1),disabled:node.disabled};setValue(old=>Object.keys(next).every(key=>old[key]===next[key])?old:next);});},[]);
- const {defaultValue,type,style,className,...attrs}=input;
+ const {defaultValue,type,style,className,'data-marks':markStyle,...attrs}=input,marks=markStyle==='labels'&&value.step?Array.from({length:Math.floor((value.max-value.min)/value.step)+1},(entry,index)=>({value:value.min+index*value.step,label:String(value.min+index*value.step)})):markStyle!==undefined;
  const update=(event,next)=>{setValue(old=>({...old,value:next}));const node=nativeRef.current;if(node){node.value=String(next);node.dispatchEvent(new Event('input',{bubbles:true}));node.dispatchEvent(new Event('change',{bubbles:true}));}};
  const empty=!(value.max>value.min),visual={...value,value:empty?value.min:Math.max(value.min,Math.min(value.max,value.value)),max:empty?value.min+1:value.max,disabled:value.disabled||empty};
- return h(Slider,{...visual,className:'ui-native-slider '+(className||''),style,
+ return h(Slider,{...visual,marks,className:'ui-native-slider '+(className||''),style,
   'aria-label':input['aria-label']||input.title,slotProps:{input:{...attrs,min:value.min,max:value.max,ref,'data-mui-field':'range','aria-valuemax':value.max}},onChange:update});
 }
 function NativeProgress({input}){
  const [value,setValue]=useState(input.value===undefined?null:Number(input.value));
  const ref=useCallback(node=>{if(node)Object.defineProperty(node,'value',{configurable:true,get:()=>value,set:next=>setValue(Number(next))});},[value]);
- const {value:ignored,max,...props}=input;
- return h(LinearProgress,{...props,ref,variant:value===null?'indeterminate':'determinate',value:value===null?undefined:Math.max(0,Math.min(100,value/Number(max||1)*100))});
+ const {value:ignored,max,'data-buffer':buffer,...props}=input,percent=amount=>Math.max(0,Math.min(100,amount/Number(max||1)*100));
+ return h(LinearProgress,{...props,ref,variant:value===null?'indeterminate':buffer===undefined?'determinate':'buffer',value:value===null?undefined:percent(value),valueBuffer:value===null||buffer===undefined?undefined:percent(Number(buffer))});
 }
 const adapterClasses=value=>[...new Set(String(value||'').split(/\s+/).filter(name=>name&&!name.startsWith('Mui')&&!name.startsWith('css-')))].join(' ');
 // Legacy adapters decorate buttons after mounting. Keep those classes in the
@@ -156,7 +156,7 @@ function NativeAccordion({props,summary,content}){
 }
 function element(node,index){if(node.nodeType===3)return node.textContent;if(node.nodeType!==1)return null;const props=propsFor(node);props.key=props.id||Object.entries(props).find(([key])=>key.startsWith('data-')&&!key.startsWith('data-ui-'))?.join(':')||index;
  if(node.hasAttribute('data-ui-rating')){const max=Math.max(1,Math.min(10,Number(node.dataset.max)||5)),value=Math.max(0,Math.min(max,Number(node.dataset.value)||0));return h(Rating,{...props,value,max,readOnly:true,size:'small',icon:h('span',{'aria-hidden':true},'◆'),emptyIcon:h('span',{'aria-hidden':true},'◇')});}
- if(node.hasAttribute('data-ui-chip'))return h(Chip,{...props,label:node.textContent,size:'small',variant:'outlined'});
+ if(node.hasAttribute('data-ui-chip'))return h(Chip,{...props,label:node.textContent,size:'small',variant:'outlined',color:['success','error'].includes(node.dataset.uiTone)?node.dataset.uiTone:'default'});
  if(node.hasAttribute('data-ui-radio-group'))return h(RadioGroup,{...props,component:node.localName},...[...node.childNodes].map(element));
  if(node.tagName==='TABLE')return h(Table,{...props,size:'small'},...[...node.childNodes].map(element));
  if(node.tagName==='THEAD')return h(TableHead,props,...[...node.childNodes].map(element));

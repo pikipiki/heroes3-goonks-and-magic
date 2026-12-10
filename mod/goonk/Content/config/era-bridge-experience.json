@@ -2345,6 +2345,160 @@
       "fullRank10": 147000,
       "battlePercent": 20,
       "rank11Extra": 14700
+    },
+    "goonk:paingpaing": {
+      "fullRank10": 17500,
+      "rank11Extra": 12250,
+      "battlePercent": 50,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:paingpaingRoyal": {
+      "fullRank10": 17500,
+      "rank11Extra": 12250,
+      "battlePercent": 50,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:picpique": {
+      "fullRank10": 35000,
+      "rank11Extra": 21000,
+      "battlePercent": 45,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:picpiqueRoyal": {
+      "fullRank10": 35000,
+      "rank11Extra": 21000,
+      "battlePercent": 45,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:zinzeclair": {
+      "fullRank10": 52500,
+      "rank11Extra": 26250,
+      "battlePercent": 40,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:zinzeclairRoyal": {
+      "fullRank10": 52500,
+      "rank11Extra": 26250,
+      "battlePercent": 40,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bubu": {
+      "fullRank10": 70000,
+      "rank11Extra": 28000,
+      "battlePercent": 35,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bubuRoyal": {
+      "fullRank10": 70000,
+      "rank11Extra": 28000,
+      "battlePercent": 35,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:glouglou": {
+      "fullRank10": 87500,
+      "rank11Extra": 26250,
+      "battlePercent": 30,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:glouglouRoyal": {
+      "fullRank10": 87500,
+      "rank11Extra": 26250,
+      "battlePercent": 30,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bobope": {
+      "fullRank10": 105000,
+      "rank11Extra": 21000,
+      "battlePercent": 25,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bobopeRoyal": {
+      "fullRank10": 105000,
+      "rank11Extra": 21000,
+      "battlePercent": 25,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:maillemaille": {
+      "fullRank10": 122500,
+      "rank11Extra": 12250,
+      "battlePercent": 20,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:maillemailleRoyal": {
+      "fullRank10": 122500,
+      "rank11Extra": 12250,
+      "battlePercent": 20,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:paingpaingExalted": {
+      "fullRank10": 17500,
+      "rank11Extra": 12250,
+      "battlePercent": 50,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:picpiqueExalted": {
+      "fullRank10": 35000,
+      "rank11Extra": 21000,
+      "battlePercent": 45,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:zinzeclairExalted": {
+      "fullRank10": 52500,
+      "rank11Extra": 26250,
+      "battlePercent": 40,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bubuExalted": {
+      "fullRank10": 70000,
+      "rank11Extra": 28000,
+      "battlePercent": 35,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:glouglouExalted": {
+      "fullRank10": 87500,
+      "rank11Extra": 26250,
+      "battlePercent": 30,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:bobopeExalted": {
+      "fullRank10": 105000,
+      "rank11Extra": 21000,
+      "battlePercent": 25,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:maillemailleExalted": {
+      "fullRank10": 122500,
+      "rank11Extra": 12250,
+      "battlePercent": 20,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
+    },
+    "goonk:maillemailleSolar": {
+      "fullRank10": 147000,
+      "rank11Extra": 14700,
+      "battlePercent": 20,
+      "experienceMultiplier": 1,
+      "upgradeMultiplier": 0.75
     }
   }
 }

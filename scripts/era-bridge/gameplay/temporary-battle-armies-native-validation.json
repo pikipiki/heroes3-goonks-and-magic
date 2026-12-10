@@ -825,7 +825,7 @@
       "tracked": false
     },
     "sourceBindings": {
-      "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
+      "src/ui/theme.mjs": "f6ecef5071ab51123aaba2531acbe4c483d0981dbd6576fe129e8b7cde06c608",
       "scripts/build-ui.mjs": "4aec9e826e99f4b17f2eba3195832bea3c2ac614ace6676ed8a7be947c2f0f5e"
     },
     "stability": {
@@ -892,7 +892,7 @@
         "tracked": false
       },
       "sourceBindings": {
-        "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
+        "src/ui/theme.mjs": "f6ecef5071ab51123aaba2531acbe4c483d0981dbd6576fe129e8b7cde06c608",
         "scripts/build-ui.mjs": "4aec9e826e99f4b17f2eba3195832bea3c2ac614ace6676ed8a7be947c2f0f5e"
       },
       "stability": {
@@ -959,7 +959,7 @@
     "engineUnchanged": true,
     "sourceBindings": {
       "src/ui/runtime.mjs": "c2ca6b9b8ee83b2c0e0bb48dbb47397a160d762707969a9f689911b4d5cb949e",
-      "src/ui/theme.mjs": "e64f70dd1b1ebafd105f8e4193f0d3321730df42f662a94ffd9707dc42a47a1d",
+      "src/ui/theme.mjs": "f6ecef5071ab51123aaba2531acbe4c483d0981dbd6576fe129e8b7cde06c608",
       "web/town-building-menu.mjs": "0d5ae37c46c72c729c21ac51a0622fec787f815287144876b23dbeb9a21e9c57",
       "web/ui/action-dock.mjs": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
       "web/ui/construction-layout.css": "f5ea45b183908f4133e893c9cdbb58e0423ec88b1f3dba16efc9a4bc066b5f95",

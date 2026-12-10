@@ -11,7 +11,7 @@ export function statGridMarkup(stats,{label=uiText('Characteristics','Caractéri
 export function ratingMarkup({value,max=5,label=''}){
  return `<span data-ui-rating data-value="${escapeUI(value)}" data-max="${escapeUI(max)}" aria-label="${escapeUI(label||`${value}/${max}`)}"></span>`;
 }
-export function chipMarkup({label}){return `<span data-ui-chip>${escapeUI(label)}</span>`;}
+export function chipMarkup({label,tone=''}){return `<span data-ui-chip${tone?` data-ui-tone="${escapeUI(tone)}"`:''}>${escapeUI(label)}</span>`;}
 
 const compactStatLabel=(label,short)=>`<span class="ui-stat-full">${escapeUI(label)}</span><abbr class="ui-stat-short" title="${escapeUI(label)}">${escapeUI(short)}</abbr>`;
 // Native creature attributes, with one common label/value layout and no icons.
@@ -30,4 +30,9 @@ export function creatureStatsMarkup(unit,{fields=null,compact=false,className=''
   rows.push(['remainingRetaliations',uiText('Retaliations','Ripostes'),uiText('RET','RIP'),unit.remainingRetaliations??0]);
  }
  return `<dl class="creature-stats ${escapeUI(className)}" data-ui-creature-stats ${compact?'data-compact="true"':''}>${rows.filter(([key])=>!fields||fields.includes(key)).map(([,name,short,value])=>`<div><dt>${short?compactStatLabel(name,short):escapeUI(name)}</dt><dd>${escapeUI(value)}</dd></div>`).join('')}</dl>`;
+}
+
+export function statComparisonMarkup({rows,label=uiText('Comparison','Comparaison')}){
+ const rowMarkup=({name,short,value,gain,progress})=>`<div><dt>${compactStatLabel(name,short)}</dt><dd>${escapeUI(value)}${gain?chipMarkup(gain):''}</dd>${progress?`<progress class="ui-stat-compare__gauge" value="${escapeUI(progress.value)}" data-buffer="${escapeUI(progress.buffer)}" max="100" aria-label="${escapeUI(progress.label)}"></progress>`:''}</div>`;
+ return `<dl class="creature-stats ui-stat-compare" data-ui-creature-stats data-compact="true" aria-label="${escapeUI(label)}">${rows.map(rowMarkup).join('')}</dl>`;
 }

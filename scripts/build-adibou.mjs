@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {applyMotionProfile,applyCreatureTiming} from '../work/browser-tests/goonk-animation-profiles.mjs';
+import {addGoonkExperienceProfiles} from './goonk-experience-profiles.mjs';
 const sharp=createRequire(new URL('../work/browser-tests/package.json',import.meta.url))('sharp');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const content=path.join(root,'mod/goonk/Content'),art=path.join(root,'outputs/goonk-art');
@@ -86,6 +87,7 @@ for(const config of['era-bridge-experience','era-bridge-skeleton-transformations
  for(const [oldKey,newKey]of[['planeswalker','adibou'],['elementalist','adibouRoyal']]){
   data.creatures['goonk:'+newKey]=structuredClone(data.creatures['goonk:'+oldKey]);
  }
+ if(config==='era-bridge-experience')addGoonkExperienceProfiles(data.creatures,creatures);
  // Goonk depends on TUM, so its resource overlay extends the complete source
  // registry without editing the audited TUM files or dropping other creatures.
  write(path.join(content,'config',config+'.json'),data);

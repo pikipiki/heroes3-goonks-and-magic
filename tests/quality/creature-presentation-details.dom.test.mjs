@@ -71,48 +71,44 @@ it('explains stack experience and refreshes it even when the rank stays the same
   const experience = () =>
     view.panel.querySelector('[data-creature-experience]')
   view.presentation.update(creatureState(unit))
-  expect(experience().textContent).toContain('XP to next rank · 30')
   expect(experience().textContent).toContain('Rank 4 / 10')
+  expect(experience().textContent).toContain('80 / 110 XP')
   expect(experience().querySelector('li strong').textContent).toBe('+2')
-  expect(
-    experience().querySelector('[aria-current="step"]').textContent,
-  ).toContain('Rank 4 · Current')
-  expect(experience().textContent).toContain('Rank 5 · 110 XP')
-  expect(experience().textContent).toContain('Extra strike')
-  expect(experience().textContent).toContain('Effects removed or replaced')
+  expect(experience().querySelector('[data-rank-preview-host]')).toBeNull()
+  expect(experience().textContent).not.toContain('No change in powers')
 
   view.presentation.update(creatureState({ ...unit, experiencePerUnit: 90 }))
-  expect(experience().textContent).toContain('XP per creature · 90')
+  expect(experience().textContent).toContain('90 / 110 XP')
+  view.presentation.update(
+    creatureState({
+      ...unit,
+      experienceRanks: unit.experienceRanks.filter((entry) => entry.rank !== 4),
+    }),
+  )
+  expect(
+    experience()
+      .querySelector('[role="progressbar"]')
+      .getAttribute('aria-valuenow'),
+  ).toMatch(/^72\.7/)
   view.presentation.update(
     creatureState({ ...unit, experienceRank: 10, experienceBonuses: [] }),
   )
   expect(experience().textContent).toContain('Maximum rank reached.')
-  expect(experience().textContent).toContain(
-    'This troop has no active rank bonuses.',
-  )
+  expect(experience().textContent).not.toContain('no active rank bonuses')
   view.presentation.update(
     creatureState({ ...pikeman, experienceRank: 1, experiencePerUnit: 15 }),
   )
-  expect(experience().textContent).toContain('XP per creature · 15')
-  expect(experience().textContent).not.toContain('XP to next rank')
+  expect(experience().textContent).toContain('15 XP')
 
   localeSession.language = 'fr'
   view.presentation.update(creatureState(unit))
-  expect(experience().textContent).toContain('XP jusqu’au prochain rang · 30')
   expect(experience().textContent).toContain('Bonus du rang actuel')
-  expect(experience().textContent).toContain('Rang 4 · Actuel')
-  expect(experience().textContent).toContain('Effets retirés ou remplacés')
-  expect(experience().textContent).toContain('Aucun changement de pouvoir')
+  expect(experience().textContent).not.toContain('Aucun changement de pouvoir')
   view.presentation.update(
-    creatureState({
-      ...unit,
-      experienceRank: 10,
-      experienceBonuses: [],
-    }),
+    creatureState({ ...unit, experienceRank: 10, experienceBonuses: [] }),
   )
   expect(experience().textContent).toContain('Rang maximal atteint.')
   expect(experience().textContent).toContain('Rang 10 / 10')
-  expect(experience().textContent).toContain('Aucun bonus de rang actif')
   view.presentation.update(creatureState({ ...unit, experienceEnabled: false }))
   expect(experience()).toBeNull()
 })
@@ -173,6 +169,13 @@ it('describes a creature from its flags, abilities and active spells', () => {
 })
 
 it('describes a creature in French', () => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class QuietResizeObserver {
+      observe() {}
+      disconnect() {}
+    },
+  )
   const view = mount()
   localeSession.language = 'fr'
   view.presentation.update(

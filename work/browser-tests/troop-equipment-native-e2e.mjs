@@ -12,7 +12,7 @@ import {
   selectNativeOption,
 } from './native-ui-actions.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
-import { verifyRankProgression } from './troop-rank-native-check.mjs'
+import { verifyFixtureRanks } from './troop-rank-native-check.mjs'
 
 const browserName =
   process.env.TEST_BROWSER === 'webkit' ? 'webkit' : 'chromium'
@@ -46,6 +46,7 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
    hero['options']['army'] = [unit for unit in hero['options']['army'] if unit['type'] != 'goonk:maillemaille']
    rank_unit = next(unit for unit in hero['options']['army'] if unit['type'] != 'goonk:glouglou')
    rank_unit['type'] = 'core:archer'
+   next(unit for unit in hero['options']['army'] if unit['type'] == 'goonk:bobope')['type'] = 'goonk:bobopeExalted'
    data = json.dumps(objects).encode()
   target.writestr(name, data)
 sys.stdout.buffer.write(out.getvalue())`,
@@ -187,15 +188,12 @@ try {
     /Attack|Attaque/i.test(item.name),
   )
   assert(banner, 'The attack banner is in the troop inventory')
-  const archer = baseline.troops.find((unit) => unit.key === 'core:archer')
-  assert(archer, 'The fixture starts with an Archer that has rank abilities')
-  const ranks = await verifyRankProgression({
+  const ranks = await verifyFixtureRanks({
     page,
-    troop: archer,
+    troops: baseline.troops,
     output,
     viewport,
   })
-  assert(ranks.some((rank) => rank.bonuses.length > 0))
   await selectHeroTab(page, 'worn')
   await selectHeroTab(page, 'army')
 

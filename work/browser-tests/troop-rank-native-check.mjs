@@ -1,7 +1,32 @@
 import assert from 'node:assert/strict'
+import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { selectHeroTab } from './native-ui-actions.mjs'
 
-export async function verifyRankProgression({ page, troop, output, viewport }) {
+const statNames = [
+  'attack',
+  'defense',
+  'damageMin',
+  'damageMax',
+  'health',
+  'speed',
+]
+
+function assertRankStats(ranks) {
+  for (const entry of ranks) {
+    for (const name of statNames) assert(Number.isFinite(entry.stats?.[name]))
+  }
+  const first = ranks[0].stats
+  const last = ranks.at(-1).stats
+  const summary = JSON.stringify(ranks.map((entry) => entry.stats))
+  for (const name of statNames) assert(last[name] >= first[name], summary)
+  assert(
+    statNames.some((name) => last[name] > first[name]),
+    summary,
+  )
+}
+
+async function openRankPreview(page, troop) {
   await page
     .locator(`[data-army-slot="${troop.slot}"] .hero-army-slot-name`)
     .tap()
@@ -22,31 +47,73 @@ export async function verifyRankProgression({ page, troop, output, viewport }) {
     assert(entry.threshold >= (unit.experienceRanks[index - 1]?.threshold ?? 0))
     assert(Array.isArray(entry.bonuses))
   }
-  const experience = page.locator('[data-creature-experience]')
-  await page.screenshot({ path: join(output, 'rank-landscape.png') })
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.waitForFunction(() => {
-    const [first, second] = document.querySelectorAll(
-      '[data-creature-experience] .MuiRating-icon',
-    )
-    return (
-      first &&
-      second &&
-      first.getBoundingClientRect().x < second.getBoundingClientRect().x
-    )
-  })
-  await page.screenshot({ path: join(output, 'rank-portrait.png') })
-  const disclosure = experience.locator('[data-ui-accordion-summary]')
-  await disclosure.tap()
-  await experience
-    .locator('[data-ui-accordion-summary][aria-expanded=true]')
-    .waitFor()
-  assert.equal(await experience.locator('[aria-current="step"]').count(), 1)
-  await experience.locator('[aria-current="step"]').scrollIntoViewIfNeeded()
-  await page.screenshot({ path: join(output, 'rank-progression.png') })
-  await disclosure.tap()
+  assertRankStats(unit.experienceRanks)
+  return unit
+}
+
+async function captureRankViews(page, prefix, output) {
+  const preview = page.locator('[data-creature-experience] .creature-rank')
+  await preview.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: join(output, `${prefix}-detail.png`) })
+  await preview.locator('[data-rank-view="radar"]').tap()
+  await preview.locator('.creature-rank__radar svg').first().waitFor()
+  await preview.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: join(output, `${prefix}-radar.png`) })
+  await preview.locator('[data-rank-view="detail"]').tap()
+}
+
+export async function verifyRankProgression({ page, troop, output, viewport }) {
+  const unit = await openRankPreview(page, troop)
+  const name = `rank-${troop.key.replace(/\W+/g, '-')}`
+  await captureRankViews(page, `${name}-landscape`, output)
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.locator('[data-creature-experience] .creature-rank').waitFor()
+  await captureRankViews(page, `${name}-ipad-portrait`, output)
   await page.locator('[data-presentation-close]:visible').tap()
   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
   await page.setViewportSize(viewport)
   return unit.experienceRanks
+}
+
+const levelSixGains = [
+  { rank: 5, attack: 4, defense: 4, damageMin: 4, damageMax: 5 },
+  { rank: 6, attack: 5, defense: 5, damageMin: 5, damageMax: 6 },
+]
+
+function assertLevelSixGains(ranks) {
+  const base = ranks[0].stats
+  for (const { rank, ...gains } of levelSixGains) {
+    for (const [name, gain] of Object.entries(gains)) {
+      assert.equal(ranks[rank].stats[name] - base[name], gain, name)
+    }
+    assert(ranks[rank].stats.health > base.health)
+  }
+}
+
+export async function verifyFixtureRanks({ page, troops, output, viewport }) {
+  const archer = troops.find((unit) => unit.key === 'core:archer')
+  assert(archer, 'The fixture starts with an Archer that has rank abilities')
+  const archerRanks = await verifyRankProgression({
+    page,
+    troop: archer,
+    output,
+    viewport,
+  })
+  assert(archerRanks.some((rank) => rank.bonuses.length > 0))
+  await selectHeroTab(page, 'worn')
+  await selectHeroTab(page, 'army')
+  const exalted = troops.find((unit) => unit.key === 'goonk:bobopeExalted')
+  assert(exalted, 'The fixture starts with a level 6 Goonk troop')
+  const exaltedRanks = await verifyRankProgression({
+    page,
+    troop: exalted,
+    output,
+    viewport,
+  })
+  assertLevelSixGains(exaltedRanks)
+  await writeFile(
+    join(output, 'rank-stats.json'),
+    JSON.stringify({ archer: archerRanks, exalted: exaltedRanks }, null, 2),
+  )
+  return archerRanks
 }
