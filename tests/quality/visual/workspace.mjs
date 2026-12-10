@@ -1,0 +1,153 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { createRequire } from 'node:module'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+
+export function cacheRoot() {
+  return (
+    process.env.GOONK_VISUAL_CACHE ?? join(homedir(), '.cache', 'goonk-visual')
+  )
+}
+
+export function git(root, ...args) {
+  return execFileSync('git', args, {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim()
+}
+
+function gitShow(root, sha, path) {
+  const result = spawnSync('git', ['show', `${sha}:${path}`], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  })
+  return result.status === 0 ? result.stdout : null
+}
+
+export function resolveBase(root, requested) {
+  if (requested)
+    return {
+      sha: git(root, 'rev-parse', `${requested}^{commit}`),
+      source: requested,
+    }
+  const repository = git(root, 'remote', 'get-url', 'origin')
+    .replace(/^.*github\.com[:/]/, '')
+    .replace(/\.git$/, '')
+  const ghRun = spawnSync(
+    'gh',
+    [
+      'run',
+      'list',
+      '--repo',
+      repository,
+      '--workflow',
+      'pages.yml',
+      '--branch',
+      'main',
+      '--status',
+      'success',
+      '--limit',
+      '1',
+      '--json',
+      'headSha',
+      '--jq',
+      '.[0].headSha',
+    ],
+    { cwd: root, encoding: 'utf8' },
+  )
+  const deployed = ghRun.status === 0 ? ghRun.stdout.trim() : ''
+  if (
+    deployed &&
+    spawnSync('git', ['cat-file', '-e', `${deployed}^{commit}`], { cwd: root })
+      .status === 0
+  ) {
+    return { sha: deployed, source: 'dernier déploiement Pages réussi' }
+  }
+  return {
+    sha: git(root, 'rev-parse', 'origin/main'),
+    source: 'origin/main (gh indisponible ou commit absent)',
+  }
+}
+
+export function captureFingerprint(root, tooling) {
+  const require = createRequire(join(root, 'package.json'))
+  const versions = [
+    require('playwright-core/package.json').version,
+    createRequire(join(root, 'tests/quality/package.json'))(
+      'playwright/package.json',
+    ).version,
+  ]
+  const hash = createHash('sha256')
+  for (const file of [...tooling.full].sort()) {
+    hash.update(file)
+    hash.update(readFileSync(join(root, file)))
+  }
+  return `${process.platform}-${process.arch}-pw${versions.join('-')}-${hash.digest('hex').slice(0, 12)}`
+}
+
+export function fileChanges(root, from, target = null) {
+  const names = target
+    ? git(root, 'diff', '--name-only', '--no-renames', from, target)
+    : [
+        git(root, 'diff', '--name-only', '--no-renames', from),
+        git(root, 'ls-files', '--others', '--exclude-standard'),
+      ].join('\n')
+  const paths = [...new Set(names.split('\n').filter(Boolean))]
+  return paths.map((path) => ({
+    path,
+    before: gitShow(root, from, path),
+    after: target
+      ? gitShow(root, target, path)
+      : existsSync(join(root, path))
+        ? readFileSync(join(root, path), 'utf8')
+        : null,
+  }))
+}
+
+export function prepareReference(root, sha, log = console.log) {
+  const directory = join(cacheRoot(), 'reference', sha)
+  if (existsSync(join(directory, '.ready'))) return directory
+  rmSync(directory, { recursive: true, force: true })
+  mkdirSync(directory, { recursive: true })
+  log(`Préparation de la référence ${sha.slice(0, 10)} dans ${directory}`)
+  const archive = spawnSync(
+    'sh',
+    [
+      '-c',
+      `git archive "${sha}" package.json package-lock.json scripts/build-ui.mjs src web tests/quality | tar -xf - -C "${directory}"`,
+    ],
+    { cwd: root, stdio: 'inherit' },
+  )
+  if (archive.status !== 0) throw new Error(`git archive ${sha} a échoué`)
+  const sameLock =
+    readFileSync(join(root, 'package-lock.json'), 'utf8') ===
+    readFileSync(join(directory, 'package-lock.json'), 'utf8')
+  if (sameLock) {
+    symlinkSync(join(root, 'node_modules'), join(directory, 'node_modules'))
+  } else {
+    const install = spawnSync('npm', ['ci', '--ignore-scripts'], {
+      cwd: directory,
+      stdio: 'inherit',
+    })
+    if (install.status !== 0) throw new Error('npm ci de la référence a échoué')
+  }
+  const build = spawnSync('npm', ['run', 'build:ui'], {
+    cwd: directory,
+    stdio: 'inherit',
+  })
+  if (build.status !== 0) throw new Error('build:ui de la référence a échoué')
+  writeFileSync(join(directory, '.ready'), new Date().toISOString())
+  return directory
+}
