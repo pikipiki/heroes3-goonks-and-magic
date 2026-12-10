@@ -21,7 +21,8 @@
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
     "test:storybook": "vitest run --config vitest.storybook.config.mjs",
-    "visual:storybook": "node compare-storybook.mjs"
+    "visual:storybook": "node compare-storybook.mjs",
+    "visual": "node visual-queue.mjs"
   },
   "devDependencies": {
     "@eslint-community/eslint-utils": "4.10.1",

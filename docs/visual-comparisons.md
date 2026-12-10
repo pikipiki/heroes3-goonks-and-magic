@@ -46,6 +46,10 @@ Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils c
 
 Si un écart apparaît alors que le code de l’écran n’a pas changé, reproduisez-le localement en capturant deux fois la même révision. Si l’écart persiste, il vient de l’outil de capture : corrigez la cause dans le runner commun, pas dans l’écran.
 
+## Validation locale rapide
+
+Pour valider un changement CSS sans relancer toute la matrice, utilisez la file d’attente locale : `npm --prefix tests/quality run visual -- short`. Elle ne capture que les écrans que le changement peut toucher, reprend après un échec et écrit son rapport. Voir [le guide de la file d’attente visuelle](visual-queue.md).
+
 ## Réplique locale de la CI
 
 Avant de pousser, `tests/quality/ci-local.mjs` exécute sur le poste les mêmes étapes que `pages.yml`. Il relit le workflow lui-même, donc il ne peut pas en diverger.
