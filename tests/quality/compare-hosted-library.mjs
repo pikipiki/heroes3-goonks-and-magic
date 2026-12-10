@@ -8,6 +8,7 @@ import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { verifySavedGameCode } from './hosted-library-code-interactions.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const requireGameDependencies = createRequire(join(repository, 'package.json'))
@@ -250,7 +251,7 @@ const comparisons = []
 for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
   for (const language of ['fr', 'en']) {
     for (const viewport of viewports) {
-      const browser = await engine.launch()
+      const browser = await launchForCapture(engine)
       try {
         for (const populated of [false, true]) {
           comparisons.push(

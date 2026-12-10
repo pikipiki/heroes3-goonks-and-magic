@@ -4,6 +4,7 @@ import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
+import { launchForCapture } from './stable-capture.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
@@ -13,15 +14,12 @@ const stableMenu=process.env.UI_STABLE_MENU_CAPTURE==='1';
 const captureStyle=':focus,:focus-visible,:has(:focus-visible){outline:none!important}.MuiTouchRipple-root{visibility:hidden!important}';
 const checkCurrentInteractions=!before&&process.env.UI_MATRIX_CAPTURE_SOURCE!=='reference';
 const isolatedAdventureSetup=stableMenu&&process.env.UI_CASES==='setup';
-const stableConstruction=stableMenu&&matrixCases.some(([screen])=>screen.startsWith('town-construction-'));
-const isolatedTownArmySplit=stableMenu&&process.env.UI_CASES==='town-army-split';
 const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
  ?await import('../../tests/quality/node_modules/playwright/index.mjs')
  :await import('playwright-core');
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
- const args=kind==='chromium'&&(stableConstruction||isolatedTownArmySplit)?['--disable-lcd-text']:[];
- const browser=await engine.launch({headless:true,args});try{
+ const browser=await launchForCapture(engine);try{
  const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);const dependencies=await recordScreenDependencies(p);
  if(stableMenu){
   await p.addInitScript(()=>{

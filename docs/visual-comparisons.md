@@ -15,7 +15,7 @@ Ce guide s’applique à tous les assistants et contributeurs : Claude, Codex, A
 
 - Chaque job publie ses captures candidates dans l’artefact `visual-baseline-<suite>`, gardé 30 jours. Le run suivant télécharge celui du dernier run vert et s’en sert comme référence (`$GOONK_VISUAL_BASELINE`). Il ne capture donc plus que la version courante, ce qui divise environ par deux la durée des comparaisons de la matrice. Si une capture manque, par exemple pour un écran nouveau ou un premier run, la référence est recapturée depuis `$GOONK_VISUAL_REFERENCE`.
 - Si aucun fichier visuel n’a changé depuis le dernier run vert, les étapes `Compare …` sont sautées (`GOONK_VISUAL_SKIP=1`) et les captures précédentes sont republiées telles quelles. Sont considérés comme visuels `web/`, `src/`, `work/browser-tests/`, `tests/quality/`, `scripts/build-ui*`, `package.json`, `package-lock.json` et `pages.yml`. Un commit de documentation ou du moteur C++ ne relance donc que les contrôles fonctionnels.
-- **Choix automatique entre version courte et complète** : pendant la passe candidate, la matrice enregistre, pour chaque capture, les fichiers chargés et le DOM vu (`deps-*.json`, publiés avec les captures, plus `baseline-sha.txt`). Au run suivant, `compare-screen-matrix.mjs` compare le commit de ces captures au commit courant. Il ne recapture que les écrans que les changements peuvent toucher ; les autres reprennent les captures du dernier run vert, et leur comparaison reste dans le rapport. Dès que la preuve manque, la suite repasse en version complète : changement d’outil de capture, de Playwright, d’un paquet ou de `build-ui`, CSS illisible ou global (`@font-face`, `@keyframes`, `:root`), `Visual-change: all`, carte absente ou incomplète. Les règles sont détaillées dans [le guide de la file d’attente visuelle](visual-queue.md). La variable de dépôt `GOONK_VISUAL_IMPACT=0` force la version complète.
+- **Choix automatique entre version courte et complète** : pendant la passe candidate, la matrice enregistre, pour chaque capture, les fichiers chargés et le DOM vu (`deps-*.json`, publiés avec les captures, plus `baseline-sha.txt`). Au run suivant, `compare-screen-matrix.mjs` compare le commit de ces captures au commit courant. Il ne recapture que les écrans que les changements peuvent toucher ; les autres reprennent les captures du dernier run vert, et leur comparaison reste dans le rapport. Dès que la preuve manque, la suite repasse en version complète : changement d’outil de capture, de Playwright, d’un paquet ou de `build-ui`, CSS illisible ou global (`@font-face`, `@keyframes`, `:root`), carte absente ou incomplète. Les règles sont détaillées dans [le guide de la file d’attente visuelle](visual-queue.md). La variable de dépôt `GOONK_VISUAL_IMPACT=0` force la version complète.
 - Une ligne `Visual-change:` n’est reconnue que si elle contient uniquement des noms de suites séparés par des virgules.
 
 ## Déclarer un changement visuel voulu
@@ -25,7 +25,6 @@ Ajoutez au message du commit une ligne de ce type, en début de ligne :
 ```text
 Visual-change: market
 Visual-change: market, gameplay
-Visual-change: all
 ```
 
 - Le nom est celui de la suite passée au script de comparaison. Pour `compare-screen-matrix.mjs`, c’est le troisième argument (`market`, `campaigns`, `hero-exchange-split`, etc.). Sans argument, c’est `gameplay`, qui correspond aux écrans du menu de jeu.
@@ -33,7 +32,7 @@ Visual-change: all
 - Pour une suite déclarée, les écarts sont publiés dans l’artefact de l’étape, puis la publication continue.
 - Pour un écran nouveau qui n’existe pas encore dans la référence, l’échec de capture de la référence est toléré si la suite est déclarée. La passe candidate doit quand même réussir.
 - **Toute suite non déclarée dont un écran change bloque le déploiement.** C’est la protection contre les régressions.
-- `all` reconstruit la référence à partir du commit lui-même : les comparaisons ne bloquent plus rien, et ce commit devient la nouvelle base une fois déployé. Réservez `all` au réamorçage et aux refontes globales, par exemple un changement de thème ou de bordure partagée. Indiquez dans le relais ce qui a été vérifié à la main.
+- **`Visual-change: all` est refusé** : le workflow s’arrête et demande de nommer les suites. Pour une refonte globale, listez toutes les suites touchées ; chacune garde son rapport d’écarts, et les captures du commit deviennent la référence une fois déployé.
 
 Le module `tests/quality/visual-changes.mjs` lit ces déclarations dans `GOONK_VISUAL_CHANGES`. Les scripts de comparaison l’utilisent pour leur code de sortie.
 
@@ -41,9 +40,21 @@ Le module `tests/quality/visual-changes.mjs` lit ces déclarations dans `GOONK_V
 
 Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils communs :
 
-- **Tolérance de couleur** : jusqu’à 8 niveaux par canal RVB, avec l’alpha strict (`tests/quality/storybook-pixels.mjs`). Elle absorbe l’anticrénelage et les dégradés, mais pas un changement de couleur visible.
+- **Tolérance de couleur** : jusqu’à 8 niveaux par canal RVB, avec l’alpha strict (`tests/quality/storybook-pixels.mjs`). Elle absorbe les dégradés, mais pas un changement de couleur visible.
+- **Anticrénelage et pixels isolés** (`tests/quality/visual/pixel-tolerance.mjs`, choix du propriétaire le 10 décembre 2026) :
+  - un pixel situé sur un bord adouci entre deux zones unies, dans l’une ou l’autre capture, est compté comme anticrénelage et toléré ;
+  - restent tolérés au plus **32 autres pixels par écran**, à condition qu’aucun groupe de pixels voisins n’en compte plus de **4** ;
+  - au-delà, tous les pixels changés bloquent. Un vrai changement d’écran (survol, bordure, décalage, texte) touche des centaines ou des milliers de pixels groupés et reste bloquant ;
+  - les pixels tolérés apparaissent en orange dans l’image des écarts, les pixels bloquants en rouge.
+- **Réglages communs de lancement** : `work/browser-tests/stable-capture.mjs` lance tous les navigateurs de comparaison. Dans Chromium, le lissage LCD du texte est coupé (`--disable-lcd-text`) : il variait selon la composition des calques et produisait des reflets de quelques pixels.
+- **Racines remises en haut** : avant chaque capture de la matrice, la fenêtre, `#mobile-viewport` et `#mobile-app` reviennent en haut (décalage de 28 px observé dans WebKit).
 - **Capture sans état d’interaction** : `work/browser-tests/material-screen-matrix-e2e.mjs` passe à Playwright une feuille propre à la capture. Elle retire les contours de focus et masque les ondes MUI. Sur mobile, la souris virtuelle sort de la fenêtre avant chaque capture pour supprimer le survol. Cette feuille n’est jamais servie au jeu.
 - **Délais** : délai Playwright par défaut de 15 s dans le runner de la matrice, parce que les serveurs GitHub sont plus lents qu’un poste local.
+
+## Double capture et navigateur planté
+
+- Quand un écran de la matrice diffère de la référence, `compare-screen-matrix.mjs` recapture une fois les écrans concernés dans `repeat/`. Si les deux captures du même commit diffèrent entre elles, le rapport écrit « Capture instable sur … ». L’écart **reste bloquant** : il signale un défaut de l’outil de capture à corriger, et les deux images sont dans l’artefact (`actual/` et `repeat/`).
+- Un test navigateur dont le navigateur se ferme ou plante (« Target page, context or browser has been closed ») est relancé **une seule fois** par `work/browser-tests/retry-browser-crash.mjs`. La relance est signalée par un avertissement dans GitHub Actions. Un deuxième échec, ou tout échec d’assertion, bloque.
 
 Si un écart apparaît alors que le code de l’écran n’a pas changé, reproduisez-le localement en capturant deux fois la même révision. Si l’écart persiste, il vient de l’outil de capture : corrigez la cause dans le runner commun, pas dans l’écran.
 
@@ -65,7 +76,18 @@ npm --prefix tests/quality run ci:local -- --suite packaged-game
 - Le script teste l’arbre de travail, modifications non commitées comprises. Les lignes `Visual-change:` des commits locaux non poussés sont prises en compte, de même que `GOONK_VISUAL_CHANGES`.
 - Le port d’une étape qui déclare `PORT` est remplacé par un port libre quand il est occupé. Les sorties vont dans le dossier temporaire du système, sous `goonk-ci-local/`. L’historique des résultats est dans `history.log`.
 - Les étapes `uses:` (checkout, artefacts) et les installations sont ignorées. Elles supposent les navigateurs Playwright déjà installés, ainsi que `gh` connecté et `ruby` disponibles.
-- Les rendus macOS et Linux diffèrent légèrement. Comme la référence et la version courante sont capturées sur la même machine, la comparaison locale reste valable, mais un écart propre à Linux n’apparaît qu’en CI.
+- Les rendus macOS et Linux diffèrent légèrement. Comme la référence et la version courante sont capturées sur la même machine, la comparaison locale reste valable, mais un écart propre à Linux n’apparaît qu’en CI. Pour le voir avant de pousser, utilisez la commande Linux ci-dessous.
+
+## Comparer sous Linux comme la CI
+
+`tests/quality/ci-linux.sh` copie l’arbre de travail (fichiers non suivis compris, hors fichiers ignorés) dans l’image Playwright de la CI, dont la version est lue dans `package-lock.json`. Il installe les dépendances, construit `build:ui`, puis lance la commande. Avec `--ref`, il prépare aussi ce commit dans `/ref`. Les sorties sont dans `$TMPDIR/goonk-ci-linux/`, monté sur `/out`.
+
+```bash
+tests/quality/ci-linux.sh --ref origin/main --platform linux/amd64 -- node tests/quality/compare-screen-matrix.mjs /ref /out/market market
+```
+
+- `--platform linux/amd64` reproduit exactement les serveurs GitHub ; sans cette option, un Mac Apple Silicon exécute l’image ARM, plus rapide mais avec de rares écarts propres à ARM.
+- Docker Desktop doit être lancé ; fermez-le ensuite avec le skill `release-docker-desktop` s’il est inoccupé.
 
 ## Reproduire localement
 

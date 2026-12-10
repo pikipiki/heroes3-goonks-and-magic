@@ -57,15 +57,9 @@ function baselineMap(suite, baselineDir) {
   return map
 }
 
-function declaredAll() {
-  return (process.env.GOONK_VISUAL_CHANGES ?? '')
-    .split(/[\s,]+/)
-    .includes('all')
-}
-
 export async function screensToCapture(root, suite, baselineDir, log) {
   if (process.env.GOONK_VISUAL_IMPACT === '0') return null
-  if (!baselineDir || declaredAll()) return null
+  if (!baselineDir) return null
   const shaFile = join(baselineDir, baselineShaFile)
   if (!existsSync(shaFile)) {
     log('Impact analysis off: the reused screenshots carry no commit.')

@@ -7,6 +7,7 @@ import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const requireGame = createRequire(join(root, 'package.json'))
@@ -263,7 +264,7 @@ const comparisons = []
 for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
   for (const language of ['fr', 'en']) {
     for (const viewport of sizes) {
-      const browser = await engine.launch()
+      const browser = await launchForCapture(engine)
       try {
         comparisons.push(
           ...(await compareSurface(browser, reference, output, {

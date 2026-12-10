@@ -86,8 +86,7 @@ function collectFlaky(jobs) {
 
 export function analyzeRun(queue, runDir) {
   const declaredSuites = queue.context.declared ?? []
-  const isDeclaredVisualChange = (suite) =>
-    declaredSuites.includes('all') || declaredSuites.includes(suite)
+  const isDeclaredVisualChange = (suite) => declaredSuites.includes(suite)
   const jobs = queue.jobs
   const count = (status) => jobs.filter((job) => job.status === status).length
   const { differences, unreferenced } = collectDifferences(

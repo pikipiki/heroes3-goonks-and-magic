@@ -51,8 +51,8 @@ jobs:
             grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' |
             sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
           if printf '%s\n' $visual_changes | grep -qx all; then
-            reference_sha="$GITHUB_SHA"
-            echo 'Visual-change: all rebuilds the reference from this commit.'
+            echo '::error::Visual-change: all is no longer accepted. Name each changed suite, for example "Visual-change: gameplay, troop-equipment".' >&2
+            exit 1
           fi
           : > "$RUNNER_TEMP/goonk-visual-root.txt"
           baseline_dir="$RUNNER_TEMP/goonk-visual-baseline"
@@ -147,15 +147,15 @@ jobs:
       - name: Verify the WoG setup while native settings are pending
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: node work/browser-tests/wog-options-stability-e2e.mjs
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-options-stability-e2e.mjs
       - name: Verify native storage bridges and collect coverage
         if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: |
           mkdir -p "$RUNNER_TEMP/storage-bridge-coverage"
-          OPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/opfs-worker.json" node work/browser-tests/opfs-bridge-e2e.mjs
-          LIBOPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/libopfs.json" node work/browser-tests/libopfs-bridge-e2e.mjs
-          STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/storage-progress-e2e.mjs
+          OPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/opfs-worker.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/opfs-bridge-e2e.mjs
+          LIBOPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/libopfs.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/libopfs-bridge-e2e.mjs
+          STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/storage-progress-e2e.mjs
           node tests/quality/report-storage-bridge-coverage.mjs "$RUNNER_TEMP/storage-bridge-coverage" --check
       - name: Upload storage bridge coverage
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
@@ -167,11 +167,11 @@ jobs:
       - name: Verify spellbook reuse after native acknowledgements
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: node work/browser-tests/spell-reuse-transition-e2e.mjs
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/spell-reuse-transition-e2e.mjs
       - name: Verify weekly recruits layout with large balances
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/weekly-context-rail-e2e.mjs
+        run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/weekly-context-rail-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 6
@@ -527,30 +527,30 @@ jobs:
           curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
             cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
           node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
-          node work/browser-tests/menu-launch-e2e.mjs
-          UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/session-recovery-e2e.mjs
-          UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/session-recovery-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/tavern-army-details-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/tavern-army-details-native-e2e.mjs
+          node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
+          UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
+          UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
           mkdir -p "$RUNNER_TEMP/hero-army-details-native"
-          BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/hero-army-details-native-e2e.mjs
-          BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/hero-army-details-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/hero-spellbook-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/hero-spellbook-native-e2e.mjs
-          BROWSER=chromium node work/browser-tests/town-construction-native-e2e.mjs
-          BROWSER=webkit node work/browser-tests/town-construction-native-e2e.mjs
-          BROWSER=chromium node work/browser-tests/battle-target-picker-native-e2e.mjs
-          BROWSER=webkit node work/browser-tests/battle-target-picker-native-e2e.mjs
-          ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/adibou-native-e2e.mjs
-          ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/adibou-native-e2e.mjs
-          ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
-          TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/army-upgrades-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/troop-deployment-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/troop-equipment-native-e2e.mjs
+          BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
+          BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
+          BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
+          BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
+          BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
+          BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
+          ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
+          ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
+          ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
+          TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
+          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
+          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@v4

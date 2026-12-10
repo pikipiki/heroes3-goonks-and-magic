@@ -30,7 +30,9 @@ globalThis.fetch = async (resource, options) => {
         (url.origin === browserFile.origin &&
           url.pathname === browserFile.pathname)
       ) {
-        return new Response(null, { status: 503 })
+        return filename.startsWith('i18n-')
+          ? Response.json({})
+          : new Response(null, { status: 503 })
       }
     }
   }

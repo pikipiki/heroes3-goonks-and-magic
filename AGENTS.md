@@ -18,7 +18,7 @@ Interdire `setTimeout` dans les nouvelles sources applicatives et les scripts. L
 
 GitHub Pages est la seule cible de publication et de suivi pour ce chantier. Le propriétaire a suspendu les déploiements Netlify pour préserver son quota. Toute reprise d’un déploiement Netlify nécessite sa demande explicite.
 
-Les comparaisons visuelles de `pages.yml` prennent pour référence le dernier déploiement GitHub Pages réussi ; ne jamais épingler de SHA de référence. Un changement visuel voulu se déclare dans le message du commit par une ligne `Visual-change: <suite>` ; toute suite non déclarée qui change bloque. Lire [le guide des comparaisons visuelles](docs/visual-comparisons.md) avant de corriger un écart de pixels.
+Les comparaisons visuelles de `pages.yml` prennent pour référence le dernier déploiement GitHub Pages réussi ; ne jamais épingler de SHA de référence. Un changement visuel voulu se déclare dans le message du commit par une ligne `Visual-change: <suite>` qui nomme chaque suite ; `all` est refusé et toute suite non déclarée qui change bloque. Le comparateur tolère l’anticrénelage et au plus 32 pixels isolés par écran (groupes de 4 au plus) ; ne pas relever ces seuils. `tests/quality/ci-linux.sh` reproduit les comparaisons dans l’image Linux de la CI. Lire [le guide des comparaisons visuelles](docs/visual-comparisons.md) avant de corriger un écart de pixels.
 
 Ne pas inclure de code de diagnostic temporaire dans les versions publiées. Le propriétaire a explicitement demandé d’intégrer les données du jeu pour ce déploiement de test. Elles sont versionnées dans `game-data/` par morceaux vérifiés ; ne jamais ajouter les sauvegardes, paramètres locaux ou identifiants.
 

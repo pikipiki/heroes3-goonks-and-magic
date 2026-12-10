@@ -5,6 +5,7 @@ import { chromium, webkit } from 'playwright'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { visualExitCode } from './visual-changes.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url))
 const origin = 'http://storybook.test'
@@ -152,7 +153,7 @@ const directories = {
 await mkdir(directories.output, { recursive: true })
 const comparisons = []
 for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
-  const browser = await engine.launch({ headless: true })
+  const browser = await launchForCapture(engine)
   try {
     for (const viewport of formats) {
       comparisons.push(

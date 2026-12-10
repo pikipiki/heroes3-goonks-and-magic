@@ -1,0 +1,37 @@
+import { expect, test, vi } from 'vitest'
+import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-crash.mjs'
+
+const crash = {
+  status: 1,
+  stderr:
+    '[cause]: locator.evaluateAll: Target page, context or browser has been closed\n',
+}
+
+test('runs a passing browser test once', () => {
+  const spawn = vi.fn(() => ({ status: 0, stderr: '' }))
+  expect(runWithBrowserRetry('test.mjs', ['--flag'], spawn)).toBe(0)
+  expect(spawn).toHaveBeenCalledOnce()
+  expect(spawn.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
+})
+
+test('runs the test a second time only after a browser crash', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const write = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+  const recovered = vi.fn()
+  recovered.mockReturnValueOnce(crash).mockReturnValueOnce({ status: 0 })
+  expect(runWithBrowserRetry('test.mjs', [], recovered)).toBe(0)
+  expect(recovered).toHaveBeenCalledTimes(2)
+  expect(warn).toHaveBeenCalledWith(
+    '::warning::The browser closed during test.mjs. Running it once more.',
+  )
+  const twice = vi.fn(() => crash)
+  expect(runWithBrowserRetry('test.mjs', [], twice)).toBe(1)
+  expect(twice).toHaveBeenCalledTimes(2)
+  const assertion = vi.fn(() => ({ status: 1, stderr: 'AssertionError' }))
+  expect(runWithBrowserRetry('test.mjs', [], assertion)).toBe(1)
+  expect(assertion).toHaveBeenCalledOnce()
+  const killed = vi.fn(() => ({ status: null, stderr: '' }))
+  expect(runWithBrowserRetry('test.mjs', undefined, killed)).toBe(1)
+  warn.mockRestore()
+  write.mockRestore()
+})

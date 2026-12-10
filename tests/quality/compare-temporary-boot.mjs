@@ -12,6 +12,7 @@ import {
 } from './boot-install-fixture.mjs'
 import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const requireGame = createRequire(join(root, 'package.json'))
@@ -159,10 +160,7 @@ async function capture(browser, source, viewport, phase) {
 await mkdir(output, { recursive: true })
 const results = []
 for (const [name, engine] of Object.entries({ chromium, webkit })) {
-  const browser = await engine.launch({
-    headless: true,
-    args: name === 'chromium' ? ['--disable-lcd-text'] : [],
-  })
+  const browser = await launchForCapture(engine)
   try {
     for (const viewport of viewports) {
       for (const phase of [...temporaryPhases, ...installPhases]) {

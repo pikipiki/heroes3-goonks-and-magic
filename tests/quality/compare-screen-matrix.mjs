@@ -12,6 +12,7 @@ import { runScreenCapture } from '../../work/browser-tests/screen-capture-proces
 import { isDeclaredVisualChange, visualExitCode } from './visual-changes.mjs'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
+import { classifyFailures, describeFailure } from './visual/stability.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
@@ -206,6 +207,7 @@ await mkdir(output, { recursive: true })
 const expected = join(output, 'expected')
 const actual = join(output, 'actual')
 const differences = join(output, 'differences')
+const repeat = join(output, 'repeat')
 await mkdir(differences)
 const referenceCaptured = await prepareReference().then(
   () => true,
@@ -275,8 +277,16 @@ async function reportComparison() {
   console.log(
     `${results.length} screen comparisons, ${failures.length} differences.`,
   )
-  for (const { file, changedPixels } of failures) {
-    console.error(`${file}: ${changedPixels} differing pixels`)
-  }
+  const classified = await classifyFailures(failures, {
+    screenOf: (file) => parseImageName(file).screen,
+    recapture: (screens) => captureScreens(root, repeat, 'repeat', screens),
+    compare: async (file) => {
+      const [first, second] = await Promise.all(
+        [actual, repeat].map((folder) => readFile(join(folder, file))),
+      )
+      return compareStorybookPixels(first, second).changedPixels
+    },
+  })
+  for (const failure of classified) console.error(describeFailure(failure))
   process.exitCode = visualExitCode(suite, failures.length)
 }

@@ -3,7 +3,7 @@ const declaredSuites = (process.env.GOONK_VISUAL_CHANGES ?? '')
   .filter(Boolean)
 
 export function isDeclaredVisualChange(suite) {
-  return declaredSuites.includes('all') || declaredSuites.includes(suite)
+  return declaredSuites.includes(suite)
 }
 
 export function visualExitCode(suite, differenceCount) {
