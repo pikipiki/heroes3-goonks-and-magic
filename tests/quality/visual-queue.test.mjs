@@ -11,6 +11,7 @@ import {
   writeQueue,
 } from './visual/queue-store.mjs'
 import { analyzeRun } from './visual/report.mjs'
+import { screensToCapture } from './visual/ci-impact.mjs'
 import { classifyFailure } from './visual/runner.mjs'
 import { screenGroups } from './visual/matrix-plan.mjs'
 import { repeatedWorkflowSteps } from './visual/duplicates.mjs'
@@ -138,5 +139,32 @@ describe('result analysis', () => {
     expect(summary.undeclared).toBe(1)
     expect(summary.flaky.map((entry) => entry.job)).toEqual(['m'])
     expect(summary.totals.browserSeconds).toBe(5)
+  })
+})
+
+describe('CI impact switch', () => {
+  it('captures every screen when the reused screenshots carry no commit', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'visual-ci-'))
+    const messages = []
+    const result = await screensToCapture(
+      process.cwd(),
+      'market',
+      directory,
+      (message) => messages.push(message),
+    )
+    rmSync(directory, { recursive: true, force: true })
+    expect(result).toBeNull()
+    expect(messages[0]).toMatch(/no commit/)
+  })
+
+  it('can be turned off with GOONK_VISUAL_IMPACT=0', async () => {
+    process.env.GOONK_VISUAL_IMPACT = '0'
+    try {
+      expect(
+        await screensToCapture(process.cwd(), 'market', '/x', () => {}),
+      ).toBeNull()
+    } finally {
+      delete process.env.GOONK_VISUAL_IMPACT
+    }
   })
 })
