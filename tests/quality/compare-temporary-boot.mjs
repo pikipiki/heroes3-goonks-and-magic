@@ -159,7 +159,10 @@ async function capture(browser, source, viewport, phase) {
 await mkdir(output, { recursive: true })
 const results = []
 for (const [name, engine] of Object.entries({ chromium, webkit })) {
-  const browser = await engine.launch({ headless: true })
+  const browser = await engine.launch({
+    headless: true,
+    args: name === 'chromium' ? ['--disable-lcd-text'] : [],
+  })
   try {
     for (const viewport of viewports) {
       for (const phase of [...temporaryPhases, ...installPhases]) {

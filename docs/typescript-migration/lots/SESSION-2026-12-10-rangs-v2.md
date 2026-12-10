@@ -25,6 +25,12 @@ Les runs Pages 48450152534 et 48452681235 échouaient sur `hero-exchange-split` 
 
 Contrôles dans le même conteneur : 0 survol sur 40 captures instrumentées puis 50 captures non instrumentées, toutes largeurs (320 à 1180). Les images sont identiques au pixel près aux captures propres obtenues avec `tap()`. WebKit capture aussi les six cas. Docker Desktop est refermé.
 
+## Correctif de l’écran de démarrage « Données prêtes »
+
+Le run Pages 48521709075 échouait aussi sur `chromium-820-install-ready` (8 pixels), comme le dernier run vert, où l’écart n’était passé que par `Visual-change: all`. Les deux images sont capturées dans le même run. Les pixels en écart sont des franges bleutées de l’antialiasing sous-pixel (LCD) du texte, que Chromium active ou non selon la composition des calques (la barre de progression est animée). Reproduit sous Ubuntu 24.04 avec Docker : 22 captures sur 57 différaient d’une capture du même code. Avec `--disable-lcd-text`, déjà employé par la matrice d’écrans, 0 écart sur 72 captures. `compare-temporary-boot.mjs` complet, 3 fois : 64 comparaisons, 0 écart. Docker Desktop est refermé.
+
+Le même run échoue sur `thieves-rankings` en WebKit (320, 360 et 430 px, environ 100 000 pixels). Toute la page y est décalée vers le haut d’environ 28 px, et le bandeau supérieur est coupé. Les mêmes nombres de pixels apparaissent depuis le 9 décembre ; ce défaut est antérieur à `rangs-v2` et reste à corriger.
+
 ## Reste à faire
 
 - Fusion dans `main` approuvée par le propriétaire, puis suivi des jobs GitHub Pages.
