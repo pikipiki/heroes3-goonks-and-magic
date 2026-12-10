@@ -64,7 +64,7 @@ export async function assertHeroExchangeSplitScreen(page, screen, language) {
   await panel.locator('[data-exchange-slot="0:0"]').tap()
   await panel.locator('[data-exchange-actions]').tap()
   await panel.locator('.exchange-actions-menu [data-exchange-split]').tap()
-  await panel.locator('[data-exchange-slot="1:1"]').tap()
+  await panel.locator('[data-exchange-slot="1:1"]').click()
   const quantity = panel.locator('[data-exchange-quantity]')
   await quantity.fill('2')
   const confirm = panel.locator('[data-exchange-confirm]')
@@ -72,7 +72,7 @@ export async function assertHeroExchangeSplitScreen(page, screen, language) {
   if (screen === 'hero-exchange-split-editing') {
     assert.deepEqual(await page.evaluate(() => calls), [])
   } else {
-    await confirm.tap()
+    await confirm.click()
     await quantity.waitFor({ state: 'detached' })
     assert(await confirm.isDisabled())
     assert.deepEqual(await page.evaluate(() => calls), [[94, 0, 0, 1, 2, 1]])
