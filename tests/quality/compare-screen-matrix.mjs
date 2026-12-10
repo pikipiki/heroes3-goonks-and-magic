@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
@@ -9,6 +10,8 @@ import {
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
 import { isDeclaredVisualChange, visualExitCode } from './visual-changes.mjs'
+import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
+import { parseImageName } from './visual/dependency-map.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
@@ -94,9 +97,12 @@ if (suite === 'gameplay')
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
-async function captureScreens(source, destination, captureSource) {
+async function captureScreens(source, destination, captureSource, only) {
   await mkdir(destination, { recursive: false })
-  for (const [format, { screens, widths }] of Object.entries(formats)) {
+  for (const [format, { screens: allScreens, widths }] of Object.entries(
+    formats,
+  )) {
+    const screens = allScreens.filter((screen) => !only || only.has(screen))
     const recoveryScreens = screens.filter((screen) =>
       screen.startsWith('hosted-recovery-'),
     )
@@ -137,6 +143,9 @@ async function captureScreens(source, destination, captureSource) {
               UI_ENGINE: '',
               UI_LANGUAGE: language,
               UI_SIZE: String(width),
+              ...(captureSource === 'candidate'
+                ? { UI_DEPENDENCY_DIR: destination }
+                : {}),
             },
           })
         }
@@ -206,8 +215,35 @@ const referenceCaptured = await prepareReference().then(
     return false
   },
 )
-await captureScreens(root, actual, 'candidate')
+const baseline = referenceCaptured ? baselineSource() : null
+const captured =
+  baseline && existsSync(join(expected, '.reused'))
+    ? await screensToCapture(root, suite, baseline, console.log)
+    : null
+await captureScreens(root, actual, 'candidate', captured)
+if (captured) await reuseUnchanged(baseline, captured)
+if (process.env.GITHUB_SHA) {
+  await writeFile(join(actual, baselineShaFile), process.env.GITHUB_SHA + '\n')
+}
 if (referenceCaptured) await reportComparison()
+
+async function reuseUnchanged(source, captured) {
+  for (const file of expectedImages()) {
+    if (captured.has(parseImageName(file).screen)) continue
+    await copyFile(join(source, file), join(actual, file))
+    const deps = `deps-${file.replace(/\.png$/, '.json')}`
+    if (existsSync(join(source, deps))) {
+      await copyFile(join(source, deps), join(actual, deps))
+    }
+  }
+}
+
+function baselineSource() {
+  const baselineRoot = process.env.GOONK_VISUAL_BASELINE
+  const runnerTemp = process.env.RUNNER_TEMP
+  if (!baselineRoot || !runnerTemp) return null
+  return join(baselineRoot, relative(runnerTemp, output), 'actual')
+}
 
 async function prepareReference() {
   if (await reuseBaseline()) return
@@ -215,10 +251,8 @@ async function prepareReference() {
 }
 
 async function reuseBaseline() {
-  const baselineRoot = process.env.GOONK_VISUAL_BASELINE
-  const runnerTemp = process.env.RUNNER_TEMP
-  if (!baselineRoot || !runnerTemp) return false
-  const source = join(baselineRoot, relative(runnerTemp, output), 'actual')
+  const source = baselineSource()
+  if (!source) return false
   const images = expectedImages()
   const available = new Set(await readdir(source).catch(() => []))
   if (!images.every((file) => available.has(file))) return false
@@ -226,6 +260,7 @@ async function reuseBaseline() {
   for (const file of images) {
     await copyFile(join(source, file), join(expected, file))
   }
+  await writeFile(join(expected, '.reused'), source)
   console.log(`Reference screenshots reused from ${source}`)
   return true
 }

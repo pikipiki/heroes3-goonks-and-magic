@@ -1,0 +1,105 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+  screenCases,
+  supplementalScreenSuites,
+} from '../../../work/browser-tests/material-screen-cases.mjs'
+import {
+  analyzeImpact,
+  buildDependencyMap,
+  openDependencyMap,
+} from './dependency-map.mjs'
+import {
+  engines,
+  languages,
+  screenInventory,
+  suiteFormats,
+} from './matrix-plan.mjs'
+import { caseModuleSuites, toolingIndex } from './tooling-graph.mjs'
+import { fileChanges } from './workspace.mjs'
+
+export const baselineShaFile = 'baseline-sha.txt'
+
+function hasCommit(root, sha) {
+  return (
+    spawnSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: root })
+      .status === 0
+  )
+}
+
+function fetchCommit(root, sha) {
+  if (hasCommit(root, sha)) return true
+  spawnSync('git', ['fetch', '--no-tags', '--depth=1', 'origin', sha], {
+    cwd: root,
+    stdio: 'ignore',
+  })
+  return hasCommit(root, sha)
+}
+
+function baselineMap(suite, baselineDir) {
+  const records = readdirSync(baselineDir)
+    .filter((file) => file.startsWith('deps-') && file.endsWith('.json'))
+    .map((file) => ({
+      suite,
+      image: file.slice(5).replace(/\.json$/, '.png'),
+      ...JSON.parse(readFileSync(join(baselineDir, file), 'utf8')),
+    }))
+  const map = openDependencyMap(buildDependencyMap(records, screenInventory()))
+  for (const [key, entry] of map.screens) {
+    const screen = key.slice(suite.length + 1)
+    const format = Object.values(suiteFormats(suite)).find(({ screens }) =>
+      screens.includes(screen),
+    )
+    const expected = format.widths.length * languages.length * engines.length
+    if (entry.variants < expected) map.screens.delete(key)
+  }
+  return map
+}
+
+function declaredAll() {
+  return (process.env.GOONK_VISUAL_CHANGES ?? '')
+    .split(/[\s,]+/)
+    .includes('all')
+}
+
+export async function screensToCapture(root, suite, baselineDir, log) {
+  if (process.env.GOONK_VISUAL_IMPACT === '0') return null
+  if (!baselineDir || declaredAll()) return null
+  const shaFile = join(baselineDir, baselineShaFile)
+  if (!existsSync(shaFile)) {
+    log('Impact analysis off: the reused screenshots carry no commit.')
+    return null
+  }
+  const baselineSha = readFileSync(shaFile, 'utf8').trim()
+  if (!/^[0-9a-f]{40}$/.test(baselineSha) || !fetchCommit(root, baselineSha)) {
+    log(`Impact analysis off: commit ${baselineSha} is unavailable.`)
+    return null
+  }
+  const map = baselineMap(suite, baselineDir)
+  const caseSuites = await caseModuleSuites(root, {
+    gameplay: screenCases,
+    ...supplementalScreenSuites,
+  })
+  const inventory = { [suite]: screenInventory()[suite] }
+  const impact = analyzeImpact({
+    map,
+    changes: fileChanges(root, baselineSha, 'HEAD'),
+    inventory,
+    tooling: toolingIndex(root, caseSuites),
+  })
+  if (impact.full) {
+    log(`Every screen is captured: ${impact.fullReasons.join('; ')}`)
+    return null
+  }
+  const screens = new Set(
+    [...impact.screens.keys()].map((key) => key.slice(suite.length + 1)),
+  )
+  for (const [key, reasons] of impact.screens) {
+    log(`Captured ${key}: ${reasons.join(' | ')}`)
+  }
+  log(
+    `${screens.size} of ${inventory[suite].length} screens captured; the others are proved unchanged since ${baselineSha.slice(0, 12)}.`,
+  )
+  return screens
+}

@@ -14,6 +14,8 @@ jobs:
   build:
     name: Verify ${{ matrix.suite }}
     runs-on: ubuntu-24.04
+    env:
+      GOONK_VISUAL_IMPACT: ${{ vars.GOONK_VISUAL_IMPACT }}
     strategy:
       fail-fast: false
       matrix:
@@ -621,6 +623,8 @@ jobs:
           path: |
             ${{ runner.temp }}/goonk-visual-root.txt
             ${{ runner.temp }}/goonk-*/**/actual/*.png
+            ${{ runner.temp }}/goonk-*/**/actual/deps-*.json
+            ${{ runner.temp }}/goonk-*/**/actual/baseline-sha.txt
             !${{ runner.temp }}/goonk-visual-baseline/**
             !${{ runner.temp }}/goonk-visual-reference/**
           retention-days: 30

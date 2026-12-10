@@ -2,7 +2,7 @@
 
 Ce guide décrit `tests/quality/visual-queue.mjs`. L’outil rejoue en local la matrice d’écrans de `pages.yml` (`compare-screen-matrix.mjs`, 25 suites, environ 4 500 captures), mais il ne capture que ce que vos changements peuvent toucher. Il enregistre chaque étape sur disque. Il reprend après un échec et écrit lui-même un rapport.
 
-La CI ne change pas. Elle reste la garantie finale avant publication. L’outil sert à obtenir le même verdict plus tôt et plus vite sur le poste.
+La CI applique la même analyse à la matrice : elle choisit seule, suite par suite, entre version courte et version complète (voir [le guide des comparaisons visuelles](visual-comparisons.md)). Les autres suites et les contrôles fonctionnels de la CI ne changent pas. L’outil local sert à obtenir le même verdict plus tôt, sur le poste.
 
 ## Les deux versions
 
