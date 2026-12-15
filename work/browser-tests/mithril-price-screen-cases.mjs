@@ -76,6 +76,12 @@ export async function assertMithrilPriceScreen(page, screen, language) {
   assert.equal(await prices.getAttribute('aria-expanded'), 'true')
   assert.equal(await prices.getAttribute('aria-controls'), 'mithril-price-list')
   assert.equal(await priceList.locator('li').count(), 11)
+  await panel.locator('#mithril-title').tap()
+  assert.equal(
+    await prices.evaluate((button) => button.matches(':hover')),
+    false,
+  )
+  assert(await priceList.isVisible())
   assert.equal(
     await panel
       .locator('.mithril-content')
