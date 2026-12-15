@@ -39,8 +39,8 @@ function buildDef(frames) {
     frameHead.writeUInt32LE(frame.fullHeight, 12)
     frameHead.writeUInt32LE(frame.width, 16)
     frameHead.writeUInt32LE(frame.height, 20)
-    frameHead.writeUInt32LE(frame.left ?? 0, 24)
-    frameHead.writeUInt32LE(frame.top ?? 0, 28)
+    frameHead.writeInt32LE(frame.left ?? 0, 24)
+    frameHead.writeInt32LE(frame.top ?? 0, 28)
     const block = Buffer.concat([frameHead, frame.data])
     bodyBuffers.push(block)
     offset += block.length
@@ -170,4 +170,23 @@ it('rejects a truncated header, row offset and pixel payload at their checked re
   )
   const shortPixels = buildDef([{ ...uncompressed, data: Buffer.from([0]) }])
   expect(() => readDefFrame(shortPixels, 0)).toThrow('byte outside file')
+})
+
+it('validates raw dimensions and clips legacy portrait origins inside the canvas', () => {
+  const [uncompressed] = sampleFrames()
+  for (const dimensions of [{ width: 4097 }, { height: 4097 }]) {
+    expect(() =>
+      readDefFrame(buildDef([{ ...uncompressed, ...dimensions }]), 0, {
+        legacyPortrait: true,
+      }),
+    ).toThrow(/invalid dimensions/)
+  }
+
+  for (const origin of [{ left: -1 }, { top: -1 }, { left: 1 }, { top: 1 }]) {
+    const bytes = buildDef([{ ...uncompressed, ...origin }])
+    expect(() => readDefFrame(bytes, 0)).toThrow(/frame outside canvas/)
+    expect(readDefFrame(bytes, 0, { legacyPortrait: true }).rgba).toHaveLength(
+      8,
+    )
+  }
 })

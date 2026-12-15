@@ -9,6 +9,7 @@ import {visitBaseGame} from './base-game.mjs';
 import {makeManifest} from './assets.mjs';import {renderPage} from './page.mjs';
 import {publishCampaignMedia} from './publish-campaign-media.mjs';
 import {copyPublicTree} from './copy-public-tree.mjs';
+import {copyModAssets} from './mod-assets.mjs';
 import {buildCreatureCombatProfiles} from './build-creature-combat-profiles.mjs';
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||'work/vcmi-wasm/emscripten/html5'),data=path.resolve('work/game-data/homm3eng/home/web_user/.local/share/vcmi'),dist=process.env.GOONK_AUDIT_OUTPUT?path.resolve(process.env.GOONK_AUDIT_OUTPUT):path.resolve('dist');
 if(process.env.GOONK_AUDIT_OUTPUT&&(!dist.startsWith(path.resolve(os.tmpdir())+path.sep)||!path.basename(dist).startsWith('goonk-')))throw Error('Audit output must be a goonk- directory inside the system temporary directory.');
@@ -19,7 +20,7 @@ publishCampaignMedia(dist);
 // Use the same OPFS worker for the web installer and the engine's startup mount.
 fs.copyFileSync('work/vcmi-wasm/lib/html5/opfs-worker.js',path.join(dist,'opfs-worker.js'));
 // Public builds include the Goonk/WoG mods and showcase map.
-const publicData=path.resolve('work/public-data');fs.rmSync(publicData,{recursive:true,force:true});fs.mkdirSync(publicData+'/Maps',{recursive:true});fs.cpSync('mod',publicData+'/Mods',{recursive:true});for(const file of fs.readdirSync('maps').filter(f=>f.endsWith('.vmap')))fs.copyFileSync('maps/'+file,publicData+'/Maps/'+file);
+const publicData=path.resolve('work/public-data');fs.rmSync(publicData,{recursive:true,force:true});fs.mkdirSync(publicData+'/Maps',{recursive:true});copyModAssets('mod', publicData + '/Mods');for(const file of fs.readdirSync('maps').filter(f=>f.endsWith('.vmap')))fs.copyFileSync('maps/'+file,publicData+'/Maps/'+file);
 // Normalize runtime object identifiers and their references without rewriting source fixtures or saves.
 execFileSync('python3',['scripts/normalize-map-instances.py',publicData+'/Maps']);
 const manifest=makeManifest(publicData,{includeBase:false});

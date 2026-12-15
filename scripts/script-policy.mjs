@@ -30,9 +30,25 @@ export function authorizeExternalScripts(html,readFile){
  });
  return{html,hashes};
 }
-export function scriptPolicy(documents,externalHashes=[],scriptSources=[]){
+export function scriptPolicy(documents,externalHashes=[],scriptSources=[],env=process.env){
  // Authorize only bundled application paths on explicitly configured origins.
- return "script-src 'unsafe-eval' 'wasm-unsafe-eval' "+[...new Set([...documents.flatMap(inlineScriptHashes),...externalHashes,...scriptSources])].join(' ')+"; worker-src 'self' blob:";
+ const destinations = ["'self'", 'blob:'];
+ for (const [setting, socket] of [
+  ['GOONK_LOBBY_RELAY', true],
+  ['GOONK_HOSTED_ENDPOINT', false],
+  ['GOONK_HOSTED_POOL_ENDPOINT', false],
+ ]) {
+  if (!env[setting]) continue;
+  const url = new URL(env[setting]);
+  destinations.push(url.origin);
+  if (!socket) {
+   url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+   destinations.push(url.origin);
+  }
+ }
+ if (!env.GOONK_LOBBY_RELAY) destinations.push('wss://cloud.dos.zone:8443');
+ return "script-src 'unsafe-eval' 'wasm-unsafe-eval' "+[...new Set([...documents.flatMap(inlineScriptHashes),...externalHashes,...scriptSources])].join(' ')+"; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; "+
+  "connect-src "+[...new Set(destinations)].join(' ');
 }
 export function applyScriptPolicy(html,policy){
  return html.replace(/<head>/i,'<head>\n  <meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="'+policy+'">');

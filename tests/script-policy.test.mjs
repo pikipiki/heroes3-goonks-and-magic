@@ -7,3 +7,13 @@ test('Only the exact application scripts are whitelisted; injected inline script
 });
 
 test('External application scripts carry matching SRI hashes and only explicit asset paths are authorized',()=>{const result=authorizeExternalScripts('<script type="module" src="./web/start.mjs"></script>',()=>Buffer.from('export const ready=true;'));assert(result.html.includes('integrity="sha256-'));const policy=scriptPolicy([result.html],result.hashes,['https://heroes3-goonks-and-magic.netlify.app/web/']);assert(policy.includes('https://heroes3-goonks-and-magic.netlify.app/web/'));assert(!policy.includes('https://*'));assert(!policy.includes('/.netlify/'));assert(policy.includes(result.hashes[0]));assert(!policy.includes("script-src 'self'"));});
+
+test('Connection policy restricts requests to same-origin assets and configured services', () => {
+  const policy = scriptPolicy([], [], [], {
+    GOONK_LOBBY_RELAY: 'wss://lobby.example/lobby',
+    GOONK_HOSTED_ENDPOINT: 'https://matches.example/hosted/turn-notifications',
+  });
+  assert.match(policy, /connect-src 'self' blob: wss:\/\/lobby\.example https:\/\/matches\.example wss:\/\/matches\.example$/);
+  assert.match(policy, /object-src 'none'; base-uri 'none'/);
+  assert.doesNotMatch(policy, /wss:\/\/cloud\.dos\.zone/);
+});

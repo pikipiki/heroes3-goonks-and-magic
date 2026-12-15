@@ -6,7 +6,6 @@ import {
   buildCrtraits,
   buildIndexedDef,
   buildLodArchive,
-  createNoopSharpMock,
   writeJsonFile,
   writeTextFile,
 } from './scripts-tum-fixtures.mjs'
@@ -55,7 +54,7 @@ function seedTumWorkspace(baseDir, opts = {}) {
   writeJsonFile(
     path.join(
       baseDir,
-      'mod/wake-of-gods/Mods/level8units/content/config/creatures/bloodDragon.json',
+      'mod/wake-of-gods/Mods/level8Units/content/config/creatures/bloodDragon.json',
     ),
     { bloodDragon: { abilities: {}, graphics: {} } },
   )
@@ -116,8 +115,19 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
       recursive: true,
     })
   }
-  const writtenImages = []
-  const fakeSharp = createNoopSharpMock(writtenImages)
+  const archivePath = path.join(
+    sourcesDir,
+    'Third-Upgrade-Mod-Full/Data/AmeCre.pac',
+  )
+  if (opts.archiveDirectory) {
+    nodeFs.unlinkSync(archivePath)
+    nodeFs.mkdirSync(archivePath)
+  }
+  if (opts.archiveTooLarge)
+    nodeFs.truncateSync(archivePath, 256 * 1024 * 1024 + 1)
+  const fakeSharp = () => ({
+    png: () => ({ toBuffer: () => Buffer.from('PNG') }),
+  })
   process.chdir(workDir)
   process.argv = useDefaultSources
     ? ['node', 'script']
@@ -127,6 +137,24 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
       modName === 'sharp' ? fakeSharp : { parse: (txt) => JSON.parse(txt) },
   }))
   vi.doMock('node:child_process', () => ({ execFileSync: () => 'deadbeef\n' }))
+  if (!opts.checkRealDigest) {
+    vi.doMock(
+      '../../scripts/era-bridge/resources.mjs',
+      async (importOriginal) => {
+        const actual = await importOriginal()
+        return {
+          ...actual,
+          readEraArchive(bytes, options) {
+            return {
+              ...actual.readEraArchive(bytes, options),
+              sha256:
+                '452c833214b4c6df2a5e430bf4dd526ccd71792ede166ac2d77646516322731c',
+            }
+          },
+        }
+      },
+    )
+  }
   vi.doMock('../../scripts/normalize-tum.mjs', () => ({
     normalizeTum: () => {},
   }))
@@ -135,24 +163,25 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
   return workDir
 }
 
+const originalCwd = process.cwd()
+const originalArgv = [...process.argv]
+const tempDirs = []
+
+afterEach(() => {
+  process.chdir(originalCwd)
+  process.argv = [...originalArgv]
+  vi.doUnmock('node:module')
+  vi.doUnmock('node:child_process')
+  vi.doUnmock('../../scripts/normalize-tum.mjs')
+  vi.doUnmock('../../scripts/era-bridge/resources.mjs')
+  vi.restoreAllMocks()
+  vi.resetModules()
+  while (tempDirs.length > 0) {
+    nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+  }
+})
+
 describe('scripts/import-tum.mjs coverage', () => {
-  const originalCwd = process.cwd()
-  const originalArgv = [...process.argv]
-  const tempDirs = []
-
-  afterEach(() => {
-    process.chdir(originalCwd)
-    process.argv = [...originalArgv]
-    vi.doUnmock('node:module')
-    vi.doUnmock('node:child_process')
-    vi.doUnmock('../../scripts/normalize-tum.mjs')
-    vi.restoreAllMocks()
-    vi.resetModules()
-    while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
-    }
-  })
-
   it('imports TUM across DEF formats 0, 1, 2 and 3', async () => {
     const dir1 = await runTumImport(tempDirs, {})
     expect(nodeFs.existsSync(path.join(dir1, 'TUM-UPSTREAM.json'))).toBe(true)
@@ -184,12 +213,27 @@ describe('scripts/import-tum.mjs coverage', () => {
     )
   })
 
+  it('rejects unsuitable archive files before reading their content', async () => {
+    await expect(
+      runTumImport(tempDirs, { archiveDirectory: true }),
+    ).rejects.toThrow('Invalid TUM archive file')
+    await expect(
+      runTumImport(tempDirs, { archiveTooLarge: true }),
+    ).rejects.toThrow('Invalid TUM archive file')
+  })
+
+  it('rejects an archive that differs from the reviewed checksum', async () => {
+    await expect(
+      runTumImport(tempDirs, { checkRealDigest: true }),
+    ).rejects.toThrow('Unexpected TUM 3.5.0 archive SHA-256')
+  })
+
   it('rejects existing target, bad PAC entries, missing portrait and bad DEF format', async () => {
     await expect(
       runTumImport(tempDirs, { preExistingTarget: true }),
     ).rejects.toThrow(/existe déjà/)
     await expect(runTumImport(tempDirs, { pacEntries: [] })).rejects.toThrow(
-      /Missing ERA resource/,
+      /No resource/,
     )
     await expect(
       runTumImport(tempDirs, {
@@ -197,14 +241,14 @@ describe('scripts/import-tum.mjs coverage', () => {
           { name: 'cr224.def', bytes: Buffer.from('ab'), reportedSize: 99 },
         ],
       }),
-    ).rejects.toThrow(/Invalid PAC entry/)
+    ).rejects.toThrow(/Invalid bounds/)
     await expect(
       runTumImport(tempDirs, { smallDef: buildIndexedDef(2, 0, 'short.pcx') }),
-    ).rejects.toThrow(/Missing portrait/)
+    ).rejects.toThrow(/missing frame/)
     await expect(
       runTumImport(tempDirs, {
         smallDef: buildIndexedDef(225, 224, 'bad.pcx', { format: 4 }),
       }),
-    ).rejects.toThrow(/Unsupported DEF format/)
+    ).rejects.toThrow(/invalid dimensions or format/)
   })
 })

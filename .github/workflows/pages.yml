@@ -21,8 +21,8 @@ jobs:
       matrix:
         suite: [quality, town-campaign, troop-management, hosted, gameplay, packaged-game]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: npm ci
@@ -112,7 +112,7 @@ jobs:
           npm --prefix tests/quality run check:dom
       - name: Upload migration coverage
         if: matrix.suite == 'quality'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: migration-coverage
           path: tests/quality/coverage
@@ -139,7 +139,7 @@ jobs:
           npm --prefix tests/quality run visual:storybook -- "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
       - name: Upload Storybook visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: storybook-visual-comparison
           path: ${{ runner.temp }}/goonk-storybook-comparison
@@ -159,7 +159,7 @@ jobs:
           node tests/quality/report-storage-bridge-coverage.mjs "$RUNNER_TEMP/storage-bridge-coverage" --check
       - name: Upload storage bridge coverage
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: storage-bridge-coverage
           path: ${{ runner.temp }}/storage-bridge-coverage
@@ -180,7 +180,7 @@ jobs:
           node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
       - name: Upload hosted saved games visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hosted-library-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-library-comparison
@@ -195,7 +195,7 @@ jobs:
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload army upgrade quote visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: army-upgrade-quote-visual-comparison
           path: ${{ runner.temp }}/goonk-army-quote-comparison
@@ -208,7 +208,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
       - name: Upload town construction visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: town-construction-visual-comparison
           path: ${{ runner.temp }}/goonk-town-construction-comparison
@@ -222,7 +222,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
       - name: Upload campaign visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: campaign-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-comparison
@@ -235,7 +235,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
       - name: Upload campaign media visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: campaign-media-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-media-comparison
@@ -250,7 +250,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/mithril" mithril-prices
       - name: Upload spell library, progression and Mithril visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: spell-library-and-progression-visual-comparisons
           path: ${{ runner.temp }}/goonk-progression-and-guild
@@ -263,7 +263,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
       - name: Upload tavern visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: tavern-visual-comparison
           path: ${{ runner.temp }}/goonk-tavern-comparison
@@ -277,7 +277,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/battle" battle-results
       - name: Upload trade and battle result comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: trade-and-battle-result-comparisons
           path: ${{ runner.temp }}/goonk-action-results-comparison
@@ -290,7 +290,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
       - name: Upload spellbook comparison reports
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: spellbook-states-visual-comparison
           path: ${{ runner.temp }}/goonk-spellbook-comparison
@@ -303,7 +303,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
       - name: Upload troop management visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: troop-management-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-management-comparison
@@ -316,7 +316,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
       - name: Upload troop equipment visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: troop-equipment-visual-comparison
           path: ${{ runner.temp }}/goonk-troop-equipment-comparison
@@ -329,7 +329,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
       - name: Upload commander level-up visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: commander-level-visual-comparison
           path: ${{ runner.temp }}/goonk-commander-level-comparison
@@ -342,7 +342,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
       - name: Upload hosted creation and entry visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hosted-flow-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-flow-comparison
@@ -356,7 +356,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
       - name: Upload hosted deletion visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hosted-delete-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-delete-comparison
@@ -367,7 +367,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
       - name: Upload hosted turn alert visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hosted-alerts-visual-comparison
           path: ${{ runner.temp }}/goonk-hosted-alerts-comparison
@@ -380,7 +380,7 @@ jobs:
           node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
       - name: Upload session recovery visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: session-recovery-visual-comparison
           path: ${{ runner.temp }}/goonk-session-recovery-comparison
@@ -395,7 +395,7 @@ jobs:
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload game menu visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: game-menu-visual-comparison
           path: ${{ runner.temp }}/goonk-menu-comparison
@@ -408,7 +408,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
       - name: Upload vertical battle visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: battle-camera-visual-comparison
           path: ${{ runner.temp }}/goonk-battle-camera-comparison
@@ -421,7 +421,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
       - name: Upload battle inspection visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: battle-inspection-visual-comparison
           path: ${{ runner.temp }}/goonk-battle-inspection-comparison
@@ -436,7 +436,7 @@ jobs:
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload henchman visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: henchman-visual-comparison
           path: ${{ runner.temp }}/goonk-henchman-comparison
@@ -451,7 +451,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
       - name: Upload adventure loading visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: adventure-loading-visual-comparison
           path: |
@@ -466,7 +466,7 @@ jobs:
         run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
       - name: Upload hero exchange split visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hero-exchange-split-visual-comparison
           path: ${{ runner.temp }}/goonk-hero-exchange-split-comparison
@@ -479,7 +479,7 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
       - name: Upload online login visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: online-login-visual-comparison
           path: ${{ runner.temp }}/goonk-online-login-comparison
@@ -492,12 +492,12 @@ jobs:
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
       - name: Upload online catalogue and invite visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: online-notices-visual-comparison
           path: ${{ runner.temp }}/goonk-online-notice-comparison
           if-no-files-found: ignore
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         if: matrix.suite == 'packaged-game'
       - name: Test and build the public game
         if: matrix.suite == 'packaged-game'
@@ -506,7 +506,7 @@ jobs:
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
-        run: npm test && npm run prepare:web && npm run build:web && npm run verify:web
+        run: npm test && node scripts/verify-web-inputs.mjs && npm run prepare:web && npm run build:web && npm run verify:web
       - name: Verify the packaged game in Chromium and WebKit
         if: matrix.suite == 'packaged-game'
         timeout-minutes: 35
@@ -553,54 +553,54 @@ jobs:
           TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: temporary-boot-visual-comparison
           path: ${{ runner.temp }}/goonk-temporary-boot-comparison
           if-no-files-found: ignore
       - name: Upload native session recovery checks
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: session-recovery-native-checks
           path: ${{ runner.temp }}/session-recovery-native
           if-no-files-found: ignore
       - name: Upload native troop deployment checks
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: troop-deployment-native-checks
           path: ${{ runner.temp }}/troop-deployment-native
           if-no-files-found: ignore
       - name: Upload native hero army inspection captures
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hero-army-details-native
           path: ${{ runner.temp }}/hero-army-details-native
           if-no-files-found: ignore
       - name: Upload native troop equipment checks
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: troop-equipment-native-checks
           path: ${{ runner.temp }}/troop-equipment-native
           if-no-files-found: ignore
       - name: Upload native army upgrade checks
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: army-upgrade-native-checks
           path: ${{ runner.temp }}/army-upgrade-native
           if-no-files-found: ignore
       - name: Upload native Adibou checks
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: adibou-native-checks
           path: ${{ runner.temp }}/adibou-native
           if-no-files-found: ignore
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: matrix.suite == 'packaged-game'
         with:
           path: dist
@@ -609,7 +609,7 @@ jobs:
         run: |
           cd dist
           sha256sum index.html game.html asset-manifest.json engine-build.json web/mobile.mjs > "$RUNNER_TEMP/goonk-pages-sha256.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: matrix.suite == 'packaged-game'
         with:
           name: pages-public-checksums
@@ -617,7 +617,7 @@ jobs:
           if-no-files-found: error
       - name: Upload screenshots for the next visual reference
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: visual-baseline-${{ matrix.suite }}
           path: |
@@ -643,13 +643,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: pages-public-checksums
           path: ${{ runner.temp }}/expected-pages
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         with:
           timeout: 1800000
       - name: Verify the deployed public files

@@ -288,3 +288,15 @@ it('copies public trees cleanly, replaces destination symlinks and rejects unsup
     nodeFs.statSync = originalStat
   }
 })
+
+it('allows only configured hosted and relay connections with both secure and local sockets', () => {
+  const policy = scriptPolicy([], [], [], {
+    GOONK_LOBBY_RELAY: 'wss://lobby.example/lobby',
+    GOONK_HOSTED_ENDPOINT: 'https://matches.example/hosted/turn-notifications',
+    GOONK_HOSTED_POOL_ENDPOINT:
+      'http://127.0.0.1:8765/hosted/turn-notifications',
+  })
+  expect(policy).toContain(
+    "connect-src 'self' blob: wss://lobby.example https://matches.example wss://matches.example http://127.0.0.1:8765 ws://127.0.0.1:8765",
+  )
+})
