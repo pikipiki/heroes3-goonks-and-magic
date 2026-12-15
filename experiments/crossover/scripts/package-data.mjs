@@ -12,9 +12,15 @@ const output=path.join(root,'game-data/starcraft');
 const names=['stardat.mpq','broodat.mpq','patch_rt.mpq'];
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const archives=names.map(name=>{
-  const bytes=fs.readFileSync(path.join(input,name));validateArchive(bytes);
-  const source=provenance.archives.find(row=>row.name===name);
-  if(!source||source.sha256!==hash(bytes)||!(source.source.startsWith('https://archive.org/')||source.source==='http://download.blizzard.com/pub/starcraft/StarEdit/StarEdit.zip'))throw Error('Missing verified provenance for '+name);
+  const filename = path.join(input, name);
+  const stat = fs.lstatSync(filename);
+  if (!stat.isFile() || stat.size > 256 * 1024 * 1024) throw Error('Invalid MPQ file: ' + name);
+  const source = provenance.archives.find(row => row.name === name);
+  const approvedURL = 'https://download.blizzard.com/pub/starcraft/StarEdit/StarEdit.zip';
+  if (!source || source.source !== approvedURL) throw Error('Missing authenticated publisher source for ' + name);
+  const bytes = fs.readFileSync(filename);
+  validateArchive(bytes);
+  if (source.sha256 !== hash(bytes)) throw Error('MPQ does not match the reviewed provenance: ' + name);
   const chunks=[];
   for(let start=0;start<bytes.length;start+=4*1024*1024){
     const part=bytes.subarray(start,start+4*1024*1024),sha256=hash(part);
