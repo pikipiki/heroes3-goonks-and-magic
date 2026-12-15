@@ -1,18 +1,16 @@
-import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { PNG } from 'pngjs'
 import {
   matrixViewports,
   supplementalScreenSuites,
 } from '../../work/browser-tests/material-screen-cases.mjs'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
-import { isDeclaredVisualChange, visualExitCode } from './visual-changes.mjs'
+import { isDeclaredVisualChange } from './visual-changes.mjs'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
-import { classifyFailures, describeFailure } from './visual/stability.mjs'
+import { reportMatrixComparison } from './visual/matrix-report.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')
@@ -170,45 +168,10 @@ function expectedImages() {
   )
 }
 
-async function checkCaptures(directory, images) {
-  const actual = (await readdir(directory)).filter((file) =>
-    file.endsWith('.png'),
-  )
-  const missing = images.filter((file) => !actual.includes(file))
-  const unexpected = actual.filter((file) => !images.includes(file))
-  if (missing.length || unexpected.length) {
-    throw new Error(
-      `Unexpected matrix screenshots in ${directory}: ${JSON.stringify({ missing, unexpected })}`,
-    )
-  }
-}
-
-async function compareScreens(expected, actual, output) {
-  const images = expectedImages()
-  await Promise.all([
-    checkCaptures(expected, images),
-    checkCaptures(actual, images),
-  ])
-  const results = []
-  for (const file of images) {
-    const [reference, current] = await Promise.all([
-      readFile(join(expected, file)),
-      readFile(join(actual, file)),
-    ])
-    const { changedPixels, diff } = compareStorybookPixels(reference, current)
-    if (changedPixels) await writeFile(join(output, file), PNG.sync.write(diff))
-    results.push({ file, changedPixels })
-  }
-  return results
-}
-
 const output = resolve(outputRoot)
 await mkdir(output, { recursive: true })
 const expected = join(output, 'expected')
 const actual = join(output, 'actual')
-const differences = join(output, 'differences')
-const repeat = join(output, 'repeat')
-await mkdir(differences)
 const referenceCaptured = await prepareReference().then(
   () => true,
   (error) => {
@@ -227,7 +190,17 @@ if (captured) await reuseUnchanged(baseline, captured)
 if (process.env.GITHUB_SHA) {
   await writeFile(join(actual, baselineShaFile), process.env.GITHUB_SHA + '\n')
 }
-if (referenceCaptured) await reportComparison()
+if (referenceCaptured) {
+  process.exitCode = await reportMatrixComparison({
+    output,
+    suite,
+    images: expectedImages(),
+    recaptureCandidate: (directory, screens) =>
+      captureScreens(root, directory, 'repeat', screens),
+    recaptureReference: (directory, screens) =>
+      captureScreens(resolve(referenceRoot), directory, 'reference', screens),
+  })
+}
 
 async function reuseUnchanged(source, captured) {
   for (const file of expectedImages()) {
@@ -265,28 +238,4 @@ async function reuseBaseline() {
   await writeFile(join(expected, '.reused'), source)
   console.log(`Reference screenshots reused from ${source}`)
   return true
-}
-
-async function reportComparison() {
-  const results = await compareScreens(expected, actual, differences)
-  const failures = results.filter(({ changedPixels }) => changedPixels > 0)
-  await writeFile(
-    join(output, 'comparison.json'),
-    JSON.stringify({ results, failures }, null, 2) + '\n',
-  )
-  console.log(
-    `${results.length} screen comparisons, ${failures.length} differences.`,
-  )
-  const classified = await classifyFailures(failures, {
-    screenOf: (file) => parseImageName(file).screen,
-    recapture: (screens) => captureScreens(root, repeat, 'repeat', screens),
-    compare: async (file) => {
-      const [first, second] = await Promise.all(
-        [actual, repeat].map((folder) => readFile(join(folder, file))),
-      )
-      return compareStorybookPixels(first, second).changedPixels
-    },
-  })
-  for (const failure of classified) console.error(describeFailure(failure))
-  process.exitCode = visualExitCode(suite, failures.length)
 }

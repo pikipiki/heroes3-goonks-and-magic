@@ -1,5 +1,9 @@
 import { expect, test, vi } from 'vitest'
-import { classifyFailures, describeFailure } from './visual/stability.mjs'
+import {
+  classifyFailures,
+  describeFailure,
+  recheckCachedReference,
+} from './visual/stability.mjs'
 
 test('skips the second capture when nothing failed', async () => {
   const recapture = vi.fn()
@@ -31,5 +35,33 @@ test('recaptures each failing screen once and flags unstable captures', async ()
   )
   expect(describeFailure(classified[2])).toBe(
     'a-boot-fr-820.png: 40 differing pixels',
+  )
+})
+
+test('recaptures only stable mismatches and records fresh reference differences', async () => {
+  const recapture = vi.fn()
+  const compare = vi.fn(async (file) => (file === 'matching.png' ? 0 : 800))
+  const options = { screenOf: () => 'mithril-prices-open', recapture, compare }
+  const unstable = { file: 'unstable.png', unstable: true }
+  expect(await recheckCachedReference([unstable], options)).toEqual(new Map())
+  expect(recapture).not.toHaveBeenCalled()
+
+  const results = await recheckCachedReference(
+    [
+      unstable,
+      { file: 'matching.png', unstable: false },
+      { file: 'different.png', unstable: false },
+    ],
+    options,
+  )
+  expect(recapture).toHaveBeenCalledExactlyOnceWith(
+    new Set(['mithril-prices-open']),
+  )
+  expect(compare.mock.calls.flat()).toEqual(['matching.png', 'different.png'])
+  expect(results).toEqual(
+    new Map([
+      ['matching.png', 0],
+      ['different.png', 800],
+    ]),
   )
 })

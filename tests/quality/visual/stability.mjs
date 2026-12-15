@@ -23,3 +23,17 @@ export function describeFailure({
     return `Capture instable sur ${file} : deux captures du même commit diffèrent de ${repeatPixels} pixels (écart avec la référence : ${changedPixels}).`
   return `${file}: ${changedPixels} differing pixels`
 }
+
+export async function recheckCachedReference(
+  failures,
+  { screenOf, recapture, compare },
+) {
+  const stable = failures.filter(({ unstable }) => !unstable)
+  if (!stable.length) return new Map()
+  await recapture(new Set(stable.map(({ file }) => screenOf(file))))
+  return new Map(
+    await Promise.all(
+      stable.map(async ({ file }) => [file, await compare(file)]),
+    ),
+  )
+}

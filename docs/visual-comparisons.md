@@ -56,6 +56,8 @@ Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils c
 - Quand un écran de la matrice diffère de la référence, `compare-screen-matrix.mjs` recapture une fois les écrans concernés dans `repeat/`. Si les deux captures du même commit diffèrent entre elles, le rapport écrit « Capture instable sur … ». L’écart **reste bloquant** : il signale un défaut de l’outil de capture à corriger, et les deux images sont dans l’artefact (`actual/` et `repeat/`).
 - Un test navigateur dont le navigateur se ferme ou plante (« Target page, context or browser has been closed ») est relancé **une seule fois** par `work/browser-tests/retry-browser-crash.mjs`. La relance est signalée par un avertissement dans GitHub Actions. Un deuxième échec, ou tout échec d’assertion, bloque.
 
+- Quand les deux captures candidates concordent et que la référence provient d’un artefact, la matrice recapture les écrans concernés depuis le dernier déploiement réussi. Le rapport conserve l’écart initial et le résultat de la nouvelle comparaison. Tout écart confirmé et toute capture candidate instable restent bloquants.
+
 Si un écart apparaît alors que le code de l’écran n’a pas changé, reproduisez-le localement en capturant deux fois la même révision. Si l’écart persiste, il vient de l’outil de capture : corrigez la cause dans le runner commun, pas dans l’écran.
 
 ## Validation locale rapide
