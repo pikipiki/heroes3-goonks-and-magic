@@ -44,10 +44,21 @@ try{
  assert.equal(await page.locator('html').getAttribute('lang'),language);
  console.log('Native engine ready');
  await page.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',new Uint8Array(bytes)),[...map]);
- await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);
- const index=await page.evaluate(()=>goonkMobileState.maps.find(m=>m.path==='MAPS/003-Goonks-WoG')?.index);
- assert(Number.isInteger(index),'The native catalogue contains the Goonk fixture');
- await cmd(24,index);await page.waitForTimeout(300);await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);
+ await cmd(20,1);
+ await wait(
+  ()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady&&!goonkMobileState.mapsLoading,
+ );
+ const fixtureName='000 - Adibou animation test';
+ const index=await page.evaluate(name=>goonkMobileState.maps.find(map=>map.name===name&&map.path==='MAPS/003-Goonks-WoG')?.index,fixtureName);
+ assert(Number.isInteger(index),'The native catalogue contains the Adibou fixture');
+ await cmd(24,index);
+ await page.waitForFunction(
+  name=>goonkMobileState.lobbyReady&&goonkMobileState.selectedMap===name,
+  fixtureName,
+  {timeout:90000},
+ );
+ await page.locator('.lobby-footer [data-ui=begin]').tap();
+ await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);
  await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');
  const army=await page.evaluate(baseline=>goonkMobileState.armies.find(a=>a.slots.some(s=>s?.key===(baseline?'goonk:planeswalker':'goonk:adibou'))),baseline);
  assert(army,'Goonk garrison contains both eighth-tier forms');

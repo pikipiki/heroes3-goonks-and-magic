@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SESSION-2026-12-15-onglets-fiche-creature.md) décrit le travail des 15 et 16 décembre ainsi que l’alignement du sac, la validation des déplacements d’artefacts et le suivi de GitHub Pages.
 
-Le [relais du Fortin mobile](docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md) suit l’intégration du Fortin au moteur, le rétablissement des 12 contrôles historiques et les validations du paquet compilé sur le Mac.
+Le [relais du Fortin mobile](docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md) suit l’intégration du Fortin au moteur, le rétablissement des 12 contrôles historiques et les correctifs des vérifications GitHub Pages.
 
 ## État courant
 

@@ -153,7 +153,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     }
     assert.equal(await recruitment.locator('.recruit-variants,.creature-facts h3').count(),0,'Unneeded choices and name are absent');
    }
-   if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
+   if(checkCurrentInteractions&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
     const overview=p.locator('.ui-creature-overview');
     const [frame,stage,facts,abilities,description]=await Promise.all([
      overview.boundingBox(),

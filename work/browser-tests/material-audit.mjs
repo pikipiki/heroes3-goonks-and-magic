@@ -135,7 +135,8 @@ export async function prepareStableMatrixCapture(
       '.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible',
     )
     .last()
-  if (screen.startsWith('town-construction-')) {
+  const construction = screen.startsWith('town-construction-')
+  if (construction) {
     await finishMatrixTransitions(page, screen)
     await activeHeading.waitFor({ state: 'visible' })
   }
@@ -145,16 +146,14 @@ export async function prepareStableMatrixCapture(
   const resetModalScroll =
     hasActiveHeading &&
     (screen.startsWith('spellbook-') || screen.startsWith('battle-inspection-'))
-  if (hasActiveHeading && screen.startsWith('town-construction-'))
-    await focusInspectionTitle(page, activeHeading)
-  else if (hasActiveHeading)
+  if (hasActiveHeading)
     await focusActiveHeading(page, activeHeading, resetModalScroll)
   await page.mouse.move(0, 0)
   await finishMatrixTransitions(page, screen)
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))
     await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
-    async ({ focusedHeading }) => {
+    async ({ focusedHeading, construction }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -172,8 +171,14 @@ export async function prepareStableMatrixCapture(
         '#mobile-viewport,#mobile-app',
       ))
         viewportRoot.scrollTo(0, 0)
+      if (construction) {
+        for (const control of document.querySelectorAll(
+          '.building-controls,.building-tabs .MuiTabs-scroller',
+        ))
+          control.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+      }
       await new Promise((resolve) => requestAnimationFrame(resolve))
     },
-    { focusedHeading: hasActiveHeading || troopEquipmentFocused },
+    { focusedHeading: hasActiveHeading || troopEquipmentFocused, construction },
   )
 }
