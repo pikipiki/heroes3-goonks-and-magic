@@ -133,6 +133,11 @@ it('shows the commander summary, inspects skills and selects a skill by pointer'
 it('opens the specialization tree, keeps its state and selects abilities', () => {
   const view = mount()
   view.dialog.update(commander())
+  expect(
+    view.panel
+      .querySelector('[data-commander-tree]')
+      .classList.contains('primary'),
+  ).toBe(true)
   view.click('[data-commander-tree]')
   expect(view.panel.dataset.tree).toBe('true')
   const tree = view.panel.querySelector('.commander-tree')

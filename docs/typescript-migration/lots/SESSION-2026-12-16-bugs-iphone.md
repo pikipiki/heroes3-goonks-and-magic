@@ -6,3 +6,21 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 
 - Déplacement d’artefact vers une case occupée : le moteur échange les objets et garde l’ancien en main, si bien que la barre « Déplacement » restait affichée après « Valider ». `web/artifact-swap-return.mjs` repose l’objet déplacé dans sa case d’origine, ou dans la première case libre du sac, dès que l’échange est visible. La barre se ferme. Tests `artifact-swap-return.test.mjs`.
 - Sac du héros : dans WebKit, l’icône d’une case du sac, de hauteur `100%` dans une rangée de grille, était peinte sous sa boîte et recouvrait le nom. La hauteur de l’icône reprend celle de sa rangée (`--ui-touch` moins `--ui-space-2`), le nom s’affiche en entier sous l’icône.
+- Commandant : le bouton « Arbre de spécialisation » fermé reçoit la classe `primary` (bouton plein rouge) ; ouvert, il garde son rôle de retour. Salle de recrutement : « Tout recruter » (« Tout » en paysage) reçoit la classe `primary`. Tests DOM adaptés.
+
+## Non reproduits
+
+- Cartes « Adibou / I » et « Adibou royal / II » qui se chevauchent : balayage de 12 tailles en Chromium et WebKit, fiche de créature (Description, Expérience) sans sélecteur I/II. Route exacte à obtenir.
+- Guilde des voleurs après fermeture et rotation : la vue se redessine correctement en WebKit 390×844 puis 844×390, ouverte ou fermée. Le scintillement au défilement n’a pas été observé.
+- « Scinder » recouvert par « Retour » en 844×390 : libellé entier et non recouvert sur 8 tailles paysage en WebKit, avec ou sans marges d’encoche simulées (47 px).
+
+## Validations
+
+- Vitest : `artifact-swap-return`, `hero-equipment*`, `dialog-presentation-commander`, `creature-presentation-recruit` passent. Hook pré-commit (lint indexé, Prettier, ratchets) passé.
+- Vrai moteur, paquet local, WebKit : échange d’artefact puis « Valider » ferme la barre ; noms du sac entiers en 390×844 et 844×390 ; boutons rouges du commandant et de la salle.
+- Non exécutés : matrice visuelle complète et CI Pages (aucun push).
+
+## Reste à faire
+
+- Obtenir de Franky la route ou une capture précise pour les trois cas non reproduits.
+- Pousser sur demande de Franky, avec `Visual-change:` pour les suites touchées (`troop-management`, `town-campaign`).

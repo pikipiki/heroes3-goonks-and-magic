@@ -195,6 +195,11 @@ it('runs the fort gallery commands and remembers its scroll', () => {
   view.presentation.update({ mode: 'fort', turn: false })
   expect(view.panel.querySelector('h2').textContent).toBe('Recruitment hall')
   expect(view.panel.querySelector('[data-recruit-all]').disabled).toBe(true)
+  expect(
+    view.panel
+      .querySelector('[data-recruit-all]')
+      .classList.contains('primary'),
+  ).toBe(true)
   expect(doubles.hall.update).toHaveBeenCalledOnce()
   view.presentation.update({ mode: 'fort', turn: true })
   const recruitAll = vi.fn()
