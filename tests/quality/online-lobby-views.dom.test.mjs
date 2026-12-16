@@ -192,6 +192,7 @@ it('configures create-room options, handles busy states and sends invite searche
       { id: 'u1', name: 'Self', invited: false },
       { id: 'u2', name: 'Charlie', invited: false },
       { id: 'u3', name: 'Dana', invited: true },
+      { id: 'unknown', invited: false },
     ],
   })
   panel.querySelector('[data-room-action="invite"]').click()
@@ -199,14 +200,25 @@ it('configures create-room options, handles busy states and sends invite searche
   search.value = 'char'
   search.dispatchEvent(new Event('input', { bubbles: true }))
   expect(panel.querySelector('[data-no-players]')).toBeNull()
+  expect(panel.querySelector('[data-room-id="u3"]')).toBeNull()
+  expect(panel.querySelector('[data-room-id="unknown"]')).toBeNull()
   panel.querySelector('[data-room-id="u2"]').click()
   expect(roomAction).toHaveBeenCalledWith(1, 16, 2)
   expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
+  const previousInvite = panel.querySelector('[data-room-id="u2"]')
   search.value = 'zzz'
   search.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(panel.querySelector('[data-room-id="u2"]')).toBeNull()
+  previousInvite.click()
+  expect(roomAction).toHaveBeenCalledTimes(1)
   expect(panel.querySelector('[data-no-players]').textContent).toBe(
     'No matching players online.',
   )
+  search.value = ''
+  search.dispatchEvent(new Event('input', { bubbles: true }))
+  expect(panel.querySelector('[data-online-player-search]')).toBe(search)
+  expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
+  expect(panel.querySelector('[data-room-id="u3"]').disabled).toBe(true)
   panel.querySelector('[data-room-action="room"]').click()
   expect(panel.dataset.onlineView).toBe('match')
 

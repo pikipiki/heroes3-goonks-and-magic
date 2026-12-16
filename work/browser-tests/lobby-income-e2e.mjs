@@ -8,7 +8,7 @@ const results=[];
 for(const [kind,engine] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await engine.launch({headless:true});
  try{for(const language of ['fr','en'])for(const viewport of [{width:320,height:568},{width:390,height:844},{width:568,height:280},{width:844,height:390},{width:1440,height:900}]){
-  const mouse=viewport.width===1440,page=await browser.newPage({viewport,hasTouch:!mouse}),errors=[];
+  const mouse=viewport.width===1440,page=await browser.newPage({viewport,hasTouch:!mouse,reducedMotion:'reduce'}),errors=[];
   page.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(page);
   await page.addInitScript(language=>localStorage.setItem('heroes-goonk.language',language),language);
   await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
@@ -27,14 +27,15 @@ for(const [kind,engine] of [['chromium',chromium],['webkit',webkit]]){
   assert.deepEqual(await page.evaluate(()=>calls.filter(c=>c[0]===1210).at(-1).slice(0,3)),[1210,0,70]);
   assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===1210).length),before+1);
   await page.evaluate(()=>{incomeState.players[0].incomePercent=70;sendIncome();});await page.waitForFunction(()=>document.querySelector('[data-player-income="0"]').value==='70');
-  await page.locator(selector).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,`${kind}-${language}-${viewport.width}x${viewport.height}.png`)});
+  await page.locator(selector).scrollIntoViewIfNeeded();await page.screenshot({animations:'disabled',path:path.join(output,`${kind}-${language}-${viewport.width}x${viewport.height}.png`)});
   await page.evaluate(()=>{incomeState.lobbyReady=false;sendIncome();});
   await page.waitForFunction(()=>document.querySelector('[data-player-income="0"]').disabled);
   assert(await page.locator(selector).isDisabled());
   await page.evaluate(()=>{incomeState.lobbyReady=true;incomeState.players[0].incomePercent=50;sendIncome();});
   await page.waitForFunction(()=>document.querySelector('[data-setting=income-0] [data-setup-choice][value="50"]')?.checked===true);
   await page.evaluate(()=>{incomeState.players=[];sendIncome();});
-  await page.waitForFunction(()=>document.querySelector('.lobby-players')?.hidden&&!document.querySelector('[data-setting=income-0]'));
+  await page.waitForFunction(()=>!document.querySelector('.lobby-players')&&!document.querySelector('[data-setting=income-0]'));
+  await page.screenshot({animations:'disabled',path:path.join(output,`${kind}-${language}-${viewport.width}x${viewport.height}-empty.png`)});
   assert.deepEqual(errors,[]);results.push({kind,language,viewport,input:mouse?'mouse':'touch',minimumTarget:48,oneCommandPerGesture:true,command:[1210,0,70]});await page.close();
  }}finally{await browser.close();}
 }

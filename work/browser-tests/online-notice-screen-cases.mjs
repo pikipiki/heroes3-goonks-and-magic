@@ -58,6 +58,9 @@ export async function assertOnlineNotice(page, screen, language) {
   assert.equal(await notice.textContent(), message)
   await search.blur()
   assert.equal(await lobby.locator('[data-room-id=guest]').isVisible(), false)
+  if (process.env.UI_MATRIX_CAPTURE_SOURCE !== 'reference') {
+    assert.equal(await lobby.locator('[data-room-id=guest]').count(), 0)
+  }
 }
 
 export async function assertOnlineLobbyRemount(page, screenState) {

@@ -3694,9 +3694,6 @@
     }
   },
   "web/online-lobby.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },

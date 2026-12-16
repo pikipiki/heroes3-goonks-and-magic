@@ -31,6 +31,36 @@ function roomList(rooms, invited, translate) {
     .join('')
 }
 
+export function onlineInviteMarkup(state, query, requested, translate) {
+  const search = query.trim().toLocaleLowerCase()
+  const candidates = (state.onlineInviteCandidates || []).filter(
+    (player) =>
+      !state.onlinePlayers?.includes(player.name) &&
+      String(player.name ?? '')
+        .toLocaleLowerCase()
+        .includes(search),
+  )
+  const currentTime = Date.now()
+  return {
+    hasMatches: candidates.length > 0,
+    content: candidates
+      .map((player) => {
+        const pending = (requested.get(player.id) || 0) > currentTime
+        const status = player.invited
+          ? translate('Invited', 'Invité')
+          : pending
+            ? translate('Sending…', 'Envoi…')
+            : ''
+        return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(
+          status ? `${player.name} · ${status}` : player.name,
+          'send-invite',
+          { id: player.id, disabled: player.invited || pending },
+        )}</div>`
+      })
+      .join(''),
+  }
+}
+
 export function onlineRoomEntryMarkup(
   view,
   { state, translate, sending, limit, privateRoom, loadGame },

@@ -38,6 +38,23 @@ function setupLobby(initialState) {
   }
 }
 
+function expectCustomPlayerCounts(menu) {
+  const playersSel = menu.querySelector('[data-custom-players]')
+  const humansSel = menu.querySelector('[data-custom-humans]')
+  expect(playersSel.value).toBe('4')
+  expect(humansSel.value).toBe('2')
+  playersSel.value = '2'
+  playersSel.onchange()
+  expect(humansSel.value).toBe('2')
+  humansSel.value = '2'
+  playersSel.value = '3'
+  playersSel.onchange()
+  humansSel.value = '3'
+  playersSel.value = '2'
+  playersSel.onchange()
+  expect(humansSel.value).toBe('1')
+}
+
 it('renders custom map accordion, restores drafts, handles player castle/income changes and language switches', () => {
   window.history.replaceState({}, '', '/?custom-game=[4,2,108,1]')
   const baseState = {
@@ -62,20 +79,7 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
   lobby.update({ mode: 'map' })
   lobby.update(baseState)
 
-  const playersSel = menu.querySelector('[data-custom-players]')
-  const humansSel = menu.querySelector('[data-custom-humans]')
-  expect(playersSel.value).toBe('4')
-  expect(humansSel.value).toBe('2')
-  playersSel.value = '2'
-  playersSel.onchange()
-  expect(humansSel.value).toBe('2')
-  humansSel.value = '2'
-  playersSel.value = '3'
-  playersSel.onchange()
-  humansSel.value = '3'
-  playersSel.value = '2'
-  playersSel.onchange()
-  expect(humansSel.value).toBe('1')
+  expectCustomPlayerCounts(menu)
 
   const castleSel = menu.querySelector('[data-player-castle="0"]')
   castleSel.value = '1'
@@ -99,7 +103,11 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
   expect(menu.querySelector('[data-custom-generate]').textContent).toBe(
     'Générer et commencer',
   )
-  expect(menu.querySelector('.lobby-players').hidden).toBe(true)
+  expect(menu.querySelector('.lobby-players')).toBeNull()
+  command.mockClear()
+  castleSel.onchange()
+  incomeSel.onchange()
+  expect(command).not.toHaveBeenCalled()
 
   window.history.replaceState({}, '', '/?custom-game=[0,0,999,0]')
   menu.querySelector('.lobby-extra-options').remove()

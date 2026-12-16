@@ -1,5 +1,5 @@
 import {createUIElement,useScreenComponents,renderMarkup,restoreMovedActions,escapeUI as escape} from './ui/material-components.mjs';
-import {onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle} from './online-room-entry.mjs';
+import {onlineInviteMarkup,onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle} from './online-room-entry.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {isVisibleScenario,scenarioTitle} from './scenario-title.mjs';
 import {getLanguage} from './locale-state.mjs';
@@ -112,14 +112,10 @@ export function createOnlineLobby(root, command) {
   }
 
   function filterPlayers() {
-    const search = body.querySelector('input');
-    const query = search.value.trim().toLocaleLowerCase();
-    let found = false;
-    for (const row of body.querySelectorAll('[data-invite-name]')) {
-      row.hidden = !row.dataset.inviteName.toLocaleLowerCase().includes(query);
-      found ||= !row.hidden;
-    }
-    updateNotice(search.closest('section'), 'data-no-players', found ? '' :
+    const search = body.querySelector('[data-online-player-search]');
+    const {hasMatches,content}=onlineInviteMarkup(state,search.value,requested,t);
+    write(body.querySelector('[data-online-players]'),content);
+    updateNotice(search.closest('section'), 'data-no-players', hasMatches ? '' :
       t('No matching players online.', 'Aucun joueur en ligne ne correspond.'));
   }
 
@@ -170,16 +166,6 @@ export function createOnlineLobby(root, command) {
         write(body, `<section><label>${t('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
           <div class="online-list" data-online-players></div></section>`);
       }
-      const list = body.querySelector('[data-online-players]');
-      const candidates = (state.onlineInviteCandidates || []).filter(player => !state.onlinePlayers?.includes(player.name));
-      write(list, candidates.map(player => {
-        const pending = (requested.get(player.id) || 0) > Date.now();
-        const status = player.invited ? t('Invited', 'Invité') : pending ? t('Sending…', 'Envoi…') : '';
-        return `<div data-invite-name="${escape(player.name)}">${button(
-          status ? `${player.name} · ${status}` : player.name,
-          'send-invite', {id:player.id, disabled:player.invited || pending}
-        )}</div>`;
-      }).join(''));
       filterPlayers();
       write(footer, button(t('Back to room', 'Retour au salon'), 'room'));
     } else if (view === 'scenario') {
