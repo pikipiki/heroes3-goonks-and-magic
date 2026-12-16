@@ -4,6 +4,7 @@ import {getLanguage} from './locale-state.mjs';
 import {createTroopEquipment} from './troop-equipment.mjs';
 import {createTroopDeployment} from './troop-deployment.mjs';
 import {renderHenchmanSheet} from './henchman-sheet.mjs';
+import {createArtifactSwapReturn} from './artifact-swap-return.mjs';
 
 // Decode the paper-doll silhouette while the game initializes, before opening equipment.
 if(typeof Image!=='undefined'){
@@ -62,6 +63,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  let splitEditor;
  let artifactDestination=null;
  let confirmingArtifact=false;
+ let pickedSource=null;
+ const swapReturn=createArtifactSwapReturn(command);
  let navScrollLeft=0;
  const troopEquipment=createTroopEquipment({root,command});
  const troopDeployment=createTroopDeployment({root,command});
@@ -380,10 +383,11 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    else{selected=slot;render();}
    return;
   }
-  if(button.hasAttribute('data-hero-move')&&selected!==null)command(62,selected);
+  if(button.hasAttribute('data-hero-move')&&selected!==null){pickedSource=selected;command(62,selected);}
   if(button.hasAttribute('data-hero-confirm-move')){
    const target=destination();
    if(!target)return;
+   swapReturn.begin(pickedSource,target,state.heroWindow.picked.name);
    artifactDestination=null;
    selected=null;
    confirmingArtifact=true;
@@ -416,7 +420,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    render();
   }
  });
- return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=false;signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
+ return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=swapReturn.settle(next.heroWindow);signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
   if(heroAtlas){
    for(const canvas of panel.querySelectorAll('[data-hero-icon]')){
     if(canvas._heroIconAtlas===heroAtlas)continue;
