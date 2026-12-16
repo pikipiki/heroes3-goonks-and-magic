@@ -1,9 +1,11 @@
 import {createUIElement} from './ui/material-components.mjs';
+import {createHillFortBridge} from './hill-fort-bridge.mjs';
 export const isNativeFort=state=>state.mode==='dialog'&&state.dialogKind==='fort'&&state.fortAreas?.length>0;
 // Native hit areas remain authoritative, including extra modded recruitment rows.
 // Copy each live panel separately so mobile layouts can reflow without stretching.
 export function createNativeFort({root,getState,pointer}){
  const play=root.querySelector('.mobile-play');
+ const hillFort=createHillFortBridge({root,getState});
  const panel=document.createElement('section');panel.className='native-fort';panel.setAttribute('aria-label','Créatures du château');
  const help=document.createElement('p');help.className='native-fort-help';help.textContent='Choisis une créature pour recruter tes troupes.';
  const grid=document.createElement('div');grid.className='native-fort-grid';panel.append(help,grid);
@@ -19,7 +21,7 @@ export function createNativeFort({root,getState,pointer}){
     signature='';
     panel.remove();
    }
-   return false;
+   return hillFort.paint(source);
   }
   root.dataset.nativeFort='true';
   if(panel.parentElement!==play)play.append(panel);

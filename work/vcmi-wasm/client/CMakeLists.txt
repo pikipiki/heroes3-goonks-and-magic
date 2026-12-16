@@ -1,6 +1,7 @@
 set(vcmiclientcommon_SRCS
 	StdInc.cpp
 	MobileBridge.cpp
+	MobileHillFort.cpp
 
 	adventureMap/AdventureMapInterface.cpp
 	adventureMap/AdventureMapShortcuts.cpp

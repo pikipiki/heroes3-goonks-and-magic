@@ -2,7 +2,7 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.313-rank-stats-engine.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.313-hill-fort-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +11,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '02926b141f7c16fc34f980b59ea0119db63549b763baf6282b804894bc7c6826'
+  'f3d43dc2ed0561c4e2aafa7d6b2f6cb42386ace8abee5b4b62fdd236771a9277'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

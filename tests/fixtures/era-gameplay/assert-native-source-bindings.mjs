@@ -7,9 +7,9 @@ const archiveUpgrade = {
   historicalBinding:
     '212512d5e277a3657c7dd5a9adf0eb017d83075a79904d2c2bbaf118930ca718',
   previous: 'outputs/vcmi-wasm-goonk-0.4.311-engine.tar.gz',
-  current: 'outputs/vcmi-wasm-goonk-0.4.313-rank-stats-engine.tar.gz',
+  current: 'outputs/vcmi-wasm-goonk-0.4.313-hill-fort-engine.tar.gz',
   archiveSha256:
-    '02926b141f7c16fc34f980b59ea0119db63549b763baf6282b804894bc7c6826',
+    'f3d43dc2ed0561c4e2aafa7d6b2f6cb42386ace8abee5b4b62fdd236771a9277',
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')

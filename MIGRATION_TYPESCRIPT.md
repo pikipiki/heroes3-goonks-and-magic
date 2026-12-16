@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SESSION-2026-12-15-onglets-fiche-creature.md) décrit le travail des 15 et 16 décembre ainsi que l’alignement du sac, la validation des déplacements d’artefacts et le suivi de GitHub Pages.
 
+Le [relais du Fortin mobile](docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md) suit l’intégration du Fortin au moteur, le rétablissement des 12 contrôles historiques et les validations du paquet compilé sur le Mac.
+
 ## État courant
 
 | Champ | Valeur |
@@ -17,7 +19,7 @@ Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SES
 | Responsable actif | Disponible pour reprise. Claude a poussé le troisième correctif des captures le 9 décembre. Le [relais capture sans focus ni ripple](docs/typescript-migration/lots/P01-09.md#relais-du-9-décembre--capture-sans-focus-ni-ripple) décrit la reproduction locale |
 | Prochaine action | Suivre sur [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml) le run du lot « captures stables » jusqu’à la publication. Proposer ensuite le lot des avertissements `act(...)` (285 à corriger, voir la [fiche](docs/typescript-migration/lots/SESSION-2026-12-10-captures-stables.md#reste-à-faire)). Les lots locaux restent hors commit |
 | Base de code inventoriée | `af811174e73b743e8b777da37162331223c3673f` |
-| Dernier relais | [Fiche créature, hall et sélection des troupes](docs/typescript-migration/lots/SESSION-2026-12-15-onglets-fiche-creature.md) |
+| Dernier relais | [Fortin mobile](docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md) |
 | Avancement du code | 0 fichier applicatif converti. Mode strict et règles ESLint TypeScript vérifiés par les tests du socle |
 | Porte avant migration | G0, G1 et G3 qualifiées. Le seuil des ponts navigateur passe sous Linux. G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes, des instructions, des fonctions et des branches** sur 173 sources frontend actives, dont quatre façades. Les **248 modules qualifiés** sont à 100 % sur les quatre mesures. `8515e848` mesurait **19 096/19 096 branches**. Le correctif CI, sans les lots locaux, mesure **19 156/19 156 branches** et **1 430 tests**. G5 suit uniquement GitHub Pages |
 | Backend | B00 qualifié à `ea25acd`. **101 tests** réussis sous Node 22. C8 confirme **100 %** par fichier sur les quatre mesures, dont **1 250/1 250 branches**. Le seuil passe aussi dans la [CI Linux du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125). Le refactoring DDD suit la clôture de toutes les portes |

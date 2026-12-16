@@ -240,3 +240,10 @@
   #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav>button>.ui-button-icon:not(.ui-button-art){font-size:16px;line-height:16px;margin:0}
  }
 }
+@layer ui-composition {
+ @container goonk-viewport (orientation:landscape) and (min-width:1000px){
+  #mobile-app[data-mode=creature] .ui-creature-overview.ui-creature-has-upgrades:has(.creature-inspection){
+   grid-template-columns: minmax(0, 38%) minmax(0, 1fr) var(--control-rail, 220px);
+  }
+ }
+}
