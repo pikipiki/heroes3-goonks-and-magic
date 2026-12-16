@@ -71,6 +71,9 @@ it('explains stack experience and refreshes it even when the rank stays the same
   const experience = () =>
     view.panel.querySelector('[data-creature-experience]')
   view.presentation.update(creatureState(unit))
+  expect(experience()).toBeNull()
+  view.click('[data-creature-tab="statistics"]')
+  expect(view.panel.querySelector('.creature-description')).toBeNull()
   expect(experience().textContent).toContain('Rank 4 / 10')
   expect(experience().textContent).toContain('80 / 110 XP')
   expect(experience().querySelector('li strong').textContent).toBe('+2')
@@ -150,6 +153,11 @@ it('describes a creature from its flags, abilities and active spells', () => {
     creatureState({ ...pikeman, description: 'Brave <soldier>' }),
   )
   expect(narrative(view)).toBe('Brave <soldier>')
+  const descriptionTab = view.panel.querySelector('#creature-tab-panel')
+  expect(descriptionTab.querySelectorAll('.creature-facts dd')).toHaveLength(5)
+  expect(
+    view.panel.querySelector('[data-creature-tab="statistics"]').textContent,
+  ).toBe('Troop experience')
   view.presentation.update(
     creatureState({
       ...pikeman,

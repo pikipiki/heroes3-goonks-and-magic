@@ -21,7 +21,7 @@ for(const kind of ['chromium','webkit']){
   await visible('.hero-bag-tabs button');
   for(const r of await page.locator('.hero-bag-tabs button').evaluateAll(es=>es.map(e=>({bottom:e.getBoundingClientRect().bottom,parent:e.parentElement.getBoundingClientRect().bottom}))))assert(r.bottom<=r.parent+.5,'full tab border visible');
   await page.locator('[data-army-slot="0"]').tap();await page.locator('[data-hero-army-details]').tap();assert.deepEqual((await page.evaluate(()=>calls.at(-1))).slice(0,3),[41,1,0]);
-  await page.locator('[data-army-slot="0"] .hero-army-slot-art').tap();assert.deepEqual((await page.evaluate(()=>calls.at(-1))).slice(0,3),[41,1,0]);
+  await page.locator('[data-army-slot="0"] .hero-army-slot-art').tap();assert.equal(await page.locator('[data-army-slot="0"]').getAttribute('aria-pressed'),'false');
  }
  await page.setViewportSize({width:390,height:844});
  const battle={mode:'battle',round:1,canAct:true,canAutoCombat:true,canRetreat:true,activeStack:1,activeUnit:{id:1,name:'Pixie',count:10},battleUnits:[{stackId:1,id:1,name:'Pixie',count:10,x:102,y:196,enemy:false},{stackId:2,id:2,name:'Enemy',count:5,x:718,y:196,enemy:true}],battleCells:[{hex:55,x:190,y:196,reachable:true}]};

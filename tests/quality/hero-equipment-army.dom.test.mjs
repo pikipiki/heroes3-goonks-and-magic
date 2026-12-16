@@ -96,7 +96,16 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
       null,
     ]),
   )
-  panel.querySelector('[data-army-slot="0"] .hero-army-slot-art').click()
+  const portrait = () =>
+    panel.querySelector('[data-army-slot="0"] .hero-army-slot-art')
+  const commandsBeforeSelection = command.mock.calls.length
+  portrait().click()
+  expect(panel.dataset.armySelected).toBe('true')
+  portrait().click()
+  expect(panel.dataset.armySelected).toBe('false')
+  expect(command.mock.calls).toHaveLength(commandsBeforeSelection)
+  portrait().click()
+  panel.querySelector('[data-hero-army-details]').click()
   expect(command).toHaveBeenCalledWith(41, 5, 0)
   panel.querySelector('[data-hero-troop-equipment]').click()
   panel.querySelector('[data-hero-army-back]').click()
@@ -230,7 +239,7 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
   expect(onManage).not.toHaveBeenCalled()
   expect(onUpgradeAll).not.toHaveBeenCalled()
 
-  panel.querySelector('[data-hero-army-details]').click()
+  firstSlot.querySelector('.hero-army-slot-art').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 

@@ -35,7 +35,7 @@ export function applyScreenComponents(root){
  const buttons=[...header.querySelectorAll('button')];
  let close=buttons.find(button=>cross.test(button.textContent.trim())||button.dataset.uiHeaderClose==='true');
  const source=find(root,contract.close);
- if(!close&&source&&!header.contains(source)){
+ if(!close&&source&&!header.contains(source)&&!source.hasAttribute('data-ui-dock-exit')){
   close=createMaterialElement('button');close.type='button';close.textContent='✕';close.dataset.uiHeaderClose='true';bindPress(close,()=>{const current=find(root,contract.close);if(current&&!current.disabled)current.click();});header.append(close);
  }
  for(const button of buttons){

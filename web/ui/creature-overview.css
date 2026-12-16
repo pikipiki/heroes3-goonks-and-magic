@@ -115,3 +115,302 @@
   #mobile-app .recruitment-view:not([data-variant-count="1"]) .creature-stats>div:nth-child(5):last-child{grid-area:1/3/2/4}
  }
 }
+
+@layer ui-composition {
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-details {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  padding: 0;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__tabs .MuiTab-root {
+  min-width: 0;
+  min-height: var(--ui-touch);
+  font-weight: 400;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel {
+  min-width: 0;
+  min-height: 0;
+  padding: var(--ui-space-2);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel .creature-narrative {
+  overflow: visible;
+  padding: 0;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel .creature-description {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  white-space: pre-line;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel .creature-facts {
+  overflow: visible;
+  padding: 0;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel .creature-rank__xp .MuiLinearProgress-bar {
+  background: var(--ui-success);
+ }
+ .creature-rank__workspace.creature-rank__workspace--integrated {
+  grid-template-columns: minmax(0, 1fr);
+ }
+ .creature-rank__workspace--integrated .creature-rank__view {
+  display: grid;
+  align-items: start;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+ }
+ .creature-inspection__chart .creature-rank__radar {
+  height: clamp(148px, 30cqh, 216px);
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+ }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__tabs .ui-tab-label {
+  white-space: normal;
+  overflow-wrap: normal;
+ }
+ @container goonk-viewport (orientation:portrait) {
+  #mobile-app[data-mode=creature] .creature-presentation.ui-creature-overview:has(.creature-inspection) {
+   height: 100%;
+   max-height: 100%;
+   min-height: 0;
+   grid-template-rows: auto minmax(0, 1fr) auto;
+   overflow: clip;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .featured-creature.creature-inspection {
+   display: grid;
+   grid-column: 1 / -1;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   grid-template-rows: auto min(clamp(132px, 32cqh, 220px), 55%) minmax(0, 1fr);
+   grid-row: 2;
+   height: 100%;
+   box-sizing: border-box;
+   align-content: stretch;
+   overflow: clip;
+   min-height: 0;
+   padding: var(--ui-space-1);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-details {
+   display: contents;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__tabs {
+   grid-area: 1 / 1 / 2 / -1;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-stage {
+   grid-area: 2 / 1;
+   height: 100%;
+   align-self: start;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-statistics] {
+   display: grid;
+   grid-area: 2 / 1 / -1 / -1;
+   grid-template: subgrid / subgrid;
+   padding: 0;
+   overflow: visible;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-statistics] > .creature-facts {
+   grid-area: 1 / 2 / -1 / 3;
+   height: auto;
+   min-height: 0;
+   padding: var(--ui-space-2);
+   overflow: auto;
+   overscroll-behavior: contain;
+   touch-action: pan-y;
+  }
+  .creature-inspection__chart {
+   grid-area: 2 / 1;
+   min-width: 0;
+   min-height: 0;
+  }
+  .creature-inspection__chart .creature-rank__radar {
+   height: min(100%, clamp(148px, 30cqh, 216px));
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] {
+   display: contents;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-facts {
+   grid-area: 2 / 2;
+   align-self: center;
+   max-height: 100%;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-narrative {
+   grid-area: 3 / 1 / 4 / -1;
+   padding: var(--ui-space-2);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > :is(.creature-facts, .creature-narrative) {
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+   touch-action: pan-y;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats > div {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) max-content;
+   align-items: baseline;
+   min-height: 0;
+   padding-block: var(--ui-space-1);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats :is(dt,dd) {
+   display: block;
+   margin: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats dd {
+   justify-self: end;
+   text-align: end;
+  }
+ }
+ @container goonk-viewport (orientation:landscape) {
+  html.goonk-mobile #mobile-viewport #mobile-app[data-mode=creature]:has(.creature-inspection) {
+   grid-template-columns: minmax(0, 1fr);
+   grid-template-rows: minmax(0, 1fr);
+  }
+  #mobile-viewport #mobile-app[data-mode=creature]:has(.creature-inspection) > .mobile-play {
+   grid-area: 1 / 1;
+   min-height: 0;
+  }
+  #mobile-viewport #mobile-app[data-mode=creature]:has(.creature-inspection) > .mobile-top {
+   position: absolute;
+   inset: 0 0 auto auto;
+   z-index: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) {
+   grid-template-columns: minmax(120px, .58fr) minmax(0, 1fr);
+   grid-template-rows: auto minmax(0, 1fr);
+   gap: var(--ui-space-1);
+   padding: var(--ui-space-1);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) > .creature-view-head {
+   grid-area: 1 / 2;
+   flex-direction: row;
+   align-items: center;
+   width: 100%;
+   margin-inline: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-details {
+   grid-area: 2 / 2 / -1 / 3;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-has-upgrades .creature-inspection .creature-details {
+   grid-row: 1 / -1;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-statistics] .creature-experience {
+   margin-block-start: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__tabs .MuiTab-root {
+   padding-inline: var(--ui-space-1);
+  }
+ }
+ @container goonk-viewport (orientation:landscape) and (width < 720px) {
+  #mobile-app[data-mode=creature] .ui-creature-has-upgrades:has(.creature-inspection) {
+   grid-template-columns: minmax(112px, .65fr) minmax(148px, 1fr) var(--control-rail, 220px);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) {
+   grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) > .creature-view-head {
+   grid-area: 2 / 2;
+   margin-block-start: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) > .ui-modal-rail-chrome:not([hidden]) {
+   grid-area: 1 / 2;
+   position: static;
+   width: 100%;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection .creature-details {
+   grid-row: 3 / -1;
+  }
+  .creature-inspection__panel .creature-rank__host {
+   margin-block-start: var(--ui-space-1);
+  }
+ }
+ @container goonk-viewport (orientation:landscape) and (min-width:720px) {
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) {
+   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(244px, 1.1fr);
+   grid-template-rows: auto auto auto minmax(0, 1fr);
+   gap: var(--ui-space-2);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) > .creature-view-head {
+   grid-area: 2 / 3;
+   margin-block-start: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades):has(.creature-inspection) > .ui-modal-rail-chrome:not([hidden]) {
+   grid-area: 1 / 3;
+   position: static;
+   width: 100%;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection .creature-details {
+   display: contents;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__tabs {
+   grid-area: 1 / 2;
+   align-self: start;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__tabs .MuiTab-root {
+   min-height: calc(var(--ui-touch) + var(--ui-space-2));
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-statistics] {
+   display: grid;
+   grid-area: 2 / 2 / -1 / -1;
+   grid-template: subgrid / subgrid;
+   padding: 0;
+   overflow: visible;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-statistics] > .creature-facts {
+   grid-area: 1 / 1 / -1 / 2;
+   height: auto;
+   min-height: 0;
+   padding: var(--ui-space-1);
+   overflow: auto;
+   overscroll-behavior: contain;
+   touch-action: pan-y;
+  }
+  .creature-inspection__chart {
+   grid-area: 2 / 2 / -1 / 3;
+   min-width: 0;
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+   touch-action: pan-y;
+  }
+  .creature-inspection__chart .creature-rank__radar {
+   height: clamp(148px, 42cqh, 216px);
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description],
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-narrative {
+   display: contents;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-facts {
+   grid-area: 2 / 2 / 4 / 3;
+   align-self: start;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel .creature-inspection__abilities {
+   grid-area: 4 / 2;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel .creature-description {
+   grid-area: 3 / 3 / -1 / 4;
+   margin: 0;
+  }
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel :is(.creature-inspection__abilities, .creature-description) {
+   min-width: 0;
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+   touch-action: pan-y;
+   padding: var(--ui-space-1);
+  }
+ }
+}

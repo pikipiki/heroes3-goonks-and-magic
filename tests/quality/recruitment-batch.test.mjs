@@ -191,6 +191,10 @@ describe('createRecruitmentBatch', () => {
     expect(harness.openedSheets.at(-1)).toEqual({sheetName: 'recruitment-summary', title: 'Créatures recrutées'});
     expect(harness.body.innerHTML).toContain('3 recrutées · 2 disponibles');
     expect(harness.body.innerHTML).toContain('1 recrutée · 0 disponibles');
+    expect(harness.sheet.children[0].innerHTML).toContain('Retour');
+    expect(uiMocks.buttonMarkup).toHaveBeenLastCalledWith({
+      label: 'Retour', attributes: 'data-ui="close-sheet"', variant: 'filled',
+    });
 
     const english = createHarness({turn: true, mode: 'fort', fortFamilies: [{level: 0, count: 2, variants: [{id: 9, key: 'k', name: null, icon: 'i', built: true}]}]}, 'en');
     english.root.dispatchEvent(new Event('goonk-recruit-all'));

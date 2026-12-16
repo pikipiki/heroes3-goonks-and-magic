@@ -9,7 +9,7 @@ import {
 import { verticalTabsMarkup } from './ui/vertical-tabs.mjs'
 
 const maximumRank = 10
-const radarMargin = { top: 24, bottom: 14, left: 30, right: 30 }
+const radarMargin = { top: 24, bottom: 14, left: 36, right: 36 }
 const attributeDefinitions = [
   {
     key: 'attack',
@@ -164,13 +164,11 @@ function comparisonMarkup({ ranks, currentRank, previewRank, isFrench, unit }) {
       },
     }
   })
-  const label = isFrench
-    ? 'Caractéristiques au rang choisi'
-    : 'Attributes at the selected rank'
-  return (
-    statComparisonMarkup({ rows, label }) +
-    bonusChanges(ranks[currentRank], ranks[previewRank], isFrench)
-  )
+  const table = statComparisonMarkup({
+    rows,
+    label: isFrench ? 'Caractéristiques du rang' : 'Rank attributes',
+  })
+  return table + bonusChanges(ranks[currentRank], ranks[previewRank], isFrench)
 }
 
 function radarModel({ ranks, currentRank, previewRank, isFrench }) {
@@ -229,38 +227,43 @@ function captionText({ ranks, currentRank, previewRank, isFrench, formatter }) {
     : `Preview at rank ${previewRank} · ${threshold} XP`
 }
 
-function controlsMarkup({ previewRank, view, isFrench }) {
-  const tabs = verticalTabsMarkup({
-    className: 'creature-rank__tabs',
-    label: isFrench ? 'Vue des gains de rang' : 'Rank gains view',
-    landscapeOnly: true,
-    items: [
-      {
-        label: isFrench ? 'Détail' : 'Details',
-        selected: view === 'detail',
-        attributes: 'data-rank-view="detail"',
-      },
-      {
-        label: isFrench ? '5 forces' : '5 attributes',
-        selected: view === 'radar',
-        attributes: 'data-rank-view="radar"',
-      },
-    ],
-  })
+function controlsMarkup({ previewRank, view, isFrench, integrated }) {
+  const tabs = integrated
+    ? ''
+    : verticalTabsMarkup({
+        className: 'creature-rank__tabs',
+        label: isFrench ? 'Vue des gains de rang' : 'Rank gains view',
+        landscapeOnly: true,
+        items: [
+          { key: 'detail', label: isFrench ? 'Détail' : 'Details' },
+          { key: 'radar', label: isFrench ? '5 forces' : '5 attributes' },
+        ].map(({ key, label }) => ({
+          label,
+          selected: key === view,
+          attributes: `data-rank-view="${key}"`,
+        })),
+      })
   const sliderLabel = isFrench ? 'Rang à prévisualiser' : 'Rank to preview'
-  return `<input class="creature-rank__slider" type="range" min="0" max="${maximumRank}" step="1" value="${previewRank}" data-rank-preview data-marks="labels" aria-label="${escapeUI(sliderLabel)}"><p class="creature-rank__caption" data-rank-caption></p><div class="creature-rank__workspace">${tabs}<div class="creature-rank__view" data-rank-panel></div></div>`
+  return `<input class="creature-rank__slider" type="range" min="0" max="${maximumRank}" step="1" value="${previewRank}" data-rank-preview data-marks="labels" aria-label="${escapeUI(sliderLabel)}"><p class="creature-rank__caption" data-rank-caption></p><div class="creature-rank__workspace${integrated ? ' creature-rank__workspace--integrated' : ''}">${tabs}<div class="creature-rank__view" data-rank-panel></div></div>`
 }
 
-export function mountRankPreview(host, { ranks, currentRank, language, unit }) {
-  if (!host || !rankPreviewAvailable(ranks)) return () => {}
+export function mountRankPreview(
+  host,
+  { ranks, currentRank, language, unit, selection, radarHost },
+) {
+  if (!host || !rankPreviewAvailable(ranks) || !ranks[currentRank])
+    return () => {}
   const isFrench = language === 'fr'
-  const formatter = rankNumberFormatter(isFrench)
   const options = {
     ranks,
     currentRank,
     isFrench,
-    formatter,
-    previewRank: Math.min(currentRank + 1, ranks.length - 1),
+    formatter: rankNumberFormatter(isFrench),
+    previewRank: selection
+      ? ranks[selection.rank]
+        ? selection.rank
+        : currentRank
+      : Math.min(currentRank + 1, ranks.length - 1),
     view: 'detail',
     unit,
   }
@@ -268,7 +271,10 @@ export function mountRankPreview(host, { ranks, currentRank, language, unit }) {
   const controls = createUIElement('div')
   controls.classList.add('creature-rank')
   host.append(controls)
-  renderMarkup(controls, controlsMarkup(options))
+  renderMarkup(
+    controls,
+    controlsMarkup({ ...options, integrated: Boolean(selection) }),
+  )
   const detail = createUIElement('div')
   detail.classList.add('creature-rank__detail')
   const radar = createUIElement('div')
@@ -278,6 +284,13 @@ export function mountRankPreview(host, { ranks, currentRank, language, unit }) {
       captionText(options)
     const active = options.view === 'radar' ? radar : detail
     const panel = controls.querySelector('[data-rank-panel]')
+    if (selection) {
+      if (!panel.firstElementChild) panel.append(detail)
+      if (!radar.parentElement) (radarHost ?? panel).append(radar)
+      renderMarkup(detail, comparisonMarkup(options))
+      disposeRadar = useRadarChart(radar, radarModel(options))
+      return
+    }
     if (panel.firstElementChild !== active) panel.replaceChildren(active)
     if (active === radar)
       disposeRadar = useRadarChart(radar, radarModel(options))
@@ -288,6 +301,7 @@ export function mountRankPreview(host, { ranks, currentRank, language, unit }) {
     const rank = Math.round(Number(event.target.value))
     if (rank === options.previewRank || !ranks[rank]) return
     options.previewRank = rank
+    if (selection) selection.rank = rank
     paint()
   })
   controls.addEventListener('click', (event) => {

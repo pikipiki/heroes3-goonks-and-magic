@@ -88,8 +88,13 @@ it('previews the attributes gained at another rank', () => {
       experienceRanks: rankLadder,
     }),
   )
+  view.click('[data-creature-tab="statistics"]')
   const block = () => view.panel.querySelector('.creature-rank')
   expect(view.panel.textContent).toContain('32 000 / 36 000 XP')
+  expect(block().textContent).toContain('Valeurs actuelles')
+  const slider = block().querySelector('input[data-rank-preview]')
+  slider.value = '6'
+  slider.dispatchEvent(new Event('input', { bubbles: true }))
   expect(block().textContent).toContain('Aperçu au rang 6 · 36 000 XP')
   const values = [...block().querySelectorAll('.ui-stat-compare dd')].map(
     (cell) => cell.textContent,
@@ -98,7 +103,6 @@ it('previews the attributes gained at another rank', () => {
   expect(block().querySelector('.creature-rank__bonuses').textContent).toBe(
     '▲ Fearless',
   )
-  const slider = block().querySelector('input[data-rank-preview]')
   slider.value = '3'
   slider.dispatchEvent(new Event('input', { bubbles: true }))
   expect(block().textContent).toContain('Rang 3 · déjà dépassé')
@@ -107,12 +111,26 @@ it('previews the attributes gained at another rank', () => {
   slider.dispatchEvent(new Event('input', { bubbles: true }))
   expect(block().textContent).toContain('Valeurs actuelles')
   expect(block().querySelectorAll('.MuiChip-root')).toHaveLength(0)
-  block().querySelector('[data-rank-view="radar"]').click()
-  expect(block().querySelector('.creature-rank__radar')).not.toBeNull()
-  expect(block().querySelector('.ui-stat-compare')).toBeNull()
+  view.click('[data-creature-tab="description"]')
+  expect(block()).toBeNull()
+  view.click('[data-creature-tab="statistics"]')
+  expect(block().querySelector('input[data-rank-preview]').value).toBe('5')
+  expect(
+    view.panel.querySelector(
+      '.creature-inspection__chart .creature-rank__radar',
+    ),
+  ).not.toBeNull()
+  expect(block().querySelector('.ui-stat-compare')).not.toBeNull()
 })
 
 it('falls back to the rank values when the unit misses an attribute', async () => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class QuietResizeObserver {
+      observe() {}
+      disconnect() {}
+    },
+  )
   const { mountRankPreview } =
     await import('../../web/creature-rank-preview.mjs')
   const host = document.createElement('div')
@@ -131,4 +149,17 @@ it('falls back to the rank values when the unit misses an attribute', async () =
   host.replaceChildren()
   mountRankPreview(host, { ranks: rankLadder, currentRank: 5, language: 'en' })
   expect(cells()[0]).toBe('27▲ 1')
+  host.replaceChildren()
+  mountRankPreview(host, { ranks: rankLadder, currentRank: 5, language: 'fr' })
+  expect(host.querySelector('[data-rank-view="radar"]').textContent).toBe(
+    '5 forces',
+  )
+  host.replaceChildren()
+  mountRankPreview(host, {
+    ranks: rankLadder,
+    currentRank: 5,
+    language: 'fr',
+    selection: {},
+  })
+  expect(host.querySelector('.creature-rank__radar')).not.toBeNull()
 })

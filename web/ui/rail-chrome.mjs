@@ -34,6 +34,7 @@ export function useRailChrome(app){
    if(nativeResources){record.resourceObserver=new MutationObserver(()=>renderAvailableResources(resources,nativeResources));record.resourceObserver.observe(nativeResources,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-label']});}
   }
   record.modalChrome.dataset.uiPortrait=String(!!portraitHeader);
+  for(const bar of paper.querySelectorAll(':scope>.ui-modal-rail-chrome'))if(bar!==record.modalChrome)bar.remove();
   if(record.modalChrome.parentElement!==paper)paper.append(record.modalChrome);
   if(record.close.parentElement!==record.modalChrome)record.modalChrome.append(record.close);
   const nativeResources=chrome.querySelector('.mobile-resources');if(nativeResources)renderAvailableResources(record.resources,nativeResources);renderRecruitCalendar(record.calendar,landscape&&source?NaN:Number(chrome.querySelector('.mobile-calendar')?.dataset.recruitDays));

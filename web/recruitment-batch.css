@@ -27,3 +27,25 @@
   #mobile-app .recruit-batch-actions>button{flex:0 0 auto;width:100%}
  }
 }
+
+@layer ui-composition {
+ #mobile-app[data-sheet=recruit-all] [data-ui=confirm-recruit-all],
+ #mobile-app[data-sheet=recruitment-summary] .recruit-batch-actions > [data-ui=close-sheet] {
+  background: linear-gradient(180deg, #741c17, #410d0b);
+ }
+ #mobile-app[data-sheet=recruitment-summary] .mobile-sheet > .recruit-batch-actions {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  flex-direction: row;
+  justify-content: center;
+ }
+ #mobile-app[data-sheet=recruitment-summary] .recruit-batch-actions > button {
+  flex: 0 1 240px;
+  min-width: var(--ui-touch);
+ }
+ @container goonk-viewport (orientation:landscape) {
+  #mobile-app[data-sheet=recruitment-summary] .sheet-body {
+   grid-row: 1 / 3;
+  }
+ }
+}

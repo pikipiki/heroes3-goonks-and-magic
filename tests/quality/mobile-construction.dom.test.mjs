@@ -247,7 +247,12 @@ it('recruits the highest built evolution once and reports the native stock chang
   )
   expect(root.querySelector('[data-ui="confirm-recruit-all"]')).toBeNull()
   expect(command).toHaveBeenCalledTimes(1)
-  root.querySelector('[data-ui="close-sheet"]').click()
+  const recruitmentReturn = root.querySelector(
+    '.recruit-batch-actions [data-ui="close-sheet"]',
+  )
+  expect(recruitmentReturn.textContent).toMatch(/^(Back|Retour)$/)
+  recruitmentReturn.click()
+  expect(root.dataset.sheet).toBeUndefined()
 })
 
 it('closes the recruitment preview from its footer and keeps the existing stock', async () => {

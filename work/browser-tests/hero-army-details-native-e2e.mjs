@@ -100,16 +100,21 @@ async function inspectTroop(army, method) {
   const position = army.findIndex(Boolean)
   assert.notEqual(position, -1)
   const slot = page.locator(`[data-army-slot="${position}"]`)
-  if (method === 'details') {
-    await slot.locator('.hero-army-slot-name').tap()
-    const details = page.locator('[data-hero-army-details]')
-    if (!(await details.isVisible())) {
-      await page.locator('.hero-army-dock-tools .ui-overflow-trigger').tap()
-    }
-    await details.tap()
-  } else {
-    await slot.locator('.hero-army-slot-art').tap()
+  const selection = slot.locator(
+    method === 'details' ? '.hero-army-slot-name' : '.hero-army-slot-art',
+  )
+  if ((await slot.getAttribute('aria-pressed')) === 'true')
+    await selection.tap()
+  await selection.tap()
+  assert.equal(await slot.getAttribute('aria-pressed'), 'true')
+  await selection.tap()
+  assert.equal(await slot.getAttribute('aria-pressed'), 'false')
+  await selection.tap()
+  const details = page.locator('[data-hero-army-details]')
+  if (!(await details.isVisible())) {
+    await page.locator('.hero-army-dock-tools .ui-overflow-trigger').tap()
   }
+  await details.tap()
   await wait(
     (unit) =>
       goonkMobileState.mode === 'creature' &&

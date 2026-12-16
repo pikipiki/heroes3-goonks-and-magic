@@ -7,10 +7,11 @@ export function verticalTabsMarkup({
   label = '',
   items = [],
   landscapeOnly = false,
-  indicatorSide = 'left'
+  indicatorSide = 'left',
+  horizontal = false
 } = {}) {
   const classes = ['ui-vertical-tabs', className].filter(Boolean).join(' ');
-  const modeAttr = landscapeOnly ? 'data-ui-tabs-landscape' : 'data-ui-tabs-vertical';
+  const modeAttr = horizontal ? '' : landscapeOnly ? 'data-ui-tabs-landscape' : 'data-ui-tabs-vertical';
   const buttons = items
     .map(
       (item) =>

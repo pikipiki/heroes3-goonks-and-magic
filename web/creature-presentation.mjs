@@ -7,6 +7,7 @@ import{getLanguage}from'./locale-state.mjs';
 import{adviseCreatureExchange}from'./creature-exchange-advisor.mjs';
 import{adviceTriggerMarkup,openCreatureAdviceDialog}from'./creature-advice-dialog.mjs';
 import{resourceDescriptors,resourceIconURL,compactResource}from'./resources.mjs';
+import{mountCreatureDetailTabs,creatureDetailTabsMarkup}from'./creature-detail-tabs.mjs';
 import{mountRankPreview,rankNumberFormatter,rankPreviewAvailable}from'./creature-rank-preview.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function abilitySection(abilities, language){
@@ -48,13 +49,15 @@ function experienceSection(unit, language) {
  const bonuses = unit.experienceBonuses;
  const bonusList = bonuses?.length ? '<p>' +
   (isFrench ? 'Bonus du rang actuel' : 'Current rank bonuses') + '</p>' + experienceBonusList(bonuses) : '';
- const preview = rankPreviewAvailable(unit.experienceRanks) ? '<div class="creature-rank__host" data-rank-preview-host></div>' : '';
- return '<section class="creature-abilities creature-experience" data-creature-experience><h4>' +
-  (isFrench ? 'Expérience de la troupe' : 'Troop experience') + '</h4><p class="creature-rank__head"><strong>' +
+ const preview = rankPreviewAvailable(unit.experienceRanks) && Number.isInteger(unit.experienceRank) && unit.experienceRanks[unit.experienceRank] ? '<div class="creature-rank__host" data-rank-preview-host></div>' : '';
+ const sectionLabel = isFrench ? 'Expérience de la troupe' : 'Troop experience';
+ return '<section class="creature-abilities creature-experience" data-creature-experience aria-label="' +
+  sectionLabel + '"><p class="creature-rank__head"><strong>' +
   esc(label) + '</strong>' + experienceProgressMarkup(unit, formatter, isFrench) + '</p>' +
   ratingMarkup({value:unit.experienceRank,max:10,label}) + bonusList + preview + '</section>';
 }
 const stats=creatureStatsMarkup;
+const detailStatFields=['attack','defense','damage','health','speed','currentHealth','remainingShots','remainingRetaliations'];
 const prices=(u,amount=1,metadata=[])=>resourceDescriptors(u.cost||[],metadata).filter(r=>r.value>0).map(r=>{const url=resourceIconURL(r,window.goonkAssetURLs||[]);return `<span class="creature-price">${url?`<img src="${esc(url)}" alt="${esc(r.name)}">`:`<span>${esc(r.name)}</span>`}<span>${r.key==='gold'?new Intl.NumberFormat('fr-FR').format(r.value*amount).replace(/[\u00a0\u202f]/g,' '):compactResource(r.value*amount)}</span></span>`;}).join('');
 // Advisor for a creature that is not yet in the visiting hero's army
 // (recruitment or catalogue details over a town, fort or dwelling). A stack
@@ -79,6 +82,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
  const navigation=root.querySelector('.mobile-nav');
  const amount=root.querySelector('.mobile-recruit-amount');let signature='',state={},canvases=[],iconsDirty=true;
  let advice=null;
+ let detailSelection={tab:'description'},detailUnit,disposeDetails=()=>{};
  const syncAdvice=unit=>{
   const stage=panel.querySelector('.creature-stage');
   advice=stage?creatureRecruitAdvice(state,unit,getLanguage()):null;
@@ -106,18 +110,39 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
  });
  return{
   focusHallUnit:hall.focusUnit,
-  update(next){state=next;const active=['fort','recruit','creature'].includes(state.mode);if(state.mode!=='recruit'&&navigation.parentElement===panel){navigation.classList.remove('ui-recruit-actions');root.append(navigation);}panel.hidden=!active;root.dataset.creatureView=active?state.mode:'';panel.classList.toggle('recruitment-view',state.mode==='recruit');useCreatureOverview(panel,{mode:state.mode});if(!active){if(signature){hall.reset();amount.hidden=true;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);for(const c of canvases){c.width=0;c.height=0;}canvases=[];panel.replaceChildren();signature='';}return;}
-   const unit=state.mode==='creature'?state.creatureUnit:state.recruitUnit,rows=state.fortRows||[],upgrades=state.creatureUpgrades||[],key=state.mode==='fort'?JSON.stringify(['fort',getLanguage()]):state.mode==='recruit'?JSON.stringify(['recruit',getLanguage(),(state.previewUnits?.length?state.previewUnits:[unit]).map(u=>[u?.id,u?.name,u?.upgradeRank])]):JSON.stringify([state.mode,unit?.id,(state.previewUnits||[]).map(u=>u.id),rows.map(u=>[u.id,u.built]),unit?.count,unit?.experienceRank,unit?.experiencePerUnit,unit?.experienceEnabled,unit?.experienceToNextRank,unit?.experienceBonuses,unit?.experienceRanks,unit?.shooter,unit?.description,unit?.abilities,unit?.nativeFlags,getLanguage(),upgrades.map(u=>[u.id,u.cost,u.affordable])]);
-   if(key!==signature){if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);const preserved=new Map(canvases.filter(c=>c.width&&c.height).map(c=>{const image=document.createElement('canvas');image.width=c.width;image.height=c.height;image.getContext('2d').drawImage(c,0,0);return [c.dataset.previewCreature,image];}));renderMarkup(panel,`<header class="creature-view-head"><h2>${state.mode==='fort'?(getLanguage()==='fr'?'Salle de recrutement':'Recruitment hall'):esc(unit?.name||(getLanguage()==='fr'?'Créature':'Creature'))}</h2>${state.mode==='fort'?'<button class="primary" data-recruit-all>'+(getLanguage()==='fr'?'Tout recruter':'Recruit all')+'</button>':''}${state.mode==='recruit'?'':'<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>'}</header>`);
+  update(next){state=next;const active=['fort','recruit','creature'].includes(state.mode);if(state.mode!=='recruit'&&navigation.parentElement===panel){navigation.classList.remove('ui-recruit-actions');root.append(navigation);}panel.hidden=!active;root.dataset.creatureView=active?state.mode:'';panel.classList.toggle('recruitment-view',state.mode==='recruit');useCreatureOverview(panel,{mode:state.mode});if(!active){if(signature){disposeDetails();detailUnit=undefined;hall.reset();amount.hidden=true;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);for(const c of canvases){c.width=0;c.height=0;}canvases=[];panel.replaceChildren();signature='';}return;}
+   const unit=state.mode==='creature'?state.creatureUnit:state.recruitUnit,rows=state.fortRows||[],upgrades=state.creatureUpgrades||[],key=state.mode==='fort'?JSON.stringify(['fort',getLanguage()]):state.mode==='recruit'?JSON.stringify(['recruit',getLanguage(),(state.previewUnits?.length?state.previewUnits:[unit]).map(u=>[u?.id,u?.name,u?.upgradeRank])]):JSON.stringify([state.mode,unit?.id,(state.previewUnits||[]).map(u=>u.id),rows.map(u=>[u.id,u.built]),unit?.count,unit?.experienceRank,unit?.experiencePerUnit,unit?.experienceEnabled,unit?.experienceToNextRank,unit?.experienceBonuses,unit?.experienceRanks,unit?.shooter,unit?.description,unit?.abilities,unit?.nativeFlags,unit?.attack,unit?.defense,unit?.damageMin,unit?.damageMax,unit?.health,unit?.speed,unit?.inCombat,unit?.spellEffects,unit?.currentHealth,unit?.remainingShots,unit?.remainingRetaliations,getLanguage(),upgrades.map(u=>[u.id,u.cost,u.affordable])]);
+   if(state.mode!=='creature'||detailUnit!==unit?.id){detailUnit=state.mode==='creature'?unit?.id:undefined;detailSelection={tab:'description'};}
+   if(key!==signature){disposeDetails();disposeDetails=()=>{};if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);const preserved=new Map(canvases.filter(c=>c.width&&c.height).map(c=>{const image=document.createElement('canvas');image.width=c.width;image.height=c.height;image.getContext('2d').drawImage(c,0,0);return [c.dataset.previewCreature,image];}));renderMarkup(panel,`<header class="creature-view-head"><h2>${state.mode==='fort'?(getLanguage()==='fr'?'Salle de recrutement':'Recruitment hall'):esc(unit?.name||(getLanguage()==='fr'?'Créature':'Creature'))}</h2>${state.mode==='fort'?'<button data-recruit-all>'+(getLanguage()==='fr'?'Tout recruter':'Recruit all')+'</button>':''}${state.mode==='creature'?'<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>':''}</header>${state.mode==='fort'?'<footer class="hall-return-dock"><button class="back-button" data-presentation-close data-ui-dock-exit>'+(getLanguage()==='fr'?'Retour':'Back')+'</button></footer>':''}`);
     if(state.mode==='fort'){
      // The family gallery owns its responsive roster and selection.
 
     }else{
      const details=state.mode==='creature';
-     const facts=stats(unit||{});
+     const displayUnit=unit||{};
+     const facts=stats(displayUnit);
      const price=details?'':`<div class="recruit-economy"><article class="recruit-stock"><span>${getLanguage()==='fr'?'Stock':'Available'}</span><strong>${unit?.count??0}</strong></article><article class="featured-price"></article></div>`;
-     const narrative=details?`<div class="creature-narrative">${creatureNarrative(unit,getLanguage())}${experienceSection(unit,getLanguage())}${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}${price}</div>`:'';
-     const featured=createUIElement('div');featured.classList.add('featured-creature');renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details">${details?`<div class="creature-facts">${facts}</div>${narrative}`:`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price}</div>`);panel.append(featured);
+     const narrative=details?`<div class="creature-narrative" data-creature-tab-content>${creatureNarrative(unit,getLanguage())}<div class="creature-inspection__abilities">${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}</div></div>`: '';
+     const featured=createUIElement('div');featured.classList.add('featured-creature');
+     if(details)featured.classList.add('creature-inspection');
+     const body=details?creatureDetailTabsMarkup(detailSelection.tab,getLanguage()):`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price;
+     renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details">${body}</div>`);
+     panel.append(featured);
+     if(details)disposeDetails=mountCreatureDetailTabs(featured,detailSelection,{
+      description:`<div class="creature-facts">${stats(displayUnit,{fields:detailStatFields})}</div>${narrative}`,
+      statistics:()=>{
+       const experience=experienceSection(unit,getLanguage());
+       const compared=experience&&rankPreviewAvailable(unit?.experienceRanks)&&Number.isInteger(unit?.experienceRank)&&unit.experienceRanks[unit.experienceRank];
+       const fields=compared?['currentHealth','remainingShots','remainingRetaliations']:unit?.experienceEnabled===false?detailStatFields:null;
+       const baseFacts=compared&&!unit.inCombat?'':stats(displayUnit,{fields});
+       const chart=compared?'<div class="creature-inspection__chart"></div>':'';
+       return `<div class="creature-facts">${baseFacts}${experience}</div>${chart}`;
+      },
+      mountStatistics:target=>mountRankPreview(target.querySelector('[data-rank-preview-host]'),{
+       ranks:unit?.experienceRanks,currentRank:unit?.experienceRank,language:getLanguage(),unit,selection:detailSelection,
+       radarHost:target.querySelector('.creature-inspection__chart')
+      })
+     });
      if(state.mode==='recruit'){
       const choices=(state.previewUnits?.length?state.previewUnits:[unit]).map((u,index)=>({u,index}));
       if(choices.every(({u})=>u.upgradeRank))choices.sort((a,b)=>a.u.upgradeRank-b.u.upgradeRank);
@@ -140,7 +165,7 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
      }
      else if(upgrades.length){const upgradePanel=createUIElement('section');upgradePanel.classList.add('creature-upgrades');upgradePanel.setAttribute('aria-label','Creature upgrades');renderMarkup(upgradePanel,'<h3>Upgrade this stack</h3><div class="upgrade-options" style="--upgrade-count:'+upgrades.length+'">'+upgrades.map(u=>`<article class="creature-upgrade"><div class="upgrade-creature">${creaturePortrait(u)}<strong>${esc(u.name)} × ${unit?.count??1}</strong></div><div class="upgrade-price"><span>Total cost</span>${prices(u,1,state.resourceTypes)}</div><button data-upgrade="${u.id}" aria-label="Upgrade to ${esc(u.name)}" ${!u.affordable?'disabled':''}>${u.affordable?'Upgrade':'Not enough resources'}</button></article>`).join('')+'</div>');panel.append(upgradePanel);}
     }
-    if(state.mode==='creature'){useCreatureOverview(panel,{mode:state.mode});mountRankPreview(panel.querySelector('[data-rank-preview-host]'),{ranks:unit?.experienceRanks,currentRank:unit?.experienceRank,language:getLanguage(),unit});}
+    if(state.mode==='creature')useCreatureOverview(panel,{mode:state.mode});
     const close=panel.querySelector('[data-presentation-close]');if(close)bindPress(close,()=>command(43));
     canvases=[...panel.querySelectorAll('[data-preview-creature]')];for(const c of canvases){const old=preserved.get(c.dataset.previewCreature);if(old){c.width=old.width;c.height=old.height;c.getContext('2d').drawImage(old,0,0);}}
    }

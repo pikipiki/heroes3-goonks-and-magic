@@ -43,6 +43,12 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
 
   useRailChrome(app)
   useRailChrome(app)
+  const currentBar = paper.querySelector('.ui-modal-rail-chrome')
+  paper.append(currentBar.cloneNode(true))
+  useRailChrome(app)
+  expect([...paper.querySelectorAll('.ui-modal-rail-chrome')]).toEqual([
+    currentBar,
+  ])
   expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
   paper.querySelector('[data-ui-modal-menu]').click()
   expect(menuClicks).toEqual(['menu'])

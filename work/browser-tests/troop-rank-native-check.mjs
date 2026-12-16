@@ -48,18 +48,31 @@ async function openRankPreview(page, troop) {
     assert(Array.isArray(entry.bonuses))
   }
   assertRankStats(unit.experienceRanks)
+  await verifyStablePreview(page)
   return unit
+}
+
+async function verifyStablePreview(page) {
+  const tabs = page.locator('.creature-inspection__tabs')
+  await tabs.waitFor()
+  const canvas = page.locator('.creature-stage canvas')
+  const geometry = () => Promise.all([tabs.boundingBox(), canvas.boundingBox()])
+  const originalGeometry = await geometry()
+  await page.locator('[data-creature-tab="statistics"]').tap()
+  assert.deepEqual(await geometry(), originalGeometry)
+  await page.locator('[data-creature-tab="description"]').tap()
+  assert.deepEqual(await geometry(), originalGeometry)
+  await page.locator('[data-creature-tab="statistics"]').tap()
 }
 
 async function captureRankViews(page, prefix, output) {
   const preview = page.locator('[data-creature-experience] .creature-rank')
   await preview.scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(output, `${prefix}-detail.png`) })
-  await preview.locator('[data-rank-view="radar"]').tap()
-  await preview.locator('.creature-rank__radar svg').first().waitFor()
-  await preview.scrollIntoViewIfNeeded()
+  const radar = page.locator('#creature-tab-panel .creature-rank__radar')
+  await radar.locator('svg').first().waitFor()
+  await radar.scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(output, `${prefix}-radar.png`) })
-  await preview.locator('[data-rank-view="detail"]').tap()
 }
 
 export async function verifyRankProgression({ page, troop, output, viewport }) {
@@ -67,7 +80,15 @@ export async function verifyRankProgression({ page, troop, output, viewport }) {
   const name = `rank-${troop.key.replace(/\W+/g, '-')}`
   await captureRankViews(page, `${name}-landscape`, output)
   await page.setViewportSize({ width: 820, height: 1180 })
-  await page.locator('[data-creature-experience] .creature-rank').waitFor()
+  await page.waitForFunction(() => {
+    const viewport = document.querySelector('#mobile-viewport')
+    return viewport && viewport.clientHeight > viewport.clientWidth
+  })
+  await verifyStablePreview(page)
+  const portrait = await page.locator('.creature-stage canvas').boundingBox()
+  const chart = await page.locator('.creature-inspection__chart').boundingBox()
+  assert(portrait && chart && chart.x === portrait.x)
+  assert(chart.y >= portrait.y + portrait.height)
   await captureRankViews(page, `${name}-ipad-portrait`, output)
   await page.locator('[data-presentation-close]:visible').tap()
   await page.waitForFunction(() => goonkMobileState.mode === 'hero')

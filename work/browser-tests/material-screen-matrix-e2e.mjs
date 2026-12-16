@@ -155,17 +155,19 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    }
    if(!before&&['creature','creature-upgrades'].includes(entry[0])&&viewport.width>viewport.height){
     const overview=p.locator('.ui-creature-overview');
-    const [frame,stage,facts,narrative]=await Promise.all([
+    const [frame,stage,facts,abilities,description]=await Promise.all([
      overview.boundingBox(),
      overview.locator('.creature-stage canvas').boundingBox(),
      overview.locator('.creature-facts').boundingBox(),
-     overview.locator('.creature-narrative').boundingBox(),
+     overview.locator('.creature-inspection__abilities').boundingBox(),
+     overview.locator('.creature-description').boundingBox(),
     ]);
-    assert(frame&&stage&&facts&&narrative,'Creature artwork and details are visible');
+    assert(frame&&stage&&facts&&abilities&&description,'Creature artwork and details are visible');
     assert(stage.x+stage.width<=facts.x+1,'The animated portrait sits beside the stats');
-    assert(narrative.y>=facts.y+facts.height-1,'The stats sit above the scrollable description');
+    assert(abilities.y>=facts.y+facts.height-1,'Special abilities stay below the stats');
+    if(entry[0]==='creature'&&viewport.width>=720)assert(facts.x+facts.width<=description.x+1,'The description stays in the right column');
     assert(stage.height>=frame.height-18,'The landscape portrait uses the full height of its column');
-    if(viewport.width>=844)assert(stage.width>=320,'Landscape restores the reference width of the creature portrait');
+    if(viewport.width>=844)assert(stage.width>=frame.width*.37,'The portrait retains its landscape column');
    }
    if(!before&&entry[0]==='commander'){
     const panel=p.locator('.dialog-presentation[data-kind=commander]'),preview=panel.locator('.commander-preview'),image=await preview.boundingBox(),description=panel.locator('.dialog-choice-description'),descBox=await description.boundingBox(),panelBox=await panel.boundingBox();

@@ -299,7 +299,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    const heroArmy=findHeroArmy(hero);
    if(!heroArmy)return;
    const unit=heroArmy.slots?.[slot]||null;
-   if(unit&&event.target.closest('.hero-army-slot-art')){selectedArmySlot=slot;openCreatureDetails(heroArmy.id,slot);return;}
+   if(hero.owned===false&&unit&&event.target.closest('.hero-army-slot-art')){selectedArmySlot=slot;openCreatureDetails(heroArmy.id,slot);return;}
    if(selectedArmySlot===null){
     if(unit){
      selectedArmySlot=slot;
@@ -310,7 +310,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
     return;
    }
    if(selectedArmySlot===slot){
-    openCreatureDetails(heroArmy.id,slot);
+    if(hero.owned===false)openCreatureDetails(heroArmy.id,slot);
+    else{selectedArmySlot=null;splitActive=false;render();}
     return;
    }
    if(hero.owned!==false&&state.turn){

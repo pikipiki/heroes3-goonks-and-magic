@@ -1,5 +1,5 @@
 import {fortPreviewSources} from './creature-preview-source.mjs';
-import {useScreenComponents,renderMarkup,restoreMovedActions,createUIElement} from './ui/material-components.mjs';
+import {useActionDock,useScreenComponents,renderMarkup,restoreMovedActions,createUIElement} from './ui/material-components.mjs';
 import{plainGameText}from'./game-text.mjs';
 import{bindPress}from'./mobile-press.mjs';
 import{getLanguage}from'./locale-state.mjs';
@@ -8,6 +8,9 @@ export function recruitMaximum(unit,resources=[]){if(!unit?.built)return 0;let c
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stableText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
 const rankName=n=>['I','II','III','IV','V','VI'][n]||String(n+1);
+// Remember the same point in the roster if rotation changes the row height.
+const rowStep=list=>(list.firstElementChild?.getBoundingClientRect().height||0)+(parseFloat(getComputedStyle(list).rowGap)||0);
+const readScroll=list=>({top:list.scrollTop,step:rowStep(list)});
 export function createRecruitmentHall({panel,command,prices,stats,openBuildings}){
  useScreenComponents(panel);
  const unlockBuilding=unit=>(state.buildings||[]).find(building=>building.id===unit.requiredBuildingId);
@@ -30,9 +33,6 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
  const rowObserver=new ResizeObserver(resizeRows);
  let lastTap=null;
  let state={},families=[],selectedId=null,amount=1,signature='',pending=null,savedScroll=null,previewTimer=null;
- // Remember the same point in the roster if rotation changes the row height.
- const rowStep=list=>(list.firstElementChild?.getBoundingClientRect().height||0)+(parseFloat(getComputedStyle(list).rowGap)||0);
- const readScroll=list=>({top:list.scrollTop,step:rowStep(list)});
  const unit=()=>families.flatMap(f=>f.variants).find(u=>u.id===selectedId);
  const schedulePreview=u=>{
   clearTimeout(previewTimer);
@@ -68,7 +68,8 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   detail.querySelector('[data-hall-build]').hidden=!canViewBuildings;
   detail.querySelector('[data-hall-buy]').hidden=!!canViewBuildings;
   detail.dataset.locked=String(!u.built);const input=detail.querySelector('input');input.max=maximum;if(document.activeElement!==input)input.value=amount;
-  const buy=detail.querySelector('[data-hall-buy]');stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
+  const buy=detail.querySelector('[data-hall-buy]');stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);buy.toggleAttribute('data-stock-exhausted',!u.count);
+  useActionDock(detail.querySelector('.hall-actions'),{limit:1});
   for(const sel of ['[data-hall-less]','[data-hall-more]','[data-hall-max]','input'])detail.querySelector(sel).disabled=!!pending||!maximum;
  };
  return{update(next){state=next;state.previewUnits=fortPreviewSources(state.previewUnits,window.goonkCreaturePreviewRects);families=recruitmentFamilies(state);if(pending){const u=families.flatMap(f=>f.variants).find(u=>u.id===pending.id);if(u?.count!==pending.count||JSON.stringify(state.armies)!==pending.armies||Date.now()-pending.started>5000)pending=null;}
