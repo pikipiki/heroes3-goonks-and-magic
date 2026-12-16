@@ -16,6 +16,8 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 
 - Guilde des voleurs après verrouillage puis rotation : la capture iPhone montre une application de 430 px de large sur toute la hauteur d’un paysage de 932×430, soit la géométrie produite quand Safari rend au réveil un `visualViewport` carré (430×430) alors que l’orientation et la mise en page sont déjà en paysage. `anchorMobileViewport` gardait ce carré. Une fenêtre visible carrée est désormais réparée par la taille alignée sur l’orientation, et ne sert plus à juger les unités CSS. Le chien de garde de 250 ms réécrivait aussi `inset`, `left`, `top`, `data-orientation` et `data-notch-side` à chaque passage, même sans changement, ce qui invalidait la mise en page de toute l’application pendant le défilement : seules les valeurs modifiées sont écrites. Test `mobile-viewport.dom.test.mjs`. Simulation WebKit (page masquée, rotation 430×932 → 932×430, réaffichage) : vue correcte, plus aucune réécriture de `#mobile-viewport` pendant le défilement. Le vrai Safari iOS reste à vérifier sur l’appareil.
 
+- Correctif du run Pages 49889551045 (12 commits poussés avec l'accord de Franky) : les empreintes des fichiers validés (`dialog-presentation.mjs`, `creature-presentation.mjs`, `mobile-compact.css`, `recruitment-view.css`, `reference-layout.css`) sont mises à jour dans les validations ERA ; en 320×568, les portraits des formes à recruter gardent 42 px au moins (la liste défile) au lieu de 17 px, conformément au contrôle « Evolution portraits use a square surface with room to paint » ; les déclarations `Visual-change:` utilisent les noms de suites de comparaison (`commander-level`, `gameplay`) et non les noms de jobs.
+
 ## Validations
 
 - Vitest complet avec couverture : 1 493 tests, seuils de 100 % tenus. Hook pré-commit (lint indexé, Prettier, ratchets) passé.
@@ -25,4 +27,4 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 ## Reste à faire
 
 - Vérifier sur l’iPhone la guilde après verrouillage et rotation : la simulation navigateur ne reproduit pas les valeurs de Safari au réveil.
-- Pousser sur demande de Franky, avec `Visual-change:` pour les suites touchées (`troop-management`, `town-campaign`).
+- Suivre le run Pages du correctif jusqu’au déploiement.

@@ -15,7 +15,7 @@
     "work/vcmi-wasm/server/battles/BattleProcessor.cpp": "e5dd27973eb93be808a3b4ddd360989e25cf15e32c7ed5215503cdbd8fecef44",
     "work/vcmi-wasm/server/battles/BattleProcessor.h": "5a6c7608997cee6907fa0348d458748b4dab9aa62cb34e9c829bbb4721bc4beb",
     "work/vcmi-wasm/client/MobileBridge.cpp": "66f4622284ee6b2a0daaa1a261eb38e663bacd8349a14939d80b374ad050fa40",
-    "web/dialog-presentation.mjs": "b888a250f880a2b9a69e674adeebc9192678b0462bc6fb6334d299aaea0f9093",
+    "web/dialog-presentation.mjs": "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec",
     "mod/tum-era/content/translation/tum-era-ui-english.json": "41215b7a421a6eb42233820e910c86f752193fcb22ee3b64cf306dd6096a54b0",
     "mod/tum-era/content/translation/tum-era-ui-french.json": "d5e7d0e6ff5171a891e509cc837ee8cfe0f2dfed0e2bab7cb57e372f8e1934c3",
     "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",

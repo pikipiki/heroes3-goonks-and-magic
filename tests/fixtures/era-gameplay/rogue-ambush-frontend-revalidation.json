@@ -19,7 +19,7 @@
   "bindings": {
     "web/creature-presentation.mjs": {
       "historicalSha256": "53306f04b30df9ffd8283ca2add784ffbd70a5b832a4d0e5f33f699d06a47b3d",
-      "sha256": "51059d15895b9a529aec51d5b6d4155a2bf513dbc7d06b60d8ee039f44652b07"
+      "sha256": "6f54e28bca4384506a3ac0ca5a2ebe689a26aa1cabbe1168c59938adcbff8525"
     },
     "web/ui/creature-overview.css": {
       "historicalSha256": "c87be396ff5cad7c1d70e2a9b329f40df16e15cb5ce72eff27819b7d4892b028",
