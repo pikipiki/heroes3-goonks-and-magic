@@ -286,4 +286,6 @@ it('closes the recruitment preview from its footer and keeps the existing stock'
   )
   root.querySelector('.sheet-head [data-ui="close-sheet"]').click()
   expect(command).not.toHaveBeenCalled()
+  root.querySelector('.creature-view-head [data-presentation-close]').click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })
