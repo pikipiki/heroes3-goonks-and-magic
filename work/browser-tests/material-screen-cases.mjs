@@ -109,6 +109,8 @@ export const supplementalScreenSuites = {
 }
 
 const supplementalAssertions = new Map([
+  ['hall-locked', assertHallAvailability],
+  ['hall-adibou-sold-out', assertHallAvailability],
   ...onlineNoticeScreenCases.map(([screen]) => [screen, assertOnlineNotice]),
   ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
   ...marketScreenCases.map(([screen]) => [screen, assertMarketScreen]),
@@ -172,6 +174,24 @@ export async function assertScreenReceipt(page, entry) {
   if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
 }
 
+async function assertHallAvailability(page, screen, language) {
+  const hall = page.locator('.hall-layout')
+  const purchase = hall.locator('[data-hall-buy]')
+  const help = hall.locator('[data-hall-build]')
+  const locked = screen === 'hall-locked'
+  const primary = locked ? help : purchase
+  const unavailable = locked ? purchase : help
+  const french = language === 'fr'
+  await primary.waitFor({ state: 'visible' })
+  assert.equal(await primary.isEnabled(), locked)
+  assert.match(await primary.textContent(), locked
+    ? (french ? /Comment débloquer/u : /How to unlock/u)
+    : (french ? /Stock épuisé/u : /Sold out/u))
+  assert.equal(await unavailable.isVisible(), false)
+  if (process.env.UI_MATRIX_CAPTURE_SOURCE !== 'reference') assert.equal(await unavailable.count(), 0)
+  if (!locked) assert.equal(await hall.locator('.hall-form canvas').count(), 2)
+}
+
 export async function routeSupplementalScreenAssets(page, cases) {
   if (cases.some(([screen]) => screen.startsWith('campaign-media-'))) {
     await routeCampaignMedia(page)
@@ -209,6 +229,11 @@ const unit={id:0,name:'Pikeman',count:15,attack:4,defense:5,damageMin:1,damageMa
 const resources=[9999,9999,9999,9999,9999,9999,9999999,9999],base={turn:true,day:8,resources,heroId:1,heroName:'Sylvia',heroMana:10,heroManaLimit:20,heroHasSpellbook:true,heroes:[{index:0,id:1,name:'Sylvia',movement:1500,mana:10,manaLimit:20}],towns:[{index:0,id:1,name:'Castle'}],armies:[{id:1,name:'Sylvia',needsLastStack:true,slots:[unit,...Array(6).fill(null)]}]};
 const heroWindow={id:1,name:'Sylvia',owned:true,level:1,className:'Knight',mana:10,manaLimit:20,primarySkills:[2,2,1,1],commanderIcon:0,slots:Array.from({length:19},(_,slot)=>({slot}))};
 const families=Array.from({length:7},(_,level)=>({level,count:20,variants:Array.from({length:3},(_,rank)=>({...unit,id:level*3+rank,level,rank,built:rank<2,name:['Pikeman','Royal Pikeman','Ancestral Diamond Pikeman'][rank]}))}));
+const lockedHallFamilies=[{...families[0],variants:families[0].variants.map(form=>({...form,requiredBuildingId:151}))},...families.slice(1)];
+const adibouHallFamilies=[{level:7,count:0,variants:[
+ {...unit,id:354,key:'goonk:adibou',name:'Adibou',level:7,rank:0,count:0,built:true,cost:[0,0,0,0,0,1,3500,0]},
+ {...unit,id:355,key:'goonk:adibouRoyal',name:'Adibou royal',level:7,rank:1,count:0,built:true,cost:[0,0,0,0,0,2,4200,0]},
+]}];
 const spells=[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true,target:'enemy',description:unit.description},{id:16,name:'Fire Shield',cost:12,level:4,enabled:true,target:'ally',description:unit.description}];
 const commanderState={mode:'dialog',dialogKind:'commander',dialogPresentation:{title:'Commander',unit:{...unit,name:'Hierophant'},choices:['Attack','Defense','Health','Damage','Speed','Magic'].map(label=>({label,inspectable:true,description:label+' — '+unit.description})),commanderTree:{masterRank:4,maxRank:5,skills:Array.from({length:6},(_,id)=>({id,rank:1})),abilities:[{id:6,requires:[0,1],name:'Flying',description:unit.description}]}}};
 export const screenCases=[
@@ -236,6 +261,8 @@ export const screenCases=[
  ['creature',{mode:'creature',creatureUnit:unit}],
  ['creature-upgrades',{mode:'creature',creatureUnit:unit,creatureUpgrades:[{...unit,id:1,name:'Halberdier',affordable:true}]}],
  ['hall',{mode:'fort',fortRows:[],fortFamilies:families,previewUnits:[]}],
+ ['hall-locked',{mode:'fort',fortRows:[],fortFamilies:lockedHallFamilies,previewUnits:[],buildings:[{id:151,name:'Ancestral dwelling',built:false}]},'[data-family-select="2"]'],
+ ['hall-adibou-sold-out',{mode:'fort',fortRows:[],fortFamilies:adibouHallFamilies,previewUnits:[]}],
  ['recruit',{mode:'recruit',recruitUnit:unit,previewUnits:[{...unit,upgradeRank:1},{...unit,id:1,name:'Royal Pikeman',upgradeRank:2},{...unit,id:2,name:'Ancestral Diamond Pikeman',upgradeRank:3}],recruitAmount:1,recruitMaximum:15}],
  ['recruit-single',{mode:'recruit',recruitUnit:unit,previewUnits:[unit],recruitAmount:1,recruitMaximum:15}],
  ['spellbook-combat',{mode:'spellbook',spellbook:{mana:30,page:0,pages:1,school:-1,inCombat:true,spells}}],

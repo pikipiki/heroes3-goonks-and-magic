@@ -123,10 +123,15 @@ it('builds row families without recruits and halls without buildings', () => {
   const imp = { level: 0, count: 1, id: 5, name: 'Imp' }
   expect(recruitmentFamilies({ fortRows: [imp] })[0].variants).toEqual([imp])
   const { panel, hall, openBuildings } = setupHall()
-  hall.update(makeState({ buildings: undefined }))
+  hall.update(makeState())
   hall.focusUnit(2)
-  expect(panel.querySelector('[data-hall-build]').hidden).toBe(true)
-  panel.querySelector('[data-hall-build]').click()
+  const previousHelp = panel.querySelector('[data-hall-build]')
+  const details = panel.querySelector('[data-type-info="2"]')
+  expect(panel.querySelector('[data-hall-buy]')).toBeNull()
+  hall.update(makeState({ buildings: undefined }))
+  expect(panel.querySelector('[data-hall-build]')).toBeNull()
+  expect(panel.querySelector('[data-type-info="2"]')).toBe(details)
+  previousHelp.click()
   expect(openBuildings).not.toHaveBeenCalled()
   expect(panel.querySelector('[data-hall-buy]').textContent).toBe(
     'Dwelling required',

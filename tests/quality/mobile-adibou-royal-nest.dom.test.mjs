@@ -62,7 +62,7 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
   )
   const help = root.querySelector('[data-hall-build]')
   expect(help.hidden).toBe(false)
-  expect(root.querySelector('[data-hall-buy]').hidden).toBe(true)
+  expect(root.querySelector('[data-hall-buy]')).toBeNull()
   help.click()
   await vi.advanceTimersByTimeAsync(1_650)
 

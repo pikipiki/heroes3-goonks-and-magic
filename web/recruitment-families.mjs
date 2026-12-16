@@ -17,10 +17,10 @@ function restoreRecruitmentHeader(panel,command){
  renderMarkup(panel,`<header class="creature-view-head"><h2>${esc(title)}</h2>${recruit}${close}</header>`);
  bindPress(panel.querySelector('[data-presentation-close]'),()=>command(43));
 }
-export function createRecruitmentHall({panel,command,prices,stats,openBuildings}){
- useScreenComponents(panel);
- const unlockBuilding=unit=>(state.buildings||[]).find(building=>building.id===unit.requiredBuildingId);
- const resizeRows=()=>{
+// Remember the same point in the roster if rotation changes the row height.
+const rowStep=list=>(list.firstElementChild?.getBoundingClientRect().height||0)+(parseFloat(getComputedStyle(list).rowGap)||0);
+const readScroll=list=>({top:list.scrollTop,step:rowStep(list)});
+function resizeHallRows(panel){
   const list=panel.querySelector('.hall-families');if(!list)return;
   const style=getComputedStyle(list),gap=parseFloat(style.rowGap)||0;
   const space=list.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
@@ -35,13 +35,34 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
    const scroll=readScroll(list);list.style.setProperty('--hall-row-height',height);
    const step=rowStep(list);if(scroll.step&&step)list.scrollTop=scroll.top*step/scroll.step;
   }
- };
+ }
+function purchaseAction(detail,canUnlock,french,activate){
+  const dock=detail.querySelector('.hall-actions');
+  const current=dock.querySelector('[data-hall-buy],[data-hall-build]');
+  const action=canUnlock?'hallBuild':'hallBuy';
+  if(current&&Object.hasOwn(current.dataset,action))return current;
+  current?.remove();
+  const control=createUIElement('button');
+  control.classList.add('primary');
+  control.dataset[action]='';
+  if(canUnlock){
+   control.textContent=french?'Comment débloquer':'How to unlock';
+   const arrow=document.createElement('span');
+   arrow.setAttribute('aria-hidden','true');
+   arrow.textContent=' ›';
+   control.append(arrow);
+  }
+  dock.prepend(control);
+  bindPress(control,()=>{if(control.isConnected)activate(canUnlock);});
+  return control;
+ }
+export function createRecruitmentHall({panel,command,prices,stats,openBuildings}){
+ useScreenComponents(panel);
+ const unlockBuilding=unit=>(state.buildings||[]).find(building=>building.id===unit.requiredBuildingId);
+ const resizeRows=()=>resizeHallRows(panel);
  const rowObserver=new ResizeObserver(resizeRows);
  let lastTap=null;
  let state={},families=[],selectedId=null,amount=1,signature='',pending=null,savedScroll=null,previewTimer=null;
- // Remember the same point in the roster if rotation changes the row height.
- const rowStep=list=>(list.firstElementChild?.getBoundingClientRect().height||0)+(parseFloat(getComputedStyle(list).rowGap)||0);
- const readScroll=list=>({top:list.scrollTop,step:rowStep(list)});
  const unit=()=>families.flatMap(f=>f.variants).find(u=>u.id===selectedId);
  const schedulePreview=u=>{
   clearTimeout(previewTimer);
@@ -56,6 +77,15 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   schedulePreview(unit());
   renderSelection();
  };
+ const activatePurchase=canUnlock=>{
+   const latest=unit();
+   if(canUnlock){openBuildings(unlockBuilding(latest).id,latest.name,latest.id);return;}
+   clearTimeout(previewTimer);
+   command(60,latest.level,latest.id);
+   pending={id:latest.id,count:latest.count,armies:JSON.stringify(state.armies),started:Date.now()};
+   renderSelection();
+   command(61,latest.level,latest.id,amount);
+ };
  const renderSelection=()=>{
   const u=unit();
   const fr=getLanguage()==='fr';
@@ -63,21 +93,20 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   const slots=state.armies?.[0]?.slots,hasRoom=!slots?.length||slots.some(slot=>!slot||slot.id===u.id);
   const detail=panel.querySelector('.hall-detail'),maximum=recruitMaximum(u,state.resources);amount=Math.min(maximum,Math.max(1,amount));
   if(detail.dataset.unit!==String(u.id)){
-   detail.dataset.unit=u.id;renderMarkup(detail,`<div class="hall-feature"><div><div class="hall-feature-title"><h3 title="${esc(u.name)}">${esc(u.name)}</h3><span class="hall-unit-price"></span></div>${stats(u).replace(/<span class="ui-stat-full">[^<]*<\/span>/g,'').replace(/<dt>(Attack|Defense|Damage|Health|Speed|Attaque|Défense|Dégâts|Points de vie|Vitesse)<\/dt>/g,(_,name)=>'<dt aria-label="'+name+'">'+({Attack:'ATK',Defense:'DEF',Damage:'DMG',Health:'HP',Speed:'SPD',Attaque:'ATQ','Défense':'DÉF','Dégâts':'DGT','Points de vie':'PV',Vitesse:'VIT'}[name])+'</dt>')}</div></div><div class="hall-quantity"><button data-hall-less aria-label="Decrease quantity">−</button><label class="hall-number"><input type="number" min="0" inputmode="numeric" aria-label="Recruit quantity"></label><button data-hall-more aria-label="Increase quantity">+</button><button data-hall-max>Max</button></div><div class="hall-actions"><button class="primary" data-hall-buy>Recruit</button><button class="primary" data-hall-build hidden>${fr?'Comment débloquer':'How to unlock'}<span aria-hidden="true"> ›</span></button><button data-type-info="${u.id}">Details</button></div>`);
+   detail.dataset.unit=u.id;renderMarkup(detail,`<div class="hall-feature"><div><div class="hall-feature-title"><h3 title="${esc(u.name)}">${esc(u.name)}</h3><span class="hall-unit-price"></span></div>${stats(u).replace(/<span class="ui-stat-full">[^<]*<\/span>/g,'').replace(/<dt>(Attack|Defense|Damage|Health|Speed|Attaque|Défense|Dégâts|Points de vie|Vitesse)<\/dt>/g,(_,name)=>'<dt aria-label="'+name+'">'+({Attack:'ATK',Defense:'DEF',Damage:'DMG',Health:'HP',Speed:'SPD',Attaque:'ATQ','Défense':'DÉF','Dégâts':'DGT','Points de vie':'PV',Vitesse:'VIT'}[name])+'</dt>')}</div></div><div class="hall-quantity"><button data-hall-less aria-label="Decrease quantity">−</button><label class="hall-number"><input type="number" min="0" inputmode="numeric" aria-label="Recruit quantity"></label><button data-hall-more aria-label="Increase quantity">+</button><button data-hall-max>Max</button></div><div class="hall-actions"><button data-type-info="${u.id}">Details</button></div>`);
    const context=createUIElement('div');context.classList.add('hall-purchase-context');context.append(detail.querySelector('.hall-feature'),detail.querySelector('.hall-quantity'));detail.prepend(context);
    const press=(sel,fn)=>bindPress(detail.querySelector(sel),fn);
    press('[data-hall-less]',()=>{amount=Math.max(0,amount-1);renderSelection();});press('[data-hall-more]',()=>{amount=Math.min(recruitMaximum(unit(),state.resources),amount+1);renderSelection();});press('[data-hall-max]',()=>{amount=recruitMaximum(unit(),state.resources);renderSelection();});
    detail.querySelector('input').addEventListener('input',event=>{amount=Math.max(0,Math.min(recruitMaximum(unit(),state.resources),Math.floor(Number(event.target.value)||0)));renderSelection();});
-   press('[data-hall-build]',()=>{if(detail.querySelector('[data-hall-build]').hidden)return;const latest=unit();openBuildings(unlockBuilding(latest).id,latest.name,latest.id);});
-   press('[data-hall-buy]',()=>{const latest=unit();clearTimeout(previewTimer);command(60,latest.level,latest.id);pending={id:latest.id,count:latest.count,armies:JSON.stringify(state.armies),started:Date.now()};renderSelection();command(61,latest.level,latest.id,amount);});
   }
   const building=unlockBuilding(u),canViewBuildings=!u.built&&building&&openBuildings;
   const price=detail.querySelector('.hall-unit-price'),totalMode=u.built&&amount>0,priceMarkup='<span>'+(totalMode?'Total':(fr?'Coût':'Cost'))+'</span>'+prices(u,totalMode?amount:1,state.resourceTypes);
   if(price._sourceMarkup!==priceMarkup){price._sourceMarkup=priceMarkup;renderMarkup(price,priceMarkup);}price.setAttribute('aria-label',totalMode?(fr?'Coût total':'Total cost'):(fr?'Coût unitaire':'Unit cost'));
-  detail.querySelector('[data-hall-build]').hidden=!canViewBuildings;
-  detail.querySelector('[data-hall-buy]').hidden=!!canViewBuildings;
   detail.dataset.locked=String(!u.built);const input=detail.querySelector('input');input.max=maximum;if(document.activeElement!==input)input.value=amount;
-  const buy=detail.querySelector('[data-hall-buy]');stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
+  const buy=purchaseAction(detail,canViewBuildings,fr,activatePurchase);
+  if(!canViewBuildings){
+   stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
+  }
   for(const sel of ['[data-hall-less]','[data-hall-more]','[data-hall-max]','input'])detail.querySelector(sel).disabled=!!pending||!maximum;
  };
  return{update(next){restoreRecruitmentHeader(panel,command);state=next;state.previewUnits=fortPreviewSources(state.previewUnits,window.goonkCreaturePreviewRects);families=recruitmentFamilies(state);if(pending){const u=families.flatMap(f=>f.variants).find(u=>u.id===pending.id);if(u?.count!==pending.count||JSON.stringify(state.armies)!==pending.armies||Date.now()-pending.started>5000)pending=null;}

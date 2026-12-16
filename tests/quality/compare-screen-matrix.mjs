@@ -27,6 +27,8 @@ const mobileScreens = [
   'creature',
   'creature-upgrades',
   'hall',
+  'hall-locked',
+  'hall-adibou-sold-out',
   'recruit',
   'recruit-single',
   'mage-guild',
