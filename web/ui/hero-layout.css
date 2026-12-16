@@ -290,7 +290,7 @@
  #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot > :is(canvas, .hero-empty) {
   grid-row: 2;
   width: min(100%, var(--ui-touch));
-  height: 100%;
+  height: calc(var(--ui-touch) - var(--ui-space-2));
   line-height: calc(var(--ui-touch) - var(--ui-space-2));
   object-fit: contain;
  }
