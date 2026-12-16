@@ -38,9 +38,11 @@ Le périmètre JS/TS suit `docs/typescript-migration/comment-policy.md` et l’A
 
 Limiter les nouveaux fichiers et fonctions à 300 et 80 lignes utiles et découper par composant ou responsabilité. Choisir des noms explicites pour les données et leurs variantes. Donner au moins trois caractères à chaque variable et paramètre, y compris en déstructuration. Les clés des contrats gardent leur orthographe. Lancer `npm --prefix tests/quality run lint` après l’installation du package de tests. Réduire les suppressions ESLint historiques lors des corrections de dette.
 
-Organiser le frontend React comme `goonk-country/src` avec `src/components`, `src/containers`, `src/hooks`, `src/i18n`, `src/providers` et `src/utils`. Le [plan de migration](docs/typescript-migration/plan.md#arborescence-du-frontend-react) définit le rôle de chaque dossier et prévoit la suppression de `src/ui` à la fin de P05.
+Organiser le frontend React comme `goonk-country/src` avec `src/components` (présentation, dumb), `src/containers` (logique applicative, smart), `src/pages` (assemblage des écrans), `src/hooks`, `src/i18n`, `src/providers` et `src/utils`. Le [plan de migration](docs/typescript-migration/plan.md#arborescence-du-frontend-react) définit le rôle de chaque dossier et prévoit la suppression de `src/ui` à la fin de P05.
 
-Colocaliser chaque composant React TypeScript avec ses styles, stories et tests dans un dossier portant son nom. Utiliser par exemple `src/components/recruitment/RecruitmentCard/RecruitmentCard.tsx`, `RecruitmentCard.css`, `RecruitmentCard.stories.tsx` et `RecruitmentCard.test.tsx`. Le composant importe sa feuille locale. Storybook découvre les stories dans `src/components` et `src/containers`. Le thème MUI, les tokens, les styles partagés et la configuration Storybook restent communs.
+Le nom de chaque composant de logique dans `src/containers/` se termine par `Container`, par exemple `RecruitmentContainer.tsx`.
+
+Colocaliser chaque composant React TypeScript avec ses styles, stories et tests dans un dossier portant son nom. Utiliser par exemple `src/components/recruitment/RecruitmentCard/RecruitmentCard.tsx`, `RecruitmentCard.css`, `RecruitmentCard.stories.tsx` et `RecruitmentCard.test.tsx`. Le composant importe sa feuille locale. Nommer les classes CSS créées ou renommées pendant la migration selon BEM (`block__element--modifier`). Storybook découvre les stories dans `src/components` et `src/containers`. Le thème MUI, les tokens, les styles partagés et la configuration Storybook restent communs.
 
 ## Bibliothèque UI obligatoire
 

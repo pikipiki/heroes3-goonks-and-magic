@@ -53,20 +53,23 @@ En début de migration, autoriser l’interopération JS/TS avec une liste expli
 
 ### Arborescence du frontend React
 
-Reprendre les six dossiers de `goonk-country/src` directement sous `src/`.
+Reprendre la structure de `goonk-country/src` et ajouter `src/pages/` pour l’assemblage des écrans. Le frontend suit le modèle de composants de présentation (dumb) et de conteneurs (smart).
 
 | Dossier | Responsabilité |
 | --- | --- |
-| `src/components/` | Composants d’interface qui reçoivent leurs données et actions par propriétés, y compris les composants MUI du jeu |
-| `src/containers/` | Écrans et compositions qui relient les composants aux actions et aux données du moteur |
+| `src/components/` | Composants de présentation (dumb), dont les composants MUI du jeu. Ils reçoivent les données et les actions par props et peuvent gérer un état local d’affichage |
+| `src/containers/` | Conteneurs (smart) qui portent la logique applicative de l’interface, lisent l’état via les hooks et adaptateurs, déclenchent les actions et transmettent les props aux composants |
+| `src/pages/` | Pages qui définissent la disposition de l’écran et assemblent les conteneurs et composants nécessaires. La logique applicative est déléguée aux conteneurs |
 | `src/hooks/` | Hooks React réutilisables, dont les abonnements typés à l’état du moteur |
 | `src/i18n/` | Clés, ressources FR/EN et résolution des libellés de l’interface |
 | `src/providers/` | Points de composition des contextes partagés, dont le thème MUI et les services de l’interface |
 | `src/utils/` | Fonctions utilitaires pures et partagées de l’interface, par exemple la conversion d’unités CSS |
 
-Grouper les composants et les conteneurs par parcours quand leur nombre le justifie. Chaque dossier de composant porte son nom et contient le `.tsx`, la feuille CSS spécifique importée par le composant, les stories `.stories.tsx` et les tests associés. Les variantes des stories portent des noms explicites. Storybook découvre les stories de `components` et `containers`. Les tokens, les styles transversaux et la configuration Storybook restent partagés.
+Dans `src/containers/`, le nom du composant de logique se termine par `Container`. Le dossier et le fichier reprennent ce nom, par exemple `RecruitmentContainer/RecruitmentContainer.tsx`.
 
-Introduire les dossiers avec leurs premiers modules utiles. `src/ui` fournit actuellement l’implémentation MUI et ses adaptateurs JS. P05 répartit cette implémentation dans la structure cible en préservant les points d’entrée de production, puis vérifie la découverte des stories et le chargement du CSS dans le jeu et dans Storybook. P06 migre les écrans vers `containers`, extrait les hooks réutilisables et rattache les libellés à `i18n`.
+Grouper les composants et les conteneurs par parcours quand leur nombre le justifie. Chaque dossier de composant porte son nom et contient le `.tsx`, la feuille CSS spécifique importée par le composant, les stories `.stories.tsx` et les tests associés. Appliquer BEM aux classes CSS créées ou renommées pendant la migration. Par exemple, `recruitment-card` est le bloc, `recruitment-card__portrait` un élément et `recruitment-card__portrait--selected` sa variante. Les variantes des stories portent des noms explicites. Storybook découvre les stories de `components` et `containers`. Les tokens, les styles transversaux et la configuration Storybook restent partagés.
+
+Introduire les dossiers avec leurs premiers modules utiles. `src/ui` fournit actuellement l’implémentation MUI et ses adaptateurs JS. P05 répartit cette implémentation dans la structure cible en préservant les points d’entrée de production, puis vérifie la découverte des stories et le chargement du CSS dans le jeu et dans Storybook. P06 assemble les écrans dans `pages`, place leur logique applicative dans `containers`, extrait les hooks réutilisables et rattache les libellés à `i18n`. Le moteur reste propriétaire des règles et de l’état du jeu.
 
 P05 supprime le dossier source `src/ui` une fois tous ses modules déplacés. Recenser d’abord les consommateurs, dont le build et le serveur local, le hook MUI, les audits, les prototypes, Storybook et les seuils de lint. Répartir les primitives et compositions sous `components` et le thème partagé sous `providers`. Déterminer le nouvel emplacement des points d’entrée d’adaptation lors du déplacement. Préserver les URL publiques générées sous `web/ui`. Garder la provenance des preuves natives qui enregistrent les anciennes sources et leurs empreintes, puis revalider les preuves actives concernées.
 
