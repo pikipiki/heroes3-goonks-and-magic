@@ -10,9 +10,10 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 
 - « Tout recruter » de la salle de recrutement restait doré : `mobile-compact.css` imposait un fond doré à `[data-recruit-all]` et à la confirmation, et la reconstruction de l’en-tête en portrait perdait la classe `primary`. La règle est retirée, la classe est remise au rendu de la salle et à la reconstruction de l’en-tête ; test DOM `mobile-construction`.
 
+- Fenêtre de recrutement de l’habitation (double tap sur le Nid royal d’Adibou), portrait : sous WebKit, la hauteur `max-content` de la seconde carte ignorait son image (`aspect-ratio`) ; la carte « Adibou royal / II » était écrasée et son image débordait sur « Adibou / I ». En portrait, les cartes se partagent la hauteur à parts égales et l’image remplit l’espace restant de sa carte. Vérifié en 430×932, 390×844, 360×780 et 320×568.
+
 ## Non reproduits
 
-- Cartes « Adibou / I » et « Adibou royal / II » qui se chevauchent : balayage de 12 tailles en Chromium et WebKit, fiche de créature (Description, Expérience) sans sélecteur I/II. Route exacte à obtenir.
 - Guilde des voleurs après fermeture et rotation : la vue se redessine correctement en WebKit 390×844 puis 844×390, ouverte ou fermée. Le scintillement au défilement n’a pas été observé.
 - « Scinder » recouvert par « Retour » en 844×390 : libellé entier et non recouvert sur 8 tailles paysage en WebKit, avec ou sans marges d’encoche simulées (47 px).
 
