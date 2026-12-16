@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { chromium } from 'playwright-core'
+import { chromium, webkit } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const fixture = execFileSync('python3', [
@@ -23,10 +23,13 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
 sys.stdout.buffer.write(out.getvalue())`,
 ])
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH,
-  args: ['--no-sandbox'],
-})
+const browser =
+  process.env.BROWSER === 'webkit'
+    ? await webkit.launch()
+    : await chromium.launch({
+        executablePath: process.env.CHROME_PATH,
+        args: ['--no-sandbox'],
+      })
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
 const language = process.env.UI_LANGUAGE === 'fr' ? 'fr' : 'en'
 const capturePrefix = `/private/tmp/hero-equipment-native${language === 'fr' ? '-fr' : ''}`
@@ -96,7 +99,7 @@ try {
     { encodedMap: fixture.toString('base64'), language },
   )
   await silenceTestAudio(page)
-  await page.goto(`${origin}/game.html?mobile=1`)
+  await page.goto(`${origin}/?mobile=1`)
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
@@ -210,7 +213,9 @@ try {
       ),
   )
   assert.equal(await attack(), startingAttack)
+  assert.equal(await page.locator('.hero-artifact-actions').count(), 0)
   await slot(3).tap()
+  assert.equal(await page.locator('[data-hero-cancel]').count(), 0)
   await page.locator('[data-hero-move]').tap()
   await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
   await selectHeroSection('backpack')

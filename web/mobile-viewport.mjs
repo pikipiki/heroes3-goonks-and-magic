@@ -30,12 +30,22 @@ export function isLandscapeOrientation(win=typeof window!=='undefined'?window:nu
  return false;
 }
 
+function editingViewport(browser){
+ const active=browser.document?.activeElement;
+ return active?.tagName==='TEXTAREA'||(active?.tagName==='INPUT'&&/^(text|search|email|url|tel|password|number)$/.test(active.type||'text'));
+}
+
+function isStaleCssViewport(dynamic,dynamicChanged,isLandscape,layout,visible){
+ return !dynamicChanged&&dynamic?.width>0&&dynamic.height>0&&
+  (dynamic.width>dynamic.height)!==isLandscape&&
+  (layout.width>layout.height)===isLandscape&&(visible.width>visible.height)===isLandscape;
+}
+
 // iOS Home Screen rotation can leave a scrolled layout viewport while painting
 // fixed controls at their old visual position. Anchor the app in document space
 // at the current scroll origin instead: client rects and finger coordinates then
 // share the same origin. This also follows browser toolbar/keyboard resizing.
 export function anchorMobileViewport(root,win=window){
- const editingViewport=w=>/^(INPUT|TEXTAREA)$/.test(w.document?.activeElement?.tagName||'');
  const viewport=win.visualViewport;let pending=false,disposed=false,lastLayoutWidth,lastDynamicWidth,rotationPending=true,lastUneditedSize=null;
  const wakeTimers=new Set(),physicalViewports=new Map();
  const probe=win.document?.createElement?.('div');if(probe){probe.setAttribute('aria-hidden','true');Object.assign(probe.style,{position:'fixed',width:'100dvw',height:'100dvh',visibility:'hidden',pointerEvents:'none',inset:'0'});win.document.body.append(probe);}
@@ -57,6 +67,7 @@ export function anchorMobileViewport(root,win=window){
   if(!(width>0&&height>0))return;
   const lw=layoutWidth||width;
   const lh=layoutHeight||height;
+  const editing=editingViewport(win);
   let isLandscape=isLandscapeOrientation(win,lw,lh);
   const isPortrait=!isLandscape;
   let finalWidth=width,finalHeight=height;
@@ -74,7 +85,8 @@ export function anchorMobileViewport(root,win=window){
   // Chrome iOS may keep orientation, clientWidth and even innerWidth from
   // portrait while CSS viewport units already describe the painted landscape.
   // Also treat its post-rotation scale below 1 as browser auto-scaling, not pinch.
-  const cssViewport=dynamic?.width>0&&dynamic.height>0&&!zoomed&&!editingViewport(win);
+  const staleDynamic=isStaleCssViewport(dynamic,dynamicChanged,isLandscape,{width:lw,height:lh},{width,height});
+  const cssViewport=dynamic?.width>0&&dynamic.height>0&&!zoomed&&!editing&&!staleDynamic;
   const autoScaled=scale<.99&&viewport?.width>0&&viewport.height>0;
   if(cssViewport){
    finalWidth=dynamic.width;finalHeight=dynamic.height;
@@ -96,7 +108,7 @@ export function anchorMobileViewport(root,win=window){
    const screenH=isLandscape?Math.min(sw,sh):Math.max(sw,sh);
    const key=screenW+':'+screenH;
    if(finalWidth<=screenW+2&&finalHeight<=screenH+2){
-    if(!editingViewport(win))physicalViewports.set(key,{width:finalWidth,height:finalHeight});
+    if(!editing)physicalViewports.set(key,{width:finalWidth,height:finalHeight});
    }else{
     const previous=physicalViewports.get(key);
     if(previous){finalWidth=previous.width;finalHeight=previous.height;}
@@ -113,9 +125,8 @@ export function anchorMobileViewport(root,win=window){
   }
   // pageTop/pageLeft may lag scrollTo(0,0) after an iOS wake. Gameplay has no
   // keyboard panning; anchor its document-space box to the actual scroll origin.
-  const editing=editingViewport(win);
   if(!editing){lastUneditedSize={width:finalWidth,height:finalHeight};}
-  else if(lastUneditedSize&&((finalWidth>lastUneditedSize.width*.8&&finalHeight>0)||(isLandscape===(lastUneditedSize.width>lastUneditedSize.height)))){
+  else if(lastUneditedSize&&isLandscape===(lastUneditedSize.width>lastUneditedSize.height)){
    finalWidth=lastUneditedSize.width;
    finalHeight=Math.max(finalHeight,lastUneditedSize.height);
   }

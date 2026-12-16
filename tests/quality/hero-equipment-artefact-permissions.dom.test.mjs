@@ -31,10 +31,16 @@ it('allows moving a picked artefact only to an allowed slot and keeps an absent 
   expect(confirm().disabled).toBe(false)
   expect(panel.querySelector('[data-hero-slot="0"]').ariaPressed).toBe('true')
   confirm().click()
-  confirm().click()
+  expect(panel.querySelector('.hero-artifact-actions')).toBeNull()
+  expect(panel.querySelector('.hero-artifact-description').textContent).toBe(
+    'Moving artefact…',
+  )
+  panel.querySelector('[data-hero-slot="0"]').click()
+  expect(panel.querySelector('.hero-artifact-actions')).toBeNull()
   expect(command).toHaveBeenCalledExactlyOnceWith(62, 0)
 
   equipment.update(snapshot)
+  expect(panel.querySelector('.hero-artifact-actions')).toBeNull()
   panel.querySelector('[data-hero-tab="backpack"]').click()
   expect(
     panel.querySelector('.hero-equipment-grid').getAttribute('aria-label'),
@@ -108,5 +114,11 @@ it.each([
     cancel.click()
     expect(command).toHaveBeenCalledExactlyOnceWith(64)
     expect(confirm().disabled).toBe(true)
+    choose()
+    confirm().click()
+    expect(panel.querySelector('.hero-artifact-actions')).toBeNull()
+    expect(panel.querySelector('.hero-artifact-description').textContent).toBe(
+      language === 'fr' ? 'Déplacement en cours…' : 'Moving artefact…',
+    )
   },
 )

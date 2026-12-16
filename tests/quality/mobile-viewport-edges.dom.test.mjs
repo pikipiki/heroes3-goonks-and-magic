@@ -256,6 +256,31 @@ it('falls back to the physical orientation when the device viewport is inverted 
   handle.dispose()
 })
 
+it('uses the landscape viewport when rotating with the troop experience slider focused', () => {
+  const root = { style: {}, dataset: {} }
+  const probeRect = { width: 390, height: 844 }
+  const browser = makeFakeWindow({
+    orientation: 0,
+    probeRect,
+    visualViewport: { width: 390, height: 844, scale: 1 },
+  })
+  const handle = anchorMobileViewport(root, browser)
+  browser.document.activeElement = { tagName: 'INPUT', type: 'range' }
+  browser.orientation = 90
+  browser.innerWidth = 844
+  browser.innerHeight = 390
+  Object.assign(browser.visualViewport, { width: 844, height: 370 })
+  browser.emit('orientationchange')
+  expect(root.dataset.orientation).toBe('landscape')
+  expect(root.style.width).toBe('844px')
+  expect(root.style.height).toBe('370px')
+
+  Object.assign(probeRect, { width: 844, height: 390 })
+  browser.emit('resize')
+  expect(root.style.height).toBe('370px')
+  handle.dispose()
+})
+
 it('drops the remembered landscape dimensions when the keyboard stays open after rotation', () => {
   const root = { style: {}, dataset: {} }
   const browser = makeFakeWindow({

@@ -261,9 +261,9 @@
  }
  #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-equipment-grid > .hero-artifact-slot {
   display: grid;
-  grid-template-rows: auto calc(var(--ui-touch) - var(--ui-space-2)) auto;
+  grid-template-rows: auto calc(var(--ui-touch) - var(--ui-space-2)) minmax(min-content, 1fr);
   justify-items: center;
-  align-items: center;
+  align-items: start;
   box-sizing: border-box;
   min-height: calc(var(--ui-touch) + 2 * var(--ui-space-3));
   height: auto;
@@ -275,6 +275,17 @@
   min-width: 0;
   max-width: 100%;
   font: var(--ui-font-resource);
+ }
+ #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot > strong {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: normal;
+  word-break: normal;
+  font: var(--ui-font-body-small);
+  text-align: center;
  }
  #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot > :is(canvas, .hero-empty) {
   grid-row: 2;

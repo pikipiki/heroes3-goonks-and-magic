@@ -61,6 +61,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  let henchmanPending=null;
  let splitEditor;
  let artifactDestination=null;
+ let confirmingArtifact=false;
  let navScrollLeft=0;
  const troopEquipment=createTroopEquipment({root,command});
  const troopDeployment=createTroopDeployment({root,command});
@@ -74,16 +75,18 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const slotName=target&&(tab==='backpack'
    ?(fr?'Sac à dos ':'Backpack ')+(target.slot-18)
    :(fr?equipmentSlotNamesFr:equipmentSlotNames)[target.slot]);
-  const details=slotName
+  const details=confirmingArtifact
+   ?(fr?'Déplacement en cours…':'Moving artefact…')
+   :slotName
    ?(fr?'Destination : ':'Destination: ')+slotName+(target.name?' · '+target.name:'')
    :fr?'Choisis un emplacement en surbrillance, puis valide le déplacement.':'Choose a highlighted slot, then confirm the move.';
   return `<section class="hero-artifact-detail" aria-live="polite">
    <h3>${esc((fr?'Déplacement : ':'Moving: ')+picked.name)}</h3>
    <p class="hero-artifact-description">${esc(details)}</p>
-   <div class="hero-artifact-actions">
+   ${confirmingArtifact?'':`<div class="hero-artifact-actions">
     <button type="button" class="primary" data-hero-confirm-move ${target?'':'disabled'}>${fr?'Valider':'Confirm'}</button>
     ${buttonMarkup({label:fr?'Annuler':'Cancel',attributes:'data-hero-cancel'})}
-   </div>
+   </div>`}
   </section>`;
  }
 
@@ -269,9 +272,9 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    `:picked&&owned?renderArtifactMove(picked,fr):`<section class="hero-artifact-detail" aria-live="polite">
     <h3>${esc(item?.name||'Choose an artefact')}</h3>
     <p class="hero-artifact-description">${esc(item?.description?.replace(/[{}]/g,'')||hint)}</p>
-    ${hero.owned===false?'':`<div class="hero-artifact-actions">
-     <button class="primary" data-hero-move ${!item?.name||item.locked||item.movable===false||!state.turn?'disabled':''}>Move item</button>
-     ${item?.canDisassemble?`<button data-hero-combine="1" ${!state.turn?'disabled':''}>${fr?'Démonter':'Disassemble'}</button>`:item?.canAssemble?`<button data-hero-combine="0" ${!state.turn?'disabled':''}>${fr?'Assembler':'Assemble'}</button>`:`<button data-hero-cancel disabled>Cancel move</button>`}
+    ${!owned||!item?.name?'':`<div class="hero-artifact-actions">
+     <button class="primary" data-hero-move ${item.locked||item.movable===false||!state.turn?'disabled':''}>Move item</button>
+     ${item?.canDisassemble?`<button data-hero-combine="1" ${!state.turn?'disabled':''}>${fr?'Démonter':'Disassemble'}</button>`:item?.canAssemble?`<button data-hero-combine="0" ${!state.turn?'disabled':''}>${fr?'Assembler':'Assemble'}</button>`:''}
     </div>`}
    </section>`}`);
   if(isArmy){
@@ -366,6 +369,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    return;
   }
   if(button.dataset.heroSlot!==undefined){
+   if(confirmingArtifact)return;
    const slot=Number(button.dataset.heroSlot);
    if(state.heroWindow?.picked){
     artifactDestination=slot;
@@ -382,6 +386,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    if(!target)return;
    artifactDestination=null;
    selected=null;
+   confirmingArtifact=true;
    render();
    command(62,target.slot);
   }
@@ -411,7 +416,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    render();
   }
  });
- return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
+ return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=false;signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
   if(heroAtlas){
    for(const canvas of panel.querySelectorAll('[data-hero-icon]')){
     if(canvas._heroIconAtlas===heroAtlas)continue;

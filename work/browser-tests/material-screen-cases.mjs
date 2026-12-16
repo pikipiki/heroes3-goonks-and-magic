@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
 import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
@@ -148,7 +149,24 @@ export async function assertSupplementalScreen(page, screen, language) {
   await supplementalAssertions.get(screen)?.(page, screen, language)
 }
 
+async function assertBackpackLabels(page) {
+  const labels = page.locator('.hero-artifact-slot > strong:visible')
+  assert.equal(await labels.count(), 3)
+  const fits = await labels.evaluateAll((nodes) =>
+    nodes.every((node) => {
+      const card = node.parentElement.getBoundingClientRect()
+      const text = document.createRange()
+      text.selectNodeContents(node)
+      return [...text.getClientRects()].every(
+        (line) => line.left >= card.left - 1 && line.right <= card.right + 1 && line.bottom <= card.bottom + 1,
+      )
+    }),
+  )
+  assert(fits, 'Full artefact names fit inside their backpack cards')
+}
+
 export async function assertScreenReceipt(page, entry) {
+  if (entry[0] === 'hero-backpack') await assertBackpackLabels(page)
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
   if (entry[0] === 'online-create') await assertOnlineLobbyRemount(page, stateFor(entry))
   if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
@@ -205,7 +223,12 @@ export const screenCases=[
  ['mithril',{mode:'map',mithrilEnabled:true,mithril:{amount:999,revision:1,offers:Array.from({length:9},(_,kind)=>({kind,id:kind,name:'Site '+kind,cost:100,available:true,x:12,y:34}))}},'button[data-mithril-open]'],
  ['builder',{mode:'town',caveBuilder:{available:true,hero:1,town:2,remaining:10,canAct:true,buildings:Array.from({length:24},(_,i)=>({building:i,name:'Bâtiment '+i,gold:500,enabled:true,salvage:[1,0,2,0,0,0]}))}},'[data-builder-open]'],
 
- ...['army','worn','backpack','skills'].map(tab=>['hero-'+tab,{mode:'hero',heroWindow},`[data-hero-tab=${tab}]`]),
+ ...['army','worn','skills'].map(tab=>['hero-'+tab,{mode:'hero',heroWindow},`[data-hero-tab=${tab}]`]),
+ ['hero-backpack',{mode:'hero',heroWindow:{...heroWindow,backpack:[
+  {slot:19,name:'Globe de Vulnérabilité',icon:0},
+  {slot:20,name:'Rondache du Roi Gnoll',icon:1},
+  {slot:21,name:'Pendentif de la Couronne impériale de cristal',icon:2},
+ ]}},'[data-hero-tab=backpack]'],
  ['hero-worn-filled',{mode:'hero',heroWindow:{...heroWindow,slots:heroWindow.slots.map(slot=>[16,17].includes(slot.slot)?{...slot,name:slot.slot===16?'Catapult':'Spellbook',icon:0,movable:false,description:unit.description}:slot)}},'[data-hero-tab=worn]'],
  ['hero-catapult',{mode:'hero',heroWindow:{...heroWindow,slots:heroWindow.slots.map(slot=>slot.slot===16?{...slot,name:'Catapult',icon:0,movable:false,description:'Catapult effects. '+unit.description.repeat(5)}:slot)}},'[data-hero-tab=worn]','[data-hero-slot="16"]'],
  ['hero-army-selected',{mode:'hero',troopEquipment:true,heroWindow},'[data-hero-tab=army]','[data-army-slot="0"]'],
