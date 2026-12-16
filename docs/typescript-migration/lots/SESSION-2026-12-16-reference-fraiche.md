@@ -15,6 +15,12 @@ Le run Pages [49841223619](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Contrôler le run Pages de ce commit. L’instabilité de hauteur de l’aperçu dans la version déployée `67a5adcb` reste à suivre si elle réapparaît sur la version courante.
 
+## Second correctif : chance du test Adibou
+
+Le run [49851085561](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/49851085561) a validé `gameplay` mais `packaged-game` a échoué dans `adibou-native-e2e.mjs` : `actor.luck` valait 1 au lieu de 0. Le bonus de départ aléatoire du lobby avait donné l’Œil de Tranquillité (+1 chance et moral) au héros. Le test range désormais dans le sac les artefacts de départ portés avant d’entrer en ville, puis vérifie qu’aucun ne reste équipé. Les artefacts du sac n’apportent pas de bonus, la chance revient à 0 et le plafond physique reste exact.
+
+Validations locales sur le paquet construit (`prepare:web`, `build-site` avec `GOONK_TEST_ORIGIN`) : 1 passage Chromium et 5 passages WebKit du test réel, puis une variante temporaire non versionnée qui équipe l’Œil de Tranquillité et le Trèfle à Quatre Feuilles : rangement, chance 0 et succès sous Chromium et WebKit.
+
 ## Prochaine action
 
-Vérifier que le job `gameplay` du run Pages suivant passe et que la publication GitHub Pages aboutit.
+Vérifier que les jobs `gameplay` et `packaged-game` du run Pages suivant passent et que la publication GitHub Pages aboutit.

@@ -39,6 +39,19 @@ try{
  page.on('pageerror',error=>report.errors.push(error.message));
  const wait=(fn,timeout=180000)=>page.waitForFunction(fn,null,{timeout});
  const cmd=(...args)=>page.evaluate(args=>Module._vcmiMobileCommand(...args),[...args,...Array(6-args.length).fill(0)]);
+ const stowStartingArtifacts=async()=>{
+  if(!(await page.evaluate(()=>goonkMobileState.equipment.some(item=>item.slot<14))))return;
+  await page.locator('[data-ui=heroes]').tap();
+  await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.slots.length===19);
+  const worn=await page.evaluate(()=>goonkMobileState.heroWindow.slots.filter(item=>item.slot<14&&item.name).map(item=>item.slot));
+  for(const slot of worn){
+   await cmd(62,slot);await wait(()=>Boolean(goonkMobileState.heroWindow?.picked));
+   const target=await page.evaluate(()=>goonkMobileState.heroWindow.backpack.find(item=>!item.name&&item.allowed).slot);
+   await cmd(62,target);await wait(()=>!goonkMobileState.heroWindow?.picked);
+  }
+  await cmd(63);await wait(()=>goonkMobileState.mode==='map');
+  assert.deepEqual(await page.evaluate(()=>goonkMobileState.equipment.filter(item=>item.slot<14)),[],'The random starting artifact is stowed so it adds no luck');
+ };
  await page.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8794')+'/?mobile=1');
  await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');
  assert.equal(await page.locator('html').getAttribute('lang'),language);
@@ -59,6 +72,7 @@ try{
  );
  await page.locator('.lobby-footer [data-ui=begin]').tap();
  await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);
+ await stowStartingArtifacts();
  await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');
  const army=await page.evaluate(baseline=>goonkMobileState.armies.find(a=>a.slots.some(s=>s?.key===(baseline?'goonk:planeswalker':'goonk:adibou'))),baseline);
  assert(army,'Goonk garrison contains both eighth-tier forms');
