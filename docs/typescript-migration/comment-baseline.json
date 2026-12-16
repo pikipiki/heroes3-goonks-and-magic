@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "fa68d94fa947dbc9aa5ed0f40a40140915f90256",
+  "sourceCommit": "3256ec5f4b14375366843292987baf104f821a7b",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 1713,
-    "comments": 1468,
-    "commentLines": 1683,
-    "fullCommentOnlyLines": 1657,
+    "files": 1979,
+    "comments": 1466,
+    "commentLines": 1681,
+    "fullCommentOnlyLines": 1655,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1657
+    "narrativeCandidateLines": 1655
   },
   "areas": {
     "docs": {
@@ -29,7 +29,7 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 332,
+      "files": 335,
       "comments": 492,
       "fullCommentOnlyLines": 654,
       "narrativeCandidateLines": 654
@@ -41,19 +41,19 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 517,
+      "files": 718,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 164,
-      "comments": 397,
-      "fullCommentOnlyLines": 402,
-      "narrativeCandidateLines": 402
+      "files": 169,
+      "comments": 395,
+      "fullCommentOnlyLines": 400,
+      "narrativeCandidateLines": 400
     },
     "work/browser-tests": {
-      "files": 676,
+      "files": 733,
       "comments": 493,
       "fullCommentOnlyLines": 520,
       "narrativeCandidateLines": 520
@@ -1563,9 +1563,7 @@
       "e8d4ca40801dacb88df1a510eb662e518427867c1ced28ebe06686509d7bbf1c": 1,
       "e1a198da672f2f69cdb4126c75dc6d6b3a1fa9480a3c58ee067740fdd3541ce2": 1,
       "5dcf3e3911a915af895b202bcfa0e79279cf5fa5845c238e5b96c6caf81fbec2": 1,
-      "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1,
-      "699bbd8f9b1959dad36c4f1f24191e2b3990c0a0a044d00deca6f10ea28eda60": 1,
-      "d7f08311590d475d0ff7d57d30820a0642b06f9a52fff498376866a65e9288e3": 1
+      "d1afc0a3d26283b0ef072bfda6f54f84da886a9ff15d3f69e336d57008a9a823": 1
     },
     "web/locale-state.mjs": {
       "c1b2963e81dadcbd268d31b3885da603353169cde644910ca606e9b288ba7bf2": 1,
@@ -1657,9 +1655,9 @@
       "3b53c75e1857b5906608d60c0ee269af7e1ab6fd27b130b42958168992bba906": 1
     },
     "web/recruitment-families.mjs": {
+      "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1,
       "d8018fb4b400b20875154fa59dca54e4619a071c756e1de0285131bcee824e25": 1,
-      "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1,
-      "66d1f97e22fc29e2b21f2e9af2b988050dac5f0111126cfd0b2c4a44df98b00a": 1
+      "9750137c73a5b4083b5d172fa49cb96b3979ec00a1b6378a9b19ad08f5cb31a2": 1
     },
     "web/recruitment-summary.mjs": {
       "9abae7131adc139dd87f8377ee9ab162af4c531a468cccbf0ca53a86f768ad05": 1

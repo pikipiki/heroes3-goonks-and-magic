@@ -14,7 +14,14 @@ Les captures des dialogues de campagne, les prototypes de fiche de troupe, leurs
 
 ## Validations
 
-Voir la section suivante, complétée après les contrôles sur la révision commitée.
+Contrôles de la CI `quality` rejoués sur une copie propre de `3256ec5f`, sous Node Homebrew :
+
+- `npm --prefix tests/quality run lint` : signalait des exceptions devenues inutiles pour `web/lobby-options.mjs` (`no-hidden-native-ui`, `max-lines-per-function`). Elles sont retirées par le commit suivant, après quoi le lint passe.
+- `node scripts/check-comments.mjs check --base 287144c7…` : demandait de réduire la référence après le retrait de deux commentaires. `shrink` est appliqué dans le même commit et le contrôle passe (1 466 commentaires, aucun ajout).
+- `check:format --base 287144c7…`, `coverage` (321 fichiers, 1 488 tests, seuils atteints) et `check:dom` passent.
+- `pages.yml` : YAML valide et script de l’étape du jeu packagé vérifié par `bash -n`.
+
+Non exécutés : les captures visuelles et les tests navigateur du jeu packagé, qui tourneront dans GitHub Pages après un push.
 
 ## Prochaine action
 
