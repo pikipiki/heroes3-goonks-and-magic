@@ -270,15 +270,17 @@
   #mobile-app .hero-bag-tabs.ui-compact-navigation>button{height:48px;min-height:48px;padding:4px}
   #mobile-app .hero-equipment-page[data-inventory=army]>.hero-artifact-detail{display:none}
   #mobile-app .hero-equipment-page>.hero-army-dock-tools.ui-action-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;padding:8px;box-sizing:border-box;height:64px;min-height:64px}
-  #mobile-app .hero-army-dock-tools>.hero-army-split-toggle{width:auto;min-width:0;flex:none;display:flex;flex-direction:column;justify-content:center;gap:0;height:48px;font:var(--ui-font-body-small)}
-  #mobile-app .hero-army-split-toggle>.MuiCheckbox-root{width:24px;height:24px;min-height:24px;min-width:24px;padding:0}
-  #mobile-app .hero-army-split-toggle>.MuiTypography-root{font:var(--ui-font-body-small)}
   /* Reserve a local editor below the scrollable troop workspace so split
      controls never cover cards or displace the fixed command rail. */
   #mobile-app .hero-army-dock-tools>.hero-army-split-amount:not([hidden]){position:absolute;left:8px;right:calc(var(--control-rail,244px) + 8px);bottom:8px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;height:48px;padding:4px;background:var(--ui-surface-container);z-index:2}
   #mobile-app .hero-army-split-amount :is(button,input){width:100%;min-width:0;height:48px;min-height:48px;box-sizing:border-box}
   #mobile-app .hero-equipment-page:has(.hero-army-split-amount:not([hidden]))>.hero-equipment-grid{height:calc(100% - 64px);max-height:calc(100% - 64px);padding-bottom:8px}
   #mobile-app .hero-army-dock-tools>button{width:100%;min-width:0;height:48px;min-height:48px;padding:4px;font:var(--ui-font-body-small);align-self:stretch}
+ }
+ @container goonk-viewport (orientation:landscape){
+  #mobile-app .hero-army-dock-tools>.hero-army-split-toggle{width:auto;min-width:0;flex:none;display:flex;flex-direction:column;justify-content:center;gap:0;margin:0;height:48px;font:var(--ui-font-body-small)}
+  #mobile-app .hero-army-split-toggle>.MuiCheckbox-root{width:24px;height:24px;min-height:24px;min-width:24px;padding:0}
+  #mobile-app .hero-army-split-toggle>.MuiTypography-root{font:var(--ui-font-body-small)}
  }
 }
 

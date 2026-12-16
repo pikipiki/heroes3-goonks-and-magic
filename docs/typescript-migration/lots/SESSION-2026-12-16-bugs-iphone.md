@@ -12,10 +12,11 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 
 - Fenêtre de recrutement de l’habitation (double tap sur le Nid royal d’Adibou), portrait : sous WebKit, la hauteur `max-content` de la seconde carte ignorait son image (`aspect-ratio`) ; la carte « Adibou royal / II » était écrasée et son image débordait sur « Adibou / I ». En portrait, les cartes se partagent la hauteur à parts égales et l’image remplit l’espace restant de sa carte. Vérifié en 430×932, 390×844, 360×780 et 320×568.
 
+- Armée en paysage 932×430 (iPhone 14 Pro Max) : la case « Scinder » n’était empilée au-dessus de son libellé que pour les paysages de 420 px de haut au plus. Au-delà, case et libellé restaient côte à côte dans une colonne de 87 px et « Retour » recouvrait la fin du mot. La disposition empilée s’applique désormais à tout paysage. Vérifié en 932×430 (ouverture directe et rotation depuis 430×932), 844×390, 568×320, 1180×820 et 1366×1024.
+
 ## Non reproduits
 
 - Guilde des voleurs après fermeture et rotation : la vue se redessine correctement en WebKit 390×844 puis 844×390, ouverte ou fermée. Le scintillement au défilement n’a pas été observé.
-- « Scinder » recouvert par « Retour » en 844×390 : libellé entier et non recouvert sur 8 tailles paysage en WebKit, avec ou sans marges d’encoche simulées (47 px).
 
 ## Validations
 
