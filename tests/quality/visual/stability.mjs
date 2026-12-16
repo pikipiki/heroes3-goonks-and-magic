@@ -30,7 +30,14 @@ export async function recheckCachedReference(
 ) {
   const stable = failures.filter(({ unstable }) => !unstable)
   if (!stable.length) return new Map()
-  await recapture(new Set(stable.map(({ file }) => screenOf(file))))
+  try {
+    await recapture(new Set(stable.map(({ file }) => screenOf(file))))
+  } catch (error) {
+    console.warn(
+      `Fresh reference capture failed, the cached reference is kept: ${error.message}`,
+    )
+    return new Map()
+  }
   return new Map(
     await Promise.all(
       stable.map(async ({ file }) => [file, await compare(file)]),

@@ -65,3 +65,24 @@ test('recaptures only stable mismatches and records fresh reference differences'
     ]),
   )
 })
+
+test('keeps the cached comparison when the fresh reference capture fails', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const compare = vi.fn()
+  const results = await recheckCachedReference(
+    [{ file: 'hall.png', unstable: false }],
+    {
+      screenOf: () => 'hall',
+      recapture: async () => {
+        throw new Error('Screen capture failed for phone-320-fr')
+      },
+      compare,
+    },
+  )
+  expect(results).toEqual(new Map())
+  expect(compare).not.toHaveBeenCalled()
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    'Fresh reference capture failed, the cached reference is kept: Screen capture failed for phone-320-fr',
+  )
+  warn.mockRestore()
+})
