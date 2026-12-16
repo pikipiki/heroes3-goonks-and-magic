@@ -239,7 +239,7 @@
    grid-area: 2 / 1;
   }
  }
- #mobile-app[data-creature-view=fort] [data-hall-buy][data-stock-exhausted] {
+ #mobile-app[data-creature-view=fort] :is([data-recruit-all], [data-hall-buy][data-stock-exhausted]) {
   background: var(--ui-surface-container);
   font-weight: 400;
  }

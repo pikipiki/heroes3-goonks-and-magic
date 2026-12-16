@@ -4,6 +4,7 @@
 #mobile-app .hero-army-panel{height:auto;min-height:100%;box-sizing:border-box}
 #mobile-app .hero-army-slot{touch-action:pan-y}
 #mobile-app .army-back{display:none}
+#mobile-app :is([data-recruit-all],[data-ui=confirm-recruit-all]){border:4px ridge #ffe18a;border-image:none;background:linear-gradient(#74521e,#35220c);color:#fff0b7;box-sizing:border-box}
 #mobile-app .commander-summary{display:grid;grid-template-columns:minmax(70px,.85fr) minmax(0,1fr);gap:6px 10px;align-items:start;min-width:0}
 #mobile-app .commander-summary .commander-preview{grid-column:1;grid-row:1/3;float:none;width:100%;height:150px;margin:0;min-width:0;max-width:100%;object-fit:contain}
 #mobile-app .commander-summary h3{grid-column:2;min-width:0;margin:0;overflow-wrap:anywhere;font-size:var(--ui-type-titleSmall);line-height:1.2}

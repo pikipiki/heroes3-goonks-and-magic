@@ -13,6 +13,27 @@ const archiveUpgrade = {
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const rogueFrontend = JSON.parse(
+  readFileSync(
+    new URL('./rogue-ambush-frontend-revalidation.json', import.meta.url),
+    'utf8',
+  ),
+)
+
+function assertRogueFrontendBinding(binding, file, bytes) {
+  assert(rogueFrontend.passed)
+  assert.deepEqual(rogueFrontend.errors, [])
+  assert.deepEqual(rogueFrontend.witness, {
+    seed: 1,
+    warningRaisedFlag: false,
+    rewardRaisedFlag: true,
+    gold: 500,
+    completedClearedFlag: true,
+    cooldownVisits: 3,
+    sequenceUnchanged: true,
+  })
+  assert.equal(sha256(bytes), binding.sha256, file)
+}
 
 const revalidatedTests = new Map([
   [
@@ -55,6 +76,11 @@ const revalidatedTests = new Map([
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     const bytes = readFileSync(file)
+    const frontendBinding = rogueFrontend.bindings[file]
+    if (frontendBinding?.historicalSha256 === hash) {
+      assertRogueFrontendBinding(frontendBinding, file, bytes)
+      continue
+    }
     if (
       file !== archiveUpgrade.script ||
       hash !== archiveUpgrade.historicalBinding

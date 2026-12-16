@@ -71,6 +71,10 @@ export const troopManagementScreenCases = [
 ])
 
 export async function assertTroopManagementScreen(page, screen, language) {
+  const firstSlot = page.locator('[data-army-slot="0"]')
+  if ((await firstSlot.getAttribute('aria-pressed')) !== 'true') {
+    await firstSlot.locator('.hero-army-slot-name').tap()
+  }
   const manage = page.locator('[data-hero-manage-troops]')
   if (!(await manage.isVisible())) {
     await page

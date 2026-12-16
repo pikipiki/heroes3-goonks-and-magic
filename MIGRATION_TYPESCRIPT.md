@@ -4,7 +4,7 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
-Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SESSION-2026-12-15-onglets-fiche-creature.md) décrit le travail des 15 et 16 décembre et sa qualification pour la publication.
+Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SESSION-2026-12-15-onglets-fiche-creature.md) décrit le travail des 15 et 16 décembre ainsi que la correction du sac et le suivi de la publication GitHub Pages.
 
 ## État courant
 

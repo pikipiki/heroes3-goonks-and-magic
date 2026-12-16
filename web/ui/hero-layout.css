@@ -253,3 +253,34 @@
   }
  }
 }
+
+@layer ui-composition {
+ #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-equipment-grid {
+  grid-auto-rows: auto;
+  align-content: start;
+ }
+ #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-equipment-grid > .hero-artifact-slot {
+  display: grid;
+  grid-template-rows: auto calc(var(--ui-touch) - var(--ui-space-2)) auto;
+  justify-items: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: calc(var(--ui-touch) + 2 * var(--ui-space-3));
+  height: auto;
+  max-height: none;
+  padding: var(--ui-space-1);
+  gap: var(--ui-space-1);
+ }
+ #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot > small {
+  min-width: 0;
+  max-width: 100%;
+  font: var(--ui-font-resource);
+ }
+ #mobile-app .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot > :is(canvas, .hero-empty) {
+  grid-row: 2;
+  width: min(100%, var(--ui-touch));
+  height: 100%;
+  line-height: calc(var(--ui-touch) - var(--ui-space-2));
+  object-fit: contain;
+ }
+}

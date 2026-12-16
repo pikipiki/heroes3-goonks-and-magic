@@ -84,3 +84,16 @@ Compilation UI réussie. Validation ciblée des onglets et du portrait déjà ef
 La compilation MUI, le lint complet, le format et le contrôle des commentaires passent. Le hall passe en FR et EN sur Chromium et WebKit à 320 × 568, 568 × 280 et 844 × 390, avec fermeture du reçu via le bouton inférieur. La matrice du hall rapporte zéro anomalie. La matrice des fiches et de l’armée a capturé les deux navigateurs. La sélection, désélection, inspection animée et le retour à l’armée ont passé sur le moteur Chromium en français. Déclaration visuelle de publication `gameplay`.
 
 Les 1 484 tests de la suite et les seuils de couverture à 100 % passent avant les derniers ajustements du menu du hall et de la barre de commandes. Les tests ciblés du rail, du hall et du recrutement passent ensuite. Le scénario natif d’équipement avait isolé une double barre de fermeture après scission. L’adaptateur conserve désormais une seule barre par modale, avec un test de régression.
+
+
+## Correctifs suite au premier push
+
+Le commit `475abd4e` est sur `origin/main`. Le run GitHub Pages 49782479249 a signalé un échec du paquet sur les empreintes des preuves natives et un délai d'attente du bouton Plus dans le scénario tablette de gestion des troupes.
+
+Le sac du héros réserve une rangée au libellé et une surface dédiée à l'artefact. Les 18 emplacements, dont le dernier vide, ont été contrôlés sous Chromium et WebKit à 320 × 568, 390 × 844 et 844 × 390. Le scénario tablette sélectionne explicitement la troupe avant de vérifier Plus. Sa reprise à 820 px en anglais a passé dans les deux navigateurs. La couleur neutre des boutons du hall appartient aux styles du recrutement. Le fichier mobile commun retrouve les mêmes octets que la preuve native niveau et artefacts.
+
+Le scénario natif de l'embuscade a passé sur le moteur empaqueté 0.4.313 avec les sources courantes. Les assertions d'origine sont conservées. Les événements moteur ont été lus dans la console du navigateur, où cette version les émet. La nouvelle fiche de preuve fixe les quatre empreintes de l'interface, le moteur, le rapport et le journal natif. Les preuves historiques sont conservées. Les trois tests ciblés liés à ces deux preuves ont passé.
+
+Le Fortin reste un prototype local autonome. Les tests Chromium et WebKit couvrent 320 × 568, 390 × 844, 568 × 280 et 844 × 390. Ils vérifient les cases, la sélection depuis toute la ligne, le devis, l'annulation et la confirmation simulée. La prochaine action de publication consiste à vérifier le nouveau run GitHub Pages après le push.
+
+La compilation UI et `npm test` passent sur ce delta (977 réussites, 55 cas ignorés par la suite, aucun échec). Le contrôle des commentaires passe aussi.
