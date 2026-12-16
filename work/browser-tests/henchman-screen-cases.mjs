@@ -80,10 +80,26 @@ export const henchmanScreenCases = [
       henchman,
     },
   },
-  '[data-hero-tab="henchman"]',
 ])
 
+async function selectHenchmanSection(page) {
+  const sectionTab = page.locator('[data-hero-tab="henchman"]:visible')
+  const sectionSelect = page.locator('.hero-bag-tabs .MuiSelect-select:visible')
+  const sectionMenu = page.locator('.mobile-top > [data-ui-hero-tabs]:visible')
+  await sectionTab.or(sectionSelect).or(sectionMenu).first().waitFor()
+  if (await sectionSelect.isVisible()) {
+    await sectionSelect.tap()
+    await page.locator('.MuiMenuItem-root[data-value="henchman"]').tap()
+  } else if (await sectionMenu.isVisible()) {
+    await sectionMenu.tap()
+    await page.locator('[data-ui-hero-tab="henchman"]').tap()
+  } else {
+    await sectionTab.tap()
+  }
+}
+
 export async function assertHenchmanScreen(page, screen, language) {
+  await selectHenchmanSection(page)
   const panel = page.locator('.henchman-sheet')
   const french = language === 'fr'
   await panel
