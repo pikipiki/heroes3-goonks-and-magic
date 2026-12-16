@@ -16,11 +16,11 @@ export function createHillFortBridge({ root, getState }) {
   let snapshot
   let awaitingCommand
   let lastRequest = -Infinity
-  let navigationWasInert
+  let navigationAnchor
 
   function clear() {
-    if (navigationWasInert !== undefined) navigation.inert = navigationWasInert
-    navigationWasInert = undefined
+    navigationAnchor?.replaceWith(navigation)
+    navigationAnchor = undefined
     windowToken = undefined
     snapshot = undefined
     awaitingCommand = undefined
@@ -67,12 +67,12 @@ export function createHillFortBridge({ root, getState }) {
         window.Module._vcmiMobileHillFort(snapshotAction, 0, 0, windowToken)
       }
       if (!snapshot?.quote) {
-        if (navigationWasInert !== undefined) clear()
+        if (navigationAnchor) clear()
         return false
       }
-      if (navigationWasInert === undefined) {
-        navigationWasInert = navigation.inert
-        navigation.inert = true
+      if (!navigationAnchor) {
+        navigationAnchor = root.ownerDocument.createComment('')
+        navigation.replaceWith(navigationAnchor)
       }
       view.update({
         ...current,

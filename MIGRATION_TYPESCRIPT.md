@@ -8,7 +8,7 @@ Le [relais des onglets de la fiche créature](docs/typescript-migration/lots/SES
 
 Le [relais du Fortin mobile](docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md) suit l’intégration du Fortin au moteur, le rétablissement des 12 contrôles historiques et la stabilisation des scénarios navigateur qui conditionnent GitHub Pages.
 
-Le [relais rotation iPhone et sac du héros](docs/typescript-migration/lots/SESSION-2026-12-16-rotation-sac.md) suit les correctifs validés du paysage et de la confirmation des artefacts.
+Le [relais rotation iPhone et sac du héros](docs/typescript-migration/lots/SESSION-2026-12-16-rotation-sac.md) suit les correctifs iPhone, le sac, la salle de recrutement et la disposition du Fortin.
 
 ## État courant
 

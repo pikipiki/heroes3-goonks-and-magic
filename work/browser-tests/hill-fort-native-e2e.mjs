@@ -64,7 +64,7 @@ async function openHillFort() {
       window.testHillFort = event.detail
     })
   }, language)
-  await page.goto(`${origin}/game.html?mobile=1`)
+  await page.goto(`${origin}/?mobile=1`)
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
@@ -112,16 +112,36 @@ async function checkViewport(viewport) {
       footer?.getBoundingClientRect().bottom <= height + 1
     )
   }, viewport)
-  assert(
-    await panel.evaluate((section) => {
-      const roster = section.querySelector('.hill-fort__roster')
-      return (
-        section.getBoundingClientRect().top >=
-          document.querySelector('.mobile-top').getBoundingClientRect().bottom -
-            1 && roster.scrollWidth <= roster.clientWidth + 1
-      )
-    }),
-  )
+  const layout = await panel.evaluate((section) => {
+    const app = section.closest('#mobile-app')
+    const bounds = section.getBoundingClientRect()
+    const chrome = app.querySelector('.mobile-top').getBoundingClientRect()
+    const title = section.querySelector('header').getBoundingClientRect()
+    const roster = section.querySelector('.hill-fort__roster')
+    const footer = section.querySelector('footer').getBoundingClientRect()
+    return {
+      app: app.getBoundingClientRect().toJSON(),
+      panel: bounds.toJSON(),
+      chrome: chrome.toJSON(),
+      title: title.toJSON(),
+      roster: roster.getBoundingClientRect().toJSON(),
+      horizontalOverflow: roster.scrollWidth > roster.clientWidth + 1,
+      footer: footer.toJSON(),
+      nativeActions: app.querySelector('.mobile-nav') !== null,
+    }
+  })
+  assert.equal(layout.nativeActions, false)
+  assert.equal(layout.horizontalOverflow, false)
+  assert(Math.abs(layout.panel.bottom - layout.app.bottom) <= 1)
+  assert(layout.panel.bottom - layout.footer.bottom <= 12)
+  if (viewport.width > viewport.height) {
+    assert(Math.abs(layout.panel.top - layout.app.top) <= 1)
+    assert(Math.abs(layout.roster.top - layout.panel.top) <= 2)
+    assert(Math.abs(layout.title.left - layout.chrome.left) <= 1)
+    assert(Math.abs(layout.title.top - layout.chrome.bottom) <= 4)
+  } else {
+    assert(Math.abs(layout.panel.top - layout.chrome.bottom) <= 1)
+  }
 }
 
 try {

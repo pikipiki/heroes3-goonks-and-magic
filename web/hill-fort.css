@@ -1,7 +1,18 @@
 @layer ui-composition {
-  #mobile-app[data-hill-fort] > .mobile-play {
+  #mobile-viewport #mobile-app[data-hill-fort] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  #mobile-viewport #mobile-app[data-hill-fort] > .mobile-top {
+    grid-area: 1 / 1;
+    z-index: 10;
+  }
+
+  #mobile-viewport #mobile-app[data-hill-fort] > .mobile-play {
     position: relative;
-    grid-area: 2 / 1 / -1 / -1;
+    grid-area: 2 / 1;
+    block-size: 100%;
     z-index: 9;
   }
 
@@ -18,8 +29,7 @@
     max-inline-size: 100%;
     max-block-size: 100%;
     margin: 0;
-    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
-    padding-block-end: env(safe-area-inset-bottom);
+    padding: 0;
     border: 1px solid var(--ui-outline);
     border-radius: 0;
     color: var(--ui-on-surface);
@@ -173,10 +183,23 @@
   }
 
   @container goonk-viewport (orientation: landscape) and (min-width: 440px) {
+    #mobile-viewport #mobile-app[data-hill-fort] {
+      grid-template-columns: minmax(0, 1fr) var(--control-rail, 244px);
+    }
+
+    #mobile-viewport #mobile-app[data-hill-fort] > .mobile-top {
+      grid-area: 1 / 2;
+    }
+
+    #mobile-viewport #mobile-app[data-hill-fort] > .mobile-play {
+      grid-area: 1 / 1 / -1 / -1;
+    }
+
     #mobile-app .hill-fort {
-      grid-template-areas: 'roster title' 'roster summary';
-      grid-template-columns: minmax(0, 1fr) minmax(198px, 30%);
-      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-areas: 'roster .' 'roster title' 'roster summary';
+      grid-template-columns: minmax(0, 1fr) var(--control-rail, 244px);
+      grid-template-rows: var(--mobile-top-height, 56px) auto minmax(0, 1fr);
+      border-inline: 0;
     }
 
     #mobile-app .hill-fort__roster {

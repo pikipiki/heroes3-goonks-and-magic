@@ -221,6 +221,10 @@ it('recruits the highest built evolution once and reports the native stock chang
   const command = env.runtime._vcmiMobileCommand
 
   sendState(hall, env)
+  expect(
+    root.querySelector('.creature-view-head [data-presentation-close]'),
+  ).not.toBeNull()
+  expect(root.querySelector('.hall-return-dock')).toBeNull()
   command.mockClear()
   root.querySelector('[data-recruit-all]').click()
   expect(root.dataset.sheet).toBe('recruit-all')

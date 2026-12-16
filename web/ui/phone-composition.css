@@ -247,3 +247,11 @@
   }
  }
 }
+
+@layer ui-composition {
+ @container goonk-viewport (orientation:portrait) {
+  #mobile-app[data-mode=creature] .ui-creature-has-upgrades > .creature-upgrades {
+   max-height: 30cqh;
+  }
+ }
+}
