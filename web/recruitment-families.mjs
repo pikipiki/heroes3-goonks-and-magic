@@ -15,6 +15,7 @@ function restoreRecruitmentHeader(panel,command){
  const recruit=buttonMarkup({label:recruitLabel,attributes:'data-recruit-all',variant:'filled'});
  const close=buttonMarkup({label:'← Back',attributes:'data-presentation-close aria-label="Back to previous screen"',variant:'filled'});
  renderMarkup(panel,`<header class="creature-view-head"><h2>${esc(title)}</h2>${recruit}${close}</header>`);
+ panel.querySelector('[data-recruit-all]').classList.add('primary');
  bindPress(panel.querySelector('[data-presentation-close]'),()=>command(43));
 }
 // Remember the same point in the roster if rotation changes the row height.

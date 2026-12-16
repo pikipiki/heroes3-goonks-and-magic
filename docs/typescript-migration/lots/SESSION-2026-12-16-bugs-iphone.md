@@ -8,6 +8,8 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 - Sac du héros : dans WebKit, l’icône d’une case du sac, de hauteur `100%` dans une rangée de grille, était peinte sous sa boîte et recouvrait le nom. La hauteur de l’icône reprend celle de sa rangée (`--ui-touch` moins `--ui-space-2`), le nom s’affiche en entier sous l’icône.
 - Commandant : le bouton « Arbre de spécialisation » fermé reçoit la classe `primary` (bouton plein rouge) ; ouvert, il garde son rôle de retour. Salle de recrutement : « Tout recruter » (« Tout » en paysage) reçoit la classe `primary`. Tests DOM adaptés.
 
+- « Tout recruter » de la salle de recrutement restait doré : `mobile-compact.css` imposait un fond doré à `[data-recruit-all]` et à la confirmation, et la reconstruction de l’en-tête en portrait perdait la classe `primary`. La règle est retirée, la classe est remise au rendu de la salle et à la reconstruction de l’en-tête ; test DOM `mobile-construction`.
+
 ## Non reproduits
 
 - Cartes « Adibou / I » et « Adibou royal / II » qui se chevauchent : balayage de 12 tailles en Chromium et WebKit, fiche de créature (Description, Expérience) sans sélecteur I/II. Route exacte à obtenir.

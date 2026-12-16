@@ -225,6 +225,9 @@ it('recruits the highest built evolution once and reports the native stock chang
     root.querySelector('.creature-view-head [data-presentation-close]'),
   ).not.toBeNull()
   expect(root.querySelector('.hall-return-dock')).toBeNull()
+  expect(
+    root.querySelector('[data-recruit-all]').classList.contains('primary'),
+  ).toBe(true)
   command.mockClear()
   root.querySelector('[data-recruit-all]').click()
   expect(root.dataset.sheet).toBe('recruit-all')
