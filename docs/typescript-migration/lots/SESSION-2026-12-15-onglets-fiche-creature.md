@@ -97,3 +97,12 @@ Le scénario natif de l'embuscade a passé sur le moteur empaqueté 0.4.313 avec
 Le Fortin reste un prototype local autonome. Les tests Chromium et WebKit couvrent 320 × 568, 390 × 844, 568 × 280 et 844 × 390. Ils vérifient les cases, la sélection depuis toute la ligne, le devis, l'annulation et la confirmation simulée. La prochaine action de publication consiste à vérifier le nouveau run GitHub Pages après le push.
 
 La compilation UI et `npm test` passent sur ce delta (977 réussites, 55 cas ignorés par la suite, aucun échec). Le contrôle des commentaires passe aussi.
+
+
+## Valider un transfert d’artefact
+
+Dans la fiche du héros, la commande Déplacer passe l’artefact en déplacement dans le moteur. Un appui sur une case compatible sélectionne et affiche cette destination. Le bouton principal Valider transmet ensuite la case au moteur. Annuler utilise la commande native de retour à l’emplacement d’origine. La destination est remise à zéro lors d’un changement d’onglet ou de contexte et lors d’une invalidation par le moteur. Les deux sens du transfert, la restauration du bonus d’attaque et l’annulation après choix sont couverts par le scénario natif de l’équipement.
+
+Le développement part de `0b475233`. Son run GitHub Pages 49786568887 a terminé en échec. La gestion des troupes et la qualité ont passé. La capture gameplay signale deux anomalies à 1180 px en français et le scénario du paquet attend l’écran de départ du test d’améliorations d’armée. Le dernier déploiement réussi reste `d6dd6078`. Ces deux échecs précèdent l’ajout de Valider. Prochaine action : relever l’état du nouveau run GitHub Pages et reprendre les échecs de qualification s’ils se reproduisent.
+
+La compilation UI et `npm test` passent (977 réussites, 55 cas ignorés, aucun échec). Les parcours natifs passent en français et en anglais, avec la vérification du bouton rouge en portrait et paysage. Le scénario mobile simulé passe sous Chromium et WebKit. La passe qualité complète a exécuté 1 486 tests avec succès. Une passe ciblée sur la version finale passe 92 tests et couvre toutes les branches modifiées de l’adaptateur. Une branche historique de recherche d’armée reste hors de ce sous-ensemble. Les captures françaises sont dans `game-sheet/sac-valider-portrait.png` et `game-sheet/sac-valider-paysage.png` dans le dossier du prototype.

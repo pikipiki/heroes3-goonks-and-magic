@@ -156,6 +156,7 @@ try {
       ).slot,
   )
   await slot(emptySlot).tap()
+  await page.locator('[data-hero-confirm-move]').tap()
   await wait(
     (index) =>
       !goonkMobileState.heroWindow?.picked &&
@@ -170,7 +171,37 @@ try {
   await page.locator('[data-hero-move]').tap()
   await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
   await selectHeroSection('worn')
+  const confirmation = page.locator('[data-hero-confirm-move]')
+  assert(await confirmation.isDisabled())
   await slot(3).tap()
+  assert(await confirmation.isEnabled())
+  assert(
+    await page.evaluate(() => Boolean(goonkMobileState.heroWindow?.picked)),
+  )
+  for (const [label, viewport] of [
+    ['landscape', landscape],
+    ['portrait', portrait],
+  ]) {
+    await page.setViewportSize(viewport)
+    await wait(({ width, height }) => {
+      const app = document.querySelector('#mobile-app')
+      const button = document.querySelector('[data-hero-confirm-move]')
+      const rect = button?.getBoundingClientRect()
+      return (
+        rect &&
+        Math.abs(app.clientWidth - width) < 2 &&
+        Math.abs(app.clientHeight - height) < 2 &&
+        rect.bottom <= height + 1
+      )
+    }, viewport)
+    const bounds = await confirmation.boundingBox()
+    assert(bounds && bounds.height >= 44 && bounds.width >= 44)
+    assert(bounds.x >= 0 && bounds.y >= 0)
+    assert(bounds.x + bounds.width <= viewport.width + 1)
+    assert(bounds.y + bounds.height <= viewport.height + 1)
+    await page.screenshot({ path: `${capturePrefix}-confirm-${label}.png` })
+  }
+  await confirmation.tap()
   await wait(
     () =>
       !goonkMobileState.heroWindow?.picked &&
@@ -182,6 +213,9 @@ try {
   await slot(3).tap()
   await page.locator('[data-hero-move]').tap()
   await wait(() => Boolean(goonkMobileState.heroWindow?.picked))
+  await selectHeroSection('backpack')
+  await slot(emptySlot).tap()
+  assert(await confirmation.isEnabled())
   await page.locator('[data-hero-cancel]').tap()
   await wait(() => !goonkMobileState.heroWindow?.picked)
   assert.equal(await attack(), startingAttack)
