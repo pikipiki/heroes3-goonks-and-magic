@@ -14,17 +14,15 @@ Claude Code, checkout principal `main` au-dessus de `7fee1a81`, sans push. Compt
 
 - Armée en paysage 932×430 (iPhone 14 Pro Max) : la case « Scinder » n’était empilée au-dessus de son libellé que pour les paysages de 420 px de haut au plus. Au-delà, case et libellé restaient côte à côte dans une colonne de 87 px et « Retour » recouvrait la fin du mot. La disposition empilée s’applique désormais à tout paysage. Vérifié en 932×430 (ouverture directe et rotation depuis 430×932), 844×390, 568×320, 1180×820 et 1366×1024.
 
-## Non reproduits
-
-- Guilde des voleurs après fermeture et rotation : la vue se redessine correctement en WebKit 390×844 puis 844×390, ouverte ou fermée. Le scintillement au défilement n’a pas été observé.
+- Guilde des voleurs après verrouillage puis rotation : la capture iPhone montre une application de 430 px de large sur toute la hauteur d’un paysage de 932×430, soit la géométrie produite quand Safari rend au réveil un `visualViewport` carré (430×430) alors que l’orientation et la mise en page sont déjà en paysage. `anchorMobileViewport` gardait ce carré. Une fenêtre visible carrée est désormais réparée par la taille alignée sur l’orientation, et ne sert plus à juger les unités CSS. Le chien de garde de 250 ms réécrivait aussi `inset`, `left`, `top`, `data-orientation` et `data-notch-side` à chaque passage, même sans changement, ce qui invalidait la mise en page de toute l’application pendant le défilement : seules les valeurs modifiées sont écrites. Test `mobile-viewport.dom.test.mjs`. Simulation WebKit (page masquée, rotation 430×932 → 932×430, réaffichage) : vue correcte, plus aucune réécriture de `#mobile-viewport` pendant le défilement. Le vrai Safari iOS reste à vérifier sur l’appareil.
 
 ## Validations
 
-- Vitest : `artifact-swap-return`, `hero-equipment*`, `dialog-presentation-commander`, `creature-presentation-recruit` passent. Hook pré-commit (lint indexé, Prettier, ratchets) passé.
+- Vitest complet avec couverture : 1 493 tests, seuils de 100 % tenus. Hook pré-commit (lint indexé, Prettier, ratchets) passé.
 - Vrai moteur, paquet local, WebKit : échange d’artefact puis « Valider » ferme la barre ; noms du sac entiers en 390×844 et 844×390 ; boutons rouges du commandant et de la salle.
 - Non exécutés : matrice visuelle complète et CI Pages (aucun push).
 
 ## Reste à faire
 
-- Obtenir de Franky la route ou une capture précise pour les trois cas non reproduits.
+- Vérifier sur l’iPhone la guilde après verrouillage et rotation : la simulation navigateur ne reproduit pas les valeurs de Safari au réveil.
 - Pousser sur demande de Franky, avec `Visual-change:` pour les suites touchées (`troop-management`, `town-campaign`).

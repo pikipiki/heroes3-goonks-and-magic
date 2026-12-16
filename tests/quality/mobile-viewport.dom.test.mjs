@@ -265,3 +265,32 @@ it('requests fullscreen on trusted play click and respects standalone/failure gu
   const noFsEnv = makeFakeWindow({ document: { fullscreenEnabled: false } })
   enableFullscreenOnPlay(noFsEnv.fakeWin)
 })
+
+it('repairs a square visual viewport after a wake rotation and writes each size once', () => {
+  const writes = []
+  const style = new Proxy(
+    {},
+    {
+      set(target, name, value) {
+        writes.push(name)
+        target[name] = value
+        return true
+      },
+    },
+  )
+  const root = { style, dataset: {} }
+  const env = makeFakeWindow({
+    probeRect: { width: 430, height: 932 },
+    document: { documentElement: { clientWidth: 932, clientHeight: 430 } },
+    visualViewport: { width: 430, height: 430 },
+    window: { orientation: 90, innerWidth: 932, innerHeight: 430 },
+  })
+  const controller = anchorMobileViewport(root, env.fakeWin)
+  expect([root.style.width, root.style.height]).toEqual(['932px', '430px'])
+  expect(root.dataset.orientation).toBe('landscape')
+  const firstWrites = writes.length
+  env.fakeWin.emit('resize')
+  env.flushRaf()
+  expect(writes).toHaveLength(firstWrites)
+  controller.dispose()
+})

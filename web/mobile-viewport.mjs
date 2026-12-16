@@ -30,6 +30,8 @@ export function isLandscapeOrientation(win=typeof window!=='undefined'?window:nu
  return false;
 }
 
+const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
+
 function editingViewport(browser){
  const active=browser.document?.activeElement;
  return active?.tagName==='TEXTAREA'||(active?.tagName==='INPUT'&&/^(text|search|email|url|tel|password|number)$/.test(active.type||'text'));
@@ -73,7 +75,7 @@ export function anchorMobileViewport(root,win=window){
   let finalWidth=width,finalHeight=height;
   // A correctly oriented visual viewport is the visible area (Safari toolbars
   // can make it shorter than innerHeight). Only repair inverted stale sizes.
-  if((isLandscape&&width<height)||(isPortrait&&width>height)){
+  if((isLandscape&&width<=height)||(isPortrait&&width>=height)){
    const candidates=[[lw,lh],[win.innerWidth,win.innerHeight]];
    const aligned=candidates.find(([w,h])=>w>0&&h>0&&(isLandscape?w>=h:h>=w));
    [finalWidth,finalHeight]=aligned??[height,width];
@@ -85,7 +87,7 @@ export function anchorMobileViewport(root,win=window){
   // Chrome iOS may keep orientation, clientWidth and even innerWidth from
   // portrait while CSS viewport units already describe the painted landscape.
   // Also treat its post-rotation scale below 1 as browser auto-scaling, not pinch.
-  const staleDynamic=isStaleCssViewport(dynamic,dynamicChanged,isLandscape,{width:lw,height:lh},{width,height});
+  const staleDynamic=isStaleCssViewport(dynamic,dynamicChanged,isLandscape,{width:lw,height:lh},Math.abs(width-height)>2?{width,height}:{width:finalWidth,height:finalHeight});
   const cssViewport=dynamic?.width>0&&dynamic.height>0&&!zoomed&&!editing&&!staleDynamic;
   const autoScaled=scale<.99&&viewport?.width>0&&viewport.height>0;
   if(cssViewport){
@@ -119,9 +121,9 @@ export function anchorMobileViewport(root,win=window){
   if(dynamic?.width>0)lastDynamicWidth=dynamic.width;
   lastLayoutWidth=layoutWidth;rotationPending=false;
   if(root.dataset){
-   root.dataset.orientation=isLandscape?'landscape':'portrait';
+   writeData(root,'orientation',isLandscape?'landscape':'portrait');
    const angle=typeof win.orientation==='number'?win.orientation:(win.screen?.orientation?.angle??0);
-   root.dataset.notchSide=!isLandscape?'top':(angle===-90||angle===270||win.screen?.orientation?.type==='landscape-secondary')?'right':'left';
+   writeData(root,'notchSide',!isLandscape?'top':(angle===-90||angle===270||win.screen?.orientation?.type==='landscape-secondary')?'right':'left');
   }
   // pageTop/pageLeft may lag scrollTo(0,0) after an iOS wake. Gameplay has no
   // keyboard panning; anchor its document-space box to the actual scroll origin.
@@ -140,7 +142,7 @@ export function anchorMobileViewport(root,win=window){
     top-=Math.max(0,Math.min(Math.max(0,activeRect.top-8),activeRect.bottom-visibleBottom));
    }
   }
-  const next={position:'absolute',inset:'auto',left:left+'px',top:top+'px',width:finalWidth+'px',height:finalHeight+'px'};
+  const next={position:'absolute',right:'auto',bottom:'auto',left:left+'px',top:top+'px',width:finalWidth+'px',height:finalHeight+'px'};
   for(const [name,value] of Object.entries(next))if(root.style[name]!==value)root.style[name]=value;
  }
  function schedule(){if(disposed||pending)return;pending=true;win.requestAnimationFrame(()=>{pending=false;update();});}
