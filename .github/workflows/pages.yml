@@ -526,31 +526,44 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
             cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
-          node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
-          UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
-          UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
+          failed_checks=()
+          run_check() {
+            local check_name="$1"
+            shift
+            printf 'Checking %s\n' "$check_name"
+            if ! "$@"; then
+              failed_checks+=("$check_name")
+            fi
+          }
+          run_check "startup images" node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
+          run_check "main menu launch in both browsers" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
+          run_check "persistent installation and session recovery on chromium" env UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
+          run_check "persistent installation and session recovery on webkit" env UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
+          run_check "tavern army details on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
+          run_check "tavern army details on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
           mkdir -p "$RUNNER_TEMP/hero-army-details-native"
-          BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
-          BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
-          BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
-          BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
-          BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
-          BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
-          ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
-          ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
-          ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
-          TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
-          TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
-          TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
+          run_check "hero army details on chromium" env BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
+          run_check "hero army details on webkit" env BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
+          run_check "hero spellbook on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
+          run_check "hero spellbook on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
+          run_check "town construction on chromium" env BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
+          run_check "town construction on webkit" env BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
+          run_check "battle target selection on chromium" env BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
+          run_check "battle target selection on webkit" env BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
+          run_check "Adibou animation and recruitment on chromium" env ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
+          run_check "Adibou animation and recruitment on webkit" env ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
+          run_check "town army transfer on chromium" env ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          run_check "town army transfer on webkit" env ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
+          run_check "army upgrades on chromium" env TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
+          run_check "army upgrades on webkit" env TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
+          run_check "troop deployment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
+          run_check "troop deployment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
+          run_check "troop equipment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
+          run_check "troop equipment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
+          if [ "${#failed_checks[@]}" -gt 0 ]; then
+            printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
+            exit 1
+          fi
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
