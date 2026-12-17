@@ -25,6 +25,7 @@
 #include "../../lib/spells/ISpellMechanics.h"
 #include "../../lib/battle/BattleAction.h"
 #include "../../lib/battle/BattleStateInfoForRetreat.h"
+#include "../../lib/era/EraFieldCatapult.h"
 #include "../../lib/battle/CObstacleInstance.h"
 #include "../../lib/StartInfo.h"
 #include "../../lib/CStack.h" // TODO: remove
@@ -142,7 +143,7 @@ void CBattleAI::activeStack(const BattleID & battleID, const CStack * stack )
 
 	auto start = std::chrono::high_resolution_clock::now();
 
-	if(stack->creatureId() == CreatureID::CATAPULT)
+	if(stack->creatureId() == CreatureID::CATAPULT && !era_compat::war_machines::isFieldCatapult(*stack))
 	{
 		cb->battleMakeUnitAction(battleID, useCatapult(battleID, stack));
 		return;

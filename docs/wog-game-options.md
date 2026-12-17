@@ -10,6 +10,9 @@ Dans **Nouvelle partie → Options WoG**, chaque règle propose **Carte / Oui / 
 | Deux constructions par jour | Limite d’une ou deux constructions par ville et par jour ; coûts et prérequis habituels conservés. |
 | Quatrièmes évolutions | Disponibilité de la quatrième variante de niveau7 dans les neuf villes originales. |
 | Huitièmes familles | Disponibilité du huitième rang dans les neuf villes originales. |
+| Premiers secours améliorés | La tente du vainqueur peut ressusciter des créatures dans une pile survivante. Le budget de soins dépend du niveau du héros, du rang de Premiers secours et du chariot de munitions. |
+| Artillerie améliorée | Un héros avec Artillerie et une baliste peut toucher une pile adverse avant le premier tour. Le rang de la compétence augmente les dégâts du tir. |
+| Catapultes en bataille de terrain | Chaque rang de Balistique fournit une catapulte capable de viser les créatures en bataille de terrain. En siège, la catapulte habituelle continue de viser les murs. |
 
 Les deux choix de roster correspondent aux options source300/301. Ils ne retirent pas les créatures des habitations sur la carte, des armées ou des autres factions. Les familles Goonk et la réserve indépendante du Portail d’invocation sont préservées. Les variantes appartenant à d’autres mods ne sont pas supprimées.
 

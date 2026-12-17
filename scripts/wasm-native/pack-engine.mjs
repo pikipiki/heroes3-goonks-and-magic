@@ -5,7 +5,7 @@ import filesystem from 'node:fs'
 const source = 'work/vcmi-wasm/emscripten'
 const archive =
   process.argv[2] ||
-  'outputs/vcmi-wasm-goonk-0.4.314-battle-performance-engine.tar.gz'
+  'outputs/vcmi-wasm-goonk-0.4.315-wog-war-machine-skills-engine.tar.gz'
 const required = [
   'vcmiclient.js',
   'vcmiclient.wasm',

@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../era/EraSourceXpGeometryTriggers.h"
 #include "../era/EraBridgePolicies.h"
+#include "../era/EraFieldCatapult.h"
 #include "../era/EraConfluxPolicies.h"
 #include "../era/EraSourceSplashRange.h"
 #include "CBattleInfoCallback.h"
@@ -807,7 +808,7 @@ bool CBattleInfoCallback::battleCanShoot(const battle::Unit * attacker) const
 
 	if (!attacker)
 		return false;
-	if (attacker->creatureIndex() == CreatureID::CATAPULT) //catapult cannot attack creatures
+	if (attacker->creatureIndex() == CreatureID::CATAPULT && !era_compat::war_machines::isFieldCatapult(*attacker))
 		return false;
 
 	if (!attacker->canShoot())

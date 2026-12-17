@@ -15,6 +15,8 @@
 #include "../era/EraSourceXpGeometryDamage.h"
 #include "../era/EraInterferenceRuntime.h"
 #include "../era/EraOblivionRuntime.h"
+#include "../era/EraOpeningArtillery.h"
+#include "../../lib/era/EraFieldCatapult.h"
 #include "../../lib/era/EraCrystalExperience.h"
 #include "../../lib/era/EraHenchmanModel.h"
 #include "../../lib/era/EraStatusHealthBonuses.h"
@@ -424,6 +426,7 @@ void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 		stackEnchantedTrigger(battle, stack);
 	}
 
+	era_compat::war_machines::fireOpeningArtillery(*gameHandler, battle);
 	castOpeningSpells(battle);
 
 	// it is possible that due to opening spells one side was eliminated -> check for end of battle
@@ -902,7 +905,7 @@ bool BattleFlowProcessor::tryMakeAutomaticActionOfMeleeUnit(const CBattleInfoCal
 bool BattleFlowProcessor::tryMakeAutomaticActionOfCatapult(const CBattleInfoCallback & battle, const CStack * next)
 {
 	const CGHeroInstance * curOwner = battle.battleGetOwnerHero(next);
-	if (next->unitType()->getId() == CreatureID::CATAPULT)
+	if (next->unitType()->getId() == CreatureID::CATAPULT && !era_compat::war_machines::isFieldCatapult(*next))
 	{
 		const auto & attackableBattleHexes = battle.getAttackableWallParts();
 

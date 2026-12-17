@@ -15,6 +15,7 @@
 #include "../era/EraSourceXpRetaliationFrame.h"
 #include "../era/EraBridgePolicies.h"
 #include "../era/EraDefenseReduction.h"
+#include "../era/EraFieldCatapult.h"
 #include "../era/EraEmeraldDamageRange.h"
 #include "../era/EraPersonalHate.h"
 #include "../era/EraSourceHate.h"
@@ -73,7 +74,9 @@ DamageRange DamageCalculator::getBaseDamageSingle() const
 	const std::string cachingStrSiedgeWeapon = "type_SIEGE_WEAPON";
 	static const auto selectorSiedgeWeapon = Selector::type()(BonusType::SIEGE_WEAPON);
 
-	if(info.attacker->hasBonus(selectorSiedgeWeapon, cachingStrSiedgeWeapon) && info.attacker->creatureIndex() != CreatureID::ARROW_TOWERS)
+	if(info.attacker->hasBonus(selectorSiedgeWeapon, cachingStrSiedgeWeapon)
+		&& info.attacker->creatureIndex() != CreatureID::ARROW_TOWERS
+		&& !era_compat::war_machines::isFieldCatapult(*info.attacker))
 	{
 		static const auto bonusSelector =
 			Selector::sourceTypeSel(BonusSource::ARTIFACT).Or(

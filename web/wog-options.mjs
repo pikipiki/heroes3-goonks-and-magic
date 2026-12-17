@@ -36,6 +36,9 @@ const rules = [
   ['Artifacts at each level', 'Artefacts à chaque niveau', 'Heroes receive artifacts for gained levels, using the original separate reward classes for humans and AI.', 'Les héros reçoivent des artefacts pour les niveaux gagnés, avec les classes de récompense d’origine distinctes pour les humains et l’IA.'],
   ['Banners in front of towns', 'Bannières devant les villes', 'Place banners in front of towns of the nine original factions. Their guardians grow over the weeks.', 'Placer des bannières devant les villes des neuf factions d’origine. Leurs gardiens se renforcent au fil des semaines.'],
   ['Roving ambushes', 'Embuscades itinérantes', 'Bands can ambush heroes at eligible sites, once a day per player. Victories on land yield gold.', 'Des bandes peuvent attaquer les héros lors des visites de sites compatibles, une fois par jour et par joueur. Les victoires sur terre rapportent de l’or.'],
+  ['Enhanced First Aid', 'Premiers secours améliorés', 'The First Aid Tent can revive some fallen creatures after a victory.', 'La tente de premiers secours peut ressusciter une partie des créatures tombées après une victoire.'],
+  ['Enhanced Artillery', 'Artillerie améliorée', 'A hero with Artillery can fire the ballista before the first round.', 'Un héros doté d’Artillerie peut tirer à la baliste avant le premier tour.'],
+  ['Field catapults', 'Catapultes en bataille de terrain', 'A hero with Ballistics brings catapults that can shoot at enemy creatures in field battles.', 'Un héros doté de Balistique dispose de catapultes capables de tirer sur les créatures en bataille de terrain.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

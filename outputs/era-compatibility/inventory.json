@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reference": {
     "label": "TUM3.5 supplied source + installed VCMI WoG",
-    "release": "0.4.295",
+    "release": "0.4.313",
     "tumMetadata": {
       "caption": {
         "en_US": "Third Upgrade Mod",
@@ -138198,15 +138198,15 @@
       "implementation": [
         {
           "file": "work/vcmi-wasm/lib/ExtraOptionsInfo.h",
-          "sha256": "a94dd1c5e8e77f544b31d36e864d319242982588ff04042d5bc28c27ceff42cf"
+          "sha256": "09a04de047817dd39d638f3ba1820a262ebdf1e916fc61c5cf776d08215199cd"
         },
         {
           "file": "work/vcmi-wasm/lib/era/EraWogOptions.h",
-          "sha256": "9bd7b0b5e619e6095aa8b093f139068d6f81f3deb02f4918626cc08a00e2324e"
+          "sha256": "1cd5fef59a68ac2af5dde82357249848554611fca7e2554befc920ec41d8baa0"
         },
         {
           "file": "web/wog-options.mjs",
-          "sha256": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0"
+          "sha256": "cf17309749c0c6d535d428e0b8c123493582abb31ee094978f3e33dcd12e5143"
         }
       ],
       "evidence": [

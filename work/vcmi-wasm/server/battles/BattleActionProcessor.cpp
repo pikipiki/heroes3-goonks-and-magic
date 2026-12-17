@@ -16,6 +16,8 @@
 #include "../era/EraDwellingAfterShot.h"
 #include "../era/EraSourceXpNativeRuntime.h"
 #include "../../lib/era/EraSourceXpRetaliationFrame.h"
+#include "../../lib/era/EraFieldCatapult.h"
+#include "../../lib/era/EraWarMachineSkillRules.h"
 #include "../era/EraSourceXpDispel78LegacyLate.h"
 #include "../era/EraSourceDefendRuntime.h"
 #include "../../lib/era/EraExperienceMagicReductionNative.h"
@@ -1986,6 +1988,14 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		if(bat.shot() && !secondary && era_compat::war_machines::isFieldCatapult(*attackerState))
+		{
+			const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());
+			const auto chance = hero ? era_bridge::war_machine_skills::fieldCatapultCriticalChance(
+				hero->level, attackerState->getCount(), def->getCount()) : 0;
+			if(chance > 0 && gameHandler->getRandomGenerator().nextInt(0, 99) < chance)
+				bsa.damageAmount += def->getMaxHealth();
+		}
         rawDamageBeforeDeflection = bsa.damageAmount;
         if(sourceSecondaryCanceled)return; // MF:F0/Efalse occurs after raw damage, before source B/L.
         // Proven source replacement sites cover regular physical hits and

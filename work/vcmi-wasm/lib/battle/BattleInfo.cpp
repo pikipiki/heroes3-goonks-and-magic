@@ -15,6 +15,8 @@
 #include "../era/EraStatusHealth.h"
 #include "../era/EraBattleSlots.h"
 #include "../era/EraHenchmanModel.h"
+#include "../era/EraFieldCatapult.h"
+#include "../era/EraMapRulesModel.h"
 #include <tuple>
 #include "../era/EraStatusHealthBonuses.h"
 #include "../era/EraBridgePolicies.h"
@@ -384,6 +386,32 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 				currentBattle->generateNewStack(currentBattle->nextUnitId(), *i->second, side, i->first, pos);
 			else
 				logMod->warn("Invalid battlefield layout! Failed to find position for unit %d for %s", k, side == BattleSide::ATTACKER ? "attacker" : "defender");
+		}
+	}
+
+	if(!town && layout.tacticsAllowed && era_compat::map_rules::state(*cb)["rules"]["55"].Bool())
+	{
+		for(const auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = heroes[side];
+			const auto rank = hero ? hero->getSecSkillLevel(SecondarySkill::BALLISTICS) : 0;
+			const auto position = layout.warMachines.at(side).at(3);
+			if(rank <= 0 || !position.isValid())
+				continue;
+
+			currentBattle->generateNewStack(currentBattle->nextUnitId(),
+				CStackBasicDescriptor(CreatureID::CATAPULT, rank), side, SlotID::WAR_MACHINES_SLOT, position);
+			auto & stack = *currentBattle->stacks.back();
+			const auto add = [&stack](BonusType type, int value, BonusSubtypeID subtype = BonusSubtypeID())
+			{
+				stack.addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, type, BonusSource::SECONDARY_SKILL,
+					value, era_compat::war_machines::fieldCatapultSource(), subtype));
+			};
+			add(BonusType::CREATURE_DAMAGE, 5, BonusSubtypeID(BonusCustomSubtype::creatureDamageMin));
+			add(BonusType::CREATURE_DAMAGE, 10 + hero->getPrimSkillLevel(PrimarySkill::ATTACK)
+				+ hero->getPrimSkillLevel(PrimarySkill::DEFENSE), BonusSubtypeID(BonusCustomSubtype::creatureDamageMax));
+			add(BonusType::STACK_HEALTH, 250 - CreatureID(CreatureID::CATAPULT).toCreature()->getMaxHealth());
+			add(BonusType::ENEMY_DEFENCE_REDUCTION, 50);
 		}
 	}
 

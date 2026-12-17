@@ -108,6 +108,38 @@ it('applies a rule, waits for the engine and confirms it', () => {
   expect(view.input(0, 1).disabled).toBe(true)
 })
 
+it('offers the three machine skills independently in French and English', () => {
+  const view = mountOptions()
+  const choices = Array(35).fill(-1)
+  const expected = [
+    ['Enhanced First Aid', 'Premiers secours améliorés'],
+    ['Enhanced Artillery', 'Artillerie améliorée'],
+    ['Field catapults', 'Catapultes en bataille de terrain'],
+  ]
+
+  for (const [language, column] of [
+    ['en', 0],
+    ['fr', 1],
+  ]) {
+    localeSession.language = language
+    view.options.update(lobby(choices))
+    for (const [offset, captions] of expected.entries()) {
+      const index = 32 + offset
+      expect(view.input(index, -1).checked).toBe(true)
+      expect(
+        view.input(index, -1).closest('fieldset').querySelector('legend')
+          .textContent,
+      ).toBe(captions[column])
+      view.choose(index, 1)
+      expect(view.command).toHaveBeenLastCalledWith(109, index, 1)
+      const acknowledged = [...choices]
+      acknowledged[index] = 1
+      view.options.observe(lobby(acknowledged))
+      view.options.update(lobby(choices))
+    }
+  }
+})
+
 it('reports an unconfirmed rule after ten seconds, in French', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'

@@ -54,9 +54,11 @@ int main()
     static_assert(static_cast<int>(V::GOONK_WOG_ROGUE_AMBUSH)==940);
     static_assert(static_cast<int>(V::GOONK_ERA_COMMANDER_EXPERIENCE_WORD)==941);
     static_assert(static_cast<int>(V::GOONK_ERA_COMMANDER_CHOICES)==942);
-    static_assert(V::CURRENT==V::GOONK_ERA_COMMANDER_CHOICES);
+    static_assert(static_cast<int>(V::GOONK_WOG_WAR_MACHINE_SKILLS)==943);
+    static_assert(V::CURRENT==V::GOONK_WOG_WAR_MACHINE_SKILLS);
     // Literal historical wire sizes, independent of the production constants.
-    const auto countFor=[](V version){return version>=V::GOONK_WOG_ROGUE_AMBUSH?32u:
+    const auto countFor=[](V version){return version>=V::GOONK_WOG_WAR_MACHINE_SKILLS?35u:
+        version>=V::GOONK_WOG_ROGUE_AMBUSH?32u:
         version>=V::GOONK_WOG_TOWN_BANNERS?31u:
         version>=V::GOONK_WOG_LEVEL_ARTIFACTS?30u:
         version>=V::GOONK_WOG_PERPETUAL_DARKNESS?29u:

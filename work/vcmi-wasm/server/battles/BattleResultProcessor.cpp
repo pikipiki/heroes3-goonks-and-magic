@@ -12,6 +12,8 @@
 #include "../era/EraHenchmanRuntime.h"
 #include "../era/EraConfluxTomeRuntime.h"
 #include "../../lib/bonuses/BonusParameters.h"
+#include "../../lib/era/EraMapRulesModel.h"
+#include "../../lib/era/EraWarMachineSkillRules.h"
 #include "BattleResultProcessor.h"
 #include "../era/EraOblivionRuntime.h"
 #include "../era/EraHorn266Runtime.h"
@@ -355,6 +357,39 @@ void BattleResultProcessor::endBattleConfirm(const CBattleInfoCallback & battle)
  endBattleConfirmPrepared(battle);
 }
 
+static void applyEnhancedFirstAid(CGameHandler & gameHandler, CasualtiesAfterBattle & casualties)
+{
+	const auto * hero = dynamic_cast<const CGHeroInstance *>(casualties.army);
+	if(!hero || !hero->hasArt(ArtifactID::FIRST_AID_TENT, true))
+		return;
+
+	const auto tentSlot = hero->getArtPos(ArtifactID::FIRST_AID_TENT);
+	if(std::any_of(casualties.removedWarMachines.begin(), casualties.removedWarMachines.end(),
+		[tentSlot](const auto & location) { return location.slot == tentSlot; }))
+		return;
+
+	using namespace era_bridge::war_machine_skills;
+	auto & random = gameHandler.getRandomGenerator();
+	const auto budget = firstAidHealthBudget(hero->level, hero->getSecSkillLevel(SecondarySkill::FIRST_AID),
+		hero->hasArt(ArtifactID::AMMO_CART, true), random.nextInt(1, 50));
+	const auto firstSlot = random.nextInt(armySlotCount - 1);
+	for(int offset = 0; offset < armySlotCount; ++offset)
+	{
+		const SlotID slot((firstSlot + offset) % armySlotCount);
+		auto entry = std::find_if(casualties.newStackCounts.begin(), casualties.newStackCounts.end(),
+			[slot](const auto & change) { return change.first.slot == slot; });
+		if(entry == casualties.newStackCounts.end() || casualties.sourceConvertedSlots.count(slot.getNum()) != 0)
+			continue;
+		const auto restored = firstAidRestoredCount(hero->getStackCount(slot), entry->second,
+			hero->getCreature(slot)->getMaxHealth(), budget);
+		if(restored > 0)
+		{
+			entry->second += restored;
+			break;
+		}
+	}
+}
+
 void BattleResultProcessor::endBattleConfirmPrepared(const CBattleInfoCallback & battle)
 {
 	auto battleQuery = std::dynamic_pointer_cast<CBattleQuery>(gameHandler->queries->topQuery(battle.sideToPlayer(BattleSide::ATTACKER)));
@@ -372,6 +407,10 @@ void BattleResultProcessor::endBattleConfirmPrepared(const CBattleInfoCallback &
 	//calculate casualties before deleting battle
 	CasualtiesAfterBattle cab1(battle, BattleSide::ATTACKER);
 	CasualtiesAfterBattle cab2(battle, BattleSide::DEFENDER);
+
+	if(!finishingBattle->isDraw() && battleResult->result == EBattleResult::NORMAL
+		&& era_compat::map_rules::state(gameHandler->gameInfo())["rules"]["204"].Bool())
+		applyEnhancedFirstAid(*gameHandler, finishingBattle->winnerSide == BattleSide::ATTACKER ? cab1 : cab2);
 
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
