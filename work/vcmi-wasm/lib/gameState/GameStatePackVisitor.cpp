@@ -1730,7 +1730,7 @@ void GameStatePackVisitor::visitTemporaryBattleArmyChange(TemporaryBattleArmyCha
 
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
-    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices")||!pack.state.isStruct())
+    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if(pack.system=="mapRules")era_compat::map_rules::applyCreatureRules(gs,pack.state);
     if(pack.system=="eraScripts")era_compat::script_rules::validate(pack.state);

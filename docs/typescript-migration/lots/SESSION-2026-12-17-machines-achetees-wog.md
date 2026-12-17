@@ -1,0 +1,9 @@
+# Niveaux achetés des machines de guerre
+
+Lot gameplay WoG 54, partie classique. Les positions des lots TypeScript sont conservées.
+
+Le niveau de la Baliste, de la Tente de premiers secours et du Chariot de munitions s’achète dans le bâtiment qui fournit la machine équipée. Trois améliorations par ville et par jour. Le niveau du héros plafonne le niveau acheté. La fenêtre indique le niveau et le coût. Le serveur vérifie la ville, le propriétaire et l’instance d’artefact avant de dépenser l’or. Les données persistent dans l’état ERA, avec un niveau initial de 1. Le catalogue et la requête d’achat sont versionnés en 945.
+
+Le moteur raccorde points de vie, dégâts et ralentissement de la baliste, soins et retour de créatures dans une troupe survivante, et récupération plafonnée de mana du chariot. L’IA peut améliorer gratuitement les machines à la ville.
+
+Les 1 506 tests Vitest, la sérialisation des options, dont les versions 944 et 945, les deux exécutables de règles C++ et le lint passent. La couverture des règles d’achat est de 96,30 % des lignes et celle des compétences de 100 %. La compilation WebAssembly incrémentale en natif a réussi sous le garde mémoire. Chromium a vérifié trois achats par ville pour chacune des trois machines, le coût de chaque niveau, la forge classique et les points de vie de base obtenus au niveau 4 en combat. Le paquet est `outputs/vcmi-wasm-goonk-0.4.317-wog-war-machine-upgrades-engine.tar.gz`, SHA-256 `8ee615488b3eff5f64d1dbc90478a575c0574f52db1c23129ab5dbf4a364e7ac`. Le site a été généré puis vérifié dans un dossier isolé. Le vérificateur a comparé 11 281 fichiers natifs octet par octet. La tente a également été vérifiée en portrait. Le lot précédent est déjà sur origin/main. Les modifications locales des prototypes et du workflow Pages sont indépendantes.

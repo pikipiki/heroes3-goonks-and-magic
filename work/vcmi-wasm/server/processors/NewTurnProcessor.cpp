@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraWarMachineUpgradeRuntime.h"
 #include "../../lib/era/EraIncomeRuntime.h"
 #include "../../lib/era/EraMithrilModel.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -883,6 +884,15 @@ void NewTurnProcessor::onNewTurn()
 
 	gameHandler->sendAndApply(n);
 	era_compat::map_rules::onNewDay(*gameHandler);
+	if(era_compat::war_machine_upgrades::enabled(gameHandler->gameInfo()))
+	{
+		for(const auto townId : gameHandler->gameState().getMap().getAllTowns())
+		{
+			const auto * town = gameHandler->gameState().getTown(townId);
+			era_compat::war_machine_upgrades::upgradeForAI(*gameHandler, *town, town->getVisitingHero());
+			era_compat::war_machine_upgrades::upgradeForAI(*gameHandler, *town, town->getGarrisonHero());
+		}
+	}
 
     // Authored original campaign scripts address their exact source objects.
     // TUM's optional random first-day replacement pass would remove those targets.

@@ -556,6 +556,9 @@ struct DLL_LINKAGE BuyArtifact : public CPackForServer
 	}
 	ObjectInstanceID hid;
 	ArtifactID aid;
+	int32_t upgradeLevel = 0;
+	ObjectInstanceID upgradeTown;
+	ArtifactInstanceID upgradeInstance;
 
 	void visitTyped(ICPackVisitor & visitor) override;
 
@@ -564,6 +567,12 @@ struct DLL_LINKAGE BuyArtifact : public CPackForServer
 		h & static_cast<CPackForServer &>(*this);
 		h & hid;
 		h & aid;
+		if(h.hasFeature(Handler::Version::GOONK_WOG_WAR_MACHINE_UPGRADES))
+		{
+			h & upgradeLevel;
+			h & upgradeTown;
+			h & upgradeInstance;
+		}
 	}
 };
 

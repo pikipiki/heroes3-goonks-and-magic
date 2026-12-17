@@ -159,6 +159,21 @@ it('offers the companion only when the engine supports that choice', () => {
   expect(view.command).toHaveBeenLastCalledWith(109, 35, 1)
 })
 
+it('offers purchasable machine levels as an independent engine option', () => {
+  const view = mountOptions()
+  view.options.update(lobby(Array(36).fill(-1)))
+  expect(view.input(36, 1).closest('fieldset').hidden).toBe(true)
+  localeSession.language = 'fr'
+  view.options.update(lobby(Array(37).fill(-1)))
+  const option = view.input(36, 1)
+  expect(option.closest('fieldset').hidden).toBe(false)
+  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
+    'Niveaux des machines de guerre',
+  )
+  view.choose(36, 1)
+  expect(view.command).toHaveBeenLastCalledWith(109, 36, 1)
+})
+
 it('reports an unconfirmed rule after ten seconds, in French', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'

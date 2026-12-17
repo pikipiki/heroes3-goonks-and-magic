@@ -313,6 +313,15 @@ void CCallback::buyArtifact(const CGHeroInstance *hero, ArtifactID aid)
 	sendRequest(pack);
 }
 
+void CCallback::upgradeWarMachine(ObjectInstanceID hero, ArtifactID artifact, ObjectInstanceID town, ArtifactInstanceID instance, int level)
+{
+	BuyArtifact pack(hero, artifact);
+	pack.upgradeLevel = level;
+	pack.upgradeTown = town;
+	pack.upgradeInstance = instance;
+	sendRequest(pack);
+}
+
 void CCallback::trade(const ObjectInstanceID marketId, EMarketMode mode, TradeItemSell id1, TradeItemBuy id2, ui32 val1, const CGHeroInstance * hero)
 {
 	trade(marketId, mode, std::vector(1, id1), std::vector(1, id2), std::vector(1, val1), hero);

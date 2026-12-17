@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
 const archive =
-  'outputs/vcmi-wasm-goonk-0.4.316-wog-hero-companions-engine.tar.gz'
+  'outputs/vcmi-wasm-goonk-0.4.317-wog-war-machine-upgrades-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -12,7 +12,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '95ee304b5b53335c8a8d4c61cd7ddaf4b5a4c94c4fb575b4da8c883022e01e29'
+  '8ee615488b3eff5f64d1dbc90478a575c0574f52db1c23129ab5dbf4a364e7ac'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

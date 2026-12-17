@@ -11,6 +11,42 @@ const esc = (value) =>
         character
       ],
   )
+
+function blacksmithDetails(data) {
+  const machine = esc(data?.unit?.name || 'War machine')
+  const upgrade = data?.upgrade
+  if (!upgrade) {
+    return {
+      machine,
+      description: 'Equip the visiting hero with a war machine.',
+      action: `Buy ${esc(data?.unit?.name || 'war machine')}`,
+      status: data?.alreadyOwned
+        ? 'This hero already owns this war machine.'
+        : 'A visiting hero, a free equipment slot and enough gold are required.',
+    }
+  }
+
+  const french = getLanguage() === 'fr'
+  const level = Number(upgrade.level)
+  let status = french ? 'Or insuffisant.' : 'Not enough gold.'
+  if (!upgrade.qualified)
+    status = french
+      ? `Héros de niveau ${level} requis.`
+      : `Requires a level ${level} hero.`
+  if (upgrade.remaining <= 0)
+    status = french
+      ? 'La forge a atteint sa limite quotidienne.'
+      : 'The blacksmith has reached its daily limit.'
+
+  return {
+    machine,
+    description: french
+      ? `Niveau actuel ${level - 1} · Améliorations disponibles aujourd’hui ${upgrade.remaining}`
+      : `Current level ${level - 1} · Upgrades available today ${upgrade.remaining}`,
+    action: french ? `Passer au niveau ${level}` : `Upgrade to level ${level}`,
+    status,
+  }
+}
 // Native callbacks and visibility rules remain authoritative for purchases and intelligence.
 export function createTownServices({ root, command }) {
   const playArea = root.querySelector('.mobile-play')
@@ -58,9 +94,10 @@ export function createTownServices({ root, command }) {
         `<header><h2>${esc(title)}</h2><button type="button" data-service-back aria-label="Close">✕</button></header>`
       if (kind === 'blacksmith') {
         guildView.deactivate()
+        const { machine, description, action, status } = blacksmithDetails(data)
         renderMarkup(
           panel,
-          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${esc(data?.unit?.name || 'War machine')}"></canvas></div><section class="service-description"><h3>${esc(data?.unit?.name || 'War machine')}</h3><p>Equip the visiting hero with a war machine.</p><div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${data?.alreadyOwned ? 'This hero already owns this war machine.' : 'A visiting hero, a free equipment slot and enough gold are required.'}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>Buy ${esc(data?.unit?.name || 'war machine')}</button><button type="button" data-service-back>← Back</button></footer>`,
+          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3><p>${esc(description)}</p><div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${esc(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button><button type="button" data-service-back>← Back</button></footer>`,
         )
         captureAt = performance.now() + 80
       } else {

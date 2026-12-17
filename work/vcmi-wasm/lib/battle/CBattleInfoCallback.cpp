@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraWarMachineUpgradeModel.h"
 #include "../era/EraSourceXpGeometryTriggers.h"
 #include "../era/EraBridgePolicies.h"
 #include "../era/EraFieldCatapult.h"
@@ -911,6 +912,22 @@ int64_t CBattleInfoCallback::getFirstAidHealValue(const CGHeroInstance * owner, 
 	if(!owner || !target)
 		return 0;
 
+	if(era_compat::war_machine_upgrades::usesUpgrade(owner, ArtifactID::FIRST_AID_TENT))
+	{
+		if(target->unitOwner() != owner->getOwner() || !era_compat::war_machine_upgrades::canHeal(*target))
+			return 0;
+		const auto tents = battleGetStacksIf([&](const CStack * unit)
+		{
+			return unit->alive() && unit->unitOwner() == owner->getOwner()
+				&& era_compat::war_machine_upgrades::isMachine(*unit, CreatureID::FIRST_AID_TENT);
+		});
+		if(tents.empty())
+			return 0;
+		auto state = target->acquireState();
+		int64_t budget = era_compat::war_machine_upgrades::tentBudget(*owner, tents.front()->getCount());
+		return state->heal(budget, EHealLevel::RESURRECT, EHealPower::PERMANENT).healedHealthPoints;
+	}
+
 	int64_t base = owner->valOfBonuses(BonusType::MANUAL_CONTROL, BonusSubtypeID(CreatureID(CreatureID::FIRST_AID_TENT)));
 
 	if(base <= 0)
@@ -1022,6 +1039,26 @@ DamageEstimation CBattleInfoCallback::battleEstimateDamage(const BattleAttackInf
 	RETURN_IF_NOT_BATTLE({});
 
 	DamageEstimation ret = calculateDmgRange(bai);
+	if(bai.shooting && era_compat::war_machine_upgrades::isMachine(*bai.attacker, CreatureID::BALLISTA))
+	{
+		const auto * hero = battleGetFightingHero(bai.attacker->unitSide());
+		if(era_compat::war_machine_upgrades::usesUpgrade(hero, ArtifactID::BALLISTA))
+		{
+			const auto rank = hero->getSecSkillLevel(SecondarySkill::ARTILLERY);
+			const auto level = era_compat::war_machine_upgrades::level(*hero, ArtifactID::BALLISTA);
+			const auto estimateShot = [&](int64_t & damage, int64_t & kills)
+			{
+				damage = era_bridge::war_machine_upgrades::ballistaDamage(damage, rank, level);
+				auto target = bai.defender->acquireState();
+				const auto before = target->getCount();
+				auto dealt = damage;
+				target->damage(dealt);
+				kills = before - target->getCount();
+			};
+			estimateShot(ret.damage.min, ret.kills.min);
+			estimateShot(ret.damage.max, ret.kills.max);
+		}
+	}
 
 	if(retaliationDmg == nullptr)
 		return ret;

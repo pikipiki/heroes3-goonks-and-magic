@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "../../lib/era/EraCreaturePrices.h"
 #include "CCastleInterface.h"
 
@@ -2493,6 +2494,19 @@ CBlacksmithDialog::CBlacksmithDialog(bool possible, CreatureID creMachineID, Art
 	mobileArtifact = aid;
 	mobileCanBuy = possible;
 	mobileHero = hid;
+	mobileGoldCost = aid.toArtifact()->getPrice();
+	const auto * hero = GAME->interface()->cb->getHero(hid);
+	const auto * town = hero ? hero->getVisitedTown() : nullptr;
+	const auto upgrade = town ? era_compat::war_machine_upgrades::offer(*GAME->interface()->cb, *town, *hero, aid)
+		: std::optional<era_compat::war_machine_upgrades::Offer>{};
+	if(upgrade)
+	{
+		mobileCanBuy = upgrade->canUpgrade();
+		mobileGoldCost = upgrade->price;
+		mobileUpgradeLevel = upgrade->nextLevel;
+		mobileUpgradesRemaining = upgrade->remaining;
+		mobileUpgradeQualified = upgrade->heroQualified;
+	}
 
 	auto statusbarBackground = std::make_shared<CPicture>(background->getSurface(), barRect, 8, pos.h - 26);
 	statusbar = CGStatusBar::create(statusbarBackground);
@@ -2516,15 +2530,22 @@ CBlacksmithDialog::CBlacksmithDialog(bool possible, CreatureID creMachineID, Art
 	cancelText.appendTextID("core.genrltxt.596");
 	cancelText.replaceTextID(creature->getNameSingularTextID());
 
-	std::string costString = std::to_string(aid.toEntity(LIBRARY)->getPrice());
+	std::string costString = std::to_string(mobileGoldCost);
 
-	title = std::make_shared<CLabel>(165, 28, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, titleString.toString());
+	const bool french = CGeneralTextHandler::getPreferredLanguage().starts_with("fr");
+	const auto caption = upgrade ? std::string(french ? "Améliorer au niveau " : "Upgrade to level ") + std::to_string(upgrade->nextLevel)
+		: titleString.toString();
+	title = std::make_shared<CLabel>(165, 28, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, caption);
 	costText = std::make_shared<CLabel>(165, 218, FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE, LIBRARY->generaltexth->jktexts[43]);
 	costValue = std::make_shared<CLabel>(165, 292, FONT_MEDIUM, ETextAlignment::CENTER, Colors::WHITE, costString);
-	buy = std::make_shared<CButton>(Point(42, 312), AnimationPath::builtin("IBUY30.DEF"), CButton::tooltip(buyText.toString()), [&](){ close(); }, EShortcut::GLOBAL_ACCEPT);
+	buy = std::make_shared<CButton>(Point(42, 312), AnimationPath::builtin("IBUY30.DEF"), CButton::tooltip(upgrade ? caption : buyText.toString()), [&](){ close(); }, EShortcut::GLOBAL_ACCEPT);
 	cancel = std::make_shared<CButton>(Point(224, 312), AnimationPath::builtin("ICANCEL.DEF"), CButton::tooltip(cancelText.toString()), [&](){ close(); }, EShortcut::GLOBAL_CANCEL);
 
-	if(possible)
+	if(upgrade && mobileCanBuy)
+		buy->addCallback([hid, aid, townId = town->id, quote = *upgrade](){
+			GAME->interface()->cb->upgradeWarMachine(hid, aid, townId, quote.instance, quote.nextLevel);
+		});
+	else if(!upgrade && possible)
 		buy->addCallback([=](){ GAME->interface()->cb->buyArtifact(GAME->interface()->cb->getHero(hid),aid); });
 	else
 		buy->block(true);

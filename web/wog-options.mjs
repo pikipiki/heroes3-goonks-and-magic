@@ -40,6 +40,7 @@ const rules = [
   ['Enhanced Artillery', 'Artillerie améliorée', 'A hero with Artillery can fire the ballista before the first round.', 'Un héros doté d’Artillerie peut tirer à la baliste avant le premier tour.'],
   ['Field catapults', 'Catapultes en bataille de terrain', 'A hero with Ballistics brings catapults that can shoot at enemy creatures in field battles.', 'Un héros doté de Balistique dispose de catapultes capables de tirer sur les créatures en bataille de terrain.'],
   ['Hero companions', 'Compagnons des héros', 'Choose a creature from the hero’s army as a companion. It fights and gains experience on its own.', 'Choisir dans l’armée du héros une créature qui combat séparément et gagne sa propre expérience.'],
+  ['War machine upgrades', 'Niveaux des machines de guerre', 'Buy upgrades for an equipped ballista, First Aid Tent or Ammo Cart at a town that sells it.', 'Acheter des niveaux pour la baliste, la tente ou le chariot équipé dans une ville qui vend cette machine.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

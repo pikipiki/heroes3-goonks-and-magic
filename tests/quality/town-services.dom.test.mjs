@@ -7,12 +7,14 @@ vi.hoisted(() => {
 })
 
 import { createTownServices } from '../../web/town-services.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 afterEach(() => {
   installScreenComponents().dispose()
   document.body.replaceChildren()
   delete window.goonkHeroIconAtlas
+  localeSession.language = 'en'
   vi.restoreAllMocks()
 })
 
@@ -139,4 +141,57 @@ it('releases the service commands on exit and restores the current service on re
   expect(currentBuy).not.toBe(previousBuy)
   currentBuy.click()
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
+})
+
+it('shows the current machine level, price and reasons an upgrade is blocked', () => {
+  const { root } = createPlayRoot()
+  const command = vi.fn()
+  const services = createTownServices({ root, command })
+  const { blacksmith } = smithState
+  for (const [canBuy, remaining, qualified, expected] of [
+    [true, 2, true, 'Current level 2'],
+    [false, 0, true, 'daily limit'],
+    [false, 1, false, 'level 3 hero'],
+    [false, 1, true, 'Not enough gold'],
+  ]) {
+    services.update({
+      ...smithState,
+      blacksmith: {
+        ...blacksmith,
+        canBuy,
+        cost: 1500,
+        upgrade: { level: 3, remaining, qualified },
+      },
+    })
+    const panel = root.querySelector('.town-service')
+    const buy = panel.querySelector('[data-service-buy]')
+    expect(panel.textContent).toContain(expected)
+    expect(panel.querySelector('.service-cost').textContent).toBe('1,500')
+    expect(buy.textContent).toBe('Upgrade to level 3')
+    expect(buy.disabled).toBe(!canBuy)
+    buy.click()
+  }
+  expect(command).toHaveBeenCalledExactlyOnceWith(1)
+})
+
+it('explains the upgrade and the daily limit in French', () => {
+  localeSession.language = 'fr'
+  const { root } = createPlayRoot()
+  const services = createTownServices({ root, command: vi.fn() })
+  services.update({
+    ...smithState,
+    blacksmith: {
+      ...smithState.blacksmith,
+      canBuy: false,
+      upgrade: { level: 4, remaining: 0, qualified: true },
+    },
+  })
+  const panel = root.querySelector('.town-service')
+  expect(panel.textContent).toContain('Niveau actuel 3')
+  expect(panel.querySelector('[data-service-buy]').textContent).toBe(
+    'Passer au niveau 4',
+  )
+  expect(panel.querySelector('[role=status]').textContent).toContain(
+    'limite quotidienne',
+  )
 })

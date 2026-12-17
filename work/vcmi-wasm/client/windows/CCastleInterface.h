@@ -455,6 +455,10 @@ public:
 	CreatureID mobileCreature;
 	ArtifactID mobileArtifact;
 	bool mobileCanBuy;
+	int mobileGoldCost = 0;
+	int mobileUpgradeLevel = 0;
+	int mobileUpgradesRemaining = 0;
+	bool mobileUpgradeQualified = false;
 	ObjectInstanceID mobileHero;
 	Rect mobilePreview() const;
 };

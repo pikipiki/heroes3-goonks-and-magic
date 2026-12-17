@@ -52,6 +52,7 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("204", era_bridge::WogOption::EnhancedFirstAid);
 	choice("201", era_bridge::WogOption::EnhancedArtillery);
 	choice("55", era_bridge::WogOption::FieldCatapults);
+	choice("54", era_bridge::WogOption::WarMachineUpgrades);
 	packet.state["sourceOptions"]["234"].Bool() = firstTurn && configured["sourceOptions"]["234"].Bool();
 	if(packet.state["sourceOptions"]["234"].Bool())
 		packet.state["rules"]["239"].Bool() = false;

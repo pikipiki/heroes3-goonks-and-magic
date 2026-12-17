@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraDragonFly241AdmissionRuntime.h"
 #include "../era/EraSourceExperienceRuntime.h"
@@ -720,6 +721,33 @@ bool BattleActionProcessor::doHealAction(const CBattleInfoCallback & battle, con
 	}
 	else
 	{
+		const auto * hero = battle.battleGetOwnerHero(stack);
+		using namespace era_compat::war_machine_upgrades;
+		if(isMachine(*stack, CreatureID::FIRST_AID_TENT) && usesUpgrade(hero, ArtifactID::FIRST_AID_TENT))
+		{
+			if(destStack->unitOwner() != stack->unitOwner() || !canHeal(*destStack))
+				return false;
+			auto healed = destStack->acquireState();
+			int64_t budget = tentBudget(*hero, stack->getCount());
+			const auto healing = healed->heal(budget, EHealLevel::RESURRECT, EHealPower::PERMANENT);
+			if(healing.healedHealthPoints <= 0)
+				return false;
+			BattleUnitsChanged changes;
+			changes.battleID = battle.getBattle()->getBattleID();
+			auto & change = changes.changedStacks.emplace_back(destStack->unitId(), UnitChanges::EOperation::RESET_STATE);
+			change.healthDelta = healing.healedHealthPoints;
+			healed->save(change.data);
+			gameHandler->sendAndApply(changes);
+			BattleLogMessage log;
+			log.battleID = changes.battleID;
+			auto & line = log.lines.emplace_back();
+			line.appendLocalString(EMetaText::GENERAL_TXT, 414);
+			stack->addNameReplacement(line, false);
+			destStack->addNameReplacement(line, false);
+			line.replaceNumber(static_cast<int>(healing.healedHealthPoints));
+			gameHandler->sendAndApply(log);
+			return true;
+		}
 		const CSpell * spell = healerAbility->subtype.as<SpellID>().toSpell();
 		spells::BattleCast parameters(&battle, stack, spells::Mode::SPELL_LIKE_ATTACK, spell); //We can heal infinitely by first aid tent
 		auto dest = battle::Destination(destStack, target.at(0).hexValue);
@@ -1405,6 +1433,23 @@ void BattleActionProcessor::makeAttack(const CBattleInfoCallback & battle, const
 
 	gameHandler->sendAndApply(bat);
 
+	if(bat.shot() && defender && defender->alive() && !bat.bsa.empty() && bat.bsa.front().damageAmount > 0
+		&& era_compat::war_machine_upgrades::isMachine(*attacker, CreatureID::BALLISTA)
+		&& era_compat::war_machine_upgrades::usesUpgrade(ownerHero, ArtifactID::BALLISTA))
+	{
+		const auto rank = ownerHero->getSecSkillLevel(SecondarySkill::ARTILLERY);
+		const auto speed = static_cast<int32_t>(defender->getMovementRange());
+		const auto reduction = std::min<int32_t>(rank, speed - 1);
+		if(reduction > 0)
+		{
+			SetStackEffect slow;
+			slow.battleID = bat.battleID;
+			slow.toAdd.emplace_back(defender->unitId(), std::vector<Bonus>{
+				Bonus(BonusDuration::ONE_BATTLE, BonusType::STACKS_SPEED, BonusSource::OTHER, -reduction, BonusSourceID())});
+			gameHandler->sendAndApply(slow);
+		}
+	}
+
     if(petrification && !ranged)
     {
         petrification->collect(*gameHandler, battle, attacker, bat, defender);
@@ -1988,6 +2033,14 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		if(bat.shot() && era_compat::war_machine_upgrades::isMachine(*attackerState, CreatureID::BALLISTA))
+		{
+			const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());
+			if(era_compat::war_machine_upgrades::usesUpgrade(hero, ArtifactID::BALLISTA))
+				bsa.damageAmount = era_bridge::war_machine_upgrades::ballistaDamage(bsa.damageAmount,
+					hero->getSecSkillLevel(SecondarySkill::ARTILLERY),
+					era_compat::war_machine_upgrades::level(*hero, ArtifactID::BALLISTA));
+		}
 		if(bat.shot() && !secondary && era_compat::war_machines::isFieldCatapult(*attackerState))
 		{
 			const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());

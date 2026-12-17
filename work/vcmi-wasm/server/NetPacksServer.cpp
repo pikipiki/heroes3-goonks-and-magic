@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "era/EraWarMachineUpgradeRuntime.h"
 #include "ServerNetPackVisitors.h"
 
 #include "CGameHandler.h"
@@ -278,7 +279,9 @@ void ApplyGhNetPackVisitor::visitBuyArtifact(BuyArtifact & pack)
 {
 	gh.throwIfWrongOwner(connection, &pack, pack.hid);
 	gh.throwIfPlayerNotActive(connection, &pack);
-	result = gh.buyArtifact(pack.hid, pack.aid);
+	result = pack.upgradeLevel != 0
+		? era_compat::war_machine_upgrades::buyUpgrade(gh, pack)
+		: gh.buyArtifact(pack.hid, pack.aid);
 }
 
 void ApplyGhNetPackVisitor::visitTradeOnMarketplace(TradeOnMarketplace & pack)

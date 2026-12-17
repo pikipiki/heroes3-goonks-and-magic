@@ -8,6 +8,8 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraWarMachineUpgradeModel.h"
+#include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/era/EraSourceXpGeometryState.h"
 #include "../era/EraSourceDefendRuntime.h"
 #include "../era/EraSourceXpAdmissionRuntime.h"
@@ -445,6 +447,29 @@ bool BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 	bnr.battleID = battle.getBattle()->getBattleID();
 	logGlobal->debug("Next round starts");
 	gameHandler->sendAndApply(bnr);
+	if(!isFirstRound)
+	{
+		using namespace era_compat::war_machine_upgrades;
+		const auto * liveBattle = gameHandler->gameState().getBattle(bnr.battleID);
+		for(const auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+		{
+			const auto * hero = battle.battleGetFightingHero(side);
+			if(!usesUpgrade(hero, ArtifactID::AMMO_CART))
+				continue;
+			const auto carts = battle.battleGetStacksIf([&](const CStack * unit)
+			{
+				return unit->alive() && unit->unitSide() == side && isMachine(*unit, CreatureID::AMMO_CART);
+			});
+			const auto cap = std::min(liveBattle->getSide(side).initialMana, hero->manaLimit());
+			if(carts.empty() || hero->mana >= cap)
+				continue;
+			SetMana restored;
+			restored.hid = hero->id;
+			restored.val = hero->mana + std::min(cap - hero->mana, level(*hero, ArtifactID::AMMO_CART));
+			restored.mode = ChangeValueMode::ABSOLUTE;
+			gameHandler->sendAndApply(restored);
+		}
+	}
     if(isFirstRound)era_compat_server::initializePrimordialMoves(*gameHandler,battle,0);
 
 	// operate on copy - removing obstacles will invalidate iterator on 'battle' container
@@ -934,9 +959,12 @@ bool BattleFlowProcessor::tryMakeAutomaticActionOfFirstAidTent(const CBattleInfo
 	const CGHeroInstance * curOwner = battle.battleGetOwnerHero(next);
 	if (next->unitType()->getId() == CreatureID::FIRST_AID_TENT)
 	{
-		TStacks possibleStacks = battle.battleGetStacksIf([&next](const CStack * s)
+		const auto enhanced = era_compat::war_machine_upgrades::isMachine(*next, CreatureID::FIRST_AID_TENT)
+			&& era_compat::war_machine_upgrades::usesUpgrade(curOwner, ArtifactID::FIRST_AID_TENT);
+		TStacks possibleStacks = battle.battleGetStacksIf([&](const CStack * s)
 		{
-			return s->unitOwner() == next->unitOwner() && s->canBeHealed();
+			return s->unitOwner() == next->unitOwner()
+				&& (enhanced ? era_compat::war_machine_upgrades::canHeal(*s) : s->canBeHealed());
 		});
 
 		if (possibleStacks.empty())
@@ -947,8 +975,12 @@ bool BattleFlowProcessor::tryMakeAutomaticActionOfFirstAidTent(const CBattleInfo
 
 		if (!curOwner || !gameHandler->randomizer->rollCombatAbility(curOwner->id, curOwner->valOfBonuses(BonusType::MANUAL_CONTROL, BonusSubtypeID(CreatureID(CreatureID::FIRST_AID_TENT)))))
 		{
-			RandomGeneratorUtil::randomShuffle(possibleStacks, gameHandler->getRandomGenerator());
-			const CStack * toBeHealed = possibleStacks.front();
+			if(!enhanced)
+				RandomGeneratorUtil::randomShuffle(possibleStacks, gameHandler->getRandomGenerator());
+			const CStack * toBeHealed = enhanced ? *std::ranges::max_element(possibleStacks, {}, [](const CStack * stack)
+			{
+				return stack->getTotalHealth() - stack->getAvailableHealth();
+			}) : possibleStacks.front();
 
 			BattleAction heal;
 			heal.actionType = EActionType::STACK_HEAL;

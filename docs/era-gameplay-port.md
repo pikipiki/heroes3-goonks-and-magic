@@ -1057,3 +1057,21 @@ La sauvegarde939 ajoute le registre des armées temporaires ; les31 choix WoG re
 Les essais natifs contrôlent le combat en portrait tactile, le choix du compagnon en paysage, la souris sur ordinateur, la reprise d’une ancienne sauvegarde, la victoire et la défaite. Ils vérifient la création puis la libération unique de l’armée et la reprise de la visite seulement si le héros a survécu. Les tests de progression vérifient que les choix natifs précèdent la reprise du script. La suite antérieure de compagnons, règles WoG et mithril est rejouée ; les rapports historiques conservent leurs moteurs d’origine et reçoivent un rapprochement explicite des nouvelles sources.
 
 Cette infrastructure prépare la règle127 ; elle n’active pas encore ses chances, dates, messages, récompenses et formations d’origine. La formation HE:T générale reste également hors de cette admission. Les références statiques de127 sont consignées dans `tests/fixtures/era-gameplay/map-rogue-ambush-reference.json` ; elles ne constituent ni une exécution de l’original ni une preuve REA. Preuve native : `scripts/era-bridge/gameplay/temporary-battle-armies-native-validation.json`. Le portage global des quatre priorités et l’admission des profils complets séparés restent en cours.
+
+### Niveaux achetés des machines de guerre — option WoG 54
+
+Dans **Nouvelle partie → Options WoG**, activez **Niveaux des machines de
+guerre**. Le héros en visite doit avoir la machine équipée. La forge
+améliore la machine qu’elle vend et le parc à balistes du Bastion améliore la baliste. Chaque ville permet trois achats par jour et le
+niveau du héros limite celui de la machine.
+
+Le niveau augmente les points de vie de base des trois machines. Les bonus
+de spécialité du héros s’appliquent à cette base. La baliste gagne en
+dégâts et ralentit sa cible selon le rang d’Artillerie. La tente améliore les
+soins et peut ramener des créatures dans une troupe survivante. Le chariot
+rend un point de mana par niveau à chaque nouveau round après le premier, dans
+la limite des points de mana du début du combat et du maximum du héros.
+
+Cette entrée couvre l’achat des niveaux et leurs effets pour les trois
+machines équipées. Les réglages de retrait des machines, l’info-bulle étendue
+de leurs artefacts et la variante de catapulte de ce script restent hors périmètre.

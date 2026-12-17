@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "BattleAI.h"
 #include "BattleEvaluator.h"
 #include "BattleExchangeVariant.h"
@@ -82,7 +83,28 @@ void CBattleAI::initBattleInterface(std::shared_ptr<Environment> ENV, std::share
 
 BattleAction CBattleAI::useHealingTent(const BattleID & battleID, const CStack *stack)
 {
-	auto healingTargets = cb->getBattle(battleID)->battleGetStacks(CBattleInfoEssentials::ONLY_MINE);
+	const auto battle = cb->getBattle(battleID);
+	auto healingTargets = battle->battleGetStacks(CBattleInfoEssentials::ONLY_MINE);
+	using namespace era_compat::war_machine_upgrades;
+	const bool enhanced = isMachine(*stack, CreatureID::FIRST_AID_TENT)
+		&& usesUpgrade(battle->battleGetOwnerHero(stack), ArtifactID::FIRST_AID_TENT);
+	if(enhanced)
+	{
+		const CStack * bestTarget = nullptr;
+		int64_t bestMissing = 0;
+		for(const auto * target : healingTargets)
+		{
+			if(!canHeal(*target))
+				continue;
+			const auto missing = target->getTotalHealth() - target->getAvailableHealth();
+			if(missing > bestMissing)
+			{
+				bestMissing = missing;
+				bestTarget = target;
+			}
+		}
+		return bestTarget ? BattleAction::makeHeal(stack, bestTarget) : BattleAction::makeDefend(stack);
+	}
 	std::map<int, const CStack*> woundHpToStack;
 	for(const auto * stack : healingTargets)
 	{

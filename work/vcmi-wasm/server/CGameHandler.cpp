@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "era/EraWarMachineUpgradeRuntime.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
 #include "../lib/era/EraCampaignExperienceWord.h"
@@ -1071,6 +1072,8 @@ bool CGameHandler::moveHeroImpl(ObjectInstanceID hid, int3 dst, EMovementMode mo
 	// should be called if hero changes tile but before applying TryMoveHero package
 	auto leaveTile = [&]()
 	{
+		if(const auto * town = h->getVisitedTown(); town && town->getVisitingHero() == h)
+			era_compat::war_machine_upgrades::upgradeForAI(*this, *town, h);
 		for(const auto & objID : gameState().getMap().getTile(h->visitablePos()).visitableObjects)
 			gameState().getObjInstance(objID)->onHeroLeave(*this, h);
 

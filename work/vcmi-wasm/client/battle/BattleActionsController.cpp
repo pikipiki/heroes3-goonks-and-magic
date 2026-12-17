@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "BattleActionsController.h"
 
 #include "BattleFieldController.h"
@@ -868,7 +869,9 @@ bool BattleActionsController::actionIsLegal(PossiblePlayerBattleAction action, c
 			return owner.siegeController && owner.siegeController->isAttackableByCatapult(targetHex);
 
 		case PossiblePlayerBattleAction::HEAL:
-			return targetStack && targetStackOwned && targetStack->canBeHealed();
+			return targetStack && targetStackOwned
+				&& (era_compat::war_machine_upgrades::usesUpgrade(owner.currentHero(), ArtifactID::FIRST_AID_TENT)
+					? era_compat::war_machine_upgrades::canHeal(*targetStack) : targetStack->canBeHealed());
 	}
 
 	assert(0);

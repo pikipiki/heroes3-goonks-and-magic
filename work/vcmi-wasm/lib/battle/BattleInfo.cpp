@@ -29,6 +29,7 @@
 #include "bonuses/Updaters.h"
 #include "../CStack.h"
 #include "../callback/IGameInfoCallback.h"
+#include "../era/EraWarMachineUpgradeModel.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/building/TownFortifications.h"
 #include "../filesystem/Filesystem.h"
@@ -345,7 +346,19 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 			CreatureID cre = warMachineArt->getType()->getWarMachine();
 
 			if(cre != CreatureID::NONE)
+			{
 				currentBattle->generateNewStack(currentBattle->nextUnitId(), CStackBasicDescriptor(cre, 1), side, SlotID::WAR_MACHINES_SLOT, hex);
+				const auto artifact = warMachineArt->getType()->getId();
+				const auto machine = era_compat::war_machine_upgrades::machineForArtifact(artifact);
+				if(machine && era_compat::war_machine_upgrades::enabled(*cb))
+				{
+					const auto level = era_compat::war_machine_upgrades::level(*cb, *heroes[side], artifact);
+					const auto health = era_bridge::war_machine_upgrades::health(*machine, level);
+					for(const auto limit : {BonusValueType::INDEPENDENT_MIN, BonusValueType::INDEPENDENT_MAX})
+						currentBattle->stacks.back()->addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE,
+							BonusType::STACK_HEALTH, BonusSource::OTHER, health, BonusSourceID(), BonusSubtypeID(), limit));
+				}
+			}
 		}
 	};
 

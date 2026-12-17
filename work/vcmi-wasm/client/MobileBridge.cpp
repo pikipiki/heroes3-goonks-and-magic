@@ -1465,10 +1465,16 @@ void publishMobileState(){
   n["mode"].String()="dialog";n["dialogKind"].String()="blacksmith";
   auto & data=n["blacksmith"];
   data["unit"]=creature(smith->mobileCreature.toCreature(),1);
-  data["cost"].Integer()=smith->mobileArtifact.toArtifact()->getPrice();
+  data["cost"].Integer()=smith->mobileGoldCost;
   data["canBuy"].Bool()=p&&p->makingTurn&&smith->mobileCanBuy;
   const auto hero=p?dynamic_cast<const CGHeroInstance*>(p->cb->getObj(smith->mobileHero)):nullptr;
   data["alreadyOwned"].Bool()=hero&&hero->hasArt(smith->mobileArtifact);
+  if(smith->mobileUpgradeLevel>0){
+   auto & upgrade=data["upgrade"];
+   upgrade["level"].Integer()=smith->mobileUpgradeLevel;
+   upgrade["remaining"].Integer()=smith->mobileUpgradesRemaining;
+   upgrade["qualified"].Bool()=smith->mobileUpgradeQualified;
+  }
   data["preview"]=rect(smith->mobilePreview());
  }
  else if(const auto guild=ENGINE->windows().topWindow<CThievesGuildWindow>();guild&&p){
