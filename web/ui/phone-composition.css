@@ -221,6 +221,11 @@
  }
 }
 @layer ui-composition {
+ @container goonk-viewport (orientation:landscape) and (max-height:240px){
+  #mobile-viewport #mobile-app[data-ui-map-rail=true]>.mobile-calendar:not([hidden]){gap:0;padding:2px 4px}
+ }
+}
+@layer ui-composition {
  @container goonk-viewport (orientation:landscape){
   #mobile-app[data-mode=town][data-ui-purchase=true]:not([data-sheet])>.mobile-top:has(>.mobile-calendar:not([hidden])){grid-template-columns:48px minmax(0,1fr) minmax(112px,auto)}
   #mobile-app[data-mode=town][data-ui-purchase=true]:not([data-sheet])>.mobile-top>.mobile-calendar:not([hidden]){display:flex;grid-area:1/3;min-height:var(--ui-touch)}

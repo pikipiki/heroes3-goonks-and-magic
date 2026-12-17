@@ -172,6 +172,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 5
         run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/weekly-context-rail-e2e.mjs
+      - name: Verify the map rail fits short landscapes
+        if: matrix.suite == 'quality'
+        timeout-minutes: 5
+        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 6
