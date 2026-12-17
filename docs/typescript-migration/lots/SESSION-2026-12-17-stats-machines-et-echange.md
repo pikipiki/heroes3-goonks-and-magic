@@ -10,4 +10,4 @@ La compilation WebAssembly incrémentale passe sans Docker sous le garde mémoir
 
 Les 1 512 tests Vitest passent et les 253 modules soumis au seuil atteignent 100 %. Le lint complet, le lint indexé et le format passent. Le test DOM des deux affichages a été rejoué après regroupement des scénarios.
 
-Prochaine action. Publier sur GitHub Pages lorsque le propriétaire donne son accord sur ce lot, puis vérifier le moteur servi. La déclaration visuelle du commit vise `hero-exchange-split`.
+Le propriétaire a donné son accord permanent pour publier les lots vérifiés de Heroes Goonk sur GitHub Pages. Cette consigne figure dans `AGENTS.md`. Le lot d’interface est validé localement au commit `ad793d5c`, avec la déclaration visuelle `hero-exchange-split`. Pousser le lot et la consigne ensemble, puis vérifier le workflow et le moteur servi.
