@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -8,7 +9,7 @@ test('native Mithril dwelling prices use source MA:L, preserve stocks and retain
  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-dwelling-levels-native-validation.json'));
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[flag],false);
- for(const[file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const part of proof.upstreamReference.fragments)assert.equal(sha(part.text),part.sha256);
  const cfg=proof.upstreamReference.swordsmanOverride;assert.equal(sha(cfg.text),cfg.sha256);assert.match(cfg.text,/^Level=0/m);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);

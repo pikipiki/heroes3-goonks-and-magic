@@ -1,7 +1,7 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 test('rule113 is pinned to original table transitions and explicitly scoped native extensions',()=>{
  const r=JSON.parse(fs.readFileSync('tests/fixtures/era-gameplay/creature-prices-reference.json'));
  assert.equal(r.source.sha256,'94db153050a700920454bc4e3a16eeae4e74d8c7b2aa85299abaa51633256c63');assert.equal(r.originalRuntimeObserved,false);assert.equal(r.reaEvidence,false);
@@ -12,7 +12,7 @@ test('rule113 is pinned to original table transitions and explicitly scoped nati
 test('native map-local prices survive player turns, payments, saves and explicit choices',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/creature-prices-native-validation.json'));
  for(const key of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved'])assert.equal(p[key],false);
- for(const [file,hash] of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);assert.equal(p.serialization.saveVersion,933);assert.equal(p.serialization.choiceCount,26);
  const rows=p.reports.calendar.scenarios;assert.equal(rows.length,9);assert.deepEqual(rows.map(s=>s.humanGold),[129,129,128,128,128,128,64,128,128]);assert.deepEqual(rows.map(s=>s.precedingAiGold),[0,129,64,64,64,64,64,64,64]);
  for(const report of Object.values(p.reports)){assert.equal(report.passed,true);assert.deepEqual(report.errors,[]);assert.equal(report.engineSha256,p.engineSha256);assert(report.scenarios.every(s=>s.mithril===37&&s.fightValue===123456));}

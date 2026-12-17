@@ -1,7 +1,7 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 const read=file=>JSON.parse(fs.readFileSync(file));
 test('source126 pins the shared artifact selector, real gained-level hooks and original automatic equipment boundaries',()=>{
  const r=read('tests/fixtures/era-gameplay/map-level-artifacts-reference.json');assert.equal(r.originalRuntimeObserved,false);assert.equal(r.reaEvidence,false);
@@ -12,7 +12,7 @@ test('source126 pins the shared artifact selector, real gained-level hooks and o
 });
 test('native level artifacts preserve skill choices, pages, assembly, old games and deferred object rewards with touch or mouse',()=>{
  const p=read('scripts/era-bridge/gameplay/map-level-artifacts-native-validation.json');for(const key of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved'])assert.equal(p[key],false);
- for(const [file,sha]of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);assert.equal(p.serialization.saveVersion,937);assert.equal(p.serialization.choiceCount,30);assert.equal(p.serialization.newJsonSystem,'artifactGrants');assert.deepEqual(p.linuxSanitizers.sanitizers,['address','undefined']);assert.equal(p.linuxSanitizers.exitCode,0);
  for(const report of Object.values(p.reports)){assert(report.passed);assert.equal(report.engineSha256,p.engineSha256);assert.deepEqual(report.errors,[]);assert(report.scenarios.length);}
  assert(p.reports.on.scenarios[0].enabled);assert.equal(p.reports.off.scenarios[0].enabled,false);assert(p.reports.inheritOn.scenarios[0].enabled);assert.equal(p.reports.inheritOff.scenarios[0].enabled,false);

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -8,7 +9,7 @@ test('native WoG130 builds once, preserves initial stock/quota and excludes ever
  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/map-grails-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
- for(const [file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const fragment of proof.upstreamReference.fragments)assert.equal(sha(fragment.text),fragment.sha256);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.nativeBuild.warMachinesAdmitted,false);
  const {touchPortrait,touchLandscape,desktopMouse}=proof.reports;

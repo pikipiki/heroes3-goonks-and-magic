@@ -5,6 +5,15 @@ import path from 'node:path';
 import {inventoryErm, bindEvents, sha256} from '../scripts/era-bridge/compatibility/erm-inventory.mjs';
 import {inventoryArtifacts} from '../scripts/era-bridge/compatibility/build.mjs';
 import {buildCompatibilityInventory} from '../scripts/era-bridge/compatibility/inventory.mjs';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
+
+test('historical WoG bindings accept only the recorded source transition',()=>{
+  const file='work/vcmi-wasm/lib/serializer/ESerializationVersion.h';
+  assert.doesNotThrow(()=>assertNativeSourceBindings({
+    [file]:'39a7a073e77a6e02e5d5ac44a84d61d5d09f846972b012aadcd85a2a759a8eee',
+  }));
+  assert.throws(()=>assertNativeSourceBindings({[file]:'0'.repeat(64)}), {code:'ERR_ASSERTION'});
+});
 
 test('ERM inventory ignores prose, comments and fake commands inside multiline caret strings',()=>{
   const source=['ZVSE2','; !?FU(FakeComment);','// !?FU(FakeComment2);','!#VRv1:S1;',

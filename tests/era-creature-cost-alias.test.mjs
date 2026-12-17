@@ -1,9 +1,9 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 const read=file=>JSON.parse(fs.readFileSync(file));
-const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+
 test('Original MA:C7 aliases signed FightValue through the identified expanded roster relocation',()=>{
  const r=read('tests/fixtures/era-gameplay/creature-cost-alias-reference.json');
  assert.equal(r.originalEraRuntimeValidated,false);assert.match(r.contract.resource7,/MA:F FightValue/);
@@ -15,7 +15,7 @@ test('Original MA:C7 aliases signed FightValue through the identified expanded r
 test('Native C7/F reads preserve signed words, independent Mithril costs and continuation compatibility',()=>{
  const p=read('scripts/era-bridge/gameplay/creature-cost-alias-native-validation.json');
  for(const key of ['activation','completeRules','profilesAdmitted'])assert.equal(p[key],false);
- for(const [file,hash] of Object.entries(p.sourceBindings))assert.equal(sha(file),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.linuxSanitizers.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);
  const rows=p.reports.matrix.scenarios;assert.equal(rows.length,4);
  for(const row of rows){assert.equal(row.sourceC7,row.signedFightValue);assert.equal(row.sourceF,row.signedFightValue);assert.equal(row.independentNativeFightValue,row.signedFightValue);assert.equal(row.independentNativeMithrilCost,37);assert.deepEqual(row.sourceResourceCosts,[1,2,3,4,5,6,127]);assert(row.pendingNativeSaveReload&&row.completedNativeSaveReload);assert.equal(row.saveVersion,932);}

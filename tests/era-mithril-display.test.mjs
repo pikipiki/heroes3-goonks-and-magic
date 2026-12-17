@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +14,7 @@ test('native Mithril information is frozen, read-only, localized and available w
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-display-native-validation.json'));
  const sha=b=>createHash('sha256').update(b).digest('hex');
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(p[flag],false);
- for(const [file,hash]of Object.entries(p.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  for(const f of p.upstreamReference.sourceFragments)assert.equal(sha(f.text),f.sha256);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.linuxSanitizers.exitCode,0);assert.equal(p.serialization.saveVersion,925);assert.equal(p.serialization.choiceCount,22);
  assert.equal(p.sourceAudit.trackedFilesChecked,3009);assert.deepEqual(p.sourceAudit.mismatches,[]);

@@ -1,7 +1,7 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 
 test('source119 uses original tile marks and direct artifact records, excluding assembly placeholders',()=>{
  const d=JSON.parse(fs.readFileSync('tests/fixtures/era-gameplay/map-double-artifacts-reference.json'));
@@ -18,7 +18,7 @@ test('source119 uses original tile marks and direct artifact records, excluding 
 test('native artifact pickups preserve duplicates, guards, combinations, full bags, AI turns and old saves',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/map-double-artifacts-native-validation.json'));
  for(const key of ['activation','completeRules','profilesAdmitted'])assert.equal(p[key],false);
- for(const [file,hash] of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(p.serialization.saveVersion,929);assert.equal(p.serialization.choiceCount,25);
  for(const report of Object.values(p.reports)){

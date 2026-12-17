@@ -1,0 +1,224 @@
+{
+  "docs/era-gameplay-port.md": {
+    "current": "2a534f88035e708c191ba1161a4c080013ae9d1938cd67c6f5a486a58197f20f",
+    "previous": [
+      "daf2b4746a3d6a9b4e6d0ada857e6e5b7a74dac1091378e6e906fd64ba299a86"
+    ]
+  },
+  "tests/era-campaign-random-ranges.test.mjs": {
+    "current": "a35a31af90ab0db8fc9c31f185f0abefd794684397ec7df7c7047372140c176d",
+    "previous": [
+      "f791fbfba8e275410c9822700d96a9c9d51df9d2b5b70e0bd6bdb883184ce3e9"
+    ]
+  },
+  "tests/era-campaign-string-locals.test.mjs": {
+    "current": "ff0d96f4d781bd00dae89c97fea058017958cd9b332286cfdf3c8bef1dcf201e",
+    "previous": [
+      "744fadb9c3b9c7a0f6ff3f398ceb47ea75dcd699e3cf637459ed53c5112e3689"
+    ]
+  },
+  "tests/era-campaign-string-receivers.test.mjs": {
+    "current": "9bcd1f1c60826f5f6cc52474fe629bd0cecee24345fcf7d374ad3188522f9bb4",
+    "previous": [
+      "68121184ac8a32faeee5dfdc47fb4f31b182af22177393d302160961dd3c25a2"
+    ]
+  },
+  "tests/era-creature-cost-alias.test.mjs": {
+    "current": "9235f6b2cae59944b9539128803aba65a81aa8c56cef9f681d1703ed82ee1c40",
+    "previous": [
+      "4414b0611780703cc6cfa495b3b58d7fcce439319de7f1a2ff0b98eb68594044"
+    ]
+  },
+  "tests/era-creature-prices.test.mjs": {
+    "current": "efc5ae1f34f001f224955751bae4b28dabf5c0c4b952adf83739fec7558976ce",
+    "previous": [
+      "26184eb1cdd291917a2891be7f3d8a6baf0169e2d6a5cbdcff6234d672dea4c2"
+    ]
+  },
+  "tests/era-henchmen-signed-experience.test.mjs": {
+    "current": "ab36ba8c6740952c65dc65cc7983cd55e9ed24f80e646dfa448e4ba003832604",
+    "previous": [
+      "b73f1ccdeed1713246d360951a52224625d2efbc74baa8d224819c25ede1326a"
+    ]
+  },
+  "tests/era-map-darkness.test.mjs": {
+    "current": "9d976484e0015d06d08b5e2c3d65a3c2c3c7983d7dfc25537f8be68855bb1073",
+    "previous": [
+      "61b2412ef2281826ad17612fc0e0df8f6ab2371d496ab1caf4f7016eb92fd285"
+    ]
+  },
+  "tests/era-map-double-artifacts.test.mjs": {
+    "current": "5dacc89b8488829681509d0ae788f760a848eb9760ca41360490aa00e2841ae2",
+    "previous": [
+      "71c0a2691f7927a806fa5426f9a1a9256be7e3a7713e03e676a29e0a120d2e3f"
+    ]
+  },
+  "tests/era-map-eighth-upgrades.test.mjs": {
+    "current": "4eb8263f05f15f9a1931382bceda4f7034adc3029e5d21d92b5835035d191d90",
+    "previous": [
+      "7e1b798d255fc860659f05add11ceb030b1fd134238620f48924bfbd88dc92c4"
+    ]
+  },
+  "tests/era-map-extra-dwellings.test.mjs": {
+    "current": "7804186293758d6f548ac6871fae74f19bf5100b1b78c72289a53bdd537cfb85",
+    "previous": [
+      "32283b22e5a17ae21edc2be7a473cea2dd274234fbb017bafd135df5e4a93ae8"
+    ]
+  },
+  "tests/era-map-fortless.test.mjs": {
+    "current": "726f455457c661d00fb75333a991651975098c8709fd3354b57dd284f448a792",
+    "previous": [
+      "36c986217460602ee1f9226ecfbcd0dfcb46a46def2dd430e1b509d02ca2dabb"
+    ]
+  },
+  "tests/era-map-grounded-fliers.test.mjs": {
+    "current": "293fbca27d60f4d2a0f1e47ed8b6f2b763b1c6a43ca19b5b4cbae9e2f7960a7d",
+    "previous": [
+      "19e1e7c8733ec6c9d12b6a866332d07a0193c87c87e4e599a01fe1301ea99426"
+    ]
+  },
+  "tests/era-map-inverted-speeds.test.mjs": {
+    "current": "640e1e96e4c173fd6429e9b7973dba387db3e75e72e14448e63697dbc341d220",
+    "previous": [
+      "06a4bf4c8b950ee63c10237df028a9511a0d0c1311d64cbb7248dc58a58a791e"
+    ]
+  },
+  "tests/era-map-level-artifacts.test.mjs": {
+    "current": "2f3eb077272908170cf1138f5e6592236d4db7ff3aafd0cc58ab947b7ba4c0ab",
+    "previous": [
+      "ae7b86beb431fd864714800890f51ecb20a09ac1f7671f02357973c465a508dc"
+    ]
+  },
+  "tests/era-map-no-shooting.test.mjs": {
+    "current": "2f33b7fa1c4a8ccaba32ad82c09b05c2d1aba1345464541653b34ee2fe0ab80f",
+    "previous": [
+      "0df1ad10252ad716f25f90a90e7fa8de1e4d2df867565bf889615303c8bcb9a5"
+    ]
+  },
+  "tests/era-mithril-display.test.mjs": {
+    "current": "e071867656164839807780d4967cf3126b91513941a6fa180b06955da6d29969",
+    "previous": [
+      "5e4fdd375f7f754fd6e65509608e79bb82741265724f8a559184930e88478378"
+    ]
+  },
+  "tests/era-mithril-dwelling-levels.test.mjs": {
+    "current": "a255a9091de2ff695b4d4d82e56ef9626c208860133d62d96c2032e9f7d23e8b",
+    "previous": [
+      "22037b2d528171aa4ae8cd04b2023dc2cf3a39505fb7b247971a4421a8f02d35"
+    ]
+  },
+  "tests/era-mithril-income.test.mjs": {
+    "current": "7a6a91f4e594fcd6c8b6af9ae4d94f7070f5b4a22ba6c02fe4fd89ed649c7885",
+    "previous": [
+      "cb3eaaff5812f47a589a83fff438e16efea108bdbc6cb6dafe983b5e964ea9f6"
+    ]
+  },
+  "tests/era-mithril-live-levels.test.mjs": {
+    "current": "5116f7031c1fbc4dd9029bf515c866927721bd54e824c409c2cc3f3602073f76",
+    "previous": [
+      "65f99d638347c1e3c445a680dc727bb39e4750321ed375ee314a5fade509323a"
+    ]
+  },
+  "tests/era-mithril-mine-tiles.test.mjs": {
+    "current": "e1999cddf07a13cd05ae03a52a5fc9118e4e4fafffaa7375458233d1dc4d5349",
+    "previous": [
+      "03c8f28d64de048021b374a3ddc8c95fda22ac078b1b4024bfc756d5873606a4"
+    ]
+  },
+  "tests/era-mithril-replacement.test.mjs": {
+    "current": "eaef43cb8d81975ed2df587044e2670c4c9f526b9b5bf1273ac4dfc232cce2bd",
+    "previous": [
+      "9d9d8ba08c89807052a8787100b98a8ab592dfc916d9c9af88dfc505b535d8ba"
+    ]
+  },
+  "tests/era-mithril-site-tiles.test.mjs": {
+    "current": "598542e244f6006614f956bfe40b278169d25ea5c3902133017aa1ed72168dea",
+    "previous": [
+      "b30d1d186abc129f053ff8fca149d3e24a6fed632703584eb958ef4e23750ccf"
+    ]
+  },
+  "tests/era-mithril-weekly.test.mjs": {
+    "current": "4688ecc67bbbaa21b662850c526c3e15c901f83edd1bc27420f82f39caaa1bf4",
+    "previous": [
+      "5d2d89f66c125cdba6ba84fa5a3bc9c4ba55da6ac7f92e3b06ef26d14944c40d"
+    ]
+  },
+  "tests/era-tile-properties.test.mjs": {
+    "current": "c6b2ccdbdefdf3c2be369a2b954cdb1bbc801631468e12ee737ffc4b352b8ac7",
+    "previous": [
+      "f0cfe93733cfa128e0dc06d8d427b08cf967675e028d47bd158c524f71a1c9df"
+    ]
+  },
+  "tests/era-town-banners.test.mjs": {
+    "current": "b79dff1147d9df7028bb5db1d3f2293866204fb763dd3026c46cbc62eea8d5a8",
+    "previous": [
+      "cc38e1da858e3b5501fd48e415e1d635fbf5cd34d6cf248c760d04ff745c1220"
+    ]
+  },
+  "tests/native/EraWogOptionsSerialization.test.cpp": {
+    "current": "6d2d70fa3aa1417ce48741f86b410df9764134b3009dba5bb24ccf3665bd9375",
+    "previous": [
+      "81e82d46971ea5162afe56c37925019bdbafa74c845c974267931bb8a380fa86"
+    ]
+  },
+  "web/wog-options.mjs": {
+    "current": "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
+    "previous": [
+      "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a"
+    ]
+  },
+  "work/vcmi-wasm/client/MobileBridge.cpp": {
+    "current": "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
+    "previous": [
+      "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651"
+    ]
+  },
+  "work/vcmi-wasm/client/windows/CCastleInterface.cpp": {
+    "current": "202bc9addbacd172aa2ff11f04d29fba19a507a8d2c958a376e60d21ec8ca6bf",
+    "previous": [
+      "35c067b21dc66c637bdc763e3341bfaba0580df329b5a943f9096355b655648d"
+    ]
+  },
+  "work/vcmi-wasm/lib/ExtraOptionsInfo.h": {
+    "current": "3c3c94cf2a6054e8118c35fbf9917d340296ac8b631c698921e1eecd68992534",
+    "previous": [
+      "43e69eacd76016b7a088db2bf5f8dee1333fb40850898689741bd54ab1dcf464"
+    ]
+  },
+  "work/vcmi-wasm/lib/era/EraWogOptions.h": {
+    "current": "75f88711c9737be0f8b93f12aa3ae05c5f582a10cc9df5cf2cd7839beabeaa29",
+    "previous": [
+      "4d740eaaaa08e04f6c9b8909dce62128c0985b6ca3797511ff6868c393289b78"
+    ]
+  },
+  "work/vcmi-wasm/lib/gameState/GameStatePackVisitor.cpp": {
+    "current": "9764f3398786497e5b584005c29a157f1f43a59394024d1e1f71ead5bae57e58",
+    "previous": [
+      "9a9c53d3c3df37efbd7d7cbd859e62dbfcdd12f7626398dd08c93bd5a2d8b57a"
+    ]
+  },
+  "work/vcmi-wasm/lib/serializer/ESerializationVersion.h": {
+    "current": "f1800b5983a101fd757dbc034f2bc96360c5c09e7ba626d244afd819f035a5eb",
+    "previous": [
+      "39a7a073e77a6e02e5d5ac44a84d61d5d09f846972b012aadcd85a2a759a8eee"
+    ]
+  },
+  "work/vcmi-wasm/server/CGameHandler.cpp": {
+    "current": "34dc87d41edef67e92b6ae181359d3f3a7c2e44ff2db71cf4d763cf98bdbdc51",
+    "previous": [
+      "0bb74a7a6d81d9f0321f0501e33c035af0721da51465fec0c3aa95f6b79d4476"
+    ]
+  },
+  "work/vcmi-wasm/server/era/EraMapRulesRuntime.h": {
+    "current": "0442173a68373a290b31e72c36019cd79bb58c26642c7968715891a840136f82",
+    "previous": [
+      "c5d5706fcddf9312e543ed82bd535128797a145cfc977953aa4bb84a3bacd922"
+    ]
+  },
+  "work/vcmi-wasm/server/processors/NewTurnProcessor.cpp": {
+    "current": "d82867ec62daef3c530a9bf1156ec05468a7dbafe2b679b82d51f202f5245183",
+    "previous": [
+      "080ddfb28485573f0647dbebdd7acac01a77f3652478de5455df4f03578cfb3a"
+    ]
+  }
+}

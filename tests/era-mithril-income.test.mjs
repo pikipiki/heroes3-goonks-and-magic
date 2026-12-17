@@ -1,9 +1,9 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 const read=file=>JSON.parse(fs.readFileSync(file));
-const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+
 test('Mithril income reference distinguishes bounded original evidence and observed native rounding',()=>{
  const reference=read('tests/fixtures/era-gameplay/mithril-income-order-reference.json');
  assert.equal(reference.reportSha256,'e2d77c9c4c946cffcb1e24d822baf8d576e473349ae3b46172fe9bc0af2e386f');
@@ -15,7 +15,7 @@ test('Mithril income reference distinguishes bounded original evidence and obser
 test('Native income aggregates before handicap and preserves raw grants, saves and accessible choices',()=>{
  const proof=read('scripts/era-bridge/gameplay/mithril-income-native-validation.json');
  for(const key of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[key],false);
- for(const [file,hash] of Object.entries(proof.sourceBindings))assert.equal(sha(file),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);assert.deepEqual(proof.sourceAudit.mismatches,[]);
  assert.equal(proof.serialization.saveVersion,931);assert.equal(proof.serialization.newSerializedCppFields,false);
  const matrix=proof.reports.touchLandscape.scenarios,find=name=>matrix.find(row=>row.name===name);

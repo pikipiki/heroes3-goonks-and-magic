@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -31,7 +32,7 @@ test('native monthly visits persist choices, preserve old saves and reward only 
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/map-monthly-visits-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
  const compatibility=proof.sourceCompatibility;
- for(const [file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),compatibility?.sourceBindings[file]||hash,file);
+ assertNativeSourceBindings({...proof.sourceBindings,...compatibility?.sourceBindings});
  if(compatibility){assert.deepEqual(Object.keys(compatibility.sourceBindings),['work/vcmi-wasm/client/MobileBridge.cpp']);assert.equal(compatibility.nativeBuild.exitCode,0);assert.equal(compatibility.report.scenarios.length,2);assert.notEqual(compatibility.engineSha256,proof.engineSha256);}
  for(const fragment of proof.upstreamReference.fragments)assert.equal(sha(fragment.text),fragment.sha256);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.nativeBuild.warMachinesAdmitted,false);

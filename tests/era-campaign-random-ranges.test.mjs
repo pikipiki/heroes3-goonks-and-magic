@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -44,7 +45,7 @@ test('native explicit random ranges survive checkpoint replay and suspended save
  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/era3-random-ranges-native-validation.json'));
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[flag],false);
- for(const[file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const source of proof.upstreamReference.sources)for(const fragment of source.fragments)assert.equal(sha(fragment.text),fragment.sha256);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);assert(proof.linuxSanitizers.regressions.every(r=>r.exitCode===0));
  assert.equal(proof.sourceAudit.trackedFilesChecked,3004);assert.deepEqual(proof.sourceAudit.mismatches,[]);

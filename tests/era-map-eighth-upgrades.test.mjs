@@ -1,7 +1,7 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 test('source125 pins global timing, nine pairs and signed experience consumers without admitting full profiles',()=>{
  const r=JSON.parse(fs.readFileSync('tests/fixtures/era-gameplay/map-eighth-upgrades-reference.json'));
  assert.equal(r.source.sha256,'94db153050a700920454bc4e3a16eeae4e74d8c7b2aa85299abaa51633256c63');assert.equal(r.originalRuntimeObserved,false);assert.equal(r.reaEvidence,false);
@@ -12,7 +12,7 @@ test('source125 pins global timing, nine pairs and signed experience consumers w
 test('native eighth upgrades retain slots, signed words, payments and saved choices on touch and mouse',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/map-eighth-upgrades-native-validation.json'));
  for(const key of ['activation','completeRules','profilesAdmitted','originalRuntimeObserved'])assert.equal(p[key],false);
- for(const [file,hash] of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);assert.equal(p.serialization.saveVersion,934);assert.equal(p.serialization.choiceCount,27);
  for(const report of Object.values(p.reports)){assert.equal(report.passed,true);assert.deepEqual(report.errors,[]);assert.equal(report.engineSha256,p.engineSha256);const s=report.scenarios[0];for(const flag of ['dayOneUnchanged','slotsNotMerged','pendingNativeSaveReload','completedNativeSaveReload','noReplay','aiHero','pooledHero'])assert.equal(s[flag],true,flag);}
  const first=p.reports['final-first'].scenarios[0],second=p.reports['final-second'].scenarios[0];assert(first.active&&second.active);assert.equal(first.day2[0].key,'wake-of-gods.level8units:supremeArchangel');assert.equal(second.day2[0].key,'wake-of-gods.level8units:ghostBehemoth');assert.equal(second.day2[1].key,'wake-of-gods.level8units:hellHydra');assert.equal(second.day2[2].key,'wake-of-gods.level8units:sacredPhoenix');

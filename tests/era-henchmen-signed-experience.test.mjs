@@ -1,14 +1,14 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 import {signedExperienceProgram} from '../work/browser-tests/wog-henchmen-signed-experience-cases.mjs';
 
 test('signed companion rewards follow native source arithmetic and survive saves on mobile and desktop',()=>{
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/henchmen-signed-experience-native-validation.json'));
- const sha=b=>createHash('sha256').update(b).digest('hex');
+
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[flag],false);
- for(const [file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.nativeBuild.command,'ninja -j32 html5');assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);
  assert.equal(proof.sourceAudit.trackedFilesChecked,3004);assert.deepEqual(proof.sourceAudit.mismatches,[]);
  assert.equal(proof.servedEngineSha256,proof.engineSha256);assert.equal(proof.serialization.saveVersion,922);assert.equal(proof.serialization.choiceCount,19);

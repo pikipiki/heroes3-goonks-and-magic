@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,7 +21,7 @@ test('native WoG112 uses live map attributes while retaining later edits, terrai
  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/map-inverted-speeds-native-validation.json'));
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[flag],false);
- for(const[file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const part of proof.upstreamReference.fragments)assert.equal(sha(part.text),part.sha256);
  assert.equal(proof.upstreamReference.rule,112);assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);
  assert.equal(proof.sourceAudit.trackedFilesChecked,3004);assert.deepEqual(proof.sourceAudit.mismatches,[]);

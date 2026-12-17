@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -17,7 +18,7 @@ test('native receiver cells preserve caller names and text choices across touch,
  const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/era3-string-receivers-native-validation.json'));
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(proof[flag],false);
- for(const[file,hash]of Object.entries(proof.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const f of proof.upstreamReference.fragments)assert.equal(sha(f.text),f.sha256);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.linuxSanitizers.exitCode,0);assert(proof.linuxSanitizers.regressions.every(r=>r.exitCode===0));
  assert.equal(proof.sourceAudit.trackedFilesChecked,3004);assert.deepEqual(proof.sourceAudit.mismatches,[]);

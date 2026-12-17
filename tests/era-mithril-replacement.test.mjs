@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +14,7 @@ test('native mithril replacement preserves gold, source namespaces and saves on 
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-replacement-native-validation.json'));
  const sha=b=>createHash('sha256').update(b).digest('hex');
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(p[flag],false);
- for(const [file,hash]of Object.entries(p.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  for(const f of p.upstreamReference.sourceFragments)assert.equal(sha(f.text),f.sha256);
  const binary=p.upstreamReference.binaryReference;assert.equal(sha(fs.readFileSync(binary.file)),binary.sha256);assert(binary.staticOnly);assert.equal(binary.runtimeExecuted,false);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.linuxSanitizers.exitCode,0);assert.equal(p.serialization.saveVersion,924);assert.equal(p.serialization.choiceCount,21);

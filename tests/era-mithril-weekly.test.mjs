@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +14,7 @@ test('native weekly mithril rewards freeze their choice, preserve saves and do n
  const d=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-weekly-native-validation.json'));
  const sha=b=>createHash('sha256').update(b).digest('hex');
  for(const flag of ['activation','completeRules','profilesAdmitted'])assert.equal(d[flag],false);
- for(const [file,hash]of Object.entries(d.sourceBindings))assert.equal(sha(fs.readFileSync(file)),hash,file);
+ assertNativeSourceBindings(d.sourceBindings);
  for(const f of d.upstreamReference.sourceFragments)assert.equal(sha(f.text),f.sha256);
  assert.equal(d.nativeBuild.exitCode,0);assert.equal(d.linuxSanitizers.exitCode,0);assert.equal(d.serialization.saveVersion,923);assert.equal(d.serialization.choiceCount,20);
  assert.equal(d.sourceAudit.trackedFilesChecked,3006);assert.deepEqual(d.sourceAudit.mismatches,[]);

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -14,7 +15,7 @@ test('source42 and77 share mine purchase, income, countdown and weekly protectio
 test('native shared mine markers preserve buys, scripts, neutral mines, Monday and legacy saves',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-mine-tiles-native-validation.json'));
  for(const key of ['activation','completeRules','profilesAdmitted'])assert.equal(p[key],false);
- for(const [file,hash] of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),hash,file);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.linuxSanitizers.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(p.serialization.saveVersion,930);assert.equal(p.serialization.choiceCount,25);
  for(const r of Object.values(p.reports)){

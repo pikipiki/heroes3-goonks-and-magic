@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -14,7 +15,7 @@ test('source42 distinguishes purchase marks, nonzero mills and exact N2 universi
 test('native site markers preserve options, learning, stock, denied purchases and legacy conversions',()=>{
  const p=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/mithril-site-tiles-native-validation.json'));
  for(const k of ['activation','completeRules','profilesAdmitted'])assert.equal(p[k],false);
- for(const [f,h] of Object.entries(p.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(f)).digest('hex'),h,f);
+ assertNativeSourceBindings(p.sourceBindings);
  assert.equal(p.nativeBuild.exitCode,0);assert.equal(p.linuxSanitizers.exitCode,0);assert.deepEqual(p.sourceAudit.mismatches,[]);
  assert.equal(p.serialization.saveVersion,931);assert.equal(p.serialization.choiceCount,25);
  for(const r of Object.values(p.reports)){
