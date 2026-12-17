@@ -444,6 +444,13 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
    await openNativeAccordion(page,'.wog-options',{mouse:desktop});await input.locator('..').scrollIntoViewIfNeeded();await input.locator('..')[desktop?'click':'tap']();
    await wait(value=>goonkMobileState.wogOptions[24]===value,doubleArtifactChoice);
   }
+  if(Number.isInteger(options.companionChoice)){
+   const choice=page.locator(`input[data-wog-option="35"][value="${options.companionChoice}"]`).locator('..');
+   await openNativeAccordion(page,'.wog-options',{mouse:desktop});
+   await choice.scrollIntoViewIfNeeded();
+   await choice[desktop?'click':'tap']();
+   await wait(value=>goonkMobileState.wogOptions[35]===value,options.companionChoice);
+  }
   if(difficulty!==undefined){await command(25,difficulty);await wait(value=>goonkMobileState.difficulty===value,difficulty);}
   if(classic)await command(22);
   else if(desktop)await page.locator('[data-ui=begin]').click();
@@ -495,6 +502,13 @@ async function resolve(){
 }
 
 try{
+ if(process.env.CASES==='companion-lobby'){
+  const {testCompanionLobby}=await import('./wog-companion-lobby-cases.mjs');
+  await testCompanionLobby({
+   boot,page:()=>page,wait,state,sheet,startBattle,resolve,command,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:812})],
+  });
+ }
  if(process.env.CASES==='commander-battle-checkpoint'){
   const {runCommanderBattleCheckpoint}=await import('./wog-commander-words-cases.mjs');
   await runCommanderBattleCheckpoint({boot,state,command,wait,approachEnemy,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:955})});

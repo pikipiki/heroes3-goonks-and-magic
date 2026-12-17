@@ -21,7 +21,7 @@
     "work/browser-tests/lobby-income-e2e.mjs": "5c6f3c86bf0cf79895971d44b1dc87fbfddf0fd34eda8748d934083cf0841a63",
     "work/browser-tests/lobby-visual-e2e.mjs": "9e80de4c779084d5772ceef04f4ce55e268fdab1d050e3f838d420441eb72d7c",
     "work/browser-tests/native-ui-actions.mjs": "01d7ce13668520252cb39a7b5f76733517823cf72658c469ec8d3298a55f6ee6",
-    "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
+    "work/browser-tests/wog-henchmen-native-e2e.mjs": "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
     "work/browser-tests/wog-income-ai-cases.mjs": "03ad16bed359d8a07ca4b36d96d02c924b7ae9dd2aebdcab447f27251da3b16c",
     "work/browser-tests/wog-map-monthly-visits-cases.mjs": "330ae184f3da99da5e7b116e83aef308ad4f746bcfe4d3043e85357a62452ee1",
     "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": "d770e44e1784eae9a99010308c65941b5ddc3c3143967d665a9ed20dc8a290ed",

@@ -118,10 +118,11 @@ enum class ESerializationVersion : int32_t
     GOONK_ERA_COMMANDER_EXPERIENCE_WORD, // original commander XP and hero baseline
     GOONK_ERA_COMMANDER_CHOICES, // saved commander choices without replaying the acquired level
     GOONK_WOG_WAR_MACHINE_SKILLS,
+    GOONK_WOG_HENCHMEN_OPTION,
 
 	RELEASE_170 = HOTA_MAP_STACK_COUNT,
 
-	CURRENT = GOONK_WOG_WAR_MACHINE_SKILLS,
+	CURRENT = GOONK_WOG_HENCHMEN_OPTION,
 };
 
 static_assert(ESerializationVersion::MINIMAL <= ESerializationVersion::CURRENT, "Invalid serialization version definition!");

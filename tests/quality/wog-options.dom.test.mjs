@@ -140,6 +140,25 @@ it('offers the three machine skills independently in French and English', () => 
   }
 })
 
+it('offers the companion only when the engine supports that choice', () => {
+  const view = mountOptions()
+  view.options.update(lobby(Array(35).fill(-1)))
+  expect(view.input(35, 1).closest('fieldset').hidden).toBe(true)
+  view.options.update(lobby(Array(36).fill(-1)))
+  expect(
+    view.input(35, 1).closest('fieldset').querySelector('legend').textContent,
+  ).toBe('Hero companions')
+  localeSession.language = 'fr'
+  view.options.update(lobby(Array(36).fill(-1)))
+  const option = view.input(35, 1)
+  expect(option.closest('fieldset').hidden).toBe(false)
+  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
+    'Compagnons des héros',
+  )
+  view.choose(35, 1)
+  expect(view.command).toHaveBeenLastCalledWith(109, 35, 1)
+})
+
 it('reports an unconfirmed rule after ten seconds, in French', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'

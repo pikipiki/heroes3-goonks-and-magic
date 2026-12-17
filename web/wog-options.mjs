@@ -39,6 +39,7 @@ const rules = [
   ['Enhanced First Aid', 'Premiers secours améliorés', 'The First Aid Tent can revive some fallen creatures after a victory.', 'La tente de premiers secours peut ressusciter une partie des créatures tombées après une victoire.'],
   ['Enhanced Artillery', 'Artillerie améliorée', 'A hero with Artillery can fire the ballista before the first round.', 'Un héros doté d’Artillerie peut tirer à la baliste avant le premier tour.'],
   ['Field catapults', 'Catapultes en bataille de terrain', 'A hero with Ballistics brings catapults that can shoot at enemy creatures in field battles.', 'Un héros doté de Balistique dispose de catapultes capables de tirer sur les créatures en bataille de terrain.'],
+  ['Hero companions', 'Compagnons des héros', 'Choose a creature from the hero’s army as a companion. It fights and gains experience on its own.', 'Choisir dans l’armée du héros une créature qui combat séparément et gagne sa propre expérience.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

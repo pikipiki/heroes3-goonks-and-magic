@@ -10,7 +10,7 @@
     "work/vcmi-wasm/server/era/EraHenchmanRuntime.h": "0419705343e94ee3cf57be35c5328936661ca6c8cfcd467c75858d7cbd273d84",
     "work/vcmi-wasm/lib/era/EraHenchmanRules.h": "e4616e788b8a0e8cc73c3125b5d34c90ca86c90995b4116f63d04e1864bf42c9",
     "tests/native/EraHenchmanRules.test.cpp": "457f76e0d348bfe88a83bbf54ca30b9dbf5d79c68b80a5cd4dc43cd737f73dc6",
-    "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
+    "work/browser-tests/wog-henchmen-native-e2e.mjs": "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
     "work/browser-tests/wog-henchmen-ai-no-actor-cases.mjs": "8f855197e9d00a04b08c41d03db4856fbdcc97c4290fe0a614d3c956eb50b0a3",
     "tests/era-henchmen-ai-no-actor.test.mjs": "18070ef820362aaca8b08a8fc6184ea718589c35b1d073fac0aae7e9824a8507"
   },
