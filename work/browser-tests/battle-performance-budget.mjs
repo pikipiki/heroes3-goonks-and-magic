@@ -3,6 +3,8 @@ export const battleBudget = {
   slowFrameRatio: 0.05,
   longFrames: 4,
   p95: 67,
+  openingLongFrames: 24,
+  openingMax: 500,
 }
 
 export function frameStatistics(frames) {

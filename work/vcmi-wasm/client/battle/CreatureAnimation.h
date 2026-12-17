@@ -104,8 +104,8 @@ private:
 	/// animation will be played once and the reset to idling
 	bool once;
 
-	size_t warmGroup = 0;
-	size_t warmFrame = 0;
+	std::array<size_t, 2> warmGroup = {};
+	std::array<size_t, 2> warmFrame = {};
 	static uint32_t lateFrameLoads;
 
 	void endAnimation();
@@ -157,7 +157,7 @@ public:
 	bool isMoving() const;
 	bool isShooting() const;
 
-	bool warmNextFrame();
+	bool warmNextFrame(bool facingRight);
 	uint64_t frameSignature(const ColorRGBA & effectColor, uint8_t transparency, bool facingRight) const;
 	static uint32_t takeLateFrameLoads();
 };

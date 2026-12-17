@@ -388,11 +388,24 @@ uint64_t BattleStacksController::isolatedStackSignature(const CStack * stack) co
 
 bool BattleStacksController::warmAnimations(std::chrono::microseconds budget)
 {
+	if(!currentAnimations.empty())
+		return allAnimationsWarm;
 	const auto deadline = std::chrono::steady_clock::now() + budget;
-	for(auto & entry : stackAnimation)
-		while(entry.second->warmNextFrame())
-			if(std::chrono::steady_clock::now() >= deadline)
+	bool loaded = false;
+	for(const bool facingSide : {true, false})
+		for(auto & [unitId, animation] : stackAnimation)
+		{
+			const auto facing = stackFacingRight.find(unitId);
+			const bool right = facing == stackFacingRight.end() || facing->second;
+			while(!loaded || std::chrono::steady_clock::now() < deadline)
+			{
+				if(!animation->warmNextFrame(facingSide ? right : !right))
+					break;
+				loaded = true;
+			}
+			if(loaded && std::chrono::steady_clock::now() >= deadline)
 				return allAnimationsWarm = false;
+		}
 	return allAnimationsWarm = true;
 }
 
@@ -405,7 +418,7 @@ void BattleStacksController::tick(uint32_t msPassed)
 {
 	updateHoveredStacks();
 	updateBattleAnimations(msPassed);
-	warmAnimations(currentAnimations.empty() ? std::chrono::milliseconds(8) : std::chrono::milliseconds(2));
+	warmAnimations(std::chrono::milliseconds(4));
 }
 
 void BattleStacksController::initializeBattleAnimations()

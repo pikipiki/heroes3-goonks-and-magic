@@ -100,6 +100,9 @@ async function openBattle() {
   await wait(() => goonkMobileState.turn)
   await page.evaluate(() => Module._vcmiMobilePointer(433, 281, 4))
   await wait(() => goonkMobileState.hasPath)
+  const session = await page.context().newCDPSession(page)
+  await session.send('Emulation.setCPUThrottlingRate', { rate: throttling })
+  await startRecorder()
   await command(2)
   await wait(() => goonkMobileState.mode === 'battle')
   await command(15)
@@ -132,13 +135,7 @@ async function startRecorder() {
   })
 }
 
-async function playAutomaticBattle() {
-  await command(44, 1)
-  await wait(
-    () => goonkMobileState.mode !== 'battle' || goonkMobileState.round >= 4,
-    undefined,
-    180000,
-  )
+async function stopRecorder() {
   return page.evaluate(() => {
     const record = window.goonkBattleRecord
     record.stopped = true
@@ -148,6 +145,27 @@ async function playAutomaticBattle() {
       seconds: (performance.now() - record.started) / 1000,
     }
   })
+}
+
+async function waitForWarmAnimations() {
+  await page.waitForFunction(
+    () => {
+      Module._vcmiMobilePerformanceCounters()
+      return window.goonkPerformanceCounters?.animationsWarm === true
+    },
+    undefined,
+    { timeout: 120000, polling: 250 },
+  )
+}
+
+async function playAutomaticBattle() {
+  await command(44, 1)
+  await wait(
+    () => goonkMobileState.mode !== 'battle' || goonkMobileState.round >= 4,
+    undefined,
+    180000,
+  )
+  return stopRecorder()
 }
 
 try {
@@ -169,17 +187,9 @@ try {
     'true',
     'The guard measures the portrait battle used on phones',
   )
-  await wait(
-    () => {
-      Module._vcmiMobilePerformanceCounters()
-      return window.goonkPerformanceCounters?.animationsWarm === true
-    },
-    undefined,
-    60000,
-  )
+  await waitForWarmAnimations()
+  const opening = frameStatistics((await stopRecorder()).frames)
   await readCounters()
-  const session = await page.context().newCDPSession(page)
-  await session.send('Emulation.setCPUThrottlingRate', { rate: throttling })
   await startRecorder()
   const run = await playAutomaticBattle()
   const counters = await readCounters()
@@ -190,6 +200,7 @@ try {
     seconds: run.seconds,
     statesPerSecond: run.states / run.seconds,
     ...frameStatistics(run.frames),
+    opening,
   }
   if (reportPath)
     filesystem.writeFileSync(reportPath, JSON.stringify(report, null, 2))
@@ -206,6 +217,14 @@ try {
   )
   assert(report.longFrames <= battleBudget.longFrames, 'Few frames over 100 ms')
   assert(report.p95 <= battleBudget.p95, '95 % of frames within budget')
+  assert(
+    opening.longFrames <= battleBudget.openingLongFrames,
+    'The battle opening spreads its preparation over several frames',
+  )
+  assert(
+    opening.max <= battleBudget.openingMax,
+    'No long freeze while the battle opens',
+  )
   assert.deepEqual(errors, [])
   console.log('PASS battle performance budget')
 } finally {

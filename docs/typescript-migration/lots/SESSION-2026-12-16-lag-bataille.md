@@ -73,6 +73,14 @@ Calibrage sur Mac M4 Pro, Chromium de Playwright, trois passages par moteur :
 - `node scripts/check-cpp-comments.mjs check` réussi.
 - Cartes `.vmap` 000 à 004 visibles au lobby avec le moteur final.
 
+## Lissage du début de bataille (17 décembre)
+
+- Moteur : `BattleStacksController::warmAnimations` vérifie l’échéance avant chaque image et non après, prépare une seule image par passage (`CreatureAnimation::warmNextFrame`), commence par l’orientation affichée de chaque pile et s’interrompt pendant les animations d’action. Budget de 4 ms par image.
+- Archive reconstruite en natif (`-j4`, sans Docker) : `b2c793d2a1be49b4e0570a7996801b6bca78f2d5e94b25ef9207c821da7e9eac` ; empreintes de `verify-web-inputs.mjs`, `assert-native-source-bindings.mjs` et des validations ERA mises à jour.
+- Garde : l’enregistrement commence avant l’ouverture de la bataille ; les 5 premières secondes jusqu’au préchargement complet sont jugées à part (au plus 24 images au-delà de 100 ms, pire image 500 ms). Sur Mac chargé par d’autres projets (charge 13 à 28) : ancien moteur 27 à 29 images au-delà de 100 ms à l’ouverture, nouveau 6 à 18.
+- Huawei P30 Pro, bataille réelle de Franky, 5 premières secondes : pire image 575 → 115 ms, images au-delà de 100 ms 17 → 1, au-delà de 50 ms 23 → 4. Reste du combat : pire image 148 → 82 ms, aucune au-delà de 100 ms. Franky a joué deux combats ; seul le premier a été capturé (la capture s’arrête à la fin de bataille).
+- Mac chargé : le budget général de la garde (5 % d’images lentes) échoue localement (14 %) sur les deux moteurs ; il reste à confirmer sur le runner Linux de Pages.
+
 ## Reste à faire
 
 - Mesurer sur le Huawei P30 Pro avec le site local (`adb reverse tcp:8773`).

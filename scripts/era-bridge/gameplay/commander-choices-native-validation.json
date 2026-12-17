@@ -27,7 +27,7 @@
     "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
     "tests/era-commander-choice-native.test.mjs": "ad046efafbf20ac1d96add44da70389bece0c2b8034cc53e185e065f702bf3d3",
     "scripts/era-bridge/gameplay/map-rules.json": "a7946c8a311b8642a257f9d93f2192b9e7d22a0b361da870f56160f02423115e",
-    "work/vcmi-wasm/client/battle/BattleStacksController.cpp": "0c379b7ddafe8b921f627a9f42ac1292b3f64a84d05e5bba38ace5f454c911af",
+    "work/vcmi-wasm/client/battle/BattleStacksController.cpp": "9a9c310ebb142e50b3a96d60d69de97f114ac15378925c53ab11fb480b7c70cb",
     "work/vcmi-wasm/client/battle/BattleStacksController.h": "f820aff78a364978e3d4db62b15ce508028920bf0e253c332561abd56b02c643"
   },
   "reference": "tests/fixtures/era-gameplay/map-starting-level-and-banner-kernels-reference.json",

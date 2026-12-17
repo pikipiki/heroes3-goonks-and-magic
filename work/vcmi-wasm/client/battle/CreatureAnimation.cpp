@@ -372,9 +372,10 @@ uint32_t CreatureAnimation::takeLateFrameLoads()
 	return std::exchange(lateFrameLoads, 0);
 }
 
-bool CreatureAnimation::warmNextFrame()
+bool CreatureAnimation::warmNextFrame(bool facingRight)
 {
 	static constexpr std::array warmOrder = {
+		ECreatureAnimType::HOLDING, ECreatureAnimType::MOUSEON,
 		ECreatureAnimType::MOVING, ECreatureAnimType::MOVE_START, ECreatureAnimType::MOVE_END,
 		ECreatureAnimType::ATTACK_FRONT, ECreatureAnimType::ATTACK_UP, ECreatureAnimType::ATTACK_DOWN,
 		ECreatureAnimType::HITTED, ECreatureAnimType::DEFENCE, ECreatureAnimType::TURN_L, ECreatureAnimType::TURN_R,
@@ -382,20 +383,26 @@ bool CreatureAnimation::warmNextFrame()
 		ECreatureAnimType::DEATH, ECreatureAnimType::DEATH_RANGED, ECreatureAnimType::DEAD, ECreatureAnimType::DEAD_RANGED,
 		ECreatureAnimType::SPECIAL_FRONT, ECreatureAnimType::SPECIAL_UP, ECreatureAnimType::SPECIAL_DOWN,
 		ECreatureAnimType::CAST_FRONT, ECreatureAnimType::CAST_UP, ECreatureAnimType::CAST_DOWN,
-		ECreatureAnimType::GROUP_ATTACK_FRONT, ECreatureAnimType::GROUP_ATTACK_UP, ECreatureAnimType::GROUP_ATTACK_DOWN,
-		ECreatureAnimType::HOLDING, ECreatureAnimType::MOUSEON};
-	while(warmGroup < warmOrder.size())
+		ECreatureAnimType::GROUP_ATTACK_FRONT, ECreatureAnimType::GROUP_ATTACK_UP, ECreatureAnimType::GROUP_ATTACK_DOWN};
+	const auto side = facingRight ? 0 : 1;
+	const auto & source = facingRight ? forward : reverse;
+	auto & group = warmGroup[side];
+	auto & frame = warmFrame[side];
+	while(group < warmOrder.size())
 	{
-		const auto group = static_cast<size_t>(warmOrder[warmGroup]);
-		if(warmFrame < forward->size(group))
+		const auto animationGroup = static_cast<size_t>(warmOrder[group]);
+		if(frame >= source->size(animationGroup))
 		{
-			forward->getImage(warmFrame, group, false);
-			reverse->getImage(warmFrame, group, false);
-			++warmFrame;
+			++group;
+			frame = 0;
+			continue;
+		}
+		const auto current = frame++;
+		if(!source->isFrameLoaded(current, animationGroup))
+		{
+			source->getImage(current, animationGroup, false);
 			return true;
 		}
-		++warmGroup;
-		warmFrame = 0;
 	}
 	return false;
 }
