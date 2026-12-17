@@ -213,18 +213,26 @@ try {
 
   await page.goto(entryURL)
   const { quota, usage } = report.storage.estimate
-  const saturatedStorage = engineName === 'webkit' && usage / quota > 0.9
+  const nearQuota = engineName === 'webkit' && usage / quota > 0.9
+  const webkitStorage = engineName === 'webkit'
   await wait(
-    (acceptMenu) =>
+    ([acceptMenu, webkit]) =>
       window.goonkSessionRecovery?.phase === 'done' &&
-      ((acceptMenu && window.goonkMobileState?.mode === 'menu') ||
+      (((acceptMenu ||
+        (webkit &&
+          sessionStorage.getItem('heroes-goonk.storage-failed') === 'true')) &&
+        window.goonkMobileState?.mode === 'menu') ||
         (window.goonkMobileState?.mode === 'map' &&
           window.goonkMobileState.heroName)),
-    saturatedStorage,
+    [nearQuota, webkitStorage],
   )
+  const storageFailed = await page.evaluate(
+    () => sessionStorage.getItem('heroes-goonk.storage-failed') === 'true',
+  )
+  const saturatedStorage = nearQuota || (webkitStorage && storageFailed)
   const reopenedMode = await page.evaluate(() => goonkMobileState.mode)
   if (saturatedStorage && reopenedMode === 'menu') {
-    report.warning = `WebKit storage ${usage}/${quota} is saturated; the save was not restored`
+    report.warning = `WebKit storage ${usage}/${quota} is saturated (storage failure recorded: ${storageFailed}); the save was not restored`
     console.warn(`WARN ${report.warning}`)
   } else {
     assert.equal(reopenedMode, 'map')

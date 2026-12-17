@@ -81,6 +81,13 @@ Calibrage sur Mac M4 Pro, Chromium de Playwright, trois passages par moteur :
 - Huawei P30 Pro, bataille réelle de Franky, 5 premières secondes : pire image 575 → 115 ms, images au-delà de 100 ms 17 → 1, au-delà de 50 ms 23 → 4. Reste du combat : pire image 148 → 82 ms, aucune au-delà de 100 ms. Franky a joué deux combats ; seul le premier a été capturé (la capture s’arrête à la fin de bataille).
 - Mac chargé : le budget général de la garde (5 % d’images lentes) échoue localement (14 %) sur les deux moteurs ; il reste à confirmer sur le runner Linux de Pages.
 
+## Premier run Pages (49955996824, 17 décembre)
+
+Trois contrôles rouges, déploiement non effectué :
+- `battle-camera` : en paysage, l’aide de bataille (« Tour 1 · Animation ou tour adverse… ») disparaissait après un passage en portrait. `createRootSize` (0bce0666) ne recalculait la taille qu’au rappel du `ResizeObserver`, après les écouteurs `resize` de `mobile.mjs` : le rendu lisait encore la taille portrait. Correctif : la mesure est oubliée dès `resize`, `orientationchange` et le `resize` du `visualViewport`, écoutés avant ceux de l’écran. Reproduit et vérifié localement (Chromium 716×279) ; deux tests Vitest, couverture du module à 100 %.
+- `session recovery on webkit` : stockage WebKit de la CI à 89 % (seuil de tolérance à 90 %) ; le jeu avait lui-même enregistré l’échec du stockage persistant (`heroes-goonk.storage-failed`) et ouvert le menu. Le test accepte désormais ce retour au menu aussi quand le jeu a enregistré cet échec, avec avertissement ; sinon la restauration reste exigée. Réussi localement en WebKit paysage.
+- `battle performance budget` : runner Linux environ deux fois plus lent que le Mac M4 Pro de calibrage (p50 33 ms sous ralentissement ×4, 13 % d’images lentes). La CI ralentit désormais le processeur ×2 ; budgets inchangés, compteurs moteur (`lateFrameLoads` à 0, réutilisation de l’atlas) toujours exigés. Ouverture mesurée sur Linux : 22 images au-delà de 100 ms, pire 317 ms.
+
 ## Reste à faire
 
 - Mesurer sur le Huawei P30 Pro avec le site local (`adb reverse tcp:8773`).

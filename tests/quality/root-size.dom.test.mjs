@@ -47,3 +47,32 @@ it('reads the live size when no observer exists', () => {
   root.width = 500
   expect(size.width).toBe(500)
 })
+
+it('forgets the size as soon as the window or visual viewport resizes', () => {
+  const root = countingRoot()
+  class QuietObserver {
+    observe() {}
+  }
+  const viewport = new EventTarget()
+  const events = new EventTarget()
+  events.visualViewport = viewport
+  const size = createRootSize(root, QuietObserver, events)
+  expect(size.width).toBe(360)
+  root.width = 715
+  events.dispatchEvent(new Event('resize'))
+  expect(size.width).toBe(715)
+  root.width = 500
+  events.dispatchEvent(new Event('orientationchange'))
+  expect(size.width).toBe(500)
+  root.width = 420
+  viewport.dispatchEvent(new Event('resize'))
+  expect(size.width).toBe(420)
+})
+
+it('accepts an event source without listeners', () => {
+  const root = countingRoot()
+  class QuietObserver {
+    observe() {}
+  }
+  expect(createRootSize(root, QuietObserver, {}).height).toBe(715)
+})
