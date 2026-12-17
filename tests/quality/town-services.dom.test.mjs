@@ -174,24 +174,29 @@ it('shows the current machine level, price and reasons an upgrade is blocked', (
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
 })
 
-it('explains the upgrade and the daily limit in French', () => {
-  localeSession.language = 'fr'
-  const { root } = createPlayRoot()
-  const services = createTownServices({ root, command: vi.fn() })
-  services.update({
-    ...smithState,
-    blacksmith: {
-      ...smithState.blacksmith,
-      canBuy: false,
-      upgrade: { level: 4, remaining: 0, qualified: true },
-    },
-  })
-  const panel = root.querySelector('.town-service')
-  expect(panel.textContent).toContain('Niveau actuel 3')
-  expect(panel.querySelector('[data-service-buy]').textContent).toBe(
-    'Passer au niveau 4',
-  )
-  expect(panel.querySelector('[role=status]').textContent).toContain(
-    'limite quotidienne',
-  )
-})
+it.each([
+  [0, true, 'La forge a atteint sa limite quotidienne.'],
+  [1, false, 'Héros de niveau 4 requis.'],
+  [1, true, 'Or insuffisant.'],
+])(
+  'explains why a machine upgrade is blocked in French (%s, %s)',
+  (remaining, qualified, message) => {
+    localeSession.language = 'fr'
+    const { root } = createPlayRoot()
+    const services = createTownServices({ root, command: vi.fn() })
+    services.update({
+      ...smithState,
+      blacksmith: {
+        ...smithState.blacksmith,
+        canBuy: false,
+        upgrade: { level: 4, remaining, qualified },
+      },
+    })
+    const panel = root.querySelector('.town-service')
+    expect(panel.textContent).toContain('Niveau actuel 3')
+    expect(panel.querySelector('[data-service-buy]').textContent).toBe(
+      'Passer au niveau 4',
+    )
+    expect(panel.querySelector('[role=status]').textContent).toBe(message)
+  },
+)

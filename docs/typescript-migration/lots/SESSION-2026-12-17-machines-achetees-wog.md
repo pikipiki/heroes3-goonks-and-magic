@@ -1,5 +1,9 @@
 # Niveaux achetés des machines de guerre
 
+## Suivi de la publication
+
+Le run Pages `50137710928` du Compagnon a été annulé sur demande pour libérer la file. Le run `50144170297` porte le Compagnon et les niveaux achetés. La forge atteignait 98,57 % de couverture des branches. Il manquait le message français de niveau insuffisant. Les trois motifs de blocage en français sont désormais vérifiés. Les six tests de la forge passent et les 70 branches du module sont couvertes. Le correctif porte uniquement sur les tests. La publication du commit corrigé reste à confirmer dans GitHub Actions.
+
 Lot gameplay WoG 54, partie classique. Les positions des lots TypeScript sont conservées.
 
 Le niveau de la Baliste, de la Tente de premiers secours et du Chariot de munitions s’achète dans le bâtiment qui fournit la machine équipée. Trois améliorations par ville et par jour. Le niveau du héros plafonne le niveau acheté. La fenêtre indique le niveau et le coût. Le serveur vérifie la ville, le propriétaire et l’instance d’artefact avant de dépenser l’or. Les données persistent dans l’état ERA, avec un niveau initial de 1. Le catalogue et la requête d’achat sont versionnés en 945.
