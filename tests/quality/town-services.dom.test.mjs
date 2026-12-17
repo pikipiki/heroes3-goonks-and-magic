@@ -7,6 +7,7 @@ vi.hoisted(() => {
 })
 
 import { createTownServices } from '../../web/town-services.mjs'
+import { createHeroEquipment } from '../../web/hero-equipment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
@@ -143,6 +144,37 @@ it('releases the service commands on exit and restores the current service on re
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
 })
 
+it.each([
+  ['fr', 'PV de base', 'Soins par action'],
+  ['en', 'Base HP', 'Healing per action'],
+])(
+  'compares the current and next native machine stats in %s',
+  (language, health, healing) => {
+    localeSession.language = language
+    const { root } = createPlayRoot()
+    const services = createTownServices({ root, command: vi.fn() })
+    services.update({
+      ...smithState,
+      blacksmith: {
+        ...smithState.blacksmith,
+        upgrade: {
+          level: 2,
+          remaining: 3,
+          qualified: true,
+          currentStats: { baseHealth: 150, healing: 160 },
+          nextStats: { baseHealth: 175, healing: 180 },
+        },
+      },
+    })
+    const stats = root.querySelector('.town-service .ui-stat-grid')
+    expect(stats.textContent).toContain(health)
+    expect(stats.textContent).toContain(healing)
+    expect(
+      [...stats.querySelectorAll('dd')].map((value) => value.textContent),
+    ).toEqual(['150 → 175', '160 → 180'])
+  },
+)
+
 it('shows the current machine level, price and reasons an upgrade is blocked', () => {
   const { root } = createPlayRoot()
   const command = vi.fn()
@@ -198,5 +230,63 @@ it.each([
       'Passer au niveau 4',
     )
     expect(panel.querySelector('[role=status]').textContent).toBe(message)
+  },
+)
+
+it.each([
+  ['fr', 'Machines de guerre', 'Niveau 2', 'Aucune machine équipée.'],
+  ['en', 'War machines', 'Level 2', 'No equipped war machines.'],
+])(
+  'groups the equipped war machines and their stats in %s',
+  (language, label, level, empty) => {
+    localeSession.language = language
+    const { root } = createPlayRoot()
+    const command = vi.fn()
+    const equipment = createHeroEquipment({ root, command })
+    const panel = root.querySelector('.hero-equipment-page')
+    const hero = { id: 21, name: 'Orrin', owned: true }
+    const update = (warMachines, picked) =>
+      equipment.update({
+        mode: 'hero',
+        turn: true,
+        heroWindow: { ...hero, warMachines, picked },
+      })
+    const tab = () => panel.querySelector('[data-hero-tab="war-machines"]')
+    const grid = () => panel.querySelector('.hero-equipment-grid')
+
+    update(undefined)
+    expect(tab()).toBeNull()
+    const machines = [
+      {
+        name: 'Ballista',
+        level: 2,
+        stats: { baseHealth: 300, damagePercent: 160 },
+      },
+      {
+        name: 'First Aid Tent',
+        level: 2,
+        stats: { baseHealth: 175, healing: 180 },
+      },
+      {
+        name: 'Ammo Cart',
+        level: 2,
+        stats: { baseHealth: 110, manaPerRound: 2 },
+      },
+    ]
+    update(machines, { name: 'Ring' })
+    expect(tab().disabled).toBe(true)
+    update(machines)
+    expect(tab().textContent).toBe(label)
+    tab().click()
+    expect(grid().getAttribute('aria-label')).toBe(label)
+    expect(grid().textContent).toContain(level)
+    for (const value of ['300', '160%', '175', '180', '110'])
+      expect(grid().textContent).toContain(value)
+    expect(grid().querySelectorAll('h3')).toHaveLength(3)
+    expect(command).not.toHaveBeenCalled()
+    update([])
+    expect(grid().textContent).toContain(empty)
+    update(undefined)
+    expect(panel.dataset.inventory).toBe('army')
   },
 )

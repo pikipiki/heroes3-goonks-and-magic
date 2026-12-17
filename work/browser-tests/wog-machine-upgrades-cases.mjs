@@ -21,6 +21,16 @@ export async function checkPurchasedMachineLevels({
     assert.equal(blacksmith.upgrade.remaining, remaining)
     assert.equal(blacksmith.cost, price)
     assert.equal(blacksmith.canBuy, true)
+    const { currentStats, nextStats } = blacksmith.upgrade
+    assert(nextStats.baseHealth > currentStats.baseHealth)
+    const values = await page
+      .locator('.town-service .ui-stat-grid dd')
+      .allTextContents()
+    assert.equal(
+      values[0],
+      `${currentStats.baseHealth} → ${nextStats.baseHealth}`,
+    )
+    assert.equal(values.length, 2)
     await buy.tap()
     await page.waitForFunction(
       (gold) =>
@@ -35,6 +45,7 @@ export async function checkPurchasedMachineLevels({
   )
   assert.equal(upgrade.level, 5)
   assert.equal(upgrade.remaining, 0)
+  assert.equal(upgrade.currentStats.baseHealth, machine.levelFourHealth)
   assert.equal(canBuy, false)
   assert.equal(await buy.isDisabled(), true)
   await page.locator('.town-service footer [data-service-back]').tap()
@@ -43,4 +54,5 @@ export async function checkPurchasedMachineLevels({
     'PASS purchased levels consume gold and share a daily town quota',
     machine.name,
   )
+  return upgrade.currentStats
 }

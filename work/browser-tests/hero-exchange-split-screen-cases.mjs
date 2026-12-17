@@ -105,11 +105,18 @@ async function assertTroopTabs(panel) {
   await panel.locator('[data-exchange-tab=troops]').click()
   const selected = panel.locator('.exchange-tabs [aria-selected=true]')
   assert.equal(await selected.getAttribute('data-exchange-tab'), 'troops')
-  const card = await panel.locator('[data-exchange-slot="0:0"]').boundingBox()
+  const card = await panel
+    .locator('.exchange-slot-cell:has([data-exchange-slot="0:0"])')
+    .boundingBox()
   const advice = await panel
     .locator('[data-exchange-advice="0:0"]')
     .boundingBox()
-  assert(advice.x - card.x <= 8 && advice.y - card.y <= 8, 'Info sits top left')
+  const rightInset = card.x + card.width - advice.x - advice.width
+  const topInset = advice.y - card.y
+  assert(
+    rightInset >= 0 && rightInset <= 8 && topInset >= 0 && topInset <= 8,
+    'Info sits inside the top right of the card',
+  )
 }
 
 export async function assertHeroExchangeSplitScreen(page, screen, language) {

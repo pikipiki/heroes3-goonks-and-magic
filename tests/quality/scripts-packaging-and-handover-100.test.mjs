@@ -134,7 +134,7 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   nodeFs.writeFileSync(
     path.join(
       tmp,
-      'outputs/vcmi-wasm-goonk-0.4.317-wog-war-machine-upgrades-engine.tar.gz',
+      'outputs/vcmi-wasm-goonk-0.4.318-wog-war-machine-stats-engine.tar.gz',
     ),
     'tar-bytes',
   )

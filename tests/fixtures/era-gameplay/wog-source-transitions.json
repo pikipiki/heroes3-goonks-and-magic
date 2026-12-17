@@ -168,9 +168,10 @@
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
+    "current": "2275aa4c948bcfe6b643df008ddb3dd12eaa5ad28f97f2866d5ce886a41e458b",
     "previous": [
-      "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651"
+      "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
+      "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a"
     ]
   },
   "work/vcmi-wasm/client/windows/CCastleInterface.cpp": {

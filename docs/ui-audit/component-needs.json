@@ -1406,39 +1406,39 @@
         "details",
         "transfer"
       ],
-      "sourceSHA256": "2ce1b177bb00e2e45ad234ef3b8fd46f22dfa6ce078aacbea5d8f1319863e247",
+      "sourceSHA256": "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
       "evidence": [
         {
-          "line": 11,
+          "line": 17,
           "excerpt": "const heroIcon=index=>Number.isInteger(index)?`<canvas class=\"hero-icon\" width=\"48\" height=\"48\" data-hero-icon=\"${index}\" aria-hidden=\"true\"></canvas>`:'';"
         },
         {
-          "line": 15,
+          "line": 22,
           "excerpt": "export function paintArtifactIcons(panel){"
         },
         {
-          "line": 27,
+          "line": 34,
           "excerpt": "export function armySlotMarkup(slot,unit,{selected=false,target=false,disabled=false,extraClass='',attrs='',ariaLabel='',portrait=()=>'',fr=true}={}){"
         },
         {
-          "line": 30,
+          "line": 37,
           "excerpt": "return `<button type=\"button\" class=\"hero-army-slot hero-army-empty${target?' can-target':''}${extraClass?' '+extraClass:''}\" ${attrs} aria-pressed=\"false\" aria-label=\"${label}\"${d"
         },
         {
-          "line": 38,
+          "line": 45,
           "excerpt": "return `<button type=\"button\" class=\"hero-army-slot${selected?' selected':''}${target?' can-target':''}${extraClass?' '+extraClass:''}\" ${attrs} aria-pressed=\"${selected}\" aria-lab"
         },
         {
-          "line": 55,
+          "line": 62,
           "excerpt": "export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=()=>'',notify=()=>{},onManage=()=>{},onUpgradeAll=()=>{}}){"
         },
         {
-          "line": 60,
+          "line": 72,
           "excerpt": "const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');r"
         },
         {
-          "line": 72,
-          "excerpt": "function slotMarkup(a){const picked=state.heroWindow?.picked;const label=tab==='worn'?equipmentSlotNames[a.slot]||'Equipment':'Backpack '+(a.slot-18),caption=tab==='worn'&&a.slot=="
+          "line": 91,
+          "excerpt": "<button type=\"button\" class=\"primary\" data-hero-confirm-move ${target?'':'disabled'}>${fr?'Valider':'Confirm'}</button>"
         }
       ],
       "review": "source-reviewed"
@@ -1582,23 +1582,23 @@
         "ranking",
         "actions"
       ],
-      "sourceSHA256": "b13288db3d6797f0bc5bb228dbc65a04319bd8439c48d573004e4142531e92f5",
+      "sourceSHA256": "4d3cef1b1f36b931bd25b350265ec0ec8ae1220f886512afcdc4b92c0bcb93f7",
       "evidence": [
         {
-          "line": 15,
+          "line": 52,
           "excerpt": "export function createTownServices({ root, command }) {"
         },
         {
-          "line": 17,
+          "line": 54,
           "excerpt": "const panel = document.createElement('section')"
         },
         {
-          "line": 58,
+          "line": 95,
           "excerpt": "`<header><h2>${esc(title)}</h2><button type=\"button\" data-service-back aria-label=\"Close\">✕</button></header>`"
         },
         {
-          "line": 63,
-          "excerpt": "`${head('Blacksmith')}<div class=\"service-art\"><canvas width=\"640\" height=\"480\" aria-label=\"${esc(data?.unit?.name || 'War machine')}\"></canvas></div><section class=\"service-descri"
+          "line": 101,
+          "excerpt": "`${head('Blacksmith')}<div class=\"service-art\"><canvas width=\"640\" height=\"480\" aria-label=\"${machine}\"></canvas></div><section class=\"service-description\"><h3>${machine}</h3><p>${"
         }
       ],
       "review": "source-reviewed"

@@ -242,6 +242,7 @@ export const coveredModules = [
   'web/ui/scroll-anchor.mjs',
   'web/ui/split-button.mjs',
   'web/ui/vertical-tabs.mjs',
+  'web/war-machine-stats.mjs',
   'web/weekly-recruits.mjs',
   'web/wog-options.mjs',
   'work/browser-tests/battle-performance-budget.mjs',

@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { checkPurchasedMachineLevels } from './wog-machine-upgrades-cases.mjs'
+import { selectHeroTab } from './native-ui-actions.mjs'
 
 const castle = {
   faction: 'core:castle',
@@ -110,9 +111,29 @@ async function startMatch({ page, machine, wait, command }) {
   await wait(() => goonkMobileState.mode === 'town')
 }
 
-async function verifyBattleHealth({ page, machine, wait, command }) {
+async function verifyHeroMachine({ page, stats, wait, command }) {
   await command(0)
   await wait(() => goonkMobileState.mode === 'map')
+  await command(55)
+  await wait(() => goonkMobileState.mode === 'hero')
+  const machines = await page.evaluate(
+    () => goonkMobileState.heroWindow.warMachines,
+  )
+  assert.equal(machines.length, 1)
+  assert.equal(machines[0].level, 4)
+  assert.deepEqual(machines[0].stats, stats)
+  await selectHeroTab(page, 'war-machines')
+  const card = page.locator('.hero-equipment-grid .hero-specialty')
+  assert.match(await card.locator('h3').innerText(), /Level 4/)
+  assert.equal(
+    await card.locator('.ui-stat-grid dd').first().innerText(),
+    String(stats.baseHealth),
+  )
+  await command(63)
+  await wait(() => goonkMobileState.mode === 'map')
+}
+
+async function verifyBattleHealth({ page, machine, wait, command }) {
   await command(6)
   await wait(() => goonkMobileState.mapOverview?.view)
   await page.evaluate(() => Module._vcmiMobilePointer(433, 281, 4))
@@ -192,7 +213,13 @@ async function verifyMachine(browser, machine) {
       return
     }
 
-    await checkPurchasedMachineLevels({ page, wait, openForge, machine })
+    const stats = await checkPurchasedMachineLevels({
+      page,
+      wait,
+      openForge,
+      machine,
+    })
+    await verifyHeroMachine({ page, stats, wait, command })
     await verifyBattleHealth({ page, machine, wait, command })
     assert.deepEqual(errors, [])
   } catch (error) {

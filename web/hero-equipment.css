@@ -280,7 +280,7 @@
 }
 
 /* Skills */
-.hero-equipment-page[data-inventory=skills] .hero-equipment-grid{display:block}
+.hero-equipment-page:is([data-inventory=skills],[data-inventory=war-machines]) .hero-equipment-grid{display:block}
 .hero-specialty,.hero-secondary li{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid #a5844a;background:#24180ed9}
 .hero-specialty{margin-bottom:10px}
 .hero-campaign-effects{margin:0;padding-inline-start:18px;font-size:var(--ui-type-body2);line-height:1.5;overflow-wrap:anywhere}
@@ -419,7 +419,7 @@
 
 @container goonk-viewport (orientation:portrait){
  .hero-equipment-page{grid-template-rows:78px 50px 48px minmax(0,1fr) minmax(78px,auto)}
- .hero-equipment-page[data-inventory=skills]{grid-template-rows:78px 50px 48px minmax(0,1fr)}
+ .hero-equipment-page:is([data-inventory=skills],[data-inventory=war-machines]){grid-template-rows:78px 50px 48px minmax(0,1fr)}
  .hero-body-stage{grid-template-rows:repeat(5,54px)}
  #mobile-app .hero-body-stage .hero-artifact-slot{height:54px}
  .hero-body-stage .hero-artifact-slot canvas{width:32px;height:32px;flex-basis:32px}
@@ -430,7 +430,7 @@
 /* Tabs include their complete touch targets and both borders. */
 @container goonk-viewport (orientation:portrait){
  .hero-equipment-page{grid-template-rows:78px 50px auto minmax(0,1fr) minmax(78px,auto)}
- .hero-equipment-page[data-inventory=skills]{grid-template-rows:78px 50px auto minmax(0,1fr)}
+ .hero-equipment-page:is([data-inventory=skills],[data-inventory=war-machines]){grid-template-rows:78px 50px auto minmax(0,1fr)}
 }
 #mobile-app .hero-bag-tabs button{box-sizing:border-box;min-height:44px}
 /* Match the upright creature portraits in the recruitment gallery. */

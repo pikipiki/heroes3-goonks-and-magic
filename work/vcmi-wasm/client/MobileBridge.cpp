@@ -14,6 +14,7 @@
 #include "../lib/mapObjects/CGPandoraBox.h"
 #include "../lib/era/EraCampaignExperienceWord.h"
 #include "../lib/era/EraSourceCreatureLevels.h"
+#include "../lib/era/EraWarMachineUpgradeModel.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -1235,6 +1236,49 @@ void publishMobilePreviewAtlas()
 }
 extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobilePreviewAtlasAck(){previewAtlasPending.store(false);}
 
+namespace
+{
+JsonNode mobileWarMachineStats(const CGHeroInstance & hero, era_compat::war_machine_upgrades::Machine machine, int level)
+{
+	using namespace era_bridge::war_machine_upgrades;
+	JsonNode stats;
+	stats["baseHealth"].Integer() = health(machine, level);
+	switch(machine)
+	{
+		case Machine::BALLISTA:
+			stats["damagePercent"].Integer() = ballistaDamage(100, hero.getSecSkillLevel(SecondarySkill::ARTILLERY), level);
+			break;
+		case Machine::TENT:
+			stats["healing"].Integer() = tentHealing(hero.getSecSkillLevel(SecondarySkill::FIRST_AID), level, 1);
+			break;
+		case Machine::CART:
+			stats["manaPerRound"].Integer() = level;
+			break;
+	}
+	return stats;
+}
+
+void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world, const CGHeroInstance & hero)
+{
+	using namespace era_compat::war_machine_upgrades;
+	if(!enabled(world))
+		return;
+
+	auto & machines = snapshot["warMachines"].Vector();
+	for(const ArtifactID artifact : {ArtifactID::BALLISTA, ArtifactID::FIRST_AID_TENT, ArtifactID::AMMO_CART})
+	{
+		const auto machine = machineForArtifact(artifact);
+		if(!machine || !equipped(hero, artifact))
+			continue;
+		const auto current = level(world, hero, artifact);
+		auto & entry = machines.emplace_back();
+		entry["name"].String() = artifact.toArtifact()->getNameTranslated();
+		entry["level"].Integer() = current;
+		entry["stats"] = mobileWarMachineStats(hero, *machine, current);
+	}
+}
+}
+
 void publishMobileState(){
  if(ENGINE&&GAME){
   const auto player=GAME->interface();
@@ -1474,6 +1518,11 @@ void publishMobileState(){
    upgrade["level"].Integer()=smith->mobileUpgradeLevel;
    upgrade["remaining"].Integer()=smith->mobileUpgradesRemaining;
    upgrade["qualified"].Bool()=smith->mobileUpgradeQualified;
+   const auto machine=era_compat::war_machine_upgrades::machineForArtifact(smith->mobileArtifact);
+   if(hero&&machine){
+    upgrade["currentStats"]=mobileWarMachineStats(*hero,*machine,smith->mobileUpgradeLevel-1);
+    upgrade["nextStats"]=mobileWarMachineStats(*hero,*machine,smith->mobileUpgradeLevel);
+   }
   }
   data["preview"]=rect(smith->mobilePreview());
  }
@@ -1941,6 +1990,7 @@ void publishMobileState(){
   }
   if(heroWindow&&hero){auto & h=n["heroWindow"];h["owned"].Bool()=hero->getOwner()==p->playerID;h["name"].String()=hero->getNameTranslated();h["className"].String()=hero->getClassNameTranslated();h["level"].Integer()=hero->level;h["mana"].Integer()=hero->mana;h["manaLimit"].Integer()=hero->manaLimit();h["portrait"]=rect(Rect(heroWindow->pos.x+19,heroWindow->pos.y+19,58,64));
    h["id"].Integer()=hero->id.getNum();
+   if(h["owned"].Bool())mobileHeroWarMachines(h,*p->cb,*hero);
    h["canRebalanceSourceArtifacts"].Bool()=h["owned"].Bool()&&p->makingTurn&&!CPlayerInterface::battleInt&&!heroWindow->getPickedArtifact()&&era_compat::hasEquippedAtma(*hero);
    if(h["owned"].Bool()&&p->cb->getSettings().getBoolean(EGameSettings::MODULE_STACK_ARTIFACT))
     n["troopEquipment"]=troopEquipmentSnapshot(*hero,p->makingTurn&&!heroWindow->getPickedArtifact());
