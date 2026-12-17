@@ -2322,7 +2322,7 @@
   },
   "tests/era-henchmen-signed-experience.test.mjs": {
     "id-length": {
-      "count": 3
+      "count": 2
     }
   },
   "tests/era-horn266-source.test.mjs": {
@@ -2487,7 +2487,7 @@
   },
   "tests/era-mithril-site-tiles.test.mjs": {
     "id-length": {
-      "count": 21
+      "count": 19
     }
   },
   "tests/era-mithril-source-options.test.mjs": {

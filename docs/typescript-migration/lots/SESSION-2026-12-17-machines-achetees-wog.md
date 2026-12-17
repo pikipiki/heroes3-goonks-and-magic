@@ -8,6 +8,8 @@ Le run `50146045101` a validé le contrôle qualité. Le test du jeu packagé a 
 
 La suite Node du jeu packagé passe localement avec 993 tests réussis et 40 ignorés. Le test d’intégrité rejette une empreinte étrangère à la transition. Le contrôle qualité complet local a aussi passé avec 1 508 tests réussis et 252 fichiers à 100 % de couverture.
 
+Le run `50150428001` a détecté trois dérogations ESLint devenues inutiles dans les tests des compagnons et des sites Mithril. Le fichier des suppressions a été réduit de ces trois entrées. Le lint complet et le contrôle de format passent en local. Chromium a aussi rejoué les scénarios du Compagnon, l’achat des trois machines et le témoin sans l’option sur l’archive 0.4.317.
+
 Lot gameplay WoG 54, partie classique. Les positions des lots TypeScript sont conservées.
 
 Le niveau de la Baliste, de la Tente de premiers secours et du Chariot de munitions s’achète dans le bâtiment qui fournit la machine équipée. Trois améliorations par ville et par jour. Le niveau du héros plafonne le niveau acheté. La fenêtre indique le niveau et le coût. Le serveur vérifie la ville, le propriétaire et l’instance d’artefact avant de dépenser l’or. Les données persistent dans l’état ERA, avec un niveau initial de 1. Le catalogue et la requête d’achat sont versionnés en 945.
