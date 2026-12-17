@@ -3,6 +3,7 @@
 void publishMobileState();
 
 bool isMobilePresentationActive();
+bool isMobileVerticalBattleActive();
 bool requestMobileTownHall(int townId);
 const std::vector<int3> & mobileExchangeMarkers();
 

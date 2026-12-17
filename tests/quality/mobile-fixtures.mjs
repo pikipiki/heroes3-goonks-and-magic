@@ -35,6 +35,8 @@ function createCanvas2DContext(canvas) {
   }
 }
 
+const observedElements = new Set()
+
 export function setElementSize(element, width, height, top = 0, left = 0) {
   Object.defineProperty(element, 'clientWidth', {
     configurable: true,
@@ -54,6 +56,8 @@ export function setElementSize(element, width, height, top = 0, left = 0) {
     right: left + width,
     bottom: top + height,
   })
+  for (const observer of observedElements)
+    if (observer.targets.has(element)) observer.callback([])
 }
 
 function installBrowserGlobals(frames, resizeObservers) {
@@ -87,12 +91,18 @@ function installBrowserGlobals(frames, resizeObservers) {
     class MockResizeObserver {
       constructor(callback) {
         this.callback = callback
+        this.targets = new Set()
         resizeObservers.push(callback)
+        observedElements.add(this)
       }
 
-      observe() {}
+      observe(target) {
+        this.targets.add(target)
+      }
 
-      disconnect() {}
+      disconnect() {
+        observedElements.delete(this)
+      }
     },
   )
   vi.stubGlobal('scrollTo', vi.fn())

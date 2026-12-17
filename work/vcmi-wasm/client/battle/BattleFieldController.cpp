@@ -11,6 +11,7 @@
 #include "BattleFieldController.h"
 
 #include "BattleActionsController.h"
+#include "../MobileBridge.h"
 #include "BattleEffectsController.h"
 #include "BattleInterface.h"
 #include "BattleHero.h"
@@ -756,6 +757,9 @@ void BattleFieldController::tick(uint32_t msPassed)
 
 void BattleFieldController::show(Canvas & to)
 {
+	if(isMobileVerticalBattleActive())
+		return;
+
 	CanvasClipRectGuard guard(to, pos);
 
 	renderBattlefield(to);

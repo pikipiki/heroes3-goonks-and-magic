@@ -12,7 +12,7 @@
   "sourceBaseCommit": "32565baaa908e35da7428490365a53428aed139e",
   "sourceBindings": {
     "tests/native/EraWogOptionsSerialization.test.cpp": "c6ae5d8f810a0fc0851f4bc6b50cc8dfb5921e87d460e292b743d6f444885878",
-    "work/vcmi-wasm/client/MobileBridge.cpp": "9a0fa046cc9cc78ac902f02ea45ff7078b96de578c9c91a8dbc84455fd1ab121",
+    "work/vcmi-wasm/client/MobileBridge.cpp": "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
     "work/vcmi-wasm/lib/era/EraCommanderChoiceModel.h": "57d4e6fcbc21cc67418acaf95afa26c12b03ddbd10d48e1f2f62777aa18c49d1",
     "work/vcmi-wasm/lib/gameState/GameStatePackVisitor.cpp": "9a9c53d3c3df37efbd7d7cbd859e62dbfcdd12f7626398dd08c93bd5a2d8b57a",
     "work/vcmi-wasm/lib/networkPacks/PacksForClient.h": "8401da068388679e84f67f893dcba59a76df69dfbc563ded2401012cba095864",
@@ -27,8 +27,8 @@
     "work/browser-tests/wog-henchmen-native-e2e.mjs": "4d297b35e0a14e26f6c0e237bde8797491b86585f6e6f3a75b4fe862b293aae4",
     "tests/era-commander-choice-native.test.mjs": "ad046efafbf20ac1d96add44da70389bece0c2b8034cc53e185e065f702bf3d3",
     "scripts/era-bridge/gameplay/map-rules.json": "a7946c8a311b8642a257f9d93f2192b9e7d22a0b361da870f56160f02423115e",
-    "work/vcmi-wasm/client/battle/BattleStacksController.cpp": "126da689796c2053f61f6244831417016b957e68abf4eae1c97cd14e61512eaa",
-    "work/vcmi-wasm/client/battle/BattleStacksController.h": "c66c1e0b1d840f8734415faefa2638369c81ab8e0e3aec3f75b33fbc726e9f10"
+    "work/vcmi-wasm/client/battle/BattleStacksController.cpp": "0c379b7ddafe8b921f627a9f42ac1292b3f64a84d05e5bba38ace5f454c911af",
+    "work/vcmi-wasm/client/battle/BattleStacksController.h": "f820aff78a364978e3d4db62b15ce508028920bf0e253c332561abd56b02c643"
   },
   "reference": "tests/fixtures/era-gameplay/map-starting-level-and-banner-kernels-reference.json",
   "serialization": {

@@ -22,7 +22,7 @@ Les comparaisons visuelles de `pages.yml` prennent pour référence le dernier d
 
 Ne pas inclure de code de diagnostic temporaire dans les versions publiées. Le propriétaire a explicitement demandé d’intégrer les données du jeu pour ce déploiement de test. Elles sont versionnées dans `game-data/` par morceaux vérifiés ; ne jamais ajouter les sauvegardes, paramètres locaux ou identifiants.
 
-Pour les changements du moteur, suivre également `work/vcmi-wasm/AGENTS.md` et vérifier la compilation WebAssembly avec `ninja -j32 html5`.
+Pour les changements du moteur, suivre également `work/vcmi-wasm/AGENTS.md` et vérifier la compilation WebAssembly en natif, sans Docker : `bash scripts/wasm-native/setup.sh` une fois, puis `bash scripts/wasm-native/build-engine.sh` (`-j4`, repli automatique en `-j2` si la mémoire libre passe sous 15 %). Une seule compilation lourde à la fois.
 
 Pour les écrans mobiles et iPad en paysage, privilégier une colonne de commandes à droite (titre et fermeture inclus) lorsqu'un en-tête réduit trop la hauteur du contenu. Ne pas dupliquer les boutons « Retour » ; la croix ferme le panneau et la navigation reste dans la zone d’actions ; permettre le défilement vertical des panneaux dont le contenu ne tient pas, sans désactiver ce geste sur un ancêtre.
 

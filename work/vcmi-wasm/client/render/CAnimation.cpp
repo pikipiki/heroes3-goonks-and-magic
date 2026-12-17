@@ -167,6 +167,15 @@ std::shared_ptr<IImage> CAnimation::getImageImpl(size_t frame, size_t group, boo
 	return nullptr;
 }
 
+bool CAnimation::isFrameLoaded(size_t frame, size_t group) const
+{
+	const auto groupIter = images.find(group);
+	if(groupIter == images.end())
+		return false;
+	const auto imageIter = groupIter->second.find(frame);
+	return imageIter != groupIter->second.end() && imageIter->second != nullptr;
+}
+
 size_t CAnimation::size(size_t group) const
 {
 	auto iter = source.find(group);

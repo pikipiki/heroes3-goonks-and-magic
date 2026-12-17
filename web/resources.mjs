@@ -16,12 +16,23 @@ export function resourceDescriptors(values,metadata=[],language=getLanguage()){
   return {index,id:Number.isInteger(native.id)?native.id:index,key:baseline?.[0]||native.key||`resource-${index}`,name:(baseline?(language==='fr'?baseline[1]:['Wood','Mercury','Ore','Sulfur','Crystal','Gems','Gold'][index]):null)||native.name||`${language==='fr'?'Ressource':'Resource'} ${index+1}`,scope:native.scope||'',icon:native.icon||'',value:amount(values?.[index]),baseline:Boolean(baseline)};
  });
 }
+const resolvedIcons=new WeakMap();
+const baselineIcons=new Map();
 /** Uses the same manifest entries as creature portraits. Prefer the owning mod,
  * since two resource mods may both register an icon named small.png.
  */
 export function resourceIconURL(resource,entries=[]){
- if(resource.baseline)return new URL('./h3-theme/resource-'+resource.key+'.png',import.meta.url).href;
+ if(resource.baseline){
+  if(!baselineIcons.has(resource.key))baselineIcons.set(resource.key,new URL('./h3-theme/resource-'+resource.key+'.png',import.meta.url).href);
+  return baselineIcons.get(resource.key);
+ }
  if(!resource.icon)return '';
+ const known=resolvedIcons.get(entries)||new Map(),cacheKey=(resource.scope||'')+'\n'+resource.icon;
+ resolvedIcons.set(entries,known);
+ if(!known.has(cacheKey))known.set(cacheKey,findResourceIcon(resource,entries));
+ return known.get(cacheKey);
+}
+function findResourceIcon(resource,entries){
  const key=resource.icon.replace(/\\/g,'/').replace(/^\/+/, '').toLowerCase();
  if(key.split('/').includes('..'))return '';
  const paths=['/sprites2x/','/sprites/'];

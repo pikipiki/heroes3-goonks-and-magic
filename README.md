@@ -104,7 +104,13 @@ L’[inventaire de compatibilité actuel](docs/era-compatibility.md) remplace le
 
 `npm run build:mod` régénère les ressources du mod ; `npm test` vérifie le cache, la géométrie et les limites de recrutement. Les scénarios navigateur sont dans `work/browser-tests/mobile-*-e2e.mjs` et `mobile-combat-finish.mjs` ; ils nécessitent Chrome avec débogage sur 9223 et le serveur sur 8766.
 
-Le moteur se compile avec Emscripten 4.0.23, CMake/Ninja et ses dépendances SDL2, Boost, zlib et FuzzyLite. Après configuration du dossier `emscripten`, exécuter `ninja -j32 html5`. FuzzyLite est fourni à la révision `13b3122f5c353c0389ed4e66041d548c44ec9df6`, afin de conserver les sources nécessaires à la compilation. Les sources VCMI conservent leur licence GPL ; les licences des dépendances sont dans leurs dossiers.
+Le moteur se compile avec Emscripten 4.0.23, CMake/Ninja et ses dépendances SDL2, Boost, zlib et FuzzyLite, en natif sur macOS (Apple Silicon) ou Linux, sans Docker ni machine virtuelle :
+
+1. `bash scripts/wasm-native/setup.sh` installe emsdk 4.0.23 dans `work/toolchain/emsdk` (dossier ignoré par Git, environnement global inchangé).
+2. `bash scripts/wasm-native/build-engine.sh` configure `work/vcmi-wasm/emscripten` en MinSizeRel au premier passage, compile Boost 1.86.0, oneTBB 2022.0.0, minizip-ng 4.1.0 et libsquish, puis `html5`. Les passages suivants sont incrémentaux. `VCMI_WASM_JOBS` fixe le parallélisme (4 par défaut, `b2` compris) ; le script repasse en 2 tâches si la mémoire libre tombe sous 15 %.
+3. `node scripts/wasm-native/pack-engine.mjs` range `work/vcmi-wasm/emscripten/html5` dans l'archive du moteur lue par `npm run prepare:web`.
+
+FuzzyLite est fourni à la révision `13b3122f5c353c0389ed4e66041d548c44ec9df6`, afin de conserver les sources nécessaires à la compilation. Les sources VCMI conservent leur licence GPL ; les licences des dépendances sont dans leurs dossiers.
 
 ## Vérifications et limites
 

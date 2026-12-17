@@ -51,18 +51,18 @@ export function useNavigation(nav){
  else if(nav.classList.contains('ui-action-dock')){useActionDock(nav,{overflow:false});nav.classList.remove('ui-action-dock');}
 }
 
+function mithrilOverlapsOverview(button,tools,overview){
+ const toolsRect=tools.getBoundingClientRect(),overRect=overview.getBoundingClientRect();
+ const projectedRight=button.parentElement===tools?toolsRect.right:toolsRect.right+(button.offsetWidth||69)+6;
+ return toolsRect.top<overRect.bottom&&toolsRect.bottom>overRect.top&&toolsRect.left<overRect.right&&projectedRight>overRect.left;
+}
 export function placeMithrilAction(root){
  const button=root.querySelector('button[data-mithril-open]');
  const tools=root.querySelector('.scene-tools');
  const nav=root.querySelector('.mobile-nav');
  const overview=root.querySelector('#mobile-overview');
  if(!button||!tools||!nav||!overview)return false;
- const toolsRect=tools.getBoundingClientRect(),overRect=overview.getBoundingClientRect();
- const buttonWidth=button.offsetWidth||69;
- const projectedRight=button.parentElement===tools?toolsRect.right:toolsRect.right+buttonWidth+6;
- const overlaps=root.dataset.mode==='map'&&!button.hidden&&!overview.hidden&&
-   toolsRect.top<overRect.bottom&&toolsRect.bottom>overRect.top&&
-   toolsRect.left<overRect.right&&projectedRight>overRect.left;
+ const overlaps=root.dataset.mode==='map'&&!button.hidden&&!overview.hidden&&mithrilOverlapsOverview(button,tools,overview);
  if(overlaps){
   if(button.parentElement===tools)nav.append(button);
  } else {

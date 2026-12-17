@@ -86,6 +86,7 @@
 #include "battle/BattleWindow.h"
 #include "battle/BattleResultWindow.h"
 #include "battle/BattleStacksController.h"
+#include "battle/CreatureAnimation.h"
 #include "battle/BattleFieldController.h"
 #include "battle/BattleSiegeController.h"
 #include "../lib/json/JsonNode.h"
@@ -989,9 +990,14 @@ void publishMobileVerticalPlanes(BattleInterface & battle){
  static uintptr_t previousBackground=0;static uint32_t previousGeneration=~uint32_t(0);const auto revision=battle.fieldController->mobileBackgroundRevision();const int layers=revision==previousBackground&&previousGeneration==mobileVerticalGeneration?2:3;
  const size_t bytes=width*height*4;auto packet=static_cast<uint8_t*>(malloc(bytes*layers));if(!packet)return;previousBackground=revision;previousGeneration=mobileVerticalGeneration;
  for(int layer=0;layer<layers;++layer){memset(scratch->pixels,0,scratch->pitch*scratch->h);{auto canvas=Canvas::createFromSurface(scratch,CanvasScalingPolicy::IGNORE);if(layer==2)battle.fieldController->renderMobileBackground(canvas);else battle.fieldController->renderMobilePlane(canvas,layer==1);}mobile_raster::packCreature(static_cast<const uint32_t*>(scratch->pixels),scratch->pitch/4,0,0,800,600,reinterpret_cast<uint32_t*>(packet+layer*bytes),width,0,0,width,height);}
+ static uint64_t previousPlanes=0;uint64_t planesHash=1469598103934665603ull;
+ for(size_t word=0;word<bytes*layers/8;word++){uint64_t value;memcpy(&value,packet+word*8,8);planesHash=(planesHash^value)*1099511628211ull;}
+ if(layers==2&&planesHash==previousPlanes){free(packet);return;}
+ previousPlanes=planesHash;
  MAIN_THREAD_ASYNC_EM_ASM({const ptr=$0;const w=$1;const h=$2;const n=w*h*4;try{const planes=window.goonkBattlePlanes||(window.goonkBattlePlanes={});for(let i=0;i<$3;i++){const key=i===0?'ground':i===1?'effects':'background';const c=planes[key]||(planes[key]=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}let image=c.goonkPixels;if(!image||image.width!==w||image.height!==h)image=c.goonkPixels=new ImageData(w,h);image.data.set(HEAPU8.subarray(ptr+i*n,ptr+(i+1)*n));c.getContext('2d').putImageData(image,0,0);}planes.version=(planes.version||0)+1;}finally{_free(ptr);}},packet,width,height,layers);
 }
 std::atomic_bool atlasPending{false};
+uint32_t mobileAtlasReusedTiles=0,mobileAtlasPaintedTiles=0,mobileAtlasSkippedPublishes=0;
 void publishMobileBattleAtlas(){
  static uint32_t last=0;
  if(!mobileEnabled||!ENGINE||!GAME||atlasPending.load()||SDL_GetTicks()-last<(mobileVerticalBattle?50:83))return;
@@ -1008,30 +1014,46 @@ void publishMobileBattleAtlas(){
  auto packet=static_cast<uint8_t*>(calloc(1,prefix+bytes));
  if(!scratch||!packet){free(packet);return;}
  auto * atlasPixels=reinterpret_cast<uint32_t*>(packet+prefix);
+ struct AtlasTile{uint64_t signature=0;int32_t unitId=-1;bool painted=false;int left=0,top=0,width=0,height=0;};
+ static std::vector<AtlasTile> tiles;static std::vector<uint32_t> previousPixels;static std::vector<std::array<int32_t,7>> previousGeometry;
+ const bool reusable=previousPixels.size()==size_t(width)*height;if(tiles.size()<units.size())tiles.resize(units.size());
+ bool repainted=!reusable;
  {auto canvas=Canvas::createFromSurface(scratch,CanvasScalingPolicy::IGNORE);
  SDL_Rect dirtyScratch{0,0,0,0};
  for(size_t i=0;i<units.size();i++){
   geometry[i][0]=units[i]->unitId();
-  if(dirtyScratch.w>0&&dirtyScratch.h>0)memset(scratch->pixels,0,scratch->pitch*dirtyScratch.h);
-  Point bounds;if(!battle->stacksController->drawIsolatedStack(canvas,units[i],bounds)){dirtyScratch={0,0,0,0};continue;}
-  const int maxX=std::min(512,bounds.x),maxY=std::min(512,bounds.y);
-  dirtyScratch={0,0,maxX,maxY};
-  int left=512,top=512,right=-1,bottom=-1;
-  for(int y=0;y<maxY;y++){
-   const auto * row=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(scratch->pixels)+y*scratch->pitch);
-   for(int x=0;x<maxX;x++){if((row[x]>>24)>32){if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;}}
+  auto & tile=tiles[i];const auto signature=battle->stacksController->isolatedStackSignature(units[i]);
+  if(reusable&&tile.unitId==int32_t(units[i]->unitId())&&tile.signature==signature){
+   ++mobileAtlasReusedTiles;
+   if(!tile.painted)continue;
+   for(int row=0;row<128;row++)memcpy(atlasPixels+(int(i/8)*128+row)*width+int(i%8)*128,previousPixels.data()+(int(i/8)*128+row)*width+int(i%8)*128,128*4);
+  }else{
+   repainted=true;++mobileAtlasPaintedTiles;tile={signature,int32_t(units[i]->unitId()),false};
+   if(dirtyScratch.w>0&&dirtyScratch.h>0)memset(scratch->pixels,0,scratch->pitch*dirtyScratch.h);
+   Point bounds;if(!battle->stacksController->drawIsolatedStack(canvas,units[i],bounds)){dirtyScratch={0,0,0,0};continue;}
+   const int maxX=std::min(512,bounds.x),maxY=std::min(512,bounds.y);
+   dirtyScratch={0,0,maxX,maxY};
+   int left=512,top=512,right=-1,bottom=-1;
+   for(int y=0;y<maxY;y++){
+    const auto * row=reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(scratch->pixels)+y*scratch->pitch);
+    for(int x=0;x<maxX;x++){if((row[x]>>24)>32){if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;}}
+   }
+   if(right<left)continue;
+   tile.painted=true;tile.left=left;tile.top=top;tile.width=right-left+1;tile.height=bottom-top+1;
+   SDL_Rect src{left,top,tile.width,tile.height};double scale=std::min(110.0/src.w,110.0/src.h);
+   SDL_Rect dst{int(i%8)*128+(128-int(src.w*scale))/2,int(i/8)*128+(128-int(src.h*scale))/2,int(src.w*scale),int(src.h*scale)};
+   mobile_raster::packCreature(static_cast<const uint32_t*>(scratch->pixels),scratch->pitch/4,
+    src.x,src.y,src.w,src.h,atlasPixels,width,dst.x,dst.y,dst.w,dst.h);
   }
-  if(right<left)continue;
-  const auto position=battle->stacksController->getStackPositionAtHex(units[i]->getPosition(),units[i])+battle->stacksController->mobileAnimationOffset(units[i]);
-  const auto center=battle->fieldController->hexPositionAbsolute(units[i]->getPosition()).center()+battle->stacksController->mobileAnimationOffset(units[i]);
-  geometry[i]={int32_t(units[i]->unitId()),position.x+left,position.y+top,right-left+1,bottom-top+1,center.x,center.y};
-  SDL_Rect src{left,top,right-left+1,bottom-top+1};double scale=std::min(110.0/src.w,110.0/src.h);
-  SDL_Rect dst{int(i%8)*128+(128-int(src.w*scale))/2,int(i/8)*128+(128-int(src.h*scale))/2,int(src.w*scale),int(src.h*scale)};
-  mobile_raster::packCreature(static_cast<const uint32_t*>(scratch->pixels),scratch->pitch/4,
-   src.x,src.y,src.w,src.h,atlasPixels,width,dst.x,dst.y,dst.w,dst.h);
+  const auto offset=battle->stacksController->mobileAnimationOffset(units[i]);
+  const auto position=battle->stacksController->getStackPositionAtHex(units[i]->getPosition(),units[i])+offset;
+  const auto center=battle->fieldController->hexPositionAbsolute(units[i]->getPosition()).center()+offset;
+  geometry[i]={int32_t(units[i]->unitId()),position.x+tile.left,position.y+tile.top,tile.width,tile.height,center.x,center.y};
  }
  if(dirtyScratch.w>0&&dirtyScratch.h>0)memset(scratch->pixels,0,scratch->pitch*dirtyScratch.h);
  }
+ if(!repainted&&geometry==previousGeometry){free(packet);++mobileAtlasSkippedPublishes;return;}
+ previousGeometry=geometry;previousPixels.assign(atlasPixels,atlasPixels+size_t(width)*height);
  for(size_t i=0;i<units.size();i++)memcpy(packet+i*7*sizeof(int32_t),geometry[i].data(),7*sizeof(int32_t));
  atlasPending.store(true);
  MAIN_THREAD_ASYNC_EM_ASM({const ptr=$0;const w=$1;const h=$2;const n=$3;try{const rows=Array.from({length:n},(_,i)=>Array.from(HEAP32.subarray(ptr/4+i*7,ptr/4+i*7+7)));const ids=rows.map(row=>row[0]);window.goonkBattleSpriteBounds=rows.map(row=>({stackId:row[0],x:row[1],y:row[2],w:row[3],h:row[4],renderX:row[5],renderY:row[6]}));window.goonkBattleSpriteBoundsComplete=!!$4;const canvas=window.goonkBattleAtlas||document.createElement('canvas');if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}let image=canvas.goonkPixels;if(!image||image.width!==w||image.height!==h)image=canvas.goonkPixels=new ImageData(w,h);image.data.set(HEAPU8.subarray(ptr+n*28,ptr+n*28+w*h*4));canvas.getContext('2d',{willReadFrequently:true,colorSpace:'srgb'}).putImageData(image,0,0);window.goonkBattleAtlas=canvas;window.goonkBattleAtlasIds=new Map(ids.map((id,i)=>[id,i]));}finally{_free(ptr);Module._vcmiMobileAtlasAck();}},packet,width,height,units.size(),total<=64);
@@ -1039,6 +1061,12 @@ void publishMobileBattleAtlas(){
 // Version of native ERA services actually linked into this engine.
 extern "C" int EMSCRIPTEN_KEEPALIVE vcmiEraBridgeVersion(){return 2;}
 extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileAtlasAck(){atlasPending.store(false);}
+extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobilePerformanceCounters(){if(!ENGINE)return;ENGINE->dispatchMainThread([](){
+ const auto lateLoads=CreatureAnimation::takeLateFrameLoads();
+ const auto battle=CPlayerInterface::battleInt;const bool warm=battle&&battle->stacksController->animationsWarm();
+ MAIN_THREAD_ASYNC_EM_ASM({window.goonkPerformanceCounters=({lateFrameLoads:$0,atlasReusedTiles:$1,atlasPaintedTiles:$2,atlasSkippedPublishes:$3,animationsWarm:!!$4});},lateLoads,mobileAtlasReusedTiles,mobileAtlasPaintedTiles,mobileAtlasSkippedPublishes,warm);
+ mobileAtlasReusedTiles=mobileAtlasPaintedTiles=mobileAtlasSkippedPublishes=0;
+});}
 static const CMarketBase * mobileResourceMarket()
 {
  if(auto window=ENGINE->windows().topWindow<CMarketWindow>())
@@ -2200,6 +2228,7 @@ void publishMobileState(){
 extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileStateAck(){snapshotPending.store(false);}
 const std::vector<int3> & mobileExchangeMarkers(){return exchangeMarkerTiles;}
 bool isMobilePresentationActive(){return mobileEnabled;}
+bool isMobileVerticalBattleActive(){return mobileEnabled&&mobileVerticalBattle;}
 bool requestMobileTownHall(int townId)
 {
  if(!mobileEnabled)return false;
@@ -3002,5 +3031,6 @@ void publishMobileState(){}
 void publishMobileBattleAtlas(){}
 const std::vector<int3> & mobileExchangeMarkers(){static const std::vector<int3> none;return none;}
 bool isMobilePresentationActive(){return false;}
+bool isMobileVerticalBattleActive(){return false;}
 bool requestMobileTownHall(int){return false;}
 #endif

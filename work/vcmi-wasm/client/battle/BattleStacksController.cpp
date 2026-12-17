@@ -370,10 +370,42 @@ bool BattleStacksController::drawIsolatedStack(Canvas & canvas, const CStack * s
  return true;
 }
 
+uint64_t BattleStacksController::isolatedStackSignature(const CStack * stack) const
+{
+	const auto found = stackAnimation.find(stack->unitId());
+	if(found == stackAnimation.end())
+		return 0;
+	ColorRGBA color = Colors::TRANSPARENCY;
+	uint8_t alpha = 255;
+	for(const auto & filter : stackFilterEffects)
+		if(filter.target == stack)
+		{
+			color = filter.effectColor;
+			alpha = static_cast<int>(filter.transparency) * alpha / 255;
+		}
+	return found->second->frameSignature(color, alpha, facingRight(stack)) ^ uint64_t(found->second->getWidth()) << 48 ^ uint64_t(found->second->getHeight()) << 32;
+}
+
+bool BattleStacksController::warmAnimations(std::chrono::microseconds budget)
+{
+	const auto deadline = std::chrono::steady_clock::now() + budget;
+	for(auto & entry : stackAnimation)
+		while(entry.second->warmNextFrame())
+			if(std::chrono::steady_clock::now() >= deadline)
+				return allAnimationsWarm = false;
+	return allAnimationsWarm = true;
+}
+
+bool BattleStacksController::animationsWarm() const
+{
+	return allAnimationsWarm;
+}
+
 void BattleStacksController::tick(uint32_t msPassed)
 {
 	updateHoveredStacks();
 	updateBattleAnimations(msPassed);
+	warmAnimations(currentAnimations.empty() ? std::chrono::milliseconds(8) : std::chrono::milliseconds(2));
 }
 
 void BattleStacksController::initializeBattleAnimations()

@@ -35,12 +35,12 @@
     "web/mobile-tavern.css": "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf",
     "web/mobile-tavern.mjs": "2d9e1ddf726c7fad824b127a2fa291c08870aaee5c55d906bed9af7b18549eea",
     "web/mobile.css": "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
-    "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
+    "web/mobile.mjs": "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
     "web/progression.css": "468d85b23cf6daf1bebf7d56e5ce04be70bd6c64d1019c1c008385ae0b3719ab",
     "web/scenario-filters.mjs": "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2",
     "web/ui/accordion.mjs": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
     "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
-    "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26",
+    "web/ui/controls.mjs": "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73",
     "web/ui/material-components.mjs": "6ea80563334c0fb725e10ddb3d906f5f957fb0bbd4e6e23ffbb60e36d4807628",
     "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
     "web/ui/scroll-anchor.mjs": "5ef9390f5a11e97101bcf7968dfe27a0960267929295a3b58514740c5fbbccda",
@@ -2631,7 +2631,7 @@
     "sourceBindings": {
       "web/wog-options.mjs": "7deabbd674668834a99c58564aa7cd3a2d6441a86a1537cdcf996fe9cc1991c0",
       "web/wog-options.css": "ae979f23a6b57aba80a6a347749ac9d10a58e7629f3f2e44f61ed7166bfbd6f5",
-      "web/mobile.mjs": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
+      "web/mobile.mjs": "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
       "web/lobby-choices.mjs": "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d",
       "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b",
       "web/ui/components.css": "beb5e87ade36a0e722df874f5cbe11e152bf6497f5e54ddb08fae0746628936a",
@@ -2818,7 +2818,7 @@
     "previousBindings": {
       "src/ui/runtime.mjs": "a2db8f9a05c0c1c4551ded460967a0aec0984eb89c1a2e7130e6553e7c8f1a23",
       "src/ui/theme.mjs": "f6ecef5071ab51123aaba2531acbe4c483d0981dbd6576fe129e8b7cde06c608",
-      "web/ui/controls.mjs": "aff9d0fafaa16ee9b57f1bdbd4bb3209f5c816f12ebd831f7244af0302bb6e26"
+      "web/ui/controls.mjs": "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73"
     }
   },
   "rogueAmbushRevalidation": {
@@ -3829,7 +3829,7 @@
     "date": "2026-12-06",
     "source": "web/mobile.mjs",
     "previousSha256": "a5716777263efaedaa09c8a0e5bb4cae681f1b41551d905cd1d60cb09fdb6c79",
-    "sha256": "edd953546cd61398cb737ed9c718683ded86c3b09ddd28f6f9be2d5780788452",
+    "sha256": "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
     "nativeResultSha256": "be701e1bb14301c0e8b11d36a937fa6b9bfc4079e85e8e8e1bb31320cd83f965",
     "visualPairs": 160,
     "wogStabilityCases": 48,

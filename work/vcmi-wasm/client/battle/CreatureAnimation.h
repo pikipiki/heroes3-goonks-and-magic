@@ -104,6 +104,10 @@ private:
 	/// animation will be played once and the reset to idling
 	bool once;
 
+	size_t warmGroup = 0;
+	size_t warmFrame = 0;
+	static uint32_t lateFrameLoads;
+
 	void endAnimation();
 
 public:
@@ -152,4 +156,8 @@ public:
 	bool isIdle() const;
 	bool isMoving() const;
 	bool isShooting() const;
+
+	bool warmNextFrame();
+	uint64_t frameSignature(const ColorRGBA & effectColor, uint8_t transparency, bool facingRight) const;
+	static uint32_t takeLateFrameLoads();
 };

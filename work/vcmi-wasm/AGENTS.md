@@ -1,7 +1,8 @@
 # Consignes d’ingénierie C++ pour `work/vcmi-wasm`
 
-Après toute modification affectant le code du moteur, vérifier la compilation WebAssembly depuis `work/vcmi-wasm/emscripten` avec :
-`ninja -j32 html5`
+Après toute modification affectant le code du moteur, vérifier la compilation WebAssembly en natif depuis la racine du dépôt avec :
+`bash scripts/wasm-native/build-engine.sh`
+(emsdk 4.0.23 installé par `bash scripts/wasm-native/setup.sh` dans `work/toolchain/emsdk`, sans Docker)
 
 ## Références normatives (par ordre de priorité)
 
@@ -31,7 +32,7 @@ Avant de conclure toute modification C++ :
 1. Exécuter `node scripts/check-cpp-quality.mjs --run-standalone` (cycles d’includes, absence de `NOLINT`, compilation `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan).
 2. Vérifier `clang-format`, `clang-tidy` (`work/vcmi-wasm/lib/era/.clang-tidy`) et `cppcheck` sur les fichiers modifiés (et via le workflow CI `.github/workflows/cpp-quality-gate.yml`).
 3. Exécuter `node scripts/check-cpp-comments.mjs check` : aucun nouveau commentaire dans le code ERA. Suivre `docs/typescript-migration/comment-policy.md` et le skill `delete-comment` pour réduire les commentaires existants, puis `shrink`.
-4. Vérifier le build WebAssembly (`ninja -j32 html5`) lorsque le moteur publié est touché.
+4. Vérifier le build WebAssembly (`bash scripts/wasm-native/build-engine.sh`) lorsque le moteur publié est touché.
 
 ## Interdictions strictes
 

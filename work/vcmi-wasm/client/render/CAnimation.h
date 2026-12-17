@@ -61,6 +61,7 @@ public:
 	void duplicateImage(const size_t sourceGroup, const size_t sourceFrame, const size_t targetGroup);
 
 	std::shared_ptr<IImage> getImage(size_t frame, size_t group=0, bool verbose=true);
+	bool isFrameLoaded(size_t frame, size_t group) const;
 
 	void exportBitmaps(const boost::filesystem::path & path) const;
 

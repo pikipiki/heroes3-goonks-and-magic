@@ -161,3 +161,25 @@ describe('renderResources', () => {
     expect(container.children).toHaveLength(7);
   });
 });
+
+describe('resource icon cache', () => {
+  it('resolves each manifest icon once per manifest', () => {
+    let reads = 0;
+    const entry = {
+      get path() {
+        reads += 1;
+        return 'mods/aether/content/sprites/aether.png';
+      },
+      url: 'blob:aether',
+    };
+    const manifest = [entry];
+    const resource = {baseline: false, scope: '', icon: 'aether.png'};
+    expect(resourceIconURL(resource, manifest)).toBe('blob:aether');
+    const firstReads = reads;
+    expect(resourceIconURL(resource, manifest)).toBe('blob:aether');
+    expect(reads).toBe(firstReads);
+    expect(resourceIconURL({baseline: true, key: 'wood'})).toBe(
+      resourceIconURL({baseline: true, key: 'wood'}),
+    );
+  });
+});

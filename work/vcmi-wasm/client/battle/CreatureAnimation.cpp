@@ -337,6 +337,9 @@ void CreatureAnimation::drawFrameAt(Canvas & canvas, const Point & position, con
 	size_t frame = static_cast<size_t>(floor(currentFrame));
 
 	std::shared_ptr<IImage> image;
+	const auto & source = facingRight ? forward : reverse;
+	if(!source->isFrameLoaded(frame, size_t(type)) && frame < source->size(size_t(type)))
+		++lateFrameLoads;
 
 	if(facingRight)
 		image = forward->getImage(frame, size_t(type));
@@ -360,6 +363,54 @@ void CreatureAnimation::drawFrameAt(Canvas & canvas, const Point & position, con
 
 		canvas.draw(image, position, Rect(0, 0, pos.w, pos.h));
 	}
+}
+
+uint32_t CreatureAnimation::lateFrameLoads = 0;
+
+uint32_t CreatureAnimation::takeLateFrameLoads()
+{
+	return std::exchange(lateFrameLoads, 0);
+}
+
+bool CreatureAnimation::warmNextFrame()
+{
+	static constexpr std::array warmOrder = {
+		ECreatureAnimType::MOVING, ECreatureAnimType::MOVE_START, ECreatureAnimType::MOVE_END,
+		ECreatureAnimType::ATTACK_FRONT, ECreatureAnimType::ATTACK_UP, ECreatureAnimType::ATTACK_DOWN,
+		ECreatureAnimType::HITTED, ECreatureAnimType::DEFENCE, ECreatureAnimType::TURN_L, ECreatureAnimType::TURN_R,
+		ECreatureAnimType::SHOOT_FRONT, ECreatureAnimType::SHOOT_UP, ECreatureAnimType::SHOOT_DOWN,
+		ECreatureAnimType::DEATH, ECreatureAnimType::DEATH_RANGED, ECreatureAnimType::DEAD, ECreatureAnimType::DEAD_RANGED,
+		ECreatureAnimType::SPECIAL_FRONT, ECreatureAnimType::SPECIAL_UP, ECreatureAnimType::SPECIAL_DOWN,
+		ECreatureAnimType::CAST_FRONT, ECreatureAnimType::CAST_UP, ECreatureAnimType::CAST_DOWN,
+		ECreatureAnimType::GROUP_ATTACK_FRONT, ECreatureAnimType::GROUP_ATTACK_UP, ECreatureAnimType::GROUP_ATTACK_DOWN,
+		ECreatureAnimType::HOLDING, ECreatureAnimType::MOUSEON};
+	while(warmGroup < warmOrder.size())
+	{
+		const auto group = static_cast<size_t>(warmOrder[warmGroup]);
+		if(warmFrame < forward->size(group))
+		{
+			forward->getImage(warmFrame, group, false);
+			reverse->getImage(warmFrame, group, false);
+			++warmFrame;
+			return true;
+		}
+		++warmGroup;
+		warmFrame = 0;
+	}
+	return false;
+}
+
+uint64_t CreatureAnimation::frameSignature(const ColorRGBA & effectColor, uint8_t transparency, bool facingRight) const
+{
+	const auto overlay = isIdle() ? genBorderColor(getBorderStrength(elapsedTime), border) : Colors::TRANSPARENCY;
+	const auto color = [](const ColorRGBA & value)
+	{
+		return uint64_t(value.r) | uint64_t(value.g) << 8 | uint64_t(value.b) << 16 | uint64_t(value.a) << 24;
+	};
+	uint64_t hash = 1469598103934665603ull;
+	for(const uint64_t part : {uint64_t(type), uint64_t(floor(currentFrame)), uint64_t(facingRight), uint64_t(transparency), color(effectColor), color(overlay)})
+		hash = (hash ^ part) * 1099511628211ull;
+	return hash;
 }
 
 void CreatureAnimation::playUntil(size_t frameIndex)

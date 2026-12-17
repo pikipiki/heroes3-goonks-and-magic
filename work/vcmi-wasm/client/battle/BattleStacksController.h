@@ -60,6 +60,7 @@ class BattleStacksController
 
 	/// currently displayed animations <anim, initialized>
 	std::vector<BattleAnimation *> currentAnimations;
+	bool allAnimationsWarm = false;
 
 	/// currently active color effects on stacks, in order of their addition (which corresponds to their apply order)
 	std::vector<BattleStackFilterEffect> stackFilterEffects;
@@ -129,6 +130,9 @@ public:
 	void showAliveStack(Canvas & canvas, const CStack * stack);
 	void showStack(Canvas & canvas, const CStack * stack);
 	bool drawIsolatedStack(Canvas & canvas, const CStack * stack, Point & dimensions);
+	uint64_t isolatedStackSignature(const CStack * stack) const;
+	bool warmAnimations(std::chrono::microseconds budget);
+	bool animationsWarm() const;
 
 	void updateHoveredStacks();
 

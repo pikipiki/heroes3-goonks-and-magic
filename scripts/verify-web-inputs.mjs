@@ -2,7 +2,8 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.313-hill-fort-engine.tar.gz'
+const archive =
+  'outputs/vcmi-wasm-goonk-0.4.314-battle-performance-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +12,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  'f3d43dc2ed0561c4e2aafa7d6b2f6cb42386ace8abee5b4b62fdd236771a9277'
+  'bd18b6fe92a063116139d8063d66697f679df2e75aaec3dcb064c84ffea3b579'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

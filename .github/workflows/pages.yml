@@ -560,6 +560,7 @@ jobs:
           run_check "troop deployment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
           run_check "troop equipment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
           run_check "troop equipment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
+          run_check "battle performance budget on chromium" env BATTLE_PERFORMANCE_REPORT="$RUNNER_TEMP/battle-performance.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-performance-native-e2e.mjs
           if [ "${#failed_checks[@]}" -gt 0 ]; then
             printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
             exit 1
@@ -584,6 +585,13 @@ jobs:
         with:
           name: troop-deployment-native-checks
           path: ${{ runner.temp }}/troop-deployment-native
+          if-no-files-found: ignore
+      - name: Upload battle performance report
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: battle-performance
+          path: ${{ runner.temp }}/battle-performance.json
           if-no-files-found: ignore
       - name: Upload native hero army inspection captures
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}

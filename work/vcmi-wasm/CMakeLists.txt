@@ -79,6 +79,9 @@ if(EMSCRIPTEN)
 	include(ExternalProject)
 	include(ProcessorCount)
 	ProcessorCount(N)
+	if(DEFINED ENV{VCMI_WASM_JOBS})
+		set(N $ENV{VCMI_WASM_JOBS})
+	endif()
 
 	set(ENABLE_HTML5_BUILD ON)
 	ExternalProject_Add(boost-lib
@@ -123,6 +126,7 @@ if(EMSCRIPTEN)
 				"-DBUILD_SHARED_LIBS=false"
 				"-DTBB_TEST=OFF"
 				"-DCMAKE_BUILD_TYPE=MinSizeRel"
+				"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 				"-DCMAKE_CXX_FLAGS=-fwasm-exceptions"
 				"-DLINK_FLAGS=-fwasm-exceptions"
 			BUILD_COMMAND "${CMAKE_MAKE_PROGRAM}" "tbb" "tbbmalloc"
@@ -138,6 +142,7 @@ if(EMSCRIPTEN)
 			"-DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_BINARY_DIR}/minizip-ng"
 			"-DBUILD_SHARED_LIBS=false"
 			"-DCMAKE_BUILD_TYPE=MinSizeRel"
+				"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 			"-DCMAKE_CXX_FLAGS=-sUSE_ZLIB=1"
 			"-DLINK_FLAGS=-sUSE_ZLIB=1"
 			BUILD_COMMAND "${CMAKE_MAKE_PROGRAM}" "minizip"
@@ -154,6 +159,7 @@ if(EMSCRIPTEN)
 			"-DBUILD_SHARED_LIBS=false"
 			"-DBUILD_SQUISH_WITH_SSE2=false"
 			"-DCMAKE_BUILD_TYPE=MinSizeRel"
+				"-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 			BUILD_COMMAND "${CMAKE_MAKE_PROGRAM}" "squish"
 			INSTALL_COMMAND "${CMAKE_MAKE_PROGRAM}" "install" "squish"
 	)
