@@ -3,6 +3,7 @@ import {equipmentSlotNames, paintArtifactIcons, armySlotMarkup} from './hero-equ
 import {adviseCreatureExchange} from './creature-exchange-advisor.mjs';
 import {adviceTriggerMarkup,openCreatureAdviceDialog} from './creature-advice-dialog.mjs';
 import {plainGameText} from './game-text.mjs';
+import {verticalTabsMarkup} from './ui/vertical-tabs.mjs';
 import {getLanguage} from './locale-state.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -158,10 +159,9 @@ export function createHeroExchange({root,command,refresh,portrait}){
    <h2>${joining?(fr?'Faire de la place':'Make room'):troopsOnly?(garrison?(fr?'Laisser des gardes':'Leave guards'):(fr?'Répartir les troupes':'Arrange army')):(fr?'Échange entre héros':'Hero exchange')}</h2>
    ${confirmFinish?'':`<button type="button" data-exchange-close data-exchange-focus="close" aria-label="${troopsOnly?(fr?'Terminer la répartition':'Finish arranging army'):(fr?'Fermer l’échange':'Close exchange')}" ${pending?'disabled':''}>×</button>`}
   </header>
-  ${troopsOnly?'':`<nav class="exchange-tabs" aria-label="${fr?'Type d’échange':'Exchange type'}">
-   <button type="button" data-exchange-tab="equipment" data-exchange-focus="equipment" aria-pressed="${!troops}" ${pending?'disabled':''}>${fr?'Équipement':'Equipment'}</button>
-   <button type="button" data-exchange-tab="troops" data-exchange-focus="troops" aria-pressed="${troops}" ${pending?'disabled':''}>${fr?'Troupes':'Army'}</button>
-  </nav>`}
+  ${troopsOnly?'':verticalTabsMarkup({className:'exchange-tabs',label:fr?'Type d’échange':'Exchange type',horizontal:true,items:[
+   {label:fr?'Équipement':'Equipment',selected:!troops,attributes:`data-exchange-tab="equipment" data-exchange-focus="equipment" ${pending?'disabled':''}`},
+   {label:fr?'Troupes':'Army',selected:troops,attributes:`data-exchange-tab="troops" data-exchange-focus="troops" ${pending?'disabled':''}`}]})}
   ${joining&&!target?`<p class="exchange-joining-help">${fr?'Déplace, fusionne ou échange les troupes. Seules les créatures placées dans l’armée du héros le rejoindront.':'Move, merge or swap units. Only creatures placed in the hero’s army will join them.'}</p>`:''}
   <div class="exchange-inventories">${heroes.map(sideMarkup).join('')}</div>
   <footer class="exchange-detail">

@@ -26,7 +26,53 @@ const encounter = {
   },
 }
 
+const creature = (identifier, name, count, stats) => ({
+  id: identifier,
+  name,
+  count,
+  level: 4,
+  aiValue: 500,
+  attack: 8,
+  defense: 8,
+  health: 16,
+  speed: 6,
+  damageMin: 3,
+  damageMax: 5,
+  ...stats,
+})
+const twoHeroes = {
+  mode: 'hero-exchange',
+  heroExchange: {
+    heroes: [
+      {
+        id: 21,
+        name: 'Sylvia',
+        owned: true,
+        slots: [],
+        army: {
+          needsLastStack: true,
+          slots: [creature(10, 'Pikeman', 13), emptyStack],
+        },
+      },
+      {
+        id: 24,
+        name: 'Orrin',
+        owned: true,
+        slots: [],
+        army: {
+          needsLastStack: true,
+          slots: [
+            creature(12, 'Archangel', 5, { level: 7, aiValue: 8000 }),
+            emptyStack,
+          ],
+        },
+      },
+    ],
+  },
+}
+
 export const heroExchangeSplitScreenCases = [
+  ['hero-exchange-split-troop-tabs', twoHeroes],
   ['hero-exchange-split-editing', encounter],
   ['hero-exchange-split-pending', encounter],
   [
@@ -55,8 +101,23 @@ async function assertFinishWithWaitingTroops(page, panel, language) {
   assert.deepEqual(await page.evaluate(() => calls), [])
 }
 
+async function assertTroopTabs(panel) {
+  await panel.locator('[data-exchange-tab=troops]').click()
+  const selected = panel.locator('.exchange-tabs [aria-selected=true]')
+  assert.equal(await selected.getAttribute('data-exchange-tab'), 'troops')
+  const card = await panel.locator('[data-exchange-slot="0:0"]').boundingBox()
+  const advice = await panel
+    .locator('[data-exchange-advice="0:0"]')
+    .boundingBox()
+  assert(advice.x - card.x <= 8 && advice.y - card.y <= 8, 'Info sits top left')
+}
+
 export async function assertHeroExchangeSplitScreen(page, screen, language) {
   const panel = page.locator('.hero-exchange-page')
+  if (screen === 'hero-exchange-split-troop-tabs') {
+    await assertTroopTabs(panel)
+    return
+  }
   if (screen === 'hero-exchange-finish-with-waiting-troops') {
     await assertFinishWithWaitingTroops(page, panel, language)
     return
