@@ -145,5 +145,20 @@
   "tum-era.skill.estatesWeekly": "%s perçoit les ressources hebdomadaires de Revenus.",
   "tum-era.skill.scholarWeekly": "%s apprend un nouveau sort grâce à Érudition.",
   "tum-era.skill.enhancedLuck": "Au début du combat, jusqu’à %d troupes ont chacune %d % de chances de gagner +2 en attaque et en défense et de recevoir Fortune.",
-  "tum-era.skill.enhancedMysticism": "Dans un combat entre héros, l’adversaire perd temporairement %d % de son mana."
+  "tum-era.skill.enhancedMysticism": "Dans un combat entre héros, l’adversaire perd temporairement %d % de son mana.",
+  "tum-era.skill.enhancedResistance": "Les troupes gagnent %d % de résistance magique. Le Talisman de Turbulence, la Cape d’Harmonie et les Bottes du Tigre portés ensemble ajoutent 20 points, sauf si un héros porte le Globe de Vulnérabilité.",
+  "tum-era.skill.enhancedEagleEye": "Donne %d % de chances de contrer un sort bénéfique adverse. L’Oiseau Moqueur, le Guetteur et l’Emblème du Faussaire ajoutent 5, 10 et 15 points séparément, puis 20 points si les trois sont portés.",
+  "tum-era.skill.eagleEyeCountered": "%s utilise Œil d’aigle pour contrer %s.",
+  "tum-era.skill.enhancedScouting": "Chaque pas sur une case libre à terre offre %d % de chances de faire une découverte.",
+  "tum-era.skill.enhancedScoutingAdvanced": "Chaque pas sur une case libre à terre offre 1,5 % de chances de faire une découverte.",
+  "tum-era.skill.scouting.mana": "%s trouve une source qui restaure 20 points de mana.",
+  "tum-era.skill.scouting.resources": "%s découvre une cache de ressources.",
+  "tum-era.skill.scouting.recruits": "%s rencontre des créatures disposées à rejoindre son armée.",
+  "tum-era.skill.scouting.morale": "%s encourage son armée. Son moral augmente de 1 pour le prochain combat.",
+  "tum-era.skill.scouting.luck": "%s trouve un porte-bonheur. Sa chance augmente de 1 pour le prochain combat.",
+  "tum-era.skill.scouting.experience": "%s gagne de l’expérience grâce à une rencontre sur la route.",
+  "tum-era.skill.scouting.movement": "%s découvre un raccourci et gagne 400 points de déplacement.",
+  "tum-era.skill.scouting.reveal": "%s trouve un belvédère et révèle les environs.",
+  "tum-era.skill.scouting.smallEncounter": "%s repère un groupe isolé de créatures. L’attaquer ?",
+  "tum-era.skill.scouting.largeEncounter": "%s découvre un grand groupe de créatures. L’attaquer ?"
 }

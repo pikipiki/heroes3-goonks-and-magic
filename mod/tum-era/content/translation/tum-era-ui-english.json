@@ -103,5 +103,20 @@
   "tum-era.skill.estatesWeekly": "%s collects the weekly resources from Estates.",
   "tum-era.skill.scholarWeekly": "%s learns a new spell through Scholar.",
   "tum-era.skill.enhancedLuck": "At the start of battle, up to %d army stacks each have a %d% chance to gain +2 attack and defense and receive Fortune.",
-  "tum-era.skill.enhancedMysticism": "In a battle between heroes, the opponent temporarily loses %d% of their mana."
+  "tum-era.skill.enhancedMysticism": "In a battle between heroes, the opponent temporarily loses %d% of their mana.",
+  "tum-era.skill.enhancedResistance": "Troops gain %d% magic resistance. Wearing the Garniture of Interference, Surcoat of Counterpoise and Boots of Polarity together adds 20 points unless either hero equips the Orb of Vulnerability.",
+  "tum-era.skill.enhancedEagleEye": "Has a %d% chance to counter an enemy beneficial cast. The Bird of Perception, Stoic Watchman and Emblem of Cognizance add 5, 10 and 15 points individually, plus 20 for wearing all three.",
+  "tum-era.skill.eagleEyeCountered": "%s uses Eagle Eye to counter %s.",
+  "tum-era.skill.enhancedScouting": "Each step on open land has a %d% chance of a discovery.",
+  "tum-era.skill.enhancedScoutingAdvanced": "Each step on open land has a 1.5% chance of a discovery.",
+  "tum-era.skill.scouting.mana": "%s finds a spring that restores 20 spell points.",
+  "tum-era.skill.scouting.resources": "%s uncovers a cache of resources.",
+  "tum-era.skill.scouting.recruits": "%s meets creatures willing to join the army.",
+  "tum-era.skill.scouting.morale": "%s encourages the army. Morale increases by 1 for the next battle.",
+  "tum-era.skill.scouting.luck": "%s finds a lucky charm. Luck increases by 1 for the next battle.",
+  "tum-era.skill.scouting.experience": "%s learns from an encounter on the road and gains experience.",
+  "tum-era.skill.scouting.movement": "%s discovers a shortcut and gains 400 movement points.",
+  "tum-era.skill.scouting.reveal": "%s finds a lookout and reveals the surrounding area.",
+  "tum-era.skill.scouting.smallEncounter": "%s spots an isolated group of creatures. Fight them?",
+  "tum-era.skill.scouting.largeEncounter": "%s discovers a large group of creatures. Fight them?"
 }

@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraEagleEyeRuntime.h"
 #include "../../lib/era/EraFirstAidMagic.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraDragonFly241AdmissionRuntime.h"
@@ -145,7 +146,7 @@ bool BattleActionProcessor::doSurrenderAction(const CBattleInfoCallback & battle
 	return true;
 }
 
-bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba)
+bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered)
 {
 	const CGHeroInstance *h = battle.battleGetFightingHero(ba.side);
 	if (!h)
@@ -177,7 +178,12 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 		return false;
 	}
 
-	parameters.cast(gameHandler->spellcastEnvironment(), ba.getTarget(&battle));
+	const auto target = ba.getTarget(&battle);
+	countered = s->isPositive() && s->getIndex() <= 69
+		&& era_bridge::enhanced_skills::counterSpellChance(battle.battleGetFightingHero(battle.otherSide(ba.side))) > 0
+		&& m->canBeCastAt(target) && era_compat::eagle_eye::counter(*gameHandler, battle, ba.side, *h, *s, target, true);
+	if(!countered)
+		parameters.cast(gameHandler->spellcastEnvironment(), target);
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
 
 	return true;
@@ -618,7 +624,7 @@ bool BattleActionProcessor::doCatapultAction(const CBattleInfoCallback & battle,
 	return true;
 }
 
-bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba)
+bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered)
 {
 	const CStack * stack = battle.battleGetStackByID(ba.stackNumber);
 	battle::Target target = ba.getTarget(&battle);
@@ -696,6 +702,9 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
     {
         return false;
     }
+	countered = era_compat::eagle_eye::counter(*gameHandler, battle, sourceSide, *stack, *spell, target, false);
+	if(countered)
+		return true;
     if(sourceFaerie && spellID==SpellID(19))
     {
         return era_compat_server::applyFaerieNormalChain(*gameHandler,battle,stack,
@@ -881,7 +890,7 @@ bool BattleActionProcessor::canStackAct(const CBattleInfoCallback & battle, cons
 	return true;
 }
 
-bool BattleActionProcessor::dispatchBattleAction(const CBattleInfoCallback & battle, const BattleAction & ba)
+bool BattleActionProcessor::dispatchBattleAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered)
 {
 	switch(ba.actionType)
 	{
@@ -895,7 +904,7 @@ bool BattleActionProcessor::dispatchBattleAction(const CBattleInfoCallback & bat
 		case EActionType::SURRENDER:
 			return doSurrenderAction(battle, ba);
 		case EActionType::HERO_SPELL:
-			return doHeroSpellAction(battle, ba);
+			return doHeroSpellAction(battle, ba, countered);
 		case EActionType::WALK:
 			return doWalkAction(battle, ba);
 		case EActionType::WAIT:
@@ -911,7 +920,7 @@ bool BattleActionProcessor::dispatchBattleAction(const CBattleInfoCallback & bat
 		case EActionType::CATAPULT:
 			return doCatapultAction(battle, ba);
 		case EActionType::MONSTER_SPELL:
-			return doUnitSpellAction(battle, ba);
+			return doUnitSpellAction(battle, ba, countered);
 		case EActionType::STACK_HEAL:
 			return doHealAction(battle, ba);
 	}
@@ -977,19 +986,20 @@ bool BattleActionProcessor::makeBattleActionImpl(const CBattleInfoCallback & bat
 	}
 
 	if(!ba.isBattleEndAction()&&!ba.isTacticsAction())gameHandler->sourceCampaigns->battleAction(battle.getBattle()->getBattleID(),0,ba);
-	bool result = dispatchBattleAction(battle, ba);
+	bool countered = false;
+	bool result = dispatchBattleAction(battle, ba, countered);
 
-    if(result && (ba.actionType == EActionType::SHOOT
+    if(result && !countered && (ba.actionType == EActionType::SHOOT
         || ba.actionType == EActionType::HERO_SPELL
         || ba.actionType == EActionType::MONSTER_SPELL
         || ba.actionType == EActionType::WALK_AND_CAST
         || ba.actionType == EActionType::CATAPULT))
         applyEraRebirth(*gameHandler, battle);
 
-    if(result && (ba.actionType==EActionType::HERO_SPELL || ba.actionType==EActionType::MONSTER_SPELL))
+    if(result && !countered && (ba.actionType==EActionType::HERO_SPELL || ba.actionType==EActionType::MONSTER_SPELL))
         applyEraHorn266Spell(*gameHandler,battle,ba.side,hornPrimary,hornActor);
 
-    if(result && ba.actionType==EActionType::HERO_SPELL)
+    if(result && !countered && ba.actionType==EActionType::HERO_SPELL)
         if(const auto * hero=battle.battleGetFightingHero(ba.side))
             applyEraArtifactMassSpell(*gameHandler,battle,*hero,ba.spell,ba.side,artifactMainTarget);
 

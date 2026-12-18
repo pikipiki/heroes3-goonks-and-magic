@@ -1,5 +1,6 @@
 #pragma once
 #include "EraStatusSelectors.h"
+#include "EraSecondaryMagicSkills.h"
 #include "EraDemilichSummons.h"
 #include "EraFortressCounterstrikes.h"
 #include "EraConfluxPolicies.h"
@@ -207,10 +208,16 @@ inline int statusRawAccuracy(const CBattleInfoCallback & battle,const battle::Un
     if(hero && hero->getHeroType()->getModScope()!="core")
         return std::clamp(100-target->magicResistance(),0,100);
     const float natural=static_cast<float>(1.0-double(std::clamp(intrinsic.totalValue(),0,100))/100.0);
+    const bool enhanced=hero && era_bridge::enhanced_skills::enabled(*hero->cb, era_bridge::WogOption::EnhancedResistance);
     const float resistance=hero?era_bridge::sourceHeroResistance(hero->getSecSkillLevel(SecondarySkill::RESISTANCE),
-        hero->level,statusThorgrim(hero),statusHasArtifact(hero,57),statusHasArtifact(hero,58),statusHasArtifact(hero,59)):0.0f;
+        hero->level,statusThorgrim(hero),statusHasArtifact(hero,57),statusHasArtifact(hero,58),statusHasArtifact(hero,59),enhanced):0.0f;
     const float acceptance=static_cast<float>(double(natural)-double(resistance));
-    return accuracy(acceptance,statusSourceAura(battle,target));
+    const auto aura=statusSourceAura(battle,target);
+    const auto extra=era_bridge::enhanced_skills::artifactResistance(battle,target->unitSide());
+    if(!extra)
+        return accuracy(acceptance,aura);
+    const int chance=std::max(0,era_bridge::sourceAccuracyPercent(acceptance,aura)-extra);
+    return positiveQuery ? (chance > 0) : chance;
 }
 }
 VCMI_LIB_NAMESPACE_END

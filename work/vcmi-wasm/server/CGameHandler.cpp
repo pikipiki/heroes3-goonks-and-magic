@@ -19,6 +19,7 @@
 #include "../lib/era/EraCampaignExperienceWord.h"
 #include "era/EraMapDarknessRuntime.h"
 #include "era/EraRogueAmbushRuntime.h"
+#include "era/EraEnhancedScouting.h"
 #include "../lib/era/EraEye278Native.h"
 #include "../lib/era/EraBankActors.h"
 #include "../lib/mapObjects/CGMysteriousCave.h"
@@ -1142,6 +1143,13 @@ bool CGameHandler::moveHeroImpl(ObjectInstanceID hid, int3 dst, EMovementMode mo
 		{
 			visitObjectOnTile(visitTile, h, hmpos);
 		}
+
+		if (result == TryMoveHero::SUCCESS && leavingTile == LEAVING_TILE && tmh.start != tmh.end
+			&& movementMode == EMovementMode::STANDARD && t.isLand() && !t.blocked()
+			&& t.visitableObjects.empty() && !t.sourceForceVisitable
+			&& (lookForGuards != CHECK_FOR_GUARDS || !gameInfo().isInTheMap(guardPos))
+			&& queries->topQuery(h->getOwner()) == moveQuery)
+			era_compat::enhanced_scouting::moved(*this, *h);
 
 		queries->popIfTop(moveQuery);
 		logGlobal->trace("Hero %s ends movement", h->getNameTranslated());

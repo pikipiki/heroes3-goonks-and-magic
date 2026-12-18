@@ -19,6 +19,7 @@
 #include "era/EraNeutralBattleExperience.h"
 #include "era/EraHorn266Policy.h"
 #include "era/EraBridgePolicies.h"
+#include "era/EraSecondaryMagicSkills.h"
 #include "CCreatureHandler.h"
 #include "era/EraPrimordialState.h"
 
@@ -158,8 +159,9 @@ si32 CStack::magicResistance() const
 	float castChance = (100 - magicResistance) * (100 - auraBonus)/100.0;
 
     const auto * hero=battle?battle->battleGetFightingHero(side):nullptr;
-	return ::era_bridge::reflectionResistanceAfterAura(static_cast<si32>(100-castChance),
+	const auto resist = ::era_bridge::reflectionResistanceAfterAura(static_cast<si32>(100-castChance),
         hero && era_compat::sourceReflectionEquipped(*hero));
+	return battle ? std::min(100, resist + era_bridge::enhanced_skills::artifactResistance(*battle, side)) : resist;
 }
 
 std::vector<SpellID> CStack::activeSpells() const

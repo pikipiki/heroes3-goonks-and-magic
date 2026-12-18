@@ -80,7 +80,7 @@ class BattleActionProcessor : boost::noncopyable
 	bool doEndTacticsAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doRetreatAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doSurrenderAction(const CBattleInfoCallback & battle, const BattleAction & ba);
-	bool doHeroSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba);
+	bool doHeroSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered);
 	bool doWalkAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doWaitAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doDefendAction(const CBattleInfoCallback & battle, const BattleAction & ba);
@@ -88,10 +88,10 @@ class BattleActionProcessor : boost::noncopyable
 	bool doWalkAndSpellcastAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doShootAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 	bool doCatapultAction(const CBattleInfoCallback & battle, const BattleAction & ba);
-	bool doUnitSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba);
+	bool doUnitSpellAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered);
 	bool doHealAction(const CBattleInfoCallback & battle, const BattleAction & ba);
 
-	bool dispatchBattleAction(const CBattleInfoCallback & battle, const BattleAction & ba);
+	bool dispatchBattleAction(const CBattleInfoCallback & battle, const BattleAction & ba, bool & countered);
 	bool makeBattleActionImpl(const CBattleInfoCallback & battle, const BattleAction & ba);
 
 	void processBattleEventTriggers(const CBattleInfoCallback & battle, CombatEventType event, const CStack * target, const CStack * secondary);

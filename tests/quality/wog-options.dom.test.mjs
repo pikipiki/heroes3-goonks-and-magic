@@ -244,3 +244,46 @@ it('reports an unconfirmed rule after ten seconds, in French', () => {
   view.options.update(lobby())
   expect(view.menu.querySelectorAll('.wog-options')).toHaveLength(1)
 })
+
+it('offers the enhanced secondary skills separately in English and French', () => {
+  const view = mountOptions()
+  const choices = Array(69).fill(-1)
+  const expected = [
+    ['Enhanced Sorcery', 'Sorcellerie améliorée'],
+    ['Enhanced Armorer', 'Armurerie améliorée'],
+    ['Enhanced Learning', 'Apprentissage amélioré'],
+    ['Enhanced Navigation', 'Navigation améliorée'],
+    ['Enhanced Pathfinding', 'Orientation améliorée'],
+    ['Enhanced Estates', 'Revenus améliorés'],
+    ['Enhanced Scholar', 'Érudition améliorée'],
+    ['Enhanced Luck', 'Chance améliorée'],
+    ['Enhanced Mysticism', 'Mysticisme amélioré'],
+    ['Enhanced Resistance', 'Résistance améliorée'],
+    ['Enhanced Eagle Eye', 'Œil d’aigle amélioré'],
+    ['Enhanced Scouting', 'Reconnaissance améliorée'],
+  ]
+
+  view.options.update(lobby(Array(60).fill(-1)))
+  expect(view.input(60, 1).closest('fieldset').hidden).toBe(true)
+  for (const [language, column] of [
+    ['en', 0],
+    ['fr', 1],
+  ]) {
+    localeSession.language = language
+    view.options.update(lobby(choices))
+    for (const [offset, captions] of expected.entries()) {
+      const field = view.input(57 + offset, -1).closest('fieldset')
+      expect(field.hidden).toBe(false)
+      expect(field.querySelector('legend').textContent).toBe(captions[column])
+    }
+  }
+
+  view.choose(68, 1)
+  expect(view.command).toHaveBeenLastCalledWith(109, 68, 1)
+  const acknowledged = [...choices]
+  acknowledged[68] = 1
+  view.options.observe(lobby(acknowledged))
+  view.options.update(lobby(acknowledged))
+  expect(view.input(68, 1).checked).toBe(true)
+  expect(view.input(67, -1).checked).toBe(true)
+})

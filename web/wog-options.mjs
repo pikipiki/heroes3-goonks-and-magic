@@ -115,6 +115,24 @@ const rules = [
     'In a battle between heroes, the opponent temporarily loses 20%, 30% or 40% of their mana according to skill rank.',
     'Dans un combat entre héros, l’adversaire perd temporairement 20 %, 30 % ou 40 % de son mana selon le rang.',
   ],
+  [
+    'Enhanced Resistance',
+    'Résistance améliorée',
+    'Troops gain 10%, 20% or 30% magic resistance according to skill rank. The three resistance artifacts together add 20 percentage points unless either hero equips the Orb of Vulnerability.',
+    'Les troupes gagnent 10 %, 20 % ou 30 % de résistance magique selon le rang. Les trois artefacts de résistance portés ensemble ajoutent 20 points, sauf si un héros porte le Globe de Vulnérabilité.',
+  ],
+  [
+    'Enhanced Eagle Eye',
+    'Œil d’aigle amélioré',
+    'Counters beneficial enemy casts with a 10%, 20% or 30% chance. The three Eagle Eye artifacts can bring this to 80% at Expert.',
+    'Contre les sorts bénéfiques adverses avec 10 %, 20 % ou 30 % de chances. Les trois artefacts d’Œil d’aigle peuvent porter cette chance à 80 % au rang Expert.',
+  ],
+  [
+    'Enhanced Scouting',
+    'Reconnaissance améliorée',
+    'Every step on open land has a 1%, 1.5% or 2% chance of uncovering a resource, a bonus or an encounter.',
+    'Chaque pas sur une case libre à terre offre 1 %, 1,5 % ou 2 % de chances de découvrir une ressource, un bonus ou une rencontre.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

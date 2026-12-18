@@ -315,6 +315,34 @@ if adventure in ('enhanced-pathfinding','enhanced-estates','enhanced-scholar','e
   enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
   enemy['options'].update({'army':[{'type':'core:goblin','amount':100}],
    'secondarySkills':{'core:mysticism':'expert'},'artifacts':{},'spellBook':[]})
+if adventure in ('enhanced-resistance','enhanced-resistance-orb','enhanced-eagle-eye','enhanced-eagle-eye-creature','enhanced-scouting'):
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'experience':0,'army':[{'type':'core:archangel','amount':100}],
+  'secondarySkills':{},'primarySkills':{'attack':0,'defence':0,'spellpower':8,'knowledge':10}})
+ if adventure=='enhanced-scouting':
+  hero['options']['secondarySkills']={'core:scouting':'expert'}
+  objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+  town=next(obj for obj in objects if obj['instanceName']=='enemyTown')
+  town['options']['buildings']={'allOf':['core:villageHall','core:fort'],'noneOf':['core:tavern']}
+ else:
+  hero['options']['artifacts']['misc4']='core:shacklesOfWar'
+  enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
+  enemy['options'].update({'artifacts':{},'spellBook':[]})
+  if adventure.startswith('enhanced-resistance'):
+   hero['options']['spellBook']=['preset','core:magicArrow']
+   enemy['options'].update({'army':[{'type':'core:dwarf','amount':100},{'type':'core:goblin','amount':100}],
+    'secondarySkills':{'core:resistance':'expert'},
+    'artifacts':{'neck':'core:garnitureOfInterference','shoulders':'core:surcoatOfCounterpoise','feet':'core:bootsOfPolarity'}})
+   if adventure=='enhanced-resistance-orb':
+    hero['options']['artifacts']['misc1']='core:orbOfVulnerability'
+  if adventure.startswith('enhanced-eagle-eye'):
+   if adventure=='enhanced-eagle-eye':
+    hero['options']['spellBook']=['preset','core:bless']
+   else:
+    hero['options']['army']=[{'type':'core:ogreMage','amount':10},{'type':'core:pikeman','amount':100}]
+   enemy['options'].update({'army':[{'type':'core:goblin','amount':100}],
+    'secondarySkills':{'core:eagleEye':'expert'},
+    'artifacts':{'misc1':'core:birdOfPerception','misc2':'core:stoicWatchman','misc3':'core:emblemOfCognizance'}})
 if adventure=='generated-altar':
  objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
@@ -740,6 +768,14 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'enhanced-scouting') {
+  const {testEnhancedScouting} = await import('./wog-enhanced-scouting-cases.mjs');
+  await testEnhancedScouting({boot, state, command, wait, approachEnemy, page: () => page, report});
+ }
+ if (['enhanced-secondary-magic', 'enhanced-eagle-eye-creature'].includes(process.env.CASES)) {
+  const {testEnhancedSecondaryMagic} = await import('./wog-enhanced-secondary-magic-cases.mjs');
+  await testEnhancedSecondaryMagic({boot, state, command, wait, approachEnemy, page: () => page, report}, process.env.CASES === 'enhanced-eagle-eye-creature');
  }
  if (['enhanced-secondary-adventure', 'enhanced-secondary-combat', 'enhanced-navigation'].includes(process.env.CASES)) {
   const context = {boot, state, command, wait, approachEnemy, resolve, page: () => page, report,

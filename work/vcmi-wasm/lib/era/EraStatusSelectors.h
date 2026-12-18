@@ -56,9 +56,9 @@ inline int sourceAccuracyPercent(float acceptance,float aura=1.0f)
     const int shift=(150-ea)+(150-eb);
     return std::clamp<int>(shift>=64?0:static_cast<int>(product>>shift),0,100);
 }
-inline float sourceHeroResistance(int skill,int level,bool thorgrim,bool art57,bool art58,bool art59)
+inline float sourceHeroResistance(int skill,int level,bool thorgrim,bool art57,bool art58,bool art59,bool enhanced=false)
 {
-    float value=skill==1?.05f:skill==2?.10f:skill>=3?.20f:0.0f;
+    float value=enhanced?float(std::clamp(skill,0,3))*.10f:skill==1?.05f:skill==2?.10f:skill>=3?.20f:0.0f;
     if(skill>0 && thorgrim)value=static_cast<float>((1.0+double(level)*double(.05f))*double(value));
     if(art57)value=static_cast<float>(double(value)+double(.05f));
     if(art58)value=static_cast<float>(double(value)+double(.10f));

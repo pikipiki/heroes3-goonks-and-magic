@@ -7,7 +7,7 @@
     ]
   },
   "mod/tum-era/content/translation/tum-era-ui-english.json": {
-    "current": "6df3cc7d455bf07bce0381a0bb60463eb9706ae14e22f103277c9edfaee1c17b",
+    "current": "499a099e31e71cc8db42aaa99df67ef2e2d0b9efcbccb083ff3834858487ff0e",
     "previous": [
       "41215b7a421a6eb42233820e910c86f752193fcb22ee3b64cf306dd6096a54b0",
       "81727dfd786202ecdcf986efe5b916086bcd5cceb7bdc436a804bf134b4333d9",
@@ -18,11 +18,12 @@
       "49855be9690a2901fbf47b9c5cfe3f84a5cdad6f2297822d257529bf67b14488",
       "9cbfa221e7b31024264697147bce28f7d8242b8465a6ab2ce83802604c81fbe3",
       "50bc29c07e955381b373d00bef7bb59ecd3d57dc3c5e835c1e7dc52e044ed0fb",
-      "9fb01a3b24a6737ba5d70e2ffeab515a1e293787b35c585c76ef5a904c588bfb"
+      "9fb01a3b24a6737ba5d70e2ffeab515a1e293787b35c585c76ef5a904c588bfb",
+      "6df3cc7d455bf07bce0381a0bb60463eb9706ae14e22f103277c9edfaee1c17b"
     ]
   },
   "mod/tum-era/content/translation/tum-era-ui-french.json": {
-    "current": "fe306a2e9347b7ef1f7c3170583c16d01122f50d48b3d647e4f828c93eddd8c6",
+    "current": "81eb2f8c5a4a0d807a34e549c71b6896e656cc9c5e7355c3b85c15a8281ba823",
     "previous": [
       "d5e7d0e6ff5171a891e509cc837ee8cfe0f2dfed0e2bab7cb57e372f8e1934c3",
       "4deeb50664c1d425cb9a2d2ce9424470f2ae237f254f11fa74cdb5fbdf8533a3",
@@ -33,11 +34,12 @@
       "60aaef2b3ba649fc8c412393bbef29bfa12cbcd767f5ad73fb4ea6e237e0bf22",
       "4f276e0ec94fab9c37f04313fc0e4535ecc694a16188956d2479d127c109adf9",
       "227a83634984369dc23a43809e4b4eb33fd96f2560522562d4c494c52f999ae6",
-      "038a72d68eb019f49c9772a9542be7ad9a0909e79cdec9b5e4ca0458de6cd6fa"
+      "038a72d68eb019f49c9772a9542be7ad9a0909e79cdec9b5e4ca0458de6cd6fa",
+      "fe306a2e9347b7ef1f7c3170583c16d01122f50d48b3d647e4f828c93eddd8c6"
     ]
   },
   "scripts/prepare-web.mjs": {
-    "current": "5f8ba127f2faaf0db008515420816db367f10c0acb478190054b464db8dea4d4",
+    "current": "2588c6563ed683e43ebfddb9c0dba02ddab91d303b64d5a940e582e64b5418df",
     "previous": [
       "1d6de0c674714e8a434d66e4f20a65c95ec247bdfe933a24114b8e959a71991a",
       "7c5f539abbe3d73ee5bec4c08f7a12c5c85978e623ca91634f8b15a97f0bec08",
@@ -50,7 +52,8 @@
       "fed868c734389080f443b5e4dcebe6d89ba3ae31207e7e456e857391d77b361e",
       "967d81dcdf88a32680c3125a6e0d141b2443a335fe62c61edd78061cef08db70",
       "a4bc42bd71277074ba11a68d94af67d973ef07d55129e577f00752ed3b213e98",
-      "b99c8f89f40e2628177847f8bf62c6ce193d154ca00dd5d3b952a6177df5d0a9"
+      "b99c8f89f40e2628177847f8bf62c6ce193d154ca00dd5d3b952a6177df5d0a9",
+      "5f8ba127f2faaf0db008515420816db367f10c0acb478190054b464db8dea4d4"
     ]
   },
   "tests/era-campaign-locals.test.mjs": {
@@ -254,7 +257,7 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "0ac9d0c8660a3ebe1c29acb38be598354f08ce3c4744d9aefa58a5f012ae1446",
+    "current": "e36f6b9d873639e26804c325beefc098d06461e73b3cc474de4ee13b27832558",
     "previous": [
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
@@ -273,11 +276,12 @@
       "7099e19f45c4740905626bc3d7737252d9554ea93055eb711dee1c50cd46288c",
       "d58f36e249cb7e104606beecb0458dcfe1065cfe7f9b9f166bef772e9b0c7806",
       "e18de5863c00393aee88983155ad3fffbaa83da4af5029c9afc201e635fc3c86",
-      "9de694638a74318da552c60fe61847d821e1b00fa871549b6f8e89bd19b8c0a2"
+      "9de694638a74318da552c60fe61847d821e1b00fa871549b6f8e89bd19b8c0a2",
+      "0ac9d0c8660a3ebe1c29acb38be598354f08ce3c4744d9aefa58a5f012ae1446"
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "b88e67900eb91618a81eee024c647568dd85c16495470f4219d89d90320b15d3",
+    "current": "065eda8970c92b2e6ec75de6f9bccecee33ed1c93c90fd98a3ec3ec71f53e3c1",
     "previous": [
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
       "b6eabcdea0042b0e8f131205646aa4171cab04204c6438901fa66e321b536f51",
@@ -295,7 +299,8 @@
       "049bfa34f26b7876ead95ec07dcf35b1fe3a9a336b47033933cc3f0894708e70",
       "72bceb4a33ef53f97f1e7285b10e0172b699afb283e53bcde29fede540cf3b78",
       "10fdfa3cd8ea7b00bad38c4a69fa2a01faa635b81d4195779d69b949fe5f809c",
-      "7dbe5d218314bc4ad0b743245053dc869c0bdd7728656e332e3e81a70c4dbd95"
+      "7dbe5d218314bc4ad0b743245053dc869c0bdd7728656e332e3e81a70c4dbd95",
+      "b88e67900eb91618a81eee024c647568dd85c16495470f4219d89d90320b15d3"
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
@@ -336,9 +341,10 @@
     ]
   },
   "work/vcmi-wasm/lib/CStack.cpp": {
-    "current": "c919924cc8534753a054a57795bc3fcaa719ab85de801e4594b9e5e943d3d688",
+    "current": "eebaae20d3ebd714f11e08f2fbecd12d7fc27e86504a703590eddd81a57ec2e7",
     "previous": [
-      "87a013358a9d9f5ae47c182c97279eaa28edf21f5d590ddb49f1bf215de60d42"
+      "87a013358a9d9f5ae47c182c97279eaa28edf21f5d590ddb49f1bf215de60d42",
+      "c919924cc8534753a054a57795bc3fcaa719ab85de801e4594b9e5e943d3d688"
     ]
   },
   "work/vcmi-wasm/lib/CStack.h": {
@@ -574,7 +580,7 @@
     ]
   },
   "work/vcmi-wasm/server/CGameHandler.cpp": {
-    "current": "52776b091d704b3108fe117eb55f605a7e892037a61845e692b0d5d83305a046",
+    "current": "559d0642ce5078b135e6f51a85dada64a69f4a0ffc32bf89d2391f43fc906e2e",
     "previous": [
       "0bb74a7a6d81d9f0321f0501e33c035af0721da51465fec0c3aa95f6b79d4476",
       "34dc87d41edef67e92b6ae181359d3f3a7c2e44ff2db71cf4d763cf98bdbdc51",
@@ -583,16 +589,18 @@
       "921f0b678511864b16ef2a387ccc8fefcc35ee2fe52522e9e4df35a2a65a788a",
       "5fe6a300175020e148826042ea293b402c2f1ef39a34196840ac53ea8d0253ec",
       "e6257289700494dc569afd32f1e19850513a3850536baad15f769b13e8c4895b",
-      "2d5b695188a2e3ae25a0ef918bfee78eaf6ac723bb5ae6df77555b847b19be92"
+      "2d5b695188a2e3ae25a0ef918bfee78eaf6ac723bb5ae6df77555b847b19be92",
+      "52776b091d704b3108fe117eb55f605a7e892037a61845e692b0d5d83305a046"
     ]
   },
   "work/vcmi-wasm/server/battles/BattleActionProcessor.cpp": {
-    "current": "0feb6745606332a9d70099055bf8b1e7cbdd72c0e7694b0a217005baec97feab",
+    "current": "ef9f7e0e642c1b7517c1ae22e5293d741c46ee9e2417a4aa9a6c22e5039e24ff",
     "previous": [
       "e150fbca28d602fa429288bdbce80fa64310a43e88c735724b051e611842c305",
       "8191c9a30d52ebf98d16f90b5a45a9e25e0347ffdff181833ff4c84d0152acf6",
       "c3e57369752518c535b93411e271c1356d2420100d8e36ebd0582efb2d61e7b3",
-      "813310b513c84420efde4b3a4b12bfbedd1da96ab33ddf64cdbd1b57ef61f895"
+      "813310b513c84420efde4b3a4b12bfbedd1da96ab33ddf64cdbd1b57ef61f895",
+      "0feb6745606332a9d70099055bf8b1e7cbdd72c0e7694b0a217005baec97feab"
     ]
   },
   "work/vcmi-wasm/server/battles/BattleFlowProcessor.cpp": {
