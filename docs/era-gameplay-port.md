@@ -1140,12 +1140,25 @@ Les hybrides s’arrêtent au rang Maître comme dans le script d’origine.
 
 Les compétences éligibles peuvent être proposées au-delà d’Expert lors
 d’une montée de niveau. La fiche du héros affiche le rang et sa valeur.
-Les rangs sont enregistrés avec la partie. Le port applique les effets
-principaux de 25 compétences, dont les dégâts à distance d’Archérie,
-les points de déplacement d’Orientation, la réduction des dégâts
-d’Armurerie et les dégâts magiques de Sorcellerie.
+Les rangs sont enregistrés avec la partie. Les 28 compétences de ce profil
+peuvent atteindre les nouvelles maîtrises selon la classe du héros. Aux rangs
+Maître et Grand maître, Diplomatie propose des renforts payants après une
+victoire en attaque, avec une chance de base de 32 % et 35 %. Noblesse utilise
+l’emplacement de Navigation, alimente les logements dans une ville possédée
+une fois par semaine et améliore les coffres ordinaires. Sagesse apporte un
+bonus de force magique et permet des critiques sur les sorts de dégâts.
 
-Diplomatie, Noblesse et Sagesse conservent leurs effets habituels. Les
-recrutements après combat, les coups critiques des sorts, le système
-d’entraînement de sorts, les classes de commandant et les ensembles
-d’artefacts du pack complet restent des lots distincts.
+## Entraînement des sorts en partie classique
+
+L’option « Entraînement des sorts » se règle séparément dans Options WoG.
+Les lancers admissibles sont comptés par héros et par sort, et le grimoire
+affiche le nombre de lancers et le bonus acquis. Les sorts directs gagnent des
+dégâts sur les coups fatals admissibles. Les effets de zone et les sorts de
+soutien suivent leurs propres conditions et seuils. La classe, les compétences
+et les artefacts de conjuration déterminent les chances et la limite
+d’améliorations par combat. La progression est sauvegardée. Rejouer un combat
+restaure la progression de début de combat.
+
+Les ensembles d’artefacts et classes de commandant du pack complet, les
+autres sources de critiques et la progression automatique de l’IA dans le
+script original restent des mécanismes distincts.

@@ -11,6 +11,7 @@
 #include "CSpellWindow.h"
 
 #include "../../lib/ScopeGuard.h"
+#include "../../lib/era/EraSpellTraining.h"
 
 #include "GUIClasses.h"
 #include "InfoWindows.h"
@@ -814,7 +815,9 @@ void CSpellWindow::SpellArea::showPopupWindow(const Point & cursorPosition)
 			boost::algorithm::replace_first(dmgInfo, "%d", std::to_string(causedDmg));
 		}
 
-		CRClickPopup::createAndPush(mySpell->getDescriptionTranslated(schoolLevel) + dmgInfo, std::make_shared<CComponent>(ComponentType::SPELL, mySpell->id));
+		CRClickPopup::createAndPush(mySpell->getDescriptionTranslated(schoolLevel) + dmgInfo
+			+ era_compat::spell_training::description(*owner->myHero, *mySpell),
+			std::make_shared<CComponent>(ComponentType::SPELL, mySpell->id));
 	}
 }
 
@@ -906,7 +909,7 @@ JsonNode CSpellWindow::mobileSnapshot()
   JsonNode row;
   row["id"].Integer()=spell->id.getNum();
   row["name"].String()=spell->getNameTranslated();
-  row["description"].String()=spell->getDescriptionTranslated(schoolLevel);
+  row["description"].String()=spell->getDescriptionTranslated(schoolLevel)+era_compat::spell_training::description(*myHero,*spell);
   row["level"].Integer()=spell->getLevel();
   row["cost"].Integer()=myHero->getOwner()!=myInt->playerID?myHero->getSpellCost(spell):myInt->cb->getSpellCost(spell,myHero);
   row["enabled"].Bool()=row["cost"].Integer()<=myHero->mana;

@@ -315,7 +315,10 @@ std::string CComponent::getSubtitle() const
 			const auto skill = data.subType.as<SecondarySkill>();
 			const auto player = GAME ? GAME->interface() : nullptr;
 			const bool warfare = skill == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb);
-			const auto name = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : LIBRARY->skillh->getById(skill)->getNameTranslated();
+			const bool nobility = skill == SecondarySkill::NAVIGATION && data.value.value_or(0) >= era_compat::advanced_classes::master;
+			const auto name = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name")
+				: nobility ? LIBRARY->generaltexth->translate("tum-era.advancedClasses.nobility.name")
+				: LIBRARY->skillh->getById(skill)->getNameTranslated();
 			return data.value ? era_compat::advanced_classes::rankName(*data.value) + "\n" + name : name;
 		}
 		case ComponentType::RESOURCE:

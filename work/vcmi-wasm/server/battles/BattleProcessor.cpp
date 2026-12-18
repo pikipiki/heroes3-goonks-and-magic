@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../era/EraHeroSpecializationBattle.h"
+#include "../era/EraSpellTrainingRuntime.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "BattleProcessor.h"
 #include "../era/SourceCampaignProcessor.h"
@@ -82,6 +83,7 @@ void BattleProcessor::restartBattle(const BattleID & battleID, const CArmedInsta
 		{
 			if(heroes[i])
 			{
+				era_compat::spell_training::closeBattleTraining(*gameHandler, heroes[i], true);
 				SetMana restoreInitialMana;
 				restoreInitialMana.val = battle->getSide(i).initialMana;
 				restoreInitialMana.hid = heroes[i]->id;

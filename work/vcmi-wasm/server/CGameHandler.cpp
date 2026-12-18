@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "era/EraAdvancedClassesRuntime.h"
+#include "era/EraAdvancedClassesRewards.h"
 #include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraWarMachineFleetRuntime.h"
@@ -1442,6 +1443,7 @@ void CGameHandler::takeCreatures(ObjectInstanceID objid, const std::vector<CStac
 
 void CGameHandler::heroVisitCastle(const CGTownInstance * obj, const CGHeroInstance * hero)
 {
+	era_compat::advanced_classes::applyNobility(*this, *obj, *hero);
 	if (obj->getVisitingHero() != hero && obj->getGarrisonHero() != hero)
 	{
 		HeroVisitCastle vc;

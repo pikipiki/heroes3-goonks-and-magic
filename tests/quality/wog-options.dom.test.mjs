@@ -159,6 +159,23 @@ it('offers the companion only when the engine supports that choice', () => {
   expect(view.command).toHaveBeenLastCalledWith(109, 35, 1)
 })
 
+it('offers spell training separately from Advanced Classes promotions', () => {
+  const view = mountOptions()
+  view.options.update(lobby(Array(72).fill(-1)))
+  const option = view.input(72, 1)
+  expect(option.closest('fieldset').hidden).toBe(true)
+  localeSession.language = 'fr'
+  view.options.update(lobby(Array(73).fill(-1)))
+  expect(option.closest('fieldset').hidden).toBe(false)
+  expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
+    'Entraînement des sorts',
+  )
+  expect(view.input(72, -1).checked).toBe(true)
+  view.choose(72, 1)
+  expect(view.command).toHaveBeenLastCalledWith(109, 72, 1)
+  expect(view.input(71, -1).checked).toBe(true)
+})
+
 it('offers purchasable machine levels as an independent engine option', () => {
   const view = mountOptions()
   view.options.update(lobby(Array(36).fill(-1)))

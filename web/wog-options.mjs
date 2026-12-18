@@ -151,6 +151,12 @@ const rules = [
     'Earn class points and unlock Master and Grandmaster ranks for the skills supported by this port.',
     'Cumule des points de classe et accède aux rangs Maître et Grand maître pour les compétences portées.',
   ],
+  [
+    'Spell training',
+    'Entraînement des sorts',
+    'Heroes improve supported spells by casting them in combat. The spellbook shows how often each has been cast and its training bonus.',
+    'Les héros améliorent certains sorts en les lançant en combat. Le grimoire indique le nombre de lancers et le bonus acquis.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

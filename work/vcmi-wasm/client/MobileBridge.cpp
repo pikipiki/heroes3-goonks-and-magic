@@ -2109,6 +2109,8 @@ void publishMobileState(){
     const bool warfare = id == SecondarySkill::ARTILLERY && era_compat::warfare::enabled(*p->cb);
     entry["name"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : skill->getNameTranslated();
     const int advancedRank = era_compat::advanced_classes::skillRank(*hero, id);
+    if(id == SecondarySkill::NAVIGATION && advancedRank >= era_compat::advanced_classes::master)
+     entry["name"].String()=LIBRARY->generaltexth->translate("tum-era.advancedClasses.nobility.name");
     entry["mastery"].String()=era_compat::advanced_classes::rankName(advancedRank);
     entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : era_bridge::enhanced_skills::description(*p->cb, id, level, skill->getDescriptionTranslated(level));
     if(advancedRank > era_compat::advanced_classes::expert)

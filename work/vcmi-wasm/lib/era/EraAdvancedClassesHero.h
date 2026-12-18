@@ -1,14 +1,15 @@
 #pragma once
 
-#include "EraAdvancedClassesProgression.h"
-#include "EraEnhancedSecondarySkills.h"
 #include "../CCreatureHandler.h"
 #include "../bonuses/Limiters.h"
-#include "../mapping/CMap.h"
 #include "../entities/hero/CHeroHandler.h"
 #include "../gameState/CGameState.h"
 #include "../mapObjects/CGHeroInstance.h"
+#include "../mapping/CMap.h"
 #include "../texts/CGeneralTextHandler.h"
+#include "EraAdvancedClassesProgression.h"
+#include "EraEnhancedSecondarySkills.h"
+#include "EraSpellTrainingRules.h"
 #include <charconv>
 
 namespace era_compat::advanced_classes
@@ -81,24 +82,41 @@ inline bool modifiesBonus(SecondarySkill skill, BonusType type)
 {
 	switch(skill.toEnum())
 	{
-	case SecondarySkill::PATHFINDING: return type == BonusType::ROUGH_TERRAIN_DISCOUNT;
-	case SecondarySkill::SCOUTING: return type == BonusType::SIGHT_RADIUS;
-	case SecondarySkill::LEADERSHIP: return type == BonusType::MORALE;
-	case SecondarySkill::MYSTICISM: return type == BonusType::MANA_REGENERATION;
-	case SecondarySkill::LUCK: return type == BonusType::LUCK;
-	case SecondarySkill::EAGLE_EYE: return type == BonusType::LEARN_BATTLE_SPELL_CHANCE;
-	case SecondarySkill::SCHOLAR: return type == BonusType::LEARN_MEETING_SPELL_LIMIT;
-	case SecondarySkill::ARCHERY:
-	case SecondarySkill::OFFENCE: return type == BonusType::PERCENTAGE_DAMAGE_BOOST;
-	case SecondarySkill::LOGISTICS: return type == BonusType::MOVEMENT;
-	case SecondarySkill::NECROMANCY: return type == BonusType::UNDEAD_RAISE_PERCENTAGE;
-	case SecondarySkill::ESTATES: return type == BonusType::GENERATE_RESOURCE;
-	case SecondarySkill::LEARNING: return type == BonusType::HERO_EXPERIENCE_GAIN_PERCENT;
-	case SecondarySkill::ARMORER: return type == BonusType::GENERAL_DAMAGE_REDUCTION;
-	case SecondarySkill::INTELLIGENCE: return type == BonusType::MANA_PER_KNOWLEDGE_PERCENTAGE;
-	case SecondarySkill::SORCERY: return type == BonusType::SPELL_DAMAGE;
-	case SecondarySkill::RESISTANCE: return type == BonusType::MAGIC_RESISTANCE;
-	default: return false;
+		case SecondarySkill::PATHFINDING:
+			return type == BonusType::ROUGH_TERRAIN_DISCOUNT;
+		case SecondarySkill::SCOUTING:
+			return type == BonusType::SIGHT_RADIUS;
+		case SecondarySkill::LEADERSHIP:
+			return type == BonusType::MORALE;
+		case SecondarySkill::MYSTICISM:
+			return type == BonusType::MANA_REGENERATION;
+		case SecondarySkill::LUCK:
+			return type == BonusType::LUCK;
+		case SecondarySkill::EAGLE_EYE:
+			return type == BonusType::LEARN_BATTLE_SPELL_CHANCE;
+		case SecondarySkill::SCHOLAR:
+			return type == BonusType::LEARN_MEETING_SPELL_LIMIT;
+		case SecondarySkill::ARCHERY:
+		case SecondarySkill::OFFENCE:
+			return type == BonusType::PERCENTAGE_DAMAGE_BOOST;
+		case SecondarySkill::LOGISTICS:
+			return type == BonusType::MOVEMENT;
+		case SecondarySkill::NECROMANCY:
+			return type == BonusType::UNDEAD_RAISE_PERCENTAGE;
+		case SecondarySkill::ESTATES:
+			return type == BonusType::GENERATE_RESOURCE;
+		case SecondarySkill::LEARNING:
+			return type == BonusType::HERO_EXPERIENCE_GAIN_PERCENT;
+		case SecondarySkill::ARMORER:
+			return type == BonusType::GENERAL_DAMAGE_REDUCTION;
+		case SecondarySkill::INTELLIGENCE:
+			return type == BonusType::MANA_PER_KNOWLEDGE_PERCENTAGE;
+		case SecondarySkill::SORCERY:
+			return type == BonusType::SPELL_DAMAGE;
+		case SecondarySkill::RESISTANCE:
+			return type == BonusType::MAGIC_RESISTANCE;
+		default:
+			return false;
 	}
 }
 
@@ -124,11 +142,16 @@ inline SpellSchool elementalSchool(SecondarySkill skill)
 {
 	switch(skill.toEnum())
 	{
-	case SecondarySkill::AIR_MAGIC: return SpellSchool::AIR;
-	case SecondarySkill::FIRE_MAGIC: return SpellSchool::FIRE;
-	case SecondarySkill::WATER_MAGIC: return SpellSchool::WATER;
-	case SecondarySkill::EARTH_MAGIC: return SpellSchool::EARTH;
-	default: return SpellSchool::ANY;
+		case SecondarySkill::AIR_MAGIC:
+			return SpellSchool::AIR;
+		case SecondarySkill::FIRE_MAGIC:
+			return SpellSchool::FIRE;
+		case SecondarySkill::WATER_MAGIC:
+			return SpellSchool::WATER;
+		case SecondarySkill::EARTH_MAGIC:
+			return SpellSchool::EARTH;
+		default:
+			return SpellSchool::ANY;
 	}
 }
 
@@ -141,8 +164,7 @@ inline void applyMasterAbility(CGHeroInstance & hero, SecondarySkill skill)
 		return;
 	const auto add = [&](BonusType type, int value, BonusSubtypeID subtype = BonusSubtypeID())
 	{
-		hero.addNewBonus(std::make_shared<Bonus>(BonusDuration::PERMANENT, type,
-			BonusSource::SECONDARY_SKILL, value, BonusSourceID(skill), subtype));
+		hero.addNewBonus(std::make_shared<Bonus>(BonusDuration::PERMANENT, type, BonusSource::SECONDARY_SKILL, value, BonusSourceID(skill), subtype));
 	};
 	if(skill == SecondarySkill::ARCHERY)
 	{
@@ -170,8 +192,9 @@ inline void applyHealthBonuses(CGHeroInstance & hero, SecondarySkill skill)
 	const int rank = skillRank(hero, skill);
 	if(!rank || (skill != SecondarySkill::FIRST_AID && skill != SecondarySkill::BALLISTICS && skill != SecondarySkill::ARTILLERY))
 		return;
-	auto bonus = std::make_shared<Bonus>(BonusDuration::PERMANENT, BonusType::STACK_HEALTH,
-		BonusSource::SECONDARY_SKILL, numericValue(skill.getNum(), rank), BonusSourceID(skill));
+	auto bonus = std::make_shared<Bonus>(
+		BonusDuration::PERMANENT, BonusType::STACK_HEALTH, BonusSource::SECONDARY_SKILL, numericValue(skill.getNum(), rank), BonusSourceID(skill)
+	);
 	if(skill == SecondarySkill::ARTILLERY)
 		bonus->addLimiter(std::make_shared<CCreatureTypeLimiter>(*CreatureID(CreatureID::BALLISTA).toCreature(), false));
 	else
@@ -196,9 +219,8 @@ inline std::string classDisplayName(const CGHeroInstance & hero)
 		return hero.getClassNameTranslated();
 	const auto points = classPoints(hero);
 	const int chosen = chosenClass(hero) & eligibleClassMask(points);
-	return chosen ? rankName(classRank(points, chosen)) + " "
-		+ LIBRARY->generaltexth->translate("tum-era.advancedClasses.class." + std::to_string(chosen))
-		: hero.getClassNameTranslated();
+	return chosen ? rankName(classRank(points, chosen)) + " " + LIBRARY->generaltexth->translate("tum-era.advancedClasses.class." + std::to_string(chosen))
+				  : hero.getClassNameTranslated();
 }
 
 inline std::string masteryDescription(SecondarySkill skill, int rank)
@@ -206,6 +228,13 @@ inline std::string masteryDescription(SecondarySkill skill, int rank)
 	MetaString description;
 	description.appendTextID("tum-era.advancedClasses.skill." + skillKey(skill));
 	description.replaceNumber(numericValue(skill.getNum(), rank));
+	if(skill == SecondarySkill::NAVIGATION)
+		description.replaceNumber(nobilityChestBonus(rank));
+	if(skill == SecondarySkill::WISDOM)
+	{
+		description.replaceNumber(wisdomCriticalDamage(rank));
+		description.replaceNumber(wisdomPower(rank));
+	}
 	return description.toString();
 }
 
@@ -214,6 +243,27 @@ inline int readNumericKey(std::string_view key)
 	int result = -1;
 	const auto [end, error] = std::from_chars(key.data(), key.data() + key.size(), result);
 	return error == std::errc{} && end == key.data() + key.size() ? result : -1;
+}
+
+inline bool validProgressCounter(const JsonNode & value, int maximum)
+{
+	return value.isNull() || (value.isNumber() && value.Integer() >= 0 && value.Integer() <= maximum && value.Float() == value.Integer());
+}
+
+inline void validateSpellTraining(const JsonNode & spells)
+{
+	if(spells.isNull())
+		return;
+	if(!spells.isStruct() || spells.Struct().size() > 69)
+		throw std::runtime_error("Invalid spell training catalogue");
+	for(const auto & [key, progress] : spells.Struct())
+	{
+		const int id = readNumericKey(key);
+		if((!spell_training::damageSpell(id) && spell_training::milestones(id).empty()) || spell_training::sharedSpell(id) != id || !progress.isStruct()
+		   || !validProgressCounter(progress["casts"], spell_training::maxProgress) || !validProgressCounter(progress["progress"], spell_training::maxProgress)
+		   || !validProgressCounter(progress["level"], spell_training::maxProgress))
+			throw std::runtime_error("Invalid spell training progress");
+	}
 }
 
 inline void validateState(const JsonNode & next)
@@ -225,15 +275,16 @@ inline void validateState(const JsonNode & next)
 		const int id = readNumericKey(key);
 		const int selected = progress["class"].Integer();
 		const auto & skills = progress["skills"];
-		if(id < 0 || id >= LIBRARY->heroh->objects.size() || !LIBRARY->heroh->objects[id]
-			|| !progress.isStruct() || !progress["class"].isNumber() || selected < Unassigned || selected > Druid
-			|| (!skills.isNull() && (!skills.isStruct() || skills.Struct().size() > rules.size())))
+		if(id < 0 || id >= LIBRARY->heroh->objects.size() || !LIBRARY->heroh->objects[id] || !progress.isStruct() || !progress["class"].isNumber()
+		   || selected < Unassigned || selected > Druid || !validProgressCounter(progress["nobilityWeek"], std::numeric_limits<int>::max())
+		   || !validProgressCounter(progress["trainingBudgetUsed"], 8) || (!skills.isNull() && (!skills.isStruct() || skills.Struct().size() > rules.size())))
 			throw std::runtime_error("Invalid Advanced Classes hero progression");
+		validateSpellTraining(progress["spellTraining"]);
+		validateSpellTraining(progress["spellTrainingBeforeBattle"]);
 		for(const auto & [skill, rank] : skills.Struct())
 		{
 			const int skillIndex = readNumericKey(skill);
-			if(skillIndex < 0 || skillIndex >= rules.size() || !rank.isNumber()
-				|| rank.Integer() < master || rank.Integer() > grandmaster)
+			if(skillIndex < 0 || skillIndex >= rules.size() || !rank.isNumber() || rank.Integer() < master || rank.Integer() > grandmaster)
 				throw std::runtime_error("Invalid Advanced Classes skill mastery");
 		}
 	}
@@ -246,7 +297,7 @@ inline void applyState(CGameState & game, const JsonNode & next)
 	const auto previous = progress;
 	progress = next;
 	for(auto * hero : game.getMap().getObjects<CGHeroInstance>())
-		if(previous[heroKey(*hero)] != next[heroKey(*hero)])
+		if(previous[heroKey(*hero)]["skills"] != next[heroKey(*hero)]["skills"])
 			hero->recreateSecondarySkillsBonuses();
 }
 

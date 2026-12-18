@@ -10,6 +10,7 @@
 
 #include "StdInc.h"
 #include "Interface.h"
+#include "../era/EraAdvancedClassesHero.h"
 #include "../era/EraCampaignExperienceWord.h"
 #include "../era/EraLearningStoneModel.h"
 #include "../mapping/CMap.h"
@@ -34,6 +35,31 @@
 #include <vstd/RNG.h>
 
 VCMI_LIB_NAMESPACE_BEGIN
+
+static int nobilityChestBonus(const IObjectInterface * object, const CGHeroInstance * hero, const Rewardable::Reward & reward)
+{
+	const auto * instance = dynamic_cast<const CGObjectInstance *>(object);
+	if(!hero || !instance || instance->ID != Obj::TREASURE_CHEST || instance->subID.getNum() != 0
+		|| !reward.removeObject || !reward.grantedArtifacts.empty())
+		return 0;
+	const int rank = era_compat::advanced_classes::skillRank(*hero, SecondarySkill::NAVIGATION);
+	const int bonus = era_compat::advanced_classes::nobilityChestBonus(rank);
+	if(!bonus)
+		return 0;
+	const auto gold = reward.resources[GameResID::GOLD];
+	const auto experience = reward.heroExperience;
+	const bool standardGold = !experience && (gold == 1000 || gold == 1500 || gold == 2000);
+	const bool standardExperience = !gold && (experience == 500 || experience == 1000 || experience == 1500);
+	return standardGold || standardExperience ? bonus : 0;
+}
+
+static void improveNobilityChest(Rewardable::Reward & reward, int bonus)
+{
+	if(reward.heroExperience > 0)
+		reward.heroExperience += bonus;
+	else
+		reward.resources[GameResID::GOLD] += bonus;
+}
 
 std::vector<ui32> Rewardable::Interface::getAvailableRewards(const CGHeroInstance * hero, Rewardable::EEventType event) const
 {
@@ -60,7 +86,11 @@ void Rewardable::Interface::grantRewardBeforeLevelup(IGameEventCallback & gameEv
 	assert(hero->tempOwner.isValidPlayer());
 	assert(info.reward.creatures.size() <= GameConstants::ARMY_SIZE);
 
-	gameEvents.giveResources(hero->tempOwner, info.reward.resources);
+	const int chestBonus = nobilityChestBonus(getObject(), hero, info.reward);
+	auto resources = info.reward.resources;
+	if(info.reward.heroExperience == 0)
+		resources[GameResID::GOLD] += chestBonus;
+	gameEvents.giveResources(hero->tempOwner, resources);
 
 	if (info.reward.revealTiles)
 	{
@@ -149,7 +179,7 @@ void Rewardable::Interface::grantRewardBeforeLevelup(IGameEventCallback & gameEv
  {
   const auto * sourceObject=dynamic_cast<const CGObjectInstance *>(getObject());
   expToGive += era_compat::learning_stone::applies(sourceObject,hero)
-   ?era_compat::learning_stone::heroExperience(*hero):hero->calculateXp(info.reward.heroExperience);
+   ?era_compat::learning_stone::heroExperience(*hero):hero->calculateXp(info.reward.heroExperience + chestBonus);
  }
 
 	if(expToGive)
@@ -295,6 +325,8 @@ void Rewardable::Interface::serializeJson(JsonSerializeFormat & handler)
 void Rewardable::Interface::grantRewardWithMessage(IGameEventCallback & gameEvents, const CGHeroInstance * contextHero, int index, bool markAsVisit) const
 {
 	auto vi = configuration.info.at(index);
+	if(const int bonus = nobilityChestBonus(getObject(), contextHero, vi.reward))
+		improveNobilityChest(vi.reward, bonus);
 	logGlobal->debug("Granting reward %d. Message says: %s", index, vi.message.toString());
 	// show message only if it is not empty or in infobox
 	if (configuration.infoWindowType != EInfoWindowMode::MODAL || !vi.message.toString().empty())
@@ -333,11 +365,29 @@ std::vector<Component> Rewardable::Interface::loadComponents(const CGHeroInstanc
 	if (configuration.selectMode != Rewardable::SELECT_FIRST && rewardIndices.size() > 1)
 	{
 		for (auto index : rewardIndices)
-			result.push_back(configuration.info.at(index).reward.getDisplayedComponent(contextHero, getManaCap()));
+		{
+			const auto & reward = configuration.info.at(index).reward;
+			if(const int bonus = nobilityChestBonus(getObject(), contextHero, reward))
+			{
+				auto improved = reward;
+				improveNobilityChest(improved, bonus);
+				result.push_back(improved.getDisplayedComponent(contextHero, getManaCap()));
+			}
+			else
+				result.push_back(reward.getDisplayedComponent(contextHero, getManaCap()));
+		}
 	}
 	else
 	{
-		configuration.info.at(rewardIndices.front()).reward.loadComponents(result, contextHero, getManaCap());
+		const auto & reward = configuration.info.at(rewardIndices.front()).reward;
+		if(const int bonus = nobilityChestBonus(getObject(), contextHero, reward))
+		{
+			auto improved = reward;
+			improveNobilityChest(improved, bonus);
+			improved.loadComponents(result, contextHero, getManaCap());
+		}
+		else
+			reward.loadComponents(result, contextHero, getManaCap());
 	}
 
  era_compat::learning_stone::replaceComponents(result,dynamic_cast<const CGObjectInstance *>(getObject()),contextHero);

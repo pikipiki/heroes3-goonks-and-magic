@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../../era/EraXpTimed184Hooks.h"
 #include "../../era/EraBankRush.h"
+#include "../../era/EraSpellTraining.h"
 
 #include "Timed.h"
 #include "../../era/EraWeakness45Generic.h"
@@ -238,6 +239,10 @@ void Timed::apply(ServerCallback * server, const Mechanics * m, const EffectTarg
 void Timed::convertBonus(const Mechanics * m, int32_t & duration, std::vector<Bonus> & converted) const
 {
 	int32_t maxDuration = 0;
+	const auto * hero = m->isHeroCast() ? m->caster->getHeroCaster() : nullptr;
+	const int training = hero && era_compat::spell_training::enabled(*hero->cb)
+		&& era_compat::spell_training::supported(*m->getSpell())
+		? era_compat::spell_training::trainingBonus(*hero, m->getSpellIndex()) : 0;
 
 	for(const auto & b : bonus)
 	{
@@ -258,6 +263,13 @@ void Timed::convertBonus(const Mechanics * m, int32_t & duration, std::vector<Bo
 		else if(nb.sid.as<SpellID>() == SpellID::BIND && nb.type == BonusType::BIND_EFFECT && m->caster->getHeroCaster() == nullptr)
 			nb.parameters = std::make_shared<BonusParameters>(m->caster->getCasterUnitId());
 
+		if(training)
+		{
+			const bool subtract = nb.val < 0 || nb.type == BonusType::ALWAYS_MINIMUM_DAMAGE;
+			nb.val += subtract ? -training : training;
+			if(nb.type == BonusType::GENERAL_DAMAGE_REDUCTION || nb.type == BonusType::SPELL_DAMAGE_REDUCTION)
+				nb.val = std::min(nb.val, 100);
+		}
 		converted.push_back(nb);
 	}
 

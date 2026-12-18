@@ -349,6 +349,21 @@ if adventure=='advanced-class-progression':
   'secondarySkills':{'core:'+skill:'expert' for skill in ['archery','leadership','luck','ballistics','tactics','artillery','offence','armorer']}})
  guard=next(obj for obj in objects if obj['instanceName']=='henchmenTrainingGuard')
  guard['options']['amount']=6000
+if adventure in ('masteries-adventurer','masteries-mage'):
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ adventurer=['pathfinding','logistics','scouting','diplomacy','navigation','eagleEye','learning','estates']
+ mage=['wisdom','mysticism','scholar','fireMagic','airMagic','waterMagic','earthMagic','sorcery']
+ hero['options'].update({'type':'core:orrin','experience':0,'army':[{'type':'core:archangel','amount':100000}],
+  'secondarySkills':{'core:'+skill:'expert' for skill in (adventurer if adventure=='masteries-adventurer' else mage)}})
+ guard=next(obj for obj in objects if obj['instanceName']=='henchmenTrainingGuard')
+ guard['options']['amount']=120000
+if adventure=='spell-training':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'type':'core:solmyr','experience':0,'army':[{'type':'core:archangel','amount':20}],
+  'primarySkills':{'attack':0,'defence':0,'spellpower':4,'knowledge':10},
+  'spellBook':['preset','core:magicArrow'],
+  'artifacts':{'spellbook':'core:spellBook','rightRing':'core:ringOfConjuring'},
+  'secondarySkills':{'core:'+skill:'expert' for skill in ['earthMagic','fireMagic','waterMagic','airMagic','scholar','wisdom']}})
 if adventure.startswith('specialization-'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'type':'core:'+{'specialization-archery':'orrin','specialization-eagle-eye':'serena','specialization-mysticism':'halon','specialization-commander':'sylvia','specialization-creature':'ivor'}[adventure],
@@ -801,6 +816,16 @@ try{
   const {testAdvancedClassProgression} = await import('./wog-advanced-class-progression-cases.mjs');
   await testAdvancedClassProgression({boot, state, command, wait, approachEnemy, page: () => page, report,
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 961})]});
+ }
+ if (process.env.CASES === 'spell-training') {
+  const {testSpellTraining} = await import('./wog-spell-training-cases.mjs');
+  await testSpellTraining({boot,state,command,wait,approachEnemy,resolve,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:962})]});
+ }
+ if (process.env.CASES === 'advanced-class-masteries') {
+  const {testAdvancedClassMasteries} = await import('./wog-advanced-class-progression-cases.mjs');
+  await testAdvancedClassMasteries({boot,state,command,wait,approachEnemy,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:963})]});
  }
  if (process.env.CASES === 'hero-specializations') {
   const {testHeroSpecializations} = await import('./wog-hero-specialization-cases.mjs');

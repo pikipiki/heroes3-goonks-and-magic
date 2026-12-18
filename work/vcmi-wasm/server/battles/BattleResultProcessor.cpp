@@ -9,6 +9,8 @@
  */
 #include "StdInc.h"
 #include "../era/EraHeroSpecializationBattle.h"
+#include "../era/EraAdvancedClassesRewards.h"
+#include "../era/EraSpellTrainingRuntime.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -572,6 +574,8 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	const auto campaignDefender = (*battle)->battleGetArmyObject(BattleSide::DEFENDER)->id;
 	const auto attackerHero = (*battle)->battleGetFightingHero(BattleSide::ATTACKER);
 	const auto defenderHero = (*battle)->battleGetFightingHero(BattleSide::DEFENDER);
+	era_compat::spell_training::closeBattleTraining(*gameHandler, attackerHero);
+	era_compat::spell_training::closeBattleTraining(*gameHandler, defenderHero);
 	const auto attackerSide = (*battle)->getSidePlayer(BattleSide::ATTACKER);
 	const auto defenderSide = (*battle)->getSidePlayer(BattleSide::DEFENDER);
 	bool winnerHasUnitsLeft = true;
@@ -804,6 +808,8 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	gameHandler->sourceCampaigns->demolitionBattleEnding(campaignAttacker,campaignDefender,!finishingBattle->isDraw()&&finishingBattle->winnerSide==BattleSide::ATTACKER&&winnerHasUnitsLeft);
 	gameHandler->sendAndApply(ended);
 	gameHandler->sourceCampaigns->demolitionBattleEnded(campaignAttacker,campaignDefender,!finishingBattle->isDraw()&&finishingBattle->winnerSide==BattleSide::ATTACKER&&winnerHasUnitsLeft);
+	if(winnerHero && winnerHasUnitsLeft && finishingBattle->winnerSide == BattleSide::ATTACKER && result.result == EBattleResult::NORMAL)
+		era_compat::advanced_classes::offerDiplomacy(*gameHandler, *winnerHero);
 
 	//handle victory/loss of engaged players
 	gameHandler->checkVictoryLossConditions({finishingBattle->loser, finishingBattle->victor});

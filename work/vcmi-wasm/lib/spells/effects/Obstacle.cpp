@@ -12,10 +12,12 @@
 #include "Obstacle.h"
 
 #include "Registry.h"
+#include "../CSpellHandler.h"
 #include "../ISpellMechanics.h"
 #include "../ProxyCaster.h"
 #include "../../era/EraConfluxPolicies.h"
 #include "../../era/EraPrimordialPolicies.h"
+#include "../../era/EraSpellTraining.h"
 
 #include "../../battle/IBattleState.h"
 #include "../../battle/CBattleInfoCallback.h"
@@ -279,6 +281,12 @@ void Obstacle::placeObstacles(ServerCallback * server, const Mechanics * m, cons
 	pack.battleID = m->battle()->getBattle()->getBattleID();
 
 	int obstacleIdToGive = m->battle()->nextObstacleId();
+	const auto * hero = m->isHeroCast() ? m->caster->getHeroCaster() : nullptr;
+	const int spell = m->getSpellIndex();
+	const int training = hero && (spell == 11 || spell == 13)
+		&& era_compat::spell_training::enabled(*hero->cb)
+		&& era_compat::spell_training::supported(*m->getSpell())
+		? era_compat::spell_training::trainingBonus(*hero, spell) : 0;
 
 	for(const Destination & destination : target)
 	{
@@ -297,6 +305,13 @@ void Obstacle::placeObstacles(ServerCallback * server, const Mechanics * m, cons
 		obstacle.hidden = hidden;
 		obstacle.passable = passable;
 		obstacle.trigger = triggerAbility;
+		if(training && obstacle.trigger.hasValue())
+		{
+			const auto * trigger = obstacle.trigger.toSpell();
+			if(trigger->getJsonKey() == "core:landMineTrigger" || trigger->getJsonKey() == "core:fireWallTrigger")
+				obstacle.minimalDamage = std::min<int64_t>(std::numeric_limits<int32_t>::max(),
+					trigger->calculateRawEffectValue(obstacle.spellLevel, obstacle.casterSpellPower, 1) + training);
+		}
         if(m->getSpellIndex()==13 && era_compat::ConfluxPolicies::get().enabled())
         {
             const auto * actor=m->battle()->battleGetStackByID(m->caster->getCasterUnitId(),false);

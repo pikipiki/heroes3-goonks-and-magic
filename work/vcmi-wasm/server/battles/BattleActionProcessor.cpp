@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../era/EraEagleEyeRuntime.h"
+#include "../era/EraSpellTrainingRuntime.h"
 #include "../../lib/era/EraFirstAidMagic.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraDragonFly241AdmissionRuntime.h"
@@ -183,7 +184,17 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 		&& era_bridge::enhanced_skills::counterSpellChance(battle.battleGetFightingHero(battle.otherSide(ba.side))) > 0
 		&& m->canBeCastAt(target) && era_compat::eagle_eye::counter(*gameHandler, battle, ba.side, *h, *s, target, true);
 	if(!countered)
+	{
+		const bool training = era_compat::spell_training::enabled(gameHandler->gameInfo())
+			&& era_compat::spell_training::supported(*s);
+		const auto before = battle.battleCastSpells(ba.side);
+		const auto witness = training ? era_compat::spell_training::watchTargets(battle, ba.side, *s)
+			: era_compat::spell_training::DamageWitness{};
+		era_compat::spell_training::applyCastPower(*gameHandler, *h, *s, *m, parameters);
 		parameters.cast(gameHandler->spellcastEnvironment(), target);
+		if(training && battle.battleCastSpells(ba.side) > before)
+			era_compat::spell_training::recordCast(*gameHandler, battle, *h, *s, witness);
+	}
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
 
 	return true;
