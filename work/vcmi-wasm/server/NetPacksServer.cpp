@@ -80,6 +80,14 @@ void ApplyGhNetPackVisitor::visitHenchmanAction(HenchmanAction & pack)
     result=era_compat::henchmen::action(gh,pack);
 }
 
+void ApplyGhNetPackVisitor::visitWarMachineParticipation(WarMachineParticipation & pack)
+{
+	gh.throwIfWrongOwner(connection, &pack, pack.hero);
+	gh.throwIfPlayerNotActive(connection, &pack);
+	const auto * hero = gh.gameInfo().getHero(pack.hero);
+	result = hero && era_compat::war_machine_upgrades::setParticipation(gh, *hero, pack.artifact, pack.active);
+}
+
 void ApplyGhNetPackVisitor::visitMoveHero(MoveHero & pack)
 {
 	gh.throwIfWrongOwner(connection, &pack, pack.hid);

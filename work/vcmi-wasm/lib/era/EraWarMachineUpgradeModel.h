@@ -41,6 +41,11 @@ inline const CArtifactInstance * equipped(const CGHeroInstance & hero, ArtifactI
 	return slot == ArtifactPosition::PRE_FIRST ? nullptr : hero.getArt(slot);
 }
 
+inline bool activeInBattle(const IGameInfoCallback & world, const CGHeroInstance & hero, ArtifactID artifact)
+{
+	return !enabled(world) || !state(world)["disabled"][std::to_string(hero.id.getNum())][std::to_string(artifact.getNum())].Bool();
+}
+
 inline std::string machineKey(const CGHeroInstance & hero, const CArtifactInstance & instance)
 {
 	return std::to_string(hero.id.getNum()) + ":" + std::to_string(instance.getId().getNum());

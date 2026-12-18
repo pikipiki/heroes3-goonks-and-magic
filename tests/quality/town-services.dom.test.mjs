@@ -144,6 +144,14 @@ it('releases the service commands on exit and restores the current service on re
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
 })
 
+it('keeps hero equipment hidden when opened before a hero is available', () => {
+  const { root } = createPlayRoot()
+  const equipment = createHeroEquipment({ root, command: vi.fn() })
+  equipment.showArmy()
+  equipment.showMobile()
+  expect(root.querySelector('.hero-equipment-page').hidden).toBe(true)
+})
+
 it.each([
   ['fr', 'PV de base', 'Soins par action'],
   ['en', 'Base HP', 'Healing per action'],
@@ -245,10 +253,10 @@ it.each([
     const equipment = createHeroEquipment({ root, command })
     const panel = root.querySelector('.hero-equipment-page')
     const hero = { id: 21, name: 'Orrin', owned: true }
-    const update = (warMachines, picked) =>
+    const update = (warMachines, picked, turn = true) =>
       equipment.update({
         mode: 'hero',
-        turn: true,
+        turn,
         heroWindow: { ...hero, warMachines, picked },
       })
     const tab = () => panel.querySelector('[data-hero-tab="war-machines"]')
@@ -284,6 +292,22 @@ it.each([
       expect(grid().textContent).toContain(value)
     expect(grid().querySelectorAll('h3')).toHaveLength(3)
     expect(command).not.toHaveBeenCalled()
+    const newMachines = [
+      { ...machines[0], artifact: 4, active: true },
+      { name: 'Catapult', artifact: 3, active: false, fieldOnly: true },
+    ]
+    update(newMachines, undefined, false)
+    const toggle = (artifact) =>
+      grid().querySelector(`[data-war-machine="${artifact}"]`)
+    expect(toggle(3).disabled).toBe(true)
+    update(newMachines)
+    toggle(3).focus()
+    toggle(3).click()
+    expect(command).toHaveBeenLastCalledWith(117, 21, 3, 1)
+    update([newMachines[0], { ...newMachines[1], active: true }])
+    expect(document.activeElement).toBe(toggle(3))
+    toggle(4).click()
+    expect(command).toHaveBeenLastCalledWith(117, 21, 4, 0)
     update([])
     expect(grid().textContent).toContain(empty)
     update(undefined)

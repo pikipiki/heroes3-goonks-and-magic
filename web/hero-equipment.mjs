@@ -171,6 +171,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const prevInventory=panel.dataset.inventory;
   saveScroll();
   const rebalanceFocused=panel.querySelector('[data-hero-source-rebalance]')===document.activeElement;
+  const focusedMachine=document.activeElement?.dataset.warMachine;
   let focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
   const hero=state.heroWindow||{};
   if(tab==='war-machines'&&!hero.warMachines)tab='army';
@@ -236,7 +237,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const extraSlots=[9,10,11,12,18,13,14,15,16,17];
   const extra=extraSlots.flatMap(slot=>items.filter(a=>a.slot===slot)).map(slotMarkup).join('');
   if(henchmanPending&&(henchmanPending.hero!==hero.id||henchmanPending.revision!==hero.henchman?.revision))henchmanPending=null;
-  const contents=isMachines?warMachinesMarkup(hero.warMachines):isHenchman?renderHenchmanSheet(hero,{portrait,canAct:state.turn&&hero.owned!==false,pending:!!henchmanPending}):isArmy?renderArmy(hero,heroArmy):skills?renderSkills(hero):backpack?`<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${items.map(slotMarkup).join('')}`:
+  const contents=isMachines?warMachinesMarkup(hero.warMachines,state.turn&&hero.owned!==false&&!picked):isHenchman?renderHenchmanSheet(hero,{portrait,canAct:state.turn&&hero.owned!==false,pending:!!henchmanPending}):isArmy?renderArmy(hero,heroArmy):skills?renderSkills(hero):backpack?`<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${items.map(slotMarkup).join('')}`:
    `<div class="hero-body-layout">
     <div class="hero-body-stage" aria-label="Equipment on the hero’s body">
      <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${items.filter(artefact=>Number.isInteger(artefact.slot)&&artefact.slot>=0&&artefact.slot<=8).map(slotMarkup).join('')}
@@ -294,10 +295,15 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   panel.querySelector('.hero-equipment-grid').scrollTop=scrollPositions[tab]||0;
   panel.querySelector('.hero-bag-tabs').scrollLeft=navScrollLeft;
   if(rebalanceFocused)panel.querySelector('[data-hero-source-rebalance]')?.focus({preventScroll:true});
+  if(focusedMachine!==undefined)panel.querySelector(`[data-war-machine="${focusedMachine}"]`)?.focus({preventScroll:true});
   if(focusedArmySlot!==undefined)panel.querySelector(`[data-army-slot="${focusedArmySlot}"]`)?.focus({preventScroll:true});
  }
  panel.addEventListener('click',event=>{
   const button=event.target.closest('button');if(!button||button.disabled)return;
+  if(button.hasAttribute('data-war-machine')){
+   command(117,state.heroWindow.id,Number(button.dataset.warMachine),Number(button.dataset.warMachineActive));
+   return;
+  }
   if(button.hasAttribute('data-henchman-action')){
    const hero=state.heroWindow;if(!hero?.henchman||henchmanPending||!state.turn||hero.owned===false)return;
    henchmanPending={hero:hero.id,revision:hero.henchman.revision};

@@ -214,9 +214,11 @@ if adventure=='cart-travel':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['artifacts']['mach2']='core:ammoCart'
  objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
-if adventure=='fireball-catapult':
+if adventure in ('fireball-catapult','machine-participation'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'experience':100000,'army':[{'type':'core:pikeman','amount':200}],'secondarySkills':{'core:ballistics':'expert'}})
+ if adventure=='machine-participation':
+  hero['options']['artifacts'].update({'mach1':'core:ballista','mach2':'core:ammoCart','mach3':'core:firstAidTent','mach4':'core:catapult'})
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -702,6 +704,11 @@ try{
  if (process.env.CASES === 'fireball-catapult') {
   const { testFireballCatapult } = await import('./wog-fireball-catapult-cases.mjs');
   await testFireballCatapult({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'machine-participation') {
+  const { testMachineParticipation } = await import('./wog-machine-participation-cases.mjs');
+  await testMachineParticipation({boot, sheet, state, approachEnemy, command, wait, page: () => page, report,
+   save: () => readCompletedNativeSave(page, command, {tag: 949})});
  }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');

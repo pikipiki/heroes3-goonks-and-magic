@@ -85,6 +85,19 @@ int CCallback::henchmanAction(const CGHeroInstance * hero,int operation,int slot
  return sendRequest(pack);
 }
 
+int CCallback::setWarMachineParticipation(const CGHeroInstance * hero, ArtifactID artifact, bool active)
+{
+	ASSERT_IF_CALLED_WITH_PLAYER
+	if(!hero || hero->getOwner() != *getPlayerID())
+		return -1;
+	WarMachineParticipation pack;
+	pack.player = *getPlayerID();
+	pack.hero = hero->id;
+	pack.artifact = artifact;
+	pack.active = active;
+	return sendRequest(pack);
+}
+
 int CCallback::sendQueryReply(std::optional<int32_t> reply, QueryID queryID)
 {
 	ASSERT_IF_CALLED_WITH_PLAYER

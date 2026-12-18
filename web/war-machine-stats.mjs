@@ -41,15 +41,45 @@ export function warMachineStatsMarkup(current, next) {
   })
 }
 
-export function warMachinesMarkup(machines) {
+function participationMarkup(machine, isFrench, canChange) {
+  const { active, artifact, fieldOnly, name } = machine
+  const status = active
+    ? isFrench
+      ? 'En service'
+      : 'In service'
+    : isFrench
+      ? 'Gardée en réserve'
+      : 'Held in reserve'
+  const action = active
+    ? isFrench
+      ? 'Garder en réserve'
+      : 'Hold in reserve'
+    : isFrench
+      ? 'Remettre en service'
+      : 'Return to service'
+  const note = fieldOnly
+    ? isFrench
+      ? 'Ce réglage concerne les combats hors siège.'
+      : 'This setting applies to field battles.'
+    : ''
+  return `<p>${status}</p>${note ? `<p>${note}</p>` : ''}<button type="button" data-war-machine="${artifact}" data-war-machine-active="${active ? 0 : 1}" aria-label="${escapeUI(`${action} · ${name}`)}" ${canChange ? '' : 'disabled'}>${action}</button>`
+}
+
+export function warMachinesMarkup(machines, canChange = false) {
   const isFrench = getLanguage() === 'fr'
   if (machines.length === 0)
     return `<p>${isFrench ? 'Aucune machine équipée.' : 'No equipped war machines.'}</p>`
 
   return machines
-    .map(
-      ({ name, level, stats }) =>
-        `<section class="hero-specialty"><div><h3>${escapeUI(name)} · ${isFrench ? 'Niveau' : 'Level'} ${escapeUI(level)}</h3>${warMachineStatsMarkup(stats)}</div></section>`,
-    )
+    .map((machine) => {
+      const { name, level, stats } = machine
+      const title = Number.isInteger(level)
+        ? `${escapeUI(name)} · ${isFrench ? 'Niveau' : 'Level'} ${level}`
+        : escapeUI(name)
+      const control = Number.isInteger(machine.artifact)
+        ? participationMarkup(machine, isFrench, canChange)
+        : ''
+      return `<section class="hero-specialty"><div><h3>${title}</h3>${warMachineStatsMarkup(stats)}${control}</div></section>`
+    })
     .join('')
 }

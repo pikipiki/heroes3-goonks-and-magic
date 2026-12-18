@@ -1267,16 +1267,21 @@ void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world,
 		return;
 
 	auto & machines = snapshot["warMachines"].Vector();
-	for(const ArtifactID artifact : {ArtifactID::BALLISTA, ArtifactID::FIRST_AID_TENT, ArtifactID::AMMO_CART})
+	for(const ArtifactID artifact : {ArtifactID::BALLISTA, ArtifactID::FIRST_AID_TENT, ArtifactID::AMMO_CART, ArtifactID::CATAPULT})
 	{
-		const auto machine = machineForArtifact(artifact);
-		if(!machine || !equipped(hero, artifact))
+		if(!equipped(hero, artifact))
 			continue;
-		const auto current = level(world, hero, artifact);
 		auto & entry = machines.emplace_back();
 		entry["name"].String() = artifact.toArtifact()->getNameTranslated();
-		entry["level"].Integer() = current;
-		entry["stats"] = mobileWarMachineStats(hero, *machine, current);
+		entry["artifact"].Integer() = artifact.getNum();
+		entry["active"].Bool() = activeInBattle(world, hero, artifact);
+		if(const auto machine = machineForArtifact(artifact))
+		{
+			const auto current = level(world, hero, artifact);
+			entry["level"].Integer() = current;
+			entry["stats"] = mobileWarMachineStats(hero, *machine, current);
+		}
+		entry["fieldOnly"].Bool() = artifact == ArtifactID::CATAPULT;
 	}
 }
 }
@@ -2536,6 +2541,15 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
   if(player&&player->makingTurn&&ENGINE->windows().topWindow<AdventureMapInterface>()
    &&era_compat::mithril::enabled(*player->cb))player->cb->mithrilAction(ObjectInstanceID(a),b,static_cast<uint32_t>(c));
   lastPublished=0;return;
+ }
+ if(action==117)
+ {
+  const auto player = GAME->interface();
+  const auto window = ENGINE->windows().topWindow<CHeroWindow>();
+  const auto current = window ? window->curHero : nullptr;
+  if(player && player->makingTurn && current && current->id.getNum() == a && !window->getPickedArtifact() && (c == 0 || c == 1))
+   player->cb->setWarMachineParticipation(current, ArtifactID(b), c == 1);
+  return;
  }
  if(action==112)
  {

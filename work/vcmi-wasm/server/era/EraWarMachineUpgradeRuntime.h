@@ -8,6 +8,22 @@
 
 namespace era_compat::war_machine_upgrades
 {
+inline bool setParticipation(CGameHandler & game, const CGHeroInstance & hero, ArtifactID artifact, bool active)
+{
+	const auto & world = game.gameInfo();
+	if(!enabled(world) || (!machineForArtifact(artifact) && artifact != ArtifactID::CATAPULT) || !equipped(hero, artifact))
+		return false;
+	if(activeInBattle(world, hero, artifact) == active)
+		return true;
+
+	EraGameplayChange packet;
+	packet.system = "warMachineUpgrades";
+	packet.state = state(world);
+	packet.state["disabled"][std::to_string(hero.id.getNum())][std::to_string(artifact.getNum())].Bool() = !active;
+	game.sendAndApply(packet);
+	return true;
+}
+
 inline void recordUpgrade(CGameHandler & game, const CGTownInstance & town, const CGHeroInstance & hero, const Offer & quote, int count)
 {
 	EraGameplayChange packet;

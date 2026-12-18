@@ -48,4 +48,13 @@ struct DLL_LINKAGE MithrilAction : public CPackForServer
     template<class Handler> void serialize(Handler & h)
     {h & static_cast<CPackForServer &>(*this);h & object;h & choice;h & revision;}
 };
+struct DLL_LINKAGE WarMachineParticipation : public CPackForServer
+{
+    ObjectInstanceID hero;
+    ArtifactID artifact;
+    bool active = true;
+    void visitTyped(ICPackVisitor & visitor) override;
+    template<class Handler> void serialize(Handler & handler)
+    {handler & static_cast<CPackForServer &>(*this);handler & hero;handler & artifact;handler & active;}
+};
 VCMI_LIB_NAMESPACE_END

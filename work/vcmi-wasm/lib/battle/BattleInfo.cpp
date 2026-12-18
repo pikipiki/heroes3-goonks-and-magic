@@ -344,12 +344,14 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 
 		if(nullptr != warMachineArt && hex.isValid())
 		{
+			const auto artifact = warMachineArt->getType()->getId();
+			if(artifact != ArtifactID::CATAPULT && !era_compat::war_machine_upgrades::activeInBattle(*cb, *heroes[side], artifact))
+				return;
 			CreatureID cre = warMachineArt->getType()->getWarMachine();
 
 			if(cre != CreatureID::NONE)
 			{
 				currentBattle->generateNewStack(currentBattle->nextUnitId(), CStackBasicDescriptor(cre, 1), side, SlotID::WAR_MACHINES_SLOT, hex);
-				const auto artifact = warMachineArt->getType()->getId();
 				const auto machine = era_compat::war_machine_upgrades::machineForArtifact(artifact);
 				if(machine && era_compat::war_machine_upgrades::enabled(*cb))
 				{
@@ -430,7 +432,7 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 			const auto * hero = heroes[side];
 			const auto rank = hero ? hero->getSecSkillLevel(SecondarySkill::BALLISTICS) : 0;
 			const auto position = layout.warMachines.at(side).at(3);
-			if(rank <= 0 || !position.isValid())
+			if(rank <= 0 || !position.isValid() || !era_compat::war_machine_upgrades::activeInBattle(*cb, *hero, ArtifactID::CATAPULT))
 				continue;
 
 			currentBattle->generateNewStack(currentBattle->nextUnitId(),

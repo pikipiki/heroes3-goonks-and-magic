@@ -127,6 +127,7 @@ void SourceCampaignChange::visitTyped(ICPackVisitor & visitor)
 
 void HenchmanChange::visitTyped(ICPackVisitor & visitor){visitor.visitHenchmanChange(*this);}
 void HenchmanAction::visitTyped(ICPackVisitor & visitor){visitor.visitHenchmanAction(*this);}
+void WarMachineParticipation::visitTyped(ICPackVisitor & visitor){visitor.visitWarMachineParticipation(*this);}
 void EraGameplayChange::visitTyped(ICPackVisitor & visitor){visitor.visitEraGameplayChange(*this);}
 void TemporaryBattleArmyChange::visitTyped(ICPackVisitor & visitor){visitor.visitTemporaryBattleArmyChange(*this);}
 void EraResourceWordChange::visitTyped(ICPackVisitor & visitor){visitor.visitEraResourceWordChange(*this);}
