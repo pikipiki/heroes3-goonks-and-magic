@@ -870,7 +870,7 @@ bool BattleActionsController::actionIsLegal(PossiblePlayerBattleAction action, c
 
 		case PossiblePlayerBattleAction::HEAL:
 			return targetStack && targetStackOwned
-				&& (era_compat::war_machine_upgrades::usesUpgrade(owner.currentHero(), ArtifactID::FIRST_AID_TENT)
+				&& (era_compat::war_machine_upgrades::canRestoreWithTent(owner.currentHero())
 					? era_compat::war_machine_upgrades::canHeal(*targetStack) : targetStack->canBeHealed());
 	}
 

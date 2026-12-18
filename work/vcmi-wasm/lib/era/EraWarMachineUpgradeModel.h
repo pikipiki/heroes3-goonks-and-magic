@@ -7,6 +7,7 @@
 #include "../mapObjects/CGHeroInstance.h"
 #include "../mapObjects/CGTownInstance.h"
 #include "EraMapRulesModel.h"
+#include "EraWarMachineBalance.h"
 #include "EraWarMachineUpgradeRules.h"
 
 namespace era_compat::war_machine_upgrades
@@ -75,9 +76,27 @@ inline bool canHeal(const battle::Unit & target)
 		&& target.getAvailableHealth() < target.getTotalHealth();
 }
 
+inline bool canRestoreWithTent(const CGHeroInstance * hero)
+{
+	return hero && (usesUpgrade(hero, ArtifactID::FIRST_AID_TENT)
+		|| war_machine_balance::enabled(*static_cast<const CArtifactSet &>(*hero).getCallback()));
+}
+
 inline int tentBudget(const CGHeroInstance & hero, int tents)
 {
 	return era_bridge::war_machine_upgrades::tentHealing(hero.getSecSkillLevel(SecondarySkill::FIRST_AID), level(hero, ArtifactID::FIRST_AID_TENT), tents);
+}
+
+template<class Roll>
+int64_t enhancedTentBudget(const CGHeroInstance & hero, int tents, Roll && roll)
+{
+	const int rank = hero.getSecSkillLevel(SecondarySkill::FIRST_AID);
+	const int defence = hero.getPrimSkillLevel(PrimarySkill::DEFENSE);
+	const int boundedDefence = defence <= 249 ? defence : 0;
+	int64_t budget = 0;
+	for(int tent = 0; tent < tents; ++tent)
+		budget += roll() * (rank + 1) + boundedDefence;
+	return budget;
 }
 
 struct Offer

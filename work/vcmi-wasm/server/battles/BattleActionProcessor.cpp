@@ -723,12 +723,16 @@ bool BattleActionProcessor::doHealAction(const CBattleInfoCallback & battle, con
 	{
 		const auto * hero = battle.battleGetOwnerHero(stack);
 		using namespace era_compat::war_machine_upgrades;
-		if(isMachine(*stack, CreatureID::FIRST_AID_TENT) && usesUpgrade(hero, ArtifactID::FIRST_AID_TENT))
+		if(isMachine(*stack, CreatureID::FIRST_AID_TENT) && canRestoreWithTent(hero))
 		{
 			if(destStack->unitOwner() != stack->unitOwner() || !canHeal(*destStack))
 				return false;
 			auto healed = destStack->acquireState();
-			int64_t budget = tentBudget(*hero, stack->getCount());
+			int64_t budget = usesUpgrade(hero, ArtifactID::FIRST_AID_TENT) ? tentBudget(*hero, stack->getCount())
+				: enhancedTentBudget(*hero, stack->getCount(), [&]
+				{
+					return gameHandler->getRandomGenerator().nextInt(1, 25);
+				});
 			const auto healing = healed->heal(budget, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 			if(healing.healedHealthPoints <= 0)
 				return false;

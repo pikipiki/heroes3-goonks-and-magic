@@ -960,7 +960,7 @@ bool BattleFlowProcessor::tryMakeAutomaticActionOfFirstAidTent(const CBattleInfo
 	if (next->unitType()->getId() == CreatureID::FIRST_AID_TENT)
 	{
 		const auto enhanced = era_compat::war_machine_upgrades::isMachine(*next, CreatureID::FIRST_AID_TENT)
-			&& era_compat::war_machine_upgrades::usesUpgrade(curOwner, ArtifactID::FIRST_AID_TENT);
+			&& era_compat::war_machine_upgrades::canRestoreWithTent(curOwner);
 		TStacks possibleStacks = battle.battleGetStacksIf([&](const CStack * s)
 		{
 			return s->unitOwner() == next->unitOwner()

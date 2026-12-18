@@ -2,6 +2,60 @@ import assert from 'node:assert/strict'
 
 const ranks = ['basic', 'advanced', 'expert']
 
+export async function testTentResurrection({
+  boot,
+  combat,
+  resolve,
+  page,
+  close,
+}) {
+  for (const enabled of [0, 1]) {
+    await boot({
+      battle: true,
+      enemy: 'core:archer',
+      enemyAmount: 40,
+      defence: 12,
+      skills: { 'core:firstAid': 'expert' },
+      artifacts: { mach3: 'core:firstAidTent' },
+      army: [{ type: 'core:peasant', amount: 175 }],
+      choices: [
+        [0, 0],
+        [32, 0],
+        [33, 0],
+        [34, enabled],
+        [36, 0],
+      ],
+    })
+    const combatPage = page()
+    await combatPage.evaluate(() => {
+      window.peasantCounts = []
+      addEventListener('goonk-state', ({ detail: state }) => {
+        if (state?.mode !== 'battle') return
+        const peasants = state.battleUnits?.find(
+          (unit) => !unit.enemy && unit.key === 'core:peasant',
+        )
+        if (peasants) window.peasantCounts.push(peasants.count)
+      })
+    })
+    await combat()
+    await resolve()
+    const counts = await combatPage.evaluate(() => window.peasantCounts)
+    assert(
+      counts.some((count) => count < 175),
+      'The peasants took losses',
+    )
+    assert.equal(
+      counts.some((count, index) => index > 0 && count > counts[index - 1]),
+      Boolean(enabled),
+      `Peasant counts during combat with option 55 ${enabled ? 'on' : 'off'}: ${counts.filter((count, index) => count !== counts[index - 1]).join(', ')}`,
+    )
+    console.log(
+      `PASS tent resurrection with option 55 ${enabled ? 'on' : 'off'}`,
+    )
+    await close()
+  }
+}
+
 export async function testWarMachineSkills({
   boot,
   combat,
@@ -28,7 +82,7 @@ async function checkBattle(
   catapultCount,
 ) {
   const enabled = Number(catapultCount > 0)
-  const enemyAmount = 40
+  const enemyAmount = 65
   await boot({
     battle: true,
     enemy: 'core:archer',

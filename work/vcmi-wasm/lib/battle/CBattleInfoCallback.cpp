@@ -912,7 +912,7 @@ int64_t CBattleInfoCallback::getFirstAidHealValue(const CGHeroInstance * owner, 
 	if(!owner || !target)
 		return 0;
 
-	if(era_compat::war_machine_upgrades::usesUpgrade(owner, ArtifactID::FIRST_AID_TENT))
+	if(era_compat::war_machine_upgrades::canRestoreWithTent(owner))
 	{
 		if(target->unitOwner() != owner->getOwner() || !era_compat::war_machine_upgrades::canHeal(*target))
 			return 0;
@@ -924,7 +924,10 @@ int64_t CBattleInfoCallback::getFirstAidHealValue(const CGHeroInstance * owner, 
 		if(tents.empty())
 			return 0;
 		auto state = target->acquireState();
-		int64_t budget = era_compat::war_machine_upgrades::tentBudget(*owner, tents.front()->getCount());
+		const int tentCount = tents.front()->getCount();
+		int64_t budget = era_compat::war_machine_upgrades::usesUpgrade(owner, ArtifactID::FIRST_AID_TENT)
+			? era_compat::war_machine_upgrades::tentBudget(*owner, tentCount)
+			: era_compat::war_machine_upgrades::enhancedTentBudget(*owner, tentCount, [] { return 13; });
 		return state->heal(budget, EHealLevel::RESURRECT, EHealPower::PERMANENT).healedHealthPoints;
 	}
 

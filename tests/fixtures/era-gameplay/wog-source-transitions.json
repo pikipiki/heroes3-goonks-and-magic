@@ -188,13 +188,14 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "96352ef7b0464c67300ad72b9d1872b846f9504fef65d89ced4f39cc78bf1900",
+    "current": "629bdda1be0052bf8b239f6265bd0a6e59f73477d46172a1a311e8360c70a47f",
     "previous": [
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
       "a3578ff80caefd8155500504f6a5cab42e3a546fb0e25e5e159af942d8d37471",
       "68ba4497874ecd473808b8a92dc725c380efdf3874c1a1a7969e96cff62d1c7d",
-      "7b11f16c43bcc4c769b0e3e372d41798a603c3f825881bdb5f0cac5c22e530a8"
+      "7b11f16c43bcc4c769b0e3e372d41798a603c3f825881bdb5f0cac5c22e530a8",
+      "96352ef7b0464c67300ad72b9d1872b846f9504fef65d89ced4f39cc78bf1900"
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
@@ -345,9 +346,16 @@
     ]
   },
   "work/vcmi-wasm/server/battles/BattleActionProcessor.cpp": {
-    "current": "8191c9a30d52ebf98d16f90b5a45a9e25e0347ffdff181833ff4c84d0152acf6",
+    "current": "c3e57369752518c535b93411e271c1356d2420100d8e36ebd0582efb2d61e7b3",
     "previous": [
-      "e150fbca28d602fa429288bdbce80fa64310a43e88c735724b051e611842c305"
+      "e150fbca28d602fa429288bdbce80fa64310a43e88c735724b051e611842c305",
+      "8191c9a30d52ebf98d16f90b5a45a9e25e0347ffdff181833ff4c84d0152acf6"
+    ]
+  },
+  "work/vcmi-wasm/server/battles/BattleFlowProcessor.cpp": {
+    "current": "6f86e2d675d374b29d6341acddade11a397deec7f2df96d0d15c5efff15df7f1",
+    "previous": [
+      "a0605b00132ee38fa3d6880e8be450b1099e37f69f172797ecc264ef8faf368d"
     ]
   },
   "work/vcmi-wasm/server/era/EraCreaturePricesRuntime.h": {

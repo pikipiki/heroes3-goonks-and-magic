@@ -87,7 +87,7 @@ BattleAction CBattleAI::useHealingTent(const BattleID & battleID, const CStack *
 	auto healingTargets = battle->battleGetStacks(CBattleInfoEssentials::ONLY_MINE);
 	using namespace era_compat::war_machine_upgrades;
 	const bool enhanced = isMachine(*stack, CreatureID::FIRST_AID_TENT)
-		&& usesUpgrade(battle->battleGetOwnerHero(stack), ArtifactID::FIRST_AID_TENT);
+		&& canRestoreWithTent(battle->battleGetOwnerHero(stack));
 	if(enhanced)
 	{
 		const CStack * bestTarget = nullptr;
