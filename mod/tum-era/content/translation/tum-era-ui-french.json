@@ -163,5 +163,13 @@
   "tum-era.skill.scouting.largeEncounter": "%s découvre un grand groupe de créatures. L’attaquer ?",
   "tum-era.week.resources": "Semaine des ressources. Les mines de %s doublent leur production.",
   "tum-era.week.creature": "Semaine de %s. Ses statistiques de combat et sa croissance augmentent.",
-  "tum-era.week.growth": "Semaine des monstres"
+  "tum-era.week.growth": "Semaine des monstres",
+  "tum-era.specialization.opening": "Applique %s au rang Expert pendant cinq rounds en début de combat.",
+  "tum-era.specialization.mysticism": "Gagne %d points de mana temporaires en début de combat.",
+  "tum-era.specialization.resistance": "Retire temporairement jusqu’à %d points de mana au héros adverse en début de combat.",
+  "tum-era.specialization.eagleEye": "Les créatures alliées de niveau 1 peuvent voler en combat.",
+  "tum-era.specialization.intelligence": "Le commandant peut utiliser Regard mortel.",
+  "tum-era.specialization.navigation": "Le commandant peut voler.",
+  "tum-era.specialization.ballista": "Le commandant peut tirer.",
+  "tum-era.specialization.automatic": "Peut lancer gratuitement %s lorsque les troupes alliées prennent leur tour."
 }

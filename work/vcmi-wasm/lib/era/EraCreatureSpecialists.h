@@ -1,6 +1,7 @@
 /* TUM Third Upgrade Mod.erm tum_GetSpecMonsterStats, source-scoped battle bonuses. */
 #pragma once
 #include "EraSpecialistStats.h"
+#include "EraHeroSpecializations.h"
 #include "EraCaveBattleHealth.h"
 #include "../filesystem/Filesystem.h"
 #include "../CCreatureHandler.h"
@@ -24,6 +25,18 @@ inline std::optional<CreatureSpecialtyProgression> sourceCreatureSpecialty(const
             throw std::runtime_error("ERA specialist: invalid opt-in policy");
         return root["enabled"].Bool();
     }();
+    if(hero_specializations::enabled(*hero.cb) && !caveBuilderSpecialty(hero))
+    {
+        const auto family = hero_specializations::creatureFamily(hero);
+        if(!family.hasValue() || family == CreatureID::BALLISTA)
+            return std::nullopt;
+        const auto * creature = family.toCreature();
+        if(creature->getJsonKey() == "core:skeleton" || creature->getJsonKey() == "core:vampire")
+            return std::nullopt;
+        const int tier = creature->getLevel();
+        return CreatureSpecialtyProgression{family, 0, tier == 7 ? 10 : tier + 1,
+            12 + 3 * static_cast<int>(hero.level), false};
+    }
     if(!enabled||caveBuilderSpecialty(hero))return std::nullopt;
     for(const auto & bonus:hero.getHeroType()->specialty)
     {

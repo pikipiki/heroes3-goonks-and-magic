@@ -1,5 +1,6 @@
 /* Mobile presentation bridge for Heroes Goonk. Engine callbacks remain authoritative. */
 #include "StdInc.h"
+#include "../lib/era/EraHeroSpecializations.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/era/EraRogueAmbushState.h"
 #include "../lib/era/EraCommanderChoiceModel.h"
@@ -2081,7 +2082,7 @@ void publishMobileState(){
     growth["attackDefense"].Integer()=progression->attackDefense;growth["damage"].Integer()=progression->damage;growth["healthPercent"].Integer()=progression->healthPercent;growth["warMachines"].Bool()=progression->warMachines;
    }
    h["specialty"]["name"].String()=hero->getHeroType()->getSpecialtyNameTranslated();
-   h["specialty"]["description"].String()=hero->getHeroType()->getSpecialtyDescriptionTranslated();
+   h["specialty"]["description"].String()=era_compat::hero_specializations::description(*hero, hero->getHeroType()->getSpecialtyDescriptionTranslated());
    h["caveEffects"].String()=CGMysteriousCave::describeHeroEffects(hero);
    auto & campaignEffects=h["campaignEffects"].Vector();
    const auto & campaignGame=static_cast<const IGameInfoCallback &>(*p->cb).gameState();

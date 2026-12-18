@@ -139,6 +139,12 @@ const rules = [
     'The weekly calendar changes creature statistics and recruitment or doubles the income of one resource from mines.',
     'Le calendrier hebdomadaire favorise une créature ou double la production minière d’une ressource.',
   ],
+  [
+    'Enhanced hero specialties',
+    'Spécialisations de héros renforcées',
+    'Give specialists new effects in combat, including opening spells, temporary mana and commander abilities.',
+    'Ajoute des effets en combat aux spécialistes, dont des sorts d’ouverture, du mana temporaire et des capacités de commandant.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

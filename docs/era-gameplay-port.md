@@ -1111,3 +1111,20 @@ L’état de la semaine est conservé dans la sauvegarde. Les variantes de
 placement des piles et des groupes sur la carte ont leurs propres
 options dans le script 58. Le rappel d’origine au clic droit du bouton
 de fin de tour et la prévision par Mysticisme restent à intégrer.
+
+## Spécialisations de héros renforcées en partie classique
+
+L’option « Spécialisations de héros renforcées » est indépendante des
+compétences secondaires améliorées. Les effets viennent de la spécialité
+innée du héros. Le script 39 accorde des sorts Experts à l’ouverture,
+modifie le mana de départ des spécialistes de Mysticisme et de Résistance,
+donne le vol aux troupes de niveau 1 des spécialistes d’Œil d’aigle, et ajoute
+des capacités au commandant de certains héros. Les spécialistes de sorts
+peuvent lancer automatiquement leur sort associé et les spécialistes de
+créature renforcent les dégâts et les PV de leur famille. La fiche du héros
+décrit ces effets.
+
+Le scénario Playwright vérifie Précision chez Orrin, le vol des piquiers
+chez Serena, et le mana de départ en présence de Thorgrim et Halon. Les
+barèmes Expert des compétences ordinaires continuent de dépendre de
+leurs propres options.

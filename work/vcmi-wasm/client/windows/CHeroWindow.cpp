@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraHeroSpecializations.h"
 #include "CHeroWindow.h"
 #include "EraHenchmanWindow.h"
 
@@ -221,7 +222,7 @@ void CHeroWindow::updateArtifacts()
 	name->setText(curHero->getNameTranslated());
 	title->setText((boost::format(LIBRARY->generaltexth->allTexts[342]) % curHero->level % curHero->getClassNameTranslated()).str());
 
-	specArea->text = curHero->getHeroType()->getSpecialtyDescriptionTranslated();
+	specArea->text = era_compat::hero_specializations::description(*curHero, curHero->getHeroType()->getSpecialtyDescriptionTranslated());
 	specImage->setFrame(curHero->getHeroType()->imageIndex);
 	specName->setText(curHero->getHeroType()->getSpecialtyNameTranslated());
 

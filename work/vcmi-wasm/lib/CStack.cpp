@@ -128,6 +128,10 @@ void CStack::localInit(BattleInfo * battleInfo)
                         add(BonusType::CREATURE_DAMAGE,progression->damage,BonusSubtypeID(BonusCustomSubtype::creatureDamageBoth));
                     add(BonusType::ERA_SPECIALIST_HEALTH_PERCENT,progression->healthPercent);
                 }
+    if(const auto * hero = battle->battleGetFightingHero(side); hero && era_compat::hero_specializations::enabled(*hero->cb))
+        for(const auto & ability : era_compat::hero_specializations::stackAbilities(*hero, slot, *unitType()))
+            addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, ability.type,
+                BonusSource::HERO_SPECIAL, ability.value, BonusSourceID(hero->getHeroTypeID()), ability.subtype));
     era_compat::HydraQueen259::get().initialize(*this,battle->battleGetFightingHero(side));
     era_compat::initializePrimordialDefending(*this);
     era_compat::henchmen::applySourceScalarExperience(*this);

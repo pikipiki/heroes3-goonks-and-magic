@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -444,6 +445,8 @@ void BattleResultProcessor::endBattleConfirmPrepared(const CBattleInfoCallback &
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
 
+	if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
+		era_compat::hero_specializations::applyMana(*gameHandler, battle, true);
 	era_compat::secondary_skills_battle::changeMysticismMana(*gameHandler, battle, true);
 	const auto attackerHero = battle.battleGetFightingHero(BattleSide::ATTACKER);
 	const auto defenderHero = battle.battleGetFightingHero(BattleSide::DEFENDER);

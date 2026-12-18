@@ -121,5 +121,13 @@
   "tum-era.skill.scouting.largeEncounter": "%s discovers a large group of creatures. Fight them?",
   "tum-era.week.resources": "Resource week. Mines producing %s yield twice as much.",
   "tum-era.week.creature": "Week of %s. This creature gains combat statistics and recruitment growth.",
-  "tum-era.week.growth": "Week of Monsters"
+  "tum-era.week.growth": "Week of Monsters",
+  "tum-era.specialization.opening": "Casts Expert %s for five rounds at the start of combat.",
+  "tum-era.specialization.mysticism": "Gains %d temporary mana at the start of combat.",
+  "tum-era.specialization.resistance": "Temporarily removes up to %d mana from the enemy hero at the start of combat.",
+  "tum-era.specialization.eagleEye": "Allied tier-one creatures can fly in battle.",
+  "tum-era.specialization.intelligence": "The commander can use Death Stare.",
+  "tum-era.specialization.navigation": "The commander can fly.",
+  "tum-era.specialization.ballista": "The commander can shoot.",
+  "tum-era.specialization.automatic": "Can automatically cast %s for free as allied stacks take their turns."
 }

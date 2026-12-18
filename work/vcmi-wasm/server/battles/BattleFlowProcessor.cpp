@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "../../lib/networkPacks/PacksForClient.h"
@@ -340,6 +341,8 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
         // opening hook. Native opening has no active unit yet.
         era_compat::ConfluxSideScope sourceOpeningSide(i,0);
         applyEraArtifactOpeningSummons(*gameHandler,battle,*h,i);
+        if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
+            era_compat::hero_specializations::castOpeningSpell(*gameHandler, battle, *h);
 
 		auto openingSpells = *h->getBonuses([](const Bonus * bonus) {
             return isOpening(bonus) && !isEmeraldOpening(bonus);
@@ -461,7 +464,9 @@ bool BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			{
 				return unit->alive() && unit->unitSide() == side && isMachine(*unit, CreatureID::AMMO_CART);
 			});
-			const auto startingMana = liveBattle->getSide(side).initialMana - era_compat::secondary_skills_battle::withheldMana(*gameHandler, battle, side);
+			auto startingMana = liveBattle->getSide(side).initialMana - era_compat::secondary_skills_battle::withheldMana(*gameHandler, battle, side);
+			if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
+				startingMana += era_compat::hero_specializations::manaChange(*gameHandler, battle, side);
 			const auto cap = std::min(startingMana, hero->manaLimit());
 			if(carts.empty() || hero->mana >= cap)
 				continue;
@@ -1318,7 +1323,28 @@ void BattleFlowProcessor::setActiveStack(const CBattleInfoCallback & battle, con
 	sas.battleID = battle.getBattle()->getBattleID();
 	sas.stack = stack->unitId();
 	sas.reason = reason;
+	const auto side = stack->unitSide();
+	const auto * hero = battle.battleGetFightingHero(side);
+	era_compat::hero_specializations::AutomaticSpell spell;
+	bool autoCast = false;
+	if(hero && (reason == BattleUnitTurnReason::TURN_QUEUE || reason == BattleUnitTurnReason::MORALE)
+		&& era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
+	{
+		spell = era_compat::hero_specializations::automaticSpell(*hero);
+		if(spell.id.hasValue())
+		{
+			const auto * liveBattle = gameHandler->gameState().getBattle(sas.battleID);
+			sas.specializationSpellChance = liveBattle->getSide(side).specializationSpellChance;
+			autoCast = era_compat::hero_specializations::rollAutomaticSpell(*gameHandler, *hero, spell, sas.specializationSpellChance);
+		}
+	}
 	gameHandler->sendAndApply(sas);
+	if(autoCast)
+	{
+		era_compat::hero_specializations::castAutomaticSpell(*gameHandler, battle, *hero, side, spell);
+		if(!owner->checkBattleStateChanges(battle) && !stack->alive())
+			activateNextStack(battle);
+	}
 }
 
 double BattleFlowProcessor::calculateTowerAttackValue(const CBattleInfoCallback & battle, const CStack * attacker, const CStack * target) const

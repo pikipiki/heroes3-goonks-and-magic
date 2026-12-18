@@ -343,6 +343,16 @@ if adventure in ('enhanced-resistance','enhanced-resistance-orb','enhanced-eagle
    enemy['options'].update({'army':[{'type':'core:goblin','amount':100}],
     'secondarySkills':{'core:eagleEye':'expert'},
     'artifacts':{'misc1':'core:birdOfPerception','misc2':'core:stoicWatchman','misc3':'core:emblemOfCognizance'}})
+if adventure.startswith('specialization-'):
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'type':'core:'+{'specialization-archery':'orrin','specialization-eagle-eye':'serena','specialization-mysticism':'halon','specialization-commander':'sylvia','specialization-creature':'ivor'}[adventure],
+  'army':[{'type':'core:archer','amount':100},{'type':'core:pikeman','amount':100}],
+  'spellBook':['preset','core:magicArrow'],'secondarySkills':{}})
+ if adventure=='specialization-creature':
+  hero['options']['army'].append({'type':'core:woodElf','amount':100})
+ hero['options']['artifacts']['misc4']='core:shacklesOfWar'
+ enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
+ enemy['options'].update({'type':'core:thorgrim','experience':0,'army':[{'type':'core:goblin','amount':100}],'artifacts':{},'spellBook':[]})
 if adventure=='monster-weeks':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['army']=[{'type':'core:archangel','amount':1000}]
@@ -780,6 +790,10 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'hero-specializations') {
+  const {testHeroSpecializations} = await import('./wog-hero-specialization-cases.mjs');
+  await testHeroSpecializations({boot, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'monster-weeks') {
   const {testMonsterWeeks} = await import('./wog-monster-weeks-cases.mjs');

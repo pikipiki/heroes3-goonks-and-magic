@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "BattleProcessor.h"
 #include "../era/SourceCampaignProcessor.h"
@@ -173,6 +174,8 @@ void BattleProcessor::startBattlePrepared(const CArmedInstance *army1, const CAr
 	}
 
 	era_compat::secondary_skills_battle::changeMysticismMana(*gameHandler, *battle, false);
+	if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
+		era_compat::hero_specializations::applyMana(*gameHandler, *battle, false);
 	flowProcessor->onBattleStarted(*battle);
 }
 

@@ -1318,7 +1318,10 @@ void GameStatePackVisitor::visitBattleNextRound(BattleNextRound & pack)
 
 void GameStatePackVisitor::visitBattleSetActiveStack(BattleSetActiveStack & pack)
 {
-	gs.getBattle(pack.battleID)->nextTurn(pack.stack, pack.reason);
+	auto * battle = gs.getBattle(pack.battleID);
+	battle->nextTurn(pack.stack, pack.reason);
+	if(pack.specializationSpellChance >= 0)
+		battle->getSide(battle->getStack(pack.stack)->unitSide()).specializationSpellChance = pack.specializationSpellChance;
 }
 
 void GameStatePackVisitor::visitBattleTriggerEffect(BattleTriggerEffect & pack)

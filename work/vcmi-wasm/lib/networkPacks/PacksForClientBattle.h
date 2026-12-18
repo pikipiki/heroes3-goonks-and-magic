@@ -61,6 +61,7 @@ struct DLL_LINKAGE BattleSetActiveStack : public CPackForClient
 	BattleID battleID = BattleID::NONE;
 	uint32_t stack = 0;
 	BattleUnitTurnReason reason;
+	int32_t specializationSpellChance = -1;
 
 	void visitTyped(ICPackVisitor & visitor) override;
 
@@ -69,6 +70,8 @@ struct DLL_LINKAGE BattleSetActiveStack : public CPackForClient
 		h & battleID;
 		h & stack;
 		h & reason;
+		if(h.hasFeature(Handler::Version::GOONK_WOG_HERO_SPECIALIZATIONS))
+			h & specializationSpellChance;
 		assert(battleID != BattleID::NONE);
 	}
 };
