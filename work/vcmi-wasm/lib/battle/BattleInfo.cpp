@@ -15,6 +15,7 @@
 #include "../era/EraStatusHealth.h"
 #include "../era/EraBattleSlots.h"
 #include "../era/EraHenchmanModel.h"
+#include "../era/EraEnhancedSecondarySkills.h"
 #include "../era/EraFieldCatapult.h"
 #include "../era/EraMapRulesModel.h"
 #include <tuple>
@@ -526,6 +527,17 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 
 		//Moat generating is done on server
 	}
+
+	if(era_bridge::enhanced_skills::enabled(*cb, era_bridge::WogOption::EnhancedNavigation))
+		for(const auto & stack : currentBattle->stacks)
+		{
+			const auto * hero = heroes[stack->unitSide()];
+			const auto rank = hero && hero->inBoat() ? hero->getSecSkillLevel(SecondarySkill::NAVIGATION) : 0;
+			if(rank)
+				for(const auto skill : {PrimarySkill::ATTACK, PrimarySkill::DEFENSE})
+					stack->addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, BonusType::PRIMARY_SKILL,
+						BonusSource::SECONDARY_SKILL, rank, BonusSourceID(SecondarySkill(SecondarySkill::NAVIGATION)), BonusSubtypeID(skill)));
+		}
 
 	std::stable_sort(currentBattle->stacks.begin(), currentBattle->stacks.end(), [cmpst](const auto & left, const auto & right){ return cmpst(left.get(), right.get());});
 

@@ -11,6 +11,7 @@
 #include "../era/EraDwellingArtifactMimic.h"
 #include "TurnInfo.h"
 #include "../era/EraMapRulesModel.h"
+#include "../era/EraEnhancedSecondarySkills.h"
 
 #include "../IGameSettings.h"
 #include "../CPlayerState.h"
@@ -172,8 +173,11 @@ TurnInfo::TurnInfo(TurnInfoCache * sharedCache, const CGHeroInstance * target, i
 		const auto & vectorLand = target->cb->getSettings().getValue(EGameSettings::HEROES_MOVEMENT_POINTS_LAND).Vector();
 		const auto & bonuses = sharedCache->movementPointsLimitLand.getBonusList(target, selector);
 		int baseMovementPointsLand;
-		if (lowestSpeed < vectorLand.size())
-			baseMovementPointsLand = vectorLand[lowestSpeed].Integer();
+		const auto rank = target->getSecSkillLevel(SecondarySkill::PATHFINDING);
+		const auto landSpeed = rank && era_bridge::enhanced_skills::enabled(*target->cb, era_bridge::WogOption::EnhancedPathfinding)
+			? era_bridge::enhanced_skills::pathfindingSpeed(lowestSpeed, rank) : lowestSpeed;
+		if (landSpeed < vectorLand.size())
+			baseMovementPointsLand = vectorLand[landSpeed].Integer();
 		else
 			baseMovementPointsLand = vectorLand.back().Integer();
 

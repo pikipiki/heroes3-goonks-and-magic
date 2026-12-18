@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraSecondarySkillBattle.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraHenchmanRuntime.h"
 #include "../era/EraConfluxTomeRuntime.h"
@@ -443,6 +444,7 @@ void BattleResultProcessor::endBattleConfirmPrepared(const CBattleInfoCallback &
 	cab1.updateArmy(gameHandler);
 	cab2.updateArmy(gameHandler); //take casualties after battle is deleted
 
+	era_compat::secondary_skills_battle::changeMysticismMana(*gameHandler, battle, true);
 	const auto attackerHero = battle.battleGetFightingHero(BattleSide::ATTACKER);
 	const auto defenderHero = battle.battleGetFightingHero(BattleSide::DEFENDER);
     // Old battle saves have no placement snapshot: retain their previous

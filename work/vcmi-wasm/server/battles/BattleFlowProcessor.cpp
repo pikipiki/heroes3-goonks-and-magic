@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraSecondarySkillBattle.h"
 #include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "../../lib/networkPacks/PacksForClient.h"
 #include "../../lib/era/EraSourceXpGeometryState.h"
@@ -460,7 +461,8 @@ bool BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			{
 				return unit->alive() && unit->unitSide() == side && isMachine(*unit, CreatureID::AMMO_CART);
 			});
-			const auto cap = std::min(liveBattle->getSide(side).initialMana, hero->manaLimit());
+			const auto startingMana = liveBattle->getSide(side).initialMana - era_compat::secondary_skills_battle::withheldMana(*gameHandler, battle, side);
+			const auto cap = std::min(startingMana, hero->manaLimit());
 			if(carts.empty() || hero->mana >= cap)
 				continue;
 			SetMana restored;
@@ -470,7 +472,11 @@ bool BattleFlowProcessor::startNextRound(const CBattleInfoCallback & battle, boo
 			gameHandler->sendAndApply(restored);
 		}
 	}
-    if(isFirstRound)era_compat_server::initializePrimordialMoves(*gameHandler,battle,0);
+    if(isFirstRound)
+	{
+		era_compat_server::initializePrimordialMoves(*gameHandler,battle,0);
+		era_compat::secondary_skills_battle::selectLuckyStacks(*gameHandler, battle);
+	}
 
 	// operate on copy - removing obstacles will invalidate iterator on 'battle' container
 	auto obstacles = battle.battleGetAllObstacles();

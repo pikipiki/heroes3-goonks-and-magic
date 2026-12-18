@@ -1759,7 +1759,7 @@ static void applyStartingHeroExperience(CGameState & state, int seed)
 
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
-    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices")||!pack.state.isStruct())
+    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices"&&pack.system!="enhancedEstates")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if (pack.system == "mapRules")
     {

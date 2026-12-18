@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../era/EraAdventureServicePlacement.h"
 #include "../era/EraEnhancedLearning.h"
+#include "../era/EraSecondarySkillWeekly.h"
 #include "../era/EraCommanderArtifactGeneration.h"
 #include "../era/EraWarMachineUpgradeRuntime.h"
 #include "../era/EraLoanBankRuntime.h"
@@ -206,6 +207,7 @@ void NewTurnProcessor::preparePlayerTurnStarted(PlayerColor which)
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
     applyEraWayfarerDay(*gameHandler,*playerState);
     era_compat::enhanced_learning::playerTurn(*gameHandler, *playerState);
+    era_compat::secondary_skills_weekly::playerTurn(*gameHandler, *playerState);
 
     // Amethyst Daily_Res: maximum per resource across eligible armies, but
     // gold tax is per individual. Garrison heroes are already in getHeroes().

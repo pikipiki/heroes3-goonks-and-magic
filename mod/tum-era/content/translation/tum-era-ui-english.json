@@ -95,5 +95,13 @@
   "tum-era.levelArtifacts.rewards": "Level rewards for %s",
   "tum-era.mapRules.rogues.land": "%s is ambushed by a band of Rogues!",
   "tum-era.mapRules.rogues.water": "Suddenly, the water around %s's ship becomes alive!\n\n%s is ambushed by a band of Water Elementals!",
-  "tum-era.mapRules.rogues.treasure": "The Rogues had treasure!"
+  "tum-era.mapRules.rogues.treasure": "The Rogues had treasure!",
+  "tum-era.skill.enhancedNavigation": "Aboard a boat, units gain %d attack and %d defense in combat.",
+  "tum-era.skill.enhancedPathfinding": "On land, a minimum army speed below 8 counts as speed %d for daily movement.",
+  "tum-era.skill.enhancedEstates": "Adds %d gold per hero level each day and %d recurring weekly resource draws.",
+  "tum-era.skill.enhancedScholar": "Each week, with a spellbook, there is a %d% chance to learn a spell of level %d or lower within the hero’s Wisdom.",
+  "tum-era.skill.estatesWeekly": "%s collects the weekly resources from Estates.",
+  "tum-era.skill.scholarWeekly": "%s learns a new spell through Scholar.",
+  "tum-era.skill.enhancedLuck": "At the start of battle, up to %d army stacks each have a %d% chance to gain +2 attack and defense and receive Fortune.",
+  "tum-era.skill.enhancedMysticism": "In a battle between heroes, the opponent temporarily loses %d% of their mana."
 }

@@ -29,6 +29,21 @@ inline int learningExperience(int rank)
 	return std::clamp(rank, 0, 3) * 100;
 }
 
+inline int pathfindingSpeed(int lowestSpeed, int rank)
+{
+	return rank > 0 && lowestSpeed < 8 ? 5 + std::min(rank, 3) : lowestSpeed;
+}
+
+inline int estatesGold(int rank, int heroLevel)
+{
+	return std::clamp(rank, 0, 3) * 5 * heroLevel;
+}
+
+inline int scholarChance(int rank)
+{
+	return rank > 0 ? 30 + std::min(rank, 3) * 10 : 0;
+}
+
 inline void apply(const IGameInfoCallback & world, SecondarySkill skill, int rank, Bonus & bonus)
 {
 	if(skill == SecondarySkill::SORCERY && bonus.type == BonusType::SPELL_DAMAGE && enabled(world, WogOption::EnhancedSorcery))
@@ -55,6 +70,46 @@ inline std::string description(const IGameInfoCallback & world, SecondarySkill s
 		text.appendRawString(original + "\n");
 		text.appendTextID("tum-era.skill.enhancedLearning");
 		text.replaceNumber(learningExperience(rank));
+	}
+	else if(skill == SecondarySkill::NAVIGATION && enabled(world, WogOption::EnhancedNavigation))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedNavigation");
+		text.replaceNumber(rank);
+		text.replaceNumber(rank);
+	}
+	else if(skill == SecondarySkill::PATHFINDING && enabled(world, WogOption::EnhancedPathfinding))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedPathfinding");
+		text.replaceNumber(pathfindingSpeed(0, rank));
+	}
+	else if(skill == SecondarySkill::ESTATES && enabled(world, WogOption::EnhancedEstates))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedEstates");
+		text.replaceNumber(rank * 5);
+		text.replaceNumber(rank);
+	}
+	else if(skill == SecondarySkill::SCHOLAR && enabled(world, WogOption::EnhancedScholar))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedScholar");
+		text.replaceNumber(scholarChance(rank));
+		text.replaceNumber(rank + 1);
+	}
+	else if(skill == SecondarySkill::LUCK && enabled(world, WogOption::EnhancedLuck))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedLuck");
+		text.replaceNumber(rank);
+		text.replaceNumber(rank * 10);
+	}
+	else if(skill == SecondarySkill::MYSTICISM && enabled(world, WogOption::EnhancedMysticism))
+	{
+		text.appendRawString(original + "\n");
+		text.appendTextID("tum-era.skill.enhancedMysticism");
+		text.replaceNumber(10 + rank * 10);
 	}
 	else
 		return original;

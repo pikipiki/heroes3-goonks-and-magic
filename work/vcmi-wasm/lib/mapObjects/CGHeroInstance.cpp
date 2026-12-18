@@ -1887,6 +1887,9 @@ ResourceSet CGHeroInstance::dailyIncomeBeforeHandicap() const
 	for (GameResID k : LIBRARY->resourceTypeHandler->getAllObjects())
 		income[k] += valOfBonuses(BonusType::GENERATE_RESOURCE, BonusSubtypeID(k));
 
+	if(cb && era_bridge::enhanced_skills::enabled(*cb, era_bridge::WogOption::EnhancedEstates))
+		income[GameResID::GOLD] += era_bridge::enhanced_skills::estatesGold(getSecSkillLevel(SecondarySkill::ESTATES), level);
+
     const auto goose=era_compat::sourceGooseIncome(*this);
     const GameResID gold(GameResID::GOLD);
     income[gold]=era_compat::sourceGooseGoldValue(static_cast<int64_t>(income[gold])-goose.nativeComponentGold);

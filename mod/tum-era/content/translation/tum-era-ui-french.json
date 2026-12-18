@@ -137,5 +137,13 @@
   "tum-era.levelArtifacts.rewards": "Récompenses de niveau pour %s",
   "tum-era.mapRules.rogues.land": "Une bande de Brigands tend une embuscade à %s !",
   "tum-era.mapRules.rogues.water": "Soudain, les eaux autour du navire de %s s’animent !\n\nUne bande d’Élémentaires d’eau tend une embuscade à %s !",
-  "tum-era.mapRules.rogues.treasure": "Les Brigands possédaient un trésor !"
+  "tum-era.mapRules.rogues.treasure": "Les Brigands possédaient un trésor !",
+  "tum-era.skill.enhancedNavigation": "À bord d’un bateau, les unités gagnent %d en attaque et %d en défense en combat.",
+  "tum-era.skill.enhancedPathfinding": "À terre, une vitesse minimale inférieure à 8 compte comme une vitesse de %d pour le déplacement quotidien.",
+  "tum-era.skill.enhancedEstates": "Ajoute %d pièces d’or par niveau du héros et par jour, ainsi que %d tirages récurrents de ressources par semaine.",
+  "tum-era.skill.enhancedScholar": "Chaque semaine, avec un grimoire, le héros a %d % de chances d’apprendre un sort de niveau %d ou moins selon sa Sagesse.",
+  "tum-era.skill.estatesWeekly": "%s perçoit les ressources hebdomadaires de Revenus.",
+  "tum-era.skill.scholarWeekly": "%s apprend un nouveau sort grâce à Érudition.",
+  "tum-era.skill.enhancedLuck": "Au début du combat, jusqu’à %d troupes ont chacune %d % de chances de gagner +2 en attaque et en défense et de recevoir Fortune.",
+  "tum-era.skill.enhancedMysticism": "Dans un combat entre héros, l’adversaire perd temporairement %d % de son mana."
 }

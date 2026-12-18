@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraSecondarySkillBattle.h"
 #include "BattleProcessor.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -171,6 +172,7 @@ void BattleProcessor::startBattlePrepared(const CArmedInstance *army1, const CAr
 		gameHandler->queries->addQuery(newBattleQuery);
 	}
 
+	era_compat::secondary_skills_battle::changeMysticismMana(*gameHandler, *battle, false);
 	flowProcessor->onBattleStarted(*battle);
 }
 

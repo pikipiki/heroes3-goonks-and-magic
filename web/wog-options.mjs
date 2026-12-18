@@ -79,6 +79,42 @@ const rules = [
     'From day two, heroes with Learning gain 100, 200 or 300 experience per day while at least two players remain.',
     'Dès le deuxième jour, Apprentissage rapporte 100, 200 ou 300 XP par jour tant qu’au moins deux joueurs sont en jeu.',
   ],
+  [
+    'Enhanced Navigation',
+    'Navigation améliorée',
+    'While the hero is aboard a boat, their combat units gain 1, 2 or 3 attack and defense according to skill rank.',
+    'Quand le héros est à bord d’un bateau, ses unités gagnent 1, 2 ou 3 points d’attaque et de défense en combat selon le rang.',
+  ],
+  [
+    'Enhanced Pathfinding',
+    'Orientation améliorée',
+    'For daily movement on land, an army whose slowest unit has a speed below 8 counts as speed 6, 7 or 8 according to skill rank.',
+    'Pour le déplacement quotidien à terre, une armée dont la vitesse minimale est inférieure à 8 compte comme une vitesse de 6, 7 ou 8 selon le rang.',
+  ],
+  [
+    'Enhanced Estates',
+    'Revenus améliorés',
+    'Estates adds 5, 10 or 15 gold per hero level each day. Each rank also grants one recurring resource every week.',
+    'Revenus ajoute 5, 10 ou 15 pièces d’or par niveau du héros chaque jour. Chaque rang rapporte aussi une ressource récurrente chaque semaine.',
+  ],
+  [
+    'Enhanced Scholar',
+    'Érudition améliorée',
+    'Every week, heroes with a spellbook have a 40%, 50% or 60% chance to learn an allowed spell within their Scholar and Wisdom ranks.',
+    'Chaque semaine, un héros qui possède un grimoire a 40 %, 50 % ou 60 % de chances d’apprendre un sort autorisé par ses rangs d’Érudition et de Sagesse.',
+  ],
+  [
+    'Enhanced Luck',
+    'Chance améliorée',
+    'At the start of battle, up to 1, 2 or 3 stacks each have a 10%, 20% or 30% chance to gain +2 attack and defense and receive Fortune.',
+    'Au début du combat, jusqu’à 1, 2 ou 3 troupes ont chacune 10 %, 20 % ou 30 % de chances de gagner +2 en attaque et en défense et de recevoir Fortune.',
+  ],
+  [
+    'Enhanced Mysticism',
+    'Mysticisme amélioré',
+    'In a battle between heroes, the opponent temporarily loses 20%, 30% or 40% of their mana according to skill rank.',
+    'Dans un combat entre héros, l’adversaire perd temporairement 20 %, 30 % ou 40 % de son mana selon le rang.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {
