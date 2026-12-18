@@ -16,6 +16,7 @@
 #include "CStack.h"
 #include "era/EraHenchmanScalarRuntime.h"
 #include "era/EraHenchmanBattleExperience.h"
+#include "era/EraNeutralBattleExperience.h"
 #include "era/EraHorn266Policy.h"
 #include "era/EraBridgePolicies.h"
 #include "CCreatureHandler.h"
@@ -76,10 +77,15 @@ void CStack::localInit(BattleInfo * battleInfo)
 	battle = battleInfo;
 	assert(typeID.hasValue());
 
-    if(slot==SlotID::HENCHMAN_SLOT_PLACEHOLDER&&base&&!henchmanBattleBase)
+    if (base && !encounterExperienceBase)
     {
-        henchmanBattleBase=era_compat::henchmen::battleExperienceBase(*base);
-        if(henchmanBattleBase)base=henchmanBattleBase.get();
+        if (slot == SlotID::HENCHMAN_SLOT_PLACEHOLDER)
+            encounterExperienceBase = era_compat::henchmen::battleExperienceBase(*base);
+        else if (side == BattleSide::DEFENDER && slot.validSlot() && !owner.isValidPlayer())
+            encounterExperienceBase = era_compat::neutral_experience::battleBase(*battle, *base);
+
+        if (encounterExperienceBase)
+            base = encounterExperienceBase.get();
     }
 
 	exportBonuses();

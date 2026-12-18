@@ -17,7 +17,7 @@ namespace era_campaign_creature_attributes
 {
 inline int fieldIndex(char field)
 {
- switch(field){case 'P':return 0;case 'A':return 1;case 'D':return 2;case 'M':return 3;case 'E':return 4;case 'S':return 5;case 'L':return 6;}
+ switch(field){case 'P':return 0;case 'A':return 1;case 'D':return 2;case 'M':return 3;case 'E':return 4;case 'S':return 5;case 'L':return 6;case 'N':return 7;}
  throw std::runtime_error("Unadmitted original creature attribute");
 }
 inline int base(const CCreature & creature,char field)
@@ -26,6 +26,7 @@ inline int base(const CCreature & creature,char field)
  {
   case 'P':return creature.getBaseHitPoints();case 'A':return creature.getBaseAttack();
   case 'D':return creature.getBaseDefense();case 'M':return creature.getBaseDamageMin();case 'E':return creature.getBaseDamageMax();case 'S':return creature.getBaseSpeed();
+  case 'N':return creature.getBaseShots();
   case 'L':
    if(const auto source=era_bridge::sourceCreatureIdForLevel(creature.getJsonKey()))
     return era_bridge::sourceInitialCreatureLevels.at(*source);
@@ -80,7 +81,7 @@ inline void apply(CGameState & game,CreatureID id,char field,int amount)
  const auto key=source(id,field);
  game.globalEffects.removeBonuses(Selector::source(BonusSource::OTHER,key));
  if(delta==0)return;
- const auto type=field=='P'?BonusType::STACK_HEALTH:field=='S'?BonusType::STACKS_SPEED:(field=='A'||field=='D')?BonusType::PRIMARY_SKILL:BonusType::CREATURE_DAMAGE;
+ const auto type=field=='N'?BonusType::SHOTS:field=='P'?BonusType::STACK_HEALTH:field=='S'?BonusType::STACKS_SPEED:(field=='A'||field=='D')?BonusType::PRIMARY_SKILL:BonusType::CREATURE_DAMAGE;
  auto bonus=std::make_shared<Bonus>(BonusDuration::PERMANENT,type,BonusSource::OTHER,int(delta),key);
  if(field=='A'||field=='D')bonus->subtype=BonusSubtypeID(field=='A'?PrimarySkill::ATTACK:PrimarySkill::DEFENSE);
  if(field=='M'||field=='E')bonus->subtype=field=='M'?BonusCustomSubtype::creatureDamageMin:BonusCustomSubtype::creatureDamageMax;

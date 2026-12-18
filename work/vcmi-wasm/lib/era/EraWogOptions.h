@@ -45,7 +45,14 @@ enum class WogOption : std::size_t
 	EnhancedArtillery = 33,
 	FieldCatapults = 34,
 	Henchmen = 35,
-	WarMachineUpgrades = 36
+	WarMachineUpgrades = 36,
+	StartingHeroLevel = 37,
+	LifeWithoutTowns = 38,
+	PaidNeutralJoining = 39,
+	LargerNeutralStacks = 40,
+	NeutralStackExperience = 41,
+	BattleExtender = 42,
+	UniversalCreatureUpgrades = 43
 };
 inline constexpr std::size_t wogLegacyOptionCount = 6;
 inline constexpr std::size_t wogMithrilOptionCount = 7;
@@ -70,7 +77,8 @@ inline constexpr std::size_t wogTownBannersOptionCount = 31;
 inline constexpr std::size_t wogRogueAmbushOptionCount = 32;
 inline constexpr std::size_t wogWarMachineSkillsOptionCount = 35;
 inline constexpr std::size_t wogHenchmenOptionCount = 36;
-inline constexpr std::size_t wogOptionCount = 37;
+inline constexpr std::size_t wogWarMachineUpgradesOptionCount = 37;
+inline constexpr std::size_t wogOptionCount = 44;
 inline std::array<int8_t, wogOptionCount> defaultWogChoices()
 {
 	std::array<int8_t, wogOptionCount> result;

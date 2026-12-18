@@ -15,6 +15,7 @@
 #include "../../lib/era/EraWogOptions.h"
 #include "../../lib/filesystem/Filesystem.h"
 #include "../../lib/mapObjectConstructors/AObjectTypeHandler.h"
+#include "../../lib/mapObjects/CGCreature.h"
 #include "../../lib/mapObjects/CGDwelling.h"
 #include "../../lib/mapObjects/CGTownInstance.h"
 #include "../../lib/mapObjects/MiscObjects.h"
@@ -68,6 +69,15 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("117", era_bridge::WogOption::ExtraDwellingCreatures);
 	choice("131", era_bridge::WogOption::TownsWithoutForts);
 	choice("119", era_bridge::WogOption::DoubleArtifacts);
+	choice("118", era_bridge::WogOption::StartingHeroLevel);
+	choice("250", era_bridge::WogOption::LifeWithoutTowns);
+	choice("251", era_bridge::WogOption::PaidNeutralJoining);
+	choice("232", era_bridge::WogOption::LargerNeutralStacks);
+	choice("231", era_bridge::WogOption::NeutralStackExperience);
+	choice("41", era_bridge::WogOption::BattleExtender);
+	choice("174", era_bridge::WogOption::UniversalCreatureUpgrades);
+	if(packet.state["rules"]["118"].Bool())
+		packet.state["startingHeroSeed"].Integer() = gh.getRandomGenerator().nextInt(INT32_MAX);
 	packet.state["sourceOptions"]["144"].Bool() =
 		firstTurn && era_bridge::wogOptionEnabled(gh.gameInfo(), era_bridge::WogOption::PreserveAiForts, configured["sourceOptions"]["144"].Bool());
 	packet.state["sourceOptions"]["67"].Bool() = firstTurn && configured["sourceOptions"]["67"].Bool();
@@ -395,6 +405,32 @@ inline void invertCreatureSpeeds(CGameHandler & gh)
 	packet.state = std::move(saved);
 	gh.sendAndApply(packet);
 }
+inline void enlargeInitialNeutralStacks(CGameHandler & handler)
+{
+	if (!state(handler.gameInfo())["rules"]["232"].Bool())
+		return;
+
+	const auto * bloodDragon = CreatureID(CreatureID::decode("wake-of-gods.level8units:bloodDragon")).toCreature();
+	constexpr std::array additions{20, 18, 15, 12, 8, 6, 5};
+	for (const auto * monster : handler.gameState().getMap().getObjects<CGCreature>())
+	{
+		if (monster->notGrowingTeam || monster->initialCharacter == CGCreature::Character::COMPLIANT)
+			continue;
+
+		const auto count = monster->getStackCount(SlotID(0));
+		const auto * creature = monster->getCreature();
+		const auto sourceLevel = era_bridge::sourceCreatureLevelForKey(creature->getJsonKey());
+		if (count >= 3800 || !sourceLevel)
+			continue;
+
+		const bool highTier = *sourceLevel == 6 && bloodDragon && creature->getFightValue() >= bloodDragon->getFightValue();
+		const auto extra = highTier ? 3 : additions.at(*sourceLevel);
+		const auto newCount = count + extra + handler.getRandomGenerator().nextInt(0, 4);
+		handler.setObjPropertyValue(monster->id, ObjProperty::MONSTER_COUNT, newCount);
+		handler.setObjPropertyValue(monster->id, ObjProperty::MONSTER_POWER, newCount * 1000);
+	}
+}
+
 inline void onNewDay(CGameHandler & gh)
 {
 	buildTownGrails(gh);

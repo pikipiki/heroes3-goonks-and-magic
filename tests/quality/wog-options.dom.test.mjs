@@ -174,6 +174,35 @@ it('offers purchasable machine levels as an independent engine option', () => {
   expect(view.command).toHaveBeenLastCalledWith(109, 36, 1)
 })
 
+it('offers the adventure rules only when supported by the engine', () => {
+  const view = mountOptions()
+  const labels = [
+    'Héros au niveau 5 au départ',
+    'Survie sans ville',
+    'Ralliement payant des neutres',
+    'Groupes neutres plus nombreux',
+    'Expérience des groupes neutres',
+    'Combats prolongés',
+    'Améliorations universelles des créatures',
+  ]
+  localeSession.language = 'fr'
+  for (const [offset, label] of labels.entries()) {
+    const index = 37 + offset
+    view.options.update(lobby(Array(index).fill(-1)))
+    const option = view.input(index, 1)
+    const field = option.closest('fieldset')
+    expect(field.hidden).toBe(true)
+    view.options.update(lobby(Array(index + 1).fill(-1)))
+    expect(field.hidden).toBe(false)
+    expect(field.querySelector('legend').textContent).toBe(label)
+    view.choose(index, 1)
+    expect(view.command).toHaveBeenLastCalledWith(109, index, 1)
+    const acknowledged = Array(index + 1).fill(-1)
+    acknowledged[index] = 1
+    view.options.observe(lobby(acknowledged))
+  }
+})
+
 it('reports an unconfirmed rule after ten seconds, in French', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'

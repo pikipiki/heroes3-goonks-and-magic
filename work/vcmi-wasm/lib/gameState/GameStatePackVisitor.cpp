@@ -20,6 +20,7 @@
 #include "../era/EraCampaignAdmission.h"
 #include "GameStatePackVisitor.h"
 #include "../era/EraMapCreatureRules.h"
+#include "../callback/GameRandomizer.h"
 #include "../era/EraSourceArtifactGrantModel.h"
 #include "../era/EraScriptRulesModel.h"
 #include "../era/EraTileProperties.h"
@@ -1728,11 +1729,35 @@ void GameStatePackVisitor::visitTemporaryBattleArmyChange(TemporaryBattleArmyCha
     }
 }
 
+static void applyStartingHeroExperience(CGameState & state, int seed)
+{
+	GameRandomizer randomizer(state);
+	randomizer.setSeed(seed);
+	for (const auto & player : state.players)
+	{
+		if (!player.first.isValidPlayer())
+			continue;
+
+		for (const auto * owned : player.second.getHeroes())
+			state.getHero(owned->id)->applyWogStartingExperience(randomizer);
+
+		for (const auto * offered : state.heroesPool->getHeroesFor(player.first))
+			state.getMap().tryGetFromHeroPool(offered->getHeroTypeID())->applyWogStartingExperience(randomizer);
+	}
+}
+
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
     if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
-    if(pack.system=="mapRules")era_compat::map_rules::applyCreatureRules(gs,pack.state);
+    if (pack.system == "mapRules")
+    {
+        const auto & previous = std::as_const(gs.getMap()).eraGameplayState["mapRules"];
+        const bool startHeroes = previous["startingHeroSeed"].isNull() && pack.state["startingHeroSeed"].isNumber();
+        era_compat::map_rules::applyCreatureRules(gs, pack.state);
+        if (startHeroes)
+            applyStartingHeroExperience(gs, static_cast<int>(pack.state["startingHeroSeed"].Integer()));
+    }
     if(pack.system=="eraScripts")era_compat::script_rules::validate(pack.state);
     if(pack.system=="tileProperties")era_compat::tile_properties::validate(pack.state);
     if(pack.system=="creaturePrices")era_compat::creature_prices::validate(pack.state);

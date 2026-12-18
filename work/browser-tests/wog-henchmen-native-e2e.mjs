@@ -31,7 +31,7 @@ function townVisitProgram(){
  program.sha256=createHash('sha256').update(JSON.stringify(program)).digest('hex');return program;
 }
 
-function fixture({commanderWordFixture=null,rogueFixture=null,townBannerFixture=null,levelArtifactVisitFixture=false,artifactGrantFixture=null,artifactPoolFixture=null,fogFixture=null,eighthUpgradeFixture=null,retreatFixture=false,growthFixture=false,heroLevelLimit=0,dead=false,inTown=false,enemyHero=false,santa=false,stackExperience=0,bannerInventory=false,henchmanType=null,henchmanBanner=-1,enemyCount=1,archangels=5,enemyType='core:peasant',bless=false,blockFixture=false,reserveHero=false,fullArmy=false,soloArmy=false,twoGuards=false,aiTown=false,foreignTown=false,scriptTown=false,scriptAI=false,aiNoActor=null,tilePropertiesFixture=false,artifactFixture=null}={}){
+function fixture({adventureFixture=null,commanderWordFixture=null,rogueFixture=null,townBannerFixture=null,levelArtifactVisitFixture=false,artifactGrantFixture=null,artifactPoolFixture=null,fogFixture=null,eighthUpgradeFixture=null,retreatFixture=false,growthFixture=false,heroLevelLimit=0,dead=false,inTown=false,enemyHero=false,santa=false,stackExperience=0,bannerInventory=false,henchmanType=null,henchmanBanner=-1,enemyCount=1,archangels=5,enemyType='core:peasant',bless=false,blockFixture=false,reserveHero=false,fullArmy=false,soloArmy=false,twoGuards=false,aiTown=false,foreignTown=false,scriptTown=false,scriptAI=false,aiNoActor=null,tilePropertiesFixture=false,artifactFixture=null}={}){
  return execFileSync('python3',['-c',String.raw`
 import zipfile,json,io,sys,importlib.util
 opts=json.loads(sys.argv[1])
@@ -190,8 +190,30 @@ if opts['rogueFixture']:
  spec=importlib.util.spec_from_file_location('rogue_fixture','work/browser-tests/wog-rogue-ambush-fixture.py')
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  objects=module.apply(entries,objects,opts['rogueFixture'])
+adventure=opts['adventureFixture']
+if adventure=='townless':
+ objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
+ enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
+ enemyTown['options']['buildings']={'allOf':['core:villageHall','core:fort'], 'noneOf':['core:tavern']}
+if adventure=='diplomacy':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
+ guard=next(obj for obj in objects if obj['instanceName']=='henchmenTrainingGuard')
+ guard['options']['character']='friendly'
+if adventure=='upgrade':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':9})
+ hero['options']['army']=[{'type':'core:gog','amount':2}]
+ town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
+ enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
+ town.update({'subtype':'core:castle','template':enemyTown['template']})
+ town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:dwellingLvl1','core:dwellingLvl2','core:dwellingUpLvl2']}
 entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
+if adventure=='townless':
+ header['players']['red'].pop('mainTown',None)
+if adventure=='upgrade':
+ header['players']['red']['allowedFactions']={'anyOf':['core:castle']}
 if opts['scriptTown'] or opts['scriptAI']:
  header['players']['red']['allowedFactions']={'anyOf':['core:castle']};header['players']['red']['mainTown']['x']=10
  header['events']=[{'name':'private companion town continuation','firstOccurrence':499,'nextOccurrence':0,'humanAffected':1,'computerAffected':0,'players':['red'],'message':{'exactStrings':['ZVSE private native companion town continuation'],'localStrings':None,'message':[0],'numbers':None,'stringsTextID':None}}]
@@ -239,7 +261,7 @@ out=io.BytesIO()
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as archive:
  for name,data in entries.items():archive.writestr(name,data)
 sys.stdout.buffer.write(out.getvalue())
-`,JSON.stringify({commanderWordFixture,rogueFixture,townBannerFixture,levelArtifactVisitFixture,artifactGrantFixture,artifactPoolFixture,fogFixture,eighthUpgradeFixture,retreatFixture,growthFixture,heroLevelLimit,dead,inTown,enemyHero,santa,stackExperience,bannerInventory,henchmanType,henchmanBanner,enemyCount,archangels,enemyType,bless,blockFixture,reserveHero,fullArmy,soloArmy,twoGuards,aiTown,foreignTown,scriptTown,scriptAI,aiNoActor,tilePropertiesFixture,artifactFixture})]);
+`,JSON.stringify({adventureFixture,commanderWordFixture,rogueFixture,townBannerFixture,levelArtifactVisitFixture,artifactGrantFixture,artifactPoolFixture,fogFixture,eighthUpgradeFixture,retreatFixture,growthFixture,heroLevelLimit,dead,inTown,enemyHero,santa,stackExperience,bannerInventory,henchmanType,henchmanBanner,enemyCount,archangels,enemyType,bless,blockFixture,reserveHero,fullArmy,soloArmy,twoGuards,aiTown,foreignTown,scriptTown,scriptAI,aiNoActor,tilePropertiesFixture,artifactFixture})]);
 }
 
 async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBannerChoice=null,levelArtifactChoice=null,levelArtifactsConfigured=false,fogChoice=null,fogConfigured=false,noShootingFixture=null,noShootingChoice=null,noShootingConfigured=false,eighthUpgradeChoice=null,eighthUpgradeConfigured=false,growthChoice=null,growthConfigured=false,doubleArtifactChoice=null,doubleArtifactsConfigured=false,artifactLanguage=null,enabled=true,originURL=origin,settings,difficulty,poor=false,expectedDialog,scriptProgram,...options}={}){
@@ -451,6 +473,15 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
    await choice[desktop?'click':'tap']();
    await wait(value=>goonkMobileState.wogOptions[35]===value,options.companionChoice);
   }
+  if (options.adventureChoices) {
+   await openNativeAccordion(page, '.wog-options', {mouse: desktop});
+   for (const [index, value] of options.adventureChoices) {
+    const control = page.locator(`input[data-wog-option="${index}"][value="${value}"]`).locator('..');
+    await control.scrollIntoViewIfNeeded();
+    await control[desktop ? 'click' : 'tap']();
+    await wait(([rule, expected]) => goonkMobileState.wogOptions[rule] === expected, [index, value]);
+   }
+  }
   if(difficulty!==undefined){await command(25,difficulty);await wait(value=>goonkMobileState.difficulty===value,difficulty);}
   if(classic)await command(22);
   else if(desktop)await page.locator('[data-ui=begin]').click();
@@ -502,6 +533,17 @@ async function resolve(){
 }
 
 try{
+ if (process.env.CASES === 'adventure-economy') {
+  const { testAdventureEconomy } = await import('./wog-adventure-rules-cases.mjs');
+  await testAdventureEconomy({boot, page: () => page, wait, state, approachEnemy, command, report});
+ }
+ if (process.env.CASES === 'adventure-rules') {
+  const { testAdventureRules } = await import('./wog-adventure-rules-cases.mjs');
+  await testAdventureRules({
+   boot, page: () => page, wait, state, sheet, approachEnemy, command, report,
+   save: async () => [...await readCompletedNativeSave(page, command, {tag: 946})],
+  });
+ }
  if(process.env.CASES==='companion-lobby'){
   const {testCompanionLobby}=await import('./wog-companion-lobby-cases.mjs');
   await testCompanionLobby({

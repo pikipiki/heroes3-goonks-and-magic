@@ -41,6 +41,13 @@ const rules = [
   ['Field catapults', 'Catapultes en bataille de terrain', 'A hero with Ballistics brings catapults that can shoot at enemy creatures in field battles.', 'Un héros doté de Balistique dispose de catapultes capables de tirer sur les créatures en bataille de terrain.'],
   ['Hero companions', 'Compagnons des héros', 'Choose a creature from the hero’s army as a companion. It fights and gains experience on its own.', 'Choisir dans l’armée du héros une créature qui combat séparément et gagne sa propre expérience.'],
   ['War machine upgrades', 'Niveaux des machines de guerre', 'Buy upgrades for an equipped ballista, First Aid Tent or Ammo Cart at a town that sells it.', 'Acheter des niveaux pour la baliste, la tente ou le chariot équipé dans une ville qui vend cette machine.'],
+  ['Heroes start at level five', 'Héros au niveau 5 au départ', 'Starting heroes and the first tavern recruits have at least 5,000 experience.', 'Les héros en jeu et les premières recrues de taverne commencent avec au moins 5 000 XP.'],
+  ['Life without towns', 'Survie sans ville', 'Players can remain in the game beyond seven days without a town.', 'Les joueurs peuvent rester en jeu plus de sept jours sans ville.'],
+  ['Paid neutral recruitment', 'Ralliement payant des neutres', 'Neutral troops charge gold to join, except stacks set to always join.', 'Les troupes neutres demandent de l’or pour se rallier, sauf celles prévues pour rejoindre automatiquement.'],
+  ['Larger neutral stacks', 'Groupes neutres plus nombreux', 'Eligible neutral stacks start with more creatures. Their normal growth rate still applies.', 'Les groupes neutres compatibles commencent avec plus de créatures et conservent leur rythme de croissance.'],
+  ['Neutral stack experience', 'Expérience des groupes neutres', 'Neutral defenders gain combat ranks based on difficulty, date, and the attacking hero’s level.', 'Les défenseurs neutres gagnent des rangs en combat selon la difficulté, la date et le niveau du héros attaquant.'],
+  ['Longer battles', 'Combats prolongés', 'Creatures have more defence, adjusted health, fewer shots and lower speed. Some upgrades cost rare resources.', 'Les créatures gagnent en défense, leurs PV changent et elles ont moins de tirs et de vitesse. Certaines évolutions coûtent des ressources rares.'],
+  ['Universal creature upgrades', 'Améliorations universelles des créatures', 'An upgraded dwelling lets the town upgrade visiting troops of the same tier from other factions.', 'Un logement amélioré permet de faire évoluer les troupes du même rang d’autres factions.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

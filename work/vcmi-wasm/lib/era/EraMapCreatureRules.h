@@ -102,6 +102,32 @@ inline void applyNoShooting(CGameState & gs,const JsonNode & next,const JsonNode
         if(next["noShootingExperience"].Bool())add(era_bridge::map_rules::noShootingExperienceMarker);
     }
 }
+inline void applyLongerBattleAttributes(CGameState & game)
+{
+    LIBRARY->creatures()->forEach([&](const Creature * entry, bool &)
+    {
+        const auto key = entry->getJsonKey();
+        const auto level = era_bridge::sourceCreatureLevelForKey(key);
+        if (!level || excludedCreature(key))
+            return;
+
+        namespace attributes = era_campaign_creature_attributes;
+        const auto id = entry->getId();
+        const auto update = [&](char field, int64_t multiplier, int rounding)
+        {
+            const auto base = attributes::current(game, id, field);
+            const auto value = static_cast<int64_t>(base) * multiplier / 10 + rounding;
+            const auto minimum = field == 'S' || field == 'P' ? 1 : 0;
+            attributes::apply(game, id, field, static_cast<int>(std::clamp<int64_t>(value, minimum, INT32_MAX)));
+        };
+        update('P', 16 - *level, 0);
+        const auto shots = attributes::current(game, id, 'N');
+        attributes::apply(game, id, 'N', static_cast<int>(static_cast<int64_t>(shots) * 3 / 4));
+        update('D', 13, 1);
+        update('S', 7, 1);
+    });
+}
+
 inline void applyCreatureRules(CGameState & gs,const JsonNode & next)
 {
     applyInitialFortifications(gs,next);
@@ -114,6 +140,8 @@ inline void applyCreatureRules(CGameState & gs,const JsonNode & next)
     if(next["invertedSpeedsApplied"].Bool()&&!previous["invertedSpeedsApplied"].Bool())
         for(const auto & row:next["invertedSpeeds"].Vector())
             era_campaign_creature_attributes::apply(gs,CreatureID(row["creature"].Integer()),'S',row["speed"].Integer());
+    if (next["battleExtenderApplied"].Bool() && !previous["battleExtenderApplied"].Bool())
+        applyLongerBattleAttributes(gs);
     const auto add=[&](const char * code,BonusType type)
     {
         if(!next["rules"][code].Bool()||previous["rules"][code].Bool())return;

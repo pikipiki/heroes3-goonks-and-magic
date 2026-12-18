@@ -17,6 +17,7 @@
 #include "../era/EraEighthTownSaveCompatibility.h"
 #include "../era/EraWogOptions.h"
 #include "../era/EraMapRulesModel.h"
+#include "../era/EraSourceCreatureLevels.h"
 
 #include "TownBuildingInstance.h"
 
@@ -1346,6 +1347,24 @@ void CGTownInstance::fillUpgradeInfo(UpgradeInfo & info, const CStackInstance &s
 			}
 		}
 	}
+
+	if (!cb || info.hasUpgrades() || !era_compat::map_rules::state(*cb)["rules"]["174"].Bool())
+		return;
+
+	const auto * troop = stack.getCreature();
+	const auto level = era_bridge::sourceCreatureLevelForKey(troop->getJsonKey());
+	if (!level || !hasBuilt(BuildingID(BuildingID::DWELL_LVL_1_UP + *level)) || troop->upgrades.empty())
+		return;
+
+	const auto upgrade = std::min_element(troop->upgrades.begin(), troop->upgrades.end(),
+		[](CreatureID left, CreatureID right)
+		{
+			const auto sourceOrder = [](CreatureID creature) {
+				return era_bridge::sourceCreatureIdForLevel(creature.toCreature()->getJsonKey()).value_or(INT32_MAX);
+			};
+			return sourceOrder(left) < sourceOrder(right);
+		});
+	info.addUpgrade(*upgrade, troop, 100, cb);
 }
 
 bool CGTownInstance::wogRecruitAllowed(std::size_t tier,CreatureID creature) const

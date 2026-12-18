@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../era/EraAdvancedArtifactRuntimeNative.h"
 #include "../era/EraWogOptions.h"
+#include "../era/EraMapRulesModel.h"
 #include "CGameState.h"
 
 #include "EVictoryLossCheckResult.h"
@@ -1376,6 +1377,8 @@ bool CGameState::checkForVictory(const PlayerColor & player, const EventConditio
 		}
 		case EventCondition::DAYS_WITHOUT_TOWN:
 		{
+			if (era_compat::map_rules::lifeWithoutTowns(*this))
+				return false;
 			if (p->daysWithoutCastle)
 				return p->daysWithoutCastle >= condition.value;
 			else

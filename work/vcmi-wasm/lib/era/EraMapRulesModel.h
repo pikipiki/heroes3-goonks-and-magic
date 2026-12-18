@@ -7,6 +7,10 @@ namespace era_compat::map_rules
 {
 inline const JsonNode & state(const IGameInfoCallback & cb)
 {return cb.gameState().getMap().eraGameplayState["mapRules"];}
+inline bool lifeWithoutTowns(const IGameInfoCallback & cb)
+{return state(cb)["rules"]["250"].Bool();}
+inline bool paidNeutralJoining(const IGameInfoCallback & cb)
+{return state(cb)["rules"]["251"].Bool();}
 inline bool weeklyMines(const IGameInfoCallback & cb)
 {return state(cb)["rules"]["122"].Bool();}
 inline bool dailyPlains(const IGameInfoCallback & cb)

@@ -1443,6 +1443,19 @@ void CGHeroInstance::setPrimarySkill(PrimarySkill primarySkill, si64 value, Chan
 	nodeHasChanged();
 }
 
+void CGHeroInstance::applyWogStartingExperience(IGameRandomizer & gameRandomizer)
+{
+	if (exp >= 5000)
+		return;
+
+	const auto gained = 5000 - exp;
+	exp = 5000;
+	levelUpAutomatically(gameRandomizer);
+	if (commander && commander->alive)
+		commander->giveTotalStackExperience(gained);
+	mana = manaLimit();
+}
+
 void CGHeroInstance::setExperience(si64 value, ChangeValueMode mode)
 {
 	if(mode == ChangeValueMode::ABSOLUTE)

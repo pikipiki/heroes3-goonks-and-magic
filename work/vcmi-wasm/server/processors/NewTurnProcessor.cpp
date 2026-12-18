@@ -195,6 +195,7 @@ void NewTurnProcessor::preparePlayerTurnStarted(PlayerColor which)
 	era_compat::map_rules::groundFliers(*gameHandler);
 	era_compat::map_rules::disableBaseShooting(*gameHandler);
 	era_compat::map_rules::invertCreatureSpeeds(*gameHandler);
+	era_compat::creature_prices::longerBattles(*gameHandler);
 	era_compat::map_rules::placeDailyPlains(*gameHandler,which);
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
     applyEraWayfarerDay(*gameHandler,*playerState);
@@ -297,7 +298,9 @@ void NewTurnProcessor::onPlayerTurnEnded(PlayerColor which)
 	{
 		DaysWithoutTown pack;
 		pack.player = which;
-		pack.daysWithoutCastle = playerState->daysWithoutCastle.value_or(0) + 1;
+		const int daysWithoutTown = playerState->daysWithoutCastle.value_or(0) + 1;
+		pack.daysWithoutCastle = era_compat::map_rules::lifeWithoutTowns(gameHandler->gameInfo())
+			? std::min(daysWithoutTown, 250) : daysWithoutTown;
 		gameHandler->sendAndApply(pack);
 	}
 	else
@@ -898,6 +901,8 @@ void NewTurnProcessor::onNewTurn()
     // TUM's optional random first-day replacement pass would remove those targets.
     if(!firstTurn||!gameHandler->sourceCampaigns->preservesAuthoredObjects())
      era_compat::applyEraFirstDayObjectReplacements(*gameHandler,firstTurn);
+	if (firstTurn)
+		era_compat::map_rules::enlargeInitialNeutralStacks(*gameHandler);
 
 
 	if (newWeek)

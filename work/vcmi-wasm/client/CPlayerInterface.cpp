@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../lib/era/EraMapRulesModel.h"
 #include "CPlayerInterface.h"
 #include "../lib/era/EraCampaignTownClockJson.h"
 
@@ -368,7 +369,7 @@ void CPlayerInterface::acceptTurn(QueryID queryID, bool hotseatWait)
 	}
 
 	// warn player if he has no town
-	if (cb->howManyTowns() == 0)
+	if (cb->howManyTowns() == 0 && !era_compat::map_rules::lifeWithoutTowns(*cb))
 	{
 		auto playerColor = *cb->getPlayerID();
 

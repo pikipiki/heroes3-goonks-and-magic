@@ -10,6 +10,7 @@
 
 #include "StdInc.h"
 #include "../era/EraCreaturePrices.h"
+#include "../era/EraMapRulesModel.h"
 #include "CGCreature.h"
 #include "CGHeroInstance.h"
 #include "../CPlayerState.h"
@@ -394,8 +395,16 @@ int CGCreature::takenAction(const CGHeroInstance *h, bool allowJoin) const
 
 	if (allowJoin && cb->getSettings().getInteger(EGameSettings::CREATURES_JOINING_PERCENTAGE) > 0)
 	{
-		if((cb->getSettings().getBoolean(EGameSettings::CREATURES_ALLOW_JOINING_FOR_FREE) || initialCharacter == Character::COMPLIANT) && diplomacy + sympathy + 1 >= agression && !joinOnlyForMoney)
-			return JOIN_FOR_FREE;
+		const bool offersFreeJoin = (cb->getSettings().getBoolean(EGameSettings::CREATURES_ALLOW_JOINING_FOR_FREE)
+			|| initialCharacter == Character::COMPLIANT) && diplomacy + sympathy + 1 >= agression && !joinOnlyForMoney;
+		if (offersFreeJoin)
+		{
+			if (initialCharacter == Character::COMPLIANT || !era_compat::map_rules::paidNeutralJoining(*cb))
+				return JOIN_FOR_FREE;
+			const auto unitCost = era_compat::creature_prices::gold(cb, *getCreature());
+			const auto total = static_cast<int64_t>(unitCost) * getStackCount(SlotID(0));
+			return static_cast<int>(std::clamp<int64_t>(total, 1, INT32_MAX));
+		}
 
 		if(diplomacy * 2 + sympathy + 1 >= agression)
 		{
