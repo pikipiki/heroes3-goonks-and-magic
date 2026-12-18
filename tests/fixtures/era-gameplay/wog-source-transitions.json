@@ -6,25 +6,28 @@
     ]
   },
   "mod/tum-era/content/translation/tum-era-ui-english.json": {
-    "current": "db6f0c5f81598479964c5548e4e5928a8ed175fb791054e54abe86d126978662",
+    "current": "05c53ecb0b661cd3fd23dccba42fb908c627c5dc9c568e5b3131f92d615b5561",
     "previous": [
       "41215b7a421a6eb42233820e910c86f752193fcb22ee3b64cf306dd6096a54b0",
-      "81727dfd786202ecdcf986efe5b916086bcd5cceb7bdc436a804bf134b4333d9"
+      "81727dfd786202ecdcf986efe5b916086bcd5cceb7bdc436a804bf134b4333d9",
+      "db6f0c5f81598479964c5548e4e5928a8ed175fb791054e54abe86d126978662"
     ]
   },
   "mod/tum-era/content/translation/tum-era-ui-french.json": {
-    "current": "d2fc386e752ca0e8c4232f170c95842ce5ab96485ded139b8dba6e3897e84e5e",
+    "current": "2e1adaac09fca51d5613d6ca13ac19788329ca8b6298a66bab1783b5ecfe5c2c",
     "previous": [
       "d5e7d0e6ff5171a891e509cc837ee8cfe0f2dfed0e2bab7cb57e372f8e1934c3",
-      "4deeb50664c1d425cb9a2d2ce9424470f2ae237f254f11fa74cdb5fbdf8533a3"
+      "4deeb50664c1d425cb9a2d2ce9424470f2ae237f254f11fa74cdb5fbdf8533a3",
+      "d2fc386e752ca0e8c4232f170c95842ce5ab96485ded139b8dba6e3897e84e5e"
     ]
   },
   "scripts/prepare-web.mjs": {
-    "current": "faa8fff38722fc7478bb759e5d4f4d87561d06e31dc5c6291fb883478fc9e769",
+    "current": "6df180454f0be2c086aad068e080d0a3f966940fca8d0be41e58cb2714d2b640",
     "previous": [
       "1d6de0c674714e8a434d66e4f20a65c95ec247bdfe933a24114b8e959a71991a",
       "7c5f539abbe3d73ee5bec4c08f7a12c5c85978e623ca91634f8b15a97f0bec08",
-      "cf729f60fd3109313505f06f93c8e5811f5885672d7dd33be0e48ee5f2d2bdcd"
+      "cf729f60fd3109313505f06f93c8e5811f5885672d7dd33be0e48ee5f2d2bdcd",
+      "faa8fff38722fc7478bb759e5d4f4d87561d06e31dc5c6291fb883478fc9e769"
     ]
   },
   "tests/era-campaign-locals.test.mjs": {
@@ -190,14 +193,15 @@
     ]
   },
   "tests/native/EraWogOptionsSerialization.test.cpp": {
-    "current": "7f490ca7b6f060654fc37eefc3e5e7428336fdaf6d6cb5892bc352b90de349e2",
+    "current": "d850e710df4aadfff13de75d20f5a15d90a22a4f1d080cf6572d5e159d3f7ee8",
     "previous": [
       "81e82d46971ea5162afe56c37925019bdbafa74c845c974267931bb8a380fa86",
       "6d2d70fa3aa1417ce48741f86b410df9764134b3009dba5bb24ccf3665bd9375",
       "6ff817272bc2580da68ca393b9f2535aabe20afea8bca31a6af97d4a4cbd6ac9",
       "b7cdca4b8bb680608d4eb7641a6ca66b78f253a7f6b3bd7d459170f0ad6a9676",
       "51088b13351c83d9699762b11703516f5affba47d8f870862897c5cfba8cdc2b",
-      "dfc74b4b274d276c80ae1bbc674de92c3f43a3f4fe6c50f75bb3fb124c9a56d0"
+      "dfc74b4b274d276c80ae1bbc674de92c3f43a3f4fe6c50f75bb3fb124c9a56d0",
+      "7f490ca7b6f060654fc37eefc3e5e7428336fdaf6d6cb5892bc352b90de349e2"
     ]
   },
   "web/hero-equipment.mjs": {
@@ -213,7 +217,7 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "4875d7d9173ba540c3b5b8bfb3d48522f10838486607d35dd2b661e98e989d9a",
+    "current": "3d22528c997950eda56ecf8317e87de68efbc111e10fc00eac6d41eb1ea8f555",
     "previous": [
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
@@ -223,11 +227,12 @@
       "96352ef7b0464c67300ad72b9d1872b846f9504fef65d89ced4f39cc78bf1900",
       "629bdda1be0052bf8b239f6265bd0a6e59f73477d46172a1a311e8360c70a47f",
       "8fbdb9c9edd210ab8bb4015443140f2e108e62b8116f6cf798210194824a0f80",
-      "30abc78656acddc801231c7182c1a88a90f31fac20f4d481aaa73cffb862bb11"
+      "30abc78656acddc801231c7182c1a88a90f31fac20f4d481aaa73cffb862bb11",
+      "4875d7d9173ba540c3b5b8bfb3d48522f10838486607d35dd2b661e98e989d9a"
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "bd9d4dde5046fce748ecf32b9c677d60cc2443715c2275080e31cbf1fb42621d",
+    "current": "ce15c28a81ad69303018e22a9dc201ff1155fee2872f0b677ef3969e0464ee6d",
     "previous": [
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
       "b6eabcdea0042b0e8f131205646aa4171cab04204c6438901fa66e321b536f51",
@@ -236,7 +241,8 @@
       "369d28e3db061f4288a692a376d276871951205d2924ca248efff88d19689a10",
       "24bcd567e74fadc9b8e66c02f3da1ab8bb018413f9aed30c4b57e5da9b809a0d",
       "c00e7734e2b3794d4cf496479b0874c21c42d73f39031edb5c83261c270824aa",
-      "7531050286fb3b702b75058f6923779c7ff1e0b324a260ed49586615a85f6cf2"
+      "7531050286fb3b702b75058f6923779c7ff1e0b324a260ed49586615a85f6cf2",
+      "bd9d4dde5046fce748ecf32b9c677d60cc2443715c2275080e31cbf1fb42621d"
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
@@ -246,13 +252,14 @@
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "2334536ad4e097fe4fded48d0f97beba6da25df8b90f39687c09ad45c4f04dd9",
+    "current": "6fcaf5ef2f1609cba9b7d319776238423a806d7d594d5dbe87b3c47cdfbdd48b",
     "previous": [
       "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
       "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
       "2275aa4c948bcfe6b643df008ddb3dd12eaa5ad28f97f2866d5ce886a41e458b",
       "429695bf0ef79e8e024f4cdc1cb379023f4ee1d16d2189fba4a312fcf3542f24",
-      "4e3cf62c7df562eb3f633593816cb340a64bb0eb6739e002f79ac8b39dc771ff"
+      "4e3cf62c7df562eb3f633593816cb340a64bb0eb6739e002f79ac8b39dc771ff",
+      "2334536ad4e097fe4fded48d0f97beba6da25df8b90f39687c09ad45c4f04dd9"
     ]
   },
   "work/vcmi-wasm/client/windows/CCastleInterface.cpp": {
@@ -275,14 +282,15 @@
     ]
   },
   "work/vcmi-wasm/lib/ExtraOptionsInfo.h": {
-    "current": "1da711a88980150936ae08eb93b5ada791d03a5aabe89b43e0db3a86a79cba42",
+    "current": "c0082ecef9f0955e63cbd54eee30a4d000f16b5b4571621d97efbb90f6412f16",
     "previous": [
       "43e69eacd76016b7a088db2bf5f8dee1333fb40850898689741bd54ab1dcf464",
       "3c3c94cf2a6054e8118c35fbf9917d340296ac8b631c698921e1eecd68992534",
       "896fb3fb30366533ad6da3b368183d0bd17a908a11f5b5c0f41ea0f9f20f8d4f",
       "e7dce769e12aadf8f89d709abd1223f67312ca213b5d98a188337a85c8dafe3e",
       "51fcc07b1198937cb480f7a3c6c7bf456fc0d71308817c8b58445697f3256da9",
-      "a42db5d9bc9869b0675c41bb630f5c84050d4366dfec6959e4de153282c5da23"
+      "a42db5d9bc9869b0675c41bb630f5c84050d4366dfec6959e4de153282c5da23",
+      "1da711a88980150936ae08eb93b5ada791d03a5aabe89b43e0db3a86a79cba42"
     ]
   },
   "work/vcmi-wasm/lib/battle/BattleInfo.cpp": {
@@ -292,6 +300,12 @@
       "25c890d99c74f309d324ccbefe796a0486c3e247ced210029814877a919b9205",
       "c2b0017352a8ff079cd6aad5df17a29f02f197496d0bdb6c8e5f3f59c1e5906f",
       "d8a4c763975540f84090bee3ebd647201f9765863424c073b81d37be6e030d52"
+    ]
+  },
+  "work/vcmi-wasm/lib/callback/GameRandomizer.cpp": {
+    "current": "2f4577e6d1a1d5aba155a2d142aa57e9d544da46a0f01db365902b3942315275",
+    "previous": [
+      "f550002379d174c7747a63a04d92d9cbfb695f1839a607388a7b2f7754493e9d"
     ]
   },
   "work/vcmi-wasm/lib/era/EraCampaignCreatureAttributes.h": {
@@ -325,14 +339,15 @@
     ]
   },
   "work/vcmi-wasm/lib/era/EraWogOptions.h": {
-    "current": "305f84e65f1b056545398ca2371abbbaae9bd3f9feb188866483dcbf88e08959",
+    "current": "67c68a61150ccad41d38a9ac7ff397ca606a25ca3e8e122923cd5d4439b0259e",
     "previous": [
       "4d740eaaaa08e04f6c9b8909dce62128c0985b6ca3797511ff6868c393289b78",
       "75f88711c9737be0f8b93f12aa3ae05c5f582a10cc9df5cf2cd7839beabeaa29",
       "661d433bc563f58bea537fbe1fd0ed82966e08df169b3380dec17cdcb566258e",
       "7f3f486eae20469759d06bc4ee45eb5e5bea71a424a216d8261412921f3fb8b6",
       "b1116788bf5954a21ed224db34f4cecb50561495da9c8d5da494955cf651634b",
-      "b0c710bda8a5d9a0f668e5a44b7618732c2642885a78839fab1fe5f2b384412f"
+      "b0c710bda8a5d9a0f668e5a44b7618732c2642885a78839fab1fe5f2b384412f",
+      "305f84e65f1b056545398ca2371abbbaae9bd3f9feb188866483dcbf88e08959"
     ]
   },
   "work/vcmi-wasm/lib/gameState/CGameState.cpp": {
@@ -357,9 +372,10 @@
     ]
   },
   "work/vcmi-wasm/lib/mapObjects/CGHeroInstance.cpp": {
-    "current": "b4d1a2fc5a9ab6691ce08a56ede576855ad0b8f12211d0ecd01ab712577fc239",
+    "current": "10dc39e6c4c4d21f7ae85e1622f6502bf5ec0d06a921fb555331ff859ae036fb",
     "previous": [
-      "fabb9b5ee97b2e26d6dd57fdb30bc26d3b4f27f14e98435d87f36175cc54cd1e"
+      "fabb9b5ee97b2e26d6dd57fdb30bc26d3b4f27f14e98435d87f36175cc54cd1e",
+      "b4d1a2fc5a9ab6691ce08a56ede576855ad0b8f12211d0ecd01ab712577fc239"
     ]
   },
   "work/vcmi-wasm/lib/mapObjects/CGHeroInstance.h": {
@@ -394,14 +410,15 @@
     ]
   },
   "work/vcmi-wasm/lib/serializer/ESerializationVersion.h": {
-    "current": "1840c9586a88cd8ed8846ab0a5edea2e4d82e26f41867a07bcde8a12cbf4bae9",
+    "current": "5ad1d0769aaca62a442f6c9f00f5840e6283246b925db972f18c51b1bbfbcf65",
     "previous": [
       "39a7a073e77a6e02e5d5ac44a84d61d5d09f846972b012aadcd85a2a759a8eee",
       "f1800b5983a101fd757dbc034f2bc96360c5c09e7ba626d244afd819f035a5eb",
       "09c3f19ec805013feb3105f7d12b509fa56b4014114153446c17d27ec23f4114",
       "4f7c0ee5ad9fcfba02e59cefcff878e433f2999684ebf2f6a0cb320a63b91848",
       "a92fce921c2c5f9ee49a674b1372911b007f795f6456dda21b20c8fd16018fa9",
-      "1046d66e24e9a5a0e65a48681c6d3f01644acd9c78b8854fc1ad079588562205"
+      "1046d66e24e9a5a0e65a48681c6d3f01644acd9c78b8854fc1ad079588562205",
+      "1840c9586a88cd8ed8846ab0a5edea2e4d82e26f41867a07bcde8a12cbf4bae9"
     ]
   },
   "work/vcmi-wasm/lib/serializer/RegisterTypes.h": {
@@ -452,7 +469,7 @@
     ]
   },
   "work/vcmi-wasm/server/era/EraMapRulesRuntime.h": {
-    "current": "cd106c321a85dec4dbdca90d9488ff9355999eb295348bdf946c1457edf06a5c",
+    "current": "6527f1411cb5fb7ad1d5caf61362bcdce24d1edec80a4f61f38c5ce6f64cc4e1",
     "previous": [
       "c5d5706fcddf9312e543ed82bd535128797a145cfc977953aa4bb84a3bacd922",
       "0442173a68373a290b31e72c36019cd79bb58c26642c7968715891a840136f82",
@@ -461,7 +478,8 @@
       "74f733408a62dfbf5c5deb75eacb7b69eb5074976c954f49a8fa50543b304013",
       "0f6da445b3d1485ecc948bcecdf600ddfd77754048258aa692a654bdbc67e17c",
       "1539a877f6453587e263cc518cfa94bce542c9f198b10011ff7b13d063a865f4",
-      "cbc526b6f2df7ca02af6675e46467c1e36646ccad45a0fa5dfa1f0b0be706321"
+      "cbc526b6f2df7ca02af6675e46467c1e36646ccad45a0fa5dfa1f0b0be706321",
+      "cd106c321a85dec4dbdca90d9488ff9355999eb295348bdf946c1457edf06a5c"
     ]
   },
   "work/vcmi-wasm/server/processors/NewTurnProcessor.cpp": {

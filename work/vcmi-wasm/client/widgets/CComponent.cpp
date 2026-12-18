@@ -13,6 +13,8 @@
 #include "Images.h"
 
 #include "../GameEngine.h"
+#include "../GameInstance.h"
+#include "../CPlayerInterface.h"
 #include "../gui/CursorHandler.h"
 #include "../gui/TextAlignment.h"
 #include "../gui/Shortcut.h"
@@ -26,6 +28,9 @@
 
 #include "../../lib/entities/artifact/ArtifactUtils.h"
 #include "../../lib/entities/artifact/CArtHandler.h"
+#include "../../lib/callback/CCallback.h"
+#include "../../lib/era/EraWarfare.h"
+#include "../../lib/StartInfo.h"
 #include "../../lib/entities/building/CBuilding.h"
 #include "../../lib/entities/faction/CFaction.h"
 #include "../../lib/entities/faction/CTown.h"
@@ -236,7 +241,12 @@ std::string CComponent::getDescription() const
 		case ComponentType::MANA:
 			return LIBRARY->generaltexth->allTexts[149];
 		case ComponentType::SEC_SKILL:
+		{
+			const auto player = GAME ? GAME->interface() : nullptr;
+			if(data.subType.as<SecondarySkill>() == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb))
+				return LIBRARY->generaltexth->translate("tum-era.warfare.description");
 			return LIBRARY->skillh->getByIndex(data.subType.getNum())->getDescriptionTranslated(data.value.value_or(1));
+		}
 		case ComponentType::RESOURCE:
 		case ComponentType::RESOURCE_PER_DAY:
 			return LIBRARY->generaltexth->allTexts[242];
@@ -295,10 +305,13 @@ std::string CComponent::getSubtitle() const
 		case ComponentType::MANA:
 			return boost::str(boost::format("%+d %s") % data.value.value_or(0) % LIBRARY->generaltexth->allTexts[387]);
 		case ComponentType::SEC_SKILL:
-			if (data.value)
-				return LIBRARY->generaltexth->levels[data.value.value_or(1)-1] + "\n" + LIBRARY->skillh->getById(data.subType.as<SecondarySkill>())->getNameTranslated();
-			else
-				return LIBRARY->skillh->getById(data.subType.as<SecondarySkill>())->getNameTranslated();
+		{
+			const auto skill = data.subType.as<SecondarySkill>();
+			const auto player = GAME ? GAME->interface() : nullptr;
+			const bool warfare = skill == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb);
+			const auto name = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : LIBRARY->skillh->getById(skill)->getNameTranslated();
+			return data.value ? LIBRARY->generaltexth->levels[*data.value-1] + "\n" + name : name;
+		}
 		case ComponentType::RESOURCE:
 			return std::to_string(data.value.value_or(0));
 		case ComponentType::RESOURCE_PER_DAY:

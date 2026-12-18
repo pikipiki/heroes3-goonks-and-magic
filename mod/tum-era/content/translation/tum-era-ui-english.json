@@ -1,5 +1,7 @@
 {
   "tum-era.castle.dwellingGrowth": "Dwelling investment",
+  "tum-era.warfare.name": "Warfare",
+  "tum-era.warfare.description": "Artillery, Ballistics and First Aid share this rank and grant control of the ballista, catapult and first aid tent.",
   "tum-era.commander.sanctuary.offer": "Resurrect your commander for the displayed donation?",
   "tum-era.commander.sanctuary.insufficientResources": "You do not have enough resources for the donation.",
   "tum-era.henchmen.resurrection.offer": "Resurrect your henchman for the displayed gold cost?",

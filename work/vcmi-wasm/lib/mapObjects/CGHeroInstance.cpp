@@ -19,6 +19,7 @@
 #include "../era/EraCampaignPortraits.h"
 #include "../era/EraCreatureArtifactMimic.h"
 #include "../era/EraConfluxPolicies.h"
+#include "../era/EraWarfare.h"
 
 #include <vcmi/ServerCallback.h>
 #include <vcmi/spells/Spell.h>
@@ -133,6 +134,8 @@ BattleField CGHeroInstance::getBattlefield() const
 
 ui8 CGHeroInstance::getSecSkillLevel(const SecondarySkill & skill) const
 {
+	if(era_compat::warfare::combines(skill) && era_compat::warfare::enabled(*cb))
+		return era_compat::warfare::mastery(secSkills);
 	for(const auto & elem : secSkills)
 		if(elem.first == skill)
 			return elem.second;
@@ -141,7 +144,11 @@ ui8 CGHeroInstance::getSecSkillLevel(const SecondarySkill & skill) const
 
 void CGHeroInstance::setSecSkillLevel(const SecondarySkill & which, int val, ChangeValueMode mode)
 {
-	int currentLevel = getSecSkillLevel(which);
+	const bool merged = era_compat::warfare::combines(which) && era_compat::warfare::enabled(*cb);
+	const SecondarySkill skill = merged ? SecondarySkill(SecondarySkill::ARTILLERY) : which;
+	if(merged)
+		era_compat::warfare::consolidate(secSkills);
+	int currentLevel = getSecSkillLevel(skill);
 	int newLevel = mode == ChangeValueMode::ABSOLUTE ? val : currentLevel + val;
 	int newLevelClamped = std::clamp<int>(newLevel, MasteryLevel::NONE, MasteryLevel::EXPERT);
 
@@ -150,22 +157,28 @@ void CGHeroInstance::setSecSkillLevel(const SecondarySkill & which, int val, Cha
 
 	if (newLevelClamped == 0) // skill removal
 	{
-		vstd::erase_if(secSkills,  [which](const std::pair<SecondarySkill, ui8>& pair) { return pair.first == which; });
+		vstd::erase_if(secSkills, [skill](const std::pair<SecondarySkill, ui8> & entry) { return entry.first == skill; });
 	}
 	else if(currentLevel == 0) // gained new skill
 	{
-		secSkills.emplace_back(which, newLevelClamped);
+		secSkills.emplace_back(skill, newLevelClamped);
 	}
 	else
 	{
 		for (auto & elem : secSkills)
 		{
-			if(elem.first == which)
+			if(elem.first == skill)
 				elem.second = newLevelClamped;
 		}
 	}
 
-	updateSkillBonus(which, newLevelClamped);
+	if(merged)
+	{
+		for(const auto component : era_compat::warfare::skills)
+			updateSkillBonus(component, newLevelClamped);
+	}
+	else
+		updateSkillBonus(skill, newLevelClamped);
 }
 
 int3 CGHeroInstance::convertToVisitablePos(const int3 & position) const
@@ -683,13 +696,22 @@ void CGHeroInstance::pickRandomObject(IGameRandomizer & gameRandomizer)
 
 void CGHeroInstance::recreateSecondarySkillsBonuses()
 {
+	const bool merged = era_compat::warfare::enabled(*cb);
+	if(merged)
+		era_compat::warfare::consolidate(secSkills);
 	auto secondarySkillsBonuses = getBonusesFrom(BonusSource::SECONDARY_SKILL);
 	for(const auto & bonus : *secondarySkillsBonuses)
 		removeBonus(bonus);
 
-	for(const auto & skill_info : secSkills)
-		if(skill_info.second > 0)
-			updateSkillBonus(SecondarySkill(skill_info.first), skill_info.second);
+	for(const auto & [skill, rank] : secSkills)
+		if(rank > 0 && (!merged || !era_compat::warfare::combines(skill)))
+			updateSkillBonus(skill, rank);
+	if(merged)
+	{
+		const auto rank = era_compat::warfare::mastery(secSkills);
+		for(const auto component : era_compat::warfare::skills)
+			updateSkillBonus(component, rank);
+	}
 }
 
 void CGHeroInstance::updateSkillBonus(const SecondarySkill & which, int val)

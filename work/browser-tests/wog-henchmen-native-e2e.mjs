@@ -214,15 +214,21 @@ if adventure=='cart-travel':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['artifacts']['mach2']='core:ammoCart'
  objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
-if adventure in ('fireball-catapult','machine-participation'):
+if adventure in ('fireball-catapult','machine-participation','warfare'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'experience':100000,'army':[{'type':'core:pikeman','amount':200}],'secondarySkills':{'core:ballistics':'expert'}})
- if adventure=='machine-participation':
+ if adventure in ('machine-participation','warfare'):
   hero['options']['artifacts'].update({'mach1':'core:ballista','mach2':'core:ammoCart','mach3':'core:firstAidTent','mach4':'core:catapult'})
+ if adventure=='warfare':
+  hero['options']['secondarySkills'].update({'core:artillery':'basic','core:ballistics':'advanced','core:firstAid':'expert'})
 if adventure=='first-aid-magic':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'type':'core:gem','experience':18000,'army':[{'type':'core:griffin','amount':100},{'type':'core:monk','amount':100}], 'secondarySkills':{'core:firstAid':'expert'}, 'spellBook':['core:deathRipple']})
  hero['options']['artifacts']['mach3']='core:firstAidTent'
+if adventure=='henchman-spell-damage':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['primarySkills']['spellpower']=8
+ hero['options']['army']=[{'type':'core:peasant','amount':20}]
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -306,7 +312,7 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
  const growthDifficulty=growthChoice===null?null:readJsonc('work/vcmi-wasm/config/difficulty.json');
  if(growthDifficulty)for(const rule of Object.values(growthDifficulty.ai))if(rule.resources)for(const key of Object.keys(rule.resources))rule.resources[key]=0;
  if(growthDifficulty&&options.eighthUpgradeFixture?.paid)for(const rule of Object.values(growthDifficulty.human))if(rule.resources)rule.resources.gold=1000000;
- await page.addInitScript(({rogueFixture,rogueConfigured,townBannerFixture,levelArtifactVisitFixture,artifactPoolFixture,levelArtifactsConfigured,fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture,blockActor,forcedBlock,poor,scriptProgram,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap})=>{
+ await page.addInitScript(({rogueFixture,rogueConfigured,townBannerFixture,levelArtifactVisitFixture,artifactPoolFixture,levelArtifactsConfigured,fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture,blockActor,forcedBlock,poor,scriptProgram,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap,spellDamageFixture})=>{
   sessionStorage.setItem('heroes-goonk.storage-failed','true');
   let module;
   Object.defineProperty(window,'Module',{configurable:true,get:()=>module,set:value=>{
@@ -426,6 +432,15 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
      }
      manifest.settings.modules.commanders=false;
     }
+    if(spellDamageFixture){
+     const name='config/henchman-spell-damage-private.json';manifest.creatures=[...(manifest.creatures||[]),name];
+     const patches={
+      'core:peasant':{speed:20,abilities:{privateCasts:{type:'CASTS',val:1},privateMagic:{type:'CREATURE_SPELL_POWER',val:500},privateArrow:{type:'SPELLCASTER',subtype:'spell.magicArrow',val:2}}},
+      'core:goblin':{speed:1,hitPoints:1000000}
+     };
+     value.FS.writeFile('/home/web_user/.local/share/vcmi/Mods/tum-era/content/'+name,JSON.stringify(patches));
+     manifest.settings.modules.commanders=false;
+    }
     value.FS.writeFile(file,JSON.stringify(manifest));
     if(settings){
      const directory='/home/web_user/.local/share/vcmi/Mods/tum-era/content/config';
@@ -434,7 +449,7 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
     try{return callMain.apply(value,args);}catch(error){window.goonkEngineStartupError=String(error)+' root='+JSON.stringify(value.FS.readdir('/'))+' cwd='+value.FS.cwd();throw error;}
    }});
   }});
- },{rogueFixture:options.rogueFixture,rogueConfigured,townBannerFixture:options.townBannerFixture,levelArtifactVisitFixture:options.levelArtifactVisitFixture,artifactPoolFixture:options.artifactPoolFixture,levelArtifactsConfigured,fogFixture:options.fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture:options.eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture:!!options.blockFixture,blockActor:options.henchmanType,forcedBlock:!!options.forcedBlock,poor,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap:options.artifactFixture?.backpackCap,scriptProgram:scriptProgram||(options.scriptTown?townVisitProgram():null)});
+ },{rogueFixture:options.rogueFixture,rogueConfigured,townBannerFixture:options.townBannerFixture,levelArtifactVisitFixture:options.levelArtifactVisitFixture,artifactPoolFixture:options.artifactPoolFixture,levelArtifactsConfigured,fogFixture:options.fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture:options.eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture:!!options.blockFixture,blockActor:options.henchmanType,forcedBlock:!!options.forcedBlock,poor,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap:options.artifactFixture?.backpackCap,scriptProgram:scriptProgram||(options.scriptTown?townVisitProgram():null),spellDamageFixture:!!options.spellDamageFixture});
  await page.goto(originURL+'/game.html?mobile='+(classic?'0':'1'));
  await wait(()=>{const classic=location.search.includes('mobile=0');if(classic)window.Module?._vcmiMobileEnable?.(2);return window.goonkEngineStartupError||(window.goonkMobileState?.mode==='menu'&&(classic||goonkSessionRecovery?.phase==='done'));},null,240000).catch(async error=>{console.error(await page.evaluate(()=>{let log='';try{log=Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'});}catch(e){log=String(e);}return{startup:String(window.goonkEngineStartupError),log};}));throw error;});
  const startup=await page.evaluate(()=>{if(!window.goonkEngineStartupError)return null;let log='';try{log=Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'});}catch{}return {error:String(goonkEngineStartupError),log};});
@@ -718,6 +733,11 @@ try{
   const { testFirstAidMagic } = await import('./wog-first-aid-magic-cases.mjs');
   await testFirstAidMagic({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
  }
+ if (process.env.CASES === 'warfare') {
+  const { testWarfare } = await import('./wog-warfare-cases.mjs');
+  await testWarfare({boot, sheet, state, command, wait, approachEnemy, page: () => page, report,
+   save: () => readCompletedNativeSave(page, command, {tag: 951})});
+ }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
   await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});
@@ -725,6 +745,10 @@ try{
  if (process.env.CASES === 'henchman-loss') {
   const { testHenchmanLoss } = await import('./wog-henchman-loss-cases.mjs');
   await testHenchmanLoss({boot, sheet, state, command, wait, startBattle, resolve, page: () => page, report});
+ }
+ if (process.env.CASES === 'henchman-spell-damage') {
+  const { testHenchmanSpellDamage } = await import('./wog-henchman-spell-damage-cases.mjs');
+  await testHenchmanSpellDamage({boot, state, command, wait, startBattle, page: () => page, report});
  }
  if(process.env.CASES==='battle-outcomes'){
   const {runBattleOutcomes}=await import('./wog-henchmen-battle-outcomes-cases.mjs');

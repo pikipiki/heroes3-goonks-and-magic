@@ -13,6 +13,7 @@
 #include "IGameInfoCallback.h"
 #include "../era/EraSourceArtifactPoolRules.h"
 #include "../era/EraWogOptions.h"
+#include "../era/EraWarfare.h"
 #include "../gameState/CGameState.h"
 #include "../mapping/CMap.h"
 #include "../StartInfo.h"
@@ -383,6 +384,16 @@ SecondarySkill GameRandomizer::rollSecondarySkillForLevelup(const CGHeroInstance
 	for(const auto & possible : actualCandidates)
 	{
 		skills.push_back(possible);
+		if(possible == SecondarySkill::ARTILLERY && era_compat::warfare::enabled(*hero->cb))
+		{
+			int weight = 0;
+			for(const auto component : era_compat::warfare::skills)
+				if(const auto & probabilities = hero->getHeroClass()->secSkillProbability;
+					hero->cb->isAllowed(SecondarySkill(component)) && probabilities.contains(component))
+					weight += probabilities.at(component);
+			weights.push_back(std::max(1, weight));
+			continue;
+		}
 		if(hero->getHeroClass()->secSkillProbability.count(possible) != 0)
 		{
 			int weight = hero->getHeroClass()->secSkillProbability.at(possible);
@@ -417,9 +428,13 @@ std::vector<SecondarySkill> GameRandomizer::rollSecondarySkills(const CGHeroInst
 
 	if (hero->canLearnSkill())
 	{
-		for(int i = 0; i < LIBRARY->skillh->size(); i++)
-			if (hero->canLearnSkill(SecondarySkill(i)))
-				none.insert(SecondarySkill(i));
+		const bool merged = era_compat::warfare::enabled(*hero->cb);
+		for(int index = 0; index < LIBRARY->skillh->size(); index++)
+		{
+			const SecondarySkill skill(index);
+			if(hero->canLearnSkill(skill))
+				none.insert(merged && era_compat::warfare::combines(skill) ? SecondarySkill(SecondarySkill::ARTILLERY) : skill);
+		}
 	}
 
 	for(const auto & elem : hero->secSkills)

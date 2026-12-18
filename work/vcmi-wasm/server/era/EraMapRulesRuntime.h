@@ -52,6 +52,7 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("127", era_bridge::WogOption::RogueAmbushes);
 	choice("204", era_bridge::WogOption::EnhancedFirstAid);
 	choice("190", era_bridge::WogOption::FirstAidMagic);
+	choice("193", era_bridge::WogOption::Warfare);
 	choice("201", era_bridge::WogOption::EnhancedArtillery);
 	choice("55", era_bridge::WogOption::FieldCatapults);
 	packet.state["sourceOptions"]["55AmmoCartMovement"].Bool() = packet.state["rules"]["55"].Bool();

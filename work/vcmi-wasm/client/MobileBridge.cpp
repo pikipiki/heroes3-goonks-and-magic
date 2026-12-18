@@ -17,6 +17,7 @@
 #include "../lib/era/EraWarMachineUpgradeModel.h"
 #include "../lib/era/EraLoanBankModel.h"
 #include "../lib/era/EraCastleUpgrades.h"
+#include "../lib/era/EraWarfare.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -2063,9 +2064,10 @@ void publishMobileState(){
     if(!skill)
      continue;
     JsonNode entry;
-    entry["name"].String()=skill->getNameTranslated();
+    const bool warfare = id == SecondarySkill::ARTILLERY && era_compat::warfare::enabled(*p->cb);
+    entry["name"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : skill->getNameTranslated();
     entry["mastery"].String()=LIBRARY->generaltexth->levels[level-1];
-    entry["description"].String()=skill->getDescriptionTranslated(level);
+    entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : skill->getDescriptionTranslated(level);
     addHeroIcon(icons, entry["icon"], "SECSKILL", skill->getIconIndex(level - 1));
     skills.push_back(std::move(entry));
    }

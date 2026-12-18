@@ -1,5 +1,7 @@
 {
   "tum-era.castle.dwellingGrowth": "Amélioration du logement",
+  "tum-era.warfare.name": "Machines de guerre",
+  "tum-era.warfare.description": "Artillerie, Balistique et Premiers secours partagent ce rang et permettent de contrôler la baliste, la catapulte et la tente.",
   "tum-era.commander.sanctuary.offer": "Ressusciter votre commandant en échange du don indiqué ?",
   "tum-era.commander.sanctuary.insufficientResources": "Vous n’avez pas assez de ressources pour faire ce don.",
   "tum-era.henchmen.resurrection.offer": "Ressusciter votre compagnon pour le coût en or indiqué ?",

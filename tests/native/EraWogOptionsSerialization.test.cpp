@@ -62,9 +62,11 @@ int main()
     static_assert(static_cast<int>(V::GOONK_WOG_LOAN_BANK)==948);
     static_assert(static_cast<int>(V::GOONK_WOG_CASTLE_UPGRADES)==949);
     static_assert(static_cast<int>(V::GOONK_WOG_FIRST_AID_MAGIC)==950);
-    static_assert(V::CURRENT==V::GOONK_WOG_FIRST_AID_MAGIC);
+    static_assert(static_cast<int>(V::GOONK_WOG_WARFARE)==951);
+    static_assert(V::CURRENT==V::GOONK_WOG_WARFARE);
     // Literal historical wire sizes, independent of the production constants.
-    const auto countFor=[](V version){return version>=V::GOONK_WOG_FIRST_AID_MAGIC?48u:
+    const auto countFor=[](V version){return version>=V::GOONK_WOG_WARFARE?49u:
+        version>=V::GOONK_WOG_FIRST_AID_MAGIC?48u:
         version>=V::GOONK_WOG_CASTLE_UPGRADES?47u:
         version>=V::GOONK_WOG_LOAN_BANK?46u:
         version>=V::GOONK_WOG_COMMANDER_SANCTUARY?45u:
