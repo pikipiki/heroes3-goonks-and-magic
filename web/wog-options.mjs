@@ -57,6 +57,7 @@ const rules = [
   ['Commander lessons at witch huts', 'Commandants et huttes de sorcière', 'Witch huts can improve a commander’s attributes or teach a special ability, depending on the lesson they offer.', 'Selon la leçon proposée, une hutte de sorcière peut améliorer un attribut du commandant ou lui enseigner une capacité spéciale.'],
   ['Enhanced Commanders', 'Commandants améliorés', 'Commanders gain different stats, a starting ability and revised spells. Power Stones teach skills and abilities.', 'La progression des statistiques change. Chaque commandant débute avec une capacité et des sorts propres à sa classe. Les pierres de pouvoir enseignent des compétences et des capacités.'],
   ['Choose the commander class', 'Choix de la classe du commandant', 'A visiting hero can hire a commander from any faction in a town with a tavern.', 'Un héros en visite dans une ville dotée d’une taverne peut engager un commandant de n’importe quelle faction.'],
+  ['Enhanced commander artifacts', 'Artefacts de commandant améliorés', 'Heroes can wear commander artifacts for primary stat bonuses and an extra skill rank. Expert rank is permanent.', 'Les héros peuvent porter les artefacts de commandant pour gagner des points de statistiques et un rang de compétence. Le rang expert est acquis définitivement.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

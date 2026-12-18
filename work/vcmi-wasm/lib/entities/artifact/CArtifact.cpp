@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../../era/EraCommanderArtifactRuntime.h"
 #include "CArtifact.h"
 
 #include "ArtifactUtils.h"
@@ -197,7 +198,8 @@ bool CArtifact::canBePutAt(const CArtifactSet * artSet, ArtifactPosition slot, b
 			return true;
 		}
 
-		if(!vstd::contains(possibleSlots.at(artSet->bearerType()), slot))
+		if(!vstd::contains(possibleSlots.at(artSet->bearerType()), slot)
+			&& (slot == ArtifactPosition::PRE_FIRST || !vstd::contains(era_bridge::commander_artifacts::slots(*artSet, *this), slot)))
 			return false;
 
 		return artSet->isPositionFree(slot, assumeDestRemoved);
@@ -248,6 +250,8 @@ bool CArtifact::canBePutAt(const CArtifactSet * artSet, ArtifactPosition slot, b
 
 	if(slot == ArtifactPosition::FIRST_AVAILABLE)
 	{
+		if(era_bridge::commander_artifacts::firstSlot(*artSet, *this, assumeDestRemoved))
+			return true;
 		for(const auto & possibleSlot : possibleSlots.at(artSet->bearerType()))
 		{
 			if(artCanBePutAt(artSet, possibleSlot, assumeDestRemoved))

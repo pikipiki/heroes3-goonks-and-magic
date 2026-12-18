@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../../era/EraCommanderArtifactRuntime.h"
 #include "ArtifactUtils.h"
 
 #include "ArtBearer.h"
@@ -63,7 +64,7 @@ DLL_LINKAGE ArtifactPosition ArtifactUtils::getArtEquippedPosition(const CArtifa
 		if(art->canBePutAt(target, slot))
 			return slot;
 	}
-	return ArtifactPosition::PRE_FIRST;
+	return era_bridge::commander_artifacts::firstSlot(*target, *art).value_or(ArtifactPosition::PRE_FIRST);
 }
 
 DLL_LINKAGE ArtifactPosition ArtifactUtils::getArtBackpackPosition(const CArtifactSet * target, const ArtifactID & aid)

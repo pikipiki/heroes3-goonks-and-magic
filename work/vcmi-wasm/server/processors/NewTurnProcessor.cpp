@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraCommanderArtifactGeneration.h"
 #include "../era/EraWarMachineUpgradeRuntime.h"
 #include "../era/EraLoanBankRuntime.h"
 #include "../era/EraCastleUpgradesRuntime.h"
@@ -837,6 +838,7 @@ NewTurn NewTurnProcessor::generateNewTurnPack()
 	bool firstTurn = !gameHandler->gameInfo().getDate(Date::DAY);
 	era_compat::henchmen::initializeSettings(*gameHandler,firstTurn);
 	era_compat::map_rules::initializeSettings(*gameHandler,firstTurn);
+	era_compat::commander_artifacts::initialize(*gameHandler, firstTurn);
 	era_compat::map_rules::removeInitialFortifications(*gameHandler,firstTurn);
 	era_compat::script_rules::initializeSettings(*gameHandler,firstTurn);
 	era_compat::mithril::initializeSeed(*gameHandler,firstTurn);

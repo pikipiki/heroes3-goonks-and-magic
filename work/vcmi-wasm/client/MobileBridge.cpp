@@ -20,6 +20,7 @@
 #include "../lib/era/EraWarfare.h"
 #include "../lib/era/EraWarMachineFleets.h"
 #include "../lib/era/EraCommanderRecruitment.h"
+#include "../lib/era/EraCommanderArtifactRuntime.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -903,7 +904,7 @@ JsonNode mobileExchange(const CExchangeWindow & window, const CPlayerInterface &
     const auto type=art->getType();
     item["id"].Integer()=art->getId().getNum();
     item["name"].String()=type->getNameTranslated();
-    item["description"].String()=type->getDescriptionTranslated();
+    item["description"].String()=era_bridge::commander_artifacts::description(*player.cb,*type);
     item["icon"].Integer()=type->getIconIndex();
     artifactIconIds.insert(type->getIconIndex());
     if(player.makingTurn && !result["classicOnly"].Bool())
@@ -2154,7 +2155,7 @@ void publishMobileState(){
    }
    publishHeroIcons(icons);
    const auto picked=heroWindow->getPickedArtifact();if(picked){h["picked"]["name"].String()=picked->getType()->getNameTranslated();h["picked"]["icon"].Integer()=picked->getType()->getIconIndex();artifactIconIds.insert(picked->getType()->getIconIndex());}
-   auto addSlot=[&](int index,bool backpack){const auto position=ArtifactPosition(index);const auto art=era_compat::eye278LockOwner(*hero,position)?nullptr:hero->getArt(position,false);JsonNode item;item["slot"].Integer()=index;bool locked=false;for(const auto & set:heroWindow->artSets)if(set)if(auto place=set->getArtPlace(position)){locked=place->isLocked();break;}if(picked&&era_compat::canMoveIntoEye278(*hero,position,*picked))locked=false;locked=locked||hero->getSourceSlotLocks().count(position);item["locked"].Bool()=locked;item["movable"].Bool()=art&&!locked&&index!=int(ArtifactPosition::SPELLBOOK)&&index!=int(ArtifactPosition::MACH4);item["allowed"].Bool()=picked&&!locked&&picked->canBePutAt(hero,position,true);if(art){const auto type=art->getType();item["name"].String()=type->getNameTranslated();item["description"].String()=type->getDescriptionTranslated();item["icon"].Integer()=type->getIconIndex();artifactIconIds.insert(type->getIconIndex());if(!picked&&!locked&&hero->getOwner()==p->playerID&&p->makingTurn){const auto combination=mobileArtifactCombination(*hero,position);item["canAssemble"].Bool()=combination.first;item["canDisassemble"].Bool()=combination.second;}}h[backpack?"backpack":"slots"].Vector().push_back(item);};
+   auto addSlot=[&](int index,bool backpack){const auto position=ArtifactPosition(index);const auto art=era_compat::eye278LockOwner(*hero,position)?nullptr:hero->getArt(position,false);JsonNode item;item["slot"].Integer()=index;bool locked=false;for(const auto & set:heroWindow->artSets)if(set)if(auto place=set->getArtPlace(position)){locked=place->isLocked();break;}if(picked&&era_compat::canMoveIntoEye278(*hero,position,*picked))locked=false;locked=locked||hero->getSourceSlotLocks().count(position);item["locked"].Bool()=locked;item["movable"].Bool()=art&&!locked&&index!=int(ArtifactPosition::SPELLBOOK)&&index!=int(ArtifactPosition::MACH4);item["allowed"].Bool()=picked&&!locked&&picked->canBePutAt(hero,position,true);if(art){const auto type=art->getType();item["name"].String()=type->getNameTranslated();item["description"].String()=era_bridge::commander_artifacts::description(*p->cb,*type);item["icon"].Integer()=type->getIconIndex();artifactIconIds.insert(type->getIconIndex());if(!picked&&!locked&&hero->getOwner()==p->playerID&&p->makingTurn){const auto combination=mobileArtifactCombination(*hero,position);item["canAssemble"].Bool()=combination.first;item["canDisassemble"].Bool()=combination.second;}}h[backpack?"backpack":"slots"].Vector().push_back(item);};
    for(int i=0;i<19;i++)addSlot(i,false);for(size_t i=0;i<=hero->artifactsInBackpack.size();i++)addSlot(int(ArtifactPosition::BACKPACK_START)+int(i),true);
   }
   if(hero){for(const auto & slot:hero->artifactsWorn){auto artifact=slot.second.getArt();if(!artifact||(slot.second.locked&&era_compat::eye278LockOwner(*hero,slot.first)))continue;auto type=artifact->getType();JsonNode item;item["slot"].Integer()=slot.first.getNum();item["name"].String()=type->getNameTranslated();item["description"].String()=type->getDescriptionTranslated();item["icon"].Integer()=type->getIconIndex();n["equipment"].Vector().push_back(item);}n["backpackCount"].Integer()=hero->artifactsInBackpack.size();}

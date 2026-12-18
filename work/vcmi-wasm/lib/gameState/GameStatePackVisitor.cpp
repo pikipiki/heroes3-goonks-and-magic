@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraCommanderArtifactRuntime.h"
 #include "../era/EraCampaignExperienceWord.h"
 #include "../era/EraStartingLevelRules.h"
 #include "../era/EraCommanderChoiceModel.h"
@@ -1757,7 +1758,7 @@ static void applyStartingHeroExperience(CGameState & state, int seed)
 
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
-    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts")||!pack.state.isStruct())
+    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if (pack.system == "mapRules")
     {
@@ -1772,7 +1773,14 @@ void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
     if(pack.system=="creaturePrices")era_compat::creature_prices::validate(pack.state);
     if(pack.system=="artifactGrants")era_compat::source_artifacts::validate(pack.state);
     if(pack.system=="commanderChoices")era_compat::commander_choices::validate(pack.state);
+    if(pack.system=="commanderArtifacts")era_bridge::commander_artifacts::validate(pack.state);
     gs.getMap().eraGameplayState[pack.system]=pack.state;
+    if(pack.system=="commanderArtifacts")
+        for(const auto * existing : gs.getMap().getObjects<CGHeroInstance>())
+            if(auto * hero = gs.getHero(existing->id))
+                for(const auto & [slot, entry] : hero->artifactsWorn)
+                    if(const auto * artifact = entry.getArt())
+                        era_bridge::commander_artifacts::equipped(gs.getMap(), *hero, *artifact, slot);
 }
 
 void GameStatePackVisitor::visitHenchmanChange(HenchmanChange & pack)

@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraCommanderArtifactRuntime.h"
 #include "CMap.h"
 
 #include "CMapEditManager.h"
@@ -541,6 +542,7 @@ void CMap::putArtifactInstance(CArtifactSet & set, ArtifactInstanceID artID, con
 	auto artifact = artInstances.at(artID.getNum());
 
 	artifact->addPlacementMap(set.putArtifact(slot, artifact.get()));
+	era_bridge::commander_artifacts::equipped(*this, set, *artifact, slot);
 }
 
 void CMap::removeArtifactInstance(CArtifactSet & set, const ArtifactPosition & slot)
@@ -549,6 +551,7 @@ void CMap::removeArtifactInstance(CArtifactSet & set, const ArtifactPosition & s
 	auto artifact = artInstances.at(artID.getNum());
 	assert(artifact);
 	set.removeArtifact(slot);
+	era_bridge::commander_artifacts::unequipped(*this, set, *artifact, slot);
 	CArtifactSet::ArtPlacementMap partsMap;
 	for(auto & part : artifact->getPartsInfo())
 	{

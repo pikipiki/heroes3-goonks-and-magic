@@ -1,0 +1,9 @@
+# Artefacts de commandant portés par le héros — 18 décembre 2026
+
+Lot de jeu classique, sans changement des positions de la migration TypeScript.
+
+- Option 219 portée en partie classique. Les dix artefacts de commandant gagnent un emplacement de héros prévu par le script, un tirage de 1 à 5 points sur les attributs assignés et un rang de compétence. Le rang expert est acquis définitivement. Les tirages sont sauvegardés et les informations apparaissent dans la fiche d’équipement et l’échange de héros.
+- Compilation WebAssembly native incrémentale réussie sous garde mémoire avec deux tâches. Le moteur `a73ec5d3951281df47e379f6163411fc667ca367424e5f9d92591ac5bea6246a` a passé trois parcours Chromium. La Hache du commandant est refusée à un héros si l’option est inactive. L’attaque et le rang de Magie de la Terre reviennent à leur valeur précédente au retrait. Le rang Expert d’Attaque reste acquis après retrait. Les neuf autres artefacts sont définis par les mêmes règles et restent à exercer individuellement.
+- Format de sauvegarde 956, 993 tests Node réussis et 40 ignorés, trois tests C++ autonomes sous ASan/UBSan, contrôle des commentaires et sept tests DOM du catalogue avec 100 % de couverture ciblée.
+- Recrutement de commandant vérifié en français et anglais, en portrait et paysage. Commit `123e0434` poussé, Pages `50224982977` en attente derrière les commandants améliorés `50222788441`. Pages `50219459339` réussie pour les huttes, empreinte publique `69414977b9ac2b998354cbdb98722e14a5f41b34e052380967b5e830ebdcd5fa`.
+- Reprise après publication. Poursuivre l’autel, l’habitation et la guilde. Les deux en-têtes non indexés `EraTransformationAltarRules.h` et `EraMysteriousDwellingRules.h` préparent les règles des deux premiers objets. Commencer les autres compétences secondaires après les ports de la liste de jeu classique.

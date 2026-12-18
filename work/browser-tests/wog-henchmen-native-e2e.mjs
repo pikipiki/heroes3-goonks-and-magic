@@ -256,6 +256,11 @@ if adventure=='commander-power-stone':
 if adventure=='commander-double-spell':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['type']='core:mephala'
+if adventure in ('commander-artifact','commander-artifact-expert'):
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ expert=adventure=='commander-artifact-expert'
+ hero['options']['artifacts']={'backpack':['wake-of-gods.commanders:axeOfSmashing']}
+ hero['options']['secondarySkills']={'core:offence':'advanced'} if expert else {'core:pathfinding':'basic'}
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -273,6 +278,8 @@ entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
 if adventure in ('commander-hut','commander-hut-stat'):
  header['allowedAbilities']={'anyOf':[lesson]}
+if adventure=='commander-artifact-expert':
+ header['allowedAbilities']={'anyOf':['core:offence']}
 if adventure=='townless':
  header['players']['red'].pop('mainTown',None)
 if adventure in ('upgrade','loan-bank','castle-upgrades','machine-fleets'):
@@ -783,6 +790,10 @@ try{
  if (process.env.CASES === 'commander-recruitment') {
   const { testCommanderRecruitment } = await import('./wog-commander-recruitment-cases.mjs');
   await testCommanderRecruitment({boot, sheet, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'commander-artifacts') {
+  const { testCommanderArtifacts } = await import('./wog-commander-artifacts-cases.mjs');
+  await testCommanderArtifacts({boot, sheet, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
