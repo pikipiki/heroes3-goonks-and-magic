@@ -343,6 +343,12 @@ if adventure in ('enhanced-resistance','enhanced-resistance-orb','enhanced-eagle
    enemy['options'].update({'army':[{'type':'core:goblin','amount':100}],
     'secondarySkills':{'core:eagleEye':'expert'},
     'artifacts':{'misc1':'core:birdOfPerception','misc2':'core:stoicWatchman','misc3':'core:emblemOfCognizance'}})
+if adventure=='advanced-class-progression':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'type':'core:orrin','experience':0,'army':[{'type':'core:archangel','amount':1000}],
+  'secondarySkills':{'core:'+skill:'expert' for skill in ['archery','leadership','luck','ballistics','tactics','artillery','offence','armorer']}})
+ guard=next(obj for obj in objects if obj['instanceName']=='henchmenTrainingGuard')
+ guard['options']['amount']=6000
 if adventure.startswith('specialization-'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'type':'core:'+{'specialization-archery':'orrin','specialization-eagle-eye':'serena','specialization-mysticism':'halon','specialization-commander':'sylvia','specialization-creature':'ivor'}[adventure],
@@ -790,6 +796,11 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'advanced-class-progression') {
+  const {testAdvancedClassProgression} = await import('./wog-advanced-class-progression-cases.mjs');
+  await testAdvancedClassProgression({boot, state, command, wait, approachEnemy, page: () => page, report,
+   save: async () => [...await readCompletedNativeSave(page, command, {tag: 961})]});
  }
  if (process.env.CASES === 'hero-specializations') {
   const {testHeroSpecializations} = await import('./wog-hero-specialization-cases.mjs');

@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraAdvancedClassesHero.h"
 #include "../era/EraCreaturePrices.h"
 #include "../era/EraIncomeRuntime.h"
 #include "../era/EraCampaignExperienceWord.h"
@@ -737,8 +738,16 @@ void CGHeroInstance::updateSkillBonus(const SecondarySkill & which, int val)
 		{
 			auto bonus = std::make_shared<Bonus>(*source);
 			if(cb)
+			{
 				era_bridge::enhanced_skills::apply(*cb, which, val, *bonus);
+				era_compat::advanced_classes::applySkill(*this, which, *bonus);
+			}
 			addNewBonus(bonus);
+		}
+		if(cb)
+		{
+			era_compat::advanced_classes::applyMasterAbility(*this, which);
+			era_compat::advanced_classes::applyHealthBonuses(*this, which);
 		}
 	}
 }
@@ -1119,7 +1128,7 @@ si32 CGHeroInstance::manaRegain() const
 	int regeneratedByPercentage = manaLimit() * percentageRegeneration / 100;
 	int regeneratedByValue = valOfBonuses(BonusType::MANA_REGENERATION);
 
-	return std::max(regeneratedByValue, regeneratedByPercentage);
+	return std::max(regeneratedByValue, regeneratedByPercentage) + era_compat::advanced_classes::mysticismPercentageMana(*this);
 }
 
 si32 CGHeroInstance::getManaNewTurn() const

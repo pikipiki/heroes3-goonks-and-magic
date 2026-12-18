@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraAdvancedClassesHero.h"
 #include "../era/EraMonsterWeek.h"
 #include "../era/EraAdventureServiceState.h"
 #include "../era/EraCommanderArtifactRuntime.h"
@@ -108,6 +109,7 @@ void GameStatePackVisitor::visitSetSecSkill(SetSecSkill & pack)
 {
 	CGHeroInstance *hero = gs.getHero(pack.id);
 	hero->setSecSkillLevel(pack.which, pack.val, pack.mode);
+	era_compat::advanced_classes::forgetRemovedMastery(gs, *hero, pack.which);
 }
 
 void GameStatePackVisitor::visitSetCommanderProperty(SetCommanderProperty & pack)
@@ -1763,6 +1765,11 @@ static void applyStartingHeroExperience(CGameState & state, int seed)
 
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
+    if(pack.system=="advancedClasses")
+    {
+        era_compat::advanced_classes::applyState(gs, pack.state);
+        return;
+    }
     if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices"&&pack.system!="enhancedEstates"&&pack.system!="monsterWeek")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if (pack.system == "mapRules")

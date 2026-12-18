@@ -145,6 +145,12 @@ const rules = [
     'Give specialists new effects in combat, including opening spells, temporary mana and commander abilities.',
     'Ajoute des effets en combat aux spécialistes, dont des sorts d’ouverture, du mana temporaire et des capacités de commandant.',
   ],
+  [
+    'Advanced Classes promotions',
+    'Promotions d’Advanced Classes',
+    'Earn class points and unlock Master and Grandmaster ranks for the skills supported by this port.',
+    'Cumule des points de classe et accède aux rangs Maître et Grand maître pour les compétences portées.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

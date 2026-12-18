@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraAdvancedClassesHero.h"
 #include "GameRandomizer.h"
 
 #include "IGameInfoCallback.h"
@@ -439,7 +440,7 @@ std::vector<SecondarySkill> GameRandomizer::rollSecondarySkills(const CGHeroInst
 
 	for(const auto & elem : hero->secSkills)
 	{
-		if(elem.second < MasteryLevel::EXPERT)
+		if(elem.second < MasteryLevel::EXPERT || era_compat::advanced_classes::canPromote(*hero, elem.first))
 			basicAndAdv.insert(elem.first);
 		none.erase(elem.first);
 	}

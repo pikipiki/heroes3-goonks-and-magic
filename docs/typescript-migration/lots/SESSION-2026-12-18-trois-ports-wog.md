@@ -2,7 +2,7 @@
 
 Port classique hors campagne, à partir de `a46b70ba`. Le lot précédent des compétences secondaires est publié par le run Pages `50247969287`. Les positions de la migration TypeScript sont conservées.
 
-## État de la session
+## Point de départ
 
 - Semaines des monstres, option WoG 20 du script 58. Rotation, sélection des créatures, effets de production des mines, statistiques des troupes et croissance intégrés dans le brouillon. Ajout du réglage par partie et d'un scénario navigateur avec mines et sauvegarde. Compilation native incrémentale en cours sous garde mémoire. Les contrôles de jeu et Pages restent à faire.
 - Spécialisations renforcées, option WoG 39. Le script d'origine et les points d'intégration des effets de bataille ont été repérés. Implémentation à faire.
@@ -39,3 +39,19 @@ Les spécialisations passent leur premier scénario Playwright. Orrin ouvre le c
 Le même Wasm passe les deux vérifications supplémentaires. Le commandant de Sylvia vole avec l’option active. Les elfes d’Ivor passent de 3 à 7 dégâts minimum et de 16 à 17 PV sur la fiche de bataille, par rapport au témoin avec le profil de base du projet. Le rapport navigateur correspond à l’empreinte de l’archive avant la recompilation indépendante dans le dossier partagé. Préserver les modifications du chantier des renforts invisibles dans `BattleInterface.cpp` et dans son scénario navigateur.
 
 Les contrôles des spécialisations passent. Graphify et l’inventaire ERA ont été actualisés. Le lint, le contrôle des commentaires C++, les trois tests autonomes ASan/UBSan et la vérification des entrées Web ont réussi. La suite Node compte 993 réussites et 40 sauts. Rapport `/tmp/goonk-hero-specializations-quality.log`. Prochaine action, publier le lot vérifié puis valider le profil de progression Advanced Classes en jeu sur une base cohérente avec l’archive.
+
+## Candidat de progression Advanced Classes
+
+Les spécialisations WoG sont dans `b5de3cc3`, Pages `50268599602`. Le correctif parallèle des renforts a été enregistré ensuite dans `0578d4bf`. Le candidat Advanced Classes est compilé avec la base locale qui contient ces deux lots. La vérification de syntaxe des sept unités modifiées passe. Les propositions de niveau, la fiche du héros et l’état sauvegardé sont raccordés aux promotions. Le nouveau parcours Playwright prend des compétences Expert, gagne des niveaux en combat, choisit les maîtrises et recharge une sauvegarde. Validation en cours dans `/tmp/goonk-advanced-classes-compile.log` et `/tmp/goonk-advanced-classes-browser.log`.
+
+Le candidat Advanced Classes a compilé en natif et son site de test a vérifié 11 281 fichiers. Archive `d92671bd144890ce3c002ccf6e5cd95de1460340ba896ce7b95fa3a546d65591`, Wasm `28171f3788979d914713e52ef35026bf2122d3e2329778c960c5da31a29e236a`.
+
+Le parcours Playwright passe. Orrin monte du niveau 1 au niveau 5, reçoit les annonces Maître guerrier puis Grand maître guerrier, obtient Archérie Maître à 65 %, Armurerie Grand maître à 25 % de réduction et Balistique Maître à 150 % de PV supplémentaires pour les machines. Les rangs et les descriptions reviennent à l’identique après rechargement. Le témoin atteint le même niveau sans nouvelle maîtrise. Les seuils de points, classes hybrides et dépendances des maîtrises sont aussi couverts dans `EraAdvancedClassesProgressionStandalone.cpp`. Le lot couvre la progression des classes et les effets principaux de 25 compétences. Diplomatie, Noblesse et Sagesse gardent leurs effets habituels. Les autres systèmes du pack complet restent des lots distincts.
+
+Les parcours des Semaines WoG et des spécialisations repassent sur le même Wasm que les promotions, empreinte `28171f3788979d914713e52ef35026bf2122d3e2329778c960c5da31a29e236a`. Rapports `/tmp/goonk-advanced-classes-monster-weeks.log`, `/tmp/goonk-advanced-classes-specializations.log` et `/tmp/goonk-advanced-classes-browser-3.log`. Le moteur comporte le correctif des renforts de `0578d4bf`. L’exécution Pages des spécialisations seules a été remplacée par celle de ce correctif, qui reprend les mêmes spécialisations.
+
+## Vérification finale avant publication
+
+Les Semaines WoG sont publiées et vérifiées. Le run Pages `50265061172` compte six contrôles et une publication réussis. L’empreinte publique du manifeste et du Wasm correspond à `da02c37da5fe303a04052863bfb070fcd173b9aeb552d37be5cff804977313c4`.
+
+Le candidat final met à jour Graphify et l’inventaire ERA. La vérification des entrées Web, le lint et le contrôle des commentaires passent. Quatre tests C++ autonomes passent sous ASan et UBSan. La suite Node réussit 993 tests, avec 40 sauts. Playwright vérifie les trois options et le rendu des trois renforts de `0578d4bf` sur l’archive finale. Les rapports complémentaires sont `/tmp/goonk-advanced-classes-quality.log` et `/tmp/goonk-advanced-classes-reinforcements.log`. Prochaine action, publier le commit des promotions puis vérifier le dernier run Pages et le Wasm public.

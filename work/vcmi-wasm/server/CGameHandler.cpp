@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "era/EraAdvancedClassesRuntime.h"
 #include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraWarMachineFleetRuntime.h"
@@ -169,7 +170,9 @@ IGameServer & CGameHandler::gameServer() const
 void CGameHandler::levelUpHero(const CGHeroInstance * hero, SecondarySkill skill)
 {
 	era_compat::source_artifacts::forgetChoice(*this,*hero);
-	changeSecSkill(hero, skill, 1, ChangeValueMode::RELATIVE);
+	if(!era_compat::advanced_classes::promoteSkill(*this, *hero, skill))
+		changeSecSkill(hero, skill, 1, ChangeValueMode::RELATIVE);
+	era_compat::advanced_classes::updateClass(*this, *hero);
 	if(!era_compat::source_artifacts::afterLevel(*this,*hero))return;
 	expGiven(hero);
 }
@@ -205,6 +208,7 @@ void CGameHandler::levelUpHero(const CGHeroInstance * hero)
 	if (hlu.skills.size() == 0)
 	{
 		sendAndApply(hlu);
+		era_compat::advanced_classes::updateClass(*this, *hero);
 		if(!era_compat::source_artifacts::afterLevel(*this,*hero))return;
 		levelUpHero(hero);
 	}

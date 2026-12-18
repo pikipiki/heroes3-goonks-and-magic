@@ -1128,3 +1128,24 @@ Le scénario Playwright vérifie Précision chez Orrin, le vol des piquiers
 chez Serena, et le mana de départ en présence de Thorgrim et Halon. Les
 barèmes Expert des compétences ordinaires continuent de dépendre de
 leurs propres options.
+
+## Promotions d’Advanced Classes en partie classique
+
+L’option « Promotions d’Advanced Classes » ouvre la progression des classes
+Guerrier, Mage et Aventurier, ainsi que les trois classes hybrides Mage de
+guerre, Chasseur et Druide. Le nombre de points dépend des compétences
+acquises, des affinités d’origine du héros et de ses maîtrises. Le barème
+standard fixe le seuil Maître à 35 points et le seuil Grand maître à 58.
+Les hybrides s’arrêtent au rang Maître comme dans le script d’origine.
+
+Les compétences éligibles peuvent être proposées au-delà d’Expert lors
+d’une montée de niveau. La fiche du héros affiche le rang et sa valeur.
+Les rangs sont enregistrés avec la partie. Le port applique les effets
+principaux de 25 compétences, dont les dégâts à distance d’Archérie,
+les points de déplacement d’Orientation, la réduction des dégâts
+d’Armurerie et les dégâts magiques de Sorcellerie.
+
+Diplomatie, Noblesse et Sagesse conservent leurs effets habituels. Les
+recrutements après combat, les coups critiques des sorts, le système
+d’entraînement de sorts, les classes de commandant et les ensembles
+d’artefacts du pack complet restent des lots distincts.

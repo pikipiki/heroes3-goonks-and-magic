@@ -1,5 +1,6 @@
 /* Mobile presentation bridge for Heroes Goonk. Engine callbacks remain authoritative. */
 #include "StdInc.h"
+#include "../lib/era/EraAdvancedClassesHero.h"
 #include "../lib/era/EraHeroSpecializations.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/era/EraRogueAmbushState.h"
@@ -2052,7 +2053,7 @@ void publishMobileState(){
    if(!exchangeMarkerTiles.empty() && !hero->isGarrisoned())
     exchangeMarkerTiles.push_back(hero->visitablePos());
   }
-  if(heroWindow&&hero){auto & h=n["heroWindow"];h["owned"].Bool()=hero->getOwner()==p->playerID;h["name"].String()=hero->getNameTranslated();h["className"].String()=hero->getClassNameTranslated();h["level"].Integer()=hero->level;h["mana"].Integer()=hero->mana;h["manaLimit"].Integer()=hero->manaLimit();h["portrait"]=rect(Rect(heroWindow->pos.x+19,heroWindow->pos.y+19,58,64));
+  if(heroWindow&&hero){auto & h=n["heroWindow"];h["owned"].Bool()=hero->getOwner()==p->playerID;h["name"].String()=hero->getNameTranslated();h["className"].String()=era_compat::advanced_classes::classDisplayName(*hero);h["level"].Integer()=hero->level;h["mana"].Integer()=hero->mana;h["manaLimit"].Integer()=hero->manaLimit();h["portrait"]=rect(Rect(heroWindow->pos.x+19,heroWindow->pos.y+19,58,64));
    h["id"].Integer()=hero->id.getNum();
    if(h["owned"].Bool())mobileHeroWarMachines(h,*p->cb,*hero);
    h["canRebalanceSourceArtifacts"].Bool()=h["owned"].Bool()&&p->makingTurn&&!CPlayerInterface::battleInt&&!heroWindow->getPickedArtifact()&&era_compat::hasEquippedAtma(*hero);
@@ -2107,8 +2108,11 @@ void publishMobileState(){
     JsonNode entry;
     const bool warfare = id == SecondarySkill::ARTILLERY && era_compat::warfare::enabled(*p->cb);
     entry["name"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : skill->getNameTranslated();
-    entry["mastery"].String()=LIBRARY->generaltexth->levels[level-1];
+    const int advancedRank = era_compat::advanced_classes::skillRank(*hero, id);
+    entry["mastery"].String()=era_compat::advanced_classes::rankName(advancedRank);
     entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : era_bridge::enhanced_skills::description(*p->cb, id, level, skill->getDescriptionTranslated(level));
+    if(advancedRank > era_compat::advanced_classes::expert)
+     entry["description"].String()=era_compat::advanced_classes::masteryDescription(id, advancedRank);
     addHeroIcon(icons, entry["icon"], "SECSKILL", skill->getIconIndex(level - 1));
     skills.push_back(std::move(entry));
    }

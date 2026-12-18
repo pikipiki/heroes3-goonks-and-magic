@@ -1,0 +1,139 @@
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <cstddef>
+
+namespace era_compat::advanced_classes
+{
+enum ClassMask { Unassigned = 0, Warrior = 1, Mage = 2, Adventurer = 4,
+	BattleMage = Warrior | Mage, Hunter = Warrior | Adventurer, Druid = Mage | Adventurer };
+
+using Points = std::array<int, 3>;
+using Skills = std::array<int, 28>;
+
+struct SkillRule { Points points; int classMask; };
+
+inline constexpr std::array<SkillRule, 28> rules{{
+	{{3, 3, 7}, 4},
+	{{7, 2, 2}, 1},
+	{{3, 2, 6}, 4},
+	{{2, 2, 8}, 4},
+	{{2, 2, 6}, 4},
+	{{4, 2, 7}, 4},
+	{{6, 4, 3}, 1},
+	{{1, 7, 3}, 2},
+	{{4, 6, 3}, 2},
+	{{6, 3, 4}, 1},
+	{{6, 4, 3}, 1},
+	{{3, 4, 6}, 4},
+	{{4, 4, 4}, 0},
+	{{4, 2, 6}, 4},
+	{{2, 6, 3}, 2},
+	{{2, 6, 3}, 2},
+	{{2, 6, 3}, 2},
+	{{1, 7, 2}, 2},
+	{{3, 7, 3}, 2},
+	{{7, 3, 2}, 1},
+	{{6, 3, 3}, 1},
+	{{2, 3, 6}, 4},
+	{{8, 1, 1}, 1},
+	{{7, 1, 2}, 1},
+	{{4, 7, 2}, 2},
+	{{1, 8, 2}, 2},
+	{{6, 4, 3}, 1},
+	{{2, 2, 6}, 4},
+}};
+
+inline constexpr std::array<int, 3> classComponents{Warrior, Mage, Adventurer};
+inline constexpr int masterThreshold = 35;
+inline constexpr int grandmasterThreshold = 58;
+inline constexpr int expert = 3;
+inline constexpr int master = 4;
+inline constexpr int grandmaster = 5;
+
+inline constexpr std::array<std::array<int, 5>, 28> numericValues{{
+	{25, 60, 75, 75, 75}, {10, 25, 50, 65, 75}, {15, 20, 25, 30, 35},
+	{1, 2, 3, 4, 5}, {}, {}, {1, 2, 3, 4, 5},
+	{}, {6, 10, 15, 20, 30}, {1, 2, 3, 4, 5}, {50, 75, 100, 150, 200}, {50, 65, 75, 85, 100},
+	{5, 10, 15, 20, 25}, {250, 500, 750, 1000, 2000},
+	{0, 0, 0, 10, 25}, {0, 0, 0, 10, 25}, {0, 0, 0, 10, 25}, {0, 0, 0, 10, 25},
+	{2, 3, 4, 4, 5}, {1, 1, 2, 3, 4}, {50, 100, 150, 250, 500}, {20, 30, 40, 60, 75}, {10, 20, 30, 35, 40}, {5, 10, 15, 20, 25},
+	{25, 50, 75, 100, 125}, {10, 20, 30, 40, 50}, {10, 15, 20, 25, 30}, {2, 4, 6, 8, 10}
+}};
+
+inline constexpr int numericValue(std::size_t skillIndex, int rank)
+{
+	return skillIndex < numericValues.size() && rank >= 1 && rank <= grandmaster
+		? numericValues[skillIndex][rank - 1] : 0;
+}
+
+inline constexpr Points skillPoints(const Skills & skills)
+{
+	Points result{};
+	for(std::size_t index = 0; index < rules.size(); ++index)
+	{
+		const auto & rule = rules[index];
+		if(!skills[index])
+			continue;
+		for(std::size_t group = 0; group < result.size(); ++group)
+			result[group] += rule.points[group] + (rule.classMask == classComponents[group] && skills[index] >= master ? 2 : 0);
+	}
+	return result;
+}
+
+inline constexpr Points heroOffset(int heroType)
+{
+	switch(heroType)
+	{
+	case 4: return {-7, 0, 7};
+	case 9: return {5, 0, -5};
+	case 35: case 59: case 61: case 77: case 95: case 120: case 137: case 139:
+		return {6, -4, 0};
+	case 69: case 70: case 78: case 79:
+		return {2, -4, 2};
+	case 107: case 108:
+		return {1, 1, 0};
+	default: return {};
+	}
+}
+
+inline constexpr int eligibleClassMask(const Points & points)
+{
+	int result = Unassigned;
+	for(std::size_t group = 0; group < points.size(); ++group)
+		if(points[group] >= masterThreshold)
+			result |= classComponents[group];
+	return result;
+}
+
+inline constexpr int chooseClass(const Points & points, int current)
+{
+	const int eligible = eligibleClassMask(points);
+	for(const int candidate : {Druid, Hunter, BattleMage, Adventurer, Mage, Warrior})
+		if((eligible & candidate) == candidate && (current & candidate) == current)
+			return candidate;
+	return current;
+}
+
+inline constexpr int classRank(const Points & points, int chosen)
+{
+	chosen &= eligibleClassMask(points);
+	if(!chosen)
+		return 0;
+	if(chosen == BattleMage || chosen == Hunter || chosen == Druid)
+		return master;
+	for(std::size_t group = 0; group < points.size(); ++group)
+		if(chosen == classComponents[group] && points[group] >= grandmasterThreshold)
+			return grandmaster;
+	return master;
+}
+
+inline constexpr bool canPromote(const Points & points, int chosen, std::size_t skillIndex, int skillRank)
+{
+	if(skillIndex >= rules.size() || skillRank < expert)
+		return false;
+	const int required = rules[skillIndex].classMask;
+	return (!required || (required & chosen & eligibleClassMask(points))) && skillRank < classRank(points, chosen);
+}
+}

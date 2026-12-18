@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraAdvancedClassesHero.h"
 #include "../../lib/era/EraCreaturePrices.h"
 #include "../../lib/era/EraSkeletonTransformations.h"
 #include "../../lib/era/EraTransformerPreview.h"
@@ -507,7 +508,8 @@ void CLevelWindow::createSkillBox()
 		std::vector<std::shared_ptr<CSelectableComponent>> comps;
 		for(auto & skill : skillsToShow)
 		{
-			auto comp = std::make_shared<CSelectableComponent>(ComponentType::SEC_SKILL, skill, hero->getSecSkillLevel(SecondarySkill(skill))+1, CComponent::medium);
+			const int next = era_compat::advanced_classes::skillRank(*hero, skill) + 1;
+			auto comp = std::make_shared<CSelectableComponent>(ComponentType::SEC_SKILL, skill, next, CComponent::medium);
 			comp->onChoose = std::bind(&CLevelWindow::close, this);
 			comps.push_back(comp);
 		}

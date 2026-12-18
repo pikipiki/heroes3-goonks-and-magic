@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraAdvancedClassesHero.h"
 #include "CComponent.h"
 
 #include "Images.h"
@@ -203,7 +204,7 @@ size_t CComponent::getIndex() const
 		case ComponentType::MANA:
 			return 5; // for whatever reason, in H3 mana points icon is located in primary skills icons
 		case ComponentType::SEC_SKILL:
-			return data.subType.getNum() * 3 + 3 + data.value.value_or(1) - 1;
+			return data.subType.getNum() * 3 + 3 + std::clamp(data.value.value_or(1), 1, 3) - 1;
 		case ComponentType::RESOURCE:
 		case ComponentType::RESOURCE_PER_DAY:
 			return data.subType.getNum();
@@ -247,6 +248,8 @@ std::string CComponent::getDescription() const
 			if(data.subType.as<SecondarySkill>() == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb))
 				return LIBRARY->generaltexth->translate("tum-era.warfare.description");
 			const auto rank = data.value.value_or(1);
+			if(rank > era_compat::advanced_classes::expert)
+				return era_compat::advanced_classes::masteryDescription(data.subType.as<SecondarySkill>(), rank);
 			const auto text = LIBRARY->skillh->getByIndex(data.subType.getNum())->getDescriptionTranslated(rank);
 			return player && player->cb ? era_bridge::enhanced_skills::description(*player->cb, data.subType.as<SecondarySkill>(), rank, text) : text;
 		}
@@ -313,7 +316,7 @@ std::string CComponent::getSubtitle() const
 			const auto player = GAME ? GAME->interface() : nullptr;
 			const bool warfare = skill == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb);
 			const auto name = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : LIBRARY->skillh->getById(skill)->getNameTranslated();
-			return data.value ? LIBRARY->generaltexth->levels[*data.value-1] + "\n" + name : name;
+			return data.value ? era_compat::advanced_classes::rankName(*data.value) + "\n" + name : name;
 		}
 		case ComponentType::RESOURCE:
 			return std::to_string(data.value.value_or(0));
