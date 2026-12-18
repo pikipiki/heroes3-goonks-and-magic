@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../../lib/era/EraWarMachineUpgradeModel.h"
+#include "../../lib/era/EraWarMachineBalance.h"
 #include "../../lib/era/EraCreaturePrices.h"
 #include "CCastleInterface.h"
 
@@ -1082,7 +1083,7 @@ void CCastleBuildings::enterBlacksmith(BuildingID building, ArtifactID artifactI
 	}
 	auto art = artifactID.toArtifact();
 
-	int price = art->getPrice();
+	const int price = era_compat::war_machine_balance::price(*GAME->interface()->cb, *art);
 	bool possible = GAME->interface()->cb->getResourceAmount(EGameResID::GOLD) >= price;
 	if(possible)
 	{
@@ -2494,7 +2495,7 @@ CBlacksmithDialog::CBlacksmithDialog(bool possible, CreatureID creMachineID, Art
 	mobileArtifact = aid;
 	mobileCanBuy = possible;
 	mobileHero = hid;
-	mobileGoldCost = aid.toArtifact()->getPrice();
+	mobileGoldCost = era_compat::war_machine_balance::price(*GAME->interface()->cb, *aid.toArtifact());
 	const auto * hero = GAME->interface()->cb->getHero(hid);
 	const auto * town = hero ? hero->getVisitedTown() : nullptr;
 	const auto upgrade = town ? era_compat::war_machine_upgrades::offer(*GAME->interface()->cb, *town, *hero, aid)

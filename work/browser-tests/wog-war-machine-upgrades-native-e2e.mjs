@@ -39,6 +39,16 @@ const scenarios = [
   },
   { ...castle, enabled: false },
 ]
+const balanceScenarios = [
+  { ...castle, damage: [4, 6] },
+  { ...scenarios[1], battleHealth: 150 },
+  { ...scenarios[2], battleHealth: 150 },
+].map((machine) => ({
+  ...machine,
+  cost: 1000,
+  balance: true,
+  enabled: false,
+}))
 
 function fixture(machine) {
   return execFileSync('python3', [
@@ -105,6 +115,12 @@ async function startMatch({ page, machine, wait, command }) {
     (value) => goonkMobileState.wogOptions?.[36] === value,
     choice,
   )
+  const balance = Number(machine.balance === true)
+  await command(109, 34, balance)
+  await page.waitForFunction(
+    (value) => goonkMobileState.wogOptions?.[34] === value,
+    balance,
+  )
   await command(22)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
   await command(5, 0)
@@ -148,15 +164,42 @@ async function verifyBattleHealth({ page, machine, wait, command }) {
       ),
     machine.key,
   )
-  const health = await page.evaluate(
+  const stack = await page.evaluate(
     (key) =>
       goonkMobileState.battleUnits.find(
         (unit) => !unit.enemy && unit.key === key,
-      ).maximumHealth,
+      ),
     machine.key,
   )
-  assert.equal(health, machine.levelFourHealth)
-  console.log('PASS native level-four machine health', machine.name, health)
+  if (machine.damage) {
+    assert.deepEqual([stack.damageMin, stack.damageMax], machine.damage)
+  } else {
+    assert.equal(
+      stack.maximumHealth,
+      machine.battleHealth ?? machine.levelFourHealth,
+    )
+  }
+  console.log(
+    'PASS native machine stats',
+    machine.name,
+    machine.damage ?? stack.maximumHealth,
+  )
+}
+
+async function purchaseMachine(page, machine) {
+  const { blacksmith, resources } = await page.evaluate(() => goonkMobileState)
+  assert.equal(blacksmith.cost, machine.cost)
+  assert.equal(blacksmith.canBuy, true)
+  assert.equal(blacksmith.upgrade, undefined)
+  const buy = page.locator('[data-service-buy]')
+  assert.match(await buy.innerText(), new RegExp(machine.name, 'i'))
+  await buy.tap()
+  await page.waitForFunction(
+    (gold) =>
+      goonkMobileState.mode === 'town' &&
+      goonkMobileState.resources[6] === gold,
+    resources[6] - machine.cost,
+  )
 }
 
 async function verifyMachine(browser, machine) {
@@ -168,7 +211,13 @@ async function verifyMachine(browser, machine) {
     serviceWorkers: 'block',
   })
   const errors = []
+  const consoleErrors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error' && consoleErrors.length < 3) {
+      consoleErrors.push(message.text().slice(0, 300))
+    }
+  })
   const wait = (predicate) =>
     page.waitForFunction(predicate, null, { timeout: 60000 })
   const command = (...args) =>
@@ -184,21 +233,15 @@ async function verifyMachine(browser, machine) {
   try {
     await startMatch({ page, machine, wait, command })
     await openForge()
-    const { blacksmith, resources } = await page.evaluate(
-      () => goonkMobileState,
-    )
-    assert.equal(blacksmith.cost, machine.cost)
-    assert.equal(blacksmith.canBuy, true)
-    assert.equal(blacksmith.upgrade, undefined)
-    const buy = page.locator('[data-service-buy]')
-    assert.match(await buy.innerText(), new RegExp(machine.name, 'i'))
-    await buy.tap()
-    await page.waitForFunction(
-      (gold) =>
-        goonkMobileState.mode === 'town' &&
-        goonkMobileState.resources[6] === gold,
-      resources[6] - machine.cost,
-    )
+    await purchaseMachine(page, machine)
+
+    if (machine.balance) {
+      await command(0)
+      await wait(() => goonkMobileState.mode === 'map')
+      await verifyBattleHealth({ page, machine, wait, command })
+      assert.deepEqual(errors, [])
+      return
+    }
 
     if (!machine.enabled) {
       await openForge()
@@ -231,7 +274,7 @@ async function verifyMachine(browser, machine) {
         forge: current?.blacksmith,
       }
     })
-    console.error(machine.name, state)
+    console.error(machine.name, state, errors, consoleErrors)
     throw error
   } finally {
     await page.close()
@@ -240,7 +283,9 @@ async function verifyMachine(browser, machine) {
 
 const browser = await chromium.launch({ headless: true })
 try {
-  for (const machine of scenarios) await verifyMachine(browser, machine)
+  const selected =
+    process.env.CASES === 'balance' ? balanceScenarios : scenarios
+  for (const machine of selected) await verifyMachine(browser, machine)
 } finally {
   await browser.close()
 }

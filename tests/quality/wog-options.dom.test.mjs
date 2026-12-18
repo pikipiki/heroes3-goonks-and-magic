@@ -114,7 +114,7 @@ it('offers the three machine skills independently in French and English', () => 
   const expected = [
     ['Enhanced First Aid', 'Premiers secours améliorés'],
     ['Enhanced Artillery', 'Artillerie améliorée'],
-    ['Field catapults', 'Catapultes en bataille de terrain'],
+    ['Enhanced war machines II', 'Machines de guerre améliorées II'],
   ]
 
   for (const [language, column] of [

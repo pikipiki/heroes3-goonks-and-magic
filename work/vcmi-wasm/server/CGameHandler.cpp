@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
+#include "../lib/era/EraWarMachineBalance.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
 #include "../lib/era/EraCampaignExperienceWord.h"
@@ -3231,7 +3232,7 @@ bool CGameHandler::buyArtifact(ObjectInstanceID hid, ArtifactID aid)
 		COMPLAIN_RET_FALSE_IF(nullptr == art, "Invalid artifact index to buy");
 		COMPLAIN_RET_FALSE_IF(art->getWarMachine() == CreatureID::NONE, "War machine artifact required");
 		COMPLAIN_RET_FALSE_IF(hero->hasArt(aid),"Hero already has this machine!");
-		const int price = art->getPrice();
+		const int price = era_compat::war_machine_balance::price(gameInfo(), *art);
 		COMPLAIN_RET_FALSE_IF(gameInfo().getPlayerState(hero->getOwner())->resources[EGameResID::GOLD] < price, "Not enough gold!");
 
 		if(town->isWarMachineAvailable(aid))

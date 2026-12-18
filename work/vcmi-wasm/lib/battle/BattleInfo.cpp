@@ -30,6 +30,7 @@
 #include "../CStack.h"
 #include "../callback/IGameInfoCallback.h"
 #include "../era/EraWarMachineUpgradeModel.h"
+#include "../era/EraWarMachineBalance.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/building/TownFortifications.h"
 #include "../filesystem/Filesystem.h"
@@ -357,6 +358,24 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 					for(const auto limit : {BonusValueType::INDEPENDENT_MIN, BonusValueType::INDEPENDENT_MAX})
 						currentBattle->stacks.back()->addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE,
 							BonusType::STACK_HEALTH, BonusSource::OTHER, health, BonusSourceID(), BonusSubtypeID(), limit));
+				}
+				else if(machine && era_compat::war_machine_balance::enabled(*cb))
+				{
+					auto & stack = *currentBattle->stacks.back();
+					const auto * creature = cre.toCreature();
+					const auto adjustBase = [&](BonusType type, int difference, BonusSubtypeID subtype = {})
+					{
+						if(difference != 0)
+							stack.addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, type,
+								BonusSource::OTHER, difference, BonusSourceID(), subtype, BonusValueType::BASE_NUMBER));
+					};
+					if(cre == CreatureID::BALLISTA)
+					{
+						adjustBase(BonusType::CREATURE_DAMAGE, 4 - creature->getBaseDamageMin(), BonusSubtypeID(BonusCustomSubtype::creatureDamageMin));
+						adjustBase(BonusType::CREATURE_DAMAGE, 6 - creature->getBaseDamageMax(), BonusSubtypeID(BonusCustomSubtype::creatureDamageMax));
+					}
+					else
+						adjustBase(BonusType::STACK_HEALTH, 150 - creature->getBaseHitPoints());
 				}
 			}
 		}

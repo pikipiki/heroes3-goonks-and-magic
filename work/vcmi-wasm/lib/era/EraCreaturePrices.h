@@ -6,6 +6,7 @@
 #include "../gameState/CGameState.h"
 #include "../mapping/CMap.h"
 #include "../json/JsonNode.h"
+#include "EraWarMachineBalance.h"
 #include <cstdint>
 #include <limits>
 #include <stdexcept>
@@ -53,6 +54,10 @@ inline ResourceSet get(const IGameInfoCallback * cb,const Creature & creature)
         const auto & saved=row[std::to_string(resource)];
         if(!saved.isNull())result[GameResID(resource)]=word(saved);
     }
+    const auto id = creature.getId();
+    if((id == CreatureID::BALLISTA || id == CreatureID::FIRST_AID_TENT || id == CreatureID::AMMO_CART)
+        && war_machine_balance::enabled(*cb))
+        result[GameResID::GOLD] = war_machine_balance::goldCost;
     return result;
 }
 inline ResourceSet get(const IGameInfoCallback & cb,const Creature & creature)

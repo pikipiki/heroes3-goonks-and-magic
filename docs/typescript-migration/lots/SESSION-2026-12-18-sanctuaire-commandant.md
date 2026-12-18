@@ -11,3 +11,9 @@ Archive `outputs/vcmi-wasm-goonk-0.4.318-wog-commander-sanctuary-engine.tar.gz`,
 Le correctif WebKit de `6b24a3c2` vérifie le recrutement sur vingt combinaisons navigateur, taille et langue. Run Pages `50200605566`. Le run précédent `50197580098` a été remplacé après avoir dépassé le temps réservé à ce scénario sous WebKit.
 
 Prochaine action. Publier l’archive du sanctuaire sur `main`, vérifier la CI Pages et l’empreinte publique du moteur. Porter ensuite les autres règles classiques demandées. Côté commandant, il reste les statistiques et pouvoirs, le choix du type à l’embauche, les huttes, les pierres, les artefacts et la vérification des capacités. Côté compagnon, il reste les interactions entre effets et les scénarios de perte. Côté machines, il reste le retrait, les autres barèmes de l’option 55, les exemplaires multiples, les tentes qui lancent Guérison et la compétence fusionnée. L’économie reste à compléter avec la banque, l’hôtel de ville et les logements, l’autel, l’habitation mystérieuse et la guilde.
+
+## Point de reprise
+
+Le commit `7233b95e` du sanctuaire est poussé sur `origin/main`. Le run `50201279359` poursuit la qualification Pages. Le run `50200605566` a été remplacé. L’empreinte `fb6a2e35669bf80eb029af744e69041dc037fae46ffdcae87f928ab70423f1ce` reste à vérifier sur le site en ligne.
+
+Les barèmes de base de l’option 55 sont en cours de test local. L’option fixe à 1 000 pièces d’or le prix des trois machines, à 4–6 les dégâts de base de la baliste et à 150 PV la tente et le chariot en combat. Le niveau acheté par l’option 54 garde la priorité pour leurs statistiques de combat. Les sauvegardes antérieures conservent leurs barèmes grâce à la règle figée au lancement. Le build WebAssembly incrémental passe. Le paquet isolé et les scénarios de forge et de combat sont en cours. Les résurrections en combat de l’option 55 restent à traiter.

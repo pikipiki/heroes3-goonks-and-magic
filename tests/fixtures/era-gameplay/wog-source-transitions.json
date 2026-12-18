@@ -188,12 +188,13 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "7b11f16c43bcc4c769b0e3e372d41798a603c3f825881bdb5f0cac5c22e530a8",
+    "current": "96352ef7b0464c67300ad72b9d1872b846f9504fef65d89ced4f39cc78bf1900",
     "previous": [
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
       "a3578ff80caefd8155500504f6a5cab42e3a546fb0e25e5e159af942d8d37471",
-      "68ba4497874ecd473808b8a92dc725c380efdf3874c1a1a7969e96cff62d1c7d"
+      "68ba4497874ecd473808b8a92dc725c380efdf3874c1a1a7969e96cff62d1c7d",
+      "7b11f16c43bcc4c769b0e3e372d41798a603c3f825881bdb5f0cac5c22e530a8"
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
@@ -218,9 +219,10 @@
     ]
   },
   "work/vcmi-wasm/client/windows/CCastleInterface.cpp": {
-    "current": "202bc9addbacd172aa2ff11f04d29fba19a507a8d2c958a376e60d21ec8ca6bf",
+    "current": "230271592f25abb636040bb7f6d1fdd151570507e8813a1a7731fe91fbde9911",
     "previous": [
-      "35c067b21dc66c637bdc763e3341bfaba0580df329b5a943f9096355b655648d"
+      "35c067b21dc66c637bdc763e3341bfaba0580df329b5a943f9096355b655648d",
+      "202bc9addbacd172aa2ff11f04d29fba19a507a8d2c958a376e60d21ec8ca6bf"
     ]
   },
   "work/vcmi-wasm/lib/CStack.cpp": {
@@ -244,15 +246,22 @@
     ]
   },
   "work/vcmi-wasm/lib/battle/BattleInfo.cpp": {
-    "current": "25c890d99c74f309d324ccbefe796a0486c3e247ced210029814877a919b9205",
+    "current": "c2b0017352a8ff079cd6aad5df17a29f02f197496d0bdb6c8e5f3f59c1e5906f",
     "previous": [
-      "3d99a3d797227672f9b8e1a0a5ff1a156d3c77f14ab9e1c82acfe7107929cdf7"
+      "3d99a3d797227672f9b8e1a0a5ff1a156d3c77f14ab9e1c82acfe7107929cdf7",
+      "25c890d99c74f309d324ccbefe796a0486c3e247ced210029814877a919b9205"
     ]
   },
   "work/vcmi-wasm/lib/era/EraCampaignCreatureAttributes.h": {
     "current": "2b5cd77129b1107be0f3ae04611b0960f8a22a62c802170805b810e400ee4a1f",
     "previous": [
       "cf3b5d726575d956f8a38611fe9352e126bdeebcd9692409e62f75b28550c794"
+    ]
+  },
+  "work/vcmi-wasm/lib/era/EraCreaturePrices.h": {
+    "current": "db334badb0afc73ab6ae45d89169e86f347820e806834208964ff6cd93a0ed70",
+    "previous": [
+      "fc92525c8ee24bcce68aab8e522b038d3a100e96bd9ea6837b9e0929f94ccf1f"
     ]
   },
   "work/vcmi-wasm/lib/era/EraFieldCatapult.h": {
@@ -327,11 +336,12 @@
     ]
   },
   "work/vcmi-wasm/server/CGameHandler.cpp": {
-    "current": "20d42f5da7070daf22a240aa1babb26aa04721a82ea0b464911d98801c04cf8d",
+    "current": "921f0b678511864b16ef2a387ccc8fefcc35ee2fe52522e9e4df35a2a65a788a",
     "previous": [
       "0bb74a7a6d81d9f0321f0501e33c035af0721da51465fec0c3aa95f6b79d4476",
       "34dc87d41edef67e92b6ae181359d3f3a7c2e44ff2db71cf4d763cf98bdbdc51",
-      "4a4a975503f69c9428a9373744f083c8a374ee78dd3afdbc9ff464eb690dbc47"
+      "4a4a975503f69c9428a9373744f083c8a374ee78dd3afdbc9ff464eb690dbc47",
+      "20d42f5da7070daf22a240aa1babb26aa04721a82ea0b464911d98801c04cf8d"
     ]
   },
   "work/vcmi-wasm/server/battles/BattleActionProcessor.cpp": {
@@ -347,12 +357,13 @@
     ]
   },
   "work/vcmi-wasm/server/era/EraMapRulesRuntime.h": {
-    "current": "74f733408a62dfbf5c5deb75eacb7b69eb5074976c954f49a8fa50543b304013",
+    "current": "0f6da445b3d1485ecc948bcecdf600ddfd77754048258aa692a654bdbc67e17c",
     "previous": [
       "c5d5706fcddf9312e543ed82bd535128797a145cfc977953aa4bb84a3bacd922",
       "0442173a68373a290b31e72c36019cd79bb58c26642c7968715891a840136f82",
       "8c901ee1bfcfd32b6476be4f0659d01ea6f0a1451bfd23c6b53e30a440eca299",
-      "fd53b3b06dca1f65584031bd874eeab0e3dd85bb05bb20415ad0f760e0bd58f7"
+      "fd53b3b06dca1f65584031bd874eeab0e3dd85bb05bb20415ad0f760e0bd58f7",
+      "74f733408a62dfbf5c5deb75eacb7b69eb5074976c954f49a8fa50543b304013"
     ]
   },
   "work/vcmi-wasm/server/processors/NewTurnProcessor.cpp": {
