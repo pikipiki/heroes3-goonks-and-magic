@@ -4,6 +4,7 @@ import {
   paintProgressionArtifacts,
 } from '../../web/progression-choices.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { setLanguage } from '../../web/i18n.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language
@@ -94,6 +95,16 @@ it('uses the commander career title and native dialog commands without purchase 
   expect(root.querySelector('.career-effects').textContent).toContain(
     'Improves with kills · Damage',
   )
+  setLanguage('fr')
+  expect(root.querySelector('h2').textContent).toBe('Carrière du commandant')
+  expect(root.querySelector('[data-progression-choice]').textContent).toContain(
+    'Combattant',
+  )
+  expect(root.querySelector('.career-effects').textContent).toContain(
+    'Défense -30 %',
+  )
+  setLanguage('en')
+  expect(root.querySelector('.progression-summary').textContent).toBe('Fighter')
   root.querySelector('[data-progression-confirm]').click()
   expect(command).toHaveBeenLastCalledWith(99, 0, 7)
   root.querySelector('header [data-progression-cancel]').click()
@@ -169,6 +180,7 @@ it('removes the previous dialog and its handlers across independently keyed quer
     command: (...args) => commands.push(args),
   })
   progression.update(sampleProgressionState)
+  window.dispatchEvent(new Event('goonk-language'))
   const panel = root.querySelector('.progression-choices')
   localeSession.language = 'en'
   progression.update({

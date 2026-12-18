@@ -28,3 +28,11 @@ La colonne du prochain palier affiche les nouveaux totaux des seuls effets qui c
 Moteur `4858c50edc5b55bdd6cf1554c1fac3235f2df878484b491029e939e5514a5ca2` dans `outputs/vcmi-wasm-goonk-0.4.322-wog-bonus-details-engine.tar.gz`. Le nouveau code natif passe clang-format et clang-tidy avec les en-têtes Emscripten. Cppcheck passe les quatre scénarios autonomes ERA. Son analyse complète du pont client s’arrête dans les macros JavaScript et celle des inclusions isolées s’arrête dans les macros Boost. La compilation native du pont et le démarrage du paquet vérifient son intégration.
 
 Les huit parcours Playwright du paquet final sont verts en français et en anglais sur Chromium et WebKit. Les 1 529 tests Vitest gardent les quatre mesures à 100 % sur 255 modules après la clarification des paliers. Le contrôle final WebKit en français, le lint et la mise à jour Graphify sont terminés. Le résultat de publication doit être confirmé dans le [workflow GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/workflows/pages.yml).
+
+## Changement de langue en cours de partie
+
+Les ouvertures séparées en français et anglais étaient correctes. L’audit du changement de langue a révélé que le traducteur automatique laissait l’ancien titre d’ensemble et plusieurs libellés de carrière. Le workflow `50373765381` a été annulé avant la publication. Le pont Web redessine désormais ces deux écrans au changement de langue. Le titre et la consigne de carrière, les noms de spécialisation et les pièces de classe correspondent aux deux catalogues natifs. Le changement de langue conserve la carrière sélectionnée et le moteur WebAssembly demeure celui vérifié pour ce lot.
+
+Avant de publier, rejouer les deux parcours avec un changement français–anglais ou anglais–français, vérifier les catalogues natifs sous Vitest, puis contrôler le site public après le push.
+
+Après correction, les huit parcours Playwright changent de langue pendant l’affichage du panneau, puis retrouvent la sélection. Les 1 531 tests Vitest passent avec 100 % sur les quatre mesures pour 256 modules. Les dix contrôles ciblés des preuves WoG et le lint passent également. Le workflow annulé ne comporte aucune étape de déploiement exécutée et le site servait encore le moteur de référence après l’annulation.

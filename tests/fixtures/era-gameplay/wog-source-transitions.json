@@ -271,11 +271,12 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "391d9342729aefdb31aaeea0eae15e3ec7885606c4a43eeb8b754cb3b9360122",
+    "current": "95ae237a7ed15b6cd3051a87e3c3d4c9f555ed2f2b9f1ff7545c3e8c6d02abe9",
     "previous": [
       "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
       "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d",
-      "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836"
+      "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836",
+      "391d9342729aefdb31aaeea0eae15e3ec7885606c4a43eeb8b754cb3b9360122"
     ]
   },
   "web/mobile.mjs": {

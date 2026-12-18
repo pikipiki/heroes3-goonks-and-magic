@@ -1,4 +1,5 @@
 import { expect, it, vi } from 'vitest'
+import { setLanguage } from '../../web/i18n.mjs'
 import {
   armyState,
   mountEquipment,
@@ -39,7 +40,13 @@ it('shows set effects and the next threshold, then returns to equipment if no se
   expect(card.textContent).toContain('Puissance +3')
   expect(card.textContent).toContain('Nouveaux totaux à 4 pièces')
   expect(card.textContent).toContain('chance de critique magique +5')
+  setLanguage('en')
+  expect(view.panel.dataset.inventory).toBe('sets')
+  expect(view.panel.querySelector('.artifact-set-card').textContent).toContain(
+    'Changed totals at 4 pieces',
+  )
   view.equipment.update(armyState([], { artifactSets: [] }))
+  setLanguage('fr')
   expect(view.panel.dataset.inventory).toBe('worn')
 })
 

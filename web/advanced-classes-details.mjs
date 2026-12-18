@@ -1,4 +1,5 @@
 import { escapeUI } from './ui/primitives.mjs'
+import { artifactPieceName } from './advanced-classes-locales.mjs'
 
 const setNames = {
   dragon: ["Dragon's Fire", 'Feu du dragon'],
@@ -245,7 +246,7 @@ function setCard(set, language) {
           : french
             ? 'À trouver'
             : 'Missing'
-      return `<li>${escapeUI(piece.name)} <span class="artifact-set-card__status">${status}</span></li>`
+      return `<li>${escapeUI(artifactPieceName(piece.name, french))} <span class="artifact-set-card__status">${status}</span></li>`
     })
     .join('')
   const activeEffects = set.active ?? []
@@ -263,7 +264,7 @@ function setCard(set, language) {
   const next = changedEffects.length
     ? `<section><h4>${french ? `Nouveaux totaux à ${set.nextCount} pièces` : `Changed totals at ${set.nextCount} pieces`}</h4>${effectList(changedEffects, language)}</section>`
     : ''
-  return `<article class="artifact-set-card">
+  return `<article class="artifact-set-card" translate="no">
    <h3 class="ui-card-title">${heading}</h3>
    <details><summary>${french ? `${set.equipped}/${set.pieces.length} pièces équipées` : `${set.equipped}/${set.pieces.length} equipped`}</summary><ul>${pieces}</ul></details>
    <div class="artifact-set-card__tiers">

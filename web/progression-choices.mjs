@@ -3,6 +3,7 @@ import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage,translate} from './i18n.mjs';
 import {plainGameText} from './game-text.mjs';
 import {careerEffectsMarkup} from './advanced-classes-details.mjs';
+import {careerChoiceName,commanderCareerCopy} from './advanced-classes-locales.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(a,b)=>getLanguage()==='fr'?b:a;
 if(typeof document!=='undefined'){const s=document.createElement('link');s.rel='stylesheet';s.href=new URL('./progression.css',import.meta.url).href;document.head.append(s);}
@@ -15,19 +16,22 @@ function buildProgressionShell(panel, data) {
  const familyField = families.length ? `<label class="progression-family">${tr('Goonk family','Famille de Goonks')}<select data-progression-family>${families.map(([familyId,name])=>`<option value="${familyId}">${esc(name)}</option>`).join('')}</select></label>` : '';
  const rules = plainGameText((data.lines || []).filter(line => line !== 'or').join('\n'));
  const career = data.progression === 'commander-career';
- const introduction = career ? `<p>${esc(rules)}</p>` : `<details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(rules)}</p></details>`;
+ const copy = commanderCareerCopy(getLanguage()==='fr');
+ const introduction = career ? `<p>${esc(copy.prompt)}</p>` : `<details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(rules)}</p></details>`;
  const confirm = career ? tr('Confirm specialization','Valider la spécialisation') : tr('Confirm purchase','Confirmer l’achat');
  const cancel = career ? '' : `<button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button>`;
  panel.dataset.progressionKind = data.progression;
- const title = career ? data.title : data.visitedObject || data.title;
+ const title = career ? copy.title : data.visitedObject || data.title;
  renderMarkup(panel, `${screenHeaderMarkup({title,titleId:'progression-title',closeAttributes:career?'data-progression-cancel':''})}<div class="progression-scroll">${introduction}${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${confirm}</button>${cancel}</footer>`);
+ if(career)panel.setAttribute('translate','no');
+ else panel.removeAttribute('translate');
 }
 
 function renderFamilyOffers(panel, choices, family) {
  const offers = choices.map((choice, index) => {
   const hasFamily = Number.isInteger(choice.familyId);
   if (hasFamily && choice.familyId !== family) return '';
-  const label = hasFamily ? choice.label.split('\n').slice(1).join('\n') : choice.label;
+  const label = hasFamily ? choice.label.split('\n').slice(1).join('\n') : careerChoiceName(choice,getLanguage()==='fr');
   const icon = Number.isInteger(choice.icon) ? `<canvas width="64" height="64" data-progression-icon="${choice.icon}" aria-hidden="true"></canvas>` : '';
   return `<button type="button" data-progression-choice="${index}" class="progression-offer">${icon}<span>${esc(label)}</span>${careerEffectsMarkup(choice.career,getLanguage()==='fr')}<strong class="progression-choice-status"></strong></button>`;
  }).join('');
@@ -46,7 +50,8 @@ function patchProgression(panel, data, family, requested, selected) {
   if (label.textContent !== value) label.textContent = value;
  }
  const summary = panel.querySelector('.progression-summary');
- const label = requested !== null ? tr('Selecting…','Sélection…') : choice ? translate(choice.label) : tr('Choose an improvement.','Choisis une amélioration.');
+ const choiceName = choice && (data.progression==='commander-career' ? careerChoiceName(choice,getLanguage()==='fr') : translate(choice.label));
+ const label = requested !== null ? tr('Selecting…','Sélection…') : choiceName || tr('Choose an improvement.','Choisis une amélioration.');
  if (summary.textContent !== label) summary.textContent = label;
  panel.querySelector('[data-progression-confirm]').disabled = requested !== null || !choice || Number.isInteger(choice.familyId) && choice.familyId !== family;
 }
@@ -104,6 +109,12 @@ export function createProgressionChoices({root, command}) {
   identity = signature = '';
   requested = null;
  }
+ window.addEventListener('goonk-language',()=>{
+  if(!panel?.isConnected||data.progression!=='commander-career')return;
+  buildProgressionShell(panel,data);
+  renderFamilyOffers(panel,data.choices,family);
+  patch();
+ });
  return {
   update(next) {
    data = next.mode === 'dialog' && next.dialogPresentation?.progression ? next.dialogPresentation : null;

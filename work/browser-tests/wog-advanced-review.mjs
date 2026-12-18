@@ -48,6 +48,24 @@ export async function captureDetails(page, output, screen) {
   }
 }
 
+async function verifyLanguageSwitch(page, labels) {
+  const setLocale = (locale) =>
+    page.evaluate(async (language) => {
+      const { setLanguage } = await import(
+        new URL('./web/i18n.mjs', location.href)
+      )
+      setLanguage(language)
+    }, locale)
+
+  const alternate = detailLanguage === 'fr' ? 'en' : 'fr'
+  await setLocale(alternate)
+  for (const [selector, english, french] of labels) {
+    const text = alternate === 'fr' ? french : english
+    await page.locator(selector).filter({ hasText: text }).first().waitFor()
+  }
+  await setLocale(detailLanguage)
+}
+
 export async function reviewCommanderChoice(page, output) {
   if (!detailBaseline && output) {
     assert.match(
@@ -62,6 +80,12 @@ export async function reviewCommanderChoice(page, output) {
     assert.match(await fighter.innerText(), /1 in 3|1 chance sur 3/)
   }
   await captureDetails(page, output, 'commander-career')
+  if (!detailBaseline && output)
+    await verifyLanguageSwitch(page, [
+      ['#progression-title', 'Commander career', 'Carrière du commandant'],
+      ['[data-progression-choice="0"]', 'Fighter', 'Combattant'],
+      ['.career-effects', 'Starting profile', 'Profil de départ'],
+    ])
   await page.setViewportSize({ width: 932, height: 430 })
   await page.locator('[data-progression-choice="8"]').tap()
   await page.setViewportSize({ width: 390, height: 844 })
@@ -89,6 +113,10 @@ export async function reviewArtifactSets(page, output) {
   await dragon.getByText(/^(In backpack|Dans le sac)$/).waitFor()
   await disclosure.tap()
   await captureDetails(page, output, 'artifact-sets')
+  await verifyLanguageSwitch(page, [
+    ['.artifact-set-card h3', "Dragon's Fire", 'Feu du dragon'],
+    ['.artifact-set-card__tiers h4', 'Current bonuses', 'Bonus actuels'],
+  ])
   await page.locator('.ui-hero-section-field [role=combobox]').tap()
   await page
     .getByRole('option', {
