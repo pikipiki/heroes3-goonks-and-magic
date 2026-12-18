@@ -1872,6 +1872,24 @@ void BattleActionProcessor::handleAfterAttackCasting(const CBattleInfoCallback &
 	if(!attacker->alive() || !defender->alive()) // can be already dead
 		return;
 
+	if (ranged && attacker->alive() && defender->alive() && era_compat::war_machines::isFireballCatapult(*attacker))
+	{
+		const auto * hero = battle.battleGetFightingHero(attacker->unitSide());
+		if (hero)
+		{
+			const auto * spell = SpellID(SpellID::FIREBALL).toSpell();
+			const auto mastery = hero->getSecSkillLevel(SecondarySkill::BALLISTICS);
+			spells::AbilityCaster caster(attacker, mastery);
+			spells::BattleCast cast(&battle, &caster, spells::Mode::PASSIVE, spell);
+			cast.setSpellLevel(mastery);
+			cast.setEffectPower(3);
+			spells::Target target;
+			target.emplace_back(defender->getPosition());
+			const auto mechanics = spell->battleMechanics(&cast);
+			if (mechanics->isReceptive(defender) && mechanics->canBeCastAt(target))
+				cast.cast(gameHandler->spellcastEnvironment(), target);
+		}
+	}
 	attackCasting(battle, ranged, BonusType::SPELL_AFTER_ATTACK, attacker, defender,AttackCastFilter::NativeOnly);
 	processBattleEventTriggers(battle, CombatEventType::AFTER_ATTACK, attacker, defender);
 	processBattleEventTriggers(battle, CombatEventType::AFTER_ATTACKED, defender, attacker);
@@ -2041,7 +2059,8 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 					hero->getSecSkillLevel(SecondarySkill::ARTILLERY),
 					era_compat::war_machine_upgrades::level(*hero, ArtifactID::BALLISTA));
 		}
-		if(bat.shot() && !secondary && era_compat::war_machines::isFieldCatapult(*attackerState))
+		if (bat.shot() && !secondary && era_compat::war_machines::isFieldCatapult(*attackerState)
+			&& !era_compat::war_machines::isFireballCatapult(*attackerState))
 		{
 			const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());
 			const auto chance = hero ? era_bridge::war_machine_skills::fieldCatapultCriticalChance(

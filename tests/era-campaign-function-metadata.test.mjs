@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 import {compileErm} from '../scripts/era-bridge/campaigns/parser.mjs';
 import {mergePrograms,sha256} from '../scripts/era-bridge/campaigns/importer.mjs';
 import {functionMetadataFixture} from '../work/browser-tests/wog-era3-function-metadata-cases.mjs';
@@ -29,7 +29,7 @@ test('mixed ERA3 v4 and v5 imports preserve the metadata requirement',()=>{
 test('native metadata keeps each saved call frame and its syntax flags',()=>{
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/era3-function-metadata-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.codec.exitCode,0);assert.equal(proof.codec.addressSanitizer,true);assert.equal(proof.codec.undefinedBehaviorSanitizer,true);
  assert.equal(proof.oldReaderControl.v4Accepted,true);assert.equal(proof.oldReaderControl.v5RejectedBeforeScriptExecution,true);
  assert.equal(proof.legacyAst.byteIdenticalLegacyAst,true);assert.equal(proof.legacyAst.checked,133);

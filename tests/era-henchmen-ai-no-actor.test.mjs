@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 
 test('AI companions accrue source rewards without a deployed actor, including before first selection',()=>{
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/henchmen-ai-no-actor-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
- for(const [file,sha] of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.nativeBuild.exitCode,0);assert.deepEqual(proof.sourceAudit.mismatches,[]);
  for(const report of Object.values(proof.reports)){
   assert.equal(report.passed,true);assert.deepEqual(report.errors,[]);assert.equal(report.engineSha256,proof.engineSha256);

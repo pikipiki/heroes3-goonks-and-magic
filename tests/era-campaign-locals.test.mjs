@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import {compileErm} from '../scripts/era-bridge/campaigns/parser.mjs';
 
 test('ERM2 scalar locals allocate source x/y pools and reset at each trigger',()=>{
@@ -63,10 +64,9 @@ test('original Advanced Classes class lookup keeps source locals and dynamic her
 
 test('native class lookup proof covers original priority and scoped names without admitting promotions',async()=>{
  const fs=await import('node:fs');
- const {createHash}=await import('node:crypto');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/advanced-class-identity-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.advancedClassesProfileAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const report of Object.values(proof.reports)){
   assert.equal(report.passed,true);assert.deepEqual(report.errors,[]);assert.equal(report.engineSha256,proof.engineSha256);
   const result=report.scenarios[0];assert.equal(result.cases.length,16);

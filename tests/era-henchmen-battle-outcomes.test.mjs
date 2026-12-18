@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
 
 test('native retreat rewards follow the source campaign-transfer gate and survive the hero pool',()=>{
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/henchmen-battle-outcomes-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.nativeBuild.exitCode,0);assert.equal(proof.nativeBuild.warMachinesAdmitted,false);
  assert.equal(proof.source.noWinnerOrDrawGuard,true);assert.equal(proof.source.zeroGainExitOnlyWithCampaignTransfer,true);
  for(const report of Object.values(proof.reports)){

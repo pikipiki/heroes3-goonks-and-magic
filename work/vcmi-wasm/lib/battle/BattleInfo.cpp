@@ -402,7 +402,9 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 		}
 	}
 
-	if(!town && layout.tacticsAllowed && era_compat::map_rules::state(*cb)["rules"]["55"].Bool())
+	const bool standardFieldCatapult = era_compat::map_rules::state(*cb)["rules"]["55"].Bool();
+	const bool fireballFieldCatapult = !standardFieldCatapult && era_compat::war_machine_upgrades::enabled(*cb);
+	if (!town && layout.tacticsAllowed && (standardFieldCatapult || fireballFieldCatapult))
 	{
 		for(const auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
 		{
@@ -413,8 +415,24 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 				continue;
 
 			currentBattle->generateNewStack(currentBattle->nextUnitId(),
-				CStackBasicDescriptor(CreatureID::CATAPULT, rank), side, SlotID::WAR_MACHINES_SLOT, position);
+				CStackBasicDescriptor(CreatureID::CATAPULT, fireballFieldCatapult ? 1 : rank),
+				side, SlotID::WAR_MACHINES_SLOT, position);
 			auto & stack = *currentBattle->stacks.back();
+			if (fireballFieldCatapult)
+			{
+				const auto addFixedBonus = [&](BonusType type, int amount, BonusSubtypeID subtype = BonusSubtypeID())
+				{
+					for (const auto limit : {BonusValueType::INDEPENDENT_MIN, BonusValueType::INDEPENDENT_MAX})
+						stack.addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, type, BonusSource::OTHER,
+							amount, era_compat::war_machines::fireballCatapultSource(), subtype, limit));
+				};
+				addFixedBonus(BonusType::CREATURE_DAMAGE, 5, BonusSubtypeID(BonusCustomSubtype::creatureDamageMin));
+				addFixedBonus(BonusType::CREATURE_DAMAGE, 200, BonusSubtypeID(BonusCustomSubtype::creatureDamageMax));
+				addFixedBonus(BonusType::STACK_HEALTH, 500 + static_cast<int>(hero->level) * 50 + rank * rank * 50);
+				addFixedBonus(BonusType::SHOTS, 1 << rank);
+				continue;
+			}
+
 			const auto add = [&stack](BonusType type, int value, BonusSubtypeID subtype = BonusSubtypeID())
 			{
 				stack.addNewBonus(std::make_shared<Bonus>(BonusDuration::ONE_BATTLE, type, BonusSource::SECONDARY_SKILL,

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import crypto from 'node:crypto';
 import {compileErm, tokenizeErm} from '../scripts/era-bridge/campaigns/parser.mjs';
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -96,7 +97,7 @@ test('native Advanced Classes calculation proof stays bounded and source-bound',
  assert.equal(proof.activation,false);
  assert.equal(proof.completeRules,false);
  assert.equal(proof.advancedClassesProfileAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(hash(fs.readFileSync(file)),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  for(const report of Object.values(proof.reports)){
   assert.equal(report.passed,true);assert.equal(report.engineSha256,proof.engineSha256);assert.deepEqual(report.errors,[]);
  }

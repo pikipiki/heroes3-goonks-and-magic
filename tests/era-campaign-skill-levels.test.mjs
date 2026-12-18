@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import fs from 'node:fs';
 import {compileAdvancedClassSkillLevels} from '../scripts/era-bridge/gameplay/advanced-class-skill-levels.mjs';
 import {advancedCoreFixture} from '../work/browser-tests/wog-advanced-core-cases.mjs';
@@ -38,10 +39,9 @@ test('integer bounds select contract v3 while earlier programs retain their cont
 });
 
 test('grouped native proof keeps skill routing bounded and validates prior original calculations',async()=>{
- const {createHash}=await import('node:crypto');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/advanced-class-skill-levels-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.advancedClassesProfileAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.codec.sourceAstVersion,4);assert.equal(proof.oldReaderControl.v3RejectedBeforeScriptExecution,true);
  for(const report of Object.values(proof.reports)){
   assert.equal(report.passed,true);assert.deepEqual(report.errors,[]);assert.equal(report.engineSha256,proof.engineSha256);

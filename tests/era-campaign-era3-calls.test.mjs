@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
 import {compileErm} from '../scripts/era-bridge/campaigns/parser.mjs';
 import {mergeNativeInitializers} from '../scripts/era-bridge/campaigns/native-compiler.mjs';
 import {advancedCoreFixture} from '../work/browser-tests/wog-advanced-core-cases.mjs';
@@ -41,10 +43,9 @@ test('generic imports preserve the dialect and structured jumps instead of relab
 });
 
 test('native ERA3 numeric call proof preserves legacy calls and pending frames',async()=>{
- const fs=await import('node:fs');const {createHash}=await import('node:crypto');
  const proof=JSON.parse(fs.readFileSync('scripts/era-bridge/gameplay/era3-numeric-calls-native-validation.json'));
  assert.equal(proof.activation,false);assert.equal(proof.completeRules,false);assert.equal(proof.profilesAdmitted,false);
- for(const [file,sha]of Object.entries(proof.sourceBindings))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
+ assertNativeSourceBindings(proof.sourceBindings);
  assert.equal(proof.oldReaderControl.v4RejectedBeforeScriptExecution,true);
  assert.equal(proof.legacyConventionBefore.scenarios[0].text,proof.legacyConventionAfter.scenarios[0].text);
  for(const report of Object.values(proof.reports)){

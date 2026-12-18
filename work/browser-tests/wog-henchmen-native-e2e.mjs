@@ -195,6 +195,9 @@ if adventure=='townless':
  objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
  enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  enemyTown['options']['buildings']={'allOf':['core:villageHall','core:fort'], 'noneOf':['core:tavern']}
+if adventure=='fireball-catapult':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'experience':100000,'army':[{'type':'core:pikeman','amount':200}],'secondarySkills':{'core:ballistics':'expert'}})
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -656,6 +659,14 @@ try{
  if(process.env.CASES==='army-growth'){
   const {runArmyGrowth}=await import('./wog-map-army-growth-cases.mjs');
   await runArmyGrowth({boot,sheet,state,command,wait,approachEnemy,resolve,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:940})});
+ }
+ if (process.env.CASES === 'fireball-catapult') {
+  const { testFireballCatapult } = await import('./wog-fireball-catapult-cases.mjs');
+  await testFireballCatapult({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'henchman-magic') {
+  const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
+  await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});
  }
  if(process.env.CASES==='battle-outcomes'){
   const {runBattleOutcomes}=await import('./wog-henchmen-battle-outcomes-cases.mjs');

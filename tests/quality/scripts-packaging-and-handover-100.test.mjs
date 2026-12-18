@@ -131,13 +131,13 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   expect(logSpy).toHaveBeenCalled()
 
   nodeFs.mkdirSync(path.join(tmp, 'outputs'), { recursive: true })
-  nodeFs.writeFileSync(
-    path.join(
-      tmp,
-      'outputs/vcmi-wasm-goonk-0.4.318-wog-war-machine-stats-engine.tar.gz',
-    ),
-    'tar-bytes',
+  const preparer = nodeFs.readFileSync(
+    path.join(repoRoot, 'scripts/prepare-web.mjs'),
+    'utf8',
   )
+  const archive = preparer.match(/const archive='(outputs\/[^']+)'/)?.[1]
+  expect(archive).toBeDefined()
+  nodeFs.writeFileSync(path.join(tmp, archive), 'tar-bytes')
   nodeFs.mkdirSync(path.join(tmp, 'game-data'), { recursive: true })
   nodeFs.writeFileSync(path.join(tmp, 'game-data/manifest.json'), '{}')
   nodeFs.mkdirSync(path.join(tmp, 'mod/goonk'), { recursive: true })
