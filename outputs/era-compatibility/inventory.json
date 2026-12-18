@@ -138198,15 +138198,15 @@
       "implementation": [
         {
           "file": "work/vcmi-wasm/lib/ExtraOptionsInfo.h",
-          "sha256": "90d026318d9f43189507875b68f3d2124f7e745713c172fb5ea9887a9638bf80"
+          "sha256": "598c798f8d4e05de2fe73796908e73b32b349a65fde81ab4f8d76f937b0593f3"
         },
         {
           "file": "work/vcmi-wasm/lib/era/EraWogOptions.h",
-          "sha256": "6eaa4ea7c5dc1077de800d9d3bdef1c12cc767776751c763a5a6cea269ed1d6c"
+          "sha256": "2d7b8bdb35e426e6199e31f13eded1cd474b101c1483b8ade373fd4021f61a9a"
         },
         {
           "file": "web/wog-options.mjs",
-          "sha256": "0c281d84320ee0fc653681c30624976b3eeb42b2d429a55381db262e0741a22f"
+          "sha256": "7099e19f45c4740905626bc3d7737252d9554ea93055eb711dee1c50cd46288c"
         }
       ],
       "evidence": [

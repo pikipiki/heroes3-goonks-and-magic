@@ -37,6 +37,7 @@ public:
 	std::optional<era_bridge::enhanced_commander::Type> enhancedType() const;
 	void refreshEnhancedStats();
 	void initializeEnhancedCommander();
+	void recruitAs(CreatureID creature);
 	std::vector<std::shared_ptr<Bonus>> abilityBonuses(int ability) const;
 	std::optional<MetaString> enhancedSkillDescription(int skill, int rank) const;
 

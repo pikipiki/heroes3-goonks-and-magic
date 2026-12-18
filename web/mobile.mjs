@@ -244,7 +244,7 @@ function mount(){
   else if(m==='dialog'&&state.dialogKind==='commander-level-up'){
    items=[btn(fr?'✓ Valider la compétence':'✓ Confirm skill','accept',true),btn('＋ Zoom','zoom-in'),btn('− Zoom','zoom-out')];
   }
-  else if(m==='town')items=[[fr?'Recrutement':'Recruitment hall','town-fort','hall'],[fr?'Armées':'Armies','army','armies'],[fr?'Construire':'Build','build','build'],[fr?'Recruter des héros':'Recruit heroes','recruit-heroes','heroes'],[fr?'Guilde des mages':'Mage guild','town-guild','guild'],[fr?'Marché':'Marketplace','town-market','market']].map(([label,ui,icon])=>`<button data-ui="${ui}" class="town-action"><img class="town-action-icon" src="${townActionIcon(icon)}" width="28" height="28" alt=""><span>${label}</span></button>`);
+  else if(m==='town')items=[[fr?'Recrutement':'Recruitment hall','town-fort','hall'],[fr?'Armées':'Armies','army','armies'],[fr?'Construire':'Build','build','build'],[fr?'Recruter des héros':'Recruit heroes','recruit-heroes','heroes'],[fr?'Guilde des mages':'Mage guild','town-guild','guild'],[fr?'Marché':'Marketplace','town-market','market'],...(state.townCommanderRecruitment?[[fr?'Engager un commandant':'Hire a commander','hire-commander','heroes']]:[])].map(([label,ui,icon])=>`<button data-ui="${ui}" class="town-action"><img class="town-action-icon" src="${townActionIcon(icon)}" width="28" height="28" alt=""><span>${label}</span></button>`);
   else if(m==='battle'&&cap.tactics)items=[btn(fr?'✓ Placer':'✓ Place','target',true,!selectedPoint||!cap.move),btn(fr?'⚔ Combattre':'⚔ Fight','end-tactics',false,!cap.endTactics),btn(fr?'Troupes':'Army','tactic-units',false,!cap.endTactics),btn(fr?'Suivante':'Next','next-tactics',false,!cap.endTactics)];
   else if(m==='battle'){
    const action=contextualBattleAction(state,selectedPoint);
@@ -633,6 +633,7 @@ function mount(){
   }
   if(ui==='town-blacksmith'){const b=state.buildings?.find(b=>b.built&&String(b.key).split(':').at(-1)==='blacksmith');if(b)command(39,b.id);return;}
   if(ui==='town-fort'){command(54);return;}
+  if(ui==='hire-commander'){command(123);return;}
   if(ui==='town-guild'||ui==='town-market'){const matches=ui==='town-guild'?['mageGuild1','mageGuild2','mageGuild3','mageGuild4','mageGuild5']:['marketplace'];const building=(state.buildings||[]).filter(b=>b.built&&matches.includes(String(b.key).split(':').at(-1))).at(-1);if(building)command(39,building.id);else notify('Build this structure first.');return;}
   if(ui==='recruit-heroes'){
    const tavern=state.buildings?.find(b=>String(b.key).split(':').at(-1)==='tavern');

@@ -1,6 +1,8 @@
 {
   "tum-era.castle.dwellingGrowth": "Amélioration du logement",
   "tum-era.commander.hut.offer": "Veux-tu que la sorcière instruise ton commandant ?",
+  "tum-era.commander.recruitment.offer": "{Engager un commandant}\nChoisis un commandant pour %d pièces d’or. La nouvelle classe conserve l’expérience, les compétences apprises et l’équipement du commandant.",
+  "tum-era.commander.recruitment.insufficientGold": "Engager un commandant coûte %d pièces d’or.",
   "tum-era.commander.powerStone.reward": "La pierre de pouvoir révèle une nouvelle leçon à ton commandant.",
   "tum-era.commander.powerStone.mastered": "Ton commandant maîtrise déjà les leçons de cette pierre de pouvoir.",
   "tum-era.commander.ability.block": "30 % de chances de bloquer tous les dégâts d’une attaque physique.",

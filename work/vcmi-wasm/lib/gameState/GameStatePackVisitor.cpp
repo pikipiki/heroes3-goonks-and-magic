@@ -109,7 +109,13 @@ void GameStatePackVisitor::visitSetSecSkill(SetSecSkill & pack)
 
 void GameStatePackVisitor::visitSetCommanderProperty(SetCommanderProperty & pack)
 {
-	const auto & commander = gs.getHero(pack.heroid)->getCommander();
+	auto * hero = gs.getHero(pack.heroid);
+	if(pack.which == SetCommanderProperty::RECRUIT_CLASS)
+	{
+		hero->recruitCommander(CreatureID(pack.additionalInfo));
+		return;
+	}
+	const auto & commander = hero->getCommander();
 	assert (commander);
 
 	switch (pack.which)
@@ -134,6 +140,8 @@ void GameStatePackVisitor::visitSetCommanderProperty(SetCommanderProperty & pack
 		case SetCommanderProperty::EXPERIENCE:
 			commander->giveTotalStackExperience(pack.amount);
 			commander->nodeHasChanged();
+			break;
+		case SetCommanderProperty::RECRUIT_CLASS:
 			break;
 	}
 }

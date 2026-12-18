@@ -47,6 +47,7 @@ public:
     virtual void visitHenchmanChange(HenchmanChange & pack) {}
     virtual void visitHenchmanAction(HenchmanAction & pack) {}
     virtual void visitWarMachineParticipation(WarMachineParticipation & pack) {}
+    virtual void visitRecruitCommander(RecruitCommander & pack) {}
     virtual void visitEraGameplayChange(EraGameplayChange & pack) {}
     virtual void visitTemporaryBattleArmyChange(TemporaryBattleArmyChange & pack) {}
     virtual void visitEraResourceWordChange(EraResourceWordChange & pack) {}

@@ -98,6 +98,17 @@ int CCallback::setWarMachineParticipation(const CGHeroInstance * hero, ArtifactI
 	return sendRequest(pack);
 }
 
+int CCallback::recruitCommander(const CGHeroInstance * hero)
+{
+	ASSERT_IF_CALLED_WITH_PLAYER
+	if(!hero || hero->getOwner() != *getPlayerID())
+		return -1;
+	RecruitCommander pack;
+	pack.player = *getPlayerID();
+	pack.hero = hero->id;
+	return sendRequest(pack);
+}
+
 int CCallback::sendQueryReply(std::optional<int32_t> reply, QueryID queryID)
 {
 	ASSERT_IF_CALLED_WITH_PLAYER

@@ -370,6 +370,17 @@ CCommanderInstance * CGHeroInstance::getCommander()
 	return commander.get();
 }
 
+void CGHeroInstance::recruitCommander(CreatureID creature)
+{
+	if(commander)
+	{
+		commander->recruitAs(creature);
+		return;
+	}
+	commander = std::make_unique<CCommanderInstance>(cb, creature);
+	commander->setArmy(this);
+}
+
 void CGHeroInstance::initObj(IGameRandomizer & gameRandomizer)
 {
 	if (ID == Obj::HERO)

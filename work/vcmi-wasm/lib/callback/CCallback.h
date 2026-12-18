@@ -47,6 +47,7 @@ public:
  int sourceCampaignDeployTroops(const CGHeroInstance * hero,SlotID slot,int count,const int3 & position,bool takeBack);
  int henchmanAction(const CGHeroInstance * hero,int operation,int slot);
  int setWarMachineParticipation(const CGHeroInstance * hero, ArtifactID artifact, bool active);
+ int recruitCommander(const CGHeroInstance * hero);
  int mithrilAction(ObjectInstanceID object,int choice,uint32_t revision);
  int sourceCampaignReply(QueryID queryID,int selection,const std::string & text,bool submit=true);
 	int sendQueryReply(std::optional<int32_t> reply, QueryID queryID) override;

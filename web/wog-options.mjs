@@ -56,6 +56,7 @@ const rules = [
   ['Multiple war machines', 'Plusieurs exemplaires de machines de guerre', 'Buy extra ballistae, tents and ammo carts when they are in stock. They fight as stacks and can take losses.', 'Achète des balistes, des tentes et des chariots supplémentaires quand ils sont en stock. Ils forment des groupes en combat et peuvent subir des pertes.'],
   ['Commander lessons at witch huts', 'Commandants et huttes de sorcière', 'Witch huts can improve a commander’s attributes or teach a special ability, depending on the lesson they offer.', 'Selon la leçon proposée, une hutte de sorcière peut améliorer un attribut du commandant ou lui enseigner une capacité spéciale.'],
   ['Enhanced Commanders', 'Commandants améliorés', 'Commanders gain different stats, a starting ability and revised spells. Power Stones teach skills and abilities.', 'La progression des statistiques change. Chaque commandant débute avec une capacité et des sorts propres à sa classe. Les pierres de pouvoir enseignent des compétences et des capacités.'],
+  ['Choose the commander class', 'Choix de la classe du commandant', 'A visiting hero can hire a commander from any faction in a town with a tavern.', 'Un héros en visite dans une ville dotée d’une taverne peut engager un commandant de n’importe quelle faction.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

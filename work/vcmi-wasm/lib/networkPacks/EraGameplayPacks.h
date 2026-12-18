@@ -57,4 +57,14 @@ struct DLL_LINKAGE WarMachineParticipation : public CPackForServer
     template<class Handler> void serialize(Handler & handler)
     {handler & static_cast<CPackForServer &>(*this);handler & hero;handler & artifact;handler & active;}
 };
+struct DLL_LINKAGE RecruitCommander : public CPackForServer
+{
+	ObjectInstanceID hero;
+	void visitTyped(ICPackVisitor & visitor) override;
+	template<class Handler> void serialize(Handler & handler)
+	{
+		handler & static_cast<CPackForServer &>(*this);
+		handler & hero;
+	}
+};
 VCMI_LIB_NAMESPACE_END

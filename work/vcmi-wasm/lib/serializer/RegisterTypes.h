@@ -327,6 +327,7 @@ void registerTypes(Serializer &s)
     s.template registerType<EraResourceWordChange>(278);
     s.template registerType<EraCommanderWordChange>(279);
     s.template registerType<WarMachineParticipation>(280);
+    s.template registerType<RecruitCommander>(281);
 }
 
 VCMI_LIB_NAMESPACE_END

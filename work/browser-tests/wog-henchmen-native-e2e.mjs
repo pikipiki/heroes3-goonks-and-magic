@@ -780,6 +780,10 @@ try{
   const { testEnhancedCommanders } = await import('./wog-enhanced-commander-cases.mjs');
   await testEnhancedCommanders({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
+ if (process.env.CASES === 'commander-recruitment') {
+  const { testCommanderRecruitment } = await import('./wog-commander-recruitment-cases.mjs');
+  await testCommanderRecruitment({boot, sheet, state, command, wait, page: () => page, report});
+ }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
   await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});

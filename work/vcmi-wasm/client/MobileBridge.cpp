@@ -19,6 +19,7 @@
 #include "../lib/era/EraCastleUpgrades.h"
 #include "../lib/era/EraWarfare.h"
 #include "../lib/era/EraWarMachineFleets.h"
+#include "../lib/era/EraCommanderRecruitment.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -2174,6 +2175,9 @@ void publishMobileState(){
    n["towns"].Vector().push_back(std::move(item));
   }
   if(townWindow||fortWindow){const auto town=townWindow?townWindow->town:fortWindow->getMobileTown();n["townName"].String()=town->getNameTranslated();n["townFaction"].String()=town->getFaction()->getJsonKey();mobileTownArmies(n,town);const auto machine=town->getWarMachineInBuilding(BuildingID::BLACKSMITH);if(machine.hasValue())n["townWarMachine"]=creature(machine.toArtifact()->getWarMachine().toCreature(),1);
+   if(townWindow && town->getOwner() == p->playerID && era_bridge::commander_recruitment::enabled(*p->cb))
+    if(const auto * visitor = town->getVisitingHero(); visitor && era_bridge::commander_recruitment::eligible(*town, *visitor))
+     n["townCommanderRecruitment"].Bool() = p->makingTurn;
    const auto builder=CGMysteriousCave::canDemolish(town->getVisitingHero())?town->getVisitingHero():town->getGarrisonHero();
    if(builder&&builder->getOwner()==p->playerID&&CGMysteriousCave::canDemolish(builder)){n["caveBuilder"]=CGMysteriousCave::builderSnapshot(builder,town);n["caveBuilder"]["hero"].Integer()=builder->id.getNum();n["caveBuilder"]["canAct"].Bool()=p->makingTurn&&!n["caveBuilder"]["combatPending"].Bool();}
    for(const auto & level:town->spells){JsonNode row;row.Vector();for(const auto spell:level)row.Vector().push_back(JsonNode(double(spell.getNum())));n["townSpells"].Vector().push_back(row);}
@@ -2572,6 +2576,16 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
   if(player&&player->makingTurn&&ENGINE->windows().topWindow<AdventureMapInterface>()
    &&era_compat::mithril::enabled(*player->cb))player->cb->mithrilAction(ObjectInstanceID(a),b,static_cast<uint32_t>(c));
   lastPublished=0;return;
+ }
+ if(action==123)
+ {
+  const auto player = GAME->interface();
+  const auto window = ENGINE->windows().topWindow<CCastleInterface>();
+  const auto * town = window ? window->town : nullptr;
+  if(player && player->makingTurn && town && town->getOwner() == player->playerID && era_bridge::commander_recruitment::enabled(*player->cb))
+   if(const auto * visitor = town->getVisitingHero(); visitor && era_bridge::commander_recruitment::eligible(*town, *visitor))
+    player->cb->recruitCommander(visitor);
+  return;
  }
  if(action==118)
  {

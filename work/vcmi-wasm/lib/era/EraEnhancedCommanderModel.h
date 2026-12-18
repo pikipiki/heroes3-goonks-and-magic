@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <string_view>
 
 namespace era_bridge::enhanced_commander
 {
@@ -20,6 +21,12 @@ enum class Type : std::size_t
 };
 
 inline constexpr std::array<int, 9> startingAbilities{105, 108, 103, 114, 101, 104, 107, 113, 100};
+inline constexpr std::array<std::string_view, 9> creatureKeys{
+	"wake-of-gods.commanders:paladin1", "wake-of-gods.commanders:hierophant1",
+	"wake-of-gods.commanders:templeGuardian1", "wake-of-gods.commanders:succubus1",
+	"wake-of-gods.commanders:soulEater1", "wake-of-gods.commanders:brute1",
+	"wake-of-gods.commanders:ogreLeader1", "wake-of-gods.commanders:shaman1",
+	"wake-of-gods.commanders:astralSpirit1"};
 
 struct Ranks
 {

@@ -568,7 +568,7 @@ struct DLL_LINKAGE RemoveBonus : public CPackForClient
 
 struct DLL_LINKAGE SetCommanderProperty : public CPackForClient
 {
-	enum ECommanderProperty { ALIVE, BONUS, SECONDARY_SKILL, EXPERIENCE, SPECIAL_SKILL };
+	enum ECommanderProperty { ALIVE, BONUS, SECONDARY_SKILL, EXPERIENCE, SPECIAL_SKILL, RECRUIT_CLASS };
 
 	ObjectInstanceID heroid;
 

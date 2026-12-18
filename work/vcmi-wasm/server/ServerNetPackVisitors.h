@@ -37,6 +37,7 @@ public:
 	void visitDismissHero(DismissHero & pack) override;
 	void visitHenchmanAction(HenchmanAction & pack) override;
 	void visitWarMachineParticipation(WarMachineParticipation & pack) override;
+	void visitRecruitCommander(RecruitCommander & pack) override;
 	void visitMithrilAction(MithrilAction & pack) override;
 	void visitMoveHero(MoveHero & pack) override;
 	void visitCastleTeleportHero(CastleTeleportHero & pack) override;

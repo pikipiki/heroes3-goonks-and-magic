@@ -22,6 +22,11 @@
 
 VCMI_LIB_NAMESPACE_BEGIN
 
+namespace
+{
+const BonusSourceID innateCommanderSource{BonusCustomSource(0x574f4735)};
+}
+
 CCommanderInstance::CCommanderInstance(IGameInfoCallback * cb)
 	: CStackInstance(cb)
 {
@@ -191,7 +196,12 @@ void CCommanderInstance::initializeEnhancedCommander()
 	const auto ability = era_bridge::enhanced_commander::startingAbilities.at(static_cast<std::size_t>(*type));
 	if(specialSkills.insert(ability).second)
 		for(const auto & bonus : abilityBonuses(ability))
-			accumulateBonus(bonus);
+		{
+			auto innate = std::make_shared<Bonus>(*bonus);
+			innate->source = BonusSource::COMMANDER;
+			innate->sid = innateCommanderSource;
+			addNewBonus(innate);
+		}
 	const auto spellbook = era_bridge::enhanced_commander::spells(*type);
 	if(*type == era_bridge::enhanced_commander::Type::AstralSpirit)
 		addNewBonus(std::make_shared<Bonus>(BonusDuration::PERMANENT, BonusType::NON_LIVING,
@@ -207,6 +217,27 @@ void CCommanderInstance::initializeEnhancedCommander()
 		addNewBonus(marker);
 	}
 	refreshEnhancedStats();
+}
+
+void CCommanderInstance::recruitAs(CreatureID creature)
+{
+	if(getId() != creature)
+	{
+		if(const auto previous = enhancedType())
+		{
+			const auto ability = era_bridge::enhanced_commander::startingAbilities.at(static_cast<std::size_t>(*previous));
+			const auto innate = Selector::source(BonusSource::COMMANDER, innateCommanderSource);
+			if(getExportedBonusList().getFirst(innate))
+			{
+				removeBonuses(innate);
+				specialSkills.erase(ability);
+			}
+			removeBonuses(Selector::source(BonusSource::COMMANDER, era_bridge::enhanced_commander::replacementSource()));
+		}
+		setType(creature.toCreature(), true);
+		initializeEnhancedCommander();
+	}
+	setAlive(true);
 }
 
 ArtBearer CCommanderInstance::bearerType() const

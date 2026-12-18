@@ -11,6 +11,7 @@
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraLoanBankRuntime.h"
 #include "era/EraCastleUpgradesRuntime.h"
+#include "era/EraCommanderRecruitmentRuntime.h"
 #include "ServerNetPackVisitors.h"
 
 #include "CGameHandler.h"
@@ -86,6 +87,14 @@ void ApplyGhNetPackVisitor::visitWarMachineParticipation(WarMachineParticipation
 	gh.throwIfPlayerNotActive(connection, &pack);
 	const auto * hero = gh.gameInfo().getHero(pack.hero);
 	result = hero && era_compat::war_machine_upgrades::setParticipation(gh, *hero, pack.artifact, pack.active);
+}
+
+void ApplyGhNetPackVisitor::visitRecruitCommander(RecruitCommander & pack)
+{
+	gh.throwIfWrongOwner(connection, &pack, pack.hero);
+	gh.throwIfPlayerNotActive(connection, &pack);
+	const auto * hero = gh.gameInfo().getHero(pack.hero);
+	result = hero && era_compat::commander_recruitment::offer(gh, *hero);
 }
 
 void ApplyGhNetPackVisitor::visitMoveHero(MoveHero & pack)

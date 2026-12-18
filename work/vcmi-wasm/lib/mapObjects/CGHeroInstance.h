@@ -248,6 +248,7 @@ public:
 
 	const CCommanderInstance * getCommander() const;
 	CCommanderInstance * getCommander();
+	void recruitCommander(CreatureID creature);
 
 	void initObj(IGameRandomizer & gameRandomizer) override;
 	void initHero(IGameRandomizer & gameRandomizer, bool isFake = false);
