@@ -190,7 +190,7 @@ if opts['rogueFixture']:
  spec=importlib.util.spec_from_file_location('rogue_fixture','work/browser-tests/wog-rogue-ambush-fixture.py')
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  objects=module.apply(entries,objects,opts['rogueFixture'])
-adventure=opts['adventureFixture']
+adventure=opts['adventureFixture'] or ''
 if adventure=='loan-bank':
  town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
  castle=next(obj for obj in objects if obj['instanceName']=='enemyTown')

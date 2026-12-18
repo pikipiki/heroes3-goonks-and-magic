@@ -55,3 +55,11 @@ Les parcours des Semaines WoG et des spécialisations repassent sur le même Was
 Les Semaines WoG sont publiées et vérifiées. Le run Pages `50265061172` compte six contrôles et une publication réussis. L’empreinte publique du manifeste et du Wasm correspond à `da02c37da5fe303a04052863bfb070fcd173b9aeb552d37be5cff804977313c4`.
 
 Le candidat final met à jour Graphify et l’inventaire ERA. La vérification des entrées Web, le lint et le contrôle des commentaires passent. Quatre tests C++ autonomes passent sous ASan et UBSan. La suite Node réussit 993 tests, avec 40 sauts. Playwright vérifie les trois options et le rendu des trois renforts de `0578d4bf` sur l’archive finale. Les rapports complémentaires sont `/tmp/goonk-advanced-classes-quality.log` et `/tmp/goonk-advanced-classes-reinforcements.log`. Prochaine action, publier le commit des promotions puis vérifier le dernier run Pages et le Wasm public.
+
+## Suivi Pages
+
+Le lot final est poussé dans `61e5655b`. Il correspond au run Pages `50270921386`. L’exécution intermédiaire `50269092109` a été annulée après la mise en file de ce commit, qui contient `0578d4bf` et les mêmes renforts vérifiés. Le suivi est actif dans `/tmp/goonk-advanced-classes-pages-watch.log`. Le script `/tmp/goonk-wog-three-verify-public.sh` compare l’empreinte publique et vérifie les trois libellés français après un run réussi.
+
+WebKit local confirme aussi les promotions et le rechargement sur le Wasm final. Rapport `/tmp/goonk-advanced-classes-webkit.log`. Les vérifications GitHub Pages continuent.
+
+Les Semaines WoG et les spécialisations passent aussi sous WebKit sur ce même Wasm. Rapports `/tmp/goonk-monster-weeks-webkit.log` et `/tmp/goonk-hero-specializations-webkit.log`. Aucun build local lourd ne reste actif.

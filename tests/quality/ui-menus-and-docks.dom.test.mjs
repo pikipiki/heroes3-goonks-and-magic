@@ -1,6 +1,10 @@
 import { it, expect, vi, afterEach } from 'vitest'
 import { renderMarkup, restoreMovedActions } from '../../web/ui/render.mjs'
-import { useActionDock, restoreActionDock } from '../../web/ui/action-dock.mjs'
+import {
+  closeActionDockMenu,
+  restoreActionDock,
+  useActionDock,
+} from '../../web/ui/action-dock.mjs'
 import { useBattleControls } from '../../web/ui/battle-controls.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
@@ -71,7 +75,9 @@ it('restores moved MUI action nodes and removes orphan docks during renderMarkup
 
 it('manages action dock overflow menus, groups, replacement and restoration', () => {
   useActionDock(null)
-  restoreActionDock(document.createElement('div'))
+  const unusedDock = document.createElement('div')
+  closeActionDockMenu(unusedDock)
+  restoreActionDock(unusedDock)
 
   const dock = document.createElement('footer')
   const group = document.createElement('div')
@@ -122,6 +128,7 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   plainDock.append(btnOne, btnTwo, btnThree)
   document.body.append(plainDock)
   useActionDock(plainDock, { limit: 4 })
+  closeActionDockMenu(plainDock)
   btnThree.remove()
   useActionDock(plainDock, { limit: 1 })
   expect(plainDock.querySelector('.ui-overflow-trigger')).toBeTruthy()

@@ -81,4 +81,46 @@ it('keeps the Mithril action in the navigation while the overlap lasts', () => {
   expect(app.querySelector('[data-mithril-open]').parentElement.tagName).toBe(
     'NAV',
   )
+  app.querySelector('#mobile-overview').hidden = true
+  expect(placeMithrilAction(app)).toBe(false)
+  expect(app.querySelector('[data-mithril-open]').parentElement.className).toBe(
+    'scene-tools',
+  )
+})
+
+it('unfolds the map controls when Mithril leaves an open Plus menu', () => {
+  const nav = mapApp(
+    '<button data-ui="move">Move</button><button data-ui="heroes">Heroes</button><button data-ui="endturn">End</button><button data-ui="towns">Towns</button>',
+  )
+  const app = nav.parentElement
+  app.insertAdjacentHTML(
+    'afterbegin',
+    '<div class="scene-tools"><button data-mithril-open>M</button></div><div id="mobile-overview"></div>',
+  )
+  const tools = app.querySelector('.scene-tools')
+  const overview = app.querySelector('#mobile-overview')
+  const mithril = tools.firstElementChild
+  Object.defineProperty(mithril, 'offsetWidth', { value: 44 })
+  const box = { top: 0, bottom: 60, left: 0, right: 200 }
+  tools.getBoundingClientRect = () => ({
+    ...box,
+    right: mithril.parentElement === tools ? 200 : 150,
+  })
+  let left = 195
+  overview.getBoundingClientRect = () => ({ ...box, left, right: left + 122 })
+
+  expect(placeMithrilAction(app)).toBe(true)
+  useNavigation(nav)
+  const more = nav.querySelector('.ui-overflow-trigger')
+  more.click()
+  expect(mithril.getAttribute('role')).toBe('menuitem')
+  expect(placeMithrilAction(app)).toBe(true)
+
+  left = 209
+  expect(placeMithrilAction(app)).toBe(false)
+  expect(mithril.parentElement).toBe(tools)
+  expect(mithril.getAttribute('role')).toBeNull()
+  useNavigation(nav)
+  expect(nav.querySelector('.ui-overflow-trigger')).toBeNull()
+  expect(nav.querySelector('[data-ui=heroes]').parentElement).toBe(nav)
 })

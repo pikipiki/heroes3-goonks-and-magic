@@ -181,6 +181,17 @@
   #mobile-viewport #mobile-app .hero-primary .hero-stat-label-full{display:none}
   #mobile-viewport #mobile-app .hero-primary .hero-stat-label-short{display:inline}
  }
+ @container goonk-viewport (orientation:portrait) and (max-width:360px) {
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=war-machines] {
+   grid-template-rows:auto auto minmax(0,1fr);
+  }
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=war-machines]>.ui-hero-summary {
+   grid-template-rows:minmax(64px,auto) 32px;
+  }
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=war-machines] .hero-vitals>span {
+   white-space:nowrap;
+  }
+ }
 }
 @layer ui-composition {
  #mobile-viewport #mobile-app .hero-equipment-page>.ui-hero-navigation{min-height:64px;height:64px;max-height:64px;box-sizing:border-box}
@@ -204,6 +215,12 @@
   #mobile-viewport #mobile-app .ui-hero-navigation .MuiSelect-select{padding:0 22px 0 8px}
   #mobile-viewport #mobile-app .ui-hero-navigation .MuiSelect-icon{right:3px}
   #mobile-viewport #mobile-app .ui-hero-navigation>[data-hero-commander]{padding:4px 6px;gap:4px}
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=war-machines]>.ui-hero-navigation{gap:8px}
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=war-machines] .ui-hero-navigation .MuiSelect-select{
+   white-space:normal;
+   overflow-wrap:normal;
+   text-overflow:clip;
+  }
   #mobile-viewport #mobile-app .hero-equipment-page>.hero-artifact-detail{margin:0 4px 4px;padding:8px;height:auto;min-height:0;align-self:stretch}
   #mobile-viewport #mobile-app .hero-equipment-page[data-artifact-selected=false]>.hero-artifact-detail{display:grid;grid-template-rows:auto;place-content:center;text-align:center}
   #mobile-viewport #mobile-app .hero-equipment-page>.ui-modal-rail-chrome:not([hidden]){width:var(--control-rail,244px);overflow:hidden}

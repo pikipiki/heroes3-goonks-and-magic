@@ -253,10 +253,17 @@
       "2b5f8d3d6269681ddfaad468e52ee86d5acddd91556049726ad8100c4df1b57f"
     ]
   },
-  "web/hero-equipment.mjs": {
-    "current": "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d",
+  "web/hero-equipment.css": {
+    "current": "d4fff02340003ee4dbf8ed16741a55ce4072f10f5ce6f016f095e176aedfbeb5",
     "previous": [
-      "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a"
+      "c247aa0e98b78a3c5d2db38eb51050b46a00924a9f6d4efc20e3fa2d65a0403d"
+    ]
+  },
+  "web/hero-equipment.mjs": {
+    "current": "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836",
+    "previous": [
+      "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
+      "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d"
     ]
   },
   "web/mobile.mjs": {
@@ -269,6 +276,18 @@
     "current": "79468d4e3ce7ff05ed25776d2df556fcf0e92b054833fb913d6020f755498eb3",
     "previous": [
       "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6"
+    ]
+  },
+  "web/ui/action-dock.mjs": {
+    "current": "174a24293f3ace06298afe30f0f62bb72ea87b88c39ce8c559d32af30ed50a9f",
+    "previous": [
+      "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232"
+    ]
+  },
+  "web/ui/controls.mjs": {
+    "current": "bb2f81c1f7bcebb4f0229e7128f521fe21dcf32ddfd3a08e63d21126acc26dff",
+    "previous": [
+      "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73"
     ]
   },
   "web/wog-options.mjs": {
@@ -299,7 +318,7 @@
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "c4184d7420ce40a5e379ce19b319220c0bfb1a774a96b385f77499aa5119bbff",
+    "current": "fb8539b344b0bf1e94593dfcc252a7d10f418188a22ac0f26171a7c1803f3536",
     "previous": [
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
       "b6eabcdea0042b0e8f131205646aa4171cab04204c6438901fa66e321b536f51",
@@ -321,7 +340,14 @@
       "b88e67900eb91618a81eee024c647568dd85c16495470f4219d89d90320b15d3",
       "065eda8970c92b2e6ec75de6f9bccecee33ed1c93c90fd98a3ec3ec71f53e3c1",
       "c4e0d6214c6eb952cbc2cd55d3918a3b60c6903c5bd9669f7ff3263283f08f72",
-      "fc13e6cad2d1810c2cd2124d4630ace5027cbb635e37b2fb9923fcccd5fb022c"
+      "fc13e6cad2d1810c2cd2124d4630ace5027cbb635e37b2fb9923fcccd5fb022c",
+      "c4184d7420ce40a5e379ce19b319220c0bfb1a774a96b385f77499aa5119bbff"
+    ]
+  },
+  "work/browser-tests/wog-rogue-ambush-cases.mjs": {
+    "current": "757dd244bef906b3fb59c0fc7cfc673f362f32ef273b73e5a7bc89c6c4600366",
+    "previous": [
+      "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3"
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {

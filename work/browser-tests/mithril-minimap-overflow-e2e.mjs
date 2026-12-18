@@ -30,7 +30,15 @@ for(const [kind,engine] of Object.entries({chromium,webkit})){
   await page.evaluate(()=>{calls.length=0;layout(640);fit();});
   assert.equal(await mithril.evaluate(node=>node.parentElement.classList.contains('scene-tools')),true,'Mithril returns beside a clear minimap');
   assert.equal(await intersects(),false);
-  assert.equal(await page.locator('.mobile-nav>.ui-overflow-trigger').isVisible(),false,'Plus leaves the bar when the minimap is clear');
+  await page.locator('.mobile-nav>.ui-overflow-trigger').waitFor({state:'hidden'});
+  await page.evaluate(()=>{calls.length=0;layout(230);fit();});
+  await page.locator('.ui-overflow-trigger').tap();
+  await mithril.waitFor({state:'visible'});
+  await page.evaluate(()=>{layout(640);fit();});
+  await page.locator('.MuiModal-backdrop').waitFor({state:'hidden'});
+  assert.equal(await mithril.getAttribute('role'),null);
+  await mithril.tap();
+  assert.deepEqual(await page.evaluate(()=>calls),[[1201,1]],'Mithril remains tappable when it leaves an open Plus menu');
   console.log('PASS',kind,'mithril minimap overflow');
  }finally{await browser.close();}
 }

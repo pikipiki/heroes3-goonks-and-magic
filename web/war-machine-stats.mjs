@@ -1,5 +1,5 @@
 import { getLanguage } from './locale-state.mjs'
-import { escapeUI, statGridMarkup } from './ui/components.mjs'
+import { buttonMarkup, escapeUI, statGridMarkup } from './ui/components.mjs'
 
 const english = {
   baseHealth: 'Base HP',
@@ -62,27 +62,55 @@ function participationMarkup(machine, isFrench, canChange) {
       ? 'Ce réglage concerne les combats hors siège.'
       : 'This setting applies to field battles.'
     : ''
-  return `<p>${status}</p>${note ? `<p>${note}</p>` : ''}<button type="button" data-war-machine="${artifact}" data-war-machine-active="${active ? 0 : 1}" aria-label="${escapeUI(`${action} · ${name}`)}" ${canChange ? '' : 'disabled'}>${action}</button>`
+  const attributes = `data-war-machine="${artifact}" data-war-machine-active="${active ? 0 : 1}" aria-label="${escapeUI(`${action} · ${name}`)}"`
+  return `<div class="war-machine-card__service">
+    <div class="war-machine-card__status">
+      <p>${status}</p>
+      ${note ? `<p class="war-machine-card__note">${note}</p>` : ''}
+    </div>
+    ${buttonMarkup({ label: action, attributes, disabled: !canChange })}
+  </div>`
 }
 
-export function warMachinesMarkup(machines, canChange = false) {
+export function warMachinesMarkup(
+  machines,
+  { canChange = false, equipped = [] } = {},
+) {
   const isFrench = getLanguage() === 'fr'
   if (machines.length === 0)
     return `<p>${isFrench ? 'Aucune machine équipée.' : 'No equipped war machines.'}</p>`
 
+  const icons = new Map(
+    equipped
+      .filter(
+        ({ slot, icon }) => slot >= 13 && slot <= 16 && Number.isInteger(icon),
+      )
+      .map(({ name, icon }) => [name, icon]),
+  )
   return machines
     .map((machine) => {
       const { name, level, stats, count } = machine
-      const title = Number.isInteger(level)
-        ? `${escapeUI(name)} · ${isFrench ? 'Niveau' : 'Level'} ${level}`
-        : escapeUI(name)
+      const icon = icons.get(name)
+      const levelLabel = Number.isInteger(level)
+        ? `<span class="war-machine-card__level">${isFrench ? 'Niveau' : 'Level'} ${level}</span>`
+        : ''
       const control = Number.isInteger(machine.artifact)
         ? participationMarkup(machine, isFrench, canChange)
         : ''
       const quantity = Number.isInteger(count)
-        ? `<p>${isFrench ? 'Quantité' : 'Quantity'} · ${count}</p>`
+        ? `<p class="war-machine-card__quantity">${isFrench ? 'Quantité' : 'Quantity'} · ${count}</p>`
         : ''
-      return `<section class="hero-specialty"><div><h3>${title}</h3>${quantity}${warMachineStatsMarkup(stats)}${control}</div></section>`
+      return `<section class="hero-specialty war-machine-card">
+        <header class="war-machine-card__header">
+          ${Number.isInteger(icon) ? `<canvas class="war-machine-card__image" width="64" height="64" data-artifact-icon="${icon}" aria-hidden="true"></canvas>` : ''}
+          <div class="war-machine-card__identity">
+            <h3 class="ui-card-title">${escapeUI(name)}${levelLabel}</h3>
+            ${quantity}
+          </div>
+        </header>
+        ${warMachineStatsMarkup(stats)}
+        ${control}
+      </section>`
     })
     .join('')
 }

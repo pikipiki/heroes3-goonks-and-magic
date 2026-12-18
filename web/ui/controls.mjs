@@ -1,6 +1,6 @@
 import {useBattleControls} from './battle-controls.mjs';
 import {syncMaterialFields} from './mui-runtime.mjs';
-import {useActionDock} from './action-dock.mjs';
+import {closeActionDockMenu,restoreActionDock,useActionDock} from './action-dock.mjs';
 import {createMaterialSelects} from '../material-select.mjs';
 import {decorateButton,uiText} from './primitives.mjs';
 const choiceSelector='[data-choice-value],[data-hero-slot],[data-campaign-bonus],[data-variant],[data-dialog-choice],[data-dialog-info],[data-family-select],[data-tile-value],[data-spell],[data-guild-spell],[data-progression-choice],.army-troop,.hero-army-slot,.hall-form,.market-grid button,.building-card,.lobby-choice-card,.spell-tile,.progression-offer';
@@ -33,7 +33,9 @@ export function useScreenControls(root){
  for(const stepper of root.querySelectorAll('.hall-quantity,.market-stepper,.deployment-quantity-tools'))useQuantityStepper(stepper);
 }
 
+const mithrilReturnedToMap=new WeakSet();
 export function useNavigation(nav){
+ const returningMithril=mithrilReturnedToMap.delete(nav);
  nav.classList.add('ui-navigation');for(const button of nav.querySelectorAll(':scope>button'))decorateButton(button);
  const root=nav.closest('#mobile-app'),compact=root?.dataset.mode==='map'&&root.clientWidth>root.clientHeight&&root.clientHeight<600;
  nav.classList.toggle('ui-map-compact',compact);
@@ -48,12 +50,19 @@ export function useNavigation(nav){
   useActionDock(nav,{overflow:true,limit:mithril?3:4,keepButtons:buttons=>buttons.filter(button=>keep.includes(button.dataset.ui))});
   if(mithril){const more=nav.querySelector(':scope>.ui-overflow-trigger');for(const ui of keep){const button=nav.querySelector(`:scope>[data-ui="${ui}"]`);if(button)nav.insertBefore(button,more);}}
  }
- else if(nav.classList.contains('ui-action-dock')){useActionDock(nav,{overflow:false});nav.classList.remove('ui-action-dock');}
+ else if(nav.classList.contains('ui-action-dock')){
+  useActionDock(nav,{overflow:false});
+  if(returningMithril)restoreActionDock(nav);
+  nav.classList.remove('ui-action-dock');
+ }
 }
 
+const mithrilSceneWidths=new WeakMap();
 function mithrilOverlapsOverview(button,tools,overview){
  const toolsRect=tools.getBoundingClientRect(),overRect=overview.getBoundingClientRect();
- const projectedRight=button.parentElement===tools?toolsRect.right:toolsRect.right+(button.offsetWidth||69)+6;
+ const inScene=button.parentElement===tools;
+ if(inScene&&button.offsetWidth)mithrilSceneWidths.set(button,button.offsetWidth);
+ const projectedRight=toolsRect.right+(inScene?0:(mithrilSceneWidths.get(button)??69)+6);
  return toolsRect.top<overRect.bottom&&toolsRect.bottom>overRect.top&&toolsRect.left<overRect.right&&projectedRight>overRect.left;
 }
 export function placeMithrilAction(root){
@@ -65,8 +74,13 @@ export function placeMithrilAction(root){
  const overlaps=root.dataset.mode==='map'&&!button.hidden&&!overview.hidden&&mithrilOverlapsOverview(button,tools,overview);
  if(overlaps){
   if(button.parentElement===tools)nav.append(button);
- } else {
-  if(button.parentElement!==tools)tools.append(button);
+ } else if(button.parentElement!==tools){
+  if(button.getAttribute('role')==='menuitem'){
+   closeActionDockMenu(nav);
+   mithrilReturnedToMap.add(nav);
+   button.removeAttribute('role');
+  }
+  tools.append(button);
  }
  return overlaps;
 }

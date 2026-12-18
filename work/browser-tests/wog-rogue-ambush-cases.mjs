@@ -182,7 +182,12 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
   if(!active&&index>=2)break;
  }
  if(active)assert(encounter,'Seeded adventure must produce an actual native ambush');else assert.equal(encounter,null);
- const log=await page().evaluate(()=>Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'}));fs.writeFileSync(path.join(output,'native-packets.log'),log);
+ const log=await page().evaluate(()=>{
+  const file='/home/web_user/.cache/vcmi/VCMI_Client_log.txt';
+  return Module.FS.analyzePath(file).exists?Module.FS.readFile(file,{encoding:'utf8'}):null;
+ });
+ report.nativeLogSource=log===null?'browser-console':'native-file';
+ fs.writeFileSync(path.join(output,'native-packets.log'),log??fs.readFileSync(path.join(output,'console.log'),'utf8'));
  report.scenarios.push({active,water,defeat,desktop,seed:fixture.seed,posts,encounter});
  await page().close();
 }
