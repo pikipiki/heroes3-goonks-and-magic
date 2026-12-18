@@ -159,6 +159,7 @@ export const coveredModules = [
   'web/map-click-preferences.mjs',
   'web/map-overview.mjs',
   'web/map-settings.mjs',
+  'web/market-loan-bank.mjs',
   'web/marketplace.mjs',
   'web/material-select.mjs',
   'web/menu-launch.mjs',

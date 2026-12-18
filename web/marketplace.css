@@ -87,4 +87,8 @@ html.goonk-mobile #mobile-app[data-market-view=mobile] {
 .market-total-resource{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .market-total-resource img{display:block;width:26px;height:24px;object-fit:contain;flex:none}
 
+.loan-bank__body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px}
+.loan-bank__form{display:grid;align-content:start;gap:8px;max-width:28rem}
+.loan-bank__form label{display:grid;gap:4px}
+
 }

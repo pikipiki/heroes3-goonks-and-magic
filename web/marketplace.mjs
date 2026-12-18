@@ -2,6 +2,7 @@ import {createUIElement} from './ui/material-components.mjs';
 import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {compactResource, resourceDescriptors, resourceIconURL} from './resources.mjs';
+import {marketBankTitle, renderLoanBank} from './market-loan-bank.mjs';
 
 const englishNames = {wood:'Wood', mercury:'Mercury', ore:'Ore', sulfur:'Sulfur', crystal:'Crystal', gems:'Gems', gold:'Gold'};
 const words = {
@@ -28,6 +29,7 @@ export function createMarketplace({root, command, refresh}) {
  for(const resource of resourceDescriptors(Array(7).fill(0)))warmIcon(resourceIconURL(resource));
  let totalKey='';
  let state = {}, give = null, receive = null, lots = 1, classic = false, pending = null, timer, status = '', signature = '';
+ let bankOpen = false, bankKey = '';
 
  function mountPanel() {
   playArea.append(panel);
@@ -46,6 +48,8 @@ export function createMarketplace({root, command, refresh}) {
   renderMarkup(panel,'');
   panel.remove();
   amount = total = controls = undefined;
+  bankOpen = false;
+  bankKey = '';
  }
  function view() {
   if(state.mode === 'market' && !classic) {
@@ -89,6 +93,18 @@ export function createMarketplace({root, command, refresh}) {
  }
  function render() {
   if(!active())return;
+  if(bankOpen&&!state.loanBank){bankOpen=false;mountPanel();}
+  if(bankOpen){
+   const nextKey=JSON.stringify([state.loanBank,state.turn,getLanguage()]);
+   if(nextKey!==bankKey){bankKey=nextKey;renderLoanBank(panel,state,resources(),command);}
+   return;
+  }
+  const bankButton=find('[data-market=loan-bank]');
+  if(state.loanBank&&!bankButton){
+   const button=createUIElement('button');button.type='button';button.dataset.market='loan-bank';find('.market-header').append(button);
+  }else if(!state.loanBank&&bankButton)bankButton.remove();
+  const loanLink=find('[data-market=loan-bank]');
+  if(loanLink)loanLink.textContent=marketBankTitle();
   const text = words[getLanguage()], rows=resources(), {quote,max}=terms();
   if(max) lots=Math.min(max,Math.max(1,lots));
   const nextSignature = JSON.stringify(rows.map(({id,key,icon,scope})=>[id,key,icon,scope]));
@@ -161,6 +177,8 @@ export function createMarketplace({root, command, refresh}) {
   }
   const {quote,max}=terms();
   switch(button.dataset.market){
+   case 'loan-bank': bankOpen=true;bankKey='';break;
+   case 'loan-back': bankOpen=false;mountPanel();break;
    case 'classic': classic=true;view();refresh();return;
    case 'close': command(74);return;
    case 'minus': lots--;break;
@@ -190,7 +208,7 @@ export function createMarketplace({root, command, refresh}) {
   showMobile(){classic=false;view();render();refresh();},
   update(next){
    const changed=next.mode!==state.mode;
-   const repaint=changed||JSON.stringify([next.resources,next.resourceTypes,next.turn,next.marketQuotes])!==JSON.stringify([state.resources,state.resourceTypes,state.turn,state.marketQuotes]);
+   const repaint=changed||JSON.stringify([next.resources,next.resourceTypes,next.turn,next.marketQuotes,next.loanBank])!==JSON.stringify([state.resources,state.resourceTypes,state.turn,state.marketQuotes,state.loanBank]);
    state=next;
    if(changed){clearPending();give=receive=null;lots=1;classic=false;status='';}
    view();

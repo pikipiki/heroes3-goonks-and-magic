@@ -191,6 +191,11 @@ if opts['rogueFixture']:
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  objects=module.apply(entries,objects,opts['rogueFixture'])
 adventure=opts['adventureFixture']
+if adventure=='loan-bank':
+ town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
+ castle=next(obj for obj in objects if obj['instanceName']=='enemyTown')
+ town.update({'subtype':'core:castle','template':castle['template']})
+ town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:marketplace']}
 if adventure=='townless':
  objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
  enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
@@ -224,7 +229,7 @@ entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
 if adventure=='townless':
  header['players']['red'].pop('mainTown',None)
-if adventure=='upgrade':
+if adventure in ('upgrade','loan-bank'):
  header['players']['red']['allowedFactions']={'anyOf':['core:castle']}
 if opts['scriptTown'] or opts['scriptAI']:
  header['players']['red']['allowedFactions']={'anyOf':['core:castle']};header['players']['red']['mainTown']['x']=10
@@ -574,6 +579,10 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'loan-bank') {
+  const { testLoanBank } = await import('./wog-loan-bank-cases.mjs');
+  await testLoanBank({boot, state, command, wait, page: () => page, report});
  }
  if(process.env.CASES==='rogue-ambush'){
   const {runRogueAmbush}=await import('./wog-rogue-ambush-cases.mjs');

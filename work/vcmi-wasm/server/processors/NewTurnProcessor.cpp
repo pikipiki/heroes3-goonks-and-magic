@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../era/EraWarMachineUpgradeRuntime.h"
+#include "../era/EraLoanBankRuntime.h"
 #include "../../lib/era/EraIncomeRuntime.h"
 #include "../../lib/era/EraMithrilModel.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -271,6 +272,7 @@ void NewTurnProcessor::preparePlayerTurnStarted(PlayerColor which)
 
 void NewTurnProcessor::finishPlayerTurnStarted(PlayerColor which)
 {
+	era_compat::loan_bank::collectPayment(*gameHandler, which);
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
 	for (const auto * t : playerState->getTowns())
 		handleTownEvents(t);

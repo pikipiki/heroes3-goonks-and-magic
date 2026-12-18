@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
+#include "era/EraLoanBankRuntime.h"
 #include "ServerNetPackVisitors.h"
 
 #include "CGameHandler.h"
@@ -286,6 +287,14 @@ void ApplyGhNetPackVisitor::visitBuyArtifact(BuyArtifact & pack)
 
 void ApplyGhNetPackVisitor::visitTradeOnMarketplace(TradeOnMarketplace & pack)
 {
+	if(pack.mode == EMarketMode::ERA_LOAN)
+	{
+		gh.throwIfWrongPlayer(connection, &pack);
+		gh.throwIfPlayerNotActive(connection, &pack);
+		result = era_compat::loan_bank::borrow(gh, pack);
+		return;
+	}
+
 	const CGObjectInstance * object = gh.gameInfo().getObj(pack.marketId);
 	const CGHeroInstance * hero = gh.gameInfo().getHero(pack.heroId);
 	const auto * market = gh.gameState().getMarket(pack.marketId);

@@ -15,6 +15,7 @@
 #include "../lib/era/EraCampaignExperienceWord.h"
 #include "../lib/era/EraSourceCreatureLevels.h"
 #include "../lib/era/EraWarMachineUpgradeModel.h"
+#include "../lib/era/EraLoanBankModel.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -1464,6 +1465,21 @@ void publishMobileState(){
  {
   n["mode"].String()="market";
   const auto & resources=LIBRARY->resourceTypeHandler->getAllObjects();
+  if(p && era_compat::loan_bank::available(*p->cb, p->cb->getTown(market->market->getObjInstanceID()), p->playerID))
+  {
+   auto & bank = n["loanBank"];
+   bank["loan"] = era_compat::loan_bank::loan(*p->cb, p->playerID);
+   auto & offers = bank["offers"].Vector();
+   for(const auto resource : resources)
+   {
+    const auto limit = era_compat::loan_bank::offerLimit(*p->cb, p->playerID, resource);
+    if(limit <= 0) continue;
+    JsonNode offer;
+    offer["resource"].Integer() = resource.getNum();
+    offer["limit"].Integer() = limit;
+    offers.push_back(std::move(offer));
+   }
+  }
   auto & quotes=n["marketQuotes"].Vector();
   for(const auto from:resources)
    for(const auto to:resources)
@@ -2659,6 +2675,19 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
  {
   if(auto window=ENGINE->windows().topWindow<CMarketWindow>())window->close();
   lastPublished=0;
+  return;
+ }
+ if(action==115)
+ {
+  const auto market = mobileResourceMarket();
+  const auto player = GAME ? GAME->interface() : nullptr;
+  if(!market || !player || !player->makingTurn || b <= 0) return;
+  const auto marketId = market->market->getObjInstanceID();
+  const GameResID resource(a);
+  if(!era_compat::loan_bank::available(*player->cb, player->cb->getTown(marketId), player->playerID)
+   || era_compat::loan_bank::loan(*player->cb, player->playerID)["balance"].Integer() > 0
+   || b > era_compat::loan_bank::offerLimit(*player->cb, player->playerID, resource)) return;
+  player->cb->trade(marketId, EMarketMode::ERA_LOAN, resource, resource, b, nullptr);
   return;
  }
  if(action==73)

@@ -185,6 +185,7 @@ it('offers the adventure rules only when supported by the engine', () => {
     'Combats prolongés',
     'Améliorations universelles des créatures',
     'Résurrection au sanctuaire',
+    'Banque de prêts',
   ]
   localeSession.language = 'fr'
   for (const [offset, label] of labels.entries()) {

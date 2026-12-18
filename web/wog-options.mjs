@@ -49,6 +49,7 @@ const rules = [
   ['Longer battles', 'Combats prolongés', 'Creatures have more defence, adjusted health, fewer shots and lower speed. Some upgrades cost rare resources.', 'Les créatures gagnent en défense, leurs PV changent et elles ont moins de tirs et de vitesse. Certaines évolutions coûtent des ressources rares.'],
   ['Universal creature upgrades', 'Améliorations universelles des créatures', 'An upgraded dwelling lets the town upgrade visiting troops of the same tier from other factions.', 'Un logement amélioré permet de faire évoluer les troupes du même rang d’autres factions.'],
   ['Commander sanctuary', 'Résurrection au sanctuaire', 'A sanctuary can revive a fallen commander for two gems or crystals.', 'Un sanctuaire peut ressusciter un commandant tombé contre deux gemmes ou cristaux.'],
+  ['Loan bank', 'Banque de prêts', 'Borrow at your marketplace with 30% interest. Half of the available resource pays the debt each day.', 'Emprunte au marché avec 30 % d’intérêt. Chaque jour, la moitié de la ressource disponible rembourse la dette.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {
