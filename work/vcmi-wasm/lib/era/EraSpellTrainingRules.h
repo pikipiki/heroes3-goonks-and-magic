@@ -90,7 +90,7 @@ inline constexpr int sharedSpell(int spell)
 inline constexpr int castLevel(int spell, int trainingCasts)
 {
 	const auto thresholds = milestones(spell);
-	return static_cast<int>(std::upper_bound(thresholds.begin(), thresholds.end(), trainingCasts) - thresholds.begin());
+	return static_cast<int>(std::ranges::upper_bound(thresholds, trainingCasts) - thresholds.begin());
 }
 
 inline constexpr int damageLevelChance(int heroLevel, int spellLevel)

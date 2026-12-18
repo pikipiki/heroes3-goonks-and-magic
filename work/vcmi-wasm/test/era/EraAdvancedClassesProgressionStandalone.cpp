@@ -22,7 +22,7 @@ void testMasteryValues()
 	}
 }
 
-void testSpellTrainingValues()
+void testRawSpellBonuses()
 {
 	using namespace era_compat::spell_training;
 	constexpr std::array rawCases{
@@ -39,6 +39,11 @@ void testSpellTrainingValues()
 	};
 	for(const auto & [spell, bonus] : rawCases)
 		assert(rawBonus(spell, 2) == bonus);
+}
+
+void testSpellGroups()
+{
+	using namespace era_compat::spell_training;
 	constexpr std::array sharedCases{
 		std::pair{69, 66},
         std::pair{32, 30},
@@ -54,6 +59,11 @@ void testSpellTrainingValues()
 	};
 	for(const auto & [spell, damage] : damageCases)
 		assert(damageSpell(spell) == damage);
+}
+
+void testSpellDamageChance()
+{
+	using namespace era_compat::spell_training;
 	constexpr std::array capCases{
 		std::pair{9,  100},
         std::pair{10, 90 },
@@ -61,13 +71,18 @@ void testSpellTrainingValues()
 	};
 	for(const auto & [level, chance] : capCases)
 		assert(damageLevelChance(10, level) == chance);
+}
+
+void testSpellMilestones()
+{
+	using namespace era_compat::spell_training;
 	assert(castLevel(53, 3) == 0);
 	assert(castLevel(53, 4) == 1);
 	assert(castLevel(53, 350) == 12);
 	for(int spell = 11; spell <= 70; ++spell)
 	{
 		const auto thresholds = milestones(spell);
-		assert(std::is_sorted(thresholds.begin(), thresholds.end()));
+		assert(std::ranges::is_sorted(thresholds));
 		for(std::size_t level = 0; level < thresholds.size(); ++level)
 		{
 			assert(castLevel(spell, thresholds[level] - 1) == static_cast<int>(level));
@@ -76,10 +91,8 @@ void testSpellTrainingValues()
 	}
 }
 
-int main()
+void testWarriorPromotions()
 {
-	testMasteryValues();
-	testSpellTrainingValues();
 	Skills skills{};
 	for(const auto index : {1, 6, 9, 10, 19, 20, 22, 23})
 		skills[index] = expert;
@@ -101,19 +114,30 @@ int main()
 	assert(!canPromote(points, Warrior, 1, grandmaster));
 	assert(numericValue(1, master) == 65);
 	assert(numericValue(1, grandmaster) == 75);
+}
 
+void testClassChoices()
+{
 	assert(chooseClass({35, 35, 35}, Unassigned) == Druid);
 	assert(chooseClass({35, 35, 35}, Warrior) == Hunter);
 	assert(chooseClass({35, 35, 0}, Mage) == BattleMage);
 	assert(classRank({58, 58, 0}, BattleMage) == master);
 	assert(classRank({58, 34, 0}, BattleMage) == grandmaster);
 	assert(classRank({34, 34, 0}, BattleMage) == 0);
+	assert(chooseClass({0, 0, 34}, Unassigned) == Unassigned);
+}
+
+void testHeroOffsets()
+{
 	assert(heroOffset(35) == (Points{6, -4, 0}));
 	assert(heroOffset(4) == (Points{-7, 0, 7}));
 	assert(heroOffset(9) == (Points{5, 0, -5}));
 	assert(heroOffset(69) == (Points{2, -4, 2}));
 	assert(heroOffset(107) == (Points{1, 1, 0}));
-	assert(chooseClass({0, 0, 34}, Unassigned) == Unassigned);
+}
+
+void testMasteryEligibility()
+{
 	assert(!canPromote({0, 58, 0}, Mage, rules.size(), master));
 	assert(!canPromote({0, 0, 58}, Adventurer, 4, expert - 1));
 	assert(canPromote({0, 0, 58}, Adventurer, 4, master));
@@ -121,4 +145,17 @@ int main()
 	assert(canPromote({0, 58, 0}, Mage, 7, master));
 	assert(numericValue(rules.size(), master) == 0);
 	assert(nobilityRecruits[0][6] == 1 && nobilityRecruits[1][6] == 2);
+}
+
+int main()
+{
+	testMasteryValues();
+	testRawSpellBonuses();
+	testSpellGroups();
+	testSpellDamageChance();
+	testSpellMilestones();
+	testWarriorPromotions();
+	testClassChoices();
+	testHeroOffsets();
+	testMasteryEligibility();
 }

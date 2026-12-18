@@ -79,9 +79,23 @@ jobs:
             work/vcmi-wasm/test/era/*Standalone.cpp
           changed="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'work/vcmi-wasm/lib/era/*.h' 'work/vcmi-wasm/server/era/*.h' 'work/vcmi-wasm/test/era/*.cpp' || true)"
           if [ -n "$changed" ]; then
-            echo "$changed" | xargs cppcheck --std=c++20 --language=c++ \
-              --enable=warning,performance,portability --error-exitcode=1 \
-              --inline-suppr -Iwork/vcmi-wasm/lib
+            mapfile -t era_files <<< "$changed"
+            report="$(mktemp)"
+            status=0
+            cppcheck --std=c++20 --language=c++ \
+              --enable=warning,performance,portability --error-exitcode=42 \
+              --inline-suppr -Iwork/vcmi-wasm/lib --include=work/vcmi-wasm/Global.h \
+              --template='{file}:{line}:{column}:{severity}:{message} [{id}]' \
+              "${era_files[@]}" 2>"$report" || status=$?
+            if [ "$status" -ne 0 ] && [ "$status" -ne 42 ]; then
+              cat "$report"
+              exit "$status"
+            fi
+            awk -F: 'NR == FNR { changed[$0] = 1; next }
+            $1 in changed || $4 == "error" {
+              print
+              failed = 1
+            } END { exit failed }' <(printf '%s\n' "${era_files[@]}") "$report"
           fi
       - name: Check clang-format and clang-tidy on changed ERA C++ files
         run: |

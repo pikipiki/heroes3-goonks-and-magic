@@ -6,16 +6,13 @@
 
 namespace era_compat::advanced_classes
 {
-enum ClassMask
-{
-	Unassigned = 0,
-	Warrior = 1,
-	Mage = 2,
-	Adventurer = 4,
-	BattleMage = Warrior | Mage,
-	Hunter = Warrior | Adventurer,
-	Druid = Mage | Adventurer
-};
+inline constexpr int Unassigned = 0;
+inline constexpr int Warrior = 1;
+inline constexpr int Mage = 2;
+inline constexpr int Adventurer = 4;
+inline constexpr int BattleMage = Warrior | Mage;
+inline constexpr int Hunter = Warrior | Adventurer;
+inline constexpr int Druid = Mage | Adventurer;
 
 using Points = std::array<int, 3>;
 using Skills = std::array<int, 28>;
@@ -27,12 +24,34 @@ struct SkillRule
 };
 
 inline constexpr std::array<SkillRule, 28> rules{
-	{
-     {{3, 3, 7}, 4}, {{7, 2, 2}, 1}, {{3, 2, 6}, 4}, {{2, 2, 8}, 4}, {{2, 2, 6}, 4}, {{4, 2, 7}, 4}, {{6, 4, 3}, 1},
-     {{1, 7, 3}, 2}, {{4, 6, 3}, 2}, {{6, 3, 4}, 1}, {{6, 4, 3}, 1}, {{3, 4, 6}, 4}, {{4, 4, 4}, 0}, {{4, 2, 6}, 4},
-     {{2, 6, 3}, 2}, {{2, 6, 3}, 2}, {{2, 6, 3}, 2}, {{1, 7, 2}, 2}, {{3, 7, 3}, 2}, {{7, 3, 2}, 1}, {{6, 3, 3}, 1},
-     {{2, 3, 6}, 4}, {{8, 1, 1}, 1}, {{7, 1, 2}, 1}, {{4, 7, 2}, 2}, {{1, 8, 2}, 2}, {{6, 4, 3}, 1}, {{2, 2, 6}, 4},
-	 }
+	SkillRule{.points = {3, 3, 7}, .classMask = Adventurer},
+    SkillRule{.points = {7, 2, 2}, .classMask = Warrior   },
+	SkillRule{.points = {3, 2, 6}, .classMask = Adventurer},
+    SkillRule{.points = {2, 2, 8}, .classMask = Adventurer},
+	SkillRule{.points = {2, 2, 6}, .classMask = Adventurer},
+    SkillRule{.points = {4, 2, 7}, .classMask = Adventurer},
+	SkillRule{.points = {6, 4, 3}, .classMask = Warrior   },
+    SkillRule{.points = {1, 7, 3}, .classMask = Mage      },
+	SkillRule{.points = {4, 6, 3}, .classMask = Mage      },
+    SkillRule{.points = {6, 3, 4}, .classMask = Warrior   },
+	SkillRule{.points = {6, 4, 3}, .classMask = Warrior   },
+    SkillRule{.points = {3, 4, 6}, .classMask = Adventurer},
+	SkillRule{.points = {4, 4, 4}, .classMask = Unassigned},
+    SkillRule{.points = {4, 2, 6}, .classMask = Adventurer},
+	SkillRule{.points = {2, 6, 3}, .classMask = Mage      },
+    SkillRule{.points = {2, 6, 3}, .classMask = Mage      },
+	SkillRule{.points = {2, 6, 3}, .classMask = Mage      },
+    SkillRule{.points = {1, 7, 2}, .classMask = Mage      },
+	SkillRule{.points = {3, 7, 3}, .classMask = Mage      },
+    SkillRule{.points = {7, 3, 2}, .classMask = Warrior   },
+	SkillRule{.points = {6, 3, 3}, .classMask = Warrior   },
+    SkillRule{.points = {2, 3, 6}, .classMask = Adventurer},
+	SkillRule{.points = {8, 1, 1}, .classMask = Warrior   },
+    SkillRule{.points = {7, 1, 2}, .classMask = Warrior   },
+	SkillRule{.points = {4, 7, 2}, .classMask = Mage      },
+    SkillRule{.points = {1, 8, 2}, .classMask = Mage      },
+	SkillRule{.points = {6, 4, 3}, .classMask = Warrior   },
+    SkillRule{.points = {2, 2, 6}, .classMask = Adventurer},
 };
 
 inline constexpr std::array<int, 3> classComponents{Warrior, Mage, Adventurer};
@@ -89,7 +108,7 @@ inline constexpr Points skillPoints(const Skills & skills)
 	for(std::size_t index = 0; index < rules.size(); ++index)
 	{
 		const auto & rule = rules[index];
-		if(!skills[index])
+		if(skills[index] == 0)
 			continue;
 		for(std::size_t group = 0; group < result.size(); ++group)
 			result[group] += rule.points[group] + (rule.classMask == classComponents[group] && skills[index] >= master ? 2 : 0);
@@ -148,7 +167,7 @@ inline constexpr int chooseClass(const Points & points, int current)
 inline constexpr int classRank(const Points & points, int chosen)
 {
 	chosen &= eligibleClassMask(points);
-	if(!chosen)
+	if(chosen == Unassigned)
 		return 0;
 	if(chosen == BattleMage || chosen == Hunter || chosen == Druid)
 		return master;
@@ -163,6 +182,6 @@ inline constexpr bool canPromote(const Points & points, int chosen, std::size_t 
 	if(skillIndex >= rules.size() || skillRank < expert)
 		return false;
 	const int required = rules[skillIndex].classMask;
-	return (!required || (required & chosen & eligibleClassMask(points))) && skillRank < classRank(points, chosen);
+	return (required == Unassigned || (required & chosen & eligibleClassMask(points)) != 0) && skillRank < classRank(points, chosen);
 }
 }

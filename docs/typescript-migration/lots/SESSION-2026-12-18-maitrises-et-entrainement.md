@@ -14,4 +14,10 @@ La compilation incrémentale après formatage clang-format 18.1.8 produit le Was
 
 Le port vise la partie classique et la progression des héros joués. L’entraînement automatique de l’IA du script original reste à porter.
 
-Prochaine action, committer le lot vérifié puis suivre le workflow et le moteur servi par GitHub Pages. Préserver les modifications externes déjà présentes dans le checkout.
+Le commit `79fbff74` est poussé sur `origin/main`. Le [premier workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50299465189) a été déclenché. Le [premier contrôle C++](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50299465028) a validé ASan/UBSan, TSan et les seuils de couverture. Cppcheck a ensuite signalé que le contexte du moteur manquait pour analyser les en-têtes.
+
+Le correctif charge le contexte d’en-tête du moteur, vérifie les diagnostics dans les fichiers ERA analysés et conserve les erreurs de l’analyse des dépendances. Les initialisations, les comparaisons de masques et les tests autonomes suivent clang-tidy 21.1.6 sans modification de seuil. La couverture native est stable. La nouvelle compilation produit le Wasm `92b96ce33d4a8fa8d3c85a570870f6bed84c42dbb0a3dd98a81bad3dd4f083be`, avec l’archive SHA-256 `993eba4e375dd652d3567cc906b85375f8b750eae0a51ab97c3f913a833b54c5`.
+
+Le moteur recompilé passe les scénarios d’entraînement et de maîtrise dans Chromium et WebKit, y compris les 25 recrues en ville. Chromium confirme à nouveau le parcours Guerrier antérieur. Les 993 tests Node, le lint et Cppcheck 2.19.0 passent. Graphify a été actualisé.
+
+Prochaine action, publier le correctif groupé puis comparer le moteur servi au Wasm testé. Préserver les modifications externes déjà présentes dans le checkout.
