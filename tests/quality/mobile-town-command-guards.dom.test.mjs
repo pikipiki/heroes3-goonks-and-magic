@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
@@ -184,4 +185,38 @@ it('does not focus the original adventure command after its owner removes it', (
   root.querySelector('[data-ui="close-sheet"]').click()
   expect(root.dataset.sheet).toBeUndefined()
   expect(restore).not.toHaveBeenCalled()
+})
+
+it('offers commander recruitment in both languages when the visiting hero is eligible', () => {
+  const town = {
+    mode: 'town',
+    turn: true,
+    townName: 'Steadwick',
+    townFaction: 'core:castle',
+    buildings: [{ id: 5, key: 'core:tavern', built: true }],
+  }
+  const action = () => root.querySelector('[data-ui="hire-commander"]')
+  const command = env.runtime._vcmiMobileCommand
+  const previous = localeSession.language
+
+  try {
+    for (const [language, label] of [
+      ['en', 'Hire a commander'],
+      ['fr', 'Engager un commandant'],
+    ]) {
+      localeSession.language = language
+      sendState(town, env)
+      flushTownTransition()
+      expect(action()).toBeNull()
+
+      sendState({ ...town, townCommanderRecruitment: true }, env)
+      flushTownTransition()
+      expect(action().textContent).toBe(label)
+      command.mockClear()
+      action().click()
+      expect(command).toHaveBeenCalledExactlyOnceWith(123, 0, 0, 0, 0, 0)
+    }
+  } finally {
+    localeSession.language = previous
+  }
 })
