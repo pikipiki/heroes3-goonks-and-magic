@@ -11,6 +11,7 @@
 #include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraWarMachineFleetRuntime.h"
+#include "era/EraCommanderHuts.h"
 #include "../lib/era/EraWarMachineBalance.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
@@ -3692,6 +3693,8 @@ void CGameHandler::nativeObjectVisit(const CGObjectInstance * obj, const CGHeroI
                 era_compat::commander_sanctuary::afterVisit(*this, *hero, objectID);
         }
     };
+    if(actualEntry && era_compat::commander_huts::beforeVisit(*this, *obj, *h, visit))
+        return;
     if(!actualEntry||!era_compat::henchmen::offerTownResurrection(*this,obj,h,visit))visit();
 }
 

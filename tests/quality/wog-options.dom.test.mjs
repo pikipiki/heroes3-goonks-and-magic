@@ -190,6 +190,7 @@ it('offers the adventure rules only when supported by the engine', () => {
     'Premiers secours II',
     'Machines de guerre',
     'Plusieurs exemplaires de machines de guerre',
+    'Commandants et huttes de sorcière',
   ]
   localeSession.language = 'fr'
   for (const [offset, label] of labels.entries()) {

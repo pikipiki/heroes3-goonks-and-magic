@@ -54,6 +54,7 @@ const rules = [
   ['First Aid II', 'Premiers secours II', 'First Aid summons extra tents that cast Cure as they heal. Expert tents cast Mass Cure.', 'Premiers secours invoque des tentes qui lancent Guérison en soignant. Au niveau expert, elles lancent Guérison de masse.'],
   ['Warfare', 'Machines de guerre', 'Artillery, Ballistics and First Aid share one skill slot and apply their effects at the highest learned rank.', 'Artillerie, Balistique et Premiers secours occupent un seul emplacement et appliquent leurs effets au plus haut rang appris.'],
   ['Multiple war machines', 'Plusieurs exemplaires de machines de guerre', 'Buy extra ballistae, tents and ammo carts when they are in stock. They fight as stacks and can take losses.', 'Achète des balistes, des tentes et des chariots supplémentaires quand ils sont en stock. Ils forment des groupes en combat et peuvent subir des pertes.'],
+  ['Commander lessons at witch huts', 'Commandants et huttes de sorcière', 'Witch huts can improve a commander’s attributes or teach a special ability, depending on the lesson they offer.', 'Selon la leçon proposée, une hutte de sorcière peut améliorer un attribut du commandant ou lui enseigner une capacité spéciale.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

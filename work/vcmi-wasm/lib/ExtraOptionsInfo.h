@@ -49,7 +49,8 @@ struct DLL_LINKAGE ExtraOptionsInfo
 			{
 				// Length-prefixed choices let the catalogue grow without changing
 				// the byte boundaries of every earlier choice count.
-				const auto supported=h.hasFeature(Handler::Version::GOONK_WOG_WAR_MACHINE_FLEETS)?era_bridge::wogOptionCount:
+				const auto supported=h.hasFeature(Handler::Version::GOONK_WOG_COMMANDER_HUTS)?era_bridge::wogOptionCount:
+					h.hasFeature(Handler::Version::GOONK_WOG_WAR_MACHINE_FLEETS)?era_bridge::wogWarMachineFleetsOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_WARFARE)?era_bridge::wogWarfareOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_FIRST_AID_MAGIC)?era_bridge::wogFirstAidMagicOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_CASTLE_UPGRADES)?era_bridge::wogCastleUpgradesOptionCount:

@@ -240,6 +240,13 @@ if adventure=='machine-fleets-factory':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero.update({'x':9,'y':11})
  objects.append({'type':'core:warMachineFactory','subtype':'core:object','instanceName':'fleetFactory','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+if adventure in ('commander-hut','commander-hut-stat'):
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':11})
+ hero['options']['secondarySkills']={'core:pathfinding':'basic'}
+ lesson='core:ballistics' if adventure=='commander-hut-stat' else 'core:offence'
+ objects.append({'type':'core:witchHut','subtype':'core:witchHut','instanceName':'commanderHut','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -255,6 +262,8 @@ if adventure=='upgrade':
  town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:dwellingLvl1','core:dwellingLvl2','core:dwellingUpLvl2']}
 entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
+if adventure in ('commander-hut','commander-hut-stat'):
+ header['allowedAbilities']={'anyOf':[lesson]}
 if adventure=='townless':
  header['players']['red'].pop('mainTown',None)
 if adventure in ('upgrade','loan-bank','castle-upgrades','machine-fleets'):
@@ -753,6 +762,10 @@ try{
   const { testMachineFleets, testMachineFactory } = await import('./wog-machine-fleets-cases.mjs');
   if(process.env.CASES==='machine-fleets')await testMachineFleets({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
   await testMachineFactory({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
+ }
+ if (process.env.CASES === 'commander-huts') {
+  const { testCommanderHuts } = await import('./wog-commander-huts-cases.mjs');
+  await testCommanderHuts({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');

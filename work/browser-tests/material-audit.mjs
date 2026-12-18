@@ -97,18 +97,21 @@ async function focusInspectionTitle(page, heading) {
 }
 
 async function focusActiveHeading(page, heading, resetModalScroll) {
-  await heading.evaluate((title) => {
-    title.tabIndex = -1
-  })
   if (resetModalScroll) {
+    await heading.evaluate((title) => {
+      title.tabIndex = -1
+    })
     const headingBox = await heading.boundingBox()
     assert(headingBox, 'The active dialog title must be visible')
     await page.mouse.click(
       headingBox.x + headingBox.width / 2,
       headingBox.y + headingBox.height / 2,
     )
-  } else await heading.evaluate((title) => title.focus({ preventScroll: true }))
-  await heading.evaluate((title) => title.focus({ preventScroll: true }))
+  }
+  await heading.evaluate((title) => {
+    title.tabIndex = -1
+    title.focus({ preventScroll: true })
+  })
 }
 
 export async function prepareStableMatrixCapture(
