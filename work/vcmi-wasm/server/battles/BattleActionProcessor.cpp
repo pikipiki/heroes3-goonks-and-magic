@@ -18,6 +18,8 @@
 #include "../era/EraSourceXpNativeRuntime.h"
 #include "../../lib/era/EraSourceXpRetaliationFrame.h"
 #include "../../lib/era/EraFieldCatapult.h"
+#include "../../lib/era/EraEnhancedCommanderSpells.h"
+#include "../../lib/mapObjects/army/CCommanderInstance.h"
 #include "../../lib/era/EraWarMachineSkillRules.h"
 #include "../era/EraSourceXpDispel78LegacyLate.h"
 #include "../era/EraSourceDefendRuntime.h"
@@ -661,6 +663,12 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 		}
 	}
 
+	const auto * commander = dynamic_cast<const CCommanderInstance *>(stack->base);
+	const auto commanderType = commander ? commander->enhancedType() : std::nullopt;
+	const auto commanderSpells = commanderType ? era_bridge::enhanced_commander::spells(*commanderType)
+		: era_bridge::enhanced_commander::SpellProfile{SpellID::NONE, SpellID::NONE};
+	if(commanderType == era_bridge::enhanced_commander::Type::AstralSpirit && spellID == commanderSpells.primary)
+		spellID = SpellID(gameHandler->getRandomGenerator().nextInt(SpellID::SUMMON_FIRE_ELEMENTAL, SpellID::SUMMON_AIR_ELEMENTAL));
 	const CSpell * spell = SpellID(spellID).toSpell();
     const bool sourceFaerie=era_compat::sourceFaeriePoolActor(stack);
     const bool sourcePrimordial=era_compat::PrimordialPolicies::get().owns(stack->unitType()->getJsonKey());
@@ -678,6 +686,12 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
 		vstd::amax(spellLvl, randSpellcaster->val);
 	}
 	parameters.setSpellLevel(spellLvl);
+	if(commanderType == era_bridge::enhanced_commander::Type::AstralSpirit && ba.spell == commanderSpells.primary)
+	{
+		parameters.setSpellLevel(2);
+		parameters.setEffectPower(era_bridge::enhanced_commander::summoningPower(
+			commander->secondarySkills.at(ECommander::SPELL_POWER), stack->getEffectPower(spell)));
+	}
     if(sourceFaerie && !spell->battleMechanics(&parameters)->canBeCastAt(target))
     {
         return false;
@@ -688,6 +702,12 @@ bool BattleActionProcessor::doUnitSpellAction(const CBattleInfoCallback & battle
             target.empty()?nullptr:battle.battleGetStackByPos(target.front().hexValue,true),parameters,sourceSide);
     }
 	parameters.cast(gameHandler->spellcastEnvironment(), target);
+	if(commanderSpells.primary == spellID && commanderSpells.followUp != SpellID::NONE)
+	{
+		spells::BattleCast followUp(&battle, stack, spells::Mode::PASSIVE, commanderSpells.followUp.toSpell());
+		followUp.setSpellLevel(2);
+		followUp.castIfPossible(gameHandler->spellcastEnvironment(), target);
+	}
 
 	processBattleEventTriggers(battle, CombatEventType::UNIT_SPELLCAST, stack, nullptr);
 	return true;
@@ -2089,7 +2109,11 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
         if(sourceSecondaryCanceled)return; // MF:F0/Efalse occurs after raw damage, before source B/L.
         // Proven source replacement sites cover regular physical hits and
         // siege-tower hits; spell and moat entry points are scoped separately.
-        sourcePhysicalBlocked = applyEraCrystalPhysicalBlock(def,gameHandler->getRandomGenerator());
+        const auto * defendingCommander = dynamic_cast<const CCommanderInstance *>(def->base);
+        const bool secondarySpell = secondary && bat.shot() && attackerState->hasBonusOfType(BonusType::SPELL_LIKE_ATTACK);
+        const bool commanderBlock = !secondarySpell && defendingCommander && defendingCommander->enhancedType()
+            && defendingCommander->specialSkills.contains(107) && gameHandler->getRandomGenerator().nextInt(1, 100) <= 30;
+        sourcePhysicalBlocked = commanderBlock || applyEraCrystalPhysicalBlock(def,gameHandler->getRandomGenerator());
         if(sourcePhysicalBlocked)
         {
             bsa.damageAmount=0;

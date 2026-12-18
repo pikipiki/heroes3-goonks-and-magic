@@ -247,6 +247,15 @@ if adventure in ('commander-hut','commander-hut-stat'):
  hero['options']['secondarySkills']={'core:pathfinding':'basic'}
  lesson='core:ballistics' if adventure=='commander-hut-stat' else 'core:offence'
  objects.append({'type':'core:witchHut','subtype':'core:witchHut','instanceName':'commanderHut','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+if adventure=='commander-power-stone':
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':11})
+ stone='wake-of-gods.commanders:opalOfMagic'
+ objects.append({'type':stone,'subtype':stone,'instanceName':'commanderOpal','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+if adventure=='commander-double-spell':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['type']='core:mephala'
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -766,6 +775,10 @@ try{
  if (process.env.CASES === 'commander-huts') {
   const { testCommanderHuts } = await import('./wog-commander-huts-cases.mjs');
   await testCommanderHuts({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
+ }
+ if (process.env.CASES === 'enhanced-commanders') {
+  const { testEnhancedCommanders } = await import('./wog-enhanced-commander-cases.mjs');
+  await testEnhancedCommanders({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');

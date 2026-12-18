@@ -1685,7 +1685,11 @@ void publishMobileState(){
     ability["learned"].Bool()=commander->specialSkills.count(id)>0;
     ability["selectable"].Bool()=creatureWindow->isCommanderLevelUp()&&vstd::contains(available,ui32(id));
     std::string description;
-    for(const auto & bonus:requirement.first){if(!description.empty())description+="\n";description+=LIBRARY->bth->bonusToString(bonus);}
+    for(const auto & bonus:commander->abilityBonuses(id))
+    {
+     if(!description.empty())description+="\n";
+     description+=bonus->type==BonusType::NONE&&!bonus->description.empty()?bonus->description.toString():LIBRARY->bth->bonusToString(bonus);
+    }
     ability["description"].String()=description;
     tree["abilities"].Vector().push_back(std::move(ability));++id;
    }

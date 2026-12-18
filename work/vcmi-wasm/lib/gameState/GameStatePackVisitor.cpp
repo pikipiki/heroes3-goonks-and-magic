@@ -123,6 +123,7 @@ void GameStatePackVisitor::visitSetCommanderProperty(SetCommanderProperty & pack
 			break;
 		case SetCommanderProperty::SECONDARY_SKILL:
 			commander->secondarySkills[pack.additionalInfo] = static_cast<ui8>(pack.amount);
+			commander->refreshEnhancedStats();
 			break;
 		case SetCommanderProperty::ALIVE:
 			if (pack.amount)

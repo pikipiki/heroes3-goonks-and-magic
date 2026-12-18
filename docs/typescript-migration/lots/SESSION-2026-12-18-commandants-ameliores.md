@@ -1,0 +1,9 @@
+# Commandants améliorés WoG — 18 décembre 2026
+
+Lot de jeu classique, sans changement des positions de la migration TypeScript.
+
+- Le lot des huttes a été vérifié sur quatre parcours Chromium. Commit `2353d03c` poussé. Workflow Pages `50219459339` en cours, précédents `50217923822` et `50216253262` annulés. Le moteur public remonte encore à `50208545253`.
+- Option 51 intégrée au jeu classique. Les règles suivent le script ERA `27 wog - enhanced commanders.erm` et le texte `znpc00a.txt`. Les entrées moteur couvrent les courbes, la capacité initiale, les sorts principaux et supplémentaires, les pierres de pouvoir et la persistance de la configuration en version 954. La moitié du maximum sert de minimum dans l’adaptation VCMI. La parité du minimum et du combat entre deux joueurs humains reste à établir.
+- Chromium sur le paquet vérifié (11 281 fichiers) a confirmé l’activation et la désactivation. Au niveau 1, le Paladin passe de 40 à 45 PV, de 4 à 5 de vitesse et de 12 à 15 dégâts maximum. Il reçoit sa capacité initiale et l’Opale lui enseigne une autre capacité. Le Hiérophante lance Bouclier et Joie en combat en consommant une seule charge. Les trois autres pierres et les effets propres aux autres classes restent à vérifier individuellement.
+- Deux tâches maximum pour la compilation native incrémentale. Format de sauvegarde 954 vérifié sous ASan/UBSan, 993 tests Node réussis et 40 ignorés, trois tests C++ autonomes, contrôles de commentaires, sept tests DOM et couverture ciblée de 100 %. Moteur `88de8b0328ef404ddc27e3e5d76e00f8e2cc9d75ade27ea62d8d07a88c84b163`.
+- Après ce lot viennent le choix de classe du commandant à l’embauche, les artefacts du commandant portés par le héros et les trois services de ville de la liste de jeu classique. Les autres compétences secondaires viendront à la fin de ces ports.

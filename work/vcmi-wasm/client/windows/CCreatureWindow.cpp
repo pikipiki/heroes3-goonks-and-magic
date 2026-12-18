@@ -532,7 +532,7 @@ CStackWindow::CommanderMainSection::CommanderMainSection(CStackWindow * owner, i
 			{
 				if(index == 0 && skillID >= 100)
 				{
-					const auto bonuses = LIBRARY->creh->skillRequirements[skillID-100].first;
+					const auto bonuses = parent->info->commander->abilityBonuses(skillID);
 					const CStackInstance * stack = parent->info->commander;
 					auto image = stack->bonusToGraphics(bonuses[0]);
 					if(image.empty())image = skillToFile(LIBRARY->creh->skillRequirements[skillID-100].second.first, ECommander::MAX_SKILL_LEVEL-1, false);
@@ -1128,6 +1128,8 @@ std::string CStackWindow::generateStackExpDescription()
 
 std::string CStackWindow::getCommanderSkillDescription(int skillIndex, int skillLevel)
 {
+	if(const auto enhanced = info->commander->enhancedSkillDescription(skillIndex, skillLevel))
+		return enhanced->toString();
 	constexpr std::array skillNames = {
 		"attack",
 		"defence",

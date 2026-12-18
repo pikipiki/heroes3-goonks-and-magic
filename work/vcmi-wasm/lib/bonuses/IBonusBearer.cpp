@@ -12,6 +12,7 @@
 
 #include "IBonusBearer.h"
 #include "BonusList.h"
+#include "../era/EraEnhancedCommanderSpells.h"
 #include "../era/EraMapNoShootingRules.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
@@ -45,21 +46,27 @@ TConstBonusListPtr IBonusBearer::getBonuses(const CSelector &selector, const std
     const auto baseAbility=[](const Bonus & bonus,BonusType type)
     {return bonus.type==type&&bonus.source==BonusSource::CREATURE_ABILITY;};
     if(std::none_of(bonuses->begin(),bonuses->end(),[&](const auto & bonus)
-        {return baseAbility(*bonus,BonusType::FLYING)||baseAbility(*bonus,BonusType::SHOOTER)||experienceShooting(*bonus);}))return bonuses;
+        {return baseAbility(*bonus,BonusType::FLYING)||baseAbility(*bonus,BonusType::SHOOTER)
+            ||baseAbility(*bonus,BonusType::SPELLCASTER)||experienceShooting(*bonus);}))return bonuses;
     const auto markers=getAllBonuses(Selector::type()(BonusType::NONE),"eraMapCreatureRuleMarkers");
     bool flight=false,shooting=false,experience=false;
+    std::optional<BonusSubtypeID> replacedSpell;
     for(const auto & marker:*markers)
     {
+        if(marker->source==BonusSource::COMMANDER && marker->hidden
+            && marker->sid==era_bridge::enhanced_commander::replacementSource())
+            replacedSpell=marker->subtype;
         if(marker->source!=BonusSource::OTHER||!marker->hidden||marker->val!=1)continue;
         flight|=marker->stacking=="eraCampaign:flightDisabled:v1";
         shooting|=marker->stacking==era_bridge::map_rules::noShootingBaseMarker;
         experience|=marker->stacking==era_bridge::map_rules::noShootingExperienceMarker;
     }
-    if(!flight&&!shooting&&!experience)return bonuses;
+    if(!flight&&!shooting&&!experience&&!replacedSpell)return bonuses;
     auto filtered=std::make_shared<BonusList>();
     for(const auto & bonus:*bonuses)
         if(!(flight&&baseAbility(*bonus,BonusType::FLYING))
             &&!(shooting&&baseAbility(*bonus,BonusType::SHOOTER))
+            &&!(replacedSpell&&baseAbility(*bonus,BonusType::SPELLCASTER)&&bonus->subtype==*replacedSpell)
             &&!(experience&&experienceShooting(*bonus)))filtered->push_back(bonus);
     return filtered;
 }

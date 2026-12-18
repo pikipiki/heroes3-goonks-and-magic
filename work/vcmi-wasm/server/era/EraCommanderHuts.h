@@ -84,13 +84,20 @@ inline void describe(MetaString & text, const CCommanderInstance & commander, in
 	text.appendRawString("\n\n");
 	if(benefit < 100)
 	{
+		const auto rank = commander.secondarySkills.at(benefit) + 1;
+		if(const auto enhanced = commander.enhancedSkillDescription(benefit, rank))
+		{
+			text.appendRawString(enhanced->toString());
+			return;
+		}
 		constexpr std::array names{"attack", "defence", "health", "damage", "speed", "magic"};
-		text.appendTextID(std::string("vcmi.commander.skill.") + names.at(benefit) + "." + std::to_string(commander.secondarySkills.at(benefit) + 1));
+		text.appendTextID(std::string("vcmi.commander.skill.") + names.at(benefit) + "." + std::to_string(rank));
 		return;
 	}
-	for(const auto & bonus : LIBRARY->creh->skillRequirements.at(benefit - 100).first)
+	for(const auto & bonus : commander.abilityBonuses(benefit))
 	{
-		text.appendRawString(LIBRARY->bth->bonusToString(bonus));
+		text.appendRawString(bonus->type == BonusType::NONE && !bonus->description.empty()
+			? bonus->description.toString() : LIBRARY->bth->bonusToString(bonus));
 		text.appendRawString("\n");
 	}
 }

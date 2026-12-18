@@ -128,10 +128,11 @@ enum class ESerializationVersion : int32_t
     GOONK_WOG_WARFARE,
     GOONK_WOG_WAR_MACHINE_FLEETS,
     GOONK_WOG_COMMANDER_HUTS,
+    GOONK_WOG_ENHANCED_COMMANDERS,
 
 	RELEASE_170 = HOTA_MAP_STACK_COUNT,
 
-	CURRENT = GOONK_WOG_COMMANDER_HUTS,
+	CURRENT = GOONK_WOG_ENHANCED_COMMANDERS,
 };
 
 static_assert(ESerializationVersion::MINIMAL <= ESerializationVersion::CURRENT, "Invalid serialization version definition!");

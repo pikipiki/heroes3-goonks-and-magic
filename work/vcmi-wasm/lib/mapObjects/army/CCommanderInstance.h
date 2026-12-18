@@ -9,6 +9,8 @@
  */
 #pragma once
 
+#include "../../era/EraEnhancedCommanderModel.h"
+
 #include "CStackInstance.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
@@ -32,6 +34,11 @@ public:
 	CCommanderInstance(IGameInfoCallback * cb, const CreatureID & id);
 	void setAlive(bool alive);
 	void levelUp();
+	std::optional<era_bridge::enhanced_commander::Type> enhancedType() const;
+	void refreshEnhancedStats();
+	void initializeEnhancedCommander();
+	std::vector<std::shared_ptr<Bonus>> abilityBonuses(int ability) const;
+	std::optional<MetaString> enhancedSkillDescription(int skill, int rank) const;
 
 	bool canGainExperience() const override;
 	bool gainsLevel() const; //true if commander has lower level than should upon his experience

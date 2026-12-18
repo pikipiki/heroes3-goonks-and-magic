@@ -12,6 +12,7 @@
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraWarMachineFleetRuntime.h"
 #include "era/EraCommanderHuts.h"
+#include "era/EraCommanderPowerStones.h"
 #include "../lib/era/EraWarMachineBalance.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
@@ -248,45 +249,57 @@ void CGameHandler::levelUpCommander (const CCommanderInstance * c, int skill)
 			return skillLevels.at(skillToTest).at(secondarySkills.at(s)) - (secondarySkills.at(s) ? skillLevels.at(skillToTest).at(secondarySkills.at(s)-1) : 0);
 		};
 
-		switch (skill)
+		if(c->enhancedType())
 		{
-			case ECommander::ATTACK:
-				scp.accumulatedBonus.type = BonusType::PRIMARY_SKILL;
-				scp.accumulatedBonus.subtype = BonusSubtypeID(PrimarySkill::ATTACK);
-				break;
-			case ECommander::DEFENSE:
-				scp.accumulatedBonus.type = BonusType::PRIMARY_SKILL;
-				scp.accumulatedBonus.subtype = BonusSubtypeID(PrimarySkill::DEFENSE);
-				break;
-			case ECommander::HEALTH:
-				scp.accumulatedBonus.type = BonusType::STACK_HEALTH;
-				scp.accumulatedBonus.valType = BonusValueType::PERCENT_TO_ALL; //TODO: check how it accumulates in original WoG with artifacts such as vial of life blood, elixir of life etc.
-				break;
-			case ECommander::DAMAGE:
-				scp.accumulatedBonus.type = BonusType::CREATURE_DAMAGE;
-				scp.accumulatedBonus.subtype = BonusCustomSubtype::creatureDamageBoth;
-				scp.accumulatedBonus.valType = BonusValueType::PERCENT_TO_ALL;
-				break;
-			case ECommander::SPEED:
-				scp.accumulatedBonus.type = BonusType::STACKS_SPEED;
-				break;
-			case ECommander::SPELL_POWER:
-				scp.accumulatedBonus.type = BonusType::SPELL_DAMAGE_REDUCTION;
-				scp.accumulatedBonus.subtype = BonusSubtypeID(SpellSchool::ANY);
-				scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::RESISTANCE);
-				sendAndApply(scp); //additional pack
-				scp.accumulatedBonus.type = BonusType::CREATURE_SPELL_POWER;
-				scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::SPELL_POWER) * 100; //like hero with spellpower = ability level
-				sendAndApply(scp); //additional pack
+			if(skill == ECommander::SPELL_POWER)
+			{
 				scp.accumulatedBonus.type = BonusType::CASTS;
-				scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::CASTS);
-				sendAndApply(scp); //additional pack
-				scp.accumulatedBonus.type = BonusType::CREATURE_ENCHANT_POWER; //send normally
-				break;
+				scp.accumulatedBonus.val = difference(LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::CASTS);
+				sendAndApply(scp);
+			}
 		}
+		else
+		{
+			switch (skill)
+			{
+				case ECommander::ATTACK:
+					scp.accumulatedBonus.type = BonusType::PRIMARY_SKILL;
+					scp.accumulatedBonus.subtype = BonusSubtypeID(PrimarySkill::ATTACK);
+					break;
+				case ECommander::DEFENSE:
+					scp.accumulatedBonus.type = BonusType::PRIMARY_SKILL;
+					scp.accumulatedBonus.subtype = BonusSubtypeID(PrimarySkill::DEFENSE);
+					break;
+				case ECommander::HEALTH:
+					scp.accumulatedBonus.type = BonusType::STACK_HEALTH;
+					scp.accumulatedBonus.valType = BonusValueType::PERCENT_TO_ALL; //TODO: check how it accumulates in original WoG with artifacts such as vial of life blood, elixir of life etc.
+					break;
+				case ECommander::DAMAGE:
+					scp.accumulatedBonus.type = BonusType::CREATURE_DAMAGE;
+					scp.accumulatedBonus.subtype = BonusCustomSubtype::creatureDamageBoth;
+					scp.accumulatedBonus.valType = BonusValueType::PERCENT_TO_ALL;
+					break;
+				case ECommander::SPEED:
+					scp.accumulatedBonus.type = BonusType::STACKS_SPEED;
+					break;
+				case ECommander::SPELL_POWER:
+					scp.accumulatedBonus.type = BonusType::SPELL_DAMAGE_REDUCTION;
+					scp.accumulatedBonus.subtype = BonusSubtypeID(SpellSchool::ANY);
+					scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::RESISTANCE);
+					sendAndApply(scp); //additional pack
+					scp.accumulatedBonus.type = BonusType::CREATURE_SPELL_POWER;
+					scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::SPELL_POWER) * 100; //like hero with spellpower = ability level
+					sendAndApply(scp); //additional pack
+					scp.accumulatedBonus.type = BonusType::CASTS;
+					scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, ECommander::CASTS);
+					sendAndApply(scp); //additional pack
+					scp.accumulatedBonus.type = BonusType::CREATURE_ENCHANT_POWER; //send normally
+					break;
+			}
 
-		scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, skill);
-		sendAndApply(scp);
+			scp.accumulatedBonus.val = difference (LIBRARY->creh->skillLevels, c->secondarySkills, skill);
+			sendAndApply(scp);
+		}
 
 		scp.which = SetCommanderProperty::SECONDARY_SKILL;
 		scp.additionalInfo = skill;
@@ -295,7 +308,7 @@ void CGameHandler::levelUpCommander (const CCommanderInstance * c, int skill)
 	}
 	else if (skill >= 100)
 	{
-		for(const auto & bonus : LIBRARY->creh->skillRequirements.at(skill - 100).first)
+		for(const auto & bonus : c->abilityBonuses(skill))
 		{
 			scp.which = SetCommanderProperty::SPECIAL_SKILL;
 			scp.accumulatedBonus = *bonus;
@@ -3693,6 +3706,8 @@ void CGameHandler::nativeObjectVisit(const CGObjectInstance * obj, const CGHeroI
                 era_compat::commander_sanctuary::afterVisit(*this, *hero, objectID);
         }
     };
+    if(actualEntry && era_compat::commander_stones::beforeVisit(*this, *obj, *h))
+        return;
     if(actualEntry && era_compat::commander_huts::beforeVisit(*this, *obj, *h, visit))
         return;
     if(!actualEntry||!era_compat::henchmen::offerTownResurrection(*this,obj,h,visit))visit();
