@@ -195,6 +195,10 @@ if adventure=='townless':
  objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
  enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  enemyTown['options']['buildings']={'allOf':['core:villageHall','core:fort'], 'noneOf':['core:tavern']}
+if adventure=='cart-travel':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['artifacts']['mach2']='core:ammoCart'
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
 if adventure=='fireball-catapult':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'experience':100000,'army':[{'type':'core:pikeman','amount':200}],'secondarySkills':{'core:ballistics':'expert'}})
@@ -659,6 +663,10 @@ try{
  if(process.env.CASES==='army-growth'){
   const {runArmyGrowth}=await import('./wog-map-army-growth-cases.mjs');
   await runArmyGrowth({boot,sheet,state,command,wait,approachEnemy,resolve,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:940})});
+ }
+ if (process.env.CASES === 'cart-travel') {
+  const { testCartMovement } = await import('./wog-cart-movement-cases.mjs');
+  await testCartMovement({boot, state, approachEnemy, wait, page: () => page, report});
  }
  if (process.env.CASES === 'fireball-catapult') {
   const { testFireballCatapult } = await import('./wog-fireball-catapult-cases.mjs');

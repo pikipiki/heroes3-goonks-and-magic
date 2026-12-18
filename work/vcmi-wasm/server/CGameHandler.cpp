@@ -1095,6 +1095,14 @@ bool CGameHandler::moveHeroImpl(ObjectInstanceID hid, int3 dst, EMovementMode mo
 			tmh.attackedFrom = guardPos;
 
 		tmh.result = result;
+		if (result == TryMoveHero::SUCCESS && leavingTile == LEAVING_TILE && tmh.start != tmh.end
+			&& movementMode == EMovementMode::STANDARD && t.isLand()
+			&& era_compat::map_rules::state(gameInfo())["sourceOptions"]["55AmmoCartMovement"].Bool())
+		{
+			const auto * cart = h->getArt(ArtifactPosition(ArtifactPosition::MACH2));
+			if (cart && cart->getTypeId() == ArtifactID::AMMO_CART)
+				tmh.movePoints = static_cast<int>(std::min<int64_t>(INT32_MAX, static_cast<int64_t>(tmh.movePoints) + 10));
+		}
 		sendAndApply(tmh);
         if(result!=TryMoveHero::FAILED&&leavingTile==LEAVING_TILE)
             CGMysteriousCave::onHeroMoved(*this,h);
