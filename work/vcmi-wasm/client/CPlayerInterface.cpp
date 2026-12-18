@@ -746,7 +746,7 @@ void CPlayerInterface::battleUnitsChanged(const BattleID & battleID, const std::
 					logGlobal->error("Invalid unit ID %d", info.id);
 					continue;
 				}
-				battleInt->stackAdded(unit);
+				battleInt->stackAdded(unit, info.data["instantAppearance"].Bool());
 			}
 			break;
 		default:

@@ -16,8 +16,43 @@ sys.stdout.buffer.write(out.getvalue())`,JSON.stringify(options)]);
 async function boot(options){p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true});await silenceTestAudio(p);p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(consoleLines.length<4000)consoleLines.push((m.type()+': '+m.text()).slice(0,1000));});await p.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));await p.goto(origin+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done',null,240000);await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',new Uint8Array(bytes)),[...fixture(options)]);await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);await cmd(21);await wait(()=>goonkMobileState.selectedMap==='000 - Artifact validation');await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);}
 async function sheet(){await p.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow);return state();}
 async function combat(){await cmd(6);await p.waitForTimeout(150);const t=await p.evaluate(()=>{const v=goonkMobileState.mapOverview.view;return{x:v.x+v.w/2+64,y:v.y+v.h/2};});await p.evaluate(t=>Module._vcmiMobilePointer(t.x,t.y,1),t);await wait(()=>goonkMobileState.hasPath);await cmd(2);await wait(()=>goonkMobileState.mode==='battle');await cmd(15);await wait(()=>goonkMobileState.canUseMagic&&goonkMobileState.battleUnits?.length);return state();}
+async function checkSummonedSpriteVisibility() {
+ const creatures = ['tum-era:eraCreature286', 'tum-era:eraCreature294', 'tum-era:eraCreature357'];
+ await boot({
+  artifacts: { misc1: 'tum-era:artifact227', misc2: 'tum-era:artifact279', rightHand: 'tum-era:artifact232' },
+  power: 9,
+  battle: true,
+  enemy: 'core:pikeman',
+  enemyCount: 25,
+ });
+ await combat();
+ const units = (await state()).battleUnits.filter(unit => !unit.enemy && creatures.includes(unit.key));
+ assert.deepEqual(units.map(unit => unit.key).sort(), creatures);
+ await wait(stackIds => {
+  if (!goonkMobileState.canAct) return false;
+  const bounds = window.goonkBattleSpriteBounds || [];
+  return stackIds.every(stackId => bounds.some(sprite => sprite.stackId === stackId && sprite.w > 0 && sprite.h > 0));
+ }, units.map(unit => unit.stackId), 10000);
+ const sprites = await p.evaluate(summoned => {
+  const context = window.goonkBattleAtlas.getContext('2d');
+  return summoned.map(({ key, stackId }) => {
+   const index = window.goonkBattleAtlasIds.get(stackId);
+   const { data } = context.getImageData(index % 8 * 128, Math.floor(index / 8) * 128, 128, 128);
+   let visiblePixels = 0;
+   for (let offset = 3; offset < data.length; offset += 4) {
+    if (data[offset] > 32) visiblePixels++;
+   }
+   return { key, visiblePixels };
+  });
+ }, units.map(({ key, stackId }) => ({ key, stackId })));
+ report.visibility = sprites;
+ for (const { key, visiblePixels } of sprites) assert(visiblePixels > 0, `${key} has no visible battle pixels`);
+ await p.close();
+}
+
 try{
- const source=JSON.parse(fs.readFileSync(process.env.OPENING_POLICY||'/tmp/goonk-opening-summons-review-146/runtime.candidate.json')).artifacts;
+ if (!process.env.CASES || process.env.CASES.includes('visibility')) await checkSummonedSpriteVisibility();
+ const source=JSON.parse(fs.readFileSync(process.env.OPENING_POLICY||'mod/tum-era/content/config/era-bridge-runtime.json')).artifacts;
  if(!process.env.CASES||process.env.CASES.includes('summons'))for(const [id,slot] of [[219,'misc1'],[231,'rightHand'],[279,'misc1']])for(const power of [1,9]){
   await boot({artifacts:{[slot]:'tum-era:artifact'+id},power,battle:true,enemy:'core:pikeman',enemyCount:1});
   const before=await sheet();const actualPower=before.heroWindow.primarySkills[2];

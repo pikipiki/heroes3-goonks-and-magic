@@ -209,9 +209,9 @@ void BattleInterface::stackReset(const CStack * stack)
 	stacksController->stackReset(stack);
 }
 
-void BattleInterface::stackAdded(const CStack * stack)
+void BattleInterface::stackAdded(const CStack * stack, bool instant)
 {
-	stacksController->stackAdded(stack, false);
+	stacksController->stackAdded(stack, instant);
 }
 
 void BattleInterface::stackRemoved(uint32_t stackID)
