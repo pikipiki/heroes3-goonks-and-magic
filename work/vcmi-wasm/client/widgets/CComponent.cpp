@@ -30,6 +30,7 @@
 #include "../../lib/entities/artifact/CArtHandler.h"
 #include "../../lib/callback/CCallback.h"
 #include "../../lib/era/EraWarfare.h"
+#include "../../lib/era/EraEnhancedSecondarySkills.h"
 #include "../../lib/StartInfo.h"
 #include "../../lib/entities/building/CBuilding.h"
 #include "../../lib/entities/faction/CFaction.h"
@@ -245,7 +246,9 @@ std::string CComponent::getDescription() const
 			const auto player = GAME ? GAME->interface() : nullptr;
 			if(data.subType.as<SecondarySkill>() == SecondarySkill::ARTILLERY && player && player->cb && era_compat::warfare::enabled(*player->cb))
 				return LIBRARY->generaltexth->translate("tum-era.warfare.description");
-			return LIBRARY->skillh->getByIndex(data.subType.getNum())->getDescriptionTranslated(data.value.value_or(1));
+			const auto rank = data.value.value_or(1);
+			const auto text = LIBRARY->skillh->getByIndex(data.subType.getNum())->getDescriptionTranslated(rank);
+			return player && player->cb ? era_bridge::enhanced_skills::description(*player->cb, data.subType.as<SecondarySkill>(), rank, text) : text;
 		}
 		case ComponentType::RESOURCE:
 		case ComponentType::RESOURCE_PER_DAY:

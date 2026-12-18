@@ -20,6 +20,7 @@
 #include "../era/EraCreatureArtifactMimic.h"
 #include "../era/EraConfluxPolicies.h"
 #include "../era/EraWarfare.h"
+#include "../era/EraEnhancedSecondarySkills.h"
 
 #include <vcmi/ServerCallback.h>
 #include <vcmi/spells/Spell.h>
@@ -731,9 +732,14 @@ void CGHeroInstance::updateSkillBonus(const SecondarySkill & which, int val)
 
 	if(val > 0)
 	{
-		auto skillBonus = (*LIBRARY->skillh)[which]->at(val).effects;
-		for(const auto& b : skillBonus)
-			addNewBonus(std::make_shared<Bonus>(*b));
+		const auto & skillBonuses = (*LIBRARY->skillh)[which]->at(val).effects;
+		for(const auto & source : skillBonuses)
+		{
+			auto bonus = std::make_shared<Bonus>(*source);
+			if(cb)
+				era_bridge::enhanced_skills::apply(*cb, which, val, *bonus);
+			addNewBonus(bonus);
+		}
 	}
 }
 

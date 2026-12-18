@@ -1,4 +1,7 @@
 {
+  "tum-era.skill.enhancedSorcery": "Les sorts de dégâts du héros infligent %d % de dégâts supplémentaires.",
+  "tum-era.skill.enhancedArmorer": "Les troupes du héros subissent %d % de dégâts physiques en moins.",
+  "tum-era.skill.enhancedLearning": "Dès le deuxième jour, le héros gagne %d XP supplémentaires par jour tant qu’au moins deux joueurs sont en jeu.",
   "tum-era.adventure.freelancers.visit": "Veux-tu vendre des troupes ou engager des mercenaires pour poursuivre un ennemi ? Choisis la bourse pour vendre ou l’épée pour recruter.",
   "tum-era.adventure.freelancers.stock": "Choisis une compagnie à engager. Les guildes partagent une réserve de six compagnies renouvelée chaque semaine.",
   "tum-era.adventure.freelancers.target": "Choisis un héros ennemi ou un drapeau pour poursuivre toute la faction du joueur.",

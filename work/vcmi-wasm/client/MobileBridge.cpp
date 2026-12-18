@@ -18,6 +18,7 @@
 #include "../lib/era/EraLoanBankModel.h"
 #include "../lib/era/EraCastleUpgrades.h"
 #include "../lib/era/EraWarfare.h"
+#include "../lib/era/EraEnhancedSecondarySkills.h"
 #include "../lib/era/EraWarMachineFleets.h"
 #include "../lib/era/EraCommanderRecruitment.h"
 #include "../lib/era/EraCommanderArtifactRuntime.h"
@@ -2106,7 +2107,7 @@ void publishMobileState(){
     const bool warfare = id == SecondarySkill::ARTILLERY && era_compat::warfare::enabled(*p->cb);
     entry["name"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.name") : skill->getNameTranslated();
     entry["mastery"].String()=LIBRARY->generaltexth->levels[level-1];
-    entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : skill->getDescriptionTranslated(level);
+    entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : era_bridge::enhanced_skills::description(*p->cb, id, level, skill->getDescriptionTranslated(level));
     addHeroIcon(icons, entry["icon"], "SECSKILL", skill->getIconIndex(level - 1));
     skills.push_back(std::move(entry));
    }

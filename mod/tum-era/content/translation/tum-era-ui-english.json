@@ -1,4 +1,7 @@
 {
+  "tum-era.skill.enhancedSorcery": "The hero’s damage spells deal %d% more damage.",
+  "tum-era.skill.enhancedArmorer": "The hero’s troops take %d% less damage from physical attacks.",
+  "tum-era.skill.enhancedLearning": "From day two, the hero earns %d extra experience each day while at least two players are in the game.",
   "tum-era.adventure.freelancers.visit": "Sell troops or hire a company to hunt an enemy? Choose the purse to sell or the sword to hire.",
   "tum-era.adventure.freelancers.stock": "Choose a company to hire. The guilds share six companies and replenish their stock each week.",
   "tum-era.adventure.freelancers.target": "Choose an enemy hero or choose a flag to hunt the whole player’s faction.",

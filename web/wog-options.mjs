@@ -61,6 +61,24 @@ const rules = [
   ['Altar of Transformation', 'Autel de transformation', 'Offer mana once a week to transform your troops into creatures of a chosen faction.', 'Offre du mana une fois par semaine pour transformer tes troupes en créatures de la faction choisie.'],
   ['Mysterious Creature Dwelling', 'Habitation mystérieuse', 'Each hero can buy a new army of seven stacks with a mix of base and upgraded creatures.', 'Chaque héros peut acheter une nouvelle armée de sept groupes qui mêle créatures de base et améliorées.'],
   ['Hire freelancers', 'Engager des mercenaires', 'At a Freelancers’ Guild, pay a group to hunt an enemy hero or player. The group starts moving two days later.', 'À la guilde des mercenaires, engage un groupe qui poursuivra un héros ou un joueur ennemi. Il se met en route deux jours plus tard.'],
+  [
+    'Enhanced Sorcery',
+    'Sorcellerie améliorée',
+    'Damage spells deal 10%, 20% or 30% more damage at Basic, Advanced or Expert.',
+    'Les sorts infligent 10 %, 20 % ou 30 % de dégâts supplémentaires selon le rang.',
+  ],
+  [
+    'Enhanced Armorer',
+    'Armurerie améliorée',
+    'Troops take 10%, 15% or 20% less physical damage at Basic, Advanced or Expert.',
+    'Les troupes subissent 10 %, 15 % ou 20 % de dégâts physiques en moins selon le rang.',
+  ],
+  [
+    'Enhanced Learning',
+    'Apprentissage amélioré',
+    'From day two, heroes with Learning gain 100, 200 or 300 experience per day while at least two players remain.',
+    'Dès le deuxième jour, Apprentissage rapporte 100, 200 ou 300 XP par jour tant qu’au moins deux joueurs sont en jeu.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {
