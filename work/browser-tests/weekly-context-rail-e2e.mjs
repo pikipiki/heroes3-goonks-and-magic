@@ -196,13 +196,14 @@ async function verifyCalendarRemount(page) {
   )
 }
 
-async function verifyIsolatedRoster(engine, browserName, language, viewport) {
-  const browser = await engine.launch({ headless: true })
+async function verifyIsolatedRoster(browser, browserName, language, viewport) {
+  const context = await browser.newContext({
+    hasTouch: true,
+    serviceWorkers: 'block',
+  })
   try {
-    const page = await browser.newPage({
-      hasTouch: true,
-      serviceWorkers: 'block',
-    })
+    const page = await context.newPage()
+    page.setDefaultTimeout(15000)
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     await routeFixture(page)
@@ -215,16 +216,24 @@ async function verifyIsolatedRoster(engine, browserName, language, viewport) {
       { cause: error },
     )
   } finally {
-    await browser.close()
+    await context.close()
   }
 }
 
 mkdirSync(output, { recursive: true })
 for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
-  for (const language of ['fr', 'en']) {
-    for (const viewport of viewports) {
-      await verifyIsolatedRoster(engine, browserName, language, viewport)
+  const browser = await engine.launch({ headless: true })
+  try {
+    for (const language of ['fr', 'en']) {
+      for (const viewport of viewports) {
+        console.log(
+          `${browserName} ${language} ${viewport.width}×${viewport.height}: checking weekly roster`,
+        )
+        await verifyIsolatedRoster(browser, browserName, language, viewport)
+      }
     }
+  } finally {
+    await browser.close()
   }
   console.log(
     `PASS ${browserName}: weekly roster layout, open/close and calendar remount in FR and EN`,

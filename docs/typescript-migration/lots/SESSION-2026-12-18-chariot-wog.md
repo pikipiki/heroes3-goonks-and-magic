@@ -19,3 +19,15 @@ Le build WebAssembly aboutit sous le garde-fou, sans Docker. Dans Chromium, le m
 Dernière vérification avant le push. Attendre la suite Node complète exécutée sur cette archive. Les contrôles ciblés des transitions historiques et de l’inventaire sont verts. Les options restantes de commandant, de compagnon, de machines et d’économie sont énumérées dans les relais précédents.
 
 Suite Node complète du paquet final. 993 tests réussis, 40 ignorés et aucun échec. La comparaison de déplacement et le manifeste public ont également passé.
+
+## Contrôle du recrutement hebdomadaire
+
+Sur Pages `50197580098`, la couverture et le parcours de recrutement Chromium passent. Le parcours WebKit dépasse les cinq minutes réservées au contrôle. Sur Mac, la matrice originale passe dans les deux navigateurs. La matrice réutilise maintenant un navigateur par moteur et ouvre un contexte neuf par combinaison de langue et de taille. Chaque combinaison est annoncée avant son exécution pour identifier le point d’arrêt sur Linux. Les cinq tailles, les deux langues, les assertions et les captures restent couvertes.
+
+La matrice modifiée passe en local dans Chromium et WebKit, sur les vingt combinaisons. Prochaine action. Vérifier ce même parcours Linux sur Pages et contrôler l’empreinte publique du moteur après le déploiement.
+
+## Publication et début du lot commandant
+
+Le commit `cd0aa708` contenant le chariot est poussé sur `origin/main`. Run Pages `50197580098`, contrôles en cours. Les deux runs précédents étaient remplacés et ont été annulés.
+
+Le sanctuaire option 76 est en préparation locale. Le port réutilise la visite et le dialogue natifs, demande deux cristaux ou deux gemmes au joueur humain, contrôle le paiement avant de remettre le commandant en vie et ressuscite gratuitement le commandant de l’IA. Option indépendante au lancement. Le catalogue et le test de sérialisation préservent les 44 choix des sauvegardes 946. Le scénario privé doit faire tomber un commandant dans un vrai combat, le ressusciter contre un don et vérifier sa présence dans le combat suivant. Compilation sous garde-fou, session `19927`. Ce lot n’a encore été ni vérifié en jeu, ni commité, ni publié.
