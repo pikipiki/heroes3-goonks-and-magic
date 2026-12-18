@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
@@ -3663,11 +3664,16 @@ bool CGameHandler::isAllowedExchange(ObjectInstanceID id1, ObjectInstanceID id2)
 void CGameHandler::nativeObjectVisit(const CGObjectInstance * obj, const CGHeroInstance * h, bool actualEntry)
 {
     const auto objectID=obj->id;const auto heroID=h->id;
-    auto visit=[this,objectID,heroID]
+    auto visit=[this,objectID,heroID,actualEntry]
     {
         const auto * object=gameState().getObjInstance(objectID);
         const auto * hero=gameState().getHero(heroID);
-        if(object&&hero)object->onHeroVisit(*this,hero);
+        if (object && hero)
+        {
+            object->onHeroVisit(*this, hero);
+            if (actualEntry && object->ID == Obj::SANCTUARY)
+                era_compat::commander_sanctuary::afterVisit(*this, *hero, objectID);
+        }
     };
     if(!actualEntry||!era_compat::henchmen::offerTownResurrection(*this,obj,h,visit))visit();
 }

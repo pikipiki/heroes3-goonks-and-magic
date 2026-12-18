@@ -77,6 +77,7 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("231", era_bridge::WogOption::NeutralStackExperience);
 	choice("41", era_bridge::WogOption::BattleExtender);
 	choice("174", era_bridge::WogOption::UniversalCreatureUpgrades);
+	choice("76", era_bridge::WogOption::CommanderSanctuary);
 	if(packet.state["rules"]["118"].Bool())
 		packet.state["startingHeroSeed"].Integer() = gh.getRandomGenerator().nextInt(INT32_MAX);
 	packet.state["sourceOptions"]["144"].Bool() =

@@ -195,6 +195,11 @@ if adventure=='townless':
  objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
  enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  enemyTown['options']['buildings']={'allOf':['core:villageHall','core:fort'], 'noneOf':['core:tavern']}
+if adventure=='commander-sanctuary':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'army':[{'type':'core:blackDragon','amount':10}], 'spellBook':['core:armageddon'],'primarySkills':{'attack':0,'defence':0,'spellpower':80,'knowledge':20}})
+ objects.append({'type':'core:sanctuary','subtype':'core:object','instanceName':'commanderSanctuary','x':11,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+ objects.append({'type':'core:monster','subtype':'core:archer','instanceName':'sanctuaryAfterGuard','x':14,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{'amount':10,'character':'savage','neverFlees':True}})
 if adventure=='cart-travel':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['artifacts']['mach2']='core:ammoCart'
@@ -663,6 +668,10 @@ try{
  if(process.env.CASES==='army-growth'){
   const {runArmyGrowth}=await import('./wog-map-army-growth-cases.mjs');
   await runArmyGrowth({boot,sheet,state,command,wait,approachEnemy,resolve,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:940})});
+ }
+ if (process.env.CASES === 'commander-sanctuary') {
+  const { testCommanderSanctuary } = await import('./wog-commander-sanctuary-cases.mjs');
+  await testCommanderSanctuary({boot, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'cart-travel') {
   const { testCartMovement } = await import('./wog-cart-movement-cases.mjs');

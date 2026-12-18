@@ -184,6 +184,7 @@ it('offers the adventure rules only when supported by the engine', () => {
     'Expérience des groupes neutres',
     'Combats prolongés',
     'Améliorations universelles des créatures',
+    'Résurrection au sanctuaire',
   ]
   localeSession.language = 'fr'
   for (const [offset, label] of labels.entries()) {

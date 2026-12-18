@@ -48,6 +48,7 @@ const rules = [
   ['Neutral stack experience', 'Expérience des groupes neutres', 'Neutral defenders gain combat ranks based on difficulty, date, and the attacking hero’s level.', 'Les défenseurs neutres gagnent des rangs en combat selon la difficulté, la date et le niveau du héros attaquant.'],
   ['Longer battles', 'Combats prolongés', 'Creatures have more defence, adjusted health, fewer shots and lower speed. Some upgrades cost rare resources.', 'Les créatures gagnent en défense, leurs PV changent et elles ont moins de tirs et de vitesse. Certaines évolutions coûtent des ressources rares.'],
   ['Universal creature upgrades', 'Améliorations universelles des créatures', 'An upgraded dwelling lets the town upgrade visiting troops of the same tier from other factions.', 'Un logement amélioré permet de faire évoluer les troupes du même rang d’autres factions.'],
+  ['Commander sanctuary', 'Résurrection au sanctuaire', 'A sanctuary can revive a fallen commander for two gems or crystals.', 'Un sanctuaire peut ressusciter un commandant tombé contre deux gemmes ou cristaux.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {
