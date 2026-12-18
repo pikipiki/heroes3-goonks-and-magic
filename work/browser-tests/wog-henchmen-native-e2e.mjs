@@ -571,6 +571,10 @@ try{
   const {runCommanderWords}=await import('./wog-commander-words-cases.mjs');
   await runCommanderWords({boot,state,command,wait,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:954})});
  }
+ if (process.env.CASES === 'commander-all-skills') {
+  const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
+  await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
  if(process.env.CASES==='rogue-ambush'){
   const {runRogueAmbush}=await import('./wog-rogue-ambush-cases.mjs');
   await runRogueAmbush({boot,sheet,state,command,wait,page:()=>page,report,output,

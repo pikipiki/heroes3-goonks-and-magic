@@ -199,11 +199,12 @@
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "cd3ce7ed9cdacb59e9633d94d5f425c4af4e461d86dd99f649cc68c9c412b825",
+    "current": "369d28e3db061f4288a692a376d276871951205d2924ca248efff88d19689a10",
     "previous": [
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
       "b6eabcdea0042b0e8f131205646aa4171cab04204c6438901fa66e321b536f51",
-      "82c07d923df37f85ebd30b7ddb3f0545bb0dd69345ae2202d264ed70bf4396c2"
+      "82c07d923df37f85ebd30b7ddb3f0545bb0dd69345ae2202d264ed70bf4396c2",
+      "cd3ce7ed9cdacb59e9633d94d5f425c4af4e461d86dd99f649cc68c9c412b825"
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
