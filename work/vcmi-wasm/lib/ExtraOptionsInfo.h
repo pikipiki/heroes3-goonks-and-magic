@@ -49,7 +49,8 @@ struct DLL_LINKAGE ExtraOptionsInfo
 			{
 				// Length-prefixed choices let the catalogue grow without changing
 				// the byte boundaries of every earlier choice count.
-				const auto supported=h.hasFeature(Handler::Version::GOONK_WOG_SPELL_TRAINING)?era_bridge::wogOptionCount:
+				const auto supported=h.hasFeature(Handler::Version::GOONK_WOG_MAP_RULE_MODES)?era_bridge::wogOptionCount:
+					h.hasFeature(Handler::Version::GOONK_WOG_SPELL_TRAINING)?era_bridge::wogSpellTrainingOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_HERO_SPECIALIZATIONS)?era_bridge::wogAdvancedClassesOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_MONSTER_WEEKS)?era_bridge::wogMonsterWeeksOptionCount:
 					h.hasFeature(Handler::Version::GOONK_WOG_SECONDARY_EFFECTS)?era_bridge::wogSecondaryEffectsOptionCount:
@@ -108,8 +109,8 @@ struct DLL_LINKAGE ExtraOptionsInfo
 				std::array<int8_t,era_bridge::wogLegacyOptionCount> values;
 				fixed(values);
 			}
-			for(const auto choice : wogOptions)
-				if(choice < -1 || choice > 1)
+			for(std::size_t index = 0; index < wogOptions.size(); ++index)
+				if(!era_bridge::validWogChoice(index, wogOptions[index]))
 					throw std::runtime_error("Invalid WoG game option");
 		}
 		else if(!h.saving)

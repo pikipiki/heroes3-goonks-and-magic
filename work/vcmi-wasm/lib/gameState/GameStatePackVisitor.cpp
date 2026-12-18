@@ -1489,7 +1489,13 @@ void GameStatePackVisitor::visitStartAction(StartAction & pack)
 void GameStatePackVisitor::visitBattleSpellCast(BattleSpellCast & pack)
 {
 	if(pack.castByHero && pack.side != BattleSide::NONE)
-		gs.getBattle(pack.battleID)->getSide(pack.side).castSpellsCount++;
+	{
+		auto & side = gs.getBattle(pack.battleID)->getSide(pack.side);
+		if(side.wizardSetExtraCast)
+			if(const auto * hero = side.getHero(); hero && side.castSpellsCount >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN))
+				side.wizardSetExtraCast = false;
+		++side.castSpellsCount;
+	}
 }
 
 void GameStatePackVisitor::visitSetStackEffect(SetStackEffect & pack)

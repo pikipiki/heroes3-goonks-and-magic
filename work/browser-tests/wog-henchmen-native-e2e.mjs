@@ -364,6 +364,32 @@ if adventure=='spell-training':
   'spellBook':['preset','core:magicArrow'],
   'artifacts':{'spellbook':'core:spellBook','rightRing':'core:ringOfConjuring'},
   'secondarySkills':{'core:'+skill:'expert' for skill in ['earthMagic','fireMagic','waterMagic','airMagic','scholar','wisdom']}})
+if adventure=='ai-spell-training':
+ enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
+ enemy['options'].update({'army':[{'type':'core:dwarf','amount':35}],
+  'primarySkills':{'attack':0,'defence':0,'spellpower':20,'knowledge':10},
+  'spellBook':['preset','core:magicArrow'],'artifacts':{'spellbook':'core:spellBook','rightRing':'core:ringOfConjuring','neck':'core:collarOfConjuring'},
+  'secondarySkills':{'core:'+skill:'expert' for skill in ['earthMagic','fireMagic','waterMagic','airMagic','scholar','wisdom','sorcery','mysticism']}})
+if adventure=='advanced-commander-career':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['army']=[{'type':'core:peasant','amount':10}]
+if adventure=='advanced-wizard-set':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['spellBook']=['preset','core:magicArrow']
+ for index, school in enumerate(['Fire','Air','Water','Earth'], 1):
+  hero['options']['artifacts'][f'misc{index}']=f'core:tomeOf{school}Magic'
+if adventure=='advanced-class-artifacts':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['primarySkills']={'attack':10,'defence':10,'spellpower':10,'knowledge':10}
+ hero['options']['artifacts'].update({
+  'head':'tum-era:acmClassArtifact161','rightHand':'tum-era:acmClassArtifact162',
+  'feet':'tum-era:acmClassArtifact169'})
+if adventure=='advanced-artifact-set':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['artifacts'].update({
+  'leftHand':'core:dragonScaleShield','torso':'core:dragonScaleArmor',
+  'feet':'core:dragonboneGreaves','shoulders':'core:dragonWingTabard',
+  'neck':'core:necklaceOfDragonteeth','head':'core:crownOfDragontooth'})
 if adventure.startswith('specialization-'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'type':'core:'+{'specialization-archery':'orrin','specialization-eagle-eye':'serena','specialization-mysticism':'halon','specialization-commander':'sylvia','specialization-creature':'ivor'}[adventure],
@@ -374,9 +400,11 @@ if adventure.startswith('specialization-'):
  hero['options']['artifacts']['misc4']='core:shacklesOfWar'
  enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
  enemy['options'].update({'type':'core:thorgrim','experience':0,'army':[{'type':'core:goblin','amount':100}],'artifacts':{},'spellBook':[]})
-if adventure=='monster-weeks':
+if adventure in ('monster-weeks','monster-week-extras'):
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['army']=[{'type':'core:archangel','amount':1000}]
+ if adventure=='monster-week-extras':
+  hero['options']['secondarySkills']={'core:mysticism':'basic'}
  enemy=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
  town.update({'subtype':'core:castle','template':enemy['template']})
@@ -503,7 +531,7 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
  const growthDifficulty=growthChoice===null?null:readJsonc('work/vcmi-wasm/config/difficulty.json');
  if(growthDifficulty)for(const rule of Object.values(growthDifficulty.ai))if(rule.resources)for(const key of Object.keys(rule.resources))rule.resources[key]=0;
  if(growthDifficulty&&options.eighthUpgradeFixture?.paid)for(const rule of Object.values(growthDifficulty.human))if(rule.resources)rule.resources.gold=1000000;
- await page.addInitScript(({rogueFixture,rogueConfigured,townBannerFixture,levelArtifactVisitFixture,artifactPoolFixture,levelArtifactsConfigured,fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture,blockActor,forcedBlock,poor,scriptProgram,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap,spellDamageFixture,armorerFixture,adventureSeed})=>{
+ await page.addInitScript(({rogueFixture,rogueConfigured,townBannerFixture,levelArtifactVisitFixture,artifactPoolFixture,levelArtifactsConfigured,fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture,blockActor,forcedBlock,poor,scriptProgram,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap,spellDamageFixture,armorerFixture,careerFixture,adventureSeed})=>{
   sessionStorage.setItem('heroes-goonk.storage-failed','true');
   let module;
   Object.defineProperty(window,'Module',{configurable:true,get:()=>module,set:value=>{
@@ -628,6 +656,14 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
      value.FS.mkdirTree(dir);
      value.FS.writeFile(dir+'/settings.json',JSON.stringify({general:{language:artifactLanguage==='fr'?'french':'english'},server:{seed:adventureSeed}}));
     }
+    if(careerFixture){
+     manifest.settings.combat??={};manifest.settings.combat.layouts??={};
+     const attacker=[36,53,70,19,104,121,138],defender=[88,105,122,139,54,37,20];
+     manifest.settings.combat.layouts.default={tacticsAllowed:false,obstaclesAllowed:false,attackerCommander:87,defenderCommander:149,
+      attackerUnits:attacker,defenderUnits:defender,
+      attackerUnitsLoose:Array.from({length:7},()=>attacker),attackerUnitsTight:Array.from({length:7},()=>attacker),
+      defenderUnitsLoose:Array.from({length:7},()=>defender),defenderUnitsTight:Array.from({length:7},()=>defender)};
+    }
     if(armorerFixture){
      const dir='/home/web_user/.config/vcmi';
      value.FS.mkdirTree(dir);
@@ -655,7 +691,7 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
     try{return callMain.apply(value,args);}catch(error){window.goonkEngineStartupError=String(error)+' root='+JSON.stringify(value.FS.readdir('/'))+' cwd='+value.FS.cwd();throw error;}
    }});
   }});
- },{rogueFixture:options.rogueFixture,rogueConfigured,townBannerFixture:options.townBannerFixture,levelArtifactVisitFixture:options.levelArtifactVisitFixture,artifactPoolFixture:options.artifactPoolFixture,levelArtifactsConfigured,fogFixture:options.fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture:options.eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture:!!options.blockFixture,blockActor:options.henchmanType,forcedBlock:!!options.forcedBlock,poor,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap:options.artifactFixture?.backpackCap,scriptProgram:scriptProgram||(options.scriptTown?townVisitProgram():null),spellDamageFixture:!!options.spellDamageFixture,armorerFixture:options.adventureFixture==='enhanced-armorer',adventureSeed:options.adventureSeed});
+ },{rogueFixture:options.rogueFixture,rogueConfigured,townBannerFixture:options.townBannerFixture,levelArtifactVisitFixture:options.levelArtifactVisitFixture,artifactPoolFixture:options.artifactPoolFixture,levelArtifactsConfigured,fogFixture:options.fogFixture,fogChoice,fogConfigured,noShootingFixture,noShootingChoice,noShootingConfigured,eighthUpgradeFixture:options.eighthUpgradeFixture,eighthUpgradeConfigured,enabled,settings,blockFixture:!!options.blockFixture,blockActor:options.henchmanType,forcedBlock:!!options.forcedBlock,poor,growthChoice,growthConfigured,growthDifficulty,cleanManifest,doubleArtifactChoice,doubleArtifactsConfigured,artifactLanguage,artifactBackpackCap:options.artifactFixture?.backpackCap,scriptProgram:scriptProgram||(options.scriptTown?townVisitProgram():null),spellDamageFixture:!!options.spellDamageFixture,armorerFixture:options.adventureFixture==='enhanced-armorer',careerFixture:options.adventureFixture==='advanced-commander-career',adventureSeed:options.adventureSeed});
  await page.goto(originURL+'/game.html?mobile='+(classic?'0':'1'));
  await wait(()=>{const classic=location.search.includes('mobile=0');if(classic)window.Module?._vcmiMobileEnable?.(2);return window.goonkEngineStartupError||(window.goonkMobileState?.mode==='menu'&&(classic||goonkSessionRecovery?.phase==='done'));},null,240000).catch(async error=>{console.error(await page.evaluate(()=>{let log='';try{log=Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'});}catch(e){log=String(e);}return{startup:String(window.goonkEngineStartupError),log};}));throw error;});
  const startup=await page.evaluate(()=>{if(!window.goonkEngineStartupError)return null;let log='';try{log=Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'});}catch{}return {error:String(goonkEngineStartupError),log};});
@@ -822,6 +858,30 @@ try{
   await testSpellTraining({boot,state,command,wait,approachEnemy,resolve,page:()=>page,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:962})]});
  }
+ if (process.env.CASES === 'ai-spell-training') {
+  const {testAiSpellTraining} = await import('./wog-spell-training-cases.mjs');
+  await testAiSpellTraining({boot,state,command,wait,approachEnemy,resolve,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:965})]});
+ }
+ if (process.env.CASES === 'map-rule-selection' || process.env.CASES === 'advanced-artifact-sets') {
+  const {testMapRuleSelection,testArtifactSets} = await import('./wog-final-advanced-cases.mjs');
+  const test = process.env.CASES === 'map-rule-selection' ? testMapRuleSelection : testArtifactSets;
+  await test({boot,sheet,state,command,wait,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:964})]});
+ }
+ if (process.env.CASES === 'advanced-wizard-set') {
+  const {testWizardSetCast} = await import('./wog-final-advanced-cases.mjs');
+  await testWizardSetCast({boot,state,command,wait,approachEnemy,page:()=>page,report});
+ }
+ if (process.env.CASES === 'advanced-class-artifacts') {
+  const {testClassSetEquipment} = await import('./wog-final-advanced-cases.mjs');
+  await testClassSetEquipment({boot,state,sheet,page:()=>page,report});
+ }
+ if (process.env.CASES === 'advanced-commander-career') {
+  const {testCommanderCareer} = await import('./wog-final-advanced-cases.mjs');
+  await testCommanderCareer({boot,sheet,state,command,wait,approachEnemy,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:967})]});
+ }
  if (process.env.CASES === 'advanced-class-masteries') {
   const {testAdvancedClassMasteries} = await import('./wog-advanced-class-progression-cases.mjs');
   await testAdvancedClassMasteries({boot,state,command,wait,approachEnemy,page:()=>page,report,
@@ -835,6 +895,11 @@ try{
   const {testMonsterWeeks} = await import('./wog-monster-weeks-cases.mjs');
   await testMonsterWeeks({boot, state, command, wait, page: () => page, report,
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 960})]});
+ }
+ if (process.env.CASES === 'monster-week-extras') {
+  const {testMonsterWeekExtras} = await import('./wog-monster-weeks-cases.mjs');
+  await testMonsterWeekExtras({boot,state,command,wait,page:()=>page,report,
+   save:async()=>[...await readCompletedNativeSave(page,command,{tag:966})]});
  }
  if (process.env.CASES === 'enhanced-scouting') {
   const {testEnhancedScouting} = await import('./wog-enhanced-scouting-cases.mjs');

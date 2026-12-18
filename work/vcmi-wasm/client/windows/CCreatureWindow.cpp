@@ -100,7 +100,10 @@ public:
 	std::string getName() const
 	{
 		if(commander)
-			return commander->getType()->getNameSingularTranslated();
+		{
+			const auto role = commander->advancedRoleName();
+			return role.empty() ? commander->getType()->getNameSingularTranslated() : role;
+		}
 		else
 			return creature->getNamePluralTranslated();
 	}

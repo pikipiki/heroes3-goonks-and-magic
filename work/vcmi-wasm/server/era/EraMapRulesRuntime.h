@@ -8,6 +8,7 @@
 #include "../../lib/era/EraMapFortlessRules.h"
 #include "../../lib/era/EraMapInvertedSpeed.h"
 #include "../../lib/era/EraMapMonthlyVisitRules.h"
+#include "../../lib/era/EraMapRuleSelection.h"
 #include "../../lib/era/EraMapRulesModel.h"
 #include "../../lib/era/EraMithrilModel.h"
 #include "../../lib/era/EraSourceCreatureLevels.h"
@@ -26,6 +27,41 @@
 
 namespace era_compat::map_rules
 {
+inline map_rule_selection::Mode selectionMode(const IGameInfoCallback & world, bool firstTurn)
+{
+	using map_rule_selection::Mode;
+	const auto * start = world.getStartInfo();
+	if(!firstTurn || !start || start->mode != EStartMode::NEW_GAME)
+		return Mode::Legacy;
+	const auto index = static_cast<std::size_t>(era_bridge::WogOption::MapRuleMode);
+	return static_cast<Mode>(start->extraOptionsInfo.wogOptions[index]);
+}
+
+inline void selectRules(CGameHandler & handler, JsonNode & rules, map_rule_selection::Mode mode, bool canPlaceGrails, bool canPlaceBanners)
+{
+	using namespace map_rule_selection;
+	if(mode != Mode::RandomRules && mode != Mode::RandomFromSelection && mode != Mode::Disabled)
+		return;
+	Flags selected{};
+	Flags eligible{};
+	eligible.fill(true);
+	eligible[codes.size() - 2] = canPlaceGrails;
+	eligible.back() = canPlaceBanners;
+	for(std::size_t index = 0; index < codes.size(); ++index)
+		selected[index] = rules[codes[index]].Bool();
+	const auto result = select(
+		mode,
+		selected,
+		eligible,
+		[&handler](std::size_t remaining)
+		{
+			return static_cast<std::size_t>(handler.getRandomGenerator().nextInt(static_cast<int>(remaining) - 1));
+		}
+	);
+	for(std::size_t index = 0; index < codes.size(); ++index)
+		rules[codes[index]].Bool() = result[index];
+}
+
 inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 {
 	if(state(gh.gameInfo()).isStruct())
@@ -36,10 +72,19 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 		configured = JsonNode(path)["mapRules"];
 	EraGameplayChange packet;
 	packet.system = "mapRules";
+	const auto mode = selectionMode(gh.gameInfo(), firstTurn);
 	const auto choice = [&](const char * code, era_bridge::WogOption option)
 	{
 		// Legacy saves without a frozen rule record retain the old baseline.
-		packet.state["rules"][code].Bool() = firstTurn && era_bridge::wogOptionEnabled(gh.gameInfo(), option, configured[code].Bool());
+		const bool isMapRule = std::ranges::any_of(
+			map_rule_selection::codes,
+			[code](std::string_view candidate)
+			{
+				return candidate == code;
+			}
+		);
+		const bool inherit = configured[code].Bool() && (!isMapRule || mode != map_rule_selection::Mode::ChooseWithoutDefaults);
+		packet.state["rules"][code].Bool() = firstTurn && era_bridge::wogOptionEnabled(gh.gameInfo(), option, inherit);
 	};
 	choice("111", era_bridge::WogOption::GroundedFliers);
 	choice("112", era_bridge::WogOption::InvertedCreatureSpeeds);
@@ -85,16 +130,24 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("76", era_bridge::WogOption::CommanderSanctuary);
 	choice("105", era_bridge::WogOption::LoanBank);
 	choice("45", era_bridge::WogOption::CastleUpgrades);
-	if(packet.state["rules"]["118"].Bool())
-		packet.state["startingHeroSeed"].Integer() = gh.getRandomGenerator().nextInt(INT32_MAX);
 	packet.state["sourceOptions"]["144"].Bool() =
 		firstTurn && era_bridge::wogOptionEnabled(gh.gameInfo(), era_bridge::WogOption::PreserveAiForts, configured["sourceOptions"]["144"].Bool());
 	packet.state["sourceOptions"]["67"].Bool() = firstTurn && configured["sourceOptions"]["67"].Bool();
 	// The original menu removes rule130 when ANY Conflux exists, including
 	// neutral/enemy towns. Never enable Aurora Borealis through this rule.
-	for(const auto * town : gh.gameState().getMap().getObjects<CGTownInstance>())
-		if(town->getFactionID() == FactionID::CONFLUX)
-			packet.state["rules"]["130"].Bool() = false;
+	const auto towns = gh.gameState().getMap().getObjects<CGTownInstance>();
+	const bool canPlaceGrails = std::ranges::none_of(
+		towns,
+		[](const auto * town)
+		{
+			return town->getFactionID() == FactionID::CONFLUX;
+		}
+	);
+	if(!canPlaceGrails)
+		packet.state["rules"]["130"].Bool() = false;
+	selectRules(gh, packet.state["rules"], mode, canPlaceGrails, !packet.state["sourceOptions"]["234"].Bool());
+	if(packet.state["rules"]["118"].Bool())
+		packet.state["startingHeroSeed"].Integer() = gh.getRandomGenerator().nextInt(INT32_MAX);
 	gh.sendAndApply(packet);
 }
 inline void markInitialArtifacts(CGameHandler & gh)
@@ -416,20 +469,20 @@ inline void invertCreatureSpeeds(CGameHandler & gh)
 }
 inline void enlargeInitialNeutralStacks(CGameHandler & handler)
 {
-	if (!state(handler.gameInfo())["rules"]["232"].Bool())
+	if(!state(handler.gameInfo())["rules"]["232"].Bool())
 		return;
 
 	const auto * bloodDragon = CreatureID(CreatureID::decode("wake-of-gods.level8units:bloodDragon")).toCreature();
 	constexpr std::array additions{20, 18, 15, 12, 8, 6, 5};
-	for (const auto * monster : handler.gameState().getMap().getObjects<CGCreature>())
+	for(const auto * monster : handler.gameState().getMap().getObjects<CGCreature>())
 	{
-		if (monster->notGrowingTeam || monster->initialCharacter == CGCreature::Character::COMPLIANT)
+		if(monster->notGrowingTeam || monster->initialCharacter == CGCreature::Character::COMPLIANT)
 			continue;
 
 		const auto count = monster->getStackCount(SlotID(0));
 		const auto * creature = monster->getCreature();
 		const auto sourceLevel = era_bridge::sourceCreatureLevelForKey(creature->getJsonKey());
-		if (count >= 3800 || !sourceLevel)
+		if(count >= 3800 || !sourceLevel)
 			continue;
 
 		const bool highTier = *sourceLevel == 6 && bloodDragon && creature->getFightValue() >= bloodDragon->getFightValue();

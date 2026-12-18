@@ -32,6 +32,7 @@ struct DLL_LINKAGE SideInBattle : public GameCallbackHolder
 	int32_t initialMana = 0;
 	int32_t additionalMana = 0;
 	int32_t specializationSpellChance = 0;
+	bool wizardSetExtraCast = false;
 
 	void init(const CGHeroInstance * Hero, const CArmedInstance * Army, const CGTownInstance * town);
 	const CArmedInstance * getArmy() const;
@@ -49,6 +50,8 @@ struct DLL_LINKAGE SideInBattle : public GameCallbackHolder
 		h & additionalMana;
 		if(h.hasFeature(Handler::Version::GOONK_WOG_HERO_SPECIALIZATIONS))
 			h & specializationSpellChance;
+		if(h.hasFeature(Handler::Version::GOONK_WOG_MAP_RULE_MODES))
+			h & wizardSetExtraCast;
 	}
 };
 

@@ -74,9 +74,11 @@ int main()
     static_assert(static_cast<int>(V::GOONK_WOG_MONSTER_WEEKS)==960);
     static_assert(static_cast<int>(V::GOONK_WOG_HERO_SPECIALIZATIONS)==961);
     static_assert(static_cast<int>(V::GOONK_WOG_SPELL_TRAINING)==962);
-    static_assert(V::CURRENT==V::GOONK_WOG_SPELL_TRAINING);
+    static_assert(static_cast<int>(V::GOONK_WOG_MAP_RULE_MODES)==963);
+    static_assert(V::CURRENT==V::GOONK_WOG_MAP_RULE_MODES);
     // Literal historical wire sizes, independent of the production constants.
-    const auto countFor=[](V version){return version>=V::GOONK_WOG_SPELL_TRAINING?73u:
+    const auto countFor=[](V version){return version>=V::GOONK_WOG_MAP_RULE_MODES?78u:
+        version>=V::GOONK_WOG_SPELL_TRAINING?73u:
         version>=V::GOONK_WOG_HERO_SPECIALIZATIONS?72u:
         version>=V::GOONK_WOG_MONSTER_WEEKS?70u:
         version>=V::GOONK_WOG_SECONDARY_EFFECTS?69u:
@@ -120,6 +122,7 @@ int main()
     {
         ExtraOptionsInfo original;original.cheatsAllowed=false;original.unlimitedReplay=true;
         for(std::size_t i=0;i<original.wogOptions.size();++i)original.wogOptions[i]=static_cast<int8_t>(i%3)-1;
+        original.wogOptions[73]=5;
         Bytes writer{true,version,{},0};original.serialize(writer);
         const auto count=countFor(version);const bool catalogue=version>=V::GOONK_WOG_OPTION_CATALOGUE;
         assert(writer.bytes.size()==2+count+(catalogue?4u:0u));writer.bytes.push_back(73);
@@ -132,7 +135,7 @@ int main()
     for(auto choice:restored.wogOptions)assert(choice==-1);
     int8_t sentinel=0;old&sentinel;assert(sentinel==73);
     for(auto version:{V::GOONK_ERA_GAMEPLAY,V::GOONK_WOG_OPTIONS_EXTENDED,V::GOONK_WOG_OPTION_CATALOGUE,V::GOONK_WOG_ARMY_GROWTH,V::GOONK_WOG_TOWN_GRAILS,V::GOONK_WOG_MONTHLY_VISITS,V::GOONK_ERA3_QUICK_LOCALS,V::GOONK_WOG_EXTRA_DWELLING_CREATURES,V::GOONK_WOG_GROUNDED_FLIERS,V::GOONK_WOG_INVERTED_SPEEDS,V::GOONK_MITHRIL_SOURCE_DWELLINGS,V::GOONK_ERA3_STRING_LOCALS,V::GOONK_ERA3_STRING_RECEIVERS,V::GOONK_ERA3_RANDOM_RANGES,V::GOONK_MITHRIL_WEEKLY_SITES,V::GOONK_MITHRIL_RESOURCE_REPLACEMENT,V::GOONK_MITHRIL_DISPLAY,V::GOONK_ERA_CREATURE_LEVELS,V::GOONK_WOG_FORTLESS_TOWNS,V::GOONK_ERA_TILE_PROPERTIES,V::GOONK_WOG_DOUBLE_ARTIFACTS,V::GOONK_MITHRIL_MINE_TILES,V::GOONK_MITHRIL_SITE_TILES,V::GOONK_ERA_CREATURE_COST_ALIAS,V::GOONK_WOG_HALF_PRICES,V::GOONK_WOG_EIGHTH_UPGRADES,V::GOONK_WOG_NO_SHOOTING,V::GOONK_WOG_PERPETUAL_DARKNESS,V::GOONK_WOG_LEVEL_ARTIFACTS,V::GOONK_WOG_TOWN_BANNERS,V::GOONK_ERA_TEMPORARY_ARMIES,V::GOONK_WOG_ROGUE_AMBUSH,V::GOONK_ERA_COMMANDER_EXPERIENCE_WORD,V::GOONK_ERA_COMMANDER_CHOICES,V::GOONK_WOG_WAR_MACHINE_SKILLS,V::GOONK_WOG_HENCHMEN_OPTION,V::GOONK_WOG_WAR_MACHINE_UPGRADES,V::GOONK_WOG_ADVENTURE_RULES,V::GOONK_WOG_COMMANDER_SANCTUARY,V::GOONK_WOG_LOAN_BANK,V::GOONK_WOG_CASTLE_UPGRADES,V::GOONK_WOG_FIRST_AID_MAGIC,V::GOONK_WOG_WARFARE,V::GOONK_WOG_WAR_MACHINE_FLEETS,V::GOONK_WOG_COMMANDER_HUTS,V::GOONK_WOG_ENHANCED_COMMANDERS,V::GOONK_WOG_COMMANDER_CLASS_CHOICE,V::GOONK_WOG_COMMANDER_ARTIFACTS,V::GOONK_WOG_ADVENTURE_SERVICES,V::GOONK_WOG_SECONDARY_STATS,V::GOONK_WOG_SECONDARY_EFFECTS,V::GOONK_WOG_MONSTER_WEEKS,V::GOONK_WOG_HERO_SPECIALIZATIONS,V::CURRENT})
-        for(int invalid:{-128,-2,2,127})
+        for(int invalid:{-128,-2,2,6,127})
         {
             const auto count=countFor(version);const auto prefix=version>=V::GOONK_WOG_OPTION_CATALOGUE?4u:0u;
             for(std::size_t i=0;i<count;++i)
@@ -142,7 +145,7 @@ int main()
                 bytes[2+prefix+i]=static_cast<int8_t>(invalid);
                 Bytes input{false,version,bytes,0};bool threw=false;
                 try{ExtraOptionsInfo value;value.serialize(input);}catch(const std::runtime_error &){threw=true;}
-                assert(threw);
+                assert(threw!=(i==73 && invalid==2));
             }
         }
     // A shorter stored catalogue inherits appended choices. An unknown larger

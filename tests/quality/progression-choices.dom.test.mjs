@@ -55,6 +55,33 @@ const sampleProgressionState = {
   },
 }
 
+it('uses the commander career title and native dialog commands without purchase controls', () => {
+  const root = document.createElement('div')
+  document.body.append(root)
+  localeSession.language = 'en'
+  const command = vi.fn()
+  const choices = createProgressionChoices({ root, command })
+  expect(
+    choices.update({
+      mode: 'dialog',
+      windowToken: 5,
+      dialogPresentation: {
+        progression: 'commander-career',
+        queryId: 7,
+        title: 'Commander career',
+        lines: ['Choose a specialization for your commander.'],
+        choices: [{ label: 'Fighter', selectable: true, selected: true }],
+      },
+    }),
+  ).toBe(true)
+  expect(root.querySelector('h2').textContent).toBe('Commander career')
+  expect(root.querySelector('details')).toBeNull()
+  root.querySelector('[data-progression-confirm]').click()
+  expect(command).toHaveBeenLastCalledWith(99, 0, 7)
+  root.querySelector('header [data-progression-cancel]').click()
+  expect(command).toHaveBeenLastCalledWith(100, 0, 7)
+})
+
 it('renders progression choices, handles families, selection, confirm, cancel and artifact icons', async () => {
   const root = document.createElement('div')
   document.body.append(root)

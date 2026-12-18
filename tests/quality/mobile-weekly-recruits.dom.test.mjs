@@ -46,16 +46,25 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     name: 'Goonk',
     weeklyRecruits: [{ count: 4, growth: 1, forms: [adibou] }],
   }
-  const forecast = { ...map, weeklyRecruitsReady: true, towns: [town] }
+  const forecast = {
+    ...map,
+    weeklyRecruitsReady: true,
+    towns: [town],
+    monsterWeekDetails: 'Next week will favor <Archangels>.',
+  }
   sendState(forecast, environment)
   expect(body.querySelector('table').getAttribute('aria-label')).toBe(
     'Recruits by level',
   )
   expect(body.querySelector('tbody').textContent).toContain('Adibou')
   expect(body.querySelector('.weekly-incoming').textContent).toBe('+1')
+  expect(body.querySelector('.weekly-note').textContent).toBe(
+    'Next week will favor <Archangels>.',
+  )
   sendState(
     {
       ...forecast,
+      monsterWeekDetails: 'Monster week: Archangels.',
       towns: [
         { ...town, weeklyRecruits: [{ count: 4, growth: 2, forms: [adibou] }] },
       ],
@@ -63,6 +72,9 @@ it('keeps the weekly forecast subscribed while open and restores focus on close'
     environment,
   )
   expect(body.querySelector('.weekly-incoming').textContent).toBe('+2')
+  expect(body.querySelector('.weekly-note').textContent).toBe(
+    'Monster week: Archangels.',
+  )
 
   app.querySelector('.mobile-sheet [data-ui="close-sheet"]').click()
   environment.runFrame(550)

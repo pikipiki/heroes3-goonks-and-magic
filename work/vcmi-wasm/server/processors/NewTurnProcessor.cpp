@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../era/EraMonsterWeekRuntime.h"
+#include "../era/EraMonsterWeekPlacement.h"
 #include "../era/EraAdventureServicePlacement.h"
 #include "../era/EraEnhancedLearning.h"
 #include "../era/EraSecondarySkillWeekly.h"
@@ -206,6 +207,7 @@ void NewTurnProcessor::preparePlayerTurnStarted(PlayerColor which)
 	era_compat::creature_prices::longerBattles(*gameHandler);
 	era_compat::map_rules::placeDailyPlains(*gameHandler,which);
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
+	era_compat::monster_week::predict(*gameHandler, *playerState);
     applyEraWayfarerDay(*gameHandler,*playerState);
     era_compat::enhanced_learning::playerTurn(*gameHandler, *playerState);
     era_compat::secondary_skills_weekly::playerTurn(*gameHandler, *playerState);
@@ -904,6 +906,8 @@ void NewTurnProcessor::onNewTurn()
 	bool newMonth = gameHandler->gameInfo().getDate(Date::DAY_OF_MONTH) == 28;
 
 	gameHandler->sendAndApply(n);
+	era_compat::monster_week::moveWandering(*gameHandler);
+	era_compat::monster_week::placeWeeklyObjects(*gameHandler);
 	era_compat::map_rules::onNewDay(*gameHandler);
 	if(firstTurn || newWeek)
 		era_compat::war_machine_fleets::refill(*gameHandler, firstTurn);

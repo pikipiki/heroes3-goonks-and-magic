@@ -3,8 +3,11 @@
 #include "../../lib/CPlayerState.h"
 #include "../../lib/battle/Unit.h"
 #include "../../lib/entities/hero/CHeroClass.h"
+#include "../../lib/era/EraAdvancedCombatModifiers.h"
+#include "../../lib/era/EraAdvancedCommanderClassState.h"
 #include "../../lib/era/EraSpellTraining.h"
 #include "../../lib/networkPacks/EraGameplayPacks.h"
+#include "../../lib/networkPacks/SetStackEffect.h"
 #include "../../lib/spells/ISpellMechanics.h"
 #include "../CGameHandler.h"
 #include <tuple>
@@ -94,23 +97,71 @@ inline bool damageQualifies(const CBattleInfoCallback & battle, const spells::Sp
 }
 
 inline void
+applyElementalImpact(CGameHandler & handler, const CBattleInfoCallback & battle, const CGHeroInstance & hero, int spell, const DamageWitness & witness)
+{
+	using namespace advanced_classes;
+	const bool ice = spell == 16 || spell == 20;
+	const bool earth = spell == 18 || spell == 23;
+	if(!ice && !earth)
+		return;
+	const auto rank = skillRank(hero, ice ? SecondarySkill::WATER_MAGIC : SecondarySkill::EARTH_MAGIC);
+	if(rank < master)
+		return;
+	const int strength = rank == grandmaster ? 2 : 1;
+	SetStackEffect change;
+	change.battleID = battle.getBattle()->getBattleID();
+	for(const auto & [unit, tier, health] : witness.targets)
+	{
+		const auto * stack = battle.battleGetStackByID(unit, false);
+		if(!stack || !stack->alive() || stack->getAvailableHealth() >= health)
+			continue;
+		const int loss = ice ? std::clamp(static_cast<int>(stack->getMovementRange()) - 3, 0, strength) : std::clamp(stack->getDefense(false), 0, 2 * strength);
+		if(!loss)
+			continue;
+		const auto type = ice ? BonusType::STACKS_SPEED : BonusType::PRIMARY_SKILL;
+		const auto subtype = ice ? BonusSubtypeID() : BonusSubtypeID(PrimarySkill::DEFENSE);
+		const Bonus effect(BonusDuration::ONE_BATTLE, type, BonusSource::OTHER, -loss, BonusSourceID(), subtype);
+		change.toAdd.emplace_back(unit, std::vector<Bonus>{effect});
+	}
+	if(!change.toAdd.empty())
+		handler.sendAndApply(change);
+}
+
+inline void
 applyCastPower(CGameHandler & handler, const CGHeroInstance & hero, const spells::Spell & spell, const spells::Mechanics & mechanics, spells::BattleCast & cast)
 {
 	using namespace advanced_classes;
 	const int wisdom = skillRank(hero, SecondarySkill::WISDOM);
 	const int id = spell.getId().getNum();
 	const bool trained = spell_training::enabled(*hero.cb) && supported(spell);
-	if(wisdom < master && !trained)
+	const bool advanced = advanced_classes::enabled(*hero.cb) && spell.getJsonKey().starts_with("core:");
+	if(wisdom < master && !trained && !advanced)
 		return;
 
 	if(spell.isDamage() && id >= 15 && id <= 26)
 	{
-		int64_t value = mechanics.getEffectValue();
-		if(trained)
-			value += value * trainingBonus(hero, id) / 100;
-		if(wisdom >= master && handler.getRandomGenerator().nextInt(99) < numericValue(SecondarySkill::WISDOM, wisdom))
-			value = value * wisdomCriticalDamage(wisdom) / 100;
-		cast.setEffectValue(value);
+		int percent = trained ? trainingBonus(hero, id) : 0;
+		if(advanced)
+			percent += advanced_critical::spellDamage(hero, id);
+		const auto & battle = *cast.getBattle();
+		const auto * opponent = battle.battleGetFightingHero(battle.otherSide(battle.playerToSide(hero.getOwner())));
+		auto critical = advanced ? advanced_critical::spellCritical(hero, opponent, id) : advanced_critical::Critical{};
+		if(advanced)
+		{
+			using namespace advanced_commander;
+			const auto selected = role(hero);
+			const auto * commander = hero.getCommander();
+			if(commander && commander->alive && mastered(selected, commander->getLevel(), advanced_commander::record(hero)["kills"].Integer()))
+				critical.chance += selected == Role::Caster ? 15 : selected == Role::Archmage ? 10 : 0;
+		}
+		const bool criticalHit = critical.chance > 0 && handler.getRandomGenerator().nextInt(99) < critical.chance;
+		if(percent != 0 || criticalHit)
+		{
+			int64_t value = mechanics.getEffectValue() * (100 + percent) / 100;
+			if(criticalHit)
+				value = value * critical.damage / 100;
+			cast.setEffectValue(value);
+		}
 		return;
 	}
 
@@ -152,7 +203,7 @@ recordCast(CGameHandler & handler, const CBattleInfoCallback & battle, const CGH
 	heroState["class"].Integer() = advanced_classes::chosenClass(hero);
 	row["casts"].Integer() = std::min<int64_t>(row["casts"].Integer() + 1, maxProgress);
 	auto & random = handler.getRandomGenerator();
-	if(player && player->isHuman() && used < budget && random.nextInt(99) < chance)
+	if(player && used < budget && random.nextInt(99) < chance)
 	{
 		if(damage)
 		{

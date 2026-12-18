@@ -9,6 +9,8 @@
  */
 #include "StdInc.h"
 #include "CCommanderInstance.h"
+#include "../../era/EraAdvancedCombatModifiers.h"
+#include "../../era/EraAdvancedCommanderClassState.h"
 #include "../../era/EraEnhancedCommanderSpells.h"
 #include "../../era/EraSourceCreatureLevels.h"
 #include "../../era/EraStartingLevelRules.h"
@@ -76,14 +78,11 @@ void CCommanderInstance::levelUp()
 {
 	level++;
 	if(enhancedType())
-	{
 		refreshEnhancedStats();
-		return;
-	}
-	for(const auto & bonus : LIBRARY->creh->commanderLevelPremy)
-	{ //grant all regular level-up bonuses
-		accumulateBonus(bonus);
-	}
+	else
+		for(const auto & bonus : LIBRARY->creh->commanderLevelPremy)
+			accumulateBonus(bonus);
+	refreshAdvancedStats();
 }
 
 std::optional<era_bridge::enhanced_commander::Type> CCommanderInstance::enhancedType() const
@@ -156,6 +155,68 @@ void CCommanderInstance::refreshEnhancedStats()
 	add(BonusType::CREATURE_ENCHANT_POWER, ranked.magic - spellModifier(BonusType::CREATURE_ENCHANT_POWER));
 	add(BonusType::SPELL_DAMAGE_REDUCTION, -spellModifier(BonusType::SPELL_DAMAGE_REDUCTION), BonusSubtypeID(SpellSchool::ANY));
 	add(BonusType::MAGIC_RESISTANCE, ranked.resistance);
+}
+
+std::string CCommanderInstance::advancedRoleName() const
+{
+	using namespace era_compat::advanced_commander;
+	const auto * hero = dynamic_cast<const CGHeroInstance *>(getArmy());
+	if(!hero)
+		return {};
+	const auto selected = role(*hero);
+	if(selected == Role::None)
+		return {};
+	MetaString text;
+	text.appendTextID(era_compat::advanced_commander::name(selected));
+	return text.toString();
+}
+
+void CCommanderInstance::refreshAdvancedStats()
+{
+	using namespace era_compat::advanced_commander;
+	const BonusSourceID source{BonusCustomSource(0x41434d43)};
+	removeBonuses(Selector::source(BonusSource::COMMANDER, source));
+	const auto * hero = dynamic_cast<const CGHeroInstance *>(getArmy());
+	if(!hero || !hero->cb || !hero->cb->gameState().hasMap() || !era_compat::advanced_classes::enabled(*hero->cb))
+		return;
+	using namespace era_compat::advanced_critical;
+	const auto selected = role(*hero);
+	const auto equipped = worn(*hero, false);
+	const int gear = 10 * (wearsClassArtifact(*hero, 161) + wearsClassArtifact(*hero, 163) + wearsClassArtifact(*hero, 166)
+						+ (classSetPieces(*hero, 0) >= 2) + (classSetPieces(*hero, 1) >= 2) + (classSetPieces(*hero, 2) >= 2)
+						+ equipped(54) + equipped(153)) + 15 * equipped(50);
+	const auto * specialization = profile(selected);
+	if(!specialization && !gear)
+		return;
+	const Profile standard;
+	const auto & data = specialization ? *specialization : standard;
+	const auto & progress = record(*hero);
+	const int kills = progress["kills"].Integer();
+	const bool poweredUndead = (selected == Role::Lich || selected == Role::Necromancer || selected == Role::Vampire)
+		&& mastered(selected, getLevel(), kills);
+	const auto amount = [&](std::size_t attribute)
+	{
+		const auto & ancient = progress["ancient"];
+		const auto extra = ancient.Vector().size() > attribute ? ancient.Vector()[attribute].Integer() : 0;
+		return value(data.percent.at(attribute), getLevel(), kills, extra) - 100 + gear + (poweredUndead ? 20 : 0);
+	};
+	const auto add = [&](BonusType type, BonusSubtypeID subtype, int magnitude, BonusValueType valueType)
+	{
+		if(magnitude)
+			addNewBonus(std::make_shared<Bonus>(BonusDuration::PERMANENT, type, BonusSource::COMMANDER, magnitude, source, subtype, valueType));
+	};
+	constexpr auto percent = BonusValueType::PERCENT_TO_ALL;
+	constexpr auto flat = BonusValueType::ADDITIVE_VALUE;
+	add(BonusType::PRIMARY_SKILL, BonusSubtypeID(PrimarySkill::ATTACK), amount(0), percent);
+	add(BonusType::PRIMARY_SKILL, BonusSubtypeID(PrimarySkill::DEFENSE), amount(1), percent);
+	add(BonusType::CREATURE_DAMAGE, BonusCustomSubtype::creatureDamageBoth, amount(2), percent);
+	add(BonusType::STACK_HEALTH, {}, amount(3), percent);
+	add(BonusType::STACKS_SPEED, {}, amount(4), percent);
+	add(BonusType::STACKS_SPEED, {}, data.speedOffset, flat);
+	add(BonusType::CREATURE_SPELL_POWER, {}, amount(5), percent);
+	add(BonusType::CREATURE_ENCHANT_POWER, {}, amount(5), percent);
+	add(BonusType::MAGIC_RESISTANCE, {}, data.avoidMagic, flat);
+	add(BonusType::SPELL_DAMAGE_REDUCTION, BonusSubtypeID(SpellSchool::ANY), data.reduceMagic, flat);
 }
 
 std::vector<std::shared_ptr<Bonus>> CCommanderInstance::abilityBonuses(int ability) const

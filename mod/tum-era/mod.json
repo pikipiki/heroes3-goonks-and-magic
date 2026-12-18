@@ -8,6 +8,7 @@
   },
   "depends": [
     "third-upgrades",
+    "wake-of-gods.artifacts",
     "wake-of-gods.level8units",
     "wake-of-gods.mithril",
     "wake-of-gods.creatures",
@@ -95,6 +96,7 @@
     "config/reviewed-battle-artifacts.json",
     "config/reviewed-utility-artifacts.json",
     "config/reviewed-advanced-artifacts.json",
+    "config/acm-class-artifacts.json",
     "config/reviewed-silence-cape.json",
     "config/reviewed-atma-artifacts.json",
     "config/reviewed-interference-artifacts.json",
@@ -688,6 +690,7 @@
   "french": {
     "translations": [
       "translation/tum-era-ui-french.json",
+      "translation/acm-class-artifacts-french.json",
       "translation/reviewed-artifacts-french.json",
       "translation/source-necromancy-french.json",
       "translation/reviewed-opening-artifacts-french.json",

@@ -1,0 +1,20 @@
+{
+  "artifact.tum-era.acmClassArtifact161.name": "Casque du commandant",
+  "artifact.tum-era.acmClassArtifact161.description": "+1 à toutes les caractéristiques.\n\nEnsemble Guerrier. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact162.name": "Épée longue précieuse",
+  "artifact.tum-era.acmClassArtifact162.description": "+6 Attaque, −3 Défense, Puissance et Connaissance. Les troupes infligent 1 dégât supplémentaire par créature.\n\nEnsemble Guerrier. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact169.name": "Bottes des sables mouvants",
+  "artifact.tum-era.acmClassArtifact169.description": "+1 Attaque et Défense. Les ennemis perdent 1 Vitesse, jusqu’à un minimum de 3.\n\nEnsemble Guerrier. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact163.name": "Bouclier rond du commandant",
+  "artifact.tum-era.acmClassArtifact163.description": "+2 Défense et absorbe 50 dégâts physiques par attaque sur les troupes.\n\nEnsemble Mage. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact168.name": "Surcot scintillant des sables mouvants",
+  "artifact.tum-era.acmClassArtifact168.description": "+1 Moral et Chance. Les ennemis perdent 1 Vitesse, jusqu’à un minimum de 3.\n\nEnsemble Mage. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact165.name": "Anneau magique de cristal",
+  "artifact.tum-era.acmClassArtifact165.description": "−1 Attaque et Défense, +6 Puissance.\n\nEnsemble Mage. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact164.name": "Anneau noble des sables mouvants",
+  "artifact.tum-era.acmClassArtifact164.description": "+1 Attaque et Puissance. Les ennemis perdent 1 Vitesse, jusqu’à un minimum de 3.\n\nEnsemble Aventurier. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact166.name": "Broche du commandant",
+  "artifact.tum-era.acmClassArtifact166.description": "Renforce le commandant du héros de 10 %.\n\nEnsemble Aventurier. Les trois pièces équipées donnent +3 à toutes les caractéristiques.",
+  "artifact.tum-era.acmClassArtifact167.name": "Armure royale",
+  "artifact.tum-era.acmClassArtifact167.description": "−1 à toutes les caractéristiques et +10 % de points de vie aux créatures.\n\nEnsemble Aventurier. Les trois pièces équipées donnent +3 à toutes les caractéristiques."
+}

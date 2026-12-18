@@ -33,6 +33,15 @@
  #mobile-app .progression-page footer p{max-height:50%;margin-bottom:auto}
 }
 @media(min-width:900px){#mobile-app .progression-offers,#mobile-app .troop-inventory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#mobile-app .progression-page[data-progression-kind=commander-career] [data-progression-confirm]{grid-column:1/-1}
+#mobile-app .progression-page[data-progression-kind=commander-career] button{overflow-wrap:normal}
+#mobile-app .progression-page[data-progression-kind=commander-career] .progression-choice-status{font-weight:400}
+@container goonk-viewport (orientation:landscape){
+ #mobile-app .progression-page[data-progression-kind=commander-career]{grid-template-rows:auto minmax(0,1fr)}
+ #mobile-app .progression-page[data-progression-kind=commander-career]>header{grid-column:2;grid-row:1}
+ #mobile-app .progression-page[data-progression-kind=commander-career]>.progression-scroll{grid-row:1/-1}
+ #mobile-app .progression-page[data-progression-kind=commander-career]>footer{grid-row:2}
+}
 #mobile-app[data-troop-deployment]>.mobile-nav{visibility:hidden;pointer-events:none}
 #mobile-app .deployment-quantity{display:flex;align-items:center;gap:12px;justify-content:space-between}
 #mobile-app .deployment-quantity input{box-sizing:border-box;min-height:44px;width:100px;font-size:var(--ui-type-titleSmall);background:#291a10;color:#ffe9b5;border:2px ridge #b99a56;padding:6px}

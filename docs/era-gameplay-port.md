@@ -1162,3 +1162,12 @@ restaure la progression de début de combat.
 Les ensembles d’artefacts et classes de commandant du pack complet, les
 autres sources de critiques et la progression automatique de l’IA dans le
 script original restent des mécanismes distincts.
+
+## Derniers lots WoG en partie classique
+
+- **Advanced Classes.** Les ensembles calculent leurs bonus à partir de l’équipement du héros et de ses victoires. Les trois classes pures peuvent trouver des pièces propres à leur classe à partir du niveau 20. Les commandants acquièrent une spécialisation après leur première élimination, puis peuvent évoluer selon leur carrière. Le choix reste disponible en fin de combat.
+- **Magie en combat.** Les critiques, dégâts et effets secondaires tiennent compte de la classe, des maîtrises et des artefacts équipés. Les tomes peuvent accorder un lancer supplémentaire. L’entraînement des sorts traite les lancers réels des héros IA selon le même budget que ceux des héros humains. Cette extension des règles est propre à Heroes Goonk.
+- **Semaines WoG.** Les options de la partie déterminent l’apparition des ressources, des groupes errants ou fixes et des réfugiés. Avec la règle de Mysticisme amélioré, la prévision se consulte dans le calendrier des recrues. Les groupes et la prévision suivent la sauvegarde.
+- **Règles de carte.** L’écran de création de partie propose les valeurs héritées de la carte, une sélection explicite, un tirage de deux règles parmi les règles admissibles ou parmi la sélection, et la désactivation du groupe de règles. Le résultat est fixé à la création de partie.
+
+[L’état des vérifications et les résultats de la publication](typescript-migration/lots/SESSION-2026-12-18-objectifs-wog-classiques.md) sont tenus dans le relais du lot.

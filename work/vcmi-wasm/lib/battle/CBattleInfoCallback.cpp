@@ -130,7 +130,10 @@ ESpellCastProblem CBattleInfoCallback::battleCanCastSpell(const spells::Caster *
 			return ESpellCastProblem::NO_SPELLBOOK;
 		if(hero->hasBonusOfType(BonusType::BLOCK_ALL_MAGIC))
 			return ESpellCastProblem::MAGIC_IS_BLOCKED;
-		if(battleCastSpells(side) >= hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN))
+		const auto * battleInfo = dynamic_cast<const BattleInfo *>(getBattle());
+		const bool extraCast = battleInfo && battleInfo->getSide(side).wizardSetExtraCast;
+		const int castLimit = hero->valOfBonuses(BonusType::HERO_SPELL_CASTS_PER_COMBAT_TURN) + extraCast;
+		if(battleCastSpells(side) >= castLimit)
 			return ESpellCastProblem::CASTS_PER_TURN_LIMIT;
 	}
 		break;

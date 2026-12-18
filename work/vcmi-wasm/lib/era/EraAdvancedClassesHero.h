@@ -5,9 +5,11 @@
 #include "../entities/hero/CHeroHandler.h"
 #include "../gameState/CGameState.h"
 #include "../mapObjects/CGHeroInstance.h"
+#include "../mapObjects/army/CCommanderInstance.h"
 #include "../mapping/CMap.h"
 #include "../texts/CGeneralTextHandler.h"
 #include "EraAdvancedClassesProgression.h"
+#include "EraAdvancedCommanderClassRules.h"
 #include "EraEnhancedSecondarySkills.h"
 #include "EraSpellTrainingRules.h"
 #include <charconv>
@@ -266,6 +268,28 @@ inline void validateSpellTraining(const JsonNode & spells)
 	}
 }
 
+inline void validateCommanderClass(const JsonNode & commander)
+{
+	using namespace advanced_commander;
+	if(commander.isNull())
+		return;
+	const auto & role = commander["role"];
+	if(!commander.isStruct() || !validProgressCounter(role, 29) || (role.Integer() && !profile(static_cast<Role>(role.Integer())))
+	   || !validProgressCounter(commander["kills"], 9999) || !validProgressCounter(commander["battleKills"], battleKillLimit))
+		throw std::runtime_error("Invalid Advanced Classes commander progression");
+	const auto & ancient = commander["ancient"];
+	if(!ancient.isNull()
+	   && (!ancient.isVector() || ancient.Vector().size() != 8
+		   || std::ranges::any_of(
+			   ancient.Vector(),
+			   [](const auto & stat)
+			   {
+				   return !validProgressCounter(stat, 9999);
+			   }
+		   )))
+		throw std::runtime_error("Invalid Advanced Classes Ancient commander statistics");
+}
+
 inline void validateState(const JsonNode & next)
 {
 	if(!next.isStruct() || next.Struct().size() > LIBRARY->heroh->objects.size())
@@ -281,6 +305,7 @@ inline void validateState(const JsonNode & next)
 			throw std::runtime_error("Invalid Advanced Classes hero progression");
 		validateSpellTraining(progress["spellTraining"]);
 		validateSpellTraining(progress["spellTrainingBeforeBattle"]);
+		validateCommanderClass(progress["commander"]);
 		for(const auto & [skill, rank] : skills.Struct())
 		{
 			const int skillIndex = readNumericKey(skill);
@@ -297,8 +322,16 @@ inline void applyState(CGameState & game, const JsonNode & next)
 	const auto previous = progress;
 	progress = next;
 	for(auto * hero : game.getMap().getObjects<CGHeroInstance>())
-		if(previous[heroKey(*hero)]["skills"] != next[heroKey(*hero)]["skills"])
+	{
+		const auto key = heroKey(*hero);
+		if(previous[key]["skills"] != next[key]["skills"])
 			hero->recreateSecondarySkillsBonuses();
+		const auto & before = previous[key]["commander"];
+		const auto & after = next[key]["commander"];
+		if(auto * commander = hero->getCommander();
+		   commander && (before["role"] != after["role"] || before["kills"] != after["kills"] || before["ancient"] != after["ancient"]))
+			commander->refreshAdvancedStats();
+	}
 }
 
 inline void forgetRemovedMastery(CGameState & game, const CGHeroInstance & hero, SecondarySkill skill)

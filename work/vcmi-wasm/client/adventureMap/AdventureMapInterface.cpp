@@ -430,6 +430,7 @@ void AdventureMapInterface::onPlayerTurnStarted(PlayerColor playerID)
 
 	widget->getHeroList()->updateWidget();
 	widget->getTownList()->updateWidget();
+	widget->updateMonsterWeekHelp();
 
 	const CGHeroInstance * heroToSelect = nullptr;
 

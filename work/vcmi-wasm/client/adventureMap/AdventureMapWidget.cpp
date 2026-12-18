@@ -26,6 +26,7 @@
 #include "../render/IRenderHandler.h"
 #include "../widgets/Buttons.h"
 #include "../windows/EraMithrilWindow.h"
+#include "../../lib/era/EraMonsterWeekPresentation.h"
 #include "../widgets/Images.h"
 #include "../widgets/TextControls.h"
 
@@ -559,4 +560,15 @@ void AdventureMapWidget::updateMapLayerButtonsHelp()
 			w->hover(inside);
 		}
 	}
+}
+
+void AdventureMapWidget::updateMonsterWeekHelp()
+{
+	const auto * player = GAME->interface();
+	if(!player || !player->cb)
+		return;
+	const auto info = era_compat::monster_week::details(*player->cb, player->playerID);
+	if(!info.empty())
+		if(const auto button = widget<CButton>("buttonEndTurn"))
+			button->setHelp({LIBRARY->generaltexth->translate("core.help.302"), info});
 }

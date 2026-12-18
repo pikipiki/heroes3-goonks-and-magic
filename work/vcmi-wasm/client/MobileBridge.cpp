@@ -29,6 +29,7 @@
 #include "../lib/gameState/CGameState.h"
 #include "../lib/mapping/CMap.h"
 #include "../lib/mapObjects/CGMysteriousCave.h"
+#include "../lib/era/EraMonsterWeekPresentation.h"
 #ifdef VCMI_EMSCRIPTEN
 #include <emscripten/emscripten.h>
 #include <SDL_timer.h>
@@ -481,6 +482,33 @@ void mobilePreviews(CIntObject * node,JsonNode & result){
  for(auto child:node->children)mobilePreviews(child,result);
 }
 // Presentation data only: selection and confirmation still use native callbacks.
+bool isMobileCommanderCareer(const CInfoWindow & window)
+{
+ return window.text && window.text->label && window.text->label->getText().starts_with(
+  LIBRARY->generaltexth->translate("tum-era.commander.role.choose") + "\n");
+}
+
+void mobileCommanderCareer(const CInfoWindow & window, JsonNode & presentation)
+{
+ const auto & text = window.text->label->getText();
+ auto & choices = presentation["choices"].Vector();
+ std::size_t start = text.find('\n');
+ for(auto & choice : choices)
+ {
+  if(start == std::string::npos)
+   return;
+  const auto end = text.find('\n', start + 1);
+  const auto label = text.find(". ", start + 1);
+  if(label == std::string::npos || (end != std::string::npos && label >= end))
+   return;
+  choice["label"].String() = text.substr(label + 2, end == std::string::npos ? end : end - label - 2);
+  start = end;
+ }
+ presentation["progression"].String() = "commander-career";
+ presentation["title"].String() = LIBRARY->generaltexth->translate("tum-era.commander.role.title");
+ presentation["lines"].Vector() = {JsonNode(LIBRARY->generaltexth->translate("tum-era.commander.role.choose"))};
+}
+
 void mobileDialogContent(CIntObject * node, JsonNode & result, CStackWindow * commander, unsigned & skillIndex)
 {
  if(auto component=dynamic_cast<CComponent *>(node))
@@ -1664,6 +1692,11 @@ void publishMobileState(){
    item["attack"].Integer()=stack->getAttack(shooter);item["defense"].Integer()=stack->getDefense(shooter);item["health"].Integer()=stack->getMaxHealth();item["speed"].Integer()=stack->getMovementRange();item["damageMin"].Integer()=stack->getMinDamage(shooter);item["damageMax"].Integer()=stack->getMaxDamage(shooter);
    item["currentHealth"].Integer()=stack->getFirstHPleft();item["remainingShots"].Integer()=stack->shots.available();item["remainingRetaliations"].Integer()=stack->counterAttacks.available();mobileSpellEffects(item,*stack);
   }
+  if(const auto * commander=creatureWindow->getMobileCommander())
+  {
+   const auto role=commander->advancedRoleName();
+   if(!role.empty())item["name"].String()=role;
+  }
   n["creatureUnit"]=item;
  }
  if(top && n["mode"].String()=="dialog" && (ENGINE->windows().topWindow<CInfoWindow>() || ENGINE->windows().topWindow<CLevelWindow>() || n["dialogKind"].String()=="commander-level-up" || n["dialogKind"].String()=="commander"))
@@ -1709,6 +1742,7 @@ void publishMobileState(){
   }
   presentation["title"].String()=n["dialogKind"].String()=="commander"?"Commander":level?"Level up":n["dialogKind"].String()=="commander-level-up"?"Commander level up":"Game message";
   if(auto info=ENGINE->windows().topWindow<CInfoWindow>()){
+   if(isMobileCommanderCareer(*info))mobileCommanderCareer(*info,presentation);
    if(p&&p->cb){const auto phase=mobileArtifactRewardPhase(*p);if(!phase.empty())presentation["artifactGrantPhase"].String()=phase;}
    if(p&&p->cb&&mobileCampaignPrompt(*p))n["dialogKind"].String()="source-campaign";
    else if(info->text&&info->text->label)
@@ -1901,6 +1935,7 @@ void publishMobileState(){
   }
  }
  if(p&&p->cb&&p->localState){n["day"].Integer()=p->cb->getDate(Date::DAY);
+  n["monsterWeekDetails"].String()=era_compat::monster_week::details(*p->cb,p->playerID);
   n["campaignPending"].Bool()=mobileCampaignBusy(*p);
   n["currentPlayer"].Integer()=p->playerID.getNum();
   n["players"].Vector();
@@ -2520,7 +2555,7 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
   auto & server=GAME->server();
   if(ENGINE->windows().topWindow<CLobbyScreen>()&&!server.inLobbyRoom()&&server.si
      &&server.getState()==EClientState::LOBBY&&server.screenType==ESelectionScreen::newGame
-     &&a>=0&&a<int(server.si->extraOptionsInfo.wogOptions.size())&&b>=-1&&b<=1)
+     &&a>=0&&a<int(server.si->extraOptionsInfo.wogOptions.size())&&era_bridge::validWogChoice(a,b))
   {
    auto options=server.si->extraOptionsInfo;
    options.wogOptions[a]=static_cast<int8_t>(b);
@@ -2531,8 +2566,9 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
  if(action>=98&&action<=100)
  {
   const auto player=GAME?GAME->interface():nullptr;
-  if(!player||!player->makingTurn)return;
-  if(const auto window=ENGINE->windows().topWindow<CSelWindow>();window&&window->ID.getNum()==b&&window->components)
+  if(!player)return;
+  if(const auto window=ENGINE->windows().topWindow<CSelWindow>();window&&window->ID.getNum()==b&&window->components
+     &&(player->makingTurn||isMobileCommanderCareer(*window)))
   {
    if(action==98)window->components->selectMobileIndex(a);
    if(action==99&&window->components->selectedIndex()==a)window->madeChoiceAndClose();

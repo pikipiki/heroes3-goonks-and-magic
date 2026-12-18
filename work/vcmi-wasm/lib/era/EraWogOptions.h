@@ -81,7 +81,12 @@ enum class WogOption : std::size_t
 	MonsterWeeks = 69,
 	HeroSpecializations = 70,
 	AdvancedClasses = 71,
-	SpellTraining = 72
+	SpellTraining = 72,
+	MapRuleMode = 73,
+	MonsterWeekResources = 74,
+	MonsterWeekWandering = 75,
+	MonsterWeekStationary = 76,
+	MonsterWeekRefugees = 77
 };
 inline constexpr std::size_t wogLegacyOptionCount = 6;
 inline constexpr std::size_t wogMithrilOptionCount = 7;
@@ -123,7 +128,8 @@ inline constexpr std::size_t wogSecondaryStatsOptionCount = 60;
 inline constexpr std::size_t wogSecondaryEffectsOptionCount = 69;
 inline constexpr std::size_t wogMonsterWeeksOptionCount = 70;
 inline constexpr std::size_t wogAdvancedClassesOptionCount = 72;
-inline constexpr std::size_t wogOptionCount = 73;
+inline constexpr std::size_t wogSpellTrainingOptionCount = 73;
+inline constexpr std::size_t wogOptionCount = 78;
 inline std::array<int8_t, wogOptionCount> defaultWogChoices()
 {
 	std::array<int8_t, wogOptionCount> result;
@@ -133,6 +139,10 @@ inline std::array<int8_t, wogOptionCount> defaultWogChoices()
 inline constexpr bool validWogChoice(int value)
 {
 	return value >= -1 && value <= 1;
+}
+inline constexpr bool validWogChoice(std::size_t index, int value)
+{
+	return index == static_cast<std::size_t>(WogOption::MapRuleMode) ? value >= -1 && value <= 5 : validWogChoice(value);
 }
 inline constexpr bool resolveWogChoice(int value, bool inherited)
 {

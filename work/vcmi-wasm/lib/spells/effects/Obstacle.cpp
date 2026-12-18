@@ -16,6 +16,7 @@
 #include "../ISpellMechanics.h"
 #include "../ProxyCaster.h"
 #include "../../era/EraConfluxPolicies.h"
+#include "../../era/EraAdvancedCombatModifiers.h"
 #include "../../era/EraPrimordialPolicies.h"
 #include "../../era/EraSpellTraining.h"
 
@@ -283,6 +284,9 @@ void Obstacle::placeObstacles(ServerCallback * server, const Mechanics * m, cons
 	int obstacleIdToGive = m->battle()->nextObstacleId();
 	const auto * hero = m->isHeroCast() ? m->caster->getHeroCaster() : nullptr;
 	const int spell = m->getSpellIndex();
+	const bool advanced = hero && (spell == 11 || spell == 13) && m->getSpell()->getJsonKey().starts_with("core:")
+		&& era_compat::advanced_classes::enabled(*hero->cb);
+	const int percent = advanced ? era_compat::advanced_critical::spellDamage(*hero, spell) : 0;
 	const int training = hero && (spell == 11 || spell == 13)
 		&& era_compat::spell_training::enabled(*hero->cb)
 		&& era_compat::spell_training::supported(*m->getSpell())
@@ -305,6 +309,7 @@ void Obstacle::placeObstacles(ServerCallback * server, const Mechanics * m, cons
 		obstacle.hidden = hidden;
 		obstacle.passable = passable;
 		obstacle.trigger = triggerAbility;
+		obstacle.advancedDamagePercent = percent;
 		if(training && obstacle.trigger.hasValue())
 		{
 			const auto * trigger = obstacle.trigger.toSpell();

@@ -157,7 +157,30 @@ const rules = [
     'Heroes improve supported spells by casting them in combat. The spellbook shows how often each has been cast and its training bonus.',
     'Les héros améliorent certains sorts en les lançant en combat. Le grimoire indique le nombre de lancers et le bonus acquis.',
   ],
+  [
+    'Map rule selection',
+    'Sélection des règles de carte',
+    'Choose how the map rules are selected. Random modes draw up to two eligible rules at the start of the game.',
+    'Choisis comment sélectionner les règles de carte. Le tirage choisit jusqu’à deux règles compatibles au début de la partie.',
+  ],
+  ['Weekly resource piles', 'Ressources de la semaine sur la carte', 'Resource weeks place piles of the announced resource.', 'Les semaines de ressources ajoutent des piles de la ressource annoncée.'],
+  ['Weekly wandering monsters', 'Monstres errants de la semaine', 'Creature weeks can add roaming groups of the featured creature.', 'Les semaines de créatures peuvent ajouter des groupes errants de la créature annoncée.'],
+  ['Weekly stationary monsters', 'Monstres fixes de la semaine', 'Creature weeks can add stationary groups of the featured creature.', 'Les semaines de créatures peuvent ajouter des groupes fixes de la créature annoncée.'],
+  ['Weekly refugee camp recruitment', 'Camps de réfugiés et semaines des monstres', 'Refugee camps offer the featured creature when it is eligible.', 'Les camps proposent la créature de la semaine si elle est compatible.'],
 ];
+
+const mapRuleModeIndex = 73;
+const booleanChoices = [-1, 1, 0];
+const mapRuleModeChoices = [-1, 0, 1, 2, 3, 4, 5];
+
+function optionLabels(index, french) {
+  if (index === mapRuleModeIndex) {
+    return french
+      ? ['Carte', 'Choix avec valeurs par défaut', 'Choix sans valeurs par défaut', 'Règles sélectionnées', 'Deux règles au hasard', 'Deux parmi la sélection', 'Aucune règle']
+      : ['Map', 'Choose with defaults', 'Choose without defaults', 'Selected rules', 'Two random rules', 'Two from selection', 'No rules'];
+  }
+  return french ? ['Carte', 'Oui', 'Non'] : ['Map', 'On', 'Off'];
+}
 
 export function createWogOptions({menu, command, onChange}) {
   let form, scrollAnchor, pending = null, timer, language, error = '';
@@ -173,7 +196,8 @@ export function createWogOptions({menu, command, onChange}) {
     fields.length = 0;
     for (let index = 0; index < rules.length; index++) {
       const field = document.createElement('fieldset');
-      renderMarkup(field, `<legend id="wog-rule-title-${index}"></legend><p class="lobby-help"></p>${radioChoicesMarkup({name:`wog-${index}`,labelledBy:`wog-rule-title-${index}`,className:"wog-rule-choices",choices:[-1,1,0].map(value=>({value,attributes:`data-wog-option="${index}"`}))})}`);
+      const values = index === mapRuleModeIndex ? mapRuleModeChoices : booleanChoices;
+      renderMarkup(field, `<legend id="wog-rule-title-${index}"></legend><p class="lobby-help"></p>${radioChoicesMarkup({name:`wog-${index}`,labelledBy:`wog-rule-title-${index}`,className:"wog-rule-choices",choices:values.map(value=>({value,attributes:`data-wog-option="${index}"`}))})}`);
       fields.push(field);
       form.querySelector('.wog-rules').append(field);
     }
@@ -216,7 +240,8 @@ export function createWogOptions({menu, command, onChange}) {
         fields.forEach((field, index) => {
           field.querySelector('legend').textContent = rules[index][fr ? 1 : 0];
           field.querySelector('p').textContent = rules[index][fr ? 3 : 2];
-          [...field.querySelectorAll('.ui-radio-label')].forEach((span, i) => { span.textContent = (fr ? ['Carte', 'Oui', 'Non'] : ['Map', 'On', 'Off'])[i]; });
+          const labels = optionLabels(index, fr);
+          [...field.querySelectorAll('.ui-radio-label')].forEach((span, i) => { span.textContent = labels[i]; });
         });
       }
       fields.forEach((field, index) => {

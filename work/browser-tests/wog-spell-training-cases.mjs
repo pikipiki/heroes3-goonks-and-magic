@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { compileErm } from '../../scripts/era-bridge/campaigns/parser.mjs'
 
 async function readSpellbook({ command, page, state, wait }) {
   await command(55)
@@ -79,4 +80,47 @@ export async function testSpellTraining(context) {
     report.scenarios.push({ spellTraining: Boolean(active), before, after })
     await page().close()
   }
+}
+
+export async function testAiSpellTraining(context) {
+  const { boot, page, report, save, command, wait, approachEnemy, resolve } =
+    context
+  const source = Buffer.from('ZVSE\n!?GE2;\n!!HE0:O0;')
+  const scriptProgram = compileErm(source, {
+    source: 'Transfer the casting hero for spellbook inspection',
+  })
+  scriptProgram.originalMessages = ['ZVSE private native companion AI reward']
+  await boot({
+    enabled: false,
+    scriptAI: true,
+    enemyHero: true,
+    scriptProgram,
+    adventureFixture: 'ai-spell-training',
+    adventureSeed: 15,
+    adventureChoices: [
+      [0, 0],
+      [72, 1],
+    ],
+    artifactLanguage: 'en',
+  })
+  await approachEnemy()
+  await wait(() => goonkMobileState.mode === 'battle')
+  await command(15)
+  await resolve()
+  await command(3)
+  await wait(
+    () =>
+      goonkMobileState.mode === 'map' &&
+      goonkMobileState.turn &&
+      goonkMobileState.heroes?.some((hero) => hero.name === 'Orrin'),
+  )
+  await command(4, 0)
+  const description = await readSpellbook(context)
+  assert.match(description, /Combat casts: 1\. Training adds [12]% damage/)
+  const checkpoint = await save()
+  await page().close()
+  await boot({ save: checkpoint, artifactLanguage: 'en' })
+  assert.equal(await readSpellbook(context), description)
+  report.scenarios.push({ ai: 'Orrin', description })
+  await page().close()
 }

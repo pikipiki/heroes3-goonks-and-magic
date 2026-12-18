@@ -80,6 +80,7 @@ struct DLL_LINKAGE SpellCreatedObstacle : CObstacleInstance
 	int32_t casterSpellPower;
 	int32_t spellLevel;
 	int32_t minimalDamage; //How many damage should it do regardless of power and level of caster
+	int32_t advancedDamagePercent = 0;
 	BattleSide casterSide;
 
 	SpellID trigger;
@@ -136,6 +137,8 @@ struct DLL_LINKAGE SpellCreatedObstacle : CObstacleInstance
 		h & trap;
 
 		h & customSize;
+		if(h.hasFeature(Handler::Version::GOONK_WOG_MAP_RULE_MODES))
+			h & advancedDamagePercent;
 	}
 };
 

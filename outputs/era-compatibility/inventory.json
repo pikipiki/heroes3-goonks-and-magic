@@ -138088,7 +138088,7 @@
       "implementation": [
         {
           "file": "mod/tum-era/mod.json",
-          "sha256": "16871587e146f76ec8e568277fd26aecc6bf47147c62d14b381c3f2189b5fa78"
+          "sha256": "0c6df59291ebe57b04148f3e760c4cc1425eaeb3745fc5a39149b04fc74a4cc7"
         }
       ],
       "evidence": [
@@ -138106,7 +138106,7 @@
       "implementation": [
         {
           "file": "mod/tum-era/mod.json",
-          "sha256": "16871587e146f76ec8e568277fd26aecc6bf47147c62d14b381c3f2189b5fa78"
+          "sha256": "0c6df59291ebe57b04148f3e760c4cc1425eaeb3745fc5a39149b04fc74a4cc7"
         },
         {
           "file": "scripts/era-bridge/roster8/eighth-town-access.mjs",
@@ -138198,15 +138198,15 @@
       "implementation": [
         {
           "file": "work/vcmi-wasm/lib/ExtraOptionsInfo.h",
-          "sha256": "db316e0441111c446260dd809c02e3b70dba52538efa2da781d7e380ccc52f2a"
+          "sha256": "948dd057b7b9a3f2e47431d98d91e84a637b0c09b456dc5132ae087327bc7470"
         },
         {
           "file": "work/vcmi-wasm/lib/era/EraWogOptions.h",
-          "sha256": "feb3b1436b3a8ef55424dbc6517e31ba9710268489d8f34ff064b96aa19d565d"
+          "sha256": "245e159ddf427cbd1d689c2ee34c0b867a1cd3e07cdc80eb35e5e53f25bbae78"
         },
         {
           "file": "web/wog-options.mjs",
-          "sha256": "0c78f551aff78f0ed4082cb45bfa019aa58eccae8738504296c3fe0e91eb6d3a"
+          "sha256": "aa8022333a99189d8a5d12536adea549047adc5749eda06e9d1753deab302570"
         }
       ],
       "evidence": [

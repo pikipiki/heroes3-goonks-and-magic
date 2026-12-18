@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraSpellTrainingRuntime.h"
+#include "../era/EraAdvancedCommanderClassRuntime.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "BattleProcessor.h"
 #include "../era/SourceCampaignProcessor.h"
@@ -84,6 +85,7 @@ void BattleProcessor::restartBattle(const BattleID & battleID, const CArmedInsta
 			if(heroes[i])
 			{
 				era_compat::spell_training::closeBattleTraining(*gameHandler, heroes[i], true);
+				era_compat::advanced_commander::finishBattle(*gameHandler, heroes[i], true);
 				SetMana restoreInitialMana;
 				restoreInitialMana.val = battle->getSide(i).initialMana;
 				restoreInitialMana.hid = heroes[i]->id;
@@ -228,6 +230,14 @@ BattleID BattleProcessor::setupBattle(int3 tile, BattleSideArray<const CArmedIns
 	BattleStart bs;
 	bs.info = BattleInfo::setupBattle(&gameHandler->gameInfo(), tile, terrain, battlefieldType, armies, heroes, layout, town);
 	bs.battleID = gameHandler->gameState().nextBattleID;
+	if(era_compat::advanced_classes::enabled(gameHandler->gameInfo()))
+		for(const auto side : {BattleSide::ATTACKER, BattleSide::DEFENDER})
+			if(const auto * hero = heroes[side])
+			{
+				using namespace era_compat::advanced_artifacts;
+				const auto pieces = equippedPieces(wizardsKnowledge, era_compat::advanced_critical::worn(*hero, true));
+				bs.info->getSide(side).wizardSetExtraCast = pieces == 4 || (pieces == 3 && gameHandler->getRandomGenerator().nextInt(99) < 50);
+			}
     if(era_compat::henchmen::enabled(gameHandler->gameInfo()))
     {
         bs.info->henchmanExperienceCaptured=true;

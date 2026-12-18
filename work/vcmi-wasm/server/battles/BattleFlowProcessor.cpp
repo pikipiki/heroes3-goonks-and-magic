@@ -9,6 +9,7 @@
  */
 #include "StdInc.h"
 #include "../era/EraHeroSpecializationBattle.h"
+#include "../era/EraAdvancedArtifactSetBattle.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "../../lib/era/EraWarMachineUpgradeModel.h"
 #include "../../lib/networkPacks/PacksForClient.h"
@@ -341,6 +342,7 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
         // opening hook. Native opening has no active unit yet.
         era_compat::ConfluxSideScope sourceOpeningSide(i,0);
         applyEraArtifactOpeningSummons(*gameHandler,battle,*h,i);
+		era_compat::advanced_artifacts::applyOpening(*gameHandler, battle, *h, i);
         if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
             era_compat::hero_specializations::castOpeningSpell(*gameHandler, battle, *h);
 

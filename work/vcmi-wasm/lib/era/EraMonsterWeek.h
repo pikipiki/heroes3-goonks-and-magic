@@ -1,13 +1,20 @@
 #pragma once
 
-#include "EraCampaignCreatureAttributes.h"
-#include "EraEnhancedSecondarySkills.h"
 #include "../bonuses/Limiters.h"
 #include "../mapping/CMap.h"
+#include "EraCampaignCreatureAttributes.h"
+#include "EraEnhancedSecondarySkills.h"
 
 namespace era_compat::monster_week
 {
-enum Kind { Initial, Random, Resource, Army, Inferno };
+enum Kind
+{
+	Initial,
+	Random,
+	Resource,
+	Army,
+	Inferno
+};
 
 inline constexpr int statIncrease(int base)
 {
@@ -34,10 +41,14 @@ inline constexpr std::string_view bloodDragonKey = "wake-of-gods.level8units:blo
 inline int fightValueOf(std::string_view key)
 {
 	const auto & creatures = LIBRARY->creh->objects;
-	const auto match = std::find_if(creatures.begin(), creatures.end(), [key](const auto & creature)
-	{
-		return creature && creature->getJsonKey() == key;
-	});
+	const auto match = std::find_if(
+		creatures.begin(),
+		creatures.end(),
+		[key](const auto & creature)
+		{
+			return creature && creature->getJsonKey() == key;
+		}
+	);
 	return match == creatures.end() ? std::numeric_limits<int>::max() : (*match)->getFightValue();
 }
 
@@ -57,12 +68,13 @@ inline CreatureID featured(const IGameInfoCallback & world)
 
 inline CreatureID refugee(const IGameInfoCallback & world)
 {
+	if(!era_bridge::wogOptionEnabled(world, era_bridge::WogOption::MonsterWeekRefugees, true))
+		return CreatureID::NONE;
 	const auto id = featured(world);
 	if(!id.hasValue())
 		return id;
 	const auto * creature = id.toCreature();
-	return creature->getJsonKey() != "wake-of-gods.creatures:ghost" && creature->getFightValue() < fightValueOf(bloodDragonKey)
-		? id : CreatureID::NONE;
+	return creature->getJsonKey() != "wake-of-gods.creatures:ghost" && creature->getFightValue() < fightValueOf(bloodDragonKey) ? id : CreatureID::NONE;
 }
 
 inline int recruitmentIncrease(const IGameInfoCallback & world, const std::vector<CreatureID> & available)
@@ -79,9 +91,8 @@ inline void apply(CGameState & game, const JsonNode & next)
 	const auto subtype = next["subtype"].Integer();
 	const auto & creatures = LIBRARY->creh->objects;
 	if(kind < Initial || kind > Inferno || !next["kind"].isNumber() || !next["subtype"].isNumber()
-		|| (kind == Resource && (subtype < 0 || subtype > static_cast<int>(GameResID::GOLD)))
-		|| (kind != Resource && subtype != static_cast<int>(CreatureID::NONE)
-			&& (subtype < 0 || subtype >= creatures.size() || !creatures[subtype])))
+	   || (kind == Resource && (subtype < 0 || subtype > static_cast<int>(GameResID::GOLD)))
+	   || (kind != Resource && subtype != static_cast<int>(CreatureID::NONE) && (subtype < 0 || subtype >= creatures.size() || !creatures[subtype])))
 		throw std::runtime_error("Invalid monster week");
 
 	const BonusSourceID source(BonusCustomSource(0x575F0001));
@@ -94,12 +105,17 @@ inline void apply(CGameState & game, const JsonNode & next)
 	if(!creature)
 		return;
 
-	struct Attribute { char field; BonusType type; BonusSubtypeID subtype; };
+	struct Attribute
+	{
+		char field;
+		BonusType type;
+		BonusSubtypeID subtype;
+	};
 	const std::array attributes{
-		Attribute{'A', BonusType::PRIMARY_SKILL, BonusSubtypeID(PrimarySkill::ATTACK)},
-		Attribute{'D', BonusType::PRIMARY_SKILL, BonusSubtypeID(PrimarySkill::DEFENSE)},
-		Attribute{'P', BonusType::STACK_HEALTH, {}},
-		Attribute{'S', BonusType::STACKS_SPEED, {}},
+		Attribute{'A', BonusType::PRIMARY_SKILL,   BonusSubtypeID(PrimarySkill::ATTACK)                 },
+		Attribute{'D', BonusType::PRIMARY_SKILL,   BonusSubtypeID(PrimarySkill::DEFENSE)                },
+		Attribute{'P', BonusType::STACK_HEALTH,    {}												   },
+		Attribute{'S', BonusType::STACKS_SPEED,    {}												   },
 		Attribute{'M', BonusType::CREATURE_DAMAGE, BonusSubtypeID(BonusCustomSubtype::creatureDamageMin)},
 		Attribute{'E', BonusType::CREATURE_DAMAGE, BonusSubtypeID(BonusCustomSubtype::creatureDamageMax)},
 	};
@@ -110,8 +126,7 @@ inline void apply(CGameState & game, const JsonNode & next)
 			continue;
 		const auto add = [&](const CCreature & target)
 		{
-			auto bonus = std::make_shared<Bonus>(BonusDuration::PERMANENT, attribute.type,
-				BonusSource::OTHER, value, source, attribute.subtype);
+			auto bonus = std::make_shared<Bonus>(BonusDuration::PERMANENT, attribute.type, BonusSource::OTHER, value, source, attribute.subtype);
 			bonus->addLimiter(std::make_shared<CCreatureTypeLimiter>(target, false));
 			game.globalEffects.addNewBonus(bonus);
 		};

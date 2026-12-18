@@ -13,7 +13,12 @@ function buildProgressionShell(panel, data) {
  const families = [...new Map(data.choices.filter(choice => Number.isInteger(choice.familyId)).map(choice => [choice.familyId,choice.familyName]))];
  const familyField = families.length ? `<label class="progression-family">${tr('Goonk family','Famille de Goonks')}<select data-progression-family>${families.map(([familyId,name])=>`<option value="${familyId}">${esc(name)}</option>`).join('')}</select></label>` : '';
  const rules = plainGameText((data.lines || []).filter(line => line !== 'or').join('\n'));
- renderMarkup(panel, `${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title'})}<div class="progression-scroll"><details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(rules)}</p></details>${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${tr('Confirm purchase','Confirmer l’achat')}</button><button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button></footer>`);
+ const career = data.progression === 'commander-career';
+ const introduction = career ? `<p>${esc(rules)}</p>` : `<details class="progression-rules"><summary>${tr('Rules and price','Règles et coût')}</summary><p>${esc(rules)}</p></details>`;
+ const confirm = career ? tr('Confirm specialization','Valider la spécialisation') : tr('Confirm purchase','Confirmer l’achat');
+ const cancel = career ? '' : `<button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button>`;
+ panel.dataset.progressionKind = data.progression;
+ renderMarkup(panel, `${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title',closeAttributes:career?'data-progression-cancel':''})}<div class="progression-scroll">${introduction}${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${confirm}</button>${cancel}</footer>`);
 }
 
 function renderFamilyOffers(panel, choices, family) {

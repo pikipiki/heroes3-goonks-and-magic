@@ -11,6 +11,9 @@
 #include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraAdvancedClassesRewards.h"
 #include "../era/EraSpellTrainingRuntime.h"
+#include "../era/EraAdvancedCommanderClassRuntime.h"
+#include "../era/EraAdvancedCombatRuntime.h"
+#include "../era/EraAdvancedClassSetRewards.h"
 #include "../era/EraSecondarySkillBattle.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -576,6 +579,8 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	const auto defenderHero = (*battle)->battleGetFightingHero(BattleSide::DEFENDER);
 	era_compat::spell_training::closeBattleTraining(*gameHandler, attackerHero);
 	era_compat::spell_training::closeBattleTraining(*gameHandler, defenderHero);
+	era_compat::advanced_commander::finishBattle(*gameHandler, attackerHero, false);
+	era_compat::advanced_commander::finishBattle(*gameHandler, defenderHero, false);
 	const auto attackerSide = (*battle)->getSidePlayer(BattleSide::ATTACKER);
 	const auto defenderSide = (*battle)->getSidePlayer(BattleSide::DEFENDER);
 	bool winnerHasUnitsLeft = true;
@@ -810,6 +815,13 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	gameHandler->sourceCampaigns->demolitionBattleEnded(campaignAttacker,campaignDefender,!finishingBattle->isDraw()&&finishingBattle->winnerSide==BattleSide::ATTACKER&&winnerHasUnitsLeft);
 	if(winnerHero && winnerHasUnitsLeft && finishingBattle->winnerSide == BattleSide::ATTACKER && result.result == EBattleResult::NORMAL)
 		era_compat::advanced_classes::offerDiplomacy(*gameHandler, *winnerHero);
+	if(winnerHero && winnerHasUnitsLeft && result.result == EBattleResult::NORMAL)
+	{
+		era_compat::advanced_critical::rewardVictory(*gameHandler, *winnerHero);
+		if(era_compat::advanced_classes::enabled(gameHandler->gameInfo()))
+			era_compat::advanced_artifacts::classSetVictory(*gameHandler, *winnerHero, winnerHero->getCommander() != nullptr);
+		era_compat::advanced_commander::choose(*gameHandler, *winnerHero);
+	}
 
 	//handle victory/loss of engaged players
 	gameHandler->checkVictoryLossConditions({finishingBattle->loser, finishingBattle->victor});

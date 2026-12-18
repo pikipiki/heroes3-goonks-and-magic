@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
 const archive =
-  'outputs/vcmi-wasm-goonk-0.4.320-wog-spell-training-engine.tar.gz'
+  'outputs/vcmi-wasm-goonk-0.4.321-wog-classic-completion-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -12,7 +12,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '993eba4e375dd652d3567cc906b85375f8b750eae0a51ab97c3f913a833b54c5'
+  'a46f36f4184b542b656e7165f389d5c6abe71ebb3c0b53ba75bcd57d52842416'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

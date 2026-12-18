@@ -43,6 +43,12 @@ int64_t ObstacleCasterProxy::getSpellBonus(const Spell * spell, int64_t base, co
         && spell->getJsonKey()=="tum-era:sourceConfluxFireWallTrigger"?SpellID(13).toSpell():spell;
     //5A008F uses stored-side hero with the ORIGINAL13, not the trigger's
     //synthetic native identifier. This preserves FireWall hero specialties.
+	if(obs.advancedDamagePercent)
+	{
+		const auto * original = SpellID(obs.ID).toSpell();
+		const auto damage = actualCaster ? actualCaster->getSpellBonus(original, base, affectedStack) : base;
+		return std::max<int64_t>(damage, obs.minimalDamage) * (100 + obs.advancedDamagePercent) / 100;
+	}
 	if(actualCaster)
 		return std::max<int64_t>(actualCaster->getSpellBonus(sourceSpell, base, affectedStack), obs.minimalDamage);
 

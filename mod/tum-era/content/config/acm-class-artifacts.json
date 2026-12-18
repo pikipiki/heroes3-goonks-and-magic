@@ -1,0 +1,287 @@
+{
+  "acmClassArtifact161": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["HEAD"],
+    "text": {
+      "name": "Helmet of the Commander",
+      "description": "+1 to all primary skills.\n\nWarrior set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt161",
+      "scenarioBonus": "artifacts/HrArt161L",
+      "map": "artifacts/zart161.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": 1
+      },
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": 1
+      },
+      "spellpower": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.spellpower",
+        "val": 1
+      },
+      "knowledge": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.knowledge",
+        "val": 1
+      }
+    }
+  },
+  "acmClassArtifact162": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["RIGHT_HAND"],
+    "text": {
+      "name": "Precious Longsword",
+      "description": "+6 Attack, −3 Defense, Spell Power and Knowledge. Troops deal 1 additional damage per creature.\n\nWarrior set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt162",
+      "scenarioBonus": "artifacts/HrArt162L",
+      "map": "artifacts/zart162.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": 6
+      },
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": -3
+      },
+      "spellpower": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.spellpower",
+        "val": -3
+      },
+      "knowledge": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.knowledge",
+        "val": -3
+      },
+      "troopDamage": {
+        "type": "CREATURE_DAMAGE",
+        "subtype": "creatureDamageBoth",
+        "val": 1
+      }
+    }
+  },
+  "acmClassArtifact169": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["FEET"],
+    "text": {
+      "name": "Boots of Quicksand",
+      "description": "+1 Attack and Defense. Enemies lose 1 Speed, down to 3.\n\nWarrior set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt169",
+      "scenarioBonus": "artifacts/HrArt169L",
+      "map": "artifacts/zart169.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": 1
+      },
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": 1
+      }
+    }
+  },
+  "acmClassArtifact163": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["LEFT_HAND"],
+    "text": {
+      "name": "Round Shield of the Commander",
+      "description": "+2 Defense and absorbs 50 physical damage per hit on troops.\n\nMage set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt163",
+      "scenarioBonus": "artifacts/HrArt163L",
+      "map": "artifacts/zart163.def"
+    },
+    "bonuses": {
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": 2
+      }
+    }
+  },
+  "acmClassArtifact168": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["SHOULDERS"],
+    "text": {
+      "name": "Glittering Surcoat of Quicksand",
+      "description": "+1 Morale and Luck. Enemies lose 1 Speed, down to 3.\n\nMage set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt168",
+      "scenarioBonus": "artifacts/HrArt168L",
+      "map": "artifacts/zart168.def"
+    },
+    "bonuses": {
+      "morale": {
+        "type": "MORALE",
+        "val": 1
+      },
+      "luck": {
+        "type": "LUCK",
+        "val": 1
+      }
+    }
+  },
+  "acmClassArtifact165": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": [
+      "LEFT_RING",
+      "RIGHT_RING"
+    ],
+    "text": {
+      "name": "Crystal Ring of Magic",
+      "description": "−1 Attack and Defense, +6 Spell Power.\n\nMage set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt165",
+      "scenarioBonus": "artifacts/HrArt165L",
+      "map": "artifacts/zart165.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": -1
+      },
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": -1
+      },
+      "spellpower": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.spellpower",
+        "val": 6
+      }
+    }
+  },
+  "acmClassArtifact164": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": [
+      "LEFT_RING",
+      "RIGHT_RING"
+    ],
+    "text": {
+      "name": "Noble Ring of Quicksand",
+      "description": "+1 Attack and Spell Power. Enemies lose 1 Speed, down to 3.\n\nAdventurer set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt164",
+      "scenarioBonus": "artifacts/HrArt164L",
+      "map": "artifacts/zart164.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": 1
+      },
+      "spellpower": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.spellpower",
+        "val": 1
+      }
+    }
+  },
+  "acmClassArtifact166": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["NECK"],
+    "text": {
+      "name": "Commander’s Brooch",
+      "description": "Strengthens the hero’s commander by 10%.\n\nAdventurer set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt166",
+      "scenarioBonus": "artifacts/HrArt166L",
+      "map": "artifacts/zart166.def"
+    },
+    "bonuses": {}
+  },
+  "acmClassArtifact167": {
+    "type": ["HERO"],
+    "class": "SPECIAL",
+    "value": 10000,
+    "slot": ["TORSO"],
+    "text": {
+      "name": "Royal Armor",
+      "description": "−1 to all primary skills and +10% creature health.\n\nAdventurer set. Equip all three pieces to gain +3 to every primary skill.",
+      "event": ""
+    },
+    "graphics": {
+      "image": "artifacts/HrArt167",
+      "scenarioBonus": "artifacts/HrArt167L",
+      "map": "artifacts/zart167.def"
+    },
+    "bonuses": {
+      "attack": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.attack",
+        "val": -1
+      },
+      "defence": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.defence",
+        "val": -1
+      },
+      "spellpower": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.spellpower",
+        "val": -1
+      },
+      "knowledge": {
+        "type": "PRIMARY_SKILL",
+        "subtype": "primarySkill.knowledge",
+        "val": -1
+      },
+      "troopHealth": {
+        "type": "STACK_HEALTH",
+        "val": 10,
+        "valueType": "PERCENT_TO_BASE"
+      }
+    }
+  }
+}

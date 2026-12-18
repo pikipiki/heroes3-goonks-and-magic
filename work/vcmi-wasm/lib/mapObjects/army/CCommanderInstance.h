@@ -36,6 +36,8 @@ public:
 	void levelUp();
 	std::optional<era_bridge::enhanced_commander::Type> enhancedType() const;
 	void refreshEnhancedStats();
+	void refreshAdvancedStats();
+	std::string advancedRoleName() const;
 	void initializeEnhancedCommander();
 	void recruitAs(CreatureID creature);
 	std::vector<std::shared_ptr<Bonus>> abilityBonuses(int ability) const;

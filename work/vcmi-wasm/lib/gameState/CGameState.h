@@ -147,6 +147,10 @@ public:
 	{
 		return *map;
 	}
+	bool hasMap() const
+	{
+		return map != nullptr;
+	}
 	/// Also safe while map objects are being loaded before map ownership is set.
 	const JsonNode & getSourceCampaignState() const;
 

@@ -72,6 +72,16 @@ it('stays hidden until an editable lobby offers enough options', () => {
   view.options.update({ mode: 'map' })
   view.options.update(lobby())
   expect(view.form().hidden).toBe(false)
+  const choices = Array(78).fill(-1)
+  view.options.update(lobby(choices))
+  expect(
+    view.input(73, 4).closest('fieldset').querySelectorAll('input'),
+  ).toHaveLength(7)
+  view.choose(73, 4)
+  expect(view.command).toHaveBeenLastCalledWith(109, 73, 4)
+  view.options.observe(lobby(choices.with(73, 4)))
+  view.options.update(lobby(choices.with(73, 4)))
+  expect(view.input(73, 4).checked).toBe(true)
 })
 
 it('applies a rule, waits for the engine and confirms it', () => {

@@ -17,6 +17,7 @@
 #include "../era/EraGooseReflectionRuntime.h"
 #include "../era/EraAdvancedArtifactRuntimeNative.h"
 #include "CGHeroInstance.h"
+#include "../era/EraAdvancedArtifactSetBonuses.h"
 #include "../era/EraCampaignPortraits.h"
 #include "../era/EraCreatureArtifactMimic.h"
 #include "../era/EraConfluxPolicies.h"
@@ -509,6 +510,7 @@ void CGHeroInstance::initHero(IGameRandomizer & gameRandomizer, bool isFake)
 
 	//initialize bonuses
 	recreateSecondarySkillsBonuses();
+	era_compat::advanced_artifacts::refresh(*this);
 
 	movement = movementPointsLimit(true);
 	mana = manaLimit(); //after all bonuses are taken into account, make sure this line is the last one
@@ -1283,7 +1285,10 @@ CGHeroInstance::ArtPlacementMap CGHeroInstance::putArtifact(const ArtifactPositi
 
 	if(ArtifactUtils::isSlotEquipment(pos))
 		attachToSource(*art);
-	return CArtifactSet::putArtifact(pos, art);
+	auto placed = CArtifactSet::putArtifact(pos, art);
+	if(ArtifactUtils::isSlotEquipment(pos) && cb && cb->gameState().hasMap())
+		era_compat::advanced_artifacts::refresh(*this);
+	return placed;
 }
 
 void CGHeroInstance::removeArtifact(const ArtifactPosition & pos)
@@ -1293,7 +1298,11 @@ void CGHeroInstance::removeArtifact(const ArtifactPosition & pos)
 
 	CArtifactSet::removeArtifact(pos);
 	if(ArtifactUtils::isSlotEquipment(pos))
+	{
 		detachFromSource(*art);
+		if(cb && cb->gameState().hasMap())
+			era_compat::advanced_artifacts::refresh(*this);
+	}
 }
 
 bool CGHeroInstance::hasSpellbook() const

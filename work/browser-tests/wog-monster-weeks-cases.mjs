@@ -129,3 +129,37 @@ export async function testMonsterWeeks(context) {
     enhanced,
   })
 }
+
+export async function testMonsterWeekExtras(context) {
+  const { boot, page, report, save, state } = context
+  await boot({
+    enabled: false,
+    adventureFixture: 'monster-week-extras',
+    adventureSeed: 15,
+    artifactLanguage: 'en',
+    adventureChoices: [
+      [0, 0],
+      [65, 1],
+      [69, 1],
+      [74, 1],
+      [75, 1],
+    ],
+  })
+  await reach(context, 2)
+  const { monsterWeekDetails: prediction } = await state()
+  const forecast = prediction.match(/Next week will favor (.+)\./)?.[1]
+  assert.ok(forecast, prediction)
+  const checkpoint = await save()
+  await page().close()
+  await boot({ save: checkpoint, artifactLanguage: 'en' })
+  assert.equal((await state()).monsterWeekDetails, prediction)
+  await reach(context, 8)
+  const { monsterWeekDetails: nextWeek } = await state()
+  assert(nextWeek.includes(forecast))
+  const warriors = await save()
+  assert(Buffer.from(warriors).includes(Buffer.from('wandering')))
+  await reach(context, 15)
+  assert.match((await state()).monsterWeekDetails, /Resource week/)
+  report.scenarios.push({ prediction, nextWeek, savedWanderingGroups: true })
+  await page().close()
+}

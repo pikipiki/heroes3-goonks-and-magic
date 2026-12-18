@@ -10,6 +10,8 @@
 #include "StdInc.h"
 #include "../era/EraEagleEyeRuntime.h"
 #include "../era/EraSpellTrainingRuntime.h"
+#include "../era/EraAdvancedCombatRuntime.h"
+#include "../era/EraAdvancedCommanderClassRuntime.h"
 #include "../../lib/era/EraFirstAidMagic.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraDragonFly241AdmissionRuntime.h"
@@ -187,13 +189,19 @@ bool BattleActionProcessor::doHeroSpellAction(const CBattleInfoCallback & battle
 	{
 		const bool training = era_compat::spell_training::enabled(gameHandler->gameInfo())
 			&& era_compat::spell_training::supported(*s);
+		const bool advanced = era_compat::advanced_classes::enabled(gameHandler->gameInfo()) && s->getJsonKey().starts_with("core:");
 		const auto before = battle.battleCastSpells(ba.side);
-		const auto witness = training ? era_compat::spell_training::watchTargets(battle, ba.side, *s)
+		const auto witness = training || advanced ? era_compat::spell_training::watchTargets(battle, ba.side, *s)
 			: era_compat::spell_training::DamageWitness{};
 		era_compat::spell_training::applyCastPower(*gameHandler, *h, *s, *m, parameters);
 		parameters.cast(gameHandler->spellcastEnvironment(), target);
-		if(training && battle.battleCastSpells(ba.side) > before)
-			era_compat::spell_training::recordCast(*gameHandler, battle, *h, *s, witness);
+		if(battle.battleCastSpells(ba.side) > before)
+		{
+			if(training)
+				era_compat::spell_training::recordCast(*gameHandler, battle, *h, *s, witness);
+			if(advanced)
+				era_compat::spell_training::applyElementalImpact(*gameHandler, battle, *h, s->getIndex(), witness);
+		}
 	}
 	gameHandler->useChargeBasedSpell(h->id, ba.spell);
 
@@ -401,6 +409,7 @@ bool BattleActionProcessor::doAttackAction(const CBattleInfoCallback & battle, c
 	if(attackingHero)
 	{
 		totalAttacks += attackingHero->valOfBonuses(BonusType::HERO_GRANTS_ATTACKS, BonusSubtypeID(stack->creatureId()));
+		totalAttacks += era_compat::advanced_critical::extraAttacks(*gameHandler, *attackingHero, *stack, false);
 	}
 
 	static const auto firstStrikeSelector = Selector::typeSubtype(BonusType::FIRST_STRIKE, BonusCustomSubtype::damageTypeAll).Or(Selector::typeSubtype(BonusType::FIRST_STRIKE, BonusCustomSubtype::damageTypeMelee));
@@ -591,6 +600,7 @@ bool BattleActionProcessor::doShootAction(const CBattleInfoCallback & battle, co
 	if(attackingHero)
 	{
 		totalRangedAttacks += attackingHero->valOfBonuses(BonusType::HERO_GRANTS_ATTACKS, BonusSubtypeID(stack->creatureId()));
+		totalRangedAttacks += era_compat::advanced_critical::extraAttacks(*gameHandler, *attackingHero, *stack, true);
 	}
 
 	for(int i = firstStrike ? 0:1; i < totalRangedAttacks; ++i)
@@ -1490,6 +1500,8 @@ void BattleActionProcessor::makeAttack(const CBattleInfoCallback & battle, const
 		bat.flags |= BattleAttack::LIFE_DRAIN;
 
 	gameHandler->sendAndApply(bat);
+	if(attacker->unitSlot() == SlotID::COMMANDER_SLOT_PLACEHOLDER)
+		era_compat::advanced_commander::recordKills(*gameHandler, ownerHero, bat);
 
 	if(bat.shot() && defender && defender->alive() && !bat.bsa.empty() && bat.bsa.front().damageAmount > 0
 		&& era_compat::war_machine_upgrades::isMachine(*attacker, CreatureID::BALLISTA)
@@ -2109,9 +2121,17 @@ void BattleActionProcessor::applyBattleEffects(const CBattleInfoCallback & battl
 
 		auto range = battle.calculateDmgRange(bai);
 		bsa.damageAmount = battle.getBattle()->getActualDamage(range.damage, attackerState->getCount(), gameHandler->getRandomGenerator());
+		const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());
+		if(!secondary && hero && attackerState->unitSlot() == SlotID::COMMANDER_SLOT_PLACEHOLDER && era_compat::advanced_classes::enabled(*hero->cb))
+			bsa.damageAmount = era_compat::advanced_critical::commanderStrike(*hero, *def, bat, distance, bsa.damageAmount);
+		if(!secondary && hero)
+			bsa.damageAmount = era_compat::advanced_critical::applyPhysical(*gameHandler, *hero, *attackerState, *def, bat.shot(), bsa.damageAmount);
+		if(const auto * protectingHero = battle.battleGetFightingHero(def->unitSide());
+			protectingHero && !def->isClone() && !def->summoned && era_compat::advanced_classes::enabled(*protectingHero->cb)
+			&& era_compat::advanced_critical::wearsClassArtifact(*protectingHero, 163))
+			bsa.damageAmount = std::max<int64_t>(0, bsa.damageAmount - 50);
 		if(bat.shot() && era_compat::war_machine_upgrades::isMachine(*attackerState, CreatureID::BALLISTA))
 		{
-			const auto * hero = battle.battleGetFightingHero(attackerState->unitSide());
 			if(era_compat::war_machine_upgrades::usesUpgrade(hero, ArtifactID::BALLISTA))
 				bsa.damageAmount = era_bridge::war_machine_upgrades::ballistaDamage(bsa.damageAmount,
 					hero->getSecSkillLevel(SecondarySkill::ARTILLERY),
