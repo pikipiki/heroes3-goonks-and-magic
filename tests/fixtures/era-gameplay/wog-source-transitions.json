@@ -54,7 +54,7 @@
     ]
   },
   "scripts/prepare-web.mjs": {
-    "current": "2eaaeffd796d928da11bb1dee158d85ccca5d271e2fc20932ed761bb21d380de",
+    "current": "480169b057aa75e6648e0fc723797766d238006dddb428bf6f1a33b9b741e952",
     "previous": [
       "1d6de0c674714e8a434d66e4f20a65c95ec247bdfe933a24114b8e959a71991a",
       "7c5f539abbe3d73ee5bec4c08f7a12c5c85978e623ca91634f8b15a97f0bec08",
@@ -74,7 +74,8 @@
       "8b5db833006c261856930510c9113eacb49ee821b0144b8ce04ecae3c0047240",
       "709f673b01078bdbd6959b528a0dd8707a96a535fc59582e523e54ef866af015",
       "a0f59848e5af02498b6b0230d1be8965fbfbb261f1ad21fe09b3053f87a5b3a4",
-      "efb6d03835772e58cdf6105ee843b6b220b14944b418dc5d707feffc132cbb97"
+      "efb6d03835772e58cdf6105ee843b6b220b14944b418dc5d707feffc132cbb97",
+      "2eaaeffd796d928da11bb1dee158d85ccca5d271e2fc20932ed761bb21d380de"
     ]
   },
   "tests/era-campaign-locals.test.mjs": {
@@ -270,10 +271,11 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836",
+    "current": "391d9342729aefdb31aaeea0eae15e3ec7885606c4a43eeb8b754cb3b9360122",
     "previous": [
       "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
-      "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d"
+      "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d",
+      "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836"
     ]
   },
   "web/mobile.mjs": {
@@ -283,9 +285,10 @@
     ]
   },
   "web/progression.css": {
-    "current": "b99bb1552f006f68cad953b3a4b7fa28c91d0f17b4ab81e8cfdd962581d25fdd",
+    "current": "ce06cc7a78cfe22e21742fe080ef5fcc4c3b07975e9fa9f23725ad437079d642",
     "previous": [
-      "468d85b23cf6daf1bebf7d56e5ce04be70bd6c64d1019c1c008385ae0b3719ab"
+      "468d85b23cf6daf1bebf7d56e5ce04be70bd6c64d1019c1c008385ae0b3719ab",
+      "b99bb1552f006f68cad953b3a4b7fa28c91d0f17b4ab81e8cfdd962581d25fdd"
     ]
   },
   "web/town-building-menu.mjs": {
@@ -336,7 +339,7 @@
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "4c0b5c9395ceca01d7ac21977683f7022a19b38df6ff3eb6d64b3616ee419293",
+    "current": "862cf817413811d77d2538f18285e2ae6e68f57e5436c8df108e709fee969396",
     "previous": [
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
       "b6eabcdea0042b0e8f131205646aa4171cab04204c6438901fa66e321b536f51",
@@ -361,7 +364,8 @@
       "fc13e6cad2d1810c2cd2124d4630ace5027cbb635e37b2fb9923fcccd5fb022c",
       "c4184d7420ce40a5e379ce19b319220c0bfb1a774a96b385f77499aa5119bbff",
       "fb8539b344b0bf1e94593dfcc252a7d10f418188a22ac0f26171a7c1803f3536",
-      "503d67315fb84f9a9e7daef766dbf1cd0fa11e5836edc53610687f4b7c9dcd7e"
+      "503d67315fb84f9a9e7daef766dbf1cd0fa11e5836edc53610687f4b7c9dcd7e",
+      "4c0b5c9395ceca01d7ac21977683f7022a19b38df6ff3eb6d64b3616ee419293"
     ]
   },
   "work/browser-tests/wog-rogue-ambush-cases.mjs": {
@@ -377,7 +381,7 @@
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "af4180f901f7be3f3af62ae6964f39c1a61348a8dc292553cb766433512dc79d",
+    "current": "0a92821839ef44101bb64a67c86d7babf06aa67e0feadc684fe42fa45e195f62",
     "previous": [
       "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
       "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
@@ -394,7 +398,8 @@
       "c082fdf22c2d607b51fb5e9d4af7db052568f76698ce05a1644f66d6d25da9db",
       "f54503e0ce6f978b1bf684df83098aaa4a33b17a39efeee61a6e3e93976532ec",
       "29716d75ee8de88b3da053f029082a9b2c73e09e9a488489edbaa4c40212c7d0",
-      "73d5a8566e9d0dd72dadbcab3691c0e7baf8147472ac95b415c777d9eda38874"
+      "73d5a8566e9d0dd72dadbcab3691c0e7baf8147472ac95b415c777d9eda38874",
+      "af4180f901f7be3f3af62ae6964f39c1a61348a8dc292553cb766433512dc79d"
     ]
   },
   "work/vcmi-wasm/client/adventureMap/AdventureMapWidget.cpp": {

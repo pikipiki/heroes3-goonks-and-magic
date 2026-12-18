@@ -866,7 +866,7 @@ try{
  if (process.env.CASES === 'map-rule-selection' || process.env.CASES === 'advanced-artifact-sets') {
   const {testMapRuleSelection,testArtifactSets} = await import('./wog-final-advanced-cases.mjs');
   const test = process.env.CASES === 'map-rule-selection' ? testMapRuleSelection : testArtifactSets;
-  await test({boot,sheet,state,command,wait,page:()=>page,report,
+  await test({boot,sheet,state,command,wait,page:()=>page,report,output,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:964})]});
  }
  if (process.env.CASES === 'advanced-wizard-set') {
@@ -879,7 +879,7 @@ try{
  }
  if (process.env.CASES === 'advanced-commander-career') {
   const {testCommanderCareer} = await import('./wog-final-advanced-cases.mjs');
-  await testCommanderCareer({boot,sheet,state,command,wait,approachEnemy,page:()=>page,report,
+  await testCommanderCareer({boot,sheet,state,command,wait,approachEnemy,page:()=>page,report,output,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:967})]});
  }
  if (process.env.CASES === 'advanced-class-masteries') {

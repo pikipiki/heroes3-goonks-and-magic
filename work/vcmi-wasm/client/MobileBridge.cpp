@@ -25,6 +25,7 @@
 #include "../lib/era/EraCommanderRecruitment.h"
 #include "../lib/era/EraCommanderArtifactRuntime.h"
 #include "MobileBridge.h"
+#include "MobileAdvancedClasses.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
 #include "../lib/mapping/CMap.h"
@@ -502,6 +503,7 @@ void mobileCommanderCareer(const CInfoWindow & window, JsonNode & presentation)
   if(label == std::string::npos || (end != std::string::npos && label >= end))
    return;
   choice["label"].String() = text.substr(label + 2, end == std::string::npos ? end : end - label - 2);
+  mobile_advanced_classes::commanderPreview(choice);
   start = end;
  }
  presentation["progression"].String() = "commander-career";
@@ -2090,6 +2092,8 @@ void publishMobileState(){
   }
   if(heroWindow&&hero){auto & h=n["heroWindow"];h["owned"].Bool()=hero->getOwner()==p->playerID;h["name"].String()=hero->getNameTranslated();h["className"].String()=era_compat::advanced_classes::classDisplayName(*hero);h["level"].Integer()=hero->level;h["mana"].Integer()=hero->mana;h["manaLimit"].Integer()=hero->manaLimit();h["portrait"]=rect(Rect(heroWindow->pos.x+19,heroWindow->pos.y+19,58,64));
    h["id"].Integer()=hero->id.getNum();
+   auto sets = mobile_advanced_classes::artifactSets(*hero);
+   if(!sets.isNull())h["artifactSets"]=std::move(sets);
    if(h["owned"].Bool())mobileHeroWarMachines(h,*p->cb,*hero);
    h["canRebalanceSourceArtifacts"].Bool()=h["owned"].Bool()&&p->makingTurn&&!CPlayerInterface::battleInt&&!heroWindow->getPickedArtifact()&&era_compat::hasEquippedAtma(*hero);
    if(h["owned"].Bool()&&p->cb->getSettings().getBoolean(EGameSettings::MODULE_STACK_ARTIFACT))

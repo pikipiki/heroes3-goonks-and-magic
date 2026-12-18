@@ -6,6 +6,7 @@ import {createTroopDeployment} from './troop-deployment.mjs';
 import {renderHenchmanSheet} from './henchman-sheet.mjs';
 import {createArtifactSwapReturn} from './artifact-swap-return.mjs';
 import {warMachinesMarkup} from './war-machine-stats.mjs';
+import {artifactSetsMarkup} from './advanced-classes-details.mjs';
 
 // Decode the paper-doll silhouette while the game initializes, before opening equipment.
 if(typeof Image!=='undefined'){
@@ -69,7 +70,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  let navScrollLeft=0;
  const troopEquipment=createTroopEquipment({root,command});
  const troopDeployment=createTroopDeployment({root,command});
- const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');root.querySelector('.mobile-play').append(panel);panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0,'war-machines':0};
+ const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');root.querySelector('.mobile-play').append(panel);panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0,'war-machines':0,sets:0};
  const switchView=value=>{if(value)artifactDestination=null;classic=value;root.dataset.heroView=value?'classic':'mobile';panel.hidden=classic||state.mode!=='hero';if(tab==='army')updateSplitEditor(findHeroArmy()?.slots?.[selectedArmySlot]);onViewChange();};
  const slots=()=>tab==='worn'?state.heroWindow?.slots||[]:tab==='backpack'?state.heroWindow?.backpack||[]:[];
  const canPlaceArtifact=()=>state.turn&&state.heroWindow?.owned!==false&&state.heroWindow?.picked;
@@ -175,12 +176,14 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   let focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
   const hero=state.heroWindow||{};
   if(tab==='war-machines'&&!hero.warMachines)tab='army';
+  if(tab==='sets'&&!hero.artifactSets?.length)tab='worn';
   panel.dataset.inventory=tab;
   const picked=hero.picked,items=slots(),item=items.find(a=>a.slot===selected);
   panel.dataset.artifactSelected=String(!!item?.name||!!picked);
   const fr=getLanguage()==='fr',owned=hero.owned!==false;
   const backpack=tab==='backpack',skills=tab==='skills',isArmy=tab==='army',isHenchman=tab==='henchman';
   const isMachines=tab==='war-machines';
+  const isSets=tab==='sets',setsLabel=fr?'Ensembles d’artefacts':'Artifact sets';
   const bagCount=hero.backpack?.filter(a=>a.name).length||0;
   const heroArmy=findHeroArmy(hero);
   const armySlots=heroArmy?.slots||[];
@@ -237,7 +240,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const extraSlots=[9,10,11,12,18,13,14,15,16,17];
   const extra=extraSlots.flatMap(slot=>items.filter(a=>a.slot===slot)).map(slotMarkup).join('');
   if(henchmanPending&&(henchmanPending.hero!==hero.id||henchmanPending.revision!==hero.henchman?.revision))henchmanPending=null;
-  const contents=isMachines?warMachinesMarkup(hero.warMachines,{canChange:state.turn&&owned&&!picked,equipped:hero.slots}):isHenchman?renderHenchmanSheet(hero,{portrait,canAct:state.turn&&hero.owned!==false,pending:!!henchmanPending}):isArmy?renderArmy(hero,heroArmy):skills?renderSkills(hero):backpack?`<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${items.map(slotMarkup).join('')}`:
+  const contents=isSets?artifactSetsMarkup(hero.artifactSets,fr):isMachines?warMachinesMarkup(hero.warMachines,{canChange:state.turn&&owned&&!picked,equipped:hero.slots}):isHenchman?renderHenchmanSheet(hero,{portrait,canAct:state.turn&&hero.owned!==false,pending:!!henchmanPending}):isArmy?renderArmy(hero,heroArmy):skills?renderSkills(hero):backpack?`<p class="hero-bag-help">The backpack stores artefacts you are carrying but have not equipped. To equip one, move it from the backpack to a compatible slot.</p>${items.map(slotMarkup).join('')}`:
    `<div class="hero-body-layout">
     <div class="hero-body-stage" aria-label="Equipment on the hero’s body">
      <img class="hero-body-figure" src="./web/h3-theme/hero-silhouette.svg" alt="">${items.filter(artefact=>Number.isInteger(artefact.slot)&&artefact.slot>=0&&artefact.slot<=8).map(slotMarkup).join('')}
@@ -258,6 +261,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   <nav class="hero-bag-tabs" aria-label="Hero sheet">
    <button data-hero-tab="army" aria-pressed="${isArmy}" ${picked?'disabled':''}>${fr?'Armée':'Army'} · ${armyCount}</button>
    <button data-hero-tab="worn" aria-pressed="${tab==='worn'}">${fr?'Équipement':'Equipment'}</button>
+   ${hero.artifactSets?.length?buttonMarkup({label:setsLabel,attributes:`data-hero-tab="sets" aria-pressed="${isSets}"`,disabled:!!picked}):''}
    ${hero.canRebalanceSourceArtifacts?`<button type="button" data-hero-source-rebalance ${picked||!state.turn||hero.owned===false?'disabled':''} title="${fr?'Actualiser les bonus des objets qui équilibrent les caractéristiques':'Refresh equipped artifacts that balance primary stats'}">${fr?'Rééquilibrer':'Rebalance'}</button>`:''}
    <button data-hero-tab="backpack" aria-pressed="${backpack}">${fr?'Sac':'Backpack'} · ${bagCount}</button>
    <button data-hero-tab="skills" aria-pressed="${skills}" ${picked?'disabled':''}>${fr?'Compétences':'Skills'}</button>
@@ -266,8 +270,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    ${hero.owned===false?'':'<button data-hero-classic>Classic</button>'}
    ${Number.isInteger(hero.commanderIcon)?`<button data-hero-commander aria-label="${fr?'Ouvrir le commandant':'Open commander'}" ${picked?'disabled':''}><span class="hero-commander-art" aria-hidden="true"><img src="./web/h3-theme/commander/defense.svg" alt="" width="24" height="24"><canvas class="hero-icon" width="48" height="48" data-hero-icon="${hero.commanderIcon}" hidden></canvas></span><span>${fr?'Commandant':'Commander'}</span></button>`:''}
   </nav>
-  <section class="hero-equipment-grid" aria-label="${isMachines?(fr?'Machines de guerre':'War machines'):isArmy?'Army':skills?'Skills':backpack?'Backpack artefacts':'Worn artefacts'}">${contents}</section>
-  ${skills||isHenchman||isMachines?'':isArmy?`
+  <section class="hero-equipment-grid" aria-label="${isSets?setsLabel:isMachines?(fr?'Machines de guerre':'War machines'):isArmy?'Army':skills?'Skills':backpack?'Backpack artefacts':'Worn artefacts'}">${contents}</section>
+  ${skills||isHenchman||isMachines||isSets?'':isArmy?`
     <div class="hero-army-dock-tools">
      <button type="button" class="hero-army-details-btn" data-hero-army-details ${!selectedUnit?'disabled':''} title="${fr?'Voir la fiche détaillée de la créature':'View creature details'}">${fr?'🔍 Fiche':'🔍 Details'}</button>
      ${state.troopEquipment?`<button type="button" data-hero-troop-equipment title="${fr?'Équiper une troupe avec un objet du sac':'Equip a troop with an item from your backpack'}">${fr?'Objets de troupe':'Troop items'}</button>`:''}

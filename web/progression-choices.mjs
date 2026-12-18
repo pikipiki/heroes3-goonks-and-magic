@@ -2,6 +2,7 @@ import {useScreenComponents,screenHeaderMarkup,renderMarkup} from './ui/material
 import {useModalBoundary} from './ui/modal-boundary.mjs';
 import {getLanguage,translate} from './i18n.mjs';
 import {plainGameText} from './game-text.mjs';
+import {careerEffectsMarkup} from './advanced-classes-details.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tr=(a,b)=>getLanguage()==='fr'?b:a;
 if(typeof document!=='undefined'){const s=document.createElement('link');s.rel='stylesheet';s.href=new URL('./progression.css',import.meta.url).href;document.head.append(s);}
@@ -18,7 +19,8 @@ function buildProgressionShell(panel, data) {
  const confirm = career ? tr('Confirm specialization','Valider la spécialisation') : tr('Confirm purchase','Confirmer l’achat');
  const cancel = career ? '' : `<button type="button" data-progression-cancel>${tr('Leave without paying','Repartir sans payer')}</button>`;
  panel.dataset.progressionKind = data.progression;
- renderMarkup(panel, `${screenHeaderMarkup({title:data.visitedObject||data.title,titleId:'progression-title',closeAttributes:career?'data-progression-cancel':''})}<div class="progression-scroll">${introduction}${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${confirm}</button>${cancel}</footer>`);
+ const title = career ? data.title : data.visitedObject || data.title;
+ renderMarkup(panel, `${screenHeaderMarkup({title,titleId:'progression-title',closeAttributes:career?'data-progression-cancel':''})}<div class="progression-scroll">${introduction}${familyField}<div class="progression-offers"></div></div><footer><p class="progression-summary" aria-live="polite"></p><button type="button" class="primary" data-progression-confirm>${confirm}</button>${cancel}</footer>`);
 }
 
 function renderFamilyOffers(panel, choices, family) {
@@ -27,7 +29,7 @@ function renderFamilyOffers(panel, choices, family) {
   if (hasFamily && choice.familyId !== family) return '';
   const label = hasFamily ? choice.label.split('\n').slice(1).join('\n') : choice.label;
   const icon = Number.isInteger(choice.icon) ? `<canvas width="64" height="64" data-progression-icon="${choice.icon}" aria-hidden="true"></canvas>` : '';
-  return `<button type="button" data-progression-choice="${index}" class="progression-offer">${icon}<span>${esc(label)}</span><strong class="progression-choice-status"></strong></button>`;
+  return `<button type="button" data-progression-choice="${index}" class="progression-offer">${icon}<span>${esc(label)}</span>${careerEffectsMarkup(choice.career,getLanguage()==='fr')}<strong class="progression-choice-status"></strong></button>`;
  }).join('');
  renderMarkup(panel.querySelector('.progression-offers'), offers);
 }
@@ -112,7 +114,7 @@ export function createProgressionChoices({root, command}) {
    }
    if (!panel) panel = mountProgressionPanel(root, handleChange, handleClick);
    const query = next.windowToken + ':' + data.queryId;
-   const structure = JSON.stringify([getLanguage(), data.progression, data.choices.map(choice => [choice.label,choice.familyId,choice.familyName,choice.icon])]);
+   const structure = JSON.stringify([getLanguage(), data.progression, data.choices.map(choice => [choice.label,choice.familyId,choice.familyName,choice.icon,choice.career])]);
    if (identity !== query) {
     identity = query;
     family = data.choices.find(choice => choice.selected)?.familyId ?? data.choices[0]?.familyId ?? null;

@@ -20,6 +20,29 @@ const effects = [
   { kind: 4, delta: 1.5, remainingDays: 1 },
 ]
 
+it('shows set effects and the next threshold, then returns to equipment if no set remains', () => {
+  const view = mountEquipment('fr')
+  const artifactSets = [
+    {
+      key: 'dragon',
+      equipped: 3,
+      pieces: [{ name: 'Couronne <dragon>', equipped: true, owned: true }],
+      active: [{ key: 'power', amount: 3 }],
+      nextCount: 4,
+      next: [{ key: 'magicCriticalChance', amount: 5 }],
+    },
+  ]
+  view.equipment.update(armyState([], { artifactSets }))
+  view.tab('sets')
+  const card = view.panel.querySelector('.artifact-set-card')
+  expect(card.textContent).toContain('Couronne <dragon>')
+  expect(card.textContent).toContain('Puissance +3')
+  expect(card.textContent).toContain('Nouveaux totaux à 4 pièces')
+  expect(card.textContent).toContain('chance de critique magique +5')
+  view.equipment.update(armyState([], { artifactSets: [] }))
+  expect(view.panel.dataset.inventory).toBe('worn')
+})
+
 it('requests artifact rebalance only on the active turn and reports it in English', () => {
   const notify = vi.fn()
   const { command, equipment, panel } = mountEquipment('en', { notify })

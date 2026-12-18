@@ -1,4 +1,11 @@
 import assert from 'node:assert/strict'
+import {
+  captureDetails,
+  detailBaseline,
+  detailLanguage,
+  reviewArtifactSets,
+  reviewCommanderChoice,
+} from './wog-advanced-review.mjs'
 
 async function closeHero({ command, wait }) {
   await command(63)
@@ -33,7 +40,8 @@ export async function testMapRuleSelection(context) {
 }
 
 export async function testArtifactSets(context) {
-  const { boot, page, report, sheet, command, state, wait, save } = context
+  const { boot, page, report, sheet, command, state, wait, save, output } =
+    context
   const values = []
   for (const active of [0, 1]) {
     await boot({
@@ -44,14 +52,12 @@ export async function testArtifactSets(context) {
         [71, active],
       ],
       adventureSeed: 15,
-      artifactLanguage: 'en',
+      artifactLanguage: detailLanguage,
     })
     const fullSet = (await sheet()).primarySkills
     values.push(fullSet)
     if (active) {
-      const boots = (await state()).equipment.find(
-        (item) => item.name === 'Dragonbone Greaves',
-      )
+      const boots = (await state()).equipment.find((item) => item.slot === 8)
       assert(boots)
       const move = async (origin, destination) => {
         await command(62, origin)
@@ -64,12 +70,16 @@ export async function testArtifactSets(context) {
         (await state()).heroWindow.primarySkills,
         fullSet.map((points, index) => points - (index < 2 ? 2 : 3)),
       )
+      if (!detailBaseline && output) {
+        await reviewArtifactSets(page(), output)
+      } else if (detailBaseline)
+        await captureDetails(page(), output, 'artifact-sets')
       await move(19, boots.slot)
       assert.deepEqual((await state()).heroWindow.primarySkills, fullSet)
       await closeHero(context)
       const checkpoint = await save()
       await page().close()
-      await boot({ save: checkpoint, artifactLanguage: 'en' })
+      await boot({ save: checkpoint, artifactLanguage: detailLanguage })
       assert.deepEqual((await sheet()).primarySkills, fullSet)
     }
     await page().close()
@@ -96,6 +106,7 @@ export async function testCommanderCareer(context) {
     state,
     approachEnemy,
     save,
+    output,
   } = context
   await boot({
     enabled: false,
@@ -105,7 +116,7 @@ export async function testCommanderCareer(context) {
       [71, 1],
     ],
     heroLevelLimit: 1,
-    artifactLanguage: 'en',
+    artifactLanguage: detailLanguage,
     adventureSeed: 15,
   })
   await approachEnemy()
@@ -122,18 +133,14 @@ export async function testCommanderCareer(context) {
     const snapshot = await state()
     if (
       snapshot.dialogPresentation?.lines?.some((line) =>
-        line.includes('Choose a specialization'),
+        /Choose a specialization|Choisis une spécialisation/.test(line),
       )
     ) {
       assert.equal(
         await page().locator('button[data-progression-choice]').count(),
         9,
       )
-      await page().setViewportSize({ width: 932, height: 430 })
-      await page().locator('[data-progression-choice="8"]').tap()
-      await page().setViewportSize({ width: 390, height: 844 })
-      await page().locator('[data-progression-choice="0"]').tap()
-      await page().locator('[data-progression-confirm]').tap()
+      await reviewCommanderChoice(page(), output)
       break
     }
     if (snapshot.dialogKind === 'commander-level-up') {
@@ -148,11 +155,15 @@ export async function testCommanderCareer(context) {
   await wait(() => goonkMobileState.mode === 'map')
   const checkpoint = await save()
   for (const reloaded of [false, true]) {
-    if (reloaded) await boot({ save: checkpoint, artifactLanguage: 'en' })
+    if (reloaded)
+      await boot({ save: checkpoint, artifactLanguage: detailLanguage })
     await sheet()
     await command(85)
     await wait(() => goonkMobileState.dialogKind === 'commander')
-    assert.equal((await state()).dialogPresentation.unit.name, 'Fighter')
+    assert.match(
+      (await state()).dialogPresentation.unit.name,
+      /Fighter|Combattant|Guerrier/,
+    )
     await page().close()
   }
   report.scenarios.push({ commander: 'Fighter', survivedReload: true })

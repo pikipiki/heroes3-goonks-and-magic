@@ -91,3 +91,22 @@
 #mobile-app .troop-actions-page button.primary{background:linear-gradient(#8c3020,#48170e);color:#fff0ba;border-color:#efd08a}
 
 }
+
+@layer ui-composition {
+ #mobile-app .career-effects {
+  display:grid;
+  gap:var(--ui-space-2);
+  font:var(--ui-font-body);
+  color:var(--ui-on-surface-variant);
+  overflow-wrap:normal;
+ }
+ #mobile-app [data-progression-kind=commander-career] .progression-offer {
+  align-content:start;
+  border:1px solid var(--ui-outline);
+  overflow-wrap:normal;
+ }
+ #mobile-app [data-progression-kind=commander-career] .progression-offer[aria-pressed=true]:not(:focus-visible) {
+  border-color:var(--ui-primary);
+  outline:none;
+ }
+}

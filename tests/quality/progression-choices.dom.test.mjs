@@ -69,13 +69,31 @@ it('uses the commander career title and native dialog commands without purchase 
         progression: 'commander-career',
         queryId: 7,
         title: 'Commander career',
+        visitedObject: 'Peasants',
         lines: ['Choose a specialization for your commander.'],
-        choices: [{ label: 'Fighter', selectable: true, selected: true }],
+        choices: [
+          {
+            label: 'Fighter',
+            selectable: true,
+            selected: true,
+            career: {
+              role: 1,
+              stats: [{ key: 'defense', amount: -30 }],
+              growth: ['damage'],
+            },
+          },
+        ],
       },
     }),
   ).toBe(true)
   expect(root.querySelector('h2').textContent).toBe('Commander career')
   expect(root.querySelector('details')).toBeNull()
+  expect(root.querySelector('.career-effects').textContent).toContain(
+    'Defense -30%',
+  )
+  expect(root.querySelector('.career-effects').textContent).toContain(
+    'Improves with kills · Damage',
+  )
   root.querySelector('[data-progression-confirm]').click()
   expect(command).toHaveBeenLastCalledWith(99, 0, 7)
   root.querySelector('header [data-progression-cancel]').click()

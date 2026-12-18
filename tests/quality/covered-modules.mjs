@@ -84,6 +84,7 @@ export const coveredModules = [
   'src/ui/upward-select.mjs',
   'src/ui/vertical-tabs.mjs',
   'web/action-feedback.mjs',
+  'web/advanced-classes-details.mjs',
   'web/army-panel.mjs',
   'web/army-transfer.mjs',
   'web/army-upgrades.mjs',

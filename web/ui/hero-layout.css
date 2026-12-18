@@ -312,3 +312,50 @@
   object-fit: contain;
  }
 }
+
+@layer ui-composition {
+ #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=sets] > .hero-equipment-grid {
+  display:block;
+  min-height:0;
+  overflow:auto;
+  padding:var(--ui-space-3);
+  touch-action:pan-y;
+ }
+ @container goonk-viewport (orientation:landscape) {
+  #mobile-viewport #mobile-app .hero-equipment-page[data-inventory=sets] .ui-hero-navigation .MuiSelect-select {
+   white-space:normal;
+   overflow-wrap:normal;
+   text-overflow:clip;
+  }
+ }
+ #mobile-app .artifact-set-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  align-items:start;
+  gap:var(--ui-space-3);
+ }
+ #mobile-app .artifact-set-card {
+  display:grid;
+  gap:var(--ui-space-2);
+  padding:var(--ui-space-3);
+  border:1px solid var(--ui-outline);
+  background:var(--ui-surface);
+  font:var(--ui-font-body);
+  overflow-wrap:normal;
+ }
+ #mobile-app .artifact-set-card :is(h3,h4,p,ul) {margin:0}
+ #mobile-app .artifact-set-card h4 {font:var(--ui-font-title-compact)}
+ #mobile-app .artifact-set-card__tiers {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap:var(--ui-space-3);
+ }
+ #mobile-app .artifact-set-card__tiers>section {
+  display:grid;
+  align-content:start;
+  gap:var(--ui-space-1);
+ }
+ #mobile-app .artifact-set-card ul {padding-inline-start:var(--ui-space-4)}
+ #mobile-app .artifact-set-card li + li {margin-block-start:var(--ui-space-1)}
+ #mobile-app .artifact-set-card__status {color:var(--ui-on-surface-variant)}
+}
