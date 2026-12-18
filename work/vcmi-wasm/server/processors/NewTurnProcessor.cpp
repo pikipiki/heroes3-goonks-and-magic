@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraMonsterWeekRuntime.h"
 #include "../era/EraAdventureServicePlacement.h"
 #include "../era/EraEnhancedLearning.h"
 #include "../era/EraSecondarySkillWeekly.h"
@@ -459,7 +460,7 @@ SetAvailableCreatures NewTurnProcessor::generateTownGrowth(const CGTownInstance 
 
 		if (firstDay)
 		{
-			creatureGrowth = cre->getGrowth();
+			creatureGrowth = cre->getGrowth() + era_compat::monster_week::recruitmentIncrease(gameHandler->gameInfo(), t->creatures.at(k).second);
 		}
 		else
 		{
@@ -676,6 +677,9 @@ RumorState NewTurnProcessor::pickNewRumor()
 
 std::tuple<EWeekType, CreatureID, int> NewTurnProcessor::pickWeekType(bool newMonth)
 {
+	if(era_compat::monster_week::enabled(gameHandler->gameInfo()))
+		return {EWeekType::NORMAL, CreatureID::NONE, 0};
+
 	std::vector<std::tuple<CreatureID, int>> creaturesWithDeityOfFireBonus;
 	for(const auto & bonus : *gameHandler->gameState().globalEffects.getBonusesOfType(BonusType::DEITYOFFIRE))
 		creaturesWithDeityOfFireBonus.push_back({bonus->subtype.as<CreatureID>(), bonus->val});
@@ -881,7 +885,9 @@ NewTurn NewTurnProcessor::generateNewTurnPack()
 		n.newRumor = pickNewRumor();
 
 		//new week info popup
-		if (n.specialWeek != EWeekType::FIRST_WEEK)
+		if (const auto notice = era_compat::monster_week::notice(gameHandler->gameInfo()))
+			n.newWeekNotification = *notice;
+		else if (n.specialWeek != EWeekType::FIRST_WEEK)
 			n.newWeekNotification = createInfoWindow(n.specialWeek, n.creatureid, newMonth, additionalGrowth);
 	}
 
@@ -890,6 +896,7 @@ NewTurn NewTurnProcessor::generateNewTurnPack()
 
 void NewTurnProcessor::onNewTurn()
 {
+	era_compat::monster_week::begin(*gameHandler);
 	NewTurn n = generateNewTurnPack();
 
 	bool firstTurn = !gameHandler->gameInfo().getDate(Date::DAY);

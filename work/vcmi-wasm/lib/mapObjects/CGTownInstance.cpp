@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraMonsterWeek.h"
 #include "../era/EraCastleUpgrades.h"
 #include "../era/EraIncomeRuntime.h"
 #include "CGTownInstance.h"
@@ -185,7 +186,8 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 		return ret; //no dwelling
 
 	const Creature *creature = creatures[level].second.back().toEntity(LIBRARY);
-	const int base = creature->getGrowth();
+	const int weeklyIncrease = era_compat::monster_week::recruitmentIncrease(*cb, creatures[level].second);
+	const int base = creature->getGrowth() + weeklyIncrease;
 	int castleBonus = 0;
 
 	if(tempOwner.isValidPlayer())
@@ -196,7 +198,9 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 	else
 		ret.handicapPercentage = 100;
 
-	ret.entries.emplace_back(LIBRARY->generaltexth->allTexts[590], base); // \n\nBasic growth %d"
+	if(weeklyIncrease)
+		ret.entries.emplace_back(LIBRARY->generaltexth->translate("tum-era.week.growth"), weeklyIncrease);
+	ret.entries.emplace_back(LIBRARY->generaltexth->allTexts[590], creature->getGrowth()); // \n\nBasic growth %d"
 
 	if (hasBuilt(BuildingID::CASTLE))
 		ret.entries.emplace_back(subID, BuildingID::CASTLE, castleBonus = base);

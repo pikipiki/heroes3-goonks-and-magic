@@ -133,6 +133,12 @@ const rules = [
     'Every step on open land has a 1%, 1.5% or 2% chance of uncovering a resource, a bonus or an encounter.',
     'Chaque pas sur une case libre à terre offre 1 %, 1,5 % ou 2 % de chances de découvrir une ressource, un bonus ou une rencontre.',
   ],
+  [
+    'Week of Monsters',
+    'Semaines des monstres',
+    'The weekly calendar changes creature statistics and recruitment or doubles the income of one resource from mines.',
+    'Le calendrier hebdomadaire favorise une créature ou double la production minière d’une ressource.',
+  ],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

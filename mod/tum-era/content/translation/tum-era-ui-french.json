@@ -160,5 +160,8 @@
   "tum-era.skill.scouting.movement": "%s découvre un raccourci et gagne 400 points de déplacement.",
   "tum-era.skill.scouting.reveal": "%s trouve un belvédère et révèle les environs.",
   "tum-era.skill.scouting.smallEncounter": "%s repère un groupe isolé de créatures. L’attaquer ?",
-  "tum-era.skill.scouting.largeEncounter": "%s découvre un grand groupe de créatures. L’attaquer ?"
+  "tum-era.skill.scouting.largeEncounter": "%s découvre un grand groupe de créatures. L’attaquer ?",
+  "tum-era.week.resources": "Semaine des ressources. Les mines de %s doublent leur production.",
+  "tum-era.week.creature": "Semaine de %s. Ses statistiques de combat et sa croissance augmentent.",
+  "tum-era.week.growth": "Semaine des monstres"
 }

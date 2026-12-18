@@ -343,6 +343,18 @@ if adventure in ('enhanced-resistance','enhanced-resistance-orb','enhanced-eagle
    enemy['options'].update({'army':[{'type':'core:goblin','amount':100}],
     'secondarySkills':{'core:eagleEye':'expert'},
     'artifacts':{'misc1':'core:birdOfPerception','misc2':'core:stoicWatchman','misc3':'core:emblemOfCognizance'}})
+if adventure=='monster-weeks':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['army']=[{'type':'core:archangel','amount':1000}]
+ enemy=next(obj for obj in objects if obj['instanceName']=='enemyTown')
+ town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
+ town.update({'subtype':'core:castle','template':enemy['template']})
+ town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:dwellingLvl7','core:dwellingUpLvl7']}
+ enemy['options']['buildings']={'allOf':['core:villageHall','core:fort'],'noneOf':['core:tavern']}
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ for index,name in enumerate(['sawmill','alchemistLab','orePit','sulfurDune','crystalCavern','gemPond','goldMine']):
+  objects.append({'type':'core:mine','subtype':'core:'+name,'instanceName':'monsterWeekMine'+str(index),'x':18+index,'y':11,'l':0,
+   'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{'owner':'red'}})
 if adventure=='generated-altar':
  objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
@@ -768,6 +780,11 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'monster-weeks') {
+  const {testMonsterWeeks} = await import('./wog-monster-weeks-cases.mjs');
+  await testMonsterWeeks({boot, state, command, wait, page: () => page, report,
+   save: async () => [...await readCompletedNativeSave(page, command, {tag: 960})]});
  }
  if (process.env.CASES === 'enhanced-scouting') {
   const {testEnhancedScouting} = await import('./wog-enhanced-scouting-cases.mjs');

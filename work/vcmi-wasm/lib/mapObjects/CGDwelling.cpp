@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraMonsterWeek.h"
 #include "CGDwelling.h"
 #include "../era/EraWarMachineFleets.h"
 #include "../era/EraCampaignAdmission.h"
@@ -323,7 +324,9 @@ void CGDwelling::newTurn(IGameEventCallback & gameEvents, IGameRandomizer & game
 		cow.object = id;
 		gameEvents.sendAndApply(cow);
 
-		gameEvents.setObjPropertyID(id, ObjProperty::AVAILABLE_CREATURE, gameRandomizer.rollCreature());
+		const auto featured = era_compat::monster_week::refugee(*cb);
+		gameEvents.setObjPropertyID(id, ObjProperty::AVAILABLE_CREATURE,
+			featured.hasValue() ? featured : gameRandomizer.rollCreature());
 	}
 
 	bool change = false;
@@ -344,6 +347,7 @@ void CGDwelling::newTurn(IGameEventCallback & gameEvents, IGameRandomizer & game
 
 			const CCreature * cre =creatures[i].second[0].toCreature();
 			TQuantity amount = cre->getGrowth() * (1 + cre->valOfBonuses(BonusType::CREATURE_GROWTH_PERCENT)/100) + cre->valOfBonuses(BonusType::CREATURE_GROWTH, BonusCustomSubtype::creatureLevel(cre->getLevel()));
+			amount += era_compat::monster_week::recruitmentIncrease(*cb, creatures[i].second);
 			if (creaturesAccumulate && ID != Obj::REFUGEE_CAMP) //camp should not try to accumulate different kinds of creatures
 				sac.creatures[i].first += amount;
 			else

@@ -1095,3 +1095,19 @@ chaque joueur qui en possède une.
   guildes. Le joueur choisit un héros ennemi ou une couleur. La compagnie
   commence sa poursuite deux jours après l’embauche et avance d’une case par
   jour sur terre.
+
+## Semaines des monstres en partie classique
+
+L’option « Semaines des monstres » du menu WoG applique une alternance entre
+une créature aléatoire, une ressource et une créature issue d’une armée. Une
+créature de niveau 1 est tirée au départ. Les semaines de ressource doublent
+le rendement du type de mine annoncé. Lors d’une semaine de créature,
+chaque statistique positive augmente d’un tiers arrondi à l’entier
+inférieur, avec un minimum de 1. La croissance de l’espèce augmente de la
+moitié, avec le même minimum. Le Graal d’Inferno donne la priorité aux
+Diablotins et aux Familiers.
+
+L’état de la semaine est conservé dans la sauvegarde. Les variantes de
+placement des piles et des groupes sur la carte ont leurs propres
+options dans le script 58. Le rappel d’origine au clic droit du bouton
+de fin de tour et la prévision par Mysticisme restent à intégrer.

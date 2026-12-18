@@ -118,5 +118,8 @@
   "tum-era.skill.scouting.movement": "%s discovers a shortcut and gains 400 movement points.",
   "tum-era.skill.scouting.reveal": "%s finds a lookout and reveals the surrounding area.",
   "tum-era.skill.scouting.smallEncounter": "%s spots an isolated group of creatures. Fight them?",
-  "tum-era.skill.scouting.largeEncounter": "%s discovers a large group of creatures. Fight them?"
+  "tum-era.skill.scouting.largeEncounter": "%s discovers a large group of creatures. Fight them?",
+  "tum-era.week.resources": "Resource week. Mines producing %s yield twice as much.",
+  "tum-era.week.creature": "Week of %s. This creature gains combat statistics and recruitment growth.",
+  "tum-era.week.growth": "Week of Monsters"
 }

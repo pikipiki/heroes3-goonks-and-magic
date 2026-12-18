@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraMonsterWeek.h"
 #include "../era/EraMapRulesModel.h"
 #include "../era/EraIncomeRuntime.h"
 #include "../era/EraDwellingArtifactMimic.h"
@@ -179,7 +180,8 @@ ResourceSet CGMine::dailyIncomeBeforeHandicap() const
 	for (GameResID k : LIBRARY->resourceTypeHandler->getAllObjects())
 		result[k] += valOfBonuses(BonusType::GENERATE_RESOURCE, BonusSubtypeID(k));
 
-	result[producedResource] += producedQuantity * (era_compat::mithril::mineActive(*cb,id) ? 2 : 1);
+	result[producedResource] += int64_t(producedQuantity) * (era_compat::mithril::mineActive(*cb,id) ? 2 : 1)
+		* era_compat::monster_week::mineMultiplier(*cb, producedResource);
 
 	return result;
 }
@@ -261,7 +263,8 @@ ui32 CGMine::getProducedQuantity() const
 {
 	auto * playerSettings = cb->getPlayerSettings(getOwner());
 	// always round up income - we don't want mines to always produce zero if handicap in use
-	return vstd::divideAndCeil(producedQuantity * playerSettings->handicap.percentIncome, 100);
+	return vstd::divideAndCeil(producedQuantity * playerSettings->handicap.percentIncome
+		* era_compat::monster_week::mineMultiplier(*cb, producedResource), 100);
 }
 
 void CGMine::battleFinished(IGameEventCallback & gameEvents, const CGHeroInstance *hero, const BattleResult &result) const
