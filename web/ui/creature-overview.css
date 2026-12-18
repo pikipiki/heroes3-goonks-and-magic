@@ -125,6 +125,9 @@
   overflow: clip;
   padding: 0;
  }
+ #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection .creature-details--description-only {
+  grid-template-rows: minmax(0, 1fr);
+ }
  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__tabs .MuiTab-root {
   min-width: 0;
   min-height: var(--ui-touch);
@@ -240,36 +243,36 @@
   .creature-inspection__chart .creature-rank__radar {
    height: min(100%, clamp(148px, 30cqh, 216px));
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] {
    display: contents;
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-facts {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] > .creature-facts {
    grid-area: 2 / 2;
    align-self: center;
    max-height: 100%;
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-narrative {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] > .creature-narrative {
    grid-area: 3 / 1 / 4 / -1;
    padding: var(--ui-space-2);
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] > :is(.creature-facts, .creature-narrative) {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] > :is(.creature-facts, .creature-narrative) {
    min-height: 0;
    overflow: auto;
    overscroll-behavior: contain;
    touch-action: pan-y;
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats > div {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] .creature-stats > div {
    display: grid;
    grid-template-columns: minmax(0, 1fr) max-content;
    align-items: baseline;
    min-height: 0;
    padding-block: var(--ui-space-1);
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats :is(dt,dd) {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] .creature-stats :is(dt,dd) {
    display: block;
    margin: 0;
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[aria-labelledby=creature-tab-description] .creature-stats dd {
+  #mobile-app[data-mode=creature] .ui-creature-overview .creature-inspection__panel[data-creature-detail=description] .creature-stats dd {
    justify-self: end;
    text-align: end;
   }
@@ -389,11 +392,11 @@
   .creature-inspection__chart .creature-rank__radar {
    height: clamp(148px, 42cqh, 216px);
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description],
-  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-narrative {
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[data-creature-detail=description],
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[data-creature-detail=description] > .creature-narrative {
    display: contents;
   }
-  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[aria-labelledby=creature-tab-description] > .creature-facts {
+  #mobile-app[data-mode=creature] .ui-creature-overview:not(.ui-creature-has-upgrades) .creature-inspection__panel[data-creature-detail=description] > .creature-facts {
    grid-area: 2 / 2 / 4 / 3;
    align-self: start;
   }

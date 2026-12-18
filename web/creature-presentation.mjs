@@ -40,9 +40,10 @@ function experienceProgressMarkup(unit, formatter, isFrench) {
  return '<span class="creature-rank__xp-text">' + formatter.format(unit.experiencePerUnit) + ' / ' + formatter.format(next.threshold) + ' XP</span>' +
   '<progress class="creature-rank__xp" value="' + Math.max(0, unit.experiencePerUnit - start) + '" max="' + Math.max(1, next.threshold - start) + '" aria-label="' + esc(label) + '"></progress>';
 }
+function hasCreatureExperience(unit) {
+ return unit?.experienceEnabled !== false && Number.isInteger(unit?.experiencePerUnit) && Number.isInteger(unit?.experienceRank);
+}
 function experienceSection(unit, language) {
- const perCreature = unit?.experiencePerUnit;
- if (unit?.experienceEnabled === false || !Number.isInteger(perCreature)) return '';
  const isFrench = language === 'fr';
  const formatter = rankNumberFormatter(isFrench);
  const label = (isFrench ? 'Rang ' : 'Rank ') + unit.experienceRank + ' / 10';
@@ -112,28 +113,32 @@ export function createCreaturePresentation({root,command,pointer,buildingArt,ope
   focusHallUnit:hall.focusUnit,
   update(next){state=next;const active=['fort','recruit','creature'].includes(state.mode);if(state.mode!=='recruit'&&navigation.parentElement===panel){navigation.classList.remove('ui-recruit-actions');root.append(navigation);}panel.hidden=!active;root.dataset.creatureView=active?state.mode:'';panel.classList.toggle('recruitment-view',state.mode==='recruit');useCreatureOverview(panel,{mode:state.mode});if(!active){if(signature){disposeDetails();detailUnit=undefined;hall.reset();amount.hidden=true;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);for(const c of canvases){c.width=0;c.height=0;}canvases=[];panel.replaceChildren();signature='';}return;}
    const unit=state.mode==='creature'?state.creatureUnit:state.recruitUnit,rows=state.fortRows||[],upgrades=state.creatureUpgrades||[],key=state.mode==='fort'?JSON.stringify(['fort',getLanguage()]):state.mode==='recruit'?JSON.stringify(['recruit',getLanguage(),(state.previewUnits?.length?state.previewUnits:[unit]).map(u=>[u?.id,u?.name,u?.upgradeRank])]):JSON.stringify([state.mode,unit?.id,(state.previewUnits||[]).map(u=>u.id),rows.map(u=>[u.id,u.built]),unit?.count,unit?.experienceRank,unit?.experiencePerUnit,unit?.experienceEnabled,unit?.experienceToNextRank,unit?.experienceBonuses,unit?.experienceRanks,unit?.shooter,unit?.description,unit?.abilities,unit?.nativeFlags,unit?.attack,unit?.defense,unit?.damageMin,unit?.damageMax,unit?.health,unit?.speed,unit?.inCombat,unit?.spellEffects,unit?.currentHealth,unit?.remainingShots,unit?.remainingRetaliations,getLanguage(),upgrades.map(u=>[u.id,u.cost,u.affordable])]);
-   if(state.mode!=='creature'||detailUnit!==unit?.id){detailUnit=state.mode==='creature'?unit?.id:undefined;detailSelection={tab:'description'};}
+   if(state.mode!=='creature'||detailUnit!==unit?.id||(detailSelection.tab==='statistics'&&!hasCreatureExperience(unit))){detailUnit=state.mode==='creature'?unit?.id:undefined;detailSelection={tab:'description'};}
    if(key!==signature){disposeDetails();disposeDetails=()=>{};if(navigation.parentElement===panel)root.append(navigation);if(state.mode==='fort'&&panel.querySelector('.hall-layout'))hall.rememberScroll();signature=key;amount.querySelector('.recruit-economy')?.remove();root.querySelector('.mobile-play').append(amount);const preserved=new Map(canvases.filter(c=>c.width&&c.height).map(c=>{const image=document.createElement('canvas');image.width=c.width;image.height=c.height;image.getContext('2d').drawImage(c,0,0);return [c.dataset.previewCreature,image];}));renderMarkup(panel,`<header class="creature-view-head"><h2>${state.mode==='fort'?(getLanguage()==='fr'?'Salle de recrutement':'Recruitment hall'):esc(unit?.name||(getLanguage()==='fr'?'Créature':'Creature'))}</h2>${state.mode==='fort'?'<button class="primary" data-recruit-all>'+(getLanguage()==='fr'?'Tout recruter':'Recruit all')+'</button>':''}${state.mode==='creature'?'<button class="primary" data-presentation-close aria-label="Back to previous screen">← Back</button>':''}</header>${state.mode==='fort'?'<footer class="hall-return-dock"><button class="back-button" data-presentation-close data-ui-dock-exit>'+(getLanguage()==='fr'?'Retour':'Back')+'</button></footer>':''}`);
     if(state.mode==='fort'){
      // The family gallery owns its responsive roster and selection.
 
     }else{
      const details=state.mode==='creature';
+     const showExperience=details&&hasCreatureExperience(unit);
      const displayUnit=unit||{};
      const facts=stats(displayUnit);
      const price=details?'':`<div class="recruit-economy"><article class="recruit-stock"><span>${getLanguage()==='fr'?'Stock':'Available'}</span><strong>${unit?.count??0}</strong></article><article class="featured-price"></article></div>`;
      const narrative=details?`<div class="creature-narrative" data-creature-tab-content>${creatureNarrative(unit,getLanguage())}<div class="creature-inspection__abilities">${abilitySection(unit?.abilities,getLanguage())}${unit?.inCombat&&unit.spellEffects?.length?`<section class="creature-abilities"><h4>${getLanguage()==='fr'?'Sorts actifs':'Active spells'}</h4><ul>${unit.spellEffects.map(effect=>`<li>${esc(effect.name)} · ${effect.turns<=0?(getLanguage()==='fr'?'permanent':'permanent'):effect.turns+' '+(getLanguage()==='fr'?'tours':'rounds')}</li>`).join('')}</ul></section>`:''}</div></div>`: '';
      const featured=createUIElement('div');featured.classList.add('featured-creature');
      if(details)featured.classList.add('creature-inspection');
-     const body=details?creatureDetailTabsMarkup(detailSelection.tab,getLanguage()):`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price;
-     renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details">${body}</div>`);
+     const description=details?`<div class="creature-facts">${stats(displayUnit,{fields:detailStatFields})}</div>${narrative}`:'';
+     const detailsMarkup=showExperience?creatureDetailTabsMarkup(detailSelection.tab,getLanguage()):`<div class="creature-inspection__panel" data-creature-detail="description">${description}</div>`;
+     const body=details?detailsMarkup:`<div class="creature-facts">${facts}</div><div class="recruit-description">${typeof unit?.nativeFlags?.flying==='boolean'?'<div class="recruit-traits"><span>'+(unit.nativeFlags.flying?(getLanguage()==='fr'?'Volante':'Flying'):(getLanguage()==='fr'?'Au sol':'Ground'))+'</span>'+(unit.shooter?'<span>'+(getLanguage()==='fr'?'Tir à distance':'Ranged')+'</span>':'')+'</div>':''}${unit?.description?'<p>'+esc(unit.description)+'</p>':''}${abilitySection(unit?.abilities,getLanguage())}</div>`+price;
+     const descriptionOnly=details&&!showExperience?' creature-details--description-only':'';
+     renderMarkup(featured,`<div class="creature-stage"><canvas data-preview-creature="${unit?.id}" aria-label="Animated ${esc(unit?.name)}"></canvas></div><div class="creature-details${descriptionOnly}">${body}</div>`);
      panel.append(featured);
-     if(details)disposeDetails=mountCreatureDetailTabs(featured,detailSelection,{
-      description:`<div class="creature-facts">${stats(displayUnit,{fields:detailStatFields})}</div>${narrative}`,
+     if(showExperience)disposeDetails=mountCreatureDetailTabs(featured,detailSelection,{
+      description,
       statistics:()=>{
        const experience=experienceSection(unit,getLanguage());
-       const compared=experience&&rankPreviewAvailable(unit?.experienceRanks)&&Number.isInteger(unit?.experienceRank)&&unit.experienceRanks[unit.experienceRank];
-       const fields=compared?['currentHealth','remainingShots','remainingRetaliations']:unit?.experienceEnabled===false?detailStatFields:null;
+       const compared=rankPreviewAvailable(unit.experienceRanks)&&unit.experienceRanks[unit.experienceRank];
+       const fields=compared?['currentHealth','remainingShots','remainingRetaliations']:null;
        const baseFacts=compared&&!unit.inCombat?'':stats(displayUnit,{fields});
        const chart=compared?'<div class="creature-inspection__chart"></div>':'';
        return `<div class="creature-facts">${baseFacts}${experience}</div>${chart}`;

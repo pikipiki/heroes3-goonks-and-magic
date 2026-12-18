@@ -114,6 +114,15 @@ it('explains stack experience and refreshes it even when the rank stays the same
   expect(experience().textContent).toContain('Rang 10 / 10')
   view.presentation.update(creatureState({ ...unit, experienceEnabled: false }))
   expect(experience()).toBeNull()
+  expect(view.panel.querySelector('[role="tablist"]')).toBeNull()
+  expect(narrative(view)).toBe(
+    'Les caractéristiques ci-dessus décrivent cette créature.',
+  )
+  view.presentation.update(creatureState(unit))
+  expect(experience()).toBeNull()
+  expect(
+    view.panel.querySelector('[data-creature-tab="description"]'),
+  ).not.toBeNull()
 })
 
 it('describes a creature from its flags, abilities and active spells', () => {
@@ -153,11 +162,11 @@ it('describes a creature from its flags, abilities and active spells', () => {
     creatureState({ ...pikeman, description: 'Brave <soldier>' }),
   )
   expect(narrative(view)).toBe('Brave <soldier>')
-  const descriptionTab = view.panel.querySelector('#creature-tab-panel')
-  expect(descriptionTab.querySelectorAll('.creature-facts dd')).toHaveLength(5)
-  expect(
-    view.panel.querySelector('[data-creature-tab="statistics"]').textContent,
-  ).toBe('Troop experience')
+  const description = view.panel.querySelector(
+    '[data-creature-detail="description"]',
+  )
+  expect(description.querySelectorAll('.creature-facts dd')).toHaveLength(5)
+  expect(view.panel.querySelector('[role="tablist"]')).toBeNull()
   view.presentation.update(
     creatureState({
       ...pikeman,

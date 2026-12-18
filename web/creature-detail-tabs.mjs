@@ -29,6 +29,7 @@ export function mountCreatureDetailTabs(featured, selection, content) {
   function showTab() {
     disposeStatistics()
     const statistics = selection.tab === 'statistics'
+    panel.dataset.creatureDetail = selection.tab
     panel.setAttribute('aria-labelledby', `creature-tab-${selection.tab}`)
     renderMarkup(panel, statistics ? content.statistics() : content.description)
     featured.scrollTop = 0
