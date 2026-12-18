@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "../era/EraWarMachineUpgradeRuntime.h"
 #include "../era/EraLoanBankRuntime.h"
+#include "../era/EraCastleUpgradesRuntime.h"
 #include "../../lib/era/EraIncomeRuntime.h"
 #include "../../lib/era/EraMithrilModel.h"
 #include "../era/EraHenchmanRuntime.h"
@@ -889,6 +890,7 @@ void NewTurnProcessor::onNewTurn()
 
 	gameHandler->sendAndApply(n);
 	era_compat::map_rules::onNewDay(*gameHandler);
+	era_compat::castle_upgrades::improveForAI(*gameHandler);
 	if(era_compat::war_machine_upgrades::enabled(gameHandler->gameInfo()))
 	{
 		for(const auto townId : gameHandler->gameState().getMap().getAllTowns())

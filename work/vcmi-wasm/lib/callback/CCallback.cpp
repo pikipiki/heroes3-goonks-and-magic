@@ -290,6 +290,16 @@ bool CCallback::visitTownBuilding(const CGTownInstance *town, BuildingID buildin
 	return true;
 }
 
+bool CCallback::improveTownBuilding(const CGTownInstance * town, BuildingID building)
+{
+	if(town->getOwner() != getPlayerID() || !town->hasBuilt(building))
+		return false;
+	BuildStructure pack(town->id, building);
+	pack.improve = true;
+	sendRequest(pack);
+	return true;
+}
+
 void CCallback::spellResearch( const CGTownInstance *town, SpellID spellAtSlot, bool accepted )
 {
 	SpellResearch pack(town->id, spellAtSlot, accepted);

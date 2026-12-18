@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
 #include "era/EraLoanBankRuntime.h"
+#include "era/EraCastleUpgradesRuntime.h"
 #include "ServerNetPackVisitors.h"
 
 #include "CGameHandler.h"
@@ -181,6 +182,12 @@ void ApplyGhNetPackVisitor::visitBuildStructure(BuildStructure & pack)
 	gh.throwIfWrongOwner(connection, &pack, pack.tid);
 	gh.throwIfPlayerNotActive(connection, &pack);
 
+	if(pack.improve)
+	{
+		const auto * town = gh.gameInfo().getTown(pack.tid);
+		result = town && era_compat::castle_upgrades::improve(gh, *town, pack.bid, true);
+		return;
+	}
 	result = gh.buildStructure(pack.tid, pack.bid);
 }
 

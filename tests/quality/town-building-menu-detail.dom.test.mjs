@@ -34,6 +34,56 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+it('shows town investment costs and keeps the selected improvement focused', async () => {
+  const improvement = {
+    current: 0,
+    amount: 1000,
+    affordable: true,
+    availableToday: true,
+    cost: [5, 0, 5, 0, 0, 5, 5000],
+  }
+  const withImprovement = (changes, turn = true) =>
+    sampleTownState({
+      turn,
+      buildings: sampleTownState().buildings.map((item) => {
+        if (item.id !== 10) return item
+        return {
+          ...item,
+          built: true,
+          improvement: { ...improvement, ...changes },
+        }
+      }),
+    })
+  const view = await mountTownMenu({ initialState: withImprovement() })
+  const improve = () => view.body.querySelector('[data-building-improve]')
+  const update = (changes, turn) => {
+    const state = withImprovement(changes, turn)
+    view.setState(state)
+    view.menu.update(state)
+  }
+  await view.menu.open()
+  view.body.querySelector('[data-building-tab="built"]').click()
+  view.body.querySelector('[data-building-id="10"]').click()
+  expect(view.body.textContent.replace(/\s/g, '')).toContain('5000')
+  improve().focus()
+  improve().click()
+  expect(view.command).toHaveBeenCalledWith(116, 10)
+
+  update({ growth: true, current: 7, amount: 7 })
+  expect(view.body.textContent).toContain('Croissance hebdomadaire')
+  expect(view.body.textContent).toContain('+7 → +14')
+  expect(document.activeElement).toBe(improve())
+
+  for (const [changes, turn] of [
+    [{ affordable: false }, true],
+    [{ availableToday: false }, true],
+    [{}, false],
+  ]) {
+    update(changes, turn)
+    expect(improve().disabled).toBe(true)
+  }
+})
+
 it('navigates project prerequisites, steps, scroll restoration and back()', async () => {
   const state = sampleTownState()
   const view = await mountTownMenu({

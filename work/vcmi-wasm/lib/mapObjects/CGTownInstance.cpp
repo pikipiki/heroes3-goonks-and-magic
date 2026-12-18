@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraCastleUpgrades.h"
 #include "../era/EraIncomeRuntime.h"
 #include "CGTownInstance.h"
 #include "../era/EraCampaignAdmission.h"
@@ -237,6 +238,9 @@ GrowthInfo CGTownInstance::getGrowthInfo(int level) const
 
 	if(hasBuilt(BuildingID::GRAIL)) //grail - +50% to ALL (so far added) growth
 		ret.entries.emplace_back(subID, BuildingID::GRAIL, ret.totalGrowth() / 2);
+	const auto improvedGrowth = era_compat::castle_upgrades::growthBonus(*cb, *this, level);
+	if(improvedGrowth > 0 && hasBuilt(BuildingID(BuildingID::DWELL_LVL_1_UP + level)))
+		ret.entries.emplace_back(improvedGrowth, LIBRARY->generaltexth->translate("tum-era.castle.dwellingGrowth"));
 
 	return ret;
 }
@@ -260,6 +264,8 @@ int CGTownInstance::getDwellingBonus(const std::vector<CreatureID>& creatureIds,
 TResources CGTownInstance::dailyIncomeBeforeHandicap() const
 {
 	ResourceSet ret;
+	if(era_compat::castle_upgrades::enabled(*cb))
+		ret[GameResID::GOLD] += era_compat::castle_upgrades::levels(*cb, *this)["gold"].Integer();
 
 	for (GameResID k : LIBRARY->resourceTypeHandler->getAllObjects())
 		ret[k] += valOfBonuses(BonusType::GENERATE_RESOURCE, BonusSubtypeID(k));

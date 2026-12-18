@@ -16,6 +16,7 @@
 #include "../lib/era/EraSourceCreatureLevels.h"
 #include "../lib/era/EraWarMachineUpgradeModel.h"
 #include "../lib/era/EraLoanBankModel.h"
+#include "../lib/era/EraCastleUpgrades.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -2156,6 +2157,21 @@ void publishMobileState(){
     b["upgradeId"].Integer()=building->upgrade.getNum();
     b["description"].String()=building->getDescriptionTranslated();
     b["built"].Bool()=town->hasBuilt(id);
+    if(town->getOwner() == p->playerID)
+    {
+     if(const auto quote = era_compat::castle_upgrades::quote(*p->cb, *town, id))
+     {
+      auto & improvement = b["improvement"];
+      improvement["growth"].Bool() = quote->tier >= 0;
+      improvement["amount"].Integer() = quote->bonus;
+      improvement["current"].Integer() = quote->current;
+      improvement["availableToday"].Bool() = quote->availableToday;
+      improvement["affordable"].Bool() = p->cb->getResourceAmount().canAfford(quote->cost);
+      improvement["cost"].Vector();
+      for(const auto amount : quote->cost)
+       improvement["cost"].Vector().emplace_back(double(amount));
+     }
+    }
     if(townWindow&&townWindow->builds)for(const auto & area:townWindow->builds->getMobileBuildings())
      if(area->getBuilding()&&area->getBuilding()->bid==id){b["rect"]=rect(area->pos);break;}
     if(!town->hasBuilt(id))
@@ -3026,6 +3042,12 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
 
  if(action==7&&ENGINE->windows().topWindow<AdventureMapInterface>())p->cb->save("Saves/Goonk-mobile",true);
  if(action==39){if(townWindow&&townWindow->builds&&townWindow->town->getOwner()==p->playerID&&a>=0&&townWindow->town->getTown()->buildings.count(BuildingID(a))&&townWindow->town->hasBuilt(BuildingID(a)))townWindow->builds->buildingClicked(BuildingID(a));lastPublished=0;return;}
+ if(action==116)
+ {
+  if(p->makingTurn && townWindow && townWindow->town->getOwner() == p->playerID)
+   p->cb->improveTownBuilding(townWindow->town, BuildingID(a));
+  return;
+ }
  if(action==8&&p->makingTurn)
  {
   const BuildingID id(a);

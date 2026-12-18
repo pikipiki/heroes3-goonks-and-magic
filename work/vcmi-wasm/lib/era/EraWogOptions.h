@@ -54,7 +54,8 @@ enum class WogOption : std::size_t
 	BattleExtender = 42,
 	UniversalCreatureUpgrades = 43,
 	CommanderSanctuary = 44,
-	LoanBank = 45
+	LoanBank = 45,
+	CastleUpgrades = 46
 };
 inline constexpr std::size_t wogLegacyOptionCount = 6;
 inline constexpr std::size_t wogMithrilOptionCount = 7;
@@ -82,7 +83,8 @@ inline constexpr std::size_t wogHenchmenOptionCount = 36;
 inline constexpr std::size_t wogWarMachineUpgradesOptionCount = 37;
 inline constexpr std::size_t wogAdventureRuleOptionCount = 44;
 inline constexpr std::size_t wogCommanderSanctuaryOptionCount = 45;
-inline constexpr std::size_t wogOptionCount = 46;
+inline constexpr std::size_t wogLoanBankOptionCount = 46;
+inline constexpr std::size_t wogOptionCount = 47;
 inline std::array<int8_t, wogOptionCount> defaultWogChoices()
 {
 	std::array<int8_t, wogOptionCount> result;

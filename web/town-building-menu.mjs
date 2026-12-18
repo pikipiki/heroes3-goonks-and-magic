@@ -190,8 +190,15 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
       ${visible.length?'':`<p>${filter?tr('No buildings in this category.','Aucun bâtiment dans cette catégorie.'):tab==='built'?tr('No buildings constructed yet.','Aucun bâtiment construit.'):tr('All buildings are already constructed.','Tous les bâtiments sont déjà construits.')}</p>`}
      </div>`;
   }
+  function improvementMarkup(state, building) {
+   const improvement = building.improvement;
+   if (!improvement) return '';
+   const label = improvement.growth ? tr('Weekly growth','Croissance hebdomadaire') : tr('Gold per day','Or par jour');
+   const ready = state.turn && improvement.availableToday && improvement.affordable;
+   return `<section class="building-price"><h4>${label}</h4><p>+${improvement.current} → +${improvement.current + improvement.amount}</p>${cost(state, improvement)}<button type="button" class="primary" data-building-improve ${ready?'':'disabled'}>${tr('Improve','Améliorer')}</button></section>`;
+  }
   function sideInfo(state,building,completed=''){
-   return `<article class="building-side-info" data-dock-cost="${!building.built&&!nextBuildingPrerequisite(state,building)}"><p class="building-availability">${escape(building.built?tr('Already built','Déjà construit'):building.allowed&&state.turn?tr('Ready to build','Prêt à construire'):[8,9].includes(building.state)?tr('To unlock','À débloquer'):tr('Unavailable','Indisponible'))}</p>${building.built?'':`<div class="building-price" aria-label="${tr('Construction cost','Coût de construction')}"><small>${tr('Construction cost','Coût de construction')}</small>${cost(state,building)}</div>`}${completed}</article>`;
+   return `<article class="building-side-info" data-dock-cost="${!building.built&&!nextBuildingPrerequisite(state,building)}"><p class="building-availability">${escape(building.built?tr('Already built','Déjà construit'):building.allowed&&state.turn?tr('Ready to build','Prêt à construire'):[8,9].includes(building.state)?tr('To unlock','À débloquer'):tr('Unavailable','Indisponible'))}</p>${building.built?improvementMarkup(state,building):`<div class="building-price" aria-label="${tr('Construction cost','Coût de construction')}"><small>${tr('Construction cost','Coût de construction')}</small>${cost(state,building)}</div>`}${completed}</article>`;
   }
 
   function detail(state, building) {
@@ -291,6 +298,8 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
         render(current);
         body.scrollTop = 0;
         body.querySelector('.building-detail h3')?.focus({preventScroll:true});
+      } else if (button.hasAttribute('data-building-improve')) {
+        command(116, selected);
       } else if (button.hasAttribute('data-building-action')) {
         const item = current.buildings?.find(record => record.id === selected);
         if (item?.built) { closeSheet(); command(39, item.id); }
@@ -350,7 +359,7 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     signature = next;
     const scroll = captureViewScroll();
     const focus = document.activeElement;
-    const selector = ['data-building-action','data-building-prerequisite','data-building-project-step','data-building-id','data-building-tab']
+    const selector = ['data-building-action','data-building-improve','data-building-prerequisite','data-building-project-step','data-building-id','data-building-tab']
       .find(attribute => (body.contains(focus)||commandDock?.contains(focus)) && focus.hasAttribute(attribute));
     const value = selector && focus.getAttribute(selector);
     render(state);

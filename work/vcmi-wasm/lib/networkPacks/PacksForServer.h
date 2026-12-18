@@ -259,6 +259,7 @@ struct DLL_LINKAGE BuildStructure : public CPackForServer
 	}
 	ObjectInstanceID tid; //town id
 	BuildingID bid; //structure id
+	bool improve = false;
 
 	void visitTyped(ICPackVisitor & visitor) override;
 
@@ -267,6 +268,8 @@ struct DLL_LINKAGE BuildStructure : public CPackForServer
 		h & static_cast<CPackForServer &>(*this);
 		h & tid;
 		h & bid;
+		if(h.hasFeature(Handler::Version::GOONK_WOG_CASTLE_UPGRADES))
+			h & improve;
 	}
 };
 

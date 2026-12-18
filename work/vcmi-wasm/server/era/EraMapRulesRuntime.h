@@ -80,6 +80,7 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	choice("174", era_bridge::WogOption::UniversalCreatureUpgrades);
 	choice("76", era_bridge::WogOption::CommanderSanctuary);
 	choice("105", era_bridge::WogOption::LoanBank);
+	choice("45", era_bridge::WogOption::CastleUpgrades);
 	if(packet.state["rules"]["118"].Bool())
 		packet.state["startingHeroSeed"].Integer() = gh.getRandomGenerator().nextInt(INT32_MAX);
 	packet.state["sourceOptions"]["144"].Bool() =
