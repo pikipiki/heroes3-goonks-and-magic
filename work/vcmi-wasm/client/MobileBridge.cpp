@@ -497,6 +497,14 @@ void mobileDialogContent(CIntObject * node, JsonNode & result, CStackWindow * co
   {
    item["selectable"].Bool()=true;
    item["selected"].Bool()=choice->selected;
+   if(component->data.type==ComponentType::HERO_PORTRAIT)
+    item["label"].String()=component->data.subType.as<HeroTypeID>().toHeroType()->getNameTranslated();
+   if(component->data.type==ComponentType::CREATURE)
+   {
+    item["creatureKey"].String()=component->data.subType.as<CreatureID>().toCreature()->getJsonKey();
+    if(component->data.value)
+     item["count"].Integer()=*component->data.value;
+   }
   }
   result["choices"].Vector().push_back(std::move(item));
   return;

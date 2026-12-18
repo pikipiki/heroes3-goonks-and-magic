@@ -15,6 +15,7 @@
 #include "../queries/MapQueries.h"
 #include "../CGameHandler.h"
 #include "../era/SourceCampaignProcessor.h"
+#include "../era/EraFreelancerMovement.h"
 #include "../CVCMIServer.h"
 
 #include "../../lib/CPlayerState.h"
@@ -290,6 +291,8 @@ void TurnOrderProcessor::doStartPlayerTurn(PlayerColor which)
 void TurnOrderProcessor::resumePlayerTurnStarted(PlayerColor which)
 {
 	if(!actingPlayers.count(which)||gameHandler->sourceCampaigns->turnPending(which))return;
+	if(era_compat::freelancers::beforeTurn(*gameHandler, which, [this, which] { resumePlayerTurnStarted(which); }))
+		return;
 
 	PlayerStartsTurn pst;
 	pst.player = which;

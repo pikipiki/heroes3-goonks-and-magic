@@ -104,6 +104,7 @@
 #include "era/SourceCampaignProcessor.h"
 #include "era/EraLevelArtifactRuntime.h"
 #include "era/EraCommanderChoiceRuntime.h"
+#include "era/EraAdventureServicesRuntime.h"
 #include "era/EraHenchmanPrompts.h"
 
 #include <vstd/RNG.h>
@@ -3706,6 +3707,8 @@ void CGameHandler::nativeObjectVisit(const CGObjectInstance * obj, const CGHeroI
                 era_compat::commander_sanctuary::afterVisit(*this, *hero, objectID);
         }
     };
+    if(actualEntry && era_compat::adventure_services::visit(*this, *obj, *h))
+        return;
     if(actualEntry && era_compat::commander_stones::beforeVisit(*this, *obj, *h))
         return;
     if(actualEntry && era_compat::commander_huts::beforeVisit(*this, *obj, *h, visit))

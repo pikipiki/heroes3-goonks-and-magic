@@ -253,6 +253,28 @@ if adventure=='commander-power-stone':
  hero.update({'x':9,'y':11})
  stone='wake-of-gods.commanders:opalOfMagic'
  objects.append({'type':stone,'subtype':stone,'instanceName':'commanderOpal','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+if adventure=='freelancers-guild':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':11})
+ enemy=next(obj for obj in objects if obj['instanceName']=='enemyHenchmanHero')
+ enemy.update({'x':12,'y':12})
+ enemy['options'].update({'army':[{'type':'core:archangel','amount':200}]})
+ objects.append({'type':'core:freelancersGuild','subtype':'core:object','instanceName':'freelancerGuild','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
+if adventure=='generated-altar':
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options']['army']=[{'type':'core:peasant','amount':29}]
+ hero.update({'x':21,'y':16})
+ startingTown=next(obj for obj in objects if obj['instanceName']=='goonkTown')
+ startingTown.update({'x':18,'y':18})
+ entries['surface_terrain.json']=json.dumps([['gr0_']*36 for row in range(36)]).encode()
+if adventure in ('transformation-altar','mysterious-dwelling'):
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':11})
+ hero['options'].update({'army':[{'type':'core:peasant','amount':29}], 'primarySkills':{'knowledge':10}})
+ service='wake-of-gods.mapdecorations:'+('zobj014' if adventure=='transformation-altar' else 'zobj001')
+ objects.append({'type':service,'subtype':service,'instanceName':'adventureService','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
 if adventure=='commander-double-spell':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['type']='core:mephala'
@@ -276,6 +298,10 @@ if adventure=='upgrade':
  town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:dwellingLvl1','core:dwellingLvl2','core:dwellingUpLvl2']}
 entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
+if adventure=='generated-altar':
+ header['players']['red']['mainTown'].update({'x':18,'y':18})
+if adventure=='freelancers-guild':
+ header['players']['blue'].update({'canPlay':'PlayerOnly','mainHero':'enemyHenchmanHero'})
 if adventure in ('commander-hut','commander-hut-stat'):
  header['allowedAbilities']={'anyOf':[lesson]}
 if adventure=='commander-artifact-expert':
@@ -500,7 +526,7 @@ async function boot({save,viewport,rogueChoice=null,rogueConfigured=false,townBa
    const file='/home/web_user/.local/share/vcmi/Maps/'+name;
    try{Module.FS.stat(file);Module.FS.writeFile(file,new Uint8Array(bytes));}catch{}
   }},[...fixture(options)]);
-  await command(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);
+  await command(20,options.adventureFixture==='freelancers-guild'?2:1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);
   await wait(()=>goonkMobileState.maps?.some(row=>row.name==='000 - Henchmen native validation'));
   const map=(await state()).maps.find(row=>row.name==='000 - Henchmen native validation');
   if(classic)await command(21);
@@ -641,6 +667,12 @@ try{
  if (process.env.CASES === 'commander-all-skills') {
   const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
+ }
+ if (['adventure-services', 'adventure-services-placement'].includes(process.env.CASES)) {
+  const { testAdventureServices, testGeneratedAltar } = await import('./wog-adventure-services-cases.mjs');
+  const services = {boot, state, command, wait, approachEnemy, page: () => page, report};
+  if (process.env.CASES === 'adventure-services-placement') await testGeneratedAltar(services);
+  else await testAdventureServices(services);
  }
  if (process.env.CASES === 'loan-bank') {
   const { testLoanBank } = await import('./wog-loan-bank-cases.mjs');

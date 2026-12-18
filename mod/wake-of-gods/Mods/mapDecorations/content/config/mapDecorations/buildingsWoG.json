@@ -1,6 +1,6 @@
 {
 	"zobj001" : {
-		"name" : "Mysterious Creature Dwelling (doesn't work yet)",
+		"name" : "Mysterious Creature Dwelling",
 		"handler" : "generic",
 		"types" : {
 			"zobj001" : {
@@ -212,7 +212,7 @@
 		}
 	},
 	"zobj014" : {
-		"name" : "Altar of Transformation (doesn't work yet)",
+		"name" : "Altar of Transformation",
 		"handler" : "generic",
 		"types" : {
 			"zobj014" : {

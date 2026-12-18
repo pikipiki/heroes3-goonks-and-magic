@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraAdventureServicePlacement.h"
 #include "../era/EraCommanderArtifactGeneration.h"
 #include "../era/EraWarMachineUpgradeRuntime.h"
 #include "../era/EraLoanBankRuntime.h"
@@ -911,7 +912,10 @@ void NewTurnProcessor::onNewTurn()
     if(!firstTurn||!gameHandler->sourceCampaigns->preservesAuthoredObjects())
      era_compat::applyEraFirstDayObjectReplacements(*gameHandler,firstTurn);
 	if (firstTurn)
+	{
 		era_compat::map_rules::enlargeInitialNeutralStacks(*gameHandler);
+		era_compat::adventure_services::placeMissingSites(*gameHandler);
+	}
 
 
 	if (newWeek)

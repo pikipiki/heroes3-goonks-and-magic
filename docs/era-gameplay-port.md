@@ -1072,6 +1072,26 @@ soins et peut ramener des créatures dans une troupe survivante. Le chariot
 rend un point de mana par niveau à chaque nouveau round après le premier, dans
 la limite des points de mana du début du combat et du maximum du héros.
 
-Cette entrée couvre l’achat des niveaux et leurs effets pour les trois
-machines équipées. Les réglages de retrait des machines, l’info-bulle étendue
-de leurs artefacts et la variante de catapulte de ce script restent hors périmètre.
+La fiche du héros et la forge détaillent les bonus des niveaux achetés.
+Chaque machine peut être mise en réserve individuellement. En siège, la
+catapulte reste présente. En bataille de terrain, elle dispose de 2, 4 ou
+8 tirs selon le rang de Balistique lorsque sa variante WoG est active.
+
+### Services d’aventure WoG
+
+Dans **Nouvelle partie → Options WoG**, activez les services voulus. Les
+bâtiments déjà placés par l’auteur restent utilisables. Quand il en manque
+un, le jeu le place sur un terrain libre près de la ville de départ de
+chaque joueur qui en possède une.
+
+- **Autel de transformation (14)**. Une utilisation par autel et par semaine.
+  Le mana offert augmente les chances de choisir la faction de destination.
+  Les groupes transformés gardent leurs effectifs et repartent sans expérience.
+- **Habitation mystérieuse (15)**. Chaque héros peut acheter une nouvelle armée
+  de sept groupes. Le niveau du héros et la date déterminent les créatures et
+  leurs évolutions. Le prix de l’armée est affiché avant l’achat.
+- **Guilde des mercenaires (21)**. La vente habituelle reste accessible. Les
+  compagnies à engager sont renouvelées chaque semaine et partagées entre les
+  guildes. Le joueur choisit un héros ennemi ou une couleur. La compagnie
+  commence sa poursuite deux jours après l’embauche et avance d’une case par
+  jour sur terre.

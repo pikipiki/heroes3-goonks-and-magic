@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraAdventureServiceState.h"
 #include "../era/EraCommanderArtifactRuntime.h"
 #include "../era/EraCampaignExperienceWord.h"
 #include "../era/EraStartingLevelRules.h"
@@ -1758,7 +1759,7 @@ static void applyStartingHeroExperience(CGameState & state, int seed)
 
 void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
 {
-    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts")||!pack.state.isStruct())
+    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if (pack.system == "mapRules")
     {
@@ -1774,6 +1775,7 @@ void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
     if(pack.system=="artifactGrants")era_compat::source_artifacts::validate(pack.state);
     if(pack.system=="commanderChoices")era_compat::commander_choices::validate(pack.state);
     if(pack.system=="commanderArtifacts")era_bridge::commander_artifacts::validate(pack.state);
+    if(pack.system=="adventureServices")era_bridge::adventure_services::applyArmy(gs, pack.state);
     gs.getMap().eraGameplayState[pack.system]=pack.state;
     if(pack.system=="commanderArtifacts")
         for(const auto * existing : gs.getMap().getObjects<CGHeroInstance>())
