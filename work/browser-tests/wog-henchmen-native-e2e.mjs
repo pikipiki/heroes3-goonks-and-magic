@@ -196,11 +196,17 @@ if adventure=='loan-bank':
  castle=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  town.update({'subtype':'core:castle','template':castle['template']})
  town['options']['buildings']={'allOf':['core:villageHall','core:fort','core:marketplace']}
-if adventure=='castle-upgrades':
+if adventure in ('castle-upgrades','machine-fleets'):
  town=next(obj for obj in objects if obj['instanceName']=='goonkTown')
  castle=next(obj for obj in objects if obj['instanceName']=='enemyTown')
  town.update({'subtype':'core:castle','template':castle['template']})
  town['options']['buildings']={'allOf':['core:villageHall','core:townHall','core:cityHall','core:fort','core:dwellingLvl1','core:dwellingUpLvl1']}
+ if adventure=='machine-fleets':
+  town['options']['buildings']['allOf'].append('core:blacksmith')
+  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+  hero.update({'x':8,'y':9})
+  guard=next(obj for obj in objects if obj['instanceName']=='henchmenTrainingGuard')
+  guard.update({'x':11,'y':9})
 if adventure=='townless':
  objects=[obj for obj in objects if obj['instanceName']!='goonkTown']
  enemyTown=next(obj for obj in objects if obj['instanceName']=='enemyTown')
@@ -229,6 +235,11 @@ if adventure=='henchman-spell-damage':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options']['primarySkills']['spellpower']=8
  hero['options']['army']=[{'type':'core:peasant','amount':20}]
+if adventure=='machine-fleets-factory':
+ objects=[obj for obj in objects if obj['instanceName']!='henchmenTrainingGuard']
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero.update({'x':9,'y':11})
+ objects.append({'type':'core:warMachineFactory','subtype':'core:object','instanceName':'fleetFactory','x':10,'y':11,'l':0,'template':{'animation':'AVWpeas.def','mask':['A'],'visitableFrom':['+++','+-+','+++']},'options':{}})
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -246,7 +257,7 @@ entries['objects.json']=json.dumps(objects).encode()
 header=json.loads(entries['header.json']);header['name']='000 - Henchmen native validation';header['heroLevelLimit']=opts['heroLevelLimit']
 if adventure=='townless':
  header['players']['red'].pop('mainTown',None)
-if adventure in ('upgrade','loan-bank','castle-upgrades'):
+if adventure in ('upgrade','loan-bank','castle-upgrades','machine-fleets'):
  header['players']['red']['allowedFactions']={'anyOf':['core:castle']}
 if opts['scriptTown'] or opts['scriptAI']:
  header['players']['red']['allowedFactions']={'anyOf':['core:castle']};header['players']['red']['mainTown']['x']=10
@@ -737,6 +748,11 @@ try{
   const { testWarfare } = await import('./wog-warfare-cases.mjs');
   await testWarfare({boot, sheet, state, command, wait, approachEnemy, page: () => page, report,
    save: () => readCompletedNativeSave(page, command, {tag: 951})});
+ }
+ if (['machine-fleets','machine-fleets-factory'].includes(process.env.CASES)) {
+  const { testMachineFleets, testMachineFactory } = await import('./wog-machine-fleets-cases.mjs');
+  if(process.env.CASES==='machine-fleets')await testMachineFleets({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
+  await testMachineFactory({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');

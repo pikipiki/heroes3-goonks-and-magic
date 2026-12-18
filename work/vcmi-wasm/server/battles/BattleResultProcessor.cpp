@@ -16,6 +16,7 @@
 #include "../../lib/era/EraWarMachineSkillRules.h"
 #include "BattleResultProcessor.h"
 #include "../../lib/era/EraFirstAidMagic.h"
+#include "../era/EraWarMachineFleetRuntime.h"
 #include "../era/EraOblivionRuntime.h"
 #include "../era/EraHorn266Runtime.h"
 #include "battle/BattleInfo.h"
@@ -104,20 +105,26 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 				logGlobal->error("Invalid creature in war machine virtual slot. Stack: %s", st->nodeName());
 			}
 			//catapult artifact remain even if "creature" killed in siege
-			else if(warMachine != ArtifactID::CATAPULT && st->getCount() <= 0)
+			else if(warMachine != ArtifactID::CATAPULT)
 			{
-				logGlobal->debug("War machine has been destroyed");
-				auto hero = dynamic_cast<const CGHeroInstance*> (army);
-				if(hero)
+				if(const auto * hero = dynamic_cast<const CGHeroInstance *>(army))
 				{
-					const auto slot = hero->getArtPos(warMachine, true);
+					const auto & world = *static_cast<const CArtifactSet &>(*hero).getCallback();
+					const auto * instance = era_compat::war_machine_upgrades::equipped(*hero, warMachine);
 					const bool protectedTent = warMachine == ArtifactID::FIRST_AID_TENT
-						&& era_compat::first_aid_magic::enabled(*static_cast<const CArtifactSet &>(*hero).getCallback())
+						&& era_compat::first_aid_magic::enabled(world)
 						&& era_compat::first_aid_magic::specialist(*hero);
-					if(slot != ArtifactPosition::PRE_FIRST && !protectedTent)
-						removedWarMachines.emplace_back(hero->id, slot);
+					if(instance)
+					{
+						const auto count = era_compat::war_machine_fleets::owned(world, *instance);
+						const int remaining = std::clamp<int>(st->getCount(), protectedTent ? 1 : 0, count);
+						if(remaining != count && era_compat::war_machine_fleets::enabled(world))
+							remainingWarMachines.emplace_back(instance->getId(), remaining);
+						if(remaining == 0)
+							removedWarMachines.emplace_back(hero->id, hero->getArtPos(warMachine, true));
+					}
 				}
-				else
+				else if(st->getCount() <= 0)
 					logGlobal->error("War machine in army without hero");
 			}
 		}
@@ -223,6 +230,19 @@ void CasualtiesAfterBattle::updateArmy(CGameHandler *gh)
 			//necromancy is handled separately
 			gh->complain("No free slot to put summoned creature");
 		}
+	}
+	if(!remainingWarMachines.empty())
+	{
+		auto packet = era_compat::war_machine_fleets::update(gh->gameInfo());
+		for(const auto & [instance, count] : remainingWarMachines)
+		{
+			const auto key = std::to_string(instance.getNum());
+			if(count > 0)
+				packet.state["counts"][key].Integer() = count;
+			else
+				packet.state["counts"].Struct().erase(key);
+		}
+		gh->sendAndApply(packet);
 	}
 	for (auto al : removedWarMachines)
 	{

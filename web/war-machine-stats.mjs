@@ -72,14 +72,17 @@ export function warMachinesMarkup(machines, canChange = false) {
 
   return machines
     .map((machine) => {
-      const { name, level, stats } = machine
+      const { name, level, stats, count } = machine
       const title = Number.isInteger(level)
         ? `${escapeUI(name)} · ${isFrench ? 'Niveau' : 'Level'} ${level}`
         : escapeUI(name)
       const control = Number.isInteger(machine.artifact)
         ? participationMarkup(machine, isFrench, canChange)
         : ''
-      return `<section class="hero-specialty"><div><h3>${title}</h3>${warMachineStatsMarkup(stats)}${control}</div></section>`
+      const quantity = Number.isInteger(count)
+        ? `<p>${isFrench ? 'Quantité' : 'Quantity'} · ${count}</p>`
+        : ''
+      return `<section class="hero-specialty"><div><h3>${title}</h3>${quantity}${warMachineStatsMarkup(stats)}${control}</div></section>`
     })
     .join('')
 }

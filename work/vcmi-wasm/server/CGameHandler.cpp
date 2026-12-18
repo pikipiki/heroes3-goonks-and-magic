@@ -10,6 +10,7 @@
 #include "StdInc.h"
 #include "era/EraCommanderSanctuary.h"
 #include "era/EraWarMachineUpgradeRuntime.h"
+#include "era/EraWarMachineFleetRuntime.h"
 #include "../lib/era/EraWarMachineBalance.h"
 #include "../lib/era/EraCreaturePrices.h"
 #include "../lib/gameState/ArmyBulkTransfer.h"
@@ -2569,6 +2570,18 @@ bool CGameHandler::recruitCreatures(ObjectInstanceID objid, ObjectInstanceID dst
 	}
 	SlotID slot = army->getSlotFor(crid);
 
+	if(warMachine && found && hero && dwelling->ID == Obj::WAR_MACHINE_FACTORY && era_compat::war_machine_fleets::enabled(gameInfo()))
+	{
+		if(!era_compat::war_machine_fleets::buy(*this, *hero, *dwelling, c->warMachine, cram))
+			return false;
+		SetAvailableCreatures availability;
+		availability.tid = dwelling->id;
+		availability.creatures = dwelling->creatures;
+		availability.creatures[level].first = era_compat::war_machine_fleets::stock(gameInfo(), *dwelling, c->warMachine);
+		sendAndApply(availability);
+		return true;
+	}
+
 	if((!found && complain("Cannot recruit: no such creatures!"))
 		|| (cram > era_compat::creature_prices::maxAmount(&gameInfo(),*c,gameInfo().getPlayerState(army->tempOwner)->resources) && complain("Cannot recruit: lack of resources!"))
 		|| (cram <= 0 && complain("Cannot recruit: cram <= 0!"))
@@ -3231,6 +3244,9 @@ bool CGameHandler::buyArtifact(ObjectInstanceID hid, ArtifactID aid)
 		const CArtifact * art = aid.toArtifact();
 		COMPLAIN_RET_FALSE_IF(nullptr == art, "Invalid artifact index to buy");
 		COMPLAIN_RET_FALSE_IF(art->getWarMachine() == CreatureID::NONE, "War machine artifact required");
+		if(era_compat::war_machine_fleets::enabled(gameInfo()) && era_compat::war_machine_upgrades::machineForArtifact(aid))
+			return town->getOwner() == hero->getOwner() && town->isWarMachineAvailable(aid)
+				&& era_compat::war_machine_fleets::buy(*this, *hero, *town, aid, 1);
 		COMPLAIN_RET_FALSE_IF(hero->hasArt(aid),"Hero already has this machine!");
 		const int price = era_compat::war_machine_balance::price(gameInfo(), *art);
 		COMPLAIN_RET_FALSE_IF(gameInfo().getPlayerState(hero->getOwner())->resources[EGameResID::GOLD] < price, "Not enough gold!");

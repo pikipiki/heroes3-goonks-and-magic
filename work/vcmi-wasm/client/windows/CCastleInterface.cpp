@@ -12,6 +12,7 @@
 #include "../../lib/era/EraWarMachineBalance.h"
 #include "../../lib/era/EraCreaturePrices.h"
 #include "CCastleInterface.h"
+#include "../../lib/era/EraWarMachineFleets.h"
 
 #include "CHeroWindow.h"
 #include "CMarketWindow.h"
@@ -1083,7 +1084,8 @@ void CCastleBuildings::enterBlacksmith(BuildingID building, ArtifactID artifactI
 	}
 	auto art = artifactID.toArtifact();
 
-	const int price = era_compat::war_machine_balance::price(*GAME->interface()->cb, *art);
+	const auto & world = *GAME->interface()->cb;
+	const int price = era_compat::war_machine_fleets::price(world, *art);
 	bool possible = GAME->interface()->cb->getResourceAmount(EGameResID::GOLD) >= price;
 	if(possible)
 	{
@@ -1100,6 +1102,10 @@ void CCastleBuildings::enterBlacksmith(BuildingID building, ArtifactID artifactI
 			}
 		}
 	}
+
+	if(era_compat::war_machine_fleets::enabled(world))
+		possible = era_compat::war_machine_fleets::stock(world, *town, artifactID) > 0
+			&& GAME->interface()->cb->getResourceAmount(EGameResID::GOLD) >= price;
 
 	CreatureID creatureID = artifactID.toArtifact()->getWarMachine();
 	ENGINE->windows().createAndPushWindow<CBlacksmithDialog>(possible, creatureID, artifactID, hero->id);
@@ -2495,7 +2501,7 @@ CBlacksmithDialog::CBlacksmithDialog(bool possible, CreatureID creMachineID, Art
 	mobileArtifact = aid;
 	mobileCanBuy = possible;
 	mobileHero = hid;
-	mobileGoldCost = era_compat::war_machine_balance::price(*GAME->interface()->cb, *aid.toArtifact());
+	mobileGoldCost = era_compat::war_machine_fleets::price(*GAME->interface()->cb, *aid.toArtifact());
 	const auto * hero = GAME->interface()->cb->getHero(hid);
 	const auto * town = hero ? hero->getVisitedTown() : nullptr;
 	const auto upgrade = town ? era_compat::war_machine_upgrades::offer(*GAME->interface()->cb, *town, *hero, aid)

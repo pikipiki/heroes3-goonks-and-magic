@@ -30,6 +30,7 @@
 #include "../CStack.h"
 #include "../callback/IGameInfoCallback.h"
 #include "../era/EraFirstAidMagic.h"
+#include "../era/EraWarMachineFleets.h"
 #include "../era/EraWarMachineBalance.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/building/TownFortifications.h"
@@ -354,7 +355,7 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 
 			if(cre != CreatureID::NONE)
 			{
-				const int count = extra + (warMachineArt ? 1 : 0);
+				const int count = extra + (warMachineArt ? era_compat::war_machine_fleets::owned(*cb, *warMachineArt) : 0);
 				currentBattle->generateNewStack(currentBattle->nextUnitId(), CStackBasicDescriptor(cre, count), side, SlotID::WAR_MACHINES_SLOT, hex);
 				const auto machine = era_compat::war_machine_upgrades::machineForArtifact(artifact);
 				if(machine && warMachineArt && era_compat::war_machine_upgrades::enabled(*cb))

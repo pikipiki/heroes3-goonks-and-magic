@@ -16,6 +16,24 @@ const esc = (value) =>
 function blacksmithDetails(data) {
   const machine = esc(data?.unit?.name || 'War machine')
   const upgrade = data?.upgrade
+  const fleet = data?.fleet
+  const french = getLanguage() === 'fr'
+  if (fleet && !upgrade) {
+    const status =
+      fleet.stock <= 0
+        ? french
+          ? 'La forge est en rupture de stock.'
+          : 'The blacksmith is out of stock.'
+        : french
+          ? 'Or insuffisant.'
+          : 'Not enough gold.'
+    return {
+      machine,
+      description: '',
+      action: french ? 'Acheter un exemplaire' : 'Buy one unit',
+      status,
+    }
+  }
   if (!upgrade) {
     return {
       machine,
@@ -27,7 +45,6 @@ function blacksmithDetails(data) {
     }
   }
 
-  const french = getLanguage() === 'fr'
   const level = Number(upgrade.level)
   let status = french ? 'Or insuffisant.' : 'Not enough gold.'
   if (!upgrade.qualified)
@@ -48,6 +65,21 @@ function blacksmithDetails(data) {
     status,
   }
 }
+function fleetDetails(fleet) {
+  if (!fleet) return ''
+  const french = getLanguage() === 'fr'
+  return `<p>${french ? 'En stock' : 'In stock'} · ${fleet.stock}</p><p>${french ? 'Détenues par le héros' : 'Owned by the hero'} · ${fleet.owned}</p>`
+}
+
+function fleetAction(data) {
+  const fleet = data?.fleet
+  if (!fleet || !data.upgrade) return ''
+  const french = getLanguage() === 'fr'
+  const cost = new Intl.NumberFormat(french ? 'fr-FR' : 'en-US').format(
+    fleet.cost,
+  )
+  return `<button type="button" data-service-fleet-buy ${fleet.canBuy ? '' : 'disabled'}>${french ? 'Acheter un exemplaire' : 'Buy one unit'} · ${cost} ${french ? 'or' : 'gold'}</button>`
+}
 // Native callbacks and visibility rules remain authoritative for purchases and intelligence.
 export function createTownServices({ root, command }) {
   const playArea = root.querySelector('.mobile-play')
@@ -63,6 +95,7 @@ export function createTownServices({ root, command }) {
     const button = event.target.closest('button')
     if (!button || button.disabled) return
     if (button.hasAttribute('data-service-buy')) command(1)
+    else if (button.hasAttribute('data-service-fleet-buy')) command(118)
     else if (button.hasAttribute('data-service-back'))
       command(state.dialogKind === 'thieves-guild' ? 1 : 0)
   })
@@ -98,7 +131,7 @@ export function createTownServices({ root, command }) {
         const { machine, description, action, status } = blacksmithDetails(data)
         renderMarkup(
           panel,
-          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3><p>${esc(description)}</p>${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${esc(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button><button type="button" data-service-back>← Back</button></footer>`,
+          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3>${description ? `<p>${esc(description)}</p>` : ''}${fleetDetails(data?.fleet)}${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${esc(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button>${fleetAction(data)}<button type="button" data-service-back>← Back</button></footer>`,
         )
         captureAt = performance.now() + 80
       } else {

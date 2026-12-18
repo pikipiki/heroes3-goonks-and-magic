@@ -58,6 +58,7 @@ inline void initializeSettings(CGameHandler & gh, bool firstTurn)
 	packet.state["sourceOptions"]["55AmmoCartMovement"].Bool() = packet.state["rules"]["55"].Bool();
 	packet.state["sourceOptions"]["55MachineBalance"].Bool() = packet.state["rules"]["55"].Bool();
 	choice("54", era_bridge::WogOption::WarMachineUpgrades);
+	choice("73", era_bridge::WogOption::WarMachineFleets);
 	packet.state["sourceOptions"]["234"].Bool() = firstTurn && configured["sourceOptions"]["234"].Bool();
 	if(packet.state["sourceOptions"]["234"].Bool())
 		packet.state["rules"]["239"].Bool() = false;

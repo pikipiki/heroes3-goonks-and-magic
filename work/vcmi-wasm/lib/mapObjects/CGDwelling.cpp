@@ -10,6 +10,7 @@
 
 #include "StdInc.h"
 #include "CGDwelling.h"
+#include "../era/EraWarMachineFleets.h"
 #include "../era/EraCampaignAdmission.h"
 #include "../gameState/CGameState.h"
 #include "../callback/IGameInfoCallback.h"
@@ -530,7 +531,9 @@ void CGDwelling::heroAcceptsCreatures(IGameEventCallback & gameEvents, const CGH
 				CreatureID creature = entry.second.at(0);
 				ArtifactID warMachine = creature.toCreature()->warMachine;
 
-				if (h->hasArt(warMachine, true, false))
+				if(era_compat::war_machine_fleets::enabled(*cb))
+					entry.first = era_compat::war_machine_fleets::stock(*cb, *this, warMachine);
+				else if (h->hasArt(warMachine, true, false))
 					entry.first = 0;
 				else
 					entry.first = 1;

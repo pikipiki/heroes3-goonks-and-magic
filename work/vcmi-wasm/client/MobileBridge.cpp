@@ -18,6 +18,7 @@
 #include "../lib/era/EraLoanBankModel.h"
 #include "../lib/era/EraCastleUpgrades.h"
 #include "../lib/era/EraWarfare.h"
+#include "../lib/era/EraWarMachineFleets.h"
 #include "MobileBridge.h"
 #include "MobileBattleRaster.h"
 #include "../lib/gameState/CGameState.h"
@@ -1264,25 +1265,34 @@ JsonNode mobileWarMachineStats(const CGHeroInstance & hero, era_compat::war_mach
 void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world, const CGHeroInstance & hero)
 {
 	using namespace era_compat::war_machine_upgrades;
-	if(!enabled(world))
+	const bool upgraded = enabled(world);
+	const bool fleet = era_compat::war_machine_fleets::enabled(world);
+	if(!upgraded && !fleet)
 		return;
 
 	auto & machines = snapshot["warMachines"].Vector();
 	for(const ArtifactID artifact : {ArtifactID::BALLISTA, ArtifactID::FIRST_AID_TENT, ArtifactID::AMMO_CART, ArtifactID::CATAPULT})
 	{
-		if(!equipped(hero, artifact))
+		const auto * instance = equipped(hero, artifact);
+		const auto machine = machineForArtifact(artifact);
+		if(!instance || (!upgraded && !machine))
 			continue;
 		auto & entry = machines.emplace_back();
 		entry["name"].String() = artifact.toArtifact()->getNameTranslated();
-		entry["artifact"].Integer() = artifact.getNum();
-		entry["active"].Bool() = activeInBattle(world, hero, artifact);
-		if(const auto machine = machineForArtifact(artifact))
+		if(fleet && machine)
+			entry["count"].Integer() = era_compat::war_machine_fleets::owned(world, *instance);
+		if(upgraded)
 		{
-			const auto current = level(world, hero, artifact);
-			entry["level"].Integer() = current;
-			entry["stats"] = mobileWarMachineStats(hero, *machine, current);
+			entry["artifact"].Integer() = artifact.getNum();
+			entry["active"].Bool() = activeInBattle(world, hero, artifact);
+			entry["fieldOnly"].Bool() = artifact == ArtifactID::CATAPULT;
+			if(machine)
+			{
+				const auto current = level(world, hero, artifact);
+				entry["level"].Integer() = current;
+				entry["stats"] = mobileWarMachineStats(hero, *machine, current);
+			}
 		}
-		entry["fieldOnly"].Bool() = artifact == ArtifactID::CATAPULT;
 	}
 }
 }
@@ -1536,6 +1546,21 @@ void publishMobileState(){
   data["canBuy"].Bool()=p&&p->makingTurn&&smith->mobileCanBuy;
   const auto hero=p?dynamic_cast<const CGHeroInstance*>(p->cb->getObj(smith->mobileHero)):nullptr;
   data["alreadyOwned"].Bool()=hero&&hero->hasArt(smith->mobileArtifact);
+  if(hero && era_compat::war_machine_fleets::enabled(*p->cb))
+  {
+   const auto * town = hero->getVisitedTown();
+   const auto * machine = era_compat::war_machine_upgrades::equipped(*hero, smith->mobileArtifact);
+   if(town)
+   {
+    auto & fleet = data["fleet"];
+    const auto price = era_compat::war_machine_fleets::price(*p->cb, *smith->mobileArtifact.toArtifact());
+    const auto stock = era_compat::war_machine_fleets::stock(*p->cb, *town, smith->mobileArtifact);
+    fleet["cost"].Integer() = price;
+    fleet["stock"].Integer() = stock;
+    fleet["owned"].Integer() = machine ? era_compat::war_machine_fleets::owned(*p->cb, *machine) : 0;
+    fleet["canBuy"].Bool() = p->makingTurn && stock > 0 && p->cb->getResourceAmount(EGameResID::GOLD) >= price;
+   }
+  }
   if(smith->mobileUpgradeLevel>0){
    auto & upgrade=data["upgrade"];
    upgrade["level"].Integer()=smith->mobileUpgradeLevel;
@@ -2543,6 +2568,18 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
   if(player&&player->makingTurn&&ENGINE->windows().topWindow<AdventureMapInterface>()
    &&era_compat::mithril::enabled(*player->cb))player->cb->mithrilAction(ObjectInstanceID(a),b,static_cast<uint32_t>(c));
   lastPublished=0;return;
+ }
+ if(action==118)
+ {
+  const auto player = GAME->interface();
+  const auto smith = ENGINE->windows().topWindow<CBlacksmithDialog>();
+  const auto * hero = player && smith ? player->cb->getHero(smith->mobileHero) : nullptr;
+  if(hero && player->makingTurn && hero->getOwner() == player->playerID && era_compat::war_machine_fleets::enabled(*player->cb))
+  {
+   player->cb->buyArtifact(hero, smith->mobileArtifact);
+   smith->close();
+  }
+  return;
  }
  if(action==117)
  {

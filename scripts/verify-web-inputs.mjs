@@ -2,7 +2,8 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.318-wog-warfare-engine.tar.gz'
+const archive =
+  'outputs/vcmi-wasm-goonk-0.4.318-wog-machine-fleets-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +12,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '10cdb0fc8eb8cbbc13b1092ea87030153d07a1a31f7a7771b0dc50c40c8d5869'
+  '612203f76d653ea4eadd6815709383852ac944eb4559d4da6996295d583e385e'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

@@ -293,7 +293,7 @@ it.each([
     expect(grid().querySelectorAll('h3')).toHaveLength(3)
     expect(command).not.toHaveBeenCalled()
     const newMachines = [
-      { ...machines[0], artifact: 4, active: true },
+      { ...machines[0], artifact: 4, active: true, count: 2 },
       { name: 'Catapult', artifact: 3, active: false, fieldOnly: true },
     ]
     update(newMachines, undefined, false)
