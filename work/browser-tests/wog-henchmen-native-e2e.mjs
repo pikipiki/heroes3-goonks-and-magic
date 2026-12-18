@@ -219,6 +219,10 @@ if adventure in ('fireball-catapult','machine-participation'):
  hero['options'].update({'experience':100000,'army':[{'type':'core:pikeman','amount':200}],'secondarySkills':{'core:ballistics':'expert'}})
  if adventure=='machine-participation':
   hero['options']['artifacts'].update({'mach1':'core:ballista','mach2':'core:ammoCart','mach3':'core:firstAidTent','mach4':'core:catapult'})
+if adventure=='first-aid-magic':
+ hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
+ hero['options'].update({'type':'core:gem','experience':18000,'army':[{'type':'core:griffin','amount':100},{'type':'core:monk','amount':100}], 'secondarySkills':{'core:firstAid':'expert'}, 'spellBook':['core:deathRipple']})
+ hero['options']['artifacts']['mach3']='core:firstAidTent'
 if adventure=='diplomacy':
  hero=next(obj for obj in objects if obj['instanceName']=='goonkHero')
  hero['options'].update({'army':[{'type':'core:marksman','amount':100}], 'secondarySkills':{'core:diplomacy':'expert'}})
@@ -710,9 +714,17 @@ try{
   await testMachineParticipation({boot, sheet, state, approachEnemy, command, wait, page: () => page, report,
    save: () => readCompletedNativeSave(page, command, {tag: 949})});
  }
+ if (process.env.CASES === 'first-aid-magic') {
+  const { testFirstAidMagic } = await import('./wog-first-aid-magic-cases.mjs');
+  await testFirstAidMagic({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
+ }
  if (process.env.CASES === 'henchman-magic') {
   const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
   await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});
+ }
+ if (process.env.CASES === 'henchman-loss') {
+  const { testHenchmanLoss } = await import('./wog-henchman-loss-cases.mjs');
+  await testHenchmanLoss({boot, sheet, state, command, wait, startBattle, resolve, page: () => page, report});
  }
  if(process.env.CASES==='battle-outcomes'){
   const {runBattleOutcomes}=await import('./wog-henchmen-battle-outcomes-cases.mjs');

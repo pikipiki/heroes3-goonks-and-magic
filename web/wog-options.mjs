@@ -51,6 +51,7 @@ const rules = [
   ['Commander sanctuary', 'Résurrection au sanctuaire', 'A sanctuary can revive a fallen commander for two gems or crystals.', 'Un sanctuaire peut ressusciter un commandant tombé contre deux gemmes ou cristaux.'],
   ['Loan bank', 'Banque de prêts', 'Borrow at your marketplace with 30% interest. Half of the available resource pays the debt each day.', 'Emprunte au marché avec 30 % d’intérêt. Chaque jour, la moitié de la ressource disponible rembourse la dette.'],
   ['Town improvements', 'Améliorations de ville', 'Invest in city halls, capitols and upgraded dwellings to raise income or weekly recruitment.', 'Investis dans les hôtels de ville, les capitoles et les logements améliorés pour augmenter les revenus ou le recrutement hebdomadaire.'],
+  ['First Aid II', 'Premiers secours II', 'First Aid summons extra tents that cast Cure as they heal. Expert tents cast Mass Cure.', 'Premiers secours invoque des tentes qui lancent Guérison en soignant. Au niveau expert, elles lancent Guérison de masse.'],
 ];
 
 export function createWogOptions({menu, command, onChange}) {

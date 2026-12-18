@@ -187,6 +187,7 @@ it('offers the adventure rules only when supported by the engine', () => {
     'Résurrection au sanctuaire',
     'Banque de prêts',
     'Améliorations de ville',
+    'Premiers secours II',
   ]
   localeSession.language = 'fr'
   for (const [offset, label] of labels.entries()) {

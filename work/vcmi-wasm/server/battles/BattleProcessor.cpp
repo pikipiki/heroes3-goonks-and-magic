@@ -13,6 +13,7 @@
 #include "../era/EraHenchmanRuntime.h"
 #include "../era/EraHenchmanPrompts.h"
 #include "../../lib/era/EraMithrilModel.h"
+#include "../../lib/era/EraFirstAidMagic.h"
 
 #include "BattleActionProcessor.h"
 #include "BattleFlowProcessor.h"
@@ -126,6 +127,22 @@ void BattleProcessor::startBattlePrepared(const CArmedInstance *army1, const CAr
 
 	const auto * battle = gameHandler->gameState().getBattle(battleID);
 	assert(battle);
+	if(era_compat::first_aid_magic::enabled(gameHandler->gameInfo()))
+		for(const auto * hero : heroes)
+		{
+			if(!hero || !era_compat::first_aid_magic::specialist(*hero))
+				continue;
+			const std::array<SpellID, 3> spells{SpellID::CURE, SpellID::ANIMATE_DEAD, SpellID::RESURRECTION};
+			const auto count = std::clamp<int>(hero->getSecSkillLevel(SecondarySkill::FIRST_AID), 1, spells.size());
+			for(int index = 0; index < count; ++index)
+			{
+				GiveBonus spell(GiveBonus::ETarget::OBJECT);
+				spell.id = hero->id;
+				spell.bonus = Bonus(BonusDuration::ONE_BATTLE, BonusType::SPELL, BonusSource::OTHER, 0,
+					BonusSourceID(spells[index]), BonusSubtypeID(spells[index]));
+				gameHandler->sendAndApply(spell);
+			}
+		}
 	
 	//add battle bonuses based from player state only when attacks neutral creatures
 	const auto * attackerInfo = gameHandler->gameInfo().getPlayerState(army1->getOwner(), false);

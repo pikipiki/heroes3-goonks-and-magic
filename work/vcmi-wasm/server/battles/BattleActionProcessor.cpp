@@ -8,7 +8,7 @@
  *
  */
 #include "StdInc.h"
-#include "../../lib/era/EraWarMachineUpgradeModel.h"
+#include "../../lib/era/EraFirstAidMagic.h"
 #include "../era/SourceCampaignProcessor.h"
 #include "../era/EraDragonFly241AdmissionRuntime.h"
 #include "../era/EraSourceExperienceRuntime.h"
@@ -723,10 +723,23 @@ bool BattleActionProcessor::doHealAction(const CBattleInfoCallback & battle, con
 	{
 		const auto * hero = battle.battleGetOwnerHero(stack);
 		using namespace era_compat::war_machine_upgrades;
-		if(isMachine(*stack, CreatureID::FIRST_AID_TENT) && canRestoreWithTent(hero))
+		const bool tent = isMachine(*stack, CreatureID::FIRST_AID_TENT);
+		const bool canRestore = tent && canRestoreWithTent(hero);
+		const auto rank = tent ? era_compat::first_aid_magic::rank(hero) : 0;
+		bool cured = false;
+		const auto * recipient = rank > 0 ? battle.battleGetStackByID(destStack->unitId()) : nullptr;
+		if(recipient && recipient->unitOwner() == stack->unitOwner()
+			&& (canRestore ? canHeal(*recipient) : recipient->canBeHealed()))
+		{
+			spells::BattleCast cure(&battle, stack, spells::Mode::SPELL_LIKE_ATTACK, SpellID(SpellID::CURE).toSpell());
+			cure.setSpellLevel(rank);
+			cure.setEffectPower(stack->getCount());
+			cured = cure.castIfPossible(gameHandler->spellcastEnvironment(), {battle::Destination(destStack, destStack->getPosition())});
+		}
+		if(canRestore)
 		{
 			if(destStack->unitOwner() != stack->unitOwner() || !canHeal(*destStack))
-				return false;
+				return cured;
 			auto healed = destStack->acquireState();
 			int64_t budget = usesUpgrade(hero, ArtifactID::FIRST_AID_TENT) ? tentBudget(*hero, stack->getCount())
 				: enhancedTentBudget(*hero, stack->getCount(), [&]
@@ -735,7 +748,7 @@ bool BattleActionProcessor::doHealAction(const CBattleInfoCallback & battle, con
 				});
 			const auto healing = healed->heal(budget, EHealLevel::RESURRECT, EHealPower::PERMANENT);
 			if(healing.healedHealthPoints <= 0)
-				return false;
+				return cured;
 			BattleUnitsChanged changes;
 			changes.battleID = battle.getBattle()->getBattleID();
 			auto & change = changes.changedStacks.emplace_back(destStack->unitId(), UnitChanges::EOperation::RESET_STATE);

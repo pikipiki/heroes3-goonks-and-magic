@@ -29,7 +29,7 @@
 #include "bonuses/Updaters.h"
 #include "../CStack.h"
 #include "../callback/IGameInfoCallback.h"
-#include "../era/EraWarMachineUpgradeModel.h"
+#include "../era/EraFirstAidMagic.h"
 #include "../era/EraWarMachineBalance.h"
 #include "../entities/artifact/CArtifact.h"
 #include "../entities/building/TownFortifications.h"
@@ -340,20 +340,24 @@ std::unique_ptr<BattleInfo> BattleInfo::setupBattle(IGameInfoCallback *cb, const
 	//Checks if hero has artifact and create appropriate stack
 	auto handleWarMachine = [&](BattleSide side, const ArtifactPosition & artslot, const BattleHex & hex)
 	{
-		const CArtifactInstance * warMachineArt = heroes[side]->getArt(artslot);
-
-		if(nullptr != warMachineArt && hex.isValid())
+		const auto & hero = *heroes[side];
+		const auto * warMachineArt = hero.getArt(artslot);
+		const int extra = artslot == ArtifactPosition::MACH3 && layout.tacticsAllowed
+			? era_compat::first_aid_magic::extraTents(*cb, hero) : 0;
+		const ArtifactID artifact = warMachineArt ? warMachineArt->getType()->getId()
+			: extra > 0 ? ArtifactID::FIRST_AID_TENT : ArtifactID::NONE;
+		if(artifact != ArtifactID::NONE && hex.isValid())
 		{
-			const auto artifact = warMachineArt->getType()->getId();
-			if(artifact != ArtifactID::CATAPULT && !era_compat::war_machine_upgrades::activeInBattle(*cb, *heroes[side], artifact))
+			if(artifact != ArtifactID::CATAPULT && !era_compat::war_machine_upgrades::activeInBattle(*cb, hero, artifact))
 				return;
-			CreatureID cre = warMachineArt->getType()->getWarMachine();
+			CreatureID cre = artifact.toArtifact()->getWarMachine();
 
 			if(cre != CreatureID::NONE)
 			{
-				currentBattle->generateNewStack(currentBattle->nextUnitId(), CStackBasicDescriptor(cre, 1), side, SlotID::WAR_MACHINES_SLOT, hex);
+				const int count = extra + (warMachineArt ? 1 : 0);
+				currentBattle->generateNewStack(currentBattle->nextUnitId(), CStackBasicDescriptor(cre, count), side, SlotID::WAR_MACHINES_SLOT, hex);
 				const auto machine = era_compat::war_machine_upgrades::machineForArtifact(artifact);
-				if(machine && era_compat::war_machine_upgrades::enabled(*cb))
+				if(machine && warMachineArt && era_compat::war_machine_upgrades::enabled(*cb))
 				{
 					const auto level = era_compat::war_machine_upgrades::level(*cb, *heroes[side], artifact);
 					const auto health = era_bridge::war_machine_upgrades::health(*machine, level);

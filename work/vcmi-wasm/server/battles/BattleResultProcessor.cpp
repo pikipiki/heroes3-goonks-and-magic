@@ -15,6 +15,7 @@
 #include "../../lib/era/EraMapRulesModel.h"
 #include "../../lib/era/EraWarMachineSkillRules.h"
 #include "BattleResultProcessor.h"
+#include "../../lib/era/EraFirstAidMagic.h"
 #include "../era/EraOblivionRuntime.h"
 #include "../era/EraHorn266Runtime.h"
 #include "battle/BattleInfo.h"
@@ -107,8 +108,15 @@ CasualtiesAfterBattle::CasualtiesAfterBattle(const CBattleInfoCallback & battle,
 			{
 				logGlobal->debug("War machine has been destroyed");
 				auto hero = dynamic_cast<const CGHeroInstance*> (army);
-				if (hero)
-					removedWarMachines.push_back (ArtifactLocation(hero->id, hero->getArtPos(warMachine, true)));
+				if(hero)
+				{
+					const auto slot = hero->getArtPos(warMachine, true);
+					const bool protectedTent = warMachine == ArtifactID::FIRST_AID_TENT
+						&& era_compat::first_aid_magic::enabled(*static_cast<const CArtifactSet &>(*hero).getCallback())
+						&& era_compat::first_aid_magic::specialist(*hero);
+					if(slot != ArtifactPosition::PRE_FIRST && !protectedTent)
+						removedWarMachines.emplace_back(hero->id, slot);
+				}
 				else
 					logGlobal->error("War machine in army without hero");
 			}
