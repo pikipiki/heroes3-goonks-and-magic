@@ -52,6 +52,8 @@ Le [lot Compagnon WoG](docs/typescript-migration/lots/SESSION-2026-12-17-compagn
 
 Le [relais de publication des quatre lots WoG et ERA](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) suit le moteur publié et les définitions d’animation des entrepôts importés.
 
+Le [diagnostic des options WoG](docs/typescript-migration/lots/SESSION-2026-12-19-inventaire-local.md#diagnostic-des-options-wog) permet de reproduire les acquittements successifs sur le moteur local.
+
 Le [relais du lot expérience et équipement des troupes](docs/typescript-migration/lots/P01-09.md#relais-du-8-décembre--expérience-et-équipement-des-troupes) consigne la compilation WebAssembly réussie, les contrôles Chromium et WebKit du paquet local et la référence visuelle retenue pour GitHub Pages.
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.
