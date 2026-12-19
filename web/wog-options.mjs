@@ -205,16 +205,21 @@ export function createWogOptions({menu, command, onChange}) {
     pending = null;
     error = message;
   }
-  function mount() {
-    form = createAccordion({parent:menu.querySelector('.lobby-extra-options'),className:'wog-options lobby-panel',markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
-    fields.length = 0;
-    for (let index = 0; index < rules.length; index++) {
+  function resizeFields(length) {
+    for (const field of fields.splice(length)) field.remove();
+    const container = form.querySelector('.wog-rules');
+    for (let index = fields.length; index < length; index++) {
       const field = document.createElement('fieldset');
       const values = index === mapRuleModeIndex ? mapRuleModeChoices : booleanChoices;
       renderMarkup(field, `<legend id="wog-rule-title-${index}"></legend><p class="lobby-help"></p>${radioChoicesMarkup({name:`wog-${index}`,labelledBy:`wog-rule-title-${index}`,className:"wog-rule-choices",choices:values.map(value=>({value,attributes:`data-wog-option="${index}"`}))})}`);
       fields.push(field);
-      form.querySelector('.wog-rules').append(field);
+      container.append(field);
+      language = null;
     }
+  }
+  function mount() {
+    form = createAccordion({parent:menu.querySelector('.lobby-extra-options'),className:'wog-options lobby-panel',markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
+    fields.length = 0;
     form.addEventListener('change', event => {
       const input = event.target.closest('input[data-wog-option]');
       if (!input || input.disabled || pending) return;
@@ -242,6 +247,7 @@ export function createWogOptions({menu, command, onChange}) {
       if (!visible) { if (form?.isConnected && !form.hidden) form.hidden = true; return; }
       if (!form?.isConnected) mount();
       if (form.hidden) form.hidden = false;
+      resizeFields(Math.min(state.wogOptions.length, rules.length));
       const feedbackChanged=form.getAttribute('aria-busy')!==String(!!pending);
       if(feedbackChanged)scrollAnchor.begin();
       const fr = getLanguage() === 'fr';
@@ -259,9 +265,7 @@ export function createWogOptions({menu, command, onChange}) {
         });
       }
       fields.forEach((field, index) => {
-        const supported = index < state.wogOptions.length;
-        if (field.hidden === supported) field.hidden = !supported;
-        const disabled = !supported || busy || !!pending || !state.lobbyReady;
+        const disabled = busy || !!pending || !state.lobbyReady;
         if (field.disabled !== disabled) field.disabled = disabled;
         for (const input of field.querySelectorAll('input')) {
           const checked = Number(input.value) === (pending?.index === index ? pending.value : state.wogOptions[index]);

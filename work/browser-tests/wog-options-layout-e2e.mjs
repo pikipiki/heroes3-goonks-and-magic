@@ -33,7 +33,7 @@ try {
   });
   await page.locator('.wog-options [data-ui-accordion-summary]').tap();await page.locator('.wog-options .MuiCollapse-entered').waitFor();
   assert.equal(await page.locator('.wog-options fieldset:visible').count(), 6, 'Published six-option engines retain their controls');
-  assert(await page.locator('input[data-wog-option="6"]').first().isDisabled());
+  assert.equal(await page.locator('input[data-wog-option="6"]').count(), 0);
   await page.evaluate(() => { testState.wogOptions.push(-1); sendState(); });
   assert.equal(await page.locator('.wog-options fieldset:visible').count(), 7, 'Seven-choice engines retain their controls');
   await page.evaluate(() => { testState.wogOptions.push(...Array(6).fill(-1)); sendState(); });

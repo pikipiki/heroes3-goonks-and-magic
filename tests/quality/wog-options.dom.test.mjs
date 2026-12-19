@@ -15,8 +15,7 @@ it('stays hidden until an editable lobby offers enough options', () => {
   expect(
     view.form().querySelector('[data-ui-accordion-label]').textContent,
   ).toBe('Options WoG')
-  expect(view.form().querySelectorAll('fieldset').length).toBeGreaterThan(6)
-  expect(view.form().querySelectorAll('fieldset')[6].hidden).toBe(true)
+  expect(view.form().querySelectorAll('fieldset')).toHaveLength(6)
   expect(view.form().querySelector('legend').textContent).toBe('Commanders')
   expect(view.input(0, 1).checked).toBe(true)
   expect(view.input(2, -1).checked).toBe(true)
@@ -30,7 +29,9 @@ it('stays hidden until an editable lobby offers enough options', () => {
   view.options.update(lobby())
   expect(view.form().hidden).toBe(false)
   const choices = Array(92).fill(-1)
+  const firstOption = view.input(0, 1)
   view.options.update(lobby(choices))
+  expect(view.input(0, 1)).toBe(firstOption)
   expect(
     view.input(81, 1).closest('fieldset').querySelector('legend').textContent,
   ).toBe('Depleting mines')
@@ -42,6 +43,10 @@ it('stays hidden until an editable lobby offers enough options', () => {
   view.options.observe(lobby(choices.with(73, 4)))
   view.options.update(lobby(choices.with(73, 4)))
   expect(view.input(73, 4).checked).toBe(true)
+  view.options.update(lobby())
+  expect(view.form().querySelectorAll('fieldset')).toHaveLength(6)
+  expect(view.input(0, 1)).toBe(firstOption)
+  expect(view.input(73, 4)).toBeNull()
 })
 
 it('applies a rule, waits for the engine and confirms it', () => {
@@ -113,7 +118,7 @@ it('offers the three machine skills independently in French and English', () => 
 it('offers the companion only when the engine supports that choice', () => {
   const view = mountOptions()
   view.options.update(lobby(Array(35).fill(-1)))
-  expect(view.input(35, 1).closest('fieldset').hidden).toBe(true)
+  expect(view.input(35, 1)).toBeNull()
   view.options.update(lobby(Array(36).fill(-1)))
   expect(
     view.input(35, 1).closest('fieldset').querySelector('legend').textContent,
@@ -132,10 +137,10 @@ it('offers the companion only when the engine supports that choice', () => {
 it('offers spell training separately from Advanced Classes promotions', () => {
   const view = mountOptions()
   view.options.update(lobby(Array(72).fill(-1)))
-  const option = view.input(72, 1)
-  expect(option.closest('fieldset').hidden).toBe(true)
+  expect(view.input(72, 1)).toBeNull()
   localeSession.language = 'fr'
   view.options.update(lobby(Array(73).fill(-1)))
+  const option = view.input(72, 1)
   expect(option.closest('fieldset').hidden).toBe(false)
   expect(option.closest('fieldset').querySelector('legend').textContent).toBe(
     'Entraînement des sorts',
@@ -149,7 +154,7 @@ it('offers spell training separately from Advanced Classes promotions', () => {
 it('offers purchasable machine levels as an independent engine option', () => {
   const view = mountOptions()
   view.options.update(lobby(Array(36).fill(-1)))
-  expect(view.input(36, 1).closest('fieldset').hidden).toBe(true)
+  expect(view.input(36, 1)).toBeNull()
   localeSession.language = 'fr'
   view.options.update(lobby(Array(37).fill(-1)))
   const option = view.input(36, 1)
@@ -183,11 +188,9 @@ it('offers the adventure rules only when supported by the engine', () => {
   for (const [offset, label] of labels.entries()) {
     const index = 37 + offset
     view.options.update(lobby(Array(index).fill(-1)))
-    const option = view.input(index, 1)
-    const field = option.closest('fieldset')
-    expect(field.hidden).toBe(true)
+    expect(view.input(index, 1)).toBeNull()
     view.options.update(lobby(Array(index + 1).fill(-1)))
-    expect(field.hidden).toBe(false)
+    const field = view.input(index, 1).closest('fieldset')
     expect(field.querySelector('legend').textContent).toBe(label)
     view.choose(index, 1)
     expect(view.command).toHaveBeenLastCalledWith(109, index, 1)
@@ -251,7 +254,7 @@ it('offers the enhanced secondary skills separately in English and French', () =
   ]
 
   view.options.update(lobby(Array(60).fill(-1)))
-  expect(view.input(60, 1).closest('fieldset').hidden).toBe(true)
+  expect(view.input(60, 1)).toBeNull()
   for (const [language, column] of [
     ['en', 0],
     ['fr', 1],
