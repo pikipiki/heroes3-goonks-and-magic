@@ -2,6 +2,9 @@ import importlib.util, io, json, zipfile, sys
 
 with zipfile.ZipFile('maps/000-Goonk.vmap') as source:
  entries = {name: source.read(name) for name in source.namelist()}
+header = json.loads(entries['header.json'])
+header['name'] = '000 - WoG Classic Validation'
+entries['header.json'] = json.dumps(header).encode()
 terrain = json.loads(entries['surface_terrain.json'])
 for row in terrain:
  row[21:23] = ['rc0_', 'rc0_']

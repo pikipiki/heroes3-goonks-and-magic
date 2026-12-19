@@ -106,8 +106,10 @@ export async function reloadAtDay(page, command, day, save) {
   })
   const { index } = await selection.jsonValue()
   await selection.dispose()
-  await command(page, 27, index)
-  await command(page, 22)
+  await page
+    .locator('#mobile-map-select')
+    .selectOption(String(index), { force: true })
+  await page.locator('.lobby-footer [data-ui="begin"]').click()
   await page.waitForFunction(
     (expectedDay) =>
       goonkMobileState.mode === 'map' &&
@@ -178,9 +180,12 @@ export async function finishBattle(page, command, expectedNotice = '') {
   throw new Error('Battle rewards did not settle')
 }
 
-export function waitForMap(page) {
+export function waitForMap(page, timeout) {
   return page.waitForFunction(
-    () => goonkMobileState.mode === 'map' && goonkMobileState.turn,
+    () =>
+      window.goonkMobileState?.mode === 'map' && window.goonkMobileState.turn,
+    null,
+    { timeout },
   )
 }
 

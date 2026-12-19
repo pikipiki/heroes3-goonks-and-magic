@@ -84,7 +84,9 @@ async function start(page, language, variant) {
         new Uint8Array(bytes),
       ),
     {
-      filename: warehouseImport ? warehouseH3mFile : '001-Goonks.vmap',
+      filename: warehouseImport
+        ? warehouseH3mFile
+        : 'WoG-Classic-Validation.vmap',
       bytes: [
         ...(warehouseImport
           ? warehouseH3mFixture()
@@ -96,26 +98,25 @@ async function start(page, language, variant) {
   await page.waitForFunction(
     () => goonkMobileState.mode === 'lobby' && goonkMobileState.lobbyReady,
   )
-  if (warehouseImport) {
-    const map = await page.waitForFunction(
-      (title) => goonkMobileState.maps?.find(({ name }) => name === title),
-      warehouseH3mTitle,
-    )
-    const { index } = await map.jsonValue()
-    await map.dispose()
-    await page
-      .locator('#mobile-map-select')
-      .selectOption(String(index), { force: true })
-    await page.waitForFunction(
-      (title) => goonkMobileState.selectedMap?.includes(title),
-      warehouseH3mTitle,
-    )
-  } else {
-    await command(page, 21)
-    await page.waitForFunction(() =>
-      goonkMobileState.selectedMap?.startsWith('000'),
-    )
-  }
+  const map = await page.waitForFunction(
+    (title) =>
+      goonkMobileState.maps?.find(({ name }) =>
+        title ? name === title : name.startsWith('000 - WoG '),
+      ),
+    warehouseImport ? warehouseH3mTitle : null,
+  )
+  const { index, name } = await map.jsonValue()
+  await map.dispose()
+  await page.waitForFunction(
+    () => document.querySelector('#mobile-map-select')?.disabled === false,
+  )
+  await page
+    .locator('#mobile-map-select')
+    .selectOption(String(index), { force: true })
+  await page.waitForFunction(
+    (title) => goonkMobileState.selectedMap === title,
+    name,
+  )
   if (variant === 'team-ai') {
     await command(page, 25, 4)
     await page.waitForFunction(() => goonkMobileState.difficulty === 4)
@@ -132,9 +133,9 @@ async function start(page, language, variant) {
       option,
     )
   }
-  await command(page, 22)
+  await page.locator('.lobby-footer [data-ui="begin"]').click()
   if (warehouseImport) await acknowledgeWarehouseIntroduction(page)
-  await waitForMap(page)
+  await waitForMap(page, startupTimeout)
 }
 
 async function acknowledgeWarehouseIntroduction(page) {
@@ -212,6 +213,11 @@ for (const suite of selected) {
   page.setDefaultTimeout(30_000)
   const errors = []
   const requestFailures = []
+  const navigations = []
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) navigations.push(frame.url())
+  })
+  page.on('crash', () => errors.push('Browser page crashed'))
   page.on('requestfailed', (request) => {
     const url = new URL(request.url())
     requestFailures.push([url.pathname, request.failure()?.errorText])
@@ -269,11 +275,12 @@ for (const suite of selected) {
       await page
         .evaluate(() => ({
           mode: window.goonkMobileState?.mode,
+          startupError: window.goonkEngineStartupError,
           recovery: window.goonkSessionRecovery,
           started: !!window.Module?.calledRun,
           dialog: window.goonkMobileState?.dialogPresentation,
           battle:
-            goonkMobileState?.mode === 'battle'
+            window.goonkMobileState?.mode === 'battle'
               ? {
                   active: goonkMobileState.activeUnit?.key,
                   canAct: goonkMobileState.canAct,
@@ -286,9 +293,10 @@ for (const suite of selected) {
               : undefined,
           visible: document.body.innerText.trim().slice(0, 360),
         }))
-        .catch(() => undefined),
+        .catch((cause) => ({ evaluationError: String(cause) })),
       errors.slice(-12),
       requestFailures.slice(-12),
+      navigations.slice(-6),
     )
   } finally {
     await browser.close()
