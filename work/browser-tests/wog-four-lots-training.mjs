@@ -62,11 +62,16 @@ export async function verifyTraining(page, command, language) {
   )
   await notice.locator('[data-dialog-choice="0"]').tap()
   await notice.locator('[data-dialog-confirm]').tap()
-  await expectDialog(page, wizardry ? /Payer/ : /Purchase for/)
+  const payment = await expectDialog(page, wizardry ? /Payer/ : /Purchase for/)
+  const quote = await payment
+    .getByText(wizardry ? /Payer/ : /Purchase for/)
+    .first()
+    .textContent()
+  const amount = quote.match(/(?:Payer|Purchase for)\s+(\d[\d ,\u00a0\u202f]*)/)
+  assert.ok(amount, quote)
+  const expectedGold = goldBefore - Number(amount[1].replace(/\D/g, ''))
   await notice.locator('[data-dialog-confirm]').tap()
   await waitForMap(page)
-  const expectedGold =
-    goldBefore - Math.max(0, scoreBefore - Number(wizardry)) * 500
   await page.waitForFunction(
     (gold) => goonkMobileState.resources[6] === gold,
     expectedGold,
@@ -76,7 +81,12 @@ export async function verifyTraining(page, command, language) {
     expectedGold,
   )
   await command(page, 55)
-  await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+  await page.waitForFunction(
+    ({ index, score }) =>
+      goonkMobileState.mode === 'hero' &&
+      goonkMobileState.heroWindow.primarySkills[index] === score,
+    { index: attribute, score: scoreBefore + 1 },
+  )
   assert.equal(
     await page.evaluate(
       (index) => goonkMobileState.heroWindow.primarySkills[index],

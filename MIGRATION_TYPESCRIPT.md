@@ -52,7 +52,7 @@ Le [lot Compagnon WoG](docs/typescript-migration/lots/SESSION-2026-12-17-compagn
 
 Le [relais de publication des quatre lots WoG et ERA](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) suit le moteur publié et les définitions d’animation des entrepôts importés.
 
-Le [relais des contrôles du paquet WoG](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) consigne la revalidation du test de mise en page utilisé par les preuves historiques.
+Le [relais des contrôles du paquet WoG](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) consigne la revalidation du test de mise en page et les contrôles des achats et rapports d’espionnage.
 
 Le [diagnostic des options WoG](docs/typescript-migration/lots/SESSION-2026-12-19-inventaire-local.md#diagnostic-des-options-wog) permet de reproduire les acquittements successifs sur le moteur local.
 

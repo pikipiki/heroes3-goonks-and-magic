@@ -60,10 +60,12 @@ async function report(page, command) {
   await choose(page, /Get a status report/, 1)
   await expectDialog(page, /Intelligence report for Watchkeep/)
   const labels = new Set()
+  let awaitingSpells = false
   for (let count = 0; count < 10; ++count) {
-    const snapshot = await page.waitForFunction(() => {
+    const snapshot = await page.waitForFunction((morePages) => {
       const state = goonkMobileState
-      if (state.mode === 'hero') return { finished: true }
+      if (state.mode === 'map' && state.turn) return { finished: true }
+      if (state.mode === 'hero' && !morePages) return { closeHero: true }
       return (
         state.dialogPresentation && {
           token: state.windowToken,
@@ -71,16 +73,22 @@ async function report(page, command) {
           choices: state.dialogPresentation.choices ?? [],
         }
       )
-    })
+    }, awaitingSpells)
     const result = await snapshot.jsonValue()
     await snapshot.dispose()
-    if (result.finished) {
-      await returnToMap(page, command)
-      return [...labels]
+    if (result.finished) return [...labels]
+    if (result.closeHero) {
+      await command(page, 63)
+      await page.waitForFunction(() => goonkMobileState.mode !== 'hero')
+      continue
     }
     assert.match(result.text, /Intelligence report for Watchkeep/)
     for (const label of result.text.split('\n').slice(1)) labels.add(label)
     for (const { label } of result.choices) labels.add(label)
+    awaitingSpells =
+      result.text.includes('Mage Guild') &&
+      result.choices.length === 8 &&
+      result.choices.every(({ label }) => /^\d/.test(label))
     await confirm(page.locator('.dialog-presentation:visible'))
     await page.waitForFunction(
       (token) => goonkMobileState.windowToken !== token,
