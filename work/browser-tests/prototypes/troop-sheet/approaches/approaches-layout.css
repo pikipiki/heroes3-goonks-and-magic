@@ -1,0 +1,115 @@
+@layer ui-composition {
+  @media (min-width: 360px) {
+    .troop-approach__facts .ui-stat-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 520px), (min-width: 850px) {
+    .troop-approach--portrait,
+    .troop-approach--compare {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      grid-template-areas: 'art header' 'art workspace';
+    }
+
+    .troop-approach--compare {
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr);
+    }
+
+    .troop-approach .ui-screen-header {
+      padding: var(--ui-space-1) var(--ui-space-2);
+    }
+
+    .troop-approach h2 {
+      font: var(--ui-font-title-compact);
+    }
+
+    .troop-approach:is(.troop-approach--portrait, .troop-approach--compare)
+      .ui-screen-header {
+      grid-area: header;
+    }
+
+    .troop-approach:is(.troop-approach--portrait, .troop-approach--compare)
+      :is(
+        .troop-approach__workspace,
+        .troop-approach__portrait,
+        .troop-approach__studio
+      ) {
+      display: contents;
+    }
+
+    .troop-approach:is(.troop-approach--portrait, .troop-approach--compare)
+      .troop-approach__art {
+      grid-area: art;
+      height: auto;
+      border-width: 0 1px 0 0;
+    }
+
+    .troop-approach__reading,
+    .troop-approach__studio-panel {
+      grid-area: workspace;
+      padding: var(--ui-space-2);
+    }
+
+    .troop-approach--codex {
+      grid-template-columns: minmax(7rem, 0.24fr) minmax(0, 1fr);
+      grid-template-areas: 'menu header' 'menu chapter';
+    }
+
+    .troop-approach--codex .ui-screen-header {
+      grid-area: header;
+    }
+
+    .troop-approach--codex .troop-approach__workspace,
+    .troop-approach__codex {
+      display: contents;
+    }
+
+    .troop-approach__codex .MuiTabs-root {
+      grid-area: menu;
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--ui-outline);
+    }
+
+    .troop-approach__chapter {
+      grid-area: chapter;
+    }
+
+    .troop-approach__profile {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .troop-approach__profile .ui-stat-grid {
+      grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 760px), (min-width: 1050px) {
+    .troop-approach__duet {
+      grid-template-columns: minmax(15rem, 1fr) minmax(0, 1fr);
+    }
+
+    .troop-approach__journey {
+      grid-template-columns: minmax(9rem, 0.45fr) minmax(0, 1fr);
+    }
+
+    .troop-approach__journey .troop-approach__xp {
+      grid-column: 1 / -1;
+    }
+
+    .troop-approach__journey .troop-approach__duet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 1050px) and (min-height: 650px) {
+    .troop-lab {
+      max-height: 43rem;
+      margin-block-start: var(--ui-space-4);
+    }
+
+    .troop-approach__radar {
+      height: 14rem;
+    }
+  }
+}

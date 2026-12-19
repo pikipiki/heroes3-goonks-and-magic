@@ -1,0 +1,234 @@
+.observatory {
+  max-width: 1160px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(12px, 2.4vw, 32px);
+}
+
+.observatory,
+.observatory__experience {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.observatory__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block-end: 12px;
+}
+
+.observatory__content {
+  display: grid;
+  grid-template-areas: 'portrait stats' 'abilities abilities' 'experience experience';
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.observatory__portrait.MuiCard-root {
+  position: relative;
+  grid-area: portrait;
+  container-type: size;
+  min-height: 180px;
+  margin: 0;
+  isolation: isolate;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, #bcb3ff18 39px 40px),
+    repeating-linear-gradient(0deg, transparent 0 39px, #bcb3ff18 39px 40px),
+    radial-gradient(ellipse at 50% 49%, #6655b7 0%, #382a79 42%, #221b3e 83%);
+}
+
+.observatory__portrait::before {
+  position: absolute;
+  inset: 9% auto auto 50%;
+  z-index: -1;
+  width: min(65cqw, 82cqh);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border: 1px solid #d5ccff55;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 16px #cec2ff13,
+    0 0 0 32px #cec2ff0d;
+  content: '';
+}
+
+.observatory__portrait .MuiCardMedia-root {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(474cqw, 420cqh);
+  max-width: none;
+  height: auto;
+  transform: translate(-45.06%, -52.38%);
+  filter: drop-shadow(0 10px 12px #160f2799);
+}
+
+.observatory__portrait .observatory__portrait-label {
+  position: absolute;
+  inset: auto auto 8px 8px;
+  max-width: calc(100% - 16px);
+  color: #fff;
+  background: #261b48;
+  border: 1px solid #b0a2e8;
+}
+
+.observatory__content > .observatory__stats {
+  grid-area: stats;
+}
+
+.observatory__abilities {
+  grid-area: abilities;
+}
+
+.observatory__experience-trigger.MuiButton-root {
+  grid-area: experience;
+  justify-self: start;
+}
+
+.observatory__content > .MuiCard-root:not(.observatory__portrait),
+.observatory__experience .MuiCard-root {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #dedfed;
+}
+
+.observatory__content .MuiCardContent-root,
+.observatory__experience .MuiCardContent-root {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.observatory__ability {
+  padding: 8px 12px;
+  border-inline-start: 2px solid #887ad5;
+  background: #f1eefd;
+}
+
+.observatory__experience.MuiDialogContent-root,
+.observatory__comparison {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.observatory__xp-heading,
+.observatory__dock-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.observatory__radar {
+  min-width: 0;
+  height: 180px;
+}
+
+.observatory__legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.observatory__legend span::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  content: '';
+}
+
+.observatory__stats .MuiTableCell-root {
+  padding: 5px 0;
+  white-space: normal;
+}
+
+.observatory__stats .MuiTableCell-root:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.observatory__stats .MuiTableCell-head {
+  color: #575a72;
+}
+
+.observatory__stats .observatory__stat-change {
+  color: #256e52;
+  font-weight: 650;
+}
+
+.observatory__dock.MuiPaper-root {
+  display: grid;
+  min-width: 0;
+  padding: 10px 14px;
+  background: #ebe8fc;
+  border: 1px solid #d2ccef;
+}
+
+.observatory__dock .MuiSlider-root {
+  justify-self: center;
+  width: calc(100% - 24px);
+  margin-block: -3px 4px;
+}
+
+.observatory__dock .MuiSlider-markLabel {
+  top: 37px;
+}
+
+.observatory__rank-feedback {
+  padding-block-start: 4px;
+  color: #4b426e;
+}
+
+@media (min-width: 650px), (orientation: landscape) and (min-width: 540px) {
+  .observatory__content {
+    grid-template-areas: 'portrait stats' 'portrait abilities' 'portrait experience';
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  }
+
+  .observatory__comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 450px) {
+  .observatory__content {
+    grid-template-areas: 'portrait stats abilities' 'portrait stats experience';
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+}
+
+@media (min-width: 850px) and (min-height: 580px) {
+  .observatory {
+    padding-block-start: clamp(24px, 8vh, 68px);
+  }
+
+  .observatory__content {
+    gap: 16px;
+  }
+
+  .observatory__portrait.MuiCard-root {
+    min-height: 380px;
+  }
+
+  .observatory__content .MuiCardContent-root,
+  .observatory__experience .MuiCardContent-root {
+    padding: 18px 22px;
+  }
+
+  .observatory__stats .MuiTableCell-root {
+    padding-block: 8px;
+  }
+
+  .observatory__radar {
+    height: 220px;
+  }
+}

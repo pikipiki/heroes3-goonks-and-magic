@@ -1,0 +1,347 @@
+@layer ui-composition {
+  body {
+    min-width: 0;
+    margin: 0;
+    padding: var(--ui-space-2);
+    background: #100e0b;
+    color: var(--ui-on-surface);
+    font: var(--ui-font-body-medium);
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .troop-lab {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--ui-space-2);
+    max-width: 71rem;
+    height: calc(100dvh - 2 * var(--ui-space-2));
+    max-height: 53rem;
+    margin-inline: auto;
+  }
+
+  .troop-approach__tabs {
+    min-width: 0;
+    background: var(--ui-surface-container);
+  }
+
+  .troop-approach__tabs .MuiTab-root {
+    min-width: 0;
+    min-height: var(--ui-touch);
+    font-weight: 400;
+  }
+
+  .troop-approach__tabs .Mui-selected {
+    color: var(--ui-primary);
+    background: var(--ui-surface-high);
+  }
+
+  .troop-approach {
+    --approach-surface: #211b14;
+    --approach-accent: #693019;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--ui-outline);
+    background: var(--approach-surface);
+    box-shadow: 0 12px 26px #0005;
+  }
+
+  .troop-approach--compare {
+    --approach-surface: #172019;
+    --approach-accent: #294a35;
+  }
+
+  .troop-approach--codex {
+    --approach-surface: #1c2329;
+    --approach-accent: #343e51;
+  }
+
+  .troop-approach .ui-screen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-3);
+    background: linear-gradient(
+      110deg,
+      var(--approach-accent),
+      var(--approach-surface)
+    );
+    border-block-end: 1px solid var(--ui-outline);
+  }
+
+  .troop-approach [data-lab-close] {
+    flex: none;
+    min-width: var(--ui-touch);
+    min-height: var(--ui-touch);
+    border: 1px solid var(--ui-outline);
+    border-radius: var(--ui-radius-control);
+  }
+
+  .troop-approach :is(h2, h3, h4, p, figure) {
+    margin: 0;
+  }
+
+  .troop-approach h2 {
+    font: var(--ui-font-title);
+  }
+
+  .troop-approach h3 {
+    font: var(--ui-font-title-compact);
+  }
+
+  .troop-approach h4,
+  .troop-approach label,
+  .troop-approach figcaption {
+    font: var(--ui-font-label);
+    color: var(--ui-primary);
+  }
+
+  .troop-approach__workspace,
+  .troop-approach__chapter,
+  .troop-approach__studio-panel,
+  .troop-approach__reading {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-outline) transparent;
+  }
+
+  .troop-approach :focus-visible {
+    outline: 1px solid var(--ui-focus);
+    outline-offset: -2px;
+  }
+
+  .troop-approach__art {
+    position: relative;
+    container-type: size;
+    height: clamp(12rem, 58vw, 17rem);
+    overflow: clip;
+    border: 1px solid var(--ui-outline);
+    background: radial-gradient(
+      ellipse at 48% 65%,
+      var(--approach-accent),
+      var(--approach-surface) 73%
+    );
+  }
+
+  .troop-approach__art img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: min(474cqw, 439cqh);
+    max-width: none;
+    height: auto;
+    transform: translate(-45.06%, -52.38%);
+  }
+
+  .troop-approach__portrait,
+  .troop-approach__reading,
+  .troop-approach__studio,
+  .troop-approach__compare,
+  .troop-approach__profile,
+  .troop-approach__journey,
+  .troop-approach__story {
+    display: grid;
+    align-content: start;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-2);
+  }
+
+  .troop-approach__facts,
+  .troop-approach__xp,
+  .troop-approach__forces,
+  .troop-approach__slider,
+  .troop-approach__milestones {
+    min-width: 0;
+    padding: var(--ui-space-2);
+    background: color-mix(
+      in srgb,
+      var(--approach-accent) 15%,
+      var(--ui-surface)
+    );
+  }
+
+  .troop-approach__facts .ui-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    gap: var(--ui-space-1);
+    margin-block: var(--ui-space-2) 0;
+  }
+
+  .troop-approach__facts .ui-stat-grid > div {
+    height: auto;
+    padding: var(--ui-space-1);
+    border-radius: var(--ui-radius-control);
+  }
+
+  .troop-approach__facts dd {
+    margin: 0;
+    color: var(--ui-primary);
+  }
+
+  .troop-approach__xp,
+  .troop-approach__slider,
+  .troop-approach__result {
+    display: grid;
+    align-content: start;
+    gap: var(--ui-space-1);
+  }
+
+  .troop-approach__line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--ui-space-1);
+  }
+
+  .troop-approach__xp strong,
+  .troop-approach__result h4,
+  .troop-approach__legend [data-preview-legend] {
+    color: var(--ui-success);
+  }
+
+  .troop-approach__rank-label,
+  .troop-approach__legend {
+    font: var(--ui-font-label);
+    color: var(--ui-primary);
+  }
+
+  .troop-approach__xp .MuiLinearProgress-root {
+    height: var(--ui-space-1);
+    border: 0;
+    background: var(--ui-surface-high);
+  }
+
+  .troop-approach__xp .MuiLinearProgress-bar {
+    background: var(--ui-success);
+    transition: none;
+  }
+
+  .troop-approach__duet {
+    display: grid;
+    gap: var(--ui-space-2);
+    min-width: 0;
+  }
+
+  .troop-approach__radar {
+    max-width: 32rem;
+    height: 11rem;
+    margin-inline: auto;
+  }
+
+  .troop-approach__legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    min-height: 1lh;
+  }
+
+  .troop-approach__slider .MuiSlider-root {
+    justify-self: center;
+    width: calc(100% - var(--ui-space-2));
+    touch-action: pan-y;
+  }
+
+  .troop-approach__result {
+    padding: var(--ui-space-2);
+    border-inline-start: 1px solid var(--ui-success);
+    background: var(--approach-surface);
+  }
+
+  .troop-approach__disclosure {
+    margin: 0;
+    background: color-mix(
+      in srgb,
+      var(--approach-accent) 20%,
+      var(--ui-surface)
+    );
+    border: 1px solid var(--ui-outline);
+  }
+
+  .troop-approach__disclosure [data-ui-accordion-summary],
+  .troop-approach .ui-action-dock button,
+  .troop-approach__milestones button {
+    min-height: var(--ui-touch);
+    font-weight: 400;
+  }
+
+  .troop-approach__studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .troop-approach__studio .troop-approach__art {
+    height: 8rem;
+  }
+
+  .troop-approach__compare,
+  .troop-approach__reading {
+    padding: 0;
+  }
+
+  .troop-approach__codex {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .troop-approach__codex .MuiTabs-root {
+    border-block-end: 1px solid var(--ui-outline);
+  }
+
+  .troop-approach__profile .troop-approach__art {
+    height: clamp(13rem, 62vw, 19rem);
+  }
+
+  .troop-approach__milestones ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--ui-space-1);
+    padding: 0;
+    margin-block: var(--ui-space-2) 0;
+    list-style: none;
+  }
+
+  .troop-approach__milestones button {
+    width: 100%;
+    justify-content: flex-start;
+    color: var(--ui-on-surface);
+    text-align: start;
+  }
+
+  .troop-approach__milestones [aria-pressed='true'] {
+    color: var(--ui-success);
+    background: var(--ui-surface-high);
+  }
+
+  .troop-approach .troop-sheet__description,
+  .troop-approach .troop-sheet__description section {
+    display: grid;
+    gap: var(--ui-space-2);
+  }
+
+  .troop-approach .troop-sheet__description {
+    max-width: 64ch;
+    margin-inline: auto;
+    padding: var(--ui-space-3);
+    font: var(--ui-font-body);
+  }
+
+  .troop-approach .troop-sheet__ability {
+    padding: var(--ui-space-2);
+    border: 1px solid var(--ui-outline);
+    background: var(--ui-surface);
+  }
+
+  .troop-approach__closed {
+    display: grid;
+    height: 100%;
+    place-items: center;
+  }
+}
