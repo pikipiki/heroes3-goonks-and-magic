@@ -1,0 +1,45 @@
+{
+	"basepath": "warehouses/avwrhsmc/",
+	"images": [
+		{
+			"group": 0,
+			"frame": 0,
+			"file": "0.png"
+		},
+		{
+			"group": 0,
+			"frame": 1,
+			"file": "1.png"
+		},
+		{
+			"group": 0,
+			"frame": 2,
+			"file": "2.png"
+		},
+		{
+			"group": 0,
+			"frame": 3,
+			"file": "3.png"
+		},
+		{
+			"group": 0,
+			"frame": 4,
+			"file": "4.png"
+		},
+		{
+			"group": 0,
+			"frame": 5,
+			"file": "5.png"
+		},
+		{
+			"group": 0,
+			"frame": 6,
+			"file": "6.png"
+		},
+		{
+			"group": 0,
+			"frame": 7,
+			"file": "7.png"
+		}
+	]
+}

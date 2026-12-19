@@ -46,6 +46,8 @@ Le [lot des trois compétences WoG liées aux machines de guerre](docs/typescrip
 | Porte avant migration | G0, G1 et G3 qualifiées. Le seuil des ponts navigateur passe sous Linux. G2, G4 et G5 à clôturer. Le dernier inventaire mesure **100 % des lignes, des instructions, des fonctions et des branches** sur 173 sources frontend actives, dont quatre façades. Les **248 modules qualifiés** sont à 100 % sur les quatre mesures. `8515e848` mesurait **19 096/19 096 branches**. Le correctif CI, sans les lots locaux, mesure **19 156/19 156 branches** et **1 430 tests**. G5 suit uniquement GitHub Pages |
 | Backend | B00 qualifié à `ea25acd`. **101 tests** réussis sous Node 22. C8 confirme **100 %** par fichier sur les quatre mesures, dont **1 250/1 250 branches**. Le seuil passe aussi dans la [CI Linux du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125). Le refactoring DDD suit la clôture de toutes les portes |
 
+Le [relais de publication des quatre lots WoG et ERA](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) suit le moteur publié et les définitions d’animation des entrepôts importés.
+
 Le [relais du lot expérience et équipement des troupes](docs/typescript-migration/lots/P01-09.md#relais-du-8-décembre--expérience-et-équipement-des-troupes) consigne la compilation WebAssembly réussie, les contrôles Chromium et WebKit du paquet local et la référence visuelle retenue pour GitHub Pages.
 
 Le statut de publication du dernier commit se lit dans GitHub Actions : un push ne prouve pas qu’un déploiement a réussi. Le relais indique ce qui a réellement été exécuté et distingue les résultats historiques des validations courantes.

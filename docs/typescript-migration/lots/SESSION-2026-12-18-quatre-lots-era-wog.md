@@ -294,3 +294,11 @@ La comparaison `93524` est terminée. Les 72 paires du lobby, de la fiche Compé
 À 10 h 26, le test du clic secondaire a été placé dans `mobile-map-gesture-owner.dom.test.mjs` pour respecter la taille autorisée des fichiers. Les deux suites de gestes rejouées passent (16 tests), ainsi que le véritable pré-commit sur l’index du dépôt. Le reste des sources et du paquet est identique. Le vérificateur de publication est préparé pour comparer le manifeste et les octets WebAssembly publics à l’empreinte du moteur testé.
 
 La couverture `13427` exécute les 1 537 tests dans 332 fichiers avec succès. Une branche de restauration du focus restait à zéro dans la fiche du héros. Le test force désormais un nouveau rendu en changeant la langue et vérifie que le focus est restauré sur le bouton de destruction ou de réserve correspondant. Le relevé ciblé confirme un passage dans les deux branches de la ligne 304. Les métriques de l’application ne sont pas modifiées. La suite intégrale relancée à deux workers est la session `80928`. Le garde DOM/CSS passe sur le checkout.
+
+## Publication groupée
+
+Le rejeu `80928` valide les 1 536 tests et la couverture à 100 % sur les quatre mesures pour 256 fichiers. Le contrôle DOM/CSS passe et le crochet post-commit a reconstruit le graphe. Le commit local puis distant `3e8f0cf4` contient les 179 chemins du lot. L’empreinte extraite du moteur dans le commit est `c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061`.
+
+Un seul push a envoyé les quatre lots sur `origin/main`. Le [run Pages 50471238184](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50471238184) a démarré. La session `19305` suit ce run, puis vérifie le manifeste et les octets du moteur public après succès. Sorties dans `/tmp/goonk-four-pages-50471238184.log` et `/tmp/goonk-four-pages-public-engine.log`.
+
+L’inventaire après le premier push a repéré huit définitions JSON d’animation restées hors du commit. Le paquet testé localement les contenait. Le correctif les ajoute telles quelles. La vérification statique confirme que chaque définition est celle du modèle configuré et que les 51 images qu’elles référencent sont suivies dans Git. Le moteur et les récompenses sont identiques au paquet vérifié. Le run en cours concerne encore le commit initial.

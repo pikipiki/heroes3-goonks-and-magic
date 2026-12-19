@@ -1,0 +1,65 @@
+{
+	"basepath": "warehouses/avwrhssf/",
+	"images": [
+		{
+			"group": 0,
+			"frame": 0,
+			"file": "0.png"
+		},
+		{
+			"group": 0,
+			"frame": 1,
+			"file": "1.png"
+		},
+		{
+			"group": 0,
+			"frame": 2,
+			"file": "2.png"
+		},
+		{
+			"group": 0,
+			"frame": 3,
+			"file": "3.png"
+		},
+		{
+			"group": 0,
+			"frame": 4,
+			"file": "4.png"
+		},
+		{
+			"group": 0,
+			"frame": 5,
+			"file": "5.png"
+		},
+		{
+			"group": 0,
+			"frame": 6,
+			"file": "6.png"
+		},
+		{
+			"group": 0,
+			"frame": 7,
+			"file": "7.png"
+		},
+		{
+			"group": 0,
+			"frame": 8,
+			"file": "8.png"
+		},
+		{
+			"group": 0,
+			"frame": 9,
+			"file": "9.png"
+		},
+		{
+			"group": 0,
+			"frame": 10,
+			"file": "10.png"
+		},
+		{
+			"group": 0,
+			"frame": 11,
+			"file": "11.png"
+		}
+	]
+}
