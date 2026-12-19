@@ -18,6 +18,9 @@
 #include "era/SourceCampaignProcessor.h"
 #include "era/EraHenchmanRuntime.h"
 #include "era/EraMithrilRuntime.h"
+#include "era/EraSorceryRemoteRuntime.h"
+#include "era/EraEspionageRuntime.h"
+#include "era/EraNeutralResourceRuntime.h"
 #include "IGameServer.h"
 #include "battles/BattleProcessor.h"
 #include "processors/HeroPoolProcessor.h"
@@ -72,6 +75,32 @@ void ApplyGhNetPackVisitor::visitMithrilAction(MithrilAction & pack)
     gh.throwIfWrongPlayer(connection,&pack);
     gh.throwIfPlayerNotActive(connection,&pack);
     result=era_compat::mithril::action(gh,pack);
+}
+
+void ApplyGhNetPackVisitor::visitSorceryRemoteVisit(SorceryRemoteVisit & pack)
+{
+	gh.throwIfWrongOwner(connection, &pack, pack.hero);
+	gh.throwIfPlayerNotActive(connection, &pack);
+	const auto * owner = gh.gameInfo().getPlayerState(pack.player, false);
+	result = owner && era_compat::sorcery_remote::tryVisit(gh, pack.player, pack.hero, pack.object, owner->isHuman());
+}
+
+void ApplyGhNetPackVisitor::visitEspionageOrders(EspionageOrders & pack)
+{
+	gh.throwIfWrongOwner(connection, &pack, pack.hero);
+	gh.throwIfPlayerNotActive(connection, &pack);
+	result = era_compat::espionage::open(gh, {pack.hero, pack.player});
+}
+
+void ApplyGhNetPackVisitor::visitResetNeutralLootPrompts(ResetNeutralLootPrompts & pack)
+{
+	gh.throwIfWrongPlayer(connection, &pack);
+	gh.throwIfPlayerNotActive(connection, &pack);
+	const auto & world = gh.gameInfo();
+	const auto & saved = era_compat::neutral_resources::preferences(world)[std::to_string(pack.player.getNum())];
+	result = era_bridge::classicWogOptionEnabled(world, era_bridge::WogOption::NeutralResources) && saved["automatic"].Bool();
+	if(result)
+		era_compat::neutral_resources::remember(gh, pack.player, saved["gather"].Bool(), false);
 }
 
 void ApplyGhNetPackVisitor::visitHenchmanAction(HenchmanAction & pack)

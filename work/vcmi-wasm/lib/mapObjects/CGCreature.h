@@ -52,6 +52,8 @@ public:
 	bool joinOnlyForMoney = false;
 
 	bool refusedJoining = false;
+	bool sourceRewardArtifact = false;
+	TQuantity sourceLootCount = 0;
 
 	void onHeroVisit(IGameEventCallback & gameEvents, const CGHeroInstance * h) const override;
 	// WoG wandering attacks use ordinary stack deployment, without diplomacy.
@@ -106,6 +108,11 @@ public:
 			h & upgradedStackPresence;
 			h & joinOnlyForMoney;
 		}
+		if(h.hasFeature(Handler::Version::GOONK_WOG_ERA_SCRIPTS))
+		{
+			h & sourceRewardArtifact;
+			h & sourceLootCount;
+		}
 	}
 protected:
 	void setPropertyDer(ObjProperty what, ObjPropertyID identifier) override;
@@ -118,7 +125,7 @@ private:
 	void joinDecision(IGameEventCallback & gameEvents, const CGHeroInstance * h, int cost, ui32 accept) const;
 
 	int takenAction(const CGHeroInstance *h, bool allowJoin=true) const; //action on confrontation: -2 - fight, -1 - flee, >=0 - will join for given value of gold (may be 0)
-	void giveReward(IGameEventCallback & gameEvents, const CGHeroInstance * h) const;
+	void giveReward(IGameEventCallback & gameEvents, const CGHeroInstance * h, bool artifactOnly = false) const;
 	std::string getMonsterLevelText() const;
 	int getDefaultNumberOfStacks(const CGHeroInstance * hero) const;
 	int getNumberOfStacksFromBonus(const CGHeroInstance * hero) const;

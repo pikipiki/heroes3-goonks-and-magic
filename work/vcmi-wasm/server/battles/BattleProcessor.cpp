@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraKarmicBattleRuntime.h"
 #include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraSpellTrainingRuntime.h"
 #include "../era/EraAdvancedCommanderClassRuntime.h"
@@ -177,6 +178,8 @@ void BattleProcessor::startBattlePrepared(const CArmedInstance *army1, const CAr
 		gameHandler->queries->addQuery(newBattleQuery);
 	}
 
+	if(const auto current = era_compat::karmic_battles::battleQuery(*gameHandler, *battle))
+		era_compat::karmic_battles::prepare(*gameHandler, *battle, current->karma);
 	era_compat::secondary_skills_battle::changeMysticismMana(*gameHandler, *battle, false);
 	if(era_compat::hero_specializations::enabled(gameHandler->gameInfo()))
 		era_compat::hero_specializations::applyMana(*gameHandler, *battle, false);

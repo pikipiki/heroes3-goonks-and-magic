@@ -134,6 +134,9 @@ void TemporaryBattleArmyChange::visitTyped(ICPackVisitor & visitor){visitor.visi
 void EraResourceWordChange::visitTyped(ICPackVisitor & visitor){visitor.visitEraResourceWordChange(*this);}
 void EraCommanderWordChange::visitTyped(ICPackVisitor & visitor){visitor.visitEraCommanderWordChange(*this);}
 void MithrilAction::visitTyped(ICPackVisitor & visitor){visitor.visitMithrilAction(*this);}
+void SorceryRemoteVisit::visitTyped(ICPackVisitor & visitor) { visitor.visitSorceryRemoteVisit(*this); }
+void EspionageOrders::visitTyped(ICPackVisitor & visitor) { visitor.visitEspionageOrders(*this); }
+void ResetNeutralLootPrompts::visitTyped(ICPackVisitor & visitor) { visitor.visitResetNeutralLootPrompts(*this); }
 
 void SetRewardableConfiguration::visitTyped(ICPackVisitor & visitor)
 {

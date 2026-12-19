@@ -97,6 +97,13 @@ export function warMachinesMarkup(
       const control = Number.isInteger(machine.artifact)
         ? participationMarkup(machine, isFrench, canChange)
         : ''
+      const discard = Number.isInteger(machine.discard)
+        ? buttonMarkup({
+            label: isFrench ? 'Détruire la machine' : 'Destroy war machine',
+            attributes: `data-war-machine="${machine.discard}" data-war-machine-active="2"`,
+            disabled: !canChange,
+          })
+        : ''
       const quantity = Number.isInteger(count)
         ? `<p class="war-machine-card__quantity">${isFrench ? 'Quantité' : 'Quantity'} · ${count}</p>`
         : ''
@@ -110,6 +117,7 @@ export function warMachinesMarkup(
         </header>
         ${warMachineStatsMarkup(stats)}
         ${control}
+        ${discard}
       </section>`
     })
     .join('')

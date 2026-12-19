@@ -8,9 +8,13 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraBountyHuntingRuntime.h"
+#include "../era/EraPiercingShotRuntime.h"
 #include "../era/EraMonsterWeekRuntime.h"
 #include "../era/EraMonsterWeekPlacement.h"
 #include "../era/EraAdventureServicePlacement.h"
+#include "../era/EraAdventureReplacementPlacement.h"
+#include "../era/EraTrainingSiteStock.h"
 #include "../era/EraEnhancedLearning.h"
 #include "../era/EraSecondarySkillWeekly.h"
 #include "../era/EraCommanderArtifactGeneration.h"
@@ -36,6 +40,9 @@
 #include "../CGameHandler.h"
 #include "../era/EraWayfarerRuntime.h"
 #include "../era/EraDragonlingEvolutionRuntime.h"
+#include "../era/EraTeamAiRuntime.h"
+#include "../era/EraLimitedMineRuntime.h"
+#include "../era/EraNeutralArtifactRuntime.h"
 #include "../era/EraObjectReplacementRuntime.h"
 
 #include "../../lib/CPlayerState.h"
@@ -207,6 +214,8 @@ void NewTurnProcessor::preparePlayerTurnStarted(PlayerColor which)
 	era_compat::creature_prices::longerBattles(*gameHandler);
 	era_compat::map_rules::placeDailyPlains(*gameHandler,which);
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
+	if(era_compat::bounty::enabled(gameHandler->gameInfo()))
+		era_compat::bounty::turn(*gameHandler, *playerState);
 	era_compat::monster_week::predict(*gameHandler, *playerState);
     applyEraWayfarerDay(*gameHandler,*playerState);
     era_compat::enhanced_learning::playerTurn(*gameHandler, *playerState);
@@ -305,7 +314,7 @@ void NewTurnProcessor::onPlayerTurnEnded(PlayerColor which)
 	const auto * playerState = gameHandler->gameState().getPlayerState(which);
 	assert(playerState->status == EPlayerStatus::INGAME);
 
- if(!gameHandler->sourceCampaigns->townClockEnded(which))
+ if(!era_compat::bounty::outlaw(gameHandler->gameInfo(), which) && !gameHandler->sourceCampaigns->townClockEnded(which))
  {
 	if (playerState->getTowns().empty())
 	{
@@ -330,6 +339,7 @@ void NewTurnProcessor::onPlayerTurnEnded(PlayerColor which)
  }
 	// Both ordinary and source-controlled countdowns use the native loss check.
 	gameHandler->checkVictoryLossConditionsForPlayer(which);
+	era_compat::team_ai::passResources(*gameHandler, which);
 	bool newWeek = gameHandler->gameInfo().getDate(Date::DAY_OF_WEEK) == 7; // end of 7th day
 
 	if (newWeek) //new heroes in tavern
@@ -930,7 +940,12 @@ void NewTurnProcessor::onNewTurn()
 	{
 		era_compat::map_rules::enlargeInitialNeutralStacks(*gameHandler);
 		era_compat::adventure_services::placeMissingSites(*gameHandler);
+		era_compat::adventure_replacements::firstDay(*gameHandler);
+		era_compat::piercing_shot::initialize(*gameHandler);
+		era_compat::neutral_artifacts::assign(*gameHandler);
 	}
+	era_compat::limited_mines::newDay(*gameHandler, firstTurn);
+	era_compat::training_sites::newDay(*gameHandler);
 
 
 	if (newWeek)

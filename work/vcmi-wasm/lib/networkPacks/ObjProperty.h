@@ -52,7 +52,9 @@ enum class ObjProperty : int8_t
 	// Appended: preserve all existing wire identifiers.
 	ERA_CAVE_TOWN_FACTION,
 	ERA_CAVE_TOWN_DAMAGE,
-	ERA_MINE_RESOURCE
+	ERA_MINE_RESOURCE,
+	ERA_NEUTRAL_REWARD_ARTIFACT,
+	ERA_NEUTRAL_LOOT_COUNT
 };
 
 class NumericID : public StaticIdentifier<NumericID>

@@ -8,6 +8,10 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraKarmicBattleRuntime.h"
+#include "../era/EraBountyHuntingRuntime.h"
+#include "../era/EraEspionageOperations.h"
+#include "../../lib/era/EraClassicWogOptions.h"
 #include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraAdvancedClassesRewards.h"
 #include "../era/EraSpellTrainingRuntime.h"
@@ -472,6 +476,8 @@ void BattleResultProcessor::endBattleConfirmPrepared(const CBattleInfoCallback &
 			gameHandler->giveExperience(winnerHero, battleResult->exp[finishingBattle->winnerSide]);
 	}
 
+	era_compat::karmic_battles::finish(*gameHandler, battle, *battleResult);
+
 	if(!finishingBattle->isDraw() && finishingBattle->winnerSide==BattleSide::ATTACKER && attackerHero && !defenderHero)
 		CGMysteriousCave::grantNeutralLoot(*gameHandler,attackerHero);
 
@@ -592,6 +598,12 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 		winnerHasUnitsLeft = winnerHero ? winnerHero->stacksCount() > 0 || (winnerHero->getCommander() && winnerHero->getCommander()->alive) : true;
 	}
 
+	std::optional<era_compat::bounty::Defeated> wanted;
+	if(winnerHero && winnerHasUnitsLeft && loserHero)
+		if(const auto gold = era_compat::bounty::reward(gameHandler->gameInfo(), *loserHero); gold > 0)
+			wanted = era_compat::bounty::Defeated{loserHero->getHeroTypeID(), loserHero->getPortraitSource(), loserHero->id,
+				winnerHero->getOwner(), loserHero->visitablePos(), static_cast<int>(loserHero->level), gold};
+
 	BattleResultsApplied resultsApplied;
 
 	std::vector<ArtifactInstanceID> dyingArtifacts;
@@ -683,13 +695,16 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	if(result.result == EBattleResult::NORMAL && winnerHero && winnerHasUnitsLeft)
 	{
 		CArtifactFittingSet artFittingSet(*winnerHero);
-		const auto addArtifactToTransfer = [&artFittingSet, &dyingArtifacts](BulkMoveArtifacts & pack, const ArtifactPosition & srcSlot, const CArtifactInstance * art)
+		const auto addArtifactToTransfer =
+			[&artFittingSet,
+			 &dyingArtifacts](BulkMoveArtifacts & pack, const ArtifactPosition & srcSlot, const CArtifactInstance * art, bool equipmentOnly = false)
 		{
 			assert(art);
-			if (vstd::contains(dyingArtifacts, art->getId()))
+			if(vstd::contains(dyingArtifacts, art->getId()))
 				return; // artifact will be removed soon and can't be transferred to winner hero
 
-			const auto dstSlot = ArtifactUtils::getArtAnyPosition(&artFittingSet, art->getTypeId());
+			const auto dstSlot = equipmentOnly ? ArtifactUtils::getArtEquippedPosition(&artFittingSet, art->getTypeId())
+											   : ArtifactUtils::getArtAnyPosition(&artFittingSet, art->getTypeId());
 			if(dstSlot != ArtifactPosition::PRE_FIRST)
 			{
 				pack.artsPack0.emplace_back(MoveArtifactInfo(srcSlot, dstSlot));
@@ -699,7 +714,7 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 			}
 		};
 
-		if (loserHero)
+		if(loserHero)
 		{
 			BulkMoveArtifacts packHero(finishingBattle->victor, finishingBattle->loserId, finishingBattle->winnerId, false);
 			packHero.srcArtHolder = finishingBattle->loserId;
@@ -709,6 +724,12 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 				{
 					addArtifactToTransfer(packHero, artSlot->first, artSlot->second.getArt());
 				}
+			}
+			if(era_bridge::classicWogOptionEnabled(gameHandler->gameInfo(), era_bridge::WogOption::CaptureWarMachines))
+			{
+				for(const auto machine : {ArtifactID::BALLISTA, ArtifactID::AMMO_CART, ArtifactID::FIRST_AID_TENT})
+					if(const auto * artifact = era_compat::war_machine_upgrades::equipped(*loserHero, machine))
+						addArtifactToTransfer(packHero, loserHero->getArtPos(artifact), artifact, true);
 			}
 			for(const auto & artSlot : loserHero->artifactsInBackpack)
 			{
@@ -756,6 +777,9 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	// Remove beaten hero
 	if(loserHero)
 	{
+		if(result.result == EBattleResult::NORMAL && era_compat::espionage::enabled(gameHandler->gameInfo())
+		   && era_compat::espionage::spy(gameHandler->gameInfo(), *loserHero).assignment != era_compat::espionage::Assignment::None)
+			era_compat::espionage::save(*gameHandler, *loserHero, {});
 		RemoveObject ro(loserHero->id, finishingBattle->victor);
 		gameHandler->sendAndApply(ro);
 	}
@@ -812,6 +836,8 @@ void BattleResultProcessor::battleFinalize(const BattleID & battleID, const Batt
 	ended.loser = finishingBattle->loser;
 	gameHandler->sourceCampaigns->demolitionBattleEnding(campaignAttacker,campaignDefender,!finishingBattle->isDraw()&&finishingBattle->winnerSide==BattleSide::ATTACKER&&winnerHasUnitsLeft);
 	gameHandler->sendAndApply(ended);
+	if(wanted)
+		era_compat::bounty::afterBattle(*gameHandler, *wanted, winnerHero->level);
 	gameHandler->sourceCampaigns->demolitionBattleEnded(campaignAttacker,campaignDefender,!finishingBattle->isDraw()&&finishingBattle->winnerSide==BattleSide::ATTACKER&&winnerHasUnitsLeft);
 	if(winnerHero && winnerHasUnitsLeft && finishingBattle->winnerSide == BattleSide::ATTACKER && result.result == EBattleResult::NORMAL)
 		era_compat::advanced_classes::offerDiplomacy(*gameHandler, *winnerHero);

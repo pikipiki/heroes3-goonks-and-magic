@@ -10,6 +10,7 @@
 #pragma once
 
 #include "CQuery.h"
+#include "../../lib/era/EraKarmicBattleRules.h"
 #include "../../lib/networkPacks/PacksForClientBattle.h"
 #include "../../lib/battle/BattleSide.h"
 
@@ -24,6 +25,7 @@ public:
 	BattleSideArray<const CArmedInstance *> belligerents;
 
 	BattleID battleID;
+	era_bridge::karmic_battles::Plan karma;
 	std::optional<BattleResult> result;
 
 	CBattleQuery(CGameHandler * owner);

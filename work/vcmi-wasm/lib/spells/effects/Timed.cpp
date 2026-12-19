@@ -10,6 +10,8 @@
 #include "StdInc.h"
 #include "../../era/EraXpTimed184Hooks.h"
 #include "../../era/EraBankRush.h"
+#include "../../era/EraMapRulesModel.h"
+#include "../../era/EraPiercingShotBonuses.h"
 #include "../../era/EraSpellTraining.h"
 
 #include "Timed.h"
@@ -271,6 +273,21 @@ void Timed::convertBonus(const Mechanics * m, int32_t & duration, std::vector<Bo
 				nb.val = std::min(nb.val, 100);
 		}
 		converted.push_back(nb);
+	}
+
+	const auto spell = m->getSpellIndex();
+	if(!converted.empty() && (spell == SpellID::BLESS || spell == SpellID::CURSE || spell == SpellID::AIR_SHIELD))
+	{
+		const auto * army = m->battle()->getBattle()->getSideArmy(BattleSide::ATTACKER);
+		if(army && army->cb && era_compat::map_rules::state(*army->cb)["piercingShotApplied"].Bool())
+		{
+			const auto & effect = converted.front();
+			Bonus mastery(effect.duration, BonusType::NONE, BonusSource::SPELL_EFFECT, m->getEffectLevel(), effect.sid);
+			mastery.turnsRemain = effect.turnsRemain;
+			mastery.stacking = era_compat::piercing_shot::spellMasteryMarker;
+			mastery.hidden = true;
+			converted.push_back(std::move(mastery));
+		}
 	}
 
 	//if all spell effects have special duration, use it later for special bonuses

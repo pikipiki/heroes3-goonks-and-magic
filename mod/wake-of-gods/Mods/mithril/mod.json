@@ -18,7 +18,8 @@
 		"vcmi"
 	],
 	"softDepends" : [
-		"wake-of-gods.mapDecorations"
+		"wake-of-gods.mapDecorations",
+		"wake-of-gods.mapobjects"
 	],
 	"resources" : {
 		"mithril" : {

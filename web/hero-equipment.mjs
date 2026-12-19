@@ -121,7 +121,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   </div>`).join('')}</dl>`:'';
   return `${specialty}${campaign}${hero.caveEffects?`<section class="hero-specialty"><div><h3>Grotte mystérieuse</h3><p>${description(hero.caveEffects)}</p></div></section>`:''}${combat}<section class="hero-secondary">
    <h3>Secondary skills</h3>${hero.skills?.length?`<ul>${hero.skills.map(skill=>`<li>
-    ${heroIcon(skill.icon)}<div><h4>${esc(skill.name)} <span>${esc(skill.mastery)}</span></h4><p>${description(skill.description)}</p></div>
+    ${heroIcon(skill.icon)}<div><h4>${esc(skill.name)} <span>${esc(skill.mastery)}</span></h4><p>${description(skill.description)}</p>${skill.espionage?buttonMarkup({label:fr?'Donner des ordres à l’espion':'Give spy orders',attributes:'data-hero-espionage'+(state.turn?'':' disabled')}):''}</div>
    </li>`).join('')}</ul>`:'<p>No secondary skills learned.</p>'}
   </section>`;
  }
@@ -173,6 +173,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   saveScroll();
   const rebalanceFocused=panel.querySelector('[data-hero-source-rebalance]')===document.activeElement;
   const focusedMachine=document.activeElement?.dataset.warMachine;
+  const focusedMachineDiscard=document.activeElement?.dataset.warMachineActive==='2';
   let focusedArmySlot=document.activeElement?.closest?.('[data-army-slot]')?.dataset.armySlot;
   const hero=state.heroWindow||{};
   if(tab==='war-machines'&&!hero.warMachines)tab='army';
@@ -299,11 +300,15 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   panel.querySelector('.hero-equipment-grid').scrollTop=scrollPositions[tab]||0;
   panel.querySelector('.hero-bag-tabs').scrollLeft=navScrollLeft;
   if(rebalanceFocused)panel.querySelector('[data-hero-source-rebalance]')?.focus({preventScroll:true});
-  if(focusedMachine!==undefined)panel.querySelector(`[data-war-machine="${focusedMachine}"]`)?.focus({preventScroll:true});
+  if(focusedMachine!==undefined){
+   const actionKind=focusedMachineDiscard?'[data-war-machine-active="2"]':':not([data-war-machine-active="2"])';
+   panel.querySelector(`[data-war-machine="${focusedMachine}"]${actionKind}`)?.focus({preventScroll:true});
+  }
   if(focusedArmySlot!==undefined)panel.querySelector(`[data-army-slot="${focusedArmySlot}"]`)?.focus({preventScroll:true});
  }
  panel.addEventListener('click',event=>{
   const button=event.target.closest('button');if(!button||button.disabled)return;
+  if(button.hasAttribute('data-hero-espionage')){command(124,state.heroWindow.id);return;}
   if(button.hasAttribute('data-war-machine')){
    command(117,state.heroWindow.id,Number(button.dataset.warMachine),Number(button.dataset.warMachineActive));
    return;
@@ -436,7 +441,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   }
  });
  window.addEventListener('goonk-language',()=>{
-  if(tab==='sets'&&panel.isConnected&&!panel.hidden)render();
+  const spyOrders=tab==='skills'&&state.heroWindow?.skills?.some(skill=>skill.espionage);
+  if((tab==='sets'||tab==='war-machines'||spyOrders)&&panel.isConnected&&!panel.hidden)render();
  });
  return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=swapReturn.settle(next.heroWindow);signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
   if(heroAtlas){

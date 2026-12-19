@@ -9,8 +9,11 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraClassicWogOptions.h"
+#include "../StartInfo.h"
 #include "../era/EraCreaturePrices.h"
 #include "../era/EraMapRulesModel.h"
+#include "../era/EraWogOptions.h"
 #include "CGCreature.h"
 #include "CGHeroInstance.h"
 #include "../CPlayerState.h"
@@ -23,6 +26,7 @@
 #include "../callback/IGameInfoCallback.h"
 #include "../callback/IGameEventCallback.h"
 #include "../callback/IGameRandomizer.h"
+#include "../entities/artifact/CArtifact.h"
 #include "../gameState/CGameState.h"
 #include "../mapObjectConstructors/CObjectClassesHandler.h"
 #include "../networkPacks/PacksForClient.h"
@@ -164,6 +168,20 @@ std::vector<Component> CGCreature::getPopupComponents(PlayerColor player) const
 
 void CGCreature::onHeroVisit(IGameEventCallback & gameEvents, const CGHeroInstance * h) const
 {
+	const auto * player = cb->getPlayerState(h->getOwner(), false);
+	if(sourceRewardArtifact && gainedArtifact.hasValue() && player && player->isHuman())
+	{
+		InfoWindow notice;
+		notice.player = h->getOwner();
+		notice.type = EInfoWindowMode::MODAL;
+		notice.text.appendTextID("tum-era.neutralArtifacts.encounter");
+		const auto * creature = getCreature();
+		notice.text.replaceRawString(getStackCount(SlotID(0)) == 1 ? creature->getNameSingularTranslated() : creature->getNamePluralTranslated());
+		notice.text.replaceRawString(gainedArtifact.toArtifact()->getNameTranslated());
+		notice.components.emplace_back(ComponentType::CREATURE, getCreatureID());
+		notice.components.emplace_back(ComponentType::ARTIFACT, gainedArtifact);
+		gameEvents.showInfoDialog(&notice);
+	}
 	//show message
 	if(!message.empty())
 	{
@@ -342,6 +360,13 @@ void CGCreature::setPropertyDer(ObjProperty what, ObjPropertyID identifier)
 		case ObjProperty::MONSTER_REFUSED_JOIN:
 			refusedJoining = identifier.getNum();
 			break;
+		case ObjProperty::ERA_NEUTRAL_REWARD_ARTIFACT:
+			gainedArtifact = ArtifactID(identifier.getNum());
+			sourceRewardArtifact = gainedArtifact.hasValue();
+			break;
+		case ObjProperty::ERA_NEUTRAL_LOOT_COUNT:
+			sourceLootCount = identifier.getNum();
+			break;
 	}
 }
 
@@ -439,6 +464,9 @@ void CGCreature::fleeDecision(IGameEventCallback & gameEvents, const CGHeroInsta
 	}
 	else
 	{
+		gameEvents.offerNeutralResources(*this, *h, getStackCount(SlotID(0)), true);
+		if(sourceRewardArtifact)
+			giveReward(gameEvents, h, true);
 		gameEvents.removeObject(this, h->getOwner());
 	}
 }
@@ -498,6 +526,8 @@ void CGCreature::onWanderingAttack(IGameEventCallback & gameEvents, const CGHero
 
 void CGCreature::fight(IGameEventCallback & gameEvents, const CGHeroInstance * h) const
 {
+	if(era_bridge::classicWogOptionEnabled(*cb, era_bridge::WogOption::NeutralResources))
+		gameEvents.setObjPropertyValue(id, ObjProperty::ERA_NEUTRAL_LOOT_COUNT, getStackCount(SlotID(0)));
 	//split stacks
 	int stacksCount = getNumberOfStacks(h);
 	//source: http://heroescommunity.com/viewthread.php3?TID=27539&PID=1266335#focus
@@ -550,6 +580,8 @@ void CGCreature::battleFinished(IGameEventCallback & gameEvents, const CGHeroIns
 {
 	if(result.winner == BattleSide::ATTACKER)
 	{
+		if(result.result == EBattleResult::NORMAL)
+			gameEvents.offerNeutralResources(*this, *hero, sourceLootCount, false);
 		giveReward(gameEvents, hero);
 		gameEvents.removeObject(this, hero->getOwner());
 	}
@@ -560,6 +592,9 @@ void CGCreature::battleFinished(IGameEventCallback & gameEvents, const CGHeroIns
 	}
 	else
 	{
+		if(sourceRewardArtifact)
+			gameEvents.setObjPropertyValue(id, ObjProperty::ERA_NEUTRAL_REWARD_ARTIFACT, ArtifactID(ArtifactID::NONE).getNum());
+
 		//merge stacks into one
 		TSlots::const_iterator i;
 		const CCreature * cre = getCreature();
@@ -726,12 +761,13 @@ ui32 CGCreature::hashByPosition() const
 	return R2;
 }
 
-void CGCreature::giveReward(IGameEventCallback & gameEvents, const CGHeroInstance * h) const
+void CGCreature::giveReward(IGameEventCallback & gameEvents, const CGHeroInstance * h, bool artifactOnly) const
 {
 	InfoWindow iw;
 	iw.player = h->tempOwner;
+	iw.type = EInfoWindowMode::AUTO;
 
-	if(!resources.empty())
+	if(!artifactOnly && !resources.empty())
 	{
 		gameEvents.giveResources(h->tempOwner, resources);
 		for(const auto & res : LIBRARY->resourceTypeHandler->getAllObjects())
@@ -743,13 +779,21 @@ void CGCreature::giveReward(IGameEventCallback & gameEvents, const CGHeroInstanc
 
 	if(gainedArtifact != ArtifactID::NONE)
 	{
-		gameEvents.giveHeroNewArtifact(h, gainedArtifact, ArtifactPosition::FIRST_AVAILABLE);
-		iw.components.emplace_back(ComponentType::ARTIFACT, gainedArtifact);
+		const auto artifact = gainedArtifact;
+		const bool given = gameEvents.giveHeroNewArtifact(h, artifact, ArtifactPosition::FIRST_AVAILABLE);
+		if(given || !sourceRewardArtifact)
+			iw.components.emplace_back(ComponentType::ARTIFACT, artifact);
+		if(given && sourceRewardArtifact)
+		{
+			const auto * player = cb->getPlayerState(h->getOwner(), false);
+			if(player && player->isHuman())
+				iw.type = EInfoWindowMode::MODAL;
+			gameEvents.setObjPropertyValue(id, ObjProperty::ERA_NEUTRAL_REWARD_ARTIFACT, ArtifactID(ArtifactID::NONE).getNum());
+		}
 	}
 
 	if(!iw.components.empty())
 	{
-		iw.type = EInfoWindowMode::AUTO;
 		iw.text.appendLocalString(EMetaText::ADVOB_TXT, 183); // % has found treasure
 		iw.text.replaceRawString(h->getNameTranslated());
 		gameEvents.showInfoDialog(&iw);

@@ -39,6 +39,9 @@ public:
 	void visitWarMachineParticipation(WarMachineParticipation & pack) override;
 	void visitRecruitCommander(RecruitCommander & pack) override;
 	void visitMithrilAction(MithrilAction & pack) override;
+	void visitSorceryRemoteVisit(SorceryRemoteVisit & pack) override;
+	void visitEspionageOrders(EspionageOrders & pack) override;
+	void visitResetNeutralLootPrompts(ResetNeutralLootPrompts & pack) override;
 	void visitMoveHero(MoveHero & pack) override;
 	void visitCastleTeleportHero(CastleTeleportHero & pack) override;
 	void visitArrangeStacks(ArrangeStacks & pack) override;

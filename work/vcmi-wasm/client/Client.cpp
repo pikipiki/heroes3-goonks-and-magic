@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../lib/era/EraBountyState.h"
 #include "Global.h"
 #include "Client.h"
 
@@ -32,6 +33,7 @@
 #include "../lib/callback/IGameInfoCallback.h"
 #include "../lib/filesystem/Filesystem.h"
 #include "../lib/gameState/CGameState.h"
+#include "../lib/networkPacks/EraGameplayPacks.h"
 #include "../lib/CPlayerState.h"
 #include "../lib/CThreadHelper.h"
 #include "../lib/VCMIDirs.h"
@@ -295,6 +297,9 @@ void CClient::initPlayerInterfaces()
 
 std::string CClient::aiNameForPlayer(const PlayerSettings & ps, bool battleAI, bool alliedToHuman) const
 {
+	if(!battleAI && era_compat::bounty::outlaw(gameState(), ps.color))
+		return GAME->server().isHostedAI() ? "Nullkiller" : settings["ai"]["adventureEnemyAI"].String();
+
 	if(ps.name.size())
 	{
 		const boost::filesystem::path aiPath = VCMIDirs::get().fullLibraryPath("AI", ps.name);
@@ -321,6 +326,31 @@ std::string CClient::aiNameForPlayer(bool battleAI, bool alliedToHuman) const
 		return badAI;
 
 	return goodAI;
+}
+
+void CClient::addBountyPlayer(PlayerColor color)
+{
+	auto & lobby = GAME->server();
+	if(!lobby.si || !lobby.logicConnection)
+		return;
+	era_compat::bounty::setLobbyPlayer(*lobby.si, color);
+	if(const auto oldInterface = playerint.find(color); oldInterface != playerint.end() && oldInterface->second.get() == GAME->interface())
+		GAME->setInterfaceInstance(nullptr);
+	battleints.erase(color);
+	battleCallbacks.erase(color);
+	playerint.erase(color);
+	playerEnvironments.erase(color);
+	if(!lobby.getAllClientPlayers(lobby.logicConnection->connectionID).contains(color))
+		return;
+
+	playerEnvironments[color] = std::make_shared<CPlayerEnvironment>(color, this, std::make_shared<CCallback>(gamestate, color, this));
+	const auto adventureAI = aiNameForPlayer(gameState().getStartInfo()->playerInfos.at(color), false, false);
+	installNewPlayerInterface(CDynLibHandler::getNewAI(adventureAI), color);
+	if(advInterfaceReadySent.insert(color).second)
+	{
+		AdvInterfaceReady ready;
+		sendRequest(ready, color, false);
+	}
 }
 
 void CClient::installNewPlayerInterface(std::shared_ptr<CGameInterface> gameInterface, PlayerColor color, bool battlecb)
@@ -355,10 +385,19 @@ void CClient::handlePack(CPackForClient & pack)
 
 	pack.visit(beforeVisitor);
 	logNetwork->trace("\tMade first apply on cl: %s", typeid(pack).name());
+	PlayerColor bountyColor = PlayerColor::NEUTRAL;
 	{
 		std::unique_lock lock(CGameState::mutex);
+		if(const auto * change = dynamic_cast<const EraGameplayChange *>(&pack); change && change->system == "bountyHunting")
+		{
+			const auto color = era_compat::bounty::activating(gameState(), change->state);
+			if(color.isValidPlayer() && era_compat::bounty::freeColor(gameState(), color))
+				bountyColor = color;
+		}
 		gameState().apply(pack);
 	}
+	if(bountyColor.isValidPlayer())
+		addBountyPlayer(bountyColor);
 	logNetwork->trace("\tApplied on gs: %s", typeid(pack).name());
 	pack.visit(afterVisitor);
 	logNetwork->trace("\tMade second apply on cl: %s", typeid(pack).name());

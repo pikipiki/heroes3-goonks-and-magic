@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../../lib/era/EraClassicWogOptions.h"
 #include "CMinimap.h"
 #include "../MobileBridge.h"
 
@@ -30,6 +31,8 @@
 #include "../../lib/CConfigHandler.h"
 #include "../../lib/TerrainHandler.h"
 #include "../../lib/callback/CCallback.h"
+#include "../../lib/gameState/CGameState.h"
+#include "../../lib/mapping/CMap.h"
 #include "../../lib/mapObjects/CGHeroInstance.h"
 #include "../../lib/mapping/TerrainTile.h"
 #include "../../lib/texts/CGeneralTextHandler.h"
@@ -172,6 +175,18 @@ void CMinimap::clickPressed(const Point & cursorPosition)
 
 void CMinimap::showPopupWindow(const Point & cursorPosition)
 {
+	const auto * player = GAME->interface();
+	if(player && player->makingTurn && era_bridge::classicWogOptionEnabled(*player->cb, era_bridge::WogOption::NeutralResources))
+	{
+		const auto & world = static_cast<const IGameInfoCallback &>(*player->cb);
+		const auto & rule = world.gameState().getMap().eraGameplayState["neutralResources"][std::to_string(player->playerID.getNum())];
+		if(rule["automatic"].Bool())
+		{
+			GAME->interface()->showYesNoDialog(LIBRARY->generaltexth->translate("tum-era.neutralResources.reset"),
+				[] { if(const auto current = GAME->interface(); current && current->makingTurn) current->cb->resetNeutralLootPrompts(); }, nullptr);
+			return;
+		}
+	}
 	CRClickPopup::createAndPush(LIBRARY->generaltexth->zelp[291].second);
 }
 

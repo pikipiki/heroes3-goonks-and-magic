@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../EraWarMachineDiscardUi.h"
 #include "../../lib/era/EraEye278Native.h"
 #include "../windows/CWindowWithArtifacts.h"
 #include "../gui/WindowHandler.h"
@@ -115,6 +116,13 @@ void CArtifactsOfHeroBase::clickPressedArtPlace(CComponentHolder & artPlace, con
             const auto incoming=window?window->getPickedArtifact():nullptr;
             if(!incoming || !curHero || !era_compat::canMoveIntoEye278(*curHero,ownedPlace->slot,*incoming))return;
         }
+
+		const auto player = GAME->interface();
+		if(player && player->makingTurn && ENGINE->isKeyboardCtrlDown() && curHero
+		   && curHero->getOwner() == player->playerID && !getPickedArtifact()
+		   && ownedPlace->slot >= ArtifactPosition::MACH1 && ownedPlace->slot <= ArtifactPosition::MACH3)
+			if(era_compat::war_machine_discard::confirm(*player, *curHero, ownedPlace->getArtifactId()))
+				return;
 
 		if(clickPressedCallback)
 			clickPressedCallback(*ownedPlace, cursorPosition);

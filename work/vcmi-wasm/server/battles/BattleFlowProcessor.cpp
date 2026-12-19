@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraKarmicBattleRuntime.h"
 #include "../era/EraHeroSpecializationBattle.h"
 #include "../era/EraAdvancedArtifactSetBattle.h"
 #include "../era/EraSecondarySkillBattle.h"
@@ -425,6 +426,7 @@ void BattleFlowProcessor::castOpeningSpells(const CBattleInfoCallback & battle)
 
 void BattleFlowProcessor::onTacticsEnded(const CBattleInfoCallback & battle)
 {
+	era_compat::karmic_battles::afterTactics(*gameHandler, battle);
 	//initial stacks appearance triggers, e.g. built-in bonus spells
 	auto initialStacks = battle.battleGetAllStacks(true);
 

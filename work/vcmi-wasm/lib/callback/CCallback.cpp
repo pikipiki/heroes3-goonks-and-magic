@@ -22,6 +22,7 @@
 #include "../networkPacks/SourceCampaignDeployTroops.h"
 #include "../networkPacks/SaveLocalState.h"
 #include "../era/EraConfluxPolicies.h"
+#include "../era/EraSorceryRemoteVisit.h"
 #include "../mapObjects/army/CStackInstance.h"
 
 #define ASSERT_IF_CALLED_WITH_PLAYER if(!getPlayerID()) {logGlobal->error(BOOST_CURRENT_FUNCTION); assert(0);}
@@ -65,6 +66,50 @@ int CCallback::sourceCampaignReply(QueryID queryID,int selection,const std::stri
  if(queryID.getNum()<0||text.size()>2048||text.find('\0')!=std::string::npos)return -1;
  SourceCampaignReply pack;pack.qid=queryID;pack.reply=selection;pack.player=*getPlayerID();pack.text=text;pack.submit=submit;
  return sendRequest(pack);
+}
+
+int CCallback::resetNeutralLootPrompts()
+{
+	ASSERT_IF_CALLED_WITH_PLAYER
+	ResetNeutralLootPrompts pack;
+	pack.player = *getPlayerID();
+	return sendRequest(pack);
+}
+
+int CCallback::espionageOrders(const CGHeroInstance * hero)
+{
+	ASSERT_IF_CALLED_WITH_PLAYER
+	if(!hero || hero->getOwner() != *getPlayerID())
+		return -1;
+	EspionageOrders pack;
+	pack.player = *getPlayerID();
+	pack.hero = hero->id;
+	return sendRequest(pack);
+}
+
+int CCallback::sorceryRemoteVisit(const CGHeroInstance * hero, ObjectInstanceID object)
+{
+	ASSERT_IF_CALLED_WITH_PLAYER
+	if(!hero || hero->getOwner() != *getPlayerID())
+		return -1;
+	SorceryRemoteVisit pack;
+	pack.player = *getPlayerID();
+	pack.hero = hero->id;
+	pack.object = object;
+	return sendRequest(pack);
+}
+
+bool CCallback::trySorceryAiVisit(const CGHeroInstance * hero, const CGObjectInstance & target)
+{
+	if(!hero || !getPlayerID() || hero->getOwner() != *getPlayerID() || !era_compat::sorcery_remote::canVisit(*this, *hero, target))
+		return false;
+	const auto heroId = hero->id;
+	const auto targetId = target.id;
+	if(sorceryRemoteVisit(hero, targetId) < 0)
+		return false;
+	const auto * visited = getObj(targetId, false);
+	const auto * visitor = getHero(heroId);
+	return visited && visitor && visited->wasVisited(visitor);
 }
 
 int CCallback::mithrilAction(ObjectInstanceID object,int choice,uint32_t revision)

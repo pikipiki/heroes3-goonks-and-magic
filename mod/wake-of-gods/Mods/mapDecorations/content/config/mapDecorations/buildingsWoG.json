@@ -458,7 +458,7 @@
 		}
 	},
 	"zobj026" : {
-		"name" : "Battle Academy (doesn't work yet)",
+		"name" : "Battle Academy",
 		"handler" : "generic",
 		"types" : {
 			"zobj026" : {
@@ -1034,7 +1034,7 @@
 		}
 	},
 	"ztower1" : {
-		"name" : "Object (doesn't work yet)",
+		"name" : "School of Wizardry",
 		"handler" : "generic",
 		"types" : {
 			"ztower1" : {

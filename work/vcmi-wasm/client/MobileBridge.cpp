@@ -1,5 +1,9 @@
 /* Mobile presentation bridge for Heroes Goonk. Engine callbacks remain authoritative. */
 #include "StdInc.h"
+#include "EraWarMachineDiscardUi.h"
+#include "../lib/era/EraPiercingShotBonuses.h"
+#include "../lib/era/EraEspionageState.h"
+#include "../lib/era/EraClassicWogOptions.h"
 #include "../lib/era/EraAdvancedClassesHero.h"
 #include "../lib/era/EraHeroSpecializations.h"
 #include "../lib/era/EraCreaturePrices.h"
@@ -389,7 +393,15 @@ const JsonNode & mobileCreatureDefinition(const CCreature * creature)
  n["shooter"].Bool()=view.hasBonusOfType(BonusType::SHOOTER);
  n["name"].String()=creature->getNameSingularTranslated();n["id"].Integer()=creature->getId().getNum();
  n["icon"].String()=creature->largeIconName;n["key"].String()=creature->getJsonKey();n["description"].String()=creature->getDescriptionTranslated();
- for(const auto & ability:CStackWindow::getMobileCreatureAbilities(&view))n["abilities"].Vector().emplace_back(ability);
+ if(era_compat::piercing_shot::active(view))
+ {
+  const bool upgraded=era_compat::piercing_shot::marksman(creature->getId());
+  if(!upgraded)n["name"].String()=LIBRARY->generaltexth->translate("tum-era.piercingShot.crossbowman");
+  n["description"].String()=LIBRARY->generaltexth->translate(upgraded?"tum-era.piercingShot.marksman":"tum-era.piercingShot.archer");
+  n["abilities"].Vector().emplace_back(n["description"].String());
+ }
+ else
+  for(const auto & ability:CStackWindow::getMobileCreatureAbilities(&view))n["abilities"].Vector().emplace_back(ability);
  n["attack"].Integer()=view.getAttack(false);n["defense"].Integer()=view.getDefense(false);
  n["health"].Integer()=view.getMaxHealth();n["speed"].Integer()=view.getMovementRange();
  n["damageMin"].Integer()=view.getMinDamage(false);n["damageMax"].Integer()=view.getMaxDamage(false);
@@ -1310,7 +1322,8 @@ void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world,
 	using namespace era_compat::war_machine_upgrades;
 	const bool upgraded = enabled(world);
 	const bool fleet = era_compat::war_machine_fleets::enabled(world);
-	if(!upgraded && !fleet)
+	const bool canDiscard = era_bridge::classicWogOptionEnabled(world, era_bridge::WogOption::CaptureWarMachines);
+	if(!upgraded && !fleet && !canDiscard)
 		return;
 
 	auto & machines = snapshot["warMachines"].Vector();
@@ -1322,6 +1335,8 @@ void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world,
 			continue;
 		auto & entry = machines.emplace_back();
 		entry["name"].String() = artifact.toArtifact()->getNameTranslated();
+		if(canDiscard && machine)
+			entry["discard"].Integer() = artifact.getNum();
 		if(fleet && machine)
 			entry["count"].Integer() = era_compat::war_machine_fleets::owned(world, *instance);
 		if(upgraded)
@@ -1338,6 +1353,8 @@ void mobileHeroWarMachines(JsonNode & snapshot, const IGameInfoCallback & world,
 		}
 	}
 }
+
+
 }
 
 void publishMobileState(){
@@ -1761,7 +1778,7 @@ void publishMobileState(){
      presentation["queryId"].Integer()=info->ID.getNum();
    }
    if(p&&p->cb&&mobileVisitedID!=ObjectInstanceID::NONE)
-    if(const auto object=dynamic_cast<const CRewardableObject*>(p->cb->getObj(mobileVisitedID)))
+    if(const auto object=dynamic_cast<const CRewardableObject*>(p->cb->getObj(mobileVisitedID, false)))
      if(info->text&&info->text->label&&info->text->label->getText()==object->configuration.onSelect.toString())
       if(const auto hero=p->localState->getCurrentHero())
       {
@@ -1778,7 +1795,7 @@ void publishMobileState(){
     presentation["choices"].Vector().clear();
    }
    if(p&&p->cb&&mobileVisitedID!=ObjectInstanceID::NONE)
-    if(const auto object=dynamic_cast<const CRewardableObject*>(p->cb->getObj(mobileVisitedID)))
+    if(const auto object=dynamic_cast<const CRewardableObject*>(p->cb->getObj(mobileVisitedID, false)))
      if(info->text&&info->text->label&&info->text->label->getText()==object->configuration.onSelect.toString())
       if(const auto hero=p->localState->getCurrentHero())
       {
@@ -2151,6 +2168,8 @@ void publishMobileState(){
     if(id == SecondarySkill::NAVIGATION && advancedRank >= era_compat::advanced_classes::master)
      entry["name"].String()=LIBRARY->generaltexth->translate("tum-era.advancedClasses.nobility.name");
     entry["mastery"].String()=era_compat::advanced_classes::rankName(advancedRank);
+    if(id==SecondarySkill::SCOUTING && hero->getOwner()==p->playerID && era_compat::espionage::eligible(*p->cb,*hero))
+     entry["espionage"].Bool()=true;
     entry["description"].String() = warfare ? LIBRARY->generaltexth->translate("tum-era.warfare.description") : era_bridge::enhanced_skills::description(*p->cb, id, level, skill->getDescriptionTranslated(level));
     if(advancedRank > era_compat::advanced_classes::expert)
      entry["description"].String()=era_compat::advanced_classes::masteryDescription(id, advancedRank);
@@ -2634,6 +2653,16 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
    &&era_compat::mithril::enabled(*player->cb))player->cb->mithrilAction(ObjectInstanceID(a),b,static_cast<uint32_t>(c));
   lastPublished=0;return;
  }
+ if(action==124)
+ {
+  const auto player = GAME->interface();
+  const auto window = ENGINE->windows().topWindow<CHeroWindow>();
+  const auto * current = window ? window->curHero : nullptr;
+  if(player && player->makingTurn && current && current->id.getNum() == a && !window->getPickedArtifact()
+     && current->getOwner() == player->playerID && era_compat::espionage::eligible(*player->cb, *current))
+   player->cb->espionageOrders(current);
+  return;
+ }
  if(action==123)
  {
   const auto player = GAME->interface();
@@ -2661,8 +2690,13 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
   const auto player = GAME->interface();
   const auto window = ENGINE->windows().topWindow<CHeroWindow>();
   const auto current = window ? window->curHero : nullptr;
-  if(player && player->makingTurn && current && current->id.getNum() == a && !window->getPickedArtifact() && (c == 0 || c == 1))
-   player->cb->setWarMachineParticipation(current, ArtifactID(b), c == 1);
+  if(player && player->makingTurn && current && current->id.getNum() == a && !window->getPickedArtifact())
+  {
+   if(c == 0 || c == 1)
+    player->cb->setWarMachineParticipation(current, ArtifactID(b), c == 1);
+   if(c == 2 && current->getOwner() == player->playerID)
+    era_compat::war_machine_discard::confirm(*player, *current, ArtifactID(b));
+  }
   return;
  }
  if(action==112)

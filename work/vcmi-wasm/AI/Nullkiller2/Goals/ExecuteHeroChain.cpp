@@ -89,6 +89,11 @@ void ExecuteHeroChain::accept(AIGateway * aiGw)
 	aiGw->nullkiller->objectClusterizer->reset();
 
 	auto targetObject = aiGw->cc->getObj(static_cast<ObjectInstanceID>(objid), false);
+	if(targetObject && aiGw->cc->trySorceryAiVisit(chainPath.targetHero, *targetObject))
+	{
+		aiGw->waitTillFree();
+		return;
+	}
 
 	if(chainPath.turn() == 0 && targetObject && targetObject->ID == Obj::TOWN)
 	{

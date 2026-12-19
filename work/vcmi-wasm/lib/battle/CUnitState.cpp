@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraPiercingShotBonuses.h"
 #include "../era/EraDwellingCaster.h"
 #include "../era/EraDwellingHealth.h"
 #include "../era/EraWeakness45State.h"
@@ -789,9 +790,11 @@ bool CUnitState::isInvincible() const
 
 int CUnitState::getTotalAttacks(bool ranged) const
 {
-	return 1 + (ranged ?
-		bonusCache.getBonusValue(UnitBonusValuesProxy::TOTAL_ATTACKS_RANGED):
-		bonusCache.getBonusValue(UnitBonusValuesProxy::TOTAL_ATTACKS_MELEE));
+	const auto extra = ranged ? bonusCache.getBonusValue(UnitBonusValuesProxy::TOTAL_ATTACKS_RANGED)
+							  : bonusCache.getBonusValue(UnitBonusValuesProxy::TOTAL_ATTACKS_MELEE);
+	if(ranged && era_compat::piercing_shot::marksman(creatureId()) && era_compat::piercing_shot::active(*this))
+		return std::max(1, extra);
+	return 1 + extra;
 }
 
 int CUnitState::getMinDamage(bool ranged) const

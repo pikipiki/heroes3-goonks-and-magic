@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraPiercingShotRuntime.h"
 #include "../era/EraEagleEyeRuntime.h"
 #include "../era/EraSpellTrainingRuntime.h"
 #include "../era/EraAdvancedCombatRuntime.h"
@@ -1443,6 +1444,9 @@ void BattleActionProcessor::makeAttack(const CBattleInfoCallback & battle, const
 		if(stack != defender && stack->alive()) //do not hit same stack twice
 			applyBattleEffects(battle, bat, attackerState, fireShield, stack, healInfo, distance, true);
 	}
+
+	if(defender)
+		era_compat::piercing_shot::append(*gameHandler, battle, bat, *attacker, *defender);
 
 	if (useCustomAnimation)
 		bat.flags |= BattleAttack::CUSTOM_ANIMATION;

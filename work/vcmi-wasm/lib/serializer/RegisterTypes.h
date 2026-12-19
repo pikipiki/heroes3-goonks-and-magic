@@ -328,6 +328,9 @@ void registerTypes(Serializer &s)
     s.template registerType<EraCommanderWordChange>(279);
     s.template registerType<WarMachineParticipation>(280);
     s.template registerType<RecruitCommander>(281);
+    s.template registerType<SorceryRemoteVisit>(282);
+    s.template registerType<EspionageOrders>(283);
+    s.template registerType<ResetNeutralLootPrompts>(284);
 }
 
 VCMI_LIB_NAMESPACE_END

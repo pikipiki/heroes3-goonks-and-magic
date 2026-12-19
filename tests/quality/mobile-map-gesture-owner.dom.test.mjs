@@ -234,3 +234,32 @@ it('cancels the map contact when the canvas collapses before release', () => {
     environment.runtime._vcmiMobilePointer,
   ).toHaveBeenCalledExactlyOnceWith(expect.any(Number), expect.any(Number), 4)
 })
+
+it('opens the native map context action from the overview without panning', () => {
+  const overview = document.querySelector('#mobile-overview')
+  const pointer = environment.runtime._vcmiMobilePointer
+  const mapOverview = { rect: { x: 610, y: 26, w: 144, h: 144 } }
+  const openContext = () => {
+    const event = new MouseEvent('contextmenu', {
+      button: 2,
+      bubbles: true,
+      cancelable: true,
+    })
+    overview.dispatchEvent(event)
+    return event.defaultPrevented
+  }
+  pointer.mockClear()
+  sendState({ mode: 'map', turn: true, mapOverview }, environment)
+  overview.dispatchEvent(new MouseEvent('pointerdown', { button: 2 }))
+  expect(pointer).not.toHaveBeenCalled()
+  expect(openContext()).toBe(true)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(682, 98, 2)
+
+  sendState({ mode: 'map', turn: false, mapOverview }, environment)
+  expect(openContext()).toBe(false)
+  sendState({ mode: 'map', turn: true }, environment)
+  expect(openContext()).toBe(false)
+  sendState({ mode: 'dialog', dialogKind: 'other' }, environment)
+  expect(openContext()).toBe(false)
+  expect(pointer).toHaveBeenCalledTimes(1)
+})

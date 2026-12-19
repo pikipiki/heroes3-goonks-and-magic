@@ -19,5 +19,19 @@
 				}
 			}
 		}
+	},
+	"wake-of-gods.mapobjects:resourceWarehouses" : {
+		"types" : {
+			"mithrilWarehouse" : {
+				"rewards" : [
+					{
+						"resources" : {
+							"mithril" : 6
+						},
+						"message" : "{Warehouse of Mithril}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				]
+			}
+		}
 	}
 }

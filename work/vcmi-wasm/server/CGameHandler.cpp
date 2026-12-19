@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../lib/era/EraClassicWogOptions.h"
 #include "era/EraAdvancedClassesRuntime.h"
 #include "era/EraAdvancedClassesRewards.h"
 #include "era/EraCommanderSanctuary.h"
@@ -22,6 +23,10 @@
 #include "era/EraMapDarknessRuntime.h"
 #include "era/EraRogueAmbushRuntime.h"
 #include "era/EraEnhancedScouting.h"
+#include "era/EraTrainedAiRuntime.h"
+#include "era/EraEspionageOperations.h"
+#include "era/EraBountyHuntingRuntime.h"
+#include "era/EraNeutralResourceRuntime.h"
 #include "../lib/era/EraEye278Native.h"
 #include "../lib/era/EraBankActors.h"
 #include "../lib/mapObjects/CGMysteriousCave.h"
@@ -199,6 +204,8 @@ void CGameHandler::levelUpHero(const CGHeroInstance * hero)
 	sps.mode = ChangeValueMode::RELATIVE;
 	sps.val = 1;
 	sendAndApply(sps);
+	era_compat::trained_ai::grant(*this, *hero);
+	era_compat::espionage::trainOnLevel(*this, *hero);
 
 	HeroLevelUp hlu;
 	hlu.player = hero->tempOwner;
@@ -915,6 +922,9 @@ bool CGameHandler::removeObject(const CGObjectInstance * obj, const PlayerColor 
 		return false;
 	}
 
+	if(const auto * hero = dynamic_cast<const CGHeroInstance *>(obj);
+	   hero && era_compat::espionage::enabled(gameInfo()) && era_compat::espionage::spy(gameInfo(), *hero).assignment != era_compat::espionage::Assignment::None)
+		era_compat::espionage::save(*this, *hero, {});
 	RemoveObject ro;
 	ro.objectID = obj->id;
 	ro.initiator = initiator;
@@ -1349,6 +1359,11 @@ void CGameHandler::giveResources(PlayerColor player, const ResourceSet & resourc
 	sr.player = player;
 	sr.res = resources;
 	sendAndApply(sr);
+}
+
+void CGameHandler::offerNeutralResources(const CGCreature & monster, const CGHeroInstance & hero, TQuantity count, bool fled)
+{
+	era_compat::neutral_resources::offer(*this, monster, hero, count, fled);
 }
 
 void CGameHandler::giveCreatures(const CGHeroInstance * hero, const CCreatureSet &creatures)
@@ -3240,9 +3255,19 @@ bool CGameHandler::eraseArtifactByClient(const ArtifactLocation & al)
 	if(art == nullptr)
 		COMPLAIN_RET("Cannot remove artifact!");
 
-	if(art->canBePutAt(hero) || al.slot != ArtifactPosition::TRANSITION_POS)
+	const bool discardedMachine = al.slot != ArtifactPosition::TRANSITION_POS
+		&& era_bridge::classicWogOptionEnabled(gameInfo(), era_bridge::WogOption::CaptureWarMachines)
+		&& era_compat::war_machine_upgrades::machineForArtifact(art->getTypeId()).has_value()
+		&& era_compat::war_machine_upgrades::equipped(*hero, art->getTypeId()) == art;
+	if(!discardedMachine && (art->canBePutAt(hero) || al.slot != ArtifactPosition::TRANSITION_POS))
 		COMPLAIN_RET("Illegal artifact removal request");
 
+	if(discardedMachine && era_compat::war_machine_fleets::enabled(gameInfo()))
+	{
+		auto packet = era_compat::war_machine_fleets::update(gameInfo());
+		packet.state["counts"].Struct().erase(std::to_string(art->getId().getNum()));
+		sendAndApply(packet);
+	}
 	removeArtifact(al);
 	return true;
 }
@@ -3872,6 +3897,8 @@ void CGameHandler::checkVictoryLossConditionsForPlayer(PlayerColor player)
 		return;
 	}
 
+	if(!era_compat::bounty::outlaw(gameInfo(), player) || !p->getTowns().empty())
+		era_compat::bounty::reconcile(*this);
 	auto victoryLossCheckResult = gameState().checkForVictoryAndLoss(player);
 
 	if (victoryLossCheckResult.victory() || victoryLossCheckResult.loss())
@@ -4441,6 +4468,9 @@ bool CGameHandler::isBlockedByQueries(const CPackForServer *pack, PlayerColor pl
 		return false;
 
 	if (dynamic_cast<const SaveLocalState *>(pack) != nullptr)
+		return false;
+
+	if (dynamic_cast<const AdvInterfaceReady *>(pack) != nullptr)
 		return false;
 
 	auto query = queries->topQuery(player);

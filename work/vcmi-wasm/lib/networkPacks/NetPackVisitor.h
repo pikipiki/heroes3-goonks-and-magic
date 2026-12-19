@@ -53,6 +53,9 @@ public:
     virtual void visitEraResourceWordChange(EraResourceWordChange & pack) {}
     virtual void visitEraCommanderWordChange(EraCommanderWordChange & pack) {}
     virtual void visitMithrilAction(MithrilAction & pack) {}
+    virtual void visitSorceryRemoteVisit(SorceryRemoteVisit & pack) {}
+    virtual void visitEspionageOrders(EspionageOrders & pack) {}
+    virtual void visitResetNeutralLootPrompts(ResetNeutralLootPrompts & pack) {}
 	virtual void visitSetResources(SetResources & pack) {}
 	virtual void visitSetPrimarySkill(SetPrimarySkill & pack) {}
 	virtual void visitSetHeroExperience(SetHeroExperience & pack) {}

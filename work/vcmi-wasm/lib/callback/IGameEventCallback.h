@@ -28,6 +28,7 @@ struct StackLocation;
 class CStackBasicDescriptor;
 class ResourceSet;
 class CGHeroInstance;
+class CGCreature;
 class CArmedInstance;
 class CGTownInstance;
 class CCreatureSet;
@@ -76,6 +77,7 @@ public:
 	virtual void showObjectWindow(const CGObjectInstance * object, EOpenWindowMode window, const CGHeroInstance * visitor, bool addQuery) = 0;
 	virtual void giveResource(PlayerColor player, GameResID which, int val)=0;
 	virtual void giveResources(PlayerColor player, const ResourceSet & resources)=0;
+	virtual void offerNeutralResources(const CGCreature & monster, const CGHeroInstance & hero, TQuantity count, bool fled) {}
 
 	virtual void giveCreatures(const CGHeroInstance * h, const CCreatureSet &creatures) =0;
 	virtual void giveCreatures(const CArmedInstance *objid, const CGHeroInstance * h, const CCreatureSet &creatures, bool remove) =0;

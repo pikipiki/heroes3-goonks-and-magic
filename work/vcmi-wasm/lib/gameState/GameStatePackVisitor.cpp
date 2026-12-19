@@ -8,6 +8,8 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraBountyState.h"
+#include "../era/EraPiercingShotMap.h"
 #include "../era/EraAdvancedClassesHero.h"
 #include "../era/EraMonsterWeek.h"
 #include "../era/EraAdventureServiceState.h"
@@ -1776,13 +1778,15 @@ void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
         era_compat::advanced_classes::applyState(gs, pack.state);
         return;
     }
-    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices"&&pack.system!="enhancedEstates"&&pack.system!="monsterWeek")||!pack.state.isStruct())
+    if((pack.system!="mithril"&&pack.system!="henchmen"&&pack.system!="mapRules"&&pack.system!="eraScripts"&&pack.system!="tileProperties"&&pack.system!="creaturePrices"&&pack.system!="artifactGrants"&&pack.system!="commanderChoices"&&pack.system!="warMachineUpgrades"&&pack.system!="loanBank"&&pack.system!="castleUpgrades"&&pack.system!="warMachineFleets"&&pack.system!="commanderHuts"&&pack.system!="commanderArtifacts"&&pack.system!="adventureServices"&&pack.system!="enhancedEstates"&&pack.system!="monsterWeek"&&pack.system!="limitedMines"&&pack.system!="neutralResources"&&pack.system!="trainingSites"&&pack.system!="karmicBattles"&&pack.system!="espionage"&&pack.system!="bountyHunting")||!pack.state.isStruct())
         throw std::runtime_error("Invalid ERA gameplay state packet");
     if (pack.system == "mapRules")
     {
         const auto & previous = std::as_const(gs.getMap()).eraGameplayState["mapRules"];
         const bool startHeroes = previous["startingHeroSeed"].isNull() && pack.state["startingHeroSeed"].isNumber();
         era_compat::map_rules::applyCreatureRules(gs, pack.state);
+        if(pack.state["piercingShotApplied"].Bool() && !previous["piercingShotApplied"].Bool())
+            era_compat::piercing_shot::apply(gs);
         if (startHeroes)
             applyStartingHeroExperience(gs, static_cast<int>(pack.state["startingHeroSeed"].Integer()));
     }
@@ -1794,6 +1798,7 @@ void GameStatePackVisitor::visitEraGameplayChange(EraGameplayChange & pack)
     if(pack.system=="commanderArtifacts")era_bridge::commander_artifacts::validate(pack.state);
     if(pack.system=="adventureServices")era_bridge::adventure_services::applyArmy(gs, pack.state);
     if(pack.system=="monsterWeek")era_compat::monster_week::apply(gs,pack.state);
+    if(pack.system=="bountyHunting")era_compat::bounty::apply(gs,pack.state);
     gs.getMap().eraGameplayState[pack.system]=pack.state;
     if(pack.system=="commanderArtifacts")
         for(const auto * existing : gs.getMap().getObjects<CGHeroInstance>())

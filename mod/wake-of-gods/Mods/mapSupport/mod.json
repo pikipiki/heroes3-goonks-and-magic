@@ -90,6 +90,16 @@
 					//					"bucklerOfBeelzebub" : 171, scripted artifact, not in editor
 				},
 				"objects" : {
+					"resourceWarehouses" : {
+						"woodWarehouse" : [142, 0],
+						"mercuryWarehouse" : [142, 1],
+						"oreWarehouse" : [142, 2],
+						"sulfurWarehouse" : [142, 3],
+						"crystalWarehouse" : [142, 4],
+						"gemsWarehouse" : [142, 5],
+						"goldWarehouse" : [142, 6],
+						"mithrilWarehouse" : [142, 7]
+					},
 					"zh4obj01" : [
 						63,
 						1
@@ -484,7 +494,9 @@
 						40,
 						0
 					],
-					//					"marketOfTimeWoG" : [63, 51], //object from h3sprite
+					"marketOfTimeoG" : {
+						"marketOfTimeWoG" : [63, 51]
+					},
 					"zcave1" : [
 						63,
 						57
@@ -736,6 +748,14 @@
 					}
 				},
 				"templates" : {
+					"warehouses/avwrhswd.def" : "avwrhswd.def",
+					"warehouses/avwrhsmc.def" : "avwrhsmc.def",
+					"warehouses/avwrhsor.def" : "avwrhsor.def",
+					"warehouses/avwrhssf.def" : "avwrhssf.def",
+					"warehouses/avwrhscr.def" : "avwrhscr.def",
+					"warehouses/avwrhsgm.def" : "avwrhsgm.def",
+					"warehouses/avwrhsgl.def" : "avwrhsgl.def",
+					"warehouses/avwrhsmt.def" : "avwrhsmt.def",
 					"artifacts/zart158.def" : "zart158.def",
 					"artifacts/zart163.def" : "zart163.def",
 					"artifacts/bucklerOfBeelzebub.def" : "bucklerOfBeelzebub.def",

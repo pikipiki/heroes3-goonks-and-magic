@@ -67,4 +67,34 @@ struct DLL_LINKAGE RecruitCommander : public CPackForServer
 		handler & hero;
 	}
 };
+struct DLL_LINKAGE SorceryRemoteVisit : public CPackForServer
+{
+	ObjectInstanceID hero;
+	ObjectInstanceID object;
+	void visitTyped(ICPackVisitor & visitor) override;
+	template<class Handler> void serialize(Handler & handler)
+	{
+		handler & static_cast<CPackForServer &>(*this);
+		handler & hero;
+		handler & object;
+	}
+};
+struct DLL_LINKAGE EspionageOrders : public CPackForServer
+{
+	ObjectInstanceID hero;
+	void visitTyped(ICPackVisitor & visitor) override;
+	template<class Handler> void serialize(Handler & handler)
+	{
+		handler & static_cast<CPackForServer &>(*this);
+		handler & hero;
+	}
+};
+struct DLL_LINKAGE ResetNeutralLootPrompts : public CPackForServer
+{
+	void visitTyped(ICPackVisitor & visitor) override;
+	template<class Handler> void serialize(Handler & handler)
+	{
+		handler & static_cast<CPackForServer &>(*this);
+	}
+};
 VCMI_LIB_NAMESPACE_END

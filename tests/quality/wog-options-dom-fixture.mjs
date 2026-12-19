@@ -1,0 +1,46 @@
+import { afterAll, afterEach, vi } from 'vitest'
+import { createWogOptions } from '../../web/wog-options.mjs'
+import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+
+const styleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
+CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+  for (let index = 0; index < this.length; index++) yield this[index]
+}
+afterAll(() => {
+  CSSStyleDeclaration.prototype[Symbol.iterator] = styleIterator
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  localeSession.language = 'en'
+  installScreenComponents().dispose()
+  document.body.innerHTML = ''
+})
+
+export function mountOptions() {
+  const menu = document.createElement('div')
+  menu.innerHTML = '<div class="lobby-extra-options"></div>'
+  document.body.append(menu)
+  const command = vi.fn()
+  const onChange = vi.fn()
+  const options = createWogOptions({ menu, command, onChange })
+  const form = () => menu.querySelector('.wog-options')
+  const input = (index, value) =>
+    form().querySelector(`input[data-wog-option="${index}"][value="${value}"]`)
+  const choose = (index, value) => {
+    const radio = input(index, value)
+    radio.checked = true
+    radio.dispatchEvent(new Event('change', { bubbles: true }))
+  }
+  return { menu, command, onChange, options, form, input, choose }
+}
+
+export const lobby = (wogOptions = [1, 0, -1, 1, 0, 1], extra = {}) => ({
+  mode: 'lobby',
+  lobbyReady: true,
+  wogOptionsEditable: true,
+  wogOptions,
+  ...extra,
+})

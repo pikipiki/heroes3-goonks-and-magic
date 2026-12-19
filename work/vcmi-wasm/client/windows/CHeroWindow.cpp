@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraEspionageState.h"
 #include "../../lib/era/EraHeroSpecializations.h"
 #include "CHeroWindow.h"
 #include "EraHenchmanWindow.h"
@@ -183,6 +184,15 @@ CHeroWindow::CHeroWindow(const CGHeroInstance * hero)
 		bool isSmallBox = (secSkillSlider && i%2 == 1);
 		Rect r(i%2 == 0  ?  18  :  162,  276 + 48 * (i/2), isSmallBox ? 120 : 136,  42);
 		secSkills.emplace_back(std::make_shared<CSecSkillPlace>(r.topLeft(), CSecSkillPlace::ImageSize::MEDIUM));
+		secSkills.back()->setClickPressedCallback([this](CComponentHolder & place, const Point & cursor)
+		{
+			const auto player = GAME->interface();
+			if(place.component.subType.as<SecondarySkill>() == SecondarySkill::SCOUTING && curHero && player->makingTurn
+			   && curHero->getOwner() == player->playerID && era_compat::espionage::eligible(*player->cb, *curHero))
+				player->cb->espionageOrders(curHero);
+			else if(!place.text.empty())
+				place.LRClickableAreaWTextComp::clickPressed(cursor);
+		});
 
 		int x = (i % 2) ? 212 : 68;
 		int y = 280 + 48 * (i/2);

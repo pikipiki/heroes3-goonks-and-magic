@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../era/EraPiercingShotBonuses.h"
 
 #include "Unit.h"
 
@@ -216,6 +217,12 @@ void Unit::addText(MetaString & text, EMetaText type, int32_t serial, const boos
 
 void Unit::addNameReplacement(MetaString & text, const boost::logic::tribool & plural) const
 {
+	if(creatureId().getNum() == era_compat::piercing_shot::archerId && era_compat::piercing_shot::active(*this))
+	{
+		const bool group = boost::logic::indeterminate(plural) ? getCount() != 1 : static_cast<bool>(plural);
+		text.replaceTextID(group ? "tum-era.piercingShot.crossbowmen" : "tum-era.piercingShot.crossbowman");
+		return;
+	}
 	if(boost::logic::indeterminate(plural))
 		text.replaceName(creatureId(), getCount());
 	else if(plural)
@@ -230,7 +237,7 @@ std::string Unit::formatGeneralMessage(const int32_t baseTextId) const
 
 	MetaString text;
 	text.appendLocalString(EMetaText::GENERAL_TXT, textId);
-	text.replaceName(creatureId(), getCount());
+	addNameReplacement(text);
 
 	return text.toString();
 }

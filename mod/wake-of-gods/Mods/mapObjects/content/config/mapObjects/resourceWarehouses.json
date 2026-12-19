@@ -1,0 +1,163 @@
+{
+	"resourceWarehouses": {
+		"name": "Resource Warehouses",
+		"handler": "configurable",
+		"base": {
+			"resetParameters": {
+				"period": 7,
+				"visitors": true
+			},
+			"visitMode": "once",
+			"base": {
+				"visitableFrom": [
+					"---",
+					"-++",
+					"+++"
+				],
+				"mask": [
+					"VVV",
+					"VVV",
+					"VBA"
+				]
+			}
+		},
+		"types": {
+			"woodWarehouse": {
+				"name": "Warehouse of Wood",
+				"rewards": [
+					{
+						"resources": {
+							"wood": 10
+						},
+						"message": "{Warehouse of Wood}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Wood}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhswd": {
+						"animation": "warehouses/avwrhswd"
+					}
+				}
+			},
+			"mercuryWarehouse": {
+				"name": "Warehouse of Mercury",
+				"rewards": [
+					{
+						"resources": {
+							"mercury": 6
+						},
+						"message": "{Warehouse of Mercury}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Mercury}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhsmc": {
+						"animation": "warehouses/avwrhsmc"
+					}
+				}
+			},
+			"oreWarehouse": {
+				"name": "Warehouse of Ore",
+				"rewards": [
+					{
+						"resources": {
+							"ore": 10
+						},
+						"message": "{Warehouse of Ore}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Ore}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhsor": {
+						"animation": "warehouses/avwrhsor"
+					}
+				}
+			},
+			"sulfurWarehouse": {
+				"name": "Warehouse of Sulfur",
+				"rewards": [
+					{
+						"resources": {
+							"sulfur": 6
+						},
+						"message": "{Warehouse of Sulfur}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Sulfur}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhssf": {
+						"animation": "warehouses/avwrhssf"
+					}
+				}
+			},
+			"crystalWarehouse": {
+				"name": "Warehouse of Crystal",
+				"rewards": [
+					{
+						"resources": {
+							"crystal": 6
+						},
+						"message": "{Warehouse of Crystal}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Crystal}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhscr": {
+						"animation": "warehouses/avwrhscr"
+					}
+				}
+			},
+			"gemsWarehouse": {
+				"name": "Warehouse of Gems",
+				"rewards": [
+					{
+						"resources": {
+							"gems": 6
+						},
+						"message": "{Warehouse of Gems}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Gems}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhsgm": {
+						"animation": "warehouses/avwrhsgm"
+					}
+				}
+			},
+			"goldWarehouse": {
+				"name": "Warehouse of Gold",
+				"rewards": [
+					{
+						"resources": {
+							"gold": 2000
+						},
+						"message": "{Warehouse of Gold}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Gold}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhsgl": {
+						"animation": "warehouses/avwrhsgl"
+					}
+				}
+			},
+			"mithrilWarehouse": {
+				"name": "Warehouse of Mithril",
+				"rewards": [
+					{
+						"resources": {
+							"gold": 3000
+						},
+						"message": "{Warehouse of Mithril}\n\nThe supplies are ready. Come back next week for another delivery."
+					}
+				],
+				"onVisitedMessage": "{Warehouse of Mithril}\n\nThe warehouse is empty. Come back next week.",
+				"templates": {
+					"avwrhsmt": {
+						"animation": "warehouses/avwrhsmt"
+					}
+				}
+			}
+		}
+	}
+}

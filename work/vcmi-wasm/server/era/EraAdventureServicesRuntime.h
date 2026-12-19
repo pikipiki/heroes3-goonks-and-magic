@@ -1,17 +1,24 @@
 #pragma once
 
-#include "EraFreelancerDialogs.h"
-#include "EraMysteriousDwellingRuntime.h"
-#include "EraTransformationAltarRuntime.h"
 #include "../../lib/mapObjectConstructors/AObjectTypeHandler.h"
+#include "EraFreelancerDialogs.h"
+#include "EraMarketOfTimeRuntime.h"
+#include "EraMysteriousDwellingRuntime.h"
+#include "EraTrainingSiteRuntime.h"
+#include "EraTransformationAltarRuntime.h"
 
 namespace era_compat::adventure_services
 {
 inline bool visit(CGameHandler & handler, const CGObjectInstance & object, const CGHeroInstance & hero)
 {
-	if(freelancers::visit(handler, object, hero))
+	if(freelancers::visit(handler, object, hero) || training_sites::visit(handler, object, hero))
 		return true;
 	const auto & world = handler.gameInfo();
+	if(market_of_time::eligible(world, hero) && market_of_time::isMarket(object))
+	{
+		market_of_time::visit(handler, hero);
+		return true;
+	}
 	const bool altar = era_bridge::adventure_services::enabled(world, era_bridge::WogOption::TransformationAltar);
 	const bool dwelling = era_bridge::adventure_services::enabled(world, era_bridge::WogOption::MysteriousDwelling);
 	if(!altar && !dwelling)

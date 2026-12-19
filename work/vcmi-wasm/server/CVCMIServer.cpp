@@ -8,6 +8,8 @@
  *
  */
 #include "StdInc.h"
+#include "../lib/era/EraBountyState.h"
+#include "../lib/networkPacks/EraGameplayPacks.h"
 #include "CVCMIServer.h"
 
 #include "CGameHandler.h"
@@ -1187,6 +1189,9 @@ bool CVCMIServer::hasBothPlayersAtSameConnection(PlayerColor left, PlayerColor r
 
 void CVCMIServer::applyPack(CPackForClient & pack)
 {
+	if(const auto * change = dynamic_cast<const EraGameplayChange *>(&pack); change && change->system == "bountyHunting")
+		if(const auto color = era_compat::bounty::activating(*gh->gs, change->state); color.isValidPlayer() && era_compat::bounty::freeColor(*gh->gs, color))
+			era_compat::bounty::setLobbyPlayer(*si, color);
 	logNetwork->trace("\tSending to all clients: %s", typeid(pack).name());
 	for (const auto & c : activeConnections)
 		c->sendPack(pack);

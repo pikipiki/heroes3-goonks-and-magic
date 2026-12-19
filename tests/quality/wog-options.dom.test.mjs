@@ -1,49 +1,6 @@
-import { afterAll, afterEach, expect, it, vi } from 'vitest'
-import { createWogOptions } from '../../web/wog-options.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-
-const styleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
-CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
-  for (let index = 0; index < this.length; index++) yield this[index]
-}
-afterAll(() => {
-  CSSStyleDeclaration.prototype[Symbol.iterator] = styleIterator
-})
-
-afterEach(() => {
-  vi.useRealTimers()
-  vi.restoreAllMocks()
-  localeSession.language = 'en'
-  installScreenComponents().dispose()
-  document.body.innerHTML = ''
-})
-
-function mountOptions() {
-  const menu = document.createElement('div')
-  menu.innerHTML = '<div class="lobby-extra-options"></div>'
-  document.body.append(menu)
-  const command = vi.fn()
-  const onChange = vi.fn()
-  const options = createWogOptions({ menu, command, onChange })
-  const form = () => menu.querySelector('.wog-options')
-  const input = (index, value) =>
-    form().querySelector(`input[data-wog-option="${index}"][value="${value}"]`)
-  const choose = (index, value) => {
-    const radio = input(index, value)
-    radio.checked = true
-    radio.dispatchEvent(new Event('change', { bubbles: true }))
-  }
-  return { menu, command, onChange, options, form, input, choose }
-}
-
-const lobby = (wogOptions = [1, 0, -1, 1, 0, 1], extra = {}) => ({
-  mode: 'lobby',
-  lobbyReady: true,
-  wogOptionsEditable: true,
-  wogOptions,
-  ...extra,
-})
+import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
 
 it('stays hidden until an editable lobby offers enough options', () => {
   const view = mountOptions()
@@ -72,8 +29,11 @@ it('stays hidden until an editable lobby offers enough options', () => {
   view.options.update({ mode: 'map' })
   view.options.update(lobby())
   expect(view.form().hidden).toBe(false)
-  const choices = Array(78).fill(-1)
+  const choices = Array(92).fill(-1)
   view.options.update(lobby(choices))
+  expect(
+    view.input(81, 1).closest('fieldset').querySelector('legend').textContent,
+  ).toBe('Depleting mines')
   expect(
     view.input(73, 4).closest('fieldset').querySelectorAll('input'),
   ).toHaveLength(7)

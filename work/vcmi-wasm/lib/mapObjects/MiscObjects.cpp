@@ -12,6 +12,7 @@
 #include "../era/EraMonsterWeek.h"
 #include "../era/EraMapRulesModel.h"
 #include "../era/EraIncomeRuntime.h"
+#include "../era/EraLimitedMines.h"
 #include "../era/EraDwellingArtifactMimic.h"
 #include "../era/EraMithrilModel.h"
 #include "../era/EraMapRulesModel.h"
@@ -94,6 +95,14 @@ std::shared_ptr<MineInstanceConstructor> CGMine::getResourceHandler() const
 
 void CGMine::onHeroVisit(IGameEventCallback & gameEvents, const CGHeroInstance * h) const
 {
+	if(era_compat::limited_mines::exhausted(*cb, id))
+	{
+		InfoWindow notice;
+		notice.player = h->getOwner();
+		notice.text.appendTextID("tum-era.limitedMines.exhausted");
+		gameEvents.showInfoDialog(&notice);
+		return;
+	}
 	auto relations = cb->getPlayerRelations(h->tempOwner, tempOwner);
 
 	if(relations == PlayerRelations::SAME_PLAYER) //we're visiting our mine
@@ -176,6 +185,8 @@ std::vector<CreatureID> CGMine::providedCreatures() const
 ResourceSet CGMine::dailyIncomeBeforeHandicap() const
 {
 	ResourceSet result;
+	if(era_compat::limited_mines::exhausted(*cb, id))
+		return result;
 
 	for (GameResID k : LIBRARY->resourceTypeHandler->getAllObjects())
 		result[k] += valOfBonuses(BonusType::GENERATE_RESOURCE, BonusSubtypeID(k));
@@ -215,6 +226,21 @@ std::string CGMine::getHoverText(PlayerColor player) const
 	if (tempOwner != PlayerColor::NEUTRAL)
 		hoverName += "\n(" + producedResource.toResource()->getNameTranslated() + ")";
 
+	if(const auto days = era_compat::limited_mines::remaining(*cb, id))
+	{
+		MetaString reserve;
+		if(*days == 0)
+			reserve.appendTextID("tum-era.limitedMines.exhausted");
+		else if(tempOwner != PlayerColor::NEUTRAL)
+		{
+			reserve.appendTextID("tum-era.limitedMines.reserve");
+			reserve.replaceNumber(*days);
+			reserve.replaceNumber(*days * producedQuantity);
+		}
+		if(*days == 0 || tempOwner != PlayerColor::NEUTRAL)
+			hoverName += "\n" + reserve.toString();
+	}
+
 	if(stacksCount())
 	{
 		hoverName += "\n";
@@ -227,6 +253,8 @@ std::string CGMine::getHoverText(PlayerColor player) const
 
 void CGMine::flagMine(IGameEventCallback & gameEvents, const PlayerColor & player) const
 {
+	if(era_compat::limited_mines::exhausted(*cb, id))
+		return;
 	assert(tempOwner != player);
 	gameEvents.setOwner(this, player); //not ours? flag it!
 

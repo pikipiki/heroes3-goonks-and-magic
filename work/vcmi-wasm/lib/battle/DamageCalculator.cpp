@@ -9,6 +9,7 @@
  */
 
 #include "StdInc.h"
+#include "../era/EraPiercingShotBonuses.h"
 #include "../era/EraDwellingServices.h"
 #include "../era/EraXpTimed184State.h"
 #include "../era/EraDwellingRule.h"
@@ -213,7 +214,10 @@ int DamageCalculator::getActorAttackSlayer() const
 
 int DamageCalculator::getTargetDefenseBase() const
 {
-	return info.defender->getDefense(info.shooting);
+	const auto base = info.defender->getDefense(info.shooting);
+	if(info.shooting && era_compat::piercing_shot::active(*info.attacker))
+		return era_bridge::piercing_shot::defense(base, era_compat::piercing_shot::marksman(info.attacker->creatureId()));
+	return base;
 }
 
 int DamageCalculator::getTargetDefenseEffective() const

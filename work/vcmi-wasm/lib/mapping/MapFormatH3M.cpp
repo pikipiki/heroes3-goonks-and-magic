@@ -1740,7 +1740,9 @@ void CMapLoaderH3M::readObjectTemplates()
 		reader->remapTemplate(*remapped);
 		remappedTemplates.push_back(remapped);
 
-		if (!CResourceHandler::get()->existsResource(remapped->animationFile.addPrefix("SPRITES/")))
+		const auto spritePath = remapped->animationFile.addPrefix("SPRITES/");
+		if (!CResourceHandler::get()->existsResource(spritePath) &&
+			!CResourceHandler::get()->existsResource(spritePath.toType<EResType::JSON>()))
 			logMod->warn("Template animation %s of type (%d %d) is missing!", remapped->animationFile.getOriginalName(), remapped->id, remapped->subid );
 	}
 }

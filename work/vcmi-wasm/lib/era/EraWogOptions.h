@@ -86,7 +86,21 @@ enum class WogOption : std::size_t
 	MonsterWeekResources = 74,
 	MonsterWeekWandering = 75,
 	MonsterWeekStationary = 76,
-	MonsterWeekRefugees = 77
+	MonsterWeekRefugees = 77,
+	TrainedAi = 78,
+	TeamAi = 79,
+	CaptureWarMachines = 80,
+	LimitedMines = 81,
+	NeutralArtifacts = 82,
+	NeutralResources = 83,
+	MarketOfTime = 84,
+	BattleAcademy = 85,
+	SchoolOfWizardry = 86,
+	SorceryRemoteVisits = 87,
+	KarmicBattles = 88,
+	PiercingShot = 89,
+	Espionage = 90,
+	BountyHunting = 91
 };
 inline constexpr std::size_t wogLegacyOptionCount = 6;
 inline constexpr std::size_t wogMithrilOptionCount = 7;
@@ -129,7 +143,8 @@ inline constexpr std::size_t wogSecondaryEffectsOptionCount = 69;
 inline constexpr std::size_t wogMonsterWeeksOptionCount = 70;
 inline constexpr std::size_t wogAdvancedClassesOptionCount = 72;
 inline constexpr std::size_t wogSpellTrainingOptionCount = 73;
-inline constexpr std::size_t wogOptionCount = 78;
+inline constexpr std::size_t wogMapRuleModeOptionCount = 78;
+inline constexpr std::size_t wogOptionCount = 92;
 inline std::array<int8_t, wogOptionCount> defaultWogChoices()
 {
 	std::array<int8_t, wogOptionCount> result;

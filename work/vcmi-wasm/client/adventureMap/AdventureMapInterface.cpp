@@ -8,6 +8,7 @@
  *
  */
 #include "StdInc.h"
+#include "../../lib/era/EraSorceryRemoteVisit.h"
 #include "../MobileBridge.h"
 #include "AdventureMapInterface.h"
 
@@ -872,6 +873,13 @@ void AdventureMapInterface::onTileRightClicked(const int3 &mapPos)
 	const CGObjectInstance * obj = getActiveObject(mapPos);
 	const auto visitable=GAME->interface()->cb->getVisitableObjs(mapPos);
 	const auto * enhancementObject=obj?obj:visitable.empty()?nullptr:visitable.back();
+	if(enhancementObject && GAME->interface()->makingTurn)
+		if(const auto * hero = GAME->interface()->localState->getCurrentHero();
+		   hero && era_compat::sorcery_remote::canVisit(*GAME->interface()->cb, *hero, *enhancementObject))
+		{
+			GAME->interface()->cb->sorceryRemoteVisit(hero, enhancementObject->id);
+			return;
+		}
 	if(enhancementObject && !isMobilePresentationActive()
 		&& !(enhancementObject->ID==Obj::MONOLITH_TWO_WAY && ENGINE->isKeyboardCtrlDown())
 		&& era_compat::mithril::openClassicUpgrade(*enhancementObject,mapPos))

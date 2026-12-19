@@ -135130,7 +135130,7 @@
       "status": "availability-only",
       "definition": {
         "file": "mod/wake-of-gods/Mods/mapDecorations/mod.json",
-        "sha256": "f1f8e507513fe2b8d53ff552f6398cda344452cafa1dffe431cfae7ffc487b1c"
+        "sha256": "5ec04a06945e96ee25829c6169d5625da116839c52e9afecb90720af1b6db5ef"
       },
       "gap": "Default availability does not prove equivalence to the original WoG scripts."
     },
@@ -135142,7 +135142,7 @@
       "status": "availability-only",
       "definition": {
         "file": "mod/wake-of-gods/Mods/mapObjects/mod.json",
-        "sha256": "29d4e9eb348fa47cf1d9fbe1f498f8e67aca718809a214a7e21da2baf57e027e"
+        "sha256": "c3cb40c5eccc3537f1804bfae3b7d3ab58d7d1d2829c26e652276d5d07bfd16b"
       },
       "gap": "Default availability does not prove equivalence to the original WoG scripts."
     },
@@ -135166,7 +135166,7 @@
       "status": "availability-only",
       "definition": {
         "file": "mod/wake-of-gods/Mods/mapSupport/mod.json",
-        "sha256": "38e3f7da2ec5f69bcb1ddb85c1e616bd15bab5c0fe9ac112902a0f53df0531bf"
+        "sha256": "02d5d1b756246643243c228f3d95eeb718622c7499dcfcd0fb822be988ad0e97"
       },
       "gap": "Default availability does not prove equivalence to the original WoG scripts."
     },
@@ -135250,7 +135250,7 @@
       "status": "disabled-by-default",
       "definition": {
         "file": "mod/wake-of-gods/Mods/mithril/mod.json",
-        "sha256": "742ec5b23e24ab253be2ccaecd6ce9082d3dcb8000aa3a1e1e642f3a416750b1"
+        "sha256": "80ace7c0f15e22d5ecd3dc40673f039ddaf2fc0c782303d0dcedf8393185b14e"
       },
       "gap": "Default availability does not prove equivalence to the original WoG scripts."
     },
@@ -138198,15 +138198,15 @@
       "implementation": [
         {
           "file": "work/vcmi-wasm/lib/ExtraOptionsInfo.h",
-          "sha256": "948dd057b7b9a3f2e47431d98d91e84a637b0c09b456dc5132ae087327bc7470"
+          "sha256": "8a30fce9ab1c186097b126c7928a5f3d8e0bb161b72e5c850844abd4b8e59898"
         },
         {
           "file": "work/vcmi-wasm/lib/era/EraWogOptions.h",
-          "sha256": "245e159ddf427cbd1d689c2ee34c0b867a1cd3e07cdc80eb35e5e53f25bbae78"
+          "sha256": "09129141c0af59a22a9e0bc55105b7934f26f0e4f9586dba943131327c950282"
         },
         {
           "file": "web/wog-options.mjs",
-          "sha256": "aa8022333a99189d8a5d12536adea549047adc5749eda06e9d1753deab302570"
+          "sha256": "0ca1c2060f3586d6eb35e4075ab86b14913b7a396554426e09df194bc7b708db"
         }
       ],
       "evidence": [
