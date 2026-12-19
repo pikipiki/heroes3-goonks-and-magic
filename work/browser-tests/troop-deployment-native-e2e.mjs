@@ -44,11 +44,17 @@ async function enterHero() {
     )
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(`${origin}/?mobile=1`)
-  await wait(
+  await page.waitForURL(/\/game\.html\?/, { timeout: 240_000 })
+  await page.waitForFunction(
     () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
+      window.goonkEngineStartupError ||
+      (window.goonkMobileState?.mode === 'menu' &&
+        window.goonkSessionRecovery?.phase === 'done'),
+    null,
+    { timeout: 240_000 },
   )
+  const startupError = await page.evaluate(() => window.goonkEngineStartupError)
+  assert.ok(!startupError, String(startupError))
   assert.equal(await page.locator('html').getAttribute('lang'), language)
   await command(20, 1)
   await wait(

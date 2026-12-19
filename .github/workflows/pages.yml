@@ -524,6 +524,17 @@ jobs:
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: npm test && node scripts/verify-web-inputs.mjs && npm run prepare:web && npm run build:web && npm run verify:web
+      - name: Stage the package for native browser tests
+        id: native_package
+        if: matrix.suite == 'packaged-game'
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: |
+          system_temp=$(node -p 'require("node:os").tmpdir()')
+          GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
+          export GOONK_AUDIT_OUTPUT
+          npm run build:web
+          printf 'GOONK_TEST_SITE_ROOT=%s\n' "$GOONK_AUDIT_OUTPUT" >> "$GITHUB_ENV"
       - name: Verify the packaged game in Chromium and WebKit
         if: matrix.suite == 'packaged-game'
         timeout-minutes: 35
@@ -533,11 +544,6 @@ jobs:
           ISOLATION_HEADERS: '0'
           TEMPORARY_BOOT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
-          system_temp=$(node -p 'require("node:os").tmpdir()')
-          GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
-          export GOONK_AUDIT_OUTPUT
-          export GOONK_TEST_SITE_ROOT="$GOONK_AUDIT_OUTPUT"
-          npm run build:web
           node work/browser-tests/static-server.mjs &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
@@ -578,11 +584,24 @@ jobs:
           run_check "troop equipment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
           run_check "troop equipment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
           run_check "battle performance budget on chromium" env BATTLE_CPU_THROTTLING=2 BATTLE_PERFORMANCE_REPORT="$RUNNER_TEMP/battle-performance.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-performance-native-e2e.mjs
-          run_check "classic WoG and ERA gameplay in English and French" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-four-lots-classic-native-e2e.mjs
           if [ "${#failed_checks[@]}" -gt 0 ]; then
             printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
             exit 1
           fi
+      - name: Verify classic WoG and ERA gameplay in English and French
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' && steps.native_package.outcome == 'success' }}
+        timeout-minutes: 18
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '0'
+        run: |
+          node work/browser-tests/static-server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
+            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-four-lots-classic-native-e2e.mjs
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
