@@ -63,6 +63,100 @@ export const campaignScreenCases = [
   ],
 ]
 
+const dialogChoices = [
+  { value: 1, label: 'Coastal road', hint: 'Follow the shore.' },
+  { value: 2, label: 'Mountain pass', hint: 'Travel through the hills.' },
+  { value: 4, label: 'Forest trail' },
+]
+
+export const campaignDialogScreenCases = [
+  [
+    'campaign-dialog-text',
+    { kind: 'input', inputLabel: 'Your answer', draft: { text: 'Sylvia' } },
+  ],
+  [
+    'campaign-dialog-radio',
+    { kind: 'extended', choices: dialogChoices, initial: 2 },
+  ],
+  [
+    'campaign-dialog-checklist',
+    { kind: 'checklist', multiple: true, choices: dialogChoices, initial: 5 },
+  ],
+].map(([screen, scriptDialog], index) => {
+  const queryId = 120 + index
+  return [
+    screen,
+    {
+      mode: 'dialog',
+      dialogKind: 'source-campaign',
+      campaignPending: true,
+      dialogPresentation: {
+        queryId,
+        title: 'The expedition',
+        lines: ['Prepare your response before the expedition leaves.'],
+        cancel: true,
+        choices: [],
+        scriptDialog: { ...scriptDialog, queryId },
+      },
+    },
+  ]
+})
+
+export async function assertCampaignDialog(page, screen) {
+  const panel = page.locator('.dialog-presentation:visible')
+  const form = panel.locator('.campaign-dialog-form')
+  const confirm = panel.locator('[data-dialog-confirm]')
+  await panel.getByRole('heading', { name: 'The expedition' }).waitFor()
+  await form.waitFor()
+  assert(await confirm.isEnabled())
+  if (screen === 'campaign-dialog-text') {
+    const input = form.getByRole('textbox', { name: 'Your answer' })
+    assert.equal(await input.inputValue(), 'Sylvia')
+  } else {
+    const checklist = screen === 'campaign-dialog-checklist'
+    const options = form.getByRole(checklist ? 'checkbox' : 'radio')
+    assert.equal(await options.count(), 3)
+    const selected = await form
+      .locator('[data-campaign-choice]:checked')
+      .evaluateAll((inputs) => inputs.map((input) => Number(input.value)))
+    assert.deepEqual(selected, checklist ? [1, 4] : [2])
+  }
+}
+
+export async function assertCampaignDialogReceipt(page, screen, state) {
+  await page.evaluate(() => {
+    const module = window.Module
+    module.HEAPU8 = new Uint8Array(512)
+    module._malloc = () => 16
+    module._free = () => {}
+    window.campaignReplies = []
+    module._vcmiMobileCampaignReply = (queryId, selection, pointer) => {
+      const end = module.HEAPU8.indexOf(0, pointer)
+      const answer = new TextDecoder().decode(
+        module.HEAPU8.subarray(pointer, end),
+      )
+      window.campaignReplies.push({ queryId, selection, answer })
+    }
+  })
+  const form = page.locator('.campaign-dialog-form')
+  const text = screen === 'campaign-dialog-text'
+  const checklist = screen === 'campaign-dialog-checklist'
+  if (text) await form.getByRole('textbox').fill('Mélodia')
+  else
+    await form.locator(`[data-campaign-choice="${checklist ? 2 : 4}"]`).check()
+  const confirm = page.locator('.dialog-presentation [data-dialog-confirm]')
+  await confirm.tap()
+  assert(await confirm.isDisabled())
+  await confirm.evaluate((button) => button.click())
+  assert.deepEqual(await page.evaluate(() => window.campaignReplies), [
+    {
+      queryId: state.dialogPresentation.queryId,
+      selection: text ? 0 : checklist ? 7 : 4,
+      answer: text ? 'Mélodia' : '',
+    },
+  ])
+}
+
 async function assertCampaignSetup(page, screen) {
   const panel = page.locator('.campaign-setup')
   await panel.waitFor()

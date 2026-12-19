@@ -231,6 +231,19 @@ jobs:
           name: campaign-visual-comparison
           path: ${{ runner.temp }}/goonk-campaign-comparison
           if-no-files-found: ignore
+      - name: Compare campaign dialog forms
+        if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
+        timeout-minutes: 12
+        run: |
+          reference_dir="$GOONK_VISUAL_REFERENCE"
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-campaign-forms-comparison" campaign-dialogs
+      - name: Upload campaign dialog form comparisons
+        if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: campaign-dialog-forms-visual-comparison
+          path: ${{ runner.temp }}/goonk-campaign-forms-comparison
+          if-no-files-found: ignore
       - name: Compare campaign media layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 12

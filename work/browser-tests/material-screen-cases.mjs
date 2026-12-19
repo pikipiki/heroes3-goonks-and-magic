@@ -3,7 +3,7 @@ import { townServiceScreenCases } from './town-service-screen-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
 import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
-import { assertCampaignClose, assertCampaignScreen, campaignScreenCases } from './campaign-screen-cases.mjs'
+import { assertCampaignClose, assertCampaignDialog, assertCampaignDialogReceipt, assertCampaignScreen, campaignDialogScreenCases, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
   commanderLevelScreenCases,
   assertCommanderLevelScreen,
@@ -90,6 +90,7 @@ export const supplementalScreenSuites = {
   'mithril-prices': mithrilPriceScreenCases,
   'spellbook-states': spellbookStateScreenCases,
   campaigns: campaignScreenCases,
+  'campaign-dialogs': campaignDialogScreenCases,
   'commander-level': commanderLevelScreenCases,
   'campaign-media': campaignMediaScreenCases,
   'troop-management': troopManagementScreenCases,
@@ -120,6 +121,7 @@ const supplementalAssertions = new Map([
   ...spellbookStateScreenCases.map(([screen]) => [screen, assertSpellbookStateScreen]),
   ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
   ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
+  ...campaignDialogScreenCases.map(([screen]) => [screen, assertCampaignDialog]),
   ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
   ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
   ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
@@ -170,6 +172,7 @@ async function assertBackpackLabels(page) {
 export async function assertScreenReceipt(page, entry) {
   if (entry[0] === 'hero-backpack') await assertBackpackLabels(page)
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
+  if (entry[0].startsWith('campaign-dialog-')) await assertCampaignDialogReceipt(page, entry[0], stateFor(entry))
   if (entry[0] === 'online-create') await assertOnlineLobbyRemount(page, stateFor(entry))
   if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
 }
