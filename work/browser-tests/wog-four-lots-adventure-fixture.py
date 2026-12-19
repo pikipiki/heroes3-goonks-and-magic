@@ -45,6 +45,12 @@ objects.append({'type': 'wake-of-gods.mapdecorations:marketOfTimeoG',
               'visitableFrom': ['---', '--+', '+++']}, 'options': {}})
 wizardry = sys.argv[1] == 'fr' or sys.argv[2] == 'wizardry-scroll'
 if sys.argv[1] == 'fr':
+ objects = [obj for obj in objects if obj['instanceName'] != 'bountyWitness']
+ enemy_town = next(obj for obj in objects if obj['instanceName'] == 'enemyTown')
+ enemy_town['options']['buildings'] = {
+  'allOf': ['core:villageHall'],
+  'noneOf': ['core:tavern'],
+ }
  hero['options'].setdefault('artifacts', {})['mach2'] = 'core:ammoCart'
  hero['options']['army'] = [{'type': 'core:archer', 'amount': 30}, {'type': 'core:marksman', 'amount': 30}]
  header = json.loads(entries['header.json'])
