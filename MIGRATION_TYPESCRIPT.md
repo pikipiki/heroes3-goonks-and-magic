@@ -52,7 +52,7 @@ Le [lot Compagnon WoG](docs/typescript-migration/lots/SESSION-2026-12-17-compagn
 
 Le [relais de publication des quatre lots WoG et ERA](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) suit le moteur publié et les définitions d’animation des entrepôts importés.
 
-Le [relais des contrôles du paquet WoG](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) consigne les contrôles natifs depuis le point d’entrée public et l’étape GitHub Actions dédiée à la partie classique.
+Le [relais des contrôles du paquet WoG](docs/typescript-migration/lots/SESSION-2026-12-18-quatre-lots-era-wog.md#publication-groupée) consigne l’étape dédiée à la partie classique et la validation du solde et du recrutement après les dialogues natifs.
 
 Le [diagnostic des options WoG](docs/typescript-migration/lots/SESSION-2026-12-19-inventaire-local.md#diagnostic-des-options-wog) permet de reproduire les acquittements successifs sur le moteur local.
 

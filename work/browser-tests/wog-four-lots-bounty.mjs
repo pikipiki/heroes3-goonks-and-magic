@@ -189,12 +189,19 @@ export async function verifyBountyReward(page, command) {
   const before = await gold()
   const existing = (await heroes()).map(({ id: heroId }) => heroId)
   await defeatBand(page, command, target, false)
-  assert.equal(await gold(), before + reward)
+  await page.waitForFunction(
+    (expected) => goonkMobileState.resources[6] === expected,
+    before + reward,
+  )
   assert.equal((await heroes()).length, existing.length)
 
   await reloadAtDay(page, command, day, save)
   assert.equal(await gold(), before)
   await defeatBand(page, command, target, true)
+  await page.waitForFunction(
+    (expected) => goonkMobileState.heroes.length === expected,
+    existing.length + 1,
+  )
   assert.equal(await gold(), before)
   const roster = await heroes()
   const newHero = roster.find(({ id: heroId }) => !existing.includes(heroId))

@@ -53,7 +53,10 @@ export async function verifyWizardryScroll(page, command) {
     await expectDialog(page, /1[ ,\u00a0\u202f]?050 gold.*250 gold/),
   )
   await waitForMap(page)
-  assert.equal(await gold(), initialGold - 1050)
+  await page.waitForFunction(
+    (expected) => goonkMobileState.resources[6] === expected,
+    initialGold - 1050,
+  )
   assert.deepEqual(await heroGear(page, command), { book: true, scrolls: 0 })
   await command(page, 62, 17)
   await page.waitForFunction(() => goonkMobileState.mode === 'spellbook')
