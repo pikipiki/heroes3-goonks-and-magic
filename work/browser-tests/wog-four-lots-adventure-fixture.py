@@ -45,7 +45,11 @@ objects.append({'type': 'wake-of-gods.mapdecorations:marketOfTimeoG',
               'visitableFrom': ['---', '--+', '+++']}, 'options': {}})
 wizardry = sys.argv[1] == 'fr' or sys.argv[2] == 'wizardry-scroll'
 if sys.argv[1] == 'fr':
- objects = [obj for obj in objects if obj['instanceName'] != 'bountyWitness']
+ distant_hero = next(obj for obj in objects if obj['instanceName'] == 'bountyWitness')
+ distant_hero.update({'x': 33, 'y': 32})
+ for row in terrain:
+  row[31:33] = ['rc0_', 'rc0_']
+ entries['surface_terrain.json'] = json.dumps(terrain).encode()
  enemy_town = next(obj for obj in objects if obj['instanceName'] == 'enemyTown')
  enemy_town['options']['buildings'] = {
   'allOf': ['core:villageHall'],

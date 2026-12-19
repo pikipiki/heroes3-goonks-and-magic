@@ -29,6 +29,7 @@ import {
 } from './wog-four-lots-warehouse-h3m.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN ?? 'http://127.0.0.1:8777'
+const startupTimeout = Number(process.env.GOONK_STARTUP_TIMEOUT ?? 240_000)
 const specialScenarios = {
   warehouses: { options: [87], verify: verifyWarehouseImport },
   'team-ai': { options: [59, 78, 79], verify: verifyTeamAi },
@@ -64,14 +65,15 @@ async function start(page, language, variant) {
     localStorage.setItem('heroes-goonk.language', locale)
     sessionStorage.setItem('heroes-goonk.storage-failed', 'true')
   }, language)
-  await page.goto(origin + '/game.html?mobile=1&skip-autoresume=1')
+  await page.goto(origin + '/?mobile=1&skip-autoresume=1')
+  await page.waitForURL(/\/game\.html\?/, { timeout: startupTimeout })
   await page.waitForFunction(
     () =>
       window.goonkEngineStartupError ||
       (window.goonkMobileState?.mode === 'menu' &&
         window.goonkSessionRecovery?.phase === 'done'),
     null,
-    { timeout: Number(process.env.GOONK_STARTUP_TIMEOUT ?? 240_000) },
+    { timeout: startupTimeout },
   )
   const startupError = await page.evaluate(() => window.goonkEngineStartupError)
   assert.ok(!startupError, String(startupError))
@@ -209,7 +211,12 @@ for (const suite of selected) {
   })
   page.setDefaultTimeout(30_000)
   const errors = []
-  page.on('pageerror', (error) => errors.push(error.message))
+  const requestFailures = []
+  page.on('requestfailed', (request) => {
+    const url = new URL(request.url())
+    requestFailures.push([url.pathname, request.failure()?.errorText])
+  })
+  page.on('pageerror', (error) => errors.push(error.stack ?? error.message))
   page.on('console', (message) => {
     if (message.type() !== 'error') return
     const output = message.text()
@@ -225,7 +232,8 @@ for (const suite of selected) {
       console.warn(output)
       return
     }
-    errors.push(output)
+    const location = message.location()
+    errors.push({ output, location })
   })
   try {
     await start(page, suite.language, suite.variant)
@@ -280,6 +288,7 @@ for (const suite of selected) {
         }))
         .catch(() => undefined),
       errors.slice(-12),
+      requestFailures.slice(-12),
     )
   } finally {
     await browser.close()
