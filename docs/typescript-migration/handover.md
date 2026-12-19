@@ -130,6 +130,7 @@ Si `gh` ou le réseau est indisponible, noter la limite et consulter le workflow
 | --- | --- | --- |
 | ChatGPT avec Codex et dépôt ouvert | `AGENTS.md` | Demander le lot et la base lus depuis `MIGRATION_TYPESCRIPT.md` |
 | Claude Code | `CLAUDE.md` importe les deux fichiers racine | Vérifier les instructions chargées et le bon état courant |
+| OpenCode avec DeepSeek | `AGENTS.md` à la racine, puis lecture explicite de `MIGRATION_TYPESCRIPT.md` | Vérifier le SHA, le lot, les chemins autorisés et le rôle de lecture ou d’écriture selon la [coordination](coordination.md) |
 | Gemini CLI | `GEMINI.md` importe les deux fichiers racine | Vérifier le contexte chargé et le bon état courant |
 | Antigravity | `.agents/rules/session-handover.md`, `trigger: always_on`, plus les fichiers racine | Vérifier les règles chargées, la lecture du suivi et le mécanisme de budget disponible |
 | Cursor Agent | `.cursor/rules/typescript-migration.mdc`, `alwaysApply: true` | Vérifier la règle active et les fichiers réellement lus |

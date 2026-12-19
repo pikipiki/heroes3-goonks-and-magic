@@ -1,0 +1,75 @@
+# Coordonner la migration sans multiplier les lectures
+
+Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protocole de relais](handover.md) définit les preuves. Ce guide propose une répartition du travail, sans modifier les abonnements, les autorisations ni les outils installés.
+
+## Un seul rédacteur
+
+1. **Codex cadre le lot.** Relire le suivi depuis le disque, relever le SHA, vérifier le dernier déploiement et identifier la plus petite différence à tester. Réserver le lot et préciser les fichiers autorisés, les comportements observables et les commandes de validation. Si le lot est simple, le terminer dans cette session.
+2. **Choisir un seul outil pour écrire.** Pour une tâche répétitive, transmettre la fiche à OpenCode avec DeepSeek. Pour un parcours à états multiples, garder Codex ou passer la main à Claude Code. L’auteur précédent cesse d’écrire. Ne jamais lancer deux corrections concurrentes dans ce checkout.
+3. **Vérifier sur le même diff.** Le rédacteur lance les contrôles ciblés, puis les contrôles requis par le [plan](plan.md#matrice-de-validation). Si le risque le justifie, confier une revue en lecture seule à un autre modèle. Il doit fournir un cas reproductible ou signaler ce qui reste non vérifié. Éviter la double revue systématique.
+4. **Intégrer une seule fois.** Après restitution explicite, Codex compare le SHA et le diff, vérifie les preuves et traite les écarts. Mettre à jour le point d’entrée et le dernier relais, relire l’index, conserver les hooks et vérifier GitHub Pages sur le SHA publié. Un contrôle bloquant en échec empêche la clôture du lot concerné.
+
+## Réglages de départ
+
+| Besoin | Premier choix | Quand augmenter l’effort |
+| --- | --- | --- |
+| Délimiter le lot, examiner le diff, suivre la CI | Codex avec Sol Medium | High si plusieurs chemins dépendent d’un même contrat |
+| Tests de cas connus, tableaux de données et erreurs répétitives | OpenCode avec DeepSeek Flash `low` si disponible | `high` si les branches ont des effets différents. En cas d’ambiguïté sur le comportement attendu, rendre la main |
+| Registre de couverture, dépendances de build et pilote ESM | Codex High | Astra si disponible pour isoler un problème transversal |
+| Revue indépendante de contrats natifs, OPFS, reprise et état React | Claude Code avec Opus 5.5 `high` | `medium` suffit pour un diff local. `xhigh` seulement sur un cas réduit encore inexpliqué |
+| Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Sol Medium, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
+
+Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Réserver un budget API d’essai, par exemple 5 USD sur trois lots, uniquement après décision du propriétaire. C’est une recommandation de suivi, sans plafond technique installé.
+
+## Brancher OpenCode si le propriétaire choisit l’API
+
+Depuis la racine, lancer `opencode`, sélectionner le fournisseur direct DeepSeek avec `/connect` et entrer la clé dans la saisie prévue par le client. Choisir Flash dans `/models`. Au 19 décembre 2026, `deepseek-flash` sert V4.1-Flash-1214. L’alias historique `deepseek-v4-flash` est également documenté. Vérifier le fournisseur et la variante effectivement disponibles avant de payer. Ne pas rediriger Claude Code vers cette API si l’objectif est de consommer son forfait Claude.
+
+OpenCode lit [AGENTS.md](../../AGENTS.md) dans sa configuration normale. Exiger une lecture explicite du suivi après chaque reprise. Vérifier les permissions de lecture, d’édition et de shell de la version installée avant de confier un lot. Limiter le périmètre à ses fichiers et commandes. Ne pas déléguer la publication au rédacteur externe. Une consigne en langage naturel seule ne restreint pas les permissions.
+
+Les extraits envoyés au modèle distant quittent la machine. Ne transmettre ni secrets, ni sauvegardes, ni données du jeu, ni archives, ni rapports complets. Conserver les clés dans le client concerné, jamais dans Git ou la fiche. Si l’isolation ou l’autorisation des données est incertaine, rester avec les outils déjà autorisés. DeepSeek Harness, en préversion à cette date, est une autre interface à évaluer séparément si un besoin précis apparaît.
+
+## Réduire les tokens par les appels d’outils
+
+Faire exécuter les calculs par le terminal. Utiliser Graphify avant les lectures ciblées, puis filtrer les résultats intermédiaires localement. Un script peut comparer deux listes de chemins, lire le JSON de couverture ou agréger plusieurs journaux. Ne renvoyer que les écarts, les totaux, le code de sortie et le chemin de la preuve. Conserver la sortie complète hors Git. Une erreur de commande doit rester visible après filtrage.
+
+```sh
+graphify query "artifact-swap-return.mjs" --budget 450
+graphify path "hill-fort-bridge.mjs" "hill-fort.mjs"
+git status --short --branch
+git diff --stat
+git diff --cached --stat
+```
+
+Utiliser le [diagnostic G0](g0-scope-registry.md#diagnostic-court-depuis-la-racine) pour calculer les écarts sans charger tout le CSV. Relire le dernier relais et les sections utiles des historiques. Garder les consignes communes stables et placer les entrées variables en fin de demande pour favoriser la réutilisation du préfixe. La mise en cache reste à mesurer.
+
+## Messages de passage de main
+
+**Cadrage dans Codex**
+
+> Depuis le checkout courant, applique AGENTS.md et Graphify, relis MIGRATION_TYPESCRIPT.md et le dernier relais. Indique le SHA, le prochain lot autorisé, ses fichiers, ses tests et ce qui bloque encore P02. Donne une mission courte à un seul rédacteur. Aucun changement de comportement.
+
+**Rédaction de tests dans OpenCode**
+
+> Reprends uniquement la mission réservée dans le relais. Vérifie le SHA et les chemins avant d’écrire. Pour chaque branche demandée, prouve le comportement observable avec une assertion. Ne modifie ni source applicative, ni seuil, ni référence. Exécute les tests ciblés. Rends le diff, les résultats et les cas manquants au coordinateur, sans commit ni push. Arrête-toi si le périmètre doit changer.
+
+**Revue dans Claude Code**
+
+> Revue en lecture seule du diff confié. Cherche un cas oublié, une assertion qui passerait après une régression ou une rupture du contrat natif. Donne fichier, ligne, scénario et résultat attendu pour chaque problème confirmé. Distingue les hypothèses. Ne répète pas le plan.
+
+## Mesurer trois lots avant de changer de forfait
+
+Comparer un petit test de branche, un contrat DOM et un parcours avec le vrai moteur. Les durées de CI et les attentes de quota se comptent séparément. Noter les valeurs absentes comme inconnues. Garder les dépenses privées hors du dépôt partagé.
+
+| Mesure par lot accepté | Utilité |
+| --- | --- |
+| SHA, effort, modèle, outil, cas ajoutés et validation finale | Comparer des travaux de difficulté voisine |
+| Temps de rédaction, correction, revue, CI et attente de quota | Déterminer ce qui allonge réellement le calendrier |
+| Entrées hors cache, entrées en cache, sorties, coût réellement débité | Comparer le coût complet, reprises comprises |
+| Rejets, retours en correction et écarts découverts après validation | Décider si la délégation vaut le temps de revue |
+
+Coût API en USD = somme, par tranche horaire, des trois volumes en millions multipliés par leurs tarifs respectifs. Le coût par lot accepté inclut tous les essais. Comparer le surcoût d’un changement de forfait au temps perdu faute de quota. Une attente de CI ne se résout pas en achetant davantage de tokens.
+
+## Documentation des outils
+
+[Modèles Codex](https://learn.chatgpt.com/docs/models) · [Quotas Codex](https://learn.chatgpt.com/docs/pricing) · [Effort Claude Code](https://code.claude.com/docs/en/model-config) · [Intégration DeepSeek dans OpenCode](https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/) · [Sélection du modèle](https://opencode.ai/docs/models/) · [Permissions OpenCode](https://opencode.ai/docs/permissions/) · [DeepSeek Harness](https://www.deepseek.com/en/harness/) · [Tarifs DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) · [Effort DeepSeek](https://api-docs.deepseek.com/guides/thinking_mode/) · [Cache](https://api-docs.deepseek.com/guides/kv_cache/)

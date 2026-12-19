@@ -37,6 +37,12 @@ Les modules générés restent comptabilisés comme sorties ; le progrès se mes
 
 ## Décisions techniques à appliquer ou à prouver
 
+### Choix des langages
+
+Conserver TypeScript strict pour les sources applicatives, React/MUI pour les écrans et le relais Node typé. L’interface manipule des événements, des objets JS, le DOM et des commandes du moteur déjà compilé en WebAssembly. Ajouter Rust à ce parcours demanderait une deuxième chaîne de compilation, des conversions de données et de nouvelles preuves de compatibilité. Aucun profil de cette session ne chiffre un bénéfice qui justifie ces coûts. Conserver le C++ et le format des échanges.
+
+Un éventuel essai Rust relèverait d’une décision séparée après profilage d’un calcul pur coûteux. Comparer à l’implémentation TS optimisée sur le même appareil et les mêmes entrées, en incluant échanges JS/WASM, démarrage, mémoire, taille du paquet, latence p95 et égalité des sorties. Écarter l’essai si le gain de bout en bout ne rembourse pas le développement et la maintenance.
+
 ### Sources et distribution
 
 **React + TypeScript strict + MUI est l’architecture cible des écrans.** Les menus, panneaux, dialogues et vues d’inventaire deviennent des compositions `.tsx` fondées sur la bibliothèque commune. Les modules métier, la distribution ESM et les frontières du moteur sont typés avec le format adapté à leur environnement. Le canvas et la boucle de rendu gardent leur cycle de vie piloté par le moteur.
@@ -100,6 +106,8 @@ Exécuter les contrôles disponibles sur le checkout de départ et noter chaque 
 
 Sortie : chaque zone a un responsable, un risque, des dépendances et un parcours de contrôle ; G0 à G5 sont toutes validées, avec les quatre métriques de couverture à 100 % sur les périmètres actifs et les comparaisons visuelles bloquantes. Les écarts préexistants sont documentés et résolus lorsque nécessaires à ces portes. Si une porte manque, P02 reste bloquée et la prochaine tâche vise sa résolution.
 
+Pour chaque reprise après ajout de fonctionnalités, appliquer le [contrôle de périmètre](g0-scope-registry.md#ajouts-du-19-décembre-2026). P01-09 vérifie que la sélection mesurée et le rapport par zone suivent les nouvelles sources. P01-03 et P01-05 rattachent les nouveaux états ci-dessous aux comparaisons et aux contrôles de démontage. G5 utilise le dernier déploiement Pages réussi comme référence dynamique. Le commit historique de la refonte MUI reste réservé à cette revue.
+
 ### P02 Installer l’outillage et prouver un pilote
 
 Sous-lots conseillés : P02-01 décision et configurations ; P02-02 émission, serveur et contrôle des sources ; P02-03 pilote avec tests et construction publiée. Choisir une petite fonction pure avec des consommateurs identifiés, par exemple la géométrie de `web/native-dialog.mjs`, après vérification de ses dépendances et preuves.
@@ -140,12 +148,14 @@ Ordre proposé, à ajuster aux dépendances de P01 :
 
 | Sous-lot | Parcours | Contrôles spécifiques |
 | --- | --- | --- |
-| P06-01 | Ville, bâtiments, recrutement et taverne | Coûts, stocks, sélection, rangs III/IV, portraits HD, commandes de recrutement |
-| P06-02 | Héros, inventaire et échanges | Identifiants, équipements, transferts, piles et héros consultés en lecture seule |
-| P06-03 | Créatures, armées et améliorations | Quantités, comparaison de puissance, évolution, apparence et animations |
-| P06-04 | Carte, mouvement, services et dialogues | Coordonnées, gestes, fermeture, fenêtres obligatoires, ressources |
-| P06-05 | Combat, sorts et résultats | Ciblage, tour actif, commandes, dégâts affichés, animations et retour de combat |
-| P06-06 | Menu, préparation, campagnes et options WoG | Choix hérités, langues, transitions, lancement et reprise |
+| P06-01 | Ville, bâtiments, recrutement, taverne, banque et machines | Stocks hebdomadaires, rangs III/IV, portraits HD, emprunt et remboursement, flottes et solde après acquittement |
+| P06-02 | Héros, commandant, inventaire et échanges | Transfert de piles, lecture seule, annulation et retour d’artefact, fermeture du sac, focus après rotation, onglets et commandes |
+| P06-03 | Créatures, armées, améliorations et Fortin | Quantités, coût unitaire et total, validation et annulation, onglets avec ou sans expérience, équipement, rangs, bonus en FR/EN et animations |
+| P06-04 | Carte, mouvement, services et dialogues | Gestes, calendrier en paysage bas, entrepôts, mines, espionnage, formation, butin, primes, compagnon et reprise de partie |
+| P06-05 | Combat, sorts et résultats | Tour, ciblage, dégâts, renforts visibles, machines de guerre, ouverture fluide et rotation, caméra verticale, retour de combat |
+| P06-06 | Menu, préparation, campagnes et options WoG | Règles montées selon le catalogue du moteur, identité et focus conservés, acquittements successifs, formulaires sans double envoi, lancement et reprise |
+
+Le [relais du 19 décembre](lots/SESSION-2026-12-19-coordination.md#parcours-à-rejouer) donne les tests de départ par parcours. En P03, relever pour chacun les commandes, les valeurs avant action et l’événement qui confirme l’état final. Une fermeture de dialogue ne garantit pas que le solde, le recrutement ou la sauvegarde ont déjà changé. Vérifier les cas d’annulation et les réponses tardives sans délai artificiel.
 
 Chaque ligne est encore divisible. Inclure les états vide, chargé, désactivé, erreur et attente native pertinents. Une fixture UI seule ne prouve pas l’exécution correcte dans le moteur.
 
@@ -159,6 +169,8 @@ Utiliser des sauvegardes synthétiques ou fixtures publiques compatibles, jamais
 
 Sortie : compatibilité documentée, aucune purge destructive de stockage, pas de nouveau problème de cache ou de doublon d’instance du moteur. Les scénarios réseau sont rejoués avec des environnements de test adaptés.
 
+Conserver en particulier le démarrage via l’entrée publique et son service worker, les choix du lobby mobile, la reprise WebKit après rotation et la restauration des options WoG. Rejouer les huit scénarios classiques sur le paquet utilisé pour la qualification.
+
 ### P08 Migrer construction, générateurs et audits actifs
 
 Commencer par les utilitaires sans effet externe, puis empaquetage/versionnement, préparation des données, génération d’assets et scripts ERA actifs. Exécuter les scripts dangereux ou coûteux uniquement avec des entrées publiques et sorties temporaires maîtrisées. Ne pas relancer une génération graphique payante pour vérifier un simple typage.
@@ -166,6 +178,8 @@ Commencer par les utilitaires sans effet externe, puis empaquetage/versionnement
 Conserver le format des sorties JSON, binaires, archives et cartes. Pour une génération déterministe, comparer les sorties ; pour une sortie non déterministe, expliquer les différences attendues et vérifier le contrat. Les scripts historiques nécessaires aux preuves restent consultables ; une exemption signifie « préservé », pas « migré ».
 
 Sortie : commandes de construction compatibles ou adaptateurs documentés, sorties inchangées hors métadonnées justifiées, preuves revalidées à leur niveau réel.
+
+Séparer les ressources des mods, la vérification des entrées web et l’empaquetage natif. Caractériser les erreurs d’entrée et les empreintes des fichiers avec des fixtures temporaires. Ne pas écraser l’archive moteur lors des tests.
 
 ### P09 Migrer les tests et outils de navigateur
 
@@ -191,7 +205,7 @@ Sortie finale : chaque source active a une source typée et un contrôle strict 
 
 Viser un lot fonctionnel restreint, souvent deux à huit sources, avec ses consommateurs et tests ; diminuer encore pour le stockage et le bridge. Si les changements touchent trop de domaines pour être expliqués et vérifiés ensemble, diviser le lot avant d’éditer.
 
-Un seul rédacteur de code par lot. Les assistants peuvent se relayer sans réévaluer les décisions déjà prouvées. Une revue par un autre assistant est utile sur les frontières natives et la publication, mais ne remplace aucune validation. Des lots simultanés nécessitent des fichiers disjoints et une intégration explicitement coordonnée ; le défaut reste séquentiel.
+Un seul rédacteur de code par lot. Les assistants peuvent se relayer sans réévaluer les décisions déjà prouvées. Une revue par un autre assistant est utile sur les frontières natives et la publication, mais ne remplace aucune validation. Suivre la [coordination séquentielle des lots](coordination.md) et transmettre le diff avant de changer de rédacteur.
 
 Avant chaque lot, vérifier la branche et le travail d’autrui. Réutiliser le checkout courant adapté. Après les contrôles : mettre à jour la fiche et le point d’entrée, committer uniquement les fichiers du lot, pousser vers `origin/main`, puis vérifier le workflow du SHA poussé. Ne pas publier un lot incomplet pour faciliter un relais. Une interruption conserve un état explicite, un diff et les prochaines actions ; elle n’autorise pas un commit de code cassé.
 
@@ -219,9 +233,9 @@ node scripts/check-ui-components.mjs --staged
 graphify update .
 ```
 
-Les exécuter dans un ordre cohérent : préparation avant construction, construction terminée avant vérification. Pour le moteur, suivre `work/vcmi-wasm/AGENTS.md` et `ninja -j32 html5` dans l’environnement de build documenté. Pour l’UI, appliquer les commandes de comparaison et les instructions de `docs/ui-components.md` et de `AGENTS.md`.
+Exécuter la préparation avant la construction, puis la vérification. Pour l’UI, appliquer les comparaisons de `docs/ui-components.md` et de `AGENTS.md`. Une modification moteur relève d’un autre chantier soumis à `work/vcmi-wasm/AGENTS.md` et aux scripts natifs de la racine, sans Docker.
 
-`lint`, `test:coverage`, `test:storybook`, `build-storybook` et les configurations de qualité sont des livrables futurs de P01. `typecheck`, `build:types` et les configurations des sources TS sont des livrables futurs de P02. Ces commandes ne sont pas déjà installées par le plan. Chaque fiche doit donner les commandes exactes réellement disponibles pour sa révision. Si une dépendance, un navigateur ou les données moteur manquent, consigner le blocage ; ne pas le transformer en succès ou désactiver le contrôle.
+Les commandes `npm --prefix tests/quality run <nom>` disponibles incluent `lint`, `check:dom`, `coverage`, `coverage:inventory`, `test:storybook`, `build-storybook` et `visual:storybook`. Distinguer les rapports d’inventaire du contrôle bloquant. Les commandes applicatives de typage et d’émission restent à définir en P02. Consigner ce qui a réellement été exécuté et tout prérequis manquant.
 
 ## Régressions, retour arrière et achèvement
 

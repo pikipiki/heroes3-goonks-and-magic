@@ -2,6 +2,59 @@
 
 Ce registre qualifie l’ensemble des 1 500 entrées suivies de [inventory-baseline.csv](inventory-baseline.csv) (base `af811174e73b743e8b777da37162331223c3673f`), ajoute les fichiers actifs hors `.mjs`/`.jsx` (`.js`, workers, HTML, ponts moteur, outils P01 ajoutés depuis `af811174`), consigne les exclusions motivées et rattache l’inventaire du backend Node voisin `heroes-goonk-relay`.
 
+## Ajouts du 19 décembre 2026
+
+À `69f5ec1c`, Git suit 2 047 MJS et 13 JSX. Les 1 500 chemins initiaux sont toujours présents. Parmi les 560 ajouts, 412 sont sous `tests/`, 123 sous `work/browser-tests/`, 13 sous `scripts/`, 11 sous `web/` et un à la racine. Ces répertoires ne suffisent pas à décider de leur statut. Examiner aussi les changements de rôle des anciens fichiers. Les six JS, dont les trois ponts natifs, sont classés séparément ci-dessous. Le CJS de la fixture de calcul reste à côté du JS de test.
+
+La sélection Vitest contient 256 modules, dont 14 sous `src/`, 165 sous `web/`, 70 sous `scripts/` et 7 sous `work/browser-tests/`. Le script `tests/quality/coverage-inventory.mjs` ajoute à cette sélection les 233 sources actives du CSV, pour 260 chemins distincts avec les quatre façades. Il construit les groupes de `active-scope.json` à partir des 233 entrées initiales. Une réussite ne prouve donc pas que tous les ajouts sont mesurés.
+
+| Ajout hors des deux listes | Consommateur ou contrôle de départ | Lot après qualification |
+| --- | --- | --- |
+| `web/artifact-swap-return.mjs` | `web/hero-equipment.mjs`, `tests/quality/artifact-swap-return.test.mjs` | P06-02 |
+| `web/creature-detail-tabs.mjs` | `web/creature-presentation.mjs`, `creature-presentation-details.dom.test.mjs` | P06-03 |
+| `web/hill-fort-bridge.mjs`, `web/hill-fort.mjs` | `web/town-recruitment.mjs`, `hill-fort-native-e2e.mjs` | P03 puis P06-03 |
+| `scripts/mod-assets.mjs` | `tests/mod-assets.test.mjs` sous Node | P08 |
+| `scripts/verify-web-inputs.mjs` | Vérification du paquet dans Pages | P08 |
+| `scripts/wasm-native/pack-engine.mjs` | Empaquetage à isoler avec des entrées et sorties temporaires | P08 |
+
+### Diagnostic court depuis la racine
+
+Le contrôle ci-dessous repère les nouveaux MJS/JSX de `src/`, `web/` et `scripts/` absents du CSV et du seuil. Par défaut, il ne modifie aucun registre et ne lance aucun test. Pour rejouer la [mesure élargie](lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur macOS ou Linux, exécuter d’abord `npm run build:ui` puis préfixer la commande `node` ci-dessous par `GOONK_MEASURE_DELTA=1`. Le seuil de 100 % reste actif. La sortie non nulle signale les échecs de tests ou de seuil. Le rapport temporaire contient `v8/coverage-summary.json` et `v8/lcov.info`. Les tests, outils, fichiers hors de ces trois dossiers, JS, suppressions, renommages et changements de rôle exigent aussi une revue Git.
+
+```sh
+node --input-type=module <<'NODE'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { coveredModules } from './tests/quality/covered-modules.mjs'
+const tracked = execFileSync('git', ['ls-files', '-z', '*.mjs', '*.jsx'], { encoding: 'utf8' }).split('\0').filter(Boolean)
+const rows = readFileSync('docs/typescript-migration/inventory-baseline.csv', 'utf8').trimEnd().split(/\r?\n/u).slice(1)
+const initial = new Set(rows.map(row => row.split(',')[0]))
+const active = rows.filter(row => row.endsWith(',active_source')).map(row => row.split(',')[0])
+const included = new Set([...active, ...coveredModules])
+const added = tracked.filter(file => !initial.has(file))
+const missing = added.filter(file => /^(src|web|scripts)\//u.test(file) && !included.has(file))
+console.log({ tracked: tracked.length, added: added.length, threshold: coveredModules.length, inventory: included.size, missing })
+if (process.env.GOONK_MEASURE_DELTA === '1') {
+  const sources = [...new Set([...coveredModules, ...missing])]
+  const report = execFileSync('mktemp', ['-d', '/tmp/goonk-delta.XXXXXXXX'], { encoding: 'utf8' }).trim()
+  console.log({ report, files: sources.length })
+  execFileSync(process.execPath, [
+    'tests/quality/node_modules/vitest/vitest.mjs', 'run',
+    '--config', 'tests/quality/vitest.config.mjs', '--maxWorkers=2', '--coverage.enabled',
+    `--coverage.reportsDirectory=${report}/v8`,
+    ...sources.map(file => `--coverage.include=${file}`),
+  ], { stdio: 'inherit' })
+}
+NODE
+```
+
+### Critères de sortie du rattrapage P01-09
+
+1. Conserver le CSV de référence et enregistrer les ajouts dans un registre courant avec leur rôle, leur propriétaire et leur contrôle. Vérifier les différences avec `git diff --name-status af811174..HEAD -- '*.mjs' '*.jsx' '*.js' '*.cjs'` et les changements locaux. Distinguer les aides actives des preuves historiques et des prototypes.
+2. Tester que l’oubli d’une source active fait échouer la vérification, puis que son inscription l’intègre au bon groupe du rapport. Vérifier aussi un renommage, une suppression et une sortie générée justifiée. Faire converger les fichiers instrumentés, le seuil par fichier et le rapport par zone sans convertir les quatre façades en fausses instructions.
+3. Rejouer `npm --prefix tests/quality run coverage` et `npm --prefix tests/quality run coverage:inventory`. Contrôler chaque chemin dans les rapports, les quatre métriques à 100 % et la découverte des tests. Les parcours Node et natifs apportent leurs preuves distinctes. Conserver l’empreinte du moteur et la révision du code vérifié.
+4. Reporter les écarts et fermer G0 puis G1 uniquement sur preuve. Les autres portes du [plan](quality-gates.md) restent obligatoires.
+
 ## Synthèse de `inventory-baseline.csv` (1 500 entrées qualifiées, 0 `to_review`)
 
 | Disposition | Nombre | Zones et traitement |
