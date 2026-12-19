@@ -15,3 +15,13 @@ Le lint et le contrôle des commentaires passent. Vitest valide 1 523 tests et m
 La suite Node termine avec 993 réussites et 40 sauts. Le scénario de réserve et de rechargement est rejoué sur le candidat final. Le journal de validation est `/tmp/goonk-machines-quality-final.log`.
 
 L’archive Wasm conserve l’empreinte `28171f3788979d914713e52ef35026bf2122d3e2329778c960c5da31a29e236a`. Le lot est fondé sur `da419e75`. Prochaine action, committer les fichiers du lot, pousser vers `origin/main` et vérifier la publication de la fiche et du moteur sur GitHub Pages.
+
+## Suivi de la publication
+
+Le commit `8767bb7644a151bf741cd3cf74369194cd844f80` est poussé sur `origin/main`. Il conserve la fiche des troupes sans expérience de `da419e75`, dont l’échec du paquet sur la preuve source127 est corrigé par le rejeu décrit plus haut. Le nouveau candidat Pages est `50281556002`. Le précédent `50277002541` a été remplacé, après confirmation qu’il était déjà en échec sur le paquet public.
+
+Consulter `/tmp/goonk-machines-pages-watch.log`. Le suivi lancé par `/tmp/goonk-machines-pages-verify.sh` vérifie les contrôles Pages, le manifeste et les octets du Wasm, les trois libellés WoG, le module des cartes et la feuille responsive servis par le site. En cas d’échec, lire le journal de l’étape exacte et reprendre le dernier commit confirmé sur `origin/main` en préservant les changements externes présents dans le checkout.
+
+Les quatre captures ciblées Mithril ont aussi été comparées à la référence du dernier déploiement réussi, résolue au lancement du test. Le comparateur du dépôt relève zéro pixel modifié hors tolérance sur Chromium et WebKit. Rapport `/tmp/goonk-machines-compare-mithril.log`.
+
+À 12 h 51 (Paris), le run [50281556002](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50281556002) a réussi les six contrôles et la mise en ligne. Le manifeste public et le Wasm téléchargé correspondent à l’empreinte du candidat. Les trois options WoG, le module qui affiche les images des machines et la feuille responsive sont vérifiés sur le site public. Le suivi local est terminé.

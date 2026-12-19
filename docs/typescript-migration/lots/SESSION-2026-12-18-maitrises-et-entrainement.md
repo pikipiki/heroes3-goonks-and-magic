@@ -20,4 +20,6 @@ Le correctif charge le contexte d’en-tête du moteur, vérifie les diagnostics
 
 Le moteur recompilé passe les scénarios d’entraînement et de maîtrise dans Chromium et WebKit, y compris les 25 recrues en ville. Chromium confirme à nouveau le parcours Guerrier antérieur. Les 993 tests Node, le lint et Cppcheck 2.19.0 passent. Graphify a été actualisé.
 
-Prochaine action, publier le correctif groupé puis comparer le moteur servi au Wasm testé. Préserver les modifications externes déjà présentes dans le checkout.
+Le correctif groupé `948d00c9` est poussé sur `origin/main`. Le premier workflow Pages a été annulé avant la publication après confirmation de [son remplaçant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50302625439). Le [contrôle C++ du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50302625364) a réussi, y compris Cppcheck, clang-tidy, les seuils de couverture et les tests instrumentés.
+
+Le [workflow Pages du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50302625439) a réussi ses six suites et le déploiement. Le 18 décembre, le site public a servi le Wasm `92b96ce33d4a8fa8d3c85a570870f6bed84c42dbb0a3dd98a81bad3dd4f083be`, vérifié octet par octet par SHA-256. Le fichier public des options contient « Entraînement des sorts ». Les journaux sont conservés dans `/tmp/goonk-acm-spells-pages-watch-final.log`. Les changements externes déjà présents dans le checkout sont préservés.
