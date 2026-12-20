@@ -2,7 +2,7 @@
 
 Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protocole de relais](handover.md) définit les preuves. Ce guide propose une répartition du travail, sans modifier les abonnements, les autorisations ni les outils installés.
 
-## Un seul rédacteur
+## Un seul rédacteur par lot
 
 1. **Codex cadre le lot.** Relire le suivi depuis le disque, relever le SHA, vérifier le dernier déploiement et identifier la plus petite différence à tester. Réserver le lot et préciser les fichiers autorisés, les comportements observables et les commandes de validation. Si le lot est simple, le terminer dans cette session.
 2. **Choisir un seul outil pour écrire.** Pour une tâche répétitive, transmettre la fiche à OpenCode avec DeepSeek. Pour un parcours à états multiples, garder Codex ou passer la main à Claude Code. L’auteur précédent cesse d’écrire. Ne jamais lancer deux corrections concurrentes dans ce checkout.
@@ -20,6 +20,22 @@ Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protoc
 | Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Sol Medium, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
 
 Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Réserver un budget API d’essai, par exemple 5 USD sur trois lots, uniquement après décision du propriétaire. C’est une recommandation de suivi, sans plafond technique installé.
+
+## Moduler l’effort par signal observable
+
+| Situation | Codex | DeepSeek Flash |
+| --- | --- | --- |
+| Inventaire déjà cadré, lecture de métriques, vérification mécanique | Low si disponible | Low |
+| Découpage Graphify, consignes, contrôle ciblé et revue ordinaire | Medium | Low sur contrat stable |
+| Choix de types complexes, branches DOM, erreurs de compilation ou dépendances | High pour analyse et revue ciblée | High |
+| Après deux essais bornés, échec reproductible avec cause encore inconnue | xHigh si disponible, sur le seul problème | Max uniquement sur sous-problème utile, ou rendre la main |
+| Revue architecturale exceptionnelle non résolue | Astra seulement si réellement nécessaire | Ne pas relancer en boucle |
+
+Commencer au niveau minimal adapté au risque. En cas d’échec, conserver le diff et le diagnostic, augmenter l’effort sur cette seule mission puis redescendre au niveau courant quand les contrôles sont verts. Les répétitions identiques, les erreurs réseau et les erreurs d’orchestration n’appellent pas un modèle plus coûteux : corriger d’abord l’outil ou le périmètre. Aucun changement automatique de modèle de la session Codex n’est présumé possible ; mettre le niveau recommandé dans la fiche de mission et consigner celui réellement utilisé. Claude reste réservé à l’autre projet.
+
+Le pilote réel a révélé qu’une réponse en mode raisonnement peut atteindre le plafond de sortie sans fournir de fichier. Pour les conversions déterministes au contrat bien cadré, tester d’abord le mode sans raisonnement de l'API DeepSeek (`thinking.type: disabled`) et valider automatiquement. Ce mode est distinct de Low ; son intégration dans OpenCode reste à qualifier. En cas d’échec, fournir le diagnostic exact et éviter une nouvelle lecture large. Passer à Low puis High si des ambiguïtés ou des erreurs subsistent ; Max seulement sur problème isolé. Ne jamais lever un contrôle qualité pour économiser des tokens.
+
+Le benchmark distant sur cas synthétiques a montré un gain de débit à quatre requêtes parallèles et confirmé OpenCode après correction du chemin de travail. Démarrer avec quatre sessions isolées maximum pour les missions indépendantes, une seule écriture par lot et intégration séquentielle. Ne pas confondre parallélisme de requêtes et accélération de la migration complète. Pour un pilote, envoyer uniquement les fichiers techniques nécessaires ; ni assets, ni clés, ni historique, ni dépôt complet au modèle. Clé dans le secret GitHub Actions et accessibilité par un proxy plafonné ; tests sans la clé dans l’environnement. Voir [fiche des pilotes](lots/SESSION-2026-12-20-pilotes-distants.md).
 
 ## Brancher OpenCode si le propriétaire choisit l’API
 
@@ -59,7 +75,7 @@ Utiliser le [diagnostic G0](g0-scope-registry.md#diagnostic-court-depuis-la-raci
 
 ## Mesurer trois lots avant de changer de forfait
 
-Comparer un petit test de branche, un contrat DOM et un parcours avec le vrai moteur. Les durées de CI et les attentes de quota se comptent séparément. Noter les valeurs absentes comme inconnues. Garder les dépenses privées hors du dépôt partagé.
+Comparer d’abord trois lots techniques indépendants, puis un parcours avec le vrai moteur lorsque les portes qualité le permettent. Les durées de CI et les attentes de quota se comptent séparément. Noter les valeurs absentes comme inconnues. Garder les dépenses privées hors du dépôt partagé.
 
 | Mesure par lot accepté | Utilité |
 | --- | --- |
