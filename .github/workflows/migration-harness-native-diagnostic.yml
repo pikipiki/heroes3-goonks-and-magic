@@ -1,0 +1,58 @@
+name: Diagnose native coverage of seven generic qualification helpers
+on:
+  push:
+    branches: [quality/g1-harness-native-20261220]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Fetch prior exact cumulative proof (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 50683927281 --name final-partition-coverage --dir "$RUNNER_TEMP/previous"
+      - name: Record actual native executions from existing synthetic harness tests
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/native-harness"
+          raw="$RUNNER_TEMP/native-raw"
+          mkdir "$scratch" "$raw" "$RUNNER_TEMP/native-diagnostic"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          cd "$scratch"
+          NODE_V8_COVERAGE="$raw" node --test --test-concurrency=1 child-merge.test.mjs global-cli-merge.test.mjs rule-recompose.test.mjs eslint-config-alias.test.mjs anonymous-coverage.test.mjs | tee "$RUNNER_TEMP/native-diagnostic/node-test.log"
+          # Reuse the actual synthetic CLI adapter fixture whose test intentionally
+          # cleans NODE_V8_COVERAGE from its subprocess; don't edit that test.
+          shopt -s nullglob
+          adapters=( "$scratch"/fixture-*/adapter-policy )
+          test "${#adapters[@]}" = 1
+          adapter="${adapters[0]}"
+          test -d "$adapter/checkout" && test -f "$adapter/unit/coverage-final.json" && test -d "$adapter/capture"
+          NODE_V8_COVERAGE="$raw" node "$scratch/merge-actual-cli.mjs" "$adapter/checkout" "$adapter/unit/coverage-final.json" "$adapter/capture" "$adapter/merged-diagnostic" cli.mjs
+      - name: Compare original raw native counters independently (no self-coverage)
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/native-harness"
+          cp .github/migration-harness-native-compare.mjs "$scratch/compare.mjs"
+          cd "$scratch"
+          env -u NODE_V8_COVERAGE node compare.mjs "$GITHUB_WORKSPACE" "$scratch" "$RUNNER_TEMP/native-raw" "$RUNNER_TEMP/previous" "$RUNNER_TEMP/native-diagnostic"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: harness-native-diagnostic
+          path: |
+            ${{ runner.temp }}/native-diagnostic/**
+            ${{ runner.temp }}/native-raw/**
+          retention-days: 7
+          if-no-files-found: warn
