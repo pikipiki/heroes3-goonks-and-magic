@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
-import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canonical,sourcePath,newDirectory,writeJson,validFile,emptyFile } from './prepare-cli-subset.mjs'
+import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canonical,sourcePath,newDirectory,writeJson,validFile,emptyFile,validateCliTargets,strictCliComplete } from './prepare-cli-subset.mjs'
 
 export const RULE_TARGETS=Object.freeze([
   'tests/quality/dom-visibility.mjs',
@@ -42,7 +42,7 @@ export function snapshotSources(root,sha,out){
 function validateUpstream(root,sha,directory,upstream,report,reportSha256){
   ensure(exactKeys(upstream,['version','fullPath','fullSha256','subsetProofSha256','subsetSha256','childManifestSha256','childMergeProofSha256','childMergedSha256','targets','targetSummary','fullFileCount','nonTargetFilesVerified','outputSha256','gateEligible'])&&upstream.version===1&&upstream.gateEligible===false,'invalid upstream CLI recomposition proof structure')
   for(const name of ['fullSha256','subsetProofSha256','subsetSha256','childManifestSha256','childMergeProofSha256','childMergedSha256'])ensure(hashValid(upstream[name]),'invalid upstream proof hash')
-  ensure(upstream.fullFileCount===Object.keys(report).length&&upstream.nonTargetFilesVerified===upstream.fullFileCount-2&&Array.isArray(upstream.targets)&&upstream.targets.length===2,'invalid upstream coverage scope')
+  ensure(upstream.fullFileCount===Object.keys(report).length&&Array.isArray(upstream.targets)&&upstream.nonTargetFilesVerified===upstream.fullFileCount-upstream.targets.length,'invalid upstream coverage scope');validateCliTargets(upstream.targets.map(t=>t?.relativePath))
   ensure(exactKeys(upstream.outputSha256,['coverage-final.json','coverage-summary.json','lcov.info','unqualified-files.json'])&&upstream.outputSha256['coverage-final.json']===reportSha256,'upstream CLI proof not bound to global report')
   for(const [name,hash] of Object.entries(upstream.outputSha256)){const path=canonical(join(directory,name),'file');ensure(hashValid(hash)&&hashFile(path)===hash,'upstream output hash mismatch')}
   const targets=new Set()
@@ -50,7 +50,7 @@ function validateUpstream(root,sha,directory,upstream,report,reportSha256){
     ensure(exactKeys(t,['relativePath','path','sourceSha256'])&&sourcePath(root,t.relativePath)===t.path&&!targets.has(t.path)&&!RULE_TARGETS.includes(t.relativePath),'invalid upstream CLI target')
     ensure(hashValid(t.sourceSha256)&&hashFile(t.path)===t.sourceSha256&&sha256(git(root,['show',`${sha}:${t.relativePath}`]))===t.sourceSha256,'upstream CLI target source differs')
     ensure(Object.hasOwn(report,t.path),'upstream CLI target missing');targets.add(t.path)
-    assert.deepEqual(targetComplete(report[t.path],t.path),upstream.targetSummary[t.path],'upstream CLI target not complete as claimed')
+    assert.deepEqual(strictCliComplete(root,t.relativePath,t.path,report[t.path]),upstream.targetSummary[t.path],'upstream CLI target not complete as claimed')
   }
   assert.deepEqual(Object.keys(upstream.targetSummary).sort(),[...targets].sort(),'upstream CLI target summary scope differs')
 }

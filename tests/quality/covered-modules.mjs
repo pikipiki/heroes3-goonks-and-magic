@@ -276,4 +276,7 @@ export const coveredModules = [
   'tests/quality/no-hidden-native-markup.mjs',
   'tests/quality/no-hidden-native-template.mjs',
   'tests/quality/no-hidden-native-ui.mjs',
+  'tests/quality/verify-coverage.mjs',
+  'tools/migration-harness/import-guard-cli.mjs',
+  'tools/migration-harness/import-guard-paths.mjs',
 ]

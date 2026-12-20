@@ -1483,6 +1483,11 @@
     "owner": "quality",
     "evidence": "real isolated Git and CLI fixtures; pilot CI 50651809465, global qualification pending"
   },
+  "tests/quality/quality-extra-cli-fixtures.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "actual import guard/coverage CLI contracts, source hashes and real V8 traces, isolated proof 50655138935; cumulative qualification pending"
+  },
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",

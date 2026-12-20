@@ -39,6 +39,8 @@ Appliquer le [protocole écrit](docs/typescript-migration/handover.md) à **10 %
 
 CI G1 50652712226 verte : 273 sélectionnés, quatre règles isolées à qualifier par partition sur le candidat suivant (277). Voir le [relais](docs/typescript-migration/lots/SESSION-2026-12-20-provider.md).
 
+CI G1 50655299023 verte : 277 sélectionnés. Candidat suivant corpus cumulatif quatre CLI réels, [relais](docs/typescript-migration/lots/SESSION-2026-12-20-provider.md).
+
 ## Lecture et reprise obligatoires
 
 1. Lire ce fichier depuis le checkout courant, même s’il figurait déjà dans une conversation.

@@ -6,21 +6,15 @@ import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
 import { mergeChildCoverage } from './child-merge.mjs'
-import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canonical,sourcePath,newDirectory,writeJson,validFile,emptyFile } from './prepare-cli-subset.mjs'
+import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canonical,sourcePath,newDirectory,writeJson,validFile,emptyFile,validateCliTargets,strictCliComplete } from './prepare-cli-subset.mjs'
 
 function bound(path,sha){canonical(path,'file');const input=bytes(path);ensure(hashValid(sha)&&sha256(input)===sha,'bound file SHA-256 mismatch');return JSON.parse(input.toString('utf8'))}
-const metrics=['lines','statements','functions','branches']
-function strictComplete(map,path){
-  const s=libCoverage.createCoverageMap({[path]:structuredClone(map)}).fileCoverageFor(path).toSummary().toJSON()
-  for(const m of metrics)ensure(s[m].total>0&&s[m].covered===s[m].total&&s[m].pct===100,`target incomplete or unmeasured: ${path} ${m}`)
-  return s
-}
 export async function recompose(fullPath,subsetProofPath,mergedDir,dest){
   canonical(fullPath,'file');canonical(subsetProofPath,'file');canonical(mergedDir,'directory')
   const proofHash=hashFile(subsetProofPath),p=readJson(subsetProofPath)
   ensure(exactKeys(p,['version','root','fullPath','fullSha256','fullFileCount','subsetPath','subsetSha256','targets'])&&p.version===1&&p.fullPath===fullPath,'invalid subset proof binding')
   canonical(p.root,'directory')
-  ensure(Array.isArray(p.targets)&&p.targets.length===2,'expected two target proof entries')
+  ensure(Array.isArray(p.targets),'missing target proof entries');validateCliTargets(p.targets.map(t=>t?.relativePath))
   const full=bound(fullPath,p.fullSha256),subset=bound(p.subsetPath,p.subsetSha256)
   ensure(record(full)&&record(subset)&&Object.keys(full).length===p.fullFileCount,'invalid original scope')
   const targets=new Set()
@@ -52,7 +46,7 @@ export async function recompose(fullPath,subsetProofPath,mergedDir,dest){
   for(const path of targets){
     validFile(actualMerged[path],path)
     for(const m of ['statementMap','fnMap','branchMap'])assert.deepEqual(actualMerged[path][m],full[path][m],'target map differs from original')
-    targetSummary[path]=strictComplete(actualMerged[path],path)
+    targetSummary[path]=strictCliComplete(p.root,p.targets.find(t=>t.path===path).relativePath,path,actualMerged[path])
     result[path]=structuredClone(actualMerged[path])
   }
   const negativeFiles=[],uninstrumentedFiles=[],incompleteFiles=[]

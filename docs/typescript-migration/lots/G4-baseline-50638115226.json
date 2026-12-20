@@ -1,0 +1,326 @@
+{
+  "mainSha": "e04a46e8b5d590566922052f26256538948a45c0",
+  "baselineBlobSha": "c89dde2d2c4b46e78bd9b550f81a71b9e4a1b3a1",
+  "candidateSameBlobShas": {
+    "pnpm": "4d6057942eeb981a5ef4557522b008aea5e9792f",
+    "control": "4f9905bb6b13eb0373513a4b8813dd3b221ff004"
+  },
+  "baselineEntries": 24,
+  "files": [
+    {
+      "path": "web/mobile.mjs",
+      "sha": "80ba12ff82892dfec671d5b5d5bd40e00097ebcc",
+      "rules": {
+        "goonk/no-hidden-native-markup": 1,
+        "goonk/no-hidden-native-ui": 26
+      },
+      "count": 27,
+      "zone": "Combat",
+      "existingReview": "Démonter la vue inactive et ses commandes quand le canvas du moteur est rendu à la scène. Garder la capture, la rotation et le ciblage. Vérifier si le rappel du dernier sort a encore un appel de production.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/hosted-turn-notifications.mjs",
+      "sha": "88a6339a3bf93721ae3923aa9a2ab22467633cae",
+      "rules": {
+        "goonk/no-hidden-native-ui": 7
+      },
+      "count": 7,
+      "zone": "Serveur dédié",
+      "existingReview": "Démonter les panneaux de création, entrée et bibliothèque en gardant leurs brouillons. Encadrer les arrivées tardives de requêtes et le retour du focus après fermeture.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/battle-dual-view.mjs",
+      "sha": "89ce538d00d0ceff230130efce198501d75ecec8",
+      "rules": {
+        "goonk/no-hidden-native-ui": 5
+      },
+      "count": 5,
+      "zone": "Combat",
+      "existingReview": "Démonter la vue inactive et ses commandes quand le canvas du moteur est rendu à la scène. Garder la capture, la rotation et le ciblage. Vérifier si le rappel du dernier sort a encore un appel de production.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/dialog-presentation.mjs",
+      "sha": "48ad32d376940ccb984e68f8ad899c5002884c23",
+      "rules": {
+        "goonk/no-hidden-native-ui": 5
+      },
+      "count": 5,
+      "zone": "Fiches et dialogues",
+      "existingReview": "Retirer les vues ou actions inactives. Vérifier l’animation, le passage classique, les notifications de refus, le focus et la conservation des données après remontage.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/game-menu.mjs",
+      "sha": "64d79151e17d4b3b74faa3bcb85e9ea38d68422d",
+      "rules": {
+        "goonk/no-hidden-native-ui": 5
+      },
+      "count": 5,
+      "zone": "Formulaires et menus",
+      "existingReview": "Retirer les branches inactives et stabiliser les formulaires montés. Vérifier la réouverture et l’identité des nœuds attendus par le moteur, notamment pendant un acquittement WoG. Le salon se démonte après bascule classique ou départ vers la carte. Son filtre de joueurs reste à vérifier. Les champs ou options manipulés nativement doivent être testés de bout en bout.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/hero-equipment.mjs",
+      "sha": "804161f8674e675b4bea32600019b2c194abf21a",
+      "rules": {
+        "goonk/no-hidden-native-ui": 5
+      },
+      "count": 5,
+      "zone": "Fiches et dialogues",
+      "existingReview": "Retirer les vues ou actions inactives. Vérifier l’animation, le passage classique, les notifications de refus, le focus et la conservation des données après remontage.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/hosted-match-create.mjs",
+      "sha": "d94437728286249d2639ed3adc6fe97e82298034",
+      "rules": {
+        "goonk/no-hidden-native-markup": 1,
+        "goonk/no-hidden-native-ui": 4
+      },
+      "count": 5,
+      "zone": "Serveur dédié",
+      "existingReview": "Démonter les panneaux de création, entrée et bibliothèque en gardant leurs brouillons. Encadrer les arrivées tardives de requêtes et le retour du focus après fermeture.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/hero-exchange.mjs",
+      "sha": "c5eeb0596e4aab2f5bf84d321c8967a9ec6dbd72",
+      "rules": {
+        "goonk/no-hidden-native-ui": 4
+      },
+      "count": 4,
+      "zone": "Fiches et dialogues",
+      "existingReview": "Retirer les vues ou actions inactives. Vérifier l’animation, le passage classique, les notifications de refus, le focus et la conservation des données après remontage.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/lobby-choices.mjs",
+      "sha": "1fbde5b5c04e2224c4f9fbed1123e447d3d058e0",
+      "rules": {
+        "goonk/no-hidden-native-ui": 4
+      },
+      "count": 4,
+      "zone": "Formulaires et menus",
+      "existingReview": "Retirer les branches inactives et stabiliser les formulaires montés. Vérifier la réouverture et l’identité des nœuds attendus par le moteur, notamment pendant un acquittement WoG. Le salon se démonte après bascule classique ou départ vers la carte. Son filtre de joueurs reste à vérifier. Les champs ou options manipulés nativement doivent être testés de bout en bout.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/mithril-enhancements.mjs",
+      "sha": "aca9599f54bcd550417c81cc40b367eede2abb6d",
+      "rules": {
+        "goonk/no-hidden-native-ui": 4
+      },
+      "count": 4,
+      "zone": "Carte et ville",
+      "existingReview": "Retirer les contrôles sans données, les onglets inactifs et les images invalides. Garder les coordonnées des bâtiments et le retour des commandes de carte. L’écart entre canvas de portrait et photo de secours demande une mesure visuelle.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/ui/screen.mjs",
+      "sha": "3a5f826b540c7c133a49b96168d2b8bf2bfa33eb",
+      "rules": {
+        "goonk/no-hidden-native-ui": 4
+      },
+      "count": 4,
+      "zone": "Composition partagée",
+      "existingReview": "Vérifier les nœuds dont le parent change lors d’une rotation ou ouverture MUI. Retirer les doublons quand une seule commande peut être propriétaire. Mesurer l’identité, la présence du contrôle, le retour du focus et l’ordre natif réellement délivré.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/creature-presentation.mjs",
+      "sha": "a5967164dcb7d9dfa1d913e28398411ae1aafa64",
+      "rules": {
+        "goonk/no-hidden-native-ui": 3
+      },
+      "count": 3,
+      "zone": "Fiches et dialogues",
+      "existingReview": "Retirer les vues ou actions inactives. Vérifier l’animation, le passage classique, les notifications de refus, le focus et la conservation des données après remontage.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/town-portrait.mjs",
+      "sha": "21a6efd70eb9c99866ce4334d3deb142b27e455e",
+      "rules": {
+        "goonk/no-hidden-native-ui": 3
+      },
+      "count": 3,
+      "zone": "Carte et ville",
+      "existingReview": "Retirer les contrôles sans données, les onglets inactifs et les images invalides. Garder les coordonnées des bâtiments et le retour des commandes de carte. L’écart entre canvas de portrait et photo de secours demande une mesure visuelle.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/ui/battle-last-spell.mjs",
+      "sha": "c385bc73922b3b92cd11e0a0e5b59949f07c9621",
+      "rules": {
+        "goonk/no-hidden-native-ui": 2
+      },
+      "count": 2,
+      "zone": "Combat",
+      "existingReview": "Démonter la vue inactive et ses commandes quand le canvas du moteur est rendu à la scène. Garder la capture, la rotation et le ciblage. Vérifier si le rappel du dernier sort a encore un appel de production.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/ui/purchase-context.mjs",
+      "sha": "beb0e57bccc158ea1f15e22cf08054e6faf2d764",
+      "rules": {
+        "goonk/no-hidden-native-ui": 2
+      },
+      "count": 2,
+      "zone": "Composition partagée",
+      "existingReview": "Vérifier les nœuds dont le parent change lors d’une rotation ou ouverture MUI. Retirer les doublons quand une seule commande peut être propriétaire. Mesurer l’identité, la présence du contrôle, le retour du focus et l’ordre natif réellement délivré.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/ui/rail-chrome.mjs",
+      "sha": "542cbc631e346e73d789ad0f8868e6c0ab80aeb4",
+      "rules": {
+        "goonk/no-hidden-native-ui": 2
+      },
+      "count": 2,
+      "zone": "Composition partagée",
+      "existingReview": "Vérifier les nœuds dont le parent change lors d’une rotation ou ouverture MUI. Retirer les doublons quand une seule commande peut être propriétaire. Mesurer l’identité, la présence du contrôle, le retour du focus et l’ordre natif réellement délivré.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/hero-movement.mjs",
+      "sha": "a0c70f2f6275c17207333fd8e4adf8e567de573b",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Carte et ville",
+      "existingReview": "Retirer les contrôles sans données, les onglets inactifs et les images invalides. Garder les coordonnées des bâtiments et le retour des commandes de carte. L’écart entre canvas de portrait et photo de secours demande une mesure visuelle.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/resources.mjs",
+      "sha": "54815780209cc33cb1beec692adf29fd06d09ac7",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Carte et ville",
+      "existingReview": "Retirer les contrôles sans données, les onglets inactifs et les images invalides. Garder les coordonnées des bâtiments et le retour des commandes de carte. L’écart entre canvas de portrait et photo de secours demande une mesure visuelle.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/scenario-filters.mjs",
+      "sha": "f84a0c31b57f4ef836142c3b9e383ead50e8aad8",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Formulaires et menus",
+      "existingReview": "Retirer les branches inactives et stabiliser les formulaires montés. Vérifier la réouverture et l’identité des nœuds attendus par le moteur, notamment pendant un acquittement WoG. Le salon se démonte après bascule classique ou départ vers la carte. Son filtre de joueurs reste à vérifier. Les champs ou options manipulés nativement doivent être testés de bout en bout.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/thieves-guild-view.mjs",
+      "sha": "b611e5a58b52b9d403f2b22fdabf189daa439e39",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Carte et ville",
+      "existingReview": "Retirer les contrôles sans données, les onglets inactifs et les images invalides. Garder les coordonnées des bâtiments et le retour des commandes de carte. L’écart entre canvas de portrait et photo de secours demande une mesure visuelle.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/ui/action-dock.mjs",
+      "sha": "75027a172eacf4eff75f6c2c9e9500386a9ba5b8",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Composition partagée",
+      "existingReview": "Vérifier les nœuds dont le parent change lors d’une rotation ou ouverture MUI. Retirer les doublons quand une seule commande peut être propriétaire. Mesurer l’identité, la présence du contrôle, le retour du focus et l’ordre natif réellement délivré.",
+      "status": "historical suppression; no removal or exemption established"
+    },
+    {
+      "path": "web/wog-options.mjs",
+      "sha": "1c1bb99a813738687bd596e2f47737569405616a",
+      "rules": {
+        "goonk/no-hidden-native-ui": 1
+      },
+      "count": 1,
+      "zone": "Formulaires et menus",
+      "existingReview": "Retirer les branches inactives et stabiliser les formulaires montés. Vérifier la réouverture et l’identité des nœuds attendus par le moteur, notamment pendant un acquittement WoG. Le salon se démonte après bascule classique ou départ vers la carte. Son filtre de joueurs reste à vérifier. Les champs ou options manipulés nativement doivent être testés de bout en bout.",
+      "status": "historical suppression; no removal or exemption established"
+    }
+  ],
+  "byZone": {
+    "Combat": {
+      "files": 3,
+      "diagnostics": 34,
+      "paths": [
+        "web/battle-dual-view.mjs",
+        "web/mobile.mjs",
+        "web/ui/battle-last-spell.mjs"
+      ]
+    },
+    "Fiches et dialogues": {
+      "files": 4,
+      "diagnostics": 17,
+      "paths": [
+        "web/creature-presentation.mjs",
+        "web/dialog-presentation.mjs",
+        "web/hero-equipment.mjs",
+        "web/hero-exchange.mjs"
+      ]
+    },
+    "Formulaires et menus": {
+      "files": 4,
+      "diagnostics": 11,
+      "paths": [
+        "web/game-menu.mjs",
+        "web/lobby-choices.mjs",
+        "web/scenario-filters.mjs",
+        "web/wog-options.mjs"
+      ]
+    },
+    "Carte et ville": {
+      "files": 5,
+      "diagnostics": 10,
+      "paths": [
+        "web/hero-movement.mjs",
+        "web/mithril-enhancements.mjs",
+        "web/resources.mjs",
+        "web/thieves-guild-view.mjs",
+        "web/town-portrait.mjs"
+      ]
+    },
+    "Serveur dédié": {
+      "files": 2,
+      "diagnostics": 12,
+      "paths": [
+        "web/hosted-match-create.mjs",
+        "web/hosted-turn-notifications.mjs"
+      ]
+    },
+    "Composition partagée": {
+      "files": 4,
+      "diagnostics": 9,
+      "paths": [
+        "web/ui/action-dock.mjs",
+        "web/ui/purchase-context.mjs",
+        "web/ui/rail-chrome.mjs",
+        "web/ui/screen.mjs"
+      ]
+    }
+  },
+  "ruleTotals": {
+    "goonk/no-hidden-native-ui": 91,
+    "goonk/no-hidden-native-markup": 2
+  },
+  "totalDiagnostics": 93,
+  "G4Closed": false,
+  "knownNativeBoundaryProofs": [
+    "select source ownership, keyboard focus and accessibility: src-ui-runtime-interactions.dom.test.mjs + material-select-e2e.mjs",
+    "same scene canvas/ownership across remount: ui-layout-adapters.dom.test.mjs + mage-guild-rail-native-e2e.mjs"
+  ],
+  "note": "Documented proofs are boundaries only; no automatic reduction in historical suppressions."
+}

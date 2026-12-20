@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { parseAst } from 'vitest/node'
+import libCoverage from 'istanbul-lib-coverage'
 
 export const ensure=(condition,message)=>{if(!condition)throw new Error(message)}
 export const sha256=value=>createHash('sha256').update(value).digest('hex')
@@ -51,9 +53,42 @@ export function validFile(data,path,{allowNegative=false}={}){
 }
 export const emptyFile=data=>['statementMap','fnMap','branchMap'].every(name=>Object.keys(data[name]).length===0)
 
+export const CLI_OLD_TARGETS=Object.freeze(['tests/quality/check-format.mjs','tests/quality/coverage-inventory.mjs'])
+export const CLI_NEW_TARGETS=Object.freeze(['tools/migration-harness/import-guard-cli.mjs','tests/quality/verify-coverage.mjs'])
+export const CLI_ALL_TARGETS=Object.freeze([...CLI_OLD_TARGETS,...CLI_NEW_TARGETS])
+export function validateCliTargets(paths){
+  ensure(Array.isArray(paths)&&new Set(paths).size===paths.length&&paths.every(v=>typeof v==='string'),'invalid or duplicate CLI target set')
+  const allowed=paths.length===2?CLI_OLD_TARGETS:paths.length===4?CLI_ALL_TARGETS:null
+  ensure(allowed!==null&&allowed.every(p=>paths.includes(p)),'CLI target corpus must be exact original pair or union of all four')
+}
+const FUNCTION_SYNTAX=new Set(['FunctionDeclaration','FunctionExpression','ArrowFunctionExpression','MethodDefinition','ObjectMethod','ClassMethod','ClassPrivateMethod'])
+function noFunctionSyntax(path){
+  const todo=[parseAst(bytes(path).toString('utf8'))]
+  while(todo.length){
+    const node=todo.pop()
+    if(!node||typeof node!=='object')continue
+    if(FUNCTION_SYNTAX.has(node.type))return false
+    for(const child of Object.values(node))if(child&&typeof child==='object')todo.push(child)
+  }
+  return true
+}
+/** Exactly one narrowly audited zero-function exception, never zero lines/branches. */
+export function strictCliComplete(root,relativePath,path,data){
+  ensure(CLI_ALL_TARGETS.includes(relativePath)&&sourcePath(root,relativePath)===path,'CLI target metric source mismatch')
+  validFile(data,path);ensure(!emptyFile(data),'CLI target uninstrumented')
+  const summary=libCoverage.createCoverageMap({[path]:structuredClone(data)}).fileCoverageFor(path).toSummary().toJSON()
+  for(const metric of ['lines','statements','functions','branches']){
+    const item=summary[metric]
+    if(metric==='functions'&&item.total===0&&relativePath==='tests/quality/verify-coverage.mjs'){
+      ensure(item.covered===0&&item.pct===100&&Object.keys(data.fnMap).length===0&&Object.keys(data.f).length===0&&noFunctionSyntax(path),'verify-coverage zero functions must be structural')
+    }else ensure(item.total>0&&item.covered===item.total&&item.pct===100,`target incomplete or unmeasured: ${path} ${metric}`)
+  }
+  return summary
+}
+
 export function prepareSubset(root,fullPath,directory,targetPaths){
   canonical(root,'directory');canonical(fullPath,'file')
-  ensure(Array.isArray(targetPaths)&&targetPaths.length===2&&new Set(targetPaths).size===2,'exactly two distinct explicit targets required')
+  validateCliTargets(targetPaths)
   const input=bytes(fullPath),fullHash=sha256(input),full=JSON.parse(input.toString('utf8'))
   ensure(record(full)&&Object.keys(full).length>=2,'invalid full coverage map')
   const subset={},targets=[],folded=new Set()
@@ -77,6 +112,6 @@ export function prepareSubset(root,fullPath,directory,targetPaths){
 }
 if(process.argv[1]&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
   const [root,full,dest,...targets]=process.argv.slice(2)
-  ensure(root&&full&&dest&&targets.length===2,'usage: node prepare-cli-subset.mjs ROOT FULL_JSON NEW_SUBSET_DIR TARGET_A TARGET_B')
+  ensure(root&&full&&dest,'usage: node prepare-cli-subset.mjs ROOT FULL_JSON NEW_SUBSET_DIR TARGET...');validateCliTargets(targets)
   console.log(JSON.stringify(prepareSubset(realpathSync(root),realpathSync(full),resolve(dest),targets),null,2))
 }

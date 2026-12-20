@@ -215,3 +215,31 @@ test('adapter selects actual mapped CLI and records exact external dependency an
   assert.ok(proof.children[0].ignored.some(x=>x.startsWith('fixture:')&&x.endsWith('/generated.mjs')))
   assert.deepEqual(proof.children[0].dependencies,[{path:join(pkg,'index.mjs'),sha256:sha(join(pkg,'index.mjs'))}])
 })
+
+test('validates retained live copied and ignored fixture bytes before and after merge',async()=>{
+  const invocation=join(work,'invocation-live');mkdirSync(invocation)
+  const actual=join(invocation,'repo');mkdirSync(actual)
+  const snapshots=join(invocation,'sources');mkdirSync(snapshots)
+  const ignored=join(invocation,'ignored');mkdirSync(ignored)
+  const raw=join(invocation,'raw');mkdirSync(raw)
+  const files=[],ignoredEntries=[]
+  for(const [name,dest,list] of [['cli.mjs',snapshots,files],['helper.mjs',ignored,ignoredEntries]]) {
+    const from=join(root,name), copy=join(actual,name), snap=join(dest,name)
+    copyFileSync(from,copy);copyFileSync(copy,snap)
+    assert.equal(sha(from),sha(copy));assert.equal(sha(copy),sha(snap))
+    const entry={fixtureUrl:pathToFileURL(copy).href,sha256:sha(copy),snapshotPath:`${basename(dest)}/${name}`}
+    list.push(list===files?{...entry,projectPath:name}:entry)
+  }
+  assert.equal(execute([join(actual,'cli.mjs'),'no'],{...cleanEnv,NODE_V8_COVERAGE:raw}).trim(),'rejected')
+  const path=join(invocation,'source-map.json');writeFileSync(path,JSON.stringify({version:1,files,ignored:ignoredEntries}))
+  const rawPath=join(raw,readdirSync(raw)[0]);const sourceBound={...manifest,children:[{path:rawPath,sha256:sha(rawPath),copyMap:{path,sha256:sha(path)}}]}
+  const result=await mergeChildCoverage(sourceBound)
+  assert.deepEqual(result.coverage[join(root,'cli.mjs')].b['0'],[1,1])
+  assert.deepEqual(result.proof.children[0].copyMap.unobserved,[])
+  assert.ok(result.proof.children[0].ignored.includes(`fixture:${ignoredEntries[0].fixtureUrl}`))
+  for(const item of [...files,...ignoredEntries]){
+    const fixture=fileURLToPath(item.fixtureUrl),original=readFileSync(fixture)
+    writeFileSync(fixture,`${original}\n// changed after capture`)
+    try{await assert.rejects(mergeChildCoverage(sourceBound),/SHA-256 mismatch/)}finally{writeFileSync(fixture,original)}
+  }
+})

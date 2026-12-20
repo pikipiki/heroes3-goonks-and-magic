@@ -60,3 +60,8 @@ Suggested ordering after report: (1) reconcile measured, fully covered modules w
 
 - CI 50652712226 entièrement verte, 273 sélectionnés à 100 %, 54 actifs hors sélection, 4 modules de règles à 100 % isolés, cartes exactement égales au rapport mixte du même SHA. Contrat de recomposition avec SHA identiques, hashés et sources liées avant/après, conservation des deux rapports et contrôles stricts de tous les autres objets. Le job final obligatoire applique le même gate sur les 277 sélectionnés, sans seuil relâché. Le rapport amont n’est que diagnostique et contient encore les anomalies initiales.
 - Pas de fusion main : qualification des consommateurs du rapport composité, pnpm et G0–G5 encore requise.
+
+## Extension cumulative CLI
+
+- CI 50655299023 verte, 277 modules sélectionnés vérifiés par rapport final composé, preuves indépendantes du même SHA. CLI 50655138935 vert, deux vrais CLI supplémentaires à intégrer, exception fonctions 0/0 exclusivement sur verify-coverage structurellement sans fonctions d’après AST. Corpus de 4 exacts, conservation de toutes preuves antérieures et non-cibles intactes, 15 tests d’intégration locaux en scratch, nouvelle requalification requise.
+- Qualification pnpm non acquise : deuxième échec WebKit différent, A/B ciblé [50655894164](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50655894164) lancé sans modification des tests. Pas de modification main ni suppression de contrôle.
