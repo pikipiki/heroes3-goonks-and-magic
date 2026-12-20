@@ -1,7 +1,7 @@
 name: Requalify strict generic CLI coverage merge
 on:
   push:
-    branches: [quality/g1-generic-cli-fix-20261220]
+    branches: [quality/g1-generic-cli-anonymous-20261220]
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
           cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           cd "$scratch"
-          node --test child-merge.test.mjs eslint-config-alias.test.mjs
+          node --test child-merge.test.mjs eslint-config-alias.test.mjs anonymous-coverage.test.mjs
       - name: Capture actual generic CLI tests and Vitest coverage
         shell: bash
         run: |

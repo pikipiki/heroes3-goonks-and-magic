@@ -9,6 +9,7 @@ import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
 import { ignoredConfigAlias } from './eslint-config-alias.mjs'
+import { anonymousProof } from './anonymous-coverage.mjs'
 
 const digest = value => createHash('sha256').update(value).digest('hex')
 const decoder = new TextDecoder('utf-8', { fatal: true })
@@ -220,7 +221,7 @@ export async function mergeChildCoverage(manifest) {
   const childProof = []
   const copyMaps = []
   for (const reference of manifest.children) {
-    ensure(isRecord(reference) && Object.hasOwn(reference,'path') && Object.hasOwn(reference,'sha256') && Object.keys(reference).every(k=>['path','sha256','copyMap','ignoredDependencyFiles'].includes(k)), 'invalid child report reference')
+    ensure(isRecord(reference) && Object.hasOwn(reference,'path') && Object.hasOwn(reference,'sha256') && Object.keys(reference).every(k=>['path','sha256','copyMap','ignoredDependencyFiles','ignoredAnonymousScripts'].includes(k)), 'invalid child report reference')
     const identity = childIdentity(reference.path)
     ensure(!seenPaths.has(reference.path) && !seenHashes.has(reference.sha256) && !seenChildren.has(identity), 'duplicate child report/process/hash')
     const bytes = readBound(reference.path, reference.sha256)
@@ -242,6 +243,10 @@ export async function mergeChildCoverage(manifest) {
       ensure(keysAre(entry,['path','sha256']) && dependencyRoots.some(dep=>belongsTo(dep,entry.path)) && !sources.has(entry.path) && !allowedDependencies.has(entry.path), 'invalid or duplicate dependency ignore')
       readBound(entry.path,entry.sha256); allowedDependencies.set(entry.path,entry.sha256)
     }
+    const mappedContext=[...(copyMap?.copies.values()??[])].map(m=>m.file && sources.get(m.file))
+    const lintTarget=mappedContext.some(e=>e?.path==='tests/quality/check-staged-lint.mjs' && e.child==='merge') && raw.result.some(script=>{const m=copyMap?.copies.get(script.url);return m?.file && sources.get(m.file)?.path==='tests/quality/check-staged-lint.mjs'})
+    const generated=anonymousProof(raw.result,lintTarget && mappedContext.some(e=>e?.path==='tests/quality/eslint.config.mjs' && e.child==='ignore') && allowedDependencies.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
+    assert.deepEqual(reference.ignoredAnonymousScripts??[],generated,'anonymous script proof mismatch')
     const observedDependencies=new Set()
     const paths = new Set()
     const rawPaths=new Set()
@@ -249,7 +254,8 @@ export async function mergeChildCoverage(manifest) {
     const convertedFiles = []
     const observedCopies = []
     for (const script of raw.result) {
-      ensure(isRecord(script) && typeof script.url === 'string' && script.url.length > 0, 'invalid V8 script')
+      ensure(isRecord(script) && typeof script.url === 'string', 'invalid V8 script')
+      if (script.url==='') { validateScript(script,null); ignored.push(`anonymous-unattributed:${script.scriptId}`); continue }
       if (script.url.startsWith('node:')) continue
       ensure(script.url.startsWith('file:'), 'unexpected child script protocol')
       const observedFile = fileURLToPath(script.url)
@@ -295,7 +301,7 @@ export async function mergeChildCoverage(manifest) {
     assert.deepEqual([...observedDependencies].sort(),[...allowedDependencies.keys()].sort(),'dependency ignores not exactly observed')
     for(const [path,sha256] of allowedDependencies) readBound(path,sha256)
     recheckCopyMap(copyMap)
-    childProof.push({ report: reference.path, sha256: reference.sha256, identity, merged: convertedFiles.sort(), ignored: ignored.sort(), dependencies: dependencies.map(entry=>({...entry})), ...(copyMap ? { copyMap: { ...copyMap.binding, observed: observedCopies.sort(), unobserved: [...copyMap.copies.keys()].filter(url=>!observedCopies.includes(url)).sort() } } : {}) })
+    childProof.push({ report: reference.path, sha256: reference.sha256, identity, merged: convertedFiles.sort(), ignored: ignored.sort(), dependencies: dependencies.map(entry=>({...entry})), ...(generated.length?{ignoredAnonymousScripts:generated}:{}), ...(copyMap ? { copyMap: { ...copyMap.binding, observed: observedCopies.sort(), unobserved: [...copyMap.copies.keys()].filter(url=>!observedCopies.includes(url)).sort() } } : {}) })
   }
   const expectedTargets = [...sources.entries()].filter(([,v]) => v.child === 'merge').map(([k]) => k).sort()
   assert.deepEqual([...touched].sort(), expectedTargets, 'missing child target coverage')

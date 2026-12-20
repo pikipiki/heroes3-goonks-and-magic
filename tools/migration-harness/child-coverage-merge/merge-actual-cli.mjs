@@ -8,6 +8,7 @@ import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { mergeChildCoverage, emitReports } from './child-merge.mjs'
 import { ignoredConfigAlias } from './eslint-config-alias.mjs'
+import { anonymousProof } from './anonymous-coverage.mjs'
 
 const digest = value=>createHash('sha256').update(value).digest('hex')
 const bytes = path=>readFileSync(path)
@@ -80,7 +81,7 @@ export function buildManifest(root,unitPath,captureRoot,targetPaths) {
       if(!observedTargets.length) {omitted.push({path:rawPath,sha256:rawHash,copyMap:{path:mapPath,sha256:sha(mapPath)},reason:'no explicitly mapped requested target executed'});continue}
       const ignoredDependencyFiles=new Map()
       for(const script of data.result) {
-        if(script.url.startsWith('node:')||copied.has(script.url)||ignored.has(script.url))continue
+        if(script.url===''||script.url.startsWith('node:')||copied.has(script.url)||ignored.has(script.url))continue
         if (ignoredConfigAlias(script.url, base=>copied.get(base)==='tests/quality/eslint.config.mjs' && sourceMap.get(copied.get(base))?.child==='ignore')) continue
         const file=canonicalUrl(script.url)
         check(audited.some(dep=>within(dep,file)),`unknown primary child file URL (not mapped or audited dependency): ${script.url}`)
@@ -88,7 +89,8 @@ export function buildManifest(root,unitPath,captureRoot,targetPaths) {
         check(!ignoredDependencyFiles.has(file),'duplicate dependency script')
         ignoredDependencyFiles.set(file,{path:file,sha256:sha(file)})
       }
-      primary.push({path:rawPath,sha256:rawHash,copyMap:{path:mapPath,sha256:sha(mapPath)},ignoredDependencyFiles:[...ignoredDependencyFiles.values()]})
+      const generated=anonymousProof(data.result, observedTargets.includes('tests/quality/check-staged-lint.mjs') && [...copied.values()].includes('tests/quality/eslint.config.mjs') && ignoredDependencyFiles.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
+      primary.push({path:rawPath,sha256:rawHash,copyMap:{path:mapPath,sha256:sha(mapPath)},ignoredDependencyFiles:[...ignoredDependencyFiles.values()],...(generated.length?{ignoredAnonymousScripts:generated}:{})})
     }
   }
   check(primary.length>0,'no primary raw process with explicitly mapped target')
