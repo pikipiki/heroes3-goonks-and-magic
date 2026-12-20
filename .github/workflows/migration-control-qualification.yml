@@ -1,0 +1,66 @@
+name: Qualify migration controls
+on:
+  push:
+    branches: [quality/migration-control-20261220]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs tests/quality/scope-reconcile.test.mjs --maxWorkers=1
+      - name: Inventory report (expected backlog, not a passed gate)
+        shell: bash
+        run: |
+          set +e
+          node tests/quality/scope-reconcile.mjs > "$RUNNER_TEMP/g0.json"
+          status=$?
+          set -e
+          node -e 'const r=require(process.argv[1]); if(typeof r.ok!=="boolean") process.exit(1); console.log(Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Array.isArray(v)?v.length:v])))' "$RUNNER_TEMP/g0.json"
+          test "$status" -le 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g0-inventory
+          path: ${{ runner.temp }}/g0.json
+  harness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_policy
+        working-directory: tools/migration-harness
+  graphify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned Graphify in isolated runner environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/graphify"
+          "$RUNNER_TEMP/graphify/bin/pip" install graphifyy==0.9.111
+      - name: Refresh code graph without model calls
+        run: |
+          "$RUNNER_TEMP/graphify/bin/graphify" update .
+          test -s graphify-out/graph.json
+          printf '%s\n' "$GITHUB_SHA" > graphify-out/qualification-sha.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: graphify-index
+          path: |
+            graphify-out/graph.json
+            graphify-out/GRAPH_REPORT.md
+            graphify-out/qualification-sha.txt
+          if-no-files-found: error

@@ -1,0 +1,141 @@
+{
+  "scripts/check-comments.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "scripts/check-migration-handover.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "scripts/mod-assets.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": "tests/mod-assets.test.mjs; Vitest qualification pending",
+    "control": "vitest"
+  },
+  "scripts/verify-web-inputs.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": ".github/workflows/pages.yml; Vitest qualification pending",
+    "control": "vitest"
+  },
+  "scripts/wasm-native/pack-engine.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; isolated characterization pending",
+    "control": "vitest"
+  },
+  "src/ui/components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "src/ui/game-components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174"
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174"
+  },
+  "web/artifact-swap-return.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "control": "vitest"
+  },
+  "web/coi-serviceworker.js": {
+    "role": "third_party",
+    "owner": "distribution",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées"
+  },
+  "web/creature-detail-tabs.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "control": "vitest"
+  },
+  "web/hill-fort-bridge.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+    "control": "vitest"
+  },
+  "web/hill-fort.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+    "control": "vitest"
+  },
+  "web/ui/components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "web/ui/material-components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "work/browser-tests/screen-capture-process.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/browser-tests/static-server.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/browser-tests/town-army-transfer-packaged-e2e.mjs": {
+    "role": "active_test",
+    "owner": "browser-tests",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md"
+  },
+  "work/browser-tests/worker-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/vcmi-wasm/lib/html5/dialogs.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  },
+  "work/vcmi-wasm/lib/html5/mini-lz4.js": {
+    "role": "third_party",
+    "owner": "distribution",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées"
+  },
+  "work/vcmi-wasm/lib/html5/opfs-worker.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  }
+}
