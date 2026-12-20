@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 19 décembre 2026. Base du bilan `69f5ec1c`. [GitHub Pages 50495140305](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50495140305) réussi, six suites et déploiement, empreintes publiques vérifiées par la CI |
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | P01-09 · À partir du [rapprochement G0](docs/typescript-migration/g0-scope-registry.md#ajouts-du-19-décembre-2026), réconcilier Git, le registre actif, la sélection Vitest et le rapport de couverture. Tester la détection d’un oubli avec `web/artifact-swap-return.mjs` déjà couvert à 100 %, puis traiter le Fortin en priorité |
-| Dernier relais | [Préqualification contrôle et harness](docs/typescript-migration/lots/SESSION-2026-12-20-control-plane.md) |
+| Prochaine action | Vérifier CI de la branche contrôle et pnpm; clôturer les 3 classifications G0 restantes, sélectionner et mesurer les actifs Vitest; G1 et P02 restent bloquées. |
+| Dernier relais | [Qualification des portes et du contrôleur](docs/typescript-migration/lots/SESSION-2026-12-20-gates.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |
@@ -91,6 +91,8 @@ La [fourchette du 4 décembre](https://github.com/pikipiki/heroes3-goonks-and-ma
 Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cursor ou Antigravity. Ces fichiers restent des pointeurs vers cette page. Les fiches de lots sont des historiques de preuves ; seul ce fichier choisit le prochain travail.
 
 ## Règles à préserver pendant la migration
+
+- **Google Modern Web Guidance** : consulter le [skill officiel référencé dans les portes qualité](docs/typescript-migration/quality-gates.md) et les [guides Google](https://developer.chrome.com/docs/modern-web-guidance/guides) avant chaque décision UI ou navigateur. Adapter aux navigateurs pris en charge, à React/MUI, à TypeScript strict et aux règles du dépôt.
 
 - Avant toute conversion ou refonte du code, valider G0 à G5 : 100 % lignes/instructions/fonctions/branches sur le code actif JS concerné, baselines visuelles et règles bloquantes ; ne pas assimiler ce 100 % à une couverture C++/WASM.
 - Ne pas introduire de useEffect applicatif ; imposer sa détection ESLint. Démonter les éléments inutiles quand possible par leur propriétaire, sans supprimer les nœuds React ou natifs arbitrairement.

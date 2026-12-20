@@ -107,3 +107,75 @@ confidentiel. snapshot donne la partie budget/politique.
    persistance durable, de validateur de patch/import ni de workflow réel.
 
 Le README décrit une architecture future, pas une exécution réelle.
+
+## H04 — candidat de contrôleur durable, fixture uniquement
+
+Les trois nouveaux modules `durable.py`, `transport.py` et `controller.py`
+préparent la boucle H04 sans ouvrir de transport réseau. Vérification :
+
+    PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_policy test_controller
+
+- Un journal SQLite local (`synchronous=FULL`) enregistre atomiquement chaque
+  réservation **avant** l'appel, avec montant pessimiste, effort, lot, limites
+  et tarifs. Une connexion indépendante dans un test confirme la visibilité
+  de l'événement avant l'entrée dans le transport. Le manifeste, les plafonds
+  et la concurrence sont liés à l'empreinte immuable du journal. Un verrou
+  POSIX exclusif interdit deux contrôleurs sur ce même fichier. Les threads
+  partagent un seul contrôleur/journal. Les montants, états et tentatives sont
+  reconstruits du journal, sans y sauvegarder messages, réponses ou secrets.
+- `create=True` n'est permis que pour un nouveau journal; `create=False`
+  refuse un journal absent ou de configuration différente. Tout état en vol
+  non réconcilié après redémarrage fige le batch et conserve les montants
+  réservés. Une écriture durable incertaine interdit les appels suivants.
+  Aucune remise à zéro automatique, même après timeout; les appels déjà
+  réservés/en vol ne sont pas annulables et leur maximum reste provisionné.
+- Le contrat **interne synthétique** vérifie que les entrées sont UTF-8 et
+  correspondent aux hashes du manifeste. La requête borne les octets et
+  transporte le modèle, effort, SHA, lot, écritures et identifiants de tests.
+  La réponse possède un schéma strict, une liaison au hash de requête, le
+  modèle/effort attendu, un `finish`, des compteurs entiers cohérents et le
+  write set exact. Champs inconnus, doublons JSON, paths hors liste, contenu
+  tronqué, octets mal formés, usage absent/incohérent ou dépassement des
+  limites ne donnent pas un candidat validable. Les réponses tronquées avec
+  comptabilité complète sont terminales et payées; les réponses invalides
+  ou erreurs de transport conservent leur enveloppe et figent le batch.
+- Un seul `send` par `attempt`, aucune relance cachée. Un appelant explicite
+  peut demander la tentative suivante seulement après résultat sémantique ou
+  typecheck authentiquement attribué au modèle et admis par la politique.
+  La réponse `stop` n'est jamais un PASS automatique : le contrôleur attend
+  un `Validation` externe lié au lot, SHA, tentative et hash des sorties.
+  Il ne crée ni patch Git, ni fichier applicatif, ni commande, ni exécution
+  de code candidat. Le type `Validation` n'authentifie pas à lui seul sa
+  provenance : le branchement CI devra vérifier le runner indépendant.
+
+### Limites avant un essai H04 réel (aucun appel payant actuellement)
+
+- Le transport réellement accepté est **uniquement `FixtureTransport`**, dont
+  le callback de test est du code de confiance. Le schéma interne n'est pas
+  celui d'un fournisseur : ne pas le présenter comme adaptateur DeepSeek ou
+  OpenCode. Un futur adaptateur HTTP isolé doit mapper ses propres champs,
+  désactiver redirections/retries, borner la lecture et les délais, contrôler
+  la version du modèle et la comptabilité cache/raisonnement. Il doit prouver
+  que le compteur d'entrée est un majorant du payload fournisseur réel et
+  qu'un cap inclut *tous* les tokens facturés en sortie; le cap octets de ce
+  candidat n'est **pas** un tokenizer. Tarifs et limites du test fictifs.
+- Le journal protège un seul contrôleur POSIX et un stockage local privé
+  durable. Il suppose des permissions qui excluent toute modification par
+  un worker hostile. Ne pas partager le SQLite entre runners Actions ni le
+  remplacer par un artefact éphémère : après perte de runner/journal, aucun
+  nouveau batch ne doit partir tant que le plafond précédent n'est pas
+  réconcilié sur un stockage durable externe. Alternative : enveloppes
+  disjointes provisionnées dans un registre de confiance, total plafonné,
+  aucune réallocation automatique après une panne. Le choix reste à intégrer.
+- Fournir les fichiers source par un extracteur de confiance (checkout SHA,
+  chemins réels sûrs, no symlinks, hashes exacts); `prepare` vérifie les
+  octets reçus mais n'ouvre aucun chemin et ne prouve pas l'origine du
+  checkout. Aucun secret ni dépôt entier ne doit entrer dans ce contexte.
+- Exécuter lint/typecheck/tests dans un autre runner sans clé API ni droit
+  d'écriture. Valider imports et changements de dépendances, vérifier le
+  write set sur fichiers réguliers, lier et attester les preuves au SHA et
+  au hash de candidat; ces contrôles réels ne font pas partie de cette
+  fixture. Prévoir un stockage d'artefacts réconciliable sans contenu secret.
+- Ne pas déclencher des conversions applicatives avant G0–G5. En l'état,
+  ces modules ne constituent ni un workflow payant, ni une assurance de
+  facturation d'API réelle, ni une validation des migrations de production.

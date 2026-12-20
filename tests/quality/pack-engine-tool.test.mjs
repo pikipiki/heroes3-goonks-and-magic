@@ -1,0 +1,109 @@
+import filesystem from 'node:fs'
+import system from 'node:os'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
+import { afterEach, expect, it, vi } from 'vitest'
+
+const originalArgv = process.argv
+const originalCwd = process.cwd()
+const temporaryDirs = []
+const required = [
+  'vcmiclient.js',
+  'vcmiclient.wasm',
+  'vcmiclient.data',
+  'vcmiclient.data.js',
+]
+const payload = Buffer.from('synthetic archive bytes')
+
+function fixture() {
+  const root = filesystem.mkdtempSync(path.join(system.tmpdir(), 'pack-tool-'))
+  temporaryDirs.push(root)
+  process.chdir(root)
+  const source = 'work/vcmi-wasm/emscripten/html5'
+  filesystem.mkdirSync(source, { recursive: true })
+  filesystem.mkdirSync('outputs')
+  for (const name of required)
+    filesystem.writeFileSync(path.join(source, name), 'fixture')
+  return source
+}
+
+function mockTar() {
+  const exec = vi.fn((command, args) => {
+    if (command !== 'tar') throw new Error(`Unexpected process: ${command}`)
+    filesystem.writeFileSync(args[args.indexOf('-czf') + 1], payload)
+  })
+  vi.resetModules()
+  vi.doMock('node:child_process', () => ({ execFileSync: exec }))
+  return exec
+}
+
+afterEach(() => {
+  process.argv = originalArgv
+  process.chdir(originalCwd)
+  vi.doUnmock('node:child_process')
+  vi.restoreAllMocks()
+  vi.resetModules()
+  while (temporaryDirs.length)
+    filesystem.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+})
+
+it('fails before invoking tar if any required output is absent', async () => {
+  const source = fixture()
+  for (const name of required) {
+    filesystem.rmSync(path.join(source, name))
+    const exec = mockTar()
+    await expect(
+      import('../../scripts/wasm-native/pack-engine.mjs'),
+    ).rejects.toThrow(`Missing engine output: html5/${name}`)
+    expect(exec).not.toHaveBeenCalled()
+    filesystem.writeFileSync(path.join(source, name), 'fixture')
+  }
+})
+
+it('requests deterministic ownership and metadata, then hashes the produced archive', async () => {
+  fixture()
+  const archive = 'outputs/generic-fixture.tar.gz'
+  process.argv = [process.execPath, 'pack-command', archive]
+  const exec = mockTar()
+  const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+  await import('../../scripts/wasm-native/pack-engine.mjs')
+  expect(exec).toHaveBeenCalledWith(
+    'tar',
+    [
+      '--uid',
+      '0',
+      '--gid',
+      '0',
+      '--uname',
+      'root',
+      '--gname',
+      'root',
+      '--no-xattrs',
+      '--no-mac-metadata',
+      '-czf',
+      archive,
+      '-C',
+      'work/vcmi-wasm/emscripten',
+      'html5',
+    ],
+    { env: { ...process.env, COPYFILE_DISABLE: '1' }, stdio: 'inherit' },
+  )
+  expect(filesystem.readFileSync(archive)).toEqual(payload)
+  const digest = createHash('sha256').update(payload).digest('hex')
+  expect(output).toHaveBeenCalledWith(`${archive} ${digest}`)
+})
+
+it('uses the pinned default output path when no argument is supplied', async () => {
+  fixture()
+  process.argv = [process.execPath, 'pack-command']
+  const exec = mockTar()
+  const output = vi.spyOn(console, 'log').mockImplementation(() => {})
+  await import('../../scripts/wasm-native/pack-engine.mjs')
+  const args = exec.mock.calls[0][1]
+  const archive = args[args.indexOf('-czf') + 1]
+  expect(archive).toMatch(/^outputs\/.+\.tar\.gz$/)
+  expect(filesystem.readFileSync(archive)).toEqual(payload)
+  expect(output).toHaveBeenCalledWith(
+    `${archive} ${createHash('sha256').update(payload).digest('hex')}`,
+  )
+})

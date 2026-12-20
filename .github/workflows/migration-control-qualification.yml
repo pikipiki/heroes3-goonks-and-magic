@@ -8,7 +8,7 @@ permissions:
 jobs:
   control:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -17,7 +17,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --prefix tests/quality --ignore-scripts
-      - run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs tests/quality/scope-reconcile.test.mjs --maxWorkers=1
+      - name: Lint the generic qualification tests
+        run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs
+      - name: Qualify G0 and generic packaging tool tests
+        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs
       - name: Inventory report (expected backlog, not a passed gate)
         shell: bash
         run: |
@@ -38,10 +41,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_policy
+      - run: python3 -m unittest -v
         working-directory: tools/migration-harness
   graphify:
-    if: github.event_name == 'workflow_dispatch' || github.event.before == '0000000000000000000000000000000000000000'
+    if: github.event_name == 'workflow_dispatch' || github.event.before == '0000000000000000000000000000000000000000' || contains(github.event.head_commit.message, '[refresh-graph]')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -65,3 +68,63 @@ jobs:
             graphify-out/GRAPH_REPORT.md
             graphify-out/qualification-sha.txt
           if-no-files-found: error
+  coverage_diagnostic:
+    needs: control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm run build:ui
+      - name: Measure all currently identified Vitest-controlled active files
+        shell: bash
+        run: |
+          set +e
+          node tests/quality/scope-reconcile.mjs > "$RUNNER_TEMP/expanded-g0.json"
+          status=$?
+          set -e
+          test "$status" -le 1
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          import { spawnSync } from 'node:child_process'
+          import { coveredModules } from './tests/quality/covered-modules.mjs'
+          const temporary = process.env.RUNNER_TEMP
+          const inventory = JSON.parse(readFileSync(join(temporary, 'expanded-g0.json'), 'utf8'))
+          if (!Array.isArray(inventory.missingSelection) || inventory.invalidCurrent.length) throw Error('Invalid inventory')
+          const files = [...new Set([...coveredModules, ...inventory.missingSelection])]
+          if (!files.every(file => typeof file === 'string' && /^[\w./-]+$/u.test(file) && !file.split('/').includes('..') && !file.startsWith('/'))) throw Error('Invalid file')
+          const reportDirectory = join(temporary, 'expanded-coverage')
+          const result = spawnSync(process.execPath, [
+            'tests/quality/node_modules/vitest/vitest.mjs', 'run',
+            '--config', 'tests/quality/vitest.config.mjs', '--maxWorkers=2',
+            '--coverage.enabled', `--coverage.reportsDirectory=${reportDirectory}`,
+            ...['lines','statements','functions','branches'].map(metric => `--coverage.thresholds.${metric}=0`),
+            ...files.map(file => `--coverage.include=${file}`),
+          ], { stdio: 'inherit' })
+          if (result.status !== 0) process.exit(1)
+          JS
+          # The diagnostic run does not relax the existing per-file gate.
+          node tests/quality/verify-coverage.mjs "$RUNNER_TEMP/expanded-coverage/coverage-summary.json"
+          set +e
+          node tests/quality/scope-reconcile.mjs --coverage "$RUNNER_TEMP/expanded-coverage/coverage-summary.json" > "$RUNNER_TEMP/expanded-gates.json"
+          status=$?
+          set -e
+          test "$status" -le 1
+          node -e 'const r=require(process.argv[1]); if(typeof r.ok!=="boolean" || !r.coverageReportChecked) process.exit(1); console.log(Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Array.isArray(v)?v.length:v])))' "$RUNNER_TEMP/expanded-gates.json"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/expanded-coverage/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: expanded-coverage-diagnostic
+          path: |
+            ${{ runner.temp }}/expanded-coverage/coverage-summary.json
+            ${{ runner.temp }}/expanded-coverage/qualification-sha.txt
+            ${{ runner.temp }}/expanded-gates.json
+          if-no-files-found: warn
