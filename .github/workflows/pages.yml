@@ -1,7 +1,7 @@
 name: Publish Heroes Goonk to GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [main, quality/pnpm-cutover-20261220]
   workflow_dispatch:
 permissions:
   actions: read
@@ -25,12 +25,18 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-      - run: npm ci
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@12.3.4
+      - name: Install root dependencies
+        run: pnpm install --frozen-lockfile
       - name: Install migration test dependencies
-        run: npm ci --prefix tests/quality --ignore-scripts
+        run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Install browser tool dependencies
+        if: matrix.suite == 'quality'
+        run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
       - name: Build the shared UI and install game test browsers
         run: |
-          npm run build:ui
+          pnpm run build:ui
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - name: Install the pinned lobby and recovery browsers
         if: matrix.suite == 'gameplay' || matrix.suite == 'packaged-game'
@@ -66,7 +72,7 @@ jobs:
           fi
           changed_count="$(jq '.files | length' <<< "$compare_json")"
           if [ "$baseline_ready" = 1 ] && [ "$changed_count" -lt 300 ] &&
-            ! jq -r '.files[].filename' <<< "$compare_json" | grep -qE '^(web/|src/|work/browser-tests/|tests/quality/|scripts/build-ui|package(-lock)?\.json$|\.github/workflows/pages\.yml$)'; then
+            ! jq -r '.files[].filename' <<< "$compare_json" | grep -qE '^(web/|src/|work/browser-tests/|tests/quality/|scripts/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github/workflows/pages\.yml$)'; then
             echo 'No visual source changed since the last green run: screenshot comparisons are skipped.'
             cp -R "$baseline_dir"/. "$RUNNER_TEMP"/
             printf 'GOONK_VISUAL_SKIP=1\n' >> "$GITHUB_ENV"
@@ -74,12 +80,22 @@ jobs:
           git fetch --no-tags --depth=1 origin "$reference_sha"
           reference_dir="$RUNNER_TEMP/goonk-visual-reference"
           mkdir -p "$reference_dir"
-          git archive "$reference_sha" package.json package-lock.json scripts/build-ui.mjs src web tests/quality |
+          if git cat-file -e "$reference_sha:pnpm-lock.yaml" 2>/dev/null; then
+            reference_locks=(pnpm-lock.yaml pnpm-workspace.yaml)
+          else
+            reference_locks=(package-lock.json)
+          fi
+          git archive "$reference_sha" package.json "${reference_locks[@]}" scripts/build-ui.mjs src web tests/quality |
             tar -xf - -C "$reference_dir"
           (
             cd "$reference_dir"
-            npm ci --ignore-scripts
-            npm run build:ui
+            if [ -f pnpm-lock.yaml ]; then
+              pnpm install --frozen-lockfile --ignore-scripts
+              pnpm run build:ui
+            else
+              npm ci --ignore-scripts
+              npm run build:ui
+            fi
           )
           printf 'Visual reference: %s\nDeclared visual changes: %s\n' "$reference_sha" "${visual_changes:-none}"
           {
@@ -103,13 +119,13 @@ jobs:
         env:
           QUALITY_BASE: ${{ github.event.before }}
         run: |
-          npm --prefix tests/quality run lint
+          pnpm --dir tests/quality run lint
           if [ -n "$QUALITY_BASE" ]; then
-            npm --prefix tests/quality run check:format -- --base "$QUALITY_BASE"
+            pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
           fi
-          npm --prefix tests/quality run coverage
+          pnpm --dir tests/quality run coverage
           git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
-          npm --prefix tests/quality run check:dom
+          pnpm --dir tests/quality run check:dom
       - name: Upload migration coverage
         if: matrix.suite == 'quality'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -123,8 +139,8 @@ jobs:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: |
           node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
-          npm --prefix tests/quality run build-storybook
-          npm --prefix tests/quality run test:storybook
+          pnpm --dir tests/quality run build-storybook
+          pnpm --dir tests/quality run test:storybook
       - name: Compare Storybook screenshots
         if: matrix.suite == 'quality' && env.GOONK_VISUAL_SKIP != '1'
         env:
@@ -133,10 +149,15 @@ jobs:
           reference_dir="$GOONK_VISUAL_REFERENCE"
           (
             cd "$reference_dir"
-            npm ci --prefix tests/quality --ignore-scripts
-            npm --prefix tests/quality run build-storybook
+            if [ -f tests/quality/pnpm-lock.yaml ]; then
+              pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+              pnpm --dir tests/quality run build-storybook
+            else
+              npm ci --prefix tests/quality --ignore-scripts
+              npm --prefix tests/quality run build-storybook
+            fi
           )
-          npm --prefix tests/quality run visual:storybook -- "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
+          pnpm --dir tests/quality run visual:storybook "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
       - name: Upload Storybook visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -523,7 +544,7 @@ jobs:
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
-        run: npm test && node scripts/verify-web-inputs.mjs && npm run prepare:web && npm run build:web && npm run verify:web
+        run: pnpm test && node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
       - name: Stage the package for native browser tests
         id: native_package
         if: matrix.suite == 'packaged-game'
@@ -533,7 +554,7 @@ jobs:
           system_temp=$(node -p 'require("node:os").tmpdir()')
           GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
           export GOONK_AUDIT_OUTPUT
-          npm run build:web
+          pnpm run build:web
           printf 'GOONK_TEST_SITE_ROOT=%s\n' "$GOONK_AUDIT_OUTPUT" >> "$GITHUB_ENV"
       - name: Verify the packaged game in Chromium and WebKit
         if: matrix.suite == 'packaged-game'
@@ -688,6 +709,7 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     concurrency:
       group: github-pages

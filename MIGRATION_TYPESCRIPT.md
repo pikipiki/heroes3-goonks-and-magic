@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | P01-09 · À partir du [rapprochement G0](docs/typescript-migration/g0-scope-registry.md#ajouts-du-19-décembre-2026), réconcilier Git, le registre actif, la sélection Vitest et le rapport de couverture. Tester la détection d’un oubli avec `web/artifact-swap-return.mjs` déjà couvert à 100 %, puis traiter le Fortin en priorité |
-| Dernier relais | [Politique des tests utilisateur et interdiction des contournements](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md) |
+| Dernier relais | [Candidat pnpm](docs/typescript-migration/lots/SESSION-2026-12-20-pnpm-cutover.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |

@@ -6,14 +6,14 @@ if test -f "$task_root/scripts/check-ui-components.mjs"; then
   node "$task_root/scripts/check-ui-components.mjs" --staged || exit $?
 fi
 if ! test -d "$task_root/tests/quality/node_modules"; then
-  printf '%s\n' 'Install the quality tools with npm ci --prefix tests/quality before committing.' >&2
+  printf '%s\n' 'Install the quality tools with pnpm --dir tests/quality install --frozen-lockfile before committing.' >&2
   exit 1
 fi
 if test -f "$task_root/scripts/check-cpp-comments.mjs"; then
   node "$task_root/scripts/check-cpp-comments.mjs" check || exit $?
 fi
-npm --prefix "$task_root/tests/quality" run lint:staged || exit $?
-npm --prefix "$task_root/tests/quality" run check:format || exit $?
+pnpm --dir "$task_root/tests/quality" run lint:staged || exit $?
+pnpm --dir "$task_root/tests/quality" run check:format || exit $?
 if test -x "$(git rev-parse --git-path hooks)/pre-commit.before-ui"; then
   "$(git rev-parse --git-path hooks)/pre-commit.before-ui" "$@" || exit $?
 fi
