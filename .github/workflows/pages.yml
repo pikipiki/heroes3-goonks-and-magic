@@ -30,7 +30,7 @@ jobs:
       - name: Install pinned pnpm
         run: npm install --global pnpm@12.3.4
       - name: Install root dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Install migration test dependencies
         run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Install browser tool dependencies

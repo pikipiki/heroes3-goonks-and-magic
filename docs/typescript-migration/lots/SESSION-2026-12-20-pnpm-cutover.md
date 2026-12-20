@@ -9,3 +9,5 @@ Base : `e04a46e8b5d590566922052f26256538948a45c0`. Qualification distante, aucun
 - G0/G1 restent ouvertes (560 ajouts à classer, six modules de couverture élargie incomplets). Pas de migration applicative ni portage Rust/C++.
 
 Revue complémentaire : instructions actives ajustées au nouveau gestionnaire, format des deux runners, séparation de la concurrence par branche (pas de déploiement candidat). La passe complète reste requise.
+
+Run 50641483469 : échec reproductible à l’installation racine pour esbuild@0.28.2 (ERR_PNPM_IGNORED_BUILDS), aucun test exécuté et aucun déploiement. Reprendre le mode --ignore-scripts des trois probes précédemment réussis, sans autoriser de scripts tiers; le build réel confirmera que le binaire optionnel esbuild fonctionne sur Linux. Si non, revoir l’autorisation exacte d’esbuild, sans permission globale.

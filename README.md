@@ -29,7 +29,7 @@ L’onglet **Codes de triche** présente les codes VCMI et leur effet avec un bo
 
 ## Installation et Netlify
 
-Après un clonage (pnpm 12.3.4) : `pnpm install --frozen-lockfile`, puis `pnpm --dir work/browser-tests install --frozen-lockfile`, puis `pnpm run prepare:web`. Le moteur web précompilé est inclus dans `outputs/vcmi-wasm-goonk-0.3.3-engine.tar.gz`, et les données du jeu sont intégrées par morceaux de 4 Mo vérifiés dans `game-data/`.
+Après un clonage (pnpm 12.3.4) : `pnpm install --frozen-lockfile --ignore-scripts`, puis `pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts`, puis `pnpm run prepare:web`. Le moteur web précompilé est inclus dans `outputs/vcmi-wasm-goonk-0.3.3-engine.tar.gz`, et les données du jeu sont intégrées par morceaux de 4 Mo vérifiés dans `game-data/`.
 `pnpm run prepare:web` reconstitue automatiquement les données dans `work/game-data/homm3eng/home/web_user/.local/share/vcmi/`.
 
 `pnpm run build:web` prépare `dist/` pour Netlify et GitHub Pages ; `node scripts/verify-site.mjs` vérifie les liens du moteur et les données hébergées. La configuration `netlify.toml` lance la préparation automatiquement. `node work/browser-tests/static-server.mjs` permet d’essayer ce dossier public sur le port 8767.

@@ -54,7 +54,7 @@ function isLocalStep(step) {
   if (step.uses || !step.run) return false
   if (
     step.run.trim() === 'npm ci' ||
-    step.run.trim() === 'pnpm install --frozen-lockfile'
+    step.run.trim() === 'pnpm install --frozen-lockfile --ignore-scripts'
   )
     return false
   return !/^Install /.test(step.name ?? '')
