@@ -1,0 +1,16 @@
+name: Qualify isolated migration harness
+on:
+  push:
+    branches: [quality/harness-budget-20261220]
+permissions:
+  contents: read
+jobs:
+  harness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
+        working-directory: tools/migration-harness

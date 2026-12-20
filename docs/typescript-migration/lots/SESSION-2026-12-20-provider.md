@@ -36,3 +36,10 @@ Suggested ordering after report: (1) reconcile measured, fully covered modules w
 - Trois petits lots génériques G1 (9 nouveaux tests) préparés pour matrix-report, changements visuels et queue-store. Ne pas sélectionner ces fichiers sans résultats.
 - G2 : 4680 captures candidates et 0 écart dans 26 suites matricielles (main 50638115226), preuve rapprochée par état, dimensions et SHA. 53/58 entrées ont au moins un lien CI; toutes les 185 variantes ne sont pas prouvées. G4 : 93 diagnostics résiduels, 22 fichiers/24 couples, cliquet inchangé. Voir la fiche et les deux registres dédiés.
 - Transport POST reste volontairement fermé : obtenir plafond de facturation justifié sur les requêtes refusées et budget durable entre runners, puis canary isolé. Connexion GET réussie ne valide pas une génération. Aucune dépense de génération pendant cette session.
+
+## Qualification isolée du budget et du registre des lots
+
+- Le run contrôle 50646323377 a validé control, harness et Graphify sur `c40c95590f2830cac0d87fa514f451aeed372cf8` ; diagnostic élargi encore en cours à la préparation de cette branche.
+- Prototypes stdlib : claim unique (12 tests), store SQLite persistant sur stockage de confiance (14 tests), plan et contrôle des périmètres (9 tests), soit 35 tests synthétiques nouveaux en local en moins d’une seconde. Aucun appel réseau, aucun secret, aucune génération.
+- La branche `quality/harness-budget-20261220` est un candidat isolé, sans publication, qui ne lance que les tests Python du harness. Le workflow de contrôle/coverage de la branche précédente n’est pas relancé.
+- Les claims ne sont pas un contrôle financier global. Un stockage partagé réellement durable, une autorité de confiance et des limites de facturation vérifiées restent nécessaires. Le verrou de DeepSeek est inchangé. Le registre G1 est un brouillon non prêt à dispatcher : aucune preuve de couverture nouvelle n’y est revendiquée.
