@@ -44,7 +44,7 @@ jobs:
                   if length>65000: self.fail(413);return
                   body=json.loads(self.rfile.read(length))
                   with lock:
-                      if stats[ident]["calls"]>=5: self.fail(429);return
+                      if stats[ident]["calls"]>=5: self.fail(400);return
                       stats[ident]["calls"]+=1
                   body["model"]="deepseek-flash";body["max_tokens"]=min(4096,body.get("max_tokens") or 4096)
                   body["thinking"]={"type":"enabled"};body["reasoning_effort"]=ident.split("-")[0]
@@ -94,7 +94,7 @@ jobs:
               start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
               result={"id":name,"effort":effort,"workers":2,"start":stamp,"test":check}
               try:
-                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","benchmark-deepseek/deepseek-flash","--format","json","Convert source.mjs to strict TypeScript solution.ts. "+contract+" Read the source and write solution.ts using tools. Export solve. No any, casts, assertions, imports or suppression directives. Do not execute code or modify other files."],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
+                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","benchmark-deepseek/deepseek-flash","--format","json","--dir",str(directory),"Read the exact absolute file "+str(directory/"source.mjs")+" using read, then create the exact absolute output file "+str(directory/"solution.ts")+" using edit/write tools. Both paths are inside the current task. "+contract+" Export solve. No any, casts, assertions, imports, suppression directives, or other files. Do not list directories or execute code. Stop after writing."],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=90)
                   events=[]
                   for line in job.stdout.splitlines():
                       try:events.append(json.loads(line))
@@ -111,11 +111,11 @@ jobs:
               print("OPENCODE",ident,"seconds",result["seconds"],"exit",result["exit"],"calls",result["usage"]["calls"],"statuses",result["usage"]["statuses"],"tool_events",result.get("tool_events"),"file",bool(result["code"]),flush=True)
               return result
           results=[];batches=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              futures=[pool.submit(run,effort,case) for effort in ("high","low") for case in cases]
+              results=[f.result() for f in futures]
           for effort in ("high","low"):
-              begin=time.monotonic()
-              with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-                  results.extend(pool.map(lambda case:run(effort,case),cases))
-              batches.append({"effort":effort,"workers":2,"seconds":round(time.monotonic()-begin,3)})
+              batches.append({"effort":effort,"workers":2,"seconds":max(item["seconds"] for item in results if item["effort"]==effort)})
           (out/"results.json").write_text(json.dumps({"batches":batches,"results":results}))
           server.shutdown()
           PYTHON_BENCH
