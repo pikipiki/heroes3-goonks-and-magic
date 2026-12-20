@@ -8,6 +8,7 @@ import convert from 'ast-v8-to-istanbul'
 import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
+import { ignoredConfigAlias } from './eslint-config-alias.mjs'
 
 const digest = value => createHash('sha256').update(value).digest('hex')
 const decoder = new TextDecoder('utf-8', { fatal: true })
@@ -252,11 +253,16 @@ export async function mergeChildCoverage(manifest) {
       if (script.url.startsWith('node:')) continue
       ensure(script.url.startsWith('file:'), 'unexpected child script protocol')
       const observedFile = fileURLToPath(script.url)
-      ensure(pathToFileURL(observedFile).href === script.url, 'noncanonical child file URL')
+      const alias = ignoredConfigAlias(script.url, base=>{
+        const mapped=copyMap?.copies.get(base)
+        const entry=mapped?.file && sources.get(mapped.file)
+        return entry?.path==='tests/quality/eslint.config.mjs' && entry.child==='ignore'
+      })
+      ensure(pathToFileURL(observedFile).href === script.url || alias, 'noncanonical child file URL')
       ensure(!rawPaths.has(script.url), 'duplicate child script')
       rawPaths.add(script.url)
-      const mapped = copyMap?.copies.get(script.url)
-      if (mapped) observedCopies.push(script.url)
+      const mapped = copyMap?.copies.get(alias ?? script.url)
+      if (mapped) observedCopies.push(alias ?? script.url)
       if (mapped?.file === null) { validateScript(script,null); ignored.push(`fixture:${script.url}`); continue }
       if (allowedDependencies.has(observedFile)) {
         ensure(!mapped, 'dependency also mapped as source')
@@ -274,7 +280,7 @@ export async function mergeChildCoverage(manifest) {
       const entry = sources.get(file)
       ensure(entry.child !== 'none', 'unexpected child execution of unit-only file')
       validateScript(script, entry.code)
-      if (entry.child === 'ignore') { ignored.push(entry.path); continue }
+      if (entry.child === 'ignore') { ignored.push(alias ? `mtime-alias:${script.url}` : entry.path); continue }
       const data = JSON.parse(JSON.stringify(await convert({ code: entry.code, ast: await parseAstAsync(entry.code), coverage: { functions: script.functions, url: pathToFileURL(file).href }, wrapperLength: 0 })))
       assert.deepEqual(Object.keys(data), [file], 'unexpected converter target')
       assertMatch(unit[file], data[file], file)

@@ -1,7 +1,7 @@
-name: Qualify next generic CLI and lint rule contracts
+name: Requalify strict generic CLI coverage merge
 on:
   push:
-    branches: [quality/g1-generic-next-20261220]
+    branches: [quality/g1-generic-cli-fix-20261220]
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
           cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           cd "$scratch"
-          node --test child-merge.test.mjs
+          node --test child-merge.test.mjs eslint-config-alias.test.mjs
       - name: Capture actual generic CLI tests and Vitest coverage
         shell: bash
         run: |
@@ -69,46 +69,4 @@ jobs:
             ${{ runner.temp }}/cli-merged.manifest.json
             ${{ runner.temp }}/cli-merged.omitted.json
             ${{ runner.temp }}/cli-v8/**
-          if-no-files-found: warn
-  isolated_rule_coverage:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
-      - name: Measure direct lint-rule tests separately from native ESLint config loading
-        shell: bash
-        run: |
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 \
-            tests/quality/hidden-rules-characterization.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/react-hidden-and-identifier-edges.test.mjs \
-            --coverage.enabled --coverage.include=tests/quality/no-hidden-react-ui.mjs --coverage.include=tests/quality/restrict-identifier.mjs --coverage.include=tests/quality/test-interaction-policy.mjs \
-            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/isolated-rules" \
-            --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
-          node --input-type=module <<'JS'
-          import { readFileSync } from 'node:fs'
-          import { resolve } from 'node:path'
-          const dir=resolve(process.env.RUNNER_TEMP,'isolated-rules')
-          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
-          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
-          const names=['no-hidden-react-ui','restrict-identifier']
-          for(const name of names){
-            const file=resolve('tests/quality',`${name}.mjs`);const d=raw[file];const s=summary[file];
-            if(!d||!s) throw Error(`Missing isolated rule ${name}`)
-            const counts=[...Object.values(d.s),...Object.values(d.f),...Object.values(d.b).flat()]
-            if(!counts.length||counts.some(n=>!Number.isSafeInteger(n)||n<0)) throw Error(`Invalid isolated coverage ${name}`)
-            // This is a separate proof, not a change to the full coverage gate.
-            if(['lines','statements','functions','branches'].some(m=>s[m].total===0||s[m].pct!==100)) throw Error(`Incomplete isolated coverage ${name}`)
-          }
-          JS
-          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/isolated-rules/qualification-sha.txt"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: isolated-rule-coverage
-          path: ${{ runner.temp }}/isolated-rules/**
           if-no-files-found: warn

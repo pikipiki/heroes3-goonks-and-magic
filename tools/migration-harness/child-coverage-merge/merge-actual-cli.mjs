@@ -7,6 +7,7 @@ import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, writeFi
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { mergeChildCoverage, emitReports } from './child-merge.mjs'
+import { ignoredConfigAlias } from './eslint-config-alias.mjs'
 
 const digest = value=>createHash('sha256').update(value).digest('hex')
 const bytes = path=>readFileSync(path)
@@ -80,6 +81,7 @@ export function buildManifest(root,unitPath,captureRoot,targetPaths) {
       const ignoredDependencyFiles=new Map()
       for(const script of data.result) {
         if(script.url.startsWith('node:')||copied.has(script.url)||ignored.has(script.url))continue
+        if (ignoredConfigAlias(script.url, base=>copied.get(base)==='tests/quality/eslint.config.mjs' && sourceMap.get(copied.get(base))?.child==='ignore')) continue
         const file=canonicalUrl(script.url)
         check(audited.some(dep=>within(dep,file)),`unknown primary child file URL (not mapped or audited dependency): ${script.url}`)
         canonicalFile(file)
