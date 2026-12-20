@@ -14,7 +14,7 @@ const referenceSha='f0f1c2da7144da8d78292627f0b3f18b00f0aa8e'
 const digest=data=>createHash('sha256').update(data).digest('hex')
 const read=path=>JSON.parse(readFileSync(path,'utf8'))
 const git=(cwd,args)=>execFileSync('git',['-C',cwd,...args])
-const [workspace,scratch,rawDirectory,previousDirectory,output]=process.argv.slice(2).map(realpathSync)
+const [workspace,scratch,rawDirectory,previousDirectory,output]=process.argv.slice(2).map(path=>realpathSync(path))
 const reportPath=join(previousDirectory,'coverage-final.json')
 const reportBytes=readFileSync(reportPath)
 assert.equal(digest(reportBytes),'307bc351ad13e6658b5ea9d2cbf12c2f7bded6bdc892bbbb3b60b72a2269af7b')
