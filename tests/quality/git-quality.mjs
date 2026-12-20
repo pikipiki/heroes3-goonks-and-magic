@@ -16,12 +16,44 @@ export const timerRule = 'goonk/no-set-timeout'
 export const fixedWaitRule = 'goonk/no-fixed-test-wait'
 export const timerRules = [timerRule, fixedWaitRule]
 
+export function isInteractionRule(rule) {
+  return (
+    rule.startsWith('testing-library/') ||
+    rule.startsWith('playwright/') ||
+    rule === 'goonk/no-browser-test-bypass' ||
+    rule === 'goonk/no-dom-test-bypass' ||
+    rule === 'goonk/no-unawaited-browser-action'
+  )
+}
+
+export function isRatchetedRule(rule) {
+  return timerRules.includes(rule) || isInteractionRule(rule)
+}
+
+export function isInteractionPolicyNew(base) {
+  return !git([
+    'ls-tree',
+    '--name-only',
+    base,
+    '--',
+    'tests/quality/test-interaction-policy.mjs',
+  ]).trim()
+}
+
+const initialDiagnostics = new Map()
+export async function initialRuleDebt(eslint, filePath, base, rule) {
+  const key = `${base}:${filePath}`
+  if (!initialDiagnostics.has(key)) {
+    if (!git(['ls-tree', '--name-only', base, '--', filePath]).trim()) return 0
+    const [result] = await eslint.lintText(git(['show', key]), { filePath })
+    initialDiagnostics.set(key, result.messages)
+  }
+  return initialDiagnostics.get(key).filter(({ ruleId }) => ruleId === rule)
+    .length
+}
+
 export async function initialFixedWaitDebt(eslint, filePath, base) {
-  if (!git(['ls-tree', '--name-only', base, '--', filePath]).trim()) return 0
-  const [result] = await eslint.lintText(git(['show', `${base}:${filePath}`]), {
-    filePath,
-  })
-  return result.messages.filter(({ ruleId }) => ruleId === fixedWaitRule).length
+  return initialRuleDebt(eslint, filePath, base, fixedWaitRule)
 }
 
 export function isFixedWaitRuleNew(base) {

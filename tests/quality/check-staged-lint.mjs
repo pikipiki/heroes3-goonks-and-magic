@@ -10,7 +10,10 @@ import {
   fixedWaitRule,
   initialFixedWaitDebt,
   isFixedWaitRuleNew,
-  timerRules,
+  isRatchetedRule,
+  isInteractionRule,
+  isInteractionPolicyNew,
+  initialRuleDebt,
 } from './git-quality.mjs'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
@@ -26,10 +29,17 @@ const eslint = new ESLint({
 })
 
 const fixedWaitRuleIsNew = isFixedWaitRuleNew('HEAD')
+const interactionPolicyIsNew = isInteractionPolicyNew('HEAD')
 
 for (const [file, rules] of Object.entries(staged)) {
   for (const [rule, { count }] of Object.entries(rules)) {
     if (newVisibilityRules.has(rule)) continue
+    if (
+      interactionPolicyIsNew &&
+      isInteractionRule(rule) &&
+      count <= (await initialRuleDebt(eslint, file, 'HEAD', rule))
+    )
+      continue
     if (
       rule === fixedWaitRule &&
       fixedWaitRuleIsNew &&
@@ -53,7 +63,7 @@ for (const file of changedSources(['--cached']).filter((path) =>
   for (const [rule, messages] of diagnostics) {
     let rejected = messages
     if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) {
-      if (!timerRules.includes(rule)) continue
+      if (!isRatchetedRule(rule)) continue
       rejected = await newTimerDiagnostics(
         eslint,
         file,

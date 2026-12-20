@@ -6,6 +6,7 @@ import noHiddenReactUi from './no-hidden-react-ui.mjs';
 import noFixedTestWait from './no-fixed-test-wait.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
 import noUseEffect from './no-use-effect.mjs';
+import {interactionPolicy, testInteractionRules} from './test-interaction-policy.mjs';
 
 const explicitBinding = {
   selector: 'ObjectPattern > Property[shorthand=true] > Identifier.value[name=/^.{1,2}$/u]',
@@ -36,6 +37,7 @@ export default [{
       'no-hidden-react-ui': noHiddenReactUi,
       'no-set-timeout': noSetTimeout,
       'no-fixed-test-wait': noFixedTestWait,
+      ...testInteractionRules,
     }},
   },
   rules: {
@@ -63,4 +65,4 @@ export default [{
   rules: {
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions],
   },
-}];
+}, ...interactionPolicy];

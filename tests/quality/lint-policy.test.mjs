@@ -163,6 +163,45 @@ it('allows observable readiness, asynchronous completion and bounded deadlines',
     const deadline = AbortSignal.timeout(1000);
   `;
   for (const filePath of ['tests/probe.mjs', 'work/browser-tests/probe.ts']) {
+    const wrapped = filePath.startsWith('work/') ? `test('checks readiness', async () => {${source}});` : source;
+    const [report] = await eslint.lintText(wrapped, {filePath});
+    expect(report.messages).toEqual([]);
+  }
+});
+
+it.each([
+  ['await page.evaluate(() => document.body.click());', 'goonk/no-browser-test-bypass'],
+  ['await page["eval" + "uate"](() => 1);', 'goonk/no-browser-test-bypass'],
+  ['const {evaluate: run} = locator; await run(callback);', 'goonk/no-browser-test-bypass'],
+  ['await locator.evaluateHandle(callback);', 'goonk/no-browser-test-bypass'],
+  ['await page.getByRole("button").click({force: true});', 'playwright/no-force-option'],
+  ['await page.locator(".btn").click();', 'playwright/no-raw-locators'],
+  ['await page.goto(url, {waitUntil: "networkidle"});', 'playwright/no-networkidle'],
+  ['page.getByRole("button").click();', 'goonk/no-unawaited-browser-action'],
+])('rejects browser interaction bypass %s', async (source, rule) => {
+  const [report] = await eslint.lintText(source, {filePath: 'work/browser-tests/probe.mjs'});
+  expect(report.messages.map(message => message.ruleId)).toContain(rule);
+});
+
+it.each([
+  ['document.querySelector("button");', 'goonk/no-dom-test-bypass'],
+  ['document["query" + "SelectorAll"]("button");', 'goonk/no-dom-test-bypass'],
+  ['button.dispatchEvent(new Event("click"));', 'goonk/no-dom-test-bypass'],
+  ['import {screen, fireEvent} from "@testing-library/react"; fireEvent.click(screen.getByRole("button"));', 'testing-library/prefer-user-event'],
+  ['import {screen} from "@testing-library/react"; screen.findByRole("button");', 'testing-library/await-async-queries'],
+  ['import {screen, waitFor} from "@testing-library/react"; await waitFor(()=>screen.getByRole("button"));', 'testing-library/prefer-find-by'],
+  ['import {screen, waitFor, fireEvent} from "@testing-library/react"; await waitFor(()=>fireEvent.click(screen.getByRole("button")));', 'testing-library/no-wait-for-side-effects'],
+])('rejects Testing Library anti-pattern %s', async (source, rule) => {
+  const [report] = await eslint.lintText(source, {filePath: 'tests/quality/probe.dom.test.mjs'});
+  expect(report.messages.map(message => message.ruleId)).toContain(rule);
+});
+
+it('allows user-facing actions and retried assertions in browser and component tests', async () => {
+  const samples = [
+    ['work/browser-tests/probe.mjs', 'test("checks user action", async () => {await page.getByRole("button", {name: "Save"}).click(); await expect(page.getByRole("status")).toBeVisible();});'],
+    ['tests/quality/probe.dom.test.mjs', 'import {render, screen} from "@testing-library/react"; import userEvent from "@testing-library/user-event"; const user = userEvent.setup(); render(component); await user.click(screen.getByRole("button", {name: "Save"})); expect(await screen.findByRole("status")).toBeVisible();'],
+  ];
+  for (const [filePath, source] of samples) {
     const [report] = await eslint.lintText(source, {filePath});
     expect(report.messages).toEqual([]);
   }

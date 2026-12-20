@@ -5,7 +5,8 @@ import {ESLint} from 'eslint';
 import {
   changedSources, git, lintable, newNativeVisibilityRules,
   newTimerDiagnostics, repository, sourceScopes, timerRule,
-  fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew, timerRules,
+  fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew,
+  isRatchetedRule, isInteractionRule, isInteractionPolicyNew, initialRuleDebt,
 } from './git-quality.mjs';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
@@ -21,25 +22,27 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', timerRulePath]).trim();
     const eslint = new ESLint({cwd: repository, overrideConfigFile: configPath});
     const fixedWaitRuleIsNew = isFixedWaitRuleNew(baseCommit);
+    const interactionPolicyIsNew = isInteractionPolicyNew(baseCommit);
     const newVisibilityRules = newNativeVisibilityRules(baseCommit);
     for (const [file, rules] of Object.entries(currentDebt)) {
       for (const [rule, {count}] of Object.entries(rules)) {
         if (rule === timerRule && timerRuleIsNew) continue;
         if (rule === fixedWaitRule && fixedWaitRuleIsNew && count <= await initialFixedWaitDebt(eslint, file, baseCommit)) continue;
+        if (interactionPolicyIsNew && isInteractionRule(rule) && count <= await initialRuleDebt(eslint, file, baseCommit, rule)) continue;
         if (newVisibilityRules.has(rule)) continue;
         if (count > (oldDebt[file]?.[rule]?.count ?? 0)) {
           throw new Error(`New lint suppression: ${file} (${rule})`);
         }
       }
     }
-    for (const rule of timerRules) {
-      if (rule === timerRule && timerRuleIsNew) continue;
-      const filesWithLegacyTimers = changedSources([baseCommit]).filter(
-        path => currentDebt[path]?.[rule],
-      );
-      for (const file of filesWithLegacyTimers) {
-        const [current] = await eslint.lintFiles(file);
-        const messages = current.messages.filter(({ruleId}) => ruleId === rule);
+    const filesWithLegacyRules = changedSources([baseCommit]).filter(path =>
+      Object.keys(currentDebt[path] ?? {}).some(rule => isRatchetedRule(rule)));
+    for (const file of filesWithLegacyRules) {
+      const [current] = await eslint.lintFiles(file);
+      const grouped = Map.groupBy(current.messages, ({ruleId}) => ruleId);
+      for (const [rule, messages] of grouped) {
+        if (!rule || !isRatchetedRule(rule) || !currentDebt[file]?.[rule]) continue;
+        if (rule === timerRule && timerRuleIsNew) continue;
         const rejected = await newTimerDiagnostics(eslint, file, messages, baseCommit, false, rule);
         for (const {line, column, message} of rejected) {
           console.error(`${file}:${line}:${column} ${message} (${rule})`);

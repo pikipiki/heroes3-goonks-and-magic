@@ -1,0 +1,19 @@
+# Politique de tests utilisateur — 20 décembre 2026
+
+Complément au [relais attentes fixes](SESSION-2026-12-20-attentes-tests.md). Le propriétaire demande de bannir les `evaluate` et les mauvaises pratiques de test UI en vérifiant les recommandations officielles. Aucun changement de code applicatif, ni de moteur C++, ni de phase de migration. P01-09 reste la prochaine action ; P02 bloqué par G0–G5.
+
+## Références officielles consultées
+
+- [Testing Library — principes](https://testing-library.com/docs/guiding-principles/), [priorité des requêtes](https://testing-library.com/docs/queries/about/), [user-event](https://testing-library.com/docs/user-event/intro/), [attentes asynchrones](https://testing-library.com/docs/dom-testing-library/api-async/) et [plugin ESLint](https://testing-library.com/docs/ecosystem-eslint-plugin-testing-library/).
+- [Playwright — bonnes pratiques](https://playwright.dev/docs/best-practices), [API Page](https://playwright.dev/docs/api/class-page) et [API ElementHandle](https://playwright.dev/docs/api/class-elementhandle).
+
+## Contrôles
+
+- `eslint-plugin-testing-library` 7.16.3, configuration `flat/react`, et `eslint-plugin-playwright` 2.12.3, configuration `flat/recommended`. Versions exactes et intégrités npm verrouillées, compatibles ESLint 10. Tous les avertissements actifs deviennent des erreurs. `prefer-user-event` et `prefer-user-event-setup` sont activés ; `no-raw-locators` est activé pour Playwright. Le délai fixe est déjà couvert par `goonk/no-fixed-test-wait`.
+- Règles propres au dépôt : `goonk/no-browser-test-bypass` (evaluate, evaluateHandle, $eval, $$eval, dispatchEvent, elementHandle, elementHandles, waitForSelector), `goonk/no-dom-test-bypass` (sélection DOM native et dispatchEvent), `goonk/no-unawaited-browser-action` (appels directs à des méthodes d'action sans attente ni gestion de la promesse). Cette dernière complète la détection officielle pour les scripts Playwright sans runner.
+- Périmètres : tests JS/TS et stories pour Testing Library ; tests DOM et stories pour l’interdiction DOM native ; parcours navigateur, tests e2e/spec et comparateurs/visualisation de qualité pour Playwright. `getByRole`, `getByLabel`, `userEvent.setup`, promesses et assertions réessayées ; `getByTestId` reste un recours explicite quand la requête accessible n'est pas possible. `waitFor` conditionnel reste autorisé sans effet de bord. Pas d'interdiction universelle officielle d'evaluate : le dépôt choisit de l'interdire dans ces périmètres pour empêcher les contournements. Les preuves techniques réellement nécessaires doivent être isolées et revues avant toute exception, sans changer l'état interne pour faire réussir un E2E.
+- 12 123 diagnostics supplémentaires dans 880 fichiers suivis : 4 569 contournements navigateur, 3 122 sélections/manipulations DOM, et diagnostics des plugins et de la règle d'attente. Il s’agit de diagnostics syntaxiques, pas de 12 123 bugs. La référence des autres règles, y compris les 2 022 attentes fixes, est inchangée. Le contrôle CI et pré-commit rejette toute croissance et toute nouvelle occurrence sur les lignes modifiées dans un fichier déjà signalé. L'analyse statique ne prouve pas tous les comportements dynamiques ni le bien-fondé d'une assertion ; la revue et les tests restent requis.
+
+## Validation et suite
+
+72/72 tests ciblés de politique ESLint réussis, avec un worker ; lint ciblé et contrôle des différences réussis. Pas de compilation ni suite navigateur locale, aucun appel DeepSeek. Les tests historiques ne sont pas encore réécrits. À valider en CI distante sur le commit intégré. Graphify à actualiser lorsque les ressources du Mac le permettent. Programmer les retraits de dette par lots en conservant toutes les assertions et les contrats de test, avant la conversion du périmètre concerné.
