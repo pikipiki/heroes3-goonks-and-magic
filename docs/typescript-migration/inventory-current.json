@@ -487,6 +487,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/dom-visibility-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
+  },
   "tests/quality/dom-visibility.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -845,6 +850,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/identifier-and-wait-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
+  },
   "tests/quality/import-guard-cli.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -859,6 +869,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/interaction-policy-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
   },
   "tests/quality/lazy-assets.dom.test.mjs": {
     "role": "active_test",

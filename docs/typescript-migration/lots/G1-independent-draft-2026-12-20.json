@@ -1,0 +1,52 @@
+{
+  "schema": "draft-only-v1",
+  "baseline_commit": "c40c95590f2830cac0d87fa514f451aeed372cf8",
+  "coverage_evidence_run_pending": 50646323377,
+  "source_hash_kind": "git-blob-sha1",
+  "dispatch_ready": false,
+  "max_parallel": 3,
+  "requirements": [
+    "coverage detail at baseline SHA",
+    "verify source byte SHA256",
+    "verify target absence and approved imports",
+    "budget and trusted approval qualified",
+    "secretless validation",
+    "no production source changes"
+  ],
+  "lots": [
+    {
+      "id": "G1-L1",
+      "read_blobs": {
+        "tests/quality/test-interaction-policy.mjs": "684129b831b7d9804e95eb70e6315017b3524d9a",
+        "tests/quality/no-hidden-native-template.mjs": "18b5e8cdd5bea10159ebf6380be8049d366b707d"
+      },
+      "proposed_new_test_paths": [
+        "tests/quality/interaction-policy-characterization.test.mjs"
+      ],
+      "ready": false
+    },
+    {
+      "id": "G1-L2",
+      "read_blobs": {
+        "tests/quality/restrict-identifier.mjs": "38cb69de96d86ed1a94625f62be49e5008210fdc",
+        "tests/quality/no-fixed-test-wait.mjs": "57273b432f7960afc902a92b6cf61ea0e36bb135"
+      },
+      "proposed_new_test_paths": [
+        "tests/quality/identifier-and-wait-characterization.test.mjs"
+      ],
+      "ready": false
+    },
+    {
+      "id": "G1-L3",
+      "read_blobs": {
+        "tests/quality/dom-visibility.mjs": "76a8925e04b982991440a8eb0bcb5c1dd9b166bd",
+        "scripts/verify-web-inputs.mjs": "0330953cb7ada6a336c0150594a737f3927cb7ab"
+      },
+      "proposed_new_test_paths": [
+        "tests/quality/dom-visibility-characterization.test.mjs",
+        "tests/quality/verify-web-inputs-characterization.test.mjs"
+      ],
+      "ready": false
+    }
+  ]
+}
