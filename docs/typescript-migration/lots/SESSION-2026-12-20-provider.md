@@ -55,3 +55,8 @@ Suggested ordering after report: (1) reconcile measured, fully covered modules w
 - Le rapport d’origine est conservé. Extraction deux objets exacts, fusion child V8 liée aux hashes de sources et rapports, recomposition par replay et égalité stricte de tous les autres objets ; les compteurs négatifs hors sélection restent visibles, les sélectionnés doivent être non négatifs et satisfaire le gate par fichier. Portée G0/G1 pas encore close.
 - Diagnostic isolé règles : 150 cas génériques locaux dans un seul worker sans compteurs négatifs ; chargement natif mixte ESLint/Vite reproduit 9 compteurs négatifs. Nouveau job indépendant sur Node 22, sans prétendre couvrir les règles avant résultat. Toute assertion de la suite globale reste en place.
 - Pnpm : échec initial timeout WebKit, dépendances exactes identiques, probe isolé 50651164448 vert sans changer le test ; relance seulement job complet en échec (50644025422 tentative 2) en cours. Budget 50649351201 vert sur données fictives ; production non autorisée tant que stockage de confiance et borne fournisseur non établis.
+
+## Qualification de partition indépendante des règles
+
+- CI 50652712226 entièrement verte, 273 sélectionnés à 100 %, 54 actifs hors sélection, 4 modules de règles à 100 % isolés, cartes exactement égales au rapport mixte du même SHA. Contrat de recomposition avec SHA identiques, hashés et sources liées avant/après, conservation des deux rapports et contrôles stricts de tous les autres objets. Le job final obligatoire applique le même gate sur les 277 sélectionnés, sans seuil relâché. Le rapport amont n’est que diagnostique et contient encore les anomalies initiales.
+- Pas de fusion main : qualification des consommateurs du rapport composité, pnpm et G0–G5 encore requise.

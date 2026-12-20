@@ -37,6 +37,8 @@ Appliquer le [protocole écrit](docs/typescript-migration/handover.md) à **10 %
 
 [Objectifs continus et critères de sortie](docs/typescript-migration/lots/OBJECTIFS-2026-12-20.md).
 
+CI G1 50652712226 verte : 273 sélectionnés, quatre règles isolées à qualifier par partition sur le candidat suivant (277). Voir le [relais](docs/typescript-migration/lots/SESSION-2026-12-20-provider.md).
+
 ## Lecture et reprise obligatoires
 
 1. Lire ce fichier depuis le checkout courant, même s’il figurait déjà dans une conversation.

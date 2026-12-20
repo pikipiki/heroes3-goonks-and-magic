@@ -860,6 +860,11 @@
     "owner": "quality",
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
   },
+  "tests/quality/import-guard-ast-bound.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote-only real parser limit contract; not executed locally"
+  },
   "tests/quality/import-guard-ast-edges.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -874,6 +879,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/import-guard-remaining.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "direct public import-guard contract edge tests for tracked explicit extensions and global access; remote qualification pending"
   },
   "tests/quality/import-guard.test.mjs": {
     "role": "active_test",
@@ -2381,6 +2391,17 @@
     "owner": "migration",
     "control": "vitest",
     "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/rule-recompose.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "source-bound independent lint-rule coverage proof; self coverage remains in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/rule-recompose.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "partition reconciliation contracts, isolated Node fixture job; no product changes"
   },
   "tools/migration-harness/import-guard-ast.mjs": {
     "role": "active_tool",

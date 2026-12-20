@@ -272,4 +272,8 @@ export const coveredModules = [
   'tests/quality/visual/dependency-map.mjs',
   'tests/quality/visual/queue-store.mjs',
   'tools/migration-harness/import-guard.mjs',
+  'tests/quality/dom-visibility.mjs',
+  'tests/quality/no-hidden-native-markup.mjs',
+  'tests/quality/no-hidden-native-template.mjs',
+  'tests/quality/no-hidden-native-ui.mjs',
 ]

@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync,mkdirSync,readFileSync,writeFileSync,readdirSync,realpathSync,copyFileSync } from 'node:fs'
+import { join,dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import {spawnSync,execFileSync} from 'node:child_process'
+import {before,test} from 'node:test'
+import {RULE_TARGETS,snapshotSources,bindReport,recomposeRules} from './rule-recompose.mjs'
+import {prepareSubset,readJson,hashFile,writeJson} from './prepare-cli-subset.mjs'
+import {recompose} from './recompose-cli-coverage.mjs'
+import {mergeChildCoverage,emitReports} from './child-merge.mjs'
+
+const dir=realpathSync(fileURLToPath(new URL('.',import.meta.url)))
+const work=mkdtempSync(join(dir,'fixture-'))
+const root=join(work,'repo');mkdirSync(root)
+const cleanEnv={...process.env};delete cleanEnv.NODE_V8_COVERAGE
+const run=(args,env=cleanEnv)=>{const x=spawnSync(process.execPath,args,{cwd:root,env,encoding:'utf8'});assert.ifError(x.error);assert.equal(x.status,0,x.stderr||x.stdout);return x.stdout}
+const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']})
+const CLI_TARGETS=['tests/quality/check-format.mjs','tests/quality/coverage-inventory.mjs']
+const other='tests/quality/other.mjs'
+let sha,beforeGlobal,beforeRule,globalDirectory,ruleDirectory,finalDir,globalOriginal,isolatedOriginal,globalHash,ruleHash
+const generic=`export function choose(value){return value==='yes'?'accepted':'rejected'}\n`
+const cli=`import {pathToFileURL} from 'node:url'\n${generic}if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){console.log(choose(process.argv[2]))}\n`
+const captureUnit=(testFile,includes,dir)=>run([join(work,'../node_modules/vitest/vitest.mjs'),'run',testFile,'--coverage','--coverage.provider=v8',...includes.map(path=>`--coverage.include=${path}`),'--coverage.reporter=json',`--coverage.reportsDirectory=${dir}`,'--maxWorkers=1'])
+function writeSource(path,content){const full=join(root,path);mkdirSync(dirname(full),{recursive:true});writeFileSync(full,content)}
+
+before(async()=>{
+  // Scratch Git fixture only: paths exercise the fixed allowlist, contents are
+  // original generic two-branch functions, not project/game code.
+  for(const p of RULE_TARGETS) writeSource(p,generic)
+  for(const p of CLI_TARGETS)writeSource(p,cli)
+  writeSource(other,'export const twice = n => n * 2\n')
+  const all=[...RULE_TARGETS,...CLI_TARGETS]
+  writeSource('global.test.mjs',`import {expect,test} from 'vitest'\n${all.map((p,i)=>`import {choose as f${i}} from './${p}'`).join('\n')}\nimport {twice} from './${other}'\ntest('unit fixture',()=>{${all.map((p,i)=>`expect(f${i}('yes')).toBe('accepted');`).join('')}expect(twice(2)).toBe(4)})\n`)
+  writeSource('isolated.test.mjs',`import {expect,test} from 'vitest'\n${RULE_TARGETS.map((p,i)=>`import {choose as f${i}} from './${p}'`).join('\n')}\ntest('isolated rules',()=>{${RULE_TARGETS.map((p,i)=>`expect(f${i}('yes')).toBe('accepted');expect(f${i}('no')).toBe('rejected');`).join('')}})\n`)
+  git(['init','-q']);git(['add','.']);git(['-c','user.email=fixture@example.invalid','-c','user.name=Synthetic Fixture','commit','-qm','synthetic fixture']);sha=git(['rev-parse','HEAD']).trim()
+  beforeGlobal=join(work,'global-before.json');snapshotSources(root,sha,beforeGlobal)
+  const rawGlobal=join(work,'global-unit');captureUnit('global.test.mjs',[...all,other],rawGlobal)
+  const full=readJson(join(rawGlobal,'coverage-final.json'))
+  // Deliberately invalid synthetic inputs for testing disclosure/replacement;
+  // no forged result is ever used as project evidence.
+  full[join(root,RULE_TARGETS[0])].b['0'][0]=-1
+  full[join(root,other)].s['0']=-1
+  const fullPath=join(work,'full-pre-cli.json');writeJson(fullPath,full)
+  const subsetDir=join(work,'subset');const subset=prepareSubset(root,fullPath,subsetDir,CLI_TARGETS)
+  const children=[]
+  for(const name of CLI_TARGETS){const raw=join(work,`raw-${name.split('/').pop()}`);mkdirSync(raw);assert.equal(run([name,'no'],{...cleanEnv,NODE_V8_COVERAGE:raw}).trim(),'rejected');const path=join(raw,readdirSync(raw)[0]);children.push({path,sha256:hashFile(path)})}
+  const manifest={root,unit:{path:subset.subsetPath,sha256:subset.subsetSha256},sources:CLI_TARGETS.map(path=>({path,sha256:hashFile(join(root,path)),unit:true,child:'merge'})),children}
+  const merged=join(work,'cli-merged');writeJson(`${merged}.manifest.json`,manifest);emitReports(await mergeChildCoverage(manifest),merged)
+  globalDirectory=join(work,'global-cli-recomposed');await recompose(fullPath,join(subsetDir,'subset-proof.json'),merged,globalDirectory)
+  writeFileSync(join(globalDirectory,'qualification-sha.txt'),`${sha}\n`)
+  bindReport(root,beforeGlobal,join(globalDirectory,'coverage-final.json'),join(globalDirectory,'qualification-sha.txt'),join(globalDirectory,'source-binding.json'),join(globalDirectory,'recomposition-proof.json'))
+  beforeRule=join(work,'rule-before.json');snapshotSources(root,sha,beforeRule)
+  ruleDirectory=join(work,'isolated');captureUnit('isolated.test.mjs',RULE_TARGETS,ruleDirectory);writeFileSync(join(ruleDirectory,'qualification-sha.txt'),`${sha}\n`)
+  bindReport(root,beforeRule,join(ruleDirectory,'coverage-final.json'),join(ruleDirectory,'qualification-sha.txt'),join(ruleDirectory,'source-binding.json'))
+  globalOriginal=readJson(join(globalDirectory,'coverage-final.json'));isolatedOriginal=readJson(join(ruleDirectory,'coverage-final.json'))
+  globalHash=hashFile(join(globalDirectory,'coverage-final.json'));ruleHash=hashFile(join(ruleDirectory,'coverage-final.json'))
+})
+
+test('replaces precisely four actual isolated rule objects, preserves CLI and non-target negative, reports gate ineligible',()=>{
+  finalDir=join(work,'rules-recomposed');const proof=recomposeRules(root,globalDirectory,ruleDirectory,finalDir)
+  assert.equal(proof.sha,sha);assert.equal(proof.nonTargetFilesVerified,3);assert.equal(proof.gateEligible,false)
+  const actual=readJson(join(finalDir,'coverage-final.json')),summary=readJson(join(finalDir,'coverage-summary.json'))
+  for(const p of RULE_TARGETS){const path=join(root,p);assert.deepEqual(actual[path],isolatedOriginal[path]);for(const metric of ['lines','statements','functions','branches'])assert.equal(summary[path][metric].pct,100)}
+  for(const p of [...CLI_TARGETS,other])assert.deepEqual(actual[join(root,p)],globalOriginal[join(root,p)])
+  const disclose=readJson(join(finalDir,'unqualified-files.json'));assert.equal(disclose.replacedPriorNegative.length,1);assert.equal(disclose.replacedPriorNegative[0].path,join(root,RULE_TARGETS[0]));assert.equal(disclose.negativeFiles.length,1);assert.equal(disclose.negativeFiles[0].path,join(root,other));assert.equal(disclose.gateEligible,false)
+  assert.equal(hashFile(join(globalDirectory,'coverage-final.json')),globalHash);assert.equal(hashFile(join(ruleDirectory,'coverage-final.json')),ruleHash)
+})
+function boundBadRule(name,change){const destination=join(work,name);mkdirSync(destination);const data=structuredClone(isolatedOriginal);change(data);writeJson(join(destination,'coverage-final.json'),data);writeFileSync(join(destination,'qualification-sha.txt'),`${sha}\n`);bindReport(root,beforeRule,join(destination,'coverage-final.json'),join(destination,'qualification-sha.txt'),join(destination,'source-binding.json'));return destination}
+test('refuses incomplete or negative isolated rules with fresh hash binding',()=>{
+  const neg=boundBadRule('negative',data=>{data[join(root,RULE_TARGETS[0])].b['0'][0]=-1})
+  assert.throws(()=>recomposeRules(root,globalDirectory,neg,join(work,'negative-out')),/negative target/)
+  const zero=boundBadRule('zero',data=>{data[join(root,RULE_TARGETS[0])].b['0'][0]=0})
+  assert.throws(()=>recomposeRules(root,globalDirectory,zero,join(work,'zero-out')),/incomplete/)
+})
+test('refuses map drift and extra isolated coverage path despite valid raw hash',()=>{
+  const incompatible=boundBadRule('incompatible',data=>{data[join(root,RULE_TARGETS[0])].statementMap['0'].start.line+=1})
+  assert.throws(()=>recomposeRules(root,globalDirectory,incompatible,join(work,'map-out')),/isolated map differs/)
+  const extra=boundBadRule('extra',data=>{data[join(root,other)]=globalOriginal[join(root,other)]})
+  assert.throws(()=>recomposeRules(root,globalDirectory,extra,join(work,'extra-out')),/fixed four targets/)
+})
+test('refuses changed raw report, qualification SHA and upstream CLI proof',()=>{
+  const path=join(ruleDirectory,'coverage-final.json'),before=readFileSync(path);writeFileSync(path,JSON.stringify({...isolatedOriginal,unknown:{}}));try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'tampered-raw')),/SHA-256 mismatch/)}finally{writeFileSync(path,before)}
+  const qual=join(ruleDirectory,'qualification-sha.txt'),q=readFileSync(qual);writeFileSync(qual,`${'0'.repeat(40)}\n`);try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'tampered-sha')),/qualification SHA mismatch/)}finally{writeFileSync(qual,q)}
+  const upstream=join(globalDirectory,'recomposition-proof.json'),u=readFileSync(upstream);const altered=readJson(upstream);altered.targets=[];writeFileSync(upstream,JSON.stringify(altered));try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'tampered-cli-proof')),/SHA-256 mismatch/)}finally{writeFileSync(upstream,u)}
+})
+test('refuses modified checkout source and output overwrite',()=>{
+  const p=join(root,RULE_TARGETS[0]),old=readFileSync(p);writeFileSync(p,`${generic}\n`);try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'source-out')),/committed bytes/)}finally{writeFileSync(p,old)}
+  assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,finalDir),/exists/)
+})
