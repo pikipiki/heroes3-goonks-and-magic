@@ -59,6 +59,24 @@
     "evidence": ".github/workflows/cpp-quality-gate.yml:12 (explicit path); .github/workflows/cpp-quality-gate.yml:24 (explicit path); classification evidence, execution proof separate",
     "control": "vitest"
   },
+  "scripts/era-bridge/objects/bank-extras.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:2 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-helpers.test.mjs:7 (blob 900b2dec); already in covered-modules.mjs:43; proof of coverage separate",
+    "control": "vitest"
+  },
+  "scripts/era-bridge/objects/bank-guard-slots.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:1 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-slots.test.mjs:5 (blob 540c1c7e); already in covered-modules.mjs:44; proof of coverage separate",
+    "control": "vitest"
+  },
+  "scripts/era-bridge/roster8/sulfide-source.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/runtime-policy.mjs:1 (blob c636b7a5); direct Vitest import tests/quality/scripts-era-bridge-runtime-policy.test.mjs:2 (blob e98e80f1); already in covered-modules.mjs:48; proof of coverage separate",
+    "control": "vitest"
+  },
   "scripts/goonk-experience-profiles.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -2925,6 +2943,16 @@
     "owner": "test-fixtures",
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1061 (import); classification evidence, execution proof separate"
   },
+  "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: historical runner modified since baseline (exact blob 22400dab); imports unclassified test fixture wog-war-machine-skills-cases.mjs:2; no current CI or manual invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-machine-upgrades-cases.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: imported in wog-war-machine-upgrades-native-e2e.mjs:5 (exact blob f3d8d34f; runner c357f1ab); no current CI or manual invocation established, execution qualification pending"
+  },
   "work/browser-tests/wog-monster-weeks-cases.mjs": {
     "role": "active_test",
     "owner": "test-fixtures",
@@ -2940,6 +2968,16 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:857 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:862 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-war-machine-skills-cases.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: imported by wog-machine-specialists-native-e2e.mjs:2 (exact blob f0e65c87, runner 22400dab); P01-07:1221 historical decision only; no current invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-war-machine-upgrades-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: standalone Playwright/assert test runner exact blob c357f1ab; no current CI or manual invocation established, execution qualification pending"
   },
   "work/browser-tests/wog-warfare-cases.mjs": {
     "role": "active_test",

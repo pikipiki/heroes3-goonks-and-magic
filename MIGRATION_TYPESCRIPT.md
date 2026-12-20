@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 19 décembre 2026. Base du bilan `69f5ec1c`. [GitHub Pages 50495140305](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50495140305) réussi, six suites et déploiement, empreintes publiques vérifiées par la CI |
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier CI de la branche contrôle et pnpm; clôturer les 3 classifications G0 restantes, sélectionner et mesurer les actifs Vitest; G1 et P02 restent bloquées. |
-| Dernier relais | [Qualification des portes et du contrôleur](docs/typescript-migration/lots/SESSION-2026-12-20-gates.md) |
+| Prochaine action | Lire les preuves G0, couverture élargie, connectivité fournisseur et pnpm; compléter contrôleur imports et qualification budget sans conversion P02. |
+| Dernier relais | [Qualification continue du périmètre et du transport](docs/typescript-migration/lots/SESSION-2026-12-20-provider.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |

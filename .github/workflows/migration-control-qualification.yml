@@ -69,6 +69,7 @@ jobs:
             graphify-out/qualification-sha.txt
           if-no-files-found: error
   coverage_diagnostic:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[measure-coverage]')
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -128,3 +129,23 @@ jobs:
             ${{ runner.temp }}/expanded-coverage/qualification-sha.txt
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
+  provider_metadata:
+    if: github.ref == 'refs/heads/quality/migration-control-20261220' && contains(github.event.head_commit.message, '[provider-metadata]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test metadata probe with synthetic responses
+        working-directory: tools/migration-harness
+        run: python3 -m unittest -v test_provider_metadata
+      - name: Read DeepSeek model metadata only (no inference)
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python3 -I tools/migration-harness/provider_metadata.py > "$RUNNER_TEMP/deepseek-metadata.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: provider-metadata
+          path: ${{ runner.temp }}/deepseek-metadata.json
+          if-no-files-found: error
