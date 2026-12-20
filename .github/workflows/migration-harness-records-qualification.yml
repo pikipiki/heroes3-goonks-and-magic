@@ -1,0 +1,67 @@
+name: Validate exact generic harness record contracts
+on:
+  push:
+    branches: [quality/g1-harness-records-20261221]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  harness-records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Fetch exact prior cumulative report (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 50686644328 --name final-partition-coverage --dir "$RUNNER_TEMP/previous"
+      - name: Verify unchanged source, then require strict targeted lint and coverage
+        shell: bash
+        run: |
+          printf '%s\n' '1897182dceacd34507022f1e62d9a52b907d8a10f2ae47d0442e81972a3f304c  tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs' '44ec1d402316d3c39fa30f5ecb239330e902277cc61185142bfb3c00d250672b  tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' | sha256sum --check
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/harness-bound-records-contract.test.mjs
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/harness-bound-records-contract.test.mjs --coverage.enabled --coverage.include=tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs --coverage.include=tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/harness-records" --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { createHash } from 'node:crypto'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const dir=resolve(process.env.RUNNER_TEMP,'harness-records')
+          const previous=resolve(process.env.RUNNER_TEMP,'previous')
+          const priorBytes=readFileSync(resolve(previous,'coverage-final.json'))
+          const digest=value=>createHash('sha256').update(value).digest('hex')
+          assert.equal(digest(priorBytes),'979494e75636ca545beaa6a7718156e2854f4e6840a2ecd867dfec7ffee06fa3')
+          assert.equal(readFileSync(resolve(previous,'qualification-sha.txt'),'utf8').trim(),'d7a1050dfcb0ceff0f6bb06c86be72777f74bdff')
+          const prior=JSON.parse(priorBytes)
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
+          const targets=['anonymous-coverage.mjs','eslint-config-alias.mjs'].map(name=>`tools/migration-harness/child-coverage-merge/${name}`)
+          assert.equal(Object.keys(raw).length, targets.length)
+          const proof=[]
+          for (const relative of targets) {
+            const file=resolve(relative)
+            const found=Object.entries(prior).filter(([path])=>path.endsWith(`/${relative}`))
+            assert.equal(found.length,1)
+            const data=raw[file], stats=summary[file], priorMap=found[0][1]
+            assert.ok(data&&stats)
+            for(const name of ['statementMap','fnMap','branchMap']) assert.deepEqual(data[name],priorMap[name],`${relative} ${name}`)
+            const counts=[...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()]
+            assert.ok(counts.length&&counts.every(n=>Number.isSafeInteger(n)&&n>0))
+            for(const metric of ['lines','statements','functions','branches']) assert.ok(stats[metric].total>0&&stats[metric].pct===100&&stats[metric].covered===stats[metric].total)
+            proof.push({relative,sourceSha256:digest(readFileSync(file)),metricSummary:stats,mapExactAgainstPrior:true})
+          }
+          writeFileSync(resolve(dir,'strict-proof.json'),JSON.stringify({head:process.env.GITHUB_SHA,referenceSha:'d7a1050dfcb0ceff0f6bb06c86be72777f74bdff',referenceReportSha256:digest(priorBytes),targets:proof},null,2)+'\n',{flag:'wx'})
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/harness-records/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: harness-records-coverage
+          path: ${{ runner.temp }}/harness-records/
+          if-no-files-found: warn
