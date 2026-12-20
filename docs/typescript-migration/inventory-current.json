@@ -2185,6 +2185,11 @@
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
     "control": "vitest"
   },
+  "tests/quality/visual-ci-impact-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
   "tests/quality/visual-css-impact-edge.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -2209,6 +2214,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-inspect-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
   },
   "tests/quality/visual-matrix-plan-contract.test.mjs": {
     "role": "active_test",

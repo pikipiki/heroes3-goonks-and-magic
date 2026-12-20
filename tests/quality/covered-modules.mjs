@@ -292,4 +292,6 @@ export const coveredModules = [
   'tests/quality/visual/workspace.mjs',
   'work/browser-tests/retry-browser-crash.mjs',
   'work/browser-tests/stable-capture.mjs',
+  'tests/quality/visual/ci-impact.mjs',
+  'tests/quality/visual/inspect.mjs',
 ]
