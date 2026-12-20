@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | P01-09 · À partir du [rapprochement G0](docs/typescript-migration/g0-scope-registry.md#ajouts-du-19-décembre-2026), réconcilier Git, le registre actif, la sélection Vitest et le rapport de couverture. Tester la détection d’un oubli avec `web/artifact-swap-return.mjs` déjà couvert à 100 %, puis traiter le Fortin en priorité |
-| Dernier relais | [Politique des tests utilisateur et interdiction des contournements](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md) |
+| Dernier relais | [Pilotes adaptatifs et qualification pnpm](docs/typescript-migration/lots/SESSION-2026-12-20-adaptatif-pnpm.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |
@@ -30,6 +30,10 @@ Le lint `goonk/no-fixed-test-wait` bloque les nouvelles pauses arbitraires dans 
 ## Tests utilisateur et contournements
 
 Appliquer les configurations officielles ESLint Testing Library React et Playwright, et les règles complémentaires `goonk/no-browser-test-bypass`, `goonk/no-dom-test-bypass`, `goonk/no-unawaited-browser-action`. Toute migration de tests remplace les interactions internes par des actions publiques et des assertions observables. Les tests de contrat technique sont séparés ; la référence historique est strictement décroissante. Voir le [relais dédié](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md).
+
+## Pilotes adaptatifs et outillage pnpm
+
+Les pilotes A/B sont acceptés par les validations isolées ([run 50639139276](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50639139276)), sans conversion de production. A passe en Low, B en High après refus d’imports par le validateur ; la nécessité de High n’est pas prouvée. Le remplacement de npm par pnpm est un sous-lot indépendant à qualifier sur les trois racines du dépôt, sans installation locale lourde. Voir le [relais dédié](docs/typescript-migration/lots/SESSION-2026-12-20-adaptatif-pnpm.md).
 
 ## Relais avant épuisement des tokens
 
