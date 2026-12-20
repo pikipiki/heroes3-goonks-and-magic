@@ -123,7 +123,7 @@ it('renders absence, incomplete results, duplicates and repeat warnings explicit
   expect(
     renderDuplicates({ ...empty, pixels: { duplicates: [], incomplete: [] } }),
   ).toContain('- Aucun.')
-  const report = renderDuplicates({
+  const view = renderDuplicates({
     pixels: { duplicates: [['first', 'second']], incomplete: ['third'] },
     discarded: discardedCaptures(),
     workflow: repeatedWorkflowSteps(
@@ -131,11 +131,11 @@ it('renders absence, incomplete results, duplicates and repeat warnings explicit
     ),
     definitions: definitionDuplicates(),
   })
-  expect(report).toContain('first = second')
-  expect(report).toContain('1 écran(s) non vérifiés')
-  expect(report).toContain('gameplay/setup : 4 captures')
-  expect(report).toContain('gameplay : 2 fois')
-  expect(report).toContain('Suites jamais comparées par pages.yml : extras')
-  expect(report).toContain('alpha : gameplay, extras')
-  expect(report).toContain('gameplay/setup, extras/beta')
+  expect(view).toContain('first = second')
+  expect(view).toContain('1 écran(s) non vérifiés')
+  expect(view).toContain('gameplay/setup : 4 captures')
+  expect(view).toContain('gameplay : 2 fois')
+  expect(view).toContain('Suites jamais comparées par pages.yml : extras')
+  expect(view).toContain('alpha : gameplay, extras')
+  expect(view).toContain('gameplay/setup, extras/beta')
 })
