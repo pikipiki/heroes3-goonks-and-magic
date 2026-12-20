@@ -1,0 +1,37 @@
+name: Validate reviewed wave 3 generic CLI contracts
+on:
+  push:
+    branches: [quality/g1-wave3-reviewed-20261221]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Require strict lint and format
+        run: |
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/*deepseek-wave3.test.mjs tests/quality/wave3-fixture.mjs tests/quality/wave3-measure.mjs
+          node tests/quality/node_modules/prettier/bin/prettier.cjs --config prettier.config.mjs --check tests/quality/*deepseek-wave3.test.mjs tests/quality/wave3-fixture.mjs tests/quality/wave3-measure.mjs
+      - name: Run reviewed contracts and collect native evidence
+        run: |
+          export WAVE3_NATIVE_DIR="$RUNNER_TEMP/wave3-native"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=2 tests/quality/git-quality-deepseek-wave3.test.mjs tests/quality/baseline-relay-deepseek-wave3.test.mjs tests/quality/ci-local-args-deepseek-wave3.test.mjs tests/quality/visual-queue-args-deepseek-wave3.test.mjs --coverage.enabled=false
+          node tests/quality/wave3-measure.mjs "$WAVE3_NATIVE_DIR" "$RUNNER_TEMP/wave3-report"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewed-wave3-native-evidence
+          path: |
+            ${{ runner.temp }}/wave3-report/
+            ${{ runner.temp }}/wave3-native/
+          if-no-files-found: warn
+          retention-days: 7
