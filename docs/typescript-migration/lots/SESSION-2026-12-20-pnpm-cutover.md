@@ -7,3 +7,5 @@ Base : `e04a46e8b5d590566922052f26256538948a45c0`. Qualification distante, aucun
 - Les lockfiles npm sont retirés uniquement de cette branche candidate. La branche main reste en npm jusqu'à qualification complète.
 - La CI Pages de la branche candidate ne déploie pas. Contrôles complets à lire avant intégration main.
 - G0/G1 restent ouvertes (560 ajouts à classer, six modules de couverture élargie incomplets). Pas de migration applicative ni portage Rust/C++.
+
+Revue complémentaire : instructions actives ajustées au nouveau gestionnaire, format des deux runners, séparation de la concurrence par branche (pas de déploiement candidat). La passe complète reste requise.

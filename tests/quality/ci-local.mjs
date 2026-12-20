@@ -52,7 +52,11 @@ function stepApplies(step, suite) {
 
 function isLocalStep(step) {
   if (step.uses || !step.run) return false
-  if (step.run.trim() === 'npm ci' || step.run.trim() === 'pnpm install --frozen-lockfile') return false
+  if (
+    step.run.trim() === 'npm ci' ||
+    step.run.trim() === 'pnpm install --frozen-lockfile'
+  )
+    return false
   return !/^Install /.test(step.name ?? '')
 }
 

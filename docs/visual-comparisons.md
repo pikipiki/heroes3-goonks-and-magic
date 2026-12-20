@@ -62,14 +62,14 @@ Si un écart apparaît alors que le code de l’écran n’a pas changé, reprod
 
 ## Validation locale rapide
 
-Pour valider un changement CSS sans relancer toute la matrice, utilisez la file d’attente locale : `npm --prefix tests/quality run visual -- short`. Elle ne capture que les écrans que le changement peut toucher, reprend après un échec et écrit son rapport. Voir [le guide de la file d’attente visuelle](visual-queue.md).
+Pour valider un changement CSS sans relancer toute la matrice, utilisez la file d’attente locale : `pnpm --dir tests/quality run visual short`. Elle ne capture que les écrans que le changement peut toucher, reprend après un échec et écrit son rapport. Voir [le guide de la file d’attente visuelle](visual-queue.md).
 
 ## Réplique locale de la CI
 
 Avant de pousser, `tests/quality/ci-local.mjs` exécute sur le poste les mêmes étapes que `pages.yml`. Il relit le workflow lui-même, donc il ne peut pas en diverger.
 
 ```bash
-npm --prefix tests/quality run ci:local -- --suite packaged-game
+pnpm --dir tests/quality run ci:local --suite packaged-game
 ```
 
 - `--suite <nom>` (répétable) choisit parmi `quality`, `town-campaign`, `troop-management`, `hosted`, `gameplay` et `packaged-game`. Sans cette option, les six suites passent l’une après l’autre ; comptez plusieurs heures.
@@ -97,7 +97,7 @@ tests/quality/ci-linux.sh --ref origin/main --platform linux/amd64 -- node tests
 node tests/quality/compare-screen-matrix.mjs <répertoire-de-référence> <répertoire-de-sortie> [suite]
 ```
 
-- Le répertoire de référence est un export du commit à comparer, avec `npm ci` et `npm run build:ui`. Le runner de capture vient toujours de la version courante.
+- Le répertoire de référence est un export du commit à comparer, avec le gestionnaire verrouillé du commit (pnpm ou npm historique) et son script `build:ui`. Le runner de capture vient toujours de la version courante.
 - Passer la version courante comme référence vérifie la stabilité des captures : le résultat attendu est 0 écart.
 - `GOONK_VISUAL_CHANGES=market` simule une déclaration.
 - Les sorties contiennent `expected/`, `actual/`, `differences/` et `comparison.json`. Gardez-les hors de Git.

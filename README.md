@@ -29,10 +29,10 @@ L’onglet **Codes de triche** présente les codes VCMI et leur effet avec un bo
 
 ## Installation et Netlify
 
-Après un clonage : `npm ci --prefix work/browser-tests`, puis `npm run prepare:web`. Le moteur web précompilé est inclus dans `outputs/vcmi-wasm-goonk-0.3.3-engine.tar.gz`, et les données du jeu sont intégrées par morceaux de 4 Mo vérifiés dans `game-data/`.
-`npm run prepare:web` reconstitue automatiquement les données dans `work/game-data/homm3eng/home/web_user/.local/share/vcmi/`.
+Après un clonage (pnpm 12.3.4) : `pnpm install --frozen-lockfile`, puis `pnpm --dir work/browser-tests install --frozen-lockfile`, puis `pnpm run prepare:web`. Le moteur web précompilé est inclus dans `outputs/vcmi-wasm-goonk-0.3.3-engine.tar.gz`, et les données du jeu sont intégrées par morceaux de 4 Mo vérifiés dans `game-data/`.
+`pnpm run prepare:web` reconstitue automatiquement les données dans `work/game-data/homm3eng/home/web_user/.local/share/vcmi/`.
 
-`npm run build:web` prépare `dist/` pour Netlify et GitHub Pages ; `node scripts/verify-site.mjs` vérifie les liens du moteur et les données hébergées. La configuration `netlify.toml` lance la préparation automatiquement. `node work/browser-tests/static-server.mjs` permet d’essayer ce dossier public sur le port 8767.
+`pnpm run build:web` prépare `dist/` pour Netlify et GitHub Pages ; `node scripts/verify-site.mjs` vérifie les liens du moteur et les données hébergées. La configuration `netlify.toml` lance la préparation automatiquement. `node work/browser-tests/static-server.mjs` permet d’essayer ce dossier public sur le port 8767.
 
 Le site public distribue le moteur, les données Heroes III, les mods Goonk/WoG et les cartes. Au premier lancement, les fichiers se synchronisent automatiquement dans le stockage privé du navigateur (OPFS), sans exiger d'import manuel.
 
@@ -40,7 +40,7 @@ Les données téléchargées portent une empreinte de contenu et sont vérifiée
 
 ## Publier sur Netlify ou GitHub Pages
 
-`npm run package:web` prépare le dossier `dist/` et l’archive `outputs/heroes-goonk-netlify-pages.zip`. Elle contient le moteur complet, les données de base et les mods.
+`pnpm run package:web` prépare le dossier `dist/` et l’archive `outputs/heroes-goonk-netlify-pages.zip`. Elle contient le moteur complet, les données de base et les mods.
 
 **Netlify, dépôt manuel** : décompresser l’archive ZIP, puis déposer le dossier obtenu (ou `dist/`) sur https://app.netlify.com/drop. Déposer le site compilé, pas le dossier de sources. Le fichier `_headers` inclus active les fonctions nécessaires au moteur. Pour les mises à jour, déposer le nouveau dossier compilé dans les déploiements du même site. Le site représente environ 536 Mo : la connexion GitHub ci-dessous est préférable pour un envoi fiable ; Netlify recommande plutôt Git ou son outil en ligne de commande pour les gros sites. Aucun fichier individuel ne dépasse 10 Mo.
 
@@ -96,19 +96,19 @@ Le serveur peut produire un point de reprise à chaque début de tour humain ave
 WoG **9.1.82**, branche officielle `vcmi-1.7`, est inclus dans `mod/wake-of-gods/`. La 9.1.83 vise VCMI 1.8 et ne convient pas au moteur 1.7.3 actuel. La provenance exacte figure dans `WOG-UPSTREAM.json`.
 Le dossier voisin `Third-Upgrade-Mod-Full` contient un mod ERA, incompatible avec ce moteur. Le port WoG pour VCMI apporte ses créatures, commandants, artefacts et autres sous-mods compatibles ; il ne remplace pas intégralement le moteur Windows ERA ni tous ses scripts ERM. Les sous-mods déclarés désactivés par défaut restent désactivés.
 
-L’[inventaire de compatibilité actuel](docs/era-compatibility.md) remplace les anciens bilans pour connaître les éléments recensés et leurs preuves. Il distingue l’activation, les adaptations partielles, les programmes hors moteur et les règles dont la correspondance reste à vérifier. Les 109 scripts TUM, leurs 484 déclencheurs, les propriétés CFG, les lignes d’expérience et les objets source sont détaillés dans un JSON et un CSV reproductibles. Régénération : `npm run audit:compatibility` ; contrôle : `npm run audit:compatibility -- --check`.
+L’[inventaire de compatibilité actuel](docs/era-compatibility.md) remplace les anciens bilans pour connaître les éléments recensés et leurs preuves. Il distingue l’activation, les adaptations partielles, les programmes hors moteur et les règles dont la correspondance reste à vérifier. Les 109 scripts TUM, leurs 484 déclencheurs, les propriétés CFG, les lignes d’expérience et les objets source sont détaillés dans un JSON et un CSV reproductibles. Régénération : `pnpm run audit:compatibility` ; contrôle : `pnpm run audit:compatibility -- --check`.
 
 ## Sources et compilation
 
 `mod/goonk/` contient le mod, `maps/000-Goonk.vmap` la carte, `web/` l’interface tactile et le cache, `scripts/` la préparation du site. `work/vcmi-wasm/client/MobileBridge.cpp` publie l’état du moteur et transmet les commandes tactiles sur son fil principal. Les coûts, déplacements, recrutements et résultats de combat restent gérés par VCMI.
 
-`npm run build:mod` régénère les ressources du mod ; `npm test` vérifie le cache, la géométrie et les limites de recrutement. Les scénarios navigateur sont dans `work/browser-tests/mobile-*-e2e.mjs` et `mobile-combat-finish.mjs` ; ils nécessitent Chrome avec débogage sur 9223 et le serveur sur 8766.
+`pnpm run build:mod` régénère les ressources du mod ; `pnpm test` vérifie le cache, la géométrie et les limites de recrutement. Les scénarios navigateur sont dans `work/browser-tests/mobile-*-e2e.mjs` et `mobile-combat-finish.mjs` ; ils nécessitent Chrome avec débogage sur 9223 et le serveur sur 8766.
 
 Le moteur se compile avec Emscripten 4.0.23, CMake/Ninja et ses dépendances SDL2, Boost, zlib et FuzzyLite, en natif sur macOS (Apple Silicon) ou Linux, sans Docker ni machine virtuelle :
 
 1. `bash scripts/wasm-native/setup.sh` installe emsdk 4.0.23 dans `work/toolchain/emsdk` (dossier ignoré par Git, environnement global inchangé).
 2. `bash scripts/wasm-native/build-engine.sh` configure `work/vcmi-wasm/emscripten` en MinSizeRel au premier passage, compile Boost 1.86.0, oneTBB 2022.0.0, minizip-ng 4.1.0 et libsquish, puis `html5`. Les passages suivants sont incrémentaux. `VCMI_WASM_JOBS` fixe le parallélisme (4 par défaut, `b2` compris) ; le script repasse en 2 tâches si la mémoire libre tombe sous 15 %.
-3. `node scripts/wasm-native/pack-engine.mjs` range `work/vcmi-wasm/emscripten/html5` dans l'archive du moteur lue par `npm run prepare:web`.
+3. `node scripts/wasm-native/pack-engine.mjs` range `work/vcmi-wasm/emscripten/html5` dans l'archive du moteur lue par `pnpm run prepare:web`.
 
 FuzzyLite est fourni à la révision `13b3122f5c353c0389ed4e66041d548c44ec9df6`, afin de conserver les sources nécessaires à la compilation. Les sources VCMI conservent leur licence GPL ; les licences des dépendances sont dans leurs dossiers.
 
@@ -130,7 +130,7 @@ Le déplacement du curseur WebAssembly est appliqué après regroupement des év
 
 ## Jeu intégré pour les tests (0.3.4)
 
-À la demande du propriétaire, les données de son installation Heroes III sont versionnées dans `game-data/` : 418 fichiers (environ 335 Mio), stockés en morceaux de 4 Mio avec leurs empreintes. Le site de 536 Mio inclut les données, les cartes et musiques, le moteur et les mods. Le premier chargement est automatique et les lancements suivants réutilisent le stockage du navigateur. `npm run pack:game-data` permet de régénérer les morceaux depuis l’installation locale ; les sauvegardes et configurations personnelles sont exclues.
+À la demande du propriétaire, les données de son installation Heroes III sont versionnées dans `game-data/` : 418 fichiers (environ 335 Mio), stockés en morceaux de 4 Mio avec leurs empreintes. Le site de 536 Mio inclut les données, les cartes et musiques, le moteur et les mods. Le premier chargement est automatique et les lancements suivants réutilisent le stockage du navigateur. `pnpm run pack:game-data` permet de régénérer les morceaux depuis l’installation locale ; les sauvegardes et configurations personnelles sont exclues.
 
 ## Badge Netlify (0.3.5)
 

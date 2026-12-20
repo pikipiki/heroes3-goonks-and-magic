@@ -123,7 +123,9 @@ export function prepareReference(root, sha, log = console.log) {
   mkdirSync(directory, { recursive: true })
   log(`Préparation de la référence ${sha.slice(0, 10)} dans ${directory}`)
   const referenceUsesPnpm = gitShow(root, sha, 'pnpm-lock.yaml') !== null
-  const lockFiles = referenceUsesPnpm ? 'pnpm-lock.yaml pnpm-workspace.yaml' : 'package-lock.json'
+  const lockFiles = referenceUsesPnpm
+    ? 'pnpm-lock.yaml pnpm-workspace.yaml'
+    : 'package-lock.json'
   const lockName = referenceUsesPnpm ? 'pnpm-lock.yaml' : 'package-lock.json'
   const manager = referenceUsesPnpm ? 'pnpm' : 'npm'
   const archive = spawnSync(
@@ -138,15 +140,22 @@ export function prepareReference(root, sha, log = console.log) {
   const sameLock =
     existsSync(join(root, lockName)) &&
     readFileSync(join(root, lockName), 'utf8') ===
-    readFileSync(join(directory, lockName), 'utf8')
+      readFileSync(join(directory, lockName), 'utf8')
   if (sameLock) {
     symlinkSync(join(root, 'node_modules'), join(directory, 'node_modules'))
   } else {
-    const install = spawnSync(manager, referenceUsesPnpm ? ['install', '--frozen-lockfile', '--ignore-scripts'] : ['ci', '--ignore-scripts'], {
-      cwd: directory,
-      stdio: 'inherit',
-    })
-    if (install.status !== 0) throw new Error('Installation de la référence a échoué')
+    const install = spawnSync(
+      manager,
+      referenceUsesPnpm
+        ? ['install', '--frozen-lockfile', '--ignore-scripts']
+        : ['ci', '--ignore-scripts'],
+      {
+        cwd: directory,
+        stdio: 'inherit',
+      },
+    )
+    if (install.status !== 0)
+      throw new Error('Installation de la référence a échoué')
   }
   const build = spawnSync(manager, ['run', 'build:ui'], {
     cwd: directory,
