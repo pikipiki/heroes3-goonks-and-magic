@@ -1,0 +1,120 @@
+name: Isolated TypeScript API benchmark
+on:
+  push:
+    branches: ['benchmark/api-20261220']
+    paths: ['.github/workflows/isolated-api-benchmark.yml']
+permissions: {}
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Install pinned TypeScript validation dependency
+        run: npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3
+      - name: Run bounded remote API benchmark
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 <<'PYTHON_BENCH'
+          import concurrent.futures as cf, datetime, json, os, pathlib, re, time, urllib.request, urllib.error
+          
+          # Original, generic samples only. No product source, credentials or assets.
+          cases = [
+          ("clamp", "export function solve(value, lower, upper) { if (!Number.isFinite(value)) return lower; return Math.min(upper, Math.max(lower,value)); }", "solve(8,0,5)===5 && solve(-2,0,5)===0 && solve(3,0,5)===3 && solve(NaN,2,5)===2", "All arguments are numbers."),
+          ("deduplicate", "export function solve(items) { return [...new Set(items.filter(item => typeof item === 'string' && item.length > 0))]; }", "JSON.stringify(solve(['a',null,'b','a','',7]))==='[\"a\",\"b\"]' && solve([]).length===0", "Input is readonly unknown[]. Return string[]."),
+          ("parse", "export function solve(value) { if (typeof value !== 'object' || value === null || !('id' in value) || !('count' in value)) return null; if (typeof value.id !== 'string' || typeof value.count !== 'number' || !Number.isInteger(value.count) || value.count < 0) return null; return {id:value.id,count:value.count}; }", "JSON.stringify(solve({id:'x',count:0}))==='{\"id\":\"x\",\"count\":0}' && solve(null)===null && solve({id:'x',count:-1})===null && solve({id:3,count:4})===null", "Input is unknown; validate at runtime."),
+          ("index", "export function solve(items) { const result = {}; for (const item of items) { if (!Object.hasOwn(result,item.group)) Object.defineProperty(result,item.group,{value:0,writable:true,enumerable:true}); result[item.group]+=item.amount; } return result; }", "solve([{group:'a',amount:3},{group:'a',amount:2}]).a===5 && solve([{group:'__proto__',amount:4}])['__proto__']===4 && Object.keys(solve([])).length===0", "Input readonly objects with group string and amount number; result Record<string,number>."),
+          ("event", "export function solve(event) { switch(event.kind){case 'add':return event.value+1;case 'remove':return -event.value;case 'reset':return 0;} }", "solve({kind:'add',value:4})===5 && solve({kind:'remove',value:4})===-4 && solve({kind:'reset'})===0", "Use a discriminated union; add/remove carry numeric value, reset has no value."),
+          ("selection", "export function solve(items,id) { const match=items.find(item=>item.id===id); return match ? match.label : null; }", "solve([{id:'x',label:'X'}],'x')==='X' && solve([],'x')===null && solve([{id:'x',label:''}],'x')==='' ", "Readonly list of id/label string objects; id is string."),
+          ("merge", "export function solve(previous,patch) { return {name:patch.name ?? previous.name,enabled:patch.enabled ?? previous.enabled}; }", "JSON.stringify(solve({name:'a',enabled:true},{name:'',enabled:false}))==='{\"name\":\"\",\"enabled\":false}' && solve({name:'a',enabled:true},{}).enabled===true", "Previous has string name and boolean enabled; patch fields are optional and nullable."),
+          ("delta", "export function solve(before,after) { const prior=new Set(before); const next=new Set(after); return {added:[...next].filter(item=>!prior.has(item)),removed:[...prior].filter(item=>!next.has(item))}; }", "JSON.stringify(solve(['a','a','b'],['b','c','c']))==='{\"added\":[\"c\"],\"removed\":[\"a\"]}' && solve([],[]).added.length===0", "Both arguments readonly string arrays."),
+          ]
+          out=pathlib.Path("bench-output");out.mkdir(exist_ok=True)
+          key=os.environ["DEEPSEEK_API_KEY"]
+          def execute(case,effort,workers,repeat):
+              ident,src,check,contract=case
+              messages=[{"role":"system","content":"Convert the supplied original JavaScript function to strict TypeScript. Preserve semantics and exported function name. No any, type assertions, non-null assertions, ts-ignore, or new dependencies. Return only TypeScript source without fences. Use unknown and runtime narrowing for external values."},{"role":"user","content":contract+"\n"+src}]
+              data=json.dumps({"model":"deepseek-flash","messages":messages,"thinking":{"type":"enabled"},"reasoning_effort":effort,"max_tokens":4096,"stream":False}).encode()
+              assert len(data)<10000
+              start=time.monotonic()
+              stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+              result={"id":ident,"effort":effort,"workers":workers,"repeat":repeat,"start":stamp,"test":check}
+              try:
+                  req=urllib.request.Request("https://api.deepseek.com/chat/completions",data,{"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+                  with urllib.request.urlopen(req,timeout=100) as response:
+                      payload=json.load(response)
+                  choice=payload["choices"][0];usage=payload.get("usage",{})
+                  code=choice["message"].get("content") or ""
+                  code=re.sub(r"^\s*```(?:typescript|ts)?\s*\n|\n```\s*$","",code.strip())
+                  result.update(code=code,model=payload.get("model"),finish=choice.get("finish_reason"),usage=usage)
+              except urllib.error.HTTPError as error:
+                  result["error"]="HTTP "+str(error.code)
+              except Exception as error:
+                  result["error"]=type(error).__name__
+              result["seconds"]=round(time.monotonic()-start,3)
+              return result
+          # 40 calls at most; 4096 output tokens each; 10 KB request bytes per call maximum.
+          # Each eight-task batch is independently timed.
+          all_results=[]; batches=[]
+          for effort,workers in [("high",1),("high",2),("high",4),("high",8),("low",4)]:
+              started=time.monotonic()
+              with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+                  results=list(pool.map(lambda case:execute(case,effort,workers,len(batches)),cases))
+              batches.append({"effort":effort,"workers":workers,"seconds":round(time.monotonic()-started,3)})
+              all_results.extend(results)
+              (out/"results.json").write_text(json.dumps({"batches":batches,"results":all_results}))
+              print("BATCH",batches[-1],"responses",sum("usage" in item for item in results),flush=True)
+              if not any("usage" in item for item in results):
+                  break
+          PYTHON_BENCH
+      - name: Validate TypeScript and behavior without API credentials
+        if: always()
+        run: |
+          node <<'NODE_VALIDATE'
+          const ts = require('typescript');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const p = require('node:path');
+          const data = JSON.parse(fs.readFileSync('bench-output/results.json','utf8'));
+          const fmt = n => Number(n.toFixed(5));
+          const totals = [];
+          for (const batch of data.batches) {
+            const members=data.results.filter(r=>r.effort===batch.effort&&r.workers===batch.workers);
+            let cost=0, input=0, cached=0, output=0, accepted=0, responded=0;
+            let outcomes=[];
+            for(const item of members) {
+              if(item.error){outcomes.push(item.id+':'+item.error);continue;}
+              responded++;
+              const u=item.usage||{};
+              const hit=u.prompt_cache_hit_tokens??u.prompt_tokens_details?.cached_tokens??0;
+              const miss=u.prompt_cache_miss_tokens??Math.max(0,(u.prompt_tokens??0)-hit);
+              const completion=u.completion_tokens??0;
+              cached+=hit;input+=miss;output+=completion;
+              // Weekend/weekday price per request start, UTC. No holidays assumed.
+              const d=new Date(item.start);const h=d.getUTCHours();
+              const peak=d.getUTCDay()>0&&d.getUTCDay()<6&&((h>=1&&h<4)||(h>=6&&h<10));
+              cost+=(hit*0.003+miss*0.15+completion*0.6)*(peak?2:1)/1e6;
+              if(item.finish!=='stop'||!item.code){outcomes.push(item.id+':incomplete');continue;}
+              const source=ts.createSourceFile('solution.ts',item.code,ts.ScriptTarget.ES2022,true);
+              let illegal=false;
+              function inspect(n){if(n.kind===ts.SyntaxKind.AnyKeyword||ts.isAsExpression(n)||ts.isTypeAssertionExpression(n)||ts.isNonNullExpression(n)||ts.isImportDeclaration(n)||ts.isImportEqualsDeclaration(n))illegal=true;ts.forEachChild(n,inspect);}
+              inspect(source);
+              if(illegal||/@ts-(ignore|nocheck|expect-error)/.test(item.code)){outcomes.push(item.id+':forbidden');continue;}
+              const file=p.resolve('bench-output','solution.ts');
+              fs.writeFileSync(file,item.code);
+              const program=ts.createProgram([file],{strict:true,noUncheckedIndexedAccess:false,noEmit:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,types:[],skipLibCheck:true});
+              const diagnostics=ts.getPreEmitDiagnostics(program);
+              if(diagnostics.length){outcomes.push(item.id+':ts-'+diagnostics[0].code);continue;}
+              const js=ts.transpileModule(item.code,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+              try {
+                const ctx=vm.createContext({exports:{}},{codeGeneration:{strings:false,wasm:false}});
+                vm.runInContext(js,ctx,{timeout:100});
+                const ok=vm.runInContext('const solve=exports.solve;Boolean('+item.test+')',ctx,{timeout:100});
+                if(ok){accepted++;outcomes.push(item.id+':pass');}else outcomes.push(item.id+':assertion');
+              }catch{outcomes.push(item.id+':runtime');}
+            }
+            totals.push({...batch,responded,accepted,total:members.length,uncached_input:input,cached_input:cached,output,cost_usd:fmt(cost),outcomes});
+          }
+          console.log("BENCHMARK_RESULT "+JSON.stringify(totals));
+          fs.writeFileSync("bench-output/summary.json",JSON.stringify(totals,null,2));
+          NODE_VALIDATE
