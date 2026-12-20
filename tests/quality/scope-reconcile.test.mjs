@@ -155,7 +155,9 @@ describe('inventory inputs and role evidence', () => {
     ])
     expect(result.coverageReportChecked).toBe(false)
   })
+})
 
+describe('registered roles and selection', () => {
   it('rejects invalid current records without changing the historical registry', () => {
     const invalid = {
       'outside.txt': active,

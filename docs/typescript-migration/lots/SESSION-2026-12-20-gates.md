@@ -30,3 +30,5 @@ Lecture documentaire et métadonnées CI uniquement. Base principale `e04a46e8b5
 5. Fermer G5 uniquement quand checksums de la publication, validation des obligations d'architecture, couverture G0/G1 réconciliée et autres portes sont consignés sur le SHA retenu. Continuer les preuves G0/G1 et le harness générique en parallèle ; pas de conversion P02 avant toutes les portes.
 
 Sources : `docs/typescript-migration/quality-gates.md`, `lots/P01-03.md`, `lots/P01-05.md`, `lots/P01-06.md`, `tests/quality/eslint-suppressions.json` à la révision main et les workflows Pages aux deux SHA exacts, métadonnées GitHub Actions et artefacts. Les snapshots de statuts de jobs ont été conservés à `/tmp/goonk-gate-audit-{main,pnpm}.json` ; les listes artefacts à `/tmp/goonk-gate-audit-artifacts-{main,pnpm}.jsonl`.
+
+Run 50643532946 : harness distant vert (22 tests). Contrôle arrêté par max-lines-per-function dans le describe de test G0 (122 lignes, maximum 80). Scinder le regroupement des cas sans changer les assertions; relancer les tests et diagnostic. Le graphe précédent reste une preuve de son SHA, non de la nouvelle organisation des tests.
