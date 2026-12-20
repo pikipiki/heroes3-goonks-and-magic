@@ -55,6 +55,11 @@ jobs:
           "$MANAGER" run prepare:web
           "$MANAGER" run build:web
           "$MANAGER" run verify:web
+      - name: Stage native package with exact localhost script policy
+        env:
+          MANAGER: ${{ matrix.manager }}
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: |
           system_temp=$(node -p 'require("node:os").tmpdir()')
           GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
           export GOONK_AUDIT_OUTPUT
