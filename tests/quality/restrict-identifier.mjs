@@ -1,6 +1,7 @@
 import {getStaticValue} from '@eslint-community/eslint-utils';
 
 export function restrictIdentifier(identifier, message) {
+  const identifiers = new Set(Array.isArray(identifier) ? identifier : [identifier]);
   return {
     meta: {
       type: 'problem',
@@ -16,12 +17,14 @@ export function restrictIdentifier(identifier, message) {
         context.report({node, messageId: 'restricted'});
       };
       const reportProperty = (node) => {
-        if (node.type === 'Identifier' && node.name === identifier) return;
-        if (getStaticValue(node, context.sourceCode.getScope(node))?.value === identifier) report(node);
+        if (node.type === 'Identifier' && identifiers.has(node.name)) return;
+        if (identifiers.has(getStaticValue(node, context.sourceCode.getScope(node))?.value)) report(node);
       };
 
       return {
-        [`Identifier[name="${identifier}"]`]: report,
+        Identifier(node) {
+          if (identifiers.has(node.name)) report(node);
+        },
         'MemberExpression[computed=true]'(node) {
           reportProperty(node.property);
         },

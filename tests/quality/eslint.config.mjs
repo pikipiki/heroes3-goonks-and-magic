@@ -3,6 +3,7 @@ import noHiddenNativeMarkup from './no-hidden-native-markup.mjs';
 import noHiddenNativeTemplate from './no-hidden-native-template.mjs';
 import noHiddenNativeUi from './no-hidden-native-ui.mjs';
 import noHiddenReactUi from './no-hidden-react-ui.mjs';
+import noFixedTestWait from './no-fixed-test-wait.mjs';
 import noSetTimeout from './no-set-timeout.mjs';
 import noUseEffect from './no-use-effect.mjs';
 
@@ -34,6 +35,7 @@ export default [{
       'no-hidden-native-ui': noHiddenNativeUi,
       'no-hidden-react-ui': noHiddenReactUi,
       'no-set-timeout': noSetTimeout,
+      'no-fixed-test-wait': noFixedTestWait,
     }},
   },
   rules: {
@@ -46,6 +48,9 @@ export default [{
 }, {
   files: ['{src,web,scripts,docs/design-prototypes}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   rules: {'goonk/no-set-timeout': 'error'},
+}, {
+  files: ['{tests,work/browser-tests}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
+  rules: {'goonk/no-fixed-test-wait': 'error'},
 }, {
   files: ['{src,web}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   rules: {'goonk/no-hidden-native-markup': 'error', 'goonk/no-hidden-native-template': 'error', 'goonk/no-hidden-native-ui': 'error'},

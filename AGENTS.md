@@ -14,6 +14,8 @@ TypeScript utilise `strict: true`. Les projets du jeu héritent de `tsconfig.str
 
 Interdire `setTimeout` dans les nouvelles sources applicatives et les scripts. Le lint couvre aussi les alias, réexports et propriétés calculées résolubles. Réduire les usages hérités un par un sous tests. Préférer un événement de fin, un acquittement du moteur ou un état d’attente explicite selon le besoin.
 
+Dans les tests JS/TS et les parcours navigateur, interdire les attentes fixes (`waitForTimeout`, `setTimeout` et les auxiliaires `wait`, `sleep`, `delay` à durée numérique). Enchaîner dès la fin observable de l’action précédente avec les promesses, événements, acquittements, assertions réessayées et conditions d’état. Les délais maximums de sécurité et les horloges simulées déterministes restent autorisés. ESLint interdit toute nouvelle occurrence ; la référence historique est à réduire sans supprimer les assertions ni rendre les tests instables.
+
 Le propriétaire donne son accord permanent pour publier les modifications vérifiées de Heroes Goonk sur GitHub Pages. Terminer chaque lot vérifié par un commit et un push vers `origin/main`, sans redemander son accord. Vérifier le résultat du workflow Pages. Si un contrôle échoue, diagnostiquer et corriger la cause, puis relancer la publication.
 
 GitHub Pages est la seule cible de publication et de suivi pour ce chantier. Le propriétaire a suspendu les déploiements Netlify pour préserver son quota. Toute reprise d’un déploiement Netlify nécessite sa demande explicite.

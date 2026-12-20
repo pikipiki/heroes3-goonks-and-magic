@@ -13,6 +13,26 @@ export const sourceScopes = [
 ]
 export const lintable = /\.(?:[cm]?[jt]s|[jt]sx)$/u
 export const timerRule = 'goonk/no-set-timeout'
+export const fixedWaitRule = 'goonk/no-fixed-test-wait'
+export const timerRules = [timerRule, fixedWaitRule]
+
+export async function initialFixedWaitDebt(eslint, filePath, base) {
+  if (!git(['ls-tree', '--name-only', base, '--', filePath]).trim()) return 0
+  const [result] = await eslint.lintText(git(['show', `${base}:${filePath}`]), {
+    filePath,
+  })
+  return result.messages.filter(({ ruleId }) => ruleId === fixedWaitRule).length
+}
+
+export function isFixedWaitRuleNew(base) {
+  return !git([
+    'ls-tree',
+    '--name-only',
+    base,
+    '--',
+    'tests/quality/no-fixed-test-wait.mjs',
+  ]).trim()
+}
 const nativeVisibilityRuleFiles = new Map([
   ['tests/quality/no-hidden-native-ui.mjs', 'goonk/no-hidden-native-ui'],
   [
@@ -75,6 +95,7 @@ export async function newTimerDiagnostics(
   messages,
   base,
   staged = false,
+  rule = timerRule,
 ) {
   if (!messages.length) return []
 
@@ -117,7 +138,7 @@ export async function newTimerDiagnostics(
     { filePath },
   )
   const previousTimers = previous.messages.filter(
-    ({ ruleId }) => ruleId === timerRule,
+    ({ ruleId }) => ruleId === rule,
   )
   return messages.filter((message) => {
     const endLine = message.endLine ?? message.line

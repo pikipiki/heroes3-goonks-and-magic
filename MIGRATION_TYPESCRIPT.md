@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | P01-09 · À partir du [rapprochement G0](docs/typescript-migration/g0-scope-registry.md#ajouts-du-19-décembre-2026), réconcilier Git, le registre actif, la sélection Vitest et le rapport de couverture. Tester la détection d’un oubli avec `web/artifact-swap-return.mjs` déjà couvert à 100 %, puis traiter le Fortin en priorité |
-| Dernier relais | [Préparation et coordination après les ajouts WoG et mobile](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md) |
+| Dernier relais | [Interdiction des attentes fixes dans les tests](docs/typescript-migration/lots/SESSION-2026-12-20-attentes-tests.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |
@@ -22,6 +22,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 Suivre le [plan par parcours](docs/typescript-migration/plan.md#p06-migrer-les-écrans-vers-react-typescript-par-parcours) et le [mode de coordination](docs/typescript-migration/coordination.md) pour passer de Codex à Claude Code ou OpenCode. Les [relais antérieurs](docs/typescript-migration/lots/) et l’[historique détaillé avant ce bilan](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/69f5ec1c270787cb3d78c8314d3d1a31505d3bbd/MIGRATION_TYPESCRIPT.md) restent consultables à la demande.
 
 Avant chaque commit, indexer ce fichier et la fiche « Dernier relais » actualisée avec delta, validations, reste et prochaine action. Vérifier le workflow du SHA poussé sur GitHub Pages. Netlify reste suspendu.
+
+## Attentes fixes dans les tests
+
+Le lint `goonk/no-fixed-test-wait` bloque les nouvelles pauses arbitraires dans les tests JS/TS et les parcours navigateur. Enchaîner sur un signal de fin ou un état observable. La référence historique doit décroître ; supprimer les délais par lots validés à distance avant la conversion du périmètre concerné. Voir le [relais dédié](docs/typescript-migration/lots/SESSION-2026-12-20-attentes-tests.md).
 
 ## Relais avant épuisement des tokens
 

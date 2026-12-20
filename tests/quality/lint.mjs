@@ -5,6 +5,7 @@ import {ESLint} from 'eslint';
 import {
   changedSources, git, lintable, newNativeVisibilityRules,
   newTimerDiagnostics, repository, sourceScopes, timerRule,
+  fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew, timerRules,
 } from './git-quality.mjs';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
@@ -18,27 +19,30 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     const currentDebt = JSON.parse(readFileSync(new URL('./eslint-suppressions.json', import.meta.url), 'utf8'));
     const timerRulePath = 'tests/quality/no-set-timeout.mjs';
     const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', timerRulePath]).trim();
+    const eslint = new ESLint({cwd: repository, overrideConfigFile: configPath});
+    const fixedWaitRuleIsNew = isFixedWaitRuleNew(baseCommit);
     const newVisibilityRules = newNativeVisibilityRules(baseCommit);
     for (const [file, rules] of Object.entries(currentDebt)) {
       for (const [rule, {count}] of Object.entries(rules)) {
         if (rule === timerRule && timerRuleIsNew) continue;
+        if (rule === fixedWaitRule && fixedWaitRuleIsNew && count <= await initialFixedWaitDebt(eslint, file, baseCommit)) continue;
         if (newVisibilityRules.has(rule)) continue;
         if (count > (oldDebt[file]?.[rule]?.count ?? 0)) {
           throw new Error(`New lint suppression: ${file} (${rule})`);
         }
       }
     }
-    if (!timerRuleIsNew) {
-      const eslint = new ESLint({cwd: repository, overrideConfigFile: configPath});
+    for (const rule of timerRules) {
+      if (rule === timerRule && timerRuleIsNew) continue;
       const filesWithLegacyTimers = changedSources([baseCommit]).filter(
-        path => oldDebt[path]?.[timerRule] && currentDebt[path]?.[timerRule],
+        path => currentDebt[path]?.[rule],
       );
       for (const file of filesWithLegacyTimers) {
         const [current] = await eslint.lintFiles(file);
-        const messages = current.messages.filter(({ruleId}) => ruleId === timerRule);
-        const rejected = await newTimerDiagnostics(eslint, file, messages, baseCommit);
+        const messages = current.messages.filter(({ruleId}) => ruleId === rule);
+        const rejected = await newTimerDiagnostics(eslint, file, messages, baseCommit, false, rule);
         for (const {line, column, message} of rejected) {
-          console.error(`${file}:${line}:${column} ${message} (${timerRule})`);
+          console.error(`${file}:${line}:${column} ${message} (${rule})`);
           process.exitCode = 1;
         }
       }

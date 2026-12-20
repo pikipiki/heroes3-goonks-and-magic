@@ -1691,11 +1691,17 @@
     }
   },
   "tests/asset-cache.test.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 38
     }
   },
   "tests/asset-packs.test.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 18
     }
@@ -2849,6 +2855,9 @@
     }
   },
   "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 25
     }
@@ -2937,6 +2946,9 @@
     }
   },
   "tests/lazy-assets.test.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 35
     }
@@ -2997,6 +3009,9 @@
     }
   },
   "tests/mobile-viewport.test.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 36
     }
@@ -3024,6 +3039,11 @@
   "tests/quality/native-dialog.test.mjs": {
     "id-length": {
       "count": 2
+    }
+  },
+  "tests/quality/visual/runner.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
     }
   },
   "tests/recruitment-families.test.mjs": {
@@ -3095,6 +3115,9 @@
     }
   },
   "tests/temporary-assets.test.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 12
     }
@@ -3950,41 +3973,65 @@
     }
   },
   "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 7
     }
   },
   "work/browser-tests/adibou-hall-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/adibou-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/all-towns-portrait-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/all-towns-portrait-webkit-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/army-accessible-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/army-bulk-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 23
     }
   },
   "work/browser-tests/army-management-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 44
     },
@@ -4008,11 +4055,17 @@
     }
   },
   "work/browser-tests/army-upgrades-ui-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/artifact-combination-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 43
     },
@@ -4021,11 +4074,17 @@
     }
   },
   "work/browser-tests/audio-menu-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 7
     }
   },
   "work/browser-tests/audio-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     }
@@ -4056,26 +4115,41 @@
     }
   },
   "work/browser-tests/autocombat-magic-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/autocombat-magic-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/autocombat-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/autocombat-views-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/background-resume-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
@@ -4086,6 +4160,9 @@
     }
   },
   "work/browser-tests/bank185-actors-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 56
     },
@@ -4099,51 +4176,81 @@
     }
   },
   "work/browser-tests/bank185-firewall-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/bank185-xp-firewall-case.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/battle-accessibility-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 24
     }
   },
   "work/browser-tests/battle-colors-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 25
     }
   },
   "work/browser-tests/battle-commander-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/battle-director-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/battle-entry-memory-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 20
     }
   },
   "work/browser-tests/battle-guidance-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/battle-last-spell-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
   },
   "work/browser-tests/battle-loss-settings-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 13
     }
@@ -4154,6 +4261,9 @@
     }
   },
   "work/browser-tests/battle-losses-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 11
+    },
     "id-length": {
       "count": 22
     }
@@ -4164,11 +4274,17 @@
     }
   },
   "work/browser-tests/battle-spell-estimates-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 25
     }
   },
   "work/browser-tests/boot-screen-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 16
     }
@@ -4179,6 +4295,9 @@
     }
   },
   "work/browser-tests/bow-hope-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 14
     }
@@ -4247,31 +4366,49 @@
     }
   },
   "work/browser-tests/campaign-catalogue-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/campaign-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/campaign-setup-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/capture-idle.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 3
     }
   },
   "work/browser-tests/cave-builder185-layout.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/cave185-extras.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 11
+    },
     "id-length": {
       "count": 70
     }
@@ -4287,6 +4424,9 @@
     }
   },
   "work/browser-tests/chest-experience-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 31
     }
@@ -4297,21 +4437,33 @@
     }
   },
   "work/browser-tests/combat-catalog-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/combat-controls-hosted-cheats-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 22
     }
   },
   "work/browser-tests/combat-scroll-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/combat-stress-20-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 37
     },
@@ -4320,21 +4472,33 @@
     }
   },
   "work/browser-tests/combat-ui-scroll-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/combat-view-regression-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/combat168-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/combat168-clone-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 27
     },
@@ -4343,6 +4507,9 @@
     }
   },
   "work/browser-tests/commander-adventures-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 46
     },
@@ -4351,6 +4518,9 @@
     }
   },
   "work/browser-tests/commander-preview-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
@@ -4361,21 +4531,33 @@
     }
   },
   "work/browser-tests/commander-tree-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 20
     }
   },
   "work/browser-tests/compact-battle-controls-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/compact-mobile-review-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 35
     }
   },
   "work/browser-tests/conflux355-preemptive-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 12
     }
@@ -4386,6 +4568,9 @@
     }
   },
   "work/browser-tests/consecutive-upgrades-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 32
     },
@@ -4404,11 +4589,17 @@
     }
   },
   "work/browser-tests/construction-purchase-header-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/construction-scroll-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 29
     },
@@ -4417,6 +4608,9 @@
     }
   },
   "work/browser-tests/contextual-battle-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     }
@@ -4427,6 +4621,9 @@
     }
   },
   "work/browser-tests/creature-close-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 32
     },
@@ -4435,46 +4632,73 @@
     }
   },
   "work/browser-tests/creature-detail-actions-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/creature-family-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
   },
   "work/browser-tests/creature-inspection-landscape-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/creature-overlay-bounds-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
   },
   "work/browser-tests/creature-power-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/creature-purchase-composition-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/creature-skins-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/creature-upgrade-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/creature-upgrades-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 31
     },
@@ -4493,6 +4717,9 @@
     }
   },
   "work/browser-tests/dwelling185-314-wallshot-case.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 11
     }
@@ -4508,6 +4735,9 @@
     }
   },
   "work/browser-tests/dwelling185-extra-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 81
     },
@@ -4516,6 +4746,9 @@
     }
   },
   "work/browser-tests/dwelling185-fear-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 25
     }
@@ -4526,21 +4759,33 @@
     }
   },
   "work/browser-tests/dwelling185-mimic-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/dwelling185-mutations-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 29
     }
   },
   "work/browser-tests/dwelling185-xp17-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 37
     }
   },
   "work/browser-tests/eighth-conflux-experience-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 10
     },
@@ -4554,6 +4799,9 @@
     }
   },
   "work/browser-tests/eighth-conflux-predeath-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     },
@@ -4562,6 +4810,9 @@
     }
   },
   "work/browser-tests/eighth-dragonling-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 30
     },
@@ -4575,6 +4826,9 @@
     }
   },
   "work/browser-tests/eighth-dungeon-catalyst-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 15
     },
@@ -4588,6 +4842,9 @@
     }
   },
   "work/browser-tests/eighth-emerald-range-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 24
     },
@@ -4596,6 +4853,9 @@
     }
   },
   "work/browser-tests/eighth-evolution-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 40
     }
@@ -4606,6 +4866,9 @@
     }
   },
   "work/browser-tests/eighth-eyes-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 30
     },
@@ -4632,6 +4895,9 @@
     }
   },
   "work/browser-tests/eighth-magic-reduction-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 24
     },
@@ -4645,6 +4911,9 @@
     }
   },
   "work/browser-tests/eighth-neutral-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 11
+    },
     "id-length": {
       "count": 92
     },
@@ -4663,6 +4932,9 @@
     }
   },
   "work/browser-tests/eighth-portal-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 25
     },
@@ -4676,6 +4948,9 @@
     }
   },
   "work/browser-tests/eighth-positive-queries165-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 18
     },
@@ -4684,6 +4959,9 @@
     }
   },
   "work/browser-tests/eighth-positive355-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 14
     },
@@ -4697,6 +4975,9 @@
     }
   },
   "work/browser-tests/eighth-retal355-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     },
@@ -4710,11 +4991,17 @@
     }
   },
   "work/browser-tests/eighth-sulfide-biology-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/eighth-sulfide-breath-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 15
     },
@@ -4723,6 +5010,9 @@
     }
   },
   "work/browser-tests/eighth-sulfide-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 9
     },
@@ -4731,21 +5021,33 @@
     }
   },
   "work/browser-tests/eighth-sulfide-counter-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/eighth-sulfide-daily-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/eighth-sulfide-duration-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/eighth-sulfide-hate-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 7
     }
@@ -4756,6 +5058,9 @@
     }
   },
   "work/browser-tests/eighth-sulfide-paralyze-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 4
     }
@@ -4766,11 +5071,17 @@
     }
   },
   "work/browser-tests/eighth-sulfide-progression-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/eighth-sulfide-siege-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     },
@@ -4779,6 +5090,9 @@
     }
   },
   "work/browser-tests/eighth-sulfide-toxic-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 7
     },
@@ -4787,11 +5101,17 @@
     }
   },
   "work/browser-tests/eighth-town-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 41
     }
   },
   "work/browser-tests/eighth-town-hotseat-load.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 4
     },
@@ -4810,6 +5130,9 @@
     }
   },
   "work/browser-tests/eighth-town-save-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 60
     }
@@ -4820,16 +5143,25 @@
     }
   },
   "work/browser-tests/eighth-town-widget-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/eighth-ward134-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 5
     }
   },
   "work/browser-tests/emerald-leaf-additivity174-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 18
     }
@@ -4840,6 +5172,9 @@
     }
   },
   "work/browser-tests/era-audio-stability-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 25
     },
@@ -4848,6 +5183,9 @@
     }
   },
   "work/browser-tests/era-clone-ledger-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 64
     },
@@ -4864,6 +5202,9 @@
     }
   },
   "work/browser-tests/era-guardian-212-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 70
     },
@@ -4872,6 +5213,9 @@
     }
   },
   "work/browser-tests/era-learning-stone-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 22
     }
@@ -4882,6 +5226,9 @@
     }
   },
   "work/browser-tests/era-nightmare-245-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 92
     },
@@ -4911,6 +5258,9 @@
     }
   },
   "work/browser-tests/era-skeleton-357-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 46
     },
@@ -4919,6 +5269,9 @@
     }
   },
   "work/browser-tests/era-skeleton-transformer-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 25
     }
@@ -4932,6 +5285,9 @@
     }
   },
   "work/browser-tests/era-xp-training.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     },
@@ -4940,6 +5296,9 @@
     }
   },
   "work/browser-tests/export-scenario-previews.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
@@ -4965,16 +5324,25 @@
     }
   },
   "work/browser-tests/eye278-combined-extra-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/eye278-daily-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/eye278-map-init174-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 11
     }
@@ -4988,6 +5356,9 @@
     }
   },
   "work/browser-tests/familiar43-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 10
     },
@@ -4996,6 +5367,9 @@
     }
   },
   "work/browser-tests/familiar43-compatibility-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 6
     },
@@ -5014,6 +5388,9 @@
     }
   },
   "work/browser-tests/freeze-profile.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 16
     }
@@ -5034,11 +5411,17 @@
     }
   },
   "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/general-review-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 10
     }
@@ -5049,6 +5432,9 @@
     }
   },
   "work/browser-tests/goonk-audio-motion-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 17
     }
@@ -5059,21 +5445,33 @@
     }
   },
   "work/browser-tests/goonk-guild-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/goonk-hd-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/goonk-hd-portraits-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/goonk-hero-portraits-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 8
     }
@@ -5084,6 +5482,9 @@
     }
   },
   "work/browser-tests/goonk-max-projectiles-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 28
     },
@@ -5092,11 +5493,17 @@
     }
   },
   "work/browser-tests/goonk-native-motion-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 32
     }
   },
   "work/browser-tests/goonk-progression-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 55
     },
@@ -5105,11 +5512,17 @@
     }
   },
   "work/browser-tests/goonk-sound-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 16
     }
   },
   "work/browser-tests/goonk-specialists-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 28
     },
@@ -5118,6 +5531,9 @@
     }
   },
   "work/browser-tests/goonk-third-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 31
     },
@@ -5126,6 +5542,9 @@
     }
   },
   "work/browser-tests/goonks-xl-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 16
     },
@@ -5134,16 +5553,25 @@
     }
   },
   "work/browser-tests/guild-chrome-fit-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 16
     }
   },
   "work/browser-tests/guild-eight-players-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/guild-intelligence-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 16
     }
@@ -5159,11 +5587,17 @@
     }
   },
   "work/browser-tests/hall-map-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 14
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/header-close-control-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
@@ -5174,11 +5608,17 @@
     }
   },
   "work/browser-tests/hero-commander-access-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 4
     }
   },
   "work/browser-tests/hero-equipment-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 17
     }
@@ -5192,16 +5632,25 @@
     }
   },
   "work/browser-tests/hero-map-composition-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 24
     }
   },
   "work/browser-tests/hero-movement-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 40
     },
@@ -5210,6 +5659,9 @@
     }
   },
   "work/browser-tests/hero-paths-withdrawal-new-game-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 38
     },
@@ -5218,11 +5670,17 @@
     }
   },
   "work/browser-tests/hero-spellbook-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/hero-transition-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 9
     }
@@ -5253,6 +5711,9 @@
     }
   },
   "work/browser-tests/imp42-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 15
     },
@@ -5266,21 +5727,33 @@
     }
   },
   "work/browser-tests/ios-standalone-body-clip-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/joining-inspection-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/landscape-controls-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/language-matrix-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 3
     }
@@ -5291,6 +5764,9 @@
     }
   },
   "work/browser-tests/leaf174-battle-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 17
     },
@@ -5304,11 +5780,17 @@
     }
   },
   "work/browser-tests/loading-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/lobby-design-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 7
     }
@@ -5319,36 +5801,57 @@
     }
   },
   "work/browser-tests/lobby-visual-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 28
     }
   },
   "work/browser-tests/mage-guild-rail-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/map-actions-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/map-actions-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/map-castle-hd-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 16
     }
   },
   "work/browser-tests/map-empty-hero-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
@@ -5359,36 +5862,57 @@
     }
   },
   "work/browser-tests/map-overview-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/map-rail-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/map-rotation-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/map-rotation-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/map-town-transition-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 7
     }
   },
   "work/browser-tests/marketplace-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/material-audit-runner.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 3
     }
@@ -5399,16 +5923,25 @@
     }
   },
   "work/browser-tests/material-dialog-adoption-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 1
     }
   },
   "work/browser-tests/material-dialog-select-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 7
     }
   },
   "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 2
     }
@@ -5419,6 +5952,9 @@
     }
   },
   "work/browser-tests/material-real-prototypes-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 6
     }
@@ -5429,6 +5965,9 @@
     }
   },
   "work/browser-tests/material-screen-matrix-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 25
     }
@@ -5439,6 +5978,9 @@
     }
   },
   "work/browser-tests/material-surfaces-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 3
     }
@@ -5454,6 +5996,9 @@
     }
   },
   "work/browser-tests/menu-launch-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 15
     }
@@ -5469,11 +6014,17 @@
     }
   },
   "work/browser-tests/mithril-spacing-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/mixed-session-soak-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 49
     },
@@ -5482,21 +6033,33 @@
     }
   },
   "work/browser-tests/mobile-battle-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/mobile-combat-finish.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/mobile-content-review-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 29
     }
   },
   "work/browser-tests/mobile-dialogs-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     },
@@ -5505,26 +6068,41 @@
     }
   },
   "work/browser-tests/mobile-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/mobile-garrison-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 22
     }
   },
   "work/browser-tests/mobile-memory-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 20
     }
   },
   "work/browser-tests/mobile-refinement-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 17
     },
@@ -5538,21 +6116,33 @@
     }
   },
   "work/browser-tests/mobile-resources-width-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/mobile-resume-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/mobile-review-regression-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/mobile-review-spells-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     },
@@ -5561,81 +6151,129 @@
     }
   },
   "work/browser-tests/mobile-review139-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/mobile-rotation-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/mobile-services-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 28
     }
   },
   "work/browser-tests/mobile-settings-icons-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/mobile-upgrade-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/mobile-visual-refinement-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 35
     }
   },
   "work/browser-tests/mobile-wake-review-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 24
     }
   },
   "work/browser-tests/modal-boundary-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/modal-inventory-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 2
     }
   },
   "work/browser-tests/modal-landscape-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 16
     }
   },
   "work/browser-tests/modal-rail-chrome-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 20
     }
   },
   "work/browser-tests/mouse-hover-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/native-battle-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 22
     }
   },
   "work/browser-tests/native-battle-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/native-classic-battle-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 23
     },
@@ -5644,6 +6282,9 @@
     }
   },
   "work/browser-tests/native-dialog-interop-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
@@ -5657,11 +6298,19 @@
     }
   },
   "work/browser-tests/native-recruitment-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 25
     },
     "no-restricted-syntax": {
       "count": 2
+    }
+  },
+  "work/browser-tests/native-save-completed.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
     }
   },
   "work/browser-tests/native-save-json-proof.mjs": {
@@ -5670,11 +6319,17 @@
     }
   },
   "work/browser-tests/native-viewport-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 6
     }
   },
   "work/browser-tests/netlify-badge-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 4
     }
@@ -5685,6 +6340,9 @@
     }
   },
   "work/browser-tests/newgame-loading-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 2
     }
@@ -5699,7 +6357,15 @@
       "count": 9
     }
   },
+  "work/browser-tests/offline-release-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    }
+  },
   "work/browser-tests/one-on-one-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 15
     }
@@ -5710,6 +6376,9 @@
     }
   },
   "work/browser-tests/online-scenarios-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 1
     },
@@ -5723,6 +6392,9 @@
     }
   },
   "work/browser-tests/phone-shared-chrome-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 17
     }
@@ -5733,21 +6405,33 @@
     }
   },
   "work/browser-tests/portrait-cameras-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 31
     }
   },
   "work/browser-tests/portrait-performance-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/portrait-purchase-header-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/primordial-clone-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 30
     },
@@ -5779,6 +6463,9 @@
     }
   },
   "work/browser-tests/primordial-shield-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 25
     },
@@ -5787,6 +6474,9 @@
     }
   },
   "work/browser-tests/primordial-turn-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 16
     },
@@ -5795,6 +6485,9 @@
     }
   },
   "work/browser-tests/primordial-wall-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 16
     },
@@ -5803,6 +6496,9 @@
     }
   },
   "work/browser-tests/primordial-wall-guard-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 19
     },
@@ -5811,6 +6507,9 @@
     }
   },
   "work/browser-tests/primordial-wall-retaliation-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 16
     },
@@ -5824,6 +6523,9 @@
     }
   },
   "work/browser-tests/private-freeze-profile-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 62
     },
@@ -5847,16 +6549,25 @@
     }
   },
   "work/browser-tests/purchase-context-stack-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 2
     }
   },
   "work/browser-tests/purchase-resources-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/quick-gestures-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 24
     }
@@ -5867,26 +6578,41 @@
     }
   },
   "work/browser-tests/recruit-variants-stretch-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 6
     }
   },
   "work/browser-tests/recruitment-abilities-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/recruitment-batch-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/recruitment-cadence-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/recruitment-families-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 37
     },
@@ -5895,6 +6621,9 @@
     }
   },
   "work/browser-tests/recruitment-focus-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 36
     },
@@ -5903,46 +6632,73 @@
     }
   },
   "work/browser-tests/recruitment-locale-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 2
     }
   },
   "work/browser-tests/recruitment-menu-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/recruitment-native-captures-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 11
     }
   },
   "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/recruitment-scroll-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/recruitment-selected-motion-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 16
     }
   },
   "work/browser-tests/recruitment-selection-scroll-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/recruitment-view-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 12
+    },
     "id-length": {
       "count": 24
     }
   },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 41
     },
@@ -5956,6 +6712,9 @@
     }
   },
   "work/browser-tests/resources-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
@@ -5976,11 +6735,17 @@
     }
   },
   "work/browser-tests/rotation-targets-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 5
     }
   },
   "work/browser-tests/rotation-targets-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 11
     }
@@ -6011,16 +6776,25 @@
     }
   },
   "work/browser-tests/setup-choice-fields-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/setup-header-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/shipyard-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 39
     },
@@ -6034,16 +6808,25 @@
     }
   },
   "work/browser-tests/sorceress193-case.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/sorceress316-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/source-defend-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 19
     }
@@ -6062,6 +6845,9 @@
     }
   },
   "work/browser-tests/source-g-fire-shield-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 8
     },
@@ -6075,6 +6861,9 @@
     }
   },
   "work/browser-tests/spell-cancel-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 9
     }
@@ -6095,11 +6884,17 @@
     }
   },
   "work/browser-tests/spell-schools-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/spellbook-menu-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 21
     }
@@ -6125,6 +6920,9 @@
     }
   },
   "work/browser-tests/tactics-magic-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 28
     },
@@ -6138,11 +6936,17 @@
     }
   },
   "work/browser-tests/tavern-commander-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/tavern-equipment-default-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 3
     }
@@ -6156,61 +6960,97 @@
     }
   },
   "work/browser-tests/town-actions-menu-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/town-buildings-readable-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/town-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/town-entry-flash-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 7
     }
   },
   "work/browser-tests/town-entry-transition-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/town-guild-commander-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 2
     }
   },
   "work/browser-tests/town-hd-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/town-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 5
     }
   },
   "work/browser-tests/town-navigation-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 2
     }
   },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/town-portrait-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/town-war-machine-residency-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 11
     }
@@ -6226,6 +7066,9 @@
     }
   },
   "work/browser-tests/tum-earned-xp-upgrade-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 80
     },
@@ -6257,6 +7100,9 @@
     }
   },
   "work/browser-tests/tum-nine-town-stabilization-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 58
     },
@@ -6265,6 +7111,9 @@
     }
   },
   "work/browser-tests/tum-objects-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 80
     },
@@ -6283,6 +7132,9 @@
     }
   },
   "work/browser-tests/tum-sorrow-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 23
     },
@@ -6301,6 +7153,9 @@
     }
   },
   "work/browser-tests/ui-native-controls-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
@@ -6311,6 +7166,9 @@
     }
   },
   "work/browser-tests/vertical-battle-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 41
     },
@@ -6319,6 +7177,9 @@
     }
   },
   "work/browser-tests/vertical-complex-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 22
     }
@@ -6329,6 +7190,9 @@
     }
   },
   "work/browser-tests/vertical-lava-obstacles-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 37
     },
@@ -6342,6 +7206,9 @@
     }
   },
   "work/browser-tests/vertical-siege-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 12
+    },
     "id-length": {
       "count": 9
     }
@@ -6357,6 +7224,9 @@
     }
   },
   "work/browser-tests/vertical-spells-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 32
     },
@@ -6370,11 +7240,17 @@
     }
   },
   "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/wog-advanced-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 53
     }
@@ -6389,6 +7265,11 @@
       "count": 4
     }
   },
+  "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    }
+  },
   "work/browser-tests/wog-advanced-class-skill-levels-fixture.mjs": {
     "id-length": {
       "count": 1
@@ -6400,16 +7281,30 @@
     }
   },
   "work/browser-tests/wog-adventure-maps-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 10
     }
   },
+  "work/browser-tests/wog-adventure-services-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    }
+  },
   "work/browser-tests/wog-adventure167-production-smoke.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 49
     }
   },
   "work/browser-tests/wog-adventure185-integration-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 47
     }
@@ -6420,11 +7315,17 @@
     }
   },
   "work/browser-tests/wog-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 34
     }
   },
   "work/browser-tests/wog-atma-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 24
     },
@@ -6433,31 +7334,49 @@
     }
   },
   "work/browser-tests/wog-bank-actors185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-bank185-firewall-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-bank185-xp-firewall-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-bank185-xp6-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-banks-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 51
     }
   },
   "work/browser-tests/wog-battle-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 45
     },
@@ -6466,6 +7385,9 @@
     }
   },
   "work/browser-tests/wog-campaign-adventure-batch-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 45
     },
@@ -6474,16 +7396,25 @@
     }
   },
   "work/browser-tests/wog-campaign-army-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 19
     }
   },
   "work/browser-tests/wog-campaign-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 28
     }
   },
   "work/browser-tests/wog-campaign-attributes-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 29
     },
@@ -6492,6 +7423,9 @@
     }
   },
   "work/browser-tests/wog-campaign-battle-events-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 41
     },
@@ -6500,16 +7434,25 @@
     }
   },
   "work/browser-tests/wog-campaign-calendar-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/wog-campaign-carry-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 40
     }
   },
   "work/browser-tests/wog-campaign-casts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 50
     },
@@ -6518,6 +7461,9 @@
     }
   },
   "work/browser-tests/wog-campaign-cave-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 22
+    },
     "id-length": {
       "count": 54
     },
@@ -6526,16 +7472,25 @@
     }
   },
   "work/browser-tests/wog-campaign-chest-policy-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 61
     }
   },
   "work/browser-tests/wog-campaign-chests-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 57
     }
   },
   "work/browser-tests/wog-campaign-creature-reward-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 32
     },
@@ -6544,21 +7499,33 @@
     }
   },
   "work/browser-tests/wog-campaign-creature-rules-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-campaign-daily-curse-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-campaign-demolition-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 13
+    },
     "id-length": {
       "count": 63
     }
   },
   "work/browser-tests/wog-campaign-deployment-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 32
     },
@@ -6567,11 +7534,17 @@
     }
   },
   "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 22
     }
   },
   "work/browser-tests/wog-campaign-dialog-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 55
     },
@@ -6580,21 +7553,33 @@
     }
   },
   "work/browser-tests/wog-campaign-drawing-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 25
     }
   },
   "work/browser-tests/wog-campaign-dwellings-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 11
+    },
     "id-length": {
       "count": 69
     }
   },
   "work/browser-tests/wog-campaign-form-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/wog-campaign-garrison-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 13
+    },
     "id-length": {
       "count": 39
     },
@@ -6603,6 +7588,9 @@
     }
   },
   "work/browser-tests/wog-campaign-hero-access-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 14
+    },
     "id-length": {
       "count": 43
     },
@@ -6611,11 +7599,17 @@
     }
   },
   "work/browser-tests/wog-campaign-hero-experience-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 27
     }
   },
   "work/browser-tests/wog-campaign-hero-meeting-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 39
     },
@@ -6624,6 +7618,9 @@
     }
   },
   "work/browser-tests/wog-campaign-hints-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 11
+    },
     "id-length": {
       "count": 37
     },
@@ -6632,6 +7629,9 @@
     }
   },
   "work/browser-tests/wog-campaign-keys-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 26
     },
@@ -6640,11 +7640,17 @@
     }
   },
   "work/browser-tests/wog-campaign-media-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/wog-campaign-messenger-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     },
@@ -6653,11 +7659,17 @@
     }
   },
   "work/browser-tests/wog-campaign-metadata-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/wog-campaign-object-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 18
     },
@@ -6666,6 +7678,9 @@
     }
   },
   "work/browser-tests/wog-campaign-original-encounters-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 32
+    },
     "id-length": {
       "count": 197
     },
@@ -6674,16 +7689,25 @@
     }
   },
   "work/browser-tests/wog-campaign-original-intro-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 32
     }
   },
   "work/browser-tests/wog-campaign-original-start-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 13
     }
   },
   "work/browser-tests/wog-campaign-plot-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 55
     },
@@ -6692,6 +7716,9 @@
     }
   },
   "work/browser-tests/wog-campaign-portraits-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 43
     },
@@ -6700,6 +7727,9 @@
     }
   },
   "work/browser-tests/wog-campaign-puzzle-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 53
     },
@@ -6708,6 +7738,9 @@
     }
   },
   "work/browser-tests/wog-campaign-quest-rules-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 19
+    },
     "id-length": {
       "count": 59
     },
@@ -6716,11 +7749,17 @@
     }
   },
   "work/browser-tests/wog-campaign-reserve-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 23
     }
   },
   "work/browser-tests/wog-campaign-rock-batch-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 41
     },
@@ -6729,6 +7768,9 @@
     }
   },
   "work/browser-tests/wog-campaign-rounds-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 54
     },
@@ -6737,11 +7779,17 @@
     }
   },
   "work/browser-tests/wog-campaign-save-compatibility-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/wog-campaign-services-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 30
     },
@@ -6750,11 +7798,17 @@
     }
   },
   "work/browser-tests/wog-campaign-slot-curse-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 31
     }
   },
   "work/browser-tests/wog-campaign-teleport-flag-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 41
     },
@@ -6763,6 +7817,9 @@
     }
   },
   "work/browser-tests/wog-campaign-terrain-appearance-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 35
     },
@@ -6771,6 +7828,9 @@
     }
   },
   "work/browser-tests/wog-campaign-terrain-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 39
     },
@@ -6779,16 +7839,25 @@
     }
   },
   "work/browser-tests/wog-campaign-timers-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 42
     }
   },
   "work/browser-tests/wog-campaign-town-clock-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 25
     }
   },
   "work/browser-tests/wog-campaign-type-hints-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 44
     },
@@ -6797,6 +7866,9 @@
     }
   },
   "work/browser-tests/wog-campaign-wagon-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 35
     },
@@ -6805,11 +7877,17 @@
     }
   },
   "work/browser-tests/wog-campaign-wandering-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-campaign-world-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 39
     },
@@ -6818,16 +7896,25 @@
     }
   },
   "work/browser-tests/wog-cave185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 48
     }
   },
   "work/browser-tests/wog-combat168-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 30
     }
   },
   "work/browser-tests/wog-commander-words-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 20
     },
@@ -6836,6 +7923,9 @@
     }
   },
   "work/browser-tests/wog-complete-crystal-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 50
     },
@@ -6844,11 +7934,17 @@
     }
   },
   "work/browser-tests/wog-conflux-faerie-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 70
     }
   },
   "work/browser-tests/wog-conflux-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 16
+    },
     "id-length": {
       "count": 125
     },
@@ -6857,31 +7953,49 @@
     }
   },
   "work/browser-tests/wog-conflux355-preemptive-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-conversion-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 22
     }
   },
   "work/browser-tests/wog-creature-cost-alias-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/wog-creature-prices-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 27
     }
   },
   "work/browser-tests/wog-crystal-indirect-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-crystal-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     },
@@ -6890,41 +8004,65 @@
     }
   },
   "work/browser-tests/wog-duplicate-green174-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-dwelling185-314-wallshot-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-dwelling185-extra-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 48
     }
   },
   "work/browser-tests/wog-dwelling185-fear-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 48
     }
   },
   "work/browser-tests/wog-dwelling185-mutations-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 48
     }
   },
   "work/browser-tests/wog-dwelling185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-dwelling185-xp17-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
   },
   "work/browser-tests/wog-eighth-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 43
+    },
     "id-length": {
       "count": 246
     },
@@ -6933,11 +8071,17 @@
     }
   },
   "work/browser-tests/wog-emerald-leaf-additivity174-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-emerald-leaf-battle174-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
@@ -6968,6 +8112,9 @@
     }
   },
   "work/browser-tests/wog-era3-quick-scope-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 19
     }
@@ -6988,21 +8135,33 @@
     }
   },
   "work/browser-tests/wog-eye278-combined-extra-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-eye278-daily-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-eye278-map-init174-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-eye278-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 63
     },
@@ -7011,21 +8170,33 @@
     }
   },
   "work/browser-tests/wog-faerie-bank-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 70
     }
   },
   "work/browser-tests/wog-faerie-casting-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 64
     }
   },
   "work/browser-tests/wog-fangarm263-counter-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 33
     }
   },
   "work/browser-tests/wog-fangarm263-experience-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 37
     },
@@ -7034,11 +8205,22 @@
     }
   },
   "work/browser-tests/wog-fangarm263-level-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 33
     }
   },
+  "work/browser-tests/wog-final-advanced-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    }
+  },
   "work/browser-tests/wog-fortress-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 17
+    },
     "id-length": {
       "count": 119
     },
@@ -7057,6 +8239,9 @@
     }
   },
   "work/browser-tests/wog-henchmen-banner-block-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 5
     }
@@ -7072,11 +8257,17 @@
     }
   },
   "work/browser-tests/wog-henchmen-campaign-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 5
     }
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 13
+    },
     "id-length": {
       "count": 17
     },
@@ -7091,6 +8282,9 @@
     }
   },
   "work/browser-tests/wog-henchmen-prompt-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 3
     }
@@ -7101,6 +8295,9 @@
     }
   },
   "work/browser-tests/wog-henchmen-town-resurrection-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 1
     },
@@ -7109,31 +8306,49 @@
     }
   },
   "work/browser-tests/wog-horn266-casualty-xp-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 49
     }
   },
   "work/browser-tests/wog-horn266-events-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 40
     }
   },
   "work/browser-tests/wog-horn266-health-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 31
     }
   },
   "work/browser-tests/wog-horn266-loss-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 34
     }
   },
   "work/browser-tests/wog-horn266-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/wog-horn266-persistence-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 79
     },
@@ -7142,6 +8357,9 @@
     }
   },
   "work/browser-tests/wog-hydra-queen259-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 32
     },
@@ -7150,13 +8368,24 @@
     }
   },
   "work/browser-tests/wog-income-ai-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 4
     }
   },
   "work/browser-tests/wog-interference-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 10
+    },
     "id-length": {
       "count": 70
+    }
+  },
+  "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
     }
   },
   "work/browser-tests/wog-map-army-growth-cases.mjs": {
@@ -7165,11 +8394,17 @@
     }
   },
   "work/browser-tests/wog-map-creature-native-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 21
     }
   },
   "work/browser-tests/wog-map-darkness-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 5
     },
@@ -7183,6 +8418,9 @@
     }
   },
   "work/browser-tests/wog-map-double-artifacts-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 7
     },
@@ -7191,11 +8429,17 @@
     }
   },
   "work/browser-tests/wog-map-double-artifacts-compatibility-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 3
     }
   },
   "work/browser-tests/wog-map-double-artifacts-failed-primary-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
@@ -7219,26 +8463,41 @@
     }
   },
   "work/browser-tests/wog-map-grails-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 20
     }
   },
   "work/browser-tests/wog-map-grounded-fliers-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 17
     }
   },
   "work/browser-tests/wog-map-inverted-speeds-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 10
     }
   },
   "work/browser-tests/wog-map-level-artifact-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 33
     }
   },
   "work/browser-tests/wog-map-level-artifact-visit-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 8
     }
@@ -7254,21 +8513,33 @@
     }
   },
   "work/browser-tests/wog-mass-hypnotize253-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 36
     }
   },
   "work/browser-tests/wog-mithril-ai-native-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 3
     }
   },
   "work/browser-tests/wog-mithril-banks-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 55
     }
   },
   "work/browser-tests/wog-mithril-classic-native-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 4
     },
@@ -7277,6 +8548,9 @@
     }
   },
   "work/browser-tests/wog-mithril-display-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 6
     }
@@ -7287,6 +8561,9 @@
     }
   },
   "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 21
+    },
     "id-length": {
       "count": 30
     },
@@ -7301,6 +8578,9 @@
     }
   },
   "work/browser-tests/wog-mithril-income-order-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 15
     }
@@ -7311,21 +8591,33 @@
     }
   },
   "work/browser-tests/wog-mithril-live-levels-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/wog-mithril-mine-tiles-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 12
     }
   },
   "work/browser-tests/wog-mithril-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 51
     }
   },
   "work/browser-tests/wog-mithril-options-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
@@ -7339,11 +8631,17 @@
     }
   },
   "work/browser-tests/wog-mithril-replacement-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 15
     }
   },
   "work/browser-tests/wog-mithril-site-tiles-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 21
     }
@@ -7354,6 +8652,9 @@
     }
   },
   "work/browser-tests/wog-mithril-university-native-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 5
     }
@@ -7364,41 +8665,65 @@
     }
   },
   "work/browser-tests/wog-oblivion-cache-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-oblivion-clone-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-oblivion-corpse-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-oblivion-geometry-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 56
     }
   },
   "work/browser-tests/wog-oblivion-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 34
     }
   },
   "work/browser-tests/wog-opening-duration-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 36
     }
   },
   "work/browser-tests/wog-opening-summons-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 38
     }
   },
   "work/browser-tests/wog-opponent-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 23
     }
@@ -7409,21 +8734,38 @@
     }
   },
   "work/browser-tests/wog-options-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 4
     }
   },
+  "work/browser-tests/wog-options-slow-repro.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    }
+  },
   "work/browser-tests/wog-options-stability-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 9
     }
   },
   "work/browser-tests/wog-options169-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 1
     }
   },
   "work/browser-tests/wog-options169-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 29
     },
@@ -7432,21 +8774,33 @@
     }
   },
   "work/browser-tests/wog-orb-chaos238-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 26
     }
   },
   "work/browser-tests/wog-original-retaliation157-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
     "id-length": {
       "count": 41
     }
   },
   "work/browser-tests/wog-phylactery-summons-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 18
     }
   },
   "work/browser-tests/wog-primal-faerie-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 12
+    },
     "id-length": {
       "count": 75
     },
@@ -7455,11 +8809,17 @@
     }
   },
   "work/browser-tests/wog-primordial-clone-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-primordial-combat-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 50
     },
@@ -7468,6 +8828,9 @@
     }
   },
   "work/browser-tests/wog-primordial-defend-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 49
     },
@@ -7476,16 +8839,25 @@
     }
   },
   "work/browser-tests/wog-primordial-production-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-primordial-profiles-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-primordial-r0-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 46
     },
@@ -7494,41 +8866,65 @@
     }
   },
   "work/browser-tests/wog-primordial-shields-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-primordial-turn-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-primordial-wall-guards-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-primordial-wall-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-primordial-wall-retaliation-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-registry-save-compatibility-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-replacements185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 43
     }
   },
   "work/browser-tests/wog-rogue-ambush-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 19
     },
@@ -7537,21 +8933,33 @@
     }
   },
   "work/browser-tests/wog-seminarium-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 53
     }
   },
   "work/browser-tests/wog-silence-cape-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 36
     }
   },
   "work/browser-tests/wog-six-banks185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 64
     }
   },
   "work/browser-tests/wog-sorceress316-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 46
     }
@@ -7567,6 +8975,9 @@
     }
   },
   "work/browser-tests/wog-source-artifact-native-assembly-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 1
+    },
     "id-length": {
       "count": 4
     }
@@ -7577,31 +8988,49 @@
     }
   },
   "work/browser-tests/wog-source-defend-ice347-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 44
     }
   },
   "work/browser-tests/wog-source-defend-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 45
     }
   },
   "work/browser-tests/wog-source-progression-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 23
     }
   },
   "work/browser-tests/wog-specialist-layout-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/wog-stock-banks185-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 8
+    },
     "id-length": {
       "count": 63
     }
   },
   "work/browser-tests/wog-stronghold-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 7
+    },
     "id-length": {
       "count": 73
     },
@@ -7610,46 +9039,73 @@
     }
   },
   "work/browser-tests/wog-summon-terrain-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 33
     }
   },
   "work/browser-tests/wog-templars-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 2
+    },
     "id-length": {
       "count": 24
     }
   },
   "work/browser-tests/wog-temporary-battle-army-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 8
     }
   },
   "work/browser-tests/wog-town-banner-cases.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 3
+    },
     "id-length": {
       "count": 14
     }
   },
   "work/browser-tests/wog-town-defender-script-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/wog-utility-artifacts-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 12
+    },
     "id-length": {
       "count": 38
     }
   },
   "work/browser-tests/wog-wayfarer260-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 9
+    },
     "id-length": {
       "count": 39
     }
   },
   "work/browser-tests/wog-whirlpool-exit-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 4
+    },
     "id-length": {
       "count": 49
     }
   },
   "work/browser-tests/wog-xp-active-power-native-e2e.mjs": {
+    "goonk/no-fixed-test-wait": {
+      "count": 6
+    },
     "id-length": {
       "count": 47
     }

@@ -7,7 +7,10 @@ import {
   newNativeVisibilityRules,
   newTimerDiagnostics,
   repository,
-  timerRule,
+  fixedWaitRule,
+  initialFixedWaitDebt,
+  isFixedWaitRuleNew,
+  timerRules,
 } from './git-quality.mjs'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
@@ -15,21 +18,29 @@ const staged = JSON.parse(git(['show', ':' + suppressionsPath]))
 const previous = JSON.parse(git(['show', 'HEAD:' + suppressionsPath]))
 const newVisibilityRules = newNativeVisibilityRules('HEAD', true)
 
-for (const [file, rules] of Object.entries(staged)) {
-  for (const [rule, { count }] of Object.entries(rules)) {
-    if (newVisibilityRules.has(rule)) continue
-    if (count > (previous[file]?.[rule]?.count ?? 0)) {
-      throw new Error(`New lint suppression: ${file} (${rule})`)
-    }
-  }
-}
-
 const eslint = new ESLint({
   cwd: repository,
   overrideConfigFile: fileURLToPath(
     new URL('./eslint.config.mjs', import.meta.url),
   ),
 })
+
+const fixedWaitRuleIsNew = isFixedWaitRuleNew('HEAD')
+
+for (const [file, rules] of Object.entries(staged)) {
+  for (const [rule, { count }] of Object.entries(rules)) {
+    if (newVisibilityRules.has(rule)) continue
+    if (
+      rule === fixedWaitRule &&
+      fixedWaitRuleIsNew &&
+      count <= (await initialFixedWaitDebt(eslint, file, 'HEAD'))
+    )
+      continue
+    if (count > (previous[file]?.[rule]?.count ?? 0)) {
+      throw new Error(`New lint suppression: ${file} (${rule})`)
+    }
+  }
+}
 
 for (const file of changedSources(['--cached']).filter((path) =>
   lintable.test(path),
@@ -42,8 +53,15 @@ for (const file of changedSources(['--cached']).filter((path) =>
   for (const [rule, messages] of diagnostics) {
     let rejected = messages
     if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) {
-      if (rule !== timerRule) continue
-      rejected = await newTimerDiagnostics(eslint, file, messages, 'HEAD', true)
+      if (!timerRules.includes(rule)) continue
+      rejected = await newTimerDiagnostics(
+        eslint,
+        file,
+        messages,
+        'HEAD',
+        true,
+        rule,
+      )
     }
     for (const { line, column, message } of rejected) {
       console.error(

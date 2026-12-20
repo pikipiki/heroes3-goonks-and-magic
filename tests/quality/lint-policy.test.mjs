@@ -134,3 +134,36 @@ it('allows event handlers, abort signals and explanatory text about timers', asy
     response.addEventListener('loadend', handler, {once: true});
   `)).resolves.toEqual([]);
 });
+
+it.each([
+  'await page.waitForTimeout(500);',
+  'await page["wait" + "ForTimeout"](500);',
+  'const {waitForTimeout: pause} = page; await pause(500);',
+  'await new Promise(resolve => setTimeout(resolve, 100));',
+  'import {setTimeout as sleep} from "node:timers/promises";',
+  'await wait(100);',
+  'const duration = 200; await sleep(duration);',
+  'await helper["delay"](100);',
+])('rejects fixed waits in test code: %s', async (source) => {
+  for (const filePath of ['tests/probe.mjs', 'work/browser-tests/probe.ts']) {
+    const [report] = await eslint.lintText(source, {filePath});
+    expect(report.messages.map(message => message.ruleId)).toEqual(['goonk/no-fixed-test-wait']);
+  }
+});
+
+it('allows observable readiness, asynchronous completion and bounded deadlines', async () => {
+  const source = `
+    await button.click();
+    await page.waitForFunction(() => ready, null, {timeout: 5000});
+    await wait(() => ready);
+    await locator.waitFor({state: 'visible', timeout: 5000});
+    await page.waitForResponse(response => response.ok());
+    await expect(locator).toBeVisible();
+    await vi.advanceTimersByTimeAsync(500);
+    const deadline = AbortSignal.timeout(1000);
+  `;
+  for (const filePath of ['tests/probe.mjs', 'work/browser-tests/probe.ts']) {
+    const [report] = await eslint.lintText(source, {filePath});
+    expect(report.messages).toEqual([]);
+  }
+});

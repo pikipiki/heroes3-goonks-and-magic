@@ -121,6 +121,8 @@ La règle vise le code applicatif du dépôt, pas les internals installés de Re
 
 Le [lot P01-08](lots/P01-08.md) applique aussi `goonk/no-set-timeout` aux sources et scripts du jeu. ESLint bloque les nouveaux usages de `setTimeout`, avec une référence initiale des occurrences héritées destinée à décroître. Une transition de jeu doit s’appuyer sur l’événement ou l’état qui l’autorise. Les échéances et reprises réseau existantes demandent des tests avant modification.
 
+La règle `goonk/no-fixed-test-wait` couvre `tests` et `work/browser-tests`, JS et TS. Interdire les pauses arbitraires entre actions ; attendre un état observable, la résolution de la promesse, un événement de fin ou une assertion réessayée. Les timeouts de sécurité et horloges simulées restent autorisés. Le cliquet bloque les nouveaux diagnostics même à nombre constant, sur les lignes modifiées. La dette historique est à réduire par lots vérifiés à distance.
+
 Préférer valeurs dérivées pendant le rendu, gestionnaires d’événements, composants contrôlés, réinitialisation d’identité par `key`, refs avec cycle de nettoyage explicite et `useSyncExternalStore` pour les sources externes. Ni le corps du rendu ni `useMemo` ne doivent recevoir les effets déplacés. Les souscriptions doivent être libérées, y compris lors des remontages et changements de paramètres.
 
 Le lecteur `MediaViewer` remonte maintenant la source avec une clé React. Les tests navigateur vérifient l’état de lecture et les erreurs par source avec le réglage de son conservé. Les `useLayoutEffect` des adaptateurs sont à examiner individuellement. « Pas de useEffect » est la règle du propriétaire.
