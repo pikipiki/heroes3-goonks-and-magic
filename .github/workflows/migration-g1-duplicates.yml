@@ -1,0 +1,28 @@
+name: Validate generic visual duplicate analysis with synthetic fixtures
+on:
+  push:
+    branches: [quality/g1-duplicates-20261220]
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Require 100 percent actual duplicate-analysis coverage
+        run: |
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/visual-duplicates-contract.test.mjs --coverage.enabled --coverage.include=tests/quality/visual/duplicates.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/workspace" --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/workspace/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: workspace-coverage
+          path: ${{ runner.temp }}/workspace/
+          if-no-files-found: warn
