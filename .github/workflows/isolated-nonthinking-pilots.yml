@@ -1,0 +1,131 @@
+name: Isolated non-thinking real-module probe
+on:
+  push:
+    branches: ['benchmark/api-20261220']
+    paths: ['.github/workflows/isolated-nonthinking-pilots.yml']
+permissions: {}
+jobs:
+  pilots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install pinned dependencies without API credentials
+        run: |
+          echo '{"type":"module","private":true}' > package.json
+          npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3 react@19.3.1 react-dom@19.3.1 @types/react@19.3.3 @types/node@22.19.1 @mui/material@9.5.0 @emotion/react@11.14.0 @emotion/styled@11.14.1 jsdom@28.1.0
+      - name: Verify source hashes and baseline fixtures without API credentials
+        run: |
+          python3 <<'PYTHON_BASELINE'
+          import hashlib, json, os, pathlib, shutil, urllib.request, subprocess
+          root=pathlib.Path.cwd()
+          base="https://raw.githubusercontent.com/pikipiki/heroes3-goonks-and-magic/306805638d4ee0fcfe2ab24f0b46d51b16747c75/"
+          manifest={'web/touch-geometry.mjs': '1ed461051c2e9516e49a61a0d371e0dc1e24d2f4e2cfe21384acd78d82699fcd', 'tests/touch-geometry.test.mjs': '7cbcb01b158b8b3ea97fa348e0ddf1a338d4c26857acba8a04d19c7762084b71', 'src/ui/fitted-text.jsx': '3a6469160fe07d194b680a26b32db7d8e552b064008bff407ad4f4ca403e7942', 'scripts/verify-asset-transports.mjs': '467ca7a95fac8b5dd33503437b8e99cef88c735e4f95851a8eba99deafa47f0d', 'tests/verify-asset-transports.test.mjs': 'a6478061bad5c4e6487c2f772956daeba679e2b4a5f9c9bc78c3117b7e46c749', 'scripts/assets.mjs': '0616e18f36f36973c998c07b325a4720f73448126ec39f1205beba915de5b000'}
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=30) as r: body=r.read()
+              assert hashlib.sha256(body).hexdigest()==manifest[path],path+" SHA mismatch"
+              return body.decode()
+          out=root/"pilot-output";out.mkdir(exist_ok=True)
+          tasks={
+           "pointer":("web/touch-geometry.mjs","tests/touch-geometry.test.mjs","../web/touch-geometry.mjs","solution.mts","mjs"),
+           "react":("src/ui/fitted-text.jsx",None,None,"solution.tsx","jsx"),
+           "transport":("scripts/verify-asset-transports.mjs","tests/verify-asset-transports.test.mjs","../scripts/verify-asset-transports.mjs","solution.mts","mjs"),
+          }
+          for name,(source,test,old,solution,ext) in tasks.items():
+              folder=out/("baseline-"+name);folder.mkdir()
+              content=get(source)
+              (folder/("source."+ext)).write_text(content)
+              if name=="react":
+                  (folder/"components.mjs").write_text('export { Typography } from "@mui/material";\n')
+                  (folder/"components.d.mts").write_text('export { Typography } from "@mui/material";\n')
+                  (folder/"test.mjs").write_text('import test from \'node:test\';\nimport assert from \'node:assert/strict\';\nimport { JSDOM } from \'jsdom\';\nconst dom=new JSDOM(\'<div id="root"></div>\',{url:\'https://example.test\'});\nglobalThis.window=dom.window;globalThis.document=dom.window.document;\nglobalThis.IS_REACT_ACT_ENVIRONMENT=true;\nfor(const name of [\'HTMLElement\',\'Element\',\'Node\',\'Document\',\'MutationObserver\',\'getComputedStyle\'])globalThis[name]=typeof dom.window[name]===\'function\' && name===\'getComputedStyle\'?dom.window[name].bind(dom.window):dom.window[name];\nconst {createElement,act}=await import(\'react\');\nconst {createRoot}=await import(\'react-dom/client\');\nconst {FittedText}=await import(\'./solution.mjs\');\nconst {ThemeProvider,createTheme}=await import(\'@mui/material/styles\');\nconst {CacheProvider}=await import(\'@emotion/react\');\nconst {default:createCache}=await import(\'@emotion/cache\');\nconst theme=createTheme();const cache=createCache({key:\'pilot\',container:document.head});\nconst render=(child)=>createElement(CacheProvider,{value:cache},createElement(ThemeProvider,{theme},child));\ntest(\'overflow uses observer, handles fallback and disconnects\',async()=>{\n let callback,disconnects=0,removed=0;\n globalThis.ResizeObserver=class {constructor(fn){callback=fn}observe(){}disconnect(){disconnects++}};\n const root=createRoot(document.querySelector(\'#root\'));\n await act(async()=>root.render(render(createElement(FittedText,{maxFont:14,minFont:8},\'Long text\'))));\n const span=document.querySelector(\'span\');let width=80;\n Object.defineProperty(span,\'clientWidth\',{get:()=>width,configurable:true});\n Object.defineProperty(span,\'scrollWidth\',{get:()=>160,configurable:true});\n await act(async()=>{width=60;callback();callback()});\n assert.equal(span.textContent,\'Long text\');\n assert.match(span.className,/MuiTypography/);\n delete globalThis.ResizeObserver;\n const remove=window.removeEventListener.bind(window);\n window.removeEventListener=(name,fn,...args)=>{if(name===\'resize\')removed++;return remove(name,fn,...args)};\n await act(async()=>root.render(render(createElement(FittedText,{maxFont:12},\'Fallback\'))));\n assert.equal(disconnects,1);\n await act(async()=>{width=50;window.dispatchEvent(new window.Event(\'resize\'))});\n assert.equal(document.querySelector(\'span\').textContent,\'Fallback\');\n await act(async()=>root.unmount());\n assert.ok(removed>=1);\n dom.window.close();\n});\n')
+                  # JSX baseline: transpile without changing behavior or types.
+                  subprocess.run(["node","-e","const ts=require('typescript'), fs=require('fs');const p=process.argv[1];fs.writeFileSync(p+'/solution.mjs',ts.transpileModule(fs.readFileSync(p+'/source.jsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText)",str(folder)],check=True)
+              else:
+                  (folder/"solution.mjs").write_text(content)
+                  (folder/"test.mjs").write_text(get(test).replace(old,"./solution.mjs"))
+                  if name=="transport":
+                      assert "export const CHUNK_SIZE=4*1024*1024;" in get("scripts/assets.mjs")
+                      (folder/"assets.mjs").write_text("export const CHUNK_SIZE=4*1024*1024;\n")
+                      (folder/"assets.d.mts").write_text("export const CHUNK_SIZE: number;\n")
+              result=subprocess.run(["node","--test",str(folder/"test.mjs")],cwd=root,capture_output=True,text=True,timeout=40)
+              print("BASELINE",name,result.returncode,result.stdout[-4000:],result.stderr[-2000:],flush=True)
+              assert result.returncode==0,"Baseline failed: "+name
+          PYTHON_BASELINE
+      - name: Run bounded direct API pilot sessions
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 <<'PYTHON_PILOT'
+          import concurrent.futures, json, os, pathlib, re, time, urllib.request, urllib.error, datetime, shutil
+          root=pathlib.Path.cwd();out=root/"pilot-output";secret=os.environ["DEEPSEEK_API_KEY"]
+          cases=[("pointer","mjs","mts","Preserve viewport and pointer semantics with structural browser fixture inputs; exact public exports. Rect dimensions can be missing on structural fixtures; optional ownerDocument and defaultView; event detail may be zero."),
+          ("react","jsx","tsx","Preserve generic React MUI Typography props, ref, ResizeObserver and fallback cleanup. components.d.mts reexports MUI Typography. Use TypographyProps and appropriate ref / sx typing."),
+          ("transport","mjs","mts","Preserve Node file integrity, offset/size validation, LRU descriptor limit, errors and finally cleanup. assets.d.mts declares CHUNK_SIZE number. Use typed file/chunk interfaces with optional url/packOffset/packSize.")]
+          def run(effort,case):
+              name,source_ext,out_ext,contract=case
+              directory=out/(effort+"-"+name)
+              shutil.copytree(out/("baseline-"+name),directory,ignore=shutil.ignore_patterns("solution.mjs","test.mjs"))
+              source=(directory/("source."+source_ext)).read_text()
+              dts="\n".join(f.read_text() for f in directory.glob("*.d.mts"))
+              prompt="Convert the exact source to strict TypeScript. "+contract+" No any, casts, non-null assertions, ts suppression, new comments, new useEffect or timers. Preserve JS behavior and public exports. Existing imports are available; target ES2022, NodeNext, React automatic JSX. Return only complete TypeScript source without prose or fences.\n"+dts+"\n"+source
+              payload=json.dumps({"model":"deepseek-flash","messages":[{"role":"user","content":prompt}],"thinking":{"type":"disabled"},"max_tokens":4096,"stream":False}).encode()
+              assert len(payload)<16000
+              start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat();r={"id":name,"effort":effort,"start":stamp}
+              try:
+                  req=urllib.request.Request("https://api.deepseek.com/chat/completions",payload,{"Authorization":"Bearer "+secret,"Content-Type":"application/json"})
+                  with urllib.request.urlopen(req,timeout=100) as response:data=json.load(response)
+                  u=data.get("usage",{});choice=data["choices"][0];hit=u.get("prompt_cache_hit_tokens",0);miss=u.get("prompt_cache_miss_tokens",u.get("prompt_tokens",0)-hit)
+                  r["usage"]={"calls":1,"prompt_cache_hit_tokens":hit,"prompt_cache_miss_tokens":miss,"completion_tokens":u.get("completion_tokens",0),"statuses":[200]}
+                  text=choice["message"].get("content") or ""
+                  text=re.sub(r"^\s*```(?:typescript|tsx|ts)?\s*\n|\n```\s*$","",text.strip())
+                  if text and choice.get("finish_reason")=="stop":(directory/("solution."+out_ext)).write_text(text)
+                  r["finish"]=choice.get("finish_reason")
+              except Exception as error:
+                  r["error"]=type(error).__name__;r["usage"]={"calls":1,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":0,"completion_tokens":0,"statuses":[]}
+              r["seconds"]=round(time.monotonic()-start,3)
+              print("DIRECT",json.dumps(r),flush=True);return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              specs=[(effort,case) for case in cases for effort in ("none",)]
+              results=[f.result() for f in [pool.submit(run,effort,case) for effort,case in specs]]
+          (out/"metrics.json").write_text(json.dumps(results))
+          PYTHON_PILOT
+      - name: Typecheck and validate without API credentials
+        run: |
+          node <<'NODE_VALIDATE'
+          const fs=require('node:fs');const path=require('node:path');const cp=require('node:child_process');const ts=require('typescript');
+          const root=process.cwd(),out=path.join(root,'pilot-output');
+          const results=JSON.parse(fs.readFileSync(path.join(out,'metrics.json'),'utf8'));
+          let total=0;
+          for(const item of results){
+           const dir=path.join(out,item.effort+'-'+item.id), ext=item.id==='react'?'tsx':'mts', f=path.join(dir,'solution.'+ext);
+           const u=item.usage;
+           const date=new Date(item.start);const h=date.getUTCHours();const peak=date.getUTCDay()>0&&date.getUTCDay()<6&&((h>=1&&h<4)||(h>=6&&h<10));
+           item.costUsd=(u.prompt_cache_hit_tokens*.003+u.prompt_cache_miss_tokens*.15+u.completion_tokens*.6)*(peak?2:1)/1e6;total+=item.costUsd;
+           if(!fs.existsSync(f)){item.result='missing';continue;}
+           const code=fs.readFileSync(f,'utf8');
+           const ast=ts.createSourceFile(f,code,ts.ScriptTarget.ES2022,true);
+           let forbidden=false;
+           function visit(n){if(n.kind===ts.SyntaxKind.AnyKeyword||ts.isAsExpression(n)||ts.isTypeAssertionExpression(n)||ts.isNonNullExpression(n))forbidden=true;ts.forEachChild(n,visit);}
+           visit(ast);
+           if(forbidden||/@ts-(ignore|nocheck|expect-error)|\bsetTimeout\s*\(|\buseEffect\s*\(/.test(code)){item.result='forbidden';continue;}
+           const options={strict:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext,jsx:ts.JsxEmit.ReactJSX,types:['node','react'],noEmit:true,skipLibCheck:true};
+           const program=ts.createProgram([f],options);const diagnostics=ts.getPreEmitDiagnostics(program);
+           if(diagnostics.length){item.result='typecheck';item.diagnostics=diagnostics.slice(0,6).map(d=>({code:d.code,message:ts.flattenDiagnosticMessageText(d.messageText,' ')}));continue;}
+           fs.copyFileSync(path.join(out,'baseline-'+item.id,'test.mjs'),path.join(dir,'test.mjs'));
+           fs.writeFileSync(path.join(dir,'solution.mjs'),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText);
+           const tested=cp.spawnSync(process.execPath,['--test',path.join(dir,'test.mjs')],{cwd:root,timeout:40000,maxBuffer:100000,env:{PATH:process.env.PATH,HOME:process.env.HOME}});
+           item.result=tested.status===0?'pass':'test-failure';item.testExcerpt=(tested.stdout?.toString()||'').slice(-650);
+          }
+          console.log('PILOTS_RESULT '+JSON.stringify({results,costUsd:total}));
+          fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({results,costUsd:total},null,2));
+          NODE_VALIDATE
+      - name: Save pilot metrics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: real-module-pilot-metrics
+          path: |
+            pilot-output/metrics.json
+            pilot-output/summary.json
+          retention-days: 7
+          if-no-files-found: warn
