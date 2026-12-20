@@ -43,3 +43,9 @@ Suggested ordering after report: (1) reconcile measured, fully covered modules w
 - Prototypes stdlib : claim unique (12 tests), store SQLite persistant sur stockage de confiance (14 tests), plan et contrôle des périmètres (9 tests), soit 35 tests synthétiques nouveaux en local en moins d’une seconde. Aucun appel réseau, aucun secret, aucune génération.
 - La branche `quality/harness-budget-20261220` est un candidat isolé, sans publication, qui ne lance que les tests Python du harness. Le workflow de contrôle/coverage de la branche précédente n’est pas relancé.
 - Les claims ne sont pas un contrôle financier global. Un stockage partagé réellement durable, une autorité de confiance et des limites de facturation vérifiées restent nécessaires. Le verrou de DeepSeek est inchangé. Le registre G1 est un brouillon non prêt à dispatcher : aucune preuve de couverture nouvelle n’y est revendiquée.
+
+## Qualification de budget partagé synthétique
+
+- GitHub GraphQL createCommitOnBranch avec expectedHeadOid et registre canonique append-only : 15 tests synthétiques nouveaux (concurrence, dérive, rejeu, limite et réponses ambiguës).
+- Workflow dédié, deux runners indépendants tentent chacun une réservation fictive de 60 unités sur un budget fictif de 100. Un seul accord et audit de solde 40 exigés. Aucune clé DeepSeek, aucune dépense réelle, aucun changement du main. Le dépôt étant public, pas de limites financières ou d’identifiants réels dans le registre.
+- Le registre synthétique ne constitue pas un plafond garanti de facturation. Une autorité d’approbation authentifiée, stockage/ref protégé contre réinitialisation et écritures non fiables, et preuve de borne fournisseur restent requis avant POST. Aucun changement de règles de protection du dépôt.

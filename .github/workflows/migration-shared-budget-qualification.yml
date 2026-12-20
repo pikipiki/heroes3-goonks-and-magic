@@ -1,0 +1,84 @@
+name: Qualify synthetic shared budget across runners
+on:
+  push:
+    branches: [quality/harness-shared-budget-20261220]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
+        working-directory: tools/migration-harness
+  init:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      genesis: ${{ steps.genesis.outputs.genesis }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: genesis
+        run: PYTHONDONTWRITEBYTECODE=1 python3 shared_budget_demo.py init
+        working-directory: tools/migration-harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+  claim_a:
+    needs: init
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      granted: ${{ steps.claim.outputs.granted }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: claim
+        run: PYTHONDONTWRITEBYTECODE=1 python3 shared_budget_demo.py a
+        working-directory: tools/migration-harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GENESIS_OID: ${{ needs.init.outputs.genesis }}
+  claim_b:
+    needs: init
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      granted: ${{ steps.claim.outputs.granted }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: claim
+        run: PYTHONDONTWRITEBYTECODE=1 python3 shared_budget_demo.py b
+        working-directory: tools/migration-harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GENESIS_OID: ${{ needs.init.outputs.genesis }}
+  audit:
+    needs: [init, claim_a, claim_b]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 shared_budget_demo.py audit
+        working-directory: tools/migration-harness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GENESIS_OID: ${{ needs.init.outputs.genesis }}
+          GRANTED_A: ${{ needs.claim_a.outputs.granted }}
+          GRANTED_B: ${{ needs.claim_b.outputs.granted }}
