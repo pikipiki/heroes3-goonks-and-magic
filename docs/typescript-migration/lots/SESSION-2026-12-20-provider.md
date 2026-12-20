@@ -65,3 +65,8 @@ Suggested ordering after report: (1) reconcile measured, fully covered modules w
 
 - CI 50655299023 verte, 277 modules sélectionnés vérifiés par rapport final composé, preuves indépendantes du même SHA. CLI 50655138935 vert, deux vrais CLI supplémentaires à intégrer, exception fonctions 0/0 exclusivement sur verify-coverage structurellement sans fonctions d’après AST. Corpus de 4 exacts, conservation de toutes preuves antérieures et non-cibles intactes, 15 tests d’intégration locaux en scratch, nouvelle requalification requise.
 - Qualification pnpm non acquise : deuxième échec WebKit différent, A/B ciblé [50655894164](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50655894164) lancé sans modification des tests. Pas de modification main ni suppression de contrôle.
+
+
+### Qualification indépendante du planificateur visuel générique
+- Base exacte : `d7a1050dfcb0ceff0f6bb06c86be72777f74bdff`. Candidat test uniquement ; fixtures synthétiques, lint/Prettier local vert, 5 tests en 543 ms.
+- Qualification distante isolée `quality/g1-visual-planner-20261221` à quatre seuils stricts ; pas de déploiement. Résultat à vérifier avant promotion.

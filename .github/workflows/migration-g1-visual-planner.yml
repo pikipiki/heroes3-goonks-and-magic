@@ -1,0 +1,42 @@
+name: Validate generic visual planner using a synthetic matrix and temporary metadata
+on:
+  push:
+    branches: [quality/g1-visual-planner-20261221]
+permissions:
+  contents: read
+jobs:
+  planner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Require strict lint and 100 percent actual planner coverage
+        shell: bash
+        run: |
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/visual-planner-contract.test.mjs
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/visual-planner-contract.test.mjs --coverage.enabled --coverage.include=tests/quality/visual/planner.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/planner" --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const file=resolve('tests/quality/visual/planner.mjs')
+          const dir=resolve(process.env.RUNNER_TEMP,'planner')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
+          if(Object.keys(raw).length!==1||!raw[file]||!summary[file]) throw Error('wrong coverage corpus')
+          const d=raw[file], s=summary[file], counts=[...Object.values(d.s),...Object.values(d.f),...Object.values(d.b).flat()]
+          if(!counts.length||counts.some(n=>!Number.isSafeInteger(n)||n<=0)) throw Error('invalid or incomplete actual coverage counters')
+          for(const m of ['lines','statements','functions','branches']) if(s[m].total===0||s[m].pct!==100||s[m].covered!==s[m].total) throw Error(`incomplete metric ${m}`)
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/planner/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: planner-coverage
+          path: ${{ runner.temp }}/planner/
+          if-no-files-found: warn
