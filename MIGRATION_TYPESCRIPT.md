@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 19 décembre 2026. Base du bilan `69f5ec1c`. [GitHub Pages 50495140305](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50495140305) réussi, six suites et déploiement, empreintes publiques vérifiées par la CI |
+| Mise à jour | 21 décembre 2026. Candidat qualité isolé, sans déploiement. Base de qualification G1 `d7a1050dfcb0ceff0f6bb06c86be72777f74bdff`. |
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Lire les preuves G0, couverture élargie, connectivité fournisseur et pnpm; compléter contrôleur imports et qualification budget sans conversion P02. |
-| Dernier relais | [Qualification continue du périmètre et du transport](docs/typescript-migration/lots/SESSION-2026-12-20-provider.md) |
+| Prochaine action | Vérifier le candidat cumulatif G1 298 sur son propre SHA distant, puis traiter les 32 modules restant hors sélection si succès. Qualification pnpm séparée. Aucune conversion P02. |
+| Dernier relais | [Candidat cumulatif G1 298](docs/typescript-migration/lots/G1-cumulative-298-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |
+| Preuve de couverture | [CI cumulative G1 295](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50686644328) réussie sur `d7a1050dfcb0ceff0f6bb06c86be72777f74bdff`; 295 sur 330 modules requis. Les trois preuves isolées suivantes sont vertes, intégration 298 à qualifier. G1 demeure ouverte. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

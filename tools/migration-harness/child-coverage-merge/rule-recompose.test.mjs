@@ -59,7 +59,7 @@ before(async()=>{
   globalHash=hashFile(join(globalDirectory,'coverage-final.json'));ruleHash=hashFile(join(ruleDirectory,'coverage-final.json'))
 })
 
-test('replaces precisely sixteen actual isolated objects, preserves CLI and non-target negative, reports gate ineligible',()=>{
+test('replaces precisely nineteen actual isolated objects, preserves CLI and non-target negative, reports gate ineligible',()=>{
   finalDir=join(work,'rules-recomposed');const proof=recomposeRules(root,globalDirectory,ruleDirectory,finalDir)
   assert.equal(proof.sha,sha);assert.equal(proof.nonTargetFilesVerified,8);assert.equal(proof.gateEligible,false)
   const actual=readJson(join(finalDir,'coverage-final.json')),summary=readJson(join(finalDir,'coverage-summary.json'))
@@ -79,7 +79,7 @@ test('refuses map drift and extra isolated coverage path despite valid raw hash'
   const incompatible=boundBadRule('incompatible',data=>{data[join(root,RULE_TARGETS[0])].statementMap['0'].start.line+=1})
   assert.throws(()=>recomposeRules(root,globalDirectory,incompatible,join(work,'map-out')),/isolated map differs/)
   const extra=boundBadRule('extra',data=>{data[join(root,other)]=globalOriginal[join(root,other)]})
-  assert.throws(()=>recomposeRules(root,globalDirectory,extra,join(work,'extra-out')),/fixed sixteen targets/)
+  assert.throws(()=>recomposeRules(root,globalDirectory,extra,join(work,'extra-out')),/fixed nineteen targets/)
 })
 test('refuses changed raw report, qualification SHA and upstream CLI proof',()=>{
   const path=join(ruleDirectory,'coverage-final.json'),before=readFileSync(path);writeFileSync(path,JSON.stringify({...isolatedOriginal,unknown:{}}));try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'tampered-raw')),/SHA-256 mismatch/)}finally{writeFileSync(path,before)}
