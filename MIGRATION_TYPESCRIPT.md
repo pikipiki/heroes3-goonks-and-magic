@@ -114,3 +114,5 @@ Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sa
 Deux lots techniques A/B : contrat de nullabilité et typage précis, effort automatique sans raisonnement → Low → High uniquement sur diagnostic statique. Aucun Max, aucune conversion de production. Voir le [relais des pilotes](docs/typescript-migration/lots/SESSION-2026-12-20-pilotes-distants.md).
 
 Premier lancement adaptatif : installation npm échouée avant appel API ; reprise avec dépendances déjà qualifiées et adaptation Node des assertions Vitest.
+
+Pilotes adaptatifs A/B acceptés en environnement isolé ; B est à requalifier après correction de la liste d’imports de types autorisés, sans augmenter l’effort sur une erreur du validateur.
