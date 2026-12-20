@@ -1,0 +1,69 @@
+name: Evaluate isolated flat instrumentation with exact diagnostic lock
+on:
+  push:
+    branches: [quality/g1-istanbul-flat-20261220]
+permissions:
+  contents: read
+jobs:
+  instrument:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize isolated pinned official Vitest instrumentation lock without scripts
+        run: |
+          cp tests/quality/package-lock.json "$RUNNER_TEMP/previous-lock.json"
+          npm --prefix tests/quality install --package-lock-only --ignore-scripts --save-dev --save-exact @vitest/coverage-istanbul@5.0.5
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          const before=JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/previous-lock.json`,'utf8')).packages
+          const current=JSON.parse(readFileSync('tests/quality/package-lock.json','utf8')).packages
+          for(const [path,pkg] of Object.entries(before)) {
+            if(!path)continue
+            assert.ok(current[path],`Existing dependency removed: ${path}`)
+            for(const key of ['version','resolved','integrity']) assert.equal(current[path][key],pkg[key],`Existing dependency changed: ${path} ${key}`)
+          }
+          assert.equal(current['node_modules/@vitest/coverage-istanbul'].version,'5.0.5')
+          for(const [path,pkg] of Object.entries(current)) if(path&&!before[path]) {
+            assert.ok(pkg.integrity?.startsWith('sha512-'),`Unexpected integrity: ${path}`)
+            assert.ok(pkg.resolved?.startsWith('https://registry.npmjs.org/'),`Unexpected registry: ${path}`)
+          }
+          JS
+          echo "3c2cdf1fb69e19143d9c6930cc6f54584afaa2d6d94168d73f7bcc4cc85a0f5f  tests/quality/package-lock.json" | sha256sum --check
+          npm ci --prefix tests/quality --ignore-scripts
+      - name: Verify genuine nonempty isolated instrumentation
+        run: |
+          cat > tests/quality/g1-istanbul.scratch.config.mjs <<'JS'
+          import { defineConfig } from 'vitest/config'
+          import { fileURLToPath } from 'node:url'
+          export default defineConfig({ root:fileURLToPath(new URL('../..',import.meta.url)), test:{include:['tests/quality/direct-lint-exports.test.mjs','tests/quality/storybook-runner-contract.test.mjs'],coverage:{provider:'istanbul',exclude:['**/*.test.mjs']}} })
+          JS
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/g1-istanbul.scratch.config.mjs --maxWorkers=1 tests/quality/direct-lint-exports.test.mjs tests/quality/storybook-runner-contract.test.mjs --coverage.enabled --coverage.provider=istanbul --coverage.include=tests/quality/no-set-timeout.mjs --coverage.include=tests/quality/no-use-effect.mjs --coverage.include=tests/quality/vitest.storybook.config.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/instrument" --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import {resolve} from 'node:path'
+          const summary=JSON.parse(readFileSync(resolve(process.env.RUNNER_TEMP,'instrument/coverage-summary.json'),'utf8'))
+          for(const file of ['tests/quality/no-set-timeout.mjs','tests/quality/no-use-effect.mjs','tests/quality/vitest.storybook.config.mjs']) {
+            const item=summary[resolve(file)];if(!item) throw Error(`Missing ${file}`)
+            for(const metric of ['lines','statements','functions','branches']) {
+              const result=item[metric]
+              if(!result || (['lines','statements'].includes(metric)&&result.total===0) || result.covered!==result.total || result.pct!==100) throw Error(`Incomplete ${file} ${metric}`)
+            }
+          }
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/instrument/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-istanbul-provider-diagnostic
+          path: |
+            ${{ runner.temp }}/instrument/**
+            tests/quality/package.json
+            tests/quality/package-lock.json
+          if-no-files-found: warn
