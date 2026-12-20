@@ -1,0 +1,5 @@
+# Synthetic child process coverage proof (not a G1 gate)
+
+The fixture combines actual Vitest V8 coverage and actual `NODE_V8_COVERAGE` from a spawned Node process. The converter uses the installed pinned versions from the quality toolchain, and compares exact statement, function and branch maps before merging via Istanbul. Source and raw-report hashes are captured; mismatched maps and negative counters reject. The synthetic fixture reaches 100% in the merged report, but neither partial report has full branch coverage.
+
+For remote qualification, copy these three `.mjs` files to a fresh temporary directory, link the already installed pinned `tests/quality/node_modules` into it, and run `node prove.mjs` there. Do not run a full build on the Mac. This is not integrated into the gate: actual CLI execution manifests and exact per-source mapping must be verified; no merge for incompatible transformed files. No fake counters, no rule exclusions, no new threshold policy. See PROOF.json for the local synthetic run.
