@@ -9,13 +9,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
       - name: Install pinned dependencies without API credentials
         run: |
           echo '{"type":"module","private":true}' > package.json
-          npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3 react@19.3.1 react-dom@19.3.1 @types/react@19.3.3 @types/node@22.19.1 @mui/material@9.5.0 @emotion/react@11.14.0 @emotion/styled@11.14.1 jsdom@28.1.0 vitest@5.0.5
+          npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3 react@19.3.1 react-dom@19.3.1 @types/react@19.3.3 @types/node@22.19.1 @mui/material@9.5.0 @emotion/react@11.14.0 @emotion/styled@11.14.1 jsdom@28.1.0
       - name: Verify source hashes and baseline fixtures without API credentials
         run: |
           python3 <<'PYTHON_BASELINE'
@@ -56,8 +53,11 @@ jobs:
               print("BASELINE",name,result.returncode,result.stdout[-4000:],result.stderr[-2000:],flush=True)
               assert result.returncode==0,"Baseline failed: "+name
               if name=="pointer":
-                  (folder/"quality.test.mjs").write_text(get("tests/quality/touch-geometry.test.mjs").replace("../../web/touch-geometry.mjs","./solution.mjs"))
-                  quality=subprocess.run(["node","node_modules/vitest/vitest.mjs","run","--maxWorkers=1",str(folder/"quality.test.mjs")],cwd=root,capture_output=True,text=True,timeout=60)
+                  adapter="import { describe, test } from 'node:test'; import assert from 'node:assert/strict'; const it=Object.assign((name,fn)=>test(name,fn),{each:rows=>(name,fn)=>rows.forEach((row,index)=>test(name+' / '+index,()=>fn(...(Array.isArray(row)?row:[row]))))}); const expect=actual=>({toEqual:expected=>assert.deepEqual(actual,expected),toBe:expected=>assert.equal(actual,expected),toBeNull:()=>assert.equal(actual,null)});"
+                  original=get("tests/quality/touch-geometry.test.mjs")
+                  assert original.count("import {describe, expect, it} from 'vitest';")==1
+                  (folder/"quality.test.mjs").write_text(original.replace("import {describe, expect, it} from 'vitest';",adapter).replace("../../web/touch-geometry.mjs","./solution.mjs"))
+                  quality=subprocess.run(["node","--test",str(folder/"quality.test.mjs")],cwd=root,capture_output=True,text=True,timeout=60)
                   print("BASELINE_QUALITY",quality.returncode,quality.stdout[-1500:],quality.stderr[-1000:],flush=True)
                   assert quality.returncode==0,"Pointer quality baseline failed"
           PYTHON_BASELINE
@@ -158,7 +158,7 @@ jobs:
            item.result=tested.status===0?'pass':'test-failure';item.testExcerpt=(tested.stdout?.toString()||'').slice(-650);
            if(item.id==='pointer'&&item.result==='pass'){
              fs.copyFileSync(path.join(out,'baseline-pointer','quality.test.mjs'),path.join(dir,'quality.test.mjs'));
-             const quality=cp.spawnSync(process.execPath,['node_modules/vitest/vitest.mjs','run','--maxWorkers=1',path.join(dir,'quality.test.mjs')],{cwd:root,timeout:60000,maxBuffer:100000,env:{PATH:process.env.PATH,HOME:process.env.HOME}});
+             const quality=cp.spawnSync(process.execPath,['--test',path.join(dir,'quality.test.mjs')],{cwd:root,timeout:60000,maxBuffer:100000,env:{PATH:process.env.PATH,HOME:process.env.HOME}});
              item.qualityExcerpt=(quality.stdout?.toString()||'').slice(-1000);if(quality.status!==0)item.result='quality-failure';
            }
           }

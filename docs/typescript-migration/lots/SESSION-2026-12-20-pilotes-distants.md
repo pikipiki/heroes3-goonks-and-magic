@@ -97,3 +97,5 @@ Graphify consulté pour les choix de modules, puis lecture ciblée des trois sou
 ## Relance adaptative préparée
 
 Workflow isolé `isolated-adaptive-pilots.yml`, deux requêtes simultanées maximum, trois tentatives au plus par lot, plafonds 4096/12288/16384 tokens. Arrêt sur réponse incomplète ou panne API ; augmentation seulement sur diagnostic du compilateur ou construction interdite. Compilation statique sans exécution pendant les appels, tests isolés après retrait du secret. A reprend les quatre tests Node et les tests Vitest de géométrie originaux ; B garde la fixture MUI/JSDOM isolée. C non répété. Aucun travail lourd local, aucune intégration main/P02.
+
+Le [run 50638924404](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638924404) échoue à npm (edgesOut), zéro appel API. Réutiliser les dépendances déjà qualifiées et adapter les assertions du test Vitest de géométrie à Node test sans toucher aux cas ni au code produit.
