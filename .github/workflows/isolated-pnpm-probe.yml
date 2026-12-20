@@ -19,7 +19,7 @@ jobs:
           import json, pathlib, hashlib, subprocess, time, urllib.request
           root=pathlib.Path.cwd(); out=root/'pnpm-probe';out.mkdir()
           base='https://raw.githubusercontent.com/pikipiki/heroes3-goonks-and-magic/e04a46e8b5d590566922052f26256538948a45c0/'
-          cases=[('root',''),('quality','tests/quality/'),('browser','work/browser-tests/')]
+          cases=[('quality','tests/quality/')]
           results=[]
           for name,prefix in cases:
               folder=out/name;folder.mkdir()
@@ -28,7 +28,8 @@ jobs:
                   (folder/namefile).write_bytes(content)
               manifest=json.loads((folder/'package.json').read_text()); old=json.loads((folder/'package-lock.json').read_text())
               manifest['packageManager']='pnpm@12.3.4';(folder/'package.json').write_text(json.dumps(manifest,indent=2)+'\n')
-              (folder/'pnpm-workspace.yaml').write_text('nodeLinker: hoisted\npackages: []\n')
+              config='nodeLinker: hoisted\npackages: []\noverrides:\n  "test-exclude>glob": "15.0.5"\n  "test-exclude>minimatch": "11.0.13"\n  "@joshwooding/vite-plugin-react-docgen-typescript>glob": "15.0.5"\n  "eslint@10.16.0>minimatch": "11.0.10"\n  "@eslint/config-array@0.23.7>minimatch": "11.0.10"\n'
+              (folder/'pnpm-workspace.yaml').write_text(config)
               # No dependency lifecycle scripts during initial qualification.
               commands=[['pnpm','import'],['pnpm','install','--frozen-lockfile','--ignore-scripts']]
               record={'root':name,'stages':[]};results.append(record)
@@ -49,10 +50,17 @@ jobs:
                       current=json.loads(installed.read_text()).get('version') if installed.exists() else None
                       if original!=current:diff.append({'dependency':dep,'npm':original,'pnpm':current})
                   record['directDependencies']=len(expected);record['versionDifferences']=diff
+                  ruby='require "json";require "yaml";require "set"; old=JSON.parse(File.read("package-lock.json"))["packages"].map{|k,v| next if k.empty? || !v["version"]; [k.split("node_modules/").last,v["version"]]}.compact.to_set; new=YAML.load_stream(File.read("pnpm-lock.yaml")).last["packages"].keys.map{|k| m=k.match(/\\A(.+)@([^@]+)\\z/); m&&[m[1],m[2]]}.compact.to_set; puts JSON.generate({oldCount:old.size,newCount:new.size,added:(new-old).to_a.sort,missing:(old-new).to_a.sort})'
+                  comparison=subprocess.run(['ruby','-e',ruby],cwd=folder,capture_output=True,text=True,timeout=30,check=True)
+                  record['transitiveComparison']=json.loads(comparison.stdout)
+                  print('DEPENDENCY_COMPARISON',json.dumps(record['transitiveComparison']),flush=True)
+                  edges=[['test-exclude','glob','15.0.5'],['test-exclude','minimatch','11.0.13'],['@joshwooding/vite-plugin-react-docgen-typescript','glob','15.0.5'],['eslint','minimatch','11.0.10'],['@eslint/config-array','minimatch','11.0.10']]
+                  script='const fs=require("node:fs"),path=require("node:path"),{createRequire}=require("node:module");const edges=JSON.parse(process.argv[1]);const out=[];for(const [parent,dep,expected] of edges){const req=createRequire(path.resolve("node_modules",parent,"package.json"));let loc=path.dirname(req.resolve(dep));let actual=null;for(;;){try{const p=JSON.parse(fs.readFileSync(path.join(loc,"package.json"),"utf8"));if(p.name===dep){actual=p.version;break}}catch{}const next=path.dirname(loc);if(next===loc)break;loc=next;}out.push({parent,dep,expected,actual});}console.log(JSON.stringify(out));'
+                  check=subprocess.run(['node','-e',script,json.dumps(edges)],cwd=folder,capture_output=True,text=True,timeout=30,check=True);record['checkedEdges']=json.loads(check.stdout)
                   probe={'root':['node','-e',"for(const p of ['react','react-dom','@mui/material','esbuild','playwright-core'])require(p)"],'quality':['pnpm','exec','eslint','--version'],'browser':['node','-e',"for(const p of ['sharp','json5','playwright-core'])require(p)"]}[name]
                   smoke=subprocess.run(probe,cwd=folder,capture_output=True,text=True,timeout=45);record['smoke']=smoke.returncode;print(name,'smoke',smoke.stdout[-500:],smoke.stderr[-500:],flush=True)
           (out/'summary.json').write_text(json.dumps(results,indent=2));print('PNPM_RESULT '+json.dumps(results),flush=True)
-          if not all(len(x['stages'])==2 and all(y['exit']==0 for y in x['stages']) and x.get('lockUnchanged') and not x.get('versionDifferences') and x.get('smoke')==0 for x in results): raise SystemExit(1)
+          if not all(len(x['stages'])==2 and all(y['exit']==0 for y in x['stages']) and x.get('lockUnchanged') and not x.get('versionDifferences') and x.get('smoke')==0 and not x['transitiveComparison']['added'] and not x['transitiveComparison']['missing'] and all(edge['expected']==edge['actual'] for edge in x['checkedEdges']) for x in results): raise SystemExit(1)
           PYTHON
       - name: Upload lockfiles and measurements, never node_modules
         if: always()
@@ -61,6 +69,7 @@ jobs:
           name: pnpm-qualification
           path: |
             pnpm-probe/*/pnpm-lock.yaml
+            pnpm-probe/*/pnpm-workspace.yaml
             pnpm-probe/summary.json
           retention-days: 7
           if-no-files-found: warn

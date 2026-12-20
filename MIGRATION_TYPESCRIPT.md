@@ -118,3 +118,5 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sans accès au dépôt, fournir ces documents à jour et les sources nécessaires ; le chat ne peut pas découvrir les changements Git tout seul. Une configuration de lecture est une instruction, pas une garantie que tous les produits ou toutes les versions l’exécuteront : vérifier à la reprise que l’assistant cite le bon lot et la bonne base.
 
 Qualification pnpm : premier démarrage bloqué par une empreinte erronée de l’action d’artefacts, corrigée avant toute installation.
+
+Qualification pnpm : trois racines importées, 38 dépendances directes identiques ; résoudre les écarts transitifs de la racine qualité et vérifier les cinq arêtes historiques.
