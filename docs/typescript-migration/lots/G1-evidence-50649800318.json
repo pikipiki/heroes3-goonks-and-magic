@@ -1,0 +1,1314 @@
+{
+  "run_id": 50649800318,
+  "sha": "77b21fa6257c06c4942d879480c6c62ddb19f07d",
+  "reports_sha256": {
+    "coverage-summary.json": "376d923ec69d365dc65271422bf0803de6945db01fbb5ca9175505f5c726e038",
+    "coverage-final.json": "7166c3b0393aa0d950ecb6e25dfc3717b366d7423b5b7779360d20b857092f9d",
+    "lcov.info": "26c84e2b8192ac39d829a0fc8a3d79ae00896d95d16006bf6be3e36b41cb1c93"
+  },
+  "selected_verified_count": 268,
+  "selected_failed_count": 0,
+  "unselected_count": 55,
+  "newly_fully_measured": [
+    "tests/quality/visual/dependency-map.mjs",
+    "tests/quality/visual/queue-store.mjs",
+    "tools/migration-harness/import-guard.mjs"
+  ],
+  "remaining_count": 52,
+  "remaining": [
+    {
+      "path": "prettier.config.mjs",
+      "measurement": {
+        "lines": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "scripts/verify-web-inputs.mjs",
+      "measurement": {
+        "lines": {
+          "total": 11,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 11,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/.storybook/main.mjs",
+      "measurement": {
+        "lines": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tests/quality/baseline.mjs",
+      "measurement": {
+        "lines": {
+          "total": 46,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 48,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 11,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 18,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/check-dom-css.mjs",
+      "measurement": {
+        "lines": {
+          "total": 17,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 21,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 12,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/check-format.mjs",
+      "measurement": {
+        "lines": {
+          "total": 22,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 25,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 25,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/check-staged-lint.mjs",
+      "measurement": {
+        "lines": {
+          "total": 28,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 32,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 2,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 28,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/ci-local.mjs",
+      "measurement": {
+        "lines": {
+          "total": 117,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 140,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 23,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 89,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-army-upgrade-quotes.mjs",
+      "measurement": {
+        "lines": {
+          "total": 112,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 124,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 18,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 37,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-hosted-library.mjs",
+      "measurement": {
+        "lines": {
+          "total": 119,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 127,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 16,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 47,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-screen-matrix.mjs",
+      "measurement": {
+        "lines": {
+          "total": 82,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 93,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 27,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 49,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-session-recovery.mjs",
+      "measurement": {
+        "lines": {
+          "total": 122,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 138,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 21,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 52,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-storybook.mjs",
+      "measurement": {
+        "lines": {
+          "total": 68,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 74,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 9,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 19,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/compare-temporary-boot.mjs",
+      "measurement": {
+        "lines": {
+          "total": 105,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 115,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 11,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 45,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/coverage-inventory.mjs",
+      "measurement": {
+        "lines": {
+          "total": 42,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 44,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 14,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 12,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/dom-visibility.mjs",
+      "measurement": {
+        "lines": {
+          "total": 27,
+          "covered": 22,
+          "pct": 81.48
+        },
+        "statements": {
+          "total": 33,
+          "covered": 27,
+          "pct": 81.81
+        },
+        "functions": {
+          "total": 8,
+          "covered": 6,
+          "pct": 75
+        },
+        "branches": {
+          "total": 20,
+          "covered": 19,
+          "pct": 95
+        }
+      }
+    },
+    {
+      "path": "tests/quality/git-quality.mjs",
+      "measurement": {
+        "lines": {
+          "total": 49,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 55,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 17,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 45,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/lint.mjs",
+      "measurement": {
+        "lines": {
+          "total": 40,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 50,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 4,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 43,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-hidden-native-markup.mjs",
+      "measurement": {
+        "lines": {
+          "total": 34,
+          "covered": 28,
+          "pct": 82.35
+        },
+        "statements": {
+          "total": 42,
+          "covered": 35,
+          "pct": 83.33
+        },
+        "functions": {
+          "total": 13,
+          "covered": 12,
+          "pct": 92.3
+        },
+        "branches": {
+          "total": 48,
+          "covered": 44,
+          "pct": 91.66
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-hidden-native-template.mjs",
+      "measurement": {
+        "lines": {
+          "total": 27,
+          "covered": 26,
+          "pct": 96.29
+        },
+        "statements": {
+          "total": 33,
+          "covered": 31,
+          "pct": 93.93
+        },
+        "functions": {
+          "total": 12,
+          "covered": 10,
+          "pct": 83.33
+        },
+        "branches": {
+          "total": 22,
+          "covered": 19,
+          "pct": 86.36
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-hidden-native-ui.mjs",
+      "measurement": {
+        "lines": {
+          "total": 33,
+          "covered": 27,
+          "pct": 81.81
+        },
+        "statements": {
+          "total": 41,
+          "covered": 29,
+          "pct": 70.73
+        },
+        "functions": {
+          "total": 10,
+          "covered": 8,
+          "pct": 80
+        },
+        "branches": {
+          "total": 57,
+          "covered": 44,
+          "pct": 77.19
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-hidden-react-ui.mjs",
+      "measurement": {
+        "lines": {
+          "total": 32,
+          "covered": 28,
+          "pct": 87.5
+        },
+        "statements": {
+          "total": 43,
+          "covered": 37,
+          "pct": 86.04
+        },
+        "functions": {
+          "total": 18,
+          "covered": 17,
+          "pct": 94.44
+        },
+        "branches": {
+          "total": 48,
+          "covered": 39,
+          "pct": 81.25
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-set-timeout.mjs",
+      "measurement": {
+        "lines": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tests/quality/no-use-effect.mjs",
+      "measurement": {
+        "lines": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tests/quality/report-storage-bridge-coverage.mjs",
+      "measurement": {
+        "lines": {
+          "total": 46,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 48,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 4,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 16,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/restrict-identifier.mjs",
+      "measurement": {
+        "lines": {
+          "total": 18,
+          "covered": 17,
+          "pct": 94.44
+        },
+        "statements": {
+          "total": 22,
+          "covered": 21,
+          "pct": 95.45
+        },
+        "functions": {
+          "total": 10,
+          "covered": 7,
+          "pct": 70
+        },
+        "branches": {
+          "total": 12,
+          "covered": 12,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tests/quality/test-interaction-policy.mjs",
+      "measurement": {
+        "lines": {
+          "total": 17,
+          "covered": 17,
+          "pct": 100
+        },
+        "statements": {
+          "total": 17,
+          "covered": 17,
+          "pct": 100
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4,
+          "pct": 100
+        },
+        "branches": {
+          "total": 16,
+          "covered": 15,
+          "pct": 93.75
+        }
+      }
+    },
+    {
+      "path": "tests/quality/verify-coverage.mjs",
+      "measurement": {
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 11,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual-queue.mjs",
+      "measurement": {
+        "lines": {
+          "total": 105,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 122,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 24,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 76,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/ci-impact.mjs",
+      "measurement": {
+        "lines": {
+          "total": 39,
+          "covered": 7,
+          "pct": 17.94
+        },
+        "statements": {
+          "total": 43,
+          "covered": 8,
+          "pct": 18.6
+        },
+        "functions": {
+          "total": 8,
+          "covered": 1,
+          "pct": 12.5
+        },
+        "branches": {
+          "total": 18,
+          "covered": 4,
+          "pct": 22.22
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/css-impact.mjs",
+      "measurement": {
+        "lines": {
+          "total": 104,
+          "covered": 104,
+          "pct": 100
+        },
+        "statements": {
+          "total": 120,
+          "covered": 120,
+          "pct": 100
+        },
+        "functions": {
+          "total": 21,
+          "covered": 21,
+          "pct": 100
+        },
+        "branches": {
+          "total": 78,
+          "covered": 73,
+          "pct": 93.58
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/duplicates.mjs",
+      "measurement": {
+        "lines": {
+          "total": 71,
+          "covered": 8,
+          "pct": 11.26
+        },
+        "statements": {
+          "total": 75,
+          "covered": 9,
+          "pct": 12
+        },
+        "functions": {
+          "total": 25,
+          "covered": 5,
+          "pct": 20
+        },
+        "branches": {
+          "total": 30,
+          "covered": 4,
+          "pct": 13.33
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/inspect.mjs",
+      "measurement": {
+        "lines": {
+          "total": 43,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 49,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 8,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 37,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/matrix-plan.mjs",
+      "measurement": {
+        "lines": {
+          "total": 33,
+          "covered": 12,
+          "pct": 36.36
+        },
+        "statements": {
+          "total": 34,
+          "covered": 12,
+          "pct": 35.29
+        },
+        "functions": {
+          "total": 23,
+          "covered": 5,
+          "pct": 21.73
+        },
+        "branches": {
+          "total": 19,
+          "covered": 7,
+          "pct": 36.84
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/planner.mjs",
+      "measurement": {
+        "lines": {
+          "total": 93,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 103,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 27,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 42,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/report.mjs",
+      "measurement": {
+        "lines": {
+          "total": 78,
+          "covered": 31,
+          "pct": 39.74
+        },
+        "statements": {
+          "total": 84,
+          "covered": 35,
+          "pct": 41.66
+        },
+        "functions": {
+          "total": 26,
+          "covered": 18,
+          "pct": 69.23
+        },
+        "branches": {
+          "total": 54,
+          "covered": 11,
+          "pct": 20.37
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/runner.mjs",
+      "measurement": {
+        "lines": {
+          "total": 108,
+          "covered": 8,
+          "pct": 7.4
+        },
+        "statements": {
+          "total": 117,
+          "covered": 11,
+          "pct": 9.4
+        },
+        "functions": {
+          "total": 15,
+          "covered": 1,
+          "pct": 6.66
+        },
+        "branches": {
+          "total": 81,
+          "covered": 11,
+          "pct": 13.58
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/tooling-graph.mjs",
+      "measurement": {
+        "lines": {
+          "total": 57,
+          "covered": 11,
+          "pct": 19.29
+        },
+        "statements": {
+          "total": 70,
+          "covered": 15,
+          "pct": 21.42
+        },
+        "functions": {
+          "total": 10,
+          "covered": 1,
+          "pct": 10
+        },
+        "branches": {
+          "total": 33,
+          "covered": 13,
+          "pct": 39.39
+        }
+      }
+    },
+    {
+      "path": "tests/quality/visual/workspace.mjs",
+      "measurement": {
+        "lines": {
+          "total": 38,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 43,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 8,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 30,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tests/quality/vitest.config.mjs",
+      "measurement": null
+    },
+    {
+      "path": "tests/quality/vitest.storybook.config.mjs",
+      "measurement": {
+        "lines": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "pct": 100
+        }
+      }
+    },
+    {
+      "path": "tools/migration-harness/import-guard-ast.mjs",
+      "measurement": {
+        "lines": {
+          "total": 77,
+          "covered": 76,
+          "pct": 98.7
+        },
+        "statements": {
+          "total": 87,
+          "covered": 84,
+          "pct": 96.55
+        },
+        "functions": {
+          "total": 10,
+          "covered": 10,
+          "pct": 100
+        },
+        "branches": {
+          "total": 121,
+          "covered": 117,
+          "pct": 96.69
+        }
+      }
+    },
+    {
+      "path": "tools/migration-harness/import-guard-cli.mjs",
+      "measurement": {
+        "lines": {
+          "total": 18,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 19,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 7,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "tools/migration-harness/import-guard-paths.mjs",
+      "measurement": {
+        "lines": {
+          "total": 52,
+          "covered": 52,
+          "pct": 100
+        },
+        "statements": {
+          "total": 58,
+          "covered": 58,
+          "pct": 100
+        },
+        "functions": {
+          "total": 14,
+          "covered": 14,
+          "pct": 100
+        },
+        "branches": {
+          "total": 59,
+          "covered": 58,
+          "pct": 98.3
+        }
+      }
+    },
+    {
+      "path": "web/creature-detail-tabs.mjs",
+      "measurement": {
+        "lines": {
+          "total": 25,
+          "covered": 25,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 25,
+          "pct": 96.15
+        },
+        "functions": {
+          "total": 8,
+          "covered": 8,
+          "pct": 100
+        },
+        "branches": {
+          "total": 12,
+          "covered": 11,
+          "pct": 91.66
+        }
+      }
+    },
+    {
+      "path": "web/hill-fort-bridge.mjs",
+      "measurement": {
+        "lines": {
+          "total": 44,
+          "covered": 13,
+          "pct": 29.54
+        },
+        "statements": {
+          "total": 49,
+          "covered": 13,
+          "pct": 26.53
+        },
+        "functions": {
+          "total": 6,
+          "covered": 3,
+          "pct": 50
+        },
+        "branches": {
+          "total": 36,
+          "covered": 9,
+          "pct": 25
+        }
+      }
+    },
+    {
+      "path": "web/hill-fort.mjs",
+      "measurement": {
+        "lines": {
+          "total": 119,
+          "covered": 12,
+          "pct": 10.08
+        },
+        "statements": {
+          "total": 132,
+          "covered": 12,
+          "pct": 9.09
+        },
+        "functions": {
+          "total": 20,
+          "covered": 2,
+          "pct": 10
+        },
+        "branches": {
+          "total": 123,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "work/browser-tests/retry-browser-crash.mjs",
+      "measurement": {
+        "lines": {
+          "total": 12,
+          "covered": 10,
+          "pct": 83.33
+        },
+        "statements": {
+          "total": 14,
+          "covered": 12,
+          "pct": 85.71
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "pct": 100
+        },
+        "branches": {
+          "total": 16,
+          "covered": 14,
+          "pct": 87.5
+        }
+      }
+    },
+    {
+      "path": "work/browser-tests/screen-dependency-recorder.mjs",
+      "measurement": {
+        "lines": {
+          "total": 31,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 41,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 9,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 14,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "work/browser-tests/stable-capture.mjs",
+      "measurement": {
+        "lines": {
+          "total": 3,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 3,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 5,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "work/browser-tests/storage-worker-bootstrap.mjs",
+      "measurement": {
+        "lines": {
+          "total": 23,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 27,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 9,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 2,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    },
+    {
+      "path": "work/browser-tests/wog-options-slow-repro.mjs",
+      "measurement": {
+        "lines": {
+          "total": 55,
+          "covered": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 61,
+          "covered": 0,
+          "pct": 0
+        },
+        "functions": {
+          "total": 12,
+          "covered": 0,
+          "pct": 0
+        },
+        "branches": {
+          "total": 24,
+          "covered": 0,
+          "pct": 0
+        }
+      }
+    }
+  ],
+  "G0_gate": false,
+  "G0_counts": {
+    "invalidCurrent": 0,
+    "absentRegistry": 0,
+    "staleRegistry": 0,
+    "staleSelection": 0,
+    "missingSelection": 55,
+    "selectedForReview": 0,
+    "missingMeasurement": 1,
+    "incompleteMeasurement": 176,
+    "supplementalSelection": 3,
+    "otherProof": 7,
+    "coverageReportChecked": true,
+    "ok": false
+  }
+}

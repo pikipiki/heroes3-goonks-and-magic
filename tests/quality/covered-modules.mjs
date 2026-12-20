@@ -267,4 +267,9 @@ export const coveredModules = [
   'tests/quality/visual/pixel-tolerance.mjs',
   'tests/quality/visual/stability.mjs',
   'web/artifact-swap-return.mjs',
+  'tests/quality/check-format.mjs',
+  'tests/quality/coverage-inventory.mjs',
+  'tests/quality/visual/dependency-map.mjs',
+  'tests/quality/visual/queue-store.mjs',
+  'tools/migration-harness/import-guard.mjs',
 ]

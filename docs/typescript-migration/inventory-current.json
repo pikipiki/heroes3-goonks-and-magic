@@ -1468,6 +1468,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/quality-cli-fixtures.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "real isolated Git and CLI fixtures; pilot CI 50651809465, global qualification pending"
+  },
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -2342,6 +2347,40 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tools/migration-harness/child-coverage-merge/child-merge.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/child-merge.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote isolated Node contract job, tiny actual Node/Vitest fixture; separate coverage proof pending"
+  },
+  "tools/migration-harness/child-coverage-merge/global-cli-merge.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote isolated Node contract job, tiny actual Node/Vitest fixture; separate coverage proof pending"
+  },
+  "tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
   },
   "tools/migration-harness/import-guard-ast.mjs": {
     "role": "active_tool",

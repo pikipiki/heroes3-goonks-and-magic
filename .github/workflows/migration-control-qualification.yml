@@ -18,9 +18,18 @@ jobs:
           node-version: '22'
       - run: npm ci --prefix tests/quality --ignore-scripts
       - name: Lint the generic qualification tests
-        run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/visual-queue-optional-needs.test.mjs tests/quality/verify-coverage-contract.test.mjs tests/quality/import-guard-edges.test.mjs tests/quality/import-guard-ast-edges.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/visual-css-impact-edge.test.mjs tests/quality/visual-dependency-map-edge.test.mjs
+        run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/visual-queue-optional-needs.test.mjs tests/quality/verify-coverage-contract.test.mjs tests/quality/import-guard-edges.test.mjs tests/quality/import-guard-ast-edges.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/visual-css-impact-edge.test.mjs tests/quality/visual-dependency-map-edge.test.mjs tests/quality/quality-cli-fixtures.test.mjs
       - name: Qualify G0 and generic packaging tool tests
-        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/visual-queue-optional-needs.test.mjs tests/quality/verify-coverage-contract.test.mjs tests/quality/import-guard-edges.test.mjs tests/quality/import-guard-ast-edges.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/visual-css-impact-edge.test.mjs tests/quality/visual-dependency-map-edge.test.mjs
+        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/visual-queue-optional-needs.test.mjs tests/quality/verify-coverage-contract.test.mjs tests/quality/import-guard-edges.test.mjs tests/quality/import-guard-ast-edges.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/visual-css-impact-edge.test.mjs tests/quality/visual-dependency-map-edge.test.mjs tests/quality/quality-cli-fixtures.test.mjs
+      - name: Qualify real CLI merge contracts on isolated synthetic fixtures
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/child-merge-contract"
+          mkdir "$scratch"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          cd "$scratch"
+          node --test --test-concurrency=1 child-merge.test.mjs global-cli-merge.test.mjs
       - name: Inventory report (expected backlog, not a passed gate)
         shell: bash
         run: |
@@ -91,6 +100,7 @@ jobs:
           status=$?
           set -e
           test "$status" -le 1
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/cli-v8"
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs'
           import { join } from 'node:path'
@@ -112,15 +122,37 @@ jobs:
           ], { stdio: 'inherit' })
           if (result.status !== 0) process.exit(1)
           JS
+          # Keep the original raw report intact; qualify and recompose exactly two CLI files.
+          scratch="$RUNNER_TEMP/child-merge-source"
+          mkdir "$scratch"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          node "$scratch/prepare-cli-subset.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/expanded-coverage/coverage-final.json" "$RUNNER_TEMP/cli-subset" tests/quality/check-format.mjs tests/quality/coverage-inventory.mjs
+          node "$scratch/merge-actual-cli.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cli-subset/coverage-final.json" "$RUNNER_TEMP/cli-v8" "$RUNNER_TEMP/cli-targets" tests/quality/check-format.mjs tests/quality/coverage-inventory.mjs
+          node "$scratch/recompose-cli-coverage.mjs" "$RUNNER_TEMP/expanded-coverage/coverage-final.json" "$RUNNER_TEMP/cli-subset/subset-proof.json" "$RUNNER_TEMP/cli-targets" "$RUNNER_TEMP/expanded-coverage-merged"
+          # Reject invalid counters for selected files; invalid unselected files stay disclosed.
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          import { coveredModules } from './tests/quality/covered-modules.mjs'
+          const report = JSON.parse(readFileSync(resolve(process.env.RUNNER_TEMP,'expanded-coverage-merged/coverage-final.json'),'utf8'))
+          for (const relative of coveredModules) {
+            const d = report[resolve(relative)]
+            if (!d) throw Error(`Missing selected coverage: ${relative}`)
+            const counts = [...Object.values(d.s), ...Object.values(d.f), ...Object.values(d.b).flat()]
+            if (!counts.length || counts.some(n=>!Number.isSafeInteger(n)||n<0)) throw Error(`Invalid selected coverage counters: ${relative}`)
+          }
+          JS
           # The diagnostic run does not relax the existing per-file gate.
-          node tests/quality/verify-coverage.mjs "$RUNNER_TEMP/expanded-coverage/coverage-summary.json"
+          node tests/quality/verify-coverage.mjs "$RUNNER_TEMP/expanded-coverage-merged/coverage-summary.json"
           set +e
-          node tests/quality/scope-reconcile.mjs --coverage "$RUNNER_TEMP/expanded-coverage/coverage-summary.json" > "$RUNNER_TEMP/expanded-gates.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$RUNNER_TEMP/expanded-coverage-merged/coverage-summary.json" > "$RUNNER_TEMP/expanded-gates.json"
           status=$?
           set -e
           test "$status" -le 1
           node -e 'const r=require(process.argv[1]); if(typeof r.ok!=="boolean" || !r.coverageReportChecked) process.exit(1); console.log(Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Array.isArray(v)?v.length:v])))' "$RUNNER_TEMP/expanded-gates.json"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/expanded-coverage/qualification-sha.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/expanded-coverage-merged/qualification-sha.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -130,7 +162,57 @@ jobs:
             ${{ runner.temp }}/expanded-coverage/coverage-final.json
             ${{ runner.temp }}/expanded-coverage/lcov.info
             ${{ runner.temp }}/expanded-coverage/qualification-sha.txt
+            ${{ runner.temp }}/expanded-coverage-merged/**
+            ${{ runner.temp }}/cli-subset/**
+            ${{ runner.temp }}/cli-targets/**
+            ${{ runner.temp }}/cli-targets.manifest.json
+            ${{ runner.temp }}/cli-targets.omitted.json
+            ${{ runner.temp }}/cli-v8/**
             ${{ runner.temp }}/expanded-gates.json
+          if-no-files-found: warn
+  isolated_rule_coverage:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[measure-coverage]')
+    needs: control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Measure direct lint-rule tests separately from native ESLint config loading
+        shell: bash
+        run: |
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 \
+            tests/quality/dom-visibility.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/no-hidden-native-markup.test.mjs tests/quality/no-hidden-native-template.test.mjs tests/quality/no-hidden-native-ui.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs \
+            --coverage.enabled --coverage.include=tests/quality/dom-visibility.mjs --coverage.include=tests/quality/no-hidden-native-markup.mjs --coverage.include=tests/quality/no-hidden-native-template.mjs --coverage.include=tests/quality/no-hidden-native-ui.mjs \
+            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/isolated-rules" \
+            --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const dir=resolve(process.env.RUNNER_TEMP,'isolated-rules')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
+          const names=['dom-visibility','no-hidden-native-markup','no-hidden-native-template','no-hidden-native-ui']
+          for(const name of names){
+            const file=resolve('tests/quality',`${name}.mjs`);const d=raw[file];const s=summary[file];
+            if(!d||!s) throw Error(`Missing isolated rule ${name}`)
+            const counts=[...Object.values(d.s),...Object.values(d.f),...Object.values(d.b).flat()]
+            if(!counts.length||counts.some(n=>!Number.isSafeInteger(n)||n<0)) throw Error(`Invalid isolated coverage ${name}`)
+            // This is a separate proof, not a change to the full coverage gate.
+            if(['lines','statements','functions','branches'].some(m=>s[m].total===0||s[m].pct!==100)) throw Error(`Incomplete isolated coverage ${name}`)
+          }
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/isolated-rules/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-rule-coverage
+          path: ${{ runner.temp }}/isolated-rules/**
           if-no-files-found: warn
   provider_metadata:
     if: github.ref == 'refs/heads/quality/migration-control-20261220' && contains(github.event.head_commit.message, '[provider-metadata]')

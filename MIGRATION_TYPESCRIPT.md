@@ -35,6 +35,8 @@ Appliquer les configurations officielles ESLint Testing Library React et Playwri
 
 Appliquer le [protocole écrit](docs/typescript-migration/handover.md) à **10 %, 5 % et 3 % du budget restant** : premier relais complet, actualisation avec gel des modifications, puis sauvegarde finale et restitution. Il doit couvrir tous les changements réalisés et tout le reste à faire. Sans compteur fiable, écrire des checkpoints préventifs fréquents et noter cette limite ; ne jamais attendre une coupure ni inventer un pourcentage. Cette règle vaut pour chaque LLM et client, y compris Antigravity.
 
+[Objectifs continus et critères de sortie](docs/typescript-migration/lots/OBJECTIFS-2026-12-20.md).
+
 ## Lecture et reprise obligatoires
 
 1. Lire ce fichier depuis le checkout courant, même s’il figurait déjà dans une conversation.
