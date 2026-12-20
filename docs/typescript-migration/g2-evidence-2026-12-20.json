@@ -1,0 +1,2494 @@
+{
+  "mainSha": "e04a46e8b5d590566922052f26256538948a45c0",
+  "run": 50638115226,
+  "runStatus": "success",
+  "namedCompareSteps": [
+    {
+      "step": "Compare Storybook screenshots",
+      "jobs": [
+        "Verify quality"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17370824882,
+        "name": "storybook-visual-comparison",
+        "size_in_bytes": 37782126
+      }
+    },
+    {
+      "step": "Compare the hosted saved games library",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17370459161,
+        "name": "hosted-library-visual-comparison",
+        "size_in_bytes": 59410367
+      }
+    },
+    {
+      "step": "Compare army upgrade quote layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371530760,
+        "name": "army-upgrade-quote-visual-comparison",
+        "size_in_bytes": 111605746
+      }
+    },
+    {
+      "step": "Compare town construction layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371561419,
+        "name": "town-construction-visual-comparison",
+        "size_in_bytes": 112268450
+      }
+    },
+    {
+      "step": "Compare campaign catalogue and score layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371561996,
+        "name": "campaign-visual-comparison",
+        "size_in_bytes": 142719605
+      }
+    },
+    {
+      "step": "Compare campaign dialog forms",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371319003,
+        "name": "campaign-dialog-forms-visual-comparison",
+        "size_in_bytes": 48589034
+      }
+    },
+    {
+      "step": "Compare campaign media layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371812129,
+        "name": "campaign-media-visual-comparison",
+        "size_in_bytes": 76551754
+      }
+    },
+    {
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371099723,
+        "name": "spell-library-and-progression-visual-comparisons",
+        "size_in_bytes": 156269041
+      }
+    },
+    {
+      "step": "Compare tavern empty, disabled and rumor layouts",
+      "jobs": [
+        "Verify town-campaign"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371738558,
+        "name": "tavern-visual-comparison",
+        "size_in_bytes": 60970515
+      }
+    },
+    {
+      "step": "Compare trade and battle results",
+      "jobs": [
+        "Verify troop-management"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371380741,
+        "name": "trade-and-battle-result-comparisons",
+        "size_in_bytes": 99668888
+      }
+    },
+    {
+      "step": "Compare spellbook availability, artwork and spell reuse",
+      "jobs": [
+        "Verify troop-management"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371386905,
+        "name": "spellbook-states-visual-comparison",
+        "size_in_bytes": 67626622
+      }
+    },
+    {
+      "step": "Compare troop management layouts",
+      "jobs": [
+        "Verify troop-management"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371312771,
+        "name": "troop-management-visual-comparison",
+        "size_in_bytes": 138278650
+      }
+    },
+    {
+      "step": "Compare troop equipment layouts",
+      "jobs": [
+        "Verify troop-management"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371318239,
+        "name": "troop-equipment-visual-comparison",
+        "size_in_bytes": 66431683
+      }
+    },
+    {
+      "step": "Compare commander level-up layouts",
+      "jobs": [
+        "Verify troop-management"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372130126,
+        "name": "commander-level-visual-comparison",
+        "size_in_bytes": 35945955
+      }
+    },
+    {
+      "step": "Compare hosted creation and entry layouts",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371651106,
+        "name": "hosted-flow-visual-comparison",
+        "size_in_bytes": 189440939
+      }
+    },
+    {
+      "step": "Compare hosted deletion layouts",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372016448,
+        "name": "hosted-delete-visual-comparison",
+        "size_in_bytes": 47061005
+      }
+    },
+    {
+      "step": "Compare hosted turn alert layouts",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371638044,
+        "name": "hosted-alerts-visual-comparison",
+        "size_in_bytes": 42043651
+      }
+    },
+    {
+      "step": "Compare session recovery layouts",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371988000,
+        "name": "session-recovery-visual-comparison",
+        "size_in_bytes": 177663145
+      }
+    },
+    {
+      "step": "Compare game menu and gameplay screenshots",
+      "jobs": [
+        "Verify gameplay"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371228698,
+        "name": "game-menu-visual-comparison",
+        "size_in_bytes": 1211374328
+      }
+    },
+    {
+      "step": "Compare vertical battle camera layouts",
+      "jobs": [
+        "Verify gameplay"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372137638,
+        "name": "battle-camera-visual-comparison",
+        "size_in_bytes": 12739483
+      }
+    },
+    {
+      "step": "Compare battle inspection layouts",
+      "jobs": [
+        "Verify gameplay"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372241574,
+        "name": "battle-inspection-visual-comparison",
+        "size_in_bytes": 80353414
+      }
+    },
+    {
+      "step": "Compare henchman layouts",
+      "jobs": [
+        "Verify packaged-game"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371461136,
+        "name": "henchman-visual-comparison",
+        "size_in_bytes": 103825218
+      }
+    },
+    {
+      "step": "Compare adventure loading layouts",
+      "jobs": [
+        "Verify packaged-game"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17371765884,
+        "name": "adventure-loading-visual-comparison",
+        "size_in_bytes": 85181296
+      }
+    },
+    {
+      "step": "Compare hero exchange split layouts",
+      "jobs": [
+        "Verify packaged-game"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17370564949,
+        "name": "hero-exchange-split-visual-comparison",
+        "size_in_bytes": 61571308
+      }
+    },
+    {
+      "step": "Compare online login layouts",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372177368,
+        "name": "online-login-visual-comparison",
+        "size_in_bytes": 62654458
+      }
+    },
+    {
+      "step": "Compare online catalogue and invite feedback",
+      "jobs": [
+        "Verify hosted"
+      ],
+      "artifact": {
+        "expired": false,
+        "id": 17372121844,
+        "name": "online-notices-visual-comparison",
+        "size_in_bytes": 68716019
+      }
+    }
+  ],
+  "additionalPackagedBootStep": {
+    "step": "Verify the packaged game in Chromium and WebKit",
+    "job": [
+      "Verify packaged-game"
+    ],
+    "artifact": {
+      "expired": false,
+      "id": 17373407515,
+      "name": "temporary-boot-visual-comparison",
+      "size_in_bytes": 5656373
+    }
+  },
+  "matrix": {
+    "construction": {
+      "suite": "construction",
+      "step": "Compare town construction layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371561419,
+        "name": "town-construction-visual-comparison",
+        "size_in_bytes": 112268450
+      },
+      "directory": "goonk-town-construction-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:41:05.9601050Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-town-construction-comparison/actual",
+      "freshLine": "2026-12-20T14:41:06.4790444Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 224,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:48:55.1188390Z 224 screen comparisons, 0 differences.",
+      "screens": [
+        "town-construction-list",
+        "town-construction-built",
+        "town-construction-ready",
+        "town-construction-prerequisite",
+        "town-construction-prerequisite-ready",
+        "town-construction-unaffordable",
+        "town-construction-project-progress"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 224
+    },
+    "campaigns": {
+      "suite": "campaigns",
+      "step": "Compare campaign catalogue and score layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371561996,
+        "name": "campaign-visual-comparison",
+        "size_in_bytes": 142719605
+      },
+      "directory": "goonk-campaign-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:49:00.2362685Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-campaign-comparison/actual",
+      "freshLine": "2026-12-20T14:49:00.4084781Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 224,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:52:53.7910731Z 224 screen comparisons, 0 differences.",
+      "screens": [
+        "campaign-empty",
+        "campaign-setup-scenario",
+        "campaign-setup-intro",
+        "campaign-setup-loading",
+        "campaign-score-victory",
+        "campaign-score-defeat",
+        "campaign-score-unranked"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 224
+    },
+    "campaign-dialogs": {
+      "suite": "campaign-dialogs",
+      "step": "Compare campaign dialog forms",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371319003,
+        "name": "campaign-dialog-forms-visual-comparison",
+        "size_in_bytes": 48589034
+      },
+      "directory": "goonk-campaign-forms-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:52:59.3964381Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-campaign-forms-comparison/actual",
+      "freshLine": "2026-12-20T14:52:59.5578369Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:55:11.8226483Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "campaign-dialog-text",
+        "campaign-dialog-radio",
+        "campaign-dialog-checklist"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "campaign-media": {
+      "suite": "campaign-media",
+      "step": "Compare campaign media layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371812129,
+        "name": "campaign-media-visual-comparison",
+        "size_in_bytes": 76551754
+      },
+      "directory": "goonk-campaign-media-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:55:15.3118362Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-campaign-media-comparison/actual",
+      "freshLine": "2026-12-20T14:55:15.4750895Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 128,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:57:51.1561231Z 128 screen comparisons, 0 differences.",
+      "screens": [
+        "campaign-media-bitmap",
+        "campaign-media-movie",
+        "campaign-media-intro",
+        "campaign-media-loading"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 128
+    },
+    "mage-guild": {
+      "suite": "mage-guild",
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371099723,
+        "name": "spell-library-and-progression-visual-comparisons",
+        "size_in_bytes": 156269041
+      },
+      "directory": "goonk-progression-and-guild/guild",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:57:54.9824998Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-progression-and-guild/guild/actual",
+      "freshLine": "2026-12-20T14:57:55.1410995Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:00:05.7512003Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "mage-guild-sealed-level",
+        "mage-guild-research",
+        "mage-guild-missing-icon"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "progression": {
+      "suite": "progression",
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371099723,
+        "name": "spell-library-and-progression-visual-comparisons",
+        "size_in_bytes": 156269041
+      },
+      "directory": "goonk-progression-and-guild/progression",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:00:05.9904655Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-progression-and-guild/progression/actual",
+      "freshLine": "2026-12-20T15:00:06.1520140Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:02:23.1116345Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "progression-tower",
+        "progression-family",
+        "progression-banners"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "mithril-prices": {
+      "suite": "mithril-prices",
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371099723,
+        "name": "spell-library-and-progression-visual-comparisons",
+        "size_in_bytes": 156269041
+      },
+      "directory": "goonk-progression-and-guild/mithril",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:02:23.2640999Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-progression-and-guild/mithril/actual",
+      "freshLine": "2026-12-20T15:02:23.4122245Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:04:38.3173963Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "mithril-prices-closed",
+        "mithril-prices-open"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "tavern": {
+      "suite": "tavern",
+      "step": "Compare tavern empty, disabled and rumor layouts",
+      "job": "Verify town-campaign",
+      "artifact": {
+        "expired": false,
+        "id": 17371738558,
+        "name": "tavern-visual-comparison",
+        "size_in_bytes": 60970515
+      },
+      "directory": "goonk-tavern-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:04:44.7096159Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-tavern-comparison/actual",
+      "freshLine": "2026-12-20T15:04:44.8675687Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:06:56.0323819Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "tavern-empty",
+        "tavern-recruitment-unavailable",
+        "tavern-rumor-open"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "market": {
+      "suite": "market",
+      "step": "Compare trade and battle results",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17371380741,
+        "name": "trade-and-battle-result-comparisons",
+        "size_in_bytes": 99668888
+      },
+      "directory": "goonk-action-results-comparison/market",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:36:39.7878118Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-action-results-comparison/market/actual",
+      "freshLine": "2026-12-20T14:36:40.3232808Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 128,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:39:33.1485936Z 128 screen comparisons, 0 differences.",
+      "screens": [
+        "market-shortage",
+        "market-pending",
+        "market-confirmed",
+        "market-unconfirmed"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 128
+    },
+    "battle-results": {
+      "suite": "battle-results",
+      "step": "Compare trade and battle results",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17371380741,
+        "name": "trade-and-battle-result-comparisons",
+        "size_in_bytes": 99668888
+      },
+      "directory": "goonk-action-results-comparison/battle",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:39:33.2890715Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-action-results-comparison/battle/actual",
+      "freshLine": "2026-12-20T14:39:33.4310031Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:40:53.9320760Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "battle-result-defeat",
+        "battle-result-no-losses"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "spellbook-states": {
+      "suite": "spellbook-states",
+      "step": "Compare spellbook availability, artwork and spell reuse",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17371386905,
+        "name": "spellbook-states-visual-comparison",
+        "size_in_bytes": 67626622
+      },
+      "directory": "goonk-spellbook-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:40:57.6496758Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-spellbook-comparison/actual",
+      "freshLine": "2026-12-20T14:40:57.7968244Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:42:51.8699744Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "spellbook-unavailable",
+        "spellbook-missing-icon",
+        "spellbook-reuse-confirmed"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "troop-management": {
+      "suite": "troop-management",
+      "step": "Compare troop management layouts",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17371312771,
+        "name": "troop-management-visual-comparison",
+        "size_in_bytes": 138278650
+      },
+      "directory": "goonk-troop-management-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:42:54.7595867Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-troop-management-comparison/actual",
+      "freshLine": "2026-12-20T14:42:54.9128355Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 160,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:47:40.7513062Z 160 screen comparisons, 0 differences.",
+      "screens": [
+        "hero-troop-actions",
+        "hero-troop-dismiss",
+        "hero-troop-deploy",
+        "hero-troop-deploy-ready",
+        "hero-troop-no-deployment-tile"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 160
+    },
+    "troop-equipment": {
+      "suite": "troop-equipment",
+      "step": "Compare troop equipment layouts",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17371318239,
+        "name": "troop-equipment-visual-comparison",
+        "size_in_bytes": 66431683
+      },
+      "directory": "goonk-troop-equipment-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:47:45.2144649Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-troop-equipment-comparison/actual",
+      "freshLine": "2026-12-20T14:47:45.3758006Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:50:28.1012477Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "hero-troop-items-empty",
+        "hero-troop-items-equip",
+        "hero-troop-items-remove"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "commander-level": {
+      "suite": "commander-level",
+      "step": "Compare commander level-up layouts",
+      "job": "Verify troop-management",
+      "artifact": {
+        "expired": false,
+        "id": 17372130126,
+        "name": "commander-level-visual-comparison",
+        "size_in_bytes": 35945955
+      },
+      "directory": "goonk-commander-level-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:50:30.8542868Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-commander-level-comparison/actual",
+      "freshLine": "2026-12-20T14:50:31.0046889Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:51:58.5084406Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "commander-level-skill",
+        "commander-level-tree"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "hosted-flow": {
+      "suite": "hosted-flow",
+      "step": "Compare hosted creation and entry layouts",
+      "job": "Verify hosted",
+      "artifact": {
+        "expired": false,
+        "id": 17371651106,
+        "name": "hosted-flow-visual-comparison",
+        "size_in_bytes": 189440939
+      },
+      "directory": "goonk-hosted-flow-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:41:24.9684101Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-hosted-flow-comparison/actual",
+      "freshLine": "2026-12-20T14:41:25.5323162Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 288,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:50:11.3107811Z 288 screen comparisons, 0 differences.",
+      "screens": [
+        "hosted-create-loading",
+        "hosted-create-empty",
+        "hosted-create-ready",
+        "hosted-join-invitation",
+        "hosted-join-checking",
+        "hosted-recovery-menu",
+        "hosted-recovery-personal-code",
+        "hosted-recovery-scenario-choice",
+        "hosted-recovery-scenario-started"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 288
+    },
+    "hosted-delete": {
+      "suite": "hosted-delete",
+      "step": "Compare hosted deletion layouts",
+      "job": "Verify hosted",
+      "artifact": {
+        "expired": false,
+        "id": 17372016448,
+        "name": "hosted-delete-visual-comparison",
+        "size_in_bytes": 47061005
+      },
+      "directory": "goonk-hosted-delete-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:50:18.9558170Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-hosted-delete-comparison/actual",
+      "freshLine": "2026-12-20T14:50:19.1446321Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:53:05.1987605Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "hosted-delete-confirm",
+        "hosted-delete-pending"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "hosted-alerts": {
+      "suite": "hosted-alerts",
+      "step": "Compare hosted turn alert layouts",
+      "job": "Verify hosted",
+      "artifact": {
+        "expired": false,
+        "id": 17371638044,
+        "name": "hosted-alerts-visual-comparison",
+        "size_in_bytes": 42043651
+      },
+      "directory": "goonk-hosted-alerts-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:53:07.8816158Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-hosted-alerts-comparison/actual",
+      "freshLine": "2026-12-20T14:53:08.0697270Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:55:50.1994029Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "hosted-alerts-enabled",
+        "hosted-alerts-permission-denied"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "gameplay": {
+      "suite": "gameplay",
+      "step": "Compare game menu and gameplay screenshots",
+      "job": "Verify gameplay",
+      "artifact": {
+        "expired": false,
+        "id": 17371228698,
+        "name": "game-menu-visual-comparison",
+        "size_in_bytes": 1211374328
+      },
+      "directory": "goonk-menu-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:37:42.5483689Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-menu-comparison/actual",
+      "freshLine": "2026-12-20T14:37:43.3266369Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 1864,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:00:32.1661016Z 1864 screen comparisons, 0 differences.",
+      "screens": [
+        "settings",
+        "cheats",
+        "storage",
+        "storage-blocked",
+        "tavern",
+        "spellbook-combat",
+        "spellbook-adventure",
+        "spellbook-readonly",
+        "exchange",
+        "creature",
+        "creature-upgrades",
+        "hall",
+        "hall-locked",
+        "hall-adibou-sold-out",
+        "recruit",
+        "recruit-single",
+        "mage-guild",
+        "blacksmith",
+        "market",
+        "online-browser",
+        "online-create",
+        "online-preview",
+        "online-match",
+        "online-invite",
+        "online-scenario",
+        "hero-worn",
+        "hero-backpack",
+        "hero-skills",
+        "commander",
+        "commander-tree",
+        "home",
+        "connecting",
+        "setup",
+        "load",
+        "campaigns",
+        "campaign",
+        "login",
+        "map",
+        "mithril",
+        "builder",
+        "hero-army",
+        "hero-worn-filled",
+        "hero-catapult",
+        "hero-army-selected",
+        "hero-army-split",
+        "message",
+        "reward",
+        "battle-result",
+        "battle",
+        "thieves-rankings",
+        "thieves-profiles",
+        "thieves-radar",
+        "thieves-radar-limited",
+        "weekly-roster-map",
+        "weekly-roster-town",
+        "town-army-garrison",
+        "town-army-visitor",
+        "town-army-split"
+      ],
+      "desktopOnlyScreen": "hosted-home",
+      "expected": 1864
+    },
+    "battle-camera": {
+      "suite": "battle-camera",
+      "step": "Compare vertical battle camera layouts",
+      "job": "Verify gameplay",
+      "artifact": {
+        "expired": false,
+        "id": 17372137638,
+        "name": "battle-camera-visual-comparison",
+        "size_in_bytes": 12739483
+      },
+      "directory": "goonk-battle-camera-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:01:09.3187042Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-battle-camera-comparison/actual",
+      "freshLine": "2026-12-20T15:01:09.4733635Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 32,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:02:20.3764605Z 32 screen comparisons, 0 differences.",
+      "screens": [
+        "battle-camera-switch"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 32
+    },
+    "battle-inspection": {
+      "suite": "battle-inspection",
+      "step": "Compare battle inspection layouts",
+      "job": "Verify gameplay",
+      "artifact": {
+        "expired": false,
+        "id": 17372241574,
+        "name": "battle-inspection-visual-comparison",
+        "size_in_bytes": 80353414
+      },
+      "directory": "goonk-battle-inspection-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:02:23.0881127Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-battle-inspection-comparison/actual",
+      "freshLine": "2026-12-20T15:02:23.2576773Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 128,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:05:47.3311589Z 128 screen comparisons, 0 differences.",
+      "screens": [
+        "battle-inspection-ready",
+        "battle-inspection-waiting",
+        "battle-inspection-illegal-spell-target",
+        "battle-inspection-wall-target"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 128
+    },
+    "henchman": {
+      "suite": "henchman",
+      "step": "Compare henchman layouts",
+      "job": "Verify packaged-game",
+      "artifact": {
+        "expired": false,
+        "id": 17371461136,
+        "name": "henchman-visual-comparison",
+        "size_in_bytes": 103825218
+      },
+      "directory": "goonk-henchman-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:37:31.6962894Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-henchman-comparison/actual",
+      "freshLine": "2026-12-20T14:37:32.2608214Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 160,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:42:07.0130543Z 160 screen comparisons, 0 differences.",
+      "screens": [
+        "hero-henchman-choose",
+        "hero-henchman-banner",
+        "hero-henchman-held-banner",
+        "hero-henchman-resurrect",
+        "hero-henchman-resurrect-available"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 160
+    },
+    "adventure-loading": {
+      "suite": "adventure-loading",
+      "step": "Compare adventure loading layouts",
+      "job": "Verify packaged-game",
+      "artifact": {
+        "expired": false,
+        "id": 17371765884,
+        "name": "adventure-loading-visual-comparison",
+        "size_in_bytes": 85181296
+      },
+      "directory": "goonk-adventure-loading-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:42:12.0600750Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-adventure-loading-comparison/actual",
+      "freshLine": "2026-12-20T14:42:12.2218952Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:44:12.1077819Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "adventure-loading-engine",
+        "adventure-loading-first-window"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "menu-launch": {
+      "suite": "menu-launch",
+      "step": "Compare adventure loading layouts",
+      "job": "Verify packaged-game",
+      "artifact": {
+        "expired": false,
+        "id": 17371765884,
+        "name": "adventure-loading-visual-comparison",
+        "size_in_bytes": 85181296
+      },
+      "directory": "goonk-menu-launch-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:44:12.3134942Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-menu-launch-comparison/actual",
+      "freshLine": "2026-12-20T14:44:12.4830029Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 64,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:46:09.5557801Z 64 screen comparisons, 0 differences.",
+      "screens": [
+        "menu-launch-opening",
+        "menu-launch-retry"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 64
+    },
+    "hero-exchange-split": {
+      "suite": "hero-exchange-split",
+      "step": "Compare hero exchange split layouts",
+      "job": "Verify packaged-game",
+      "artifact": {
+        "expired": false,
+        "id": 17370564949,
+        "name": "hero-exchange-split-visual-comparison",
+        "size_in_bytes": 61571308
+      },
+      "directory": "goonk-hero-exchange-split-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T14:46:14.2339075Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-hero-exchange-split-comparison/actual",
+      "freshLine": "2026-12-20T14:46:14.4204095Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 128,
+      "differences": 0,
+      "summaryLine": "2026-12-20T14:50:03.8986849Z 128 screen comparisons, 0 differences.",
+      "screens": [
+        "hero-exchange-split-troop-tabs",
+        "hero-exchange-split-editing",
+        "hero-exchange-split-pending",
+        "hero-exchange-finish-with-waiting-troops"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 128
+    },
+    "online-login": {
+      "suite": "online-login",
+      "step": "Compare online login layouts",
+      "job": "Verify hosted",
+      "artifact": {
+        "expired": false,
+        "id": 17372177368,
+        "name": "online-login-visual-comparison",
+        "size_in_bytes": 62654458
+      },
+      "directory": "goonk-online-login-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:00:33.7920262Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-online-login-comparison/actual",
+      "freshLine": "2026-12-20T15:00:33.9916263Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:03:02.7400420Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "login-account",
+        "login-pending",
+        "login-error"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    },
+    "online-notices": {
+      "suite": "online-notices",
+      "step": "Compare online catalogue and invite feedback",
+      "job": "Verify hosted",
+      "artifact": {
+        "expired": false,
+        "id": 17372121844,
+        "name": "online-notices-visual-comparison",
+        "size_in_bytes": 68716019
+      },
+      "directory": "goonk-online-notice-comparison",
+      "referenceReused": true,
+      "freshCandidate": true,
+      "baselineLine": "2026-12-20T15:03:05.8898500Z Reference screenshots reused from /home/runner/work/_temp/goonk-visual-baseline/goonk-online-notice-comparison/actual",
+      "freshLine": "2026-12-20T15:03:06.0834953Z Every screen is captured: outil de capture : tests/quality/package-lock.json; outil de capture : tests/quality/package.json",
+      "count": 96,
+      "differences": 0,
+      "summaryLine": "2026-12-20T15:05:39.5912595Z 96 screen comparisons, 0 differences.",
+      "screens": [
+        "online-catalogue-loading",
+        "online-catalogue-empty",
+        "online-invite-no-matches"
+      ],
+      "desktopOnlyScreen": null,
+      "expected": 96
+    }
+  },
+  "matrixViewports": {
+    "phone": [
+      {
+        "width": 320,
+        "height": 568
+      },
+      {
+        "width": 360,
+        "height": 640
+      },
+      {
+        "width": 430,
+        "height": 932
+      },
+      {
+        "width": 568,
+        "height": 280
+      },
+      {
+        "width": 716,
+        "height": 279
+      },
+      {
+        "width": 844,
+        "height": 390
+      }
+    ],
+    "tablet": [
+      {
+        "width": 820,
+        "height": 1180
+      },
+      {
+        "width": 1180,
+        "height": 820
+      }
+    ],
+    "desktop": [
+      {
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ]
+  },
+  "engines": [
+    "chromium",
+    "webkit"
+  ],
+  "locales": [
+    "fr",
+    "en"
+  ],
+  "catalogue": [
+    {
+      "id": "mobile",
+      "variants": [
+        "Accueil",
+        "Multijoueur",
+        "Préparer la partie",
+        "Charger une partie",
+        "Catalogue des campagnes",
+        "Carte d’aventure",
+        "Château",
+        "Combat classique",
+        "Combat vertical",
+        "Combat stratégique",
+        "Choix des cibles",
+        "Inspection en combat",
+        "Recrutement global",
+        "Liste des héros",
+        "Liste des villes"
+      ],
+      "matrixStateIds": {
+        "home": [
+          "gameplay"
+        ],
+        "connecting": [
+          "gameplay"
+        ],
+        "setup": [
+          "gameplay"
+        ],
+        "load": [
+          "gameplay"
+        ],
+        "campaigns": [
+          "gameplay"
+        ],
+        "map": [
+          "gameplay"
+        ],
+        "battle": [
+          "gameplay"
+        ],
+        "hall": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "battle-camera": "battle-camera",
+        "battle-inspection": "battle-inspection",
+        "construction": "construction"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Sélecteurs de héros et de villes sur la carte, choix de cible de combat, états vides et reprise",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "game-menu",
+      "variants": [
+        "Menu",
+        "Paramètres",
+        "Triche",
+        "Audio",
+        "Stockage",
+        "Aide au stockage",
+        "Confirmation nouvelle partie"
+      ],
+      "matrixStateIds": {
+        "hosted-home": [
+          "gameplay"
+        ],
+        "settings": [
+          "gameplay"
+        ],
+        "cheats": [
+          "gameplay"
+        ],
+        "storage": [
+          "gameplay"
+        ],
+        "storage-blocked": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "menu-launch": "menu-launch"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "game-menu-dialog-native-e2e.mjs"
+      ],
+      "documentedRemaining": "Relier la confirmation de départ et les états audio à des captures bloquantes",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hosted-match-create",
+      "variants": [
+        "Créer une partie hébergée",
+        "Catalogue des cartes hébergées",
+        "Choisir les châteaux",
+        "Invitations et codes"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "hosted-flow": "hosted-flow",
+        "hosted-delete": "hosted-delete"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer les états de reprise et les erreurs du catalogue en CI",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "online-lobby",
+      "variants": [
+        "Liste des joueurs",
+        "Création",
+        "Aperçu",
+        "Invitation",
+        "Scénario"
+      ],
+      "matrixStateIds": {
+        "online-browser": [
+          "gameplay"
+        ],
+        "online-create": [
+          "gameplay"
+        ],
+        "online-preview": [
+          "gameplay"
+        ],
+        "online-match": [
+          "gameplay"
+        ],
+        "online-invite": [
+          "gameplay"
+        ],
+        "online-scenario": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "online-notices": "online-notices"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rejeu Linux des notices et parcours natif d'invitation",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "online-login",
+      "variants": [
+        "Connexion",
+        "Connexion en cours",
+        "Erreur de connexion"
+      ],
+      "matrixStateIds": {
+        "login": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "online-login": "online-login"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer la comparaison Linux du complément",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "lobby-choices",
+      "variants": [
+        "Cartes",
+        "Factions",
+        "Difficulté",
+        "Options de partie"
+      ],
+      "matrixStateIds": {
+        "setup": [
+          "gameplay"
+        ],
+        "online-scenario": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "hosted-flow": "hosted-flow"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "lobby-design-native-e2e.mjs"
+      ],
+      "documentedRemaining": "Menus ouverts de carte, faction et difficulté au-delà des captures du réglage fermé",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "campaign-setup",
+      "variants": [
+        "Scénario",
+        "Bonus",
+        "Introduction",
+        "Chargement de campagne"
+      ],
+      "matrixStateIds": {
+        "campaign": [
+          "gameplay"
+        ],
+        "campaigns": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "campaign-media": "campaign-media"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rejeu Linux de la fermeture et du canvas après le démontage",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hero-equipment",
+      "variants": [
+        "Armée",
+        "Équipement",
+        "Sac",
+        "Compétences",
+        "Compagnon",
+        "Héros à recruter"
+      ],
+      "matrixStateIds": {
+        "hero-army": [
+          "gameplay"
+        ],
+        "hero-worn": [
+          "gameplay"
+        ],
+        "hero-backpack": [
+          "gameplay"
+        ],
+        "hero-skills": [
+          "gameplay"
+        ],
+        "tavern": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "henchman": "henchman"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Relier la consultation intégrale du héros à recruter à ses preuves natives",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hero-exchange",
+      "variants": [
+        "Armées",
+        "Artefacts",
+        "Échange confirmé"
+      ],
+      "matrixStateIds": {
+        "exchange": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "hero-exchange-split": "hero-exchange-split"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer la couverture automatique de l'échange d'artefacts et du refus",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "creature-presentation",
+      "variants": [
+        "Détails de créature",
+        "Recrutement château",
+        "Recrutement carte",
+        "Évolutions"
+      ],
+      "matrixStateIds": {
+        "creature": [
+          "gameplay"
+        ],
+        "creature-upgrades": [
+          "gameplay"
+        ],
+        "recruit": [
+          "gameplay"
+        ],
+        "recruit-single": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "adibou-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Lier les aperçus animés et les sources entre le Hall, la carte et la fenêtre native",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "town-services",
+      "variants": [
+        "Machines de guerre",
+        "Guilde des voleurs"
+      ],
+      "matrixStateIds": {
+        "blacksmith": [
+          "gameplay"
+        ],
+        "thieves-rankings": [
+          "gameplay"
+        ],
+        "thieves-profiles": [
+          "gameplay"
+        ],
+        "thieves-radar": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Vérifier les états indisponibles des services avec le moteur",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "thieves-guild-view",
+      "variants": [
+        "Classements 2 joueurs",
+        "Classements 8 joueurs",
+        "Renseignements 2 joueurs",
+        "Renseignements 8 joueurs",
+        "Renseignements inconnus"
+      ],
+      "matrixStateIds": {
+        "thieves-rankings": [
+          "gameplay"
+        ],
+        "thieves-profiles": [
+          "gameplay"
+        ],
+        "thieves-radar": [
+          "gameplay"
+        ],
+        "thieves-radar-limited": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer en CI le démontage du radar limité et relier les profils inconnus au rapport bloquant",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "town-building-menu",
+      "variants": [
+        "Catalogue des bâtiments",
+        "Détail de bâtiment",
+        "Construction indisponible"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "construction": "construction"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Maintenir le rejeu de paiement empaqueté",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "army-upgrades",
+      "variants": [
+        "Devis",
+        "Confirmation",
+        "Ressources insuffisantes",
+        "Mauvais château",
+        "Aucune évolution"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "compare-army-upgrade-quotes.mjs": [
+          {
+            "step": "Compare army upgrade quote layouts",
+            "jobs": [
+              "Verify town-campaign"
+            ]
+          }
+        ],
+        "army-upgrades-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer les motifs d'indisponibilité et le retour du focus sur Linux",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "army-panel",
+      "variants": [
+        "Garnison et héros",
+        "Garnison seule",
+        "Transfert",
+        "Scinder"
+      ],
+      "matrixStateIds": {
+        "town-army-garrison": [
+          "gameplay"
+        ],
+        "town-army-visitor": [
+          "gameplay"
+        ],
+        "town-army-split": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "town-army-transfer-packaged-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le rejeu Linux de la scission à 1180 × 820",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "troop-actions",
+      "variants": [
+        "Gérer une troupe",
+        "Libérer",
+        "Laisser sur la carte"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "troop-management": "troop-management"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage Linux des actions de retrait et dépôt",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "troop-deployment",
+      "variants": [
+        "Déployer",
+        "Déploiement indisponible"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "troop-management": "troop-management"
+      },
+      "exactScriptLinks": {
+        "troop-deployment-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage Linux du cas sans case libre et du focus au retour",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "troop-equipment",
+      "variants": [
+        "Troupe",
+        "Objet",
+        "Confirmation"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "troop-equipment": "troop-equipment"
+      },
+      "exactScriptLinks": {
+        "troop-equipment-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le parcours Linux dans les deux navigateurs",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "mithril-enhancements",
+      "variants": [
+        "Améliorations de mithril"
+      ],
+      "matrixStateIds": {
+        "mithril": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rattacher la liste de prix à une comparaison bloquante",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "dialog-presentation",
+      "variants": [
+        "Message",
+        "Choix de récompense",
+        "Commandeur",
+        "Niveau du commandeur",
+        "Formulaire ERM",
+        "Meilleurs scores"
+      ],
+      "matrixStateIds": {
+        "message": [
+          "gameplay"
+        ],
+        "reward": [
+          "gameplay"
+        ],
+        "commander": [
+          "gameplay"
+        ],
+        "campaigns": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "commander-level": "commander-level",
+        "campaign-media": "campaign-media"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rattacher les formulaires ERM texte, nombre et choix à des captures bloquantes",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "progression-choices",
+      "variants": [
+        "Tour",
+        "Choix de famille",
+        "Choix de progression"
+      ],
+      "matrixStateIds": {
+        "progression-tower": [
+          "progression"
+        ],
+        "progression-family": [
+          "progression"
+        ],
+        "progression-banners": [
+          "progression"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rejeu Linux et parcours natif complet de l’atelier des bannières",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "commander-tree",
+      "variants": [
+        "Toutes les capacités",
+        "Spécialisation",
+        "Choix de compétence"
+      ],
+      "matrixStateIds": {
+        "commander-tree": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "commander-level": "commander-level"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Lier l'aperçu de spécialisation et la sélection de compétence",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "spellbook",
+      "variants": [
+        "Combat",
+        "Aventure",
+        "Lecture seule",
+        "Sort indisponible",
+        "Confirmation",
+        "Réutilisation"
+      ],
+      "matrixStateIds": {
+        "spellbook-combat": [
+          "gameplay"
+        ],
+        "spellbook-adventure": [
+          "gameplay"
+        ],
+        "spellbook-readonly": [
+          "gameplay"
+        ],
+        "spellbook-unavailable": [
+          "spellbook-states"
+        ],
+        "spellbook-missing-icon": [
+          "spellbook-states"
+        ],
+        "spellbook-reuse-confirmed": [
+          "spellbook-states"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "hero-spellbook-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer en CI la comparaison des trois états, dont le nom du sort entier à 568 × 280",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "mage-guild",
+      "variants": [
+        "Étages",
+        "Sorts",
+        "Étage fermé",
+        "Recherche"
+      ],
+      "matrixStateIds": {
+        "mage-guild": [
+          "gameplay"
+        ],
+        "mage-guild-sealed-level": [
+          "mage-guild"
+        ],
+        "mage-guild-research": [
+          "mage-guild"
+        ],
+        "mage-guild-missing-icon": [
+          "mage-guild"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rejeu Linux du complément et comparaison d’un résultat de recherche vide",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "marketplace",
+      "variants": [
+        "Échange",
+        "Ressource insuffisante",
+        "Échange en cours"
+      ],
+      "matrixStateIds": {
+        "market": [
+          "gameplay"
+        ],
+        "market-shortage": [
+          "market"
+        ],
+        "market-pending": [
+          "market"
+        ],
+        "market-confirmed": [
+          "market"
+        ],
+        "market-unconfirmed": [
+          "market"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "marketplace-layout-e2e.mjs"
+      ],
+      "documentedRemaining": "Rejeu Linux du complément",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "mobile-tavern",
+      "variants": [
+        "Héros disponibles",
+        "Taverne vide",
+        "Recrutement indisponible",
+        "Rumeur"
+      ],
+      "matrixStateIds": {
+        "tavern": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage Linux des trois variantes",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "town-portrait",
+      "variants": [
+        "Château portrait",
+        "Château paysage",
+        "Chaque faction",
+        "Bâtiment et sous-titre"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "town-portrait-layout-e2e.mjs",
+        "all-towns-portrait-native-e2e.mjs",
+        "all-towns-portrait-webkit-e2e.mjs"
+      ],
+      "documentedRemaining": "Lier les preuves par faction, les cadrages des deux orientations et le sous-titre au rapport bloquant",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "town-recruitment",
+      "variants": [
+        "Fort classique adapté"
+      ],
+      "matrixStateIds": {
+        "hall": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Comparer en CI le fort classique adapté, distinct du Hall",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "recruitment-families",
+      "variants": [
+        "Familles de créatures",
+        "Créature disponible",
+        "Créature verrouillée"
+      ],
+      "matrixStateIds": {
+        "hall": [
+          "gameplay"
+        ],
+        "recruit": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "adibou-native-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [
+        "adibou-hall-e2e.mjs"
+      ],
+      "documentedRemaining": "Rattacher à la matrice le verrouillage, le stock nul et les rangs animés",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "weekly-recruits",
+      "variants": [
+        "Recrues hebdomadaires"
+      ],
+      "matrixStateIds": {
+        "weekly-roster-map": [
+          "gameplay"
+        ],
+        "weekly-roster-town": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage CI de l'attente de géométrie WebKit",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "storage-page",
+      "variants": [
+        "Stockage autonome",
+        "Aide",
+        "Confirmation suppression",
+        "Progression",
+        "Erreur"
+      ],
+      "matrixStateIds": {
+        "storage": [
+          "gameplay"
+        ],
+        "storage-blocked": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Captures autonomes d'aide, de progression et d'erreur",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "session-recovery",
+      "variants": [
+        "Recherche de sauvegarde",
+        "Reprise",
+        "Erreur",
+        "Choisir une autre partie"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "compare-session-recovery.mjs": [
+          {
+            "step": "Compare session recovery layouts",
+            "jobs": [
+              "Verify hosted"
+            ]
+          }
+        ],
+        "session-recovery-e2e.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Passage Linux du paquet froid et vérification de reprise sur les deux moteurs de navigateur",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "boot-screen",
+      "variants": [
+        "Chargement temporaire",
+        "Progression",
+        "Erreur"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {
+        "compare-temporary-boot.mjs": [
+          {
+            "step": "Verify the packaged game in Chromium and WebKit",
+            "jobs": [
+              "Verify packaged-game"
+            ]
+          }
+        ]
+      },
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer les quatre états du paquet sur la révision publiée",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "loading",
+      "variants": [
+        "Chargement des fichiers",
+        "Chargement interrompu"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "loading-e2e.mjs"
+      ],
+      "documentedRemaining": "Lier interruption, relance et fin du chargement à des captures comparées",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "campaign-media",
+      "variants": [
+        "Illustration",
+        "Vidéo de campagne"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "campaign-media": "campaign-media"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "wog-campaign-quest-rules-native-e2e.mjs"
+      ],
+      "documentedRemaining": "Confirmer le même résultat après démontage du panneau de campagne",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "game-calendar",
+      "variants": [
+        "Ressources",
+        "Recrues",
+        "Date"
+      ],
+      "matrixStateIds": {
+        "weekly-roster-map": [
+          "gameplay"
+        ],
+        "weekly-roster-town": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rattacher date et ressources à leurs assertions dans les cas de grands soldes",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hosted-turn-notifications",
+      "variants": [
+        "Notification de tour",
+        "Partie hébergée"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "hosted-alerts": "hosted-alerts"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le dernier rejeu Linux des alertes et de la partie enregistrée",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "wog-options",
+      "variants": [
+        "Options WoG"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "lobby-design-native-e2e.mjs"
+      ],
+      "documentedRemaining": "Figer des captures de la page, des choix et de la confirmation du moteur",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "lobby-options",
+      "variants": [
+        "Options de nouvelle carte"
+      ],
+      "matrixStateIds": {
+        "setup": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "lobby-design-e2e.mjs"
+      ],
+      "documentedRemaining": "Capturer le détail des options et la validation de la nouvelle carte",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "scenario-filters",
+      "variants": [
+        "Filtres de cartes",
+        "Aucun résultat"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "online-notices": "online-notices",
+        "hosted-flow": "hosted-flow"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Qualifier par cas les filtres solo et les critères multi-joueurs",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hosted-castles",
+      "variants": [
+        "Choix de château hébergé"
+      ],
+      "matrixStateIds": {
+        "online-scenario": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "hosted-flow": "hosted-flow"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le changement de faction, la liste vide et le retour sur la même partie",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hosted-code-copy",
+      "variants": [
+        "Copier un code",
+        "Copie impossible"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "hosted-flow": "hosted-flow"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Associer les captures des deux résultats de la copie du code",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "material-select",
+      "variants": [
+        "Fermé",
+        "Ouvert",
+        "Désactivé",
+        "Clavier"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "material-select-e2e.mjs",
+        "material-dialog-select-e2e.mjs"
+      ],
+      "documentedRemaining": "Comparer menu ouvert, champ en lecture seule et focus clavier",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "campaign-dialog-form",
+      "variants": [
+        "Choix",
+        "Champ texte",
+        "Champ nombre",
+        "Illustration"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "campaign-media": "campaign-media"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "wog-campaign-dialog-layout-e2e.mjs",
+        "wog-campaign-dialog-native-e2e.mjs"
+      ],
+      "documentedRemaining": "Saisies texte, nombre et choix dans la comparaison bloquante",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "battle-dual-view",
+      "variants": [
+        "Vue stratégique",
+        "Vue de l’action"
+      ],
+      "matrixStateIds": {
+        "battle": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "battle-camera": "battle-camera"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage natif de la bascule après retour d'un dialogue",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "battle-controls",
+      "variants": [
+        "Interactions tactiles de combat"
+      ],
+      "matrixStateIds": {
+        "battle": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "battle-inspection": "battle-inspection"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "combat-controls-hosted-cheats-e2e.mjs"
+      ],
+      "documentedRemaining": "Rattacher le refus ou l'annulation d'une cible à un état comparé",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "battle-vertical",
+      "variants": [
+        "Rendu du champ de bataille"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "battle-camera": "battle-camera"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer les résultats moteur sur Linux",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "image-outline",
+      "variants": [
+        "Contours des sprites"
+      ],
+      "matrixStateIds": {
+        "creature": [
+          "gameplay"
+        ],
+        "recruit": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Borner une comparaison du contour seul avec une pose déterministe",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "resources",
+      "variants": [
+        "Affichage des ressources"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "resources-e2e.mjs",
+        "mobile-resources-width-e2e.mjs"
+      ],
+      "documentedRemaining": "Vérifier les grands montants sur un scénario dédié indépendant du panneau des recrues",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "henchman-sheet",
+      "variants": [
+        "Compagnon",
+        "Équipement du compagnon"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "henchman": "henchman"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer progression et équipement en CI",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "battle-inspection",
+      "variants": [
+        "Détails en combat"
+      ],
+      "matrixStateIds": {},
+      "suiteLabelsOnly": {
+        "battle-inspection": "battle-inspection"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le passage des mêmes scénarios sur Linux",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "high-score-presentation",
+      "variants": [
+        "Victoire",
+        "Défaite",
+        "Enregistrer le score"
+      ],
+      "matrixStateIds": {
+        "campaigns": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer le parcours natif de saisie et de validation du nom",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "scenario-details",
+      "variants": [
+        "Détails de carte"
+      ],
+      "matrixStateIds": {
+        "setup": [
+          "gameplay"
+        ],
+        "online-scenario": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "scenario-previews-e2e.mjs"
+      ],
+      "documentedRemaining": "Comparer détail de carte, données indisponibles et retour au choix",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "recruitment-summary",
+      "variants": [
+        "Coût et quantité"
+      ],
+      "matrixStateIds": {
+        "recruit": [
+          "gameplay"
+        ],
+        "recruit-single": [
+          "gameplay"
+        ],
+        "hall": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [
+        "purchase-resources-e2e.mjs"
+      ],
+      "documentedRemaining": "Relier la capture hors stock et le coût avec ressource rare",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "hosting-index",
+      "variants": [
+        "Petit écran portrait",
+        "Petit écran paysage"
+      ],
+      "matrixStateIds": {
+        "hosted-home": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "hosted-flow": "hosted-flow"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Confirmer les petites dimensions portrait et paysage sur le paquet public",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "storage",
+      "variants": [
+        "Petit écran portrait",
+        "Petit écran paysage"
+      ],
+      "matrixStateIds": {
+        "storage": [
+          "gameplay"
+        ],
+        "storage-blocked": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Comparaison autonome aux deux orientations sur un téléphone",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "battle-result",
+      "variants": [
+        "Victoire de combat",
+        "Défaite de combat",
+        "Une seule perte",
+        "Aucune perte"
+      ],
+      "matrixStateIds": {
+        "battle-result": [
+          "gameplay"
+        ],
+        "battle-result-defeat": [
+          "battle-results"
+        ],
+        "battle-result-no-losses": [
+          "battle-results"
+        ]
+      },
+      "suiteLabelsOnly": {},
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Rejeu Linux du complément",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    },
+    {
+      "id": "cave-builder",
+      "variants": [
+        "Démolition",
+        "Évacuation des occupants",
+        "Combat contre les occupants",
+        "Reconstruction",
+        "Recrutement des fantômes",
+        "Récupération du Graal"
+      ],
+      "matrixStateIds": {
+        "builder": [
+          "gameplay"
+        ]
+      },
+      "suiteLabelsOnly": {
+        "construction": "construction"
+      },
+      "exactScriptLinks": {},
+      "unlinkedBacktickTokens": [],
+      "documentedRemaining": "Captures des six actions distinctes et du retour après un refus",
+      "variantProofStatus": "explicit assertion-to-variant link still required; no automatic closure"
+    }
+  ],
+  "totals": {
+    "matrixSuites": 26,
+    "freshCandidateComparisons": 4680,
+    "differences": 0,
+    "catalogueRows": 58,
+    "catalogueVariants": 185,
+    "rowsWithExactStateId": 37,
+    "rowsWithExactScript": 9,
+    "rowsWithAnyExactLink": 53,
+    "rowsWithoutExactLink": 5,
+    "G2Closed": false
+  }
+}

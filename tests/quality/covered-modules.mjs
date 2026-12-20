@@ -255,4 +255,13 @@ export const coveredModules = [
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
   'work/browser-tests/worker-coverage.mjs',
+  'scripts/mod-assets.mjs',
+  'scripts/wasm-native/pack-engine.mjs',
+  'tests/quality/covered-modules.mjs',
+  'tests/quality/eslint.config.mjs',
+  'tests/quality/scope-reconcile.mjs',
+  'tests/quality/storybook-pixels.mjs',
+  'tests/quality/visual/pixel-tolerance.mjs',
+  'tests/quality/visual/stability.mjs',
+  'web/artifact-swap-return.mjs',
 ]

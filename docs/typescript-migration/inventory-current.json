@@ -845,6 +845,16 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/import-guard-cli.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending"
+  },
+  "tests/quality/import-guard.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending"
+  },
   "tests/quality/install-and-ui-tokens.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -2084,6 +2094,11 @@
     "evidence": "tests/quality/package.json:12 (explicit path); classification evidence, execution proof separate",
     "control": "vitest"
   },
+  "tests/quality/visual-changes-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
+  },
   "tests/quality/visual-changes.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -2100,6 +2115,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
   },
+  "tests/quality/visual-matrix-report-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
+  },
   "tests/quality/visual-matrix-report.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -2109,6 +2129,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-queue-store-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
   },
   "tests/quality/visual-queue.mjs": {
     "role": "active_tool",
@@ -2267,6 +2292,30 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tools/migration-harness/import-guard-ast.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard-cli.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard-paths.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
   },
   "web/advanced-classes-details.mjs": {
     "role": "active_source",

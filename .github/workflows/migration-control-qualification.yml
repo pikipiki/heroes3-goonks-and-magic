@@ -18,9 +18,9 @@ jobs:
           node-version: '22'
       - run: npm ci --prefix tests/quality --ignore-scripts
       - name: Lint the generic qualification tests
-        run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs
+        run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs
       - name: Qualify G0 and generic packaging tool tests
-        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs
+        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs
       - name: Inventory report (expected backlog, not a passed gate)
         shell: bash
         run: |
@@ -106,6 +106,7 @@ jobs:
             'tests/quality/node_modules/vitest/vitest.mjs', 'run',
             '--config', 'tests/quality/vitest.config.mjs', '--maxWorkers=2',
             '--coverage.enabled', `--coverage.reportsDirectory=${reportDirectory}`,
+            '--coverage.reporter=json-summary', '--coverage.reporter=json', '--coverage.reporter=lcov',
             ...['lines','statements','functions','branches'].map(metric => `--coverage.thresholds.${metric}=0`),
             ...files.map(file => `--coverage.include=${file}`),
           ], { stdio: 'inherit' })
@@ -126,6 +127,8 @@ jobs:
           name: expanded-coverage-diagnostic
           path: |
             ${{ runner.temp }}/expanded-coverage/coverage-summary.json
+            ${{ runner.temp }}/expanded-coverage/coverage-final.json
+            ${{ runner.temp }}/expanded-coverage/lcov.info
             ${{ runner.temp }}/expanded-coverage/qualification-sha.txt
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
