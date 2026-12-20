@@ -1,0 +1,88 @@
+name: Compare failed native scenarios under npm and pnpm
+on:
+  push:
+    branches: [quality/pnpm-native-ab-20261220]
+permissions:
+  contents: read
+jobs:
+  browser_diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - manager: npm
+            revision: e04a46e8b5d590566922052f26256538948a45c0
+          - manager: pnpm
+            revision: 4d6057942eeb981a5ef4557522b008aea5e9792f
+    name: ${{ matrix.manager }} exact revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install npm controls
+        if: matrix.manager == 'npm'
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix tests/quality --ignore-scripts
+      - name: Install pnpm controls
+        if: matrix.manager == 'pnpm'
+        run: |
+          npm install --global pnpm@12.3.4
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Build and install same pinned browser dependencies
+        env:
+          MANAGER: ${{ matrix.manager }}
+        run: |
+          "$MANAGER" run build:ui
+          node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+          node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Verify and stage package (unchanged commands)
+        env:
+          MANAGER: ${{ matrix.manager }}
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
+        run: |
+          node scripts/verify-web-inputs.mjs
+          "$MANAGER" run prepare:web
+          "$MANAGER" run build:web
+          "$MANAGER" run verify:web
+          system_temp=$(node -p 'require("node:os").tmpdir()')
+          GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
+          export GOONK_AUDIT_OUTPUT
+          "$MANAGER" run build:web
+          printf 'GOONK_TEST_SITE_ROOT=%s\n' "$GOONK_AUDIT_OUTPUT" >> "$GITHUB_ENV"
+      - name: Diagnose only explicitly failed native cases with existing runner filter
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '0'
+          EXPECTED_REVISION: ${{ matrix.revision }}
+          GOONK_CASES: fr,espionage
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
+          mkdir "$RUNNER_TEMP/diagnostics"
+          sha256sum work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-four-lots-classic-native-e2e.mjs > "$RUNNER_TEMP/diagnostics/test-hashes.txt"
+          printf '%s\n' "$EXPECTED_REVISION" > "$RUNNER_TEMP/diagnostics/qualification-sha.txt"
+          node work/browser-tests/static-server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
+            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          sha256sum "$GOONK_TEST_SITE_ROOT/engine-build.json" > "$RUNNER_TEMP/diagnostics/package-engine-metadata.sha256"
+          node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-four-lots-classic-native-e2e.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-diagnostic-${{ matrix.manager }}
+          path: ${{ runner.temp }}/diagnostics/**
+          if-no-files-found: warn
