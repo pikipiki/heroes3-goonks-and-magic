@@ -1,0 +1,196 @@
+name: Isolated real-module TypeScript pilots
+on:
+  push:
+    branches: ['benchmark/api-20261220']
+    paths: ['.github/workflows/isolated-real-module-pilots.yml']
+permissions: {}
+jobs:
+  pilots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install pinned dependencies without API credentials
+        run: |
+          echo '{"type":"module","private":true}' > package.json
+          npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3 opencode-ai@1.18.34 react@19.3.1 react-dom@19.3.1 @types/react@19.3.3 @types/node@22.19.1 @mui/material@9.5.0 @emotion/react@11.14.0 @emotion/styled@11.14.1 jsdom@28.1.0
+          npm rebuild opencode-ai
+          node_modules/.bin/opencode --version
+      - name: Verify source hashes and baseline fixtures without API credentials
+        run: |
+          python3 <<'PYTHON_BASELINE'
+          import hashlib, json, os, pathlib, shutil, urllib.request, subprocess
+          root=pathlib.Path.cwd()
+          base="https://raw.githubusercontent.com/pikipiki/heroes3-goonks-and-magic/306805638d4ee0fcfe2ab24f0b46d51b16747c75/"
+          manifest={'web/touch-geometry.mjs': '1ed461051c2e9516e49a61a0d371e0dc1e24d2f4e2cfe21384acd78d82699fcd', 'tests/touch-geometry.test.mjs': '7cbcb01b158b8b3ea97fa348e0ddf1a338d4c26857acba8a04d19c7762084b71', 'src/ui/fitted-text.jsx': '3a6469160fe07d194b680a26b32db7d8e552b064008bff407ad4f4ca403e7942', 'scripts/verify-asset-transports.mjs': '467ca7a95fac8b5dd33503437b8e99cef88c735e4f95851a8eba99deafa47f0d', 'tests/verify-asset-transports.test.mjs': 'a6478061bad5c4e6487c2f772956daeba679e2b4a5f9c9bc78c3117b7e46c749', 'scripts/assets.mjs': '0616e18f36f36973c998c07b325a4720f73448126ec39f1205beba915de5b000'}
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=30) as r: body=r.read()
+              assert hashlib.sha256(body).hexdigest()==manifest[path],path+" SHA mismatch"
+              return body.decode()
+          out=root/"pilot-output";out.mkdir(exist_ok=True)
+          tasks={
+           "pointer":("web/touch-geometry.mjs","tests/touch-geometry.test.mjs","../web/touch-geometry.mjs","solution.mts","mjs"),
+           "react":("src/ui/fitted-text.jsx",None,None,"solution.tsx","jsx"),
+           "transport":("scripts/verify-asset-transports.mjs","tests/verify-asset-transports.test.mjs","../scripts/verify-asset-transports.mjs","solution.mts","mjs"),
+          }
+          for name,(source,test,old,solution,ext) in tasks.items():
+              folder=out/("baseline-"+name);folder.mkdir()
+              content=get(source)
+              (folder/("source."+ext)).write_text(content)
+              if name=="react":
+                  (folder/"components.mjs").write_text('export { Typography } from "@mui/material";\n')
+                  (folder/"components.d.mts").write_text('export { Typography } from "@mui/material";\n')
+                  (folder/"test.mjs").write_text('import test from \'node:test\';\nimport assert from \'node:assert/strict\';\nimport { JSDOM } from \'jsdom\';\nconst dom=new JSDOM(\'<div id="root"></div>\',{url:\'https://example.test\'});\nglobalThis.window=dom.window;globalThis.document=dom.window.document;\nglobalThis.IS_REACT_ACT_ENVIRONMENT=true;\nconst {createElement,act}=await import(\'react\');\nconst {createRoot}=await import(\'react-dom/client\');\nconst {FittedText}=await import(\'./solution.mjs\');\ntest(\'overflow uses observer, handles fallback and disconnects\',async()=>{\n let callback,disconnects=0,removed=0;\n globalThis.ResizeObserver=class {constructor(fn){callback=fn}observe(){}disconnect(){disconnects++}};\n const root=createRoot(document.querySelector(\'#root\'));\n await act(async()=>root.render(createElement(FittedText,{maxFont:14,minFont:8},\'Long text\')));\n const span=document.querySelector(\'span\');let width=80;\n Object.defineProperty(span,\'clientWidth\',{get:()=>width,configurable:true});\n Object.defineProperty(span,\'scrollWidth\',{get:()=>160,configurable:true});\n await act(async()=>{width=60;callback();callback()});\n assert.equal(span.textContent,\'Long text\');\n assert.match(span.className,/MuiTypography/);\n delete globalThis.ResizeObserver;\n const remove=window.removeEventListener.bind(window);\n window.removeEventListener=(name,fn,...args)=>{if(name===\'resize\')removed++;return remove(name,fn,...args)};\n await act(async()=>root.render(createElement(FittedText,{maxFont:12},\'Fallback\')));\n assert.equal(disconnects,1);\n await act(async()=>{width=50;window.dispatchEvent(new window.Event(\'resize\'))});\n assert.equal(document.querySelector(\'span\').textContent,\'Fallback\');\n await act(async()=>root.unmount());\n assert.ok(removed>=1);\n dom.window.close();\n});\n')
+                  # JSX baseline: transpile without changing behavior or types.
+                  subprocess.run(["node","-e","const ts=require('typescript'), fs=require('fs');const p=process.argv[1];fs.writeFileSync(p+'/solution.mjs',ts.transpileModule(fs.readFileSync(p+'/source.jsx','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText)",str(folder)],check=True)
+              else:
+                  (folder/"solution.mjs").write_text(content)
+                  (folder/"test.mjs").write_text(get(test).replace(old,"./solution.mjs"))
+                  if name=="transport":
+                      assert "export const CHUNK_SIZE=4*1024*1024;" in get("scripts/assets.mjs")
+                      (folder/"assets.mjs").write_text("export const CHUNK_SIZE=4*1024*1024;\n")
+                      (folder/"assets.d.mts").write_text("export const CHUNK_SIZE: number;\n")
+              result=subprocess.run(["node","--test",str(folder/"test.mjs")],cwd=root,capture_output=True,text=True,timeout=40)
+              print("BASELINE",name,result.returncode,result.stdout[-500:],result.stderr[-500:],flush=True)
+              assert result.returncode==0,"Baseline failed: "+name
+          PYTHON_BASELINE
+      - name: Run bounded OpenCode pilot sessions
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 <<'PYTHON_PILOT'
+          import concurrent.futures, http.server, json, os, pathlib, subprocess, threading, time, urllib.request, urllib.error, datetime, shutil
+          from collections import defaultdict
+          root=pathlib.Path.cwd()
+          out=root/"pilot-output"
+          secret=os.environ["DEEPSEEK_API_KEY"]
+          lock=threading.Lock()
+          stats=defaultdict(lambda:{"calls":0,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":0,"completion_tokens":0,"statuses":[]})
+          cases=[("pointer","mjs","mts","Preserve viewport and pointer semantics with structural browser fixture inputs; exact public exports."),
+          ("react","jsx","tsx","Preserve generic React MUI Typography props, ref, ResizeObserver and fallback cleanup. components.d.mts is an isolated MUI adapter."),
+          ("transport","mjs","mts","Preserve Node file integrity, offset/size validation, LRU descriptor limit, errors and finally cleanup. assets.d.mts declares the constant.")]
+          names={effort+"-"+case[0] for effort in ("high","low") for case in cases}
+          class Handler(http.server.BaseHTTPRequestHandler):
+              def log_message(self,*args): pass
+              def fail(self,n):
+                  self.send_response(n);self.send_header("Content-Type","application/json");self.end_headers();self.wfile.write(json.dumps({"error":{"message":"Benchmark bound or upstream error","type":"benchmark_error"}}).encode())
+              def do_POST(self):
+                  parts=self.path.strip("/").split("/")
+                  ident=parts[0]
+                  if ident not in names or parts[-2:]!=["chat","completions"]: self.fail(404);return
+                  length=int(self.headers.get("Content-Length","0"))
+                  if length>65000: self.fail(413);return
+                  body=json.loads(self.rfile.read(length))
+                  with lock:
+                      if stats[ident]["calls"]>=5: self.fail(400);return
+                      stats[ident]["calls"]+=1
+                  body["model"]="deepseek-flash";body["max_tokens"]=min(4096,body.get("max_tokens") or 4096)
+                  body["thinking"]={"type":"enabled"};body["reasoning_effort"]=ident.split("-")[0]
+                  if body.get("stream"):body["stream_options"]={"include_usage":True}
+                  else:body.pop("stream_options",None)
+                  req=urllib.request.Request("https://api.deepseek.com/chat/completions",json.dumps(body).encode(),{"Authorization":"Bearer "+secret,"Content-Type":"application/json"})
+                  def usage(u):
+                      if not u:return
+                      hit=u.get("prompt_cache_hit_tokens",u.get("prompt_tokens_details",{}).get("cached_tokens",0))
+                      miss=u.get("prompt_cache_miss_tokens",max(0,u.get("prompt_tokens",0)-hit))
+                      with lock:
+                          stats[ident]["prompt_cache_hit_tokens"]+=hit
+                          stats[ident]["prompt_cache_miss_tokens"]+=miss
+                          stats[ident]["completion_tokens"]+=u.get("completion_tokens",0)
+                  try:
+                      with urllib.request.urlopen(req,timeout=100) as response:
+                          with lock:stats[ident]["statuses"].append(response.status)
+                          self.send_response(response.status)
+                          self.send_header("Content-Type",response.headers.get("Content-Type","application/json"))
+                          self.end_headers()
+                          if body.get("stream"):
+                              for line in response:
+                                  if line.startswith(b"data:") and b"[DONE]" not in line:
+                                      try:usage(json.loads(line[5:]).get("usage"))
+                                      except (ValueError,TypeError):pass
+                                  self.wfile.write(line);self.wfile.flush()
+                          else:
+                              raw=response.read();usage(json.loads(raw).get("usage"));self.wfile.write(raw)
+                  except urllib.error.HTTPError as ex:
+                      with lock:stats[ident]["statuses"].append(ex.code)
+                      self.fail(ex.code)
+                  except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
+          server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          
+          def run(effort,case):
+              name,source_ext,out_ext,contract=case;ident=effort+"-"+name
+              directory=out/ident
+              shutil.copytree(out/("baseline-"+name),directory,ignore=shutil.ignore_patterns("solution.mjs","test.mjs"))
+              output=directory/("solution."+out_ext)
+              config={"$schema":"https://opencode.ai/config.json","share":"disabled","permission":{"*":"deny","read":"allow","edit":"allow","external_directory":"deny"},"provider":{"benchmark-deepseek":{"npm":"@ai-sdk/openai-compatible","name":"Bounded DeepSeek","options":{"baseURL":f"http://127.0.0.1:{server.server_port}/{ident}","apiKey":"benchmark-local-proxy"},"models":{"deepseek-flash":{"name":"DeepSeek Flash","limit":{"context":64000,"output":4096}}}}}}
+              (directory/"opencode.json").write_text(json.dumps(config))
+              env={k:v for k,v in os.environ.items() if k not in ("DEEPSEEK_API_KEY","GITHUB_TOKEN","GH_TOKEN")}
+              env["DEEPSEEK_API_KEY"]="benchmark-local-proxy";env["OPENCODE_CONFIG"]=str(directory/"opencode.json")
+              env["OPENCODE_DISABLE_AUTOUPDATE"]="true";env["OPENCODE_DISABLE_SHARE"]="true"
+              for folder in ("XDG_CONFIG_HOME","XDG_CACHE_HOME","XDG_DATA_HOME","XDG_STATE_HOME"):
+                  env[folder]=str(directory/folder.lower())
+              start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+              result={"id":name,"effort":effort,"start":stamp}
+              request="Read exact file "+str(directory/("source."+source_ext))+" and write exact file "+str(output)+" as strict TypeScript. "+contract+" No any, casts, non-null assertions, ts suppression, new comments, new useEffect or timers. Preserve existing JS behavior and public names. Do not list directories, run shell or tests, or edit other files. Stop after writing."
+              try:
+                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","benchmark-deepseek/deepseek-flash","--format","json","--dir",str(directory),request],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=100)
+                  result["exit"]=job.returncode
+                  events=[]
+                  for line in job.stdout.splitlines():
+                      try:events.append(json.loads(line))
+                      except ValueError:pass
+                  result["tools"]=sum(event.get("type")=="tool_use" for event in events)
+              except subprocess.TimeoutExpired:result["exit"]="timeout"
+              result["seconds"]=round(time.monotonic()-start,3)
+              result["file"]=output.exists()
+              with lock:result["usage"]=dict(stats[ident])
+              print("PILOT",json.dumps(result),flush=True)
+              return result
+          # Six independent sessions in a pool of four. Alternate effort is comparison only.
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              specs=[("low",cases[0]),("high",cases[1]),("high",cases[2]),("high",cases[0]),("low",cases[1]),("low",cases[2])]
+              future=[pool.submit(run,effort,case) for effort,case in specs]
+              results=[f.result() for f in future]
+          (out/"metrics.json").write_text(json.dumps(results))
+          server.shutdown()
+          PYTHON_PILOT
+      - name: Typecheck and validate without API credentials
+        run: |
+          node <<'NODE_VALIDATE'
+          const fs=require('node:fs');const path=require('node:path');const cp=require('node:child_process');const ts=require('typescript');
+          const root=process.cwd(),out=path.join(root,'pilot-output');
+          const results=JSON.parse(fs.readFileSync(path.join(out,'metrics.json'),'utf8'));
+          let total=0;
+          for(const item of results){
+           const dir=path.join(out,item.effort+'-'+item.id), ext=item.id==='react'?'tsx':'mts', f=path.join(dir,'solution.'+ext);
+           const u=item.usage;
+           const date=new Date(item.start);const h=date.getUTCHours();const peak=date.getUTCDay()>0&&date.getUTCDay()<6&&((h>=1&&h<4)||(h>=6&&h<10));
+           item.costUsd=(u.prompt_cache_hit_tokens*.003+u.prompt_cache_miss_tokens*.15+u.completion_tokens*.6)*(peak?2:1)/1e6;total+=item.costUsd;
+           if(!fs.existsSync(f)){item.result='missing';continue;}
+           const code=fs.readFileSync(f,'utf8');
+           const ast=ts.createSourceFile(f,code,ts.ScriptTarget.ES2022,true);
+           let forbidden=false;
+           function visit(n){if(n.kind===ts.SyntaxKind.AnyKeyword||ts.isAsExpression(n)||ts.isTypeAssertionExpression(n)||ts.isNonNullExpression(n))forbidden=true;ts.forEachChild(n,visit);}
+           visit(ast);
+           if(forbidden||/@ts-(ignore|nocheck|expect-error)|\bsetTimeout\s*\(|\buseEffect\s*\(/.test(code)){item.result='forbidden';continue;}
+           const options={strict:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext,jsx:ts.JsxEmit.ReactJSX,types:['node','react'],noEmit:true,skipLibCheck:true};
+           const program=ts.createProgram([f],options);const diagnostics=ts.getPreEmitDiagnostics(program);
+           if(diagnostics.length){item.result='typecheck';item.diagnostics=diagnostics.slice(0,6).map(d=>({code:d.code,message:ts.flattenDiagnosticMessageText(d.messageText,' ')}));continue;}
+           fs.copyFileSync(path.join(out,'baseline-'+item.id,'test.mjs'),path.join(dir,'test.mjs'));
+           fs.writeFileSync(path.join(dir,'solution.mjs'),ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText);
+           const tested=cp.spawnSync(process.execPath,['--test',path.join(dir,'test.mjs')],{cwd:root,timeout:40000,maxBuffer:100000,env:{PATH:process.env.PATH,HOME:process.env.HOME}});
+           item.result=tested.status===0?'pass':'test-failure';item.testExcerpt=(tested.stdout?.toString()||'').slice(-650);
+          }
+          console.log('PILOTS_RESULT '+JSON.stringify({results,costUsd:total}));
+          fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify({results,costUsd:total},null,2));
+          NODE_VALIDATE
+      - name: Save pilot metrics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: real-module-pilot-metrics
+          path: |
+            pilot-output/metrics.json
+            pilot-output/summary.json
+          retention-days: 7
+          if-no-files-found: warn
