@@ -209,6 +209,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
   },
+  "tests/quality/baseline-relay-deepseek-wave3.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification"
+  },
   "tests/quality/baseline.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -2427,6 +2432,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/wave3-fixture.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification"
   },
   "tests/quality/wog-options-classic.dom.test.mjs": {
     "role": "active_test",

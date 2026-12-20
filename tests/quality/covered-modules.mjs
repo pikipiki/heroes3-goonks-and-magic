@@ -297,4 +297,5 @@ export const coveredModules = [
   'tests/quality/visual/planner.mjs',
   'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
   'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
+  'tests/quality/baseline.mjs',
 ]
