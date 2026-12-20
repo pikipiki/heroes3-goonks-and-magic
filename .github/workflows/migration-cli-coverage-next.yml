@@ -1,0 +1,72 @@
+name: Qualify real isolated generic CLI coverage
+on:
+  push:
+    branches: [quality/cli-coverage-next-20261220]
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Run merge contract in isolated directory
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/child-merge-contract"
+          mkdir "$scratch"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          cd "$scratch"
+          node --test child-merge.test.mjs
+      - name: Capture actual generic CLI tests and Vitest coverage
+        shell: bash
+        run: |
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/cli-v8"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/quality-extra-cli-fixtures.test.mjs \
+            --coverage.enabled --coverage.include=tools/migration-harness/import-guard-cli.mjs --coverage.include=tests/quality/verify-coverage.mjs \
+            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/cli-unit" \
+            --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+      - name: Verify source hashes and merge only actual child target counters
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/child-merge-contract"
+          node "$scratch/merge-actual-cli.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cli-unit/coverage-final.json" "$RUNNER_TEMP/cli-v8" "$RUNNER_TEMP/cli-merged" tools/migration-harness/import-guard-cli.mjs tests/quality/verify-coverage.mjs
+      - name: Require actual child coverage on both CLI files
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const dir=resolve(process.env.RUNNER_TEMP,'cli-merged')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
+          for (const relative of ['tools/migration-harness/import-guard-cli.mjs','tests/quality/verify-coverage.mjs']) {
+            const path=resolve(relative); const data=raw[path]; const metrics=summary[path]
+            if (!data || !metrics) throw Error(`Missing target ${relative}`)
+            if (Object.values(data.s).some(n=>!Number.isSafeInteger(n)||n<=0) || Object.values(data.f).some(n=>!Number.isSafeInteger(n)||n<=0) || Object.values(data.b).flat().some(n=>!Number.isSafeInteger(n)||n<=0)) throw Error(`Invalid coverage ${relative}`)
+            for (const metric of ['lines','statements','functions','branches']) {
+              const result=metrics[metric];const requiresItems=metric==='lines'||metric==='statements'
+              if(!result||(requiresItems&&!result.total)||result.covered!==result.total||result.pct!==100) throw Error(`Incomplete ${relative} ${metric}`)
+            }
+          }
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/cli-merged/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-cli-coverage-evidence
+          path: |
+            ${{ runner.temp }}/cli-unit/coverage-final.json
+            ${{ runner.temp }}/cli-unit/coverage-summary.json
+            ${{ runner.temp }}/cli-merged/**
+            ${{ runner.temp }}/cli-merged.manifest.json
+            ${{ runner.temp }}/cli-merged.omitted.json
+            ${{ runner.temp }}/cli-v8/**
+          if-no-files-found: warn
