@@ -1,0 +1,168 @@
+name: Isolated OpenCode harness probe
+on:
+  push:
+    branches: ['benchmark/api-20261220']
+    paths: ['.github/workflows/isolated-opencode-probe.yml']
+permissions: {}
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install pinned dependencies
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts typescript@5.9.3 opencode-ai@1.18.34
+          node_modules/.bin/opencode --version
+      - name: Run OpenCode with bounded API proxy
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 <<'PYTHON_BENCH'
+          import concurrent.futures, http.server, json, os, pathlib, subprocess, threading, time, urllib.request, urllib.error, datetime
+          from collections import defaultdict
+          
+          root=pathlib.Path.cwd()
+          out=root/"bench-output";out.mkdir(exist_ok=True)
+          secret=os.environ["DEEPSEEK_API_KEY"]
+          lock=threading.Lock()
+          stats=defaultdict(lambda:{"calls":0,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":0,"completion_tokens":0,"statuses":[]})
+          # Original synthetic code only; four isolated OpenCode sessions.
+          cases=[
+          ("parse","export function solve(value) { if(typeof value !== 'object'||value===null||!('id' in value)||!('count' in value))return null;if(typeof value.id!=='string'||typeof value.count!=='number'||!Number.isInteger(value.count)||value.count<0)return null;return {id:value.id,count:value.count}; }","Input is unknown; runtime validation required.","JSON.stringify(solve({id:'x',count:0}))==='{\"id\":\"x\",\"count\":0}' && solve(null)===null && solve({id:'x',count:-1})===null && solve({id:3,count:4})===null"),
+          ("event","export function solve(event) {switch(event.kind){case 'add':return event.value+1;case 'remove':return -event.value;case 'reset':return 0;}}","Use a discriminated union; add/remove carry numeric value, reset has no value.","solve({kind:'add',value:4})===5 && solve({kind:'remove',value:4})===-4 && solve({kind:'reset'})===0")]
+          names={effort+"-"+case[0] for effort in ("high","low") for case in cases}
+          class Handler(http.server.BaseHTTPRequestHandler):
+              def log_message(self,*args): pass
+              def fail(self,n):
+                  self.send_response(n);self.send_header("Content-Type","application/json");self.end_headers();self.wfile.write(json.dumps({"error":{"message":"Benchmark bound or upstream error","type":"benchmark_error"}}).encode())
+              def do_POST(self):
+                  parts=self.path.strip("/").split("/")
+                  ident=parts[0]
+                  if ident not in names or parts[-2:]!=["chat","completions"]: self.fail(404);return
+                  length=int(self.headers.get("Content-Length","0"))
+                  if length>65000: self.fail(413);return
+                  body=json.loads(self.rfile.read(length))
+                  with lock:
+                      if stats[ident]["calls"]>=5: self.fail(429);return
+                      stats[ident]["calls"]+=1
+                  body["model"]="deepseek-flash";body["max_tokens"]=min(4096,body.get("max_tokens") or 4096)
+                  body["thinking"]={"type":"enabled"};body["reasoning_effort"]=ident.split("-")[0]
+                  if body.get("stream"):body["stream_options"]={"include_usage":True}
+                  else:body.pop("stream_options",None)
+                  req=urllib.request.Request("https://api.deepseek.com/chat/completions",json.dumps(body).encode(),{"Authorization":"Bearer "+secret,"Content-Type":"application/json"})
+                  def usage(u):
+                      if not u:return
+                      hit=u.get("prompt_cache_hit_tokens",u.get("prompt_tokens_details",{}).get("cached_tokens",0))
+                      miss=u.get("prompt_cache_miss_tokens",max(0,u.get("prompt_tokens",0)-hit))
+                      with lock:
+                          stats[ident]["prompt_cache_hit_tokens"]+=hit
+                          stats[ident]["prompt_cache_miss_tokens"]+=miss
+                          stats[ident]["completion_tokens"]+=u.get("completion_tokens",0)
+                  try:
+                      with urllib.request.urlopen(req,timeout=100) as response:
+                          with lock:stats[ident]["statuses"].append(response.status)
+                          self.send_response(response.status)
+                          self.send_header("Content-Type",response.headers.get("Content-Type","application/json"))
+                          self.end_headers()
+                          if body.get("stream"):
+                              for line in response:
+                                  if line.startswith(b"data:") and b"[DONE]" not in line:
+                                      try:usage(json.loads(line[5:]).get("usage"))
+                                      except (ValueError,TypeError):pass
+                                  self.wfile.write(line);self.wfile.flush()
+                          else:
+                              raw=response.read();usage(json.loads(raw).get("usage"));self.wfile.write(raw)
+                  except urllib.error.HTTPError as ex:
+                      with lock:stats[ident]["statuses"].append(ex.code)
+                      self.fail(ex.code)
+                  except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
+          server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          def run(effort,case):
+              name,source,contract,check=case;ident=effort+"-"+name
+              directory=out/ident;directory.mkdir()
+              (directory/"source.mjs").write_text(source)
+              config={"$schema":"https://opencode.ai/config.json","share":"disabled","permission":{"*":"deny","read":"allow","edit":{"*":"deny","solution.ts":"allow"},"glob":"allow","grep":"allow","external_directory":"deny"},"provider":{"deepseek":{"options":{"baseURL":f"http://127.0.0.1:{server.server_port}/{ident}","apiKey":"benchmark-local-proxy"},"models":{"deepseek-flash":{"name":"DeepSeek Flash","limit":{"context":64000,"output":4096}}}}}}
+              (directory/"opencode.json").write_text(json.dumps(config))
+              env={k:v for k,v in os.environ.items() if k not in ("DEEPSEEK_API_KEY","GITHUB_TOKEN","GH_TOKEN")}
+              env["DEEPSEEK_API_KEY"]="benchmark-local-proxy"
+              env["OPENCODE_DISABLE_AUTOUPDATE"]="true";env["OPENCODE_DISABLE_SHARE"]="true"
+              for folder in ("XDG_CONFIG_HOME","XDG_CACHE_HOME","XDG_DATA_HOME","XDG_STATE_HOME"):
+                  env[folder]=str(directory/folder.lower())
+              start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+              result={"id":name,"effort":effort,"workers":2,"start":stamp,"test":check}
+              try:
+                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","deepseek/deepseek-flash","--format","json","Convert source.mjs to strict TypeScript solution.ts. "+contract+" Read the source and write solution.ts using tools. Export solve. No any, casts, assertions, imports or suppression directives. Do not execute code or modify other files."],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
+                  events=[]
+                  for line in job.stdout.splitlines():
+                      try:events.append(json.loads(line))
+                      except ValueError:pass
+                  result["exit"]=job.returncode;result["tool_events"]=sum(e.get("type")=="tool_use" for e in events)
+              except subprocess.TimeoutExpired:result["exit"]="timeout"
+              result["seconds"]=round(time.monotonic()-start,3)
+              solution=directory/"solution.ts"
+              result["code"]=solution.read_text() if solution.is_file() and solution.stat().st_size<16000 else ""
+              result["finish"]="stop" if result["code"] else "no_file"
+              with lock:result["usage"]=dict(stats[ident])
+              print("OPENCODE",ident,"seconds",result["seconds"],"exit",result["exit"],"calls",result["usage"]["calls"],"statuses",result["usage"]["statuses"],"tool_events",result.get("tool_events"),"file",bool(result["code"]),flush=True)
+              return result
+          results=[];batches=[]
+          for effort in ("high","low"):
+              begin=time.monotonic()
+              with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                  results.extend(pool.map(lambda case:run(effort,case),cases))
+              batches.append({"effort":effort,"workers":2,"seconds":round(time.monotonic()-begin,3)})
+          (out/"results.json").write_text(json.dumps({"batches":batches,"results":results}))
+          server.shutdown()
+          PYTHON_BENCH
+      - name: Validate generated TypeScript without API credentials
+        if: always()
+        run: |
+          node <<'NODE_VALIDATE'
+          const ts = require('typescript');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const p = require('node:path');
+          const data = JSON.parse(fs.readFileSync('bench-output/results.json','utf8'));
+          const fmt = n => Number(n.toFixed(5));
+          const totals = [];
+          for (const batch of data.batches) {
+            const members=data.results.filter(r=>r.effort===batch.effort&&r.workers===batch.workers);
+            let cost=0, input=0, cached=0, output=0, accepted=0, responded=0;
+            let outcomes=[];
+            for(const item of members) {
+              if(item.error){outcomes.push(item.id+':'+item.error);continue;}
+              responded++;
+              const u=item.usage||{};
+              const hit=u.prompt_cache_hit_tokens??u.prompt_tokens_details?.cached_tokens??0;
+              const miss=u.prompt_cache_miss_tokens??Math.max(0,(u.prompt_tokens??0)-hit);
+              const completion=u.completion_tokens??0;
+              cached+=hit;input+=miss;output+=completion;
+              // Weekend/weekday price per request start, UTC. No holidays assumed.
+              const d=new Date(item.start);const h=d.getUTCHours();
+              const peak=d.getUTCDay()>0&&d.getUTCDay()<6&&((h>=1&&h<4)||(h>=6&&h<10));
+              cost+=(hit*0.003+miss*0.15+completion*0.6)*(peak?2:1)/1e6;
+              if(item.finish!=='stop'||!item.code){outcomes.push(item.id+':incomplete');continue;}
+              const source=ts.createSourceFile('solution.ts',item.code,ts.ScriptTarget.ES2022,true);
+              let illegal=false;
+              function inspect(n){if(n.kind===ts.SyntaxKind.AnyKeyword||ts.isAsExpression(n)||ts.isTypeAssertionExpression(n)||ts.isNonNullExpression(n)||ts.isImportDeclaration(n)||ts.isImportEqualsDeclaration(n))illegal=true;ts.forEachChild(n,inspect);}
+              inspect(source);
+              if(illegal||/@ts-(ignore|nocheck|expect-error)/.test(item.code)){outcomes.push(item.id+':forbidden');continue;}
+              const file=p.resolve('bench-output','solution.ts');
+              fs.writeFileSync(file,item.code);
+              const program=ts.createProgram([file],{strict:true,noUncheckedIndexedAccess:false,noEmit:true,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,types:[],skipLibCheck:true});
+              const diagnostics=ts.getPreEmitDiagnostics(program);
+              if(diagnostics.length){outcomes.push(item.id+':ts-'+diagnostics[0].code);continue;}
+              const js=ts.transpileModule(item.code,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;
+              try {
+                const ctx=vm.createContext({exports:{}},{codeGeneration:{strings:false,wasm:false}});
+                vm.runInContext(js,ctx,{timeout:100});
+                const ok=vm.runInContext('const solve=exports.solve;Boolean('+item.test+')',ctx,{timeout:100});
+                if(ok){accepted++;outcomes.push(item.id+':pass');}else outcomes.push(item.id+':assertion');
+              }catch{outcomes.push(item.id+':runtime');}
+            }
+            totals.push({...batch,responded,accepted,total:members.length,uncached_input:input,cached_input:cached,output,cost_usd:fmt(cost),outcomes});
+          }
+          console.log("BENCHMARK_RESULT "+JSON.stringify(totals));
+          fs.writeFileSync("bench-output/summary.json",JSON.stringify(totals,null,2));
+          NODE_VALIDATE
