@@ -93,3 +93,7 @@ Pour chaque essai, relever temps agent, requêtes API, erreurs, cache hit/miss, 
 ## Relais
 
 Graphify consulté pour les choix de modules, puis lecture ciblée des trois sources et tests. La fiche de la veille reste référence historique de couverture : [préparation précédente](SESSION-2026-12-19-coordination.md). P01-09 ne change pas. Les pilotes constituent des expériences en environnement isolé, pas un passage de la porte P02. Prochaine étape : exécuter les validations distantes des copies techniques, enregistrer les résultats et recalculer le coût de migration ; actualiser les gates séparément. Ne pas modifier les documents locaux sans comparer leurs empreintes au distant.
+
+## Relance adaptative préparée
+
+Workflow isolé `isolated-adaptive-pilots.yml`, deux requêtes simultanées maximum, trois tentatives au plus par lot, plafonds 4096/12288/16384 tokens. Arrêt sur réponse incomplète ou panne API ; augmentation seulement sur diagnostic du compilateur ou construction interdite. Compilation statique sans exécution pendant les appels, tests isolés après retrait du secret. A reprend les quatre tests Node et les tests Vitest de géométrie originaux ; B garde la fixture MUI/JSDOM isolée. C non répété. Aucun travail lourd local, aucune intégration main/P02.
