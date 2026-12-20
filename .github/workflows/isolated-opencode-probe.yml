@@ -99,6 +99,8 @@ jobs:
                       try:events.append(json.loads(line))
                       except ValueError:pass
                   result["exit"]=job.returncode;result["tool_events"]=sum(e.get("type")=="tool_use" for e in events)
+                  if job.returncode:
+                      print("OPENCODE_DIAGNOSTIC",ident,job.stderr.decode(errors="replace")[-1800:],job.stdout.decode(errors="replace")[-1800:],flush=True)
               except subprocess.TimeoutExpired:result["exit"]="timeout"
               result["seconds"]=round(time.monotonic()-start,3)
               solution=directory/"solution.ts"
