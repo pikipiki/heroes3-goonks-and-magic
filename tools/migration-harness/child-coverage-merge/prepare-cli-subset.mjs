@@ -56,10 +56,11 @@ export const emptyFile=data=>['statementMap','fnMap','branchMap'].every(name=>Ob
 export const CLI_OLD_TARGETS=Object.freeze(['tests/quality/check-format.mjs','tests/quality/coverage-inventory.mjs'])
 export const CLI_NEW_TARGETS=Object.freeze(['tools/migration-harness/import-guard-cli.mjs','tests/quality/verify-coverage.mjs'])
 export const CLI_ALL_TARGETS=Object.freeze([...CLI_OLD_TARGETS,...CLI_NEW_TARGETS])
+export const CLI_EXPANDED_TARGETS=Object.freeze([...CLI_ALL_TARGETS,'tests/quality/check-dom-css.mjs','tests/quality/check-staged-lint.mjs'])
 export function validateCliTargets(paths){
   ensure(Array.isArray(paths)&&new Set(paths).size===paths.length&&paths.every(v=>typeof v==='string'),'invalid or duplicate CLI target set')
-  const allowed=paths.length===2?CLI_OLD_TARGETS:paths.length===4?CLI_ALL_TARGETS:null
-  ensure(allowed!==null&&allowed.every(p=>paths.includes(p)),'CLI target corpus must be exact original pair or union of all four')
+  const allowed=paths.length===2?CLI_OLD_TARGETS:paths.length===4?CLI_ALL_TARGETS:paths.length===6?CLI_EXPANDED_TARGETS:null
+  ensure(allowed!==null&&allowed.every(p=>paths.includes(p)),'CLI target corpus must be exact original pair or union of all four or expanded six')
 }
 const FUNCTION_SYNTAX=new Set(['FunctionDeclaration','FunctionExpression','ArrowFunctionExpression','MethodDefinition','ObjectMethod','ClassMethod','ClassPrivateMethod'])
 function noFunctionSyntax(path){
@@ -74,7 +75,7 @@ function noFunctionSyntax(path){
 }
 /** Exactly one narrowly audited zero-function exception, never zero lines/branches. */
 export function strictCliComplete(root,relativePath,path,data){
-  ensure(CLI_ALL_TARGETS.includes(relativePath)&&sourcePath(root,relativePath)===path,'CLI target metric source mismatch')
+  ensure(CLI_EXPANDED_TARGETS.includes(relativePath)&&sourcePath(root,relativePath)===path,'CLI target metric source mismatch')
   validFile(data,path);ensure(!emptyFile(data),'CLI target uninstrumented')
   const summary=libCoverage.createCoverageMap({[path]:structuredClone(data)}).fileCoverageFor(path).toSummary().toJSON()
   for(const metric of ['lines','statements','functions','branches']){

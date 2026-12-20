@@ -13,6 +13,11 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/no-hidden-native-markup.mjs',
   'tests/quality/no-hidden-native-template.mjs',
   'tests/quality/no-hidden-native-ui.mjs',
+  'tests/quality/no-hidden-react-ui.mjs',
+  'tests/quality/restrict-identifier.mjs',
+  'tests/quality/test-interaction-policy.mjs',
+  'tests/quality/visual/report.mjs',
+  'tests/quality/visual/tooling-graph.mjs',
 ])
 const metrics=['lines','statements','functions','branches']
 const git=(root,args)=>execFileSync('git',['-C',root,...args],{maxBuffer:1024*1024})
@@ -101,13 +106,13 @@ function targetComplete(data,path){
   return summary
 }
 
-/** Replace precisely four full isolated rule objects, never sum/clamp counts. */
+/** Replace precisely the fixed full isolated rule and reporting objects, never sum/clamp counts. */
 export function recomposeRules(root,globalDirectory,ruleDirectory,destination){
   canonical(root,'directory')
   const global=readBoundReport(root,globalDirectory,{global:true}),isolated=readBoundReport(root,ruleDirectory)
   ensure(global.binding.sha===isolated.binding.sha,'raw reports are from different qualification commits');assert.deepEqual(global.binding.sources,isolated.binding.sources,'raw reports bind different target bytes')
   const paths=RULE_TARGETS.map(v=>sourcePath(root,v));const targets=new Set(paths)
-  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed four targets')
+  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed nine targets')
   const result=structuredClone(global.report),qualified={},replacedPriorNegative=[]
   for(const path of paths){
     ensure(Object.hasOwn(global.report,path),'rule target missing from global report')

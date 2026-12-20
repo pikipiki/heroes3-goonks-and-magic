@@ -279,4 +279,11 @@ export const coveredModules = [
   'tests/quality/verify-coverage.mjs',
   'tools/migration-harness/import-guard-cli.mjs',
   'tools/migration-harness/import-guard-paths.mjs',
+  'tests/quality/check-dom-css.mjs',
+  'tests/quality/check-staged-lint.mjs',
+  'tests/quality/no-hidden-react-ui.mjs',
+  'tests/quality/restrict-identifier.mjs',
+  'tests/quality/test-interaction-policy.mjs',
+  'tests/quality/visual/report.mjs',
+  'tests/quality/visual/tooling-graph.mjs',
 ]
