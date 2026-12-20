@@ -1,0 +1,55 @@
+name: Validate generic configuration and lint export coverage
+on:
+  push:
+    branches: [quality/g1-config-exports-20261220]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [rules, storybook-main, storybook-runner]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Require actual complete per-file coverage
+        shell: bash
+        env:
+          CONTRACT: ${{ matrix.name }}
+        run: |
+          case "$CONTRACT" in
+            rules) testfile=direct-lint-exports.test.mjs; targets=(tests/quality/no-set-timeout.mjs tests/quality/no-use-effect.mjs);;
+            storybook-main) testfile=storybook-config-contract.test.mjs; targets=(tests/quality/.storybook/main.mjs);;
+            storybook-runner) testfile=storybook-runner-contract.test.mjs; targets=(tests/quality/vitest.storybook.config.mjs);;
+            *) exit 1;;
+          esac
+          args=(); for target in "${targets[@]}"; do args+=("--coverage.include=$target"); done
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 "tests/quality/$testfile" "${args[@]}" --coverage.enabled --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/contract" --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
+          node --input-type=module - "${targets[@]}" <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          const report=JSON.parse(readFileSync(resolve(process.env.RUNNER_TEMP,'contract/coverage-summary.json'),'utf8'))
+          for (const relative of process.argv.slice(2)) {
+            const entry=report[resolve(relative)]
+            if(!entry) throw Error(`Missing coverage: ${relative}`)
+            for(const metric of ['lines','statements','functions','branches']) {
+              const result=entry[metric]
+              if(!result || (['lines','statements'].includes(metric)&&result.total===0) || result.covered!==result.total || result.pct!==100) throw Error(`Incomplete ${relative} ${metric}`)
+            }
+          }
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/contract/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: generic-${{ matrix.name }}-coverage
+          path: ${{ runner.temp }}/contract/
+          if-no-files-found: warn
