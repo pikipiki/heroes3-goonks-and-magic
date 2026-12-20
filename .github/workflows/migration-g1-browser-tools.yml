@@ -1,0 +1,71 @@
+name: Qualify generic browser support contracts without a browser
+on:
+  push:
+    branches: [quality/g1-generic-browser-tools-20261220]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Capture actual retry CLI and fake engine contract
+        shell: bash
+        run: |
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/cli-v8"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/retry-browser-crash.test.mjs tests/quality/browser-capture-contract.test.mjs \
+            --coverage.enabled --coverage.include=work/browser-tests/retry-browser-crash.mjs --coverage.include=work/browser-tests/stable-capture.mjs \
+            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/cli-unit" \
+            --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+      - name: Verify source hashes and merge only actual retry child counters
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/retry-merge"
+          mkdir "$scratch"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          node "$scratch/merge-actual-cli.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cli-unit/coverage-final.json" "$RUNNER_TEMP/cli-v8" "$RUNNER_TEMP/cli-merged" work/browser-tests/retry-browser-crash.mjs
+      - name: Require 100 percent coverage nonempty for both generic modules
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          import assert from 'node:assert/strict'
+          const dir=resolve(process.env.RUNNER_TEMP,'cli-merged')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          const summary=JSON.parse(readFileSync(resolve(dir,'coverage-summary.json'),'utf8'))
+          const original=JSON.parse(readFileSync(resolve(process.env.RUNNER_TEMP,'cli-unit','coverage-final.json'),'utf8'))
+          const targets=['work/browser-tests/retry-browser-crash.mjs','work/browser-tests/stable-capture.mjs'].map(p=>resolve(p))
+          assert.deepEqual(Object.keys(raw).sort(),[...targets].sort(),'unexpected report scope')
+          assert.deepEqual(raw[targets[1]],original[targets[1]],'unrelated fake engine counters changed')
+          for (const path of targets) {
+            const data=raw[path]; const metrics=summary[path]
+            for(const field of ['statementMap','fnMap','branchMap'])assert.deepEqual(data[field],original[path][field],'execution coverage map changed')
+            const counts=[...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()]
+            if(!counts.length||counts.some(n=>!Number.isSafeInteger(n)||n<=0))throw Error(`Missing or invalid coverage ${path}`)
+            for (const metric of ['lines','statements','functions','branches']) {
+              const result=metrics[metric];if(!result||!result.total||result.covered!==result.total||result.pct!==100)throw Error(`Incomplete ${path} ${metric}`)
+            }
+          }
+          JS
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/cli-merged/qualification-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-retry-stable-coverage
+          path: |
+            ${{ runner.temp }}/cli-unit/coverage-final.json
+            ${{ runner.temp }}/cli-unit/coverage-summary.json
+            ${{ runner.temp }}/cli-merged/**
+            ${{ runner.temp }}/cli-merged.manifest.json
+            ${{ runner.temp }}/cli-merged.omitted.json
+            ${{ runner.temp }}/cli-v8/**
+          if-no-files-found: warn

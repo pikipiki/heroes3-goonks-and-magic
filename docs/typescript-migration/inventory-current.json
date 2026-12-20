@@ -295,6 +295,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/browser-capture-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic fake browser launch and authentic retry CLI child fixture; independent qualification pending"
+  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
