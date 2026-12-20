@@ -23,12 +23,12 @@ jobs:
         run: >-
           node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0
           tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-tooling-graph-classification.test.mjs
-          tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-dependency-map-edge.test.mjs
+          tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-report-render-contract.test.mjs tests/quality/visual-dependency-map-edge.test.mjs
       - name: Requalify changed tooling with isolated coverage
         run: >-
           node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1
           tests/quality/visual-workspace-cache-base.test.mjs tests/quality/visual-workspace-file-changes.test.mjs
-          tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-report-deepseek-wave1.test.mjs
+          tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-report-render-contract.test.mjs
           tests/quality/visual-tooling-graph-classification.test.mjs tests/quality/visual-tooling-graph-discovery.test.mjs
           tests/quality/visual-dependency-map-edge.test.mjs tests/quality/visual-impact.test.mjs tests/quality/visual-matrix-report-extra.test.mjs
           --coverage.enabled --coverage.include=tests/quality/visual/workspace.mjs --coverage.include=tests/quality/visual/report.mjs

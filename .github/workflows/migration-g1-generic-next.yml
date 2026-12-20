@@ -129,7 +129,7 @@ jobs:
       - name: Require 100 percent on reviewed generic report and tooling graph tests
         shell: bash
         run: |
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-tooling-graph-classification.test.mjs tests/quality/visual-tooling-graph-discovery.test.mjs \
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-report-render-contract.test.mjs tests/quality/visual-tooling-graph-classification.test.mjs tests/quality/visual-tooling-graph-discovery.test.mjs \
             --coverage.enabled --coverage.include=tests/quality/visual/report.mjs --coverage.include=tests/quality/visual/tooling-graph.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/isolated-report-tooling" \
             --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100 --coverage.thresholds.perFile=true
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/isolated-report-tooling/qualification-sha.txt"
