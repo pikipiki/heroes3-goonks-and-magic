@@ -101,3 +101,12 @@ describe('classifyTooling', () => {
     ).toEqual(['mithril-prices'])
   })
 })
+
+it('invalidates every capture on lock or workspace changes in each pnpm project', () => {
+  for (const prefix of ['', 'tests/quality/', 'work/browser-tests/']) {
+    for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) {
+      expect(classifyTooling(`${prefix}${file}`, empty)).toBe('full')
+    }
+  }
+  expect(classifyTooling('pnpm-workspace.txt', empty)).toBe('neutral')
+})

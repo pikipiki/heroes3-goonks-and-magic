@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Lint the generic qualification tests
         run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/browser-capture-contract.test.mjs tests/quality/storybook-config-contract.test.mjs tests/quality/visual-duplicates-contract.test.mjs tests/quality/visual-matrix-plan-contract.test.mjs tests/quality/visual-workspace-cache-base.test.mjs tests/quality/visual-workspace-file-changes.test.mjs tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-inspect-contract.test.mjs tests/quality/visual-ci-impact-contract.test.mjs tests/quality/scope-reconcile.test.mjs tests/quality/scope-reconcile-cli.test.mjs tests/quality/mod-assets-tool.test.mjs tests/quality/pack-engine-tool.test.mjs tests/quality/import-guard-cli.test.mjs tests/quality/import-guard.test.mjs tests/quality/visual-changes-extra.test.mjs tests/quality/visual-matrix-report-extra.test.mjs tests/quality/visual-queue-store-extra.test.mjs tests/quality/identifier-and-wait-characterization.test.mjs tests/quality/interaction-policy-characterization.test.mjs tests/quality/dom-visibility-characterization.test.mjs tests/quality/visual-queue-optional-needs.test.mjs tests/quality/verify-coverage-contract.test.mjs tests/quality/import-guard-edges.test.mjs tests/quality/import-guard-ast-edges.test.mjs tests/quality/hidden-rules-characterization.test.mjs tests/quality/visual-css-impact-edge.test.mjs tests/quality/visual-dependency-map-edge.test.mjs tests/quality/quality-cli-fixtures.test.mjs tests/quality/import-guard-remaining.test.mjs tests/quality/import-guard-ast-bound.test.mjs tests/quality/quality-extra-cli-fixtures.test.mjs
       - name: Qualify G0 and generic packaging tool tests
@@ -63,9 +64,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
-      - run: npm ci --prefix tests/quality --ignore-scripts
-      - run: npm run build:ui
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
       - name: Measure all currently identified Vitest-controlled active files
         shell: bash
         run: |
@@ -145,7 +147,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Measure isolated lint-rule, report and tooling graph tests separately
         shell: bash
         run: |
@@ -201,7 +204,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: expanded-coverage-diagnostic

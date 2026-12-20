@@ -71,6 +71,12 @@ beforeEach(() => {
     bin,
     0o755,
   )
+  put(
+    'pnpm',
+    '#!/bin/sh\nprintf "pnpm %s\\n" "$*" >> "$FIXTURE_NPM_LOG"\ncase "$*" in\n  "install --frozen-lockfile --ignore-scripts") exit "${FIXTURE_INSTALL_STATUS:-0}" ;;\n  "run build:ui") exit "${FIXTURE_BUILD_STATUS:-0}" ;;\n  *) exit 99 ;;\nesac\n',
+    bin,
+    0o755,
+  )
   vi.stubEnv('PATH', `${bin}${delimiter}${process.env.PATH}`)
   vi.stubEnv('GOONK_VISUAL_CACHE', cache)
   vi.stubEnv('FIXTURE_NPM_LOG', commandLog)
@@ -149,7 +155,7 @@ it('uses the controlled installer with a changed lock and rejects installation f
   const path = join(cache, 'reference', sha)
   vi.stubEnv('FIXTURE_INSTALL_STATUS', '1')
   expect(() => prepareReference(root, sha, () => {})).toThrow(
-    'npm ci de la référence a échoué',
+    'Installation de la référence a échoué',
   )
   expect(existsSync(join(path, '.ready'))).toBe(false)
   vi.stubEnv('FIXTURE_INSTALL_STATUS', '0')
@@ -172,4 +178,50 @@ it('does not mark a failed archive or failed controlled build ready', () => {
     'build:ui de la référence a échoué',
   )
   expect(existsSync(join(cache, 'reference', sha, '.ready'))).toBe(false)
+})
+
+function commitPnpm() {
+  rmSync(join(root, 'package-lock.json'))
+  put('pnpm-lock.yaml', 'lockfileVersion: "9.0"\n')
+  put('pnpm-workspace.yaml', 'nodeLinker: hoisted\n')
+  quietGit('add', '.')
+  quietGit('commit', '-qm', 'pnpm synthetic fixture')
+  return quietGit('rev-parse', 'HEAD')
+}
+
+it('uses pinned pnpm commands for a pnpm reference and reuses matching dependencies', () => {
+  const target = commitPnpm()
+  const path = prepareReference(root, target, () => {})
+  expect(readlinkSync(join(path, 'node_modules'))).toBe(
+    join(root, 'node_modules'),
+  )
+  expect(readFileSync(commandLog, 'utf8')).toBe('pnpm run build:ui\n')
+  expect(existsSync(join(path, '.ready'))).toBe(true)
+})
+
+it.each([
+  'changed-lock',
+  'changed-workspace',
+  'missing-workspace',
+  'missing-lock',
+])('installs rather than sharing pnpm dependencies with %s', (change) => {
+  const target = commitPnpm()
+  if (change === 'changed-lock') put('pnpm-lock.yaml', 'changed\n')
+  if (change === 'changed-workspace') put('pnpm-workspace.yaml', 'changed\n')
+  if (change === 'missing-workspace') rmSync(join(root, 'pnpm-workspace.yaml'))
+  if (change === 'missing-lock') rmSync(join(root, 'pnpm-lock.yaml'))
+  const path = prepareReference(root, target, () => {})
+  expect(readFileSync(commandLog, 'utf8')).toBe(
+    'pnpm install --frozen-lockfile --ignore-scripts\npnpm run build:ui\n',
+  )
+  expect(existsSync(join(path, '.ready'))).toBe(true)
+})
+
+it('installs an historical npm reference after the current checkout moves to pnpm', () => {
+  commitPnpm()
+  const path = prepareReference(root, sha, () => {})
+  expect(readFileSync(commandLog, 'utf8')).toBe(
+    'ci --ignore-scripts\nrun build:ui\n',
+  )
+  expect(existsSync(join(path, '.ready'))).toBe(true)
 })

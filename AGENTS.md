@@ -40,7 +40,7 @@ Le périmètre JS/TS suit `docs/typescript-migration/comment-policy.md` et l’A
 
 ## Taille et nommage des sources
 
-Limiter les nouveaux fichiers et fonctions à 300 et 80 lignes utiles et découper par composant ou responsabilité. Choisir des noms explicites pour les données et leurs variantes. Donner au moins trois caractères à chaque variable et paramètre, y compris en déstructuration. Les clés des contrats gardent leur orthographe. Lancer `npm --prefix tests/quality run lint` après l’installation du package de tests. Réduire les suppressions ESLint historiques lors des corrections de dette.
+Limiter les nouveaux fichiers et fonctions à 300 et 80 lignes utiles et découper par composant ou responsabilité. Choisir des noms explicites pour les données et leurs variantes. Donner au moins trois caractères à chaque variable et paramètre, y compris en déstructuration. Les clés des contrats gardent leur orthographe. Lancer `pnpm --dir tests/quality run lint` après l’installation du package de tests. Réduire les suppressions ESLint historiques lors des corrections de dette.
 
 Organiser le frontend React comme `goonk-country/src` avec `src/components` (présentation, dumb), `src/containers` (logique applicative, smart), `src/pages` (assemblage des écrans), `src/hooks`, `src/i18n`, `src/providers` et `src/utils`. Le [plan de migration](docs/typescript-migration/plan.md#arborescence-du-frontend-react) définit le rôle de chaque dossier et prévoit la suppression de `src/ui` à la fin de P05.
 
@@ -56,7 +56,7 @@ Appliquer les règles de Material Design 3 à la structure, aux états et à l�
 
 Ne jamais masquer un élément inutile à l’arrache avec `hidden` ou `display: none` en CSS : supprimer ou ne pas rendre l’élément directement à sa source.
 
-Installer et conserver le hook par `node scripts/install-ui-hook.mjs`, après `npm ci --prefix tests/quality --ignore-scripts`. Le pré-commit vérifie le relais, les composants UI, ESLint et Prettier. Les contrôles de code lisent les fichiers indexés par Git. Prettier exige le format de `goonk-country` pour les nouveaux fichiers JS, TS, JSX, TSX et CSS et le maintient sur les fichiers déjà conformes. Après formatage, indexer de nouveau le fichier. Le hook ne dispense pas de vérifier les interactions et les deux orientations/langues. Ne jamais désactiver le hook pour publier une duplication de composants.
+Installer et conserver le hook par `node scripts/install-ui-hook.mjs`, après `pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts`. Le pré-commit vérifie le relais, les composants UI, ESLint et Prettier. Les contrôles de code lisent les fichiers indexés par Git. Prettier exige le format de `goonk-country` pour les nouveaux fichiers JS, TS, JSX, TSX et CSS et le maintient sur les fichiers déjà conformes. Après formatage, indexer de nouveau le fichier. Le hook ne dispense pas de vérifier les interactions et les deux orientations/langues. Ne jamais désactiver le hook pour publier une duplication de composants.
 
 ## graphify
 

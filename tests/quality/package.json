@@ -6,11 +6,11 @@
     "node": "^22.13.0 || >=24"
   },
   "scripts": {
-    "pretest": "npm --prefix ../.. run build:ui",
+    "pretest": "pnpm --dir ../.. run build:ui",
     "test": "vitest run",
-    "precoverage": "npm --prefix ../.. run build:ui",
+    "precoverage": "pnpm --dir ../.. run build:ui",
     "coverage": "vitest run --coverage && node verify-coverage.mjs",
-    "precoverage:inventory": "npm --prefix ../.. run build:ui",
+    "precoverage:inventory": "pnpm --dir ../.. run build:ui",
     "coverage:inventory": "node coverage-inventory.mjs",
     "baseline": "node baseline.mjs",
     "ci:local": "node ci-local.mjs",
@@ -53,13 +53,5 @@
     "vite": "8.3.5",
     "vitest": "5.0.5"
   },
-  "overrides": {
-    "test-exclude": {
-      "glob": "15.0.5",
-      "minimatch": "11.0.13"
-    },
-    "@joshwooding/vite-plugin-react-docgen-typescript": {
-      "glob": "15.0.5"
-    }
-  }
+  "packageManager": "pnpm@12.3.4"
 }

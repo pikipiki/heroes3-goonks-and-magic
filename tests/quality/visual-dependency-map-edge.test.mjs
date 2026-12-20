@@ -104,3 +104,16 @@ test('caps stored reasons at six while retaining all affected screens', () => {
     expect(reasons).toEqual(Array(6).fill(`fichier chargé : ${path}`))
   }
 })
+
+test('marks pnpm lock and workspace changes as full captures', () => {
+  for (const prefix of ['', 'tests/quality/', 'work/browser-tests/']) {
+    for (const file of ['pnpm-lock.yaml', 'pnpm-workspace.yaml']) {
+      const path = `${prefix}${file}`
+      const result = impact([{ path }])
+      expect(result.full).toBe(true)
+      expect(result.ignored).toEqual([])
+      expect(result.neutral).toEqual([])
+      expect(result.fullReasons).toEqual([`outil de capture : ${path}`])
+    }
+  }
+})

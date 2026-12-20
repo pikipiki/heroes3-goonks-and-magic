@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { assertHistoricalPackageBinding } from '../package-manager-proof/verify.mjs'
 
 const archiveUpgrade = {
   script: 'scripts/prepare-web.mjs',
@@ -81,6 +82,7 @@ const revalidatedTests = new Map([
 
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
+    if (assertHistoricalPackageBinding(file, hash)) continue
     const bytes = readFileSync(file)
     const frontendBinding = rogueFrontend.bindings[file]
     if (frontendBinding?.historicalSha256 === hash) {

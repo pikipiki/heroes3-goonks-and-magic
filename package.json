@@ -5,11 +5,11 @@
   "scripts": {
     "start": "cd work/browser-tests && node server.mjs",
     "build:mod": "cd work/browser-tests && node build-goonk.mjs",
-    "test": "npm run build:ui && node --test tests/*.test.mjs",
+    "test": "pnpm run build:ui && node --test tests/*.test.mjs",
     "prepare:web": "node scripts/prepare-web.mjs",
-    "build:web": "npm run build:ui && node scripts/build-site.mjs",
+    "build:web": "pnpm run build:ui && node scripts/build-site.mjs",
     "verify:web": "node scripts/verify-site.mjs",
-    "package:web": "npm run prepare:web && npm run build:web && npm run verify:web && node scripts/package-site.mjs",
+    "package:web": "pnpm run prepare:web && pnpm run build:web && pnpm run verify:web && node scripts/package-site.mjs",
     "pack:game-data": "node scripts/pack-game-data.mjs",
     "audit:era": "node scripts/era-bridge/cli.mjs audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json",
     "audit:compatibility": "node scripts/era-bridge/compatibility/build.mjs",
@@ -28,5 +28,6 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright-core": "1.56.1"
-  }
+  },
+  "packageManager": "pnpm@12.3.4"
 }

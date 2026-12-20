@@ -273,12 +273,12 @@ describe("renderMarkdown", () => {
       expect(md).toContain("TimeoutError: waiting for selector");
       expect(md).toContain("journal : " + join(runDir, "logs", "job-1.log"));
       expect(md).toContain(
-        "relancer seul : `npm --prefix tests/quality run visual -- diagnose",
+        "relancer seul : `pnpm --dir tests/quality run visual diagnose",
       );
       expect(md).toContain("## Instables (réussis après nouvelle tentative)");
       expect(md).toContain("## Sans référence");
       expect(md).toContain("ghost.png");
-      expect(md).toContain("Relancer seulement les échecs");
+      expect(md).toContain("Relancer seulement les échecs : `pnpm --dir tests/quality run visual retry`");
     } finally {
       rmSync(runDir, { recursive: true, force: true });
     }
@@ -305,7 +305,7 @@ describe("renderMarkdown", () => {
       expect(md).not.toContain("img-60.png");
       expect(md).toContain("… 5 autres (voir summary.json)");
       expect(md).toContain(
-        "- Reprendre : `npm --prefix tests/quality run visual -- resume`",
+        "- Reprendre : `pnpm --dir tests/quality run visual resume`",
       );
     } finally {
       rmSync(runDir, { recursive: true, force: true });

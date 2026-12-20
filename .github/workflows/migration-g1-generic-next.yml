@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Run merge contract in isolated directory
         shell: bash
         run: |
@@ -80,7 +81,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Measure direct lint-rule tests separately from native ESLint config loading
         shell: bash
         run: |
@@ -122,7 +124,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - name: Require 100 percent on reviewed generic report and tooling graph tests
         shell: bash
         run: |

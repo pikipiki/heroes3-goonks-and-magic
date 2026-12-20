@@ -1,0 +1,43 @@
+name: Qualify integrated pnpm generic tooling
+on:
+  push:
+    branches: [quality/pnpm-g1-integrated-20261221]
+permissions:
+  contents: read
+jobs:
+  generic-tooling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Validate historical package-manager proof
+        run: node --test tests/package-manager-proof.test.mjs
+      - name: Lint updated generic test contracts
+        run: >-
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0
+          tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-tooling-graph-classification.test.mjs
+          tests/quality/visual-report-deepseek-wave1.test.mjs tests/quality/visual-dependency-map-edge.test.mjs
+      - name: Requalify changed tooling with isolated coverage
+        run: >-
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1
+          tests/quality/visual-workspace-cache-base.test.mjs tests/quality/visual-workspace-file-changes.test.mjs
+          tests/quality/visual-workspace-reference.test.mjs tests/quality/visual-report-deepseek-wave1.test.mjs
+          tests/quality/visual-tooling-graph-classification.test.mjs tests/quality/visual-tooling-graph-discovery.test.mjs
+          tests/quality/visual-dependency-map-edge.test.mjs tests/quality/visual-impact.test.mjs tests/quality/visual-matrix-report-extra.test.mjs
+          --coverage.enabled --coverage.include=tests/quality/visual/workspace.mjs --coverage.include=tests/quality/visual/report.mjs
+          --coverage.include=tests/quality/visual/tooling-graph.mjs --coverage.include=tests/quality/visual/dependency-map.mjs
+          --coverage.thresholds.lines=100 --coverage.thresholds.statements=100 --coverage.thresholds.functions=100 --coverage.thresholds.branches=100
+          --coverage.thresholds.perFile=true --coverage.reporter=json-summary --coverage.reporter=text
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-pnpm-generic-coverage
+          path: tests/quality/coverage/coverage-summary.json
+          if-no-files-found: warn

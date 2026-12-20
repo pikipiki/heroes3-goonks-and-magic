@@ -122,28 +122,46 @@ export function prepareReference(root, sha, log = console.log) {
   rmSync(directory, { recursive: true, force: true })
   mkdirSync(directory, { recursive: true })
   log(`Préparation de la référence ${sha.slice(0, 10)} dans ${directory}`)
+  const referenceUsesPnpm = gitShow(root, sha, 'pnpm-lock.yaml') !== null
+  const lockFiles = referenceUsesPnpm
+    ? 'pnpm-lock.yaml pnpm-workspace.yaml'
+    : 'package-lock.json'
+  const lockName = referenceUsesPnpm ? 'pnpm-lock.yaml' : 'package-lock.json'
+  const manager = referenceUsesPnpm ? 'pnpm' : 'npm'
   const archive = spawnSync(
     'sh',
     [
       '-c',
-      `git archive "${sha}" package.json package-lock.json scripts/build-ui.mjs src web tests/quality | tar -xf - -C "${directory}"`,
+      `git archive "${sha}" package.json ${lockFiles} scripts/build-ui.mjs src web tests/quality | tar -xf - -C "${directory}"`,
     ],
     { cwd: root, stdio: 'inherit' },
   )
   if (archive.status !== 0) throw new Error(`git archive ${sha} a échoué`)
   const sameLock =
-    readFileSync(join(root, 'package-lock.json'), 'utf8') ===
-    readFileSync(join(directory, 'package-lock.json'), 'utf8')
+    existsSync(join(root, lockName)) &&
+    readFileSync(join(root, lockName), 'utf8') ===
+      readFileSync(join(directory, lockName), 'utf8') &&
+    (!referenceUsesPnpm ||
+      (existsSync(join(root, 'pnpm-workspace.yaml')) &&
+        readFileSync(join(root, 'pnpm-workspace.yaml'), 'utf8') ===
+          readFileSync(join(directory, 'pnpm-workspace.yaml'), 'utf8')))
   if (sameLock) {
     symlinkSync(join(root, 'node_modules'), join(directory, 'node_modules'))
   } else {
-    const install = spawnSync('npm', ['ci', '--ignore-scripts'], {
-      cwd: directory,
-      stdio: 'inherit',
-    })
-    if (install.status !== 0) throw new Error('npm ci de la référence a échoué')
+    const install = spawnSync(
+      manager,
+      referenceUsesPnpm
+        ? ['install', '--frozen-lockfile', '--ignore-scripts']
+        : ['ci', '--ignore-scripts'],
+      {
+        cwd: directory,
+        stdio: 'inherit',
+      },
+    )
+    if (install.status !== 0)
+      throw new Error('Installation de la référence a échoué')
   }
-  const build = spawnSync('npm', ['run', 'build:ui'], {
+  const build = spawnSync(manager, ['run', 'build:ui'], {
     cwd: directory,
     stdio: 'inherit',
   })

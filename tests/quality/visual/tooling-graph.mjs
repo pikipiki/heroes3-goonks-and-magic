@@ -95,8 +95,18 @@ export function classifyTooling(path, index) {
   for (const [prefix, suites] of externalInputs) {
     if (path.startsWith(prefix)) return suites
   }
-  if (/^(scripts\/build-ui|package(-lock)?\.json$)/.test(path)) return 'full'
-  if (/^tests\/quality\/package(-lock)?\.json$/.test(path)) return 'full'
+  if (
+    /^(scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$)/.test(
+      path,
+    )
+  )
+    return 'full'
+  if (
+    /^tests\/quality\/(?:package(-lock)?\.json|pnpm-(lock|workspace)\.yaml)$/.test(
+      path,
+    )
+  )
+    return 'full'
   if (path.startsWith('work/browser-tests/') && !/\.m?js$/.test(path)) {
     return 'full'
   }

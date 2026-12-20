@@ -16,7 +16,7 @@ function firstErrorLine(logFile) {
 
 function diagnoseCommand(job) {
   const parts = [
-    'npm --prefix tests/quality run visual -- diagnose',
+    'pnpm --dir tests/quality run visual diagnose',
     `--suite ${job.suite}`,
     `--screen ${job.screens.join(',')}`,
     `--engine ${job.engine}`,
@@ -187,11 +187,11 @@ export function renderMarkdown(summary) {
   lines.push('', '## Prochaine étape', '')
   if (summary.verdict === 'incomplet')
     lines.push(
-      '- Reprendre : `npm --prefix tests/quality run visual -- resume`',
+      '- Reprendre : `pnpm --dir tests/quality run visual resume`',
     )
   else if (summary.failures.length)
     lines.push(
-      '- Relancer seulement les échecs : `npm --prefix tests/quality run visual -- retry`',
+      '- Relancer seulement les échecs : `pnpm --dir tests/quality run visual retry`',
     )
   else if (summary.undeclared)
     lines.push(
