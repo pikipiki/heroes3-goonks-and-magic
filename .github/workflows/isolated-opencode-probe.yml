@@ -83,17 +83,18 @@ jobs:
               name,source,contract,check=case;ident=effort+"-"+name
               directory=out/ident;directory.mkdir()
               (directory/"source.mjs").write_text(source)
-              config={"$schema":"https://opencode.ai/config.json","share":"disabled","permission":{"*":"deny","read":"allow","edit":{"*":"deny","solution.ts":"allow"},"glob":"allow","grep":"allow","external_directory":"deny"},"provider":{"deepseek":{"options":{"baseURL":f"http://127.0.0.1:{server.server_port}/{ident}","apiKey":"benchmark-local-proxy"},"models":{"deepseek-flash":{"name":"DeepSeek Flash","limit":{"context":64000,"output":4096}}}}}}
+              config={"$schema":"https://opencode.ai/config.json","share":"disabled","permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","external_directory":"deny"},"provider":{"benchmark-deepseek":{"npm":"@ai-sdk/openai-compatible","name":"Bounded DeepSeek","options":{"baseURL":f"http://127.0.0.1:{server.server_port}/{ident}","apiKey":"benchmark-local-proxy"},"models":{"deepseek-flash":{"name":"DeepSeek Flash","limit":{"context":64000,"output":4096}}}}}}
               (directory/"opencode.json").write_text(json.dumps(config))
               env={k:v for k,v in os.environ.items() if k not in ("DEEPSEEK_API_KEY","GITHUB_TOKEN","GH_TOKEN")}
               env["DEEPSEEK_API_KEY"]="benchmark-local-proxy"
+              env["OPENCODE_CONFIG"]=str(directory/"opencode.json")
               env["OPENCODE_DISABLE_AUTOUPDATE"]="true";env["OPENCODE_DISABLE_SHARE"]="true"
               for folder in ("XDG_CONFIG_HOME","XDG_CACHE_HOME","XDG_DATA_HOME","XDG_STATE_HOME"):
                   env[folder]=str(directory/folder.lower())
               start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
               result={"id":name,"effort":effort,"workers":2,"start":stamp,"test":check}
               try:
-                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","deepseek/deepseek-flash","--format","json","Convert source.mjs to strict TypeScript solution.ts. "+contract+" Read the source and write solution.ts using tools. Export solve. No any, casts, assertions, imports or suppression directives. Do not execute code or modify other files."],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
+                  job=subprocess.run([str(root/"node_modules/.bin/opencode"),"run","--pure","--model","benchmark-deepseek/deepseek-flash","--format","json","Convert source.mjs to strict TypeScript solution.ts. "+contract+" Read the source and write solution.ts using tools. Export solve. No any, casts, assertions, imports or suppression directives. Do not execute code or modify other files."],cwd=directory,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=240)
                   events=[]
                   for line in job.stdout.splitlines():
                       try:events.append(json.loads(line))
