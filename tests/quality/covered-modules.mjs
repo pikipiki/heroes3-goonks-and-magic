@@ -261,6 +261,7 @@ export const coveredModules = [
   'tests/quality/eslint.config.mjs',
   'tests/quality/scope-reconcile.mjs',
   'tests/quality/storybook-pixels.mjs',
+  'tests/quality/no-fixed-test-wait.mjs',
   'tests/quality/visual-changes.mjs',
   'tests/quality/visual/matrix-report.mjs',
   'tests/quality/visual/pixel-tolerance.mjs',

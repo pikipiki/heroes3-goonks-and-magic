@@ -760,6 +760,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
   },
+  "tests/quality/hidden-rules-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -855,10 +860,20 @@
     "owner": "quality",
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
   },
+  "tests/quality/import-guard-ast-edges.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
   "tests/quality/import-guard-cli.test.mjs": {
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending"
+  },
+  "tests/quality/import-guard-edges.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
   },
   "tests/quality/import-guard.test.mjs": {
     "role": "active_test",
@@ -2103,6 +2118,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/verify-coverage-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
   "tests/quality/verify-coverage.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -2119,6 +2139,16 @@
     "owner": "quality",
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
     "control": "vitest"
+  },
+  "tests/quality/visual-css-impact-edge.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/visual-dependency-map-edge.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
   },
   "tests/quality/visual-helpers.test.mjs": {
     "role": "active_test",
@@ -2144,6 +2174,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-queue-optional-needs.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
   },
   "tests/quality/visual-queue-store-extra.test.mjs": {
     "role": "active_test",
