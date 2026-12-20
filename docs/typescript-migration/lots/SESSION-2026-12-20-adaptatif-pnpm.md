@@ -22,3 +22,5 @@ Trois racines distinctes : dépôt, `tests/quality`, `work/browser-tests`. pnpm 
 - Valider les builds et les gates à distance, en particulier le dernier déploiement réussi utilisé comme référence dynamique ; ne pas lancer d'installation massive sur le Mac. Aucun appel DeepSeek pour ce lot mécanique.
 
 Le pilote pnpm est indépendant, sa branche ne déploie pas Pages. P01-09 demeure la prochaine étape de production, puis G0–G5 avant P02.
+
+[Premier lancement pnpm](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50639601149) arrêté avant installation : empreinte de l’action d’artefacts mal saisie. Correction avec l’empreinte déjà qualifiée.
