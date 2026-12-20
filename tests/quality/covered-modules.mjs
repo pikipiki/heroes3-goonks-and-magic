@@ -286,4 +286,10 @@ export const coveredModules = [
   'tests/quality/test-interaction-policy.mjs',
   'tests/quality/visual/report.mjs',
   'tests/quality/visual/tooling-graph.mjs',
+  'tests/quality/.storybook/main.mjs',
+  'tests/quality/visual/duplicates.mjs',
+  'tests/quality/visual/matrix-plan.mjs',
+  'tests/quality/visual/workspace.mjs',
+  'work/browser-tests/retry-browser-crash.mjs',
+  'work/browser-tests/stable-capture.mjs',
 ]

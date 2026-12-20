@@ -18,6 +18,11 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/test-interaction-policy.mjs',
   'tests/quality/visual/report.mjs',
   'tests/quality/visual/tooling-graph.mjs',
+  'work/browser-tests/stable-capture.mjs',
+  'tests/quality/visual/workspace.mjs',
+  'tests/quality/.storybook/main.mjs',
+  'tests/quality/visual/duplicates.mjs',
+  'tests/quality/visual/matrix-plan.mjs',
 ])
 const metrics=['lines','statements','functions','branches']
 const git=(root,args)=>execFileSync('git',['-C',root,...args],{maxBuffer:1024*1024})
@@ -99,10 +104,17 @@ function recheck(root,input){
   validateSnapshot(root,readJson(input.snapshotPath));ensure(hashFile(input.bindingPath)===input.bindingHash&&hashFile(input.snapshotPath)===input.binding.snapshotSha256&&hashFile(input.shaPath)===input.binding.qualificationSha256&&hashFile(input.reportPath)===input.binding.reportSha256,'bound rule evidence changed')
   if(input.upstreamPath){ensure(hashFile(input.upstreamPath)===input.binding.upstreamProofSha256,'upstream CLI proof changed');validateUpstream(root,input.binding.sha,dirname(input.upstreamPath),readJson(input.upstreamPath),input.report,input.binding.reportSha256)}
 }
-function targetComplete(data,path){
+function targetComplete(root,data,path){
   validFile(data,path);ensure(!emptyFile(data),'empty rule map cannot be qualified')
   const summary=libCoverage.createCoverageMap({[path]:structuredClone(data)}).fileCoverageFor(path).toSummary().toJSON()
-  for(const metric of metrics)ensure(summary[metric].total>0&&summary[metric].covered===summary[metric].total&&summary[metric].pct===100,`isolated rule coverage incomplete or unmeasured: ${path} ${metric}`)
+  for(const metric of metrics){
+    const item=summary[metric]
+    // The audited Storybook main config has no decision syntax. Empty branch
+    // metrics are permitted only on these exact committed bytes, not any other source.
+    if(metric==='branches'&&item.total===0&&path===join(root,'tests/quality/.storybook/main.mjs')){
+      ensure(hashFile(path)==='2bfb6808ae1bad3eb371fbe544c59d4eb2961e36200cf1993bc9a61ac5c1beec'&&item.covered===0&&item.pct===100&&Object.keys(data.branchMap).length===0&&Object.keys(data.b).length===0,'Storybook zero branches must be structural on audited bytes')
+    }else ensure(item.total>0&&item.covered===item.total&&item.pct===100,`isolated rule coverage incomplete or unmeasured: ${path} ${metric}`)
+  }
   return summary
 }
 
@@ -112,14 +124,14 @@ export function recomposeRules(root,globalDirectory,ruleDirectory,destination){
   const global=readBoundReport(root,globalDirectory,{global:true}),isolated=readBoundReport(root,ruleDirectory)
   ensure(global.binding.sha===isolated.binding.sha,'raw reports are from different qualification commits');assert.deepEqual(global.binding.sources,isolated.binding.sources,'raw reports bind different target bytes')
   const paths=RULE_TARGETS.map(v=>sourcePath(root,v));const targets=new Set(paths)
-  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed nine targets')
+  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed fourteen targets')
   const result=structuredClone(global.report),qualified={},replacedPriorNegative=[]
   for(const path of paths){
     ensure(Object.hasOwn(global.report,path),'rule target missing from global report')
     const prior=validFile(global.report[path],path,{allowNegative:true}),replacement=isolated.report[path]
     validFile(replacement,path)
     for(const field of ['statementMap','fnMap','branchMap'])assert.deepEqual(replacement[field],global.report[path][field],'isolated map differs from global rule map')
-    qualified[path]=targetComplete(replacement,path)
+    qualified[path]=targetComplete(root,replacement,path)
     if(prior.length)replacedPriorNegative.push({path,negative:prior})
     result[path]=structuredClone(replacement)
   }

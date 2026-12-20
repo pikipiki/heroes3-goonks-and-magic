@@ -295,6 +295,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/browser-capture-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -1951,6 +1956,11 @@
     "owner": "test-fixtures",
     "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate"
   },
+  "tests/quality/storybook-config-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
   "tests/quality/storybook-pixels.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -2185,6 +2195,11 @@
     "owner": "quality",
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
   },
+  "tests/quality/visual-duplicates-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
   "tests/quality/visual-helpers.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -2194,6 +2209,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-matrix-plan-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
   },
   "tests/quality/visual-matrix-report-extra.test.mjs": {
     "role": "active_test",
@@ -2250,6 +2270,21 @@
     "role": "active_test",
     "owner": "migration",
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-cache-base.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-file-changes.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-reference.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
   },
   "tests/quality/visual/ci-impact.mjs": {
     "role": "active_tool",
