@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `7f3a6fed72fda23a4f6417121191bbcb8e0193cb`. |
-| Lot en cours | P01 — preuve cumulative de `prepare-cli-subset.mjs`. |
+| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `85b2971fe3375af6596e0113070c65fc38a8c6f6`. |
+| Lot en cours | P01 — preuve cumulative de `recompose-cli-coverage.mjs`. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
 | Prochaine action | Vérifier la carte native et la recomposition de ce SHA. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
-| Dernier relais | [Candidat cumulatif 309](docs/typescript-migration/lots/G1-candidate-309-AST.md) |
+| Dernier relais | [Candidat cumulatif 310](docs/typescript-migration/lots/G1-candidate-310-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | [CI cumulative 50852497874](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50852497874) verte à 308/330. Sélection 309 en qualification, G1 ouverte. |
+| Preuve de couverture | [CI cumulative 50861260721](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50861260721) verte à 309/330. Sélection 310 en qualification, G1 ouverte. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
@@ -147,7 +147,7 @@ Deux modules génériques supplémentaires : import-guard-ast (121/121 branches)
 
 ### Candidat cumulatif 307 (qualification en cours)
 
-Configuration Vitest exacte de 306 mesurée en isolation : 3 tests, 109/109 lignes/instructions, 3/3 fonctions, 18/18 branches ([50821829301](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50821829301)). Sélection candidate 307, nouvelle preuve native obligatoirement produite au SHA et au run du candidat ; réconciliation limitée à la carte manquante ou vide. Pas de modification applicative ni de publication, preuves G0–G5 encore ouvertes. [Relais 307](docs/typescript-migration/lots/G1-cumulative-307-2026-12-21.md).
+Configuration Vitest exacte de 306 mesurée en isolation : 3 tests, 109/109 lignes/instructions, 3/3 fonctions, 18/18 branches. Sélection candidate 307, nouvelle preuve native obligatoirement produite au SHA et au run du candidat ; réconciliation limitée à la carte manquante ou vide. Pas de modification applicative ni de publication, preuves G0–G5 encore ouvertes. [Relais 307](docs/typescript-migration/lots/G1-cumulative-307-2026-12-21.md).
 
 Cumulative 307 retry: exact CSS reference existed but was outside the six-commit shallow checkout. Increase CSS job checkout depth to 16 only; preserve strict ancestor and behavior validation. See lot record.
 

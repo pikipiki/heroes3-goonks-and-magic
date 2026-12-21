@@ -308,4 +308,5 @@ export const coveredModules = [
   'tests/quality/visual/css-impact.mjs',
   'tools/migration-harness/child-coverage-merge/rule-recompose.mjs',
   'tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs',
+  'tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs',
 ]

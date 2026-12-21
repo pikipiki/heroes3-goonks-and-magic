@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync,mkdirSync,readFileSync,writeFileSync,readdirSync,realpathSync,copyFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {before,test} from 'node:test'
 import {prepareSubset,readJson,hashFile,writeJson,CLI_OLD_TARGETS,CLI_ALL_TARGETS,CLI_NEW_TARGETS,strictCliComplete,validateCliTargets} from './prepare-cli-subset.mjs'
@@ -128,4 +128,119 @@ test('prepare-subset executable accepts exact targets and rejects missing argume
   assert.deepEqual(readJson(proof.subsetPath),Object.fromEntries(allPaths.map(p=>[join(root,p),expectedFull[join(root,p)]])))
   const missing=spawnSync(process.execPath,[cli],{cwd:root,env,encoding:'utf8'})
   assert.ifError(missing.error);assert.notEqual(missing.status,0);assert.match(missing.stderr,/usage: node prepare-cli-subset/)
+})
+
+test('recompose CLI emits the same report as its direct entry point', () => {
+  const outputPath = join(work, 'complete-from-cli')
+  const result = run([
+    join(dir, 'recompose-cli-coverage.mjs'),
+    fullPath,
+    join(subsetDir, 'subset-proof.json'),
+    mergedDir,
+    outputPath,
+  ], process.env)
+  assert.deepEqual(readJson(join(outputPath, 'coverage-final.json')), readJson(join(completeDir, 'coverage-final.json')))
+  assert.deepEqual(JSON.parse(result), readJson(join(outputPath, 'recomposition-proof.json')))
+  assert.equal(hashFile(fullPath), originalHash)
+})
+
+test('recompose CLI rejects each missing argument and excess arguments', () => {
+  const command = join(dir, 'recompose-cli-coverage.mjs')
+  const args = [fullPath, join(subsetDir, 'subset-proof.json'), mergedDir, join(work, 'invalid-cli-output')]
+  for (const invalid of [[], args.slice(0, 1), args.slice(0, 2), args.slice(0, 3), [...args, 'extra']]) {
+    const execution = spawnSync(process.execPath, [command, ...invalid], { cwd: root, env: process.env, encoding: 'utf8' })
+    assert.ifError(execution.error)
+    assert.equal(execution.status, 1)
+    assert.equal(execution.stdout, '')
+    assert.match(execution.stderr, /usage: node recompose-cli-coverage\.mjs/u)
+  }
+  assert.equal(hashFile(fullPath), originalHash)
+})
+
+for (const state of ['empty', 'zero']) {
+  test(`recomposition discloses an unselected ${state} map without altering the input`, async () => {
+    const variants = {
+      empty: { path: third, statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} },
+      zero: structuredClone(expectedFull[third]),
+    }
+    variants.zero.s['0'] = 0
+    const input = join(work, `full-${state}.json`)
+    const selected = Object.fromEntries(targetPaths.map(relative => {
+      const file = join(root, relative)
+      return [file, expectedFull[file]]
+    }))
+    writeJson(input, { ...selected, [third]: variants[state] })
+    const beforeHash = hashFile(input)
+    const subset = join(work, `subset-${state}`)
+    const proof = prepareSubset(root, input, subset, targetPaths)
+    const merged = join(work, `merged-${state}`)
+    const request = { ...manifest, unit: { path: proof.subsetPath, sha256: proof.subsetSha256 } }
+    writeJson(`${merged}.manifest.json`, request)
+    emitReports(await mergeChildCoverage(request), merged)
+    const destination = join(work, `complete-${state}`)
+    const result = await recompose(input, join(subset, 'subset-proof.json'), merged, destination)
+    const disclosure = readJson(join(destination, 'unqualified-files.json'))
+    assert.deepEqual(disclosure.negativeFiles, [])
+    assert.deepEqual(disclosure.uninstrumentedFiles, state === 'empty' ? [third] : [])
+    assert.deepEqual(disclosure.incompleteFiles, state === 'zero' ? [third] : [])
+    assert.equal(result.gateEligible, false)
+    assert.deepEqual(readJson(join(destination, 'coverage-final.json'))[third], variants[state])
+    assert.equal(hashFile(input), beforeHash)
+  })
+}
+
+test('recompose rechecks the actual copy map and dependency bound to a child run', async () => {
+  const invocation = join(work, 'recompose-copy-invocation')
+  const target = targetPaths[0]
+  const copied = join(invocation, 'repo', target)
+  const snapshot = join(invocation, 'sources', target)
+  const rawFolder = join(invocation, 'raw')
+  const dependencyRoot = join(invocation, 'node_modules')
+  const dependencyPath = join(dependencyRoot, 'preload.mjs')
+  for (const folder of [dirname(copied), dirname(snapshot), rawFolder, dependencyRoot]) {
+    mkdirSync(folder, { recursive: true })
+  }
+  copyFileSync(join(root, target), copied)
+  copyFileSync(copied, snapshot)
+  const sourceHash = hashFile(copied)
+  assert.equal(hashFile(snapshot), sourceHash)
+  writeFileSync(dependencyPath, 'export const found = true\n')
+  const mapPath = join(invocation, 'source-map.json')
+  writeJson(mapPath, {
+    version: 1,
+    files: [{
+      projectPath: target,
+      fixtureUrl: pathToFileURL(copied).href,
+      sha256: sourceHash,
+      snapshotPath: `sources/${target}`,
+    }],
+  })
+  const dependency = { path: dependencyPath, sha256: hashFile(dependencyPath) }
+  assert.equal(run(['--import', dependencyPath, copied, 'no'], { ...cleanEnv, NODE_V8_COVERAGE: rawFolder }).trim(), 'rejected')
+  assert.equal(hashFile(copied), sourceHash)
+  const rawPath = join(rawFolder, readdirSync(rawFolder)[0])
+  const request = {
+    ...manifest,
+    dependencyRoots: [dependencyRoot],
+    children: [
+      {
+        path: rawPath,
+        sha256: hashFile(rawPath),
+        copyMap: { path: mapPath, sha256: hashFile(mapPath) },
+        ignoredDependencyFiles: [dependency],
+      },
+      manifest.children[1],
+    ],
+  }
+  const folder = join(work, 'merged-recompose-bound')
+  writeJson(`${folder}.manifest.json`, request)
+  const merge = await mergeChildCoverage(request)
+  assert.deepEqual(merge.proof.children[0].dependencies, [dependency])
+  assert.equal(merge.proof.children[0].copyMap.sha256, hashFile(mapPath))
+  emitReports(merge, folder)
+  const dest = join(work, 'complete-recompose-bound')
+  const proof = await recompose(fullPath, join(subsetDir, 'subset-proof.json'), folder, dest)
+  assert.equal(proof.gateEligible, false)
+  assert.deepEqual(readJson(join(dest, 'coverage-final.json')), readJson(join(completeDir, 'coverage-final.json')))
+  assert.equal(hashFile(fullPath), originalHash)
 })
