@@ -114,7 +114,7 @@ function validateHistory() {
   write(test, originalTest + "const x = 1\n")
   run({ base: currentSnapshot, status: 1, match: /id-length/ })
   write(test, 'const =\n')
-  run({ base: currentSnapshot, status: 1, match: /Parsing error/ })
+  run({ base: currentSnapshot, status: 2, match: /Parsing error/ })
   write(test, originalTest)
 }
 
