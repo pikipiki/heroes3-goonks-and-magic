@@ -20,12 +20,12 @@ const languages = {
 
 function fixture(locale, { update }) {
   const sheets = ['mobile', 'h3-theme', 'mobile-upgrade', 'mobile-refinement', 'mobile-compact']
-  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  return `<!doctype html><html class="goonk-mobile"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets.map(sheet => `<link rel="stylesheet" href="/web/${sheet}.css">`).join('')}
-    <section id="mobile-app" data-mode="map" data-has-resources="true">
+    <div id="mobile-viewport"><section id="mobile-app" data-mode="map" data-has-resources="true">
       <header class="mobile-top"><span class="mobile-brand">GOONK</span><div class="mobile-resources"></div></header>
       <main class="mobile-play"><button type="button">${update}</button></main>
-    </section>
+    </section></div>
     <script type="module">
       import { setLanguage } from '/web/i18n.mjs'
       import { renderResources } from '/web/resources.mjs'
