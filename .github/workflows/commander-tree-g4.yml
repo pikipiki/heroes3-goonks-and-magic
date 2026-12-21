@@ -1,0 +1,47 @@
+name: Qualify commander chooser ownership in specialization view
+on:
+  push:
+    branches: [quality/g4-commander-tree-20261222]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Measure dialog coverage and repeated chooser teardown
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/commander-chooser"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/dialog-presentation*.dom.test.mjs tests/quality/campaign-dialog-and-guild.dom.test.mjs --coverage.enabled --coverage.include=web/dialog-presentation.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
+          sha256sum web/dialog-presentation.mjs web/commander-tree.css > "$proof/sources.sha256"
+      - name: Verify the full lint ratchet and installed hook
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/commander-chooser"
+          cp tests/quality/eslint-suppressions.json "$proof/before.json"
+          node tests/quality/lint.mjs --prune-suppressions
+          cp tests/quality/eslint-suppressions.json "$proof/after.json"
+          pnpm --dir tests/quality run lint
+          node scripts/install-ui-hook.mjs
+          git reset --soft 00c9a2e7da638bcb3639fb4e347a6bc496b4976a
+          git restore --staged .github/workflows/commander-tree-g4.yml
+          git add tests/quality/eslint-suppressions.json
+          git diff --cached --check
+          "$(git rev-parse --git-path hooks)/pre-commit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: commander-chooser
+          path: ${{ runner.temp }}/commander-chooser
