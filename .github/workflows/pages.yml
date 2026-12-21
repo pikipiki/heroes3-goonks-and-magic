@@ -116,18 +116,6 @@ jobs:
           else
             node scripts/check-comments.mjs check
           fi
-      - name: Verify the full Vitest suite, lint and architecture
-        if: matrix.suite == 'quality'
-        env:
-          QUALITY_BASE: ${{ github.event.before }}
-        run: |
-          pnpm --dir tests/quality run lint
-          if [ -n "$QUALITY_BASE" ]; then
-            pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
-          fi
-          pnpm --dir tests/quality run test
-          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
-          pnpm --dir tests/quality run check:dom
       - name: Gate Pages on the authenticated full coverage report
         if: matrix.suite == 'quality'
         env:
@@ -162,6 +150,18 @@ jobs:
           node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
           node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json
           jq -e '.ok and .coverageReportChecked' tests/quality/coverage/scope-reconciliation.json
+      - name: Verify the full Vitest suite, lint and architecture
+        if: matrix.suite == 'quality'
+        env:
+          QUALITY_BASE: ${{ github.event.before }}
+        run: |
+          pnpm --dir tests/quality run lint
+          if [ -n "$QUALITY_BASE" ]; then
+            pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
+          fi
+          pnpm --dir tests/quality run test
+          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
+          pnpm --dir tests/quality run check:dom
       - name: Upload migration coverage
         if: matrix.suite == 'quality'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
