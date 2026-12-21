@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Lot du rappel du dernier sort qualifié dans sa fabrique native publique. La publication du dock a passé le contrôle des fichiers publics à 7a1d74e8. |
+| Mise à jour | 21 décembre 2026. Démontage du dernier sort et du calendrier du bandeau d’achat, deux lots vérifiés réunis pour une comparaison Pages commune. |
 | Lot en cours | P01 — publication du dock avec le témoin natif WoG à jour. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Observer le nouveau workflow Pages, puis vérifier les fichiers publics. Poursuivre les preuves G2/G4 et le rapprochement G5 sans commencer P02. |
-| Dernier relais | [Démontage du rappel du dernier sort](docs/typescript-migration/lots/G4-last-spell-promote-2026-12-21.md) |
+| Prochaine action | Observer le workflow Pages et vérifier ses fichiers publics. Poursuivre les preuves G2, G4 et G5 sur la même révision. |
+| Dernier relais | [Démontage du calendrier du bandeau d’achat](docs/typescript-migration/lots/G4-purchase-calendar-promotion-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
-| Preuve de couverture | [Cumul 330 avec le delta du dernier sort](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50908695998). 329 cartes conservées et 100 % sur les quatre mesures du seul fichier modifié. |
+| Preuve de couverture | [Cumul 330 avec le calendrier du bandeau](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50915429263). 329 cartes conservées et 100 % sur les quatre mesures du seul fichier changé. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

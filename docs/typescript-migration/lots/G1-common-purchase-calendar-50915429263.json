@@ -1,0 +1,11 @@
+{
+  "revision": "fb7f331877e6706657d8f09404fab3937e70145d",
+  "run": "50915429263",
+  "source_revision": "e21bba94267c23059094f5751c8d56b661d9e216",
+  "source_run": "50914833712",
+  "application_reference": "b1c464515f63152b5f86f3dc8f4e714fd382c3ef",
+  "target": "web/ui/purchase-context.mjs",
+  "target_source_sha256": "a519d24d94a4e5d502e5cbb353696b4079a9664eb93b791b98fa290f4aba23b6",
+  "target_report_sha256": "5f479e02dd04ac9fdf9013a6e0fd3a92f60a1103cfd9677b73b46d1cbf41f726",
+  "retained_other_maps": true
+}

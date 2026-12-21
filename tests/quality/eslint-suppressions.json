@@ -4134,7 +4134,7 @@
   },
   "tests/quality/ui-dialog-and-purchase.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 6
+      "count": 2
     }
   },
   "tests/quality/ui-kingdom-chrome.dom.test.mjs": {
@@ -5098,7 +5098,7 @@
   },
   "web/ui/purchase-context.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 2
+      "count": 1
     }
   },
   "web/ui/rail-chrome.mjs": {
