@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `b855579ea3d872f828f10db1570206af8d5bcc99`. |
 | Lot en cours | P01 — démarrage du worker de stockage et pont de la forteresse. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Vérifier les deux cartes natives et le rapport cumulatif. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
+| Prochaine action | Vérifier le rapprochement du cumul 319 à partir des artefacts authentifiés et de sources identiques. Les preuves G0 à G5 restent à réunir. |
 | Dernier relais | [Candidat cumulatif 319](docs/typescript-migration/lots/G1-candidate-319-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
