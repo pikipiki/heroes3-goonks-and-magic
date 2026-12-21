@@ -1,5 +1,4 @@
-import { within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createTownPortrait } from '../../web/town-portrait.mjs'
 import {

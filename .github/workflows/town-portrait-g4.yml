@@ -35,7 +35,9 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
           npm --prefix tests/quality run lint
           node scripts/install-ui-hook.mjs
-          git reset --soft 716e9cb1c9cf942d69fa81544fe2a75992d1fbde
+          base=716e9cb1c9cf942d69fa81544fe2a75992d1fbde
+          git fetch origin "$base" --no-tags --depth=1
+          git reset --soft "$base"
           git restore --staged .github/workflows/town-portrait-g4.yml
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
