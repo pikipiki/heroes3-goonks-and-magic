@@ -50,7 +50,7 @@ const job = {
 }
 const cachedReference = join(cache, 'reference', queue.context.base.sha)
 mkdirSync(cachedReference, { recursive: true })
-writeFileSync(join(cachedReference, '.ready'), 'ready')
+assert.ok(existsSync(join(cachedReference, '.ready')))
 mkdirSync(queue.context.baselineDir, { recursive: true })
 queue.jobs = [job]
 writeFileSync(queueFile, JSON.stringify(queue))
@@ -80,7 +80,6 @@ const failed = read(queueFile)
 failed.jobs[0].status = 'failed'
 writeFileSync(queueFile, JSON.stringify(failed))
 assert.match(invoke(['report', '--run', runId], 1).stdout, /Validation visuelle — échec/)
-rmSync(cachedReference, { recursive: true })
 const visual = invoke(['diagnose', ...filters.filter((arg) => arg !== '--dry-run'), '--attempts', '1']).stdout
 assert.match(visual, /Validation visuelle — réussi/)
 const captureId = readdirSync(runs).find((id) => id !== runId)

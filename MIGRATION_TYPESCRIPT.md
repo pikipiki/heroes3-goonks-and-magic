@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 — contrats natifs de la file visuelle. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
 | Prochaine action | Vérifier la carte native complète et la liaison au candidat avant toute sélection supplémentaire. |
-| Dernier relais | [Qualification native de la file visuelle](docs/typescript-migration/lots/G1-ci-local-native-2026-12-21.md) |
+| Dernier relais | [Qualification native de la file visuelle](docs/typescript-migration/lots/G1-visual-queue-native-20261221.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | [CI cumulative 50872504479](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50872504479) verte à 315/330. G1 ouverte. |

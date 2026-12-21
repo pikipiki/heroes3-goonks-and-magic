@@ -18,6 +18,7 @@ jobs:
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
       - name: Exercise visual queue planning and local command replay
         run: |
@@ -26,7 +27,18 @@ jobs:
           raw="$RUNNER_TEMP/visual-queue-raw"
           proof="$RUNNER_TEMP/visual-queue-proof"
           mkdir "$fixture" "$raw" "$proof"
-          node tests/quality/native-fixtures/visual-queue-contract.mjs "$GITHUB_WORKSPACE" "$fixture/cache" "$raw" | tee "$proof/contracts.log"
+          reference="$fixture/clean-reference"
+          git worktree add --detach "$reference" "$GITHUB_SHA"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$reference/node_modules"
+          pnpm --dir "$reference" run build:ui
+          mkdir -p "$fixture/cache/reference"
+          ln -s "$reference" "$fixture/cache/reference/$GITHUB_SHA"
+          git -C "$reference" rev-parse HEAD | tee "$proof/reference-sha.txt"
+          touch "$reference/.ready"
+          node tests/quality/native-fixtures/visual-queue-contract.mjs "$GITHUB_WORKSPACE" "$fixture/cache" "$raw" | tee "$proof/contracts.log" || {
+            cp -R "$fixture/cache/runs" "$proof/runs"
+            exit 1
+          }
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
           cat > "$fixture/measure.mjs" <<'JS'
           import assert from 'node:assert/strict'
