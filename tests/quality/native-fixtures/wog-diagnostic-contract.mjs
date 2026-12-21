@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { readFileSync } from 'node:fs'
+import { readFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 
@@ -37,20 +37,25 @@ const html = `<!doctype html><meta charset="utf-8">
     }
   </script>`
 
-async function observe(origin, engine, expected) {
-  const report = join(fixture, engine + '-' + expected + '.json')
+async function observe(origin, engine, expected, mode) {
+  const report = mode === 'defaults' ? '/tmp/wog-options-slow-repro.json' : join(fixture, engine + '-' + expected + '.json')
+  const env = {
+    ...process.env,
+    GOONK_TEST_ORIGIN: origin,
+    WOG_DELAY_MS: '0',
+    WOG_IDLE_MS: '1',
+    WOG_ENGINE: engine,
+    WOG_REPORT: report,
+    NODE_V8_COVERAGE: rawDir,
+  }
+  if (mode === 'defaults') {
+    for (const name of ['GOONK_TEST_ORIGIN','WOG_DELAY_MS','WOG_IDLE_MS','WOG_ENGINE','WOG_REPORT']) delete env[name]
+  }
+  if (mode === 'crash') env.WOG_CONTRACT_CRASH = '1'
   const subprocess = spawn(process.execPath, ['--import', observer, cli], {
     cwd: workspace,
     stdio: ['ignore', 'pipe', 'pipe'],
-    env: {
-      ...process.env,
-      GOONK_TEST_ORIGIN: origin,
-      WOG_DELAY_MS: '0',
-      WOG_IDLE_MS: '1',
-      WOG_ENGINE: engine,
-      WOG_REPORT: report,
-      NODE_V8_COVERAGE: rawDir,
-    },
+    env,
   })
   let messages = ''
   subprocess.stdout.on('data', (data) => { messages += data })
@@ -64,7 +69,7 @@ const server = createServer((request, response) => {
   response.writeHead(200, { 'content-type': 'text/html' })
   response.end(html)
 })
-server.listen(0, '127.0.0.1')
+server.listen(8783, '127.0.0.1')
 await once(server, 'listening')
 const origin = `http://127.0.0.1:${server.address().port}`
 try {
@@ -78,6 +83,12 @@ try {
     assert.deepEqual(data.log.find(({kind}) => kind === 'allSet').data.choices, [1, 1])
     assert.equal(data.log.find(({kind}) => kind === 'idle').data.wasmHeapBytes, 1024)
   }
+  const defaults = await observe(origin, 'chromium', 0, 'defaults')
+  assert.equal(defaults.log.filter(({kind}) => kind === 'idle').length, 4)
+  rmSync('/tmp/wog-options-slow-repro.json')
+  const crash = await observe(origin, 'chromium', 1, 'crash')
+  assert.ok(crash.log.some(({kind}) => kind === 'crash'))
+
 } finally {
   server.close()
   await once(server, 'close')
