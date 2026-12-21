@@ -1,0 +1,66 @@
+name: Reconcile exact coverage for the final three comparators
+on:
+  push:
+    branches: [quality/g1-three-comparator-replay-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: army-quote
+            file: compare-army-upgrade-quotes.mjs
+            suites_run: 50897064932
+            suites_revision: 75372beda0a5d4c9427bd571130282ccdf3c2a9a
+            routes_run: 50899083813
+            routes_revision: fff0d068238795db7beba356b770713134d670ed
+          - slug: hosted-library
+            file: compare-hosted-library.mjs
+            suites_run: 50897447511
+            suites_revision: 68cd73a5f2e3c8edaf65e0d24c4b7d7877a761ad
+            routes_run: 50899081377
+            routes_revision: 02bc488babd918bcc16496630dc9a9ec4202a521
+          - slug: session-recovery
+            file: compare-session-recovery.mjs
+            suites_run: 50897446855
+            suites_revision: d7937c6e3aa6fb5d9625d0655b51125f062cc99c
+            routes_run: 50899557253
+            routes_revision: 76a0caa0f9246faa806d33c23029d53a2103a598
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Require identical source and authenticate both reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ matrix.slug }}
+          SOURCE: tests/quality/${{ matrix.file }}
+          SUITES: ${{ matrix.suites_run }} ${{ matrix.suites_revision }}
+          ROUTES: ${{ matrix.routes_run }} ${{ matrix.routes_revision }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/exact-comparator-proof"
+          mkdir "$proof"
+          blob="$(git rev-parse "HEAD:$SOURCE")"
+          for entry in "suites $SUITES" "routes $ROUTES"; do
+            read -r part run revision <<< "$entry"
+            test "$(gh run view "$run" -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$revision success"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$SOURCE?ref=$revision" --jq .sha)" = "$blob"
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "native-$SLUG-proof" -D "$RUNNER_TEMP/compare-$part"
+          done
+          node tests/quality/native-fixtures/replay-browser-comparator.mjs "$RUNNER_TEMP/compare-suites" "$proof" "$GITHUB_WORKSPACE/$SOURCE" "$RUNNER_TEMP/compare-routes"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-comparator-${{ matrix.slug }}
+          path: ${{ runner.temp }}/exact-comparator-proof
