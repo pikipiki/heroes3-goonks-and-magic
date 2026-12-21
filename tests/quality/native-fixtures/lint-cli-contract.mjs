@@ -91,6 +91,10 @@ function validateHistory() {
   const oldSnapshot = commit('legacy before policies', [source, test, baseline])
   writeDebt(originalDebt)
   run({ base: oldSnapshot, status: 0 })
+  write(source, 'export function readTimer(task) { setTimeout(task, 8) }\n')
+  run({ base: oldSnapshot, status: 0 })
+  write(source, originalTimer)
+
 
   const newVisibilityBase = commit('other policies in place', [timer, waits, interactions, baseline])
   git('add', '--', visibility)
@@ -106,6 +110,11 @@ function validateHistory() {
   run({ base: currentSnapshot, status: 0 })
   writeDebt(debtIncrease)
   run({ base: currentSnapshot, status: 1, match: /New lint suppression/ })
+  const novelDebt = structuredClone(originalDebt)
+  novelDebt[source]['id-length'] = { count: 1 }
+  writeDebt(novelDebt)
+  run({ base: currentSnapshot, status: 1, match: /New lint suppression.*id-length/ })
+
   writeDebt(originalDebt)
   write(source, 'export function readTimer(task) { setTimeout(task, 8) }\n')
   run({ base: currentSnapshot, status: 1, match: /web\/probe.mjs:1:.*goonk\/no-set-timeout/ })
