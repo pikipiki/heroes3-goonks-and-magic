@@ -56,7 +56,12 @@ function resourceName(name){
  return fallback;
 }
 export function renderResources(container,values,metadata=[],{assets=globalThis.window?.goonkAssetURLs||[]}={}){
- if(!Array.isArray(values)||values.length<RESOURCE_TYPES.length){container.hidden=true;return false;}
+ if(!Array.isArray(values)||values.length<RESOURCE_TYPES.length){
+  container.replaceChildren();
+  delete container.dataset.resourceSignature;
+  container.hidden=true;
+  return false;
+ }
  const rows=resourceDescriptors(values,metadata).map(r=>({...r,url:resourceIconURL(r,assets)}));
  container.hidden=false;container.setAttribute('role','list');container.setAttribute('aria-label',getLanguage()==='fr'?'Ressources du royaume':'Kingdom resources');container.style.setProperty('--resource-count',String(rows.length));
  const signature=JSON.stringify(rows.map(({id,key,name,scope,url})=>({id,key,name,scope,url})));
