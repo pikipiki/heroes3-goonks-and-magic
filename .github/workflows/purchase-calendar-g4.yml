@@ -12,44 +12,34 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/quality --ignore-scripts
-      - run: node scripts/build-ui.mjs
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
-      - name: Verify the exact purchase header DOM and per-file coverage
+      - name: Verify the full lint ratchet and installed hook
         run: |
           set -euo pipefail
-          proof="$RUNNER_TEMP/purchase-calendar-unit"
+          prior=abc93a5c800f1d47d848a941c966303e1089dd50
+          git diff --exit-code "$prior" HEAD -- web tests
+          proof="$RUNNER_TEMP/purchase-calendar-hook"
           mkdir "$proof"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-kingdom-chrome.dom.test.mjs --coverage.enabled --coverage.include=web/ui/purchase-context.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
-      - name: Compare gameplay calendar and linked recruitment from map and town
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          proof="$RUNNER_TEMP/weekly-roster-proof"
-          reference="$RUNNER_TEMP/weekly-roster-reference"
-          mkdir "$proof" "$reference"
-          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
-          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
-          git fetch origin "$revision" --no-tags --depth=1
-          git archive "$revision" package.json package-lock.json scripts/build-ui.mjs src web | tar -xf - -C "$reference"
-          (
-            cd "$reference"
-            npm ci --ignore-scripts
-            node scripts/build-ui.mjs
-          )
-          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
-          sha256sum web/game-calendar.mjs web/weekly-recruits.mjs web/mobile.mjs web/game-calendar.css > "$proof/sources.sha256"
-          node work/browser-tests/weekly-roster-state-compare.mjs "$GITHUB_WORKSPACE" "$reference" "$proof"
+          cp tests/quality/eslint-suppressions.json "$proof/before.json"
+          node tests/quality/lint.mjs --prune-suppressions
+          cp tests/quality/eslint-suppressions.json "$proof/after.json"
+          npm --prefix tests/quality run lint
+          node scripts/install-ui-hook.mjs
+          git reset --soft 7a1d74e800e2a60c80e315322e8208df595f8005
+          trap 'git reset --soft "$GITHUB_SHA"' EXIT
+          git restore --staged .github/workflows/purchase-calendar-g4.yml work/browser-tests/weekly-roster-state-compare.mjs
+          git add tests/quality/eslint-suppressions.json
+          git diff --cached --check
+          "$(git rev-parse --git-path hooks)/pre-commit"
+          sha256sum web/ui/purchase-context.mjs web/ui/purchase-context.css tests/quality/ui-dialog-and-purchase.dom.test.mjs > "$proof/sources.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: purchase-calendar-proof
-          path: |
-            ${{ runner.temp }}/weekly-roster-proof
-            ${{ runner.temp }}/purchase-calendar-unit
+          name: purchase-calendar-hook
+          path: ${{ runner.temp }}/purchase-calendar-hook

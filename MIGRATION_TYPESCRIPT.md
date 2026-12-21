@@ -333,3 +333,5 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 **Successeur DeepSeek** : [50822699003](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50822699003) lancé sur une cible nouvelle liée au dernier diagnostic authentifié ; effort High/8192, aucun retry identique. Rapprochement de carte Vitest absente à preuve native du même run protégé par quatre nouveaux contrats (233 verts). Raccord 307 non encore qualifié. Aucun passage à la conversion de production.
 
 Le profil Vitest du dépôt n’importe pas la bibliothèque des matchers DOM. Le test vérifie la déconnexion de l’ancien nœud et son absence dans la recherche Testing Library. Les assertions fonctionnelles et la comparaison visuelle restent les mêmes.
+
+Le contrat DOM passe. Le module atteint 53 lignes, 98 instructions, 9 fonctions et 75 branches à 100 %. Les 32 paires navigateur restent identiques. La reprise vérifie le hook et le lint complet sans relancer les mesures déjà acquises.
