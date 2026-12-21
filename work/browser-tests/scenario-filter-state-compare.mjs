@@ -27,14 +27,14 @@ const languages = {
 }
 
 function fixture(locale, names) {
-  return `<!doctype html><html lang="${locale}">
+  return `<!doctype html><html class="goonk-mobile" lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
     <link rel="stylesheet" href="/web/lobby-choices.css"><link rel="stylesheet" href="/web/material-select.css">
-    <main id="mobile-app"><dialog class="lobby-picker" aria-labelledby="picker-title">
+    <main id="mobile-app"><dialog class="lobby-picker" data-kind="map" aria-labelledby="picker-title">
       <header><h2 id="picker-title">${names.title}</h2></header>
       <section class="lobby-picker-content">
-        <label>${names.search}<input type="search"></label>
+        <label class="lobby-picker-search">${names.search}<input type="search"></label>
         <div class="lobby-picker-grid">
           <article aria-label="${names.island}"><span class="lobby-choice-name">${names.island}</span></article>
           <article aria-label="${names.desert}"><span class="lobby-choice-name">${names.desert}</span></article>
@@ -78,6 +78,7 @@ async function sample(page, source, locale, names) {
     }
   })
   await page.goto(origin + '/fixture')
+  assert.deepEqual(pageErrors, [])
   const dialog = page.getByRole('dialog', { name: names.title })
   const filters = dialog.getByRole('button', { name: new RegExp(`^${names.filters}`) })
   const status = dialog.getByRole('status')
