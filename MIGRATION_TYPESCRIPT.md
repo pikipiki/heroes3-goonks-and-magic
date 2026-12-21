@@ -337,3 +337,5 @@ Le test DOM simulant l’absence de document remplace aussi le renderer MUI, nou
 Les 32 comparaisons Chromium et WebKit sont à l’identique. Le prochain contrôle exécute le hook exact du lot et mesure les quatre métriques du module modifié, sans rejouer les captures.
 
 Le module atteint 21 lignes, 33 instructions, 2 fonctions et 24 branches à 100 %. Seule la mise en forme du test empêchait le hook de valider le lot. La relance prouve que le test correspond au formatage officiel, conserve les octets applicatifs et réutilise le rapport authentifié.
+
+Le workflow précédent a été refusé au chargement à cause d’une clé de permission dupliquée. Le hook et l’authentification reprennent avec une seule déclaration.
