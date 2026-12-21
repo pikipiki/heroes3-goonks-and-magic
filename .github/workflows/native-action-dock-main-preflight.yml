@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -20,15 +20,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/quality --ignore-scripts
       - run: node scripts/build-ui.mjs
-      - name: Verify the preserved DOM runs
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Run the guarded DOM contracts
         run: |
           set -euo pipefail
-          prior='cbc4aef81ace393962949f89769211420b707b13'
-          git merge-base --is-ancestor "$prior" HEAD
-          git diff --exit-code "$prior" HEAD -- . ':(exclude).github/workflows/native-action-dock-main-preflight.yml' ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/G4-action-dock-main-preflight-2026-12-21.md'
-          gh run view 50896674990 -R "$GITHUB_REPOSITORY" --json headSha,jobs --jq '.headSha == "cbc4aef81ace393962949f89769211420b707b13" and ([.jobs[].steps[]|select(.name=="Run the guarded DOM contracts")|.conclusion] == ["success"])' | grep -Fx true
+          for seed in 8 19 41; do
+            node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 --sequence.shuffle --sequence.seed="$seed" tests/quality/ui-menus-and-docks.dom.test.mjs tests/quality/mobile-town-command-guards.dom.test.mjs
+          done
       - name: Verify the exact staged changes with the installed repository hook
         run: |
           set -euo pipefail

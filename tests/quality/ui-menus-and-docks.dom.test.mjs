@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { renderMarkup, restoreMovedActions } from '../../web/ui/render.mjs'
 import {
@@ -98,7 +99,8 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   document.body.append(dock)
 
   useActionDock(dock, { limit: 2, surface: 'panel' })
-  const overflowTrigger = () => dock.querySelector('.ui-overflow-trigger')
+  const overflowTrigger = () =>
+    within(dock).queryByRole('button', { name: /More actions|Autres actions/ })
   const moreBtn = overflowTrigger()
   expect(moreBtn.hidden).toBe(false)
   expect(midOne.getAttribute('role')).toBe('menuitem')
