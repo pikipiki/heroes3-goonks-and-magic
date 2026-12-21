@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `c662dab56e9d645ec23ab7789ef5586192bcfa08`. |
 | Lot en cours | P01 — contrats natifs du CLI local et de la file visuelle. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Vérifier la carte native de la file visuelle et le rapport cumulatif. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
+| Prochaine action | Vérifier le cumul 317 après récupération de l’historique Git du contrôle CSS. Le commit de référence et les assertions restent identiques. |
 | Dernier relais | [Candidat cumulatif 317](docs/typescript-migration/lots/G1-candidate-317-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
