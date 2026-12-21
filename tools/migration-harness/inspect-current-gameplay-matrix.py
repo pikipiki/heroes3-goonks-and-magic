@@ -29,6 +29,9 @@ def samples(archive,names):
     observations={}
     for path in names:
         filename=PurePosixPath(path).name
+        if filename.endswith('-findings-after.json'):
+            assert json.loads(archive.read(path)) == []
+            continue
         match=SAMPLE.fullmatch(filename)
         if not path.startswith('actual/') or not match:
             continue
