@@ -23,6 +23,7 @@ jobs:
       - name: Compare closed, filtered, empty and restored scenario searches
         env:
           GH_TOKEN: ${{ github.token }}
+          SCENARIO_RETRY: webkit-en-716-restored
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/scenario-filters-proof"

@@ -8,6 +8,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
+const selectedCase = process.env.SCENARIO_RETRY
 const origin = 'http://localhost'
 const viewports = [
   { width: 320, height: 568 }, { width: 716, height: 279 },
@@ -118,6 +119,15 @@ async function sample(page, source, locale, names) {
   await expect(island).toBeVisible()
   await expect(desert).toBeVisible()
   await expect(dialog.getByText(names.noMatch)).toHaveCount(0)
+  if (selectedCase) {
+    await search.scrollIntoViewIfNeeded()
+    const bounds = await search.boundingBox()
+    assert.ok(bounds)
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await page.mouse.wheel(0, -1800)
+    await page.waitForFunction(() => document.querySelector('.lobby-picker-content')?.scrollTop === 0)
+    await expect(filters).toBeFocused()
+  }
   const restored = await capture()
   assert.deepEqual(pageErrors, [])
   return [
@@ -135,6 +145,8 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   try {
     for (const [locale, terms] of Object.entries(languages)) {
       for (const viewport of viewports) {
+        const prefix = `${engineName}-${locale}-${viewport.width}`
+        if (selectedCase && !selectedCase.startsWith(prefix + '-')) continue
         const captures = []
         for (const source of [reference, workspace]) {
           const page = await browser.newPage({ viewport, reducedMotion: 'reduce', hasTouch: true })
@@ -148,10 +160,11 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         for (const [index, result] of actual.entries()) {
           const expectedResult = expected[index]
           assert.equal(result.state, expectedResult.state)
-          const prefix = `${engineName}-${locale}-${viewport.width}-${result.state}`
+          const sampleKey = prefix + '-' + result.state
+          if (selectedCase && selectedCase !== sampleKey) continue
           const comparison = compareStorybookPixels(expectedResult.image, result.image)
-          await writeFile(join(output, prefix + '-expected.png'), expectedResult.image)
-          await writeFile(join(output, prefix + '-actual.png'), result.image)
+          await writeFile(join(output, sampleKey + '-expected.png'), expectedResult.image)
+          await writeFile(join(output, sampleKey + '-actual.png'), result.image)
           evidence.push({
             engineName, locale, viewport, state: result.state, checks: result.checks,
             changedPixels: comparison.changedPixels,
@@ -165,5 +178,5 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   }
 }
 await writeFile(join(output, 'comparison.json'), JSON.stringify(evidence, null, 2) + '\n')
-assert.equal(evidence.length, 64)
+assert.equal(evidence.length, selectedCase ? 1 : 64)
 assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))
