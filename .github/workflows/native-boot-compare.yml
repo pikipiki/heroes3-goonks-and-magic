@@ -28,7 +28,8 @@ jobs:
           proof="$RUNNER_TEMP/boot-compare-proof"
           mkdir "$fixture" "$raw" "$proof"
           mkdir "$proof/browser-coverage"
-          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/boot-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
+          status=0
+          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/boot-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log" || status=$?
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
           cat > "$fixture/measure.mjs" <<'JS'
           import assert from 'node:assert/strict'
@@ -62,6 +63,7 @@ jobs:
           writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
           JS
           node "$fixture/measure.mjs" "$raw" "$proof" "$GITHUB_WORKSPACE/tests/quality/compare-temporary-boot.mjs" compare-temporary-boot.mjs
+          exit "$status"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

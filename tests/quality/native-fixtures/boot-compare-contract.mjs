@@ -39,7 +39,7 @@ const same = JSON.parse(readFileSync(join(comparisons, 'comparison.json'), 'utf8
 assert.equal(same.length, 64)
 assert.ok(same.every(({ changedPixels }) => changedPixels === 0))
 
-appendFileSync(join(current, 'web/boot-screen.css'), '\nbody[data-goonk-boot] { border: 20px solid rgb(0, 130, 120); }\n')
+appendFileSync(join(current, 'web/boot-screen.css'), '\nhtml::after { content: \"\"; position: fixed; inset: auto 0 0; height: 24px; z-index: 2147483647; background: rgb(0, 130, 120); pointer-events: none; }\n')
 invoke([reference, current, changed], 1, /64 startup and installation comparisons, [1-9][0-9]* differences/)
 const altered = JSON.parse(readFileSync(join(changed, 'comparison.json'), 'utf8'))
 assert.equal(altered.length, 64)
