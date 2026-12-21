@@ -1,0 +1,66 @@
+name: Verify native action dock teardown on the current Pages source
+on:
+  push:
+    branches: [quality/g4-action-dock-main-preflight-20261221]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: node scripts/build-ui.mjs
+      - name: Run the guarded DOM contracts
+        run: |
+          set -euo pipefail
+          for seed in 8 19 41; do
+            node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 --sequence.shuffle --sequence.seed="$seed" tests/quality/ui-menus-and-docks.dom.test.mjs tests/quality/mobile-town-command-guards.dom.test.mjs
+          done
+      - name: Verify the exact staged changes with the repository hook
+        run: |
+          set -euo pipefail
+          node scripts/install-ui-hook.mjs
+          git reset --soft HEAD^
+          git diff --cached --check
+          .githooks/pre-commit
+      - name: Exercise repeated teardown in Chromium and WebKit
+        run: |
+          set -euo pipefail
+          node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+          node work/browser-tests/action-dock-teardown-e2e.mjs
+      - name: Compare the equipment screens against the last successful GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$RUNNER_TEMP/reference.json"
+          reference_sha="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$RUNNER_TEMP/reference.json")"
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          reference_dir="$RUNNER_TEMP/visual-reference"
+          mkdir "$reference_dir"
+          git archive "$reference_sha" package.json package-lock.json scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          (
+            cd "$reference_dir"
+            npm ci --ignore-scripts
+            node scripts/build-ui.mjs
+          )
+          output="$RUNNER_TEMP/dock-visual-proof"
+          mkdir -p "$output"
+          cp "$RUNNER_TEMP/reference.json" "$output"
+          printf '%s\n' "$GITHUB_SHA" > "$output/candidate-sha.txt"
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$output" troop-equipment
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-action-dock-visual-proof
+          path: ${{ runner.temp }}/dock-visual-proof
