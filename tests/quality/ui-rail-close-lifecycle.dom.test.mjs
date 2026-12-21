@@ -10,13 +10,15 @@ const setViewport = (app, width, height) => {
   })
 }
 
-function mountRail() {
+function mountRail(withDialog = true) {
   const app = document.createElement('main')
   app.dataset.mode = 'town'
-  app.innerHTML = `<div class="mobile-top"></div>
-    <div class="MuiDialog-paper"><header class="ui-rail-header">
+  const head = `<header class="ui-rail-header">
     <button class="ui-header-close-control" tabindex="0">Native action</button>
-    </header></div>`
+    </header>`
+  app.innerHTML = `<nav class="mobile-top" aria-label="Kingdom"></nav>${
+    withDialog ? `<div class="MuiDialog-paper">${head}</div>` : head
+  }`
   document.body.append(app)
   app.querySelector('.mobile-top').getBoundingClientRect = () => ({
     height: 45,
@@ -64,4 +66,26 @@ it('remounts the rail close only when usable and forwards one command', async ()
     await user.click(close)
     expect(command).toHaveBeenCalledTimes(cycle + 1)
   }
+})
+
+it('retains the single rail close in the ordinary kingdom bar', async () => {
+  const app = mountRail(false)
+  const controls = within(app)
+  const bar = controls.getByRole('navigation', { name: 'Kingdom' })
+  const native = controls.getByRole('button', { name: 'Native action' })
+  const command = vi.fn()
+  native.addEventListener('click', command)
+  setViewport(app, 844, 390)
+  useRailChrome(app)
+  const close = within(bar).getByRole('button', { name: label })
+  useRailChrome(app)
+  expect(within(bar).getByRole('button', { name: label })).toBe(close)
+  const user = userEvent.setup()
+  await user.click(close)
+  expect(command).toHaveBeenCalledOnce()
+  setViewport(app, 390, 844)
+  useRailChrome(app)
+  expect(
+    within(bar).queryByRole('button', { name: label, hidden: true }),
+  ).toBeNull()
 })
