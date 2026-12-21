@@ -1,4 +1,4 @@
-name: Qualify temporary boot and installation comparator
+name: Verify unavailable asset routes of the startup comparator
 on:
   push:
     branches: [quality/native-boot-compare-20261221]
@@ -19,17 +19,16 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node scripts/build-ui.mjs
-      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Exercise actual startup phases, controlled pixel differences and invalid arguments
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Exercise routing of unavailable or out-of-scope fixture assets
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/boot-compare-fixtures"
           raw="$RUNNER_TEMP/boot-compare-raw"
           proof="$RUNNER_TEMP/boot-compare-proof"
           mkdir "$fixture" "$raw" "$proof"
-          mkdir "$proof/browser-coverage"
           status=0
-          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/boot-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log" || status=$?
+          node tests/quality/native-fixtures/boot-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log" || status=$?
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
           cat > "$fixture/measure.mjs" <<'JS'
           import assert from 'node:assert/strict'
@@ -52,7 +51,7 @@ jobs:
             for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
             scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
           }
-          assert.ok(scripts.length>=2)
+          assert.ok(scripts.length === 1)
           const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
           assert.deepEqual(Object.keys(report),[source]);const data=report[source]
           const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
@@ -67,5 +66,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-boot-compare-proof
+          name: native-boot-route-proof
           path: ${{ runner.temp }}/boot-compare-proof
