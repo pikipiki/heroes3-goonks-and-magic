@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - name: Static canary transport contracts
         working-directory: tools/migration-harness
-        run: python3 -m unittest -v test_publication_native_canary
+        run: python3 -m unittest -v test_publication_native_canary test_publication_dispatch
       - id: publish
         name: Publish only static synthetic marker using native job token
         env:
@@ -78,7 +78,7 @@ jobs:
           persist-credentials: false
       - name: Static canary transport contracts
         working-directory: tools/migration-harness
-        run: python3 -m unittest -v test_publication_native_canary
+        run: python3 -m unittest -v test_publication_native_canary test_publication_dispatch
       - name: Reconcile already completed publication with read-only token
         env:
           GH_TOKEN: ${{ github.token }}
