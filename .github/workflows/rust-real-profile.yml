@@ -1,0 +1,31 @@
+name: Profile real visual dependency analysis for the Rust feasibility study
+on:
+  push:
+    branches: [quality/rust-real-profile-20261221]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Time actual dependency discovery and graph indexing
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/rust-real-profile"
+          mkdir "$proof"
+          sha256sum tests/quality/visual/tooling-graph.mjs tests/quality/visual/matrix-plan.mjs > "$proof/sources.sha256"
+          node tools/migration-harness/profile-visual-tooling.mjs "$proof/node-profile.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rust-real-workload-profile
+          path: ${{ runner.temp }}/rust-real-profile
+          if-no-files-found: error
