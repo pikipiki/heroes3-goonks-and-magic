@@ -23,6 +23,7 @@ jobs:
       - name: Compare hosted scenario filtering, empty results and reset
         env:
           GH_TOKEN: ${{ github.token }}
+          HOSTED_FILTER_RESTORED_RETRY: '1'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/hosted-scenario-filters-proof"
@@ -53,5 +54,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: hosted-scenario-filters-proof
+          name: hosted-scenario-filters-restored-proof
           path: ${{ runner.temp }}/hosted-scenario-filters-proof
