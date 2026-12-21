@@ -36,6 +36,14 @@
     "web/ui/action-dock.mjs": {
       "historicalSha256": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
       "sha256": "744d02e80bae9d8a7b1e309d3814c7f8d47f6b0483ba79d20fad6afc8ae39423"
+    },
+    "web/ui/purchase-context.css": {
+      "historicalSha256": "d34ca63e4230638658c3c52c7b6bcf635fd753168092e4525875f2944b2f17ab",
+      "sha256": "2706800f5b03c635fefe44d547d91e871647f7ebbdbbf939f5bc607164d5a118"
+    },
+    "web/ui/purchase-context.mjs": {
+      "historicalSha256": "0a447520973f5fe062c5bbb353473b029d7b9584617a8db94d42708d07ce884e",
+      "sha256": "a519d24d94a4e5d502e5cbb353696b4079a9664eb93b791b98fa290f4aba23b6"
     }
   },
   "actionDockEvidence": {
@@ -57,5 +65,25 @@
     "nativeCommit": "7f9de4e3afcf536321a1e842e19e72369552391a",
     "revalidationRun": 50906805649,
     "revalidationCommit": "c96fbc5702952c351525787f9ff1b526cda62986"
+  },
+  "purchaseCalendarEvidence": {
+    "baseCommit": "716e9cb1c9cf942d69fa81544fe2a75992d1fbde",
+    "revalidationCommit": "c23cd25624f851773d3e8906ce0f2d0a6e9d4729",
+    "revalidationRun": 50919673005,
+    "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+    "nativeLogSource": "browser-console",
+    "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
+    "consoleSha256": "0b78150a4cf92cc67e55a6c7ef962e85952f06dcfbb16e4fe7a3916136ad2543",
+    "witness": {
+      "seed": 1,
+      "warningRaisedFlag": false,
+      "rewardRaisedFlag": true,
+      "gold": 500,
+      "completedClearedFlag": true,
+      "cooldownVisits": 3,
+      "sequenceUnchanged": true
+    },
+    "artifactId": 17487838911,
+    "artifactSha256": "367b4844456e5662913838d5048face5bb24b35ade36159c3cde992046a1716e"
   }
 }

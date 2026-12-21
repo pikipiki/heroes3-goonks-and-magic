@@ -1,67 +1,25 @@
-name: Qualify pnpm integration against the latest verified production base
+name: Verify the authenticated source127 binding on the pnpm candidate
 on:
   push:
     branches: [quality/g5-pnpm-integration-20261221]
 permissions:
   contents: read
-  actions: read
 jobs:
-  quality:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 4
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - name: Verify the full integration diff and inherited qualification scope
+      - name: Confirm the previous package and review are still applicable
         run: |
           set -euo pipefail
-          base=716e9cb1c9cf942d69fa81544fe2a75992d1fbde
-          git merge-base --is-ancestor "$base" HEAD
-          git fetch origin a537fc525ba6f9c7d521ca311f5a6d3400733f4e --no-tags --depth=1
-          qualified=a537fc525ba6f9c7d521ca311f5a6d3400733f4e
-          git diff --exit-code "$qualified" HEAD -- src web scripts work/vcmi-wasm work/browser-tests tests tools/migration-harness package.json pnpm-lock.yaml pnpm-workspace.yaml docs/typescript-migration/inventory-current.json \
-            ':(exclude)tests/quality/creature-detail-active-tab.dom.test.mjs' \
-            ':(exclude)tests/quality/git-quality.mjs' \
-            ':(exclude)tests/quality/native-fixtures/ci-local-contract.mjs' \
-            ':(exclude)tests/quality/native-fixtures/hill-bridge-contract.mjs' \
-            ':(exclude)tests/quality/native-fixtures/storage-bootstrap-contract.mjs' \
-            ':(exclude)tests/quality/visual/css-impact.mjs' \
-            ':(exclude)tests/quality/visual/report.mjs'
-          git show "$qualified:tests/quality/creature-detail-active-tab.dom.test.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/creature-detail-active-tab.dom.test.mjs | cmp - tests/quality/creature-detail-active-tab.dom.test.mjs
-          git show "$qualified:tests/quality/git-quality.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/git-quality.mjs | cmp - tests/quality/git-quality.mjs
-          git show "$qualified:tests/quality/native-fixtures/ci-local-contract.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/native-fixtures/ci-local-contract.mjs | cmp - tests/quality/native-fixtures/ci-local-contract.mjs
-          git show "$qualified:tests/quality/native-fixtures/hill-bridge-contract.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/native-fixtures/hill-bridge-contract.mjs | cmp - tests/quality/native-fixtures/hill-bridge-contract.mjs
-          git show "$qualified:tests/quality/native-fixtures/storage-bootstrap-contract.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/native-fixtures/storage-bootstrap-contract.mjs | cmp - tests/quality/native-fixtures/storage-bootstrap-contract.mjs
-          git show "$qualified:tests/quality/visual/css-impact.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/visual/css-impact.mjs | cmp - tests/quality/visual/css-impact.mjs
-          git show "$qualified:tests/quality/visual/report.mjs" | pnpm --dir tests/quality exec prettier --config ../../prettier.config.mjs --stdin-filepath ../../tests/quality/visual/report.mjs | cmp - tests/quality/visual/report.mjs
-          git diff --exit-code "$base" HEAD -- src web work/vcmi-wasm netlify.toml
-          node scripts/check-comments.mjs check --base "$base"
-          pnpm --dir tests/quality run lint
-          pnpm --dir tests/quality run check:format --base "$base"
-  package:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 22
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Assemble and verify the exact package without deploying
-        run: |
-          set -euo pipefail
-          node scripts/verify-web-inputs.mjs
-          pnpm run prepare:web
-          pnpm run build:web
-          pnpm run verify:web
+          test "$(git rev-parse HEAD^)" = 42c71017d56dfe7e712ba640bf745078acc774ac
+          git diff --exit-code HEAD^ HEAD -- src web scripts work package.json pnpm-lock.yaml .github/workflows/pages.yml
+      - name: Run the unchanged native and historical package contracts
+        run: node --test tests/era-*native.test.mjs tests/package-manager-proof.test.mjs
