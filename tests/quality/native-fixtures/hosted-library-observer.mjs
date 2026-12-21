@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 const { chromium } = createRequire(resolve('package.json'))('playwright-core')
 const launch = chromium.launch.bind(chromium)
 let captures = 0
+let opened = 0
 const comparator = readFileSync(resolve("tests/quality/compare-hosted-library.mjs"), "utf8")
 
 chromium.launch = async (...options) => {
@@ -13,6 +14,14 @@ chromium.launch = async (...options) => {
   const open = browser.newPage.bind(browser)
   browser.newPage = async (...pageOptions) => {
     const page = await open(...pageOptions)
+    opened += 1
+    if (opened === Number(process.env.COMPARATOR_FIXTURE_ERROR_PAGE)) {
+      await page.addInitScript(() => {
+        window.addEventListener('load', () => {
+          throw new Error('Deliberate fixture page error')
+        }, { once: true })
+      })
+    }
     await page.coverage.startJSCoverage({
       reportAnonymousScripts: true,
       resetOnNavigation: false,
@@ -22,7 +31,8 @@ chromium.launch = async (...options) => {
       try {
         const entries = (await page.coverage.stopJSCoverage()).filter((entry) => {
           const text = entry.source?.trim()
-          return text?.length > 20 && comparator.includes(text)
+          return text?.includes('heroes-goonk.language') ||
+            (text?.length > 20 && comparator.includes(text))
         })
         if (entries.length) {
           const filename = resolve(process.env.CAPTURE_BROWSER_AST, `chromium-${process.pid}-${captures++}.json`)
