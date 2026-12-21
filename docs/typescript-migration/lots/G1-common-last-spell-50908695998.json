@@ -1,0 +1,11 @@
+{
+  "revision": "88842cd79efc13ddb2fd6c4758c55bcf9c20a165",
+  "run": "50908695998",
+  "source_revision": "612365a27d48ec955a15e937d23862f60d8ff657",
+  "source_run": "50905274366",
+  "application_reference": "3667d8650367428c64d11d3addf214b5b3eed726",
+  "target": "web/ui/battle-last-spell.mjs",
+  "target_source_sha256": "29fe9ce3f0ead4b2056b386d54c5cc575ea375ef20949e19210d2015368dd313",
+  "target_report_sha256": "6b077fd84b7383a8f6e04f594692359bd23d35dd1349ff103a473b9db4ad673c",
+  "retained_other_maps": true
+}

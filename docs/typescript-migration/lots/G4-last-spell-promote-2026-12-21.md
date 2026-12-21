@@ -1,0 +1,5 @@
+# Démontage du rappel du dernier sort
+
+La fabrique publique démonte le rappel et le renderer MUI quand le combat cesse d’être affiché puis restaure le dernier sort acquitté au retour du grimoire. La carte réinitialise ce rappel. Les deux masquages historiques ont été retirés. Le shell principal expose encore la fabrique sans l’instancier.
+
+Les [32 comparaisons Chromium et WebKit](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50906253750) sont identiques, et le [hook installé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50908516833) accepte le lot. La [mesure du cycle de vie](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50911326251) confirme le retrait du nœud et de sa ressource MUI après chaque cycle. Le lint complet de la base npm est vert après réduction de la suppression historique. Les quatre métriques du module sont à 100 % et le [cumul 330](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50908695998) conserve toutes les autres cartes. Vérifier la publication du lot et poursuivre G2, G4 et G5.
