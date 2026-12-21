@@ -8,11 +8,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Assemblage pnpm et comparaison du delta vérifiés sur la branche de qualification. Témoin natif du calendrier rejoué avec succès. |
-| Lot en cours | P01 — vérification d’intégration de pnpm et du contrôle exhaustif de couverture. |
+| Mise à jour | 22 décembre 2026. Assemblage pnpm, contrôle cumulatif 330 et contrats du paquet qualifiés. Publication de l’intégration en cours. |
+| Lot en cours | P01 — clôture de la publication avec pnpm et poursuite des preuves G2 et G4. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer les contrats natifs sur le candidat assemblé. Regrouper les preuves vérifiées et contrôler la publication Pages et le verrou commun. |
-| Dernier relais | [Intégration pnpm vérifiée sur le candidat](docs/typescript-migration/lots/G5-pnpm-integration-2026-12-21.md) |
+| Prochaine action | Vérifier le nouveau déploiement et les fichiers publics, puis achever le rapprochement visuel et les preuves de démontage avant P02. |
+| Dernier relais | [Publication de l’intégration pnpm](docs/typescript-migration/lots/G5-pnpm-integration-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul 330 avec le calendrier du bandeau](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50915429263). 329 cartes conservées et 100 % sur les quatre mesures du seul fichier changé. |
