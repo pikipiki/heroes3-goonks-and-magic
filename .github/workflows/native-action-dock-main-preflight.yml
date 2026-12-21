@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 5
+          fetch-depth: 6
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -20,11 +20,17 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/quality --ignore-scripts
       - run: node scripts/build-ui.mjs
-      - name: Run the guarded DOM contracts
+      - name: Authenticate DOM results and both formatting-only changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for seed in 8 19 41; do
-            node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 --sequence.shuffle --sequence.seed="$seed" tests/quality/ui-menus-and-docks.dom.test.mjs tests/quality/mobile-town-command-guards.dom.test.mjs
+          prior="$(git rev-parse HEAD^)"
+          test "$prior" = '29b60f9d38772ce3d11422eeb7d95c3a442ab5fe'
+          git diff --exit-code "$prior" HEAD -- . ':(exclude).github/workflows/native-action-dock-main-preflight.yml' ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/G4-action-dock-main-preflight-2026-12-21.md' ':(exclude)tests/quality/mobile-town-command-guards.dom.test.mjs' ':(exclude)work/browser-tests/action-dock-teardown-e2e.mjs'
+          gh run view 50898669129 -R "$GITHUB_REPOSITORY" --json headSha,jobs --jq '.headSha == "29b60f9d38772ce3d11422eeb7d95c3a442ab5fe" and ([.jobs[].steps[]|select(.name=="Run the guarded DOM contracts")|.conclusion] == ["success"])' | grep -Fx true
+          for file in tests/quality/mobile-town-command-guards.dom.test.mjs work/browser-tests/action-dock-teardown-e2e.mjs; do
+            git show "$prior:$file" | node tests/quality/node_modules/prettier/bin/prettier.cjs --config prettier.config.mjs --stdin-filepath "$file" | cmp - "$file"
           done
       - name: Verify the exact staged changes with the installed repository hook
         run: |

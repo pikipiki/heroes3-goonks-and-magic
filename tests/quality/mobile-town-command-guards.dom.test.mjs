@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents, renderMarkup } from '../../web/ui/material-components.mjs'
+import {
+  installScreenComponents,
+  renderMarkup,
+} from '../../web/ui/material-components.mjs'
 import {
   installMobileEnv,
   sendState,

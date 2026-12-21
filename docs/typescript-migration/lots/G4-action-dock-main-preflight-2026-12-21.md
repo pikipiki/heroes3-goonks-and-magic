@@ -1,3 +1,3 @@
 # Démontage du dock sur la base Pages
 
-Le hook installé a identifié le sélecteur CSS introduit dans le test du menu avec 50897938750. Le test recherche le bouton par son rôle et son nom. Une suppression historique supplémentaire est retirée. Les tests DOM sont rejoués pour la fixture modifiée, puis le hook et Playwright vérifient le lot.
+Les trois ordres de tests DOM et le lint sont verts dans 50898669129. Le hook a demandé le formatage de deux fixtures. La reprise démontre que ces deux fichiers correspondent exactement à la sortie Prettier des sources vérifiées avant d’exécuter à nouveau le hook et les comparaisons Playwright.

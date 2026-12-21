@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Dernière publication observée sur main `e04a46e8b5d590566922052f26256538948a45c0`, [Pages 50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Qualification cumulative à `b82e7172`. |
 | Lot en cours | P01 — vérification isolée du démontage du dock sur le dernier état publié. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Valider le test du déclencheur accessible sous trois ordres, le hook installé et la comparaison Playwright. |
+| Prochaine action | Vérifier le formatage des deux fixtures, le hook installé et Playwright avant publication. |
 | Dernier relais | [Démontage du dock sur la base Pages](docs/typescript-migration/lots/G4-action-dock-main-preflight-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. G1 est à 325/330. G2 et G4 disposent de preuves partielles, G3 reste à maintenir et G5 reste ouverte. |

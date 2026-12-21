@@ -29,7 +29,9 @@ update(true)
 async function exercise(browserType) {
   const browser = await launchForCapture(browserType)
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    })
     const errors = []
     page.on('pageerror', (error) => errors.push(error))
     await page.route('http://dock.test/web/**', (route) => {
@@ -42,14 +44,20 @@ async function exercise(browserType) {
     await page.goto('http://dock.test/dock')
     const trigger = page.getByRole('button', { name: 'More actions' })
     const identity = page.getByTestId('dock-trigger')
-    const compact = page.getByRole('menuitem', { name: 'Show actions directly' })
+    const compact = page.getByRole('menuitem', {
+      name: 'Show actions directly',
+    })
     const regroup = page.getByRole('button', { name: 'Group extra actions' })
     for (const cycle of [1, 2, 3]) {
       await trigger.press('Enter')
       await compact.press('Enter')
       await identity.waitFor({ state: 'detached' })
       await regroup.waitFor({ state: 'visible' })
-      assert.equal(await page.getByRole('menu', { includeHidden: true }).count(), 0, `cycle ${cycle}`)
+      assert.equal(
+        await page.getByRole('menu', { includeHidden: true }).count(),
+        0,
+        `cycle ${cycle}`,
+      )
       await regroup.press('Enter')
       await trigger.waitFor({ state: 'visible' })
       assert.equal(await identity.count(), 1, `cycle ${cycle}`)
