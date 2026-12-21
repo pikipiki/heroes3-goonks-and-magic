@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Lot G4 poussé sur main à `1e4a4662`, [publication Pages en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50901345063). Dernière publication réussie [50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Le registre Vitest est couvert à 100 % sur `99763098`. |
-| Lot en cours | P01 — démontage du rappel du dernier sort. |
+| Mise à jour | 21 décembre 2026. Témoin natif du dock intégré à main à `7a1d74e8` après [contrôle réussi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50906805649). [Nouvelle publication Pages en attente](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50907106465). Dernière publication réussie [50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Le registre Vitest est couvert à 100 % sur les sources applicatives de `1e4a4662`. |
+| Lot en cours | P01 — qualification G2 des états du cycle de vie du dernier sort. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Vérifier le contrat après installation des dépendances verrouillées de main. |
-| Dernier relais | [Rappel du dernier sort](docs/typescript-migration/lots/G4-last-spell-teardown-2026-12-21.md) |
+| Prochaine action | Vérifier la comparaison du Select sur les deux navigateurs et documenter les preuves de la surface G2. |
+| Dernier relais | [cycle de vie du dernier sort](docs/typescript-migration/lots/G4-last-spell-ownership-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
-| Preuve de couverture | [Cumul vérifié 50901816873](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50901816873). Le [relevé exact](docs/typescript-migration/lots/G1-current-cumulative-50901816873.json) confirme 330/330 sélections à 100 % sur les quatre mesures. Les [quatre façades et trois adaptateurs natifs](docs/typescript-migration/lots/G1-alternate-controls-50902628667.json) ont passé leurs contrôles distincts sur les mêmes sources. |
+| Preuve de couverture | [Cumul 330 rapproché sur le dock](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50905274366) à `612365a2`, sur les sources de main. Le [relevé du delta](docs/typescript-migration/lots/G1-common-dock-50905274366.json) conserve 329 cartes vérifiées et remesure le dock. [Cumul précédent 50901816873](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50901816873). Le [relevé exact](docs/typescript-migration/lots/G1-current-cumulative-50901816873.json) confirme 330/330 sélections à 100 % sur les quatre mesures. Les [quatre façades et trois adaptateurs natifs](docs/typescript-migration/lots/G1-alternate-controls-50902628667.json) ont passé leurs contrôles distincts sur les mêmes sources. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22. Le SHA reste celui de main au contrôle du 21 décembre. [CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125) |
 
@@ -331,11 +331,3 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 **Qualification générique suivante — 21 décembre** : [50821321173](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50821321173) 5/5 vert, 51/51 tests, nouveau témoin natif strict et aucune coordonnée positive perdue ; les deux revues Codex Low réglées et vérifiées, reprise automatique des brouillons résiduels. [50821829301](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50821829301) 3/3 tests de la configuration Vitest, 109/109 lignes/instructions, 3/3 fonctions et 18/18 branches. [Synthèse](docs/typescript-migration/lots/G1-generic-reviewed-batch-and-config-2026-12-21.json). 229 contrats légers ; 24 chemins G1 distincts (23 fichiers à métriques incomplètes, un sans mesure cumulée). Les preuves isolées ne ferment pas G1 et le code produit n'est pas touché.
 
 **Successeur DeepSeek** : [50822699003](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50822699003) lancé sur une cible nouvelle liée au dernier diagnostic authentifié ; effort High/8192, aucun retry identique. Rapprochement de carte Vitest absente à preuve native du même run protégé par quatre nouveaux contrats (233 verts). Raccord 307 non encore qualifié. Aucun passage à la conversion de production.
-
-Le test DOM simulant l’absence de document remplace aussi le renderer MUI, nouvelle dépendance du démontage. Le navigateur conserve le renderer réel.
-
-Les 32 comparaisons Chromium et WebKit sont à l’identique. Le prochain contrôle exécute le hook exact du lot et mesure les quatre métriques du module modifié, sans rejouer les captures.
-
-Le module atteint 21 lignes, 33 instructions, 2 fonctions et 24 branches à 100 %. Seule la mise en forme du test empêchait le hook de valider le lot. La relance prouve que le test correspond au formatage officiel, conserve les octets applicatifs et réutilise le rapport authentifié.
-
-Le workflow précédent a été refusé au chargement à cause d’une clé de permission dupliquée. Le hook et l’authentification reprennent avec une seule déclaration.
