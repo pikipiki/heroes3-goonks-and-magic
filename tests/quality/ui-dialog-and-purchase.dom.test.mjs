@@ -129,7 +129,7 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   sheet.append(provider)
   usePurchaseContext(app)
   expect(within(head).queryByText(/Recruits|Recrues/)).toBeNull()
-  expect(cue).not.toBeInTheDocument()
+  expect(cue.isConnected).toBe(false)
 
   provider.dataset.days = '6'
   provider.setAttribute('data-compact-title', '')
