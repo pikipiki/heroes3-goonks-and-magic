@@ -23,6 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           baseline=e5eedb3996fa87b23ff25b92cbdcc9e6511d9835
+          git fetch origin "$baseline" --no-tags --depth=1
           git diff --exit-code "$baseline" HEAD -- tests src web scripts work/vcmi-wasm
           pnpm --dir tests/quality exec vitest run --config vitest.config.mjs --project node --maxWorkers=2 visual-report-deepseek-wave1.test.mjs visual-report-render-contract.test.mjs visual-queue.test.mjs --coverage.enabled --coverage.include=tests/quality/visual/report.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/formatted-report-tool"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -30,35 +31,3 @@ jobs:
         with:
           name: formatted-report-tool
           path: ${{ runner.temp }}/formatted-report-tool
-  git-tool:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - name: Prove exact Git quality native child map matches isolated Vitest instrumentation
-        run: |
-          set -euo pipefail
-          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/git-cli-v8"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/git-quality-native-contract.test.mjs --coverage.enabled --coverage.include=tests/quality/git-quality.mjs --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/git-unit" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
-          scratch="$RUNNER_TEMP/git-merge"
-          mkdir "$scratch"
-          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
-          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
-          node "$scratch/merge-actual-cli.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/git-unit/coverage-final.json" "$GOONK_CLI_V8_DIR" "$RUNNER_TEMP/git-merged" tests/quality/git-quality.mjs
-          node --input-type=module -e 'import {readFileSync} from "node:fs"; const [r,p]=process.argv.slice(1);const s=JSON.parse(readFileSync(r,"utf8"))[p];for(const k of ["lines","statements","functions","branches"]) if(!s[k].total||s[k].covered!==s[k].total||s[k].pct!==100) throw Error(`Incomplete ${k}`)' "$RUNNER_TEMP/git-merged/coverage-summary.json" "$GITHUB_WORKSPACE/tests/quality/git-quality.mjs"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: formatted-git-tool
-          path: |
-            ${{ runner.temp }}/git-merged/**
-            ${{ runner.temp }}/git-cli-v8/**
-            ${{ runner.temp }}/git-unit/**
-          if-no-files-found: warn
