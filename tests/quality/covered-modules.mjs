@@ -1,3 +1,5 @@
+import toolingModules from './covered-tooling-modules.json' with { type: 'json' }
+
 export const coveredModules = [
   'scripts/asset-packs.mjs',
   'scripts/assets.mjs',
@@ -83,6 +85,9 @@ export const coveredModules = [
   'src/ui/theme.mjs',
   'src/ui/upward-select.mjs',
   'src/ui/vertical-tabs.mjs',
+  'tests/quality/vitest.config.mjs',
+  'tests/quality/vitest.storybook.config.mjs',
+  'tools/migration-harness/import-guard-ast.mjs',
   'web/action-feedback.mjs',
   'web/advanced-classes-details.mjs',
   'web/advanced-classes-locales.mjs',
@@ -255,4 +260,9 @@ export const coveredModules = [
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
   'work/browser-tests/worker-coverage.mjs',
+  'scripts/mod-assets.mjs',
+  'scripts/wasm-native/pack-engine.mjs',
+  'tests/quality/covered-modules.mjs',
+  'tests/quality/eslint.config.mjs',
+  ...toolingModules,
 ]

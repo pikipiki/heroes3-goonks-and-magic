@@ -1,0 +1,3417 @@
+{
+  "prettier.config.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/check-comments.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "scripts/check-cpp-comments.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:8 (explicit path); .github/workflows/cpp-quality-gate.yml:20 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/check-cpp-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:13 (explicit path); .github/workflows/cpp-quality-gate.yml:25 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/check-cpp-quality.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:7 (explicit path); .github/workflows/cpp-quality-gate.yml:19 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/check-migration-handover.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "scripts/cpp-comment-ratchet.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:9 (explicit path); .github/workflows/cpp-quality-gate.yml:21 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/cpp-comment-scan.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:10 (explicit path); .github/workflows/cpp-quality-gate.yml:22 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/cpp-coverage-ratchet.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:14 (explicit path); .github/workflows/cpp-quality-gate.yml:26 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/cpp-quality-checks.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:12 (explicit path); .github/workflows/cpp-quality-gate.yml:24 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/era-bridge/objects/bank-extras.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:2 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-helpers.test.mjs:7 (blob 900b2dec); already in covered-modules.mjs:43; proof of coverage separate",
+    "control": "vitest"
+  },
+  "scripts/era-bridge/objects/bank-guard-slots.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/banks.mjs:1 (blob b17c5ce5); direct Vitest import tests/quality/scripts-era-bridge-bank-slots.test.mjs:5 (blob 540c1c7e); already in covered-modules.mjs:44; proof of coverage separate",
+    "control": "vitest"
+  },
+  "scripts/era-bridge/roster8/sulfide-source.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "active dependency imported by scripts/era-bridge/runtime-policy.mjs:1 (blob c636b7a5); direct Vitest import tests/quality/scripts-era-bridge-runtime-policy.test.mjs:2 (blob e98e80f1); already in covered-modules.mjs:48; proof of coverage separate",
+    "control": "vitest"
+  },
+  "scripts/goonk-experience-profiles.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "scripts/build-adibou.mjs:7 (import); tests/quality/scripts-goonk-experience-profiles.test.mjs:6 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "scripts/mod-assets.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": "tests/mod-assets.test.mjs; Vitest qualification pending",
+    "control": "vitest"
+  },
+  "scripts/verify-web-inputs.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": ".github/workflows/pages.yml; Vitest qualification pending",
+    "control": "vitest"
+  },
+  "scripts/wasm-native/pack-engine.mjs": {
+    "role": "active_tool",
+    "owner": "build",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; isolated characterization pending",
+    "control": "vitest"
+  },
+  "src/ui/components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "src/ui/game-components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "tests/comment-ratchet.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "package.json : node --test tests/*.test.mjs; execution proof separate"
+  },
+  "tests/fixtures/era-gameplay/assert-native-source-bindings.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/era-campaign-era3-calls.test.mjs:4 (import); tests/era-campaign-function-metadata.test.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174"
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174"
+  },
+  "tests/fixtures/package-manager-proof/verify.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Generic historical npm fingerprint binding fixture; imported only by test proof/test binding checks."
+  },
+  "tests/mod-assets.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "package.json : node --test tests/*.test.mjs; execution proof separate"
+  },
+  "tests/package-manager-proof.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Node test contract covering original and qualified replacement fingerprints; strict standalone CI proof."
+  },
+  "tests/quality/.storybook/main.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir), tests/quality/package.json:21-23 (Storybook commands); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/.storybook/preview.jsx": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir, conventional preview); classification evidence, execution proof separate"
+  },
+  "tests/quality/advanced-classes-details.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/advanced-classes-locales.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/army-panel-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mjs:5 (import); tests/quality/army-panel-refresh.dom.test.mjs:5 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/army-panel-moves.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/army-panel-refresh.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/army-transfer.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/army-upgrades.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/artifact-swap-return.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/asset-cache-flow.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/asset-cache.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/audio-recovery.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/autosave-runtime.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/baseline-relay-deepseek-wave3.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification"
+  },
+  "tests/quality/baseline.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:15 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/battle-capabilities.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-director.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-dual-view-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/battle-dual-view-layout.dom.test.mjs:8 (import); tests/quality/battle-dual-view-pointer.dom.test.mjs:8 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/battle-dual-view-geometry.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-dual-view-layout.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-dual-view-pointer.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-guidance.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-performance-budget.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-presentation.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-rendering.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-result.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-siege.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-vertical-geometry.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/battle-vertical-paint.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/boot-install-fixture.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/compare-temporary-boot.mjs:12 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/boot-screen.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/browser-capture-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/campaign-views.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/cave-builder.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/check-dom-css.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/check-format.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:19 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/check-staged-lint.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:18 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/ci-local.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:16 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/commander-and-town-layout.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/compare-army-upgrade-quotes.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:198 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/compare-hosted-library.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:184 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/compare-screen-matrix.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:212 (explicit path); .github/workflows/pages.yml:226 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/compare-session-recovery.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:397 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/compare-storybook.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:24 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/compare-temporary-boot.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:561 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/coverage-inventory.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:14 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/covered-modules.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/coverage-inventory.mjs:6 (import); tests/quality/verify-coverage.mjs:3 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/cpp-comment-ratchet.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/cpp-comment-scan.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/cpp-coverage-ratchet.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/cpp-quality-checks.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-advice-dialog.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-detail-active-tab.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest dom project; accessible active-tab interaction"
+  },
+  "tests/quality/creature-exchange-advisor-verdicts.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-exchange-advisor.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-power.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-presentation-advice.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-presentation-details.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-presentation-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/creature-presentation-advice.dom.test.mjs:12 (import); tests/quality/creature-presentation-details.dom.test.mjs:10 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/creature-presentation-paint.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-presentation-recruit.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-rank-preview-controls.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/creature-rank-preview.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/dialog-presentation-commander.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/dialog-presentation-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/dialog-presentation-campaign.dom.test.mjs:8 (import); tests/quality/dialog-presentation-commander.dom.test.mjs:7 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/dialog-presentation-message.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/dialog-presentation-paint.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/dom-visibility-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
+  },
+  "tests/quality/dom-visibility.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/check-dom-css.mjs:5 (import); tests/quality/dom-visibility.test.mjs:2 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/dom-visibility.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/download-fetch.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/engine-startup.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/eslint.config.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/check-staged-lint.mjs:27 (new URL); tests/quality/lint.mjs:13 (new URL); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/game-calendar.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-menu-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/game-menu-online.dom.test.mjs:2 (import); tests/quality/game-menu-session.dom.test.mjs:2 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/game-menu-online.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-menu-session.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-menu-settings.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-menu-transitions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-menu.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-storage.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/game-text.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/generic-cumulative-303.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, generic config and lint policies plus CSS parser impact characterization, exact cumulative qualification pending"
+  },
+  "tests/quality/git-quality-native-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics"
+  },
+  "tests/quality/git-quality.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/check-format.mjs:3 (import); tests/quality/check-staged-lint.mjs:17 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/harness-bound-records-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/hero-equipment-army-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/hero-equipment-army-owner.dom.test.mjs:2 (import); tests/quality/hero-equipment-army-permissions.dom.test.mjs:2 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/hero-equipment-army-owner.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-army-permissions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-army-selection.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-army.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-classic-wog.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-command-guards.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-edges.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-empty-army.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-henchman-transition.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-markup.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-split-permissions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-state-retention.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-tabs.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-equipment-variant-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/hero-equipment-army-selection.dom.test.mjs:7 (import); tests/quality/hero-equipment-classic-wog.dom.test.mjs:7 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/hero-equipment-variants.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-advice-boundary.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-advice.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-closed-content.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-command-guards.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-commands.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-dismissal-owner.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-early-roster.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-edges.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:2 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:2 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/hero-exchange-held-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-joining-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-joining.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-lifecycle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-locales.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-portrait-frame.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-transfer-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange-viewport.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-exchange.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hero-movement.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hidden-rules-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/hosted-castles.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-library-code-interactions.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/hosted-match-create-catalog.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-match-create-submit.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs:15 (import); tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs:14 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-join.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-presence.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-scenario.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-startup.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/hosted-turn-notifications-views.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/identifier-and-wait-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
+  },
+  "tests/quality/import-guard-ast-bound.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote-only real parser limit contract; not executed locally"
+  },
+  "tests/quality/import-guard-ast-edges.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/import-guard-ast-v2-calibrated.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
+  "tests/quality/import-guard-cli.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending"
+  },
+  "tests/quality/import-guard-edges.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/import-guard-remaining.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "direct public import-guard contract edge tests for tracked explicit extensions and global access; remote qualification pending"
+  },
+  "tests/quality/import-guard.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending"
+  },
+  "tests/quality/install-and-ui-tokens.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/interaction-policy-characterization.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending"
+  },
+  "tests/quality/interaction-policy-severity.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/lazy-assets.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/lint-policy.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/lint.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:17 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/loading-runtime.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/lobby-choices-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/lobby-choices-refresh.dom.test.mjs:2 (import); tests/quality/lobby-choices.dom.test.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/lobby-choices-refresh.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/lobby-choices.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/lobby-options.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/locale-state.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mage-guild.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/map-settings.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/market-loan-bank.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/marketplace.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/material-matrix-fixture.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/menu-launch.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/migration-handover.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mithril-and-boot.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-adibou-royal-nest.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-and-battle-controls.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-army-and-exchange.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-army-closed-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-army-upgrade-entry.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-autosave-delete-success.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-blur-move.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-command-guards.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-confirmation.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs:4 (import); tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/mobile-battle-ground-spell.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-long-press.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-overview-reentry.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-overview.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-precision.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-preview.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-result-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-resurrection-preview.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-retreat.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-row-confirmation.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-spell-effects.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-surface-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs:5 (import); tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs:4 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-tactics-picker.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-battle-view-mount.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-bootstrap-bridge.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-bootstrap-document.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-campaign-intro.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-commander-dialog.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-construction.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-delayed-options.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-desktop-boundary.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-dialogs-and-town.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-exchange-bridge.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-adibou-royal-nest.dom.test.mjs:3 (import); tests/quality/mobile-army-and-exchange.dom.test.mjs:7 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/mobile-hero-carousel.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-lobby-settings.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-mage-guild-native-view.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-map-accessibility.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-map-gesture-owner.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-map-pinch-release.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-map-preview.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-map-zoom-cycle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-menu-lifecycle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-menus-and-map.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-native-controls.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-online-controls.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-optional-art-preload.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-portrait-assets.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-random-map.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-sheet-close.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-spell-targeting.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-spellbook-reuse.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-tavern-bridge.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-tavern.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-town-and-battle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-town-classic-camera.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-town-command-guards.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-town-troop-actions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-viewport-compatibility.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-viewport-edges.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-viewport.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-visibility-recovery.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mobile-weekly-recruits.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/mod-assets-tool.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate"
+  },
+  "tests/quality/native-army-keyboard-activation.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/native-dialog.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/native-fixtures/ci-local-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native CLI contract on a disposable checkout"
+  },
+  "tests/quality/native-fixtures/git-quality-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics"
+  },
+  "tests/quality/native-fixtures/hill-bridge-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native Hill Fort bridge state and navigation contract"
+  },
+  "tests/quality/native-fixtures/lint-cli-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native lint CLI and ESLint policy history contract"
+  },
+  "tests/quality/native-fixtures/screen-deps-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native screen dependency recording contract"
+  },
+  "tests/quality/native-fixtures/storage-bootstrap-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native worker startup, queued message delivery and cleanup contract"
+  },
+  "tests/quality/native-fixtures/storybook-compare-replay.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Source-bound replay of Node and Chromium Storybook coverage"
+  },
+  "tests/quality/native-fixtures/storybook-config-native.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
+  "tests/quality/native-fixtures/visual-queue-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native visual queue contract and Chromium reference pair"
+  },
+  "tests/quality/native-fixtures/visual-runner-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native screenshot process outcomes and queue recovery contract"
+  },
+  "tests/quality/no-fixed-test-wait.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:6 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-hidden-native-markup.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:2 (import); tests/quality/no-hidden-native-markup.test.mjs:3 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-hidden-native-markup.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/no-hidden-native-template.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:3 (import); tests/quality/no-hidden-native-template.test.mjs:3 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-hidden-native-template.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/no-hidden-native-ui.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:4 (import); tests/quality/no-hidden-native-ui.test.mjs:3 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-hidden-native-ui.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/no-hidden-react-ui.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:5 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-set-timeout.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:7 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/no-use-effect.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:8 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/notifications-and-code-copy.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/offline-release-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/offline-release-refresh.test.mjs:8 (import); tests/quality/offline-release-watch.test.mjs:7 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/offline-release-refresh.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/offline-release-watch.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/online-lobby-match.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/online-lobby-views.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/online-login-and-i18n.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/pack-engine-tool.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate"
+  },
+  "tests/quality/portraits-and-previews.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/pre-commit-quality.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/progression-and-portraits.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/progression-choices.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/quality-cli-fixtures.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "real isolated Git and CLI fixtures; pilot CI 50651809465, global qualification pending"
+  },
+  "tests/quality/quality-extra-cli-fixtures.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "actual import guard/coverage CLI contracts, source hashes and real V8 traces, isolated proof 50655138935; cumulative qualification pending"
+  },
+  "tests/quality/quality-git-cli-fixtures.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/radar-runtime-pointer.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/react-hidden-and-identifier-edges.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/recruitment-batch.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/recruitment-families-paths.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/recruitment-families.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/recruitment-summary.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/report-storage-bridge-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:159 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/resources.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/restrict-identifier.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/no-fixed-test-wait.mjs:2 (import); tests/quality/no-set-timeout.mjs:1 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/retry-browser-crash.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/root-size.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/runtime-controls.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/runtime-manifest.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/runtime-pages.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/runtime-persistence.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scenario-details.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scenario-filters.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scenario-title.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scope-reconcile-cli.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate"
+  },
+  "tests/quality/scope-reconcile.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/migration-control-qualification.yml; standalone tests/quality/scope-reconcile.test.mjs; full coverage pending",
+    "control": "vitest"
+  },
+  "tests/quality/scope-reconcile.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/screen-capture-process.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-adibou-and-attacks-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-assets-and-packs.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-audits-and-profiles-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-build-goonk-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-build-site-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-check-comments-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-cli-and-audit-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-cpp-and-goonk-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-creature-skins-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-dedupe-assets.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-amethyst.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-audit.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-bank-helpers.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-bank-slots.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-banks-errors.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-banks-parse.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-def-frame.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-erm-and-audit.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-erm-inventory.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-parsers.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-runtime-compilers.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-bridge-runtime-policy.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-inventory-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-inventory-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/scripts-era-inventory-100.test.mjs:6 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/scripts-era-reports-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-era-resource-generation.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-goonk-and-native-texts-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-goonk-experience-profiles.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-import-behemoth-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-import-phoenix-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-import-tum-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-media-and-focus-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-packaging-and-handover-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-page-and-policy.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-server-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-sharp-art-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-tools-and-site-100.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-transports-and-audit.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-tum-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/scripts-era-inventory-fixtures.mjs:9 (import); tests/quality/scripts-import-behemoth-100.test.mjs:15 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/scripts-ui-review.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/scripts-wasm-and-ui-checks.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/session-recovery-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/hero-exchange-fixtures.mjs:7 (import); tests/quality/session-recovery-flows.dom.test.mjs:16 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/session-recovery-flows.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/session-recovery-install.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/session-recovery-state.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/spell-scroll-henchman.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/spellbook-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-spellbook-reuse.dom.test.mjs:4 (import); tests/quality/spellbook-render.dom.test.mjs:5 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/spellbook-render.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/spellbook-reuse.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-controls.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs:20 (import); tests/quality/src-ui-game-forms-media.dom.test.mjs:15 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/src-ui-game-battle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-game-forms-media.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-game-services.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-game-setup.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-detached-slider.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-dialog-slots.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-markup.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-overlays.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/src-ui-runtime-rank-widgets.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/static-data-catalogs.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/static-server.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/stories/confirm-dialog.stories.jsx": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate"
+  },
+  "tests/quality/stories/quantity-control.stories.jsx": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate"
+  },
+  "tests/quality/storybook-config-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/storybook-pixels.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:9 (import); tests/quality/compare-hosted-library.mjs:9 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/storybook-pixels.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/temporary-assets-prefetch.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/temporary-assets-read.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/test-interaction-policy.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/eslint.config.mjs:9 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/touch-geometry.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/touch-interactions.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-building-menu-detail.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-building-menu-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-construction.dom.test.mjs:8 (import); tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs:9 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/town-building-menu-lifecycle.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-building-menu-list.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-building-menu-projects.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-buildings.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-machine-fleets.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-portrait-fixtures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/mobile-town-portrait-receipt.dom.test.mjs:9 (import); tests/quality/town-portrait-paint.dom.test.mjs:10 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/town-portrait-layout.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-portrait-paint.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-services.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/town-views.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/transitions-and-recruits.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/troop-actions-node.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/troop-actions-panel.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/troop-deployment-panel.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/troop-management.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/troop-panels.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/typescript-strict.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-battle-losses.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-dialog-and-purchase.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-facade-contracts.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-kingdom-chrome.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-layout-adapters.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-markup-primitives.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-menus-and-docks.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-navigation-dock.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-popup-menu.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-rail-chrome.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-screen-composition.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-screen-repeat.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/ui-widgets.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/verify-coverage-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/verify-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:12 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual-changes-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
+  },
+  "tests/quality/visual-changes.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual-ci-impact-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-css-impact-edge.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/visual-dependency-map-edge.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/visual-duplicates-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-helpers.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-impact.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-inspect-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-matrix-plan-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-matrix-report-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
+  },
+  "tests/quality/visual-matrix-report.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-pixel-tolerance.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-planner-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-queue-optional-needs.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
+  },
+  "tests/quality/visual-queue-store-extra.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending"
+  },
+  "tests/quality/visual-queue.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:25 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual-queue.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-report-deepseek-wave1.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/visual-report-render-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Generic report output and CLI guidance tests split from existing report suite for strict lint; isolated proof 50694229388."
+  },
+  "tests/quality/visual-stability.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/visual-tooling-graph-classification.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/visual-tooling-graph-discovery.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-cache-base.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-file-changes.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-workspace-reference.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual/ci-impact.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-screen-matrix.mjs:11 (import); tests/quality/visual-queue.test.mjs:14 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/css-impact.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-impact.test.mjs:8 (import); tests/quality/visual/dependency-map.mjs:1 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/dependency-map.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-screen-matrix.mjs:12 (import); tests/quality/visual-impact.test.mjs:13 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/duplicates.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.test.mjs:17 (import); tests/quality/visual/inspect.mjs:10 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/inspect.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:10 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/matrix-plan.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.test.mjs:16 (import); tests/quality/visual/ci-impact.mjs:18 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/matrix-report.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-screen-matrix.mjs:13 (import); tests/quality/visual-matrix-report.test.mjs:13 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/pixel-tolerance.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/storybook-pixels.mjs:2 (import); tests/quality/visual-pixel-tolerance.test.mjs:10 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/planner.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:11 (import); tests/quality/visual/inspect.mjs:11 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/queue-store.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:13 (import); tests/quality/visual-queue.test.mjs:12 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/report.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:14 (import); tests/quality/visual-queue.test.mjs:13 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/runner.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:15 (import); tests/quality/visual-queue.test.mjs:15 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/stability.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-stability.test.mjs:6 (import); tests/quality/visual/matrix-report.mjs:12 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/tooling-graph.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-impact.test.mjs:14 (import); tests/quality/visual/ci-impact.mjs:19 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/visual/workspace.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/visual-queue.mjs:12 (import); tests/quality/visual/ci-impact.mjs:20 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/vitest-json5-stub.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/vitest.config.mjs:48 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/vitest-sharp-stub.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/vitest.config.mjs:44 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/vitest-storybook-v2-calibrated.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
+  "tests/quality/vitest-unit-transport.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/vitest.config.mjs:70 (explicit config path); classification evidence, execution proof separate"
+  },
+  "tests/quality/vitest.config.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:10-12 (Vitest default config), tests/quality/vitest.config.mjs (projects and coverage); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/vitest.storybook.config.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/package.json:23 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "tests/quality/war-machine-cards.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/wave3-fixture.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification"
+  },
+  "tests/quality/wog-options-classic.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/wog-options-dom-fixture.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "tests/quality/wog-options-classic.dom.test.mjs:3 (import); tests/quality/wog-options.dom.test.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "tests/quality/wog-options.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/worker-coverage.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified"
+  },
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tools/migration-harness/child-coverage-merge/child-merge.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/child-merge.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote isolated Node contract job, tiny actual Node/Vitest fixture; separate coverage proof pending"
+  },
+  "tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified"
+  },
+  "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending"
+  },
+  "tools/migration-harness/child-coverage-merge/global-cli-merge.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "remote isolated Node contract job, tiny actual Node/Vitest fixture; separate coverage proof pending"
+  },
+  "tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "generic source-bound CLI coverage merge; self-coverage pending, included in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/rule-recompose.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "source-bound independent lint-rule coverage proof; self coverage remains in diagnostic backlog"
+  },
+  "tools/migration-harness/child-coverage-merge/rule-recompose.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "partition reconciliation contracts, isolated Node fixture job; no product changes"
+  },
+  "tools/migration-harness/import-guard-ast.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard-cli.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard-paths.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/import-guard.mjs": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
+  },
+  "tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
+  "web/advanced-classes-details.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/hero-equipment.mjs:9 (import); web/progression-choices.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/advanced-classes-locales.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/advanced-classes-details.mjs:2 (import); web/progression-choices.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/artifact-swap-return.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "control": "vitest"
+  },
+  "web/coi-serviceworker.js": {
+    "role": "third_party",
+    "owner": "distribution",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées"
+  },
+  "web/creature-detail-tabs.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
+    "control": "vitest"
+  },
+  "web/creature-rank-preview.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/hill-fort-bridge.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+    "control": "vitest"
+  },
+  "web/hill-fort.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "work/browser-tests/hill-fort-native-e2e.mjs; Vitest characterization pending",
+    "control": "vitest"
+  },
+  "web/market-loan-bank.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/marketplace.mjs:5 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/online-room-entry.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/online-lobby.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/root-size.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/mobile.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "web/ui/components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "web/ui/material-components.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "control": "facade"
+  },
+  "web/war-machine-stats.mjs": {
+    "role": "active_source",
+    "owner": "frontend",
+    "evidence": "web/hero-equipment.mjs:8 (import); web/town-services.mjs:6 (import); already in selected coverage; classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/action-dock-teardown-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract"
+  },
+  "work/browser-tests/adventure-loading-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:50 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-camera-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:42 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-inspection-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:38 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-performance-budget.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/battle-performance-budget.test.mjs:5 (import); work/browser-tests/battle-performance-native-e2e.mjs:6 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/battle-performance-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:586 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-result-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:82 (import); work/browser-tests/material-screen-matrix-e2e.mjs:5 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-tactics-native-interaction.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/battle-target-picker-native-e2e.mjs:5 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/battle-target-picker-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:574 (explicit path); .github/workflows/pages.yml:575 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/campaign-media-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:15 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/campaign-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/commander-level-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/henchman-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:46 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/hero-exchange-split-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:58 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/hill-fort-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md:15 (explicit scenario); docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md:13 (manual execution requested); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/hosted-flow-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:24 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/hosted-saved-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:30 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:30 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-autopersist.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:23 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-batches.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:22 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-delete-refusal.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:33 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:157 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-entries.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:26 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-fixture.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:12 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-flush-refusal.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:32 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-imports.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:24 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-reconcile-failures.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:28 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-restore.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:34 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:21 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/mage-guild-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/map-rail-fit-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:178 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/market-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/material-matrix-routes.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md:121 (named active test); docs/typescript-migration/lots/P01-04.md:27 (manual scenario); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/menu-launch-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:54 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/mithril-price-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:74 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/online-login-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:62 (import); work/browser-tests/material-screen-matrix-e2e.mjs:4 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/online-notice-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:4 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-contention.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:20 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-metadata-race.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:31 (import); work/browser-tests/opfs-bridge-e2e.mjs:24 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-metadata.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:18 (import); work/browser-tests/opfs-bridge-e2e.mjs:18 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-mount-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:19 (import); work/browser-tests/opfs-bridge-e2e.mjs:19 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-permission-loss.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:29 (import); work/browser-tests/opfs-bridge-e2e.mjs:23 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-persisted-files.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:27 (import); work/browser-tests/opfs-bridge-e2e.mjs:22 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-protocol.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:25 (import); work/browser-tests/opfs-bridge-e2e.mjs:21 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/opfs-bridge-worker-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/opfs-bridge-e2e.mjs:17 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/progression-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:70 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/index.html:10 (html src/href); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:23 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/observatory/analysis.jsx": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/observatory/observatory.jsx:28 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/observatory/observatory.jsx": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated review bundle, not app integration); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/observatory/theme.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/observatory/observatory.jsx:29 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/troop-sheet-copy.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:8 (import); work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs:8 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/troop-sheet-data.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:16 (import); work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs:18 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/prototypes/troop-sheet/troop-sheet.mjs": {
+    "role": "design_prototype",
+    "owner": "design",
+    "evidence": "work/browser-tests/prototypes/troop-sheet/index.html:9 (html src/href); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/retry-browser-crash.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:150 (explicit path); .github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/screen-capture-process.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/browser-tests/screen-dependency-recorder.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/spellbook-state-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:78 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/stable-capture.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:10 (import); tests/quality/compare-hosted-library.mjs:11 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/static-server.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/browser-tests/storage-progress-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:158 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/storage-worker-bootstrap.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:17 (import); work/browser-tests/opfs-bridge-e2e.mjs:16 (import); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/tavern-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/town-army-transfer-packaged-e2e.mjs": {
+    "role": "active_test",
+    "owner": "browser-tests",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md"
+  },
+  "work/browser-tests/town-construction-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:572 (explicit path); .github/workflows/pages.yml:573 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/town-construction-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:5 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/town-service-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:2 (import); work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/troop-deployment-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:582 (explicit path); .github/workflows/pages.yml:583 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/troop-equipment-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:584 (explicit path); .github/workflows/pages.yml:585 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/troop-equipment-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:34 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/troop-management-screen-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/material-screen-cases.mjs:19 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/troop-rank-native-check.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/troop-equipment-native-e2e.mjs:15 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:852 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:886 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-advanced-review.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-final-advanced-cases.mjs:8 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-adventure-rules-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:822 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:826 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-adventure-services-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:937 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-cart-movement-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1053 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-castle-upgrade-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:947 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-commander-all-skills-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:848 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-commander-artifacts-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1092 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-commander-huts-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1080 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-commander-recruitment-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1088 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-commander-sanctuary-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1049 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-companion-lobby-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:833 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-commander-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1084 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-scouting-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:905 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-secondary-adventure-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:919 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-secondary-combat-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:916 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-secondary-magic-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:909 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-enhanced-secondary-stats-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:925 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-final-advanced-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:867 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:873 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-fireball-catapult-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1057 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-first-aid-magic-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1066 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-adventure-fixture.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:10 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-ai.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:16 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-artifact-loot.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:13 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-bounty.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:9 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-classic-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": ".github/workflows/pages.yml:604 (explicit path); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-espionage.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:17 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-karmic.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:14 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-loot.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:12 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-machines.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:15 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-mines.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:11 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-remote.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:24 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-training.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:18 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-turns.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:20 (import); work/browser-tests/wog-four-lots-espionage.mjs:13 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:29 (import); work/browser-tests/wog-four-lots-remote.mjs:3 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-four-lots-wizardry.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:19 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-henchman-loss-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1100 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-henchman-magic-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1096 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-henchman-spell-damage-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1104 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-henchmen-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "docs/era-gameplay-port.md:791 (documented manual command, execution proof separate); changed since historical inventory, no CI execution implied; classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-hero-specialization-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:891 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-loan-bank-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:943 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-machine-fleets-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1075 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-machine-participation-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1061 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: historical runner modified since baseline (exact blob 22400dab); imports unclassified test fixture wog-war-machine-skills-cases.mjs:2; no current CI or manual invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-machine-upgrades-cases.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: imported in wog-war-machine-upgrades-native-e2e.mjs:5 (exact blob f3d8d34f; runner c357f1ab); no current CI or manual invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-monster-weeks-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:895 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:900 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-options-slow-repro.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/lots/SESSION-2026-12-19-inventaire-local.md:17 (documented diagnostic tool); classification evidence, execution proof separate",
+    "control": "vitest"
+  },
+  "work/browser-tests/wog-spell-training-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:857 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:862 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/wog-war-machine-skills-cases.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: imported by wog-machine-specialists-native-e2e.mjs:2 (exact blob f0e65c87, runner 22400dab); P01-07:1221 historical decision only; no current invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-war-machine-upgrades-native-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "conservative active manual qualification candidate: standalone Playwright/assert test runner exact blob c357f1ab; no current CI or manual invocation established, execution qualification pending"
+  },
+  "work/browser-tests/wog-warfare-cases.mjs": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1070 (import); classification evidence, execution proof separate"
+  },
+  "work/browser-tests/worker-coverage.mjs": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "control": "vitest"
+  },
+  "work/vcmi-wasm/lib/html5/dialogs.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  },
+  "work/vcmi-wasm/lib/html5/mini-lz4.js": {
+    "role": "third_party",
+    "owner": "distribution",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées"
+  },
+  "work/vcmi-wasm/lib/html5/opfs-worker.js": {
+    "role": "active_source",
+    "owner": "native-bridge",
+    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "control": "native"
+  }
+}

@@ -1,0 +1,54 @@
+name: Qualify pnpm integration against the latest verified production base
+on:
+  push:
+    branches: [quality/g5-pnpm-integration-20261221]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Verify the full integration diff and inherited qualification scope
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD^)"
+          test "$base" = 716e9cb1c9cf942d69fa81544fe2a75992d1fbde
+          git fetch origin a537fc525ba6f9c7d521ca311f5a6d3400733f4e --no-tags --depth=1
+          git diff --exit-code a537fc525ba6f9c7d521ca311f5a6d3400733f4e HEAD -- src web scripts work/vcmi-wasm work/browser-tests tests tools/migration-harness package.json pnpm-lock.yaml pnpm-workspace.yaml docs/typescript-migration/inventory-current.json
+          git diff --exit-code HEAD^ HEAD -- src web work/vcmi-wasm netlify.toml
+          node scripts/check-comments.mjs check --base "$base"
+          pnpm --dir tests/quality run lint
+          pnpm --dir tests/quality run check:format --base "$base"
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Test the historical package and frontend source bindings
+        run: node --test tests/era-rogue-ambush-native.test.mjs tests/package-manager-proof.test.mjs
+      - name: Assemble and verify the exact package without deploying
+        run: |
+          set -euo pipefail
+          node scripts/verify-web-inputs.mjs
+          pnpm run prepare:web
+          pnpm run build:web
+          pnpm run verify:web

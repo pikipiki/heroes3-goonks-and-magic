@@ -1,0 +1,248 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { coveredModules } from './covered-modules.mjs'
+
+const roles = new Set([
+  'active_source',
+  'active_tool',
+  'active_test',
+  'design_prototype',
+  'generated_reproducible',
+  'historical_evidence',
+  'third_party',
+  'removed',
+])
+const controls = new Set(['vitest', 'facade', 'native'])
+const metrics = ['lines', 'statements', 'functions', 'branches']
+const active = (role) => role === 'active_source' || role === 'active_tool'
+const unique = (values) => [...new Set(values)].sort()
+const trackedExtension = /\.(?:mjs|jsx|js|cjs)$/u
+
+export function baselineEntries(csv) {
+  const [header, ...lines] = csv.trimEnd().split(/\r?\n/u)
+  if (header !== 'path,extension,area,sha256,bytes,disposition')
+    throw new Error('Unrecognized historical inventory')
+  const entries = {}
+  for (const line of lines) {
+    const [path, extension, area, digest, bytes, role, ...rest] =
+      line.split(',')
+    if (
+      !path ||
+      !extension ||
+      !area ||
+      !digest ||
+      !bytes ||
+      !roles.has(role) ||
+      rest.length ||
+      Object.hasOwn(entries, path)
+    ) {
+      throw new Error(`Invalid historical inventory row: ${line}`)
+    }
+    entries[path] = { role, control: active(role) ? 'vitest' : undefined }
+  }
+  return entries
+}
+
+function reviewHint(path) {
+  if (/^tests\//u.test(path) || /(?:\.test|\.spec|-e2e)\.[^.]+$/u.test(path))
+    return 'test_or_fixture'
+  if (
+    /^(scripts|work\/browser-tests)\//u.test(path) ||
+    path.endsWith('.config.mjs')
+  )
+    return 'tool_or_evidence'
+  if (/^(src|web)\//u.test(path)) return 'possible_active_source'
+  return 'review'
+}
+
+function mergeRegistry(historical, current, trackedSet) {
+  const entries = new Map(Object.entries(historical))
+  const invalidCurrent = []
+  for (const [path, entry] of Object.entries(current)) {
+    if (
+      !trackedExtension.test(path) ||
+      !entry ||
+      !roles.has(entry.role) ||
+      !entry.owner ||
+      !entry.evidence ||
+      (active(entry.role)
+        ? !controls.has(entry.control)
+        : entry.control !== undefined) ||
+      (entry.role === 'removed'
+        ? trackedSet.has(path) || !Object.hasOwn(historical, path)
+        : !trackedSet.has(path))
+    ) {
+      invalidCurrent.push(path)
+      continue
+    }
+    entries.set(path, entry)
+  }
+  return { entries, invalidCurrent }
+}
+
+function checkMeasurements(report, root, paths) {
+  const missingMeasurement = []
+  const incompleteMeasurement = []
+  if (report !== undefined) {
+    const lookup = new Map(
+      Object.entries(report)
+        .filter(([path]) => path !== 'total')
+        .map(([path, stats]) => [relative(root, resolve(root, path)), stats]),
+    )
+    const required = new Set(paths)
+    for (const path of required) {
+      const stats = lookup.get(path)
+      if (!stats) {
+        missingMeasurement.push(path)
+        continue
+      }
+      for (const metric of metrics) {
+        const value = stats[metric]
+        if (
+          !value ||
+          !Number.isInteger(value.total) ||
+          !Number.isInteger(value.covered) ||
+          value.total < 0 ||
+          value.total !== value.covered ||
+          value.pct !== 100 ||
+          (['lines', 'statements'].includes(metric) && !value.total)
+        )
+          incompleteMeasurement.push({ path, metric })
+      }
+    }
+  }
+  return {
+    missingMeasurement: unique(missingMeasurement),
+    incompleteMeasurement,
+  }
+}
+
+export function reconcileScope({
+  tracked,
+  historical,
+  current,
+  selected,
+  report,
+  root,
+}) {
+  const trackedSet = new Set(
+    tracked.filter((path) => trackedExtension.test(path)),
+  )
+  const selectedSet = new Set(selected)
+  const { entries, invalidCurrent } = mergeRegistry(
+    historical,
+    current,
+    trackedSet,
+  )
+  const absentRegistry = [...trackedSet]
+    .filter((path) => !entries.has(path))
+    .sort()
+    .map((path) => ({
+      path,
+      hint: reviewHint(path),
+      selected: selectedSet.has(path),
+    }))
+  const staleRegistry = [...entries]
+    .filter(
+      ([path, entry]) => !trackedSet.has(path) && entry.role !== 'removed',
+    )
+    .map(([path]) => path)
+  const staleSelection = [...selectedSet].filter(
+    (path) => !trackedSet.has(path),
+  )
+  const missingSelection = [...entries]
+    .filter(
+      ([path, entry]) =>
+        trackedSet.has(path) &&
+        active(entry.role) &&
+        entry.control === 'vitest' &&
+        !selectedSet.has(path),
+    )
+    .map(([path]) => path)
+  const selectedForReview = [...selectedSet].filter((path) => {
+    const role = entries.get(path)?.role
+    return (
+      role !== undefined && !active(role) && role !== 'generated_reproducible'
+    )
+  })
+  const supplementalSelection = [...selectedSet]
+    .filter((path) => entries.get(path)?.role === 'generated_reproducible')
+    .sort()
+  const otherProof = [...entries]
+    .filter(
+      ([path, entry]) =>
+        trackedSet.has(path) &&
+        active(entry.role) &&
+        entry.control !== 'vitest',
+    )
+    .map(([path, entry]) => ({ path, control: entry.control }))
+  const measurements = checkMeasurements(report, root, [
+    ...selectedSet,
+    ...missingSelection,
+  ])
+  const results = {
+    invalidCurrent: unique(invalidCurrent),
+    absentRegistry,
+    staleRegistry: unique(staleRegistry),
+    staleSelection: unique(staleSelection),
+    missingSelection: unique(missingSelection),
+    selectedForReview: unique(selectedForReview),
+    ...measurements,
+  }
+  return {
+    ...results,
+    supplementalSelection,
+    otherProof,
+    coverageReportChecked: report !== undefined,
+    ok: Object.values(results).every((items) => items.length === 0),
+  }
+}
+
+const root = fileURLToPath(new URL('../..', import.meta.url))
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  const [flag, reportFile, ...extra] = process.argv.slice(2)
+  if (
+    extra.length ||
+    (flag !== undefined && (flag !== '--coverage' || !reportFile))
+  )
+    throw new Error(
+      'Usage: node tests/quality/scope-reconcile.mjs [--coverage path/to/coverage-summary.json]',
+    )
+  const tracked = execFileSync(
+    'git',
+    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs'],
+    { cwd: root, encoding: 'utf8' },
+  )
+    .split('\0')
+    .filter(Boolean)
+  const historical = baselineEntries(
+    readFileSync(
+      resolve(root, 'docs/typescript-migration/inventory-baseline.csv'),
+      'utf8',
+    ),
+  )
+  const current = JSON.parse(
+    readFileSync(
+      resolve(root, 'docs/typescript-migration/inventory-current.json'),
+      'utf8',
+    ),
+  )
+  const report = reportFile
+    ? JSON.parse(readFileSync(reportFile, 'utf8'))
+    : undefined
+  const results = reconcileScope({
+    tracked,
+    historical,
+    current,
+    selected: coveredModules,
+    report,
+    root,
+  })
+  console.log(JSON.stringify(results, null, 2))
+  if (!results.ok) process.exitCode = 1
+}

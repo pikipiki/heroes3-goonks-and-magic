@@ -20,7 +20,7 @@ done
 
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
-version="$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")"
+version="$(node -p "require('./package.json').devDependencies['playwright-core']")"
 image="mcr.microsoft.com/playwright:v${version}-noble"
 inputs="$(mktemp -d)"
 output="${TMPDIR:-/tmp}/goonk-ci-linux"
@@ -35,11 +35,19 @@ fi
 echo "Image ${image}; outputs in ${output} (/out in the container)."
 docker run --rm $platform --ipc=host -v "$inputs:/in:ro" -v "$output:/out" \
   "$image" bash -euo pipefail -c '
+    npm install --global pnpm@12.3.4
     install() {
       mkdir -p "$1" && tar -xf "$2" -C "$1" 2>/dev/null
-      (cd "$1" && npm ci --ignore-scripts --no-audit --no-fund >/dev/null &&
-        npm ci --prefix tests/quality --ignore-scripts --no-audit --no-fund >/dev/null &&
-        npm run build:ui >/dev/null)
+      (cd "$1"
+        if [ -f pnpm-lock.yaml ]; then
+          pnpm install --frozen-lockfile --ignore-scripts >/dev/null
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts >/dev/null
+          pnpm run build:ui >/dev/null
+        else
+          npm ci --ignore-scripts --no-audit --no-fund >/dev/null
+          npm ci --prefix tests/quality --ignore-scripts --no-audit --no-fund >/dev/null
+          npm run build:ui >/dev/null
+        fi)
     }
     install /src /in/source.tar
     if [ -f /in/reference.tar ]; then install /ref /in/reference.tar; fi

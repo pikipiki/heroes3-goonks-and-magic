@@ -2,7 +2,7 @@ import { stylesheetImpact } from './css-impact.mjs'
 import { classifyTooling, externalInputs } from './tooling-graph.mjs'
 
 export const visualPath =
-  /^(web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|\.github\/workflows\/pages\.yml$)/
+  /^(web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github\/workflows\/pages\.yml$)/
 
 const sourceOutputs = [
   'web/ui/mui-runtime.mjs',
