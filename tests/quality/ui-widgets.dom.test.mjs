@@ -121,10 +121,12 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
   installScreenComponents().dispose()
   await Promise.resolve()
   vi.resetModules()
+  vi.doMock('../../web/ui/mui-runtime.mjs', () => ({ disposeMaterialRoot: vi.fn() }))
   vi.doMock('../../web/ui/render.mjs', () => ({ renderMarkup: vi.fn() }))
   vi.stubGlobal('document', undefined)
   const noDocSpell = await import('../../web/ui/battle-last-spell.mjs')
   expect(typeof noDocSpell.createBattleLastSpell).toBe('function')
+  vi.doUnmock('../../web/ui/mui-runtime.mjs')
   vi.doUnmock('../../web/ui/render.mjs')
 })
 
