@@ -79,7 +79,7 @@ const mime = {
 }
 const hash = (data) => createHash('sha256').update(data).digest('hex')
 
-async function sample(page, source, locale, terms) {
+async function setup(page, source, locale, terms) {
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await silenceTestAudio(page)
@@ -104,6 +104,11 @@ async function sample(page, source, locale, terms) {
     }
   })
   await page.goto(origin + '/fixture')
+  return pageErrors
+}
+
+async function sample(page, source, locale, terms) {
+  const pageErrors = await setup(page, source, locale, terms)
   const list = page.getByRole('list', { name: terms.label })
   await expect(list.getByRole('listitem')).toHaveCount(8)
   const gold = list.getByRole('listitem', { name: new RegExp(terms.gold) })
