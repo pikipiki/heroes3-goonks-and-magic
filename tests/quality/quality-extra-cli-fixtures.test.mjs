@@ -62,7 +62,6 @@ function withFixture(sourcePaths, run) {
   }
 }
 
-// Same opt-in raw trace and byte-bound manifest schema as quality-cli-fixtures.
 function enableChildCoverage(env, { root, files }) {
   const configured = process.env.GOONK_CLI_V8_DIR
   if (!configured) return []
@@ -215,8 +214,6 @@ function reportFixture(fixture) {
 
 test('verifier child accepts a genuinely empty functions and branches metric but not empty executable lines', () => {
   withFixture([verifier], (fixture) => {
-    // Synthetic verifier contract reports: never part of measured coverage or
-    // copied into the real repository coverage directory.
     const report = reportFixture(fixture)
     const defaultPath = quality + 'coverage/coverage-summary.json'
     put(fixture.root, defaultPath, JSON.stringify(report))

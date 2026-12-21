@@ -107,8 +107,8 @@ test('real disposable git repository: policy discovery, historical debt and chan
   put('tests/quality/no-hidden-native-markup.mjs', 'export {}\n')
   git('add', 'tests/quality/no-hidden-native-markup.mjs')
   assert.deepEqual([...quality.newNativeVisibilityRules(base, true)], [])
-  put('tests/quality/test-interaction-policy.mjs', 'export {}\n') // fixture registration only
-  // no-fixed-test-wait is a real imported module; stage it to characterize prior presence.
+  put('tests/quality/test-interaction-policy.mjs', 'export {}\n')
+
   git('add', 'tests/quality')
   git('commit', '--no-gpg-sign', '-qm', 'generic rules')
   assert.equal(quality.isInteractionPolicyNew('HEAD'), false)

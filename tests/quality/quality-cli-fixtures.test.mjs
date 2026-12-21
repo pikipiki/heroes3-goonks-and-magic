@@ -96,9 +96,6 @@ function withFixture(kind, run) {
   }
 }
 
-// With the opt-in environment variable, retain raw child V8 data and a mapping
-// of copied source URLs to exact original file hashes before deleting fixtures.
-// This does not inject synthetic coverage into Vitest or the real gate report.
 function enableChildCoverage(env, { root, files }) {
   const configured = process.env.GOONK_CLI_V8_DIR
   if (!configured) return []

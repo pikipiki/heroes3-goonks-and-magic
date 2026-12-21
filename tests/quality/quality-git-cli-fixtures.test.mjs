@@ -16,7 +16,7 @@ import { expect, test } from 'vitest'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
-// Fixture sources are copied exactly before running.
+
 const cssSources = ['check-dom-css.mjs', 'dom-visibility.mjs'].map(
   (name) => quality + name,
 )
@@ -76,7 +76,6 @@ function withFixture(sourcePaths, run) {
   }
 }
 
-// Same opt-in raw trace and byte-bound manifest schema as quality-cli-fixtures.
 function enableChildCoverage(env, { files }) {
   const configured = process.env.GOONK_CLI_V8_DIR
   if (!configured) return []

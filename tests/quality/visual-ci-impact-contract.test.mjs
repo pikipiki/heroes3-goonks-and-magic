@@ -87,7 +87,7 @@ beforeAll(() => {
     pathToFileURL(source).href,
     shallow,
   )
-  // Ensure the successful fetch branch actually retrieves a missing local commit.
+
   expect(
     spawnSync('git', ['cat-file', '-e', `${first}^{commit}`], { cwd: shallow })
       .status,
@@ -107,7 +107,7 @@ beforeAll(() => {
       record('gamma', engine, lang, [])
     }
   }
-  // Incomplete beta baseline must never be treated as proof of unchanged visuals.
+
   record('beta', 'chromium', 'fr', [])
 })
 afterAll(() => {

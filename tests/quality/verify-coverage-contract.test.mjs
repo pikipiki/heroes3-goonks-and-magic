@@ -13,8 +13,6 @@ function completeMetrics() {
   }
 }
 
-// Unit-contract data only: this isolated report is never written to the real
-// coverage directory or used by the qualification gate.
 async function withFixture(metrics, verify, { useDefault = false } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'coverage-contract-'))
   const previousArgv = process.argv

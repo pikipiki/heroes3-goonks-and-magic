@@ -51,8 +51,6 @@ test('preserves declarations inside nested media rules and tracks important chan
 })
 
 test('retains a global fallback for declarations parsed without selectors', () => {
-  // PostCSS accepts a declaration fragment. A fragment may come from an
-  // incomplete edit, so its changed declarations must be treated conservatively.
   const before = 'color: red;'
   const after = 'color: blue !important;'
   expect(flattenStylesheet(after)).toEqual([

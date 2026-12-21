@@ -54,7 +54,7 @@ describe('git', () => {
 describe('resolveBase with explicit ref', () => {
   it('resolves a commit ref to its full sha and keeps the source', () => {
     const { dir } = makeRepo()
-    // write a commit using git fast-import-free path via plumbing
+
     const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], {
       cwd: dir,
       input: 'hello\n',

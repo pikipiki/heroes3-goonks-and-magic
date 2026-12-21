@@ -17,7 +17,6 @@ function write(root, rel, text) {
 async function fixture(run) {
   const root = mkdtempSync(join(tmpdir(), 'mx-tooling-'))
   try {
-    // roots imported by the runner
     write(
       root,
       'work/browser-tests/material-screen-matrix-e2e.mjs',
@@ -145,7 +144,6 @@ describe('tooling-graph characterization', () => {
       expect(found.has('work/browser-tests/nested.mjs')).toBe(false)
       expect(found.has('work/browser-tests/shared.mjs')).toBe(false)
 
-      // owners with no matching export yield no entry
       const none = await caseModuleSuites(root, {
         missing: ['not-a-case'],
         gamma: ['gamma-case'],
@@ -160,7 +158,6 @@ describe('tooling-graph characterization', () => {
       const caseSuites = await caseModuleSuites(root, suites)
       const index = toolingIndex(root, caseSuites)
 
-      // full: runner roots + direct imports of runner + material + nested closure
       for (const path of [
         'work/browser-tests/material-screen-matrix-e2e.mjs',
         'tests/quality/compare-screen-matrix.mjs',
@@ -175,7 +172,6 @@ describe('tooling-graph characterization', () => {
         expect(classifyTooling(path, index), path).toBe('full')
       }
 
-      // beta is scoped; cycle and missing import stay out of full
       expect(index.full.has('work/browser-tests/beta-screen-cases.mjs')).toBe(
         false,
       )
@@ -204,11 +200,10 @@ describe('tooling-graph characterization', () => {
         false,
       )
 
-      // unscoped gamma module is reachable, but not full
       expect(
         classifyTooling('work/browser-tests/gamma-screen-cases.mjs', index),
       ).toEqual(['gamma'])
-      // an unrelated module keeps the neutral fallback
+
       expect(classifyTooling('work/browser-tests/nested.mjs', index)).toBe(
         'neutral',
       )
