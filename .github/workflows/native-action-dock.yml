@@ -35,7 +35,11 @@ jobs:
           const scoped = diagnostic[contract] ? { [contract]: diagnostic[contract] } : {}
           writeFileSync(join(process.env.RUNNER_TEMP,'dock-suppressions.json'), JSON.stringify(scoped))
           JS
+          mkdir -p "$RUNNER_TEMP/dock-visual-proof"
+          cp "$RUNNER_TEMP/dock-suppressions.json" "$RUNNER_TEMP/dock-visual-proof/lint-baseline-before.json"
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --suppressions-location "$RUNNER_TEMP/dock-suppressions.json" --prune-suppressions --max-warnings 0 web/ui/action-dock.mjs tests/quality/ui-menus-and-docks.dom.test.mjs work/browser-tests/action-dock-teardown-e2e.mjs
           node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --suppressions-location "$RUNNER_TEMP/dock-suppressions.json" --max-warnings 0 web/ui/action-dock.mjs tests/quality/ui-menus-and-docks.dom.test.mjs work/browser-tests/action-dock-teardown-e2e.mjs
+          cp "$RUNNER_TEMP/dock-suppressions.json" "$RUNNER_TEMP/dock-visual-proof/lint-baseline-after.json"
           node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom tests/quality/ui-menus-and-docks.dom.test.mjs
       - name: Exercise repeated teardown in Chromium and WebKit
         run: |
@@ -59,7 +63,7 @@ jobs:
             node scripts/build-ui.mjs
           )
           output="$RUNNER_TEMP/dock-visual-proof"
-          mkdir "$output"
+          mkdir -p "$output"
           cp "$RUNNER_TEMP/reference.json" "$output"
           printf '%s\n' "$GITHUB_SHA" > "$output/candidate-sha.txt"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$output" troop-equipment
