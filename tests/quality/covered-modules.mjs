@@ -315,4 +315,5 @@ export const coveredModules = [
   'scripts/verify-web-inputs.mjs',
   'tests/quality/report-storage-bridge-coverage.mjs',
   'tests/quality/ci-local.mjs',
+  'tests/quality/visual-queue.mjs',
 ]

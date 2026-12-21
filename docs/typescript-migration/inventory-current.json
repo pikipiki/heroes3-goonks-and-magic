@@ -1416,6 +1416,11 @@
     "owner": "quality",
     "evidence": "Native CLI contract on a disposable checkout"
   },
+  "tests/quality/native-fixtures/visual-queue-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native visual queue contract and Chromium reference pair"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "role": "active_test",
     "owner": "quality",
