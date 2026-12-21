@@ -1,3 +1,3 @@
 # Contrat du comparateur de démarrage
 
-Le run 50892598302 vérifie 64 paires et l’échec sur un écart visible contrôlé. Cette exécution complémentaire exerce le routage des ressources absentes ou hors périmètre et une erreur réelle de lecture dans une fixture isolée. La source du comparateur est identique.
+Les runs 50892598302 et 50894557898 couvrent les captures et le routage de la source exacte. Leur rapprochement vérifié atteint 105/105 lignes, 114/115 instructions, 10/11 fonctions et 45/45 branches. Le cas restant provoque une erreur de page dans la seule fixture, puis le rapprochement exige les quatre mesures complètes.

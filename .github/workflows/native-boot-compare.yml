@@ -1,9 +1,10 @@
-name: Verify unavailable asset routes of the startup comparator
+name: Verify startup browser errors and reconcile exact comparator coverage
 on:
   push:
     branches: [quality/native-boot-compare-20261221]
 permissions:
   contents: read
+  actions: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -20,12 +21,12 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node scripts/build-ui.mjs
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
-      - name: Exercise routing of unavailable or out-of-scope fixture assets
+      - name: Exercise rejection of a real page error
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/boot-compare-fixtures"
           raw="$RUNNER_TEMP/boot-compare-raw"
-          proof="$RUNNER_TEMP/boot-compare-proof"
+          proof="$RUNNER_TEMP/boot-compare-page-error"
           mkdir "$fixture" "$raw" "$proof"
           status=0
           node tests/quality/native-fixtures/boot-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log" || status=$?
@@ -66,5 +67,27 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-boot-route-proof
-          path: ${{ runner.temp }}/boot-compare-proof
+          name: native-boot-page-error-proof
+          path: ${{ runner.temp }}/boot-compare-page-error
+
+      - name: Reconcile the previous functional and routing evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/boot-compare-final"
+          mkdir "$proof"
+          source=tests/quality/compare-temporary-boot.mjs
+          blob="$(git rev-parse "HEAD:$source")"
+          for entry in "50892598302 d6f6dea5e7c07d09b275756bc7efc38a08638e91 native-boot-compare-proof boot-functional" "50894557898 c790f7f7afa20696c90c25d72f58debcebdde492 native-boot-route-proof boot-route"; do
+            read -r run revision artifact destination <<< "$entry"
+            test "$(gh run view "$run" -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$revision success"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$source?ref=$revision" --jq .sha)" = "$blob"
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "$RUNNER_TEMP/$destination"
+          done
+          node tests/quality/native-fixtures/boot-compare-replay.mjs "$RUNNER_TEMP/boot-functional" "$RUNNER_TEMP/boot-route" "$RUNNER_TEMP/boot-compare-page-error" "$proof" "$GITHUB_WORKSPACE/$source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-boot-compare-final
+          path: ${{ runner.temp }}/boot-compare-final

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
@@ -17,16 +17,9 @@ for (const path of [current, reference]) {
 const icon = new PNG({ width: 16, height: 16 })
 icon.data.fill(255)
 writeFileSync(join(current, 'dosvcmi.png'), PNG.sync.write(icon))
-const stylesheet = join(reference, 'web/boot-screen.css')
-writeFileSync(stylesheet, [
-  '@import url("https://fixture.invalid/foreign.css");',
-  '@import url("/outside.css");',
-  '@import url("/web/absent.css");',
-  readFileSync(stylesheet, 'utf8'),
-].join('\n'))
-const directory = join(reference, 'web', 'boot-screen.mjs')
-unlinkSync(directory)
-mkdirSync(directory)
+const bootModule = join(reference, 'web/boot-screen.mjs')
+writeFileSync(bootModule, readFileSync(bootModule, 'utf8') +
+  '\nqueueMicrotask(() => { throw new Error("Controlled startup page error") })\n')
 const result = spawnSync(process.execPath, [cli, reference, current, join(fixture, 'routes')], {
   cwd: workspace,
   encoding: 'utf8',
@@ -35,5 +28,5 @@ const result = spawnSync(process.execPath, [cli, reference, current, join(fixtur
 })
 assert.ifError(result.error)
 assert.equal(result.status, 1, result.stdout + result.stderr)
-assert.match(result.stderr, /EISDIR/)
-console.log('Route fixture exercised foreign, outside, missing and unreadable asset requests.')
+assert.match(result.stderr, /Controlled startup page error/)
+console.log('Startup comparator rejects a page error from its fixture.')
