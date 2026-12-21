@@ -1,0 +1,402 @@
+{
+  "construction": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare town construction layouts",
+      "Upload town construction visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "town-building-menu",
+        "cases": [
+          "town-construction-list",
+          "town-construction-built",
+          "town-construction-ready",
+          "town-construction-prerequisite",
+          "town-construction-prerequisite-ready",
+          "town-construction-unaffordable",
+          "town-construction-project-progress"
+        ]
+      }
+    ],
+    "artifactName": "town-construction-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "campaigns": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare campaign catalogue and score layouts",
+      "Upload campaign visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": {
+          "campaign-empty": "campaign-setup",
+          "campaign-setup-scenario": "campaign-setup",
+          "campaign-setup-intro": "campaign-setup",
+          "campaign-setup-loading": "campaign-setup",
+          "campaign-score-victory": "high-score-presentation",
+          "campaign-score-defeat": "high-score-presentation",
+          "campaign-score-unranked": "high-score-presentation"
+        },
+        "cases": [
+          "campaign-empty",
+          "campaign-setup-scenario",
+          "campaign-setup-intro",
+          "campaign-setup-loading",
+          "campaign-score-victory",
+          "campaign-score-defeat",
+          "campaign-score-unranked"
+        ]
+      }
+    ],
+    "artifactName": "campaign-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "forms": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare campaign dialog forms",
+      "Upload campaign dialog form comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "campaign-dialog-form",
+        "cases": [
+          "campaign-dialog-text",
+          "campaign-dialog-radio",
+          "campaign-dialog-checklist"
+        ]
+      }
+    ],
+    "artifactName": "campaign-dialog-forms-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "media": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare campaign media layouts",
+      "Upload campaign media visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "campaign-media",
+        "cases": [
+          "campaign-media-bitmap",
+          "campaign-media-movie",
+          "campaign-media-intro",
+          "campaign-media-loading"
+        ]
+      }
+    ],
+    "artifactName": "campaign-media-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "progression": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare spell library, creature progression and Mithril layouts",
+      "Upload spell library, progression and Mithril visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "guild/",
+        "catalogue": "mage-guild",
+        "cases": [
+          "mage-guild-sealed-level",
+          "mage-guild-research",
+          "mage-guild-missing-icon"
+        ]
+      },
+      {
+        "prefix": "progression/",
+        "catalogue": "progression-choices",
+        "cases": [
+          "progression-tower",
+          "progression-family",
+          "progression-banners"
+        ]
+      },
+      {
+        "prefix": "mithril/",
+        "catalogue": "mithril-enhancements",
+        "cases": [
+          "mithril-prices-closed",
+          "mithril-prices-open"
+        ]
+      }
+    ],
+    "artifactName": "spell-library-and-progression-visual-comparisons",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "tavern": {
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare tavern empty, disabled and rumor layouts",
+      "Upload tavern visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "mobile-tavern",
+        "cases": [
+          "tavern-empty",
+          "tavern-recruitment-unavailable",
+          "tavern-rumor-open"
+        ]
+      }
+    ],
+    "artifactName": "tavern-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "hosted-delete": {
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare hosted deletion layouts",
+      "Upload hosted deletion visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hosted-match-create",
+        "cases": [
+          "hosted-delete-confirm",
+          "hosted-delete-pending"
+        ]
+      }
+    ],
+    "artifactName": "hosted-delete-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "hosted-alerts": {
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare hosted turn alert layouts",
+      "Upload hosted turn alert visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hosted-turn-notifications",
+        "cases": [
+          "hosted-alerts-enabled",
+          "hosted-alerts-permission-denied"
+        ]
+      }
+    ],
+    "artifactName": "hosted-alerts-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "online-login": {
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare online login layouts",
+      "Upload online login visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "online-login",
+        "cases": [
+          "login-account",
+          "login-pending",
+          "login-error"
+        ]
+      }
+    ],
+    "artifactName": "online-login-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "online-notices": {
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare online catalogue and invite feedback",
+      "Upload online catalogue and invite visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "online-lobby",
+        "cases": [
+          "online-catalogue-loading",
+          "online-catalogue-empty",
+          "online-invite-no-matches"
+        ]
+      }
+    ],
+    "artifactName": "online-notices-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "battle-camera": {
+    "jobName": "Verify gameplay",
+    "steps": [
+      "Compare vertical battle camera layouts",
+      "Upload vertical battle visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "battle-vertical",
+        "cases": [
+          "battle-camera-switch"
+        ]
+      }
+    ],
+    "artifactName": "battle-camera-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "battle-inspection": {
+    "jobName": "Verify gameplay",
+    "steps": [
+      "Compare battle inspection layouts",
+      "Upload battle inspection visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "battle-inspection",
+        "cases": [
+          "battle-inspection-ready",
+          "battle-inspection-waiting",
+          "battle-inspection-illegal-spell-target",
+          "battle-inspection-wall-target"
+        ]
+      }
+    ],
+    "artifactName": "battle-inspection-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "adventure-loading": {
+    "jobName": "Verify packaged-game",
+    "steps": [
+      "Compare adventure loading layouts",
+      "Upload adventure loading visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "goonk-adventure-loading-comparison/",
+        "catalogue": "loading",
+        "cases": [
+          "adventure-loading-engine",
+          "adventure-loading-first-window"
+        ]
+      },
+      {
+        "prefix": "goonk-menu-launch-comparison/",
+        "catalogue": "game-menu",
+        "cases": [
+          "menu-launch-opening",
+          "menu-launch-retry"
+        ]
+      }
+    ],
+    "artifactName": "adventure-loading-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "hero-exchange": {
+    "jobName": "Verify packaged-game",
+    "steps": [
+      "Compare hero exchange split layouts",
+      "Upload hero exchange split visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hero-exchange",
+        "cases": [
+          "hero-exchange-split-troop-tabs",
+          "hero-exchange-split-editing",
+          "hero-exchange-split-pending",
+          "hero-exchange-finish-with-waiting-troops"
+        ]
+      }
+    ],
+    "artifactName": "hero-exchange-split-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "spellbook": {
+    "jobName": "Verify troop-management",
+    "steps": [
+      "Compare spellbook availability, artwork and spell reuse",
+      "Upload spellbook comparison reports"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "spellbook",
+        "cases": [
+          "spellbook-unavailable",
+          "spellbook-missing-icon",
+          "spellbook-reuse-confirmed"
+        ]
+      }
+    ],
+    "artifactName": "spellbook-states-visual-comparison",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "trade-battle": {
+    "jobName": "Verify troop-management",
+    "steps": [
+      "Compare trade and battle results",
+      "Upload trade and battle result comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "market/",
+        "catalogue": "marketplace",
+        "cases": [
+          "market-shortage",
+          "market-pending",
+          "market-confirmed",
+          "market-unconfirmed"
+        ]
+      },
+      {
+        "prefix": "battle/",
+        "catalogue": "battle-result",
+        "cases": [
+          "battle-result-defeat",
+          "battle-result-no-losses"
+        ]
+      }
+    ],
+    "artifactName": "trade-and-battle-result-comparisons",
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  }
+}
