@@ -1,0 +1,42 @@
+name: Observe action dock renderer ownership at each teardown
+on:
+  push:
+    branches: [quality/g4-action-dock-ownership-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix tests/quality --ignore-scripts
+      - name: Build a test-only read-only renderer probe
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7a1d74e800e2a60c80e315322e8208df595f8005
+          git diff --exit-code HEAD^ HEAD -- web src
+          mkdir "$RUNNER_TEMP/action-dock-ownership"
+          sha256sum src/ui/runtime.mjs web/ui/action-dock.mjs > "$RUNNER_TEMP/action-dock-ownership/sources.sha256"
+          trap 'git restore -- src/ui/runtime.mjs' EXIT
+          cat >> src/ui/runtime.mjs <<'JS'
+          export function inspectActionDockRendererRoots() {
+            return [...roots.keys()].filter(host => host.classList.contains('ui-menu-mount'))
+          }
+          JS
+          node scripts/build-ui.mjs
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - name: Observe root disposal and disconnected DOM after three real interactions
+        run: node work/browser-tests/action-dock-renderer-ownership.mjs "$RUNNER_TEMP/action-dock-ownership/observations.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: action-dock-renderer-ownership
+          path: ${{ runner.temp }}/action-dock-ownership
+          if-no-files-found: error
