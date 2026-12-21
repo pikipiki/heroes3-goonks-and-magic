@@ -8,6 +8,7 @@ from pathlib import Path
 from native_partition_reconcile import map_metrics, reconcile_empty, require, sha
 
 LOTS = {
+    'storybook': ('tests/quality/vitest.storybook.config.mjs', 'storybook-config-native.mjs', ('tests/quality/.storybook/main.mjs',)),
     'config': ('prettier.config.mjs', 'generic-config-coverage.test.mjs', ()),
     'rule-timeout': ('tests/quality/no-set-timeout.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
     'rule-effect': ('tests/quality/no-use-effect.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
@@ -24,24 +25,34 @@ def measure(root, dest, lot, revision, run):
     target, test, dependencies = LOTS[lot]
     dest.mkdir()
     hashes = {}
+    direct = lot == 'storybook'
     for path in (target, *dependencies):
         data = committed(root, revision, path)
-        location = dest / path
-        location.parent.mkdir(parents=True, exist_ok=True)
-        location.write_bytes(data)
+        if not direct:
+            location = dest / path
+            location.parent.mkdir(parents=True, exist_ok=True)
+            location.write_bytes(data)
         hashes[path] = sha(data)
-    testpath = 'tools/migration-harness/native-coverage-fixtures/' + test
-    (dest / test).write_bytes(committed(root, revision, testpath))
-    (dest / 'node_modules').symlink_to(root / 'tests/quality/node_modules', target_is_directory=True)
+    if direct:
+        testpath = 'tests/quality/native-fixtures/' + test
+        committed(root, revision, testpath)
+        execution_root = root
+        entry = testpath
+    else:
+        testpath = 'tools/migration-harness/native-coverage-fixtures/' + test
+        (dest / test).write_bytes(committed(root, revision, testpath))
+        (dest / 'node_modules').symlink_to(root / 'tests/quality/node_modules', target_is_directory=True)
+        execution_root = dest
+        entry = test
     env = dict(os.environ, QUALITY_LOT=lot)
-    subprocess.run([str(root / 'tests/quality/node_modules/.bin/c8'), '--all', '--exclude=**/node_modules/**', f'--include={target}', '--reporter=json-summary', '--reporter=json', '--reports-dir=coverage', 'node', '--test', test], cwd=dest, env=env, check=True)
-    for path, digest in hashes.items():
-        require(sha(committed(root, revision, path)) == digest == sha((dest / path).read_bytes()), 'source or dependency drift')
     coverage = dest / 'coverage'
+    subprocess.run([str(root / 'tests/quality/node_modules/.bin/c8'), '--all', '--exclude=**/node_modules/**', f'--include={target}', '--reporter=json-summary', '--reporter=json', '--reports-dir='+str(coverage), 'node', '--test', entry], cwd=execution_root, env=env, check=True)
+    for path, digest in hashes.items():
+        require(sha(committed(root, revision, path)) == digest == sha((execution_root / path).read_bytes()), 'source or dependency drift')
     raw = (coverage / 'coverage-final.json').read_bytes()
     summary_raw = (coverage / 'coverage-summary.json').read_bytes()
     data, summary = json.loads(raw), json.loads(summary_raw)
-    path = str(dest / target)
+    path = str(execution_root / target)
     require(set(data) == {path} and set(summary) == {path, 'total'}, 'unexpected native coverage scope')
     metrics = map_metrics(data[path])
     require(metrics == summary[path], 'native summary mismatch')

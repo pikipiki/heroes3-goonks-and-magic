@@ -83,6 +83,8 @@ export const coveredModules = [
   'src/ui/theme.mjs',
   'src/ui/upward-select.mjs',
   'src/ui/vertical-tabs.mjs',
+  'tests/quality/vitest.storybook.config.mjs',
+  'tools/migration-harness/import-guard-ast.mjs',
   'web/action-feedback.mjs',
   'web/advanced-classes-details.mjs',
   'web/advanced-classes-locales.mjs',

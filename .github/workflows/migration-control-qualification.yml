@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 304 with source-bound native partition
+name: Requalify cumulative G1 306 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-304-native-20261221]
+    branches: [quality/pnpm-g1-cumulative-306-native-20261221]
 permissions:
   contents: read
 jobs:
@@ -54,6 +54,28 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest -v
         working-directory: tools/migration-harness
+  predecessor_proofs:
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Require exact cumulative 304 and reviewed 305 browser qualification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYCODE'
+          import os,json,subprocess
+          repo=os.environ['GITHUB_REPOSITORY']
+          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e')]:
+              data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
+              assert data['head_sha']==sha, 'predecessor revision mismatch'
+              if data['status']!='completed':
+                  subprocess.run(['gh','run','watch',str(run),'--repo',repo,'--exit-status','--interval','5'],check=True)
+                  data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
+              assert data['head_sha']==sha and data['conclusion']=='success' and data['status']=='completed', 'predecessor not qualified'
+          PYCODE
   git_native_contract:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -86,8 +108,8 @@ jobs:
             ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-304-native-20261221'
-    needs: [control, git_native_contract]
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
+    needs: [control, git_native_contract, predecessor_proofs]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -169,7 +191,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-304-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -229,7 +251,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [config, rule-timeout, rule-effect]
+        lot: [config, rule-timeout, rule-effect, storybook]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -255,7 +277,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 6
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -272,7 +294,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           node "$scratch/css-impact-invariant.mjs"
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-304-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
     needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
