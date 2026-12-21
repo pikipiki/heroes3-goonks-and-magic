@@ -1,0 +1,64 @@
+name: Requalify the three formatted quality tools on the exact Pages source
+on:
+  push:
+    branches: [quality/g5-formatted-coverage-20261222]
+permissions:
+  contents: read
+jobs:
+  visual-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Measure exact visual report and CSS dependency source
+        run: |
+          set -euo pipefail
+          baseline=e5eedb3996fa87b23ff25b92cbdcc9e6511d9835
+          git diff --exit-code "$baseline" HEAD -- tests src web scripts work/vcmi-wasm
+          pnpm --dir tests/quality exec vitest run --config vitest.config.mjs --project node --maxWorkers=2 visual-css-impact-edge.test.mjs visual-impact.test.mjs visual-matrix-report.test.mjs visual-queue.test.mjs visual-queue-optional-needs.test.mjs --coverage.enabled --coverage.include=tests/quality/visual/report.mjs --coverage.include=tests/quality/visual/css-impact.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$RUNNER_TEMP/formatted-visual-tools"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: formatted-visual-tools
+          path: ${{ runner.temp }}/formatted-visual-tools
+  git-tool:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Execute the exact git quality tool in a disposable Git repository
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/git-quality-fixture"
+          mkdir -p "$fixture/tests/quality"
+          cp tests/quality/{git-quality,no-set-timeout,no-fixed-test-wait,dom-visibility,restrict-identifier}.mjs "$fixture/tests/quality/"
+          cmp tests/quality/git-quality.mjs "$fixture/tests/quality/git-quality.mjs"
+          git fetch origin fb7f331877e6706657d8f09404fab3937e70145d --no-tags --depth=1
+          git show fb7f331877e6706657d8f09404fab3937e70145d:tests/quality/git-quality.mjs > "$fixture/tests/quality/git-quality-baseline.mjs"
+          cp tools/migration-harness/generic-git-quality-native.test.mjs "$fixture/run.test.mjs"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
+          (
+            cd "$fixture"
+            node "$GITHUB_WORKSPACE/tests/quality/node_modules/c8/bin/c8.js" --all --include=tests/quality/git-quality.mjs --reporter=json --reporter=json-summary --reports-dir="$RUNNER_TEMP/formatted-git-tool" node --test run.test.mjs
+          )
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: formatted-git-tool
+          path: ${{ runner.temp }}/formatted-git-tool
