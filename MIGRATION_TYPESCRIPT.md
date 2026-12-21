@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | Qualifier les quatre nouveaux outils génériques sur la base pnpm 299. P02 bloquée ; aucun passage de porte anticipé. |
-| Dernier relais | [Candidat cumulatif 306](docs/typescript-migration/lots/G1-cumulative-306-2026-12-21.md) |
+| Dernier relais | [Diagnostic des adaptateurs génériques](docs/typescript-migration/lots/G1-next-adapter-diagnostic-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | [CI cumulative G1 299](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50697259615) réussie sur `8df9c42b05699e68efdbbd6e349ffa6a126ae618` ; 296 sur 327 sources à preuve coverage requise, plus 3 supplémentaires. Candidat pnpm/G1 intégré à requalifier. G1 demeure ouverte. |
@@ -143,3 +143,7 @@ Deux générations terminées 50783167258, aucun retry. La proposition AST est c
 ### Candidat 306
 
 Deux modules génériques supplémentaires : import-guard-ast (121/121 branches) et Storybook config (29/29 lignes, 1/1 branche) qualifiés en isolation 50784131429. Native Storybook mesurée dans le checkout exact avec dépendances pnpm verrouillées ; même procédure de rapprochement fail-closed des cartes vides. Preuves 304 et 305 exactes requises avant qualification cumulative.
+
+### Diagnostic suivant — cinq adaptateurs génériques de couverture
+
+Mesure native sur les vrais tests Node existants, sans lancer l'application. Rapport par source exacte, branches non couvertes, aucun changement de seuil ou promotion. Prépare les prochains lots ciblés DeepSeek et évite des demandes de génération sans désigner les lacunes mesurées.
