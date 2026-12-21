@@ -1,4 +1,4 @@
-name: Measure the session recovery comparator contracts
+name: Measure session recovery asset routing and error handling
 on:
   push:
     branches: [quality/native-session-recovery-comparator-20261221]
@@ -20,7 +20,7 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node scripts/build-ui.mjs
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Compare armament quotes and reject controlled fixture differences
+      - name: Exercise real browser error and asset routes
         run: |
           set -euo pipefail
           fixture="$RUNNER_TEMP/session-recovery-fixtures"

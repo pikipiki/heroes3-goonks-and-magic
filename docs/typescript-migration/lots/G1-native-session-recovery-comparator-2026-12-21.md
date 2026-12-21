@@ -1,3 +1,3 @@
-# Contrat du comparateur de reprise de session
+# Contrat complémentaire du comparateur
 
-Le comparateur exact est exécuté sur les états de référence en Chromium et WebKit. Un aplat limité à la fixture de référence à 360 px doit provoquer le refus des paires concernées. Les autres paires exigent une égalité. Les plages Chromium des rappels sont conservées pour un rapprochement séparé.
+Le premier run a prouvé les paires inchangées et un écart contrôlé. Cette exécution complète les sorties du comparateur, les erreurs de page de fixture et les ressources hors périmètre, manquantes ou illisibles. Les sources du comparateur restent fixes.
