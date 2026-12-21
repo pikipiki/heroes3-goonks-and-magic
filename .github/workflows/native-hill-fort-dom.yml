@@ -1,4 +1,4 @@
-name: Measure the native Hill Fort UI contract
+name: Verify Hill Fort event filtering and teardown coverage
 on:
   push:
     branches: [quality/native-hill-fort-dom-20261221]

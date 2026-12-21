@@ -142,3 +142,27 @@ it('uses the native checkbox and paints only units with supplied engine rectangl
   expect(upgrade().disabled).toBe(true)
   expect(checkbox(4).disabled).toBe(true)
 })
+
+it('ignores events from other controls and queued changes after native teardown', async () => {
+  fort.update(snapshot)
+  const section = panel().querySelector('.hill-fort__roster')
+  section.dispatchEvent(new Event('change', { bubbles: true }))
+  section.click()
+  checkbox(4).dispatchEvent(new Event('change', { bubbles: true }))
+  expect(upgrade().disabled).toBe(true)
+  expect(command).not.toHaveBeenCalled()
+
+  const foreign = document.createElement('button')
+  panel().append(foreign)
+  foreign.click()
+  foreign.remove()
+  expect(command).not.toHaveBeenCalled()
+
+  const enabled = checkbox(1)
+  enabled.checked = true
+  enabled.dispatchEvent(new Event('change', { bubbles: true }))
+  fort.update({})
+  await Promise.resolve()
+  expect(panel()).toBeNull()
+  expect(command).not.toHaveBeenCalled()
+})
