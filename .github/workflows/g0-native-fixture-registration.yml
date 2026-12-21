@@ -1,0 +1,29 @@
+name: Validate exact native fixture G0 registration
+on:
+  push:
+    branches: [quality/g0-config-fixture-20261221]
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Require exact current inventory classification, keep G1 open
+        run: |
+          set +e
+          node tests/quality/scope-reconcile.mjs > "$RUNNER_TEMP/g0.json"
+          status=$?
+          set -e
+          test "$status" -eq 1
+          node -e 'const r=require(process.argv[1]); for (const k of ["invalidCurrent","absentRegistry","staleRegistry","staleSelection","selectedForReview"]) {if (!Array.isArray(r[k]) || r[k].length !== 0) throw Error(k)} if(r.missingSelection.length!==23 || r.ok!==false) throw Error("unexpected selection baseline"); console.log(JSON.stringify({g0ClassificationComplete:true,missingSelection:r.missingSelection.length,gateClosed:false}))' "$RUNNER_TEMP/g0.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g0-classification
+          path: ${{ runner.temp }}/g0.json

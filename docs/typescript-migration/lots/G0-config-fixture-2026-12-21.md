@@ -1,0 +1,3 @@
+# G0 registration of native Vitest fixture
+
+Exact prior 307 qualification 50835524611: native configuration reconciled successfully (109/109 lines and statements, 3/3 functions, 18/18 branches), no missing measurement; G1 remains open with 23 outstanding selections and 89 incomplete metric rows. The only inventory omission is the new standalone native fixture. Register it with the same active_test role and source-bound evidence as the existing generic native test fixture. It is not a production source or coverage denominator. This is classification only; no G1 gate closure, no production transformation.

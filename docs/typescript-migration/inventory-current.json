@@ -2609,6 +2609,11 @@
     "owner": "migration",
     "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
   },
+  "tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
   "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs": {
     "role": "active_test",
     "owner": "migration",
