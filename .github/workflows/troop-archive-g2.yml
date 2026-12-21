@@ -1,0 +1,38 @@
+name: Reconcile archived spellbook, trading and battle-result observations
+on:
+  push:
+    branches: [quality/g2-troop-archive-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Authenticate provenance and archive bytes
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/troop-archive"
+          mkdir "$proof"
+          gh run view 50638115226 -R "$GITHUB_REPOSITORY" --json headSha,attempt,conclusion,jobs > "$proof/source.json"
+          jq -e '.headSha == "e04a46e8b5d590566922052f26256538948a45c0" and .conclusion == "success" and any(.jobs[]; .databaseId == 156252084701 and .name == "Verify troop-management" and .conclusion == "success" and ([.steps[] | select(.name == "Compare trade and battle results" or .name == "Upload trade and battle result comparisons" or .name == "Compare spellbook availability, artwork and spell reuse" or .name == "Upload spellbook comparison reports") | .conclusion] == ["success","success","success","success"]))' "$proof/source.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17371386905/zip" > "$proof/spellbook.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17371380741/zip" > "$proof/trade-battle.zip"
+          cd "$proof"
+          sha256sum --check <<'HASHES'
+          da80091ed4cc336a6377c0ffbced3b3f332fb1893aefbd100c1770905c085fbc  spellbook.zip
+          b0f16a7bcc41dbc053979675467c3eefe10e9e8c20ee4461d0704a80c66fe074  trade-battle.zip
+          HASHES
+      - name: Bind exact cases to comparison pairs and recorded assertions
+        run: python3 tools/migration-harness/reconcile-archived-troop-observations.py "$RUNNER_TEMP/troop-archive" "$RUNNER_TEMP/troop-observations.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g2-archived-troop-observations
+          path: ${{ runner.temp }}/troop-observations.json
+          if-no-files-found: error
