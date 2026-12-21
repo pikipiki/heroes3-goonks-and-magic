@@ -318,4 +318,8 @@ export const coveredModules = [
   'tests/quality/visual-queue.mjs',
   'work/browser-tests/storage-worker-bootstrap.mjs',
   'web/hill-fort-bridge.mjs',
+  'work/browser-tests/screen-dependency-recorder.mjs',
+  'tests/quality/compare-storybook.mjs',
+  'tests/quality/visual/runner.mjs',
+  'tests/quality/lint.mjs',
 ]

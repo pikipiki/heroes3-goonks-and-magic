@@ -1431,6 +1431,26 @@
     "owner": "quality",
     "evidence": "Native Hill Fort bridge state and navigation contract"
   },
+  "tests/quality/native-fixtures/screen-deps-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native screen dependency recording contract"
+  },
+  "tests/quality/native-fixtures/storybook-compare-replay.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Source-bound replay of Node and Chromium Storybook coverage"
+  },
+  "tests/quality/native-fixtures/visual-runner-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native screenshot process outcomes and queue recovery contract"
+  },
+  "tests/quality/native-fixtures/lint-cli-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native lint CLI and ESLint policy history contract"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "role": "active_test",
     "owner": "quality",
