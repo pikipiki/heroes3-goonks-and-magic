@@ -1,0 +1,56 @@
+name: Verify the seven separate G1 facade and native storage controls
+on:
+  push:
+    branches: [quality/g1-alternate-controls-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node scripts/build-ui.mjs
+      - name: Verify the four public facades
+        run: |
+          set -euo pipefail
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom tests/quality/ui-facade-contracts.dom.test.mjs
+      - name: Authenticate and reproduce the native source and worker coverage report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          parent=997630983785a17cbac8b3786c7b280515efff8f
+          test "$(git rev-parse HEAD^)" = "$parent"
+          git diff --exit-code "$parent" HEAD -- . ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/G1-alternate-controls-2026-12-21.md' ':(exclude).github/workflows/native-g1-alternate-controls.yml'
+          test "$(gh run view 50901816873 -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$parent success"
+          pages=e04a46e8b5d590566922052f26256538948a45c0
+          test "$(gh run view 50638115226 -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$pages success"
+          git fetch origin "$pages" --no-tags --depth=1
+          git diff --exit-code "$pages" HEAD -- work/vcmi-wasm/lib/html5/dialogs.js work/vcmi-wasm/lib/html5/libopfs.js work/vcmi-wasm/lib/html5/opfs-worker.js
+          source="$RUNNER_TEMP/authenticated-native-input"
+          output="$RUNNER_TEMP/alternate-controls"
+          mkdir "$source" "$output"
+          gh run download 50638115226 -R "$GITHUB_REPOSITORY" -n storage-bridge-coverage -D "$source"
+          for name in dialogs libopfs opfs-worker; do
+            cp "$source/$name.json" "$output/$name.json"
+          done
+          node tests/quality/report-storage-bridge-coverage.mjs "$output" --check
+          sha256sum src/ui/components.mjs src/ui/game-components.mjs web/ui/components.mjs web/ui/material-components.mjs work/vcmi-wasm/lib/html5/dialogs.js work/vcmi-wasm/lib/html5/libopfs.js work/vcmi-wasm/lib/html5/opfs-worker.js > "$output/sources.sha256"
+          printf '%s\n' "$GITHUB_SHA" > "$output/scope-revision.txt"
+          git diff --exit-code "$parent" HEAD -- web src work/vcmi-wasm
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: g1-alternate-controls-proof
+          path: ${{ runner.temp }}/alternate-controls
