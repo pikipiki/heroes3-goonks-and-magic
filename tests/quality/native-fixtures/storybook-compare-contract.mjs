@@ -31,11 +31,12 @@ function createBuild(directory, color, broken = false) {
   mkdirSync(directory)
   const html = `<!doctype html><html lang="en"><meta charset="utf-8">
   <link rel="stylesheet" href="${broken ? 'missing.css' : 'story.css'}">
-  <main><input type="number" aria-label="Quantity" value="1">
+  <main><img src="swatch.svg" alt="" width="4" height="4"><input type="number" aria-label="Quantity" value="1">
   <button type="button">Recruter</button><button type="button">Recruit</button>
   <dialog aria-label="Confirmation">Recruitment confirmation</dialog></main>
   <script src="story.js"></script></html>`
   writeFileSync(join(directory, 'iframe.html'), html)
+  writeFileSync(join(directory, 'swatch.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="navy"/></svg>')
   writeFileSync(join(directory, 'story.css'), `main{background:${color};padding:24px}`)
   writeFileSync(join(directory, 'story.js'), `
     const dialog = document.querySelector('dialog')
