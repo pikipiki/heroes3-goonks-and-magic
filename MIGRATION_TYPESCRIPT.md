@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Candidat qualité isolé, sans déploiement. Base de qualification G1 `4feb93ee1687e174e027dd92a3e38d6b9d7b60e2`. |
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Qualifier la branche pnpm/G1 cumulée sur son SHA exact ; poursuivre les modules non qualifiés. P02 bloquée. |
-| Dernier relais | [Intégration pnpm et G1 299 préparée](docs/typescript-migration/lots/SESSION-2026-12-21-pnpm-g1-299-integration.md) |
+| Prochaine action | Qualifier les quatre nouveaux outils génériques sur la base pnpm 299. P02 bloquée ; aucun passage de porte anticipé. |
+| Dernier relais | [Candidat cumulatif G1 303](docs/typescript-migration/lots/G1-cumulative-303-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | [CI cumulative G1 299](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50697259615) réussie sur `8df9c42b05699e68efdbbd6e349ffa6a126ae618` ; 296 sur 327 sources à preuve coverage requise, plus 3 supplémentaires. Candidat pnpm/G1 intégré à requalifier. G1 demeure ouverte. |
@@ -120,3 +120,8 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 > Dans le dépôt Heroes Goonk à jour, lis d’abord AGENTS.md et MIGRATION_TYPESCRIPT.md, puis les documents et le dernier relais qu’il indique. Résume le lot actuel, sa dernière validation et la prochaine action concrète. Si je te demande de poursuivre la migration, reprends uniquement le prochain lot autorisé, préserve le comportement, exécute ses validations et actualise le même point d’entrée avec un relais complet. Respecte les relais écrits à 10 %, 5 % et 3 % de tokens restants, ou les checkpoints préventifs si le compteur manque. Ne marque jamais un test non exécuté comme réussi.
 
 Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sans accès au dépôt, fournir ces documents à jour et les sources nécessaires ; le chat ne peut pas découvrir les changements Git tout seul. Une configuration de lecture est une instruction, pas une garantie que tous les produits ou toutes les versions l’exécuteront : vérifier à la reprise que l’assistant cite le bon lot et la bonne base.
+
+
+### Candidat G1 cumulatif 303 — 21 décembre 2026
+
+Base pnpm `7309a328e7770d71126f3f8b493fdbe76e589de2` et CI 50698868470 verte. Quatre sources génériques épinglées, tests réels en CI et sélection portée à 303 sous réserve de la qualification complète. Aucun changement de code applicatif, de C++, ni de seuil. Pas de publication de produit.

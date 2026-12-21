@@ -298,4 +298,8 @@ export const coveredModules = [
   'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
   'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
   'tests/quality/baseline.mjs',
+  'prettier.config.mjs',
+  'tests/quality/no-set-timeout.mjs',
+  'tests/quality/no-use-effect.mjs',
+  'tests/quality/visual/css-impact.mjs',
 ]

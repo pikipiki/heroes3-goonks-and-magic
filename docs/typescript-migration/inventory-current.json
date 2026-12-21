@@ -584,6 +584,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
   },
+  "tests/quality/generic-cumulative-303.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node discovery, generic config and lint policies plus CSS parser impact characterization, exact cumulative qualification pending"
+  },
   "tests/quality/git-quality.mjs": {
     "role": "active_tool",
     "owner": "quality",

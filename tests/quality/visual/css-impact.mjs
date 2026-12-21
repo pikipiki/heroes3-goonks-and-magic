@@ -69,7 +69,7 @@ export function flattenStylesheet(css) {
   const root = postcss.parse(css)
   const items = []
   const visit = (container, context, parents) => {
-    for (const node of container.nodes ?? []) {
+    for (const node of container.nodes) {
       if (node.type === 'comment') continue
       if (node.type === 'decl') {
         items.push({
@@ -80,7 +80,7 @@ export function flattenStylesheet(css) {
         })
       } else if (node.type === 'rule') {
         const selectors = node.selectors.map((selector) => selector.trim())
-        const declarations = (node.nodes ?? [])
+        const declarations = (node.nodes)
           .filter((child) => child.type === 'decl')
           .map(
             (child) =>
@@ -96,7 +96,7 @@ export function flattenStylesheet(css) {
         })
         visit(
           {
-            nodes: (node.nodes ?? []).filter((child) => child.type !== 'decl'),
+            nodes: (node.nodes).filter((child) => child.type !== 'decl'),
           },
           ruleContext,
           [...parents, selectors],
