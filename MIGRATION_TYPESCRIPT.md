@@ -143,3 +143,8 @@ Deux générations terminées 50783167258, aucun retry. La proposition AST est c
 ### Candidat 306
 
 Deux modules génériques supplémentaires : import-guard-ast (121/121 branches) et Storybook config (29/29 lignes, 1/1 branche) qualifiés en isolation 50784131429. Native Storybook mesurée dans le checkout exact avec dépendances pnpm verrouillées ; même procédure de rapprochement fail-closed des cartes vides. Preuves 304 et 305 exactes requises avant qualification cumulative.
+
+
+### Candidat cumulatif 307 (qualification en cours)
+
+Configuration Vitest exacte de 306 mesurée en isolation : 3 tests, 109/109 lignes/instructions, 3/3 fonctions, 18/18 branches ([50821829301](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50821829301)). Sélection candidate 307, nouvelle preuve native obligatoirement produite au SHA et au run du candidat ; réconciliation limitée à la carte manquante ou vide. Pas de modification applicative ni de publication, preuves G0–G5 encore ouvertes. [Relais 307](docs/typescript-migration/lots/G1-cumulative-307-2026-12-21.md).

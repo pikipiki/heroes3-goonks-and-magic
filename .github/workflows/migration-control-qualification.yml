@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 306 with source-bound native partition
+name: Requalify cumulative G1 307 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-306-native-20261221]
+    branches: [quality/pnpm-g1-cumulative-307-native-20261221]
 permissions:
   contents: read
 jobs:
@@ -68,7 +68,7 @@ jobs:
           python3 - <<'PYCODE'
           import os,json,subprocess
           repo=os.environ['GITHUB_REPOSITORY']
-          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e')]:
+          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e'),(50784846879,'8777435f17b13aa1101dfc59d1dad27225e57a81')]:
               data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
               assert data['head_sha']==sha, 'predecessor revision mismatch'
               if data['status']!='completed':
@@ -108,7 +108,7 @@ jobs:
             ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
     needs: [control, git_native_contract, predecessor_proofs]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -191,7 +191,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -251,7 +251,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [config, rule-timeout, rule-effect, storybook]
+        lot: [config, rule-timeout, rule-effect, storybook, vitest-config]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -294,7 +294,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           node "$scratch/css-impact-invariant.mjs"
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-306-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
     needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

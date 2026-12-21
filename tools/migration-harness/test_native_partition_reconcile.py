@@ -37,3 +37,48 @@ class NativePartitionTests(unittest.TestCase):
     def test_reject_ambiguous_path(self):
         self.global_data['/other/config.mjs']=deepcopy(self.empty)
         with self.assertRaisesRegex(ValueError,'ambiguous'):self.run_reconcile()
+
+class MissingConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.relative='tests/quality/vitest.config.mjs';self.path='/checkout/'+self.relative
+        self.hashes={self.relative:'a'*64,'tests/quality/covered-modules.mjs':'b'*64}
+        self.native={'path':self.path,'statementMap':{'0':{'start':{'line':1}}},'fnMap':{'0':{}},'branchMap':{'0':{'locations':[{}]}},'s':{'0':1},'f':{'0':1},'b':{'0':[1]}}
+        self.metrics={key:{'total':1,'covered':1,'skipped':0,'pct':100} for key in ('lines','statements','functions','branches')}
+        self.raw=json.dumps({self.path:self.native}).encode();self.summary=json.dumps({self.path:self.metrics,'total':self.metrics}).encode()
+        self.proof={'path':self.relative,'revision':'a'*40,'run':'42','source_hashes':self.hashes,'source_sha256':self.hashes[self.relative],'raw_sha256':sha(self.raw),'summary_sha256':sha(self.summary),'metrics':self.metrics,'gate_closed':False}
+        self.prior={'/checkout/fixture.mjs':{'untouched':True}}
+    def merge(self):
+        from native_partition_reconcile import reconcile_missing_config
+        return reconcile_missing_config(json.dumps(self.prior).encode(),'a'*40,'42',{'proof':self.proof,'raw':self.raw,'summary':self.summary},self.hashes,checkout_root='/checkout')
+    def test_append_missing_preserves_existing(self):
+        result,audit=self.merge();self.assertEqual(result,{**self.prior,self.path:self.native});self.assertFalse(audit['gate_closed']);self.assertTrue(audit['full_gate_recheck_required'])
+    def test_never_replace_nonempty(self):
+        self.prior[self.path]=self.native
+        with self.assertRaises(ValueError):self.merge()
+    def test_reject_alias(self):
+        self.prior['/different/'+self.relative]={}
+        with self.assertRaises(ValueError):self.merge()
+    def test_reject_different_dependency_and_run(self):
+        self.proof['source_hashes']={**self.hashes,'tests/quality/covered-modules.mjs':'c'*64}
+        with self.assertRaises(ValueError):self.merge()
+        self.proof['source_hashes']=self.hashes;self.proof['run']='43'
+        with self.assertRaises(ValueError):self.merge()
+
+    def test_config_rejects_stale_revision(self):
+        self.proof['revision']='b'*40
+        with self.assertRaisesRegex(ValueError,'identity mismatch'):self.merge()
+    def test_config_rejects_stale_source_digest(self):
+        self.proof['source_sha256']='c'*64
+        with self.assertRaisesRegex(ValueError,'identity mismatch'):self.merge()
+    def test_config_rejects_raw_digest_drift(self):
+        self.raw+=b' '
+        with self.assertRaisesRegex(ValueError,'artifact digest mismatch'):self.merge()
+    def test_config_rejects_summary_digest_drift(self):
+        self.summary+=b' '
+        with self.assertRaisesRegex(ValueError,'artifact digest mismatch'):self.merge()
+    def test_config_rejects_multiple_aliases(self):
+        self.prior[self.path]={};self.prior['/other/'+self.relative]={}
+        with self.assertRaisesRegex(ValueError,'ambiguous'):self.merge()
+    def test_config_replace_exact_empty_preserves_other_maps(self):
+        self.prior[self.path]={'path':self.path,**{k:{} for k in ('statementMap','fnMap','branchMap','s','f','b')}}
+        result,audit=self.merge();self.assertEqual(result,{**self.prior,self.path:self.native});self.assertFalse(audit['gate_closed'])

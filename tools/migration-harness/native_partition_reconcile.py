@@ -91,3 +91,47 @@ def reconcile_empty(global_raw, revision, authenticated_run, artifacts, source_h
     return output, {'version': 1, 'revision': revision, 'authenticated_run': authenticated_run,
                     'original_sha256': sha(global_raw), 'replaced_empty_maps': audit,
                     'gate_closed': False, 'full_gate_recheck_required': True}
+
+
+def reconcile_missing_config(global_raw, revision, authenticated_run, artifact, source_hashes, *, checkout_root):
+    """Append only the explicitly measured missing Vitest configuration.
+
+    This is a same-run native partition, not a way to increase a denominator or
+    migrate selected sources silently. The trusted caller authenticates the
+    current checkout, verifies both committed source digests, and checks that
+    this configuration is a required selected module before invocation.
+    """
+    relative = 'tests/quality/vitest.config.mjs'
+    dependency = 'tests/quality/covered-modules.mjs'
+    require(set(source_hashes) == {relative, dependency}, 'unexpected config source scope')
+    root = PurePosixPath(checkout_root)
+    require(root.is_absolute() and '..' not in root.parts and str(root) == checkout_root, 'invalid trusted checkout root')
+    expected = str(root / relative)
+    original = json.loads(global_raw)
+    require(isinstance(original, dict) and original, 'missing global report')
+    matches = [k for k in original if k == relative or k.endswith('/' + relative)]
+    require(len(matches) <= 1 and (not matches or matches[0] == expected), 'ambiguous config source identity')
+    proof = artifact['proof']
+    require(proof.get('source_hashes') == source_hashes and proof.get('path') == relative and proof.get('revision') == revision
+            and str(proof.get('run')) == str(authenticated_run) and proof.get('source_sha256') == source_hashes[relative]
+            and proof.get('gate_closed') is False, 'config proof identity mismatch')
+    raw, summary_raw = artifact['raw'], artifact['summary']
+    require(sha(raw) == proof['raw_sha256'] and sha(summary_raw) == proof['summary_sha256'], 'config artifact digest mismatch')
+    native, summary = json.loads(raw), json.loads(summary_raw)
+    require(set(native) == {expected} and set(summary) == {expected, 'total'}, 'config native scope mismatch')
+    data = native[expected]
+    require(data['path'] == expected, 'config native path mismatch')
+    computed = map_metrics(data)
+    total = dict(summary['total'])
+    if 'branchesTrue' in total:
+        require(total.pop('branchesTrue') == {'total': 0, 'covered': 0, 'skipped': 0, 'pct': 'Unknown'}, 'invalid auxiliary metric')
+    require(computed == proof['metrics'] == summary[expected] == total, 'config native metrics differ')
+    if matches:
+        return reconcile_empty(global_raw, revision, authenticated_run, {relative: artifact}, {relative: source_hashes[relative]})
+    output = deepcopy(original)
+    output[expected] = deepcopy(data)
+    require(set(output) == set(original) | {expected} and all(output[k] == v for k,v in original.items()), 'prior maps changed')
+    return output, {'version': 1, 'revision': revision, 'authenticated_run': authenticated_run,
+                    'original_sha256': sha(global_raw), 'appended_missing_map': relative, 'source_hashes': source_hashes,
+                    'native_sha256': sha(raw), 'native_summary_sha256': sha(summary_raw), 'metrics': computed,
+                    'gate_closed': False, 'full_gate_recheck_required': True}
