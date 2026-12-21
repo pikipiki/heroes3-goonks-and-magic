@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Outillage pnpm intégré à main à `e5eedb39`. La dernière publication vérifiée est `7a1d74e8`. [Pages bloque sur trois rapports devenus obsolètes après formatage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50924168728). |
+| Mise à jour | 22 décembre 2026. La réattestation du cumul exact est sur main à `00c9a2e7`. Le [déploiement Pages corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50928782156) est en file. La dernière publication aux empreintes vérifiées reste `7a1d74e8`. |
 | Lot en cours | P01 — qualifier la saisie chiffrée ERM et l’enregistrement du nom au score. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
 | Prochaine action | Associer les états d’attente et d’acquittement aux réponses exactes reçues à la frontière native. |

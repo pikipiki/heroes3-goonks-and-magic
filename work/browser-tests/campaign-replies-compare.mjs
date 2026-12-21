@@ -124,6 +124,17 @@ function scenario(kind, names) {
     state: {
       mode: 'dialog',
       dialogKind: 'high-score',
+      dialogPresentation: {
+        queryId: 43,
+        scriptDialog: {
+          kind: 'extended',
+          queryId: 43,
+          inputLabel: 'Name',
+          initialText: 'Player',
+          canCancel: true,
+          selection: 0,
+        },
+      },
       highScore: {
         queryId: 43,
         name: 'Dragon Pass',
