@@ -1,0 +1,38 @@
+name: Durable automatic diagnostic orchestration
+on:
+  push:
+    branches: [quality/durable-diagnostic-orchestration-20261221]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: durable-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - working-directory: tools/migration-harness
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_plan_engine test_durable_orchestrator test_diagnostic_plan
+  authenticate-and-plan:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Authenticate exact prior native diagnostic and derive independent draft waves
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50785109907 --repo pikipiki/heroes3-goonks-and-magic --name generic-adapter-diagnostic --dir "$RUNNER_TEMP/diagnostic"
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/migration-harness/qualify_diagnostic_loop.py docs/typescript-migration/lots/automatic-planning-pin-50785109907.json "$RUNNER_TEMP/diagnostic" "$RUNNER_TEMP/planning"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authenticated-draft-state
+          path: ${{ runner.temp }}/planning/

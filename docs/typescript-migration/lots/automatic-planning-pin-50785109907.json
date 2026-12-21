@@ -1,0 +1,22 @@
+{
+  "repository": "pikipiki/heroes3-goonks-and-magic",
+  "revision": "76b8bb4eab4d388b90ef9d09805ac8fea40b8a72",
+  "run": 50785109907,
+  "branch": "quality/generic-next-coverage-20261221",
+  "workflow": ".github/workflows/generic-next-coverage.yml",
+  "jobs": [
+    "native_adapter_diagnostic"
+  ],
+  "artifact_hashes": {
+    "diagnostic.json": "57d4bcd19d1390a46ae94dfde24f8ebbb17fffac5a2de7a1f6cc970d9c67f420",
+    "coverage-final.json": "6370c77a202b2526cc2b0f153f67852e5436ca96e328130e4c7bd55ab4448cb3",
+    "coverage-summary.json": "34d88fbd2afb9a8a7e8302ab91a1751c527191f11e699bbb328f74e809bd85e5"
+  },
+  "sources": {
+    "child-merge.mjs": "tools/migration-harness/child-coverage-merge/child-merge.mjs",
+    "merge-actual-cli.mjs": "tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs",
+    "prepare-cli-subset.mjs": "tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs",
+    "recompose-cli-coverage.mjs": "tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs",
+    "rule-recompose.mjs": "tools/migration-harness/child-coverage-merge/rule-recompose.mjs"
+  }
+}
