@@ -5063,11 +5063,6 @@
       "count": 19
     }
   },
-  "web/ui/action-dock.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    }
-  },
   "web/ui/battle-last-spell.mjs": {
     "goonk/no-hidden-native-ui": {
       "count": 2
