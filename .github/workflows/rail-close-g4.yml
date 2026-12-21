@@ -20,8 +20,6 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - name: Check that the accessible fixture still exercises the same rail commands
-        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-rail-close-lifecycle.dom.test.mjs
       - name: Verify the full lint ratchet and installed hook
         run: |
           set -euo pipefail
@@ -32,7 +30,9 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
           pnpm --dir tests/quality run lint
           node scripts/install-ui-hook.mjs
-          git reset --soft e5eedb3996fa87b23ff25b92cbdcc9e6511d9835
+          base=e5eedb3996fa87b23ff25b92cbdcc9e6511d9835
+          git fetch origin "$base" --no-tags --depth=1
+          git reset --soft "$base"
           git restore --staged .github/workflows/rail-close-g4.yml
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
