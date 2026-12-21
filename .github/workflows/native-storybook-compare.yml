@@ -25,7 +25,9 @@ jobs:
           raw="$RUNNER_TEMP/storybook-compare-raw"
           proof="$RUNNER_TEMP/storybook-compare-proof"
           mkdir "$fixture" "$raw" "$proof"
-          node tests/quality/native-fixtures/storybook-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
+          mkdir "$proof/browser-coverage"
+          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/storybook-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
+          test -n "$(find "$proof/browser-coverage" -name 'chromium-*.json' -print -quit)"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
           cat > "$fixture/measure.mjs" <<'JS'
           import assert from 'node:assert/strict'

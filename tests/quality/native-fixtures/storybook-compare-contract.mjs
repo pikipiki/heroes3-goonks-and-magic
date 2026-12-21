@@ -9,10 +9,14 @@ const current = join(workspace, 'tests/quality/storybook-static')
 const reference = join(fixtures, 'reference')
 const bad = join(fixtures, 'missing-resource')
 const comparison = join(fixtures, 'expected-comparison')
+const pageFailure = join(fixtures, 'expected-page-failure')
+const ioFailure = join(fixtures, 'expected-io-failure')
+const preload = join(workspace, 'tests/quality/native-fixtures/storybook-chromium-observer.mjs')
 const resourceFailure = join(fixtures, 'expected-resource-failure')
 
-function execute(args, status) {
-  const result = spawnSync(process.execPath, [cli, ...args], {
+function execute(args, status, observe = false) {
+  const loaders = observe ? ['--import', preload] : []
+  const result = spawnSync(process.execPath, [...loaders, cli, ...args], {
     cwd: workspace,
     encoding: 'utf8',
     env: { ...process.env, GOONK_VISUAL_CHANGES: '', NODE_V8_COVERAGE: raw },
@@ -48,7 +52,7 @@ createBuild(current, '#102030')
 createBuild(bad, '#102030', true)
 assert.match(execute([], 1).stderr, /Usage: compare-storybook\.mjs/)
 assert.match(execute([reference, resourceFailure, bad], 1).stderr, /404.*missing\.css/)
-assert.match(execute([reference, comparison], 0).stdout, /40 Storybook comparisons, 0 differences/)
+assert.match(execute([reference, comparison], 0, true).stdout, /40 Storybook comparisons, 0 differences/)
 const report = join(comparison, 'report.json')
 const readReport = () => JSON.parse(readFileSync(report, 'utf8'))
 assert.equal(readReport().length, 40)
@@ -59,3 +63,9 @@ assert.match(execute([reference, comparison, current], 1).stdout, /40 Storybook 
 assert.ok(readReport().every(({ changedPixels }) => changedPixels > 32))
 assert.equal(readdirSync(comparison).filter((name) => name.endsWith('-diff.png')).length, 40)
 console.log('Comparator CLI verified with deterministic miniature Storybook builds.')
+
+const configuredScript = readFileSync(join(current, 'story.js'), 'utf8')
+writeFileSync(join(current, 'story.js'), configuredScript + "\nthrow new Error('story fixture runtime failure')\n")
+assert.match(execute([reference, pageFailure, current], 1).stderr, /story fixture runtime failure/)
+mkdirSync(join(bad, 'missing.css'))
+assert.match(execute([reference, ioFailure, bad], 1).stderr, /EISDIR/)
