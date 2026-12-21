@@ -18,6 +18,7 @@ jobs:
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
       - name: Exercise visual queue planning and local command replay
         run: |
           set -euo pipefail

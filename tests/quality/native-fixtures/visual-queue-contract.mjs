@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [workspace, cache, raw] = process.argv.slice(2)
@@ -68,3 +68,24 @@ assert.match(invoke(['report', '--run', runId]).stdout, /Rapport :/)
 assert.match(invoke(['duplicates', '--base', 'HEAD']).stdout, /duplicates.md/)
 assert.ok(existsSync(join(cache, 'duplicates.json')))
 console.log('Planning, résumé, reprise et filtre de relance vérifiés.')
+
+const neutral = join(workspace, 'web/goonk-visual-contract-neutral.mjs')
+writeFileSync(neutral, 'export {}\n', { flag: 'wx' })
+try {
+  assert.match(invoke(['plan', ...filters]).stdout, /Fichiers sans effet sur les captures : 1/)
+} finally {
+  rmSync(neutral)
+}
+const failed = read(queueFile)
+failed.jobs[0].status = 'failed'
+writeFileSync(queueFile, JSON.stringify(failed))
+assert.match(invoke(['report', '--run', runId], 1).stdout, /Validation visuelle — échec/)
+rmSync(cachedReference, { recursive: true })
+const visual = invoke(['diagnose', ...filters.filter((arg) => arg !== '--dry-run'), '--attempts', '1']).stdout
+assert.match(visual, /Validation visuelle — réussi/)
+const captureId = readdirSync(runs).find((id) => id !== runId)
+const capture = read(join(runs, captureId, 'summary.json'))
+assert.equal(capture.verdict, 'réussi')
+assert.equal(capture.totals.images, 1)
+assert.equal(capture.totals.passed, 2)
+console.log('Cas négatif, impact neutre et paire Chromium vérifiés.')
