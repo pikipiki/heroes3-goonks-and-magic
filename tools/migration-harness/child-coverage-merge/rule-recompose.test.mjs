@@ -158,3 +158,54 @@ test('nine-target extension is exact and rejects substitution',()=>{
   validateCliTargets(CLI_GIT_TARGETS)
   assert.throws(()=>validateCliTargets([...CLI_BASELINE_TARGETS,'tests/quality/unrelated.mjs']),/exact original pair or union/)
 })
+
+// Appended to the exact generic rule fixture only, inside a credential-free
+// scratch checkout. Use its already-authenticated synthetic repository/reports.
+const invokeGenericCli = (moduleName, args) => {
+  const result = spawnSync(process.execPath, [join(dir, moduleName), ...args], {
+    cwd: root, env: process.env, encoding: 'utf8', timeout: 30000,
+  })
+  assert.ifError(result.error)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stderr, '')
+  return JSON.parse(result.stdout)
+}
+
+test('valid CLI snapshot returns exact committed source binding', () => {
+  const destination = join(work, 'cli-snapshot.json')
+  const result = invokeGenericCli('rule-recompose.mjs', ['snapshot', root, sha, destination])
+  assert.deepEqual(result, readJson(destination))
+  assert.deepEqual(result, readJson(beforeRule))
+})
+
+test('valid CLI bind returns exact isolated report binding', () => {
+  const destination = join(work, 'cli-bound-isolated')
+  mkdirSync(destination)
+  for (const name of ['coverage-final.json', 'qualification-sha.txt']) {
+    copyFileSync(join(ruleDirectory, name), join(destination, name))
+  }
+  const result = invokeGenericCli('rule-recompose.mjs', ['bind', root, beforeRule,
+    join(destination, 'coverage-final.json'), join(destination, 'qualification-sha.txt'),
+    join(destination, 'source-binding.json')])
+  assert.deepEqual(result, readJson(join(destination, 'source-binding.json')))
+  assert.deepEqual(result, readJson(join(ruleDirectory, 'source-binding.json')))
+})
+
+test('valid CLI rule recompose preserves exact prior objects', () => {
+  const destination = join(work, 'cli-rule-recomposed')
+  const result = invokeGenericCli('rule-recompose.mjs', ['recompose', root, globalDirectory,
+    ruleDirectory, destination])
+  assert.deepEqual(result, readJson(join(destination, 'rule-recomposition-proof.json')))
+  assert.equal(result.gateEligible, false)
+  assert.deepEqual(readJson(join(destination, 'coverage-final.json')),
+    readJson(join(finalDir, 'coverage-final.json')))
+})
+
+test('valid CLI global recomposition preserves exact previous report', () => {
+  const destination = join(work, 'cli-global-recomposed')
+  const result = invokeGenericCli('recompose-cli-coverage.mjs', [fullPath, join(work, 'subset', 'subset-proof.json'),
+    join(work, 'cli-merged'), destination])
+  assert.deepEqual(result, readJson(join(destination, 'recomposition-proof.json')))
+  assert.equal(result.gateEligible, false)
+  assert.deepEqual(readJson(join(destination, 'coverage-final.json')), globalOriginal)
+})
