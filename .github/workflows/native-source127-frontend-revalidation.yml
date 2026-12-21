@@ -1,0 +1,120 @@
+name: Revalidate the source127 witness with the rail close change
+on:
+  push:
+    branches: [quality/source127-rail-close-revalidation-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      PORT: '8797'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
+      ISOLATION_HEADERS: '0'
+      CASES: rogue-ambush
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Package the exact published source with the approved engine
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 09765202419e2bc2cc33676f847ad07a00f03852
+          git diff --exit-code HEAD^ HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
+          node scripts/prepare-web.mjs
+          node scripts/build-ui.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - name: Replay the established native warning, reward, save and cooldown witness
+        run: |
+          set -euo pipefail
+          export REVIEW_OUTPUT="$RUNNER_TEMP/source127-revalidation"
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
+          mkdir "$REVIEW_OUTPUT"
+          node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$REVIEW_OUTPUT/engine-build.json"
+          cmp "$REVIEW_OUTPUT/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          node work/browser-tests/wog-henchmen-native-e2e.mjs
+          node --input-type=module - "$REVIEW_OUTPUT" <<'JS'
+          import assert from 'node:assert/strict'
+          import { createHash } from 'node:crypto'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          const output = process.argv[2]
+          const proofPath = 'tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json'
+          const historicPath = 'scripts/era-bridge/gameplay/map-rogue-ambush-native-validation.json'
+          const read = path => JSON.parse(readFileSync(path, 'utf8'))
+          const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex')
+          const proof = read(proofPath)
+          const report = read(join(output,'result.json'))
+          const manifest = read(join(output,'engine-build.json'))
+          assert.equal(report.passed,true)
+          assert.deepEqual(report.errors,[])
+          assert.equal(report.engineSha256,manifest.sha256)
+          assert.equal(digest(join('dist',manifest.wasm)),manifest.sha256)
+          assert.equal(report.scenarios.length,1)
+          const [scenario] = report.scenarios
+          assert.equal(scenario.active,true)
+          assert.equal(scenario.water,false)
+          assert.equal(scenario.defeat,false)
+          const encounter = scenario.encounter
+          const witness = {
+            seed:scenario.seed,
+            warningRaisedFlag:encounter.warning.flag875,
+            rewardRaisedFlag:encounter.reward.flag875,
+            gold:encounter.reward.jobs[0].gold,
+            completedClearedFlag:encounter.completed.flag875===false,
+            cooldownVisits:encounter.cooldownVisits.length,
+            sequenceUnchanged:encounter.cooldown.sequence===encounter.completed.sequence,
+          }
+          assert.deepEqual(witness,proof.witness)
+          assert.ok(['browser-console','native-file'].includes(report.nativeLogSource))
+          const css = 'web/ui/purchase-context.css'
+          const historicalSha256 = read(historicPath).sourceBindings[css]
+          assert.equal(historicalSha256,'d34ca63e4230638658c3c52c7b6bcf635fd753168092e4525875f2944b2f17ab')
+          for (const [file,binding] of Object.entries(proof.bindings)) {
+            if (file !== css) assert.equal(digest(file),binding.sha256,file)
+          }
+          assert.deepEqual(proof.bindings[css], {
+            historicalSha256,
+            sha256:'2706800f5b03c635fefe44d547d91e871647f7ebbdbbf939f5bc607164d5a118',
+          })
+          const sha256=digest(css)
+          assert.equal(sha256,'0860223cbe088b8f1b14cbba8c9ac6271fa096724c6a3841447e024863dc1600')
+          proof.bindings[css]={historicalSha256,sha256}
+          const result = {
+            ...proof,
+            baseCommit:'09765202419e2bc2cc33676f847ad07a00f03852',
+            engineSha256:manifest.sha256,
+            nativeLogSource:report.nativeLogSource,
+            reportSha256:digest(join(output,'result.json')),
+            consoleSha256:digest(join(output,'console.log')),
+            witness,
+            revalidationRun:Number(process.env.GITHUB_RUN_ID),
+            revalidationCommit:process.env.GITHUB_SHA,
+            bindings:proof.bindings,
+          }
+          const serialized=JSON.stringify(result,null,2)+'\n'
+          writeFileSync(proofPath,serialized)
+          writeFileSync(join(output,'rogue-ambush-frontend-revalidation.json'),serialized)
+          JS
+          node --test tests/era-rogue-ambush-native.test.mjs | tee "$REVIEW_OUTPUT/source127-binding.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: source127-rail-close-revalidation
+          path: |
+            ${{ runner.temp }}/source127-revalidation/*.json
+            ${{ runner.temp }}/source127-revalidation/*.log
+            ${{ runner.temp }}/source127-revalidation/*.png
