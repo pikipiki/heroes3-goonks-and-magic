@@ -1,0 +1,125 @@
+name: Reconcile all 330 G1 modules with the qualified purchase calendar
+on:
+  push:
+    branches: [quality/g1-common-purchase-calendar-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PRIOR_RUN: '50914833712'
+      PRIOR_REVISION: e21bba94267c23059094f5751c8d56b661d9e216
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Authenticate the source and retained jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$PRIOR_REVISION"
+          git diff --exit-code "$PRIOR_REVISION" HEAD -- src web work/vcmi-wasm ':(exclude)web/ui/purchase-context.mjs' ':(exclude)web/ui/purchase-context.css'
+          git fetch origin b1c464515f63152b5f86f3dc8f4e714fd382c3ef --no-tags --depth=1
+          git diff --exit-code b1c464515f63152b5f86f3dc8f4e714fd382c3ef HEAD -- web/ui/purchase-context.mjs web/ui/purchase-context.css tests/quality/ui-dialog-and-purchase.dom.test.mjs
+          gh run view "$PRIOR_RUN" -R "$GITHUB_REPOSITORY" --json databaseId,headSha,conclusion,jobs > "$RUNNER_TEMP/330-prior-jobs.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads((Path(os.environ['RUNNER_TEMP'])/'330-prior-jobs.json').read_bytes())
+          assert data['headSha']==os.environ['PRIOR_REVISION'] and data['databaseId']==int(os.environ['PRIOR_RUN'])
+          assert data['conclusion']=='success'
+          for name in ['reconcile']:
+              matches=[job for job in data['jobs'] if job['name']==name]
+              assert len(matches)==1 and matches[0]['conclusion']=='success',name
+          PY
+          result="$RUNNER_TEMP/final-partition-coverage"
+          gh run download "$PRIOR_RUN" -R "$GITHUB_REPOSITORY" -n final-partition-coverage -D "$result"
+      - name: Authenticate the exact native widget coverage result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 50913944817 -R "$GITHUB_REPOSITORY" --json headSha,jobs | jq -e '.headSha == "abc93a5c800f1d47d848a941c966303e1089dd50" and any(.jobs[].steps[]; .name == "Verify the exact purchase header DOM and per-file coverage" and .conclusion == "success")'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17487630149/zip" > "$RUNNER_TEMP/purchase-calendar.zip"
+          printf '%s  %s\n' 2b9eaaafefee9fac1b0bdb23c759a34d5e2774814fee1842c5bc1e336494299a "$RUNNER_TEMP/purchase-calendar.zip" | sha256sum --check
+          proof="$RUNNER_TEMP/purchase-calendar-coverage"
+          mkdir "$proof"
+          unzip -q "$RUNNER_TEMP/purchase-calendar.zip" -d "$proof"
+          sha256sum --check "$proof/weekly-roster-proof/sources.sha256"
+      - name: Reconcile changed source and verify the full registry
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          temp=Path(os.environ['RUNNER_TEMP'])
+          output=temp/'final-partition-coverage'
+          coverage=output/'coverage-final.json'
+          widget=temp/'purchase-calendar-coverage'/'purchase-calendar-unit'
+          file=root/'web/ui/purchase-context.mjs'
+          get=lambda path:json.loads(path.read_bytes())
+          sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+          assert (output/'qualification-sha.txt').read_text().strip()==os.environ['PRIOR_REVISION']
+          assert sha(coverage)=='a07ba91a09c6e56671dd33344818a1f900ffd233774ba18df50bab9b9b3fd7a3'
+          prior=get(coverage)
+          result=dict(prior)
+          fresh=get(widget/'coverage-final.json')
+          assert set(fresh)=={str(file)}
+          assert sha(widget/'coverage-final.json')=='5f479e02dd04ac9fdf9013a6e0fd3a92f60a1103cfd9677b73b46d1cbf41f726'
+          assert all(metric['covered']==metric['total'] and metric['covered']>0 for metric in get(widget/'coverage-summary.json')[str(file)].values())
+          result[str(file)]=fresh[str(file)]
+          assert {path for path in prior if prior[path]!=result[path]}=={str(file)}
+          receipt={
+              'revision':os.environ['GITHUB_SHA'],'run':os.environ['GITHUB_RUN_ID'],
+              'source_revision':os.environ['PRIOR_REVISION'],'source_run':os.environ['PRIOR_RUN'],
+              'application_reference':'b1c464515f63152b5f86f3dc8f4e714fd382c3ef',
+              'target':'web/ui/purchase-context.mjs','target_source_sha256':sha(file),
+              'target_report_sha256':sha(widget/'coverage-final.json'),'retained_other_maps':True,
+          }
+          coverage.write_text(json.dumps(result,separators=(',',':')))
+          (output/'qualification-sha.txt').write_text(os.environ['GITHUB_SHA']+'\n')
+          (output/'common-purchase-calendar-proof.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          cat > tests/quality/.report-330-recovery.mjs <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          import libCoverage from 'istanbul-lib-coverage'
+          import libReport from 'istanbul-lib-report'
+          import reports from 'istanbul-reports'
+          import { coveredModules } from './covered-modules.mjs'
+          const dir=resolve(process.env.RUNNER_TEMP,'final-partition-coverage')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          for (const relative of coveredModules) {
+            const entry=raw[resolve(relative)]
+            assert.ok(entry, relative)
+            const counters=[...Object.values(entry.s),...Object.values(entry.f),...Object.values(entry.b).flat()]
+            assert.ok(counters.length && counters.every((value)=>Number.isSafeInteger(value)&&value>=0),relative)
+          }
+          const coverageMap=libCoverage.createCoverageMap(structuredClone(raw))
+          const context=libReport.createContext({dir,coverageMap})
+          for (const name of ['json','json-summary','lcovonly']) reports.create(name).execute(context)
+          assert.deepEqual(JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8')),raw)
+          JS
+          node tests/quality/.report-330-recovery.mjs
+          rm tests/quality/.report-330-recovery.mjs
+          result="$RUNNER_TEMP/final-partition-coverage"
+          node tests/quality/verify-coverage.mjs "$result/coverage-summary.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$result/coverage-summary.json" > "$result/expanded-gates.json"
+          node -e 'const r=require(process.argv[1]); if(r.ok!==true || !r.coverageReportChecked || r.invalidCurrent.length || r.absentRegistry.length || r.staleRegistry.length || r.staleSelection.length || r.selectedForReview.length || r.missingMeasurement.length || r.missingSelection.length || r.incompleteMeasurement.length) process.exit(1); console.log("330 selected modules have all four coverage measures.")' "$result/expanded-gates.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage/**
