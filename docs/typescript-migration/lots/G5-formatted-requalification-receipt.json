@@ -1,0 +1,109 @@
+{
+  "revision": "da7aa4aa6e310c81e8743064d793dd182079e4a1",
+  "run": 50926540721,
+  "previous_run": 50915429263,
+  "retained_maps": 327,
+  "updated_maps": {
+    "tests/quality/visual/css-impact.mjs": {
+      "sha256": "c2a4a07c1b40997dc35d5a0e2271f129ffde0827b5c43e5dbb50f7156a5758e4",
+      "coverage_sha256": "bb9425b3da39de4b4662028ff741f540d65c7a8a1660986e2f3ef246db23316a",
+      "summary_sha256": "4934957a23f35ff7eaa6e1fe8b85a09d47f1bc73c7059704e15ed16d742b19bd",
+      "metrics": {
+        "lines": {
+          "total": 102,
+          "covered": 102,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 118,
+          "covered": 118,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 21,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 68,
+          "covered": 68,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50925203876,
+      "artifact": 17491267111
+    },
+    "tests/quality/visual/report.mjs": {
+      "sha256": "4c203dddb9a4a227bf3d2ecd1fedbd74ebe7a43e4db75bdd23f120ed090733ae",
+      "coverage_sha256": "04badc60673d09d91f90b1669c73e1ab7d2a6d1ede27b6cec8d62107e497b1fa",
+      "summary_sha256": "44f705aaee458f07a8f5793a823fa3afaaddf05eabb376f7697a9bbf517711ac",
+      "metrics": {
+        "lines": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 84,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 54,
+          "covered": 54,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50926246070,
+      "artifact": 17491203034
+    },
+    "tests/quality/git-quality.mjs": {
+      "sha256": "2195d5b05c53517f2ea86b0425269e399e7682a72da39ec43dc4729487c5f2e5",
+      "coverage_sha256": "240568e363fc4a2e9d29c93ddcb31ac45f13f449ce4511d3737b81f121d3bd18",
+      "summary_sha256": "59f3adf7902c6899ad89362e8cf159d143aa8d2a83e8efb1ce66e5f16511e00c",
+      "metrics": {
+        "lines": {
+          "total": 48,
+          "covered": 48,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 53,
+          "covered": 53,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 17,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 40,
+          "covered": 40,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50925808719,
+      "artifact": 17491327782
+    }
+  },
+  "coverage_final_sha256": "261bbd1ebd3df9605638217a594b66869ad60740f3c3ef9032cbd3d73a2b78b5",
+  "coverage_summary_sha256": "d9b1585351dcac72bcb1c1d54fc4465256fbc10f4473d7584ba8eb8bba19c990"
+}
