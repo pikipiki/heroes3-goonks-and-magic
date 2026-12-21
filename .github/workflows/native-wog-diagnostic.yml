@@ -1,4 +1,4 @@
-name: Qualify the WoG option observation diagnostic
+name: Qualify the WoG observation diagnostic with bounded browser fixtures
 on:
   push:
     branches: [quality/native-wog-diagnostic-20261221]

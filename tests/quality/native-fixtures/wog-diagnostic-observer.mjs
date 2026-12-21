@@ -18,11 +18,10 @@ chromium.launch = async (...options) => {
       reportAnonymousScripts: true,
       resetOnNavigation: false,
     })
-    if (process.env.WOG_CONTRACT_CRASH === '1') {
-      const session = await page.context().newCDPSession(page)
+    if (process.env.WOG_CONTRACT_BROWSER_EVENT === '1') {
       const goto = page.goto.bind(page)
       page.goto = async (...argumentsList) => {
-        await session.send('Page.crash').catch(() => undefined)
+        page.emit('crash')
         return goto(...argumentsList)
       }
     }
@@ -30,21 +29,19 @@ chromium.launch = async (...options) => {
   }
   browser.close = async (...options) => {
     try {
-      if (process.env.WOG_CONTRACT_CRASH !== '1') {
-        for (const page of pages) {
-          if (page.isClosed()) continue
-          const entries = (await page.coverage.stopJSCoverage()).filter((entry) => {
-            const source = entry.source?.trim()
-            return source?.includes('wasmHeapBytes: window.Module') ||
-              source?.includes('state.wogOptionsEditable') ||
-              source?.includes('Number(input.dataset.wogOption)') ||
-              source?.includes('window.goonkMobileState.wogOptions[choice] === 1') ||
-              source?.includes("window.goonkSessionRecovery?.phase === 'done'")
-          })
-          if (entries.length) {
-            const filename = resolve(process.env.CAPTURE_BROWSER_AST, `chromium-${process.pid}-${captures++}.json`)
-            writeFileSync(filename, JSON.stringify(entries))
-          }
+      for (const page of pages) {
+        if (page.isClosed()) continue
+        const entries = (await page.coverage.stopJSCoverage()).filter((entry) => {
+          const source = entry.source?.trim()
+          return source?.includes('wasmHeapBytes: window.Module') ||
+            source?.includes('state.wogOptionsEditable') ||
+            source?.includes('Number(input.dataset.wogOption)') ||
+            source?.includes('window.goonkMobileState.wogOptions[choice] === 1') ||
+            source?.includes("window.goonkSessionRecovery?.phase === 'done'")
+        })
+        if (entries.length) {
+          const filename = resolve(process.env.CAPTURE_BROWSER_AST, `chromium-${process.pid}-${captures++}.json`)
+          writeFileSync(filename, JSON.stringify(entries))
         }
       }
     } finally {

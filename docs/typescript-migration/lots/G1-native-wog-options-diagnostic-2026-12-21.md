@@ -1,3 +1,3 @@
 # Contrat du diagnostic des options WoG
 
-Le programme exact observe deux options sur une page technique locale, en Chromium et WebKit. Le contrat vérifie les acquittements, le journal d’erreurs, la mesure de mémoire et l’observation finale. Une navigation bloquée et un arrêt Chromium contrôlé fournissent les cas fatals. Une invocation utilise les valeurs par défaut. Les traces navigateur sont collectées avant la fermeture du navigateur. Cette preuve qualifie le programme de diagnostic et ne mesure aucune performance du moteur.
+Le premier contrat valide le parcours et le journal Chromium et WebKit. Le suivi 50893255242 a été interrompu pendant la collecte. La nouvelle exécution borne chaque processus, observe les réglages par défaut et injecte le signal de panne dans la fixture Node séparément d’une vraie erreur de navigation. Les journaux distinguent les deux cas et les sources du jeu restent identiques.

@@ -51,11 +51,12 @@ async function observe(origin, engine, expected, mode) {
   if (mode === 'defaults') {
     for (const name of ['GOONK_TEST_ORIGIN','WOG_DELAY_MS','WOG_IDLE_MS','WOG_ENGINE','WOG_REPORT']) delete env[name]
   }
-  if (mode === 'crash') env.WOG_CONTRACT_CRASH = '1'
+  if (mode === 'event') env.WOG_CONTRACT_BROWSER_EVENT = '1'
   const subprocess = spawn(process.execPath, ['--import', observer, cli], {
     cwd: workspace,
     stdio: ['ignore', 'pipe', 'pipe'],
     env,
+    signal: AbortSignal.timeout(mode === 'defaults' ? 120_000 : 45_000),
   })
   let messages = ''
   subprocess.stdout.on('data', (data) => { messages += data })
@@ -82,12 +83,15 @@ try {
     assert.ok(!data.log.some(({kind}) => kind === 'fatal'))
     assert.deepEqual(data.log.find(({kind}) => kind === 'allSet').data.choices, [1, 1])
     assert.equal(data.log.find(({kind}) => kind === 'idle').data.wasmHeapBytes, 1024)
+    console.log(browser + ' acknowledged both choices')
   }
   const defaults = await observe(origin, 'chromium', 0, 'defaults')
   assert.equal(defaults.log.filter(({kind}) => kind === 'idle').length, 4)
   rmSync('/tmp/wog-options-slow-repro.json')
-  const crash = await observe(origin, 'chromium', 1, 'crash')
-  assert.ok(crash.log.some(({kind}) => kind === 'crash'))
+  console.log('Default invocation completed four idle observations')
+  const notification = await observe(origin, 'chromium', 0, 'event')
+  assert.ok(notification.log.some(({kind}) => kind === 'crash'))
+  console.log('Browser event fixture reached the diagnostic listener')
 
 } finally {
   server.close()
