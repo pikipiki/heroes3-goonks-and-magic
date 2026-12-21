@@ -1,0 +1,75 @@
+name: Qualify troop equipment layout observations
+on:
+  push:
+    branches: [quality/troop-equipment-runtime-proof-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  equipment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Resolve the latest verified GitHub Pages reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$RUNNER_TEMP/reference.json"
+          reference_sha="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$RUNNER_TEMP/reference.json")"
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          reference_dir="$RUNNER_TEMP/visual-reference"
+          mkdir "$reference_dir"
+          git archive "$reference_sha" package.json package-lock.json scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+      - name: Build the reference and candidate UI
+        run: |
+          set -euo pipefail
+          (
+            cd "$RUNNER_TEMP/visual-reference"
+            npm ci --ignore-scripts
+            npm run build:ui
+          )
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          pnpm run build:ui
+      - name: Run the existing troop equipment matrix in Chromium and WebKit
+        run: |
+          set -euo pipefail
+          node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+          output="$RUNNER_TEMP/troop-equipment-comparison"
+          node tests/quality/compare-screen-matrix.mjs "$RUNNER_TEMP/visual-reference" "$output" troop-equipment
+          python3 - "$output" "$RUNNER_TEMP/reference.json" <<'PY'
+          import hashlib, json, os, re, sys
+          from pathlib import Path
+          folder, reference_path = map(Path, sys.argv[1:])
+          matrix = json.loads((folder / 'comparison.json').read_bytes())
+          assert not matrix['failures'] and len(matrix['results']) == 96
+          seen, observations = set(), []
+          for row in matrix['results']:
+              file = row['file']
+              assert re.fullmatch(r'matrix-after-(chromium|webkit)-[a-z0-9-]+-(fr|en)-[0-9]+[.]png', file)
+              assert file not in seen and row['changedPixels'] == 0
+              seen.add(file)
+              digests = {kind: hashlib.sha256((folder / kind / file).read_bytes()).hexdigest() for kind in ('expected', 'actual')}
+              observations.append({**row, 'captureHashes': digests})
+          (folder / 'observation-scope.json').write_text(json.dumps({
+              'candidate': os.environ['GITHUB_SHA'],
+              'run': os.environ['GITHUB_RUN_ID'],
+              'reference': json.loads(reference_path.read_bytes()),
+              'comparisons': observations,
+              'scope': 'troop-equipment',
+              'gate_closed': False,
+          }, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: troop-equipment-runtime-observations
+          path: ${{ runner.temp }}/troop-equipment-comparison
