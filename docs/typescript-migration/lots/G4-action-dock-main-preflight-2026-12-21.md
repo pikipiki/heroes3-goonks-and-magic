@@ -1,3 +1,3 @@
 # Démontage du dock sur la base Pages
 
-Le dock retire le menu quand aucune commande ne déborde. Les tests existants vérifient les commandes encore accessibles et les cycles répétés. Le run 50882441078 a vérifié 96 comparaisons d’équipement et les deux moteurs de navigateur. La fixture de focus utilise son renderer propriétaire depuis 50894987266. Le candidat reprend ces changements sur la tête courante de main pour vérifier le hook, les contrats et la comparaison avant le lot de publication. G4 reste ouverte au niveau du chantier complet.
+Les trois ordres de tests DOM de 50896674990 sont verts. L’étape suivante a essayé d’exécuter directement la copie source du hook, qui ne porte pas de bit exécutable. Ce commit appelle la copie installée et vérifie que les entrées applicatives et les fixtures n’ont pas changé. Le scénario Playwright et la comparaison de la dernière référence Pages restent requis avant publication.
