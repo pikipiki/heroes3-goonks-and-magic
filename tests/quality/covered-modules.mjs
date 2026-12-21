@@ -314,4 +314,5 @@ export const coveredModules = [
   'web/creature-detail-tabs.mjs',
   'scripts/verify-web-inputs.mjs',
   'tests/quality/report-storage-bridge-coverage.mjs',
+  'tests/quality/ci-local.mjs',
 ]

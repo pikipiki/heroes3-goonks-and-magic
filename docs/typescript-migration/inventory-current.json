@@ -1411,6 +1411,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
   },
+  "tests/quality/native-fixtures/ci-local-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native CLI contract on a disposable checkout"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "role": "active_test",
     "owner": "quality",

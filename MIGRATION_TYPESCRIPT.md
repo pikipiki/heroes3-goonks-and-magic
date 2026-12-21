@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `8c5d32d52f8f956f28f66c5983cb6112d9f938fb`. |
-| Lot en cours | P01 — vérificateur de paquet et rapporteur de traces de stockage. |
+| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `a4d872441b4f6394443d76db9591db3c2616735d`. |
+| Lot en cours | P01 — contrats natifs du CLI de CI locale. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Vérifier les deux cartes natives et le rapport cumulatif. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
-| Dernier relais | [Candidat cumulatif 315](docs/typescript-migration/lots/G1-candidate-315-AST.md) |
+| Prochaine action | Vérifier la carte native du CLI de CI locale et le rapport cumulatif. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
+| Dernier relais | [Candidat cumulatif 316](docs/typescript-migration/lots/G1-candidate-316-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | [CI cumulative 50869473459](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50869473459) verte à 313/330. Sélection 315 en qualification, G1 ouverte. |
+| Preuve de couverture | [CI cumulative 50872504479](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50872504479) verte à 315/330. Sélection 316 en qualification, G1 ouverte. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
