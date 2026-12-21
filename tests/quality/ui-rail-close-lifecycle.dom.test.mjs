@@ -13,19 +13,18 @@ const setViewport = (app, width, height) => {
 function mountRail(withDialog = true) {
   const app = document.createElement('main')
   app.dataset.mode = 'town'
-  const head = `<header class="ui-rail-header">
+  const head = `<header class="ui-rail-header" aria-label="Fixture rail header">
     <button class="ui-header-close-control" tabindex="0">Native action</button>
     </header>`
   app.innerHTML = `<nav class="mobile-top" aria-label="Kingdom"></nav>${
     withDialog ? `<div class="MuiDialog-paper">${head}</div>` : head
   }`
   document.body.append(app)
-  app.querySelector('.mobile-top').getBoundingClientRect = () => ({
-    height: 45,
-  })
-  app.querySelector('.ui-rail-header').getBoundingClientRect = () => ({
-    height: 80,
-  })
+  const controls = within(app)
+  controls.getByRole('navigation', { name: 'Kingdom' }).getBoundingClientRect =
+    () => ({ height: 45 })
+  controls.getByLabelText('Fixture rail header').getBoundingClientRect =
+    () => ({ height: 80 })
   return app
 }
 

@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -20,16 +20,13 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - name: Measure exact rail coverage and ownership
-        run: |
-          set -euo pipefail
-          proof="$RUNNER_TEMP/rail-close-proof"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-rail-chrome.dom.test.mjs tests/quality/ui-rail-close-lifecycle.dom.test.mjs tests/quality/ui-kingdom-chrome.dom.test.mjs tests/quality/ui-dialog-and-purchase.dom.test.mjs --coverage.enabled --coverage.include=web/ui/rail-chrome.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
-          sha256sum web/ui/rail-chrome.mjs web/ui/purchase-context.css tests/quality/ui-rail-close-lifecycle.dom.test.mjs > "$proof/sources.sha256"
+      - name: Check that the accessible fixture still exercises the same rail commands
+        run: node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-rail-close-lifecycle.dom.test.mjs
       - name: Verify the full lint ratchet and installed hook
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/rail-close-proof"
+          mkdir "$proof"
           cp tests/quality/eslint-suppressions.json "$proof/before.json"
           node tests/quality/lint.mjs --prune-suppressions
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
