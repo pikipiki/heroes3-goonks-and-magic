@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
+import { restoreMovedActions } from '../../web/ui/render.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -37,14 +39,27 @@ beforeAll(async () => {
   vi.advanceTimersByTime(500)
 })
 
-afterAll(() => {
+afterAll(async () => {
+  sendState({ mode: 'menu', turn: false }, env)
+  await Promise.resolve()
+  installScreenComponents().dispose()
+  restoreMovedActions(root)
+
+  const hosts = [document.body]
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_ELEMENT,
+  )
+  while (walker.nextNode()) hosts.push(walker.currentNode)
+  for (const host of hosts.reverse()) disposeMaterialRoot(host)
+
+  document.body.replaceChildren()
+  await Promise.resolve()
   vi.clearAllTimers()
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
-  installScreenComponents().dispose()
   env.restore()
-  document.body.innerHTML = ''
 })
 
 it('returns from a building detail to the list before closing the construction sheet', async () => {

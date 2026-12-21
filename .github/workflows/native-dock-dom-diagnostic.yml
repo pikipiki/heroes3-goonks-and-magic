@@ -1,4 +1,4 @@
-name: Isolate the native dock DOM exception
+name: Verify explicit DOM test teardown with both docks
 on:
   push:
     branches: [quality/g4-dock-dom-diagnostic-20261221]
@@ -30,7 +30,7 @@ jobs:
           suspect=tests/quality/mobile-town-command-guards.dom.test.mjs
           peer=tests/quality/creature-detail-active-tab.dom.test.mjs
           candidate="$(git rev-parse HEAD^)"
-          test "$candidate" = '8285d6840c924608c734d9966da86a7b31ac9dc4'
+          test "$candidate" = '018d4be0d8f455548a53e8d4dd0be25f8f0c6471'
           git fetch origin 0756757d09461c2bf5266ae216fe40f3593760be --depth=1 --no-tags
           for variant in prior candidate; do
             if [[ "$variant" == prior ]]; then
@@ -49,8 +49,8 @@ jobs:
             done
           done
           cat "$proof/outcomes.tsv"
-          # Both variants are observed and a failing candidate remains a blocker.
-          awk -F '\t' '$1 == "candidate" && $4 != 0 {fail=1} END {exit fail}' "$proof/outcomes.tsv"
+          # Any unhandled error in either dock variant fails the teardown proof.
+          awk -F '\t' '$4 != 0 {fail=1} END {exit fail}' "$proof/outcomes.tsv"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
