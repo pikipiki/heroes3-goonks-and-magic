@@ -32,6 +32,30 @@
     "web/ui/screen.mjs": {
       "historicalSha256": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441",
       "sha256": "1c7d1ca5e42d170a65498f25a881718b664708b0ba2033d82f7db92ae3102084"
+    },
+    "web/ui/action-dock.mjs": {
+      "historicalSha256": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
+      "sha256": "744d02e80bae9d8a7b1e309d3814c7f8d47f6b0483ba79d20fad6afc8ae39423"
     }
+  },
+  "actionDockEvidence": {
+    "baseCommit": "1e4a466270652383cfbfe444120d6828c8a6d1bf",
+    "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+    "nativeLogSource": "browser-console",
+    "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
+    "consoleSha256": "6741b21330b7bbfc6d065633cfb0fc0bbeef97f48a4c4fcc36ab06fbdedeedf2",
+    "witness": {
+      "seed": 1,
+      "warningRaisedFlag": false,
+      "rewardRaisedFlag": true,
+      "gold": 500,
+      "completedClearedFlag": true,
+      "cooldownVisits": 3,
+      "sequenceUnchanged": true
+    },
+    "nativeRun": 50904954228,
+    "nativeCommit": "7f9de4e3afcf536321a1e842e19e72369552391a",
+    "revalidationRun": 50906805649,
+    "revalidationCommit": "c96fbc5702952c351525787f9ff1b526cda62986"
   }
 }
