@@ -244,3 +244,60 @@ test('recompose rechecks the actual copy map and dependency bound to a child run
   assert.deepEqual(readJson(join(dest, 'coverage-final.json')), readJson(join(completeDir, 'coverage-final.json')))
   assert.equal(hashFile(fullPath), originalHash)
 })
+
+test('actual CLI manifest distinguishes selected, unit-only and child-only sources', async () => {
+  const { buildManifest } = await import('./merge-actual-cli.mjs')
+  const observedOnly = 'observed-only.mjs'
+  writeFileSync(join(root, observedOnly), 'export const observed = true\n')
+  const captureRoot = join(work, 'actual-cohort-capture')
+  mkdirSync(captureRoot)
+
+  for (const [index, name] of [...targetPaths, 'third.mjs', observedOnly].entries()) {
+    const invocation = join(captureRoot, `invocation-${index}`)
+    const snapshotPath = `sources/${name}`
+    const sourcePath = join(root, name)
+    const snapshot = join(invocation, snapshotPath)
+    const executable = join(invocation, 'copy', name)
+    const raw = join(invocation, 'raw')
+    for (const folder of [dirname(snapshot), dirname(executable), raw]) {
+      mkdirSync(folder, { recursive: true })
+    }
+    copyFileSync(sourcePath, snapshot)
+    copyFileSync(sourcePath, executable)
+    const sha256 = hashFile(sourcePath)
+    assert.equal(hashFile(snapshot), sha256)
+    assert.equal(hashFile(executable), sha256)
+    writeJson(join(invocation, 'source-map.json'), {
+      version: 1,
+      files: [{ projectPath: name, fixtureUrl: pathToFileURL(executable).href, sha256, snapshotPath }],
+    })
+    const childEnv = { ...cleanEnv, NODE_V8_COVERAGE: raw }
+    const selected = index < targetPaths.length
+    assert.equal(run([executable, 'no'], childEnv).trim(), selected ? 'rejected' : '')
+    if (index === 0) assert.equal(run([executable, 'yes'], childEnv).trim(), 'accepted')
+    assert.equal(hashFile(executable), sha256)
+  }
+
+  const unitPath = join(work, 'unit', 'coverage-final.json')
+  const unitHash = hashFile(unitPath)
+  const { manifest: planned, omitted } = buildManifest(root, unitPath, captureRoot, targetPaths)
+  assert.equal(planned.children.length, 3)
+  assert.equal(omitted.length, 2)
+  assert.deepEqual(planned.sources.filter(({ path }) => path === 'third.mjs' || path === observedOnly), [
+    { path: observedOnly, sha256: hashFile(join(root, observedOnly)), unit: false, child: 'ignore' },
+    { path: 'third.mjs', sha256: hashFile(third), unit: true, child: 'ignore' },
+  ])
+  assert.throws(() => buildManifest(root, unitPath, captureRoot, []), /missing or duplicate explicit targets/)
+  const destination = join(work, 'actual-cohort-merged')
+  const runResult = JSON.parse(run([
+    join(dir, 'merge-actual-cli.mjs'), root, unitPath, captureRoot, destination, ...targetPaths,
+  ], process.env))
+  assert.equal(runResult.primary, planned.children.length)
+  assert.equal(runResult.omitted, omitted.length)
+  assert.deepEqual(readJson(`${destination}.manifest.json`), planned)
+  assert.deepEqual(readJson(`${destination}.omitted.json`), omitted)
+  const coverage = readJson(join(destination, 'coverage-final.json'))
+  assert.deepEqual(coverage[third], readJson(unitPath)[third])
+  assert.equal(Object.hasOwn(coverage, join(root, observedOnly)), false)
+  assert.equal(hashFile(unitPath), unitHash)
+})

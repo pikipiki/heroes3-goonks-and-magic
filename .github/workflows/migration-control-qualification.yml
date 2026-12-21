@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 310 with source-bound native partition
+name: Requalify cumulative G1 311 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-310-ast-20261221]
+    branches: [quality/pnpm-g1-cumulative-311-ast-20261221]
 permissions:
   contents: read
 jobs:
@@ -68,7 +68,7 @@ jobs:
           python3 - <<'PYCODE'
           import os,json,subprocess
           repo=os.environ['GITHUB_REPOSITORY']
-          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e'),(50784846879,'8777435f17b13aa1101dfc59d1dad27225e57a81'),(50852497874,'7f3a6fed72fda23a4f6417121191bbcb8e0193cb'),(50861260721,'85b2971fe3375af6596e0113070c65fc38a8c6f6')]:
+          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e'),(50784846879,'8777435f17b13aa1101dfc59d1dad27225e57a81'),(50852497874,'7f3a6fed72fda23a4f6417121191bbcb8e0193cb'),(50861260721,'85b2971fe3375af6596e0113070c65fc38a8c6f6'),(50864103243,'8cb9b59a8bf14c9f3313749f8368931e1a528e06'),(50865462174,'556bd6727fde5f36de9e54d3fcc27e7c9f7f6a7b')]:
               data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
               assert data['head_sha']==sha, 'predecessor revision mismatch'
               if data['status']!='completed':
@@ -108,7 +108,7 @@ jobs:
             ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-310-ast-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-311-ast-20261221'
     needs: [control, git_native_contract, predecessor_proofs]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -191,7 +191,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-310-ast-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-311-ast-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -357,6 +357,9 @@ jobs:
           name: ast-rule-adapter
           path: ${{ runner.temp }}/adapter-proof/**
   native_ast_prepare:
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -367,7 +370,17 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Acquire the authenticated public raw CLI captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 50861260721 --json headSha,conclusion --jq 'select(.conclusion=="success") | .headSha' | grep -Fx 85b2971fe3375af6596e0113070c65fc38a8c6f6
+          gh run download 50861260721 -n expanded-coverage-diagnostic -D "$RUNNER_TEMP/archive"
+          test "$(cat "$RUNNER_TEMP/archive/expanded-coverage/qualification-sha.txt")" = 85b2971fe3375af6596e0113070c65fc38a8c6f6
+          cp -a "$RUNNER_TEMP/archive/cli-v8" "$RUNNER_TEMP/archive/cli-subset" "$RUNNER_TEMP/"
       - name: Execute audited generic configuration and real CLI contracts with native V8 capture
         shell: bash
         run: |
@@ -379,8 +392,13 @@ jobs:
           cmp "$scratch/prepare-cli-subset.mjs" "$GITHUB_WORKSPACE/tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs"
           cd "$scratch"
           NODE_V8_COVERAGE="$RUNNER_TEMP/adapter-raw" node --test --test-concurrency=1 child-merge.test.mjs global-cli-merge.test.mjs anonymous-coverage.test.mjs eslint-config-alias.test.mjs | tee "$RUNNER_TEMP/adapter-proof/native.tap"
-          grep -Eq '^# tests 37$' "$RUNNER_TEMP/adapter-proof/native.tap"
+          grep -Eq '^# tests 38$' "$RUNNER_TEMP/adapter-proof/native.tap"
           grep -Eq '^# fail 0$' "$RUNNER_TEMP/adapter-proof/native.tap"
+          NODE_V8_COVERAGE="$RUNNER_TEMP/adapter-raw" node merge-actual-cli.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cli-subset/coverage-final.json" "$RUNNER_TEMP/cli-v8" "$RUNNER_TEMP/replay-result" tests/quality/check-format.mjs tests/quality/coverage-inventory.mjs tools/migration-harness/import-guard-cli.mjs tests/quality/verify-coverage.mjs tests/quality/check-dom-css.mjs tests/quality/check-staged-lint.mjs work/browser-tests/retry-browser-crash.mjs tests/quality/baseline.mjs tests/quality/git-quality.mjs > "$RUNNER_TEMP/adapter-proof/replayed-cli-summary.json"
+          cmp "$RUNNER_TEMP/replay-result.manifest.json" "$RUNNER_TEMP/archive/cli-targets.manifest.json"
+          cmp "$RUNNER_TEMP/replay-result.omitted.json" "$RUNNER_TEMP/archive/cli-targets.omitted.json"
+          cmp "$RUNNER_TEMP/replay-result/coverage-final.json" "$RUNNER_TEMP/archive/cli-targets/coverage-final.json"
+          cmp "$RUNNER_TEMP/replay-result/merge-proof.json" "$RUNNER_TEMP/archive/cli-targets/merge-proof.json"
           cat > ast-measure.mjs <<'JS'
           import assert from 'node:assert/strict'
           import {createHash} from 'node:crypto'
@@ -412,7 +430,7 @@ jobs:
           writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'tools/migration-harness/child-coverage-merge/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
           writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
           JS
-          for target in prepare-cli-subset.mjs recompose-cli-coverage.mjs; do
+          for target in prepare-cli-subset.mjs recompose-cli-coverage.mjs merge-actual-cli.mjs; do
             mkdir "$RUNNER_TEMP/adapter-proof/$target"
             node ast-measure.mjs "$RUNNER_TEMP/adapter-raw" "$RUNNER_TEMP/adapter-proof/$target" "$GITHUB_WORKSPACE/tools/migration-harness/child-coverage-merge/$target" "$target"
           done
@@ -422,7 +440,7 @@ jobs:
           name: ast-prepare-adapter
           path: ${{ runner.temp }}/adapter-proof/**
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-310-ast-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-311-ast-20261221'
     needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants, native_ast_rule, native_ast_prepare]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -517,6 +535,24 @@ jobs:
           assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
           path.write_text(json.dumps(result,separators=(',',':')))
           (folder/'ast-recompose-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
+          PYCODE
+          python3 - <<'PYCODE'
+          import json,hashlib,os,copy
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE']); temp=Path(os.environ['RUNNER_TEMP']); folder=temp/'final-partition-coverage'; d=temp/'ast-prepare-artifact'/'merge-actual-cli.mjs'; path=folder/'coverage-final.json'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          proof=json.loads((d/'proof.json').read_bytes()); raw=(d/'coverage-final.json').read_bytes(); before=path.read_bytes(); report=json.loads(before)
+          assert proof['revision']==os.environ['GITHUB_SHA'] and proof['run']==os.environ['GITHUB_RUN_ID'] and proof['gate_closed'] is False
+          assert proof['path']=='tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs' and sha((root/proof['path']).read_bytes())==proof['source_sha256'] and sha(raw)==proof['raw_sha256']
+          native=json.loads(raw); assert len(native)==1; data=next(iter(native.values())); target=str(root/proof['path']); original=report[target]
+          for k in ('statementMap','fnMap','branchMap'): assert data[k]==original[k], 'native AST map mismatch'
+          for k in ('s','f','b'): assert set(data[k])==set(original[k])
+          counts=lambda x:[*x['s'].values(),*x['f'].values(),*(n for a in x['b'].values() for n in a)]
+          assert all(type(v) is int and v==0 for v in counts(original)) and all(type(v) is int and v>0 for v in counts(data)), 'unexpected prior or native counters'
+          result=copy.deepcopy(report); result[target]=dict(data,path=target)
+          assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
+          path.write_text(json.dumps(result,separators=(',',':')))
+          (folder/'ast-manifest-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
           PYCODE
           cat > "$scratch/emit-native.mjs" <<'JS'
           import assert from 'node:assert/strict'
