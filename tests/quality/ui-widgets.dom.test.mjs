@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createAccordion } from '../../web/ui/accordion.mjs'
 import { createActionTile } from '../../web/ui/action-tile.mjs'
@@ -65,7 +66,7 @@ it('creates accordion and action tiles with and without cells or document', asyn
   vi.doUnmock('../../web/ui/render.mjs')
 })
 
-it('updates battle last spell banner across sequences, locales and missing document', async () => {
+it('mounts the last acknowledged spell only on the battlefield', async () => {
   const root = document.createElement('div')
   const play = document.createElement('div')
   play.className = 'mobile-play'
@@ -73,9 +74,9 @@ it('updates battle last spell banner across sequences, locales and missing docum
   document.body.append(root)
 
   const banner = createBattleLastSpell(root)
-  const host = play.querySelector('.ui-battle-last-spell')
+  const status = () => within(play).queryByRole('status', { hidden: true })
   banner.update({ mode: 'map' })
-  expect(host.hidden).toBe(true)
+  expect(status()).toBeNull()
 
   banner.update({
     mode: 'battle',
@@ -85,26 +86,37 @@ it('updates battle last spell banner across sequences, locales and missing docum
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 1 },
   })
-  expect(host.hidden).toBe(true)
+  expect(status()).toBeNull()
 
   localeSession.language = 'en'
   banner.update({
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 2, label: '{Magic Arrow}' },
   })
-  expect(host.hidden).toBe(false)
-  expect(host.textContent).toContain('Magic Arrow')
+  const original = status()
+  expect(original.textContent).toContain('Last spell : Magic Arrow')
 
   banner.update({
     mode: 'battle',
     battleCamera: { kind: 'spell', sequence: 2, label: 'Ignored' },
   })
+  expect(status()).toBe(original)
   localeSession.language = 'fr'
   banner.update({ mode: 'battle' }, { inBattle: true })
-  expect(host.textContent).toContain('Dernier sort')
+  expect(status().textContent).toContain('Dernier sort : Magic Arrow')
 
+  for (let cycle = 0; cycle < 3; cycle += 1) {
+    const previous = status()
+    banner.update({ mode: 'spellbook' }, { inBattle: true })
+    expect(status()).toBeNull()
+    expect(previous.isConnected).toBe(false)
+    banner.update({ mode: 'battle' })
+    expect(status()).not.toBe(previous)
+    expect(status().textContent).toContain('Magic Arrow')
+  }
   banner.update({ mode: 'map' })
-  expect(host.hidden).toBe(true)
+  banner.update({ mode: 'battle' })
+  expect(status()).toBeNull()
 
   installScreenComponents().dispose()
   await Promise.resolve()

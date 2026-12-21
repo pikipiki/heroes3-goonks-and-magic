@@ -5063,11 +5063,6 @@
       "count": 19
     }
   },
-  "web/ui/battle-last-spell.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    }
-  },
   "web/ui/battle-losses.mjs": {
     "id-length": {
       "count": 30
