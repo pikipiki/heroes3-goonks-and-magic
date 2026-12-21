@@ -306,4 +306,5 @@ export const coveredModules = [
   'tests/quality/no-set-timeout.mjs',
   'tests/quality/no-use-effect.mjs',
   'tests/quality/visual/css-impact.mjs',
+  'tools/migration-harness/child-coverage-merge/rule-recompose.mjs',
 ]

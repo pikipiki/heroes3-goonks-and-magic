@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 307 with source-bound native partition
+name: Requalify cumulative G1 308 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-307-native-20261221]
+    branches: [quality/pnpm-g1-cumulative-308-ast-20261221]
 permissions:
   contents: read
 jobs:
@@ -108,7 +108,7 @@ jobs:
             ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-308-ast-20261221'
     needs: [control, git_native_contract, predecessor_proofs]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -191,7 +191,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-308-ast-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -293,9 +293,72 @@ jobs:
           cp tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mjs "$scratch/"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           node "$scratch/css-impact-invariant.mjs"
+  native_ast_rule:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Execute audited generic configuration and real CLI contracts with native V8 capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/adapter-ast"
+          mkdir "$scratch" "$RUNNER_TEMP/adapter-raw" "$RUNNER_TEMP/adapter-proof"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          export AUDITED_CONFIG="$GITHUB_WORKSPACE/tests/quality/.storybook/main.mjs"
+          cmp "$scratch/rule-recompose.mjs" "$GITHUB_WORKSPACE/tools/migration-harness/child-coverage-merge/rule-recompose.mjs"
+          cd "$scratch"
+          NODE_V8_COVERAGE="$RUNNER_TEMP/adapter-raw" node --test --test-concurrency=1 rule-recompose.test.mjs | tee "$RUNNER_TEMP/adapter-proof/native.tap"
+          grep -Eq '^# tests 19$' "$RUNNER_TEMP/adapter-proof/native.tap"
+          grep -Eq '^# fail 0$' "$RUNNER_TEMP/adapter-proof/native.tap"
+          cat > ast-measure.mjs <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          import {mergeScriptCovs} from '@bcoe/v8-coverage'
+          import convert from 'ast-v8-to-istanbul'
+          import {parseAstAsync} from 'vitest/node'
+          import libCoverage from 'istanbul-lib-coverage'
+          const [rawDir,proofDir,committed]=process.argv.slice(2)
+          const source=realpathSync('rule-recompose.mjs'),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
+          assert.equal(code,readFileSync(committed,'utf8'))
+          const hash=v=>createHash('sha256').update(v).digest('hex')
+          const scripts=[],inputs=[]
+          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
+            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
+            assert.ok(hits.length<=1);if(!hits.length)continue
+            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
+            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
+          }
+          assert.ok(scripts.length>=2)
+          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
+          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
+          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
+          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>0))
+          assert.ok(['lines','statements','functions','branches'].every(k=>summary[k].total>0&&summary[k].total===summary[k].covered))
+          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
+          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'tools/migration-harness/child-coverage-merge/rule-recompose.mjs',source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
+          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
+          JS
+          node ast-measure.mjs "$RUNNER_TEMP/adapter-raw" "$RUNNER_TEMP/adapter-proof" "$GITHUB_WORKSPACE/tools/migration-harness/child-coverage-merge/rule-recompose.mjs"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ast-rule-adapter
+          path: ${{ runner.temp }}/adapter-proof/**
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-307-native-20261221'
-    needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants]
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-308-ast-20261221'
+    needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants, native_ast_rule]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -319,6 +382,10 @@ jobs:
         with:
           pattern: native-*
           path: ${{ runner.temp }}/native-artifacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ast-rule-adapter
+          path: ${{ runner.temp }}/ast-rule-artifact
       - name: Require all selected files to reach complete coverage after independent proof reconciliation
         shell: bash
         run: |
@@ -328,6 +395,24 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
           node "$scratch/rule-recompose.mjs" recompose "$GITHUB_WORKSPACE" "$RUNNER_TEMP/global-artifact/expanded-coverage-merged" "$RUNNER_TEMP/rule-artifact" "$RUNNER_TEMP/pre-native-partition"
           python3 tools/migration-harness/native_partition_ci.py merge "$GITHUB_WORKSPACE" "$RUNNER_TEMP/pre-native-partition" "$RUNNER_TEMP/native-artifacts" "$RUNNER_TEMP/final-partition-coverage"
+          python3 - <<'PYCODE'
+          import json,hashlib,os,copy
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE']); temp=Path(os.environ['RUNNER_TEMP']); folder=temp/'final-partition-coverage'; d=temp/'ast-rule-artifact'; path=folder/'coverage-final.json'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          proof=json.loads((d/'proof.json').read_bytes()); raw=(d/'coverage-final.json').read_bytes(); before=path.read_bytes(); report=json.loads(before)
+          assert proof['revision']==os.environ['GITHUB_SHA'] and proof['run']==os.environ['GITHUB_RUN_ID'] and proof['gate_closed'] is False
+          assert proof['path']=='tools/migration-harness/child-coverage-merge/rule-recompose.mjs' and sha((root/proof['path']).read_bytes())==proof['source_sha256'] and sha(raw)==proof['raw_sha256']
+          native=json.loads(raw); assert len(native)==1; data=next(iter(native.values())); target=str(root/proof['path']); original=report[target]
+          for k in ('statementMap','fnMap','branchMap'): assert data[k]==original[k], 'native AST map mismatch'
+          for k in ('s','f','b'): assert set(data[k])==set(original[k])
+          counts=lambda x:[*x['s'].values(),*x['f'].values(),*(n for a in x['b'].values() for n in a)]
+          assert all(type(v) is int and v==0 for v in counts(original)) and all(type(v) is int and v>0 for v in counts(data)), 'unexpected prior or native counters'
+          result=copy.deepcopy(report); result[target]=dict(data,path=target)
+          assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
+          path.write_text(json.dumps(result,separators=(',',':')))
+          (folder/'ast-rule-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
+          PYCODE
           cat > "$scratch/emit-native.mjs" <<'JS'
           import assert from 'node:assert/strict'
           import { readFileSync } from 'node:fs'

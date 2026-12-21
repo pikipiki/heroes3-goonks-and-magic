@@ -152,3 +152,6 @@ Configuration Vitest exacte de 306 mesurée en isolation : 3 tests, 109/109 lign
 Cumulative 307 retry: exact CSS reference existed but was outside the six-commit shallow checkout. Increase CSS job checkout depth to 16 only; preserve strict ancestor and behavior validation. See lot record.
 
 Native Vitest configuration same-run reconciliation: run 50835524611 at 4242e8229a989d91727182278fef681b58c4e95c proved 109/109 lines and statements, 3/3 functions and 18/18 branches; global gate remains open (23 unselected, 89 incomplete metric rows). A separate G0 classification candidate records the newly added standalone fixture as active_test, matching the existing native test role. No production conversion.
+
+
+[Candidate 308 source-bound AST relay](docs/typescript-migration/lots/G1-candidate-308-AST.md). No gate closure until exact same-run evidence is verified.
