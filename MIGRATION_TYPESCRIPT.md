@@ -148,3 +148,5 @@ Deux modules génériques supplémentaires : import-guard-ast (121/121 branches)
 ### Candidat cumulatif 307 (qualification en cours)
 
 Configuration Vitest exacte de 306 mesurée en isolation : 3 tests, 109/109 lignes/instructions, 3/3 fonctions, 18/18 branches ([50821829301](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50821829301)). Sélection candidate 307, nouvelle preuve native obligatoirement produite au SHA et au run du candidat ; réconciliation limitée à la carte manquante ou vide. Pas de modification applicative ni de publication, preuves G0–G5 encore ouvertes. [Relais 307](docs/typescript-migration/lots/G1-cumulative-307-2026-12-21.md).
+
+Cumulative 307 retry: exact CSS reference existed but was outside the six-commit shallow checkout. Increase CSS job checkout depth to 16 only; preserve strict ancestor and behavior validation. See lot record.
