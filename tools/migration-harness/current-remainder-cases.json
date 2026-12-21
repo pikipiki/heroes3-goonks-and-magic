@@ -1,0 +1,241 @@
+{
+  "army-quotes": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify town-campaign",
+    "steps": [
+      "Compare army upgrade quote layouts",
+      "Upload army upgrade quote visual comparisons"
+    ],
+    "artifactName": "army-upgrade-quote-visual-comparison",
+    "suite": {
+      "catalogue": "army-upgrades",
+      "format": "named",
+      "phases": [
+        "ready",
+        "insufficientResources",
+        "pending",
+        "noTown",
+        "wrongTown",
+        "requiredBuilding",
+        "noEvolution"
+      ],
+      "sizes": [
+        [
+          360,
+          640
+        ],
+        [
+          716,
+          279
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1180,
+          820
+        ]
+      ],
+      "locales": [
+        "fr",
+        "en"
+      ]
+    }
+  },
+  "boot": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify packaged-game",
+    "steps": [
+      "Verify the packaged game in Chromium and WebKit",
+      "Upload temporary boot visual comparisons"
+    ],
+    "artifactName": "temporary-boot-visual-comparison",
+    "suite": {
+      "catalogue": "boot-screen",
+      "format": "named-flat",
+      "phases": [
+        "engine",
+        "download",
+        "ready",
+        "failure",
+        "install-download",
+        "install-ready",
+        "install-storage-quota",
+        "install-catalogue-error"
+      ],
+      "sizes": [
+        [
+          320,
+          568
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1180,
+          820
+        ]
+      ],
+      "locales": [
+        null
+      ]
+    }
+  },
+  "session-recovery": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare session recovery layouts",
+      "Upload session recovery visual comparisons"
+    ],
+    "artifactName": "session-recovery-visual-comparison",
+    "suite": {
+      "catalogue": "session-recovery",
+      "format": "named",
+      "phases": [
+        "opening",
+        "ready",
+        "starting",
+        "failed",
+        "returning",
+        "custom-opening"
+      ],
+      "sizes": [
+        [
+          360,
+          640
+        ],
+        [
+          716,
+          279
+        ],
+        [
+          820,
+          1180
+        ],
+        [
+          1180,
+          820
+        ]
+      ],
+      "locales": [
+        "fr",
+        "en"
+      ]
+    }
+  },
+  "henchman": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify packaged-game",
+    "steps": [
+      "Compare henchman layouts",
+      "Upload henchman visual comparisons"
+    ],
+    "artifactName": "henchman-visual-comparison",
+    "suite": {
+      "format": "matrix",
+      "catalogue": "henchman-sheet",
+      "cases": [
+        "hero-henchman-choose",
+        "hero-henchman-banner",
+        "hero-henchman-held-banner",
+        "hero-henchman-resurrect",
+        "hero-henchman-resurrect-available"
+      ]
+    }
+  },
+  "troop-management": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify troop-management",
+    "steps": [
+      "Compare troop management layouts",
+      "Upload troop management visual comparisons"
+    ],
+    "artifactName": "troop-management-visual-comparison",
+    "suite": {
+      "format": "matrix",
+      "catalogue": {
+        "hero-troop-actions": "troop-actions",
+        "hero-troop-dismiss": "troop-actions",
+        "hero-troop-deploy": "troop-deployment",
+        "hero-troop-deploy-ready": "troop-deployment",
+        "hero-troop-no-deployment-tile": "troop-deployment"
+      },
+      "cases": [
+        "hero-troop-actions",
+        "hero-troop-dismiss",
+        "hero-troop-deploy",
+        "hero-troop-deploy-ready",
+        "hero-troop-no-deployment-tile"
+      ]
+    }
+  },
+  "troop-equipment": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify troop-management",
+    "steps": [
+      "Compare troop equipment layouts",
+      "Upload troop equipment visual comparisons"
+    ],
+    "artifactName": "troop-equipment-visual-comparison",
+    "suite": {
+      "format": "matrix",
+      "catalogue": "troop-equipment",
+      "cases": [
+        "hero-troop-items-empty",
+        "hero-troop-items-equip",
+        "hero-troop-items-remove"
+      ]
+    }
+  },
+  "hosted-flow": {
+    "sourceRun": 50907106465,
+    "sourceHead": "7a1d74e800e2a60c80e315322e8208df595f8005",
+    "baselineSha": "e04a46e8b5d590566922052f26256538948a45c0",
+    "jobName": "Verify hosted",
+    "steps": [
+      "Compare hosted creation and entry layouts",
+      "Upload hosted creation and entry visual comparisons"
+    ],
+    "artifactName": "hosted-flow-visual-comparison",
+    "suite": {
+      "format": "matrix",
+      "catalogue": "hosted-match-create",
+      "cases": [
+        "hosted-create-loading",
+        "hosted-create-empty",
+        "hosted-create-ready",
+        "hosted-join-invitation",
+        "hosted-join-checking",
+        "hosted-recovery-menu",
+        "hosted-recovery-personal-code",
+        "hosted-recovery-scenario-choice",
+        "hosted-recovery-scenario-started"
+      ],
+      "isolated": [
+        "hosted-recovery-menu",
+        "hosted-recovery-personal-code",
+        "hosted-recovery-scenario-choice",
+        "hosted-recovery-scenario-started"
+      ]
+    }
+  }
+}
