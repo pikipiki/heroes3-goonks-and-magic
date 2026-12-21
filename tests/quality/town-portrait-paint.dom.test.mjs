@@ -1,3 +1,5 @@
+import { within } from '@testing-library/dom'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -55,11 +57,11 @@ it('waits for the backdrop and building art before painting', async () => {
   expect(
     view.portrait.paint(context, 390, 700, goonkTown(buildings), false),
   ).toBe(false)
-  expect(view.overlay.hidden).toBe(true)
+  expect(view.overlay).toBeNull()
   expect(
     view.portrait.paint(context, 390, 700, goonkTown(buildings), true),
   ).toBe(true)
-  expect(view.overlay.hidden).toBe(true)
+  expect(view.overlay).toBeNull()
   await loadAll()
   expect(view.portrait.prepare(goonkTown(buildings))).toBe(true)
   expect(
@@ -70,6 +72,34 @@ it('waits for the backdrop and building art before painting', async () => {
   expect(context.drawImage.mock.calls.length).toBeGreaterThanOrEqual(3)
   view.portrait.paint(context, 390, 700, { mode: 'map' }, true)
   expect(view.root.dataset.townLayout).toBeUndefined()
+  expect(view.overlay).toBeNull()
+})
+
+it('remounts the town controls without retaining listeners or replacing the canvas', async () => {
+  const town = goonkTown(buildings)
+  const view = mountPortrait(createTownPortrait, town)
+  const draw = (state) => view.portrait.paint(context, 390, 700, state, true)
+  draw(town)
+  await loadAll()
+
+  let prior
+  for (let cycle = 0; cycle < 3; cycle++) {
+    draw(town)
+    const overlay = within(view.root).getByRole('region', {
+      name: 'Bâtiments de la ville',
+    })
+    expect(overlay).not.toBe(prior)
+    prior = overlay
+    const fort = within(overlay).getByRole('button', { name: 'Fort' })
+    await userEvent.click(fort)
+    expect(view.command).toHaveBeenLastCalledWith(39, 1)
+    expect(view.command).toHaveBeenCalledTimes(cycle + 1)
+    draw({ mode: 'map' })
+    expect(within(view.root).queryByRole('region', { hidden: true })).toBeNull()
+    expect(view.scene).toBeInTheDocument()
+    await userEvent.click(fort)
+    expect(view.command).toHaveBeenCalledTimes(cycle + 1)
+  }
 })
 
 it('creates labelled touch targets that open built buildings', async () => {

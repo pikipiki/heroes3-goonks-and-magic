@@ -73,13 +73,14 @@ export function mountPortrait(
     getState: () => current,
     openBuildings: vi.fn(),
   })
-  const overlay = root.querySelector('.town-portrait-buildings')
   return {
     root,
     scene,
     command,
     portrait,
-    overlay,
+    get overlay() {
+      return root.querySelector('.town-portrait-buildings')
+    },
     setState(next) {
       current = next
     },
