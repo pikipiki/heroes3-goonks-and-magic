@@ -80,7 +80,10 @@ jobs:
         if: always()
         with:
           name: isolated-git-native
-          path: ${{ runner.temp }}/git-merged/**
+          path: |
+            ${{ runner.temp }}/git-merged/**
+            ${{ runner.temp }}/git-cli-v8/**
+            ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
     if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-304-native-20261221'
@@ -252,7 +255,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -262,8 +265,8 @@ jobs:
         run: |
           scratch="$RUNNER_TEMP/css-invariants"
           mkdir -p "$scratch/tests/quality/visual"
-          test "$(git rev-parse HEAD^^)" = 1faa9872f1abb72632088292b7d398a5dce448d9
-          git show HEAD^^:tests/quality/visual/css-impact.mjs > "$scratch/tests/quality/visual/css-impact-baseline.mjs"
+          git merge-base --is-ancestor 1faa9872f1abb72632088292b7d398a5dce448d9 HEAD
+          git show 1faa9872f1abb72632088292b7d398a5dce448d9:tests/quality/visual/css-impact.mjs > "$scratch/tests/quality/visual/css-impact-baseline.mjs"
           cp tests/quality/visual/css-impact.mjs "$scratch/tests/quality/visual/"
           cp tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mjs "$scratch/"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"

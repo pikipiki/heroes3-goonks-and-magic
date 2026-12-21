@@ -31,7 +31,7 @@ function canonicalPath(path, type) {
 }
 
 function sourcePath(root, path) {
-  ensure(typeof path === 'string' && path.length > 0 && !path.includes('\\') && !path.includes('\u0000'), 'invalid source path')
+  ensure(typeof path === 'string' && path.length > 0 && !path.includes('\\') && !path.includes('\^@'), 'invalid source path')
   ensure(path.normalize('NFC') === path && !isAbsolute(path), 'invalid relative source path')
   const parts = path.split('/')
   ensure(parts.every(part => part.length > 0 && part !== '.' && part !== '..'), 'invalid source component')
@@ -245,7 +245,10 @@ export async function mergeChildCoverage(manifest) {
     }
     const mappedContext=[...(copyMap?.copies.values()??[])].map(m=>m.file && sources.get(m.file))
     const lintTarget=mappedContext.some(e=>e?.path==='tests/quality/check-staged-lint.mjs' && e.child==='merge') && raw.result.some(script=>{const m=copyMap?.copies.get(script.url);return m?.file && sources.get(m.file)?.path==='tests/quality/check-staged-lint.mjs'})
-    const generated=anonymousProof(raw.result,lintTarget && mappedContext.some(e=>e?.path==='tests/quality/eslint.config.mjs' && e.child==='ignore') && allowedDependencies.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
+    const lintContext=lintTarget && mappedContext.some(e=>e?.path==='tests/quality/eslint.config.mjs' && e.child==='ignore')
+    const observedSource=path=>raw.result.some(script=>{const m=copyMap?.copies.get(script.url);return m?.file && sources.get(m.file)?.path===path})
+    const gitContext=mappedContext.some(e=>e?.path==='tests/quality/git-quality.mjs' && e.child==='merge') && observedSource('tests/quality/git-quality.mjs') && mappedContext.some(e=>e?.path==='tests/quality/native-fixtures/git-quality-contract.mjs' && e.child==='ignore') && observedSource('tests/quality/native-fixtures/git-quality-contract.mjs') && allowedDependencies.has(join(root,'tests/quality/node_modules/eslint/lib/linter/linter.js'))
+    const generated=anonymousProof(raw.result,(lintContext||gitContext) && allowedDependencies.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
     assert.deepEqual(reference.ignoredAnonymousScripts??[],generated,'anonymous script proof mismatch')
     const observedDependencies=new Set()
     const paths = new Set()

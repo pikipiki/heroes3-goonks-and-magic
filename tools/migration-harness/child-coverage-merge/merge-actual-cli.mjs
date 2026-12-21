@@ -89,7 +89,9 @@ export function buildManifest(root,unitPath,captureRoot,targetPaths) {
         check(!ignoredDependencyFiles.has(file),'duplicate dependency script')
         ignoredDependencyFiles.set(file,{path:file,sha256:sha(file)})
       }
-      const generated=anonymousProof(data.result, observedTargets.includes('tests/quality/check-staged-lint.mjs') && [...copied.values()].includes('tests/quality/eslint.config.mjs') && ignoredDependencyFiles.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
+      const lintContext=observedTargets.includes('tests/quality/check-staged-lint.mjs') && [...copied.values()].includes('tests/quality/eslint.config.mjs')
+      const gitContext=observedTargets.includes('tests/quality/git-quality.mjs') && data.result.some(script=>copied.get(script.url)==='tests/quality/native-fixtures/git-quality-contract.mjs') && sourceMap.get('tests/quality/native-fixtures/git-quality-contract.mjs')?.child==='ignore' && ignoredDependencyFiles.has(join(root,'tests/quality/node_modules/eslint/lib/linter/linter.js'))
+      const generated=anonymousProof(data.result, (lintContext||gitContext) && ignoredDependencyFiles.has(join(root,'tests/quality/node_modules/ajv/lib/compile/index.js')))
       primary.push({path:rawPath,sha256:rawHash,copyMap:{path:mapPath,sha256:sha(mapPath)},ignoredDependencyFiles:[...ignoredDependencyFiles.values()],...(generated.length?{ignoredAnonymousScripts:generated}:{})})
     }
   }

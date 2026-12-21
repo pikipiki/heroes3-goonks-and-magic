@@ -133,3 +133,5 @@ La CI 50777402187 est rouge sur trois cartes vides et deux branches CSS. Trois m
 ### Candidat 304 : Git/ESLint
 
 Lot indépendant générique, candidat source exact déjà qualifié par 50778459068 pour les diagnostics ESLint à intervalles valides. Test dans un dépôt Git temporaire, lecture des vrais diagnostics ESLint, capture enfant liée aux sources et recomposition CLI existante. 304 sélectionnés seulement si CI cumulative verte. La branche 303 reste à qualifier indépendamment ; aucune fusion.
+
+CI 50782113119 : le test fonctionnel Git passe ; la capture de scripts anonymes Ajv est refusée par le garde existant. Correction strictement limitée à une invocation liée au fichier candidat et au fixture exact, aux deux dépendances ESLint/Ajv observées, forme et empreinte de script anonyme inchangées ; aucune contribution des scripts anonymes aux compteurs.
