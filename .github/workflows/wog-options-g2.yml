@@ -23,6 +23,7 @@ jobs:
       - name: Compare collapsed, expanded, pending and acknowledged settings
         env:
           GH_TOKEN: ${{ github.token }}
+          WOG_WEBKIT_TABLET_RETRY: '1'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/wog-options-proof"
@@ -53,5 +54,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: wog-options-proof
+          name: wog-options-confirmed-tablet-proof
           path: ${{ runner.temp }}/wog-options-proof

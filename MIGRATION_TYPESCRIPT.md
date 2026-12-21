@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Dock publié et [cinq fichiers publics vérifiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50907106465) à `7a1d74e8`. Les lots du dernier sort et du calendrier sont sur main à `716e9cb1`, [publication groupée en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50917707743). |
+| Mise à jour | 22 décembre 2026. Dock publié à `7a1d74e8`. Les lots dernier sort et calendrier sont sur main à `716e9cb1`. Le candidat pnpm `16326f10` a passé [le contrôle natif combiné](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50920878058). |
 | Lot en cours | P01 — qualification visuelle des options WoG et de la confirmation native. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
 | Prochaine action | Lier les quatre états du formulaire au catalogue si la comparaison passe. |

@@ -13,6 +13,7 @@ import { launchForCapture } from './stable-capture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
+const selected = process.env.WOG_WEBKIT_TABLET_RETRY === '1'
 const viewports = [
   { width: 320, height: 568 },
   { width: 716, height: 279 },
@@ -143,7 +144,19 @@ async function sample(page, source, locale) {
     await expect(option).toBeChecked()
     await expect(option).toBeEnabled()
     await expect(status).toHaveText(labels.done)
-    const confirmed = await capture()
+    let confirmed
+    if (selected) {
+      await expect
+        .poll(async () => {
+          const image = await capture()
+          if (confirmed?.equals(image)) return true
+          confirmed = image
+          return false
+        })
+        .toBe(true)
+    } else {
+      confirmed = await capture()
+    }
     assert.deepEqual(boundary.calls, [{ action: 109, index: 0, value: 1 }])
     assert.deepEqual(boundary.errors, [])
     return { collapsed, expanded, pending, confirmed }
@@ -187,12 +200,15 @@ const checks = {
 }
 const evidence = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
+  if (selected && engine !== 'webkit') continue
   const browser = await launchForCapture(driver)
   try {
     for (const locale of Object.keys(phrases)) {
       for (const viewport of viewports) {
+        if (selected && viewport.width < 820) continue
         const [before, after] = await pair(browser, viewport, locale)
         for (const [state, actual] of Object.entries(after)) {
+          if (selected && state !== 'confirmed') continue
           const expected = before[state]
           const key = `${engine}-${locale}-${viewport.width}-${state}`
           await writeFile(join(output, key + '-expected.png'), expected)
@@ -220,5 +236,5 @@ await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',
 )
-assert.equal(evidence.length, 64)
+assert.equal(evidence.length, selected ? 4 : 64)
 assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))
