@@ -1,0 +1,66 @@
+name: Reconcile exact cumulative coverage with the town portrait teardown
+on:
+  push:
+    branches: [quality/g1-common-town-portrait-20261222]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRIOR_REVISION: fb7f331877e6706657d8f09404fab3937e70145d
+      TARGET_REVISION: 845ae6a19ff70d45ad21e600c7c0d9d3a8e7ff48
+      TARGET_PATH: web/town-portrait.mjs
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Authenticate both coverage artifacts and bind the single changed source
+        run: |
+          set -euo pipefail
+          git fetch origin "$PRIOR_REVISION" "$TARGET_REVISION" --no-tags --depth=1
+          git diff --exit-code "$PRIOR_REVISION" HEAD -- src web scripts work/vcmi-wasm package.json pnpm-lock.yaml pnpm-workspace.yaml tests/quality/pnpm-lock.yaml tests/quality/pnpm-workspace.yaml work/browser-tests/pnpm-lock.yaml work/browser-tests/pnpm-workspace.yaml docs/typescript-migration/inventory-current.json ":(exclude)$TARGET_PATH"
+          git diff --exit-code "$TARGET_REVISION" HEAD -- "$TARGET_PATH"
+          gh run view 50915429263 -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg rev "$PRIOR_REVISION" '.headSha == $rev and .conclusion == "success" and any(.jobs[]; .databaseId == 157170538180 and .conclusion == "success")'
+          gh run view 50922405379 -R "$GITHUB_REPOSITORY" --json headSha,jobs | jq -e --arg rev "$TARGET_REVISION" '.headSha == $rev and any(.jobs[]; .databaseId == 157194133507 and any(.steps[]; .name == "Verify the portrait and its lifecycle on the changed source" and .conclusion == "success"))'
+          fetch_artifact() {
+            local job="$1" artifact="$2" digest="$3"
+            gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/archive-$artifact.log"
+            grep -Fq "Artifact ID $artifact" "$RUNNER_TEMP/archive-$artifact.log"
+            grep -Fq "SHA256 digest of uploaded artifact zip is $digest" "$RUNNER_TEMP/archive-$artifact.log"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/archive-$artifact.zip"
+            printf '%s  %s
+' "$digest" "$RUNNER_TEMP/archive-$artifact.zip" | sha256sum --check
+          }
+          fetch_artifact 157170538180 17486702412 be261bcd0e6e7455642de27028d92a461dc86521b4e7472abeab5671192bd148
+          fetch_artifact 157194133507 17490901270 2e8afabfa47394983f9a785a7e4e67d8f5d9103ca0844206ea741d2653c0264d
+          result="$RUNNER_TEMP/final-partition-coverage"
+          widget="$RUNNER_TEMP/target-coverage"
+          mkdir "$result" "$widget"
+          unzip -q "$RUNNER_TEMP/archive-17486702412.zip" -d "$result"
+          unzip -q "$RUNNER_TEMP/archive-17490901270.zip" coverage-final.json coverage-summary.json -d "$widget"
+          test "$(cat "$result/qualification-sha.txt")" = "$PRIOR_REVISION"
+          printf '%s  %s
+' 4336b8e55ef288b3fb9511164b12010a5ea4601c9ccad732da6a22ad1091c99a "$result/coverage-final.json" | sha256sum --check
+          printf '%s  %s
+' c671e1eb1756bf298d9c857e855dccdbb8e63a446a3620ceffaba95e3fcf8791 "$widget/coverage-final.json" | sha256sum --check
+      - name: Verify all 330 modules after replacing the one executed map
+        run: |
+          set -euo pipefail
+          python3 tools/migration-harness/overlay-exact-town-coverage.py
+          node tests/quality/verify-coverage.mjs "$RUNNER_TEMP/final-partition-coverage/coverage-summary.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$RUNNER_TEMP/final-partition-coverage/coverage-summary.json" > "$RUNNER_TEMP/final-partition-coverage/scope-reconciliation.json"
+          jq -e '.ok and .coverageReportChecked' "$RUNNER_TEMP/final-partition-coverage/scope-reconciliation.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage
+          if-no-files-found: error
