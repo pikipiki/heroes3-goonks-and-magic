@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -19,30 +20,25 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/quality --ignore-scripts
       - run: node scripts/build-ui.mjs
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
-      - name: Verify the exact widget contract
+      - name: Verify the exact staged production change
         run: |
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom tests/quality/ui-widgets.dom.test.mjs
-      - name: Compare last spell before and after the spellbook cycle
-        env:
-          GH_TOKEN: ${{ github.token }}
+          set -euo pipefail
+          git diff --exit-code c9f19710ae4ad21b244cbed9f751ad01922fcb6c HEAD -- web tests
+          node scripts/install-ui-hook.mjs
+          git reset --soft 1e4a466270652383cfbfe444120d6828c8a6d1bf
+          trap 'git reset --soft "$GITHUB_SHA"' EXIT
+          git restore --staged .github/workflows/native-last-spell-teardown.yml work/browser-tests/last-spell-teardown-compare.mjs
+          git diff --cached --check
+          "$(git rev-parse --git-path hooks)/pre-commit"
+      - name: Measure all four coverage criteria on the changed widget
+        if: always()
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/last-spell-proof"
-          reference="$RUNNER_TEMP/last-spell-reference"
-          mkdir "$proof" "$reference"
-          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
-          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
-          git fetch origin "$revision" --no-tags --depth=1
-          git archive "$revision" package.json package-lock.json scripts/build-ui.mjs src web | tar -xf - -C "$reference"
-          (
-            cd "$reference"
-            npm ci --ignore-scripts
-            node scripts/build-ui.mjs
-          )
-          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
-          sha256sum web/ui/battle-last-spell.mjs web/ui/battle-last-spell.css > "$proof/sources.sha256"
-          node work/browser-tests/last-spell-teardown-compare.mjs "$GITHUB_WORKSPACE" "$reference" "$proof"
+          mkdir "$proof"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-widgets.dom.test.mjs --coverage.enabled --coverage.include=web/ui/battle-last-spell.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
+          jq -e 'to_entries | map(select(.key|endswith("/web/ui/battle-last-spell.mjs"))) | length==1 and all(.[0].value[]; .covered == .total and .total > 0)' "$proof/coverage-summary.json"
+          sha256sum web/ui/battle-last-spell.mjs web/ui/battle-last-spell.css tests/quality/ui-widgets.dom.test.mjs > "$proof/sources.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
