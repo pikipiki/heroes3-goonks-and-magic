@@ -46,7 +46,6 @@ async function prepare(page, source, locale, deleted, calls) {
   await silenceTestAudio(page)
   await page.addInitScript(language => {
     localStorage.setItem('heroes-goonk.language', language)
-    document.documentElement.lang = language
   }, locale)
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
