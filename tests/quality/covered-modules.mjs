@@ -320,6 +320,7 @@ export const coveredModules = [
   'web/hill-fort-bridge.mjs',
   'work/browser-tests/screen-dependency-recorder.mjs',
   'tests/quality/compare-storybook.mjs',
+  'tests/quality/compare-temporary-boot.mjs',
   'tests/quality/visual/runner.mjs',
   'tests/quality/lint.mjs',
 ]
