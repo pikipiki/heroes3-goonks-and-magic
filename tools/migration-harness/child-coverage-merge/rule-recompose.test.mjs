@@ -209,3 +209,55 @@ test('valid CLI global recomposition preserves exact previous report', () => {
   assert.equal(result.gateEligible, false)
   assert.deepEqual(readJson(join(destination, 'coverage-final.json')), globalOriginal)
 })
+
+// Uses exact existing synthetic global CLI output; independently verifies the
+// complete six-argument bind path without touching product files.
+test('valid CLI bind authenticates upstream global proof', () => {
+  const destination = join(work, 'cli-bound-global')
+  mkdirSync(destination)
+  for (const name of ['coverage-final.json', 'coverage-summary.json', 'lcov.info',
+    'unqualified-files.json', 'qualification-sha.txt', 'recomposition-proof.json']) {
+    copyFileSync(join(globalDirectory, name), join(destination, name))
+  }
+  const result = invokeGenericCli('rule-recompose.mjs', ['bind', root, beforeGlobal,
+    join(destination, 'coverage-final.json'), join(destination, 'qualification-sha.txt'),
+    join(destination, 'source-binding.json'), join(destination, 'recomposition-proof.json')])
+  assert.deepEqual(result, readJson(join(destination, 'source-binding.json')))
+  assert.deepEqual(result, readJson(join(globalDirectory, 'source-binding.json')))
+})
+
+// Empty non-target coverage is a deliberately incomplete synthetic input,
+// not evidence of real source coverage. Both reducers must retain and disclose it.
+test('empty non-target coverage stays disclosed in both recompositions', async () => {
+  const full = readJson(fullPath)
+  const path = join(root, other)
+  const empty = { ...full[path], statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} }
+  full[path] = empty
+  const report = join(work, 'disclosure-full.json')
+  writeJson(report, full)
+  const subsetDir = join(work, 'disclosure-subset')
+  const subset = prepareSubset(root, report, subsetDir, CLI_TARGETS)
+  const manifest = { root, unit: { path: subset.subsetPath, sha256: subset.subsetSha256 },
+    sources: CLI_TARGETS.map(path => ({ path, sha256: hashFile(join(root, path)), unit: true, child: 'merge' })),
+    children: allChildren.slice(0, 2) }
+  const merged = join(work, 'disclosure-merged')
+  writeJson(`${merged}.manifest.json`, manifest)
+  emitReports(await mergeChildCoverage(manifest), merged)
+  const global = join(work, 'disclosure-global')
+  const proof = await recompose(report, join(subsetDir, 'subset-proof.json'), merged, global)
+  assert.equal(proof.gateEligible, false)
+  assert.deepEqual(readJson(join(global, 'coverage-final.json'))[path], empty)
+  const disclosure = readJson(join(global, 'unqualified-files.json'))
+  assert.ok(disclosure.uninstrumentedFiles.includes(path))
+  assert.equal(disclosure.gateEligible, false)
+  writeFileSync(join(global, 'qualification-sha.txt'), `${sha}\n`)
+  bindReport(root, beforeGlobal, join(global, 'coverage-final.json'), join(global, 'qualification-sha.txt'),
+    join(global, 'source-binding.json'), join(global, 'recomposition-proof.json'))
+  const dest = join(work, 'disclosure-rules')
+  const result = recomposeRules(root, global, ruleDirectory, dest)
+  assert.equal(result.gateEligible, false)
+  assert.deepEqual(readJson(join(dest, 'coverage-final.json'))[path], empty)
+  const ruleDisclosure = readJson(join(dest, 'unqualified-files.json'))
+  assert.ok(ruleDisclosure.uninstrumentedFiles.includes(path))
+  assert.equal(ruleDisclosure.gateEligible, false)
+})
