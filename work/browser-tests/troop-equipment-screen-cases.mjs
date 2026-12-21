@@ -60,14 +60,21 @@ export const troopEquipmentScreenCases = [
 
 export async function assertTroopEquipmentScreen(page, screen, language) {
   const french = language === 'fr'
-  const hero = page.getByRole('region', { name: 'Hero equipment', exact: true })
+  const sections = page.getByRole('combobox', {
+    name: french ? 'Rubrique de la fiche du héros' : 'Hero sheet section',
+    exact: true,
+  })
+  const army = french ? /^Armée/ : /^Army/
+  if ((await sections.isVisible()) && !army.test(await sections.innerText())) {
+    await sections.press('Enter')
+    await page.getByRole('option', { name: army }).press('Enter')
+  }
   const itemName = french ? 'Objets de troupe' : 'Troop items'
-  const open = hero
+  const open = page
     .getByRole('button', { name: itemName, exact: true })
     .or(page.getByRole('menuitem', { name: itemName, exact: true }))
-  const overflow = hero.getByRole('button', {
-    name: french ? 'Autres actions' : 'More actions',
-    exact: true,
+  const overflow = page.getByRole('button', {
+    name: french ? /^(Autres actions|Plus)$/ : /^(More actions|More)$/,
   })
   await open.or(overflow).first().waitFor({ state: 'visible' })
   if (!(await open.isVisible())) await overflow.press('Enter')
