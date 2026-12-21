@@ -1,0 +1,43 @@
+name: Isolated cross-repository proof reader and native writer
+on:
+  push:
+    branches: [quality/private-proof-reader-20261221]
+permissions:
+  contents: read
+concurrency:
+  group: private-proof-reader-20261221
+  cancel-in-progress: false
+jobs:
+  verify-private-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/migration-harness/private-proof-reader
+      - name: Authenticate immutable private CI receipt without exposing it
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_PROOF_READ_TOKEN }}
+          PRIVATE_PROOF_READ_PIN: ${{ secrets.PRIVATE_PROOF_READ_PIN }}
+        run: python3 tools/migration-harness/private-proof-reader/verify.py
+  native-writer-canary:
+    needs: verify-private-proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish only a public, constant, isolated canary marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYCODE'
+          import base64,json,subprocess
+          repo='pikipiki/heroes3-goonks-and-magic'; branch='quality/private-proof-reader-canary-20261221'; base='06b8dd7d00808bb2d989f7f06b834f7fb89b0de5'
+          q='mutation($input:CreateCommitOnBranchInput!){createCommitOnBranch(input:$input){commit{oid}}}'
+          p={'branch':{'repositoryNameWithOwner':repo,'branchName':branch},'expectedHeadOid':base,'message':{'headline':'Verify isolated native-token publication canary'},'fileChanges':{'additions':[{'path':'docs/typescript-migration/publication-canary.txt','contents':base64.b64encode(b'Isolated infrastructure canary. No release authorization.\n').decode()}]}}
+          r=json.loads(subprocess.check_output(['gh','api','graphql','--input','-'],input=json.dumps({'query':q,'variables':{'input':p}}).encode()))
+          assert r.get('data',{}).get('createCommitOnBranch',{}).get('commit',{}).get('oid'), 'Canary CAS failed'
+          print('Isolated marker written using native token; no release.')
+          PYCODE

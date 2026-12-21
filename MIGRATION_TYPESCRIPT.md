@@ -116,3 +116,6 @@ Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sa
 ## Isolated native publication transport qualification
 
 See [qualification scope](docs/typescript-migration/lots/PUBLICATION-NATIVE-TOKEN-2026-12-21.md). A synthetic marker qualifies native job-token CAS and read-only handoff, not production publication or quality-gate closure. No hosting or default-branch change.
+
+
+Infrastructure-only [credential verification](docs/typescript-migration/lots/PRIVATE-PROOF-CANARY-2026-12-21.md). No migration gate closure.
