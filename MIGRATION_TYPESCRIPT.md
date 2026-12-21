@@ -12,7 +12,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | Qualifier les quatre nouveaux outils génériques sur la base pnpm 299. P02 bloquée ; aucun passage de porte anticipé. |
-| Dernier relais | [Candidat cumulatif G1 303](docs/typescript-migration/lots/G1-cumulative-303-2026-12-21.md) |
+| Dernier relais | [Generic QA 305 isolated](docs/typescript-migration/lots/G1-generic-305-isolated-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | [CI cumulative G1 299](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50697259615) réussie sur `8df9c42b05699e68efdbbd6e349ffa6a126ae618` ; 296 sur 327 sources à preuve coverage requise, plus 3 supplémentaires. Candidat pnpm/G1 intégré à requalifier. G1 demeure ouverte. |
@@ -135,3 +135,7 @@ La CI 50777402187 est rouge sur trois cartes vides et deux branches CSS. Trois m
 Lot indépendant générique, candidat source exact déjà qualifié par 50778459068 pour les diagnostics ESLint à intervalles valides. Test dans un dépôt Git temporaire, lecture des vrais diagnostics ESLint, capture enfant liée aux sources et recomposition CLI existante. 304 sélectionnés seulement si CI cumulative verte. La branche 303 reste à qualifier indépendamment ; aucune fusion.
 
 CI 50782113119 : le test fonctionnel Git passe ; la capture de scripts anonymes Ajv est refusée par le garde existant. Correction strictement limitée à une invocation liée au fichier candidat et au fixture exact, aux deux dépendances ESLint/Ajv observées, forme et empreinte de script anonyme inchangées ; aucune contribution des scripts anonymes aux compteurs.
+
+### 305 propositions DeepSeek — qualification isolée
+
+Deux générations terminées 50783167258, aucun retry. La proposition AST est corrigée pour supprimer la lecture du fichier source et couvrir le contrat de déduplication du visiteur AST ; Storybook est soumise au test réel et à la mesure native. Aucun changement produit.

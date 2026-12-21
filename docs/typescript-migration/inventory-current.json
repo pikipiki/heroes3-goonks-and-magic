@@ -905,6 +905,11 @@
     "owner": "quality",
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending"
   },
+  "tests/quality/import-guard-ast-v2-calibrated.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
   "tests/quality/import-guard-cli.test.mjs": {
     "role": "active_test",
     "owner": "quality",
@@ -1405,6 +1410,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics"
+  },
+  "tests/quality/native-fixtures/storybook-config-native.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
   },
   "tests/quality/no-fixed-test-wait.mjs": {
     "role": "active_tool",
@@ -2441,6 +2451,11 @@
     "owner": "test-fixtures",
     "evidence": "tests/quality/vitest.config.mjs:44 (import); classification evidence, execution proof separate"
   },
+  "tests/quality/vitest-storybook-v2-calibrated.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
+  },
   "tests/quality/vitest-unit-transport.mjs": {
     "role": "active_test",
     "owner": "test-fixtures",
@@ -2593,6 +2608,11 @@
     "role": "active_test",
     "owner": "migration",
     "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes"
   },
   "web/advanced-classes-details.mjs": {
     "role": "active_source",

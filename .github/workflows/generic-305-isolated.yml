@@ -1,0 +1,70 @@
+name: Generic 305 reviewed drafts isolated qualification
+on:
+  push:
+    branches: [quality/generic-305-isolated-20261221]
+permissions:
+  contents: read
+jobs:
+  ast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Real compiler AST coverage and regression
+        run: |
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/import-guard-ast-v2-calibrated.test.mjs tests/quality/import-guard*.test.mjs --coverage.enabled --coverage.include=tools/migration-harness/import-guard-ast.mjs --coverage.reporter=json-summary --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/ast-coverage"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-ast-coverage
+          path: ${{ runner.temp }}/ast-coverage/**
+  storybook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Real Storybook config contract and native source coverage
+        run: |
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/vitest-storybook-v2-calibrated.test.mjs
+          tests/quality/node_modules/.bin/c8 --all --exclude='**/node_modules/**' --include=tests/quality/vitest.storybook.config.mjs --reporter=json-summary --reporter=json --reports-dir="$RUNNER_TEMP/storybook-coverage" node tests/quality/native-fixtures/storybook-config-native.mjs
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const [r,p]=process.argv.slice(1);const s=JSON.parse(readFileSync(r,"utf8"))[p];for(const k of ["lines","statements","functions","branches"]) if((k==="lines"||k==="statements")&&!s[k].total||s[k].covered!==s[k].total||s[k].pct!==100) throw Error(`Incomplete ${k}`)' "$RUNNER_TEMP/storybook-coverage/coverage-summary.json" "$GITHUB_WORKSPACE/tests/quality/vitest.storybook.config.mjs"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolated-storybook-coverage
+          path: ${{ runner.temp }}/storybook-coverage/**
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Install only required browser engines on runner
+        run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Real browser regression on original generic fixture
+        run: |
+          scratch="$RUNNER_TEMP/browser-smoke"
+          mkdir "$scratch"
+          cp tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          node "$scratch/storybook-browser-smoke.mjs"
