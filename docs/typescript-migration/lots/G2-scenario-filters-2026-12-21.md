@@ -1,0 +1,3 @@
+# États visuels des filtres de scénario
+
+Le contrat monte le vrai filtre du catalogue sur deux cartes fictives. Il compare le filtre fermé, la sélection de taille, la recherche vide et la remise à zéro avec retour du focus. La comparaison part de la dernière publication Pages. Le témoin vise le filtre réel et son contrôle MUI dans ce montage ciblé. Il reste à rattacher les scénarios d’intégration hébergée du catalogue.
