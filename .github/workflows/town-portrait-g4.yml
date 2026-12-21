@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts
       - run: npm ci --prefix tests/quality --ignore-scripts
+      - run: node scripts/build-ui.mjs
       - name: Verify the portrait and its lifecycle on the changed source
         run: |
           set -euo pipefail
