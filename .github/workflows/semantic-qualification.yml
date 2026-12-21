@@ -1,0 +1,91 @@
+name: "Automatic generic semantic qualification and isolated integration"
+on:
+  push:
+    branches: [quality/semantic-qualification-20261221]
+permissions:
+  contents: read
+concurrency:
+  group: semantic-qualification-20261221
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_semantic_gate.py
+        working-directory: tools/migration-harness
+  predecessor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Observe completion of independent pnpm cumulative CI
+        run: gh run watch 50698868470 --repo pikipiki/heroes3-goonks-and-magic --exit-status --interval 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 tools/migration-harness/semantic_remote.py predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+  qualify:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Lint, oracle tests and native source-bound evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/semantic-evidence"
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/semantic-native"
+          files=(tests/quality/*-oracle-qualified.test.mjs)
+          test "${#files[@]}" -eq 4
+          node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 "${files[@]}" tests/quality/semantic-measure.mjs
+          node tests/quality/node_modules/prettier/bin/prettier.cjs --config prettier.config.mjs --check "${files[@]}" tests/quality/semantic-measure.mjs
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=2 "${files[@]}" --coverage.enabled=false --reporter=json --outputFile="$RUNNER_TEMP/semantic-evidence/vitest.json"
+          node tests/quality/semantic-measure.mjs "$GOONK_CLI_V8_DIR" "$RUNNER_TEMP/semantic-evidence"
+          python3 tools/migration-harness/semantic_remote.py prove "$RUNNER_TEMP/semantic-evidence"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: semantic-native-and-functional-proof
+          path: |
+            ${{ runner.temp }}/semantic-evidence/
+          if-no-files-found: warn
+  integrate:
+    needs: [contracts, predecessor, qualify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: semantic-native-and-functional-proof
+          path: ${{ runner.temp }}/semantic-evidence
+      - name: Independently reverify qualification and create isolated branch
+        run: python3 tools/migration-harness/semantic_remote.py promote "$RUNNER_TEMP/semantic-evidence"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,56 @@
+{
+  "base": "7309a328e7770d71126f3f8b493fdbe76e589de2",
+  "predecessor_run": 50698868470,
+  "provider_run": 50699588200,
+  "promotion_branch": "quality/qualified-semantic-20261221",
+  "lots": [
+    {
+      "lot": "git-diff-oracle",
+      "test": "tests/quality/git-diff-oracle-qualified.test.mjs",
+      "test_sha256": "57fe66a128749584accdc73ef96cd501b7a6569490136c1422a1098dd7eb92d5",
+      "source": "tests/quality/git-quality.mjs",
+      "source_sha256": "ddc3246a45461fd1276c7f00d38c607af4acec6c6d08b1040a189df96597ee98",
+      "raw_sha256": "7ab7494f25f1e1c3f1b48208b2899dc484beaba52ba477ff66a6a7d99859ea94",
+      "test_count": 1,
+      "repair": "Correct fixture import path and exact changed-line oracle; assert empty input does not lint.",
+      "provider_source_sha256": "ddc3246a45461fd1276c7f00d38c607af4acec6c6d08b1040a189df96597ee98"
+    },
+    {
+      "lot": "git-native-oracle",
+      "test": "tests/quality/git-native-oracle-qualified.test.mjs",
+      "test_sha256": "f304b5a0a180bfedd865f8095ce91bdc4e35be6db36ce22f67fdf5cde4caa637",
+      "source": "tests/quality/git-quality.mjs",
+      "source_sha256": "ddc3246a45461fd1276c7f00d38c607af4acec6c6d08b1040a189df96597ee98",
+      "raw_sha256": "0f466b8a1185c7ae1f63b8e7c865dd852bc90159f73265d0ece2edd2f70c32a0",
+      "test_count": 2,
+      "repair": "Pass staged boolean explicitly; expect empty on mixed source changes; validate subprocess status.",
+      "provider_source_sha256": "ddc3246a45461fd1276c7f00d38c607af4acec6c6d08b1040a189df96597ee98"
+    },
+    {
+      "lot": "visual-explain-oracle",
+      "test": "tests/quality/visual-explain-oracle-qualified.test.mjs",
+      "test_sha256": "79349b2b94dac5ec8d43e825624eaad616bc5182ee523dd437aee8cd76c38112",
+      "source": "tests/quality/visual-queue.mjs",
+      "source_sha256": "be7d75b2910e38ea22fb603d11b9c4a0f554d15517a92b87a7b2a30b4761f35c",
+      "raw_sha256": "fbf4ef37e5057db7fe17d1da7218f0d810995eef9c93098b7eb09e1041df9fa3",
+      "test_count": 1,
+      "repair": "Use checkout source with complete dependencies and absolute run path; add baselineDir; assert missing/unknown contract.",
+      "provider_source_sha256": "be7d75b2910e38ea22fb603d11b9c4a0f554d15517a92b87a7b2a30b4761f35c"
+    },
+    {
+      "lot": "ci-execution-oracle",
+      "test": "tests/quality/ci-execution-oracle-qualified.test.mjs",
+      "test_sha256": "9caa130911e10e852d407e16c92645387ac951f719c0295ce8b2d70f419a8de6",
+      "source": "tests/quality/ci-local.mjs",
+      "source_sha256": "d5ce58f294a7325ef63102c159d95584b8044a5bb87f377e0f278f2d6ff6f2a8",
+      "raw_sha256": "6a68e203d6bf87e7c79fa9264500d2dc90ef9ae6c3f69699486c99d20ee2fc30",
+      "test_count": 2,
+      "repair": "Copy real CLI and use fixed original synthetic workflow; verify stop and keep-going output. Requalified against pnpm variant; separate list-only test for exact pnpm install skip.",
+      "provider_source_sha256": "98b719bb0f5e33e99dbc02b0ab43ec630f5081e243bdde9cbb89c4b44006bbe3"
+    }
+  ],
+  "helper_sha256": "fff30afa1e16b819d8fc6f9c74e36c6c6948160927a6e0da4ad2fc64a2578c25",
+  "paid_claims_remaining": 0,
+  "provider_helper_sha256": "58e4b6c787ea80ad079615cc454fde6384f9ca578a6a0e9d53bcaf9a6511ea00",
+  "base_reconciliation": "pnpm changes only local install filtering; fixture now uses source-map.json and GOONK_CLI_V8_DIR; exact diff reviewed and oracle expanded."
+}
