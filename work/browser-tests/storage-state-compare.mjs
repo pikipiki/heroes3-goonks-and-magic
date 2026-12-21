@@ -78,7 +78,13 @@ async function sample(page, source, locale) {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   await prepare(page, source, locale, promise, calls)
-  const capture = () => page.screenshot({ animations: 'disabled', caret: 'hide' })
+  const capture = async () => {
+    await page.getByText('localhost', { exact: true }).click()
+    await page.waitForFunction(() => document.getAnimations().every(animation =>
+      animation.playState !== 'running' || animation.effect?.getTiming().iterations === Infinity
+    ))
+    return page.screenshot({ animations: 'disabled', caret: 'hide' })
+  }
   const help = page.getByRole('button', { name: language.help })
   const clear = page.getByRole('button', { name: language.clear })
   const confirm = page.getByRole('button', { name: language.confirm })

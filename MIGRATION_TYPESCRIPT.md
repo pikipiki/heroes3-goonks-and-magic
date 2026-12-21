@@ -333,3 +333,5 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 **Successeur DeepSeek** : [50822699003](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50822699003) lancé sur une cible nouvelle liée au dernier diagnostic authentifié ; effort High/8192, aucun retry identique. Rapprochement de carte Vitest absente à preuve native du même run protégé par quatre nouveaux contrats (233 verts). Raccord 307 non encore qualifié. Aucun passage à la conversion de production.
 
 Le scénario du stockage utilisait à tort un élément HTML encore absent au chargement. Le script initialise uniquement la langue de session.
+
+Le test de comportement passe sur toutes les dimensions. Les pixels différents sont ceux de l’animation de pression MUI. Le témoin confirme le focus au clavier avant la capture, transfère le focus au texte statique et attend la fin observable des animations finies. Aucun masque ni seuil supplémentaire.

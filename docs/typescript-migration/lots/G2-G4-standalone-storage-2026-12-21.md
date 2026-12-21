@@ -5,3 +5,5 @@ La page et le code de maintenance réels sont comparés à la dernière référe
 La première exécution a été arrêtée avant les tests. La branche est basée sur main et utilise les deux fichiers de verrouillage npm de cette base. La relance installe les dépendances avec npm ci.
 
 Le scénario du stockage utilisait à tort un élément HTML encore absent au chargement. Le script initialise uniquement la langue de session.
+
+Le test de comportement passe sur toutes les dimensions. Les pixels différents sont ceux de l’animation de pression MUI. Le témoin confirme le focus au clavier avant la capture, transfère le focus au texte statique et attend la fin observable des animations finies. Aucun masque ni seuil supplémentaire.
