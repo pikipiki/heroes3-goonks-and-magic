@@ -65,7 +65,7 @@ async function verify(runDir) {
     capture('baseline', 'reference', 'reference', ['same.png', 'changed.png']),
     capture('variant', 'candidate', 'candidate', ['same.png', 'changed.png', 'unbound.png']),
     capture('missing', 'candidate', 'missing', ['absent.png']),
-    command('record', 'process.stdout.write(process.env.FIXTURE_VALUE)', { env: { FIXTURE_VALUE: 'contract' }, cwd: directory, timeoutMs: 0, comparison }),
+    command('record', 'process.stdout.write(process.env.FIXTURE_VALUE)', { attempts: undefined, env: { FIXTURE_VALUE: 'contract' }, cwd: directory, timeoutMs: 0, comparison }),
     command('interrupted', 'process.exitCode = 0', { status: 'running' }),
     command('bad-report', 'process.exitCode = 0', { comparison: malformed }),
     command('deadline', "require('node:fs').watch('.')", { timeoutMs: 500 }),
@@ -99,6 +99,10 @@ try {
   assert.equal(classifyFailure('Timeout 500ms exceeded'), 'délai-dépassé')
   setup()
   await verify(join(directory, 'run'))
+  const empty = join(directory, 'empty')
+  writeQueue(empty, { context: { root: directory, baselineDir, matrixRunner }, jobs: [] })
+  assert.deepEqual((await runQueue(empty)).jobs, [])
+
 } finally {
   rmSync(directory, { recursive: true, force: true })
 }
