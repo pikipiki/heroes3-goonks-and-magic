@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 3
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -24,8 +24,8 @@ jobs:
           set -euo pipefail
           proof="$RUNNER_TEMP/town-portrait-unit"
           mkdir "$proof"
-          sha256sum web/town-portrait.mjs tests/quality/town-portrait-fixtures.mjs tests/quality/town-portrait-paint.dom.test.mjs > "$proof/sources.sha256"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/town-portrait-paint.dom.test.mjs tests/quality/town-portrait-layout.dom.test.mjs tests/quality/mobile-town-portrait-receipt.dom.test.mjs --coverage.enabled --coverage.include=web/town-portrait.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
+          sha256sum web/town-portrait.mjs tests/quality/town-portrait-fixtures.mjs tests/quality/town-portrait-paint.dom.test.mjs tests/quality/town-portrait-lifecycle.dom.test.mjs > "$proof/sources.sha256"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/town-portrait-paint.dom.test.mjs tests/quality/town-portrait-layout.dom.test.mjs tests/quality/town-portrait-lifecycle.dom.test.mjs tests/quality/mobile-town-portrait-receipt.dom.test.mjs --coverage.enabled --coverage.include=web/town-portrait.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
       - name: Verify ratchet, hook and formatting on the complete patch
         run: |
           set -euo pipefail

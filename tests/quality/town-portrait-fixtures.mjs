@@ -61,6 +61,7 @@ export function mountPortrait(
   const root = document.createElement('div')
   root.innerHTML = '<div class="mobile-play"></div>'
   const scene = document.createElement('canvas')
+  scene.setAttribute('aria-label', 'Town canvas')
   root.append(scene)
   document.body.append(root)
   const command = vi.fn()
