@@ -1,0 +1,56 @@
+name: Qualify Hill Fort on the packaged native engine
+on:
+  push:
+    branches: [quality/native-hill-fort-wasm-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      PORT: '8767'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+      ISOLATION_HEADERS: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Verify the approved engine inputs and build the package
+        run: |
+          set -euo pipefail
+          node scripts/verify-web-inputs.mjs
+          node scripts/prepare-web.mjs
+          node scripts/build-ui.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Verify the exact packaged engine in two browsers
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/native-hill-fort-proof"
+          mkdir "$proof"
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/engine-build.json"
+          cmp "$proof/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
+          for variant in chromium:fr webkit:en; do
+            export BROWSER="${variant%:*}" UI_LANGUAGE="${variant#*:}"
+            export UI_CAPTURE_DIR="$proof/$BROWSER"
+            mkdir "$UI_CAPTURE_DIR"
+            node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/$BROWSER.log"
+            test "$(find "$UI_CAPTURE_DIR" -type f -name '*.png' | wc -l)" -eq 3
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-hill-fort-packaged-proof
+          path: ${{ runner.temp }}/native-hill-fort-proof
