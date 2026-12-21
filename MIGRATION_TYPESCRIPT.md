@@ -335,3 +335,5 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 La première comparaison s’arrêtait avant les captures. La page emploie la classe goonk-mobile du shell qui rend le panneau visible et le balisage de la sélection de carte.
 
 Le montage voit bien l’option XL, mais le panneau sous-jacent intercepte le pointeur à 320 pixels. Le contrat de navigation clavier sélectionne cette option et mesure la recherche et la remise à zéro. Le cas du pointeur reste à vérifier dans le catalogue assemblé.
+
+Le montage précédent ouvrait le dialogue natif sans son adaptateur de modalité MUI. Le test ouvre maintenant le sélecteur par sa fabrique de lobby réelle, qui garde l’API native et laisse MUI gérer la pile, le pointeur et le focus.

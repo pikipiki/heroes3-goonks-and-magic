@@ -31,28 +31,24 @@ function fixture(locale, names) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
     <link rel="stylesheet" href="/web/lobby-choices.css"><link rel="stylesheet" href="/web/material-select.css">
-    <main id="mobile-app"><dialog class="lobby-picker" data-kind="map" aria-labelledby="picker-title">
-      <header><h2 id="picker-title">${names.title}</h2></header>
-      <section class="lobby-picker-content">
-        <label class="lobby-picker-search">${names.search}<input type="search"></label>
-        <div class="lobby-picker-grid">
-          <article aria-label="${names.island}"><span class="lobby-choice-name">${names.island}</span></article>
-          <article aria-label="${names.desert}"><span class="lobby-choice-name">${names.desert}</span></article>
-        </div>
-      </section>
-    </dialog></main>
+    <main id="mobile-app">
+      <label>${names.search}<select id="mobile-map-select">
+        <option value="1">${names.island}</option><option value="2">${names.desert}</option>
+      </select></label>
+    </main>
     <script type="module">
       import { setLanguage } from '/web/i18n.mjs'
-      import { mountScenarioFilters } from '/web/scenario-filters.mjs'
+      import { createLobbyChoices } from '/web/lobby-choices.mjs'
       setLanguage(${JSON.stringify(locale)})
-      const dialog = document.querySelector('dialog')
-      const [island, desert] = dialog.querySelectorAll('article')
-      const filters = mountScenarioFilters(dialog)
-      filters.update([
-        { row: island, map: { width: 36, height: 36, players: 2, humanCounts: [1, 2], castleChoices: 1 } },
-        { row: desert, map: { width: 144, height: 144, players: 4, humanCounts: [1, 2], castleChoices: 0 } },
-      ], { french: ${locale === 'fr'} })
-      dialog.showModal()
+      const state = {
+        mode: 'lobby',
+        maps: [
+          { index: 1, width: 36, height: 36, players: 2, humanSeats: 2, castleChoice: true },
+          { index: 2, width: 144, height: 144, players: 4, humanSeats: 2, castleChoice: false },
+        ],
+      }
+      const menu = document.getElementById('mobile-app')
+      createLobbyChoices({ menu, getState: () => state }).update(state)
     </script>`
 }
 
@@ -79,14 +75,15 @@ async function sample(page, source, locale, names) {
   })
   await page.goto(origin + '/fixture')
   assert.deepEqual(pageErrors, [])
-  const dialog = page.getByRole('dialog', { name: names.title })
+  await page.getByRole('button', { name: new RegExp(names.island) }).click()
+  const dialog = page.getByRole('dialog', { name: /adventure map|carte d.aventure/i })
   const filters = dialog.getByRole('button', { name: new RegExp(`^${names.filters}`) })
   const status = dialog.getByRole('status')
-  const search = dialog.getByRole('searchbox', { name: names.search })
+  const search = dialog.getByRole('searchbox')
   const size = dialog.getByRole('combobox', { name: names.size })
   const reset = dialog.getByRole('button', { name: names.reset, includeHidden: true })
-  const desert = dialog.getByRole('article', { name: names.desert })
-  const island = dialog.getByRole('article', { name: names.island })
+  const desert = dialog.getByRole('button', { name: new RegExp(names.desert) })
+  const island = dialog.getByRole('button', { name: new RegExp(names.island) })
   const capture = () => page.screenshot({ animations: 'disabled', caret: 'hide' })
 
   await expect(status).toHaveText(names.both)
@@ -99,9 +96,7 @@ async function sample(page, source, locale, names) {
   await size.press('ArrowDown')
   const options = page.getByRole('listbox')
   await expect(options).toBeVisible()
-  await expect(options.getByRole('option', { name: 'XL', exact: true })).toBeVisible()
-  await page.keyboard.press('End')
-  await page.keyboard.press('Enter')
+  await options.getByRole('option', { name: 'XL', exact: true }).click()
   await expect(options).toHaveCount(0)
   await expect(status).toHaveText(names.one)
   await expect(island).toBeHidden()
