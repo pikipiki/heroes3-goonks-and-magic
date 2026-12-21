@@ -1,0 +1,69 @@
+{
+  "initial": {
+    "run": 50915429263,
+    "revision": "fb7f331877e6706657d8f09404fab3937e70145d",
+    "job": 157170538180,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Reconcile changed source and verify the full registry",
+    "step_status": "success",
+    "artifact": 17486702412,
+    "sha256": "be261bcd0e6e7455642de27028d92a461dc86521b4e7472abeab5671192bd148",
+    "report_sha256": "4336b8e55ef288b3fb9511164b12010a5ea4601c9ccad732da6a22ad1091c99a"
+  },
+  "sources": {
+    "tests/quality/visual/css-impact.mjs": {
+      "run": 50925203876,
+      "revision": "214a7cfa1f5cfdcad960845c4dcec31ea45e91fc",
+      "job": 157203522539,
+      "job_name": "visual-tools",
+      "job_status": "failure",
+      "step": "Measure exact visual report and CSS dependency source",
+      "step_status": "failure",
+      "artifact": 17491267111,
+      "sha256": "245a735eac586895c3eb944e137b394291e2ef972eb13f9ac07dc1f3715f1119",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "tests/quality/visual/report.mjs": {
+      "run": 50926246070,
+      "revision": "d5f2d58839e7cd0db286432794cc7b079d4db6cc",
+      "job": 157206999400,
+      "job_name": "report-tool",
+      "job_status": "success",
+      "step": "Measure the report tool with its original behavioral and rendering contracts",
+      "step_status": "success",
+      "artifact": 17491203034,
+      "sha256": "d3b32d3e4c59e5936038a90f56005b578d30aae2f0d39badcb759e4b2e6dade6",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "tests/quality/git-quality.mjs": {
+      "run": 50925808719,
+      "revision": "c891acfd06648c4b67aa9222503a18fb717e6f02",
+      "job": 157205549027,
+      "job_name": "git-tool",
+      "job_status": "success",
+      "step": "Prove exact Git quality native child map matches isolated Vitest instrumentation",
+      "step_status": "success",
+      "artifact": 17491327782,
+      "sha256": "438877a38f3e5b6a8b1165f566811df5108800fa35daa2c448fbe58cc6a55462",
+      "coverage_names": [
+        "coverage-final.json",
+        "git-merged/coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json",
+        "git-merged/coverage-summary.json"
+      ]
+    }
+  }
+}

@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. Assemblage pnpm, contrôle cumulatif 330 et contrats du paquet qualifiés. Publication de l’intégration en cours. |
-| Lot en cours | P01 — clôture de la publication avec pnpm et poursuite des preuves G2 et G4. |
+| Lot en cours | P01 — rapprochement des mesures des trois outils formatés et des 327 cartes conservées. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier le nouveau déploiement et les fichiers publics, puis achever le rapprochement visuel et les preuves de démontage avant P02. |
-| Dernier relais | [Publication de l’intégration pnpm](docs/typescript-migration/lots/G5-pnpm-integration-2026-12-21.md) |
+| Prochaine action | Confirmer les rapports exacts et le périmètre commun avant de mettre à jour le contrôle de publication Pages. |
+| Dernier relais | [Couverture commune des outils formatés](docs/typescript-migration/lots/G5-formatted-coverage-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul 330 avec le calendrier du bandeau](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50915429263). 329 cartes conservées et 100 % sur les quatre mesures du seul fichier changé. |
