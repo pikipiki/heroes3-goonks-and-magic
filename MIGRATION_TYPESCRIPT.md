@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 21 décembre 2026. Dock publié et [cinq fichiers publics vérifiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50907106465) à `7a1d74e8`. Les lots du dernier sort et du calendrier sont sur main à `716e9cb1`, [publication groupée en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50917707743). |
-| Lot en cours | P01 — qualification G4 du démontage des commandes du portrait de ville. |
+| Lot en cours | P01 — qualification visuelle du portrait de ville démontable. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Vérifier le contrat de vie, les commandes, la couverture exacte et la non-régression visuelle avant promotion. |
-| Dernier relais | [Portrait de ville](docs/typescript-migration/lots/G4-town-portrait-2026-12-22.md) |
+| Prochaine action | Rapprocher les preuves des dix factions, du sous-titre et des deux orientations avant intégration. |
+| Dernier relais | [Comparaison du portrait de ville](docs/typescript-migration/lots/G2-town-portrait-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
 | Preuve de couverture | [Cumul 330/330](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50915429263) sur les mêmes arbres `src`, `web` et `scripts` que main `716e9cb1`. Le [contrôle bloquant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50916983046) authentifie le rapport et vérifie les quatre mesures. Les [contrôles natifs et façades](docs/typescript-migration/lots/G1-alternate-controls-50902628667.json) restent consignés séparément. |
