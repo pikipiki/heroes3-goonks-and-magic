@@ -1,0 +1,183 @@
+{
+  "hosted-delete": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084454,
+    "jobName": "Verify hosted",
+    "artifactId": 17372016448,
+    "archiveSha256": "b45e36303bedeec2235320629a43cdd2b6c00a671ddf18a46138b243286c7326",
+    "steps": [
+      "Compare hosted deletion layouts",
+      "Upload hosted deletion visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hosted-match-create",
+        "cases": [
+          "hosted-delete-confirm",
+          "hosted-delete-pending"
+        ]
+      }
+    ]
+  },
+  "hosted-alerts": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084454,
+    "jobName": "Verify hosted",
+    "artifactId": 17371638044,
+    "archiveSha256": "657b2745e6dc53280a827757a44b6233f12c42038b03bb9431faf8e2f67eca14",
+    "steps": [
+      "Compare hosted turn alert layouts",
+      "Upload hosted turn alert visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hosted-turn-notifications",
+        "cases": [
+          "hosted-alerts-enabled",
+          "hosted-alerts-permission-denied"
+        ]
+      }
+    ]
+  },
+  "online-login": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084454,
+    "jobName": "Verify hosted",
+    "artifactId": 17372177368,
+    "archiveSha256": "e511bbfabb96ea6961d9da9cb3933a9b5fe7fd46dd1a4f401542ace8f6f40611",
+    "steps": [
+      "Compare online login layouts",
+      "Upload online login visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "online-login",
+        "cases": [
+          "login-account",
+          "login-pending",
+          "login-error"
+        ]
+      }
+    ]
+  },
+  "online-notices": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084454,
+    "jobName": "Verify hosted",
+    "artifactId": 17372121844,
+    "archiveSha256": "a614b4c8505abc309173a3bb9e9f0ff00ccd2ab19e6dd5a8d7dc048b4af810d3",
+    "steps": [
+      "Compare online catalogue and invite feedback",
+      "Upload online catalogue and invite visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "online-lobby",
+        "cases": [
+          "online-catalogue-loading",
+          "online-catalogue-empty",
+          "online-invite-no-matches"
+        ]
+      }
+    ]
+  },
+  "battle-camera": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084673,
+    "jobName": "Verify gameplay",
+    "artifactId": 17372137638,
+    "archiveSha256": "e3ee6ad3222a669d9cca24530bb74e7b4a0884ff3507f6f80a295169447df55c",
+    "steps": [
+      "Compare vertical battle camera layouts",
+      "Upload vertical battle visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "battle-vertical",
+        "cases": [
+          "battle-camera-switch"
+        ]
+      }
+    ]
+  },
+  "battle-inspection": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084673,
+    "jobName": "Verify gameplay",
+    "artifactId": 17372241574,
+    "archiveSha256": "ade32917ab60ef5109fd6b39a15f2c7c1db6d2dca1a81b92907117e9cf981c40",
+    "steps": [
+      "Compare battle inspection layouts",
+      "Upload battle inspection visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "battle-inspection",
+        "cases": [
+          "battle-inspection-ready",
+          "battle-inspection-waiting",
+          "battle-inspection-illegal-spell-target",
+          "battle-inspection-wall-target"
+        ]
+      }
+    ]
+  },
+  "adventure-loading": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084957,
+    "jobName": "Verify packaged-game",
+    "artifactId": 17371765884,
+    "archiveSha256": "36338919cd69a2dd2f19880749c2a1132399e695dd3ba02fb7d8ed64ae7110b1",
+    "steps": [
+      "Compare adventure loading layouts",
+      "Upload adventure loading visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "loading",
+        "cases": [
+          "adventure-loading-engine",
+          "adventure-loading-first-window"
+        ]
+      }
+    ]
+  },
+  "hero-exchange": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084957,
+    "jobName": "Verify packaged-game",
+    "artifactId": 17370564949,
+    "archiveSha256": "92df571400fe0bab24eb47573e06de76383a71162877ba9781a4d19c0e764fbe",
+    "steps": [
+      "Compare hero exchange split layouts",
+      "Upload hero exchange split visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "hero-exchange",
+        "cases": [
+          "hero-exchange-split-troop-tabs",
+          "hero-exchange-split-editing",
+          "hero-exchange-split-pending",
+          "hero-exchange-finish-with-waiting-troops"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+name: Reconcile archived hosted and gameplay visual observations
+on:
+  push:
+    branches: [quality/g2-hosted-gameplay-archive-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    name: Bind archived ${{ matrix.observation }} observations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        observation: [hosted-delete, hosted-alerts, online-login, online-notices, battle-camera, battle-inspection, adventure-loading, hero-exchange]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OBSERVATION: ${{ matrix.observation }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Authenticate provenance and archive bytes
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/hosted-gameplay-archive"
+          mkdir "$proof"
+          jq -e --arg key "$OBSERVATION" '.[$key]' tools/migration-harness/hosted-gameplay-archive-cases.json > "$proof/policy.json"
+          source_run="$(jq -er '.sourceRun' "$proof/policy.json")"
+          artifact="$(jq -er '.artifactId' "$proof/policy.json")"
+          checksum="$(jq -er '.archiveSha256' "$proof/policy.json")"
+          gh run view "$source_run" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs > "$proof/source.json"
+          jq -e --slurpfile approved "$proof/policy.json" '
+            $approved[0] as $policy |
+            .headSha == $policy.sourceHead and .conclusion == "success" and
+            any(.jobs[]; .databaseId == $policy.sourceJob and .name == $policy.jobName and .conclusion == "success" and
+            ([.steps[] | select(.name as $step | $policy.steps | index($step)) | .conclusion] == ["success","success"]))
+          ' "$proof/source.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$proof/archive.zip"
+          printf '%s  %s\n' "$checksum" "$proof/archive.zip" | sha256sum --check
+      - name: Bind exact cases to comparison pairs and recorded assertions
+        run: python3 tools/migration-harness/reconcile-archived-matrix.py "$RUNNER_TEMP/hosted-gameplay-archive/archive.zip" "$RUNNER_TEMP/hosted-gameplay-archive/policy.json" "$RUNNER_TEMP/observations.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g2-archived-${{ matrix.observation }}-observations
+          path: ${{ runner.temp }}/observations.json
+          if-no-files-found: error
