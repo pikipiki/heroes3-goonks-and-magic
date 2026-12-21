@@ -27,6 +27,7 @@ const phrases = {
     name: 'Nom',
     reply: 'Réponse reçue',
     save: '✓ Enregistrer le score',
+    confirm: '✓ Valider',
   },
   en: {
     quantity: 'How many?',
@@ -35,6 +36,7 @@ const phrases = {
     name: 'Name',
     reply: 'Answer received',
     save: '✓ Save score',
+    confirm: '✓ Confirm',
   },
 }
 
@@ -189,17 +191,10 @@ async function sample(page, source, locale, kind) {
     })
     await answer.fill(example.value)
     await expect(answer).toHaveValue(example.value)
-    const request = page.waitForRequest(
-      (entry) => entry.url() === origin + '/engine/reply',
-    )
-    if (kind === 'numeric-answer') {
-      await answer.press('Enter')
-    } else {
-      await dialog
-        .getByRole('button', { name: phrases[locale].save, exact: true })
-        .press('Enter')
-    }
-    await request
+    const action =
+      kind === 'numeric-answer' ? phrases[locale].confirm : phrases[locale].save
+    await dialog.getByRole('button', { name: action, exact: true }).click()
+    await expect.poll(() => server.calls.length).toBe(1)
     await expect(dialog).toBeVisible()
     await expect(answer).toBeDisabled()
     await expect(answer).toHaveValue(example.value)
@@ -221,6 +216,17 @@ async function sample(page, source, locale, kind) {
     ])
     assert.deepEqual(server.errors, [])
     return { pending, accepted }
+  } catch (error) {
+    throw new Error(
+      JSON.stringify({
+        kind,
+        locale,
+        viewport: page.viewportSize(),
+        errors: server.errors,
+        calls: server.calls,
+      }),
+      { cause: error },
+    )
   } finally {
     server.acknowledge()
   }
