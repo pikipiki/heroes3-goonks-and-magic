@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `a4d872441b4f6394443d76db9591db3c2616735d`. |
-| Lot en cours | P01 — contrats natifs du CLI de CI locale. |
+| Lot en cours | P01 — qualification indépendante du relevé de dépendances d’écran. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Vérifier la carte native du CLI de CI locale et le rapport cumulatif. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
-| Dernier relais | [Candidat cumulatif 316](docs/typescript-migration/lots/G1-candidate-316-AST.md) |
+| Prochaine action | Identifier les branches restantes dans la carte AST native avant toute intégration cumulative. |
+| Dernier relais | [Relevé de dépendances d’écran](docs/typescript-migration/lots/G1-native-screen-deps-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
 | Preuve de couverture | [CI cumulative 50872504479](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50872504479) verte à 315/330. Sélection 316 en qualification, G1 ouverte. |
