@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 28
     env:
       PORT: '8767'
       GOONK_TEST_ORIGIN: http://127.0.0.1:8767
@@ -22,54 +22,69 @@ jobs:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - name: Restore qualified candidate captures and resolve Pages reference
+      - name: Resolve the latest successful Pages reference
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/native-hill-fort-comparison"
           mkdir "$proof"
-          gh run view 50886933744 --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha == "0b20aeae6a540fdb1e728793f07c7afaf02809b0" and .conclusion == "success"' | grep -Fx true
-          gh run download 50886933744 --repo "$GITHUB_REPOSITORY" -n native-hill-fort-packaged-proof -D "$proof/actual"
           gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
           reference_sha="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
           git fetch --no-tags --depth=1 origin "$reference_sha"
           git worktree add --detach "$RUNNER_TEMP/pages-reference" "$reference_sha"
-      - name: Build and verify the exact published package
+      - name: Build the reference and candidate with the approved engine
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/pages-reference"
-          if [[ -f pnpm-lock.yaml ]]; then
-            pnpm install --frozen-lockfile --ignore-scripts
-          else
-            npm ci --ignore-scripts
-          fi
-          node scripts/verify-web-inputs.mjs
-          node scripts/prepare-web.mjs
-          node scripts/build-ui.mjs
-          node scripts/build-site.mjs
-          node scripts/verify-site.mjs
+          for checkout in "$GITHUB_WORKSPACE" "$RUNNER_TEMP/pages-reference"; do
+            (
+              cd "$checkout"
+              if [[ -f pnpm-lock.yaml ]]; then
+                pnpm install --frozen-lockfile --ignore-scripts
+              else
+                npm ci --ignore-scripts
+              fi
+              node scripts/verify-web-inputs.mjs
+              node scripts/prepare-web.mjs
+              node scripts/build-ui.mjs
+              node scripts/build-site.mjs
+              node scripts/verify-site.mjs
+            )
+          done
           node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Run the reference scenario and compare the six captures
+          node "$RUNNER_TEMP/pages-reference/node_modules/playwright-core/cli.js" install --with-deps --only-shell chromium webkit
+      - name: Compare both packages from one generated native save
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/native-hill-fort-comparison"
-          (
-            cd "$RUNNER_TEMP/pages-reference"
-            export GOONK_TEST_SITE_ROOT="$PWD/dist"
-            mkdir "$proof/expected"
-            node work/browser-tests/static-server.mjs > "$proof/reference-server.log" 2>&1 &
-            server_pid=$!
-            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-            curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/expected/engine-build.json"
-            cmp "$proof/expected/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
-            for variant in chromium:fr webkit:en; do
-              export BROWSER="${variant%:*}" UI_LANGUAGE="${variant#*:}"
-              export UI_CAPTURE_DIR="$proof/expected/$BROWSER"
-              mkdir "$UI_CAPTURE_DIR"
-              node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/expected/$BROWSER.log"
-            done
-          )
+          seed="$RUNNER_TEMP/hill-fort-generated.vsgm1"
+          mkdir "$proof/actual" "$proof/expected"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/actual/candidate-sha.txt"
+          # The same capture script drives both packages; this never changes their published files.
+          cp work/browser-tests/hill-fort-native-e2e.mjs "$RUNNER_TEMP/pages-reference/work/browser-tests/hill-fort-native-e2e.mjs"
+          for role in actual expected; do
+            checkout="$GITHUB_WORKSPACE"
+            if [[ "$role" == expected ]]; then checkout="$RUNNER_TEMP/pages-reference"; fi
+            (
+              cd "$checkout"
+              export GOONK_TEST_SITE_ROOT="$PWD/dist"
+              node work/browser-tests/static-server.mjs > "$proof/$role-server.log" 2>&1 &
+              server_pid=$!
+              trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+              curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/$role/engine-build.json"
+              cmp "$proof/$role/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+              if [[ "$role" == actual ]]; then
+                BROWSER=chromium UI_LANGUAGE=fr HILL_FORT_SAVE_OUTPUT="$seed" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/seed.log"
+                sha256sum "$seed" | cut -d ' ' -f1 > "$proof/seed.sha256"
+              fi
+              for variant in chromium:fr webkit:en; do
+                export BROWSER="${variant%:*}" UI_LANGUAGE="${variant#*:}"
+                export UI_CAPTURE_DIR="$proof/$role/$BROWSER"
+                mkdir "$UI_CAPTURE_DIR"
+                HILL_FORT_SAVE_INPUT="$seed" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/$role/$BROWSER.log"
+              done
+            )
+          done
           node tests/quality/native-fixtures/hill-fort-wasm-compare.mjs "$proof/expected" "$proof/actual" "$proof" "$proof/reference.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

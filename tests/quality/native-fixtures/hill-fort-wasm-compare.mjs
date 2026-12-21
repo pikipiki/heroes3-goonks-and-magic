@@ -9,11 +9,14 @@ const [expected, actual, output, referenceFile] = process.argv.slice(2)
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const reference = JSON.parse(readFileSync(referenceFile, 'utf8'))
 const candidate = {
-  run: 50886933744,
+  run: Number(process.env.GITHUB_RUN_ID),
   sha: readFileSync(join(actual, 'candidate-sha.txt'), 'utf8').trim(),
   engine: JSON.parse(readFileSync(join(actual, 'engine-build.json'), 'utf8')),
 }
-assert.equal(candidate.sha, '0b20aeae6a540fdb1e728793f07c7afaf02809b0')
+assert.equal(candidate.sha, process.env.GITHUB_SHA)
+assert.deepEqual(candidate.engine, JSON.parse(readFileSync(join(expected,'engine-build.json'),'utf8')))
+const seedHash = readFileSync(join(output,'seed.sha256'),'utf8').trim()
+assert.match(seedHash, /^[a-f0-9]{64}$/)
 assert.match(reference.headSha, /^[a-f0-9]{40}$/)
 assert.ok(Number.isSafeInteger(reference.databaseId))
 const samples = []
@@ -36,7 +39,7 @@ for (const [browser, language] of [['chromium', 'fr'], ['webkit', 'en']]) {
     samples.push(result)
   }
 }
-const report = { reference, candidate, samples, g2Closed: false }
+const report = { reference, candidate, seedSha256: seedHash, samples, g2Closed: false }
 writeFileSync(join(output, 'comparison.json'), JSON.stringify(report, null, 2) + '\n')
 const differences = samples.filter(({ changedPixels }) => changedPixels)
 console.log(`${samples.length} native Hill Fort comparisons, ${differences.length} differences.`)

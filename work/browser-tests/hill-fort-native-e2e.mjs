@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium, webkit } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
+import { readCompletedNativeSave } from './native-save-completed.mjs'
 
 const fixture = execFileSync('python3', [
   '-c',
@@ -36,7 +38,7 @@ const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8767'
 const language = process.env.UI_LANGUAGE === 'fr' ? 'fr' : 'en'
 const browser = await engine.launch()
 const portrait = { width: 390, height: 844 }
-const page = await browser.newPage({ viewport: portrait, hasTouch: true })
+const page = await browser.newPage({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' })
 const errors = []
 page.on('pageerror', (error) => errors.push(error.message))
 const wait = (predicate, argument) =>
@@ -70,24 +72,35 @@ async function openHillFort() {
       window.goonkMobileState?.mode === 'menu' &&
       window.goonkSessionRecovery?.phase === 'done',
   )
-  await page.evaluate(
-    (bytes) =>
-      Module.FS.writeFile(
-        '/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',
-        new Uint8Array(bytes),
-      ),
-    [...fixture],
-  )
-  await command(20, 1)
-  await wait(
-    () => goonkMobileState.mode === 'lobby' && goonkMobileState.lobbyReady,
-  )
-  await command(21)
-  await wait(
-    () => goonkMobileState.selectedMap === '000 - Hill Fort validation',
-  )
+  const loadPath = process.env.HILL_FORT_SAVE_INPUT
+  const savePath = process.env.HILL_FORT_SAVE_OUTPUT
+  const bytes = loadPath ? readFileSync(loadPath) : fixture
+  const relative = loadPath ? 'Saves/Hill-Fort-Visual.vsgm1' : 'Maps/001-Goonks.vmap'
+  await page.evaluate(({ payload, target }) => {
+    const dataRoot = '/home/web_user/.local/share/vcmi/'
+    if (target.startsWith('Saves/')) Module.FS.mkdirTree(dataRoot + 'Saves')
+    Module.FS.writeFile(dataRoot + target, new Uint8Array(payload))
+  }, { payload: [...bytes], target: relative })
+  if (loadPath) {
+    await command(23)
+    await wait(() => goonkMobileState.mode === 'load' && goonkMobileState.lobbyReady && goonkMobileState.maps?.length)
+    const selection = (await state()).maps.find((item) => /Hill-Fort-Visual/i.test(item.file))
+    assert.ok(selection, 'Shared native save is visible in the load picker')
+    await command(27, selection.index)
+    await wait((index) => goonkMobileState.selectedIndex === index, selection.index)
+  } else {
+    await command(20, 1)
+    await wait(() => goonkMobileState.mode === 'lobby' && goonkMobileState.lobbyReady)
+    await command(21)
+    await wait(() => goonkMobileState.selectedMap === '000 - Hill Fort validation')
+  }
   await command(22)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
+  if (savePath) {
+    writeFileSync(savePath, await readCompletedNativeSave(page, command))
+    console.log('PASS generated native Hill Fort comparison seed')
+    return false
+  }
   await command(29, 0)
   await command(6)
   await wait(() => goonkMobileState.mapOverview?.view?.w > 0)
@@ -99,6 +112,7 @@ async function openHillFort() {
   await command(2)
   await wait(() => window.testHillFort?.quote?.units?.length === 3)
   await panel.waitFor()
+  return true
 }
 
 async function checkViewport(viewport) {
@@ -112,7 +126,10 @@ async function checkViewport(viewport) {
       footer?.getBoundingClientRect().bottom <= height + 1
     )
   }, viewport)
-  const layout = await panel.evaluate((section) => {
+  const layout = await panel.evaluate(async (section) => {
+    const animations = section.getAnimations({ subtree: true })
+      .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+    await Promise.allSettled(animations.map((animation) => animation.finished))
     const app = section.closest('#mobile-app')
     const bounds = section.getBoundingClientRect()
     const chrome = app.querySelector('.mobile-top').getBoundingClientRect()
@@ -144,8 +161,8 @@ async function checkViewport(viewport) {
   }
 }
 
-try {
-  await openHillFort()
+async function exerciseHillFort() {
+  if (!(await openHillFort())) return
   const before = await state()
   const [first, middle, last] = before.hillFort.units
   assert(first.available && middle.available && last.available)
@@ -165,6 +182,8 @@ try {
     await checkViewport(viewport)
     if (process.env.UI_CAPTURE_DIR)
       await page.screenshot({
+        animations: 'disabled',
+        caret: 'hide',
         path: resolve(
           process.env.UI_CAPTURE_DIR,
           `hill-fort-${language}-${viewport.width}.png`,
@@ -198,6 +217,10 @@ try {
     language,
     'Hill Fort selection, costs, cancel, rotation and close',
   )
+}
+
+try {
+  await exerciseHillFort()
 } catch (error) {
   console.error(
     await page
