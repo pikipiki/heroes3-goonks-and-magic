@@ -1,3 +1,5 @@
 # Préqualification de l’intégration pnpm
 
 La branche assemble l’outillage et les trois installations verrouillées du candidat qualité, sur le main qui contient les deux changements de cycle de vie. Le contrôle Pages des 330 modules s’appuie sur le rapport authentifié et exige l’identité des sources. Le workflow d’intégration vérifie le delta complet des commentaires, du lint et du format, ainsi que l’assemblage du paquet sur GitHub Actions. Aucun déploiement ne part de cette branche. Les arbres du jeu, le moteur C++ et Netlify restent intacts.
+
+Le premier passage d’intégration a passé le lint et le contrôle de commentaires, puis a signalé sept fichiers à formater. La reprise compare chaque nouveau fichier à la sortie du formateur appliqué au candidat déjà qualifié. Les autres entrées doivent garder les mêmes octets. L’assemblage du paquet se poursuit en parallèle du témoin source127 rejoué sur le calendrier. Les deux contrôles restent nécessaires avant promotion. [Premier passage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50918403687)

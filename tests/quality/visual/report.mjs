@@ -186,9 +186,7 @@ export function renderMarkdown(summary) {
   }
   lines.push('', '## Prochaine étape', '')
   if (summary.verdict === 'incomplet')
-    lines.push(
-      '- Reprendre : `pnpm --dir tests/quality run visual resume`',
-    )
+    lines.push('- Reprendre : `pnpm --dir tests/quality run visual resume`')
   else if (summary.failures.length)
     lines.push(
       '- Relancer seulement les échecs : `pnpm --dir tests/quality run visual retry`',

@@ -57,5 +57,7 @@ it('keeps the active creature description when clicking its tab or its text', as
   expect(within(panel).getByText(description)).toBe(content)
   await userEvent.click(content)
   expect(within(panel).getByText(description)).toBe(content)
-  expect(scoped.getByRole('tab', { name: 'Description', selected: true })).toBe(tab)
+  expect(scoped.getByRole('tab', { name: 'Description', selected: true })).toBe(
+    tab,
+  )
 })

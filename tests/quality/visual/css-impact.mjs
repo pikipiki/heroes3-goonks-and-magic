@@ -80,7 +80,7 @@ export function flattenStylesheet(css) {
         })
       } else if (node.type === 'rule') {
         const selectors = node.selectors.map((selector) => selector.trim())
-        const declarations = (node.nodes)
+        const declarations = node.nodes
           .filter((child) => child.type === 'decl')
           .map(
             (child) =>
@@ -96,7 +96,7 @@ export function flattenStylesheet(css) {
         })
         visit(
           {
-            nodes: (node.nodes).filter((child) => child.type !== 'decl'),
+            nodes: node.nodes.filter((child) => child.type !== 'decl'),
           },
           ruleContext,
           [...parents, selectors],

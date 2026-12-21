@@ -3,7 +3,10 @@ import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 
 const [workspace] = process.argv.slice(2)
-const source = join(workspace, 'work/browser-tests/storage-worker-bootstrap.mjs')
+const source = join(
+  workspace,
+  'work/browser-tests/storage-worker-bootstrap.mjs',
+)
 const { installStorageWorkerBootstrap, startStorageWorkerScript } =
   await import(pathToFileURL(source).href)
 
@@ -49,9 +52,13 @@ async function bootstrap() {
   assert.deepEqual(worker.sent, [])
   collector.resolve()
   await collector.promise
-  assert.deepEqual(worker.sent, [[{ storageSource: '/fixtures/storage-worker.js' }]])
+  assert.deepEqual(worker.sent, [
+    [{ storageSource: '/fixtures/storage-worker.js' }],
+  ])
   worker.receive({ unrelated: true })
-  assert.deepEqual(worker.sent, [[{ storageSource: '/fixtures/storage-worker.js' }]])
+  assert.deepEqual(worker.sent, [
+    [{ storageSource: '/fixtures/storage-worker.js' }],
+  ])
   worker.receive({ storageSourceReady: true })
   await started
   assert.deepEqual(worker.sent, [
@@ -67,7 +74,10 @@ async function bootstrap() {
 }
 
 const initialWorker = Object.getOwnPropertyDescriptor(globalThis, 'Worker')
-const initialStart = Object.getOwnPropertyDescriptor(globalThis, 'startTracedStorageWorker')
+const initialStart = Object.getOwnPropertyDescriptor(
+  globalThis,
+  'startTracedStorageWorker',
+)
 try {
   globalThis.Worker = WorkerContract
   await bootstrap()
@@ -81,4 +91,6 @@ try {
   }
 }
 
-console.log('Worker initialization, queue order, acknowledgement and cleanup verified.')
+console.log(
+  'Worker initialization, queue order, acknowledgement and cleanup verified.',
+)

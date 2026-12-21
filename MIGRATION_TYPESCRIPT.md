@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Démontage du dernier sort et du calendrier du bandeau d’achat, deux lots vérifiés réunis pour une comparaison Pages commune. |
 | Lot en cours | P01 — vérification d’intégration de pnpm et du contrôle exhaustif de couverture. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier le paquet et le lint sur le delta intégral à partir du main courant. Conserver P02 bloquée jusqu’aux preuves communes restantes. |
+| Prochaine action | Vérifier le format et le paquet pnpm. La revalidation native du calendrier tourne sur une branche dédiée et doit passer avant promotion. |
 | Dernier relais | [Préqualification de l’intégration pnpm](docs/typescript-migration/lots/G5-pnpm-integration-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

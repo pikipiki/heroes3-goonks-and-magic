@@ -180,15 +180,13 @@ export async function newTimerDiagnostics(
     if (changedSpan) return true
     const firstLine = unchangedLine(message.line)
     const lastLine = unchangedLine(endLine)
-    return (
-      !previousTimers.some(
-        (prior) =>
-          prior.line === firstLine &&
-          prior.endLine === lastLine &&
-          prior.column === message.column &&
-          prior.endColumn === message.endColumn &&
-          prior.endLine - prior.line === endLine - message.line,
-      )
+    return !previousTimers.some(
+      (prior) =>
+        prior.line === firstLine &&
+        prior.endLine === lastLine &&
+        prior.column === message.column &&
+        prior.endColumn === message.endColumn &&
+        prior.endLine - prior.line === endLine - message.line,
     )
   })
 }

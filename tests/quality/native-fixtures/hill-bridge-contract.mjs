@@ -4,14 +4,19 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const [workspace] = process.argv.slice(2)
-const bridgeUrl = pathToFileURL(join(workspace, 'web/hill-fort-bridge.mjs')).href
+const bridgeUrl = pathToFileURL(
+  join(workspace, 'web/hill-fort-bridge.mjs'),
+).href
 const viewStub = `export function createHillFort(options) {
   return globalThis.hillFortContractView(options)
 }`
 const hook = registerHooks({
   resolve(specifier, context, next) {
     if (specifier === './hill-fort.mjs' && context.parentURL === bridgeUrl) {
-      return { shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent(viewStub) }
+      return {
+        shortCircuit: true,
+        url: 'data:text/javascript,' + encodeURIComponent(viewStub),
+      }
     }
     return next(specifier, context)
   },
@@ -74,8 +79,15 @@ function announce(name, detail) {
   window.dispatchEvent(new CustomEvent(name, { detail }))
 }
 
-const installed = { window, performance: { now: () => now }, hillFortContractView: view }
-const saved = Object.keys(installed).map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)])
+const installed = {
+  window,
+  performance: { now: () => now },
+  hillFortContractView: view,
+}
+const saved = Object.keys(installed).map((name) => [
+  name,
+  Object.getOwnPropertyDescriptor(globalThis, name),
+])
 try {
   for (const [name, value] of Object.entries(installed)) {
     Object.defineProperty(globalThis, name, { configurable: true, value })
@@ -98,19 +110,31 @@ try {
   assert.equal(bridge.paint(frame), false)
   assert.deepEqual(requests, [[0, 0, 0, 7]])
   assert.equal(bridge.paint(frame), false)
-  announce('goonk-hill-fort', { action: 0, windowToken: 6, quote: { ignored: true } })
+  announce('goonk-hill-fort', {
+    action: 0,
+    windowToken: 6,
+    quote: { ignored: true },
+  })
   assert.equal(bridge.paint(frame), false)
   assert.equal(requests.length, 1)
   issueCommand(1, 4, 12, 7)
   assert.deepEqual(requests.at(-1), [1, 4, 12, 7])
-  announce('goonk-hill-fort', { action: 0, windowToken: 7, quote: { ignored: true } })
+  announce('goonk-hill-fort', {
+    action: 0,
+    windowToken: 7,
+    quote: { ignored: true },
+  })
   assert.equal(bridge.paint(frame), false)
   const quote = { available: true }
   const operation = { status: 'done' }
   announce('goonk-hill-fort', { action: 1, windowToken: 7, quote, operation })
   assert.equal(bridge.paint(frame), true)
   assert.equal(active, 'anchor')
-  assert.deepEqual(updates.at(-1), { ...current, hillFort: quote, hillFortOperation: operation })
+  assert.deepEqual(updates.at(-1), {
+    ...current,
+    hillFort: quote,
+    hillFortOperation: operation,
+  })
   assert.deepEqual(paints, [frame])
   issueCommand(2, 4, 12, 7)
   assert.equal(bridge.paint(frame), true)
@@ -147,4 +171,6 @@ try {
   }
 }
 
-console.log('Hill fort bridge request throttling, acknowledgements and navigation restoration verified.')
+console.log(
+  'Hill fort bridge request throttling, acknowledgements and navigation restoration verified.',
+)
