@@ -1,0 +1,704 @@
+{
+  "version": 1,
+  "completed_tasks": [
+    "scope-and-coverage",
+    "visual-proof-inventory",
+    "lifecycle-proof-inventory",
+    "lint-proof-reconciliation",
+    "release-proof-reconciliation"
+  ],
+  "failed_tasks": [],
+  "gates": {
+    "G0": {
+      "status": "registry_checked",
+      "evidence": "current inventory classification; discovery/alternate proof remains separate"
+    },
+    "G1": {
+      "status": "open",
+      "diagnostic": {
+        "registry_clean": true,
+        "g1_inventory_ok": false,
+        "missing_selection": [
+          "prettier.config.mjs",
+          "scripts/verify-web-inputs.mjs",
+          "tests/quality/ci-local.mjs",
+          "tests/quality/compare-army-upgrade-quotes.mjs",
+          "tests/quality/compare-hosted-library.mjs",
+          "tests/quality/compare-screen-matrix.mjs",
+          "tests/quality/compare-session-recovery.mjs",
+          "tests/quality/compare-storybook.mjs",
+          "tests/quality/compare-temporary-boot.mjs",
+          "tests/quality/git-quality.mjs",
+          "tests/quality/lint.mjs",
+          "tests/quality/no-set-timeout.mjs",
+          "tests/quality/no-use-effect.mjs",
+          "tests/quality/report-storage-bridge-coverage.mjs",
+          "tests/quality/visual-queue.mjs",
+          "tests/quality/visual/css-impact.mjs",
+          "tests/quality/visual/runner.mjs",
+          "tests/quality/vitest.config.mjs",
+          "tests/quality/vitest.storybook.config.mjs",
+          "tools/migration-harness/child-coverage-merge/child-merge.mjs",
+          "tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs",
+          "tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs",
+          "tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs",
+          "tools/migration-harness/child-coverage-merge/rule-recompose.mjs",
+          "tools/migration-harness/import-guard-ast.mjs",
+          "web/creature-detail-tabs.mjs",
+          "web/hill-fort-bridge.mjs",
+          "web/hill-fort.mjs",
+          "work/browser-tests/screen-dependency-recorder.mjs",
+          "work/browser-tests/storage-worker-bootstrap.mjs",
+          "work/browser-tests/wog-options-slow-repro.mjs"
+        ],
+        "missing_measurement_count": 1,
+        "incomplete_measurement_count": 104,
+        "alternate_proofs_count": 7
+      }
+    },
+    "G2": {
+      "gate": "G2",
+      "status": "open",
+      "count": 58,
+      "targets": [
+        {
+          "id": "army-panel",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "army-upgrades",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "battle-controls",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "battle-dual-view",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "battle-inspection",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "battle-result",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "battle-vertical",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "boot-screen",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "campaign-dialog-form",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "campaign-media",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "campaign-setup",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "cave-builder",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "commander-tree",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "creature-presentation",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "dialog-presentation",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "game-calendar",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "game-menu",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "henchman-sheet",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hero-equipment",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hero-exchange",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "high-score-presentation",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hosted-castles",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hosted-code-copy",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hosted-match-create",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hosted-turn-notifications",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "hosting-index",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "image-outline",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "loading",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "lobby-choices",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "lobby-options",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "mage-guild",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "marketplace",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "material-select",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "mithril-enhancements",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "mobile",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "mobile-tavern",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "online-lobby",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "online-login",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "progression-choices",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "recruitment-families",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "recruitment-summary",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "resources",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "scenario-details",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "scenario-filters",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "session-recovery",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "spellbook",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "storage",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "storage-page",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "thieves-guild-view",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "town-building-menu",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "town-portrait",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "town-recruitment",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "town-services",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "troop-actions",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "troop-deployment",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "troop-equipment",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "weekly-recruits",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        },
+        {
+          "id": "wog-options",
+          "next": "review_exact_case_state_browser_locale_viewport_then_playwright"
+        }
+      ],
+      "playwright_required": true
+    },
+    "G3": {
+      "status": "historical_only",
+      "reason": "current workflow generic lint does not prove complete exact G3 policy"
+    },
+    "G4": {
+      "gate": "G4",
+      "status": "open",
+      "count": 93,
+      "targets": [
+        {
+          "id": "02b3822c4fad911ecca45ed960fa8d44faba605b2760c2f056ea5e1addb79c0b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "058332b3297faf2b65a1c64cbde9c1098215ea479f52c8a20efbf1f28c961950",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "06f97bdb94ed9384a7351c20f5a7b723ec7cf3be10fdf81dcdce71d199db051b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "07e53bd20c2ec49798338dd55490b21cb622df778a188800b421d3b807749670",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "085f324ab050080f5a8620d02c3405a7d490fac1d1ba4b769f9b879b3ecd70ef",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "09c7df42d9a074fa927d2c78ae917c3693786c9e65e0af210aaac6e6fd7ffe2a",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "09c9243c0b0bc88b20491f5a972fe6368971561c516cc116bb951462b314ff65",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "196134377805379ad377234813da5eaa11081687cbc1d83ab1fa16bca1d1a334",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "197f83b73970a2c0cb135be71ba36507625307d641fd3225da4a993140bfac9b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "1f739f702fe4e52784ef35c103456176ea0526a8be1bc160885050c27c934f03",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "24b198ee5daed5f9188f5c863f720339653f867a90fbf4579aac2ee8edfe1617",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "271ffa493e1b5e0605dca03bbb35f2520d9df00b0f7729f26b9fde6010972a9d",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "28579bde2915fb99a55a22326f6676c401995fce7eb0bfa254b0f44d6f3c0862",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "31fb399f75af213d72dfd03f98365710f313a9cb161dc20a39c4ef7db3fd944b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "364d521856b116771d335b531b3a368827338e6068eb9980756634b3beb9ed46",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "411475cbb5f2c1fd9507215eb4e028292a6f8350e608b149e6a88c326e6c59e8",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "411faf68ce89498aa0569e237df6dcc1846a9bc47cf32e4b8e4ecbf0cde20c1f",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "4162aaf49e22252c6e75fc915bef693fa19743b1b35b0ca84ec7cd41b845a138",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "489c7b4f47895969d008c416616167251f37b2e8fb06e742d8a7253c895a5d54",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "495fee5e88eaa8e98ca2b7512783864f77c56fbd9cd44a86bbaf268fb5930be1",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "499af57b244e8dc5d4c035920448f224bace919d73be1db19f73e0c049177d14",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "4b11f355121e2a400725f3778ef2e1773c2a73628b3e182be7ca50382fe3aa74",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "4b7b05e7280aff2c9f8ab37e30608c1d638546b468a05f4e2b1d22eb0c57d587",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "4d2c8dffc972ea194c44ae4eaeab38822ca9bcb23827da5eaa3a26099849a4e5",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "5045fd05de2d05aa92ee7fc968a1cce4615aecf9099b60b985dc72b6b09bfb4f",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "5314fc01ee01e40fb51c595c5b8af1e9735b44d1df8732306a9337debaedf76b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "5ad3f330aa844bd31771f26bbef8d41cd874a628ce738c44092264d21fdca5b2",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "5ad5a110cade1fedec9ac17761d0a14c1f059f4c3e9029d6fcb4bfc7896a7168",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "5c54a11b436a7b1e51431477a0f948669785532c8acf7430a4c4c457d23a3a4b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "60159210139db4dfc4107ebe41d25bcc1d0641d3773d5b26a67b1dcb9ebadb10",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "6259dbafd410380aac82dcc21a326988d64ff60d031db4fade964f97a49af16e",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "632edd6d488cff97b7667b021baf4b8020c0facf4f36568709ca00203e19d3d2",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "6783eed2450381f294e74a270b8a74b7473f399a33a9f649b80f8f95b1749939",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "6fed355ad54c4d10d2524a2977d8a87eabf203870c9d6967853f81865174d3f5",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "796793a4f44647b45b365489b68340a721d3bbf94bfd03c9436458721b845838",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "79e717dad512b7de2ce9c617ccc0cb10afd1c1f0e8688248e930450092eba1f7",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "7a637a3cb0f03f7c954f3e9f73c4efa3071c7a11abda1f7f5e79192e129b16d2",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "7b15480e13fe0db2a55958653bc701297842eaa2a3978c40d77abccda1fdf848",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "7bd26f2399e46cf29ad91394efffb317261e73a84c1f24b045587413a6ae61d4",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "7c1bd415576704b66e47c52a1f5f65b1fb37abc1d5cadba433136daf908e1ac0",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "811dd40e5bf72932f3401c5699898e3b3a4cedf6780334a9e740ab6526514226",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8450f573ad9eb84c800a2e45d7a0ef2e452f7c34d35e2d3b7027e9b2c057683d",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8956e036f4209577f53af65e51428dfd09d7316287b77288b2aa84a88c3a9861",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8975fccf9c4963e6dc284cc95c789101305588e8bf326f5a7b7baf635bd87a50",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8ac88f9a3ac59ff1e2f76d9b87da35e9ccbac5ff3dec5355a70a7ea0f1515238",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8d73b8fe198a9dd27295ab15e69be133a46e3604fb28faa8d1cee13916f00e8e",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8de409f97c5ea29c229c3a4f21d61b38377bf1f929e322615a67734be4fdcbad",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "8e6b8d2a0d3b3145817443ca0a4c0f4ff10f37796304a21bd56358e6822dbc51",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "93860cc7fca303613ca81a48d891751dc9fb9e06a0644333a9dcc30da9957ffc",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "93d4a84cac7dafe8cf424a4194e85f2766650f500bde47cb437f44a5624a39df",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "94dd41a0eb4378bd4b9a122c4bebdfe9b43a2c7ffa3dffe8d0c5d3b7eba828b6",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "976f1f0ff13d6f1ba6a1e39dbac026c1d1e1defb645cd353b83629d8c4cd48ac",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "984088a50d89fa75ede66cc15c302cb67e42dceab1c623f1b06a71d55340b63c",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9ab0fb0f06e4f4825723f65b9877469fe76eb3d520097a69bc0889295f4cd1e8",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9b2ada68394f435619a1c3d20aa7f3660b780943523b42598db0bafa0ce20d9a",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9d515ccfaa419e1ed0595700ea33155d413036d76ba26cc576e7ec4a771e9c38",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9d8450cdc171bd5d09acb418c64b616e1a80df509eb2b717f4defd19fd5fcaf3",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9e8a58335650a30bb3a0a7322bcdbc56eadb568fb8526d3964ee1e309e57016b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9f8f0588f924b6987551df56ea1cb3a4e742c41482abff8fbc350c1eaa0c4c47",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "9fea62ddd2163ec0231bea3256821422ed4d8a8e6079888cf968181906d9fc28",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "a317a3082349e6ee95e64a30ef355281017f4a4104574cf6d37bb33e20fb38fb",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "aa2f78881d9ea12f46702564410b02b26e27a9a376f4cd880006004dac7dceee",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "ab7a49022ca36a76e8bee457dcfbf435742a97864b19e9fc5808d3a815aee9a4",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "ac23af605a73c3e04b343f493a98617c8ade5b9f9a10633be25e719289bb9129",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "aeaeddabc4ca9446f375a512f0c63bef175f45cbdcfe25e066ce1011445fb20b",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b008c12f092405b332654535fec5a0e821d65805ecdfe14682239f085d7bde48",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b1c95806179ec535809d8a6082b979530a1ca0136b38e4d9d6969db08cfee5fe",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b3ac48f84c150b2116862bfe47eaa2fb1aca93995c31875d05c3e24a34d2d20a",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b5177ef855e71af89ecd412f1bf1d4014667b661c3c4f7248f5bc22e174c922c",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b73c1c36ac4a522cb4f2b58ddbef6000cf4fe15e8dbcf3f27589f6283d1159b6",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "b770c490b4908d33eadd21085ea0208d9be18b2c48317a9c83b7d79c64287b2f",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "bee03a4adb70e0536806ba0d1f3e971160eae5d0df34deb5f5adc89b17d63d72",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "c4cd091c8e07c93a8b5c9410d687b7de0c235a872aff470c40b4dbd80fbc96bd",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "c4d1a20c1b9fd5d89df4f0762f352442d3a1d019977cedbf172a6064adff1f65",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "c6ff64b7dc48c53763cbae95226f228f08947fe7a004fb398b1e596752cd66c3",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "cb4402a9a8da4e7cd862f417a207d6e72324ee73bcdf8319b48e36d41eb34a99",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "cd7a1d399bdd2e5c92c89cfe5ddf40118ff80b6aad7d03106477929813441b39",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "d101ae811b9b2e6739b151da16e73760912751b6d6e59053c875e78a58ea4e58",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "d717febdcadeeeea253f9a2ed28b92d110530f3f6794edeb95f86046089df2d9",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "d9d0f3c81a5000b864a59f7a9cfa08d98ef09fe5f80d68c1947d25745fd935fe",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "dbc484fd48e1f1173d19329db3252eb55a9878e1202b8ec10bb199a73440af88",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "dc4f9d94b25d78736f162f558832d21a838019da4f0946691a813606cd481923",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "dd463ace44087bf9ed7605b29f68b891188fb1cd3948a6d16f89f814e2d83036",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "ddd9811f35c0ee75c55710661d45f77a78dd6a0f8bb6e01e71ed76a868dca485",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "de4997cfc3da3dda6b6cabd9f03aace88f8f7192bb8216f943dea7fec88a84c8",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "e48490919b34e85627ea0f38c6a4d061109722962f02cc8eb4421878c5f24914",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "eeb078dbfd97169f586985f7e4264b7987f602f988bcd37f98bc37bd7599ff92",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "f4ecc7f3c7e90cde1091e0c4f40695b5a93e14def7daa7536835ade65644d0cd",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "f6dedf387c9e259826fd5da99dcc738313eeaf0fba6a92387bc9b2aca736c46f",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "f78839d298a78e04fbe487037ad8728b075b4f5e58f84e25025c5af745421498",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "fa82f76be5f03b1af12dd054b5c18acc6da36c6b9a9cb83083208c6fb500c4da",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "fa8700c507649de2ba762dac51ab327ef41f4dd3ac3d567eac71e2a93093c1be",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        },
+        {
+          "id": "ff1fa0b3f682931249fd291851a1fbc2ecae1bd26f98dfad26782f1e3d46fc3f",
+          "next": "bind_owner_and_runtime_cleanup_proof"
+        }
+      ],
+      "playwright_required": true
+    },
+    "G5": {
+      "status": "open",
+      "reason": "prior exact gates and final publication required; no deploy"
+    }
+  },
+  "next": {
+    "ready": [],
+    "deferred": [],
+    "blocked": {
+      "g1-next-reviewed-wave": "claim_limit_exhausted",
+      "g2-runtime-policy": "claim_limit_exhausted",
+      "g4-runtime-policy": "claim_limit_exhausted"
+    }
+  },
+  "remaining_claims": 0,
+  "production_migration_allowed": false,
+  "automatic_merge": false,
+  "base": "65fdb137feb872ca2cd62d99e8b09d0dc84d529f",
+  "head": "4370ffe38a75cda4adec7b193b31b4f2ad39bb7c",
+  "run": "50703286307",
+  "plan_sha256": "f534621c000c71d1bd185e8e6ddff426d323928259e5899310abd8b9aeb2269c"
+}
