@@ -16,9 +16,6 @@ vi.mock('../../web/creature-portraits.mjs', () => ({
   creaturePortrait: () => '',
 }))
 
-const { createCreaturePresentation } =
-  await import('../../web/creature-presentation.mjs')
-
 useStyleIterator()
 
 afterEach(() => {
@@ -37,6 +34,8 @@ it('keeps the active creature description when clicking its tab or its text', as
       }
     },
   )
+  const { createCreaturePresentation } =
+    await import('../../web/creature-presentation.mjs')
   const view = mountPresentation(createCreaturePresentation)
   const description = 'A trained pikeman protects the front line.'
   view.presentation.update({
