@@ -1,3 +1,3 @@
-# Contrat CLI du comparateur Storybook
+# Rapprochement des plages du comparateur Storybook
 
-Le comparateur public utilise des arbres de fixture déterministes pour distinguer l’invocation invalide, une ressource absente, 40 comparaisons sans écart et 40 différences effectivement signalées. Chromium et WebKit tournent sur GitHub Actions. Ce passage ajoute une image locale, vérifie le décodage et rattache les plages réelles de Chromium aux coordonnées exactes du rappel de capture. Les coordonnées extérieures et les branches doivent rester identiques au relevé Node. Ces fixtures qualifient le comparateur et ne remplacent pas la preuve G2 sur les stories du jeu.
+Le premier rapprochement a réutilisé un AST entre deux conversions. La seconde conversion obtient son propre AST. Le workflow rejoue les traces déjà enregistrées par Chromium et Node, contrôle leurs révisions et compare exactement les coordonnées et compteurs hors du rappel. Aucun navigateur ou build Storybook n’est relancé par ce lot.

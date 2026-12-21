@@ -1,13 +1,14 @@
-name: Characterize Storybook comparator CLI
+name: Reconcile exact Storybook runtime coverage
 on:
   push:
     branches: [quality/native-storybook-compare-20261221]
 permissions:
+  actions: read
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -17,99 +18,22 @@ jobs:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
-      - name: Exercise successful, changed and invalid Storybook inputs
+      - name: Replay the source-bound Node and Chromium evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          fixture="$RUNNER_TEMP/storybook-compare-fixtures"
-          raw="$RUNNER_TEMP/storybook-compare-raw"
           proof="$RUNNER_TEMP/storybook-compare-proof"
-          mkdir "$fixture" "$raw" "$proof"
-          mkdir "$proof/browser-coverage"
-          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/storybook-compare-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
-          test -n "$(find "$proof/browser-coverage" -name 'chromium-*.json' -print -quit)"
-          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
-          cat > "$fixture/measure.mjs" <<'JS'
-          import assert from 'node:assert/strict'
-          import {createHash} from 'node:crypto'
-          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
-          import {join} from 'node:path'
-          import {pathToFileURL} from 'node:url'
-          import {mergeScriptCovs} from '@bcoe/v8-coverage'
-          import convert from 'ast-v8-to-istanbul'
-          import {parseAstAsync} from 'vitest/node'
-          import libCoverage from 'istanbul-lib-coverage'
-          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
-          const source=realpathSync(committed),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
-          assert.equal(code,readFileSync(committed,'utf8'))
-          const hash=v=>createHash('sha256').update(v).digest('hex')
-          const scripts=[],inputs=[]
-          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
-            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
-            assert.ok(hits.length<=1);if(!hits.length)continue
-            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
-            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
-          }
-          assert.ok(scripts.length >= 2)
-          const browserDirectory = join(proofDir, 'browser-coverage')
-          const browserFunctions = []
-          const browserInputs = []
-          const callback = 'async () => {\n    await document.fonts.ready\n    await Promise.all([...document.images].map((image) => image.decode()))\n  }'
-          const start = code.indexOf(callback)
-          assert.ok(start >= 0)
-          assert.equal(start, code.lastIndexOf(callback))
-          const nested = '(image) => image.decode()'
-          const nestedStart = callback.indexOf(nested)
-          assert.ok(nestedStart > 0)
-          for (const name of readdirSync(browserDirectory).filter((entry) => /^chromium-.*[.]json$/.test(entry)).sort()) {
-            const bytes = readFileSync(join(browserDirectory, name))
-            const entries = JSON.parse(bytes).filter((entry) => entry.source === callback)
-            assert.equal(entries.length, 1)
-            const { functions } = entries[0]
-            const callbackRanges = functions.filter(({ ranges }) => ranges[0].startOffset === 0 && ranges[0].endOffset === callback.length)
-            assert.equal(callbackRanges.length, 2)
-            assert.deepEqual(callbackRanges[0], callbackRanges[1])
-            const imageRanges = functions.filter(({ ranges }) => ranges[0].startOffset === nestedStart && ranges[0].endOffset === nestedStart + nested.length)
-            assert.equal(imageRanges.length, 1)
-            assert.equal(functions.length, 3)
-            const projected = [callbackRanges[0], imageRanges[0]].map((entry) => ({
-              ...entry, ranges: entry.ranges.map(({ startOffset, endOffset, count }) => {
-                assert.ok(Number.isSafeInteger(count) && count > 0)
-                assert.ok(0 <= startOffset && startOffset < endOffset && endOffset <= callback.length)
-                return { startOffset: start + startOffset, endOffset: start + endOffset, count }
-              }),
-            }))
-            browserFunctions.push({scriptId: '0', url, functions: projected})
-            browserInputs.push({name, sha256: hash(bytes), callbackStart: start, callbackEnd: start + callback.length})
-          }
-          assert.equal(browserInputs.length, 8)
-          const ast = await parseAstAsync(code)
-          const coverage = (entries) => convert({
-            code, ast, coverage: {functions: mergeScriptCovs(structuredClone(entries)).functions, url}, wrapperLength: 0,
-          })
-          const nativeOnly = JSON.parse(JSON.stringify(await coverage(scripts)))[source]
-          const report = JSON.parse(JSON.stringify(await coverage([...scripts, ...browserFunctions])))
-          const combined = report[source]
-          for (const key of ['statementMap', 'fnMap', 'branchMap']) assert.deepEqual(combined[key], nativeOnly[key])
-          for (const [id, count] of Object.entries(nativeOnly.s)) {
-            const line = nativeOnly.statementMap[id].start.line
-            if (line < 102 || line > 105) assert.equal(combined.s[id], count)
-          }
-          for (const [id, count] of Object.entries(nativeOnly.f)) {
-            const line = nativeOnly.fnMap[id].loc.start.line
-            if (line < 102 || line > 105) assert.equal(combined.f[id], count)
-          }
-          assert.deepEqual(combined.b, nativeOnly.b)
-          writeFileSync(join(proofDir, 'browser-projection.json'), JSON.stringify(browserInputs))
-          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
-          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
-          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>=0))
-          console.log(JSON.stringify(summary))
-          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
-          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'tests/quality/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,browserInputs,gate_closed:false}))
-          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
-          JS
-          node "$fixture/measure.mjs" "$raw" "$proof" "$GITHUB_WORKSPACE/tests/quality/compare-storybook.mjs" compare-storybook.mjs
+          mkdir "$proof"
+          gh run view 50883689693 -R "$GITHUB_REPOSITORY" --json databaseId,headSha,conclusion --jq '.databaseId == 50883689693 and .headSha == "df8b39fc37ba11434f5e7e08e652c844d1e05ce6" and .conclusion == "success"' | grep -Fx true
+          gh run view 50884698433 -R "$GITHUB_REPOSITORY" --json databaseId,headSha,conclusion --jq '.databaseId == 50884698433 and .headSha == "853a998fff828b9a2c6659b8cd12ce28175df119" and .conclusion == "failure"' | grep -Fx true
+          local_blob="$(git rev-parse HEAD:tests/quality/compare-storybook.mjs)"
+          for revision in df8b39fc37ba11434f5e7e08e652c844d1e05ce6 853a998fff828b9a2c6659b8cd12ce28175df119; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/contents/tests/quality/compare-storybook.mjs?ref=$revision" --jq .sha)" = "$local_blob"
+          done
+          gh run download 50883689693 -R "$GITHUB_REPOSITORY" -n native-storybook-compare-proof -D "$RUNNER_TEMP/storybook-node"
+          gh run download 50884698433 -R "$GITHUB_REPOSITORY" -n native-storybook-compare-proof -D "$RUNNER_TEMP/storybook-browser"
+          node tests/quality/native-fixtures/storybook-compare-replay.mjs "$RUNNER_TEMP/storybook-node" "$RUNNER_TEMP/storybook-browser" "$proof" "$GITHUB_WORKSPACE/tests/quality/compare-storybook.mjs" compare-storybook.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
