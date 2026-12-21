@@ -316,4 +316,6 @@ export const coveredModules = [
   'tests/quality/report-storage-bridge-coverage.mjs',
   'tests/quality/ci-local.mjs',
   'tests/quality/visual-queue.mjs',
+  'work/browser-tests/storage-worker-bootstrap.mjs',
+  'web/hill-fort-bridge.mjs',
 ]

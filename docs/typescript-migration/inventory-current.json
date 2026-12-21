@@ -1421,6 +1421,16 @@
     "owner": "quality",
     "evidence": "Native visual queue contract and Chromium reference pair"
   },
+  "tests/quality/native-fixtures/storage-bootstrap-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native worker startup, queued message delivery and cleanup contract"
+  },
+  "tests/quality/native-fixtures/hill-bridge-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native Hill Fort bridge state and navigation contract"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "role": "active_test",
     "owner": "quality",

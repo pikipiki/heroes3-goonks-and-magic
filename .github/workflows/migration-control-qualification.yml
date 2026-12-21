@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 317 with source-bound native partition
+name: Requalify cumulative G1 319 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-317-ast-20261221]
+    branches: [quality/pnpm-g1-cumulative-319-ast-20261221]
 permissions:
   contents: read
 jobs:
@@ -68,7 +68,7 @@ jobs:
           python3 - <<'PYCODE'
           import os,json,subprocess
           repo=os.environ['GITHUB_REPOSITORY']
-          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e'),(50784846879,'8777435f17b13aa1101dfc59d1dad27225e57a81'),(50852497874,'7f3a6fed72fda23a4f6417121191bbcb8e0193cb'),(50861260721,'85b2971fe3375af6596e0113070c65fc38a8c6f6'),(50864103243,'8cb9b59a8bf14c9f3313749f8368931e1a528e06'),(50865462174,'556bd6727fde5f36de9e54d3fcc27e7c9f7f6a7b'),(50866409461,'5601bce3335ff026d3952476615d950f47429d3b'),(50867406271,'ea819cb303fbb4a406531bc1d2819d0827976866'),(50869143868,'92b5b665bafc5ba63325454d84cbd12963742510'),(50869473459,'8c5d32d52f8f956f28f66c5983cb6112d9f938fb'),(50869478550,'8f1886e8d2981c51bd6857490c84a1703781416e'),(50869983991,'35368f10a64851ff4058da4ddb7212847dcaa726'),(50872504479,'a4d872441b4f6394443d76db9591db3c2616735d'),(50879180168,'29df352d14cdba4f3e4d6e4756c3fde346dccc00'),(50879736822,'c662dab56e9d645ec23ab7789ef5586192bcfa08'),(50880478943,'ac8b7a0fe3823183f54c5958c34d91add4c879d1')]:
+          for run,sha in [(50782647524,'2487bd520d3c91944b22b534b379933c283ebec8'),(50784131429,'67c0cc7597fad3c5188007e5f1dec31c591a8a8e'),(50784846879,'8777435f17b13aa1101dfc59d1dad27225e57a81'),(50852497874,'7f3a6fed72fda23a4f6417121191bbcb8e0193cb'),(50861260721,'85b2971fe3375af6596e0113070c65fc38a8c6f6'),(50864103243,'8cb9b59a8bf14c9f3313749f8368931e1a528e06'),(50865462174,'556bd6727fde5f36de9e54d3fcc27e7c9f7f6a7b'),(50866409461,'5601bce3335ff026d3952476615d950f47429d3b'),(50867406271,'ea819cb303fbb4a406531bc1d2819d0827976866'),(50869143868,'92b5b665bafc5ba63325454d84cbd12963742510'),(50869473459,'8c5d32d52f8f956f28f66c5983cb6112d9f938fb'),(50869478550,'8f1886e8d2981c51bd6857490c84a1703781416e'),(50869983991,'35368f10a64851ff4058da4ddb7212847dcaa726'),(50872504479,'a4d872441b4f6394443d76db9591db3c2616735d'),(50879180168,'29df352d14cdba4f3e4d6e4756c3fde346dccc00'),(50879736822,'c662dab56e9d645ec23ab7789ef5586192bcfa08'),(50880478943,'ac8b7a0fe3823183f54c5958c34d91add4c879d1'),(50883246493,'b855579ea3d872f828f10db1570206af8d5bcc99'),(50883012703,'9ef4fbdd84627d91ee2eba316eaa466ba116cd1d'),(50883881579,'4826debcffd9cf52674db9f3985a778bf8cb0632')]:
               data=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/runs/{run}']))
               assert data['head_sha']==sha, 'predecessor revision mismatch'
               if data['status']!='completed':
@@ -108,7 +108,7 @@ jobs:
             ${{ runner.temp }}/git-unit/**
           if-no-files-found: warn
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-317-ast-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-319-ast-20261221'
     needs: [control, git_native_contract, predecessor_proofs]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -191,7 +191,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-317-ast-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-319-ast-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -749,9 +749,125 @@ jobs:
         with:
           name: native-visual-queue-proof
           path: ${{ runner.temp }}/visual-queue-proof
+  native_storage_bootstrap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Exercise the worker initialization and message queue
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/storage-bootstrap-fixtures"
+          raw="$RUNNER_TEMP/storage-bootstrap-raw"
+          proof="$RUNNER_TEMP/storage-bootstrap-proof"
+          mkdir "$fixture" "$raw" "$proof"
+          NODE_V8_COVERAGE="$raw" node tests/quality/native-fixtures/storage-bootstrap-contract.mjs "$GITHUB_WORKSPACE" | tee "$proof/contracts.log"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
+          cat > "$fixture/measure.mjs" <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          import {mergeScriptCovs} from '@bcoe/v8-coverage'
+          import convert from 'ast-v8-to-istanbul'
+          import {parseAstAsync} from 'vitest/node'
+          import libCoverage from 'istanbul-lib-coverage'
+          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
+          const source=realpathSync(committed),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
+          assert.equal(code,readFileSync(committed,'utf8'))
+          const hash=v=>createHash('sha256').update(v).digest('hex')
+          const scripts=[],inputs=[]
+          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
+            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
+            assert.ok(hits.length<=1);if(!hits.length)continue
+            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
+            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
+          }
+          assert.ok(scripts.length>=1)
+          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
+          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
+          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
+          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>=0))
+          console.log(JSON.stringify(summary))
+          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
+          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'work/browser-tests/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
+          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
+          JS
+          node "$fixture/measure.mjs" "$raw" "$proof" "$GITHUB_WORKSPACE/work/browser-tests/storage-worker-bootstrap.mjs" storage-worker-bootstrap.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-storage-bootstrap-proof
+          path: ${{ runner.temp }}/storage-bootstrap-proof
+  native_hill_bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Exercise bridge requests, acknowledgements and navigation
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/hill-bridge-fixtures"
+          raw="$RUNNER_TEMP/hill-bridge-raw"
+          proof="$RUNNER_TEMP/hill-bridge-proof"
+          mkdir "$fixture" "$raw" "$proof"
+          NODE_V8_COVERAGE="$raw" node tests/quality/native-fixtures/hill-bridge-contract.mjs "$GITHUB_WORKSPACE" | tee "$proof/contracts.log"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
+          cat > "$fixture/measure.mjs" <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          import {mergeScriptCovs} from '@bcoe/v8-coverage'
+          import convert from 'ast-v8-to-istanbul'
+          import {parseAstAsync} from 'vitest/node'
+          import libCoverage from 'istanbul-lib-coverage'
+          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
+          const source=realpathSync(committed),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
+          assert.equal(code,readFileSync(committed,'utf8'))
+          const hash=v=>createHash('sha256').update(v).digest('hex')
+          const scripts=[],inputs=[]
+          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
+            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
+            assert.ok(hits.length<=1);if(!hits.length)continue
+            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
+            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
+          }
+          assert.ok(scripts.length>=1)
+          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
+          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
+          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
+          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>=0))
+          console.log(JSON.stringify(summary))
+          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
+          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'web/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
+          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
+          JS
+          node "$fixture/measure.mjs" "$raw" "$proof" "$GITHUB_WORKSPACE/web/hill-fort-bridge.mjs" hill-fort-bridge.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-hill-bridge-proof
+          path: ${{ runner.temp }}/hill-bridge-proof
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-317-ast-20261221'
-    needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants, native_ast_rule, native_ast_prepare, native_web_inputs, native_storage_report, native_ci_local, native_visual_queue]
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-319-ast-20261221'
+    needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants, native_ast_rule, native_ast_prepare, native_web_inputs, native_storage_report, native_ci_local, native_visual_queue, native_storage_bootstrap, native_hill_bridge]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -799,6 +915,14 @@ jobs:
         with:
           name: native-visual-queue-proof
           path: ${{ runner.temp }}/ast-visual-queue-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-storage-bootstrap-proof
+          path: ${{ runner.temp }}/ast-storage-bootstrap-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-hill-bridge-proof
+          path: ${{ runner.temp }}/ast-hill-bridge-artifact
       - name: Require all selected files to reach complete coverage after independent proof reconciliation
         shell: bash
         run: |
@@ -897,6 +1021,42 @@ jobs:
           assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
           path.write_text(json.dumps(result,separators=(',',':')))
           (folder/'ast-child-reducer-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
+          PYCODE
+          python3 - <<'PYCODE'
+          import json,hashlib,os,copy
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE']); temp=Path(os.environ['RUNNER_TEMP']); folder=temp/'final-partition-coverage'; d=temp/'ast-hill-bridge-artifact'; path=folder/'coverage-final.json'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          proof=json.loads((d/'proof.json').read_bytes()); raw=(d/'coverage-final.json').read_bytes(); before=path.read_bytes(); report=json.loads(before)
+          assert proof['revision']==os.environ['GITHUB_SHA'] and proof['run']==os.environ['GITHUB_RUN_ID'] and proof['gate_closed'] is False
+          assert proof['path']=='web/hill-fort-bridge.mjs' and sha((root/proof['path']).read_bytes())==proof['source_sha256'] and sha(raw)==proof['raw_sha256']
+          native=json.loads(raw); assert len(native)==1; data=next(iter(native.values())); target=str(root/proof['path']); original=report[target]
+          for k in ('statementMap','fnMap','branchMap'): assert data[k]==original[k], 'native AST map mismatch'
+          for k in ('s','f','b'): assert set(data[k])==set(original[k])
+          counts=lambda x:[*x['s'].values(),*x['f'].values(),*(n for a in x['b'].values() for n in a)]
+          assert all(type(v) is int and v==0 for v in counts(original)) and all(type(v) is int and v>0 for v in counts(data)), 'unexpected prior or native counters'
+          result=copy.deepcopy(report); result[target]=dict(data,path=target)
+          assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
+          path.write_text(json.dumps(result,separators=(',',':')))
+          (folder/'ast-hill-bridge-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
+          PYCODE
+          python3 - <<'PYCODE'
+          import json,hashlib,os,copy
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE']); temp=Path(os.environ['RUNNER_TEMP']); folder=temp/'final-partition-coverage'; d=temp/'ast-storage-bootstrap-artifact'; path=folder/'coverage-final.json'
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          proof=json.loads((d/'proof.json').read_bytes()); raw=(d/'coverage-final.json').read_bytes(); before=path.read_bytes(); report=json.loads(before)
+          assert proof['revision']==os.environ['GITHUB_SHA'] and proof['run']==os.environ['GITHUB_RUN_ID'] and proof['gate_closed'] is False
+          assert proof['path']=='work/browser-tests/storage-worker-bootstrap.mjs' and sha((root/proof['path']).read_bytes())==proof['source_sha256'] and sha(raw)==proof['raw_sha256']
+          native=json.loads(raw); assert len(native)==1; data=next(iter(native.values())); target=str(root/proof['path']); original=report[target]
+          for k in ('statementMap','fnMap','branchMap'): assert data[k]==original[k], 'native AST map mismatch'
+          for k in ('s','f','b'): assert set(data[k])==set(original[k])
+          counts=lambda x:[*x['s'].values(),*x['f'].values(),*(n for a in x['b'].values() for n in a)]
+          assert all(type(v) is int and v==0 for v in counts(original)) and all(type(v) is int and v>0 for v in counts(data)), 'unexpected prior or native counters'
+          result=copy.deepcopy(report); result[target]=dict(data,path=target)
+          assert set(result)==set(report) and all(result[k]==report[k] for k in report if k!=target)
+          path.write_text(json.dumps(result,separators=(',',':')))
+          (folder/'ast-storage-bootstrap-integration-proof.json').write_text(json.dumps({'revision':proof['revision'],'run':proof['run'],'target':proof['path'],'pre_ast_sha256':sha(before),'post_ast_sha256':sha(path.read_bytes()),'native_sha256':proof['raw_sha256'],'exact_maps':True,'non_target_preserved':True,'gate_closed':False},indent=2))
           PYCODE
           python3 - <<'PYCODE'
           import json,hashlib,os,copy
