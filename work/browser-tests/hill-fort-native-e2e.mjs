@@ -40,6 +40,11 @@ const browser = await engine.launch()
 const portrait = { width: 390, height: 844 }
 const page = await browser.newPage({ viewport: portrait, hasTouch: true, reducedMotion: 'reduce' })
 const errors = []
+const transportDiagnostics = []
+page.on('requestfailed', (request) => transportDiagnostics.push([request.url(), request.failure()?.errorText]))
+page.on('response', (response) => {
+  if (response.status() >= 400) transportDiagnostics.push([response.url(), response.status()])
+})
 page.on('pageerror', (error) => errors.push(error.message))
 const wait = (predicate, argument) =>
   page.waitForFunction(predicate, argument, { timeout: 90000 })
@@ -66,7 +71,7 @@ async function openHillFort() {
       window.testHillFort = event.detail
     })
   }, language)
-  await page.goto(`${origin}/?mobile=1`)
+  await page.goto(`${origin}/game.html?mobile=1`)
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
@@ -231,7 +236,7 @@ try {
       }))
       .catch(() => null),
   )
-  console.error(errors)
+  console.error({ pageErrors: errors, requestDiagnostics: transportDiagnostics.slice(-15) })
   throw error
 } finally {
   await browser.close()

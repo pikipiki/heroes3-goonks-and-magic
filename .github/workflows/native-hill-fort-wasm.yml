@@ -67,12 +67,14 @@ jobs:
             if [[ "$role" == expected ]]; then checkout="$RUNNER_TEMP/pages-reference"; fi
             (
               cd "$checkout"
-              if [[ "$role" == expected ]]; then export PORT=8768; else export PORT=8767; fi
-              export GOONK_TEST_ORIGIN="http://127.0.0.1:$PORT"
               export GOONK_TEST_SITE_ROOT="$PWD/dist"
               node work/browser-tests/static-server.mjs > "$proof/$role-server.log" 2>&1 &
               server_pid=$!
-              trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+              stop_server() {
+                kill "$server_pid" 2>/dev/null || true
+                wait "$server_pid" 2>/dev/null || true
+              }
+              trap stop_server EXIT
               curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/$role/engine-build.json"
               cmp "$proof/$role/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
               if [[ "$role" == actual ]]; then
