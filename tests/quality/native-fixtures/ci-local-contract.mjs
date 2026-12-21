@@ -130,4 +130,7 @@ writeWorkflow([
     run: '[[ $GOONK_VISUAL_CHANGES == "hero troops" && $FIXTURE_CHECK == enabled ]]' },
 ])
 assert.match(run(['--suite', 'alpha'], 0, null).stdout, /Local declared visual changes: hero troops\n/)
-console.log('Nine CLI invocations verified in a disposable checkout.')
+const referenceStep = config.find(({ name }) => name === 'Build the last deployed version as visual reference')
+writeWorkflow([{ ...referenceStep, run: 'printf "GOONK_VISUAL_REFERENCE_SHA=%s\\n" "$(git rev-parse HEAD)" >> "$GITHUB_ENV"' }])
+assert.match(run(['--suite', 'alpha'], 0, null).stdout, /Local declared visual changes: none\n/)
+console.log('Ten CLI invocations verified in a disposable checkout.')
