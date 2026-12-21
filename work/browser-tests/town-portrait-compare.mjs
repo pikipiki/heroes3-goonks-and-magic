@@ -44,7 +44,7 @@ function fixture(locale, viewport) {
   const townButtons = factions
     .map((name) => `<button type="button" value="${name}">${name}</button>`)
     .join('')
-  return `<!doctype html><html lang="${locale}">
+  return `<!doctype html><html class="goonk-mobile" lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/h3-theme.css">
     <style>
@@ -123,6 +123,7 @@ async function setup(page, source, locale, viewport) {
     })
   })
   await page.goto(origin + '/fixture')
+  assert.deepEqual(errors, [], 'load the exact town modules')
   return errors
 }
 
@@ -136,26 +137,39 @@ async function sample(page, source, locale, viewport) {
   })
   const command = page.getByLabel('Engine command')
   const states = new Map()
-  for (const faction of factions) {
-    await controls.getByRole('button', { name: faction, exact: true }).click()
-    await expect(overlay).toHaveAttribute('data-faction', faction)
-    await expect(surface).toHaveAttribute('data-artwork', faction)
-    const fort = overlay.getByRole('button', { name: 'Fort', exact: true })
-    await fort.press('Enter')
-    await expect(fort).toBeFocused()
-    await expect(fort.getByText('Fort', { exact: true })).toBeVisible()
-    await expect(command).toHaveText('39,1')
-    states.set(
-      faction,
-      await surface.screenshot({ animations: 'disabled', caret: 'hide' }),
+  try {
+    await expect(surface).toHaveAttribute('data-artwork', 'map')
+    for (const faction of factions) {
+      await controls.getByRole('button', { name: faction, exact: true }).click()
+      await expect(surface).toHaveAttribute('data-artwork', faction)
+      await expect(overlay).toHaveAttribute('data-faction', faction)
+      const fort = overlay.getByRole('button', { name: 'Fort', exact: true })
+      await fort.press('Enter')
+      await expect(fort).toBeFocused()
+      await expect(fort.getByText('Fort', { exact: true })).toBeVisible()
+      await expect(command).toHaveText('39,1')
+      states.set(
+        faction,
+        await surface.screenshot({ animations: 'disabled', caret: 'hide' }),
+      )
+      await controls.getByRole('button', { name: 'Map', exact: true }).click()
+      await expect(overlay).toBeHidden()
+      if (source === workspace) await expect(physicalOverlay).toHaveCount(0)
+      await expect(surface.getByLabel('Town screen')).toBeVisible()
+    }
+    assert.deepEqual(errors, [])
+    return states
+  } catch (error) {
+    throw new Error(
+      JSON.stringify({
+        reference: source === reference,
+        locale,
+        viewport,
+        errors,
+      }),
+      { cause: error },
     )
-    await controls.getByRole('button', { name: 'Map', exact: true }).click()
-    await expect(overlay).toBeHidden()
-    if (source === workspace) await expect(physicalOverlay).toHaveCount(0)
-    await expect(surface.getByLabel('Town screen')).toBeVisible()
   }
-  assert.deepEqual(errors, [])
-  return states
 }
 
 async function compare(browser, engine, viewport, locale) {
