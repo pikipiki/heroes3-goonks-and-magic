@@ -1,0 +1,34 @@
+name: Revalidate the application useEffect prohibition on G1 sources
+on:
+  push:
+    branches: [quality/g3-exact-rule-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Require blocking severity on the complete tracked application scope
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/exact-g3-proof"
+          mkdir "$proof"
+          test "$(git rev-parse HEAD^)" = 997630983785a17cbac8b3786c7b280515efff8f
+          git diff --exit-code HEAD^ HEAD -- src web work/vcmi-wasm
+          node tests/quality/verify-use-effect-scope.mjs "$proof/report.json"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node tests/quality/lint-policy.test.mjs | tee "$proof/contracts.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-g3-proof
+          path: ${{ runner.temp }}/exact-g3-proof
