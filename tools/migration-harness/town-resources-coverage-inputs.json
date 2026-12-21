@@ -1,0 +1,36 @@
+{
+  "initial": {
+    "run": 50927105539,
+    "revision": "1a867e6a6907c5f99f3bffaa047e0dceaa9ae740",
+    "job": 157209871022,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17491872285,
+    "sha256": "0e3ad184585404b13e04ac871f53b287d2d3d6efd86a0355abaf87c876aca6cf",
+    "report_sha256": "038563e85e3d6e14df176c5e7bdacf1e408ee96779c78cf9d4c18840a158c817"
+  },
+  "sources": {
+    "web/resources.mjs": {
+      "run": 50927685990,
+      "revision": "15926ac2be90a4a5d3b5db78174f6d7076578ecc",
+      "job": 157211834666,
+      "job_name": "contract",
+      "job_status": "failure",
+      "step": "Verify the exact resource renderer and rebuilt rows",
+      "step_status": "success",
+      "artifact": 17491429445,
+      "sha256": "d7baea826e61166f6c3854030d8a5c3f660c0d6f1e4ab0ee936ee1d7a842810d",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "web/resources.mjs"
+  ]
+}
