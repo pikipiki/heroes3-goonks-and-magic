@@ -312,4 +312,6 @@ export const coveredModules = [
   'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs',
   'tools/migration-harness/child-coverage-merge/child-merge.mjs',
   'web/creature-detail-tabs.mjs',
+  'scripts/verify-web-inputs.mjs',
+  'tests/quality/report-storage-bridge-coverage.mjs',
 ]
