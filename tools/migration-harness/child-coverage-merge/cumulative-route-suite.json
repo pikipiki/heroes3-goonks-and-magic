@@ -1,0 +1,120 @@
+[
+  {
+    "candidate": {
+      "cases": [
+        {
+          "args": [],
+          "expected": "usage-error"
+        },
+        {
+          "args": [
+            "fixture-a1",
+            "fixture-b2",
+            "fixture-c3",
+            "fixture-d4",
+            "fixture-e5"
+          ],
+          "expected": "usage-error"
+        }
+      ]
+    },
+    "route": {
+      "browser_impact": "none",
+      "dispatch_allowed": false,
+      "draft_id": "qa-3c4fb0e469ca412ef5b2",
+      "entrypoint_branch": {
+        "counts": [
+          0
+        ],
+        "id": "1",
+        "locations": [
+          {
+            "end": {
+              "column": 1,
+              "line": 91
+            },
+            "start": {
+              "column": 88,
+              "line": 87
+            }
+          }
+        ]
+      },
+      "expected": "usage-error",
+      "required_case_lengths": [
+        0,
+        5
+      ],
+      "requires": [
+        "graphify_context",
+        "codex_pre_review",
+        "budget_claim",
+        "native_coverage",
+        "codex_post_review"
+      ],
+      "revision": "76b8bb4eab4d388b90ef9d09805ac8fea40b8a72",
+      "route": "data-only-cli-invalid-arity",
+      "route_id": "route-4450677d959ae4171ff7",
+      "source_sha256": "5e6a14bc42bc73d21741e480c70de44764a80c2dfc785b6cf3bb8e732307bda0",
+      "target": "recompose-cli-coverage.mjs"
+    }
+  },
+  {
+    "candidate": {
+      "cases": [
+        {
+          "args": [],
+          "expected": "usage-error"
+        },
+        {
+          "args": [
+            "fixture-invalid"
+          ],
+          "expected": "usage-error"
+        }
+      ]
+    },
+    "route": {
+      "browser_impact": "none",
+      "dispatch_allowed": false,
+      "draft_id": "qa-df974f99ccf1991de7be",
+      "entrypoint_branch": {
+        "counts": [
+          0
+        ],
+        "id": "1",
+        "locations": [
+          {
+            "end": {
+              "column": 1,
+              "line": 177
+            },
+            "start": {
+              "column": 88,
+              "line": 169
+            }
+          }
+        ]
+      },
+      "expected": "usage-error",
+      "required_cases": [
+        [],
+        [
+          "fixture-invalid"
+        ]
+      ],
+      "requires": [
+        "graphify_context",
+        "codex_pre_review",
+        "budget_claim",
+        "native_coverage",
+        "codex_post_review"
+      ],
+      "revision": "76b8bb4eab4d388b90ef9d09805ac8fea40b8a72",
+      "route": "data-only-cli-invalid-mode",
+      "route_id": "route-766e4b6f9781cb9b3a29",
+      "source_sha256": "4247a2493a6f7541a7c43d0eb219f65932ca5a1c8167597a718f2f89b177cf41",
+      "target": "rule-recompose.mjs"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+name: Qualify reviewed cumulative generic QA routes
+on:
+  push:
+    branches: [quality/cumulative-generic-route-evidence-20261221]
+permissions:
+  contents: read
+jobs:
+  native_adapter_diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Measure existing real node contracts for five generic proof adapters
+        shell: bash
+        run: |
+          scratch="$RUNNER_TEMP/adapter-diagnostic"
+          mkdir "$scratch"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
+          cp tools/migration-harness/child-coverage-merge/cumulative-route-suite.json "$scratch/"
+          export QA_SUITE="$scratch/cumulative-route-suite.json"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          cd "$scratch"
+          "$GITHUB_WORKSPACE/tests/quality/node_modules/.bin/c8" --all --exclude='**/node_modules/**' --include=child-merge.mjs --include=merge-actual-cli.mjs --include=prepare-cli-subset.mjs --include=recompose-cli-coverage.mjs --include=rule-recompose.mjs --reporter=json --reporter=json-summary --reports-dir=coverage node --test --test-concurrency=1 child-merge.test.mjs global-cli-merge.test.mjs rule-recompose.test.mjs eslint-config-alias.test.mjs anonymous-coverage.test.mjs cumulative-route-suite.test.mjs
+          python3 - <<'PYCODE'
+          import os,json,hashlib
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE']); names=['child-merge.mjs','merge-actual-cli.mjs','prepare-cli-subset.mjs','recompose-cli-coverage.mjs','rule-recompose.mjs']; a=Path('coverage/coverage-summary.json').read_bytes(); b=Path('coverage/coverage-final.json').read_bytes();s=json.loads(a);d=json.loads(b);files={}
+          for name in names:
+              p=str(Path(name).resolve()); h=hashlib.sha256(Path(name).read_bytes()).hexdigest();assert h==hashlib.sha256((root/'tools/migration-harness/child-coverage-merge'/name).read_bytes()).hexdigest();m=d[p]
+              files[name]={'source_sha256':h,'metrics':s[p],'uncovered_branches':[{'id':k,'counts':v,'locations':m['branchMap'][k]['locations']} for k,v in m['b'].items() if any(n==0 for n in v)]}
+          assert len(d)==len(names)
+          result={'revision':os.environ['GITHUB_SHA'],'files':files,'raw_sha256':hashlib.sha256(b).hexdigest(),'summary_sha256':hashlib.sha256(a).hexdigest(),'gate_closed':False}
+          Path('coverage/diagnostic.json').write_text(json.dumps(result,indent=2)); print('GENERIC_ADAPTER_DIAGNOSTIC',json.dumps({k:v['metrics'] for k,v in files.items()}))
+          PYCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: generic-adapter-diagnostic
+          path: ${{ runner.temp }}/adapter-diagnostic/coverage/**
