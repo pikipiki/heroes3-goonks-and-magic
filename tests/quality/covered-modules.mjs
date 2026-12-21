@@ -310,4 +310,6 @@ export const coveredModules = [
   'tools/migration-harness/child-coverage-merge/prepare-cli-subset.mjs',
   'tools/migration-harness/child-coverage-merge/recompose-cli-coverage.mjs',
   'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs',
+  'tools/migration-harness/child-coverage-merge/child-merge.mjs',
+  'web/creature-detail-tabs.mjs',
 ]

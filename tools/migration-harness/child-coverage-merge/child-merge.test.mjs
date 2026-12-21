@@ -243,3 +243,25 @@ test('validates retained live copied and ignored fixture bytes before and after 
     try{await assert.rejects(mergeChildCoverage(sourceBound),/SHA-256 mismatch/)}finally{writeFileSync(fixture,original)}
   }
 })
+
+test('preserves and discloses an uninstrumented unit-only fixture', async () => {
+  const relativePath = 'empty-unit-only.mjs'
+  const sourcePath = join(root, relativePath)
+  write(relativePath, '')
+  const empty = { path: sourcePath, statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} }
+  const input = join(work, 'empty-unit-map.json')
+  writeFileSync(input, JSON.stringify({ ...unitData, [sourcePath]: empty }))
+  const inputHash = sha(input)
+  const request = {
+    ...manifest,
+    unit: { path: input, sha256: inputHash },
+    sources: [...manifest.sources, { path: relativePath, sha256: sha(sourcePath), unit: true, child: 'none' }],
+  }
+  const result = await mergeChildCoverage(request)
+  assert.deepEqual(result.proof.uninstrumentedUnitFiles, [relativePath])
+  assert.deepEqual(result.coverage[sourcePath], empty)
+  const destination = join(work, 'merged-empty-unit')
+  emitReports(result, destination)
+  assert.deepEqual(json(join(destination, 'coverage-final.json'))[sourcePath], empty)
+  assert.equal(sha(input), inputHash)
+})

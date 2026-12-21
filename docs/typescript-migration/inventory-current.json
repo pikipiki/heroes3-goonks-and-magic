@@ -452,6 +452,11 @@
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate"
   },
+  "tests/quality/creature-detail-active-tab.dom.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest dom project; accessible active-tab interaction"
+  },
   "tests/quality/creature-presentation-details.dom.test.mjs": {
     "role": "active_test",
     "owner": "quality",
