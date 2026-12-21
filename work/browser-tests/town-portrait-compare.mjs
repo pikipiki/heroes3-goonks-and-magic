@@ -77,6 +77,7 @@ function fixture(locale, viewport) {
           const faction = button.value
           const townFaction = (faction === 'goonk' ? 'goonk:' : 'core:') + faction
           log.textContent = ''
+          root.dataset.mode = faction === 'map' ? 'map' : 'town'
           state = faction === 'map' ? { mode:'map' } : {
             mode:'town',townFaction,
             buildings:[{id:1,key:townFaction.split(':')[0]+':fort',name:'Fort',built:true,upgradeId:-1}],
