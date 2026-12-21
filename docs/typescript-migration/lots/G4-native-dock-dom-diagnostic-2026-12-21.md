@@ -1,3 +1,3 @@
 # Isolation de l’exception DOM du cumul 321
 
-La suite générale a signalé un NotFoundError après un test de recrutement du commandant. Le diagnostic isole le test concerné et les contrats DOM proches. Le premier diagnostic reproduit la même exception sous les deux docks avec la graine 8. Le nouveau test envoie un état de sortie, restitue les actions et démonte les racines React par leur propriétaire avant de vider le DOM de test. Le démontage explicite n’a pas supprimé l’exception. La reprise journalise le parent demandé et le parent réel au point de retrait, puis laisse l’exception se propager à Vitest.
+La trace 50893458187 identifie le bouton MUI principal de la navigation retiré manuellement dans le test de focus. La fixture exerce toujours la fermeture avec le bouton détaché et sa restitution se fait dans un bloc finally avant le prochain rendu React. Le contrôle compare les deux versions du dock sous trois ordres de tests.

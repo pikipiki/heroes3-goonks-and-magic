@@ -1,8 +1,6 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
-import { restoreMovedActions } from '../../web/ui/render.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -28,24 +26,6 @@ function flushTownTransition() {
 
 beforeAll(async () => {
   vi.useFakeTimers()
-  const removeChild = Node.prototype.removeChild
-  vi.spyOn(Node.prototype, 'removeChild').mockImplementation(function (child) {
-    if (child.parentNode !== this) {
-      console.error('Observed DOM ownership mismatch', {
-        parent: this.nodeName,
-        parentId: this.id,
-        parentClass: this.className,
-        child: child.nodeName,
-        childId: child.id,
-        childClass: child.className,
-        actualParent: child.parentNode?.nodeName,
-        actualParentClass: child.parentNode?.className,
-        stack: new Error().stack,
-      })
-    }
-    return removeChild.call(this, child)
-  })
-
   env = installMobileEnv({ language: 'fr' })
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
@@ -57,27 +37,14 @@ beforeAll(async () => {
   vi.advanceTimersByTime(500)
 })
 
-afterAll(async () => {
-  sendState({ mode: 'menu', turn: false }, env)
-  await Promise.resolve()
-  installScreenComponents().dispose()
-  restoreMovedActions(root)
-
-  const hosts = [document.body]
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_ELEMENT,
-  )
-  while (walker.nextNode()) hosts.push(walker.currentNode)
-  for (const host of hosts.reverse()) disposeMaterialRoot(host)
-
-  document.body.replaceChildren()
-  await Promise.resolve()
+afterAll(() => {
   vi.clearAllTimers()
   vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  installScreenComponents().dispose()
   env.restore()
+  document.body.innerHTML = ''
 })
 
 it('returns from a building detail to the list before closing the construction sheet', async () => {
@@ -211,13 +178,20 @@ it('does not focus the original adventure command after its owner removes it', (
   expect(document.activeElement).toBe(move)
   root.dispatchEvent(new Event('goonk-open-army'))
   expect(root.dataset.sheet).toBe('army')
-  move.remove()
-  expect(move.isConnected).toBe(false)
+  const navigation = move.parentElement
+  const nextControl = move.nextSibling
   const restore = vi.spyOn(move, 'focus')
 
-  root.querySelector('[data-ui="close-sheet"]').click()
-  expect(root.dataset.sheet).toBeUndefined()
-  expect(restore).not.toHaveBeenCalled()
+  move.remove()
+  try {
+    expect(move.isConnected).toBe(false)
+    root.querySelector('[data-ui="close-sheet"]').click()
+    expect(root.dataset.sheet).toBeUndefined()
+    expect(restore).not.toHaveBeenCalled()
+  } finally {
+    navigation.insertBefore(move, nextControl)
+    restore.mockRestore()
+  }
 })
 
 it('offers commander recruitment in both languages when the visiting hero is eligible', () => {

@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `0756757d09461c2bf5266ae216fe40f3593760be`. |
 | Lot en cours | P01 — isolation de l’exception DOM du cumul 321. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Identifier les branches restantes dans la carte AST native avant toute intégration cumulative. |
+| Prochaine action | Vérifier la restitution du bouton de navigation sous les deux docks et relancer la suite si la comparaison passe. |
 | Dernier relais | [Diagnostic DOM du dock](docs/typescript-migration/lots/G4-native-dock-dom-diagnostic-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
