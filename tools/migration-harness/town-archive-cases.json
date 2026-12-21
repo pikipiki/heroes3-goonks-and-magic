@@ -1,0 +1,174 @@
+{
+  "construction": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371561419,
+    "archiveSha256": "971688dcc36e0f4548a9101698ee3230ee7f6502d5f1cffcf09d7e8857c564e8",
+    "steps": [
+      "Compare town construction layouts",
+      "Upload town construction visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "town-building-menu",
+        "cases": [
+          "town-construction-list",
+          "town-construction-built",
+          "town-construction-ready",
+          "town-construction-prerequisite",
+          "town-construction-prerequisite-ready",
+          "town-construction-unaffordable",
+          "town-construction-project-progress"
+        ]
+      }
+    ]
+  },
+  "campaigns": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371561996,
+    "archiveSha256": "f00476d3b0df9e785e2859019254aa94162cec5985686ba3b075f72e69c5cb22",
+    "steps": [
+      "Compare campaign catalogue and score layouts",
+      "Upload campaign visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": {
+          "campaign-empty": "campaign-setup",
+          "campaign-setup-scenario": "campaign-setup",
+          "campaign-setup-intro": "campaign-setup",
+          "campaign-setup-loading": "campaign-setup",
+          "campaign-score-victory": "high-score-presentation",
+          "campaign-score-defeat": "high-score-presentation",
+          "campaign-score-unranked": "high-score-presentation"
+        },
+        "cases": [
+          "campaign-empty",
+          "campaign-setup-scenario",
+          "campaign-setup-intro",
+          "campaign-setup-loading",
+          "campaign-score-victory",
+          "campaign-score-defeat",
+          "campaign-score-unranked"
+        ]
+      }
+    ]
+  },
+  "forms": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371319003,
+    "archiveSha256": "818eee67c18c3666fd1159b816e7f5192a656dc8364f8146852d1497202a54bc",
+    "steps": [
+      "Compare campaign dialog forms",
+      "Upload campaign dialog form comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "campaign-dialog-form",
+        "cases": [
+          "campaign-dialog-text",
+          "campaign-dialog-radio",
+          "campaign-dialog-checklist"
+        ]
+      }
+    ]
+  },
+  "media": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371812129,
+    "archiveSha256": "8e6dfe10a018b5b6238ddc078c6de08fcbffb1e92129518aa08c9d9013db9cb1",
+    "steps": [
+      "Compare campaign media layouts",
+      "Upload campaign media visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "campaign-media",
+        "cases": [
+          "campaign-media-bitmap",
+          "campaign-media-movie",
+          "campaign-media-intro",
+          "campaign-media-loading"
+        ]
+      }
+    ]
+  },
+  "progression": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371099723,
+    "archiveSha256": "5e036ed520dcacf1f37263523c320d97e4de03b300ccd2ccbb0fe0a6de3c694b",
+    "steps": [
+      "Compare spell library, creature progression and Mithril layouts",
+      "Upload spell library, progression and Mithril visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "guild/",
+        "catalogue": "mage-guild",
+        "cases": [
+          "mage-guild-sealed-level",
+          "mage-guild-research",
+          "mage-guild-missing-icon"
+        ]
+      },
+      {
+        "prefix": "progression/",
+        "catalogue": "progression-choices",
+        "cases": [
+          "progression-tower",
+          "progression-family",
+          "progression-banners"
+        ]
+      },
+      {
+        "prefix": "mithril/",
+        "catalogue": "mithril-enhancements",
+        "cases": [
+          "mithril-prices-closed",
+          "mithril-prices-open"
+        ]
+      }
+    ]
+  },
+  "tavern": {
+    "sourceRun": 50638115226,
+    "sourceHead": "e04a46e8b5d590566922052f26256538948a45c0",
+    "sourceJob": 156252084781,
+    "jobName": "Verify town-campaign",
+    "artifactId": 17371738558,
+    "archiveSha256": "35284f468328ce6f3dd3d37a3857f7a027d39763b3d1fc53baf1574c555c2b48",
+    "steps": [
+      "Compare tavern empty, disabled and rumor layouts",
+      "Upload tavern visual comparisons"
+    ],
+    "suites": [
+      {
+        "prefix": "",
+        "catalogue": "mobile-tavern",
+        "cases": [
+          "tavern-empty",
+          "tavern-recruitment-unavailable",
+          "tavern-rumor-open"
+        ]
+      }
+    ]
+  }
+}
