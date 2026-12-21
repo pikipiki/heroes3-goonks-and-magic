@@ -71,7 +71,13 @@ async function openHillFort() {
       window.testHillFort = event.detail
     })
   }, language)
-  await page.goto(`${origin}/game.html?mobile=1`)
+  const manifest = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === '/asset-manifest.json',
+  )
+  await page.goto(`${origin}/?mobile=1`)
+  const response = await manifest
+  assert.ok(response.ok(), 'Asset manifest responds successfully')
+  assert.equal(await response.finished(), null, 'Asset manifest download completes before the scenario')
   await wait(
     () =>
       window.goonkMobileState?.mode === 'menu' &&
