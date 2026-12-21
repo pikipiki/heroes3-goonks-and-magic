@@ -1,4 +1,4 @@
-name: Verify explicit DOM test teardown with both docks
+name: Trace the native dock DOM ownership error without suppressing it
 on:
   push:
     branches: [quality/g4-dock-dom-diagnostic-20261221]
@@ -30,7 +30,7 @@ jobs:
           suspect=tests/quality/mobile-town-command-guards.dom.test.mjs
           peer=tests/quality/creature-detail-active-tab.dom.test.mjs
           candidate="$(git rev-parse HEAD^)"
-          test "$candidate" = '018d4be0d8f455548a53e8d4dd0be25f8f0c6471'
+          test "$candidate" = 'd8f70e5d5eb731ce808aeb9284e8152cfeb858f2'
           git fetch origin 0756757d09461c2bf5266ae216fe40f3593760be --depth=1 --no-tags
           for variant in prior candidate; do
             if [[ "$variant" == prior ]]; then
@@ -40,7 +40,7 @@ jobs:
             fi
             git show "$revision:$source" > "$source"
             git show "$revision:$native_test" > "$native_test"
-            for seed in 8 19 41; do
+            for seed in 8; do
               set +e
               node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 --sequence.shuffle --sequence.seed="$seed" "$suspect" "$peer" "$native_test" > "$proof/$variant-$seed.log" 2>&1
               status=$?

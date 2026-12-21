@@ -28,6 +28,24 @@ function flushTownTransition() {
 
 beforeAll(async () => {
   vi.useFakeTimers()
+  const removeChild = Node.prototype.removeChild
+  vi.spyOn(Node.prototype, 'removeChild').mockImplementation(function (child) {
+    if (child.parentNode !== this) {
+      console.error('Observed DOM ownership mismatch', {
+        parent: this.nodeName,
+        parentId: this.id,
+        parentClass: this.className,
+        child: child.nodeName,
+        childId: child.id,
+        childClass: child.className,
+        actualParent: child.parentNode?.nodeName,
+        actualParentClass: child.parentNode?.className,
+        stack: new Error().stack,
+      })
+    }
+    return removeChild.call(this, child)
+  })
+
   env = installMobileEnv({ language: 'fr' })
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
