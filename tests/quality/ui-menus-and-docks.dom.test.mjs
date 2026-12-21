@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { renderMarkup, restoreMovedActions } from '../../web/ui/render.mjs'
 import {
@@ -98,7 +99,9 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   document.body.append(dock)
 
   useActionDock(dock, { limit: 2, surface: 'panel' })
-  const moreBtn = dock.querySelector('.ui-overflow-trigger')
+  const overflowTrigger = () =>
+    within(dock).queryByRole('button', { name: /More actions|Autres actions/ })
+  const moreBtn = overflowTrigger()
   expect(moreBtn.hidden).toBe(false)
   expect(midOne.getAttribute('role')).toBe('menuitem')
 
@@ -110,16 +113,27 @@ it('manages action dock overflow menus, groups, replacement and restoration', ()
   expect(midOne.getAttribute('role')).toBeNull()
 
   moreBtn.click()
+  expect(moreBtn.getAttribute('aria-expanded')).toBe('true')
   useActionDock(dock, { overflow: false })
-  expect(moreBtn.hidden).toBe(true)
+  expect(moreBtn.isConnected).toBe(false)
   expect(midTwo.parentElement).toBe(dock)
+  expect(midTwo.getAttribute('role')).toBeNull()
 
   useActionDock(dock, { limit: 2 })
-  moreBtn.remove()
-  useActionDock(dock, { limit: 1, keepButtons: (list) => [list[0]] })
-  expect(dock.querySelector('.ui-overflow-trigger')).toBeTruthy()
+  const replacement = overflowTrigger()
+  expect(replacement).not.toBe(moreBtn)
+  midTwo.setAttribute('role', 'switch')
+  replacement.remove()
   restoreActionDock(dock)
-  expect(dock.querySelector('.ui-overflow-trigger')).toBeNull()
+  expect(midTwo.parentElement).toBe(dock)
+  expect(midTwo.getAttribute('role')).toBe('switch')
+
+  useActionDock(dock, { limit: 2 })
+  overflowTrigger().remove()
+  useActionDock(dock, { limit: 1, keepButtons: (list) => [list[0]] })
+  expect(overflowTrigger()).toBeTruthy()
+  restoreActionDock(dock)
+  expect(overflowTrigger()).toBeNull()
 
   const plainDock = document.createElement('footer')
   const btnOne = makeBtn('One')

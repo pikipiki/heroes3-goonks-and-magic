@@ -3,6 +3,21 @@ import {decorateButton,uiText} from './primitives.mjs';
 import {createPopupMenu} from './menu.mjs';
 const records=new WeakMap();
 const exits=/^(?:[←↩⬅]\s*)?(?:Back|Retour|Cancel|Annuler)$/iu;
+
+function removeOverflow(dock, record) {
+ if (!record.more) return;
+ const anchor = record.more.parentElement === dock ? record.more : null;
+ for (const button of record.buttons) {
+  if (!record.menu.list.contains(button)) continue;
+  dock.insertBefore(button, anchor);
+  if (button.getAttribute('role') === 'menuitem') button.removeAttribute('role');
+ }
+ record.menu.dispose();
+ record.more.remove();
+ record.more = null;
+ record.menu = null;
+}
+
 export function useActionDock(dock,{overflow=true,limit=3,keepButtons,moreLabel,surface}={}){
  if(!dock)return;
  dock.classList.add('ui-action-dock');dock.dataset.uiActions='';
@@ -19,17 +34,15 @@ export function useActionDock(dock,{overflow=true,limit=3,keepButtons,moreLabel,
  const shown=record.buttons.filter(button=>!button.hidden),primary=shown.find(button=>button.classList.contains('primary')||button.dataset.uiVariant==='filled'),exit=shown.find(button=>exits.test(button.textContent.trim()));
  const collapse=overflow&&shown.length>limit;
  if(!collapse){
-  if(record.menu?.open)record.menu.close(false);
-  for(const button of record.buttons)if(button.parentElement!==dock)dock.insertBefore(button,record.more);
-  if(record.more&&!record.more.hidden)record.more.hidden=true;
+  removeOverflow(dock,record);
   return;
  }
  if(!record.more){record.more=createMaterialElement('button');record.more.type='button';record.more.className='ui-overflow-trigger';decorateButton(record.more);dock.append(record.more);record.menu=createPopupMenu({anchor:record.more,container:dock,placement:'top-end',label:()=>uiText('More actions','Autres actions')});}
- const label=moreLabel||uiText('More','Plus');if(record.more.textContent!==label)record.more.textContent=label;record.more.setAttribute('aria-label',uiText('More actions','Autres actions'));if(record.more.hidden)record.more.hidden=false;
+ const label=moreLabel||uiText('More','Plus');if(record.more.textContent!==label)record.more.textContent=label;record.more.setAttribute('aria-label',uiText('More actions','Autres actions'));
  const keep=new Set(keepButtons?keepButtons(shown):[primary||shown[0],exit].filter(Boolean));
  for(const button of record.buttons){const destination=keep.has(button)||button.hidden?dock:record.menu.list;if(button.parentElement!==destination){if(destination===dock)dock.insertBefore(button,record.more);else destination.append(button);}if(destination===record.menu.list)button.setAttribute('role','menuitem');else if(button.getAttribute('role')==='menuitem')button.removeAttribute('role');}
 }
 
 export function closeActionDockMenu(dock){records.get(dock)?.menu?.close(false);}
 
-export function restoreActionDock(dock){const record=records.get(dock);if(!record)return;for(const button of record.buttons)if(button.parentElement!==dock)dock.append(button);record.menu?.dispose();record.more?.remove();records.delete(dock);}
+export function restoreActionDock(dock){const record=records.get(dock);if(!record)return;removeOverflow(dock,record);records.delete(dock);}

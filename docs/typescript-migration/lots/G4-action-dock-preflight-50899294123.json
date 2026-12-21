@@ -1,0 +1,588 @@
+{
+  "run": 50899294123,
+  "revision": "72a24d98698b37e9ae017518e0810b63a7795b47",
+  "reference": {
+    "databaseId": 50638115226,
+    "headSha": "e04a46e8b5d590566922052f26256538948a45c0"
+  },
+  "report_sha256": "dc09152562312d338773aba832ad2df22d3de0a3ec5599e23046db6a4ba8a448",
+  "samples": [
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-320.png",
+      "reference_sha256": "2ac2d59378f350e0765dfdbbb5f5c1eea54f3f9c559ad6452660ace8f59c310b",
+      "candidate_sha256": "2ac2d59378f350e0765dfdbbb5f5c1eea54f3f9c559ad6452660ace8f59c310b",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-360.png",
+      "reference_sha256": "fd8ec1840556142cdcfc5c15b937a44101780108fca5702f9842001bf883c915",
+      "candidate_sha256": "fd8ec1840556142cdcfc5c15b937a44101780108fca5702f9842001bf883c915",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-430.png",
+      "reference_sha256": "521a910d4f1920c9ee354a0613bb8326a1fb8311198921f35515d5657ec2a6e7",
+      "candidate_sha256": "521a910d4f1920c9ee354a0613bb8326a1fb8311198921f35515d5657ec2a6e7",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-568.png",
+      "reference_sha256": "a2516cb3599ee141a3315a0c89563511aa95d011ae0467390ca6bf75874d81ae",
+      "candidate_sha256": "a2516cb3599ee141a3315a0c89563511aa95d011ae0467390ca6bf75874d81ae",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-716.png",
+      "reference_sha256": "8463d81970f1452b2c6eb6781b7e380e952f608fb725b13536206336b887b655",
+      "candidate_sha256": "8463d81970f1452b2c6eb6781b7e380e952f608fb725b13536206336b887b655",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-844.png",
+      "reference_sha256": "4ebf72ff6b40fd4309d4c5da1f4e6330d717430d831588c9295ceda05961f151",
+      "candidate_sha256": "4ebf72ff6b40fd4309d4c5da1f4e6330d717430d831588c9295ceda05961f151",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-320.png",
+      "reference_sha256": "87077bae705a6efee634a8e77b42089cab6136489cf928dbae0b65ea139f09a3",
+      "candidate_sha256": "87077bae705a6efee634a8e77b42089cab6136489cf928dbae0b65ea139f09a3",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-360.png",
+      "reference_sha256": "4e598b8c0b3b7775d687d93fc60a590b957eb67b06cc875ff7f8d3b96a9651b0",
+      "candidate_sha256": "4e598b8c0b3b7775d687d93fc60a590b957eb67b06cc875ff7f8d3b96a9651b0",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-430.png",
+      "reference_sha256": "4f43954a4392093a0c1dea46882c1786c6015b733d24441e3492f09cbe07a36b",
+      "candidate_sha256": "4f43954a4392093a0c1dea46882c1786c6015b733d24441e3492f09cbe07a36b",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-568.png",
+      "reference_sha256": "e0cf15de48595f6032f3235dbc6ba6497fec1f39933bbb8a1656d5094e94935e",
+      "candidate_sha256": "e0cf15de48595f6032f3235dbc6ba6497fec1f39933bbb8a1656d5094e94935e",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-716.png",
+      "reference_sha256": "07f437f12393c4f70644015559154d364ebdf619ed1305cdd5baa13893d484fe",
+      "candidate_sha256": "07f437f12393c4f70644015559154d364ebdf619ed1305cdd5baa13893d484fe",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-844.png",
+      "reference_sha256": "2219ab2153cd356cc9fb8bca89bd24b7a1f818651d5e813f992294942376b10e",
+      "candidate_sha256": "2219ab2153cd356cc9fb8bca89bd24b7a1f818651d5e813f992294942376b10e",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-320.png",
+      "reference_sha256": "074a776cf7fa5372cd286ba051702663374bf27e20b3bbf1b2703f6edc00b6ed",
+      "candidate_sha256": "074a776cf7fa5372cd286ba051702663374bf27e20b3bbf1b2703f6edc00b6ed",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-360.png",
+      "reference_sha256": "e3a2b6a47c2e4295b1cdf658218363ad1cdd0774027a3bafbbeadc488f566a43",
+      "candidate_sha256": "e3a2b6a47c2e4295b1cdf658218363ad1cdd0774027a3bafbbeadc488f566a43",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-430.png",
+      "reference_sha256": "0eb8f47203d0277e86c14dc9ffef19ef5ce111e545cc6dea281df42b242f9379",
+      "candidate_sha256": "0eb8f47203d0277e86c14dc9ffef19ef5ce111e545cc6dea281df42b242f9379",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-568.png",
+      "reference_sha256": "6005d55a09631c55070d9e997bf4d7c33dc70c6a81b25214280ddc89d2a3133f",
+      "candidate_sha256": "6005d55a09631c55070d9e997bf4d7c33dc70c6a81b25214280ddc89d2a3133f",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-716.png",
+      "reference_sha256": "718e9280ee261c9a7364c1ac4d2dd34c3e3d57c0a23046bbb9c25e24b430bb09",
+      "candidate_sha256": "718e9280ee261c9a7364c1ac4d2dd34c3e3d57c0a23046bbb9c25e24b430bb09",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-844.png",
+      "reference_sha256": "1e2f2390394ad745e6746fa8c160e1afedba79d4b04307273e6b6f298a2f508c",
+      "candidate_sha256": "1e2f2390394ad745e6746fa8c160e1afedba79d4b04307273e6b6f298a2f508c",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-320.png",
+      "reference_sha256": "0c5772604e4ee3425b3d405a1a2333bdfb1cf2ac30903a5db2c64233334cad46",
+      "candidate_sha256": "0c5772604e4ee3425b3d405a1a2333bdfb1cf2ac30903a5db2c64233334cad46",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-360.png",
+      "reference_sha256": "34b74243a2679c6c309a0248b6dce673f31f059593ed8c1ea71ea006cd078d92",
+      "candidate_sha256": "34b74243a2679c6c309a0248b6dce673f31f059593ed8c1ea71ea006cd078d92",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-430.png",
+      "reference_sha256": "101d3f7e3c14acfcb7650811345f82d30226b6d23d9a8c2e6cf11c4e1fb77e2b",
+      "candidate_sha256": "101d3f7e3c14acfcb7650811345f82d30226b6d23d9a8c2e6cf11c4e1fb77e2b",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-568.png",
+      "reference_sha256": "381a6ada62715bd585defa31f81e89637544e0c3f8a4b20b399a256575b9f1d5",
+      "candidate_sha256": "381a6ada62715bd585defa31f81e89637544e0c3f8a4b20b399a256575b9f1d5",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-716.png",
+      "reference_sha256": "022d2c7c0c62e894c1a38b40754903c7b72a2a8ec49f598c51944526816dcd14",
+      "candidate_sha256": "022d2c7c0c62e894c1a38b40754903c7b72a2a8ec49f598c51944526816dcd14",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-844.png",
+      "reference_sha256": "37cd83c5d946364c85c24061ccd875ba06fcf324f0603837444a0724f4bcadee",
+      "candidate_sha256": "37cd83c5d946364c85c24061ccd875ba06fcf324f0603837444a0724f4bcadee",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-320.png",
+      "reference_sha256": "884a55cc0b605992ca70da4b5e18507c0966ad494298d1be8158fb02bcf4c2f7",
+      "candidate_sha256": "884a55cc0b605992ca70da4b5e18507c0966ad494298d1be8158fb02bcf4c2f7",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-360.png",
+      "reference_sha256": "c3330403e545070499d2319fde8c3f1a8b121cdaabe08760f7e24a302018fb3f",
+      "candidate_sha256": "c3330403e545070499d2319fde8c3f1a8b121cdaabe08760f7e24a302018fb3f",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-430.png",
+      "reference_sha256": "5e9b37edfefac5c7b38a68a5523d4560a3aba2e098f6bfde529c0e80e5ba495b",
+      "candidate_sha256": "5e9b37edfefac5c7b38a68a5523d4560a3aba2e098f6bfde529c0e80e5ba495b",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-568.png",
+      "reference_sha256": "8ff6820ca8e70d4e89ec4d62bbaab8384c97bca66b36f6a25c6ed223d32439ab",
+      "candidate_sha256": "8ff6820ca8e70d4e89ec4d62bbaab8384c97bca66b36f6a25c6ed223d32439ab",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-716.png",
+      "reference_sha256": "9d8e1e1a117583b9b6917663275f6c488c11d132c07c2a91cd4b5a186d759bf4",
+      "candidate_sha256": "9d8e1e1a117583b9b6917663275f6c488c11d132c07c2a91cd4b5a186d759bf4",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-844.png",
+      "reference_sha256": "336e8a5965a8c8006f27a44ddf5e4f365994a1a51ec4543bbad04024ef82a20e",
+      "candidate_sha256": "336e8a5965a8c8006f27a44ddf5e4f365994a1a51ec4543bbad04024ef82a20e",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-320.png",
+      "reference_sha256": "7093f7a18ffbdd846a4aac54e685c5b58c0edd032a41783732bc31ba1834dd56",
+      "candidate_sha256": "7093f7a18ffbdd846a4aac54e685c5b58c0edd032a41783732bc31ba1834dd56",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-360.png",
+      "reference_sha256": "6155850e7443332f532626cd800e74e7c500a20194405908d7f5e2fb1f67f9ba",
+      "candidate_sha256": "6155850e7443332f532626cd800e74e7c500a20194405908d7f5e2fb1f67f9ba",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-430.png",
+      "reference_sha256": "ae42df85ab68cc0036e2f08a0087420b6afd261115cee4ab4dec06ab60d941aa",
+      "candidate_sha256": "ae42df85ab68cc0036e2f08a0087420b6afd261115cee4ab4dec06ab60d941aa",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-568.png",
+      "reference_sha256": "941528df2330f9f9f8f858f706d2d579ae5e63fdbdf372b7fe7785e2f77d1107",
+      "candidate_sha256": "941528df2330f9f9f8f858f706d2d579ae5e63fdbdf372b7fe7785e2f77d1107",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-716.png",
+      "reference_sha256": "42f92a127e729f0f9aae7ad8a3a829cbe4297ec21ebd09a0160a3e472ce14f56",
+      "candidate_sha256": "42f92a127e729f0f9aae7ad8a3a829cbe4297ec21ebd09a0160a3e472ce14f56",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-844.png",
+      "reference_sha256": "28fa1edeff72a3767a3c15f74504e34c957fb87d0ed1c4d4dddfb82320366f1d",
+      "candidate_sha256": "28fa1edeff72a3767a3c15f74504e34c957fb87d0ed1c4d4dddfb82320366f1d",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-820.png",
+      "reference_sha256": "3f61cfb2aadf99e1d84fc0663a7cf9969f7c44122b73013cf08368679c58cf83",
+      "candidate_sha256": "3f61cfb2aadf99e1d84fc0663a7cf9969f7c44122b73013cf08368679c58cf83",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-fr-1180.png",
+      "reference_sha256": "d72784c4ff2d5187ec768f9c897ba4ebe33e1040094a39e52e04457fe66099ea",
+      "candidate_sha256": "d72784c4ff2d5187ec768f9c897ba4ebe33e1040094a39e52e04457fe66099ea",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-820.png",
+      "reference_sha256": "6fdcf003c9b5bf4c843196bdfeb46ae830c2193693d5a740a0512020f4bf8966",
+      "candidate_sha256": "6fdcf003c9b5bf4c843196bdfeb46ae830c2193693d5a740a0512020f4bf8966",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-empty-en-1180.png",
+      "reference_sha256": "96df2af4c585eabafdf9809d00900f069f923a3160b9c0f1607ead8f7b348a8a",
+      "candidate_sha256": "96df2af4c585eabafdf9809d00900f069f923a3160b9c0f1607ead8f7b348a8a",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-820.png",
+      "reference_sha256": "fe9c8f35aa21fc168cc0413ee018cdc431e41a0addf0cfa6dc488e9220993a95",
+      "candidate_sha256": "fe9c8f35aa21fc168cc0413ee018cdc431e41a0addf0cfa6dc488e9220993a95",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-fr-1180.png",
+      "reference_sha256": "58098c4bd0afdba495a5d918618606eb72b58aacec46ee31fe332e17849b59ed",
+      "candidate_sha256": "58098c4bd0afdba495a5d918618606eb72b58aacec46ee31fe332e17849b59ed",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-820.png",
+      "reference_sha256": "3cdc5a6a101aa53d478171b393015dd816e76c3b644216ef82290f0d05a8e6fc",
+      "candidate_sha256": "3cdc5a6a101aa53d478171b393015dd816e76c3b644216ef82290f0d05a8e6fc",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-equip-en-1180.png",
+      "reference_sha256": "2c35059601503a3b0098125355b382d932eeace58a3e1f6a8f9cf26de5a8e91d",
+      "candidate_sha256": "2c35059601503a3b0098125355b382d932eeace58a3e1f6a8f9cf26de5a8e91d",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-820.png",
+      "reference_sha256": "0012f82517bfd93c33c866bdb838dc0a7babe0721e809388c74de8396e5e4346",
+      "candidate_sha256": "0012f82517bfd93c33c866bdb838dc0a7babe0721e809388c74de8396e5e4346",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-fr-1180.png",
+      "reference_sha256": "9be02c9b822832d534363ab998c984f552fa02da706f6c9166edff262e6423ea",
+      "candidate_sha256": "9be02c9b822832d534363ab998c984f552fa02da706f6c9166edff262e6423ea",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-820.png",
+      "reference_sha256": "8e5dd8761af540d1a9ab164c1723a85e1cec9e7362de14594158b4e4ba7abb71",
+      "candidate_sha256": "8e5dd8761af540d1a9ab164c1723a85e1cec9e7362de14594158b4e4ba7abb71",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-chromium-hero-troop-items-remove-en-1180.png",
+      "reference_sha256": "97756a50ff428b403204028c773698462e8382706c21cc454d19eac6df47e551",
+      "candidate_sha256": "97756a50ff428b403204028c773698462e8382706c21cc454d19eac6df47e551",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-320.png",
+      "reference_sha256": "5856c445870f9136ebf522b1783b5c70a5d1f369a302616481becec7e1def183",
+      "candidate_sha256": "5856c445870f9136ebf522b1783b5c70a5d1f369a302616481becec7e1def183",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-360.png",
+      "reference_sha256": "703cbffa79d932d1ed616c0ec7f392cfe354c679fe4986e333dfba6432134ff5",
+      "candidate_sha256": "703cbffa79d932d1ed616c0ec7f392cfe354c679fe4986e333dfba6432134ff5",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-430.png",
+      "reference_sha256": "d2f3d460ac99dd2cf2dc92be2c211709844ced002d4ac7880ff97a56d6843372",
+      "candidate_sha256": "d2f3d460ac99dd2cf2dc92be2c211709844ced002d4ac7880ff97a56d6843372",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-568.png",
+      "reference_sha256": "dec8ef873ae99dfa274df9fafb5d84801099f1989d70194f9446b7f3174e03c2",
+      "candidate_sha256": "dec8ef873ae99dfa274df9fafb5d84801099f1989d70194f9446b7f3174e03c2",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-716.png",
+      "reference_sha256": "5f8c87fe62b0fd20a596b2164ab252bbe0cf4ca73ffccea813f01501117c35c4",
+      "candidate_sha256": "5f8c87fe62b0fd20a596b2164ab252bbe0cf4ca73ffccea813f01501117c35c4",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-844.png",
+      "reference_sha256": "f0de3a53c64e2154bdeb16ecfde242c43438a53bde8167267bdef743ff8bb6dd",
+      "candidate_sha256": "f0de3a53c64e2154bdeb16ecfde242c43438a53bde8167267bdef743ff8bb6dd",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-320.png",
+      "reference_sha256": "996f0d27eae8e9ab31dd4395fded1c2ead14a04ff7647154f5b4b69765dbccaa",
+      "candidate_sha256": "996f0d27eae8e9ab31dd4395fded1c2ead14a04ff7647154f5b4b69765dbccaa",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-360.png",
+      "reference_sha256": "4812cf8766dfdb7e67f2ba198682f56bac80d7624798c3f8ec5a08abd1a529e9",
+      "candidate_sha256": "4812cf8766dfdb7e67f2ba198682f56bac80d7624798c3f8ec5a08abd1a529e9",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-430.png",
+      "reference_sha256": "3dd16d143ed77258070dbd532ec13771e56e6c1d193f1ff623146e2b53e3ffb9",
+      "candidate_sha256": "3dd16d143ed77258070dbd532ec13771e56e6c1d193f1ff623146e2b53e3ffb9",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-568.png",
+      "reference_sha256": "956775bf48eee7ea2ee56fcaa573e442b5a92613997d6c7d77d53665df286964",
+      "candidate_sha256": "956775bf48eee7ea2ee56fcaa573e442b5a92613997d6c7d77d53665df286964",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-716.png",
+      "reference_sha256": "01cd7f13e0b72ad3b23f9ac29d2758d1e660d83c6f1f2c38ec635794b9bbfdba",
+      "candidate_sha256": "01cd7f13e0b72ad3b23f9ac29d2758d1e660d83c6f1f2c38ec635794b9bbfdba",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-844.png",
+      "reference_sha256": "a4e6dfb39ca83fcf0943c9d3fdeb1b81e22a603b6d0fcfe74452af0e279e224d",
+      "candidate_sha256": "a4e6dfb39ca83fcf0943c9d3fdeb1b81e22a603b6d0fcfe74452af0e279e224d",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-320.png",
+      "reference_sha256": "45037df290be3782c113d227561008688612737b4c14b49f950c0eae25780c54",
+      "candidate_sha256": "45037df290be3782c113d227561008688612737b4c14b49f950c0eae25780c54",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-360.png",
+      "reference_sha256": "668477db5e85a6fea3b786a04c848d5e7e9a0627b6c7b4ac61472ae0f9ce02d3",
+      "candidate_sha256": "668477db5e85a6fea3b786a04c848d5e7e9a0627b6c7b4ac61472ae0f9ce02d3",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-430.png",
+      "reference_sha256": "a465238d85b1647223a63076ebb61d8f083980e8336dc85f1fea7101a35f73b3",
+      "candidate_sha256": "a465238d85b1647223a63076ebb61d8f083980e8336dc85f1fea7101a35f73b3",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-568.png",
+      "reference_sha256": "91ded033cdfa5c40734614cdff22d13ff2e04ae544c2ea00d95fae92659bc691",
+      "candidate_sha256": "91ded033cdfa5c40734614cdff22d13ff2e04ae544c2ea00d95fae92659bc691",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-716.png",
+      "reference_sha256": "8da73ecbf98f67059378d584864dc3ec9a31cfe49173deb8cd02cf88f00b57ae",
+      "candidate_sha256": "8da73ecbf98f67059378d584864dc3ec9a31cfe49173deb8cd02cf88f00b57ae",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-844.png",
+      "reference_sha256": "790a705838b2943de9dc2a98fa00d452fa9083530f3a6bae7c4e00c5e924d773",
+      "candidate_sha256": "790a705838b2943de9dc2a98fa00d452fa9083530f3a6bae7c4e00c5e924d773",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-320.png",
+      "reference_sha256": "e39f38cad7d5d8b16d80d2d13b5fd2794c867c6c6c0550c29188b4cf24432eb8",
+      "candidate_sha256": "e39f38cad7d5d8b16d80d2d13b5fd2794c867c6c6c0550c29188b4cf24432eb8",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-360.png",
+      "reference_sha256": "28cf9e0c6455549f6c2ab6707c7895b9bafd1fea39277a6d7499fc773c6b5a89",
+      "candidate_sha256": "28cf9e0c6455549f6c2ab6707c7895b9bafd1fea39277a6d7499fc773c6b5a89",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-430.png",
+      "reference_sha256": "dfe03fd45dd56da289fe9ea7aec51d70dfb57756faddabc1278c79fe9bba8fd4",
+      "candidate_sha256": "dfe03fd45dd56da289fe9ea7aec51d70dfb57756faddabc1278c79fe9bba8fd4",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-568.png",
+      "reference_sha256": "184d23202765b80c3e91269fd68d7ecba301b04af3d218f7c0e8c06302a3d66e",
+      "candidate_sha256": "184d23202765b80c3e91269fd68d7ecba301b04af3d218f7c0e8c06302a3d66e",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-716.png",
+      "reference_sha256": "5d515a614b01c8cf32dca817e1399f303923d6a69af2663d9bf5c0f75b9c1952",
+      "candidate_sha256": "5d515a614b01c8cf32dca817e1399f303923d6a69af2663d9bf5c0f75b9c1952",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-844.png",
+      "reference_sha256": "f7b9eaebc15ffdc0c5a78f426ca6cadf7c037eb6162e955723945346adfb1146",
+      "candidate_sha256": "f7b9eaebc15ffdc0c5a78f426ca6cadf7c037eb6162e955723945346adfb1146",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-320.png",
+      "reference_sha256": "ceced691e2af34833f0b48d7cf20df9091698516c4c0feb5267253a1e8346ea6",
+      "candidate_sha256": "ceced691e2af34833f0b48d7cf20df9091698516c4c0feb5267253a1e8346ea6",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-360.png",
+      "reference_sha256": "b86472bc258ee08397b7d91f9e8564088591db4c7930968f862f180781d8a608",
+      "candidate_sha256": "b86472bc258ee08397b7d91f9e8564088591db4c7930968f862f180781d8a608",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-430.png",
+      "reference_sha256": "aaa4c1ba83c8cdc3d95ff9d6c34f7378d706f639010436601c076839cc25d115",
+      "candidate_sha256": "aaa4c1ba83c8cdc3d95ff9d6c34f7378d706f639010436601c076839cc25d115",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-568.png",
+      "reference_sha256": "f28cca1b8bbe2ebdfe5e442be33871e629f689e8b9de98d7d0ce4ece4689b766",
+      "candidate_sha256": "f28cca1b8bbe2ebdfe5e442be33871e629f689e8b9de98d7d0ce4ece4689b766",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-716.png",
+      "reference_sha256": "90e4926e3821add354b328d91fdca9893c95af840e2cd13a69763151e9791122",
+      "candidate_sha256": "90e4926e3821add354b328d91fdca9893c95af840e2cd13a69763151e9791122",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-844.png",
+      "reference_sha256": "3fd88cb560c77e383fe88b236e7eb2058919f791f625aca5d7184f69844b636a",
+      "candidate_sha256": "3fd88cb560c77e383fe88b236e7eb2058919f791f625aca5d7184f69844b636a",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-320.png",
+      "reference_sha256": "8eddec587028a742ddee8a8555f8a8e888a12c61e283f74dc31344838aa16a23",
+      "candidate_sha256": "8eddec587028a742ddee8a8555f8a8e888a12c61e283f74dc31344838aa16a23",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-360.png",
+      "reference_sha256": "ac163aea5fe2ec92798b2d8e4aaceb4441972c346a50fdddb715edb4d9103a66",
+      "candidate_sha256": "ac163aea5fe2ec92798b2d8e4aaceb4441972c346a50fdddb715edb4d9103a66",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-430.png",
+      "reference_sha256": "136f1185e0d16187fd7bcde850df5fb1840130536058664d5ab3989fb1c90f2f",
+      "candidate_sha256": "136f1185e0d16187fd7bcde850df5fb1840130536058664d5ab3989fb1c90f2f",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-568.png",
+      "reference_sha256": "959f0871e9f844dedc4728d94c42dd79d4b271127f35b45ed4a0558ebcccdd91",
+      "candidate_sha256": "959f0871e9f844dedc4728d94c42dd79d4b271127f35b45ed4a0558ebcccdd91",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-716.png",
+      "reference_sha256": "4212a7d60efbe1608714f140623f8e1ca5c85813ae0634cf24250b255c2f25ba",
+      "candidate_sha256": "4212a7d60efbe1608714f140623f8e1ca5c85813ae0634cf24250b255c2f25ba",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-844.png",
+      "reference_sha256": "8d588a34e32cac4f5b3ed2174cbb08c5335234239f244001f407ca4605170862",
+      "candidate_sha256": "8d588a34e32cac4f5b3ed2174cbb08c5335234239f244001f407ca4605170862",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-820.png",
+      "reference_sha256": "b44fa838990348b7f14eeecdca39f87725a400eed4787c8b363fcb2a7d63afe9",
+      "candidate_sha256": "b44fa838990348b7f14eeecdca39f87725a400eed4787c8b363fcb2a7d63afe9",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-fr-1180.png",
+      "reference_sha256": "3a7cb62a46f6673b54632532ff9d881627554ba4fac20ee0c6c0059cd2aa729c",
+      "candidate_sha256": "3a7cb62a46f6673b54632532ff9d881627554ba4fac20ee0c6c0059cd2aa729c",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-820.png",
+      "reference_sha256": "7b2f070bcc7ba49bfeba2cb860d28a4c026cfedb54947ee2531454514c692223",
+      "candidate_sha256": "7b2f070bcc7ba49bfeba2cb860d28a4c026cfedb54947ee2531454514c692223",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-empty-en-1180.png",
+      "reference_sha256": "673d8b3d12b60ef385c7e79fc46ced070af14147e1a307aaa7b538d1fc3c5d5f",
+      "candidate_sha256": "673d8b3d12b60ef385c7e79fc46ced070af14147e1a307aaa7b538d1fc3c5d5f",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-820.png",
+      "reference_sha256": "ca6da4a8bbd1c10cca8f17d9955342e8b80b0d568a94feda742451f9f355f744",
+      "candidate_sha256": "ca6da4a8bbd1c10cca8f17d9955342e8b80b0d568a94feda742451f9f355f744",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-fr-1180.png",
+      "reference_sha256": "baf7c21754a74b586f9c72bb9de2ad343358bc9776529e2e45fbc5defc026f78",
+      "candidate_sha256": "baf7c21754a74b586f9c72bb9de2ad343358bc9776529e2e45fbc5defc026f78",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-820.png",
+      "reference_sha256": "bc637b646d9b1c90a7fb7e1f0107dd3333031ebde3b4edcfcc871a4b95d7593e",
+      "candidate_sha256": "bc637b646d9b1c90a7fb7e1f0107dd3333031ebde3b4edcfcc871a4b95d7593e",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-equip-en-1180.png",
+      "reference_sha256": "fbf913278f26d0f0abc33feac46ed76baa8453b7df8be22aac4b4d5ca2eef0a6",
+      "candidate_sha256": "fbf913278f26d0f0abc33feac46ed76baa8453b7df8be22aac4b4d5ca2eef0a6",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-820.png",
+      "reference_sha256": "5babb0c6903c9cc955c392a7d6677b3267fd102d222b661a1457e7535e9c9fe3",
+      "candidate_sha256": "5babb0c6903c9cc955c392a7d6677b3267fd102d222b661a1457e7535e9c9fe3",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-fr-1180.png",
+      "reference_sha256": "9eaea7ed6ceb450b894c3f20be064fdefad68fcf7eb8da1fae8ebf411f7fd477",
+      "candidate_sha256": "9eaea7ed6ceb450b894c3f20be064fdefad68fcf7eb8da1fae8ebf411f7fd477",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-820.png",
+      "reference_sha256": "ab7fa302c72021be0358670cf85d0e4db57894ee1ba062fd99863c464115e7e1",
+      "candidate_sha256": "ab7fa302c72021be0358670cf85d0e4db57894ee1ba062fd99863c464115e7e1",
+      "changed_pixels": 0
+    },
+    {
+      "file": "matrix-after-webkit-hero-troop-items-remove-en-1180.png",
+      "reference_sha256": "4aa237b0d1255b587794a4a75187943aa7a21fc256691f89dd984e0834378974",
+      "candidate_sha256": "4aa237b0d1255b587794a4a75187943aa7a21fc256691f89dd984e0834378974",
+      "changed_pixels": 0
+    }
+  ],
+  "gate_closed": false
+}

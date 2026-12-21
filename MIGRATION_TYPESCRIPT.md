@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 19 décembre 2026. Base du bilan `69f5ec1c`. [GitHub Pages 50495140305](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50495140305) réussi, six suites et déploiement, empreintes publiques vérifiées par la CI |
-| Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
+| Mise à jour | 21 décembre 2026. Lot G4 issu du dernier déploiement réussi [Pages 50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Vérification de la nouvelle publication en cours. |
+| Lot en cours | P01 — démontage du débordement des commandes. Qualification G0 à G5 en parallèle sur les branches de travail. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | P01-09 · À partir du [rapprochement G0](docs/typescript-migration/g0-scope-registry.md#ajouts-du-19-décembre-2026), réconcilier Git, le registre actif, la sélection Vitest et le rapport de couverture. Tester la détection d’un oubli avec `web/artifact-swap-return.mjs` déjà couvert à 100 %, puis traiter le Fortin en priorité |
-| Dernier relais | [Politique des tests utilisateur et interdiction des contournements](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md) |
+| Prochaine action | Vérifier la publication Pages du lot de démontage, puis établir les preuves de qualification sur une révision commune. |
+| Dernier relais | [Démontage du menu des commandes](docs/typescript-migration/lots/G4-action-dock-publication-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
-| Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | CI de `69f5ec1c` avec 1 536 tests Vitest réussis et 100 % sur les quatre mesures de la sélection de 256 modules. [Mesure locale élargie](docs/typescript-migration/lots/SESSION-2026-12-19-coordination.md#couverture-élargie) sur 263 modules, six sous le seuil. Le Fortin concentre 150 des 169 branches manquantes. Les trois ponts JS natifs ont un contrôle distinct |
+| Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
+| Preuve de couverture | [Cumul 327](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50899431980) vérifié à 327/330 sur la branche de qualification. G1 reste ouverte. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
