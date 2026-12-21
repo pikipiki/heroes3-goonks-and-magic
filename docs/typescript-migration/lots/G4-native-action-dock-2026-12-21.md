@@ -1,5 +1,5 @@
 # Démontage natif de la zone d’actions
 
-Le déclencheur « Plus » était masqué en repassant sous le seuil. Le dock restitue désormais les boutons déplacés, retire leur rôle de menu et détruit le menu MUI avant de retirer son déclencheur. Le contrat DOM conserve l’identité des boutons et vérifie la déconnexion du déclencheur, puis la création d’un nouveau déclencheur à la réouverture. Le manifeste ESLint retire une suppression ciblée.
+La CI 50882441078 à 8d0229db a confirmé le démontage, trois cycles de fermeture et réouverture dans Chromium et WebKit et 96 comparaisons d’équipement sans différence par rapport à la dernière publication Pages réussie. Le rapport retire une suppression du dock et deux diagnostics du test DOM.
 
-Ce lot ne convertit aucun fichier en TypeScript. Le premier essai s’est arrêté sur les suppressions ESLint d’autres fichiers, puisque seules deux sources étaient lintées. Le lint ciblé filtre la référence aux fichiers analysés, élague les suppressions devenues inutiles dans une copie jetable et exige zéro suppression pour le dock. Les deux références ciblées sont jointes au rapport pour répercuter la décroissance mesurée dans le manifeste versionné. Le workflow ajoute trois cycles Playwright et une matrice équipement comparée au dernier déploiement Pages réussi. La branche ne déclenche aucun déploiement.
+Ce suivi applique le résultat exact au manifeste puis mesure le fichier modifié avec les tests DOM. Les sources du dock, du test DOM et du scénario Playwright restent identiques à la preuve visuelle. La branche ne publie pas le jeu.

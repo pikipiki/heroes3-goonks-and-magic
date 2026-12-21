@@ -4149,7 +4149,7 @@
   },
   "tests/quality/ui-menus-and-docks.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 13
+      "count": 11
     }
   },
   "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
