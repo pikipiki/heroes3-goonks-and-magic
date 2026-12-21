@@ -1,4 +1,4 @@
-import {renderMarkup,createMaterialElement} from './mui-runtime.mjs';
+import {renderMarkup,createMaterialElement,disposeMaterialRoot} from './mui-runtime.mjs';
 import {escapeUI,uiText} from './primitives.mjs';
 const records=new WeakMap(),sources=new WeakMap(),strips=new WeakMap();
 let titleMeasure;
@@ -11,6 +11,17 @@ function compactPurchaseTitle(root,header){
  titleMeasure??=document.createElement('canvas').getContext('2d');
  titleMeasure.font=getComputedStyle(title).font;
  return titleMeasure.measureText(title.textContent.trim()).width<=header.clientWidth-64;
+}
+function detachCalendar(record){
+ if(!record?.calendarHost)return;
+ disposeMaterialRoot(record.calendarHost,false);
+ record.calendarHost.remove();
+ record.calendarHost=null;
+}
+function clearPurchaseHeader(header){
+ if(!header)return;
+ header.classList.remove('ui-purchase-header');
+ delete header.dataset.purchaseCompactTitle;
 }
 // A single non-interactive resource strip, composed from the preloaded kingdom
 // artwork. Purchase screens never require opening a resources popup.
@@ -35,19 +46,25 @@ export function usePurchaseContext(root){
   // app's own stack makes a purchase header inactive.
   return !node.closest('[hidden],[inert]')&&(!hidden||dialog&&!dialog.contains(hidden))&&getComputedStyle(node).visibility!=='hidden'&&node.getBoundingClientRect().height>0;
  }).at(-1);
- if(!header){if(record?.host.isConnected)record.host.remove();record?.calendarHost?.remove();record?.header?.classList.remove('ui-purchase-header');records.delete(root);return purchase;}
- if(!record){const host=createMaterialElement('div');host.classList.add('ui-purchase-resources');host.setAttribute('role','list');const calendarHost=createMaterialElement('div');calendarHost.classList.add('ui-header-calendar');record={host,calendarHost,header:null,markup:null};records.set(root,record);}
- if(record.header!==header){record.header?.classList.remove('ui-purchase-header');record.header=header;}
+ if(!header){if(record?.host.isConnected)record.host.remove();detachCalendar(record);clearPurchaseHeader(record?.header);records.delete(root);return purchase;}
+ if(!record){const host=createMaterialElement('div');host.classList.add('ui-purchase-resources');host.setAttribute('role','list');record={host,calendarHost:null,header:null};records.set(root,record);}
+ if(record.header!==header){clearPurchaseHeader(record.header);record.header=header;}
  if(!header.classList.contains('ui-purchase-header'))header.classList.add('ui-purchase-header');
  if(record.host.parentElement!==header)header.append(record.host);
  record.host.setAttribute('aria-label',uiText('Available resources','Ressources disponibles'));
  renderAvailableResources(record.host,source);
  const provider=header.parentElement.querySelector('[data-ui-header-calendar]'),calendar=root.querySelector('.mobile-calendar');
  const days=Number(provider?.dataset.days??calendar?.dataset.recruitDays),valid=Number.isInteger(days)&&days>0;
- if(record.calendarHost.hidden===valid)record.calendarHost.hidden=!valid;
- record.calendarHost.dataset.compactTitle=String(!!provider?.hasAttribute('data-compact-title')||compactPurchaseTitle(root,header));
- renderRecruitCalendar(record.calendarHost,days);
- if(record.calendarHost.parentElement!==header)header.append(record.calendarHost);
+ const compactTitle=String(!!provider?.hasAttribute('data-compact-title')||compactPurchaseTitle(root,header));
+ if(header.dataset.purchaseCompactTitle!==compactTitle)header.dataset.purchaseCompactTitle=compactTitle;
+ if(valid){
+  if(!record.calendarHost){
+   record.calendarHost=createMaterialElement('div');
+   record.calendarHost.classList.add('ui-header-calendar');
+  }
+  renderRecruitCalendar(record.calendarHost,days);
+  if(record.calendarHost.parentElement!==header)header.append(record.calendarHost);
+ }else detachCalendar(record);
 
  return purchase;
 }

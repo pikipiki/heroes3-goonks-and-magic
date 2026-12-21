@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { within } from 'storybook/test'
 import { installNativeDialog } from '../../web/ui/native-dialog.mjs'
 import {
   usePurchaseContext,
@@ -119,21 +120,21 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
   expect(usePurchaseContext(app)).toBe(true)
   expect(head.querySelector('.ui-purchase-resources')).toBeTruthy()
-  expect(head.querySelector('.ui-header-calendar').dataset.compactTitle).toBe(
-    'true',
-  )
+  expect(head.dataset.purchaseCompactTitle).toBe('true')
+  const cue = within(head).getByText(/Recruits|Recrues/)
 
   const provider = document.createElement('div')
   provider.setAttribute('data-ui-header-calendar', '')
   provider.dataset.days = '0'
   sheet.append(provider)
   usePurchaseContext(app)
-  expect(head.querySelector('.ui-header-calendar').hidden).toBe(true)
+  expect(within(head).queryByText(/Recruits|Recrues/)).toBeNull()
+  expect(cue).not.toBeInTheDocument()
 
   provider.dataset.days = '6'
   provider.setAttribute('data-compact-title', '')
   usePurchaseContext(app)
-  expect(head.querySelector('.ui-header-calendar').hidden).toBe(false)
+  expect(within(head).getByText(/Recruits|Recrues/)).not.toBe(cue)
 
   const prog = document.createElement('section')
   prog.className = 'progression-page'
@@ -147,9 +148,7 @@ it('synchronizes purchase context resources, compact titles and recruit calendar
   prog.append(progHead)
   app.append(prog)
   usePurchaseContext(app)
-  expect(
-    progHead.querySelector('.ui-header-calendar').dataset.compactTitle,
-  ).toBe('false')
+  expect(progHead.dataset.purchaseCompactTitle).toBe('false')
 
   progHead.innerHTML = ''
   usePurchaseContext(app)

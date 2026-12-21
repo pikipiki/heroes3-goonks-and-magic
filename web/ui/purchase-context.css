@@ -66,25 +66,25 @@
 /* A compact header retains its title, three balance rows, a two-line
    counter and the original 48px close target. */
 @layer ui-composition {
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]){grid-template-columns:minmax(0,1fr) 40px 48px;grid-template-rows:24px 36px;gap:0 4px;height:68px;min-height:68px;max-height:68px;padding:4px;align-items:center}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true])>:is(h2,.ui-heading){grid-area:1/1/2/3;position:static;width:auto;height:auto;padding:0;margin:0;clip-path:none;white-space:nowrap;align-self:center;font:var(--ui-font-title-compact)}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true])>button{grid-area:1/3/3/4;align-self:start}
- #mobile-app .ui-purchase-header>.ui-header-calendar[data-compact-title=true]{grid-area:2/2;font:var(--ui-font-resource)}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true])>.ui-purchase-resources{grid-area:2/1;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:12px;gap:0 2.4px;width:100%;max-width:none;align-content:center}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=wood]{grid-area:1/1}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=mercury]{grid-area:1/2}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=ore]{grid-area:1/3}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=sulfur]{grid-area:2/1}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=crystal]{grid-area:2/2}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=gems]{grid-area:2/3}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) [data-resource=gold]{grid-area:3/1/4/3}
- #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]) .mobile-resource:last-child:not([data-resource=gold]){grid-area:3/3}
- #mobile-app .mobile-sheet:has(>.ui-purchase-header>.ui-header-calendar[data-compact-title=true]){--ui-screen-head-height:68px}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]){grid-template-columns:minmax(0,1fr) 40px 48px;grid-template-rows:24px 36px;gap:0 4px;height:68px;min-height:68px;max-height:68px;padding:4px;align-items:center}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden])>:is(h2,.ui-heading){grid-area:1/1/2/3;position:static;width:auto;height:auto;padding:0;margin:0;clip-path:none;white-space:nowrap;align-self:center;font:var(--ui-font-title-compact)}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden])>button{grid-area:1/3/3/4;align-self:start}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]>.ui-header-calendar{grid-area:2/2;font:var(--ui-font-resource)}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden])>.ui-purchase-resources{grid-area:2/1;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:12px;gap:0 2.4px;width:100%;max-width:none;align-content:center}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=wood]{grid-area:1/1}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=mercury]{grid-area:1/2}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=ore]{grid-area:1/3}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=sulfur]{grid-area:2/1}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=crystal]{grid-area:2/2}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=gems]{grid-area:2/3}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) [data-resource=gold]{grid-area:3/1/4/3}
+ #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]) .mobile-resource:last-child:not([data-resource=gold]){grid-area:3/3}
+ #mobile-app .mobile-sheet:has(>.ui-purchase-header[data-purchase-compact-title=true]>.ui-header-calendar){--ui-screen-head-height:68px}
 }
 @layer ui-composition {
  @container goonk-viewport (orientation:portrait){
-  #mobile-app .ui-purchase-header:has(>.ui-header-calendar[data-compact-title=true]){grid-template-columns:minmax(0,1fr) 48px 48px}
-  #mobile-app .ui-purchase-header>.ui-header-calendar[data-compact-title=true]{padding-right:8px;box-sizing:border-box}
+  #mobile-app .ui-purchase-header[data-purchase-compact-title=true]:not([hidden]){grid-template-columns:minmax(0,1fr) 48px 48px}
+  #mobile-app .ui-purchase-header[data-purchase-compact-title=true]>.ui-header-calendar{padding-right:8px;box-sizing:border-box}
  }
 }
 
