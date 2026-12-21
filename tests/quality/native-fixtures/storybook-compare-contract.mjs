@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const [workspace, fixtures, raw] = process.argv.slice(2)
+const cli = join(workspace, 'tests/quality/compare-storybook.mjs')
+const current = join(workspace, 'tests/quality/storybook-static')
+const reference = join(fixtures, 'reference')
+const bad = join(fixtures, 'missing-resource')
+const comparison = join(fixtures, 'expected-comparison')
+const resourceFailure = join(fixtures, 'expected-resource-failure')
+
+function execute(args, status) {
+  const result = spawnSync(process.execPath, [cli, ...args], {
+    cwd: workspace,
+    encoding: 'utf8',
+    env: { ...process.env, GOONK_VISUAL_CHANGES: '', NODE_V8_COVERAGE: raw },
+    timeout: 240_000,
+  })
+  assert.ifError(result.error)
+  assert.equal(result.status, status, result.stderr + result.stdout)
+  return result
+}
+
+function createBuild(directory, color, broken = false) {
+  mkdirSync(directory)
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8">
+  <link rel="stylesheet" href="${broken ? 'missing.css' : 'story.css'}">
+  <main><input type="number" aria-label="Quantity" value="1">
+  <button type="button">Recruter</button><button type="button">Recruit</button>
+  <dialog aria-label="Confirmation">Recruitment confirmation</dialog></main>
+  <script src="story.js"></script></html>`
+  writeFileSync(join(directory, 'iframe.html'), html)
+  writeFileSync(join(directory, 'story.css'), `main{background:${color};padding:24px}`)
+  writeFileSync(join(directory, 'story.js'), `
+    const dialog = document.querySelector('dialog')
+    for (const button of document.querySelectorAll('button')) {
+      button.addEventListener('click', () => dialog.showModal())
+    }
+    const blocked = new Image()
+    blocked.src = 'https://fixture.invalid/discard.png'
+  `)
+}
+
+createBuild(reference, '#102030')
+createBuild(current, '#102030')
+createBuild(bad, '#102030', true)
+assert.match(execute([], 1).stderr, /Usage: compare-storybook\.mjs/)
+assert.match(execute([reference, resourceFailure, bad], 1).stderr, /404.*missing\.css/)
+assert.match(execute([reference, comparison], 0).stdout, /40 Storybook comparisons, 0 differences/)
+const report = join(comparison, 'report.json')
+const readReport = () => JSON.parse(readFileSync(report, 'utf8'))
+assert.equal(readReport().length, 40)
+assert.ok(readReport().every(({ changedPixels }) => changedPixels === 0))
+assert.equal(readdirSync(comparison).filter((name) => name.endsWith('.png')).length, 80)
+writeFileSync(join(current, 'story.css'), 'main{background:#ffdfbf;padding:24px}')
+assert.match(execute([reference, comparison, current], 1).stdout, /40 Storybook comparisons, 40 differences/)
+assert.ok(readReport().every(({ changedPixels }) => changedPixels > 32))
+assert.equal(readdirSync(comparison).filter((name) => name.endsWith('-diff.png')).length, 40)
+console.log('Comparator CLI verified with deterministic miniature Storybook builds.')
