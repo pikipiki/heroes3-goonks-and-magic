@@ -79,17 +79,19 @@ const writeWorkflow = (steps) => writeFileSync(
   JSON.stringify({ jobs: { build: { strategy: { matrix: { suite: ['alpha', 'beta'] } }, steps } } }),
 )
 
-function run(args, status) {
+function run(args, status, extraChanges = 'extra hero') {
+  const environment = { ...process.env }
+  delete environment.GOONK_VISUAL_CHANGES
+  if (extraChanges !== null) environment.GOONK_VISUAL_CHANGES = extraChanges
   const result = spawnSync(process.execPath, [source, ...args], {
     cwd: root,
     encoding: 'utf8',
     env: {
-      ...process.env,
+      ...environment,
       NODE_V8_COVERAGE: raw,
       TMPDIR: temporary,
       PATH: bin + ':' + process.env.PATH,
       TEST_TOKEN_CALLS: argsFile,
-      GOONK_VISUAL_CHANGES: 'extra hero',
       FIXTURE_CONFIG: 'enabled',
     },
   })
@@ -122,4 +124,10 @@ writeWorkflow([{ name: 'Unsupported condition', if: 'unexpected()', run: 'exit 9
 assert.match(run(['--list'], 1).stderr, /Unsupported condition: unexpected/)
 writeWorkflow([{ name: 'Unsupported expression', run: 'echo ' + expression('unknown.value') }])
 assert.match(run(['--suite', 'alpha'], 1).stderr, /Unsupported expression:\s+unknown\.value/)
-console.log('Eight CLI invocations verified in a disposable checkout.')
+writeWorkflow([
+  config.find(({ name }) => name === 'Build the last deployed version as visual reference'),
+  { name: 'Check inherited visual changes', env: { FIXTURE_CHECK: 'enabled' }, 'timeout-minutes': 1,
+    run: '[[ $GOONK_VISUAL_CHANGES == "hero troops" && $FIXTURE_CHECK == enabled ]]' },
+])
+assert.match(run(['--suite', 'alpha'], 0, null).stdout, /Local declared visual changes: hero troops\n/)
+console.log('Nine CLI invocations verified in a disposable checkout.')
