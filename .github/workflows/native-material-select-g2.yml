@@ -20,7 +20,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node scripts/build-ui.mjs
-      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
       - name: Compare both runtimes after keyboard selection and menu dismissal
         env:
           GH_TOKEN: ${{ github.token }}
