@@ -1,7 +1,7 @@
 name: Publish Heroes Goonk to GitHub Pages
 on:
   push:
-    branches: [main, quality/pnpm-cutover-20261220]
+    branches: [quality/g5-common-pnpm-20261221]
   workflow_dispatch:
 permissions:
   actions: read
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [quality, town-campaign, troop-management, hosted, gameplay, packaged-game]
+        suite: [quality, packaged-game]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -126,6 +126,7 @@ jobs:
             pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
           fi
           pnpm --dir tests/quality run coverage
+          node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json
           git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
           pnpm --dir tests/quality run check:dom
       - name: Upload migration coverage

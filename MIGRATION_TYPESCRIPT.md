@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 21 décembre 2026. Lot G4 poussé sur main à `1e4a4662`, [publication Pages en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50901345063). Dernière publication réussie [50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Le registre Vitest est couvert à 100 % sur `99763098`. |
-| Lot en cours | P01 — rapprochement des mesures G1 avec le code applicatif courant de main. |
+| Lot en cours | P01 — qualification commune des dépendances verrouillées et du contrôle exhaustif de couverture. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Vérifier le rapprochement du nouveau rappel avec les 329 cartes conservées. |
-| Dernier relais | [Couverture commune du dernier sort](docs/typescript-migration/lots/G1-common-last-spell-2026-12-21.md) |
+| Prochaine action | Observer le rapprochement du registre et le paquet exact sans publication, puis traiter les éventuelles mesures complémentaires manquantes. |
+| Dernier relais | [Préqualification pnpm et Pages](docs/typescript-migration/lots/G5-common-pnpm-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
 | Preuve de couverture | [Cumul vérifié 50901816873](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50901816873). Le [relevé exact](docs/typescript-migration/lots/G1-current-cumulative-50901816873.json) confirme 330/330 sélections à 100 % sur les quatre mesures. Les [quatre façades et trois adaptateurs natifs](docs/typescript-migration/lots/G1-alternate-controls-50902628667.json) ont passé leurs contrôles distincts sur les mêmes sources. |
