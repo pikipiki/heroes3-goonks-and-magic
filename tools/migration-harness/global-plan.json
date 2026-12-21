@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "base": "65fdb137feb872ca2cd62d99e8b09d0dc84d529f",
+  "prior_run": 50700791826,
+  "prior_sha": "9886e664496ba47dc15a33f8ac69f2bfdf30d91a",
+  "remaining_claims": 0,
+  "ledger_namespace": "global-20261221",
+  "claim_limit": 12,
+  "proofs": {
+    "docs/typescript-migration/lots/G2-reconciliation-50638115226.json": "ea1d8574f249d4d7dd56ad1c86073fa7bcde7a8e67a91746d000b6407928a025",
+    "docs/typescript-migration/lots/G4-historical-occurrence-inventory.json": "f81eb5844abbef084e118eef1395f2662081632b2cc972797387e10b9b9f8c87"
+  },
+  "branch": "quality/global-orchestrator-20261221"
+}

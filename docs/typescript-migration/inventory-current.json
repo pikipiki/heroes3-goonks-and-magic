@@ -348,6 +348,11 @@
     "evidence": "tests/quality/package.json:18 (explicit path); classification evidence, execution proof separate",
     "control": "vitest"
   },
+  "tests/quality/ci-execution-oracle-qualified.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic reviewed semantic fixture, exact qualification CI 50700791826; no source selection promotion"
+  },
   "tests/quality/ci-local.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -583,6 +588,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/git-diff-oracle-qualified.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic reviewed semantic fixture, exact qualification CI 50700791826; no source selection promotion"
+  },
+  "tests/quality/git-native-oracle-qualified.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic reviewed semantic fixture, exact qualification CI 50700791826; no source selection promotion"
   },
   "tests/quality/git-quality.mjs": {
     "role": "active_tool",
@@ -2224,6 +2239,11 @@
     "role": "active_test",
     "owner": "migration",
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending"
+  },
+  "tests/quality/visual-explain-oracle-qualified.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "generic reviewed semantic fixture, exact qualification CI 50700791826; no source selection promotion"
   },
   "tests/quality/visual-helpers.test.mjs": {
     "role": "active_test",

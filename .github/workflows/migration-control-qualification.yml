@@ -1,11 +1,32 @@
-name: Requalify cumulative G1 299 generic controls with pinned pnpm
+name: Global migration orchestrator G0-G5 — isolated quality checkpoint
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-299-20261221]
+    branches: [quality/global-orchestrator-20261221]
 permissions:
   contents: read
+concurrency:
+  group: global-migration-20261221
+  cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      scope: ${{ steps.plan.outputs.scope_and_coverage }}
+      visual: ${{ steps.plan.outputs.visual_proof_inventory }}
+      lifecycle: ${{ steps.plan.outputs.lifecycle_proof_inventory }}
+      lint: ${{ steps.plan.outputs.lint_proof_reconciliation }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_migration_orchestrator.py
+        working-directory: tools/migration-harness
+      - id: plan
+        run: python3 tools/migration-harness/global_remote.py plan
   control:
+    needs: plan
+    if: needs.plan.outputs.scope == 'true' 
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -46,6 +67,8 @@ jobs:
           name: g0-inventory
           path: ${{ runner.temp }}/g0.json
   harness:
+    needs: plan
+    if: needs.plan.outputs.scope == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -55,7 +78,7 @@ jobs:
       - run: python3 -m unittest -v
         working-directory: tools/migration-harness
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-299-20261221'
+    if: github.ref == 'refs/heads/quality/global-orchestrator-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -138,7 +161,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-299-20261221'
+    if: github.ref == 'refs/heads/quality/global-orchestrator-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -195,7 +218,7 @@ jobs:
           path: ${{ runner.temp }}/isolated-rules/**
           if-no-files-found: warn
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-299-20261221'
+    if: github.ref == 'refs/heads/quality/global-orchestrator-20261221'
     needs: [coverage_diagnostic, isolated_rule_coverage]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -249,3 +272,98 @@ jobs:
           name: final-partition-coverage
           path: ${{ runner.temp }}/final-partition-coverage/**
           if-no-files-found: error
+  visual_backlog:
+    needs: plan
+    if: needs.plan.outputs.visual == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 tools/migration-harness/global_remote.py visual
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: global-visual-backlog
+          path: ${{ runner.temp }}/visual-backlog.json
+  lifecycle_backlog:
+    needs: plan
+    if: needs.plan.outputs.lifecycle == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 tools/migration-harness/global_remote.py lifecycle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: global-lifecycle-backlog
+          path: ${{ runner.temp }}/lifecycle-backlog.json
+  lint_audit:
+    needs: plan
+    if: needs.plan.outputs.lint == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs --max-warnings 0 tests/quality/*-oracle-qualified.test.mjs
+  reconcile:
+    if: always()
+    needs: [plan, control, harness, coverage_diagnostic, isolated_rule_coverage, final_partition_coverage, visual_backlog, lifecycle_backlog, lint_audit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.final_partition_coverage.result == 'success'
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/global-final
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.visual_backlog.result == 'success'
+        with:
+          name: global-visual-backlog
+          path: ${{ runner.temp }}/visual
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.lifecycle_backlog.result == 'success'
+        with:
+          name: global-lifecycle-backlog
+          path: ${{ runner.temp }}/lifecycle
+      - run: python3 tools/migration-harness/global_remote.py reconcile
+        env:
+          JOB_RESULTS: >-
+            {"plan":"${{ needs.plan.result }}","control":"${{ needs.control.result }}","harness":"${{ needs.harness.result }}","coverage_diagnostic":"${{ needs.coverage_diagnostic.result }}","isolated_rule_coverage":"${{ needs.isolated_rule_coverage.result }}","final_partition_coverage":"${{ needs.final_partition_coverage.result }}","visual_backlog":"${{ needs.visual_backlog.result }}","lifecycle_backlog":"${{ needs.lifecycle_backlog.result }}","lint_audit":"${{ needs.lint_audit.result }}"}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: migration-global-state
+          path: ${{ runner.temp }}/global-state.json
+          if-no-files-found: error
+          retention-days: 90
+  persist_state:
+    needs: reconcile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: migration-global-state
+          path: ${{ runner.temp }}/migration-state
+      - run: python3 tools/migration-harness/persist_global_state.py "$RUNNER_TEMP/migration-state/global-state.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
