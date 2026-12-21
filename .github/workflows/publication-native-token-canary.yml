@@ -1,7 +1,7 @@
 name: Qualify native public publication token
 on:
   push:
-    branches: [quality/native-token-publication-canary-20261221]
+    branches: [quality/native-token-publication-canary-20261221, quality/native-token-publication-verification-20261221]
   workflow_dispatch:
     inputs:
       published_sha:
@@ -66,3 +66,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXACT_PUBLISHED_SHA: ${{ inputs.published_sha }}
         run: python3 tools/migration-harness/publication_native_canary.py verify "$EXACT_PUBLISHED_SHA"
+  read-only-recovery:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/quality/native-token-publication-verification-20261221'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Static canary transport contracts
+        working-directory: tools/migration-harness
+        run: python3 -m unittest -v test_publication_native_canary
+      - name: Reconcile already completed publication with read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/migration-harness/publication_native_canary.py verify e24b2983b1edda8699c18a8d4e8863693effb026

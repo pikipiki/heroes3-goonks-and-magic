@@ -1,3 +1,5 @@
 # Native GitHub token transport qualification
 
 Scope: isolated public qualification branches only; no production modification, Pages deployment, private artifacts, provider calls or manual personal token. Default repository permissions remain read-only and PR approvals disabled. The writer job has `contents: write` and `actions: write` for this canary; it can append only a static synthetic marker to the pre-provisioned disposable ref using one exact parent CAS. A separate read-only successor authenticates the result. The workflow_dispatch verification entrypoint never writes and must be registered on the default branch before independent cross-run dispatch can be enabled. No migration quality gate is closed by this qualification.
+
+Run 50834804948: native writer succeeded, public marker commit e24b2983b1edda8699c18a8d4e8863693effb026. Separate successor checked the commit and marker but rejected the oversized recursive default tree query. Corrected reader uses only the workflows directory, and runs on a separate read-only verification ref. No second write.

@@ -12,6 +12,7 @@ import sys
 
 REPO='pikipiki/heroes3-goonks-and-magic'
 SOURCE='quality/native-token-publication-canary-20261221'
+VERIFY_SOURCE='quality/native-token-publication-verification-20261221'
 DEST='quality/published-native-token-canary-20261221'
 BASE='e04a46e8b5d590566922052f26256538948a45c0'
 PATH='docs/typescript-migration/lots/NATIVE-TOKEN-TRANSPORT-MARKER.md'
@@ -32,11 +33,11 @@ def ref(branch):
     v=gh(f'repos/{REPO}/git/ref/heads/{branch}');check(v['ref']=='refs/heads/'+branch and v['object']['type']=='commit','wrong ref');return v['object']['sha']
 
 def context():
-    check(os.environ.get('GITHUB_REPOSITORY')==REPO and os.environ.get('GITHUB_REF')=='refs/heads/'+SOURCE and os.environ.get('GITHUB_RUN_ATTEMPT')=='1','untrusted qualification context')
-    check(ref(SOURCE)==os.environ.get('GITHUB_SHA'),'source ref drift')
+    check(os.environ.get('GITHUB_REPOSITORY')==REPO and os.environ.get('GITHUB_REF') in ('refs/heads/'+SOURCE,'refs/heads/'+VERIFY_SOURCE) and os.environ.get('GITHUB_RUN_ATTEMPT')=='1','untrusted qualification context')
+    check(ref(os.environ['GITHUB_REF'][11:])==os.environ.get('GITHUB_SHA'),'source ref drift')
 
 def publish():
-    context();check(os.environ.get('GITHUB_EVENT_NAME')=='push','canary publish only on trusted push');check(ref(DEST)==BASE,'destination changed, do not repeat')
+    context();check(os.environ.get('GITHUB_EVENT_NAME')=='push','canary publish only on trusted push');check(os.environ.get('GITHUB_REF')=='refs/heads/'+SOURCE,'canary publish only on original writer ref');check(ref(DEST)==BASE,'destination changed, do not repeat')
     nonce='native-token-canary-'+os.environ['GITHUB_RUN_ID'];i={'branch':{'repositoryNameWithOwner':REPO,'branchName':DEST},'expectedHeadOid':BASE,'clientMutationId':nonce,'message':{'headline':'Qualify native GitHub Actions token on disposable branch'},'fileChanges':{'additions':[{'path':PATH,'contents':base64.b64encode(MARKER).decode('ascii')}]}}
     v=gh('graphql','--input','-',body=json.dumps({'query':Q,'variables':{'input':i}}).encode());check(not v.get('errors'),'uncertain GraphQL publication');r=v['data']['createCommitOnBranch'];c=r['commit'];check(r['clientMutationId']==nonce and r['ref']=={'name':DEST,'prefix':'refs/heads/'} and c['parents']=={'totalCount':1,'nodes':[{'oid':BASE}]} and OID.fullmatch(c['oid']),'invalid mutation receipt');check(ref(DEST)==c['oid'],'publication head mismatch')
     with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('published_sha='+c['oid']+'\n')
@@ -47,8 +48,8 @@ def verify(published):
     b=gh(f'repos/{REPO}/contents/{PATH}?ref={published}');check(b['type']=='file' and b['encoding']=='base64' and base64.b64decode(b['content'])==MARKER,'wrong synthetic marker')
     repo=gh(f'repos/{REPO}');check(repo['default_branch']=='main','unexpected default branch')
     # Compare against the default branch tree without requesting any private data.
-    tree=gh(f'repos/{REPO}/git/trees/main?recursive=1');check(tree.get('truncated') is False,'incomplete default tree')
-    installed=any(x['path']==WORKFLOW for x in tree['tree'])
+    rows=gh(f'repos/{REPO}/contents/.github/workflows?ref=main');check(type(rows) is list and len(rows)<1000,'incomplete workflow directory')
+    installed=any(x['path']==WORKFLOW for x in rows)
     print(json.dumps({'native_token_write':True,'successor_read_only':True,'dispatch_registered_on_default':installed,'gate_closed':False,'deployment':False,'published_sha':published}))
 
 if __name__=='__main__':
