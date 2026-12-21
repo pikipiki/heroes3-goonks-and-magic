@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `19aee45aef37a6098d3ae957a802a4dfe259fc29`. |
-| Lot en cours | P01 — intégration de la couverture exacte du panneau de la forteresse. |
+| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `b82e71725a4caf7b3c75e42cf705a5c64683d5ec`. |
+| Lot en cours | P01 — intégration de la couverture exacte de la matrice et du diagnostic WoG. |
 | Responsable actif | Codex, qualification de ce candidat en CI. |
-| Prochaine action | Vérifier la réconciliation de la preuve de la forteresse, puis intégrer les preuves G1 encore ouvertes. |
-| Dernier relais | [Candidat G1 325](docs/typescript-migration/lots/G1-candidate-325-AST.md) |
+| Prochaine action | Vérifier la réconciliation de les preuves de la matrice et de WoG, puis intégrer les preuves G1 encore ouvertes. |
+| Dernier relais | [Candidat G1 327](docs/typescript-migration/lots/G1-candidate-327-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | [Cumul 324](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50896154367) vérifié à 324/330. Recomposition à 325 en cours. |
+| Preuve de couverture | [Cumul 325](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50896912543) vérifié à 325/330. Recomposition à 327 en cours. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

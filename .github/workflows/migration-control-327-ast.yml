@@ -1,0 +1,163 @@
+name: Qualify G1 327 with authenticated screen matrix and WoG diagnostic coverage
+on:
+  push:
+    branches: [quality/pnpm-g1-cumulative-327-ast-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PRIOR_RUN: '50896912543'
+      PRIOR_REVISION: b82e71725a4caf7b3c75e42cf705a5c64683d5ec
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Authenticate the source and retained jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$PRIOR_REVISION"
+          actual="$(git diff --name-only "$PRIOR_REVISION" HEAD)"
+          expected=$'.github/workflows/migration-control-327-ast.yml\nMIGRATION_TYPESCRIPT.md\ndocs/typescript-migration/lots/G1-candidate-327-AST.md\ntests/quality/covered-modules.mjs'
+          test "$actual" = "$expected"
+          gh run view "$PRIOR_RUN" -R "$GITHUB_REPOSITORY" --json databaseId,headSha,conclusion,jobs > "$RUNNER_TEMP/327-prior-jobs.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data=json.loads((Path(os.environ['RUNNER_TEMP'])/'327-prior-jobs.json').read_bytes())
+          assert data['headSha']==os.environ['PRIOR_REVISION'] and data['databaseId']==int(os.environ['PRIOR_RUN'])
+          assert data['conclusion']=='success'
+          for name in ['reconcile']:
+              matches=[job for job in data['jobs'] if job['name']==name]
+              assert len(matches)==1 and matches[0]['conclusion']=='success',name
+          PY
+          result="$RUNNER_TEMP/final-partition-coverage"
+          gh run download "$PRIOR_RUN" -R "$GITHUB_REPOSITORY" -n final-partition-coverage -D "$result"
+          mkdir "$RUNNER_TEMP/native-pending"
+          for entry in "50898478300 39de85436ed9ab530e21bb88c7ffee390d899b09 native-wog-diagnostic-final" "50898757978 0848c6e32275e4f6ec7a1c391f5882cf8853131b native-screen-matrix-proof"; do
+            read -r run revision artifact <<< "$entry"
+            test "$(gh run view "$run" -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$revision success"
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "$RUNNER_TEMP/native-pending/$artifact"
+          done
+      - name: Complete only the missing reconciliations
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import copy, hashlib, json, os
+          from pathlib import Path
+          root=Path(os.environ['GITHUB_WORKSPACE'])
+          temp=Path(os.environ['RUNNER_TEMP'])
+          output=temp/'final-partition-coverage'
+          coverage=output/'coverage-final.json'
+          get=lambda path:json.loads(path.read_bytes())
+          sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+          prior=os.environ['PRIOR_REVISION']
+          previous=os.environ['PRIOR_RUN']
+          current=os.environ['GITHUB_SHA']
+          run=os.environ['GITHUB_RUN_ID']
+          assert (output/'qualification-sha.txt').read_text().strip()==prior
+          assert sha(coverage)=='e346ce396ae7f7e5851b2ce3c8f4780028464f3b873561e5d8f45747b7229dc0'
+          recovered=[]
+          for slug in ['hill-fort']:
+              proof=get(output/f'ast-{slug}-integration-proof.json')
+              assert proof['revision']==prior and proof['run']==previous
+              assert proof['exact_maps'] and proof['non_target_preserved']
+              recovered.append(proof['target'])
+          raw_before=get(coverage)
+          result=copy.deepcopy(raw_before)
+          targets=[
+              ('screen-matrix','native-screen-matrix-proof','tests/quality/compare-screen-matrix.mjs','0848c6e32275e4f6ec7a1c391f5882cf8853131b','50898757978'),
+              ('wog-diagnostic','native-wog-diagnostic-final','work/browser-tests/wog-options-slow-repro.mjs','39de85436ed9ab530e21bb88c7ffee390d899b09','50898478300'),
+          ]
+          for slug, artifact, source, source_revision, source_run in targets:
+              evidence=temp/'native-pending'/artifact
+              raw=evidence/'coverage-final.json'
+              proof=get(evidence/'proof.json')
+              assert proof['revision']==source_revision and proof['run']==source_run and proof['path']==source
+              assert proof['gate_closed'] is False
+              assert proof['source_sha256']==sha(root/source) and proof['raw_sha256']==sha(raw)
+              assert all(metric['covered']==metric['total'] for metric in proof['summary'].values())
+              native=get(raw)
+              assert len(native)==1
+              data=next(iter(native.values()))
+              key=str(root/source)
+              original=raw_before[key]
+              for measure in ['statementMap','fnMap','branchMap']:
+                  assert data[measure]==original[measure]
+              combined=copy.deepcopy(data)
+              retained=0
+              def merge_count(old,new):
+                  assert type(old) is int and old>=0 and type(new) is int and new>0
+                  return max(old,new)
+              for measure in ['s','f','b']:
+                  assert set(data[measure])==set(original[measure])
+                  for index,old in original[measure].items():
+                      new=data[measure][index]
+                      if measure=='b':
+                          assert len(old)==len(new)
+                          retained+=sum(value>0 for value in old)
+                          combined[measure][index]=[merge_count(a,b) for a,b in zip(old,new)]
+                      else:
+                          retained+=int(old>0)
+                          combined[measure][index]=merge_count(old,new)
+              result[key]=dict(combined,path=key)
+              receipt=dict(revision=current,run=run,target=source,source_revision=proof['revision'],source_run=proof['run'],
+                 native_sha256=proof['raw_sha256'],exact_maps=True,non_target_preserved=True,
+                 prior_positive_counters_retained=retained,gate_closed=False)
+              (output/f'ast-{slug}-integration-proof.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          touched={str(root/relative) for _,_,relative,_,_ in targets}
+          assert set(raw_before)==set(result) and all(result[key]==raw_before[key] for key in result if key not in touched)
+          coverage.write_text(json.dumps(result,separators=(',',':')))
+          (output/'qualification-sha.txt').write_text(current+'\n')
+          receipt=dict(revision=current,run=run,source_revision=prior,source_run=previous,
+             unchanged_application_source=True,retained_prior_reconciliations=recovered,
+             resumed_reconciliations=[target for _,_,target,_,_ in targets],output_sha256=sha(coverage))
+          (output/'327-recovery-proof.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          cat > tests/quality/.report-327-recovery.mjs <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          import { resolve } from 'node:path'
+          import libCoverage from 'istanbul-lib-coverage'
+          import libReport from 'istanbul-lib-report'
+          import reports from 'istanbul-reports'
+          import { coveredModules } from './covered-modules.mjs'
+          const dir=resolve(process.env.RUNNER_TEMP,'final-partition-coverage')
+          const raw=JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8'))
+          for (const relative of coveredModules) {
+            const entry=raw[resolve(relative)]
+            assert.ok(entry, relative)
+            const counters=[...Object.values(entry.s),...Object.values(entry.f),...Object.values(entry.b).flat()]
+            assert.ok(counters.length && counters.every((value)=>Number.isSafeInteger(value)&&value>=0),relative)
+          }
+          const coverageMap=libCoverage.createCoverageMap(structuredClone(raw))
+          const context=libReport.createContext({dir,coverageMap})
+          for (const name of ['json','json-summary','lcovonly']) reports.create(name).execute(context)
+          assert.deepEqual(JSON.parse(readFileSync(resolve(dir,'coverage-final.json'),'utf8')),raw)
+          JS
+          node tests/quality/.report-327-recovery.mjs
+          rm tests/quality/.report-327-recovery.mjs
+          result="$RUNNER_TEMP/final-partition-coverage"
+          node tests/quality/verify-coverage.mjs "$result/coverage-summary.json"
+          set +e
+          node tests/quality/scope-reconcile.mjs --coverage "$result/coverage-summary.json" > "$result/expanded-gates.json"
+          status=$?
+          set -e
+          test "$status" -le 1
+          node -e 'const r=require(process.argv[1]); if(typeof r.ok!=="boolean" || !r.coverageReportChecked || r.invalidCurrent.length || r.absentRegistry.length || r.staleSelection.length || r.selectedForReview.length || r.missingMeasurement.length || r.missingSelection.length!==3 || r.incompleteMeasurement.length!==12) process.exit(1); console.log(Object.fromEntries(Object.entries(r).map(([k,v])=>[k,Array.isArray(v)?v.length:v])))' "$result/expanded-gates.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage/**
