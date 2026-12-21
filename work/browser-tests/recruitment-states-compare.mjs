@@ -180,7 +180,7 @@ async function sample(page, source, locale) {
       exact: true,
     })
     await expect(unlock).toBeEnabled()
-    await expect(page.getByText(labels.building, { exact: true })).toBeVisible()
+    await expect(locked).toHaveAccessibleName('Royal Sentinel, form II, locked')
     const lockedForm = await capture()
     await unlock.press('Enter')
     await expect(command).toHaveText('52,Royal Sentinel,14')
@@ -218,7 +218,7 @@ const checks = {
     'command-absent',
   ],
   'dwelling-locked': [
-    'required-building-visible',
+    'locked-variant-announced',
     'unlock-action-enabled',
     'exact-native-building-command',
   ],
