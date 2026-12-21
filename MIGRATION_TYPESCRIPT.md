@@ -339,3 +339,5 @@ Les 32 comparaisons Chromium et WebKit sont à l’identique. Le prochain contr�
 Le module atteint 21 lignes, 33 instructions, 2 fonctions et 24 branches à 100 %. Seule la mise en forme du test empêchait le hook de valider le lot. La relance prouve que le test correspond au formatage officiel, conserve les octets applicatifs et réutilise le rapport authentifié.
 
 Le workflow précédent a été refusé au chargement à cause d’une clé de permission dupliquée. Le hook et l’authentification reprennent avec une seule déclaration.
+
+Le prune officiel du lint complet mesure la baisse de cinq à quatre diagnostics historiques sur la fixture du dernier sort. Les trois sources du lot gardent leurs octets vérifiés. Ce contrôle applique la réduction et vérifie le hook et le lint complet sur la base npm de main.

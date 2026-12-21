@@ -4184,7 +4184,7 @@
   },
   "tests/quality/ui-widgets.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 4
     }
   },
   "tests/quality/visual/inspect.mjs": {

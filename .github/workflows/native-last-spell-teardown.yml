@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 7
+          fetch-depth: 8
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           widget_test=tests/quality/ui-widgets.dom.test.mjs
-          git diff --exit-code c9f19710ae4ad21b244cbed9f751ad01922fcb6c HEAD -- web tests ":(exclude)$widget_test"
+          git diff --exit-code c9f19710ae4ad21b244cbed9f751ad01922fcb6c HEAD -- web tests ":(exclude)$widget_test" ":(exclude)tests/quality/eslint-suppressions.json"
           git show "c9f19710ae4ad21b244cbed9f751ad01922fcb6c:$widget_test" |
             node tests/quality/node_modules/prettier/bin/prettier.cjs --config prettier.config.mjs --stdin-filepath "$widget_test" |
             cmp - "$widget_test"
@@ -34,22 +34,5 @@ jobs:
           git restore --staged .github/workflows/native-last-spell-teardown.yml work/browser-tests/last-spell-teardown-compare.mjs
           git diff --cached --check
           "$(git rev-parse --git-path hooks)/pre-commit"
-      - name: Authenticate unchanged production bytes and retained coverage result
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          proof="$RUNNER_TEMP/last-spell-proof"
-          mkdir "$proof"
-          gh run view 50907523265 -R "$GITHUB_REPOSITORY" --json headSha,jobs | jq -e '.headSha == "4ddcfdadd300cb989b32b1f7ffbade7b203edbac" and any(.jobs[].steps[]; .name == "Measure all four coverage criteria on the changed widget" and .conclusion == "success")'
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17482824285/zip" > "$RUNNER_TEMP/last-spell.zip"
-          printf '%s  %s\n' 5cfda2d64b67c12d8781ad647258672d4266e168d3b6943382e1b5be2a802f49 "$RUNNER_TEMP/last-spell.zip" | sha256sum --check
-          unzip -q "$RUNNER_TEMP/last-spell.zip" -d "$proof"
-          grep ' web/' "$proof/sources.sha256" | sha256sum --check
-          jq -e 'to_entries | map(select(.key|endswith("/web/ui/battle-last-spell.mjs"))) | length==1 and all(.[0].value[]; .covered == .total and .total > 0)' "$proof/coverage-summary.json"
-          printf '%s\n' "$GITHUB_SHA" > "$proof/qualification-sha.txt"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: last-spell-proof
-          path: ${{ runner.temp }}/last-spell-proof
+      - name: Verify the full npm-base lint after reducing the historical widget ratchet
+        run: npm --prefix tests/quality run lint
