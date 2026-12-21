@@ -333,3 +333,5 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 **Successeur DeepSeek** : [50822699003](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/50822699003) lancé sur une cible nouvelle liée au dernier diagnostic authentifié ; effort High/8192, aucun retry identique. Rapprochement de carte Vitest absente à preuve native du même run protégé par quatre nouveaux contrats (233 verts). Raccord 307 non encore qualifié. Aucun passage à la conversion de production.
 
 Le navigateur a validé le scénario sur le paquet exact de main. Le rapprochement authentifie cette archive et la chaîne historique des empreintes, puis rejoue le test d’empreintes inchangé.
+
+L’archive et le témoin ont passé la vérification. La dernière assertion distinguait mal l’empreinte d’origine et celle de la transition, maintenant vérifiées séparément.

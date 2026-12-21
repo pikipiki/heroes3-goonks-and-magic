@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -22,9 +22,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 7f9de4e3afcf536321a1e842e19e72369552391a
-          test "$(git rev-parse HEAD^^)" = 1e4a466270652383cfbfe444120d6828c8a6d1bf
-          git diff --exit-code HEAD^^ HEAD -- web src scripts work/vcmi-wasm mod game-data package.json package-lock.json tests
+          test "$(git rev-parse HEAD~2)" = 7f9de4e3afcf536321a1e842e19e72369552391a
+          test "$(git rev-parse HEAD~3)" = 1e4a466270652383cfbfe444120d6828c8a6d1bf
+          git diff --exit-code HEAD~3 HEAD -- web src scripts work/vcmi-wasm mod game-data package.json package-lock.json tests
           gh run view 50904954228 -R "$GITHUB_REPOSITORY" --json headSha,jobs | jq -e '.headSha == "7f9de4e3afcf536321a1e842e19e72369552391a" and any(.jobs[].steps[]; .name == "Package the exact published source with the approved engine" and .conclusion == "success")'
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17484050262/zip" > "$RUNNER_TEMP/native.zip"
           printf '%s  %s\n' 2803f60e93a35c135c371733886b9d6526cc38a1d5f4d6b05b5b0f5e746136a1 "$RUNNER_TEMP/native.zip" | sha256sum --check
@@ -73,7 +73,7 @@ jobs:
           assert.ok(transition.previous.includes(historicBinding))
           assert.equal(transition.current,'174a24293f3ace06298afe30f0f62bb72ea87b88c39ce8c559d32af30ed50a9f')
           const historicalSha256 = historicBinding
-          assert.equal(historicalSha256,'174a24293f3ace06298afe30f0f62bb72ea87b88c39ce8c559d32af30ed50a9f')
+          assert.equal(historicalSha256,'5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232')
           assert.equal(proof.bindings[dock],undefined)
           for (const [file,binding] of Object.entries(proof.bindings)) {
             assert.equal(digest(file),binding.sha256,file)
