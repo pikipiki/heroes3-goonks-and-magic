@@ -1,0 +1,65 @@
+name: Characterize the exact local CI CLI
+on:
+  push:
+    branches: [quality/native-ci-local-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Exercise local CI in a disposable repository and collect native evidence
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/ci-local-contract"
+          raw="$RUNNER_TEMP/ci-local-raw"
+          proof="$RUNNER_TEMP/ci-local-proof"
+          mkdir "$fixture" "$raw" "$proof"
+          node tests/quality/native-fixtures/ci-local-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
+          cat > "$fixture/measure.mjs" <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          import {mergeScriptCovs} from '@bcoe/v8-coverage'
+          import convert from 'ast-v8-to-istanbul'
+          import {parseAstAsync} from 'vitest/node'
+          import libCoverage from 'istanbul-lib-coverage'
+          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
+          const source=realpathSync(committed),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
+          assert.equal(code,readFileSync(committed,'utf8'))
+          const hash=v=>createHash('sha256').update(v).digest('hex')
+          const scripts=[],inputs=[]
+          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
+            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
+            assert.ok(hits.length<=1);if(!hits.length)continue
+            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
+            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
+          }
+          assert.ok(scripts.length>=2)
+          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
+          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
+          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
+          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>=0))
+          console.log(JSON.stringify(summary))
+          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
+          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'tests/quality/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
+          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
+          JS
+          node "$fixture/measure.mjs" "$raw" "$proof" "$fixture/repo/tests/quality/ci-local.mjs" ci-local.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-ci-local-proof
+          path: ${{ runner.temp }}/ci-local-proof

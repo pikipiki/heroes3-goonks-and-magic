@@ -199,7 +199,7 @@ function runSuite(suite, steps, options) {
     const selected =
       !options.steps.length ||
       step.name === referenceStep ||
-      options.steps.some((part) => step.name.includes(part))
+      options.steps.some((part) => step.name?.includes(part))
     if (!selected) continue
     console.log(`\n--- ${step.name}`)
     if (runStep(step, context)) continue
