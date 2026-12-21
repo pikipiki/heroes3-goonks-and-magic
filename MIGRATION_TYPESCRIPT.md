@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Dernière publication observée sur main `e04a46e8b5d590566922052f26256538948a45c0`, [Pages 50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Qualification cumulative séparée à `39c2e962`. |
+| Mise à jour | 21 décembre 2026. Dernière publication observée sur main `e04a46e8b5d590566922052f26256538948a45c0`, [Pages 50638115226](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50638115226). Qualification cumulative à `b82e7172`. |
 | Lot en cours | P01 — qualification indépendante du comparateur de la matrice d’écrans. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
 | Prochaine action | Identifier les branches restantes dans la carte AST native avant toute intégration cumulative. |
 | Dernier relais | [Comparateur de la matrice d’écrans](docs/typescript-migration/lots/G1-native-screen-matrix-comparator-2026-12-21.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
-| Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. G1 est à 323/330. G2 et G4 disposent de preuves partielles, G3 reste à maintenir et G5 reste ouverte. |
-| Preuve de couverture | [Cumul vérifié 50892443782](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50892443782). Le [relevé exact](docs/typescript-migration/lots/G1-current-cumulative-50892443782.json) donne 323/330 sélections. Sept chemins sortent encore en échec sur 28 mesures, toutes présentes dans le rapport. G1 ouverte. |
+| Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. G1 est à 325/330. G2 et G4 disposent de preuves partielles, G3 reste à maintenir et G5 reste ouverte. |
+| Preuve de couverture | [Cumul vérifié 50896912543](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50896912543). Le [relevé exact](docs/typescript-migration/lots/G1-current-cumulative-50896912543.json) donne 325/330 sélections. Il reste 20 mesures incomplètes sur cinq chemins. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

@@ -1,4 +1,4 @@
-name: Measure exact screen matrix orchestration
+name: Exercise missing and incomplete screen matrix caches
 on:
   push:
     branches: [quality/native-screen-matrix-comparator-20261221]

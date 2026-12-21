@@ -33,7 +33,14 @@ function invoke(args, status, match, changes = {}) {
 
 invoke([], 1, /Usage: compare-screen-matrix/)
 invoke([reference, output, 'invalid-suite'], 1, /Usage: compare-screen-matrix/)
-invoke([reference, join(fixture, 'hosted'), 'hosted-flow'], 0, /288 screen comparisons, 0 differences/, { GITHUB_SHA: undefined })
+invoke([reference, join(fixture, 'missing-cache'), 'hosted-flow'], 0, /288 screen comparisons, 0 differences/, {
+  GITHUB_SHA: undefined,
+  GOONK_VISUAL_BASELINE: cache,
+})
+mkdirSync(join(cache, 'incomplete-cache', 'actual'), { recursive: true })
+invoke([reference, join(fixture, 'incomplete-cache'), 'hosted-flow'], 0, /288 screen comparisons, 0 differences/, {
+  GOONK_VISUAL_BASELINE: cache,
+})
 invoke([reference, join(fixture, 'undeclared'), 'hosted-flow'], 1, /Controlled reference capture failure/, { GOONK_FIXTURE_BAD_REFERENCE: '1' })
 invoke([reference, join(fixture, 'declared'), 'hosted-flow'], 0, /Reference capture skipped for hosted-flow/, {
   GOONK_FIXTURE_BAD_REFERENCE: '1', GOONK_VISUAL_CHANGES: 'hosted-flow',
@@ -55,6 +62,7 @@ image.data.fill(255)
 writeFileSync(join(stored, cachedVariant), PNG.sync.write(image))
 invoke([reference, output, 'gameplay'], 0, /Matched a fresh capture of the deployed reference/, {
   GOONK_VISUAL_BASELINE: cache,
+  GOONK_FIXTURE_REMOVE_DEP: join(stored, 'deps-matrix-after-chromium-settings-fr-320.json'),
 })
 const report = JSON.parse(readFileSync(join(output, 'comparison.json'), 'utf8'))
 assert.equal(report.failures.length, 0)
@@ -62,4 +70,5 @@ const refreshed = report.results.find(({ file }) => file === cachedVariant)
 assert.equal(refreshed.changedPixels, 0)
 assert.ok(refreshed.cachedChangedPixels > 32)
 assert.ok(existsSync(join(output, 'actual', 'deps-matrix-after-webkit-settings-fr-320.json')))
+assert.ok(!existsSync(join(output, 'actual', 'deps-matrix-after-chromium-settings-fr-320.json')))
 console.log('Screen matrix orchestration verified full capture, partial reuse, cache refresh and declared reference failure.')

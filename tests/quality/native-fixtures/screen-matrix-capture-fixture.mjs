@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 
@@ -21,6 +21,10 @@ export function runScreenCapture(runner, { cwd, env, label, destination }) {
   assert.ok(['reference', 'candidate', 'repeat'].includes(sensor))
   if (sensor === 'reference' && env.GOONK_FIXTURE_BAD_REFERENCE === '1') {
     throw new Error('Controlled reference capture failure')
+  }
+  if (sensor === 'candidate' && env.GOONK_FIXTURE_REMOVE_DEP) {
+    assert.ok(env.GOONK_FIXTURE_REMOVE_DEP.startsWith(env.RUNNER_TEMP + '/cache/'))
+    rmSync(env.GOONK_FIXTURE_REMOVE_DEP, { force: true })
   }
   const image = plainCapture()
   for (const screen of env.UI_CASES.split(',')) {
