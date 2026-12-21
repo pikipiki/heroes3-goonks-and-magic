@@ -1,0 +1,68 @@
+name: Qualify native public publication token
+on:
+  push:
+    branches: [quality/native-token-publication-canary-20261221]
+  workflow_dispatch:
+    inputs:
+      published_sha:
+        description: Exact existing canary publication SHA; verify only
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: native-token-publication-canary-20261221
+  cancel-in-progress: false
+jobs:
+  publication:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/quality/native-token-publication-canary-20261221'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      published_sha: ${{ steps.publish.outputs.published_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Static canary transport contracts
+        working-directory: tools/migration-harness
+        run: python3 -m unittest -v test_publication_native_canary
+      - id: publish
+        name: Publish only static synthetic marker using native job token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/migration-harness/publication_native_canary.py publish
+  successor:
+    needs: publication
+    if: github.event_name == 'push' && needs.publication.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Independently verify published commit and dispatch registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXACT_PUBLISHED_SHA: ${{ needs.publication.outputs.published_sha }}
+        run: python3 tools/migration-harness/publication_native_canary.py verify "$EXACT_PUBLISHED_SHA"
+  dispatch-verification:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/quality/native-token-publication-canary-20261221'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify only an existing exact canary commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXACT_PUBLISHED_SHA: ${{ inputs.published_sha }}
+        run: python3 tools/migration-harness/publication_native_canary.py verify "$EXACT_PUBLISHED_SHA"
