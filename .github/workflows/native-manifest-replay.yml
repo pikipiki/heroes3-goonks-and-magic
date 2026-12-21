@@ -1,0 +1,81 @@
+name: Qualify native manifest replay
+on:
+  push:
+    branches: [quality/native-manifest-replay-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Acquire the exact public native captures from the cumulative predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 50861260721 --json headSha,conclusion --jq 'select(.conclusion=="success") | .headSha' | grep -Fx 85b2971fe3375af6596e0113070c65fc38a8c6f6
+          gh run download 50861260721 -n expanded-coverage-diagnostic -D "$RUNNER_TEMP/archive"
+          test "$(cat "$RUNNER_TEMP/archive/expanded-coverage/qualification-sha.txt")" = 85b2971fe3375af6596e0113070c65fc38a8c6f6
+          cp -a "$RUNNER_TEMP/archive/cli-v8" "$RUNNER_TEMP/archive/cli-subset" "$RUNNER_TEMP/"
+      - name: Reproduce actual manifest construction and capture native adapter coverage
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          folder="$RUNNER_TEMP/replay"
+          mkdir "$folder" "$RUNNER_TEMP/adapter-raw" "$RUNNER_TEMP/replay-proof"
+          cp tools/migration-harness/child-coverage-merge/*.mjs "$folder/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$folder/node_modules"
+          cd "$folder"
+          NODE_V8_COVERAGE="$RUNNER_TEMP/adapter-raw" node --test --test-concurrency=1 child-merge.test.mjs global-cli-merge.test.mjs anonymous-coverage.test.mjs eslint-config-alias.test.mjs | tee "$RUNNER_TEMP/replay-proof/native.tap"
+          grep -Eq '^# tests 33$' "$RUNNER_TEMP/replay-proof/native.tap"
+          grep -Eq '^# fail 0$' "$RUNNER_TEMP/replay-proof/native.tap"
+          NODE_V8_COVERAGE="$RUNNER_TEMP/adapter-raw" node merge-actual-cli.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cli-subset/coverage-final.json" "$RUNNER_TEMP/cli-v8" "$RUNNER_TEMP/replay-result" tests/quality/check-format.mjs tests/quality/coverage-inventory.mjs tools/migration-harness/import-guard-cli.mjs tests/quality/verify-coverage.mjs tests/quality/check-dom-css.mjs tests/quality/check-staged-lint.mjs work/browser-tests/retry-browser-crash.mjs tests/quality/baseline.mjs tests/quality/git-quality.mjs > "$RUNNER_TEMP/replay-proof/cli-summary.json"
+          cmp "$RUNNER_TEMP/replay-result.manifest.json" "$RUNNER_TEMP/archive/cli-targets.manifest.json"
+          cmp "$RUNNER_TEMP/replay-result.omitted.json" "$RUNNER_TEMP/archive/cli-targets.omitted.json"
+          cmp "$RUNNER_TEMP/replay-result/coverage-final.json" "$RUNNER_TEMP/archive/cli-targets/coverage-final.json"
+          cmp "$RUNNER_TEMP/replay-result/merge-proof.json" "$RUNNER_TEMP/archive/cli-targets/merge-proof.json"
+          cat > measure-replay.mjs <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          import {mergeScriptCovs} from '@bcoe/v8-coverage'
+          import convert from 'ast-v8-to-istanbul'
+          import {parseAstAsync} from 'vitest/node'
+          import libCoverage from 'istanbul-lib-coverage'
+          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
+          const source=realpathSync(target),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
+          assert.equal(code,readFileSync(committed,'utf8'))
+          const hash=v=>createHash('sha256').update(v).digest('hex')
+          const scripts=[],inputs=[]
+          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
+            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
+            assert.ok(hits.length<=1);if(!hits.length)continue
+            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
+            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
+          }
+          assert.ok(scripts.length>=2)
+          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
+          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
+          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
+          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
+          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'tools/migration-harness/child-coverage-merge/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
+          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
+          JS
+          node measure-replay.mjs "$RUNNER_TEMP/adapter-raw" "$RUNNER_TEMP/replay-proof" "$GITHUB_WORKSPACE/tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs" merge-actual-cli.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-manifest-replay
+          path: ${{ runner.temp }}/replay-proof
