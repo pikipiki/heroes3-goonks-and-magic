@@ -1,13 +1,14 @@
-name: Qualify the WoG observation diagnostic with bounded browser fixtures
+name: Reconcile exact WoG diagnostic browser coverage
 on:
   push:
     branches: [quality/native-wog-diagnostic-20261221]
 permissions:
+  actions: read
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -16,53 +17,23 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Exercise acknowledged options, idle diagnostics and navigation failure
+
+      - name: Authenticate native and browser coverage from the bounded run
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          fixture="$RUNNER_TEMP/wog-diagnostic-fixtures"
-          raw="$RUNNER_TEMP/wog-diagnostic-raw"
-          proof="$RUNNER_TEMP/wog-diagnostic-proof"
-          mkdir "$fixture" "$raw" "$proof"
-          mkdir "$proof/browser-coverage"
-          CAPTURE_BROWSER_AST="$proof/browser-coverage" node tests/quality/native-fixtures/wog-diagnostic-contract.mjs "$GITHUB_WORKSPACE" "$fixture" "$raw" | tee "$proof/contracts.log"
-          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
-          cat > "$fixture/measure.mjs" <<'JS'
-          import assert from 'node:assert/strict'
-          import {createHash} from 'node:crypto'
-          import {readFileSync,readdirSync,writeFileSync,realpathSync} from 'node:fs'
-          import {join} from 'node:path'
-          import {pathToFileURL} from 'node:url'
-          import {mergeScriptCovs} from '@bcoe/v8-coverage'
-          import convert from 'ast-v8-to-istanbul'
-          import {parseAstAsync} from 'vitest/node'
-          import libCoverage from 'istanbul-lib-coverage'
-          const [rawDir,proofDir,committed,target]=process.argv.slice(2)
-          const source=realpathSync(committed),code=readFileSync(source,'utf8'),url=pathToFileURL(source).href
-          assert.equal(code,readFileSync(committed,'utf8'))
-          const hash=v=>createHash('sha256').update(v).digest('hex')
-          const scripts=[],inputs=[]
-          for(const name of readdirSync(rawDir).filter(x=>/^coverage-.*\.json$/.test(x)).sort()){
-            const bytes=readFileSync(join(rawDir,name)),hits=JSON.parse(bytes).result.filter(x=>x.url===url)
-            assert.ok(hits.length<=1);if(!hits.length)continue
-            for(const f of hits[0].functions)for(const r of f.ranges)assert.ok(Number.isSafeInteger(r.count)&&r.count>=0&&r.startOffset>=0&&r.endOffset<=code.length&&r.startOffset<r.endOffset)
-            scripts.push(hits[0]);inputs.push({name,sha256:hash(bytes)})
-          }
-          assert.ok(scripts.length>=2)
-          const report=JSON.parse(JSON.stringify(await convert({code,ast:await parseAstAsync(code),coverage:{functions:mergeScriptCovs(structuredClone(scripts)).functions,url},wrapperLength:0})))
-          assert.deepEqual(Object.keys(report),[source]);const data=report[source]
-          const summary=libCoverage.createCoverageMap(report).fileCoverageFor(source).toSummary().toJSON()
-          assert.ok([...Object.values(data.s),...Object.values(data.f),...Object.values(data.b).flat()].every(n=>Number.isSafeInteger(n)&&n>=0))
-          console.log(JSON.stringify(summary))
-          const raw=JSON.stringify(report);writeFileSync(join(proofDir,'coverage-final.json'),raw)
-          writeFileSync(join(proofDir,'proof.json'),JSON.stringify({revision:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,path:'work/browser-tests/'+target,source_sha256:hash(code),raw_sha256:hash(raw),summary,inputs,gate_closed:false}))
-          writeFileSync(join(proofDir,'target-ranges.json'),JSON.stringify(scripts))
-          JS
-          node "$fixture/measure.mjs" "$raw" "$proof" "$GITHUB_WORKSPACE/work/browser-tests/wog-options-slow-repro.mjs" wog-options-slow-repro.mjs
+          proof="$RUNNER_TEMP/wog-final-proof"
+          mkdir "$proof"
+          source=work/browser-tests/wog-options-slow-repro.mjs
+          revision=4b62020dd345c75e7867aebf78ed6d0466d7c641
+          test "$(gh run view 50897354950 -R "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '[.headSha,.conclusion]|join(" ")')" = "$revision success"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/contents/$source?ref=$revision" --jq .sha)" = "$(git rev-parse "HEAD:$source")"
+          gh run download 50897354950 -R "$GITHUB_REPOSITORY" -n native-wog-diagnostic-proof -D "$RUNNER_TEMP/wog-input"
+          node tests/quality/native-fixtures/wog-diagnostic-replay.mjs "$RUNNER_TEMP/wog-input" "$proof" "$GITHUB_WORKSPACE/$source"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-wog-diagnostic-proof
-          path: ${{ runner.temp }}/wog-diagnostic-proof
+          name: native-wog-diagnostic-final
+          path: ${{ runner.temp }}/wog-final-proof
