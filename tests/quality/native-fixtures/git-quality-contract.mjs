@@ -44,18 +44,9 @@ const eslint = {
   },
 }
 const timerMessages = (text) =>
-  lint(text).filter((m) => m.ruleId === quality.timerRule)
+  lint(text).filter((message) => message.ruleId === quality.timerRule)
 
-test('real disposable git repository: policy discovery, historical debt and changed diagnostics', async () => {
-  git('init', '-q')
-  git('config', 'user.name', 'Fixture')
-  git('config', 'user.email', 'fixture@example.invalid')
-  git('config', 'commit.gpgsign', 'false')
-  put(path, baseText)
-  put('src/other.mjs', 'export const item = 1\n')
-  git('add', 'src')
-  git('commit', '--no-gpg-sign', '-qm', 'base')
-  const base = git('rev-parse', 'HEAD')
+async function assertHistoricalRuleDebt(base) {
   const allowed = [
     'testing-library/no-node-access',
     'playwright/no-wait-for-timeout',
@@ -97,6 +88,9 @@ test('real disposable git repository: policy discovery, historical debt and chan
     0,
   )
   assert.equal(calls, 2)
+}
+
+function assertRuleRegistration(base) {
   assert.deepEqual([...quality.newNativeVisibilityRules(base)], [])
   put('tests/quality/no-hidden-native-ui.mjs', 'export {}\n')
   git('add', 'tests/quality/no-hidden-native-ui.mjs')
@@ -118,6 +112,9 @@ test('real disposable git repository: policy discovery, historical debt and chan
       .changedSources([base])
       .includes('tests/quality/test-interaction-policy.mjs'),
   )
+}
+
+async function assertTimerChanges(base) {
   assert.deepEqual(
     await quality.newTimerDiagnostics(eslint, path, [], base),
     [],
@@ -190,6 +187,10 @@ test('real disposable git repository: policy discovery, historical debt and chan
     ),
     [],
   )
+  return modified
+}
+
+async function assertDiagnosticCoordinates(base, modified) {
   const [first] = timerMessages(modified)
   assert.equal(
     (
@@ -219,4 +220,20 @@ test('real disposable git repository: policy discovery, historical debt and chan
     [],
   )
   assert.equal(endLine, first.line)
+}
+
+test('real disposable git repository: policy discovery, historical debt and changed diagnostics', async () => {
+  git('init', '-q')
+  git('config', 'user.name', 'Fixture')
+  git('config', 'user.email', 'fixture@example.invalid')
+  git('config', 'commit.gpgsign', 'false')
+  put(path, baseText)
+  put('src/other.mjs', 'export const item = 1\n')
+  git('add', 'src')
+  git('commit', '--no-gpg-sign', '-qm', 'base')
+  const base = git('rev-parse', 'HEAD')
+  await assertHistoricalRuleDebt(base)
+  assertRuleRegistration(base)
+  const modified = await assertTimerChanges(base)
+  await assertDiagnosticCoordinates(base, modified)
 })

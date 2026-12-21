@@ -1,9 +1,11 @@
-import ts from 'typescript'
+import compiler from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
 const sorted = (pairs) =>
-  [...pairs].sort((a, b) => `${a[0]}:${a[1]}`.localeCompare(`${b[0]}:${b[1]}`))
+  [...pairs].sort((left, right) =>
+    `${left[0]}:${left[1]}`.localeCompare(`${right[0]}:${right[1]}`),
+  )
 
 describe('import-guard-ast scanImports', () => {
   it('inventories static, type and dynamic imports regardless of order', () => {
@@ -15,7 +17,7 @@ describe('import-guard-ast scanImports', () => {
       "type U = import('./e.js').U",
     ].join('\n')
 
-    const result = scanImports(ts, 'fixture.ts', source)
+    const result = scanImports(compiler, 'fixture.ts', source)
 
     expect(sorted(result)).toEqual(
       sorted([
@@ -31,7 +33,7 @@ describe('import-guard-ast scanImports', () => {
   it('rejects malformed source instead of inventing an inventory', () => {
     const malformed = "import { from './broken.js'"
 
-    expect(() => scanImports(ts, 'fixture.ts', malformed)).toThrow()
+    expect(() => scanImports(compiler, 'fixture.ts', malformed)).toThrow()
   })
 
   it('rejects external source reference directives', () => {
@@ -40,15 +42,15 @@ describe('import-guard-ast scanImports', () => {
       "import value from './a.js'",
     ].join('\n')
 
-    expect(() => scanImports(ts, 'fixture.ts', withReference)).toThrow()
+    expect(() => scanImports(compiler, 'fixture.ts', withReference)).toThrow()
   })
 })
 
 it('counts each real parsed node once when the visitor reports it twice', () => {
   const repeatedVisitor = {
-    ...ts,
+    ...compiler,
     forEachChild(node, visit) {
-      ts.forEachChild(node, (child) => {
+      compiler.forEachChild(node, (child) => {
         visit(child)
         visit(child)
       })
