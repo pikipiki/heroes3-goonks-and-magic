@@ -1431,6 +1431,21 @@
     "owner": "quality",
     "evidence": "Native Hill Fort bridge state and navigation contract"
   },
+  "tests/quality/native-fixtures/screen-deps-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Native screen dependency recording contract"
+  },
+  "tests/quality/native-fixtures/storybook-compare-replay.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Source-bound replay of Node and Chromium Storybook coverage"
+  },
+  "work/browser-tests/action-dock-teardown-e2e.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Playwright keyboard teardown cycles for native action dock"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "role": "active_test",
     "owner": "quality",

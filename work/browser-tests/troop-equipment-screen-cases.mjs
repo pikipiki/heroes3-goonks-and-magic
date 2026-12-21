@@ -59,15 +59,27 @@ export const troopEquipmentScreenCases = [
 ])
 
 export async function assertTroopEquipmentScreen(page, screen, language) {
-  const open = page.locator('[data-hero-troop-equipment]')
-  if (!(await open.isVisible())) {
-    await page
-      .locator('.hero-army-dock-tools .ui-overflow-trigger')
-      .press('Enter')
+  const french = language === 'fr'
+  const sections = page.getByRole('combobox', {
+    name: french ? 'Rubrique de la fiche du héros' : 'Hero sheet section',
+    exact: true,
+  })
+  const army = french ? /^Armée/ : /^Army/
+  if ((await sections.isVisible()) && !army.test(await sections.innerText())) {
+    await sections.press('Enter')
+    await page.getByRole('option', { name: army }).press('Enter')
   }
+  const itemName = french ? 'Objets de troupe' : 'Troop items'
+  const open = page
+    .getByRole('button', { name: itemName, exact: true })
+    .or(page.getByRole('menuitem', { name: itemName, exact: true }))
+  const overflow = page.getByRole('button', {
+    name: french ? /^(Autres actions|Plus)$/ : /^(More actions|More)$/,
+  })
+  await open.or(overflow).first().waitFor({ state: 'visible' })
+  if (!(await open.isVisible())) await overflow.press('Enter')
   await open.tap()
   const panel = page.locator('.troop-equipment-page')
-  const french = language === 'fr'
   await panel
     .getByRole('heading', {
       name: french ? 'Équipement des troupes' : 'Troop equipment',

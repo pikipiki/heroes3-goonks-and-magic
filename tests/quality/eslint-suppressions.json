@@ -4149,7 +4149,7 @@
   },
   "tests/quality/ui-menus-and-docks.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 13
+      "count": 11
     }
   },
   "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
@@ -5061,11 +5061,6 @@
     },
     "id-length": {
       "count": 19
-    }
-  },
-  "web/ui/action-dock.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
     }
   },
   "web/ui/battle-last-spell.mjs": {
@@ -10700,7 +10695,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 8
+      "count": 6
     }
   },
   "work/browser-tests/troop-management-screen-cases.mjs": {
