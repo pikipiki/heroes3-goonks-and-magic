@@ -116,6 +116,34 @@ jobs:
           else
             node scripts/check-comments.mjs check
           fi
+      - name: Measure stale suppressions on the complete candidate
+        if: matrix.suite == 'quality'
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/lint-ratchet"
+          mkdir "$output"
+          cp tests/quality/eslint-suppressions.json "$output/before.json"
+          node tests/quality/lint.mjs --prune-suppressions
+          cp tests/quality/eslint-suppressions.json "$output/after.json"
+          python3 - "$output" <<'PY'
+          import json,sys
+          from pathlib import Path
+          folder=Path(sys.argv[1])
+          before=json.loads((folder/'before.json').read_bytes())
+          after=json.loads((folder/'after.json').read_bytes())
+          for path,rules in after.items():
+              for rule,value in rules.items():
+                  assert value['count']<=before[path][rule]['count'],(path,rule)
+          assert before!=after
+          print(json.dumps({path:value for path,value in before.items() if after.get(path)!=value},indent=2))
+          PY
+          printf '%s\n' "$GITHUB_SHA" > "$output/candidate-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.suite == 'quality'
+        with:
+          name: verified-lint-ratchet-delta
+          path: ${{ runner.temp }}/lint-ratchet
+          if-no-files-found: error
       - name: Check migration quality and coverage
         if: matrix.suite == 'quality'
         env:

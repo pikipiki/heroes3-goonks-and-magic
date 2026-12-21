@@ -335,3 +335,5 @@ Base pnpm/G1 299 `7309a328e7770d71126f3f8b493fdbe76e589de2`, [CI 50698868470](ht
 Le contrôle officiel a relevé 23 commentaires narratifs dans neuf nouvelles fixtures du candidat. Ils ont été retirés après revue, sans changement de leur arbre syntaxique, de la référence des commentaires ou du moteur. Les preuves synthétiques restent hors des mesures réelles. Les traces V8 facultatives et leur manifeste conservent leurs liens aux octets de source. Le rejeu qualité est indépendant du paquet pnpm déjà en cours.
 
 Le ratchet commentaires passe. Le lint a relevé huit écarts dans le registre et les fixtures proposées. Le registre conserve ses 330 chemins uniques, les parties longues sont découpées et le cas de dépendance partagée est rattaché à son test Vitest. Le paquet reste qualifié sur sa branche indépendante.
+
+Le lint ne signale plus d’erreur de structure et s’arrête sur des suppressions devenues inutiles. Le job utilise le mécanisme officiel de prune et vérifie que chaque compteur restant est au plus égal à sa valeur précédente. Il publie la différence pour l’intégrer après preuve.
