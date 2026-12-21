@@ -30,7 +30,7 @@ jobs:
           suspect=tests/quality/mobile-town-command-guards.dom.test.mjs
           peer=tests/quality/creature-detail-active-tab.dom.test.mjs
           candidate="$(git rev-parse HEAD^)"
-          test "$candidate" = 'f0b80801e48da09a089ebbb08a9d2dc1f1cd4eba'
+          test "$candidate" = '9ca09ebc07a79c786360ab65bc083e25e84656d8'
           git fetch origin 0756757d09461c2bf5266ae216fe40f3593760be --depth=1 --no-tags
           for variant in prior candidate; do
             if [[ "$variant" == prior ]]; then

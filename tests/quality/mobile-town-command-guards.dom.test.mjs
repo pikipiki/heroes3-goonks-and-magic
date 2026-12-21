@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { installScreenComponents, renderMarkup } from '../../web/ui/material-components.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -178,20 +178,15 @@ it('does not focus the original adventure command after its owner removes it', (
   expect(document.activeElement).toBe(move)
   root.dispatchEvent(new Event('goonk-open-army'))
   expect(root.dataset.sheet).toBe('army')
-  const navigation = move.parentElement
-  const nextControl = move.nextSibling
+  renderMarkup(move.parentElement, '')
+  expect(move.isConnected).toBe(false)
   const restore = vi.spyOn(move, 'focus')
 
-  move.remove()
-  try {
-    expect(move.isConnected).toBe(false)
-    root.querySelector('[data-ui="close-sheet"]').click()
-    expect(root.dataset.sheet).toBeUndefined()
-    expect(restore).not.toHaveBeenCalled()
-  } finally {
-    navigation.insertBefore(move, nextControl)
-    restore.mockRestore()
-  }
+  root.querySelector('[data-ui="close-sheet"]').click()
+  expect(root.dataset.sheet).toBeUndefined()
+  expect(restore).not.toHaveBeenCalled()
+  restore.mockRestore()
+  sendState({ ...snapshot, hasPath: false }, env)
 })
 
 it('offers commander recruitment in both languages when the visiting hero is eligible', () => {
