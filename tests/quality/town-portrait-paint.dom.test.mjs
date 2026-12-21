@@ -96,7 +96,7 @@ it('remounts the town controls without retaining listeners or replacing the canv
     expect(view.command).toHaveBeenCalledTimes(cycle + 1)
     draw({ mode: 'map' })
     expect(within(view.root).queryByRole('region', { hidden: true })).toBeNull()
-    expect(view.scene).toBeInTheDocument()
+    expect(view.scene.isConnected).toBe(true)
     await userEvent.click(fort)
     expect(view.command).toHaveBeenCalledTimes(cycle + 1)
   }
