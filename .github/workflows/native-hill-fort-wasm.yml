@@ -1,8 +1,9 @@
-name: Qualify Hill Fort on the packaged native engine
+name: Compare the native Hill Fort with the published reference
 on:
   push:
     branches: [quality/native-hill-fort-wasm-20261221]
 permissions:
+  actions: read
   contents: read
 jobs:
   verify:
@@ -20,37 +21,58 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Verify the approved engine inputs and build the package
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Restore qualified candidate captures and resolve Pages reference
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          proof="$RUNNER_TEMP/native-hill-fort-comparison"
+          mkdir "$proof"
+          gh run view 50886933744 --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha == "0b20aeae6a540fdb1e728793f07c7afaf02809b0" and .conclusion == "success"' | grep -Fx true
+          gh run download 50886933744 --repo "$GITHUB_REPOSITORY" -n native-hill-fort-packaged-proof -D "$proof/actual"
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
+          reference_sha="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          git worktree add --detach "$RUNNER_TEMP/pages-reference" "$reference_sha"
+      - name: Build and verify the exact published package
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pages-reference"
+          if [[ -f pnpm-lock.yaml ]]; then
+            pnpm install --frozen-lockfile --ignore-scripts
+          else
+            npm ci --ignore-scripts
+          fi
           node scripts/verify-web-inputs.mjs
           node scripts/prepare-web.mjs
           node scripts/build-ui.mjs
           node scripts/build-site.mjs
           node scripts/verify-site.mjs
-      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
-      - name: Verify the exact packaged engine in two browsers
+          node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Run the reference scenario and compare the six captures
         run: |
           set -euo pipefail
-          proof="$RUNNER_TEMP/native-hill-fort-proof"
-          mkdir "$proof"
-          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
-          node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/engine-build.json"
-          cmp "$proof/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
-          for variant in chromium:fr webkit:en; do
-            export BROWSER="${variant%:*}" UI_LANGUAGE="${variant#*:}"
-            export UI_CAPTURE_DIR="$proof/$BROWSER"
-            mkdir "$UI_CAPTURE_DIR"
-            node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/$BROWSER.log"
-            test "$(find "$UI_CAPTURE_DIR" -type f -name '*.png' | wc -l)" -eq 3
-          done
+          proof="$RUNNER_TEMP/native-hill-fort-comparison"
+          (
+            cd "$RUNNER_TEMP/pages-reference"
+            export GOONK_TEST_SITE_ROOT="$PWD/dist"
+            mkdir "$proof/expected"
+            node work/browser-tests/static-server.mjs > "$proof/reference-server.log" 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+            curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/expected/engine-build.json"
+            cmp "$proof/expected/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+            for variant in chromium:fr webkit:en; do
+              export BROWSER="${variant%:*}" UI_LANGUAGE="${variant#*:}"
+              export UI_CAPTURE_DIR="$proof/expected/$BROWSER"
+              mkdir "$UI_CAPTURE_DIR"
+              node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hill-fort-native-e2e.mjs | tee "$proof/expected/$BROWSER.log"
+            done
+          )
+          node tests/quality/native-fixtures/hill-fort-wasm-compare.mjs "$proof/expected" "$proof/actual" "$proof" "$proof/reference.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-hill-fort-packaged-proof
-          path: ${{ runner.temp }}/native-hill-fort-proof
+          name: native-hill-fort-comparison
+          path: ${{ runner.temp }}/native-hill-fort-comparison
