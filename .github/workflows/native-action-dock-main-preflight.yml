@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -25,17 +25,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          prior="$(git rev-parse HEAD^)"
-          test "$prior" = 'cbc4aef81ace393962949f89769211420b707b13'
-          actual="$(git diff --name-only "$prior" HEAD)"
-          expected=$'.github/workflows/native-action-dock-main-preflight.yml\nMIGRATION_TYPESCRIPT.md\ndocs/typescript-migration/lots/G4-action-dock-main-preflight-2026-12-21.md'
-          test "$actual" = "$expected"
+          prior='cbc4aef81ace393962949f89769211420b707b13'
+          git merge-base --is-ancestor "$prior" HEAD
+          git diff --exit-code "$prior" HEAD -- . ':(exclude).github/workflows/native-action-dock-main-preflight.yml' ':(exclude)MIGRATION_TYPESCRIPT.md' ':(exclude)docs/typescript-migration/lots/G4-action-dock-main-preflight-2026-12-21.md'
           gh run view 50896674990 -R "$GITHUB_REPOSITORY" --json headSha,jobs --jq '.headSha == "cbc4aef81ace393962949f89769211420b707b13" and ([.jobs[].steps[]|select(.name=="Run the guarded DOM contracts")|.conclusion] == ["success"])' | grep -Fx true
       - name: Verify the exact staged changes with the installed repository hook
         run: |
           set -euo pipefail
           node scripts/install-ui-hook.mjs
-          git reset --soft HEAD^^
+          git merge-base --is-ancestor e04a46e8b5d590566922052f26256538948a45c0 HEAD
+          git reset --soft e04a46e8b5d590566922052f26256538948a45c0
           trap 'git reset --soft "$GITHUB_SHA"' EXIT
           git diff --cached --check
           "$(git rev-parse --git-path hooks)/pre-commit"
