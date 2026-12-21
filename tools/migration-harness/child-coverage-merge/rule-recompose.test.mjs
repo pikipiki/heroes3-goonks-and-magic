@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import {spawnSync,execFileSync} from 'node:child_process'
 import {before,test} from 'node:test'
 import {RULE_TARGETS,snapshotSources,bindReport,recomposeRules} from './rule-recompose.mjs'
-import {prepareSubset,readJson,hashFile,writeJson,CLI_OLD_TARGETS,CLI_ALL_TARGETS,CLI_EXPANDED_TARGETS,CLI_BROWSER_TARGETS,CLI_BASELINE_TARGETS,validateCliTargets} from './prepare-cli-subset.mjs'
+import {prepareSubset,readJson,hashFile,writeJson,CLI_OLD_TARGETS,CLI_ALL_TARGETS,CLI_EXPANDED_TARGETS,CLI_BROWSER_TARGETS,CLI_BASELINE_TARGETS,CLI_GIT_TARGETS,validateCliTargets} from './prepare-cli-subset.mjs'
 import {recompose} from './recompose-cli-coverage.mjs'
 import {mergeChildCoverage,emitReports} from './child-merge.mjs'
 
@@ -152,4 +152,9 @@ test('expanded exact eight CLI modules include baseline and reject an unrelated 
 test('Storybook synthetic branchful source cannot claim an empty branch map',()=>{
   const short=boundBadRule('storybook-unaudited',data=>{const d=data[join(root,'tests/quality/.storybook/main.mjs')];d.b={};d.branchMap={}})
   assert.throws(()=>recomposeRules(root,globalDirectory,short,join(work,'storybook-unaudited-out')),/isolated map differs/)
+})
+
+test('nine-target extension is exact and rejects substitution',()=>{
+  validateCliTargets(CLI_GIT_TARGETS)
+  assert.throws(()=>validateCliTargets([...CLI_BASELINE_TARGETS,'tests/quality/unrelated.mjs']),/exact original pair or union/)
 })

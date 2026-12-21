@@ -67,6 +67,7 @@ export function cli(
   args,
   entry = join(root, path),
   source = join(root, path),
+  additionalSources = [],
 ) {
   const env = environment(root)
   const expected = hash(join(checkout, path))
@@ -77,23 +78,29 @@ export function cli(
     const invocation = mkdtempSync(join(resolve(capture), 'invocation-'))
     env.NODE_V8_COVERAGE = join(invocation, 'raw')
     mkdirSync(env.NODE_V8_COVERAGE)
-    const snapshotPath = `sources/${path}`
-    const snapshot = join(invocation, snapshotPath)
-    mkdirSync(dirname(snapshot), { recursive: true })
-    copyFileSync(source, snapshot)
-    expect(hash(snapshot)).toBe(expected)
+    const files = [
+      [path, source],
+      ...additionalSources.map((item) => [item, join(root, item)]),
+    ].map(([projectPath, fixture]) => {
+      const sha256 = hash(join(checkout, projectPath))
+      expect(hash(fixture)).toBe(sha256)
+      const snapshotPath = `sources/${projectPath}`
+      const snapshot = join(invocation, snapshotPath)
+      mkdirSync(dirname(snapshot), { recursive: true })
+      copyFileSync(fixture, snapshot)
+      expect(hash(snapshot)).toBe(sha256)
+      return {
+        projectPath,
+        fixtureUrl: pathToFileURL(realpathSync(fixture)).href,
+        sha256,
+        snapshotPath,
+      }
+    })
     writeFileSync(
       join(invocation, 'source-map.json'),
       JSON.stringify({
         version: 1,
-        files: [
-          {
-            projectPath: path,
-            fixtureUrl: pathToFileURL(realpathSync(source)).href,
-            sha256: expected,
-            snapshotPath,
-          },
-        ],
+        files,
         ignored: [],
       }),
     )

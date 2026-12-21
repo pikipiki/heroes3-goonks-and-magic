@@ -129,3 +129,7 @@ Base pnpm `7309a328e7770d71126f3f8b493fdbe76e589de2` et CI 50698868470 verte. Qu
 ### Correction cumulative 303 — partition native et CSS
 
 La CI 50777402187 est rouge sur trois cartes vides et deux branches CSS. Trois mesures natives exactes du candidat 1faa9872 sont vertes sur 50779831028 ; recomposition des cartes vides validée sans modifier les 326 autres cartes. Nouvelle branche : `quality/pnpm-g1-cumulative-303-native-20261221`. Les trois preuves sont régénérées sur le même SHA et le même run, avec les dépendances épinglées du lock pnpm ; conservation de la partition antérieure et contrôle final des compteurs. CSS : deux gardes redondantes sont candidates à simplification, vérification d’équivalence sur le parent par le parseur réel. Aucune promotion avant CI, aucun changement main.
+
+### Candidat 304 : Git/ESLint
+
+Lot indépendant générique, candidat source exact déjà qualifié par 50778459068 pour les diagnostics ESLint à intervalles valides. Test dans un dépôt Git temporaire, lecture des vrais diagnostics ESLint, capture enfant liée aux sources et recomposition CLI existante. 304 sélectionnés seulement si CI cumulative verte. La branche 303 reste à qualifier indépendamment ; aucune fusion.

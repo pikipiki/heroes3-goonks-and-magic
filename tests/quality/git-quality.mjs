@@ -159,7 +159,6 @@ export async function newTimerDiagnostics(
     let offset = 0
     for (const hunk of hunks) {
       if (line < hunk.currentStart) break
-      if (line < hunk.currentEnd) return undefined
       offset = hunk.offset
     }
     return line + offset
@@ -182,8 +181,6 @@ export async function newTimerDiagnostics(
     const firstLine = unchangedLine(message.line)
     const lastLine = unchangedLine(endLine)
     return (
-      firstLine === undefined ||
-      lastLine === undefined ||
       !previousTimers.some(
         (prior) =>
           prior.line === firstLine &&

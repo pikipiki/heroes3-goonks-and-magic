@@ -59,10 +59,11 @@ export const CLI_ALL_TARGETS=Object.freeze([...CLI_OLD_TARGETS,...CLI_NEW_TARGET
 export const CLI_EXPANDED_TARGETS=Object.freeze([...CLI_ALL_TARGETS,'tests/quality/check-dom-css.mjs','tests/quality/check-staged-lint.mjs'])
 export const CLI_BROWSER_TARGETS=Object.freeze([...CLI_EXPANDED_TARGETS,'work/browser-tests/retry-browser-crash.mjs'])
 export const CLI_BASELINE_TARGETS=Object.freeze([...CLI_BROWSER_TARGETS,'tests/quality/baseline.mjs'])
+export const CLI_GIT_TARGETS=Object.freeze([...CLI_BASELINE_TARGETS,'tests/quality/git-quality.mjs'])
 export function validateCliTargets(paths){
   ensure(Array.isArray(paths)&&new Set(paths).size===paths.length&&paths.every(v=>typeof v==='string'),'invalid or duplicate CLI target set')
-  const allowed=paths.length===2?CLI_OLD_TARGETS:paths.length===4?CLI_ALL_TARGETS:paths.length===6?CLI_EXPANDED_TARGETS:paths.length===7?CLI_BROWSER_TARGETS:paths.length===8?CLI_BASELINE_TARGETS:null
-  ensure(allowed!==null&&allowed.every(p=>paths.includes(p)),'CLI target corpus must be exact original pair or union of all four or expanded six or browser seven or baseline eight')
+  const allowed=paths.length===2?CLI_OLD_TARGETS:paths.length===4?CLI_ALL_TARGETS:paths.length===6?CLI_EXPANDED_TARGETS:paths.length===7?CLI_BROWSER_TARGETS:paths.length===8?CLI_BASELINE_TARGETS:paths.length===9?CLI_GIT_TARGETS:null
+  ensure(allowed!==null&&allowed.every(p=>paths.includes(p)),'CLI target corpus must be exact original pair or union of all four or expanded six or browser seven or baseline eight or git nine')
 }
 const FUNCTION_SYNTAX=new Set(['FunctionDeclaration','FunctionExpression','ArrowFunctionExpression','MethodDefinition','ObjectMethod','ClassMethod','ClassPrivateMethod'])
 function noFunctionSyntax(path){
@@ -77,7 +78,7 @@ function noFunctionSyntax(path){
 }
 /** Exactly one narrowly audited zero-function exception, never zero lines/branches. */
 export function strictCliComplete(root,relativePath,path,data){
-  ensure(CLI_BASELINE_TARGETS.includes(relativePath)&&sourcePath(root,relativePath)===path,'CLI target metric source mismatch')
+  ensure(CLI_GIT_TARGETS.includes(relativePath)&&sourcePath(root,relativePath)===path,'CLI target metric source mismatch')
   validFile(data,path);ensure(!emptyFile(data),'CLI target uninstrumented')
   const summary=libCoverage.createCoverageMap({[path]:structuredClone(data)}).fileCoverageFor(path).toSummary().toJSON()
   for(const metric of ['lines','statements','functions','branches']){

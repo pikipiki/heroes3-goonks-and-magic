@@ -589,6 +589,11 @@
     "owner": "quality",
     "evidence": "Vitest Node discovery, generic config and lint policies plus CSS parser impact characterization, exact cumulative qualification pending"
   },
+  "tests/quality/git-quality-native-contract.test.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics"
+  },
   "tests/quality/git-quality.mjs": {
     "role": "active_tool",
     "owner": "quality",
@@ -1395,6 +1400,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate"
+  },
+  "tests/quality/native-fixtures/git-quality-contract.mjs": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics"
   },
   "tests/quality/no-fixed-test-wait.mjs": {
     "role": "active_tool",

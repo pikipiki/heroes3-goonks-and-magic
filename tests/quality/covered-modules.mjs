@@ -259,6 +259,7 @@ export const coveredModules = [
   'scripts/wasm-native/pack-engine.mjs',
   'tests/quality/covered-modules.mjs',
   'tests/quality/eslint.config.mjs',
+  'tests/quality/git-quality.mjs',
   'tests/quality/scope-reconcile.mjs',
   'tests/quality/storybook-pixels.mjs',
   'tests/quality/no-fixed-test-wait.mjs',
