@@ -1,7 +1,7 @@
-name: Requalify cumulative G1 303 generic controls with pinned pnpm
+name: Requalify cumulative G1 303 with source-bound native partition
 on:
   push:
-    branches: [quality/pnpm-g1-cumulative-303-20261221]
+    branches: [quality/pnpm-g1-cumulative-303-native-20261221]
 permissions:
   contents: read
 jobs:
@@ -55,7 +55,7 @@ jobs:
       - run: python3 -m unittest -v
         working-directory: tools/migration-harness
   coverage_diagnostic:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-native-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -138,7 +138,7 @@ jobs:
             ${{ runner.temp }}/expanded-gates.json
           if-no-files-found: warn
   isolated_rule_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-20261221'
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-native-20261221'
     needs: control
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -194,9 +194,55 @@ jobs:
           name: isolated-rule-coverage
           path: ${{ runner.temp }}/isolated-rules/**
           if-no-files-found: warn
+  native_partition:
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [config, rule-timeout, rule-effect]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Measure exact native source and dependencies
+        run: python3 tools/migration-harness/native_partition_ci.py measure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/native-fixture" "${{ matrix.lot }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-${{ matrix.lot }}
+          path: ${{ runner.temp }}/native-fixture/coverage/**
+          if-no-files-found: error
+  css_invariants:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Verify actual parser types and behavior against exact parent
+        run: |
+          scratch="$RUNNER_TEMP/css-invariants"
+          mkdir -p "$scratch/tests/quality/visual"
+          test "$(git rev-parse HEAD^)" = 1faa9872f1abb72632088292b7d398a5dce448d9
+          git show HEAD^:tests/quality/visual/css-impact.mjs > "$scratch/tests/quality/visual/css-impact-baseline.mjs"
+          cp tests/quality/visual/css-impact.mjs "$scratch/tests/quality/visual/"
+          cp tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mjs "$scratch/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
+          node "$scratch/css-impact-invariant.mjs"
   final_partition_coverage:
-    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-20261221'
-    needs: [coverage_diagnostic, isolated_rule_coverage]
+    if: github.ref == 'refs/heads/quality/pnpm-g1-cumulative-303-native-20261221'
+    needs: [coverage_diagnostic, isolated_rule_coverage, native_partition, css_invariants]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -216,6 +262,10 @@ jobs:
         with:
           name: isolated-rule-coverage
           path: ${{ runner.temp }}/rule-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: native-*
+          path: ${{ runner.temp }}/native-artifacts
       - name: Require all selected files to reach complete coverage after independent proof reconciliation
         shell: bash
         run: |
@@ -223,7 +273,25 @@ jobs:
           mkdir "$scratch"
           cp tools/migration-harness/child-coverage-merge/*.mjs "$scratch/"
           ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$scratch/node_modules"
-          node "$scratch/rule-recompose.mjs" recompose "$GITHUB_WORKSPACE" "$RUNNER_TEMP/global-artifact/expanded-coverage-merged" "$RUNNER_TEMP/rule-artifact" "$RUNNER_TEMP/final-partition-coverage"
+          node "$scratch/rule-recompose.mjs" recompose "$GITHUB_WORKSPACE" "$RUNNER_TEMP/global-artifact/expanded-coverage-merged" "$RUNNER_TEMP/rule-artifact" "$RUNNER_TEMP/pre-native-partition"
+          python3 tools/migration-harness/native_partition_ci.py merge "$GITHUB_WORKSPACE" "$RUNNER_TEMP/pre-native-partition" "$RUNNER_TEMP/native-artifacts" "$RUNNER_TEMP/final-partition-coverage"
+          cat > "$scratch/emit-native.mjs" <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          import libCoverage from 'istanbul-lib-coverage'
+          import libReport from 'istanbul-lib-report'
+          import reports from 'istanbul-reports'
+          const dir=process.argv[2]
+          const report=JSON.parse(readFileSync(join(dir,'coverage-final.json'),'utf8'))
+          const coverageMap=libCoverage.createCoverageMap(structuredClone(report))
+          const context=libReport.createContext({dir,coverageMap})
+          for (const name of ['json','json-summary','lcovonly']) reports.create(name).execute(context)
+          assert.deepEqual(JSON.parse(readFileSync(join(dir,'coverage-final.json'),'utf8')),report)
+          JS
+          node "$scratch/emit-native.mjs" "$RUNNER_TEMP/final-partition-coverage"
+          cp "$RUNNER_TEMP/pre-native-partition/rule-recomposition-proof.json" "$RUNNER_TEMP/final-partition-coverage/prior-rule-recomposition-proof.json"
+          cp "$RUNNER_TEMP/pre-native-partition/unqualified-files.json" "$RUNNER_TEMP/final-partition-coverage/prior-unqualified-files.json"
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs'
           import { resolve } from 'node:path'

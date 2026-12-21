@@ -2569,6 +2569,21 @@
     "control": "vitest",
     "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending"
   },
+  "tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mjs": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery"
+  },
   "web/advanced-classes-details.mjs": {
     "role": "active_source",
     "owner": "frontend",

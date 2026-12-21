@@ -42,7 +42,7 @@ export function requiredTokens(selector) {
     if (match[2]) {
       const kind = match[2] === '.' ? 'class:' : 'id:'
       tokens.add(kind + unescapeIdentifier(match[3]).toLowerCase())
-    } else if (match[5]) {
+    } else {
       tokens.add('tag:' + match[5].replace(/^.*\|/, '').toLowerCase())
     }
   }
@@ -101,7 +101,7 @@ export function flattenStylesheet(css) {
           ruleContext,
           [...parents, selectors],
         )
-      } else if (node.type === 'atrule') {
+      } else {
         const label = `@${node.name} ${node.params}`
         if (transparentAtRules.has(node.name.toLowerCase()) && node.nodes) {
           visit(node, `${context}${label}`, parents)

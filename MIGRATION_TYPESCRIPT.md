@@ -125,3 +125,7 @@ Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sa
 ### Candidat G1 cumulatif 303 — 21 décembre 2026
 
 Base pnpm `7309a328e7770d71126f3f8b493fdbe76e589de2` et CI 50698868470 verte. Quatre sources génériques épinglées, tests réels en CI et sélection portée à 303 sous réserve de la qualification complète. Aucun changement de code applicatif, de C++, ni de seuil. Pas de publication de produit.
+
+### Correction cumulative 303 — partition native et CSS
+
+La CI 50777402187 est rouge sur trois cartes vides et deux branches CSS. Trois mesures natives exactes du candidat 1faa9872 sont vertes sur 50779831028 ; recomposition des cartes vides validée sans modifier les 326 autres cartes. Nouvelle branche : `quality/pnpm-g1-cumulative-303-native-20261221`. Les trois preuves sont régénérées sur le même SHA et le même run, avec les dépendances épinglées du lock pnpm ; conservation de la partition antérieure et contrôle final des compteurs. CSS : deux gardes redondantes sont candidates à simplification, vérification d’équivalence sur le parent par le parseur réel. Aucune promotion avant CI, aucun changement main.

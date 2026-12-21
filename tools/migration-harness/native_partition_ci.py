@@ -1,0 +1,78 @@
+"""Same-workflow native measurement, with exact committed source binding."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from native_partition_reconcile import map_metrics, reconcile_empty, require, sha
+
+LOTS = {
+    'config': ('prettier.config.mjs', 'generic-config-coverage.test.mjs', ()),
+    'rule-timeout': ('tests/quality/no-set-timeout.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
+    'rule-effect': ('tests/quality/no-use-effect.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
+}
+
+
+def committed(root, revision, path):
+    raw = subprocess.check_output(['git', 'show', f'{revision}:{path}'], cwd=root)
+    require(raw == (root / path).read_bytes(), 'working source differs from committed source')
+    return raw
+
+
+def measure(root, dest, lot, revision, run):
+    target, test, dependencies = LOTS[lot]
+    dest.mkdir()
+    hashes = {}
+    for path in (target, *dependencies):
+        data = committed(root, revision, path)
+        location = dest / path
+        location.parent.mkdir(parents=True, exist_ok=True)
+        location.write_bytes(data)
+        hashes[path] = sha(data)
+    testpath = 'tools/migration-harness/native-coverage-fixtures/' + test
+    (dest / test).write_bytes(committed(root, revision, testpath))
+    (dest / 'node_modules').symlink_to(root / 'tests/quality/node_modules', target_is_directory=True)
+    env = dict(os.environ, QUALITY_LOT=lot)
+    subprocess.run([str(root / 'tests/quality/node_modules/.bin/c8'), '--all', '--exclude=**/node_modules/**', f'--include={target}', '--reporter=json-summary', '--reporter=json', '--reports-dir=coverage', 'node', '--test', test], cwd=dest, env=env, check=True)
+    for path, digest in hashes.items():
+        require(sha(committed(root, revision, path)) == digest == sha((dest / path).read_bytes()), 'source or dependency drift')
+    coverage = dest / 'coverage'
+    raw = (coverage / 'coverage-final.json').read_bytes()
+    summary_raw = (coverage / 'coverage-summary.json').read_bytes()
+    data, summary = json.loads(raw), json.loads(summary_raw)
+    path = str(dest / target)
+    require(set(data) == {path} and set(summary) == {path, 'total'}, 'unexpected native coverage scope')
+    metrics = map_metrics(data[path])
+    require(metrics == summary[path], 'native summary mismatch')
+    proof = dict(revision=revision, run=run, path=target, source_sha256=hashes[target], source_hashes=hashes,
+                 metrics=metrics, raw_sha256=sha(raw), summary_sha256=sha(summary_raw), gate_closed=False)
+    (coverage / 'proof.json').write_text(json.dumps(proof, indent=2))
+    print('NATIVE_PARTITION_PROOF', json.dumps(proof))
+
+
+def merge(root, prior, artifacts, output, revision, run):
+    require((prior / 'qualification-sha.txt').read_text().strip() == revision, 'global report revision mismatch')
+    inputs, hashes = {}, {}
+    for lot,(path,_,dependencies) in LOTS.items():
+        artifact = artifacts / ('native-' + lot)
+        proof = json.loads((artifact / 'proof.json').read_text())
+        expected = {p:sha(committed(root, revision, p)) for p in (path, *dependencies)}
+        require(proof['source_hashes'] == expected, 'native dependency source mismatch')
+        hashes[path] = expected[path]
+        inputs[path] = dict(proof=proof, raw=(artifact/'coverage-final.json').read_bytes(), summary=(artifact/'coverage-summary.json').read_bytes())
+    result, proof = reconcile_empty((prior/'coverage-final.json').read_bytes(),revision,run,inputs,hashes)
+    output.mkdir()
+    (output/'coverage-final.json').write_text(json.dumps(result))
+    (output/'native-partition-proof.json').write_text(json.dumps(proof,indent=2))
+    shutil.copyfile(prior/'qualification-sha.txt',output/'qualification-sha.txt')
+    print('NATIVE_PARTITION_RECONCILED',json.dumps(proof))
+
+if __name__ == '__main__':
+    mode, checkout, *args = sys.argv[1:]
+    root = Path(checkout).resolve()
+    revision, run = os.environ['GITHUB_SHA'], os.environ['GITHUB_RUN_ID']
+    require(subprocess.check_output(['git','rev-parse','HEAD'],cwd=root).decode().strip()==revision,'unexpected checkout HEAD')
+    if mode == 'measure': measure(root,Path(args[0]).resolve(),args[1],revision,run)
+    elif mode == 'merge': merge(root,*(Path(p).resolve() for p in args),revision,run)
+    else: raise ValueError('unknown mode')
