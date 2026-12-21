@@ -147,11 +147,19 @@
     ],
     "suites": [
       {
-        "prefix": "",
+        "prefix": "goonk-adventure-loading-comparison/",
         "catalogue": "loading",
         "cases": [
           "adventure-loading-engine",
           "adventure-loading-first-window"
+        ]
+      },
+      {
+        "prefix": "goonk-menu-launch-comparison/",
+        "catalogue": "game-menu",
+        "cases": [
+          "menu-launch-opening",
+          "menu-launch-retry"
         ]
       }
     ]
