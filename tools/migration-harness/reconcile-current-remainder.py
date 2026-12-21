@@ -35,7 +35,8 @@ def validate_archive(archive):
 def capture_reports(archive, prefix, cases, isolated):
     observations = {}
     groups = [('', [case for case in cases if case not in isolated])]
-    groups.extend(('-'+case, [case]) for case in isolated)
+    if isolated:
+        groups.append(('-'+isolated[0], isolated))
     for layout, sizes in VIEWPORTS.items():
         for (width, height), language in itertools.product(sizes, LANGUAGES):
             for suffix, group in groups:
@@ -103,13 +104,14 @@ def named(archive, suite):
     for browser, locale, (width, height), phase in itertools.product(
         ENGINES, suite['locales'], suite['sizes'], suite['phases']
     ):
+        scale = suite.get('scale', 1)
         name = f'{browser}-{locale}-{width}x{height}-{phase}' if locale else f'{browser}-{width}-{phase}'
         assert results.pop(name)['changedPixels'] == 0, name
         pairs.append({
             'catalogue_entry': suite['catalogue'], 'case': phase, 'browser': browser, 'locale': locale,
-            'viewport': {'width': width, 'height': height}, 'changed_pixels': 0,
-            'expected_sha256': validate_png(archive.read(name+'-expected.png'), width, height),
-            'actual_sha256': validate_png(archive.read(name+'-actual.png'), width, height),
+            'viewport': {'width': width, 'height': height}, 'device_scale_factor': scale, 'changed_pixels': 0,
+            'expected_sha256': validate_png(archive.read(name+'-expected.png'), width * scale, height * scale),
+            'actual_sha256': validate_png(archive.read(name+'-actual.png'), width * scale, height * scale),
         })
     assert not results and len(pairs) == len(rows)
     return {'comparison_sha256': hash_bytes(raw), 'samples': pairs}

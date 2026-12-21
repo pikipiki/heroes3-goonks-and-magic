@@ -133,7 +133,8 @@
       "locales": [
         "fr",
         "en"
-      ]
+      ],
+      "scale": 2
     }
   },
   "henchman": {
