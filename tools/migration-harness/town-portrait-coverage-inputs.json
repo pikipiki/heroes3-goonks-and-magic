@@ -1,0 +1,36 @@
+{
+  "initial": {
+    "run": 50926540721,
+    "revision": "da7aa4aa6e310c81e8743064d793dd182079e4a1",
+    "job": 157207965145,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17490763310,
+    "sha256": "ac9f1d51c79267ea1f1ded6b198166a754a84d3f642b1df5ded9f0321b468abd",
+    "report_sha256": "261bbd1ebd3df9605638217a594b66869ad60740f3c3ef9032cbd3d73a2b78b5"
+  },
+  "sources": {
+    "web/town-portrait.mjs": {
+      "run": 50923984728,
+      "revision": "347707e9f758001d14ac1f8f0c813f9db30f2c96",
+      "job": 157199419938,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Verify the portrait and its lifecycle on the changed source",
+      "step_status": "success",
+      "artifact": 17489943191,
+      "sha256": "e1eba738aea2d906e8439897fe64fb05e2f2c9e9f61a30d64cb56514a60ae81e",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "web/town-portrait.mjs"
+  ]
+}

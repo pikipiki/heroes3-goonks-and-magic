@@ -1,3 +1,3 @@
 # Couverture du portrait de ville
 
-Les quatre mesures du portrait sont à 100 % sur le fichier exécuté. La CI authentifie cette carte et le rapport complet précédent. Elle exige les mêmes sources, verrous et dénominateur, remplace uniquement la carte du portrait, puis lance la vérification habituelle des 330 modules. Le lint et la comparaison visuelle restent des preuves distinctes.
+La couverture des trois outils formatés est déjà réattestée. Ce rapprochement réutilise le nouveau cumul et remplace uniquement le portrait de ville à partir du job qui a aussi passé le lint et le hook. La preuve visuelle confirme les dix factions dans deux navigateurs et deux langues.
