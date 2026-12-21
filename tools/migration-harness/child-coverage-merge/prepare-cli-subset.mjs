@@ -70,7 +70,7 @@ function noFunctionSyntax(path){
   const todo=[parseAst(bytes(path).toString('utf8'))]
   while(todo.length){
     const node=todo.pop()
-    if(!node||typeof node!=='object')continue
+
     if(FUNCTION_SYNTAX.has(node.type))return false
     for(const child of Object.values(node))if(child&&typeof child==='object')todo.push(child)
   }

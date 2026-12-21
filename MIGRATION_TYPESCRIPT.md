@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 21 décembre 2026. Candidat qualité isolé, sans déploiement. Base de qualification G1 `4feb93ee1687e174e027dd92a3e38d6b9d7b60e2`. |
-| Lot en cours | P01 en préparation. P01-09 pour le périmètre et les tests, P01-03 pour les références visuelles, P01-05 pour le démontage DOM |
-| Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Qualifier les quatre nouveaux outils génériques sur la base pnpm 299. P02 bloquée ; aucun passage de porte anticipé. |
-| Dernier relais | [Candidat cumulatif 306](docs/typescript-migration/lots/G1-cumulative-306-2026-12-21.md) |
+| Mise à jour | 21 décembre 2026. Candidat qualité isolé sur la base validée `7f3a6fed72fda23a4f6417121191bbcb8e0193cb`. |
+| Lot en cours | P01 — preuve cumulative de `prepare-cli-subset.mjs`. |
+| Responsable actif | Codex, qualification de ce candidat en CI. |
+| Prochaine action | Vérifier la carte native et la recomposition de ce SHA. Poursuivre les autres chemins G1 et les preuves G0, G2, G4, G5 avant P02. |
+| Dernier relais | [Candidat cumulatif 309](docs/typescript-migration/lots/G1-candidate-309-AST.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 et G1 à revalider sur les ajouts, G3 déjà qualifiée à maintenir, G2, G4 et G5 à clôturer. Aucun passage automatique à la conversion |
-| Preuve de couverture | [CI cumulative G1 299](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50697259615) réussie sur `8df9c42b05699e68efdbbd6e349ffa6a126ae618` ; 296 sur 327 sources à preuve coverage requise, plus 3 supplémentaires. Candidat pnpm/G1 intégré à requalifier. G1 demeure ouverte. |
+| Preuve de couverture | [CI cumulative 50852497874](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50852497874) verte à 308/330. Sélection 309 en qualification, G1 ouverte. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
