@@ -1,0 +1,110 @@
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { expect } from 'vitest'
+
+export const checkout = fileURLToPath(new URL('../..', import.meta.url))
+const hash = (file) =>
+  createHash('sha256').update(readFileSync(file)).digest('hex')
+export function put(root, path, text) {
+  const file = join(root, path)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, text)
+}
+export function fixture(run) {
+  const root = mkdtempSync(join(tmpdir(), 'wave3-contract-'))
+  try {
+    return run(root)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+}
+export function copy(root, path) {
+  const target = join(root, path)
+  mkdirSync(dirname(target), { recursive: true })
+  copyFileSync(join(checkout, path), target)
+  return target
+}
+function environment(root) {
+  return {
+    PATH: process.env.PATH,
+    HOME: root,
+    TMPDIR: root,
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_TERMINAL_PROMPT: '0',
+    GIT_AUTHOR_NAME: 'Fixture',
+    GIT_COMMITTER_NAME: 'Fixture',
+    GIT_AUTHOR_EMAIL: 'fixture@example.invalid',
+    GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
+    GOONK_VISUAL_CACHE: join(root, 'cache'),
+  }
+}
+export function git(root, ...args) {
+  const result = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], {
+    cwd: root,
+    env: environment(root),
+    encoding: 'utf8',
+    timeout: 5000,
+  })
+  expect(result.status, result.stderr).toBe(0)
+  return result.stdout.trim()
+}
+export function cli(
+  root,
+  path,
+  args,
+  entry = join(root, path),
+  source = join(root, path),
+) {
+  const env = environment(root)
+  const expected = hash(join(checkout, path))
+  expect(hash(source)).toBe(expected)
+  const capture = process.env.GOONK_CLI_V8_DIR
+  if (capture) {
+    mkdirSync(capture, { recursive: true })
+    const invocation = mkdtempSync(join(resolve(capture), 'invocation-'))
+    env.NODE_V8_COVERAGE = join(invocation, 'raw')
+    mkdirSync(env.NODE_V8_COVERAGE)
+    const snapshotPath = `sources/${path}`
+    const snapshot = join(invocation, snapshotPath)
+    mkdirSync(dirname(snapshot), { recursive: true })
+    copyFileSync(source, snapshot)
+    expect(hash(snapshot)).toBe(expected)
+    writeFileSync(
+      join(invocation, 'source-map.json'),
+      JSON.stringify({
+        version: 1,
+        files: [
+          {
+            projectPath: path,
+            fixtureUrl: pathToFileURL(realpathSync(source)).href,
+            sha256: expected,
+            snapshotPath,
+          },
+        ],
+        ignored: [],
+      }),
+    )
+  }
+  const result = spawnSync(process.execPath, [entry, ...args], {
+    cwd: root,
+    env,
+    encoding: 'utf8',
+    timeout: 15000,
+  })
+  expect(result.error).toBeUndefined()
+  expect(hash(source)).toBe(expected)
+  return result
+}

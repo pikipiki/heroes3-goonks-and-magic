@@ -25,6 +25,9 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/visual/matrix-plan.mjs',
   'tests/quality/visual/inspect.mjs',
   'tests/quality/visual/ci-impact.mjs',
+  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
+  'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
+  'tests/quality/visual/planner.mjs',
 ])
 const metrics=['lines','statements','functions','branches']
 const git=(root,args)=>execFileSync('git',['-C',root,...args],{maxBuffer:1024*1024})
@@ -126,7 +129,7 @@ export function recomposeRules(root,globalDirectory,ruleDirectory,destination){
   const global=readBoundReport(root,globalDirectory,{global:true}),isolated=readBoundReport(root,ruleDirectory)
   ensure(global.binding.sha===isolated.binding.sha,'raw reports are from different qualification commits');assert.deepEqual(global.binding.sources,isolated.binding.sources,'raw reports bind different target bytes')
   const paths=RULE_TARGETS.map(v=>sourcePath(root,v));const targets=new Set(paths)
-  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed sixteen targets')
+  assert.deepEqual(Object.keys(isolated.report).sort(),[...targets].sort(),'isolated report scope must equal the fixed nineteen targets')
   const result=structuredClone(global.report),qualified={},replacedPriorNegative=[]
   for(const path of paths){
     ensure(Object.hasOwn(global.report,path),'rule target missing from global report')

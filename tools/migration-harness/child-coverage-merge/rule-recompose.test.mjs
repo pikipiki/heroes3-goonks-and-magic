@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import {spawnSync,execFileSync} from 'node:child_process'
 import {before,test} from 'node:test'
 import {RULE_TARGETS,snapshotSources,bindReport,recomposeRules} from './rule-recompose.mjs'
-import {prepareSubset,readJson,hashFile,writeJson,CLI_OLD_TARGETS,CLI_ALL_TARGETS,CLI_EXPANDED_TARGETS,CLI_BROWSER_TARGETS,validateCliTargets} from './prepare-cli-subset.mjs'
+import {prepareSubset,readJson,hashFile,writeJson,CLI_OLD_TARGETS,CLI_ALL_TARGETS,CLI_EXPANDED_TARGETS,CLI_BROWSER_TARGETS,CLI_BASELINE_TARGETS,validateCliTargets} from './prepare-cli-subset.mjs'
 import {recompose} from './recompose-cli-coverage.mjs'
 import {mergeChildCoverage,emitReports} from './child-merge.mjs'
 
@@ -29,9 +29,9 @@ before(async()=>{
   // Scratch Git fixture only: paths exercise the fixed allowlist, contents are
   // original generic two-branch functions, not project/game code.
   for(const p of RULE_TARGETS) writeSource(p,generic)
-  for(const p of CLI_BROWSER_TARGETS)writeSource(p,p===noFunctionsPath?noFunctionsSource:cli)
+  for(const p of CLI_BASELINE_TARGETS)writeSource(p,p===noFunctionsPath?noFunctionsSource:cli)
   writeSource(other,'export const twice = n => n * 2\n')
-  const all=[...RULE_TARGETS,...CLI_BROWSER_TARGETS]
+  const all=[...RULE_TARGETS,...CLI_BASELINE_TARGETS]
   const withFunctions=all.filter(p=>p!==noFunctionsPath)
   writeSource('global.test.mjs',`import {expect,test} from 'vitest'\n${withFunctions.map((p,i)=>`import {choose as f${i}} from './${p}'`).join('\n')}\nimport './${noFunctionsPath}'\nimport {twice} from './${other}'\ntest('unit fixture',()=>{${withFunctions.map((p,i)=>`expect(f${i}('yes')).toBe('accepted');`).join('')}expect(twice(2)).toBe(4)})\n`)
   writeSource('isolated.test.mjs',`import {expect,test} from 'vitest'\n${RULE_TARGETS.map((p,i)=>`import {choose as f${i}} from './${p}'`).join('\n')}\ntest('isolated rules',()=>{${RULE_TARGETS.map((p,i)=>`expect(f${i}('yes')).toBe('accepted');expect(f${i}('no')).toBe('rejected');`).join('')}})\n`)
@@ -46,7 +46,7 @@ before(async()=>{
   fullPath=join(work,'full-pre-cli.json');writeJson(fullPath,full)
   const subsetDir=join(work,'subset');const subset=prepareSubset(root,fullPath,subsetDir,CLI_TARGETS)
   const children=[]
-  for(const name of CLI_BROWSER_TARGETS){const raw=join(work,`raw-${name.split('/').pop()}`);mkdirSync(raw);assert.equal(run([name,'no'],{...cleanEnv,NODE_V8_COVERAGE:raw}).trim(),'rejected');const path=join(raw,readdirSync(raw)[0]);children.push({path,sha256:hashFile(path)})}
+  for(const name of CLI_BASELINE_TARGETS){const raw=join(work,`raw-${name.split('/').pop()}`);mkdirSync(raw);assert.equal(run([name,'no'],{...cleanEnv,NODE_V8_COVERAGE:raw}).trim(),'rejected');const path=join(raw,readdirSync(raw)[0]);children.push({path,sha256:hashFile(path)})}
   allChildren=children;const manifest={root,unit:{path:subset.subsetPath,sha256:subset.subsetSha256},sources:CLI_TARGETS.map(path=>({path,sha256:hashFile(join(root,path)),unit:true,child:'merge'})),children:children.slice(0,2)}
   const merged=join(work,'cli-merged');writeJson(`${merged}.manifest.json`,manifest);emitReports(await mergeChildCoverage(manifest),merged)
   globalDirectory=join(work,'global-cli-recomposed');await recompose(fullPath,join(subsetDir,'subset-proof.json'),merged,globalDirectory)
@@ -59,12 +59,12 @@ before(async()=>{
   globalHash=hashFile(join(globalDirectory,'coverage-final.json'));ruleHash=hashFile(join(ruleDirectory,'coverage-final.json'))
 })
 
-test('replaces precisely sixteen actual isolated objects, preserves CLI and non-target negative, reports gate ineligible',()=>{
+test('replaces precisely nineteen actual isolated objects, preserves CLI and non-target negative, reports gate ineligible',()=>{
   finalDir=join(work,'rules-recomposed');const proof=recomposeRules(root,globalDirectory,ruleDirectory,finalDir)
-  assert.equal(proof.sha,sha);assert.equal(proof.nonTargetFilesVerified,8);assert.equal(proof.gateEligible,false)
+  assert.equal(proof.sha,sha);assert.equal(proof.nonTargetFilesVerified,9);assert.equal(proof.gateEligible,false)
   const actual=readJson(join(finalDir,'coverage-final.json')),summary=readJson(join(finalDir,'coverage-summary.json'))
   for(const p of RULE_TARGETS){const path=join(root,p);assert.deepEqual(actual[path],isolatedOriginal[path]);for(const metric of ['lines','statements','functions','branches'])assert.equal(summary[path][metric].pct,100)}
-  for(const p of [...CLI_BROWSER_TARGETS,other])assert.deepEqual(actual[join(root,p)],globalOriginal[join(root,p)])
+  for(const p of [...CLI_BASELINE_TARGETS,other])assert.deepEqual(actual[join(root,p)],globalOriginal[join(root,p)])
   const disclose=readJson(join(finalDir,'unqualified-files.json'));assert.equal(disclose.replacedPriorNegative.length,1);assert.equal(disclose.replacedPriorNegative[0].path,join(root,RULE_TARGETS[0]));assert.equal(disclose.negativeFiles.length,1);assert.equal(disclose.negativeFiles[0].path,join(root,other));assert.equal(disclose.gateEligible,false)
   assert.equal(hashFile(join(globalDirectory,'coverage-final.json')),globalHash);assert.equal(hashFile(join(ruleDirectory,'coverage-final.json')),ruleHash)
 })
@@ -79,7 +79,7 @@ test('refuses map drift and extra isolated coverage path despite valid raw hash'
   const incompatible=boundBadRule('incompatible',data=>{data[join(root,RULE_TARGETS[0])].statementMap['0'].start.line+=1})
   assert.throws(()=>recomposeRules(root,globalDirectory,incompatible,join(work,'map-out')),/isolated map differs/)
   const extra=boundBadRule('extra',data=>{data[join(root,other)]=globalOriginal[join(root,other)]})
-  assert.throws(()=>recomposeRules(root,globalDirectory,extra,join(work,'extra-out')),/fixed sixteen targets/)
+  assert.throws(()=>recomposeRules(root,globalDirectory,extra,join(work,'extra-out')),/fixed nineteen targets/)
 })
 test('refuses changed raw report, qualification SHA and upstream CLI proof',()=>{
   const path=join(ruleDirectory,'coverage-final.json'),before=readFileSync(path);writeFileSync(path,JSON.stringify({...isolatedOriginal,unknown:{}}));try{assert.throws(()=>recomposeRules(root,globalDirectory,ruleDirectory,join(work,'tampered-raw')),/SHA-256 mismatch/)}finally{writeFileSync(path,before)}
@@ -99,9 +99,9 @@ test('isolated rule recomposition accepts upstream exact union of four CLI modul
   assert.equal(upstream.targets.length,4);assert.equal(upstream.targetSummary[join(root,noFunctionsPath)].functions.total,0)
   writeFileSync(join(global,'qualification-sha.txt'),`${sha}\n`)
   bindReport(root,beforeGlobal,join(global,'coverage-final.json'),join(global,'qualification-sha.txt'),join(global,'source-binding.json'),join(global,'recomposition-proof.json'))
-  const dest=join(work,'rule-four');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,8)
+  const dest=join(work,'rule-four');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,9)
   const output=readJson(join(dest,'coverage-final.json')),original=readJson(join(global,'coverage-final.json'))
-  for(const p of [...CLI_BROWSER_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
+  for(const p of [...CLI_BASELINE_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
 })
 
 
@@ -115,24 +115,38 @@ test('expanded exact six CLI modules retain strict structural function exception
   assert.equal(upstream.targets.length,6);assert.equal(upstream.targetSummary[join(root,noFunctionsPath)].functions.total,0)
   writeFileSync(join(global,'qualification-sha.txt'),`${sha}\n`)
   bindReport(root,beforeGlobal,join(global,'coverage-final.json'),join(global,'qualification-sha.txt'),join(global,'source-binding.json'),join(global,'recomposition-proof.json'))
-  const dest=join(work,'rule-six');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,8)
+  const dest=join(work,'rule-six');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,9)
   const output=readJson(join(dest,'coverage-final.json')),original=readJson(join(global,'coverage-final.json'))
-  for(const p of [...CLI_BROWSER_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
+  for(const p of [...CLI_BASELINE_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
 })
 
 
 test('expanded exact seven CLI modules include retry wrapper and reject unrelated seventh paths',async()=>{
   assert.throws(()=>validateCliTargets([...CLI_EXPANDED_TARGETS,'tests/quality/unrelated.mjs']),/exact original pair or union/)
   const subsetDir=join(work,'subset-seven');const subset=prepareSubset(root,fullPath,subsetDir,CLI_BROWSER_TARGETS)
-  const manifest={root,unit:{path:subset.subsetPath,sha256:subset.subsetSha256},sources:CLI_BROWSER_TARGETS.map(path=>({path,sha256:hashFile(join(root,path)),unit:true,child:'merge'})),children:allChildren}
+  const manifest={root,unit:{path:subset.subsetPath,sha256:subset.subsetSha256},sources:CLI_BROWSER_TARGETS.map(path=>({path,sha256:hashFile(join(root,path)),unit:true,child:'merge'})),children:allChildren.slice(0,7)}
   const merged=join(work,'cli-merged-seven');writeJson(`${merged}.manifest.json`,manifest);emitReports(await mergeChildCoverage(manifest),merged)
   const global=join(work,'global-cli-seven');const upstream=await recompose(fullPath,join(subsetDir,'subset-proof.json'),merged,global)
   assert.equal(upstream.targets.length,7);assert.equal(upstream.targetSummary[join(root,noFunctionsPath)].functions.total,0)
   writeFileSync(join(global,'qualification-sha.txt'),`${sha}\n`)
   bindReport(root,beforeGlobal,join(global,'coverage-final.json'),join(global,'qualification-sha.txt'),join(global,'source-binding.json'),join(global,'recomposition-proof.json'))
-  const dest=join(work,'rule-seven');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,8)
+  const dest=join(work,'rule-seven');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,9)
   const output=readJson(join(dest,'coverage-final.json')),original=readJson(join(global,'coverage-final.json'))
-  for(const p of [...CLI_BROWSER_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
+  for(const p of [...CLI_BASELINE_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
+})
+
+test('expanded exact eight CLI modules include baseline and reject an unrelated eighth path',async()=>{
+  assert.throws(()=>validateCliTargets([...CLI_BROWSER_TARGETS,'tests/quality/unrelated.mjs']),/exact original pair or union/)
+  const subsetDir=join(work,'subset-eight');const subset=prepareSubset(root,fullPath,subsetDir,CLI_BASELINE_TARGETS)
+  const manifest={root,unit:{path:subset.subsetPath,sha256:subset.subsetSha256},sources:CLI_BASELINE_TARGETS.map(path=>({path,sha256:hashFile(join(root,path)),unit:true,child:'merge'})),children:allChildren}
+  const merged=join(work,'cli-merged-eight');writeJson(`${merged}.manifest.json`,manifest);emitReports(await mergeChildCoverage(manifest),merged)
+  const global=join(work,'global-cli-eight');const upstream=await recompose(fullPath,join(subsetDir,'subset-proof.json'),merged,global)
+  assert.equal(upstream.targets.length,8);assert.equal(upstream.targetSummary[join(root,noFunctionsPath)].functions.total,0)
+  writeFileSync(join(global,'qualification-sha.txt'),`${sha}\n`)
+  bindReport(root,beforeGlobal,join(global,'coverage-final.json'),join(global,'qualification-sha.txt'),join(global,'source-binding.json'),join(global,'recomposition-proof.json'))
+  const dest=join(work,'rule-eight');const proof=recomposeRules(root,global,ruleDirectory,dest);assert.equal(proof.nonTargetFilesVerified,9)
+  const output=readJson(join(dest,'coverage-final.json')),original=readJson(join(global,'coverage-final.json'))
+  for(const p of [...CLI_BASELINE_TARGETS,other])assert.deepEqual(output[join(root,p)],original[join(root,p)])
 })
 
 test('Storybook synthetic branchful source cannot claim an empty branch map',()=>{

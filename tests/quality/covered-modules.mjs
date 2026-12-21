@@ -294,4 +294,8 @@ export const coveredModules = [
   'work/browser-tests/stable-capture.mjs',
   'tests/quality/visual/ci-impact.mjs',
   'tests/quality/visual/inspect.mjs',
+  'tests/quality/visual/planner.mjs',
+  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
+  'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
+  'tests/quality/baseline.mjs',
 ]
