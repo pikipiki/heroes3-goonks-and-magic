@@ -30,7 +30,7 @@ jobs:
           reference="$fixture/clean-reference"
           git worktree add --detach "$reference" "$GITHUB_SHA"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$reference/node_modules"
-          pnpm --dir "$reference" run build:ui
+          (cd "$reference" && node scripts/build-ui.mjs)
           mkdir -p "$fixture/cache/reference"
           ln -s "$reference" "$fixture/cache/reference/$GITHUB_SHA"
           git -C "$reference" rev-parse HEAD | tee "$proof/reference-sha.txt"
