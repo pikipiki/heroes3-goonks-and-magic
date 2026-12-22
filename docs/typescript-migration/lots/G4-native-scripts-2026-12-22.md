@@ -8,3 +8,7 @@ Ces scripts échouaient à l’identique sur la version publiée et sur les cand
 - `extra-dwellings` jugeait la visite finie entre deux messages et touchait le curseur à une position calculée. Il lit tous les messages et règle la quantité dans le champ.
 
 Chaque script est rejoué deux fois sur GitHub avec le moteur publié. G4 reste ouverte jusqu’à ces résultats.
+
+## Premier passage du run 51001579908
+
+`options` et `extra-dwellings` sont verts deux fois. `double-artifacts` et `options169` visaient encore la croix de l’en-tête, alors qu’en paysage la croix visible est celle de la colonne commune. Les deux scripts acceptent maintenant la croix visible, comme les autres parcours natifs. Seuls ces deux scénarios sont rejoués.

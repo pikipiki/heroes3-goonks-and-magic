@@ -11,12 +11,10 @@ jobs:
       max-parallel: 8
       matrix:
         attempt: [1, 2]
-        scenario: [options, options169, double-artifacts, extra-dwellings]
+        scenario: [options169, double-artifacts]
         include:
-          - { scenario: options, suite: mithril-enhancements }
           - { scenario: options169, suite: options169 }
           - { scenario: double-artifacts, suite: henchmen }
-          - { scenario: extra-dwellings, suite: mithril-enhancements }
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     env:

@@ -16,7 +16,7 @@ export async function runOptions169({boot, sheet, combat, resolve, state, cmd, w
     assert(report.lastLobby.wogOptions.slice(6).every(choice=>choice===-1), 'Additional options keep their inherited defaults');
     let hero = await sheet();
     assert.equal(Number.isInteger(hero.heroWindow.commanderIcon), enabled, 'Commander is created only when this game enables it');
-    await page().locator('[data-hero-close]').tap(); await wait(() => goonkMobileState.mode === 'map');
+    await page().getByRole('button', {name: /^(Close|Fermer)$/}).tap(); await wait(() => goonkMobileState.mode === 'map');
     const initialTown = await inspectTown();
     assert.equal(initialTown.townFaction, 'core:castle');
     const recruits = initialTown.recruits || [];
@@ -34,7 +34,7 @@ export async function runOptions169({boot, sheet, combat, resolve, state, cmd, w
     const troop = earned.armies.flatMap(army => army.slots || []).find(unit => unit?.key === 'goonk:bubu');
     assert(troop);
     assert.equal(troop.experience > 0, enabled, 'Actual battle grants troop XP only when this game enables it');
-    await page().locator('[data-hero-close]').tap(); await wait(() => goonkMobileState.mode === 'map');
+    await page().getByRole('button', {name: /^(Close|Fermer)$/}).tap(); await wait(() => goonkMobileState.mode === 'map');
     await cmd(7); await wait(() => { try { return Module.FS.stat('/home/web_user/.local/share/vcmi/Saves/Goonk-mobile.vsgm1').size > 0; } catch { return false; } });
     await page().waitForTimeout(400);
     const bytes = await page().evaluate(() => Array.from(Module.FS.readFile('/home/web_user/.local/share/vcmi/Saves/Goonk-mobile.vsgm1')));
@@ -44,7 +44,7 @@ export async function runOptions169({boot, sheet, combat, resolve, state, cmd, w
     await page().close();
     await boot({loadSave: bytes});
     hero = await sheet(); assert.equal(Number.isInteger(hero.heroWindow.commanderIcon), enabled, 'Commander setting survives native save/reload');
-    await page().locator('[data-hero-close]').tap(); await wait(() => goonkMobileState.mode === 'map');
+    await page().getByRole('button', {name: /^(Close|Fermer)$/}).tap(); await wait(() => goonkMobileState.mode === 'map');
     const reloaded = await inspectTown();
     assert.deepEqual(reloaded.recruits, afterBuild.recruits, 'Saved recruitment identities and stocks remain exact');
     assert.deepEqual(reloaded.buildings.map(building => [building.id, building.built, building.allowed]), afterBuild.buildings.map(building => [building.id, building.built, building.allowed]));

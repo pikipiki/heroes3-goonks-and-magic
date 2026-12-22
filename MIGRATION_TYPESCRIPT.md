@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Les panneaux sont sur main à `aa9aa703`. La ville vide et les options WoG sont qualifiées à `e5bc6724`. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Lire les deux passes des quatre scripts natifs réparés, puis finir le rattachement G2. G2 et G4 restent ouvertes. |
+| Prochaine action | Relire les deux passages des scripts natifs options169 et double-artifacts après correction de la croix en paysage. G2 et G4 restent ouvertes. |
 | Dernier relais | [Scripts natifs remis à jour](docs/typescript-migration/lots/G4-native-scripts-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
