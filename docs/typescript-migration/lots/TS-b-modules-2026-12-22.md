@@ -48,7 +48,7 @@ Base de comparaison : `origin/main` à `1a642c8d`.
 | Types stricts, puis module émis identique à sa source | verts ; huit appels volontairement faux refusés sur huit |
 | `compare.mjs`, 16 modules | aucune différence |
 | Contre-épreuve : 101 altérations d’opérateurs dans les modules émis, hors données et `game-text`, sans opérateur à altérer | 99 détectées par une différence, 1 par une boucle qui ne finit plus, 1 sans effet possible (une bande de hauteur nulle, trop petite pour recevoir un bâtiment) |
-| Vitest complet sur le serveur de test Linux | 396 fichiers, 1 898 tests verts |
+| Vitest complet sur le serveur de test Linux | 396 fichiers, 1 898 tests verts avec ces modules. Second passage complet sur `89d65bb0`, serveur très chargé : 1 896 verts et 2 arrêts à la limite de 20 s (`hero-exchange-viewport`, `pre-commit-quality`), verts trois fois de suite une fois relancés seuls |
 | Couverture V8 des 16 modules et des 4 modules de données | 100 % en lignes, instructions, fonctions et branches |
 | Tests Node (`tests/*.test.mjs`) sur le même serveur | 970 verts, 55 ignorés, 10 en échec ; les mêmes 10 échouent avec les anciens modules |
 | Tests liés aux preuves natives, sur le Mac | 102 verts, 4 ignorés, comme avant |

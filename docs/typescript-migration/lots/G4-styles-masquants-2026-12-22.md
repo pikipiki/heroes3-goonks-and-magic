@@ -193,4 +193,4 @@ L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans cor
 
 `town-building-summary`, `faction-art`, `ui/contracts` et `ui/radar-chart` sont liés à une preuve native. Leurs nouvelles empreintes sont enregistrées sur équivalence ; le scénario natif n’a pas été rejoué.
 
-Preuves, limites et points à relire : [fiche du lot B](TS-b-modules-2026-12-22.md). Marche à suivre commune : [guide de conversion](../guide-conversion-module.md).
+Preuves, limites et points à relire : [fiche du lot B](TS-b-modules-2026-12-22.md). Marche à suivre commune : [guide de conversion](../guide-conversion-module.md). Le second passage complet de Vitest a eu deux arrêts à la limite de temps, expliqués dans la fiche.
