@@ -1,0 +1,67 @@
+name: Qualify the portrait lifecycle test inventory with the exact coverage
+on:
+  push:
+    branches: [quality/g0-portrait-test-inventory-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Authenticate the report and qualify the updated test inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COVERAGE_EVIDENCE_RUN: '50941531369'
+          COVERAGE_EVIDENCE_SHA: ec3793ffdbb4a6ddbf9071ed5dcdf07b8d2ef1c9
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/exact-quality-coverage"
+          mkdir "$proof"
+          git fetch origin "$COVERAGE_EVIDENCE_SHA" --no-tags --depth=1
+          git diff --exit-code "$COVERAGE_EVIDENCE_SHA" HEAD -- src web scripts work/vcmi-wasm package.json pnpm-lock.yaml pnpm-workspace.yaml tests/quality/pnpm-lock.yaml tests/quality/pnpm-workspace.yaml work/browser-tests/pnpm-lock.yaml work/browser-tests/pnpm-workspace.yaml 
+          test "$(git diff --name-only "$COVERAGE_EVIDENCE_SHA" HEAD -- docs/typescript-migration/inventory-current.json)" = docs/typescript-migration/inventory-current.json
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {coveredModules} from './tests/quality/covered-modules.mjs'
+          const changes=new Set(execFileSync('git',['diff','--name-only',process.env.COVERAGE_EVIDENCE_SHA,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
+          assert.equal(coveredModules.length,330)
+          assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
+          JS
+          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157258553696 and .name == "reconcile" and .conclusion == "success")'
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/157258553696/logs" > "$proof/producer.log"
+          grep -Fq "Artifact ID 17499175245" "$proof/producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is eba01ac83723421e2b1c6cdc06a007fc3b27a1478e85474ce1eaa209cd1101df" "$proof/producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17499175245/zip" > "$proof/coverage.zip"
+          printf '%s  %s\n' eba01ac83723421e2b1c6cdc06a007fc3b27a1478e85474ce1eaa209cd1101df "$proof/coverage.zip" | sha256sum --check
+          mkdir -p tests/quality/coverage
+          unzip -q "$proof/coverage.zip" -d tests/quality/coverage
+          test "$(cat tests/quality/coverage/qualification-sha.txt)" = "$COVERAGE_EVIDENCE_SHA"
+          printf '%s  %s\n' 6cca93fd818aa51a97cef1870b4360b0f9b4543f213e58d54803d1263dc6250b tests/quality/coverage/coverage-final.json | sha256sum --check
+          printf '%s  %s\n' a1d881e2f03d9c809c7364ee2049ece7041b085c7b9de316dcedbc2401b081ef tests/quality/coverage/coverage-summary.json | sha256sum --check
+          node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
+          node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json || { cat tests/quality/coverage/scope-reconciliation.json; exit 1; }
+          printf '%s\n' "$GITHUB_SHA" > tests/quality/coverage/qualification-sha.txt
+          cat tests/quality/coverage/scope-reconciliation.json
+          node --input-type=module - <<'JS'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          const dir='tests/quality/coverage/'
+          const digest=path=>createHash('sha256').update(readFileSync(dir+path)).digest('hex')
+          const claims={revision:process.env.GITHUB_SHA,run:Number(process.env.GITHUB_RUN_ID),retained_maps:330,updated_maps:{},sourceRun:Number(process.env.COVERAGE_EVIDENCE_RUN),sourceRevision:process.env.COVERAGE_EVIDENCE_SHA,coverage_final_sha256:digest('coverage-final.json'),coverage_summary_sha256:digest('coverage-summary.json')}
+          writeFileSync(dir+'common-portrait-test-inventory-proof.json',JSON.stringify(claims,null,2)+'\n')
+          JS
+          jq -e '.ok and .coverageReportChecked' tests/quality/coverage/scope-reconciliation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-partition-coverage
+          path: tests/quality/coverage
+          if-no-files-found: error
