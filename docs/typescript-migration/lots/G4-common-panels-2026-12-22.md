@@ -20,3 +20,5 @@ Reste à faire. Lire ces deux jobs et le témoin natif du menu. Après la public
 Le [premier passage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50966655147) a validé la couverture recomposée des 330 modules, puis 37 tests Vitest et un fichier ont échoué. La cause vient du lot de la vue stratégique seul, reproduite sur `f45adbe3`. Son canvas n’est plus monté hors combat et les fixtures le cherchaient avant l’entrée en combat.
 
 La fixture prépare maintenant la surface après le montage. Les deux parcours directs vérifient sa présence en combat et son retrait à la sortie, à la place de l’attribut `hidden`. Aucun fichier applicatif n’a changé. Les 26 fichiers de combat passent localement avec 88 tests. La vue stratégique ne doit pas être promue sans ces fixtures.
+
+Le [deuxième passage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50968465869) a réussi toutes les suites avec ces fixtures. Sa réconciliation a refusé les quatre fichiers de tests, absents de la liste exacte des changements admis. La liste les nomme maintenant, avec le CSS du rail corrigé repris de main `04b25c08`.
