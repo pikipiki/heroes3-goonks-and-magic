@@ -9967,20 +9967,6 @@
       "count": 30
     }
   },
-  "work/browser-tests/setup-choice-fields-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
-    }
-  },
   "work/browser-tests/setup-header-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 8

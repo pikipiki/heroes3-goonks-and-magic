@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "05d13a1fa7aa033c48b5ae28c54963e99c55fd8c",
+  "sourceCommit": "e510b0adad9a11998db30377ca9a9677c089ec54",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2198,
-    "comments": 1463,
-    "commentLines": 1678,
-    "fullCommentOnlyLines": 1652,
+    "comments": 1462,
+    "commentLines": 1677,
+    "fullCommentOnlyLines": 1651,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1652
+    "narrativeCandidateLines": 1651
   },
   "areas": {
     "docs": {
@@ -54,9 +54,9 @@
     },
     "work/browser-tests": {
       "files": 850,
-      "comments": 492,
-      "fullCommentOnlyLines": 519,
-      "narrativeCandidateLines": 519
+      "comments": 491,
+      "fullCommentOnlyLines": 518,
+      "narrativeCandidateLines": 518
     }
   },
   "files": {
@@ -2558,9 +2558,6 @@
     },
     "work/browser-tests/server.mjs": {
       "64a29d206661ef1f50b24dc5b2ce2ecab23189bdc1d4a3471550f20d8183af1b": 1
-    },
-    "work/browser-tests/setup-choice-fields-e2e.mjs": {
-      "dbda349afad12bfd180a0a42b9636db6e911c365d1c4bdef5b236517e74f1f2b": 1
     },
     "work/browser-tests/shipyard-native-e2e.mjs": {
       "fbf4be4b0f9eed368da4d246d104e275a153c4996ac4ffd38a66cb83c905c372": 1

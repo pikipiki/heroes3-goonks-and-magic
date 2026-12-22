@@ -9,6 +9,7 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Parcours | État | Défaut d’écran trouvé |
 | --- | --- | --- |
 | `recruitment-view-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
+| `setup-choice-fields-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 
 ## Recrutement
 
@@ -36,3 +37,26 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Achat impossible, total et motif entiers | Conservé, avec les deux motifs et les boutons désactivés |
 
 **Contre-épreuves**, chacune fait échouer le parcours : correction du motif retirée, titre tronqué, titre réduit à 12 px, titre remplacé à chaque état, animation à 24 %, commande envoyée deux fois.
+
+## Options de partie
+
+**Échec d’origine** : `All radio icons use the same loaded frame`, icône de difficulté de 50 × 24 px à 320 px de large au lieu de 60 × 24.
+
+**Attente périmée** : la difficulté est passée de deux colonnes à des colonnes étroites le 4 décembre (`2ac29f6b`, `6bb4a46b`). L’icône se réduit pour rester dans sa tuile. Elle garde 60 px dès que la place suffit.
+
+**Défaut corrigé** : à 320 px, le mot « Moyenne » dépassait sa tuile de 3 px de chaque côté dans « Taille de la carte ». Les tuiles de ce groupe mesurent maintenant au moins 68 px. À 320 px, la quatrième passe donc à la ligne. C’est un changement visuel voulu.
+
+| Ancienne assertion | Remplaçante |
+| --- | --- |
+| Vrai groupe de boutons radio MUI, aucun bouton de tuile | Groupe et boutons radio trouvés par rôle et nom, aucun bouton dans le groupe |
+| Sélection visible avant la réponse du moteur | Conservé |
+| Choix gardé quand le moteur renvoie un ancien état | Conservé |
+| Un seul appel par choix, bon numéro | Appel complet vérifié dans l’ordre, puis silence |
+| Même champ après la réponse du moteur | Observateur d’éléments remplacés |
+| Position, taille et défilement stables | Boîtes du groupe, des boutons, des icônes et des textes, à 1 px près |
+| Icônes chargées, 60 × 24 px | Icônes dessinées, 24 px de haut, même largeur dans le groupe, 60 px au plus et 60 px exactement dès 700 px de large |
+| Aucune | Chaque texte reste dans sa tuile et dans le groupe |
+| Règles WoG en vrais groupes radio | « Commandants » trouvé par rôle, choix envoyé avec 109 |
+| Flèche du clavier, un appel 25 avec la valeur 2 | Conservé |
+
+**Contre-épreuves**, chacune fait échouer le parcours : correction des tuiles retirée, icônes invisibles, tuile choisie plus haute, revenu envoyé deux fois, choix perdu en attendant le moteur.
