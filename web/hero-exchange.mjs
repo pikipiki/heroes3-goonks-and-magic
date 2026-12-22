@@ -59,7 +59,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
   splitMode=false;
  }
  const disposeAdvice=()=>{adviceDialog?.remove();adviceDialog=null;};
- const isMounted=()=>panel.parentElement===play;
+ const isMounted=()=>panel.isConnected;
  function viewPosition(){
   return {
    scroll:panel.querySelector('.exchange-inventories')?.scrollTop||0,

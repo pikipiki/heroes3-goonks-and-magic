@@ -21,14 +21,26 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - name: Verify the updated accessible bridge test
+      - name: Verify the exact exchange coverage
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/exchange-quality"
           mkdir "$proof"
           printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
           sha256sum web/hero-exchange.mjs web/hero-exchange.css > "$proof/sources.sha256"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/mobile-exchange-bridge.dom.test.mjs
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/hero-exchange tests/quality/mobile-exchange tests/quality/mobile-army-and-exchange.dom.test.mjs --coverage.enabled --coverage.include=web/hero-exchange.mjs --coverage.reporter=json-summary --coverage.reporter=json --coverage.reporter=lcov --coverage.reportsDirectory="$proof"
+      - name: Verify native witness fingerprints
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/exchange-quality"
+          prefix=outputs/wog-priorities-0.4.147/campaign-runtime
+          printf '%s  %s\n' \
+            94a84b2bac623874b3ad8d6eb2b6838630a347c93f6d41972970e151587ad5cc work/browser-tests/hero-exchange-native-e2e.mjs \
+            88a5137745b89764ff696ab76bcd4a472e74e723660c4d4cb46bb7af90ebfd6e "$prefix/native-creature-reward-chromium-212.json" \
+            ce244b87cd7cac3f4bf7896b252ef6ed65ac77ceb40951b35882f18b076e28f3  "$prefix/native-creature-reward-webkit-212.json" > "$proof/native-sources.sha256"
+          sha256sum -c "$proof/native-sources.sha256"
+          jq -se 'length == 2 and ([.[] | .browser]|sort) == ["chromium","webkit"] and all(.[]; .passed and .saveVersion == 906 and (.received|length) == 7)' "$prefix"/native-creature-reward-*-212.json
       - name: Verify the lint ratchet and installed hook
         if: ${{ !cancelled() }}
         run: |
@@ -49,7 +61,7 @@ jobs:
           path: ${{ runner.temp }}/exchange-quality
   visual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 28
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -61,6 +73,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
       - name: Resolve the latest published Pages reference
         env:
@@ -92,6 +105,15 @@ jobs:
           sha256sum web/hero-exchange.mjs web/hero-exchange.css > "$proof/sources.sha256"
       - name: Capture the exchange and compare closing and reopening
         run: node work/browser-tests/hero-exchange-lifecycle-e2e.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/exchange-reference" "$RUNNER_TEMP/exchange-visual/lifecycle"
+      - name: Compare exact split and finishing states
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/exchange-visual"
+          node tests/quality/compare-screen-matrix.mjs "$RUNNER_TEMP/exchange-reference" "$proof/split" hero-exchange-split
+          jq -e '(.results|length)==128 and .failures==[] and all(.results[]; .changedPixels==0)' "$proof/split/comparison.json"
+          cd "$proof"
+          find split/expected split/actual lifecycle -name '*.png' -type f -print0 | sort -z | xargs -0 sha256sum > captures.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -105,4 +127,6 @@ jobs:
             ${{ runner.temp }}/exchange-visual/candidate-sha.txt
             ${{ runner.temp }}/exchange-visual/reference.json
             ${{ runner.temp }}/exchange-visual/sources.sha256
+            ${{ runner.temp }}/exchange-visual/captures.sha256
             ${{ runner.temp }}/exchange-visual/lifecycle/comparison.json
+            ${{ runner.temp }}/exchange-visual/split/comparison.json

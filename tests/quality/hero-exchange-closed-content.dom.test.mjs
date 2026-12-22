@@ -63,3 +63,18 @@ it('releases the mobile tray when the native exchange takes over', () => {
   expect(panel.isConnected).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
 })
+
+it('keeps answering while the shared dialog hosts the exchange panel', () => {
+  const state = heroExchangeState()
+  const { click, exchange, panel, slot } = mountExchange(state, 'en')
+  const dialogPaper = document.createElement('section')
+  document.body.append(dialogPaper)
+  dialogPaper.append(panel)
+
+  click('[data-exchange-tab="troops"]')
+  expect(slot(0, 0).getAttribute('aria-label')).toContain('Piquiers')
+  exchange.update(state)
+  expect(panel.parentElement).toBe(dialogPaper)
+  exchange.update({ mode: 'map' })
+  expect(panel.isConnected).toBe(false)
+})
