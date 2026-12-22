@@ -9811,23 +9811,6 @@
       "count": 14
     }
   },
-  "work/browser-tests/recruitment-view-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 12
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 24
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 2

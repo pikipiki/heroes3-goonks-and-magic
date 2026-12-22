@@ -3361,6 +3361,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/recruitment-view-measures.mjs": {
+    "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/remaining-g2-actions.mjs": {
     "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3396,6 +3401,11 @@
   },
   "work/browser-tests/screen-identity-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/simulated-engine.mjs": {
+    "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
