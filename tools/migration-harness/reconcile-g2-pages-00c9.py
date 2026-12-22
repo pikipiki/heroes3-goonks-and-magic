@@ -47,7 +47,10 @@ def job_proof(group):
     return job,log
 
 def acquire(name, job, log, path):
-    [number]=re.findall(fr'Artifact {re.escape(name)} has been successfully uploaded! Final size is \d+ bytes\. Artifact ID (\d+)',log)
+    numbers=re.findall(fr'Artifact {re.escape(name)}\.zip successfully finalized\. Artifact ID (\d+)',log)
+    assert len(numbers)==1,(job['name'],name,numbers)
+    [number]=numbers
+    print('Authenticating published archive',name,number,flush=True)
     artifact=api(f'actions/artifacts/{number}')
     assert artifact['id']==int(number) and artifact['name']==name and not artifact['expired']
     assert artifact['workflow_run']['id']==RUN and artifact['workflow_run']['head_sha']==REVISION
