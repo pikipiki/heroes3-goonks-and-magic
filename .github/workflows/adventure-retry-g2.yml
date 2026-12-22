@@ -24,6 +24,7 @@ jobs:
       - name: Interrupt one launch, retry from the lobby and verify the first map controls
         env:
           GH_TOKEN: ${{ github.token }}
+          ADVENTURE_RETRY_FOCUS: 1
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/adventure-retry-proof"

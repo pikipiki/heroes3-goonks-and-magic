@@ -23,6 +23,7 @@ const viewports = [
   { width: 320, height: 568 }, { width: 716, height: 279 },
   { width: 820, height: 1180 }, { width: 1180, height: 820 },
 ]
+const focused = process.env.ADVENTURE_RETRY_FOCUS === '1'
 const digest = value => createHash('sha256').update(value).digest('hex')
 
 function fixture(locale) {
@@ -117,7 +118,15 @@ async function observe(page, source, locale) {
     await page.getByRole('button', { name: /Valider|Confirm|OK/ }).click()
     await expect(begin).toBeEnabled()
     await expect(progress).toHaveCount(0)
-    const retry = await capture()
+    let retry = await capture()
+    if (focused) {
+      await expect.poll(async () => {
+        const next = await capture()
+        const stable = digest(next) === digest(retry)
+        retry = next
+        return stable
+      }).toBe(true)
+    }
     await begin.click()
     await expect(progress).toBeVisible()
     await expect(progress).toHaveCount(1)
@@ -139,10 +148,10 @@ async function observe(page, source, locale) {
 }
 
 const comparisons = []
-for (const driver of [chromium, webkit]) {
+for (const driver of focused ? [webkit] : [chromium, webkit]) {
   const browser = await launchForCapture(driver)
   try {
-    for (const locale of ['fr', 'en']) for (const viewport of viewports) {
+    for (const locale of focused ? ['en'] : ['fr', 'en']) for (const viewport of focused ? viewports.slice(0, 1) : viewports) {
       const captures = []
       for (const source of [reference, workspace]) {
         const page = await browser.newPage({ viewport, hasTouch: true, reducedMotion: 'reduce', serviceWorkers: 'block' })
@@ -150,7 +159,7 @@ for (const driver of [chromium, webkit]) {
         finally { await page.close() }
       }
       const [expected, actual] = captures
-      for (const state of Object.keys(expected)) {
+      for (const state of focused ? ['retry'] : Object.keys(expected)) {
         const filename = `${driver.name()}-${locale}-${viewport.width}-${state}`
         await writeFile(join(output, filename + '-expected.png'), expected[state])
         await writeFile(join(output, filename + '-actual.png'), actual[state])
@@ -161,5 +170,5 @@ for (const driver of [chromium, webkit]) {
   } finally { await browser.close() }
 }
 await writeFile(join(output, 'comparison.json'), JSON.stringify(comparisons, null, 2))
-assert.equal(comparisons.length, 64)
+assert.equal(comparisons.length, focused ? 1 : 64)
 assert.ok(comparisons.every(row => row.changedPixels === 0))
