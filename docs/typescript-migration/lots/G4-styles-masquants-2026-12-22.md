@@ -171,4 +171,4 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 
 ## Tests DOM écrits comme un joueur, 22 décembre
 
-Quarante-cinq tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).

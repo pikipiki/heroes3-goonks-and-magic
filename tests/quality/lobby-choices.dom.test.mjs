@@ -42,6 +42,8 @@ it('keeps player counts inside the choices accepted by the source control', asyn
   )
   const [players, humans] = screen.getAllByRole('status')
   const increase = screen.getByRole('button', { name: 'Increase Players' })
+  expect(players.closest('[data-setting]').dataset.setting).toBe('players')
+  expect(humans.closest('[data-setting]').dataset.setting).toBe('humans')
   expect(players.textContent).toBe('2New map players')
   expect(
     screen.getByRole('button', { name: 'Decrease Players' }).disabled,
@@ -198,12 +200,14 @@ it('retains the configured size and income choices as native radios', async () =
     '<label>Size<select data-custom-size><option value="36">Small</option><option value="72">Medium</option></select></label><label>Income<select data-player-income="6"><option value="0">Normal</option><option value="1">Increased</option></select></label>',
   )
   const medium = screen.getByRole('radio', { name: 'Medium' })
+  expect(medium.closest('[data-setting]').dataset.setting).toBe('size')
   medium.dispatchEvent(new Event('change', { bubbles: true }))
   expect(onChange).not.toHaveBeenCalled()
   await userEvent.click(medium)
   expect(screen.getByRole('combobox', { name: /Size/u }).value).toBe('72')
   expect(onChange).toHaveBeenCalledOnce()
   const income = screen.getByRole('radiogroup', { name: 'Income' })
+  expect(income.closest('[data-setting]').dataset.setting).toBe('income-6')
   expect(within(income).getByRole('radio', { checked: true }).value).toBe('0')
   const incomeLabel = screen
     .getByRole('combobox', { name: /Income/u })

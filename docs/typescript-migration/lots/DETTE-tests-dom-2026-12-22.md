@@ -5,7 +5,7 @@ Règle visée : `goonk/no-dom-test-bypass` dans `tests/quality/*.dom.test.mjs`. 
 ## État
 
 - Fait : quatre groupes réécrits, chaque fichier vert trois fois de suite sur le serveur.
-- En cours : campagne de mutation comparée (675 défauts tirés au hasard, joués sur l’ancien puis le nouveau test). Sur les 130 premiers, 69 étaient attrapés avant et 66 le sont encore. Les trois pertes sont dans `lobby-choices` (attribut `data-setting`, retrait du sélecteur natif) et restent à corriger.
+- En cours : campagne de mutation comparée (675 défauts tirés au hasard, joués sur l’ancien puis le nouveau test). Sur les 130 premiers, 69 étaient attrapés avant et 66 le sont encore. Les trois pertes, toutes dans `lobby-choices`, sont rétablies : valeur de `data-setting` et arrêt immédiat de l’ouverture en attente. Chaque défaut fait de nouveau échouer le test.
 - Prochaine commande : lire `/ephemeral/w/dom-a-mut1.jsonl` sur le serveur, corriger les tests, puis relancer la couverture complète avec `/ephemeral/w/ag-dom-a-full.sh`.
 
 ## Couverture
