@@ -174,3 +174,5 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 Les cinq témoins restés sur leurs branches rejoignent `g2-replay.yml`. Un contrôle liste les variantes prouvées, périmées ou sans preuve. Détail dans la [fiche de rejeu](G2-rejeu-2026-12-22.md). G2 reste ouverte.
 
 Quatre témoins ajustés pour des captures stables ou pour le nouvel emplacement du « Bâtisseur ». Un défaut des flèches de la liste des héros reste à corriger.
+
+Les neuf témoins de G2 ajoutés ou ajustés sont verts sur GitHub. Le déclenchement propre à la branche est retiré.
