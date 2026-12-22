@@ -10,10 +10,10 @@
  grid-template-rows:auto minmax(0,1fr) auto;
 }
 #mobile-app[data-mode=hero-exchange] .mobile-play {grid-area:2/1}
-#mobile-app[data-mode=hero-exchange] :is(.mobile-resources,.mobile-calendar,.scene-hint) {display:none}
+#mobile-app[data-mode=hero-exchange] :is(.mobile-resources,.mobile-calendar) {display:none}
 #mobile-app[data-mode=hero-exchange][data-exchange-view=mobile] {grid-template-rows:minmax(0,1fr)}
 #mobile-app[data-mode=hero-exchange][data-exchange-view=mobile] .mobile-play {grid-row:1}
-#mobile-app[data-mode=hero-exchange][data-exchange-view=mobile] :is(.mobile-top,#mobile-scene,.scene-tools) {display:none}
+#mobile-app[data-mode=hero-exchange][data-exchange-view=mobile] :is(.mobile-top,#mobile-scene) {display:none}
 #mobile-app[data-mode=hero-exchange][data-exchange-view=classic] .mobile-nav {
  display:grid;
  grid-area:3/1;

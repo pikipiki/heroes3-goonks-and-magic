@@ -231,9 +231,6 @@ it('uses the allied creature data when the active unit arrives without a stack i
   expect(
     root.querySelector('.battle-unit-stats [title="Attaque"]').textContent,
   ).toBe('⚔️ 6')
-  expect(root.querySelector('.scene-hint').textContent).toContain(
-    'Gobelin × 15 — Confirme ton action.',
-  )
 })
 
 it('keeps combat framed and submits no order during a two-finger gesture', () => {

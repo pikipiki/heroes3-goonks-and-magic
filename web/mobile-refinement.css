@@ -52,7 +52,6 @@
  /* Resource amounts get a complete row, including six-character gold values. */
  html.goonk-mobile #mobile-app:is([data-mode=map],[data-mode=town],[data-mode=fort])>.mobile-top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px;padding:3px}
  #mobile-app:is([data-mode=map],[data-mode=town],[data-mode=fort]) .mobile-top>#game-menu-toggle{grid-column:1;grid-row:1}
- #mobile-app:is([data-mode=map],[data-mode=town],[data-mode=fort]) .mobile-top>.mobile-title{display:none}
  #mobile-app:is([data-mode=map],[data-mode=town],[data-mode=fort]) .mobile-top>.mobile-calendar{grid-column:2;grid-row:1;font-size:var(--ui-type-resource);min-height:44px;min-width:0;margin:0}
  #mobile-app:is([data-mode=map],[data-mode=town],[data-mode=fort]) .mobile-resources{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;height:auto;overflow:visible;white-space:nowrap;min-width:0;gap:1px;font-size:var(--ui-type-resource)}
  #mobile-app .mobile-resources .resource-item{min-width:0;max-width:none;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:0}

@@ -2,7 +2,7 @@
 html.goonk-mobile #mobile-app[data-mobile-tavern]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #mobile-app[data-mobile-tavern] .mobile-top{grid-column:1}
 #mobile-app[data-mobile-tavern] .mobile-play{grid-column:1;grid-row:2}
-#mobile-app[data-mobile-tavern] :is(.mobile-nav,.scene-tools,.scene-hint,#mobile-overview){display:none}
+#mobile-app[data-mobile-tavern] :is(.mobile-nav,#mobile-overview){display:none}
 #mobile-app[data-mobile-tavern] #mobile-scene{visibility:hidden}
 .mobile-tavern{position:absolute;inset:0;z-index:4;box-sizing:border-box;display:grid;align-content:start;gap:10px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px max(10px,env(safe-area-inset-right)) max(10px,var(--safe-bottom)) max(10px,env(safe-area-inset-left));background:#291d13 url('./h3-theme/stone.png');color:#ffebbb}
 .mobile-tavern>*{width:100%;max-width:760px;margin:0 auto;box-sizing:border-box}

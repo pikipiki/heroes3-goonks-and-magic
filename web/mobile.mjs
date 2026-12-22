@@ -1,5 +1,6 @@
 import {buttonContentMarkup} from './ui/primitives.mjs';
 import {createRootSize} from './root-size.mjs';
+import {createSceneControls} from './scene-controls.mjs';
 import {paintEnemyLosses,enemyLossDescription} from './ui/battle-losses.mjs';
 import {createPanelMount,createUIElement,detachUIPanel,requestMaterialConfirmation,requestMaterialNotice} from './ui/material-components.mjs';
 import {createLoadingState} from './loading-state.mjs';
@@ -91,7 +92,8 @@ function mount(){
  const updateCalendar=createGameCalendar(root);
  const mountPanel=selector=>createPanelMount(root.querySelector(selector),root);
  const resources=root.querySelector('.mobile-resources'),amountBox=root.querySelector('.mobile-recruit-amount'),toast=root.querySelector('.toast-mobile'),battleTeamActions=root.querySelector('.battle-team-actions');
- const centerButton=root.querySelector('.map-center');
+ const centerButton=root.querySelector('.map-center'),castleButton=root.querySelector('.map-castle'),screenTitle=root.querySelector('.mobile-title'),sceneHint=root.querySelector('.scene-hint');
+ const sceneControls=createSceneControls({root,rootSize});
  function syncCenterButton(){
   const fr=getLanguage()==='fr';
   const isWorldView=state.mode==='map'&&state.worldView;
@@ -216,6 +218,7 @@ function mount(){
  }
  const turnLimits=[0,1,2,3,5,10];
  function controls(){
+  sceneControls.update(state);
   const m=state.mode,cap=battleCapabilities(effectiveBattle()),target=(state.battleUnits||[]).find(u=>selectedPoint&&Math.hypot(u.x-selectedPoint.x,u.y-selectedPoint.y)<16),blocked=!state.spellTargeting&&target?.enemy&&target.canShootAt===false&&target.canMeleeAt===false;let items;
   const fr=getLanguage()==='fr';
   if(state.dialogKind==='battle-result'&&state.battleResult)items=[];
@@ -288,8 +291,8 @@ function mount(){
   }
   if(next.mode==='recruit'&&state.mode==='dialog')pendingRecruit=null;
   const changedTurn=next.turn!==state.turn,changedActor=next.activeStack!==state.activeStack,changedPhase=!!next.tacticsMode!==!!state.tacticsMode;const change=next.mode!==state.mode;const changedSpell=!!next.spellTargeting!==!!state.spellTargeting;state=next;if(pendingMapMove){if(state.mode!=='map'||!state.turn||state.heroId!==pendingMapMove.heroId||Date.now()-pendingMapMove.time>1500)pendingMapMove=null;else if(state.hasPath){pendingMapMove=null;selectedPoint=null;command(2);}}if(changedSpell){selectedPoint=null;battleMove=false;}spellRecovery.update(state);autocombat.update(state);root.dataset.mode=state.mode;window.goonkMobileState=state;if(state.mode==='map'&&!state.heroName&&state.heroes?.length&&state.turn)command(4,0);
-  root.querySelector('.mobile-title').textContent=(state.mode==='creature'?state.creatureUnit?.name:null)||state.dialogTitle||(state.mode==='battle'&&state.autoCombat?'Autocombat':null)||(state.mode==='recruit'?'Recruter '+(state.recruitUnit?.name||''):null)||state.townName||state.activeUnit?.name||state.heroName||({menu:'Le royaume des Goonks',lobby:'Préparer la partie',dialog:'Votre décision','hero-exchange':'Échange entre héros'}[state.mode])||'Heroes Goonk';
-  const hasResources=renderResources(resources,state.resources,state.resourceTypes);resourcesMount.toggle(hasResources);root.dataset.hasResources=String(hasResources&&!['battle','hero','hero-exchange'].includes(state.mode));updateCalendar(state,sheetKind==='weekly-recruits');
+  screenTitle.textContent=(state.mode==='creature'?state.creatureUnit?.name:null)||state.dialogTitle||(state.mode==='battle'&&state.autoCombat?'Autocombat':null)||(state.mode==='recruit'?'Recruter '+(state.recruitUnit?.name||''):null)||state.townName||state.activeUnit?.name||state.heroName||({menu:'Le royaume des Goonks',lobby:'Préparer la partie',dialog:'Votre décision','hero-exchange':'Échange entre héros'}[state.mode])||'Heroes Goonk';
+  const hasResources=renderResources(resources,state.resources,state.resourceTypes);resourcesMount.toggle(hasResources);sceneControls.setResources(hasResources);sceneControls.update(state);root.dataset.hasResources=String(hasResources&&!['battle','hero','hero-exchange'].includes(state.mode));updateCalendar(state,sheetKind==='weekly-recruits');
   const menuVisible=['menu','lobby','load','campaign','connecting'].includes(state.mode);
   if(menuVisible)menuMount.show();
   if(!menuVisible&&menuMount.mounted){
@@ -367,19 +370,19 @@ function mount(){
   if(detailReturn==='army'&&['map','town'].includes(state.mode)){detailReturn='';showList('army');}
 
   if(state.mode==='recruit'){for(const input of amountBox.querySelectorAll('input')){input.max=state.recruitMaximum||0;input.disabled=!(state.recruitMaximum>0);if(document.activeElement!==input)input.value=state.recruitAmount||0;}const summary=amountBox.querySelector('.recruit-summary'),html=recruitmentSummaryMarkup(state,getLanguage());summary.setAttribute('aria-live','polite');if(summary._sourceMarkup!==html){summary._sourceMarkup=html;renderMarkup(summary,html);}}
-  root.dataset.battleView='native';syncBattleView();overviewMount.toggle(['map','town'].includes(state.mode));if(state.mode==='map'){overview.setAttribute('aria-label','Vue d’ensemble de la carte. Flèches pour déplacer la vue.');overview.setAttribute('role','group');overview.tabIndex=0;}else{overview.removeAttribute('role');overview.removeAttribute('tabindex');}root.querySelector('.map-center').disabled=!state.heroName&&!state.worldView;root.querySelector('.map-castle').disabled=!state.towns?.length;syncCenterButton();renderBattlePanel();
+  root.dataset.battleView='native';syncBattleView();overviewMount.toggle(['map','town'].includes(state.mode));if(state.mode==='map'){overview.setAttribute('aria-label','Vue d’ensemble de la carte. Flèches pour déplacer la vue.');overview.setAttribute('role','group');overview.tabIndex=0;}else{overview.removeAttribute('role');overview.removeAttribute('tabindex');}centerButton.disabled=!state.heroName&&!state.worldView;castleButton.disabled=!state.towns?.length;syncCenterButton();renderBattlePanel();
   townZoomMount.toggle(state.mode==='town'&&rootSize.width>=rootSize.height&&!(supportsTownPortrait(state)&&townPortraitEnabled));townZoom.textContent=townWhole?'＋ Zoom in':'− Zoom out';
   if(state.mode==='town')overview.setAttribute('aria-label','Town overview');
 
 
 
   const fr=getLanguage()==='fr';
-  const hint=state.mode==='recruit'?(fr?'Choisis la quantité, puis confirme. Les recrues rejoignent votre armée.':'Choose quantity, then confirm. Recruits join your army.'):state.mode==='map'?(!state.turn?(fr?'Tour adverse en cours…':'Enemy turn in progress…'):state.hasPath?(fr?`Trajet choisi${state.pathTurns?' · '+state.pathTurns+' jour(s)':''}. Touche à nouveau la même destination pour partir.`:`Path selected${state.pathTurns?' · '+state.pathTurns+' day(s)':''}. Tap the same destination again to move.`):state.exchangePartners?.length?(fr?'Utilise Échanger pour transférer des objets ou des troupes.':'Use Exchange to transfer items or troops.'):(mapTwoClicks()?(fr?'Touche une case pour voir le trajet, puis la même case pour partir.':'Tap a hex to preview the path, then tap it again to move.'):(fr?'Touche une case pour y déplacer le héros. Ouvre tes châteaux avec Villes.':'Tap a hex to move your hero there. Open your castles with Towns.'))):state.mode==='battle'?(state.targetUnit?`${state.targetUnit.name} × ${state.targetUnit.count} — `+(fr?'Confirme ton action.':'Confirm your action.'):(battleOneClick()?(fr?'Touche une case accessible pour y déplacer la troupe.':'Tap a reachable hex to move your troop there.'):(fr?'Glisse pour voir le champ de bataille. Touche une case pour voir le trajet, puis la même case pour marcher.':'Drag to view the battlefield. Tap a hex to preview the path, then tap it again to move.'))):state.mode==='town'?(fr?'Construis et recrute avec les commandes ci-dessous.':'Build and recruit with the controls below.'):(fr?'Pince pour zoomer. Glisse pour atteindre les commandes.':'Pinch to zoom. Drag to reach controls.');
+  const hint=state.mode==='map'?(!state.turn?(fr?'Tour adverse en cours…':'Enemy turn in progress…'):state.hasPath?(fr?`Trajet choisi${state.pathTurns?' · '+state.pathTurns+' jour(s)':''}. Touche à nouveau la même destination pour partir.`:`Path selected${state.pathTurns?' · '+state.pathTurns+' day(s)':''}. Tap the same destination again to move.`):state.exchangePartners?.length?(fr?'Utilise Échanger pour transférer des objets ou des troupes.':'Use Exchange to transfer items or troops.'):(mapTwoClicks()?(fr?'Touche une case pour voir le trajet, puis la même case pour partir.':'Tap a hex to preview the path, then tap it again to move.'):(fr?'Touche une case pour y déplacer le héros. Ouvre tes châteaux avec Villes.':'Tap a hex to move your hero there. Open your castles with Towns.'))):(fr?'Pince pour zoomer. Glisse pour atteindre les commandes.':'Pinch to zoom. Drag to reach controls.');
   const seconds=Math.ceil(Math.max(0,state.turnRemainingMs||0)/1000);
   const countdown=state.mode==='map'&&state.turnRemainingMs!==undefined
    ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' · ' : '';
   recruitmentBatch.update(state);
-  root.querySelector('.scene-hint').textContent=countdown+hint;controls();if(sheetKind==='army'&&(changedTurn||armySignature!==JSON.stringify(state.armies||[])))refreshArmy(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
+  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army'&&(changedTurn||armySignature!==JSON.stringify(state.armies||[])))refreshArmy(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
   if(pendingTownConstruction&&Date.now()>pendingTownConstruction.until)pendingTownConstruction=null;
   if(newTownBuilding&&state.mode==='town'&&newTownBuilding.town!==state.armyTownId)clearNewBuilding();
   if(pendingTownConstruction&&state.mode==='town'&&pendingTownConstruction.town===state.armyTownId){const built=state.buildings?.find(b=>b.id===pendingTownConstruction.id&&b.built);if(built){newTownBuilding={town:state.armyTownId,...built};pendingTownConstruction=null;portraitTown.highlight(built.id);townWhole=true;townPortraitEnabled=true;focus=null;if(sheetKind==='build')closeSheet();notify('New building: '+built.name);}}
@@ -622,7 +625,7 @@ function mount(){
    else notify(tavern?.state===2?'La taverne est interdite dans cette ville.':'Construis une taverne pour recruter des héros.');
    return;
   }
-  if(ui==='online-mobile'){onlineLobby.show();return;}
+  if(ui==='online-mobile'){onlineLobby.show();controls();return;}
   if(ui==='online-create'){command(81);return;}
   if(ui==='online-save'){command(80);return;}
   if(ui==='online-timer'){command(79,turnLimits[(turnLimits.indexOf(state.onlineTurnMinutes||0)+1)%turnLimits.length]);return;}

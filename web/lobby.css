@@ -3,7 +3,7 @@
 /* Heroes III materials with a predictable mobile form and a persistent action bar. */
 #mobile-app:is([data-mode=lobby],[data-mode=load]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #mobile-app:is([data-mode=lobby],[data-mode=load]) .mobile-play{grid-column:1/-1;grid-row:2}
-#mobile-app:is([data-mode=lobby],[data-mode=load]) .mobile-nav,#mobile-app[data-mode=load] .scene-tools{display:none}
+#mobile-app:is([data-mode=lobby],[data-mode=load]) .mobile-nav{display:none}
 #mobile-app .mobile-menu:is([data-kind=lobby],[data-kind=load]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;gap:0;text-align:left;background:#24190f url('./h3-theme/stone.png')}
 #mobile-app .lobby-scroll{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scroll-padding:16px;padding:16px;display:flex;flex-direction:column;gap:16px}
 #mobile-app .lobby-intro{display:flex;align-items:center;gap:12px;min-width:0;padding:0 0 12px;border-bottom:1px solid #b29253}

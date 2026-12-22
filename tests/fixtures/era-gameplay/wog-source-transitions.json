@@ -269,8 +269,9 @@
     ]
   },
   "web/hero-equipment.css": {
-    "current": "c001e8672df47dc62f70d2b2df98f198cfdb98242a6d29617fc472930ff405b2",
+    "current": "fd805f2788feb41a1203a54651c7e00b5f6886212ae94b03cef3babf27b63ce5",
     "previous": [
+      "c001e8672df47dc62f70d2b2df98f198cfdb98242a6d29617fc472930ff405b2",
       "c247aa0e98b78a3c5d2db38eb51050b46a00924a9f6d4efc20e3fa2d65a0403d",
       "d4fff02340003ee4dbf8ed16741a55ce4072f10f5ce6f016f095e176aedfbeb5"
     ]
@@ -288,8 +289,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "3f6bfc6de33e4722171f4f8285818c2f0ac79540672eb1f9e57306939f13f621",
+    "current": "8f570f4e2cbfef029f983d5fa62b08b2d2633f7550c0b1f2c1976ba124f69df9",
     "previous": [
+      "3f6bfc6de33e4722171f4f8285818c2f0ac79540672eb1f9e57306939f13f621",
       "5d2c9a84c9a6c44107124371e6038257a99799cacdbd51749fb3840023debc7a",
       "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
       "fbfd54a8e95fefa003195748c2a05155a1560fa54b0d8420ff92b2df397b122d",
@@ -1022,22 +1024,25 @@
     ]
   },
   "web/h3-theme.css": {
-    "current": "bacd45f04dac2eee0199e175489957fd6e769eb2d3b2c0ced2cb2cc5a955a30e",
+    "current": "f96057f81167ba6f810c1c7e0f1423522a90b09fe67fdbf33272405015b9c524",
     "previous": [
+      "bacd45f04dac2eee0199e175489957fd6e769eb2d3b2c0ced2cb2cc5a955a30e",
       "623f93236cc9992b3897796de6b192246c4ee637e3d6843a365b3bbe22589b3f",
       "e08be63545acc872b4ea5f58bc6a532b7ace792d1b5b1a5ab47007d47f22c807"
     ]
   },
   "web/mobile-compact.css": {
-    "current": "f4816d40cd6f047c2a71a6db6ec69868aab5b99d0bf0d0c288d09b8af9541a3e",
+    "current": "be985abe98ca5902f524c64720ebe4fdc7941d75cde33eea08d29c65763b139e",
     "previous": [
+      "f4816d40cd6f047c2a71a6db6ec69868aab5b99d0bf0d0c288d09b8af9541a3e",
       "b4753945bd2ee50e35de22b04b6c2d514b5dacc2cb76e5cec20cf1f3dc288557",
       "3c352fd89706522175d814c219c8e0d60f7761c530e2fe5148ab0e45d2844519"
     ]
   },
   "web/mobile.css": {
-    "current": "8001ed527ef81edffe70f9c5d9eeeba271988e930e7d4009ffa8676854edd1ad",
+    "current": "c1b30fb70178bed18aba8fffd094d7077e1094157d94e09e180b4ac302e5e712",
     "previous": [
+      "8001ed527ef81edffe70f9c5d9eeeba271988e930e7d4009ffa8676854edd1ad",
       "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
       "fd745575f33efaf38b4b0a88f03360bf8d120a9021395fe500a014209a712194"
     ]
@@ -1049,8 +1054,9 @@
     ]
   },
   "web/ui/battle-layout.css": {
-    "current": "3521442a2387226d822621d22f5e627a586fbfd928c9debaafbd8466443a248a",
+    "current": "e61ba327fcc7b789c16db6f8b3c525bbe3563e4fafe95b40a20d449c2cd7d33f",
     "previous": [
+      "3521442a2387226d822621d22f5e627a586fbfd928c9debaafbd8466443a248a",
       "ff2d2f9d67e1ec4a68d552a9c01854ac19d616b8354e323c96b7427db4be63ff",
       "665cc7d15fa7183aa0ee43ca4db9a697b4fa5c908ed3265666e0c7d2d5e2e9bb"
     ]
@@ -1143,14 +1149,16 @@
     ]
   },
   "web/lobby.css": {
-    "current": "056dc78d4cb3373fc65af6d189b709eb69b06b5a1298b326fbfa63e99953ef03",
+    "current": "29d3a13c417113eb5e5429daf69bef2bc00b79b9d5c1de1acbad0f1475a178d4",
     "previous": [
+      "056dc78d4cb3373fc65af6d189b709eb69b06b5a1298b326fbfa63e99953ef03",
       "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39"
     ]
   },
   "web/recruitment-view.css": {
-    "current": "85a63bead7c89a206e1f02d46ee0842e2149df771241367ce1f5c1618ca7de5f",
+    "current": "ff9d8ee752b1dc0d4186539ed9b9a1511a7b7ffad64f220a22fd664481de5af5",
     "previous": [
+      "85a63bead7c89a206e1f02d46ee0842e2149df771241367ce1f5c1618ca7de5f",
       "59e994b56e23a63bc419a01239fc429dcb1e8d446784b1061965c0f4e02b5628"
     ]
   },
@@ -1167,15 +1175,23 @@
     ]
   },
   "web/ui/material-components.css": {
-    "current": "1cf6a088b96ca851774890506e68711de3a59fbb43bafdcc789fb2b9b3a154b1",
+    "current": "8882ea1470e4c82ced4ce116bf76a5b3dae2db1090705377a875ecd2015cc57b",
     "previous": [
+      "1cf6a088b96ca851774890506e68711de3a59fbb43bafdcc789fb2b9b3a154b1",
       "bd674e00b4745d4ee97049e6a39a34d9a45dea72bd13e51d8b4eb37df83d5069"
     ]
   },
   "web/ui/screen-layouts.css": {
-    "current": "b7f0490a6684916c7f25c064730636f18e5af209c5a1d3645aefc90b8af796e7",
+    "current": "914a43b83c251df53c28837ff34ba08a12fb57c8213fc9c301d3e9c9685493b4",
     "previous": [
+      "b7f0490a6684916c7f25c064730636f18e5af209c5a1d3645aefc90b8af796e7",
       "88dc5dd40fd8fdb7594993b4a375919ac99fc5b2864a156ff1536a7c02d28f8b"
+    ]
+  },
+  "web/mobile-tavern.css": {
+    "current": "4a051376320a6abb6daf19b57e570f0d69c6b3f2fcadb956e376b00f43aa837e",
+    "previous": [
+      "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf"
     ]
   }
 }

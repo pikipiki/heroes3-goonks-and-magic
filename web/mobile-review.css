@@ -1,7 +1,6 @@
 @layer legacy-upgrade {
 /* Content-led Heroes III layouts. Buttons keep their native frames and 44px targets. */
 #mobile-app .town-action img{object-fit:contain}
-#mobile-app .scene-hint:empty{display:none}
 @container goonk-viewport (orientation:landscape){
  /* Construction, rosters and other information pages need the complete surface. */
  html.goonk-mobile #mobile-app[data-sheet] .mobile-sheet{inset:0;width:100%;max-width:none;max-height:100%;border-radius:0;z-index:30;display:grid;grid-template-rows:52px minmax(0,1fr);box-sizing:border-box;padding:0}
@@ -39,21 +38,18 @@
  #mobile-app[data-mode=creature] .creature-upgrades{grid-column:2;grid-row:3;max-height:40dvh;padding:6px 10px;overflow:auto}
  html.goonk-mobile #mobile-app[data-mode=creature]>.mobile-nav{display:none}
  /* Native hero controls are a compact toolbar; Back changes the presentation. */
- html.goonk-mobile #mobile-app[data-mode=hero][data-hero-view=classic] .scene-tools{display:none}
  html.goonk-mobile #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
  #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-nav>button{white-space:normal}
  /* City actions are all explicit and distinct, including the tavern. */
  html.goonk-mobile #mobile-app[data-mode=town]>.mobile-nav{grid-row:2/-1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:5px;align-content:stretch}
  #mobile-app[data-mode=town] .town-action{flex-direction:column;justify-content:center;white-space:normal}
  #mobile-app[data-mode=town] .town-action img{width:34px;height:30px}
- #mobile-app[data-mode=town] .scene-tools{display:none}
  /* Put centering shortcuts over the map's top edge and reserve a real minimap. */
  html.goonk-mobile #mobile-app[data-mode=map],html.goonk-mobile #mobile-app[data-mode=map]:has(#mobile-overview:not([hidden])){grid-template-rows:auto minmax(64px,1fr) auto}
  html.goonk-mobile #mobile-app[data-mode=map]>.mobile-nav{grid-row:3;grid-auto-rows:auto}
  html.goonk-mobile #mobile-app[data-mode=map] .mobile-play .scene-tools{position:absolute;top:6px;left:6px;right:auto;bottom:auto;grid-column:auto;grid-row:auto;width:auto;display:flex;max-width:calc(100% - var(--control-rail) - 12px);padding:0;gap:4px;height:44px}
  #mobile-app[data-mode=map] .scene-tools .map-center,#mobile-app[data-mode=map] .scene-tools .map-castle{height:44px;min-height:44px;padding:3px 8px}
  html.goonk-mobile #mobile-app[data-mode=map] #mobile-overview:not([hidden]){position:static;grid-column:2;grid-row:2;width:100%;height:100%;min-height:64px;max-height:none;border:1px ridge #9e824a;object-fit:contain;box-sizing:border-box}
- #mobile-app[data-mode=map] .scene-hint{display:none}
  #mobile-app[data-mode=map] .hero-movement-summary{border:0;padding:0;margin:0}
  #mobile-app[data-mode=map] .hero-movement-list{margin:0;padding:0}
  #mobile-app[data-mode=map] .hero-movement-item>button{min-height:44px;height:auto;font-size:var(--ui-type-caption);padding:3px 5px}
@@ -125,7 +121,7 @@ html.goonk-mobile #mobile-viewport #mobile-app:is([data-mode]){position:relative
 #mobile-app .dialog-choice p{font-size:var(--ui-type-body2);line-height:1.35;margin:0;max-width:36ch}
 #mobile-app .dialog-presentation footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 #mobile-app .dialog-presentation footer button{min-height:48px}
-html.goonk-mobile #mobile-app[data-dialog-presentation]>.mobile-nav,#mobile-app[data-dialog-presentation] :is(.scene-tools,.scene-hint){display:none}
+html.goonk-mobile #mobile-app[data-dialog-presentation]>.mobile-nav{display:none}
 @container goonk-viewport (orientation:landscape){
  html.goonk-mobile #mobile-app[data-mode=map] #mobile-scene,html.goonk-mobile #mobile-app[data-mode=town] #mobile-scene{width:100%;height:100%;max-width:none;margin:0}
  html.goonk-mobile #mobile-app:is([data-mode=map],[data-mode=town])>.mobile-play{margin:0;padding:0;max-width:none;width:100%}
@@ -159,7 +155,6 @@ html.goonk-mobile #mobile-app[data-dialog-presentation]>.mobile-nav,#mobile-app[
  #mobile-app .dialog-presentation .dialog-copy{grid-column:2;grid-row:2;padding:12px;font-size:var(--ui-type-body2)}
  #mobile-app .dialog-presentation .dialog-choices{grid-column:1;grid-row:1/-1;padding:12px;align-content:stretch;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
  #mobile-app .dialog-presentation footer{grid-column:2;grid-row:3;padding:8px}
- #mobile-app[data-mode=dialog]:not([data-mobile-tavern]) .scene-tools,#mobile-app[data-mode=dialog] .scene-hint{display:none}
  html.goonk-mobile #game-menu{inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:100dvh;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
  #game-menu .game-cheats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
  #game-menu .game-cheat{margin:0}

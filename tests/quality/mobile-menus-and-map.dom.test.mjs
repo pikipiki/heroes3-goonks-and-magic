@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { screen } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -65,13 +66,12 @@ it.each([
   ({ language, waiting, route, routeWithoutDuration, preview, exchange }) => {
     const previousLanguage = localeSession.language
     const previousPreference = mapTwoClicks()
-    const hint = root.querySelector('.scene-hint')
     try {
       localeSession.language = language
       setMapTwoClicks(true)
       const state = { ...sampleMapState, exchangePartners: [], hasPath: false }
       sendState({ ...state, turn: false, turnRemainingMs: 65_200 }, env)
-      expect(hint.textContent).toBe('1:06 · ' + waiting)
+      expect(screen.getByText('1:06 · ' + waiting)).toBeTruthy()
 
       sendState(
         {
@@ -83,10 +83,10 @@ it.each([
         },
         env,
       )
-      expect(hint.textContent).toBe('0:01 · ' + route)
+      expect(screen.getByText('0:01 · ' + route)).toBeTruthy()
 
       sendState({ ...state, turn: true, hasPath: true, pathTurns: 0 }, env)
-      expect(hint.textContent).toBe('2:05 · ' + routeWithoutDuration)
+      expect(screen.getByText('2:05 · ' + routeWithoutDuration)).toBeTruthy()
 
       sendState(
         {
@@ -96,10 +96,10 @@ it.each([
         },
         env,
       )
-      expect(hint.textContent).toBe('2:05 · ' + exchange)
+      expect(screen.getByText('2:05 · ' + exchange)).toBeTruthy()
 
       sendState({ ...state, turn: true, turnRemainingMs: undefined }, env)
-      expect(hint.textContent).toBe(preview)
+      expect(screen.getByText(preview)).toBeTruthy()
     } finally {
       localeSession.language = previousLanguage
       setMapTwoClicks(previousPreference)
@@ -225,8 +225,6 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   expect(root.dataset.sheet).toBe('town-focus')
   root.querySelector('[data-ui="close-sheet"]').click()
 
-  root.querySelector('[data-ui="zoom-in"]').click()
-  root.querySelector('[data-ui="zoom-out"]').click()
   root.querySelector('[data-ui="center"]').click()
   root.querySelector('[data-ui="endturn"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)

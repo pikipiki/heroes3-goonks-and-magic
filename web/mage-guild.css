@@ -2,7 +2,7 @@
 html.goonk-mobile #mobile-app[data-mode=mage-guild]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #mobile-app[data-mode=mage-guild] .mobile-top{grid-column:1}
 #mobile-app[data-mode=mage-guild] .mobile-play{grid-column:1;grid-row:2}
-#mobile-app[data-mode=mage-guild] :is(.mobile-nav,.scene-tools,.scene-hint){display:none}
+#mobile-app[data-mode=mage-guild] .mobile-nav{display:none}
 .mobile-mage-guild{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:auto minmax(0,1fr);gap:5px;padding:4px 8px max(4px,var(--safe-bottom));overflow:hidden;background:#291d13 url('./h3-theme/stone.png');color:#ffebbb}
 .mobile-mage-guild :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:6px}
 .mobile-mage-guild h2{flex:1;min-width:0;margin:0;font-size:clamp(16px,4.5vw,21px);line-height:1.1}

@@ -233,7 +233,6 @@ html.goonk-mobile #mobile-viewport #mobile-app[data-mode=battle] .battle-stat-pi
    skip container rules. Resources still stretch across the available row. */
 html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true]>.mobile-top{display:grid;grid-template-columns:44px minmax(0,1fr) 80px;grid-template-rows:44px;gap:6px;padding:4px}
 html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true]>.mobile-top>#game-menu-toggle{grid-column:1;grid-row:1}
-html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true]>.mobile-top>.mobile-title{display:none}
 html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true]>.mobile-top .mobile-calendar{grid-column:3;grid-row:1;width:100%;position:static;min-width:0;border-top:0;font-size:var(--ui-type-resource)}
 html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true]>.mobile-top .mobile-resources{grid-column:2;grid-row:1;width:100%;max-width:none;box-sizing:border-box;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(40px,1.6fr) minmax(0,1fr);gap:2px;padding:2px 6px 2px 0;overflow:visible}
 html.goonk-mobile #mobile-viewport[data-orientation=portrait] #mobile-app[data-has-resources=true] .mobile-resources .mobile-resource{display:flex;flex-direction:column;align-items:center;min-width:0;overflow:visible}

@@ -4,7 +4,7 @@ html.goonk-mobile #mobile-app[data-mobile-online] {
   grid-template-rows:auto minmax(0,1fr);
 }
 #mobile-app[data-mobile-online] .mobile-play {grid-column:1/-1;grid-row:2;min-height:0}
-#mobile-app[data-mobile-online] :is(.mobile-nav,#mobile-scene,.scene-tools,.scene-hint) {display:none}
+#mobile-app[data-mobile-online] :is(.mobile-nav,#mobile-scene) {display:none}
 .online-lobby {
   box-sizing:border-box;position:absolute;inset:0;display:grid;
   grid-template-rows:auto minmax(0,1fr) auto;

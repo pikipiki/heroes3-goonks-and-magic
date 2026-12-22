@@ -93,7 +93,6 @@
 :is(#mobile-app,#game-menu,[data-ui-app]) .ui-screen-header>div{flex:1;min-width:0}
 :is(#mobile-app,#game-menu,[data-ui-app]):is(#mobile-app,#game-menu,[data-ui-app]) *{overflow-wrap:normal;word-break:normal;hyphens:none}
  #mobile-app .hero-equipment-page .hero-extra-equipment>div{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
- #mobile-app[data-dialog-presentation]>.mobile-play>.scene-tools,#mobile-app[data-mode=dialog]:has(.town-service:not([hidden]))>.mobile-play>.scene-tools{display:none}
  @container goonk-viewport (orientation:landscape){
   #mobile-app[data-mode=creature] .creature-presentation{display:grid;grid-template-columns:minmax(0,1fr) var(--control-rail,244px);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px;min-height:0;overflow:hidden}
   #mobile-app[data-mode=creature] .creature-presentation>.creature-view-head{--ui-header-padding:calc(var(--mobile-top-height,0px) + 8px) 8px 8px;--ui-header-min:48px;position:static;inset:auto;grid-area:1/2;align-self:start;min-width:0}

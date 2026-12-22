@@ -141,7 +141,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-vertical-battle=true] .batt
 html.goonk-mobile #mobile-app[data-mode=battle][data-vertical-battle=true] #battle-creature-detail{width:42px;height:48px}
 html.goonk-mobile #mobile-app[data-mode=battle][data-vertical-battle=true] .battle-selection{font-size:var(--ui-type-micro);line-height:14px;max-height:28px;overflow:auto;margin:0}
 html.goonk-mobile #mobile-app[data-mode=battle][data-vertical-battle=true] .battle-turn{font-size:var(--ui-type-body2);line-height:16px;margin:0}
-html.goonk-mobile #mobile-app[data-mode=battle][data-vertical-battle=true] .scene-hint{display:none}
 /* Gold-framed return controls share the action buttons' full touch area. */
 html.goonk-mobile :is(#mobile-app,#game-menu-dialog,#mobile-viewport) button.back-button{border:2px solid #ffe39b;border-image:none;box-shadow:none;background:linear-gradient(#74521e,#35220c);color:#fff0b7;max-width:100%;box-sizing:border-box}
 html.goonk-mobile #mobile-app[data-has-resources=true]>.mobile-top .mobile-resources{grid-column:2/-1;grid-row:1;max-width:none;width:100%;overflow:visible;gap:3px}

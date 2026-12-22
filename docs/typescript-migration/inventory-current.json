@@ -1731,6 +1731,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/scene-controls.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scope-reconcile-cli.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
     "owner": "quality",
@@ -2807,6 +2812,12 @@
   "web/root-size.mjs": {
     "control": "vitest",
     "evidence": "web/mobile.mjs:2 (import); already in selected coverage; classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/scene-controls.mjs": {
+    "control": "vitest",
+    "evidence": "web/mobile.mjs (import); tests/quality/scene-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

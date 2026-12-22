@@ -3599,7 +3599,7 @@
   },
   "tests/quality/mobile-battle-preview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 19
+      "count": 18
     }
   },
   "tests/quality/mobile-battle-result-receipt.dom.test.mjs": {
@@ -3639,7 +3639,7 @@
   },
   "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 26
+      "count": 24
     }
   },
   "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": {
@@ -3709,7 +3709,7 @@
   },
   "tests/quality/mobile-map-accessibility.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 15
+      "count": 14
     }
   },
   "tests/quality/mobile-map-gesture-owner.dom.test.mjs": {
@@ -3734,7 +3734,7 @@
   },
   "tests/quality/mobile-menus-and-map.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 50
+      "count": 47
     }
   },
   "tests/quality/mobile-native-controls.dom.test.mjs": {

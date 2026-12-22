@@ -196,6 +196,7 @@ export const coveredModules = [
   'web/scenario-filters.mjs',
   'web/scenario-preview.mjs',
   'web/scenario-title.mjs',
+  'web/scene-controls.mjs',
   'web/session-recovery.mjs',
   'web/setup-choice-icons.mjs',
   'web/spell-icons.mjs',

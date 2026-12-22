@@ -4,7 +4,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .mobile
  display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.6fr);gap:4px 6px;align-items:stretch;min-height:0;
  padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left))
 }
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .mobile-title{display:none}
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .mobile-top>#game-menu-toggle{width:44px;min-width:44px;min-height:44px}
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle-view{grid-column:2;grid-row:1}
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle-team-actions{

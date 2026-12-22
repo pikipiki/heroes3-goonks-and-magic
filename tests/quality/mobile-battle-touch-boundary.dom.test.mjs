@@ -75,24 +75,18 @@ it('does not send a hex selection while the enemy turn is playing', () => {
   expect(app.querySelector('[data-ui="wait"]').disabled).toBe(true)
 })
 
-it('explains direct movement, the exhausted magic turn and the selected enemy in English', () => {
+it('explains the exhausted magic turn in English and sends nothing when an enemy is selected', () => {
   const previousPreference = battleOneClick()
   setBattleOneClick(true)
   try {
     const battle = buildRichBattleState({ heroSpellCastLimitReached: true })
     openBattleSurface(environment, app, 'landscape', battle)
-    expect(app.querySelector('.scene-hint').textContent).toBe(
-      'Tap a reachable hex to move your troop there.',
-    )
     expect(app.querySelector('.battle-selection').textContent).toContain(
       'Hero magic returns next round.',
     )
 
     const enemy = { ...battle.battleUnits[1], name: 'Goblin' }
     sendState({ ...battle, targetUnit: enemy }, environment)
-    expect(app.querySelector('.scene-hint').textContent).toBe(
-      'Goblin × 15 — Confirm your action.',
-    )
     expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
   } finally {
     setBattleOneClick(previousPreference)

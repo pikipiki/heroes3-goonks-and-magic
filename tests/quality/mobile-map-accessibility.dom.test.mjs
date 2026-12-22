@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { screen } from 'storybook/test'
 import {
   battleLossEstimates,
   setBattleLossEstimates,
@@ -41,15 +42,14 @@ afterAll(() => {
 
 it('labels the English aerial view and restores hero centering after its receipt', () => {
   const command = env.runtime._vcmiMobileCommand
-  const center = root.querySelector('[data-ui="center"]')
   const previousLanguage = localeSession.language
   try {
     localeSession.language = 'en'
     sendState({ ...sampleMapState, worldView: true }, env)
+    const center = screen.getByRole('button', {
+      name: 'Exit aerial view and return to hero',
+    })
     expect(center.textContent).toBe('🗺️ Normal view')
-    expect(center.getAttribute('aria-label')).toBe(
-      'Exit aerial view and return to hero',
-    )
     command.mockClear()
     center.click()
     expect(command).toHaveBeenCalledExactlyOnceWith(87, 0, 0, 0, 0, 0)

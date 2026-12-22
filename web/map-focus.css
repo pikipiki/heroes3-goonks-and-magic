@@ -1,15 +1,10 @@
 @layer legacy-upgrade {
-#mobile-app .map-castle{display:none}
 #mobile-app[data-mode=map] .mobile-play .scene-tools{
  display:flex;
  flex-direction:row;
  gap:6px;
  width:auto;
  max-width:calc(100% - 110px);
-}
-#mobile-app[data-mode=map] .mobile-play .scene-tools [data-ui=zoom-out],
-#mobile-app[data-mode=map] .mobile-play .scene-tools [data-ui=zoom-in]{
- display:none;
 }
 #mobile-app[data-mode=map] .mobile-play .scene-tools .map-center,
 #mobile-app[data-mode=map] .mobile-play .scene-tools .map-castle{

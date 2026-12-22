@@ -3,7 +3,7 @@
 #mobile-app[data-mode=hero]{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #mobile-app[data-mode=hero] .mobile-play{grid-column:1;grid-row:2}
 #mobile-app[data-mode=hero][data-hero-view=mobile] .mobile-play{touch-action:auto}
-#mobile-app[data-mode=hero] #mobile-scene,#mobile-app[data-mode=hero] .scene-tools,#mobile-app[data-mode=hero] .scene-hint,#mobile-app[data-mode=hero] .mobile-nav,#mobile-app[data-mode=hero] .mobile-resources,#mobile-app[data-mode=hero] .mobile-calendar{display:none}
+#mobile-app[data-mode=hero] #mobile-scene,#mobile-app[data-mode=hero] .mobile-nav,#mobile-app[data-mode=hero] .mobile-resources,#mobile-app[data-mode=hero] .mobile-calendar{display:none}
 .hero-card-head{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #9a7e46;min-width:0}
 .hero-card-head .hero-face{width:52px;height:60px;flex:0 0 52px;border:2px ridge #d7b66e}
 .hero-card-head>div{flex:1;min-width:0}.hero-card-head h2{font-size:var(--ui-type-statLarge);line-height:1.1;margin:0;color:#ffe5a2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -70,8 +70,6 @@
 #mobile-app .hero-army-details-btn{margin-left:auto;min-height:42px;padding:6px 16px;font-size:var(--ui-type-body2);font-weight:700;border-image:none;background:linear-gradient(180deg,#3f5a7a 0%,#1c2b3c 100%);border:1.5px solid #7ea7d8;color:#ffffff;border-radius:5px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.5);display:inline-flex;align-items:center;gap:6px}
 #mobile-app .hero-army-details-btn:active{background:linear-gradient(180deg,#557ba6 0%,#243950 100%)}
 #mobile-app .hero-army-details-btn:disabled{opacity:.4;background:#1c1611;border-color:#4a3726;color:#7a6855;cursor:not-allowed;box-shadow:none}
-
-#mobile-app .hero-mobile-switch{display:none}
 #mobile-app[data-mode=hero][data-hero-view=classic] .hero-mobile-switch{display:block;flex-shrink:0;min-height:48px}
 #mobile-app[data-mode=hero][data-hero-view=classic]{grid-template-rows:auto minmax(0,1fr) auto}
 #mobile-app[data-mode=hero][data-hero-view=classic] #mobile-scene{display:block}

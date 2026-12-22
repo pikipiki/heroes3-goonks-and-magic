@@ -1,7 +1,7 @@
 @layer legacy-screen {
 /* A long catalogue scrolls independently from its one exit. */
 #mobile-app[data-mode=campaign] .mobile-play{grid-column:1/-1;touch-action:pan-y}
-#mobile-app[data-mode=campaign] .mobile-nav,#mobile-app[data-mode=campaign] .scene-tools{display:none}
+#mobile-app[data-mode=campaign] .mobile-nav{display:none}
 #mobile-app[data-mode=campaign] .mobile-menu[data-kind=campaign]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:stretch;inset:0;margin:0;max-width:none;height:100%;max-height:100%;overflow:hidden;gap:12px}
 #mobile-app[data-mode=campaign] .campaign-catalogue-controls{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;min-width:0}
 #mobile-app[data-mode=campaign] .campaign-catalogue-controls h1{font-size:clamp(22px,4vw,32px);margin:0;grid-column:1;grid-row:1}

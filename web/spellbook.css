@@ -1,5 +1,5 @@
 @layer legacy-screen {
-#mobile-app[data-mode=spellbook] :is(.scene-tools,#mobile-scene,.scene-hint,.mobile-nav){display:none}
+#mobile-app[data-mode=spellbook] :is(#mobile-scene,.mobile-nav){display:none}
 html.goonk-mobile #mobile-app[data-mode=spellbook]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #mobile-app[data-mode=spellbook] :is(.mobile-top,.mobile-play){grid-column:1}
 #mobile-app[data-mode=spellbook] .mobile-play{grid-row:2}

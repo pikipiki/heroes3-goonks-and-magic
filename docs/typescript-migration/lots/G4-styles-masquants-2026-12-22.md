@@ -80,3 +80,13 @@ La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not
 `combat-view-regression` et `battle-director` décrivent l’ancien couple « vue entière, vue rapprochée ». En portrait, la vue classique est aujourd’hui double et le bouton passe à la vue verticale. En paysage, il alterne vue entière et zoom. Leur mesure a révélé un défaut du jeu dans Chromium et WebKit : après un zoom en paysage, la rotation en portrait gardait la caméra rapprochée et la vue double ne revenait plus. `web/mobile.mjs` ignore maintenant le zoom en portrait et le retrouve au retour en paysage. Le test `mobile-battle-rotation.dom.test.mjs` échoue sans la correction. Cette correction vit sur `quality/battle-rotation-20261222` et sera qualifiée après la publication de G4. Les deux parcours restent à réécrire.
 
 Diagnostic pour la réécriture de `battle-director` : la première pression sur le bouton de vue est à retirer. Toucher l’aperçu choisit maintenant une destination ou une cible, comme le fixe `mobile-battle-overview.dom.test.mjs`. L’exploration manuelle passe par un glissement dans la vue détaillée, et l’aperçu ne dessine plus de cadre pointillé. Les étapes suivantes du parcours ne sont pas encore relevées. Dans `combat-view-regression`, la retraite est passée dans « Autres actions » ; le relevé complet reste à faire avant tout contrat délégué.
+
+## Titre, aide et outils de scène, 22 décembre, 18 h
+
+`web/scene-controls.mjs` possède le titre, le bouton « Vue mobile » du héros, les outils de carte et l’aide. Chacun quitte la page quand le mode, l’orientation ou la vue classique ne l’utilise pas. Les règles `display:none` correspondantes sont retirées de 26 feuilles. Les textes d’aide du combat, du château et du recrutement, jamais affichés, sont supprimés.
+
+- Visibilité relevée avant et après sur 22 modes, avec et sans ressources, vues classiques comprises, en quatre dimensions : identique.
+- Captures Chromium en français, téléphone, tablette et ordinateur : 466 écrans. Seuls diffèrent `commander`, où la matrice choisit une autre compétence sur la version courante, et `hall-locked` à 320 px, qui varie déjà sans ce lot. À script égal, les six captures de téléphone de `commander` sont identiques.
+- Tests DOM verts, 102 tests de liaison verts. Cinq tests Node échouent sur ce Mac et restent à confirmer sur GitHub.
+
+Restent masqués par CSS : la barre du haut, la navigation, les ressources, le calendrier et le canvas `#mobile-scene` selon le mode, ainsi que l’état de chargement et les règles liées au témoin natif de `purchase-context.css`. Qualification à faire sur `qualify/g4-scene-controls-20261222`, après la vue de combat dont cette branche dépend.

@@ -51,7 +51,7 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-summary{grid-column:1/-
 @container goonk-viewport (orientation:landscape){
  #mobile-app[data-mode=recruit]{--control-rail:clamp(230px,34cqw,310px)}
  html.goonk-mobile #mobile-app[data-mode=recruit]>.mobile-top{display:grid;grid-column:2;grid-row:1;grid-template-columns:44px minmax(0,1fr);grid-template-rows:44px auto;gap:2px;padding:3px;min-width:0;box-sizing:border-box;overflow:visible}
- html.goonk-mobile #mobile-app[data-mode=recruit]>.mobile-top>:is(.mobile-title,.battle-view,.hero-mobile-switch){display:none}
+ html.goonk-mobile #mobile-app[data-mode=recruit]>.mobile-top>.battle-view{display:none}
  html.goonk-mobile #mobile-app[data-mode=recruit]>.mobile-top>#game-menu-toggle{grid-column:1;grid-row:1;min-width:44px;min-height:44px}
  html.goonk-mobile #mobile-app[data-mode=recruit]>.mobile-top>.mobile-resources{display:flex;grid-column:2;grid-row:1;gap:1px;max-width:none;overflow:visible}
  html.goonk-mobile #mobile-app[data-mode=recruit] .mobile-resources .mobile-resource{display:grid;flex:1 1 0;min-width:0}
@@ -114,7 +114,7 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-variants{align-self:str
 html.goonk-mobile #mobile-app[data-mode=recruit] .recruitment-view .recruit-transaction>*{grid-column:auto;grid-row:auto}
 html.goonk-mobile #mobile-app[data-mode=recruit] .recruitment-view .recruit-controls{display:block}
 html.goonk-mobile #mobile-app[data-mode=recruit] .recruitment-view .mobile-recruit-amount{grid-column:auto;grid-row:auto;align-self:auto}
-html.goonk-mobile #mobile-app[data-mode=recruit] :is(.scene-tools,#mobile-scene){display:none}
+html.goonk-mobile #mobile-app[data-mode=recruit] #mobile-scene{display:none}
 
 /* An odd evolution fills the final row; portrait never leaves an empty cell. */
 @container goonk-viewport (orientation:portrait){
