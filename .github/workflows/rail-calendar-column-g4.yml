@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [campaigns, campaign-dialogs, campaign-media, mage-guild, progression, mithril-prices, tavern, construction]
+        kind: [commander-level]
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     steps:

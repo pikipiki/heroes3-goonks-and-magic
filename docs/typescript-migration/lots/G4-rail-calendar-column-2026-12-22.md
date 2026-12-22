@@ -11,3 +11,5 @@ La vue stratégique reste retenue. Son retrait hors combat laisse 37 tests Vites
 La branche de qualification compare huit familles d’écrans au dernier déploiement réussi.
 
 Le premier passage des comparaisons s’est arrêté à l’installation des navigateurs. `ubuntu-latest` désigne maintenant Ubuntu 26.04, que la version de Playwright du dépôt ne prend pas en charge. Le workflow fixe `ubuntu-24.04`.
+
+La suite `troop-management` a échoué ensuite sur 32 écrans de niveau du commandant, avec les mêmes écarts au pixel près. Cette famille est comparée à part avec le correctif.
