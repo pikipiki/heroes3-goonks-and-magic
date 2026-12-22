@@ -1,6 +1,9 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement } from './browser-signal-fixtures.mjs'
+import { chooseOption, playerControls } from './mobile-user-fixtures.mjs'
 
 class QuietImage {
   decode() {
@@ -72,7 +75,7 @@ beforeEach(() => {
   }
   HTMLDialogElement.prototype.close = function close() {
     this.open = false
-    this.dispatchEvent(new Event('close'))
+    signalElement(this, 'close')
   }
 })
 
@@ -88,6 +91,29 @@ async function flushAsync(milliseconds = 50) {
   await vi.advanceTimersByTimeAsync(milliseconds)
   await Promise.resolve()
   await Promise.resolve()
+}
+
+const mapButton = () =>
+  screen.getByRole('button', {
+    name: /(?:Browse maps|Parcourir les cartes) ›$/u,
+    hidden: true,
+  })
+const chosenMap = (name) => within(mapButton()).getByText(name)
+const playersField = () =>
+  screen.getByRole('combobox', {
+    name: /^(?:Total players|Nombre total de joueurs)/u,
+  })
+const mapPicker = () =>
+  screen.queryByRole('dialog', {
+    name: /^(?:Adventure maps|Cartes d’aventure)$/u,
+  })
+const pickerButton = (name) => within(mapPicker()).getByRole('button', { name })
+const retryButton = () =>
+  screen.queryByRole('button', { name: 'Retry loading scenarios' })
+
+async function choosePlayers(root, total) {
+  await playerControls(root).user.selectOptions(playersField(), total)
+  await flushAsync()
 }
 
 it('skips mounting without endpoint', () => {
@@ -118,13 +144,12 @@ it('handles loading, timers, retries and error states', async () => {
   vi.stubGlobal('fetch', fetchMock)
 
   const view = mountCreation()
-  expect(view.root.querySelector('[data-create-loading]')).toBeNull()
+  expect(screen.queryByText('Waiting for the dedicated server…')).toBeNull()
   expect(view.activate(document.createElement('button'))).toBe(false)
   expect(view.activate(view.open)).toBe(true)
   expect(view.activate(view.open)).toBe(true)
   await vi.advanceTimersByTimeAsync(5000)
-  const loader = view.root.querySelector('[data-create-loading]')
-  expect(loader.textContent).toBe('Waiting for the dedicated server…')
+  const loader = screen.getByText('Waiting for the dedicated server…')
 
   resolveFirst(
     jsonResponse({
@@ -134,47 +159,35 @@ it('handles loading, timers, retries and error states', async () => {
   )
   await flushAsync()
   expect(loader.isConnected).toBe(false)
-  expect(view.root.querySelector('[data-create-map-name]').textContent).toBe(
-    'Beta 2',
-  )
-  const timer = view.root.querySelector('[data-create-timer]')
-  expect([...timer.options].map((option) => option.textContent)).toEqual([
-    'No timer',
-    '30 s',
-    '2 min',
-  ])
-  timer.value = '2'
+  expect(chosenMap('Beta 2')).toBeTruthy()
+  const timer = screen.getByRole('combobox', { name: /^Adventure turn/u })
+  expect(
+    within(timer)
+      .getAllByRole('option')
+      .map((option) => option.textContent),
+  ).toEqual(['No timer', '30 s', '2 min'])
+  await playerControls(view.root).user.selectOptions(timer, '2 min')
 
-  const players = view.root.querySelector('[data-create-players]')
-  players.value = '4'
-  players.dispatchEvent(new Event('change'))
-  await flushAsync()
+  await choosePlayers(view.root, '4')
   expect(timer.value).toBe('2')
 
-  players.value = '3'
-  players.dispatchEvent(new Event('change'))
-  await flushAsync()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
-    'Could not load the scenario list.',
-  )
-  const findRetry = () => view.root.querySelector('[data-create-match="retry"]')
-  const retry = findRetry()
+  await choosePlayers(view.root, '3')
+  expect(screen.getByText('Could not load the scenario list.')).toBeTruthy()
+  const retry = retryButton()
   expect(retry.isConnected).toBe(true)
 
   view.activate(retry)
   expect(retry.isConnected).toBe(false)
   expect(view.activate(retry)).toBe(false)
   await flushAsync()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
-    'Could not load the scenario list.',
-  )
+  expect(screen.getByText('Could not load the scenario list.')).toBeTruthy()
 
-  view.activate(findRetry())
+  view.activate(retryButton())
   await flushAsync()
-  expect(findRetry()).toBeNull()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
-    'No compatible scenario for this player count.',
-  )
+  expect(retryButton()).toBeNull()
+  expect(
+    screen.getByText('No compatible scenario for this player count.'),
+  ).toBeTruthy()
   expect(view.activate(view.open)).toBe(true)
 })
 
@@ -203,49 +216,49 @@ it('opens map picker, filters compositions, handles partial failures and delegat
   view.activate(view.open)
   await flushAsync()
 
-  const castleSeat = view.root.querySelector('[data-castle-seat="0"]')
+  const [castleSeat] = screen.getAllByRole('button', {
+    name: /Choisir le château ›$/u,
+  })
   expect(view.activate(castleSeat)).toBe(true)
-  view.root.querySelector('#hosted-castle-picker').close()
+  screen.getByRole('dialog', { name: /^Choisir le château · /u }).close()
 
-  const mapButton = view.root.querySelector('[data-create-map]')
-  const picker = view.root.querySelector('#hosted-map-picker')
-  const focusSpy = vi.spyOn(mapButton, 'focus')
-  expect(picker.querySelector('[data-picker-loading]')).toBeNull()
-  view.activate(mapButton)
+  const opener = mapButton()
+  const focusSpy = vi.spyOn(opener, 'focus')
+  expect(screen.queryByText('Chargement des autres cartes…')).toBeNull()
+  expect(mapPicker()).toBeNull()
+  view.activate(opener)
+  const picker = mapPicker()
   expect(picker.open).toBe(true)
-  view.activate(mapButton)
-  expect(view.root.querySelector('[data-picker-loading]').textContent).toBe(
-    'Chargement des autres cartes…',
-  )
+  view.activate(opener)
+  expect(screen.getByText('Chargement des autres cartes…')).toBeTruthy()
 
   pendingThree.resolve(jsonResponse({ scenarios: sampleScenarios(3) }))
   await flushAsync()
-  expect(view.root.querySelector('[data-picker-loading]').textContent).toBe(
-    'Certaines cartes n’ont pas pu être chargées.',
-  )
-
-  const humanFilter = picker.querySelector('[data-filter="humans"]')
-  humanFilter.value = '1'
-  humanFilter.dispatchEvent(new Event('change'))
-  const choiceThree = picker.querySelector('[data-choice-value="beta-3"]')
-  view.activate(choiceThree)
-  expect(picker.open).toBe(false)
-  picker.dispatchEvent(new Event('close'))
-  expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true })
-  expect(view.root.querySelector('[data-create-players]').value).toBe('3')
   expect(
-    view.root.querySelector('[data-create-roster-count]').textContent,
-  ).toContain('1')
+    screen.getByText('Certaines cartes n’ont pas pu être chargées.'),
+  ).toBeTruthy()
 
-  view.activate(mapButton)
-  const resetButton = picker.querySelector('[data-filter-reset]')
-  expect(resetButton?.hasAttribute('data-native-click')).toBe(true)
+  await playerControls(picker).press(/^Filtres/u)
+  await chooseOption(
+    within(picker).getByRole('combobox', { name: 'Humains' }),
+    '1',
+  )
+  view.activate(pickerButton(/Beta 3/u))
+  expect(picker.open).toBe(false)
+  await flushAsync()
+  expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true })
+  expect(document.activeElement).toBe(opener)
+  expect(playersField().value).toBe('3')
+  expect(screen.getByText(/^1 humain/u)).toBeTruthy()
+
+  view.activate(opener)
+  const resetButton = pickerButton('Réinitialiser')
+  expect(resetButton.hasAttribute('data-native-click')).toBe(true)
   view.activate(resetButton)
-  const sameChoice = picker.querySelector('[data-choice-value="beta-3"]')
-  view.activate(sameChoice)
+  view.activate(pickerButton(/Beta 3/u))
   expect(picker.open).toBe(false)
 
-  view.activate(mapButton)
+  view.activate(opener)
   const missingChoice = document.createElement('button')
   missingChoice.dataset.choiceValue = 'unknown'
   missingChoice.dataset.totalPlayers = '99'
@@ -253,9 +266,8 @@ it('opens map picker, filters compositions, handles partial failures and delegat
   view.activate(missingChoice)
   expect(picker.open).toBe(false)
 
-  view.activate(mapButton)
-  const closeButton = picker.querySelector('[data-picker-close]')
-  view.activate(closeButton)
+  view.activate(opener)
+  view.activate(pickerButton(/^(?:Close|Fermer)/u))
   expect(picker.open).toBe(false)
 })
 
@@ -299,28 +311,21 @@ it('handles 503 server wake wait and picker closing before background catalogues
   const view = mountCreation()
   view.activate(view.open)
   await flushAsync(100)
-  expect(view.root.querySelector('[data-create-loading]').textContent).toBe(
-    'Waiting for the dedicated server…',
-  )
+  expect(screen.getByText('Waiting for the dedicated server…')).toBeTruthy()
   await flushAsync(5000)
-  expect(view.root.querySelector('[data-create-map-name]').textContent).toBe(
-    'Solo Map',
-  )
+  expect(chosenMap('Solo Map')).toBeTruthy()
 
-  const mapButton = view.root.querySelector('[data-create-map]')
-  const picker = view.root.querySelector('#hosted-map-picker')
-  view.activate(mapButton)
+  view.activate(mapButton())
+  const picker = mapPicker()
   picker.close()
-  const players = view.root.querySelector('[data-create-players]')
-  players.value = '3'
-  players.dispatchEvent(new Event('change'))
+  await choosePlayers(view.root, '3')
   await flushAsync(1000)
   resolveSlow(jsonResponse({ scenarios: sampleScenarios(3) }))
   await flushAsync(1000)
   expect(picker.open).toBe(false)
-  expect(view.root.querySelector('[data-picker-loading]')).toBeNull()
+  expect(screen.queryByText('Loading more maps…')).toBeNull()
 
-  view.activate(mapButton)
+  view.activate(mapButton())
   await flushAsync()
-  expect(view.root.querySelector('[data-picker-loading]')).toBeNull()
+  expect(screen.queryByText('Loading more maps…')).toBeNull()
 })

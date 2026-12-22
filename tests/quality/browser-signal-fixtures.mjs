@@ -10,6 +10,10 @@ export function signalChange(element) {
   element.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
+export function signalInput(element) {
+  element.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
 export function changeStorageElsewhere(key) {
   window.dispatchEvent(new StorageEvent('storage', { key }))
 }
@@ -40,4 +44,8 @@ export function failImage(image) {
 
 export function requestDialogCancel(dialog) {
   return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+}
+
+export function signalKey(element, key) {
+  element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
 }

@@ -248,7 +248,12 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
   await act('Recruter')
   expect(toast()).toContain('entre 1')
   await writeRecruits('2')
+  env.runtime._vcmiMobileCommand.mockClear()
   await act('Recruter')
+  expect(env.runtime._vcmiMobileCommand.mock.calls).toEqual([
+    [31, 2, 0, 0, 0, 0],
+    [32, 0, 0, 0, 0, 0],
+  ])
 
   sendState(
     {
@@ -273,6 +278,14 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     selectedMap: 'Duel',
   })
   await act('Dernière partie en ligne')
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenLastCalledWith(
+    80,
+    0,
+    0,
+    0,
+    0,
+    0,
+  )
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(80, 0, 0, 0, 0, 0)
 
   sendState(

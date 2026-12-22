@@ -1,3 +1,4 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   createSessionRecovery,
@@ -5,6 +6,13 @@ import {
   listLocalSaves,
 } from '../../web/session-recovery.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import {
+  changePageVisibility,
+  requestDialogCancel,
+  signalElement,
+  signalKey,
+} from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import {
   emitState,
   fakeFs,
@@ -17,8 +25,16 @@ import {
 
 afterEach(resetRecoveryTest)
 beforeEach(() => {
-  for (const dialog of document.querySelectorAll('dialog')) dialog.remove()
+  document.body.replaceChildren()
 })
+
+const allRecoveries = () => screen.getAllByRole('dialog', { hidden: true })
+const recoveryDialog = () => screen.getByRole('dialog', { hidden: true })
+const heading = () => screen.getByRole('heading', { hidden: true }).textContent
+const message = () =>
+  within(recoveryDialog()).getByRole('status', { hidden: true }).textContent
+const choice = () => screen.queryByRole('button', { hidden: true })
+const player = () => playerControls(document.body)
 
 it('shows progress, closes when done and cleans its timer', () => {
   stubDialog()
@@ -30,20 +46,18 @@ it('shows progress, closes when done and cleans its timer', () => {
     },
   })
   const { recovery, dispose } = installSessionRecovery({ win, doc: document })
-  const dialog = document.querySelector('dialog.session-recovery')
-  expect(dialog.querySelector('h2').textContent).toBe('Resume your game')
-  expect(dialog.querySelector('button')).toBeNull()
+  const dialog = recoveryDialog()
+  expect(heading()).toBe('Resume your game')
+  expect(choice()).toBeNull()
   const listener = vi.fn()
   win.addEventListener('goonk-state', listener)
   emitState(win, { mode: 'menu' })
   expect(listener).not.toHaveBeenCalled()
   expect(command).toHaveBeenCalledWith(23, 0, 0, 0, 0, 0)
   expect(dialog.open).toBe(true)
-  expect(dialog.querySelector('button')).not.toBeNull()
+  expect(choice()).not.toBeNull()
   expect(dialog.dataset.busy).toBe('true')
-  expect(dialog.querySelector('p').textContent).toBe(
-    'Looking for the latest save on this device…',
-  )
+  expect(message()).toBe('Looking for the latest save on this device…')
   emitState(win, {
     mode: 'load',
     lobbyReady: true,
@@ -56,36 +70,25 @@ it('shows progress, closes when done and cleans its timer', () => {
     maps: [{ index: 1, name: 'last.vsgm1' }],
   })
   expect(win.goonkSessionRecovery.phase).toBe('ready')
-  expect(dialog.querySelector('p').textContent).toBe(
-    'Resuming your latest save…',
-  )
+  expect(message()).toBe('Resuming your latest save…')
   const tick = win.setInterval.mock.calls[0][0]
   vi.spyOn(recovery, 'tick')
-  Object.defineProperty(document, 'hidden', {
-    configurable: true,
-    get: () => true,
-  })
+  const wake = vi.spyOn(recovery, 'wake')
+  changePageVisibility(true)
   tick()
   expect(recovery.tick).not.toHaveBeenCalled()
-  Object.defineProperty(document, 'hidden', {
-    configurable: true,
-    get: () => false,
-  })
+  expect(wake).not.toHaveBeenCalled()
+  changePageVisibility(false)
+  expect(wake).toHaveBeenCalledOnce()
   tick()
   expect(recovery.tick).toHaveBeenCalledOnce()
-  const wake = vi.spyOn(recovery, 'wake')
-  document.dispatchEvent(new Event('visibilitychange'))
-  win.dispatchEvent(new Event('pageshow'))
-  Object.defineProperty(document, 'hidden', {
-    configurable: true,
-    get: () => true,
-  })
-  document.dispatchEvent(new Event('visibilitychange'))
+  signalElement(win, 'pageshow')
+  changePageVisibility(true)
   expect(wake).toHaveBeenCalledTimes(2)
   emitState(win, { mode: 'map', day: 1 })
   expect(listener).toHaveBeenCalledOnce()
   expect(dialog.open).toBe(false)
-  expect(dialog.querySelector('button')).toBeNull()
+  expect(choice()).toBeNull()
   dispose()
   expect(win.clearInterval).toHaveBeenCalledWith(42)
   expect(dialog.isConnected).toBe(false)
@@ -94,8 +97,8 @@ it('shows progress, closes when done and cleans its timer', () => {
   emitState(win, { mode: 'menu' })
   expect(listener).toHaveBeenCalledTimes(2)
   expect(command).toHaveBeenCalledTimes(stoppedCalls)
-  document.dispatchEvent(new Event('visibilitychange'))
-  win.dispatchEvent(new Event('pageshow'))
+  changePageVisibility(false)
+  signalElement(win, 'pageshow')
   expect(wake).not.toHaveBeenCalled()
   delete document.hidden
 })
@@ -108,19 +111,19 @@ it('releases the active recovery dialog and its MUI portal on disposal', async (
     },
   })
   const { dispose } = installSessionRecovery({ win, doc: document })
-  const dialog = document.querySelector('dialog.session-recovery')
+  const dialog = recoveryDialog()
   emitState(win, { mode: 'menu' })
   expect(dialog.closest('.MuiDialog-root')).not.toBeNull()
-  expect(dialog.querySelector('button').textContent).toBe('Choose another game')
+  expect(choice().textContent).toBe('Choose another game')
 
   dispose()
   await vi.waitFor(() => {
     expect(dialog.isConnected).toBe(false)
-    expect(document.querySelector('.MuiDialog-root')).toBeNull()
+    expect(screen.queryAllByRole('dialog', { hidden: true })).toEqual([])
   })
 })
 
-it('reads URL flags, shows the scenario and lets the player leave or reload', () => {
+it('reads URL flags, shows the scenario and lets the player leave or reload', async () => {
   stubDialog()
   const win = fakeWindow(
     'https://game.test/?choose-save=1&new-game=1&new-campaign=1&skip-autoresume&custom-game=[4,2,108,1,0]',
@@ -132,37 +135,30 @@ it('reads URL flags, shows the scenario and lets the player leave or reload', ()
     /choose-save|new-game|new-campaign|skip-autoresume|custom-game/,
   )
   expect(win.history.replaceState).toHaveBeenCalledTimes(5)
-  const dialog = document.querySelector('dialog.session-recovery')
+  const dialog = recoveryDialog()
   emitState(win, { mode: 'menu' })
-  const button = dialog.querySelector('button')
+  const button = choice()
   expect(recovery.phase).toBe('custom-opening')
-  expect(dialog.querySelector('p').textContent).toBe('Preparing game options…')
+  expect(message()).toBe('Preparing game options…')
   expect(button.textContent).toBe('Choose another game')
   emitState(win, { mode: 'lobby', lobbyReady: true })
   expect(recovery.phase).toBe('custom-configuring')
-  expect(dialog.querySelector('p').textContent).toBe('Preparing game options…')
-  const keydown = new KeyboardEvent('keydown', { key: 'a', bubbles: true })
-  const stop = vi.spyOn(keydown, 'stopPropagation')
-  dialog.dispatchEvent(keydown)
-  expect(stop).toHaveBeenCalled()
+  expect(message()).toBe('Preparing game options…')
+  const received = vi.fn()
   const reached = vi.fn()
+  dialog.addEventListener('keydown', received)
   document.addEventListener('keydown', reached)
-  dialog.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  )
-  dialog.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'b', bubbles: true }),
-  )
+  button.focus()
+  await player().user.keyboard('a{Escape}b')
   document.removeEventListener('keydown', reached)
-  expect(reached.mock.calls.map(([event]) => event.key)).not.toContain('b')
-  const cancel = new Event('cancel', { cancelable: true })
-  dialog.dispatchEvent(cancel)
-  expect(cancel.defaultPrevented).toBe(true)
+  const keys = (listener) => listener.mock.calls.map(([event]) => event.key)
+  expect(keys(received)).toEqual(expect.arrayContaining(['a', 'b']))
+  expect(keys(reached)).not.toContain('a')
+  expect(keys(reached)).not.toContain('b')
+  expect(requestDialogCancel(dialog)).toBe(false)
   expect(recovery.phase).toBe('returning')
-  expect(dialog.querySelector('p').textContent).toBe(
-    'Returning to the main menu…',
-  )
-  expect(dialog.querySelector('button')).toBeNull()
+  expect(message()).toBe('Returning to the main menu…')
+  expect(choice()).toBeNull()
   expect(button.isConnected).toBe(false)
   emitState(win, { mode: 'lobby' })
   emitState(win, { mode: 'menu' })
@@ -195,8 +191,8 @@ it.each([
       Module: { FS: fakeFs({ 'a.vsgm1': { size: 2, mtime: 3 } }) },
     })
     const { recovery } = installSessionRecovery({ win, doc: document })
-    const dialog = document.querySelector('dialog.session-recovery')
-    expect(dialog.querySelector('h2').textContent).toBe(scenario.heading)
+    const dialog = recoveryDialog()
+    expect(heading()).toBe(scenario.heading)
     const state = (extra) => ({
       mode: 'load',
       lobbyReady: true,
@@ -206,15 +202,15 @@ it.each([
     emitState(win, { mode: 'menu' })
     emitState(win, state())
     emitState(win, state({ selectedIndex: 0 }))
-    expect(dialog.querySelector('p').textContent).toBe('Les îles')
+    expect(message()).toBe('Les îles')
     now = 2000
     emitState(win, state({ selectedIndex: 0 }))
     expect(recovery.phase).toBe('starting')
-    expect(dialog.querySelector('p').textContent).toBe(scenario.loading)
+    expect(message()).toBe(scenario.loading)
     now = 70000
     recovery.tick()
-    expect(dialog.querySelector('p').textContent).toBe(scenario.timeout)
-    expect(dialog.querySelector('button').textContent).toBe(scenario.reload)
+    expect(message()).toBe(scenario.timeout)
+    expect(choice().textContent).toBe(scenario.reload)
     expect(dialog.open).toBe(true)
     recovery.dismiss()
     expect(win.location.replace).toHaveBeenCalledWith(
@@ -223,7 +219,7 @@ it.each([
   },
 )
 
-it('ignores invalid custom games and returns failures to the menu', () => {
+it('ignores invalid custom games and returns failures to the menu', async () => {
   stubDialog()
   for (const value of [
     '[1,1,36,0,0]',
@@ -245,14 +241,10 @@ it('ignores invalid custom games and returns failures to the menu', () => {
   const { recovery } = installSessionRecovery({ win, doc: document })
   emitState(win, { mode: 'menu' })
   expect(recovery.phase).toBe('done')
-  const closed = [...document.querySelectorAll('dialog.session-recovery')].at(
-    -1,
-  )
+  const closed = allRecoveries().at(-1)
   const escapes = vi.fn()
   document.addEventListener('keydown', escapes)
-  closed.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  )
+  signalKey(closed, 'Escape')
   document.removeEventListener('keydown', escapes)
   expect(escapes).toHaveBeenCalledOnce()
   const failing = fakeWindow('https://game.test/', {
@@ -270,10 +262,9 @@ it('ignores invalid custom games and returns failures to the menu', () => {
   emitState(failing, { mode: 'load', lobbyReady: true })
   expect(installed.recovery.phase).toBe('failed')
   emitState(failing, { mode: 'menu' })
-  const button = [...document.querySelectorAll('dialog.session-recovery')]
-    .at(-1)
-    .querySelector('button')
-  button.click()
+  await player().user.click(
+    within(allRecoveries().at(-1)).getByRole('button', { hidden: true }),
+  )
   expect(installed.recovery.phase).toBe('dismissed')
   expect(failingListener.mock.calls.at(-1)[0].detail).toEqual({
     mode: 'menu',

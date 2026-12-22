@@ -3080,9 +3080,6 @@
     }
   },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 35
-    },
     "testing-library/render-result-naming-convention": {
       "count": 3
     }
@@ -3090,11 +3087,6 @@
   "tests/quality/campaign-views.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 24
-    }
-  },
-  "tests/quality/cave-builder.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
     }
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
@@ -3256,11 +3248,6 @@
       "count": 14
     }
   },
-  "tests/quality/hero-equipment-edges.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 32
-    }
-  },
   "tests/quality/hero-equipment-empty-army.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 10
@@ -3381,11 +3368,6 @@
       "count": 1
     }
   },
-  "tests/quality/hosted-match-create-catalog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
-    }
-  },
   "tests/quality/hosted-match-create-submit.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 21
@@ -3469,11 +3451,6 @@
   "tests/quality/market-loan-bank.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 17
-    }
-  },
-  "tests/quality/marketplace.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
     }
   },
   "tests/quality/mithril-and-boot.dom.test.mjs": {
@@ -3642,11 +3619,6 @@
   "tests/quality/mobile-commander-dialog.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 11
-    }
-  },
-  "tests/quality/mobile-construction.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
     }
   },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
@@ -3824,11 +3796,6 @@
       "count": 7
     }
   },
-  "tests/quality/progression-choices.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
-    }
-  },
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
@@ -3865,11 +3832,6 @@
   "tests/quality/scripts-page-and-policy.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 2
-    }
-  },
-  "tests/quality/session-recovery-install.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
     }
   },
   "tests/quality/session-recovery-state.dom.test.mjs": {
@@ -4034,19 +3996,9 @@
       "count": 11
     }
   },
-  "tests/quality/troop-deployment-panel.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
-    }
-  },
   "tests/quality/troop-management.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 10
-    }
-  },
-  "tests/quality/troop-panels.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
     }
   },
   "tests/quality/ui-battle-losses.dom.test.mjs": {
