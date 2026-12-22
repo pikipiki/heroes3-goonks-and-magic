@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { chromium, webkit } from 'playwright-core'
-import { loadMatrixFixture } from './material-audit.mjs'
-import { installMatrixRoutes } from './material-matrix-routes.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import {
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
 
-const fixtureUrl = 'http://localhost/matrix?mobile=1'
 const viewports = [
   { width: 716, height: 223 },
   { width: 716, height: 279 },
@@ -33,21 +33,14 @@ const mapState = {
   })),
 }
 
-function measureRail() {
-  const box = (node) => node.getBoundingClientRect()
-  const calendar = document.querySelector('.mobile-calendar')
-  const frame = box(calendar)
-  const lines = [...calendar.children]
-    .map(box)
-    .filter((rect) => rect.height > 0)
-  const card = document.querySelector('.hero-movement-item.is-active>button')
-  const parts = [':scope>strong', ':scope>span:not(.hero-magic-status)']
-    .map((selector) => card.querySelector(selector))
-    .concat(card.querySelector('.hero-magic-status'))
-    .map(box)
-  const summary = box(document.querySelector('.hero-movement-summary'))
-  const nav = box(document.querySelector('.mobile-nav'))
-  return { frame, lines, parts, summary, nav }
+async function edges(locator) {
+  const box = await locator.boundingBox()
+  return {
+    left: box.x,
+    top: box.y,
+    right: box.x + box.width,
+    bottom: box.y + box.height,
+  }
 }
 
 function overlaps(first, second) {
@@ -58,48 +51,56 @@ function overlaps(first, second) {
   return width > 1 && height > 1
 }
 
-async function checkViewport(page, viewport) {
-  await page.setViewportSize(viewport)
-  await loadMatrixFixture(page, fixtureUrl, 'fr')
-  await page.evaluate((state) => {
-    dispatchEvent(new CustomEvent('goonk-state', { detail: state }))
-  }, mapState)
-  await page.locator('.hero-movement-item.is-active').waitFor()
-  const rail = await page.evaluate(measureRail)
-  const size = `${viewport.width}x${viewport.height}`
-  for (const line of rail.lines) {
+async function checkCalendar(page, size) {
+  const calendar = page.getByRole('button', { name: /^Jour 1 / })
+  const frame = await edges(calendar)
+  for (const text of ['1J 1S 1M', 'Recrues', '7 j']) {
+    const line = await edges(calendar.getByText(text, { exact: true }))
     assert(
-      line.top >= rail.frame.top + 2 && line.bottom <= rail.frame.bottom - 2,
-      `${size}: the calendar text stays inside its border`,
+      line.top >= frame.top + 2 && line.bottom <= frame.bottom - 2,
+      `${size}: the calendar text stays inside its border ${JSON.stringify({ text, line, frame })}`,
     )
   }
-  const [name, points, magic] = rail.parts
-  assert(!overlaps(name, magic), `${size}: hero name clears the mana`)
-  assert(!overlaps(points, magic), `${size}: movement clears the mana`)
+}
+
+async function checkHero(navigation, size) {
+  const card = navigation.getByRole('button', {
+    name: /^Gardien de Bubu/,
+    pressed: true,
+  })
+  const name = await edges(card.getByText(heroNames[0], { exact: true }))
+  const points = await edges(card.getByText(/^1\s000\s000 M$/))
+  for (const text of ['Magie 970/10', 'Sans grimoire']) {
+    const magic = await edges(card.getByText(text, { exact: true }))
+    assert(!overlaps(name, magic), `${size}: hero name clears ${text}`)
+    assert(!overlaps(points, magic), `${size}: movement clears ${text}`)
+  }
+  const summary = await edges(
+    navigation.getByRole('region', { name: /^Déplacements et magie/ }),
+  )
+  const rail = await edges(navigation)
   assert(
-    rail.nav.right - rail.summary.right <= 6,
+    rail.right - summary.right <= 6,
     `${size}: the hero bar spans the command rail`,
   )
 }
 
-for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch({ headless: true })
-  try {
-    const page = await browser.newPage({ hasTouch: true })
-    const errors = []
-    page.on('pageerror', (error) => errors.push(error.message))
-    await silenceTestAudio(page)
-    await installMatrixRoutes(page, {
-      fixtureUrl,
-      desktop: false,
-      before: false,
-      reference: '',
-      matrixCases: [],
-    })
-    for (const viewport of viewports) await checkViewport(page, viewport)
-    assert.deepEqual(errors, [])
-  } finally {
-    await browser.close()
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    storageState: savedLanguage('fr'),
+  })
+  const bridge = await openEngineBridge(page)
+  const navigation = page.getByRole('navigation', { name: 'Actions du jeu' })
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport)
+    await bridge.replace(mapState)
+    await navigation.getByRole('button', { name: /^Gardien de Bubu/ }).waitFor()
+    await bridge.settle()
+    const size = `${viewport.width}x${viewport.height}`
+    await checkCalendar(page, size)
+    await checkHero(navigation, size)
   }
-}
-console.log('PASS map rail fits short landscapes')
+  assert.deepEqual(bridge.errors, [])
+  console.log('PASS', name, 'map rail fits short landscapes')
+})

@@ -1,44 +1,224 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const kind of ['chromium','webkit'].filter(k=>!process.env.UI_ENGINE||process.env.UI_ENGINE===k))for(const language of ['en','fr'].filter(l=>!process.env.UI_LANGUAGE||process.env.UI_LANGUAGE===l)){
- const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true});const p=await browser.newPage({viewport:{width:430,height:873},hasTouch:true});try{
- await p.route('**/web/**',r=>r.fulfill({path:path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1])}));
- await p.route('**/army-test*',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><html class=goonk-mobile><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><link rel=stylesheet href=/web/progression.css><link rel=stylesheet href=/web/mobile-review.css><link rel=stylesheet href=/web/mobile-refinement.css><link rel=stylesheet href=/web/mobile-followup.css><link rel=stylesheet href=/web/mobile-compact.css><div id=mobile-app data-mode=town data-sheet=army style="position:fixed;inset:0;container-type:size;container-name:goonk-viewport"><main class=mobile-sheet><header class=sheet-head><h2>Organize armies</h2></header><div class=sheet-body></div></main></div><script type=module>
- import{renderArmyPanel}from'/web/army-panel.mjs';import{createArmyUpgrades}from'/web/army-upgrades.mjs';import{setLanguage}from'/web/i18n.mjs';const root=document.querySelector('#mobile-app');window.calls=[];window.ui=createArmyUpgrades({root,command:(...a)=>calls.push(a)});window.state={mode:'town',turn:true,resources:[0,0,0,0,0,0,9999999]};ui.update(state);renderArmyPanel({body:document.querySelector('.sheet-body'),armies:[{id:1,name:'Garrison',slots:[{id:1,name:'Base',count:5}]},{id:2,name:'Hero',slots:[{id:1,name:'Base',count:5}]}],showVisitorPlaceholder:true,onBack:()=>{},onTransferAll:()=>{},onUpgradeAll:id=>ui.show(id)});const params=new URLSearchParams(location.search);if(params.get('reason')){setLanguage(params.get('language'));window.state.armyUpgradeQuote={armyId:1,hash:60,status:'ready',units:[],cost:[],unavailableReason:params.get('reason')};ui.show(1);ui.update(window.state);}window.ready=true;</script>`}));
- p.on('pageerror',e=>console.error('PAGE',e.message));p.on('crash',()=>console.error('RENDERER CRASH'));
- await p.addInitScript(language=>localStorage.setItem('heroes-goonk.language',language),language);await p.goto('http://127.0.0.1:8782/army-test');await p.waitForFunction(()=>window.ready);
- assert.equal(await p.locator('.army-grid').first().locator('.army-upgrade-all').count(),1);assert.equal(await p.locator('.army-grid').nth(1).locator('.army-upgrade-all').count(),1);
- for(const size of [{width:360,height:659},{width:716,height:279},{width:430,height:873}]){
-  await p.setViewportSize(size);
-  for(const regionName of [language==='fr'?'Garnison':'Garrison','Hero']){
-   const region=p.getByRole('region',{name:regionName}),box=await region.boundingBox(),slots=[];
-   for(let index=1;index<=7;index++)slots.push(await region.getByRole('button',{name:new RegExp(`^${regionName}, (slot|emplacement) ${index} :`)}).boundingBox());
-   const upgrade=await region.getByRole('button',{name:language==='fr'?'Tout améliorer':'Upgrade all'}).boundingBox();
-   const last=slots.at(-1),message=JSON.stringify({size,regionName,box,slots,upgrade});
-   assert(slots.every(slot=>slot.y>=box.y-1&&slot.y+slot.height<=box.y+box.height+1),message);
-   for(const key of ['y','width','height'])assert(Math.abs(upgrade[key]-last[key])<=1,key+' '+message);
-   assert(upgrade.x>=last.x+last.width,message);
-  }
-  await p.screenshot({path:`/tmp/army-button-255-${kind}-${language}-${size.width}.png`});
- }
- await p.setViewportSize({width:430,height:873});
- await p.locator('.army-upgrade-all').first().click();assert.deepEqual(await p.evaluate(()=>calls),[[121,1]]);assert(await p.locator('[data-army-upgrade-confirm]').isDisabled());
- await p.evaluate(()=>{state.armyUpgradeQuote={armyId:1,hash:51,status:'ready',units:[{fromName:'Base',name:'Final',count:5}],cost:[0,0,0,0,0,0,300]};ui.update(state);});
- assert.equal((await p.locator('.army-upgrade-unit').innerText()).trim(),'Base × 5\n→ Final × 5');await p.locator('[data-army-upgrade-cancel]').click();assert.deepEqual(await p.evaluate(()=>calls),[[121,1]],'Cancel spends nothing');assert(!await p.locator('.mobile-sheet').evaluate(n=>n.inert));
- await p.locator('.army-upgrade-all').first().click();await p.evaluate(()=>ui.update(state));await p.locator('[data-army-upgrade-confirm]').click();assert.deepEqual((await p.evaluate(()=>calls)).at(-1),[122,1,51]);
- await p.evaluate(()=>{state.armyUpgradeQuote={...state.armyUpgradeQuote,hash:52,status:'changed',cost:[0,0,0,0,0,0,400]};ui.update(state);});assert(await p.locator('.army-upgrades-page [role=status]').innerText().then(t=>/changed|changé/.test(t)));assert(!await p.locator('[data-army-upgrade-confirm]').isDisabled());
- for(const size of [{width:360,height:640},{width:716,height:335},{width:430,height:873}]){await p.setViewportSize(size);await p.waitForTimeout(100);await p.screenshot({path:`/tmp/goonk242-upgrade-${kind}-${size.width}.png`});for(const selector of ['[data-army-upgrade-confirm]','[data-army-upgrade-cancel]']){const r=await p.locator(selector).boundingBox();assert(r.x>=0&&r.y>=0&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1,selector+JSON.stringify(r));}}
- await p.evaluate(()=>{state.resources[6]=399;ui.update(state);});assert(await p.locator('[data-army-upgrade-confirm]').isDisabled());await p.locator('[data-army-upgrade-cancel]').click();
- for(const language of ['en','fr'])for(const reason of ['noTown','wrongTown','requiredBuilding','noEvolution']){
-  await p.goto(new URL('?language='+language+'&reason='+reason,p.url()).href);
-  const closeName=language==='fr'?'Fermer':'Close';
-  await p.getByRole('button',{name:closeName}).waitFor();
-  const text=await p.getByRole('dialog').getByRole('status').innerText();
-  assert.match(text,language==='fr'?/château|évolution/:/town|evolution/);
-  assert.equal(await p.getByRole('button',{name:/Confirm upgrades|Confirmer les améliorations/}).count(),0);
-  const close=p.getByRole('button',{name:closeName});
-  for(const size of [{width:360,height:659},{width:716,height:279}]){await p.setViewportSize(size);const r=await close.boundingBox();assert(r.x>=0&&r.y>=0&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1,'Error Return stays visible');}
-  await close.click();
- }
- console.log('PASS',kind,language,'bulk controls, cancellation, stale quote, affordability and portrait/landscape');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const styles = [
+  'mobile',
+  'h3-theme',
+  'mobile-upgrade',
+  'progression',
+  'mobile-review',
+  'mobile-refinement',
+  'mobile-followup',
+  'mobile-compact',
+].map((name) => name + '.css')
+const markup = `<style>#mobile-app{position:fixed;inset:0;container-type:size;container-name:goonk-viewport}</style><div id="mobile-app" data-mode="town" data-sheet="army"><main class="mobile-sheet"><header class="sheet-head"><h2>Organize armies</h2></header><div class="sheet-body"></div></main></div>
+<script type="module">
+import"/web/i18n.mjs";import{renderArmyPanel}from"/web/army-panel.mjs";import{createArmyUpgrades}from"/web/army-upgrades.mjs";
+document.documentElement.classList.add("goonk-mobile");
+const root=document.querySelector("#mobile-app"),slots=[{id:1,name:"Base",count:5}];
+const upgrades=createArmyUpgrades({root,command:(...args)=>reportEngineCall("command",args)});
+renderArmyPanel({body:root.querySelector(".sheet-body"),armies:[{id:1,name:"Garrison",slots},{id:2,name:"Hero",slots}],showVisitorPlaceholder:true,onBack(){},onTransferAll(){},onUpgradeAll:id=>upgrades.show(id)});
+addEventListener("goonk-state",event=>upgrades.update(event.detail));
+</script>`
+const words = {
+  fr: {
+    garrison: 'Garnison',
+    all: 'Tout améliorer',
+    confirm: /^Confirmer/,
+    cancel: /^(Annuler|Fermer)/,
+    close: 'Fermer',
+    changed: /changé/,
+    reason: /château|évolution/,
+  },
+  en: {
+    garrison: 'Garrison',
+    all: 'Upgrade all',
+    confirm: /^Confirm/,
+    cancel: /^(Cancel|Close)/,
+    close: 'Close',
+    changed: /changed/,
+    reason: /town|evolution/,
+  },
 }
+const controlSizes = [
+  { width: 360, height: 659 },
+  { width: 716, height: 279 },
+  { width: 430, height: 873 },
+]
+const quoteSizes = [
+  { width: 360, height: 640 },
+  { width: 716, height: 335 },
+  { width: 430, height: 873 },
+]
+const cost = (gold) => [0, 0, 0, 0, 0, 0, gold]
+const town = (armyUpgradeQuote, gold = 9999999) => ({
+  mode: 'town',
+  turn: true,
+  resources: cost(gold),
+  armyUpgradeQuote,
+})
+const ready = {
+  armyId: 1,
+  hash: 51,
+  status: 'ready',
+  units: [{ fromName: 'Base', name: 'Final', count: 5 }],
+  cost: cost(300),
+}
+const changed = { ...ready, hash: 52, status: 'changed', cost: cost(400) }
+
+async function checkControls(page, text, picture) {
+  for (const size of controlSizes) {
+    await page.setViewportSize(size)
+    for (const army of [text.garrison, 'Hero']) {
+      const region = page.getByRole('region', { name: army })
+      const frame = await region.boundingBox()
+      const slot = (index) =>
+        region.getByRole('button', {
+          name: new RegExp(`^${army}, (slot|emplacement) ${index} :`),
+        })
+      const upgrade = region.getByRole('button', { name: text.all })
+      assert.equal(await upgrade.count(), 1)
+      const boxes = []
+      for (let index = 1; index <= 7; index += 1)
+        boxes.push(await slot(index).boundingBox())
+      const button = await upgrade.boundingBox()
+      const last = boxes.at(-1)
+      const message = JSON.stringify({ size, army, frame, boxes, button })
+      assert(
+        boxes.every(
+          (box) =>
+            box.y >= frame.y - 1 &&
+            box.y + box.height <= frame.y + frame.height + 1,
+        ),
+        message,
+      )
+      for (const key of ['y', 'width', 'height'])
+        assert(Math.abs(button[key] - last[key]) <= 1, `${key} ${message}`)
+      assert(button.x >= last.x + last.width, message)
+    }
+    await page.screenshot({
+      path: `/tmp/army-button-255-${picture}-${size.width}.png`,
+    })
+  }
+}
+
+async function checkQuotes({ page, bridge, text, picture }) {
+  const dialog = page.getByRole('dialog', { name: text.all })
+  const confirm = dialog.getByRole('button', { name: text.confirm })
+  const cancel = dialog.getByRole('button', { name: text.cancel }).last()
+  const open = page
+    .getByRole('region', { name: text.garrison })
+    .getByRole('button', { name: text.all })
+  await open.click()
+  await bridge.lastCommand([121, 1])
+  assert.equal(bridge.commands().length, 1)
+  assert(await confirm.isDisabled())
+  await bridge.replace(town(ready))
+  await dialog.getByText('Base × 5').waitFor()
+  await dialog.getByText('→ Final × 5').waitFor()
+  assert(await confirm.isEnabled())
+  await cancel.click()
+  await dialog.waitFor({ state: 'hidden' })
+  await bridge.settle()
+  assert.equal(bridge.commands().length, 1, 'Cancel spends nothing')
+  assert.equal(await page.getByRole('dialog').getAttribute('inert'), null)
+  await open.click()
+  await bridge.replace(town(ready))
+  await confirm.click()
+  await bridge.lastCommand([122, 1, 51])
+  await bridge.replace(town(changed))
+  await dialog.getByRole('status').filter({ hasText: text.changed }).waitFor()
+  assert(await confirm.isEnabled())
+  for (const size of quoteSizes) {
+    await page.setViewportSize(size)
+    await bridge.settle()
+    await page.screenshot({
+      path: `/tmp/goonk242-upgrade-${picture}-${size.width}.png`,
+    })
+    for (const control of [confirm, cancel])
+      assertInside(
+        await control.boundingBox(),
+        { x: 0, y: 0, ...size },
+        'Upgrade actions stay visible',
+      )
+  }
+  await bridge.replace(town(changed, 399))
+  assert(
+    await confirm.isDisabled(),
+    'An unaffordable upgrade cannot be confirmed',
+  )
+  await cancel.click()
+  await dialog.waitFor({ state: 'hidden' })
+}
+
+async function checkRefusal({ page, bridge, text }, unavailableReason) {
+  const dialog = page.getByRole('dialog', { name: text.all })
+  await page
+    .getByRole('region', { name: text.garrison })
+    .getByRole('button', { name: text.all })
+    .click()
+  await bridge.replace(
+    town({
+      armyId: 1,
+      hash: 60,
+      status: 'ready',
+      units: [],
+      cost: [],
+      unavailableReason,
+    }),
+  )
+  assert.match(await dialog.getByRole('status').innerText(), text.reason)
+  assert.equal(
+    await dialog.getByRole('button', { name: text.confirm }).count(),
+    0,
+  )
+  const close = dialog.getByRole('button', { name: text.close, exact: true })
+  assert.equal(await close.count(), 1)
+  for (const size of controlSizes.slice(0, 2)) {
+    await page.setViewportSize(size)
+    assertInside(
+      await close.boundingBox(),
+      { x: 0, y: 0, ...size },
+      'Error Return stays visible',
+    )
+  }
+  await close.click()
+  await dialog.waitFor({ state: 'hidden' })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const language of ['en', 'fr']) {
+    const context = await browser.newContext({
+      viewport: controlSizes[2],
+      hasTouch: true,
+      storageState: savedLanguage(language),
+    })
+    const page = await context.newPage()
+    const bridge = await openEngineBridge(page, { styles, modules: [], markup })
+    const text = words[language]
+    const journey = { page, bridge, text, picture: `${name}-${language}` }
+    await bridge.replace(town())
+    await checkControls(page, text, journey.picture)
+    await checkQuotes(journey)
+    for (const reason of [
+      'noTown',
+      'wrongTown',
+      'requiredBuilding',
+      'noEvolution',
+    ])
+      await checkRefusal(journey, reason)
+    assert.deepEqual(bridge.errors, [])
+    await context.close()
+    console.log(
+      'PASS',
+      name,
+      language,
+      'bulk controls, cancellation, stale quote, affordability and portrait/landscape',
+    )
+  }
+})

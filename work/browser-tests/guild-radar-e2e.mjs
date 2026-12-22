@@ -92,9 +92,9 @@ const limitedTo = (known) =>
   guild({
     players: [{ color: 0 }, { color: 1 }],
     rows: [
+      { label: 'Towns', ranks: { 0: 1 } },
       { label: 'Gold', ranks: { 0: 1 } },
       { label: 'Heroes', ranks: { 0: 2 } },
-      { label: 'Towns', ranks: { 0: 1 } },
     ].map((row, index) =>
       index < known ? { ...row, ranks: { ...row.ranks, 1: 2 } } : row,
     ),

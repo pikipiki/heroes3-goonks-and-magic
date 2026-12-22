@@ -2921,6 +2921,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/campaign-dialog-fixture.mjs": {
+    "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-media-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:15 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3459,6 +3464,11 @@
   },
   "work/browser-tests/tavern-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/touch-gestures.mjs": {
+    "evidence": "work/browser-tests/campaign-catalogue-layout-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "05d13a1fa7aa033c48b5ae28c54963e99c55fd8c",
+  "sourceCommit": "a30919e9284eeb5dbb3d929955e48cab29800193",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 2200,
-    "comments": 1455,
-    "commentLines": 1670,
-    "fullCommentOnlyLines": 1646,
-    "mixedLines": 24,
+    "comments": 1450,
+    "commentLines": 1665,
+    "fullCommentOnlyLines": 1642,
+    "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1646
+    "narrativeCandidateLines": 1642
   },
   "areas": {
     "docs": {
@@ -54,9 +54,9 @@
     },
     "work/browser-tests": {
       "files": 852,
-      "comments": 484,
-      "fullCommentOnlyLines": 513,
-      "narrativeCandidateLines": 513
+      "comments": 479,
+      "fullCommentOnlyLines": 509,
+      "narrativeCandidateLines": 509
     }
   },
   "files": {
@@ -1982,9 +1982,6 @@
       "7ae79d2d40a01584e2ec6c8251616c822147478f6e7b9e52d9e96dbdafa0091c": 1,
       "99f810654766deddda79493b612ff0abe04f47664e93475650d276129bb6f5a0": 1
     },
-    "work/browser-tests/campaign-catalogue-layout-e2e.mjs": {
-      "cc8e08c8d9fdceeed7f93911ab4bde8780d57bdc70f5a35a9b94b2ead39994e2": 1
-    },
     "work/browser-tests/cave185-private-overlay.mjs": {
       "afc756a67d86244ae60540f0c61654d160f9a0c3d9c78da14785a04d8694cad8": 1,
       "4791463f0918b60e9b67a0cc0b92d34c5c945a907d0217d1ce70d1eabb9888fa": 1
@@ -2720,11 +2717,6 @@
     "work/browser-tests/wog-campaign-deployment-native-e2e.mjs": {
       "0220cca4dbbce9997ce736374ad1ec7e9d5622d211de5d53219bc83e23e75728": 1
     },
-    "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs": {
-      "b2c493b07fae0dbc5b1c57903b0ecb46359722e4cb6ca880cae7c4c6112e92f7": 1,
-      "62f1b58530b11283e26381094e1ad2e867f66a14ad16fd175979a953db3691f7": 1,
-      "26c89303504ac63d7dd28837fca9c451102d36652aec466491a75cf08ee8b041": 1
-    },
     "work/browser-tests/wog-campaign-dialog-native-e2e.mjs": {
       "bce15eecb0e5b2f2b9c5f89c5f368ed7bd8a737a95d5a66aa7842a21f0d77fe1": 1,
       "31f4e57af3dbfe3560d30df32cea1f5c5e11b104493f37ee9f8912ff7312f79f": 1
@@ -2949,9 +2941,6 @@
     },
     "work/browser-tests/wog-mithril-native-e2e.mjs": {
       "56b49765b036a052820e1335d5e91b2db86aaeb1aa1dbc0c044746c29addc472": 1
-    },
-    "work/browser-tests/wog-options-stability-e2e.mjs": {
-      "4957bdd313f1f07f75e23632452bf3a854a4db28dd330dfb5a9c0fab2d09483e": 1
     },
     "work/browser-tests/wog-options169-native-e2e.mjs": {
       "d40cc716c2ec133978f876402ccc9fd76a3b7b356655066b94b656fa8ab4ddc1": 1

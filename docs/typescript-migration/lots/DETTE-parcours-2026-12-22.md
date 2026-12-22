@@ -25,6 +25,18 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 | `select-upward` | 3 / 0 / 2 | vert |
 | `spell-eligibility` | 3 / 0 / 0 | vert |
 | `spell-reuse-transition` | 12 / 0 / 14 | vert |
+| `commander-tree-layout` | 13 / 1 / 21 | vert |
+| `wog-options-layout` | 13 / 2 / 15 | vert |
+| `commander-selector` | 9 / 0 / 9 | vert |
+| `hero-spellbook` | 17 / 1 / 9 | vert |
+| `wog-campaign-form-layout` | 15 / 3 / 6 | vert |
+| `wog-campaign-dialog-layout` | 11 / 5 / 3 | vert |
+| `wog-options-stability` | 9 / 3 / 4 | vert |
+| `campaign-catalogue-layout` | 6 / 1 / 3 | vert |
+| `mithril-minimap-overflow` | 10 / 0 / 8 | vert |
+| `map-rail-fit` | 3 / 0 / 1 | vert |
+| `army-upgrades-ui` | 8 / 1 / 15 | vert |
+| `scenario-previews` | 3 / 0 / 8 | vert |
 
 ## Frontière du moteur simulé
 
@@ -44,10 +56,18 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 - Cartes de l’armée : bloc de statistiques de même hauteur dans les sept cartes et d’au plus 76 px. L’égalité stricte à 76 px n’est plus vérifiée, car le conteneur n’a pas de rôle.
 - `modal-boundary` n’accepte plus la variable `MODAL_BOUNDARY_BASELINE`. `MODAL_BOUNDARY_SOURCE` et `REVIEW_OUTPUT` restent.
 
+- Défilement au doigt : vrai geste tactile dans Chromium, molette dans WebKit, puis position du texte mesurée.
+- `commander-selector` : la description change à l’image quand on la fait défiler, au lieu de comparer `scrollHeight` et `clientHeight`. La colonne se mesure par ses textes et son illustration. La largeur des attributs est l’écart entre deux libellés voisins, avec le même seuil de 50 px.
+- `hero-spellbook` : un nom occupe au plus une ligne par mot, comparé au sort « Haste » ajouté à la page de test. Une coupure dans un nom de deux mots qui tient encore sur deux lignes ne serait pas vue, mais « Resurrection » couvre le mot seul.
+- `hero-spellbook` : la stabilité porte sur la puissance et chaque bouton actif du livre, au lieu de tout nœud retiré.
+- `map-rail-fit` : les vraies feuilles livrées remplacent le montage de la matrice. Les trois textes du calendrier sont mesurés un par un.
+- `wog-options-stability` : la position est lue sur quatre images après chaque état, au lieu d’un relevé continu. Un saut d’une seule image peut échapper.
+- `scenario-previews` : la source de l’image est décodée par `sharp` pour lire ses 128 px, puis l’image affichée doit être peinte.
+- `army-upgrades-ui` : les refus passent par un nouvel état du moteur, sans recharger la page.
 
 ## Contrôles exécutés
 
-Sur le serveur Linux, avec Chromium et WebKit : trois passages verts de suite par parcours. `guild-radar` a été renforcé après sa série : deux passages verts dans sa dernière version, le troisième est en cours.
+Sur le serveur Linux, avec Chromium et WebKit : trois passages verts de suite par parcours, dans leur dernière version. La première série de `wog-options-stability` a échoué trois fois : le test lisait la référence du bouton trop tôt après la confirmation. Il attend maintenant la fin des quatre images, puis passe trois fois.
 
 Un défaut volontaire dans une copie du jeu fait échouer chaque parcours suivant :
 
@@ -64,13 +84,26 @@ Un défaut volontaire dans une copie du jeu fait échouer chaque parcours suivan
 | `select-upward` | hauteur de menu sans limite |
 | `header-close-control` | marqueur posé sur tous les boutons |
 | `slider-empty-range` | maximum forcé à 100 |
-| `guild-radar` | commande de fermeture changée |
+| `guild-radar` | commande de fermeture changée ; radar tracé dès un classement |
 | `guild-rankings-layout` | tableau large de 1 200 px |
 | `hero-commander-access` | commande 85 envoyée deux fois |
 | `hero-army-card-alignment` | alignement du bas retiré |
 | `map-exchange-overflow` | compactage des actions désactivé |
+| `recruitment-locale` | libellé « Tout recruter » changé |
+| `wog-campaign-dialog-layout` | délai de fermeture du dialogue retiré |
+| `wog-campaign-form-layout` | protection du clavier retirée |
+| `campaign-catalogue-layout` | commande 53 au lieu de 52 |
+| `wog-options-layout` | choix laissés actifs pendant l’attente |
+| `wog-options-stability` | message d’attente long |
+| `commander-tree-layout` | état sans composant MUI |
+| `commander-selector` | description non défilable |
+| `mithril-minimap-overflow` | déplacement vers « Plus » retiré |
+| `map-rail-fit` | magie placée dans la colonne du nom |
+| `hero-spellbook` | noms coupés dans une colonne de quatre cadratins |
+| `army-upgrades-ui` | commande 120 au lieu de 121 |
+| `scenario-previews` | image d’aperçu non posée |
 
-Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert. Contre-épreuves en cours : seuil du radar et libellé de `recruitment-locale`.
+Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert.
 
 ## Défauts possibles du jeu
 
@@ -78,8 +111,17 @@ Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `
 - En français, des noms de cartes sont traduits mot à mot, par exemple « Falasia - A Very Long Complete Carte Nom ».
 - L’écran de chargement affiche « Enregistré game » et la carte « Choisir un scénario » alors qu’une sauvegarde est prête.
 
+## Laissés tels quels
+
+- `battle-losses`, `battle-spell-estimates`, `storage-progress`, `opfs-bridge`, `libopfs-bridge`, `i18n-singleton`, `offline-install-retry` : contrats techniques de modules ou de stockage, sans action d’utilisateur équivalente.
+- `mobile-navigation-rotation` et `ios-standalone-body-clip` : ils simulent la fenêtre visible d’iOS dans la page.
+- `hero-transition` et `map-town-transition` : ils mesurent chaque image affichée.
+- `goonk-hero-portraits` : il lit les pixels du canvas et une version Git de référence.
+- `weekly-context-rail` : il clique sur un bouton déjà détaché, ce qu’un utilisateur ne peut pas faire.
+- `wog-options-components` : il compare deux versions Git de l’écran.
+
 ## Reprise
 
-- Fait : les 17 parcours du tableau.
-- En cours : `wog-campaign-dialog-layout`, `wog-campaign-form-layout`, `campaign-catalogue-layout`, `wog-options-layout`, `wog-options-stability`, `commander-tree-layout`, réécrits hors du commit et en cours de contrôle.
-- Prochaine commande : `node tests/quality/lint.mjs --prune-suppressions` après retour de ces six fichiers.
+- Fait : les 29 parcours du tableau.
+- En cours : aucun.
+- Prochaine commande : choisir un parcours encore en dette, relever son état avec `node work/browser-tests/<parcours>-e2e.mjs`.

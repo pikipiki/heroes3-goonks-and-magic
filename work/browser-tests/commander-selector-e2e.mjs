@@ -1,18 +1,286 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';import{silenceTestAudio}from'./silent-audio.mjs';
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({hasTouch:true,serviceWorkers:'block'}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort()});await page.route('**/opfs-worker.js',r=>r.fulfill({contentType:'text/javascript',body:'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};'}));
- await page.route('**/commander-select?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(["command",...a])},_vcmiMobilePointer(...a){calls.push(["pointer",...a])}};</script><script type=module src=/web/mobile.mjs></script>'}));
- for(const language of['fr','en'])for(const size of[{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:716,height:279},{width:844,height:390}])for(const kind of['commander','commander-level-up']){
-  await page.setViewportSize(size);await page.goto('http://localhost/commander-select?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(async({language,kind})=>{(await import('/web/i18n.mjs')).setLanguage(language);const labels=language==='fr'?['Attaque','Défense','Points de vie','Dégâts','Vitesse','Magie']:['Attack','Defense','Health','Damage','Speed','Magic'];window.model={resources:[99999,99999,99999,99999,99999,99999,99999999,99999],mode:'dialog',dialogKind:kind,turn:true,windowToken:5,rect:{x:0,y:0,w:800,h:600},dialogPresentation:{title:'Commander',unit:{name:'Succube',speed:4,attack:6,defense:6,damageMin:45,damageMax:90,health:40},choices:labels.map((label,i)=>({skillId:i,label,description:label+'\n'+('Description native complète. '.repeat(45)),inspectable:kind==='commander',selectable:kind==='commander-level-up',selected:kind==='commander-level-up'&&i===0,rect:{x:100+i*40,y:200,w:32,h:32}})),commanderTree:{masterRank:4,maxRank:5,skills:labels.map((name,id)=>({id,name,rank:1})),abilities:[]}}};window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(model)}));send();},{language,kind});
-  const paper=page.locator('.dialog-presentation[data-commander-picker=true]'),combo=paper.locator('.commander-choice-field [role=combobox]');await combo.waitFor();assert.equal(await paper.locator('.dialog-choice:visible').count(),0,'Six buttons are replaced by one MUI Select');assert.equal(await combo.locator('img').count(),1);assert.equal(await paper.locator('.commander-facts img').count(),0,'Shared creature attributes have no icons');assert.equal(await paper.locator('.commander-facts[data-ui-creature-stats] abbr:visible').count(),4,'Four compact readable creature labels');
-  const geometry=await paper.evaluate(n=>{const box=s=>n.querySelector(s).getBoundingClientRect().toJSON();const desc=n.querySelector('.dialog-choice-description');return {paper:n.getBoundingClientRect().toJSON(),preview:box('.commander-preview'),summary:box('.commander-summary'),header:box('.ui-screen-header'),chrome:n.querySelector('.ui-modal-rail-chrome')?.getBoundingClientRect().toJSON(),desc:box('.dialog-choice-description'),select:box('.commander-choice-field'),facts:[...n.querySelectorAll('.commander-facts>div')].map(n=>n.getBoundingClientRect().toJSON()),scroll:desc.scrollHeight,ch:desc.clientHeight}});assert(geometry.preview.width>64&&geometry.preview.height>=64,JSON.stringify(geometry));assert(geometry.desc.height>60&&geometry.scroll>geometry.ch,'Long native description keeps a bounded scrolling region '+JSON.stringify(geometry));assert(geometry.facts.every(r=>r.width>50&&r.height>=30));if(size.width>size.height){assert(geometry.chrome&&geometry.header.y>=geometry.chrome.bottom,'Commander title follows the resource bar '+JSON.stringify(geometry));assert(geometry.chrome.x>=geometry.desc.right-1,'Resource bar shares the command rail width '+JSON.stringify(geometry));assert(geometry.header.bottom<=geometry.select.y+1,'Title does not overlap the selector '+JSON.stringify(geometry));assert(geometry.preview.right<=geometry.desc.x+1&&geometry.desc.right<=geometry.select.x+1,'Artwork, description and compact controls have separate columns '+JSON.stringify(geometry));assert(geometry.summary.width<geometry.select.width&&geometry.desc.width>=geometry.summary.width,'Narrow art gives the command rail more width without crowding the description '+JSON.stringify(geometry));assert(Math.abs(geometry.desc.y-geometry.summary.y)<1&&Math.abs(geometry.desc.bottom-geometry.summary.bottom)<1,'Description uses the full content height '+JSON.stringify(geometry));}
-  await page.evaluate(()=>calls=[]);await combo.click();assert.equal(await page.getByRole('option').locator('img').count(),6);await page.getByRole('option',{name:language==='fr'?'Vitesse':'Speed',exact:true}).click();
-  if(kind==='commander'){await page.waitForFunction(()=>document.querySelector('.dialog-choice-description')?.textContent.startsWith(document.documentElement.lang==='fr'?'Vitesse':'Speed'));assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='pointer').length),0,'Inspection never submits a level-up choice');}else{assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='pointer').length),1,'Exactly one native selection');await page.evaluate(()=>{model.dialogPresentation.choices.forEach((c,i)=>c.selected=i===4);send()});await page.waitForFunction(()=>document.querySelector('[data-commander-choice]')?.value==='4');}
-  if(language==='fr'&&kind==='commander')await page.screenshot({path:`/tmp/commander-selector-${name}-${size.width}.png`});
-  if(size.width>size.height){await page.locator('[data-commander-tree]').click();const tree=page.locator('.dialog-presentation[data-tree=true]');await tree.waitFor();const rail=await tree.evaluate(n=>({header:n.querySelector('.ui-screen-header').getBoundingClientRect().toJSON(),resources:n.querySelector('.ui-modal-rail-chrome').getBoundingClientRect().toJSON(),dock:n.querySelector('.ui-action-dock').getBoundingClientRect().toJSON(),buttons:[...n.querySelectorAll('.ui-action-dock>button')].map(e=>e.getBoundingClientRect().toJSON()).filter(r=>r.height>0)}));assert(rail.header.y>=rail.resources.bottom&&rail.dock.y>=rail.header.bottom,'Specialization title and resources have distinct rows '+JSON.stringify(rail));assert(rail.buttons.every(r=>r.height>=48&&r.bottom<=size.height+1),'Tree actions stay fully reachable below the shared resource bar '+JSON.stringify(rail));}
- }
- assert.deepEqual(errors,[]);console.log('PASS',name,'one icon Select, shared text-only creature statistics, readable animation and long description, native choice semantics, FR/EN portrait/landscape');
- }finally{await browser.close()}
+import assert from 'node:assert/strict'
+import {
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const words = {
+  fr: {
+    skills: ['Attaque', 'Défense', 'Vie', 'Dégâts', 'Vitesse', 'Magie'],
+    tree: /^Arbre/,
+    close: 'Fermer',
+    resources: 'Ressources disponibles',
+  },
+  en: {
+    skills: ['Attack', 'Defense', 'Health', 'Damage', 'Speed', 'Magic'],
+    tree: 'Specialization tree',
+    close: 'Close',
+    resources: 'Available resources',
+  },
 }
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 568, height: 320 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+]
+const speed = 4
+
+function commander(dialogKind, labels, chosen = 0) {
+  const levelUp = dialogKind === 'commander-level-up'
+  const choices = labels.map((label, index) => ({
+    skillId: index,
+    label,
+    description: `${label}\n${'Description native complète. '.repeat(45)}`,
+    inspectable: !levelUp,
+    selectable: levelUp,
+    selected: levelUp && index === chosen,
+    rect: { x: 100 + index * 40, y: 200, w: 32, h: 32 },
+  }))
+  return {
+    mode: 'dialog',
+    dialogKind,
+    turn: true,
+    windowToken: 5,
+    rect: { x: 0, y: 0, w: 800, h: 600 },
+    resources: [99999, 99999, 99999, 99999, 99999, 99999, 99999999, 99999],
+    dialogPresentation: {
+      title: 'Commander',
+      unit: {
+        name: 'Succube',
+        speed: 4,
+        attack: 6,
+        defense: 6,
+        damageMin: 45,
+        damageMax: 90,
+        health: 40,
+      },
+      choices,
+      commanderTree: {
+        masterRank: 4,
+        maxRank: 5,
+        skills: labels.map((name, index) => ({ id: index, name, rank: 1 })),
+        abilities: [],
+      },
+    },
+  }
+}
+
+function createParts(page, text) {
+  const dialog = page.getByRole('dialog')
+  return {
+    dialog,
+    title: dialog.getByRole('heading', { level: 2 }),
+    preview: dialog.getByLabel('Succube', { exact: true }),
+    unit: dialog.getByRole('heading', { level: 3 }),
+    terms: dialog.getByRole('term'),
+    values: dialog.getByRole('definition'),
+    description: dialog.getByText(/Description native/),
+    combo: dialog.getByRole('combobox'),
+    tree: dialog.getByRole('button', { name: text.tree }),
+    menu: dialog.getByRole('button', { name: 'Menu', exact: true }),
+    resources: dialog.getByRole('list', { name: text.resources }),
+  }
+}
+
+const icons = (locator) => locator.getByAltText('', { exact: true })
+const edges = async (locator) => {
+  const box = await locator.boundingBox()
+  return { ...box, right: box.x + box.width, bottom: box.y + box.height }
+}
+
+async function checkContent(
+  { dialog, combo, terms, values, preview, description },
+  text,
+  detail,
+) {
+  await combo.waitFor()
+  for (const name of text.skills)
+    assert.equal(
+      await dialog.getByRole('button', { name }).count(),
+      0,
+      'Six buttons are replaced by one MUI Select',
+    )
+  assert.equal(await combo.count(), 1)
+  assert.equal(await icons(combo).count(), 1)
+  assert.equal(await terms.count(), 4, 'Four compact readable creature labels')
+  assert.equal(
+    await icons(terms).count(),
+    0,
+    'Shared creature attributes have no icons',
+  )
+  assert.equal(
+    await icons(values).count(),
+    0,
+    'Shared creature values have no icons',
+  )
+  const art = await edges(preview)
+  assert(
+    art.width > 64 && art.height >= 64,
+    'Readable animation ' + detail + JSON.stringify(art),
+  )
+  let previous = null
+  for (const [index, term] of (await terms.all()).entries()) {
+    const label = await edges(term)
+    const value = await edges(values.nth(index))
+    assert(value.bottom - label.y >= 24, 'Readable attribute height ' + detail)
+    if (previous?.y === label.y)
+      assert(label.x - previous.x > 50, 'Readable attribute width ' + detail)
+    else if (previous)
+      assert(label.y - previous.y >= 30, 'Readable attribute row ' + detail)
+    previous = label
+  }
+  assert(
+    (await edges(description)).height > 60,
+    'The description keeps a readable region ' + detail,
+  )
+}
+
+async function checkScroll(page, description, detail) {
+  const before = await description.screenshot()
+  await description.hover()
+  await page.mouse.wheel(0, 200)
+  await eventually(
+    () => description.screenshot(),
+    (after) => !after.equals(before),
+    'Long native description scrolls inside its bounded region ' + detail,
+  )
+  await page.mouse.wheel(0, -400)
+}
+
+async function railBottom({ menu, resources }) {
+  const boxes = await Promise.all([menu, resources].map(edges))
+  return {
+    x: Math.min(...boxes.map((box) => box.x)),
+    bottom: Math.max(...boxes.map((box) => box.bottom)),
+  }
+}
+
+async function checkColumns(parts, detail) {
+  const names = ['title', 'preview', 'unit', 'description', 'combo']
+  const boxes = Object.fromEntries(
+    await Promise.all(
+      names.map(async (name) => [name, await edges(parts[name])]),
+    ),
+  )
+  const { title, preview, unit, description, combo } = boxes
+  const chrome = await railBottom(parts)
+  const facts = await edges(parts.values.last())
+  const message = (reason) =>
+    `${reason} ${detail}${JSON.stringify({ ...boxes, chrome, facts })}`
+  assert(
+    title.y >= chrome.bottom,
+    message('Commander title follows the resource bar'),
+  )
+  assert(
+    chrome.x >= description.right - 1,
+    message('Resource bar shares the command rail width'),
+  )
+  assert(
+    title.bottom <= combo.y + 1,
+    message('Title does not overlap the selector'),
+  )
+  assert(
+    preview.right <= description.x + 1 && description.right <= combo.x + 1,
+    message('Artwork, description and compact controls have separate columns'),
+  )
+  assert(
+    preview.width < combo.width && description.width >= preview.width,
+    message(
+      'Narrow art gives the command rail more width without crowding the description',
+    ),
+  )
+  assert(
+    Math.abs(description.y - unit.y) < 1 &&
+      Math.abs(description.bottom - facts.bottom) < 1,
+    message('Description uses the full content height'),
+  )
+}
+
+async function chooseSpeed({ page, bridge, parts, text, kind }) {
+  const { combo, description } = parts
+  const label = text.skills[speed]
+  await bridge.clear()
+  await combo.click()
+  assert.equal(await icons(page.getByRole('option')).count(), 6)
+  await page.getByRole('option', { name: label, exact: true }).click()
+  await page.getByRole('listbox').waitFor({ state: 'hidden' })
+  if (kind === 'commander') {
+    await description.filter({ hasText: new RegExp('^' + label) }).waitFor()
+    await bridge.settle()
+    assert.deepEqual(
+      bridge.pointers(),
+      [],
+      'Inspection never submits a level-up choice',
+    )
+  } else {
+    await bridge.settle()
+    assert.equal(bridge.pointers().length, 1, 'Exactly one native selection')
+    await bridge.replace(commander(kind, text.skills, speed))
+  }
+  await combo.filter({ hasText: label }).waitFor()
+}
+
+async function checkTree({ page, parts, text }, size, detail) {
+  const { dialog, title, tree } = parts
+  await tree.click()
+  await dialog.getByRole('region').first().waitFor()
+  const chrome = await railBottom(parts)
+  const heading = await edges(title)
+  assert(
+    heading.y >= chrome.bottom,
+    'Specialization title and resources have distinct rows ' + detail,
+  )
+  const actions = []
+  for (const button of await dialog.getByRole('button').all()) {
+    const box = await edges(button)
+    if (box.x >= heading.x - 16 && box.y >= heading.bottom) actions.push(box)
+  }
+  assert(actions.length > 0, 'The tree keeps its actions ' + detail)
+  for (const box of actions)
+    assert(
+      box.height >= 48 && box.bottom <= size.height + 1,
+      'Tree actions stay fully reachable below the shared resource bar ' +
+        detail +
+        JSON.stringify(box),
+    )
+  await page.screenshot({ path: `/tmp/commander-tree-rail-${size.width}.png` })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const language of ['fr', 'en'])
+    for (const size of sizes)
+      for (const kind of ['commander', 'commander-level-up']) {
+        const context = await browser.newContext({
+          viewport: size,
+          hasTouch: true,
+          storageState: savedLanguage(language),
+        })
+        const page = await context.newPage()
+        const bridge = await openEngineBridge(page)
+        const text = words[language]
+        const parts = createParts(page, text)
+        const detail = JSON.stringify({ name, language, kind, size })
+        await bridge.replace(commander(kind, text.skills))
+        await checkContent(parts, text, detail)
+        await checkScroll(page, parts.description, detail)
+        if (size.width > size.height) await checkColumns(parts, detail)
+        await chooseSpeed({ page, bridge, parts, text, kind })
+        if (language === 'fr' && kind === 'commander')
+          await page.screenshot({
+            path: `/tmp/commander-selector-${name}-${size.width}.png`,
+          })
+        if (size.width > size.height)
+          await checkTree({ page, parts, text }, size, detail)
+        assert.deepEqual(bridge.errors, [])
+        await context.close()
+      }
+  console.log(
+    'PASS',
+    name,
+    'one icon Select, shared text-only creature statistics, readable animation and long description, native choice semantics, FR/EN portrait/landscape',
+  )
+})
