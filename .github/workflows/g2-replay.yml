@@ -1,0 +1,252 @@
+name: Replay the dedicated screen witnesses on the published revision
+on:
+  push:
+    branches: [quality/g2-replay-20261222]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    name: Replay ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {
+              name: multiplayer,
+              script: mobile-variant-compare,
+              scope: 'multiplayer',
+              argument: '',
+            }
+          - {
+              name: strategic-battle,
+              script: mobile-variant-compare,
+              scope: 'strategic-battle',
+              argument: '',
+            }
+          - {
+              name: recruit-all,
+              script: mobile-variant-compare,
+              scope: 'recruit-all',
+              argument: '',
+            }
+          - {
+              name: spell-cancel,
+              script: spell-cancel-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: lists,
+              script: remaining-g2-compare,
+              scope: '',
+              argument: 'lists',
+            }
+          - {
+              name: menu,
+              script: remaining-g2-compare,
+              scope: '',
+              argument: 'menu',
+            }
+          - {
+              name: storage-route,
+              script: qualify-storage-navigation,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: storage-states,
+              script: storage-state-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: lobby-choices,
+              script: lobby-choice-proof-compare,
+              scope: 'choices',
+              argument: '',
+            }
+          - {
+              name: lobby-options,
+              script: lobby-choice-proof-compare,
+              scope: 'options',
+              argument: '',
+            }
+          - {
+              name: artifact-transfer,
+              script: artifact-transfer-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: rankings-two,
+              script: qualify-city-scenes,
+              scope: '',
+              argument: 'rankings-two',
+            }
+          - {
+              name: mage-open-shelves,
+              script: qualify-city-scenes,
+              scope: '',
+              argument: 'mage-open-shelves',
+            }
+          - {
+              name: calendar-rollover,
+              script: qualify-city-scenes,
+              scope: '',
+              argument: 'calendar-rollover',
+            }
+          - {
+              name: guild-population,
+              script: qualify-guild-population,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: town-transfer,
+              script: qualify-town-transfer,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: commander-states,
+              script: qualify-commander-states,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: spell-confirmation,
+              script: battle-action-proof-compare,
+              scope: 'spell-confirmation',
+              argument: '',
+            }
+          - {
+              name: action-view,
+              script: battle-action-proof-compare,
+              scope: 'action-view',
+              argument: '',
+            }
+          - {
+              name: town-portrait,
+              script: town-portrait-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: recruitment-states,
+              script: recruitment-states-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: weekly-roster,
+              script: weekly-roster-state-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: initial-download,
+              script: initial-download-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: resource-amounts,
+              script: native-resource-amounts-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: wog-options,
+              script: wog-options-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: scenario-filters,
+              script: scenario-filter-state-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: code-copy,
+              script: hosted-code-copy-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: campaign-replies,
+              script: campaign-replies-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: cave-demolition,
+              script: qualify-cave-demolition,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: cave-states,
+              script: cave-builder-states-compare,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: hosted-castles,
+              script: hosted-castles-proof-compare,
+              scope: '',
+              argument: '',
+            }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - name: Compare with the published revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOBILE_CASE: ${{ matrix.scope }}
+          SCRIPT: ${{ matrix.script }}
+          ARGUMENT: ${{ matrix.argument }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/proof"
+          reference="$RUNNER_TEMP/reference"
+          mkdir "$proof" "$reference"
+          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
+          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
+          git fetch origin "$revision" --no-tags --depth=1
+          git diff --exit-code "$revision" HEAD -- src web scripts/build-ui.mjs package.json pnpm-lock.yaml
+          git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
+          (
+            cd "$reference"
+            pnpm install --frozen-lockfile --ignore-scripts
+            node scripts/build-ui.mjs
+          )
+          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
+          arguments=("$GITHUB_WORKSPACE" "$reference" "$proof")
+          if test "$SCRIPT" = qualify-cave-demolition; then
+            trap 'rm -f "$proof/native-input.json"' EXIT
+            python3 work/browser-tests/attest-cave-demolition.py "$proof" "$GITHUB_REPOSITORY"
+            arguments+=("$proof/native-input.json")
+          elif test -n "$ARGUMENT"; then
+            arguments+=("$ARGUMENT")
+          fi
+          node "work/browser-tests/$SCRIPT.mjs" "${arguments[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: replay-${{ matrix.name }}
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: error
