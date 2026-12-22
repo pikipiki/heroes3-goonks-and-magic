@@ -8468,17 +8468,8 @@
     }
   },
   "work/browser-tests/material-select-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-unawaited-browser-action": {
-      "count": 1
-    },
     "id-length": {
       "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
     }
   },
   "work/browser-tests/material-surfaces-e2e.mjs": {
