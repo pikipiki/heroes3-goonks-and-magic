@@ -102,3 +102,5 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
 
 Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
+
+La branche `qualify/webkit-version-20261222` compare tous les écrans avec le nouveau WebKit, cinq suites à la fois, pour laisser des machines à la publication. Cette limite reste hors du lot à publier. Son contrôle `reconcile` doit échouer tant que la mesure native de `compare-hosted-library.mjs` manque.

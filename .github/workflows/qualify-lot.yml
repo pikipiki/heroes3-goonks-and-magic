@@ -187,6 +187,7 @@ jobs:
   compare:
     name: Compare ${{ matrix.kind }}
     strategy:
+      max-parallel: 5
       fail-fast: false
       matrix:
         kind:
