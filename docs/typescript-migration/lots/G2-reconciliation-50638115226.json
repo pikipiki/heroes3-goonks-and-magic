@@ -1,0 +1,2673 @@
+{
+  "run": 50638115226,
+  "sha": "e04a46e8b5d590566922052f26256538948a45c0",
+  "reference_sha": "306805638d4ee0fcfe2ab24f0b46d51b16747c75",
+  "catalogue_source": "docs/typescript-migration/lots/P01-03.md at exact SHA",
+  "catalogue_rows": 58,
+  "direct_link_rows": 37,
+  "declared_only_rows": 14,
+  "no_link_rows": 7,
+  "entry_gate_qualified_rows": 0,
+  "full_gate": "open",
+  "comparisons": 5008,
+  "differences": 0,
+  "comparison_steps": [
+    {
+      "job": "Verify hosted",
+      "step": "Compare the hosted saved games library",
+      "number": 21,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 80,
+          "differences": 0,
+          "time": "2026-12-20T14:41:21.7450140Z"
+        }
+      ],
+      "suite_invocations": [],
+      "script_invocations": [
+        "compare-hosted-library.mjs"
+      ],
+      "capture_contexts": [],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {},
+      "full_capture_reported": false
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare hosted creation and entry layouts",
+      "number": 47,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 288,
+          "differences": 0,
+          "time": "2026-12-20T14:50:11.3107811Z"
+        }
+      ],
+      "suite_invocations": [
+        "hosted-flow"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-en-hosted-recovery-menu",
+        "phone-320-fr",
+        "phone-320-fr-hosted-recovery-menu",
+        "phone-360-en",
+        "phone-360-en-hosted-recovery-menu",
+        "phone-360-fr",
+        "phone-360-fr-hosted-recovery-menu",
+        "phone-430-en",
+        "phone-430-en-hosted-recovery-menu",
+        "phone-430-fr",
+        "phone-430-fr-hosted-recovery-menu",
+        "phone-568-en",
+        "phone-568-en-hosted-recovery-menu",
+        "phone-568-fr",
+        "phone-568-fr-hosted-recovery-menu",
+        "phone-716-en",
+        "phone-716-en-hosted-recovery-menu",
+        "phone-716-fr",
+        "phone-716-fr-hosted-recovery-menu",
+        "phone-844-en",
+        "phone-844-en-hosted-recovery-menu",
+        "phone-844-fr",
+        "phone-844-fr-hosted-recovery-menu",
+        "tablet-1180-en",
+        "tablet-1180-en-hosted-recovery-menu",
+        "tablet-1180-fr",
+        "tablet-1180-fr-hosted-recovery-menu",
+        "tablet-820-en",
+        "tablet-820-en-hosted-recovery-menu",
+        "tablet-820-fr",
+        "tablet-820-fr-hosted-recovery-menu"
+      ],
+      "actual_case_suffixes": [
+        "hosted-recovery-menu"
+      ],
+      "capture_browser_counts": {
+        "chromium": 144,
+        "webkit": 144
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare hosted deletion layouts",
+      "number": 49,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:53:05.1987605Z"
+        }
+      ],
+      "suite_invocations": [
+        "hosted-delete"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 32,
+        "webkit": 32
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare hosted turn alert layouts",
+      "number": 51,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:55:50.1994029Z"
+        }
+      ],
+      "suite_invocations": [
+        "hosted-alerts"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 32,
+        "webkit": 32
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare session recovery layouts",
+      "number": 53,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:00:26.9830958Z"
+        }
+      ],
+      "suite_invocations": [],
+      "script_invocations": [
+        "compare-session-recovery.mjs"
+      ],
+      "capture_contexts": [],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {},
+      "full_capture_reported": false
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare online login layouts",
+      "number": 67,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:03:02.7400420Z"
+        }
+      ],
+      "suite_invocations": [
+        "online-login"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify hosted",
+      "step": "Compare online catalogue and invite feedback",
+      "number": 69,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:05:39.5912595Z"
+        }
+      ],
+      "suite_invocations": [
+        "online-notices"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify gameplay",
+      "step": "Compare game menu and gameplay screenshots",
+      "number": 55,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 1864,
+          "differences": 0,
+          "time": "2026-12-20T15:00:32.1661016Z"
+        }
+      ],
+      "suite_invocations": [
+        "gameplay"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "desktop-1024-en",
+        "desktop-1024-fr",
+        "desktop-1366-en",
+        "desktop-1366-fr",
+        "phone-320-en",
+        "phone-320-en-setup",
+        "phone-320-en-town-army-split",
+        "phone-320-fr",
+        "phone-320-fr-setup",
+        "phone-320-fr-town-army-split",
+        "phone-360-en",
+        "phone-360-en-setup",
+        "phone-360-en-town-army-split",
+        "phone-360-fr",
+        "phone-360-fr-setup",
+        "phone-360-fr-town-army-split",
+        "phone-430-en",
+        "phone-430-en-setup",
+        "phone-430-en-town-army-split",
+        "phone-430-fr",
+        "phone-430-fr-setup",
+        "phone-430-fr-town-army-split",
+        "phone-568-en",
+        "phone-568-en-setup",
+        "phone-568-en-town-army-split",
+        "phone-568-fr",
+        "phone-568-fr-setup",
+        "phone-568-fr-town-army-split",
+        "phone-716-en",
+        "phone-716-en-setup",
+        "phone-716-en-town-army-split",
+        "phone-716-fr",
+        "phone-716-fr-setup",
+        "phone-716-fr-town-army-split",
+        "phone-844-en",
+        "phone-844-en-setup",
+        "phone-844-en-town-army-split",
+        "phone-844-fr",
+        "phone-844-fr-setup",
+        "phone-844-fr-town-army-split",
+        "tablet-1180-en",
+        "tablet-1180-en-setup",
+        "tablet-1180-en-town-army-split",
+        "tablet-1180-fr",
+        "tablet-1180-fr-setup",
+        "tablet-1180-fr-town-army-split",
+        "tablet-820-en",
+        "tablet-820-en-setup",
+        "tablet-820-en-town-army-split",
+        "tablet-820-fr",
+        "tablet-820-fr-setup",
+        "tablet-820-fr-town-army-split"
+      ],
+      "actual_case_suffixes": [
+        "setup",
+        "town-army-split"
+      ],
+      "capture_browser_counts": {
+        "chromium": 948,
+        "webkit": 948
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify gameplay",
+      "step": "Compare vertical battle camera layouts",
+      "number": 57,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 32,
+          "differences": 0,
+          "time": "2026-12-20T15:02:20.3764605Z"
+        }
+      ],
+      "suite_invocations": [
+        "battle-camera"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 16,
+        "webkit": 16
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify gameplay",
+      "step": "Compare battle inspection layouts",
+      "number": 59,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 128,
+          "differences": 0,
+          "time": "2026-12-20T15:05:47.3311589Z"
+        }
+      ],
+      "suite_invocations": [
+        "battle-inspection"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 64,
+        "webkit": 64
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify troop-management",
+      "step": "Compare trade and battle results",
+      "number": 37,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 128,
+          "differences": 0,
+          "time": "2026-12-20T14:39:33.1485936Z"
+        },
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:40:53.9320760Z"
+        }
+      ],
+      "suite_invocations": [
+        "battle-results",
+        "market"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 96,
+        "webkit": 96
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify troop-management",
+      "step": "Compare spellbook availability, artwork and spell reuse",
+      "number": 39,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T14:42:51.8699744Z"
+        }
+      ],
+      "suite_invocations": [
+        "spellbook-states"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify troop-management",
+      "step": "Compare troop management layouts",
+      "number": 41,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 160,
+          "differences": 0,
+          "time": "2026-12-20T14:47:40.7513062Z"
+        }
+      ],
+      "suite_invocations": [
+        "troop-management"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 80,
+        "webkit": 80
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify troop-management",
+      "step": "Compare troop equipment layouts",
+      "number": 43,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T14:50:28.1012477Z"
+        }
+      ],
+      "suite_invocations": [
+        "troop-equipment"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify troop-management",
+      "step": "Compare commander level-up layouts",
+      "number": 45,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:51:58.5084406Z"
+        }
+      ],
+      "suite_invocations": [
+        "commander-level"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 32,
+        "webkit": 32
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare army upgrade quote layouts",
+      "number": 23,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 112,
+          "differences": 0,
+          "time": "2026-12-20T14:41:01.1949818Z"
+        }
+      ],
+      "suite_invocations": [],
+      "script_invocations": [
+        "compare-army-upgrade-quotes.mjs"
+      ],
+      "capture_contexts": [],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {},
+      "full_capture_reported": false
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare town construction layouts",
+      "number": 25,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 224,
+          "differences": 0,
+          "time": "2026-12-20T14:48:55.1188390Z"
+        }
+      ],
+      "suite_invocations": [
+        "construction"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 112,
+        "webkit": 112
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign catalogue and score layouts",
+      "number": 27,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 224,
+          "differences": 0,
+          "time": "2026-12-20T14:52:53.7910731Z"
+        }
+      ],
+      "suite_invocations": [
+        "campaigns"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 112,
+        "webkit": 112
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign dialog forms",
+      "number": 29,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T14:55:11.8226483Z"
+        }
+      ],
+      "suite_invocations": [
+        "campaign-dialogs"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign media layouts",
+      "number": 31,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 128,
+          "differences": 0,
+          "time": "2026-12-20T14:57:51.1561231Z"
+        }
+      ],
+      "suite_invocations": [
+        "campaign-media"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 64,
+        "webkit": 64
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "number": 33,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:00:05.7512003Z"
+        },
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:02:23.1116345Z"
+        },
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T15:04:38.3173963Z"
+        }
+      ],
+      "suite_invocations": [
+        "mage-guild",
+        "mithril-prices",
+        "progression"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 128,
+        "webkit": 128
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify town-campaign",
+      "step": "Compare tavern empty, disabled and rumor layouts",
+      "number": 35,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 96,
+          "differences": 0,
+          "time": "2026-12-20T15:06:56.0323819Z"
+        }
+      ],
+      "suite_invocations": [
+        "tavern"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 48,
+        "webkit": 48
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify quality",
+      "step": "Compare Storybook screenshots",
+      "number": 13,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 40,
+          "differences": 0,
+          "time": "2026-12-20T14:43:43.5365249Z"
+        }
+      ],
+      "suite_invocations": [],
+      "script_invocations": [
+        "compare-storybook.mjs"
+      ],
+      "capture_contexts": [],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {},
+      "full_capture_reported": false
+    },
+    {
+      "job": "Verify packaged-game",
+      "step": "Compare henchman layouts",
+      "number": 61,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 160,
+          "differences": 0,
+          "time": "2026-12-20T14:42:07.0130543Z"
+        }
+      ],
+      "suite_invocations": [
+        "henchman"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 80,
+        "webkit": 80
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify packaged-game",
+      "step": "Compare adventure loading layouts",
+      "number": 63,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:44:12.1077819Z"
+        },
+        {
+          "comparisons": 64,
+          "differences": 0,
+          "time": "2026-12-20T14:46:09.5557801Z"
+        }
+      ],
+      "suite_invocations": [
+        "adventure-loading",
+        "menu-launch"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 64,
+        "webkit": 64
+      },
+      "full_capture_reported": true
+    },
+    {
+      "job": "Verify packaged-game",
+      "step": "Compare hero exchange split layouts",
+      "number": 65,
+      "conclusion": "success",
+      "summaries": [
+        {
+          "comparisons": 128,
+          "differences": 0,
+          "time": "2026-12-20T14:50:03.8986849Z"
+        }
+      ],
+      "suite_invocations": [
+        "hero-exchange-split"
+      ],
+      "script_invocations": [
+        "compare-screen-matrix.mjs"
+      ],
+      "capture_contexts": [
+        "phone-320-en",
+        "phone-320-fr",
+        "phone-360-en",
+        "phone-360-fr",
+        "phone-430-en",
+        "phone-430-fr",
+        "phone-568-en",
+        "phone-568-fr",
+        "phone-716-en",
+        "phone-716-fr",
+        "phone-844-en",
+        "phone-844-fr",
+        "tablet-1180-en",
+        "tablet-1180-fr",
+        "tablet-820-en",
+        "tablet-820-fr"
+      ],
+      "actual_case_suffixes": [],
+      "capture_browser_counts": {
+        "chromium": 64,
+        "webkit": 64
+      },
+      "full_capture_reported": true
+    }
+  ],
+  "rows": [
+    {
+      "entry_id": "mobile",
+      "documented_identifiers": [
+        "battle",
+        "battle-camera",
+        "battle-inspection",
+        "campaigns",
+        "connecting",
+        "construction",
+        "hall",
+        "home",
+        "load",
+        "map",
+        "setup"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "battle-camera",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare vertical battle camera layouts"
+        },
+        {
+          "identifier": "battle-inspection",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare battle inspection layouts"
+        },
+        {
+          "identifier": "campaigns",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign catalogue and score layouts"
+        },
+        {
+          "identifier": "construction",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare town construction layouts"
+        },
+        {
+          "identifier": "setup",
+          "kind": "exact_logged_capture_suffix",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "battle",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "campaigns",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "connecting",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "hall",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "home",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "load",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "map",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "setup",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "game-menu",
+      "documented_identifiers": [
+        "cheats",
+        "game-menu-dialog-native-e2e.mjs",
+        "hosted-home",
+        "menu-launch",
+        "settings",
+        "storage",
+        "storage-blocked"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "menu-launch",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify packaged-game",
+          "step": "Compare adventure loading layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "cheats",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "hosted-home",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "settings",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "storage",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "storage-blocked",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hosted-match-create",
+      "documented_identifiers": [
+        "hosted-delete",
+        "hosted-flow"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-delete",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted deletion layouts"
+        },
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "online-lobby",
+      "documented_identifiers": [
+        "online-browser",
+        "online-create",
+        "online-invite",
+        "online-match",
+        "online-notices",
+        "online-preview",
+        "online-scenario"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "online-notices",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare online catalogue and invite feedback"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "online-browser",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "online-create",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "online-invite",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "online-match",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "online-preview",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "online-scenario",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "online-login",
+      "documented_identifiers": [
+        "login",
+        "online-login"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "online-login",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare online login layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "login",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "lobby-choices",
+      "documented_identifiers": [
+        "hosted-flow",
+        "lobby-design-native-e2e.mjs",
+        "online-scenario",
+        "setup"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        },
+        {
+          "identifier": "setup",
+          "kind": "exact_logged_capture_suffix",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "online-scenario",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "setup",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "campaign-setup",
+      "documented_identifiers": [
+        "campaign",
+        "campaign-media",
+        "campaigns"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "campaign-media",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign media layouts"
+        },
+        {
+          "identifier": "campaigns",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign catalogue and score layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "campaign",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "campaigns",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hero-equipment",
+      "documented_identifiers": [
+        "henchman",
+        "hero-army",
+        "hero-backpack",
+        "hero-skills",
+        "hero-worn",
+        "tavern"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "henchman",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify packaged-game",
+          "step": "Compare henchman layouts"
+        },
+        {
+          "identifier": "tavern",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare tavern empty, disabled and rumor layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "hero-army",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "hero-backpack",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "hero-skills",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "hero-worn",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "tavern",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hero-exchange",
+      "documented_identifiers": [
+        "exchange",
+        "hero-exchange-split"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hero-exchange-split",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify packaged-game",
+          "step": "Compare hero exchange split layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "exchange",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "creature-presentation",
+      "documented_identifiers": [
+        "adibou-native-e2e.mjs",
+        "creature",
+        "creature-upgrades",
+        "recruit",
+        "recruit-single"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "creature",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "creature-upgrades",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit-single",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "town-services",
+      "documented_identifiers": [
+        "blacksmith",
+        "thieves-profiles",
+        "thieves-radar",
+        "thieves-rankings"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "blacksmith",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-profiles",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-radar",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-rankings",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "thieves-guild-view",
+      "documented_identifiers": [
+        "thieves-profiles",
+        "thieves-radar",
+        "thieves-radar-limited",
+        "thieves-rankings"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "thieves-profiles",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-radar",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-radar-limited",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "thieves-rankings",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "town-building-menu",
+      "documented_identifiers": [
+        "construction"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "construction",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare town construction layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "army-upgrades",
+      "documented_identifiers": [
+        "army-upgrades-native-e2e.mjs",
+        "compare-army-upgrade-quotes.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "compare-army-upgrade-quotes.mjs",
+          "kind": "exact_logged_script_command",
+          "job": "Verify town-campaign",
+          "step": "Compare army upgrade quote layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "army-panel",
+      "documented_identifiers": [
+        "town-army-garrison",
+        "town-army-split",
+        "town-army-transfer-packaged-e2e.mjs",
+        "town-army-visitor"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "town-army-split",
+          "kind": "exact_logged_capture_suffix",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "town-army-garrison",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "town-army-split",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "town-army-visitor",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "troop-actions",
+      "documented_identifiers": [
+        "troop-management"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "troop-management",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare troop management layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "troop-deployment",
+      "documented_identifiers": [
+        "troop-deployment-native-e2e.mjs",
+        "troop-management"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "troop-management",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare troop management layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "troop-equipment",
+      "documented_identifiers": [
+        "troop-equipment",
+        "troop-equipment-native-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "troop-equipment",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare troop equipment layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "mithril-enhancements",
+      "documented_identifiers": [
+        "mithril"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "mithril",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "dialog-presentation",
+      "documented_identifiers": [
+        "campaign-media",
+        "campaigns",
+        "commander",
+        "commander-level",
+        "message",
+        "reward"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "campaign-media",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign media layouts"
+        },
+        {
+          "identifier": "campaigns",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign catalogue and score layouts"
+        },
+        {
+          "identifier": "commander-level",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare commander level-up layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "campaigns",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "commander",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "message",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "reward",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "progression-choices",
+      "documented_identifiers": [
+        "progression-banners",
+        "progression-family",
+        "progression-tower"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "commander-tree",
+      "documented_identifiers": [
+        "commander-level",
+        "commander-tree"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "commander-level",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare commander level-up layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "commander-tree",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "spellbook",
+      "documented_identifiers": [
+        "hero-spellbook-native-e2e.mjs",
+        "spellbook-adventure",
+        "spellbook-combat",
+        "spellbook-missing-icon",
+        "spellbook-readonly",
+        "spellbook-reuse-confirmed",
+        "spellbook-unavailable"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "spellbook-adventure",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "spellbook-combat",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "spellbook-readonly",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "mage-guild",
+      "documented_identifiers": [
+        "mage-guild",
+        "mage-guild-missing-icon",
+        "mage-guild-research",
+        "mage-guild-sealed-level"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "mage-guild",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare spell library, creature progression and Mithril layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "mage-guild",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "marketplace",
+      "documented_identifiers": [
+        "market",
+        "market-confirmed",
+        "market-pending",
+        "market-shortage",
+        "market-unconfirmed",
+        "marketplace-layout-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "market",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify troop-management",
+          "step": "Compare trade and battle results"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "market",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "mobile-tavern",
+      "documented_identifiers": [
+        "tavern"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "tavern",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare tavern empty, disabled and rumor layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "tavern",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "town-portrait",
+      "documented_identifiers": [
+        "all-towns-portrait-native-e2e.mjs",
+        "all-towns-portrait-webkit-e2e.mjs",
+        "town-portrait-layout-e2e.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "town-recruitment",
+      "documented_identifiers": [
+        "hall"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "hall",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "recruitment-families",
+      "documented_identifiers": [
+        "adibou-hall-e2e.mjs",
+        "adibou-native-e2e.mjs",
+        "hall",
+        "recruit"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "hall",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "weekly-recruits",
+      "documented_identifiers": [
+        "weekly-roster-map",
+        "weekly-roster-town"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "weekly-roster-map",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "weekly-roster-town",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "storage-page",
+      "documented_identifiers": [
+        "storage",
+        "storage-blocked"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "storage",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "storage-blocked",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "session-recovery",
+      "documented_identifiers": [
+        "compare-session-recovery.mjs",
+        "session-recovery-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "compare-session-recovery.mjs",
+          "kind": "exact_logged_script_command",
+          "job": "Verify hosted",
+          "step": "Compare session recovery layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "boot-screen",
+      "documented_identifiers": [
+        "compare-temporary-boot.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "loading",
+      "documented_identifiers": [
+        "loading-e2e.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "campaign-media",
+      "documented_identifiers": [
+        "campaign-media",
+        "wog-campaign-quest-rules-native-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "campaign-media",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign media layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "game-calendar",
+      "documented_identifiers": [
+        "weekly-roster-map",
+        "weekly-roster-town"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "weekly-roster-map",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "weekly-roster-town",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hosted-turn-notifications",
+      "documented_identifiers": [
+        "hosted-alerts"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-alerts",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted turn alert layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "wog-options",
+      "documented_identifiers": [
+        "lobby-design-native-e2e.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "lobby-options",
+      "documented_identifiers": [
+        "lobby-design-e2e.mjs",
+        "setup"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "setup",
+          "kind": "exact_logged_capture_suffix",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "setup",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "scenario-filters",
+      "documented_identifiers": [
+        "hosted-flow",
+        "online-notices"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        },
+        {
+          "identifier": "online-notices",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare online catalogue and invite feedback"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hosted-castles",
+      "documented_identifiers": [
+        "hosted-flow",
+        "online-scenario"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "online-scenario",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hosted-code-copy",
+      "documented_identifiers": [
+        "hosted-flow"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "material-select",
+      "documented_identifiers": [
+        "material-dialog-select-e2e.mjs",
+        "material-select-e2e.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "campaign-dialog-form",
+      "documented_identifiers": [
+        "campaign-media",
+        "wog-campaign-dialog-layout-e2e.mjs",
+        "wog-campaign-dialog-native-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "campaign-media",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign media layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "battle-dual-view",
+      "documented_identifiers": [
+        "battle",
+        "battle-camera"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "battle-camera",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare vertical battle camera layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "battle",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "battle-controls",
+      "documented_identifiers": [
+        "battle",
+        "battle-inspection",
+        "combat-controls-hosted-cheats-e2e.mjs"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "battle-inspection",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare battle inspection layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "battle",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "battle-vertical",
+      "documented_identifiers": [
+        "battle-camera"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "battle-camera",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare vertical battle camera layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "image-outline",
+      "documented_identifiers": [
+        "creature",
+        "recruit"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "creature",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "resources",
+      "documented_identifiers": [
+        "mobile-resources-width-e2e.mjs",
+        "resources-e2e.mjs"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "henchman-sheet",
+      "documented_identifiers": [
+        "henchman"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "henchman",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify packaged-game",
+          "step": "Compare henchman layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "battle-inspection",
+      "documented_identifiers": [
+        "battle-inspection"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "battle-inspection",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify gameplay",
+          "step": "Compare battle inspection layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "high-score-presentation",
+      "documented_identifiers": [
+        "campaigns"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "campaigns",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare campaign catalogue and score layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "campaigns",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "scenario-details",
+      "documented_identifiers": [
+        "online-scenario",
+        "scenario-previews-e2e.mjs",
+        "setup"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "setup",
+          "kind": "exact_logged_capture_suffix",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "online-scenario",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "setup",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "recruitment-summary",
+      "documented_identifiers": [
+        "hall",
+        "purchase-resources-e2e.mjs",
+        "recruit",
+        "recruit-single"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "hall",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "recruit-single",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "hosting-index",
+      "documented_identifiers": [
+        "hosted-flow",
+        "hosted-home"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "hosted-flow",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify hosted",
+          "step": "Compare hosted creation and entry layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "hosted-home",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "storage",
+      "documented_identifiers": [
+        "storage",
+        "storage-blocked"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "storage",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        },
+        {
+          "identifier": "storage-blocked",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "battle-result",
+      "documented_identifiers": [
+        "battle-result",
+        "battle-result-defeat",
+        "battle-result-no-losses"
+      ],
+      "direct_log_links": [],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "battle-result",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    },
+    {
+      "entry_id": "cave-builder",
+      "documented_identifiers": [
+        "builder",
+        "construction"
+      ],
+      "direct_log_links": [
+        {
+          "identifier": "construction",
+          "kind": "exact_logged_suite_command",
+          "job": "Verify town-campaign",
+          "step": "Compare town construction layouts"
+        }
+      ],
+      "declared_membership_links_not_verified": [
+        {
+          "identifier": "builder",
+          "kind": "declared_default_suite_membership_not_individual_result",
+          "job": "Verify gameplay",
+          "step": "Compare game menu and gameplay screenshots"
+        }
+      ],
+      "documented_pending_requirement": true,
+      "entry_gate_qualified": false
+    }
+  ],
+  "limitations": "Direct links show command or explicit capture suffix within a successful aggregate step, not every documented state assertion. Static default membership is not verified individual evidence. All 58 rows have a documented residual obligation; no row is promoted by inference."
+}

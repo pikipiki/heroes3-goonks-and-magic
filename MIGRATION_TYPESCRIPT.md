@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. La publication 00c9a2e7 est vérifiée. Le test du portrait du lot suivant figure désormais à l’inventaire strict, avec le même code et les mêmes mesures. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Identifier quelles variantes ont déjà leurs comparaisons et assertions sur la publication vérifiée. |
+| Prochaine action | Confirmer les rapports de comparaison depuis les archives en utilisant le catalogue historique authentifié. |
 | Dernier relais | [Réconciliation des preuves Pages publiées](docs/typescript-migration/lots/G2-pages-94d-archive-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
