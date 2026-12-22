@@ -1,0 +1,9 @@
+# Colonne du calendrier dans le rail des modales
+
+La publication [50964763149](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50964763149) du rail du hall a échoué dans la suite `town-campaign`. Seize écrans « score de campagne, défaite » en paysage diffèrent de la référence, dans Chromium et WebKit, en français et en anglais.
+
+Le retrait du bouton de fermeture inactif a remplacé `:has(>[data-ui-rail-close][hidden])` par `:not(:has(>[data-ui-rail-close]))`. Ce sélecteur est moins spécifique. La règle générale `.ui-modal-rail-chrome:not([hidden])` de `phone-composition.css` l’emportait donc et donnait 48 px au calendrier au lieu de 40 px. Les ressources étaient resserrées d’autant.
+
+Le correctif ajoute `:not([hidden])` au sélecteur et retrouve la spécificité d’origine. Aucun changement visuel n’est attendu sur ces écrans. Les comparaisons que l’échec avait empêchées dans la même suite sont exécutées sur la branche de qualification avant le nouveau push.
+
+La vue stratégique reste retenue. Son retrait hors combat laisse 37 tests Vitest en échec, car leurs fixtures cherchent le canvas stratégique avant le montage. Ces fixtures sont à corriger avant sa promotion.
