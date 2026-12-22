@@ -4391,27 +4391,6 @@
       "count": 12
     }
   },
-  "web/battle-floor.mjs": {
-    "id-length": {
-      "count": 4
-    }
-  },
-  "web/battle-guidance.mjs": {
-    "id-length": {
-      "count": 26
-    },
-    "max-lines-per-function": {
-      "count": 1
-    },
-    "no-restricted-syntax": {
-      "count": 12
-    }
-  },
-  "web/battle-inspection.mjs": {
-    "id-length": {
-      "count": 6
-    }
-  },
   "web/battle-vertical.mjs": {
     "id-length": {
       "count": 42

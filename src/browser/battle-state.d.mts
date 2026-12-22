@@ -20,11 +20,21 @@ export interface BattleUnit extends BattlePoint {
   readonly stackId?: number
   readonly enemy?: unknown
   readonly occupied?: readonly number[] | null
+  readonly name?: string | null
+  readonly count?: number | null
+  readonly health?: number | null
+  readonly currentHealth?: number | null
+  readonly maximumHealth?: number | null
+  readonly canShootAt?: unknown
+  readonly canMeleeAt?: unknown
 }
 
 export interface ActiveBattleUnit {
   readonly id?: number
-  readonly key?: string
+  readonly key?: string | null
+  readonly controlled?: boolean | null
+  readonly canHealOrBuff?: unknown
+  readonly abilities?: readonly string[] | null
 }
 
 export interface BattlePhaseState {
@@ -52,6 +62,7 @@ export interface BattleState extends BattlePhaseState {
   readonly creatureSpellName?: string | null
   readonly creatureSpellTargeting?: unknown
   readonly focus?: BattlePoint | null
+  readonly battleCamera?: { readonly active?: unknown } | null
 }
 
 export type NativeCommand = (action: number, value: number) => void

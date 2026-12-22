@@ -24,6 +24,16 @@
     "owner": "quality",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/ts-c/cases.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-c-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/ts-c/compare.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-c-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
   "docs/typescript-migration/lots/TS-a-equivalence.mjs": {
     "evidence": "docs/typescript-migration/lots/TS-a-modules-2026-12-22.md",
     "owner": "migration",
@@ -2819,7 +2829,19 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/battle-selection-marks.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "web/battle-siege-gate.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/battle-target-marks.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/battle-siege.test.mjs",
     "owner": "frontend",

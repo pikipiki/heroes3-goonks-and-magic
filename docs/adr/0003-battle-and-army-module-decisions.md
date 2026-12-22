@@ -9,6 +9,8 @@ Statut : accepté, 22 décembre 2026. Texte repris des commentaires retirés lor
 - `battle-scene` : l’image native n’est jamais tournée, aplatie ni reconstruite à partir des icônes d’unités.
 - `mobile-layout` : `BATTLE_REGION` garde visibles la file d’initiative intégrée et toutes les lignes du champ de bataille.
 - `battle-siege` : les fortifications restent droites sur le plateau reprojeté. Les états natifs des murs déterminent les brèches et les tours natives gardent l’identité de chaque ville. Un pont détruit ou abaissé repose au sol vers les assaillants (`y` croissant).
+- `battle-guidance` : les cases atteignables viennent du moteur, qui tient compte du placement tactique, de la vitesse, des obstacles, des piles larges et des portes défendues. Le repère de la créature active reste à ses pieds, même quand la caméra cadre une autre cible.
+- `battle-floor` : les marques au sol servent à choisir un ordre. Elles ne sont pas dessinées pendant l’animation ni en combat automatique.
 
 ## Sorts
 

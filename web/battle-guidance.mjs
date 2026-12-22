@@ -1,263 +1,169 @@
-import {getLanguage} from './locale-state.mjs';
-import {battleCapabilities} from './battle-phase.mjs';
-import {BATTLE_HEX_VERTICES} from './battle-scene.mjs';
-export function battleGuidance(state){
- const units=state.battleUnits||[],grid=state.battleCells||[];
- const actor=state.activeStack===undefined?null:units.find(unit=>unit.stackId===state.activeStack);
- const cap=battleCapabilities(state),controlled=state.activeUnit?.controlled??!actor?.enemy;
- const ready=!!actor&&controlled&&!state.spellTargeting&&cap.move&&(!cap.tactics||cap.endTactics);
- const occupied=new Set(units.flatMap(unit=>unit.occupied||[]));
- // Native reachability includes tactics, speed, obstacles, wide stacks and defended gates.
- const cells=ready?grid.filter(cell=>cell.reachable&&!occupied.has(cell.hex)):[];
- const shotTargets=ready&&cap.combatReady?units.filter(unit=>unit.enemy&&unit.canShootAt===true):[];
- const meleeTargets=ready&&cap.combatReady?units.filter(unit=>unit.enemy&&unit.canMeleeAt===true&&!unit.canShootAt):[];
- const spellCells=cap.targeting?grid.filter(cell=>cell.spellTarget===true):[];
- const spellPositions=new Set(spellCells.map(cell=>cell.x+','+cell.y));
- const spellTargets=spellCells.length?units.filter(unit=>spellPositions.has(unit.x+','+unit.y)):[];
- const invalidSpellPositions=new Set(cap.targeting?grid.filter(cell=>cell.spellTarget===false).map(cell=>cell.x+','+cell.y):[]);
- const invalidSpellTargets=units.filter(unit=>invalidSpellPositions.has(unit.x+','+unit.y));
- const canHealOrBuff=ready&&cap.combatReady&&(
-  state.creatureCanCast===true||
-  state.activeUnit?.canHealOrBuff===true||
-  ['archangel','mastergenie','firstaidtent','ogremage'].some(k=>(state.activeUnit?.key||'').toLowerCase().includes(k))||
-  (state.activeUnit?.abilities||[]).some(a=>/soin|soign|guér|heal|resurrect|résurrect|bénéfique|beneficial/i.test(a))
- );
- const nativeActions=grid.some(cell=>Object.hasOwn(cell,'actionLabel'));
- const beneficialTargets=canHealOrBuff?units.filter(unit=>!unit.enemy&&(nativeActions?grid.some(cell=>cell.x===unit.x&&cell.y===unit.y&&/^(Cast |Heal)/.test(cell.actionLabel||'')):unit.stackId!==actor.stackId)):[];
- return {actor,ready,cells,shotTargets,meleeTargets,spellTargets,invalidSpellTargets,beneficialTargets,label:cap.tactics?'À placer':'À jouer'};
+import { battleCapabilities } from './battle-phase.mjs'
+import {
+  paintOrderArrow,
+  paintReticle,
+  paintSelectionHex,
+} from './battle-selection-marks.mjs'
+export {
+  paintMeleeTargets,
+  paintShotTargets,
+  paintSpellTargets,
+} from './battle-target-marks.mjs'
+const healerKeys = ['archangel', 'mastergenie', 'firstaidtent', 'ogremage']
+const position = (place) => place.x + ',' + place.y
+function canSupport(state) {
+  const unit = state.activeUnit
+  return (
+    state.creatureCanCast === true ||
+    unit?.canHealOrBuff === true ||
+    healerKeys.some((key) => (unit?.key || '').toLowerCase().includes(key)) ||
+    (unit?.abilities || []).some((ability) =>
+      /soin|soign|guér|heal|resurrect|résurrect|bénéfique|beneficial/i.test(
+        ability,
+      ),
+    )
+  )
 }
-export function paintActiveCreature(ctx,guidance,layout){
- const {actor,ready}=guidance;if(!ready||!actor)return;
- const x=layout.dx+(actor.x-layout.x)*layout.scale,y=layout.dy+(actor.y-layout.y)*layout.scale;
- // Keep the marker at the actor's feet when the camera frames another target.
- if(x+44*layout.scale<layout.dx||x-44*layout.scale>layout.dx+layout.w*layout.scale||y+16*layout.scale<layout.dy||y-88*layout.scale>layout.dy+layout.h*layout.scale)return;
- const radius=24*layout.scale,foot=y+14*layout.scale;
- ctx.save();
- ctx.beginPath();
- ctx.ellipse(x,foot,radius,7.5*layout.scale,0,0,Math.PI*2);
- // Luminous electric cyan fill to contrast intensely against the yellow hex grid
- ctx.fillStyle='rgba(0,240,255,0.32)';
- ctx.fill();
- ctx.strokeStyle='#000000';ctx.lineWidth=6;ctx.stroke();
- ctx.strokeStyle='#00f0ff';ctx.lineWidth=3.5;ctx.stroke();
- ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;ctx.stroke();
-
- ctx.restore();
+function supportedAllies(units, grid, actor) {
+  const nativeActions = grid.some((cell) => Object.hasOwn(cell, 'actionLabel'))
+  return units.filter(
+    (unit) =>
+      !unit.enemy &&
+      (nativeActions
+        ? grid.some(
+            (cell) =>
+              cell.x === unit.x &&
+              cell.y === unit.y &&
+              /^(Cast |Heal)/.test(cell.actionLabel || ''),
+          )
+        : unit.stackId !== actor?.stackId),
+  )
 }
-
-export function paintShotTargets(ctx,targets,layout){
- if(!targets.length)return;
- const {dx,dy,w,h,scale}=layout,radius=Math.max(6,Math.min(10,9*scale));
- ctx.save();
- ctx.beginPath();
- ctx.rect(dx,dy,w*scale,h*scale);
- ctx.clip();
- ctx.beginPath();
- for(const target of targets){
-  const x=dx+(target.x-layout.x)*scale,y=dy+(target.y+14-layout.y)*scale;
-  if(x<dx||x>dx+w*scale||y<dy||y>dy+h*scale)continue;
-  ctx.moveTo(x+radius,y);
-  ctx.arc(x,y,radius,0,Math.PI*2);
-  ctx.moveTo(x-radius-3,y);
-  ctx.lineTo(x-radius+3,y);
-  ctx.moveTo(x+radius-3,y);
-  ctx.lineTo(x+radius+3,y);
-  ctx.moveTo(x,y-radius-3);
-  ctx.lineTo(x,y-radius+3);
-  ctx.moveTo(x,y+radius-3);
-  ctx.lineTo(x,y+radius+3);
- }
- ctx.strokeStyle='#102735';
- ctx.lineWidth=4;
- ctx.stroke();
- ctx.strokeStyle='#b2f5ff';
- ctx.lineWidth=2;
- ctx.stroke();
- ctx.restore();
-}
-
-export function paintMeleeTargets(ctx,targets,layout){
- if(!targets.length)return;
- const {dx,dy,w,h,scale}=layout,s=Math.max(7,Math.min(12,10*scale));
- ctx.save();
- ctx.beginPath();
- ctx.rect(dx,dy,w*scale,h*scale);
- ctx.clip();
- for(const target of targets){
-  const x=dx+(target.x-layout.x)*scale,y=dy+(target.y+14-layout.y)*scale;
-  if(x<dx||x>dx+w*scale||y<dy||y>dy+h*scale)continue;
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.beginPath();
-  ctx.arc(0,0,s+3,0,Math.PI*2);
-  ctx.fillStyle='rgba(35,10,10,0.88)';
-  ctx.fill();
-  ctx.strokeStyle='#e53935';
-  ctx.lineWidth=2;
-  ctx.stroke();
-  for(const angle of [-Math.PI/4,Math.PI/4]){
-   ctx.save();
-   ctx.rotate(angle);
-   ctx.beginPath();
-   ctx.moveTo(0,s);
-   ctx.lineTo(-s*0.22,0);
-   ctx.lineTo(-s*0.18,-s*0.35);
-   ctx.lineTo(s*0.18,-s*0.35);
-   ctx.lineTo(s*0.22,0);
-   ctx.closePath();
-   ctx.fillStyle='#f5f8fa';
-   ctx.strokeStyle='#1a140e';
-   ctx.lineWidth=0.8;
-   ctx.fill();
-   ctx.stroke();
-   ctx.fillStyle='#d4af37';
-   ctx.strokeStyle='#1a140e';
-   ctx.beginPath();
-   ctx.rect(-s*0.45,-s*0.45,s*0.9,s*0.16);
-   ctx.fill();
-   ctx.stroke();
-   ctx.fillStyle='#6d1a10';
-   ctx.fillRect(-s*0.1,-s*0.75,s*0.2,s*0.3);
-   ctx.beginPath();
-   ctx.arc(0,-s*0.85,s*0.14,0,Math.PI*2);
-   ctx.fillStyle='#d4af37';
-   ctx.fill();
-   ctx.stroke();
-   ctx.restore();
+function spellMarks(units, grid, targeting) {
+  const marked = (legal) =>
+    new Set(
+      targeting
+        ? grid.filter((cell) => cell.spellTarget === legal).map(position)
+        : [],
+    )
+  const allowed = marked(true)
+  const refused = marked(false)
+  return {
+    spellTargets: units.filter((unit) => allowed.has(position(unit))),
+    invalidSpellTargets: units.filter((unit) => refused.has(position(unit))),
   }
-  ctx.restore();
- }
- ctx.restore();
 }
-
-export function paintSpellTargets(ctx,targets,layout,invalid=false){
- if(!targets.length)return;
- const {dx,dy,w,h,scale}=layout,radius=Math.max(6,Math.min(10,9*scale));
- ctx.save();
- ctx.beginPath();
- ctx.rect(dx,dy,w*scale,h*scale);
- ctx.clip();
- for(const target of targets){
-  const x=dx+(target.x-layout.x)*scale,y=dy+(target.y+14-layout.y)*scale;
-  if(x<dx||x>dx+w*scale||y<dy||y>dy+h*scale)continue;
-  ctx.beginPath();
-  if(invalid){
-   ctx.arc(x,y,radius,0,Math.PI*2);ctx.moveTo(x-radius*.7,y+radius*.7);ctx.lineTo(x+radius*.7,y-radius*.7);
-  }else if(target.enemy){
-   ctx.moveTo(x,y-radius);
-   ctx.lineTo(x+radius,y);
-   ctx.lineTo(x,y+radius);
-   ctx.lineTo(x-radius,y);
-   ctx.closePath();
-  }else{
-   ctx.moveTo(x-radius,y);
-   ctx.lineTo(x+radius,y);
-   ctx.moveTo(x,y-radius);
-   ctx.lineTo(x,y+radius);
+function isReady(state, actor, capabilities) {
+  const controlled = state.activeUnit?.controlled ?? !actor?.enemy
+  return (
+    !!actor &&
+    controlled &&
+    !state.spellTargeting &&
+    capabilities.move &&
+    (!capabilities.tactics || capabilities.endTactics)
+  )
+}
+export function battleGuidance(state) {
+  const units = state.battleUnits || []
+  const grid = state.battleCells || []
+  const actor =
+    state.activeStack === undefined
+      ? null
+      : units.find((unit) => unit.stackId === state.activeStack)
+  const capabilities = battleCapabilities(state)
+  const ready = isReady(state, actor, capabilities)
+  const attacking = ready && capabilities.combatReady
+  const occupied = new Set(units.flatMap((unit) => unit.occupied || []))
+  return {
+    actor,
+    ready,
+    cells: ready
+      ? grid.filter((cell) => cell.reachable && !occupied.has(cell.hex))
+      : [],
+    shotTargets: attacking
+      ? units.filter((unit) => unit.enemy && unit.canShootAt === true)
+      : [],
+    meleeTargets: attacking
+      ? units.filter(
+          (unit) => unit.enemy && unit.canMeleeAt === true && !unit.canShootAt,
+        )
+      : [],
+    ...spellMarks(units, grid, capabilities.targeting),
+    beneficialTargets:
+      attacking && canSupport(state) ? supportedAllies(units, grid, actor) : [],
+    label: capabilities.tactics ? 'À placer' : 'À jouer',
   }
-  ctx.lineJoin='round';
-  ctx.strokeStyle='#23162b';
-  ctx.lineWidth=5;
-  ctx.stroke();
-  ctx.strokeStyle=invalid?'#c5c5c5':target.enemy?'#ffc0ff':'#b9ff9a';
-  ctx.lineWidth=2.5;
-  ctx.stroke();
- }
- ctx.restore();
 }
-
-export function paintSelectedTile(ctx,selected,layout,state,isMove=true){
- if(!selected||state.mode!=='battle')return;
- const guidance=battleGuidance(state);
- const units=state.battleUnits||[];
- const targetUnit=units.find(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isEnemy=targetUnit?.enemy===true;
- const isAlly=targetUnit&&!targetUnit.enemy;
- const isShot=guidance.shotTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isMelee=guidance.meleeTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isSpell=guidance.spellTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const isBeneficial=guidance.beneficialTargets.some(u=>Math.hypot(u.x-selected.x,u.y-selected.y)<16);
- const px=layout.dx+(selected.x-layout.x)*layout.scale;
- const py=layout.dy+(selected.y-layout.y)*layout.scale;
- const fr=getLanguage()==='fr';
-
- const fillColor=isEnemy?'rgba(235,40,40,0.55)':(isAlly||isBeneficial)?'rgba(30,195,200,0.5)':'rgba(255,230,0,0.6)';
- const strokeColor=isEnemy?'#ff4d4d':(isAlly||isBeneficial)?'#50e6ff':'#ffffff';
- const shadowColor='#000000';
-
- ctx.save();
-
- if(guidance.actor&&((isMove&&!targetUnit)||(isMelee&&targetUnit))){
-  const ax=layout.dx+(guidance.actor.x-layout.x)*layout.scale;
-  const ay=layout.dy+(guidance.actor.y-layout.y)*layout.scale;
-  const lineColor=isMelee?'#ff4d4d':'#ffe640';
-  ctx.beginPath();ctx.moveTo(ax,ay);
-  ctx.lineTo(px,py);
-  ctx.strokeStyle='#000000';
-  ctx.lineWidth=Math.max(3,5*layout.scale);
-  ctx.stroke();
-  ctx.strokeStyle=lineColor;
-  ctx.lineWidth=Math.max(1.5,2.5*layout.scale);
-  ctx.setLineDash([Math.max(4,6*layout.scale),Math.max(3,4*layout.scale)]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  const angle=Math.atan2(py-ay,px-ax);
-  const arrowLen=Math.max(8,12*layout.scale);
-  ctx.beginPath();
-  ctx.moveTo(px,py);
-  ctx.lineTo(px-arrowLen*Math.cos(angle-0.45),py-arrowLen*Math.sin(angle-0.45));
-  ctx.lineTo(px-arrowLen*Math.cos(angle+0.45),py-arrowLen*Math.sin(angle+0.45));
-  ctx.closePath();
-  ctx.fillStyle=lineColor;
-  ctx.fill();
-  ctx.strokeStyle='#000000';
-  ctx.lineWidth=1;
-  ctx.stroke();
- }
-
- ctx.beginPath();
- BATTLE_HEX_VERTICES.forEach(([vx,vy],i)=>{
-  const hx=px+vx*layout.scale;
-  const hy=py+vy*layout.scale;
-  i?ctx.lineTo(hx,hy):ctx.moveTo(hx,hy);
- });
- ctx.closePath();
- ctx.fillStyle=fillColor;
- ctx.fill();
- ctx.strokeStyle=shadowColor;
- ctx.lineWidth=Math.max(4,5*layout.scale);
- ctx.lineJoin='round';
- ctx.stroke();
- ctx.strokeStyle=strokeColor;
- ctx.lineWidth=Math.max(2,2.5*layout.scale);
- ctx.stroke();
-
- const reticleR=Math.max(10,16*layout.scale);
- ctx.beginPath();
- ctx.arc(px,py,reticleR,0,Math.PI*2);
- ctx.strokeStyle=shadowColor;
- ctx.lineWidth=Math.max(2.5,4*layout.scale);
- ctx.stroke();
- ctx.strokeStyle=strokeColor;
- ctx.lineWidth=Math.max(1.5,2*layout.scale);
- ctx.stroke();
-
- ctx.beginPath();
- ctx.arc(px,py,Math.max(2.5,4*layout.scale),0,Math.PI*2);
- ctx.fillStyle=strokeColor;
- ctx.fill();
-
- const tickDist=reticleR+1;
- const tickLen=Math.max(4,7*layout.scale);
- ctx.strokeStyle=strokeColor;
- ctx.lineWidth=Math.max(1.5,2*layout.scale);
- ctx.beginPath();
- ctx.moveTo(px-tickDist-tickLen,py);ctx.lineTo(px-tickDist,py);
- ctx.moveTo(px+tickDist,py);ctx.lineTo(px+tickDist+tickLen,py);
- ctx.moveTo(px,py-tickDist-tickLen);ctx.lineTo(px,py-tickDist);
- ctx.moveTo(px,py+tickDist);ctx.lineTo(px,py+tickDist+tickLen);
- ctx.stroke();
-
-
- ctx.restore();
+export function paintActiveCreature(ctx, guidance, layout) {
+  const { actor, ready } = guidance
+  if (!ready || !actor) return
+  const { scale } = layout
+  const sceneX = layout.dx + (actor.x - layout.x) * scale
+  const sceneY = layout.dy + (actor.y - layout.y) * scale
+  if (
+    sceneX + 44 * scale < layout.dx ||
+    sceneX - 44 * scale > layout.dx + layout.w * scale ||
+    sceneY + 16 * scale < layout.dy ||
+    sceneY - 88 * scale > layout.dy + layout.h * scale
+  )
+    return
+  ctx.save()
+  ctx.beginPath()
+  ctx.ellipse(
+    sceneX,
+    sceneY + 14 * scale,
+    24 * scale,
+    7.5 * scale,
+    0,
+    0,
+    Math.PI * 2,
+  )
+  ctx.fillStyle = 'rgba(0,240,255,0.32)'
+  ctx.fill()
+  ctx.strokeStyle = '#000000'
+  ctx.lineWidth = 6
+  ctx.stroke()
+  ctx.strokeStyle = '#00f0ff'
+  ctx.lineWidth = 3.5
+  ctx.stroke()
+  ctx.strokeStyle = '#ffffff'
+  ctx.lineWidth = 1.5
+  ctx.stroke()
+  ctx.restore()
+}
+export function paintSelectedTile(ctx, selected, layout, state, isMove = true) {
+  if (!selected || state.mode !== 'battle') return
+  const { actor, meleeTargets, beneficialTargets } = battleGuidance(state)
+  const isSelected = (unit) =>
+    Math.hypot(unit.x - selected.x, unit.y - selected.y) < 16
+  const target = (state.battleUnits || []).find(isSelected)
+  const isEnemy = target?.enemy === true
+  const isFriendly =
+    (target && !target.enemy) || beneficialTargets.some(isSelected)
+  const isMelee = meleeTargets.some(isSelected)
+  const point = {
+    x: layout.dx + (selected.x - layout.x) * layout.scale,
+    y: layout.dy + (selected.y - layout.y) * layout.scale,
+  }
+  const fillColor = isEnemy
+    ? 'rgba(235,40,40,0.55)'
+    : isFriendly
+      ? 'rgba(30,195,200,0.5)'
+      : 'rgba(255,230,0,0.6)'
+  const strokeColor = isEnemy ? '#ff4d4d' : isFriendly ? '#50e6ff' : '#ffffff'
+  ctx.save()
+  if (actor && ((isMove && !target) || (isMelee && target)))
+    paintOrderArrow(
+      ctx,
+      {
+        x: layout.dx + (actor.x - layout.x) * layout.scale,
+        y: layout.dy + (actor.y - layout.y) * layout.scale,
+      },
+      point,
+      layout.scale,
+      isMelee ? '#ff4d4d' : '#ffe640',
+    )
+  paintSelectionHex(ctx, point, layout.scale, fillColor, strokeColor)
+  paintReticle(ctx, point, layout.scale, strokeColor)
+  ctx.restore()
 }

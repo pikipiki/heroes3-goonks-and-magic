@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "d8597b9c3cfed3797f67828e8ae32ad6625ef83c",
+  "sourceCommit": "9fbcb632ba26afcdf880da27400f5cd3d3d6addb",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2255,
-    "comments": 1388,
-    "commentLines": 1603,
-    "fullCommentOnlyLines": 1577,
+    "files": 2268,
+    "comments": 1384,
+    "commentLines": 1599,
+    "fullCommentOnlyLines": 1573,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1577
+    "narrativeCandidateLines": 1573
   },
   "areas": {
     "docs": {
-      "files": 13,
+      "files": 15,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 62,
+      "files": 71,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 182,
-      "comments": 317,
-      "fullCommentOnlyLines": 322,
-      "narrativeCandidateLines": 322
+      "files": 184,
+      "comments": 313,
+      "fullCommentOnlyLines": 318,
+      "narrativeCandidateLines": 318
     },
     "work/browser-tests": {
       "files": 848,
@@ -1300,14 +1300,6 @@
       "3fb639a35833beda2c3e98e7e60c6faec8468a0816fed247834cbcc543ae0c91": 1,
       "22f65fe2e69968e8a30381b4bfeab44cd168ddeb1f7929e677037fd36290466a": 1,
       "72dbc8a88bbbf9cf80f34b2a9b84ee637e9bab547ccdbbb5da9c12afbccc5cb5": 1
-    },
-    "web/battle-floor.mjs": {
-      "9d61b283416c72ca2ac2db017c4e1d07aa7e982473aecf290396cd58f1202b89": 1
-    },
-    "web/battle-guidance.mjs": {
-      "2134b62c2f75c2cc37747d4dd50d4268a48b4a91c8a184f1556071e46d9a97c6": 1,
-      "c8c19f50fbf8e98e01bfb1a59e89d7b15e81331ec5bfa31e159abfe17d6c6a17": 1,
-      "18a2806131fb05e57bf5eb7058e63a977b7e0047bb4113fd5beeb9a88d4ee67c": 1
     },
     "web/battle-vertical.mjs": {
       "e4482763b985b1e7bc9d851f01d9b87d8d774eba0c53b533dcb44ba6997f3390": 1,

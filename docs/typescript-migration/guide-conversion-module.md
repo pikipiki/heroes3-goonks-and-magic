@@ -67,7 +67,7 @@ pnpm --dir tests/quality run check:types
 
 ## 4. Prouver l’équivalence
 
-Copie le dossier `evidence/ts-b/` pour ton lot et remplace les cas. `compare.mjs` extrait l’ancien module avec `git show`, puis compare exports, résultats, ordre des clés et erreurs.
+Copie le dossier `evidence/ts-c/` pour ton lot et remplace `names` et les cas. Il extrait tous les anciens modules avec `git archive`, donc un module qui en importe d’autres se compare sans préparation ; il compare exports, résultats, appels de dessin et erreurs. `evidence/ts-b/` compare en plus l’ordre des clés et le code minifié ; chaque dépendance doit y être listée.
 
 ```sh
 node docs/typescript-migration/evidence/<lot>/compare.mjs <SHA de référence> .
@@ -93,7 +93,7 @@ node tests/quality/check-format.mjs --base $QUALITY_BASE
 (cd tests/quality && node check-dom-css.mjs)
 ```
 
-Un nouveau `.mjs` demande une entrée dans `inventory-current.json`. Les `.mts` n’en ont pas encore.
+Un nouveau `.mjs` demande une entrée dans `inventory-current.json` et une dans `tests/quality/covered-tooling-modules.json` ; sans la seconde, sa couverture n’est pas exigée. Les `.mts` n’en ont pas encore.
 
 Lance ensuite Vitest avec la couverture du module, les tests Node qui l’importent, puis les écrans concernés dans Chromium et WebKit. Sur une machine partagée, ces étapes vont sur le serveur de test ou GitHub Actions.
 
@@ -119,6 +119,8 @@ Si une preuve native contient l’empreinte du module, ajoute la nouvelle emprei
 | --- | --- |
 | `split(':').at(-1)` peut être `undefined` pour `tsc` | `replace(/^.*:/s, '')`. Ne pas ajouter `?? ''` : cette branche ne sert jamais et fait baisser la couverture. |
 | Un nombre facultatif est comparé avec `>` | Valeur par défaut `NaN`, seulement si la valeur ne sert qu’à des comparaisons d’ordre (`<`, `>`, `<=`, `>=`) : `NaN` et `undefined` y donnent toujours `false`, alors que `0` changerait `>=`. Avec `===` ou dans un texte (`${valeur}`), les deux diffèrent : garder `undefined` dans le type. |
+| `tableau[indice]` avec un indice facultatif | Ne pas écrire `tableau[Number(indice)]` : `null` devient `0` et rend le premier élément. Lire `Object.fromEntries(Object.entries(tableau))[String(indice)]`, ou chercher l’indice avec `===`. |
+| Une méthode récente manque dans les types | Vérifier d’abord les navigateurs visés dans `scripts/build-ui.mjs`. Si elle y existe, la déclarer seule, comme dans `src/browser/array-find-last.d.mts`. Ne pas ajouter une bibliothèque ES entière. |
 | `match()` peut rendre `null` | `const [, partie] = texte.match(motif) ?? []`, si un test couvre l’absence de résultat. |
 | `Map.has()` ne précise pas le type | Garde `(valeur: unknown): valeur is Type => table.has(valeur)`. |
 | `filter(Boolean)` garde `undefined` dans le type | Garde de type nommée. |
@@ -134,5 +136,6 @@ Si une preuve native contient l’empreinte du module, ajoute la nouvelle emprei
 2. Partir de cette révision. Pour chaque module, comparer son `.mjs` actuel à celui de la référence du lot : `git diff <SHA de référence> HEAD -- web/<chemin>.mjs`.
 3. Sans différence, reprendre le `.mts` du lot. Avec une différence, la reporter dans le `.mts` ; ne jamais écraser une correction récente avec l’ancien module émis.
 4. Émettre, puis refaire les étapes 3 à 5 avec la nouvelle révision comme référence. Les anciens résultats ne comptent pas pour elle.
-5. Fusionner les listes communes (`browser-modules.mjs`, `inventory-current.json`) à la main. Régénérer `comment-baseline.json` avec `shrink` et `eslint-suppressions.json` avec `--prune-suppressions`.
-6. Publier par petits groupes et vérifier GitHub Pages après chacun.
+5. Fusionner les listes communes (`browser-modules.mjs`, `inventory-current.json`, `covered-tooling-modules.json`) à la main. Régénérer `comment-baseline.json` avec `shrink` et `eslint-suppressions.json` avec `--prune-suppressions`.
+6. Ajouter `check:types` à `pages.yml` avec le premier groupe publié (P02). Aujourd’hui, seuls les workflows des branches d’essai le lancent.
+7. Publier par petits groupes et vérifier GitHub Pages après chacun.

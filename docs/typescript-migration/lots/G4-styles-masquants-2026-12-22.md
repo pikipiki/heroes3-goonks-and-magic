@@ -211,3 +211,5 @@ Après relecture indépendante : type élargi pour un scénario sans nom, instal
 Branche `quality/agent-ts-ab-20261222`, non publiée. `typescript-lots.yml` remplace le workflow du lot A et sert à toutes les branches `quality/agent-ts-*`.
 
 `spellSchoolIndex` accepte une école absente, un test fixe la règle d’égalité des échanges et seuls `findLast` et `findLastIndex` sont déclarés.
+
+Lot C : `battle-guidance`, `battle-floor`, `battle-inspection` et `war-machine-stats` sont émis depuis `src/browser/`. Preuves et modules laissés : [fiche du lot C](TS-c-modules-2026-12-22.md).

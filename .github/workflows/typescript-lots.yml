@@ -32,13 +32,14 @@ jobs:
           git fetch --depth=1 origin "$REFERENCE"
           node docs/typescript-migration/lots/TS-a-equivalence.mjs "$REFERENCE" 10000
           node docs/typescript-migration/evidence/ts-b/compare.mjs "$REFERENCE" .
+          node docs/typescript-migration/evidence/ts-c/compare.mjs "$REFERENCE" . 20000
       - name: Run every quality test and require full coverage of the converted modules
         run: |
           mapfile -t modules < <(node --input-type=module -e "import {browserModules} from './tests/quality/browser-modules.mjs';for(const target of Object.values(browserModules))console.log('--coverage.include='+target)")
           test "${#modules[@]}" -gt 0
           tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --testTimeout=60000 --coverage "${modules[@]}"
       - name: Run the Node tests of the converted modules
-        run: node --test tests/battle-*.test.mjs tests/spell-*.test.mjs tests/mobile-*.test.mjs tests/native-*.test.mjs tests/army-transfer.test.mjs tests/creature-*.test.mjs tests/hero-transition.test.mjs tests/cheat-codes.test.mjs tests/high-score-presentation.test.mjs tests/menu-launch.test.mjs tests/runtime-manifest.test.mjs tests/scenario-title.test.mjs tests/town-building-*.test.mjs
+        run: node --test tests/battle-*.test.mjs tests/spell-*.test.mjs tests/mobile-*.test.mjs tests/native-*.test.mjs tests/army-transfer.test.mjs tests/creature-*.test.mjs tests/hero-transition.test.mjs tests/henchman-sheet.test.mjs tests/cheat-codes.test.mjs tests/high-score-presentation.test.mjs tests/menu-launch.test.mjs tests/runtime-manifest.test.mjs tests/scenario-title.test.mjs tests/town-building-*.test.mjs
       - run: node work/browser-tests/node_modules/playwright-core/cli.js install --with-deps chromium webkit
       - name: Play the combat journeys and open the screens in Chromium and WebKit
         run: |

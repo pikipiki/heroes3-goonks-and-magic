@@ -1,6 +1,5 @@
 import { getLanguage } from './locale-state.mjs'
 import { buttonMarkup, escapeUI, statGridMarkup } from './ui/components.mjs'
-
 const english = {
   baseHealth: 'Base HP',
   healing: 'Healing per action',
@@ -13,10 +12,8 @@ const french = {
   damagePercent: 'Dégâts du tir',
   manaPerRound: 'Mana par round',
 }
-
 export function warMachineStatsMarkup(current, next) {
   if (!current) return ''
-
   const isFrench = getLanguage() === 'fr'
   const labels = isFrench ? french : english
   const number = new Intl.NumberFormat(isFrench ? 'fr-FR' : 'en-US')
@@ -24,9 +21,9 @@ export function warMachineStatsMarkup(current, next) {
     .filter(([key]) => Number.isInteger(current[key]))
     .map(([key, name]) => {
       const suffix = key === 'damagePercent' ? '%' : ''
-      const before = number.format(current[key]) + suffix
+      const before = number.format(Number(current[key])) + suffix
       const value = next
-        ? `${before} → ${number.format(next[key])}${suffix}`
+        ? `${before} → ${number.format(Number(next[key]))}${suffix}`
         : before
       return { name, value }
     })
@@ -40,7 +37,6 @@ export function warMachineStatsMarkup(current, next) {
         : 'War machine stats',
   })
 }
-
 function participationMarkup(machine, isFrench, canChange) {
   const { active, artifact, fieldOnly, name } = machine
   const status = active
@@ -71,7 +67,6 @@ function participationMarkup(machine, isFrench, canChange) {
     ${buttonMarkup({ label: action, attributes, disabled: !canChange })}
   </div>`
 }
-
 export function warMachinesMarkup(
   machines,
   { canChange = false, equipped = [] } = {},
@@ -79,7 +74,6 @@ export function warMachinesMarkup(
   const isFrench = getLanguage() === 'fr'
   if (machines.length === 0)
     return `<p>${isFrench ? 'Aucune machine équipée.' : 'No equipped war machines.'}</p>`
-
   const icons = new Map(
     equipped
       .filter(

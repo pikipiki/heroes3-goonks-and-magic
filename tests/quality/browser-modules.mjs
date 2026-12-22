@@ -10,10 +10,15 @@ export const browserModules = {
   'src/browser/artifact-swap-return.mts': 'web/artifact-swap-return.mjs',
   'src/browser/battle-action.mts': 'web/battle-action.mjs',
   'src/browser/battle-autocombat.mts': 'web/battle-autocombat.mjs',
+  'src/browser/battle-floor.mts': 'web/battle-floor.mjs',
+  'src/browser/battle-guidance.mts': 'web/battle-guidance.mjs',
+  'src/browser/battle-inspection.mts': 'web/battle-inspection.mjs',
   'src/browser/battle-phase.mts': 'web/battle-phase.mjs',
   'src/browser/battle-scene.mts': 'web/battle-scene.mjs',
+  'src/browser/battle-selection-marks.mts': 'web/battle-selection-marks.mjs',
   'src/browser/battle-siege-gate.mts': 'web/battle-siege-gate.mjs',
   'src/browser/battle-siege.mts': 'web/battle-siege.mjs',
+  'src/browser/battle-target-marks.mts': 'web/battle-target-marks.mjs',
   'src/browser/cheat-codes.mts': 'web/cheat-codes.mjs',
   'src/browser/creature-combat-traits.mts': 'web/creature-combat-traits.mjs',
   'src/browser/creature-exchange-advisor.mts':
@@ -47,6 +52,7 @@ export const browserModules = {
     'web/town/eighth/building-art.mjs',
   'src/browser/ui/contracts.mts': 'web/ui/contracts.mjs',
   'src/browser/ui/radar-chart.mts': 'web/ui/radar-chart.mjs',
+  'src/browser/war-machine-stats.mts': 'web/war-machine-stats.mjs',
 }
 
 export async function emitBrowserModule(source) {
