@@ -1,0 +1,53 @@
+{
+  "initial": {
+    "run": 50948149001,
+    "revision": "b2948984aa8767ba67fe41bcf900d2a4a54b40f6",
+    "job": 157280650093,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17501451111,
+    "sha256": "681d88519928d5daeb6ddf2e5ec79696512cce6fcdd8653ce5ef1cd98bdbe515",
+    "report_sha256": "5d5dd5b23a8e0657d1089d7d1edb1ce36527c3e8bf8b79a651dbdd28df64b892"
+  },
+  "sources": {
+    "web/battle-dual-view.mjs": {
+      "run": 50951156803,
+      "revision": "70dc04c59025db755ac59fd8df14c3bc71f0f3de",
+      "job": 157290596441,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Measure exact projection lifecycle and input coverage",
+      "step_status": "success",
+      "artifact": 17500574556,
+      "sha256": "71f1fc22b2b38f2bfd24377e594691843d7c53546f26adba81ed9f1c4635e461",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "tests/quality/battle-dual-view-fixtures.mjs",
+    "tests/quality/battle-dual-view-layout.dom.test.mjs",
+    "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+    "tests/quality/eslint-suppressions.json",
+    "web/battle-dual-view.mjs"
+  ],
+  "allowed_changes": [
+    ".github/workflows/battle-projection-common-coverage.yml",
+    "MIGRATION_TYPESCRIPT.md",
+    "docs/typescript-migration/lots/G4-battle-projection-common-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-battle-projection-qualification.json",
+    "tests/quality/battle-dual-view-fixtures.mjs",
+    "tests/quality/battle-dual-view-layout.dom.test.mjs",
+    "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+    "tests/quality/eslint-suppressions.json",
+    "tools/migration-harness/battle-projection-common-coverage-inputs.json",
+    "tools/migration-harness/reconcile-battle-projection-common-coverage.py",
+    "web/battle-dual-view.mjs"
+  ]
+}

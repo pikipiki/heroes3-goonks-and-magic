@@ -3,6 +3,7 @@ import {
   context,
   mountView as mountWith,
   pointer,
+  releaseViews,
   readyCanvas,
   size,
 } from './battle-dual-view-fixtures.mjs'
@@ -59,6 +60,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  releaseViews()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   document.body.innerHTML = ''
@@ -162,14 +164,24 @@ it('cancels presses, ignores stale geometry and keeps arrows inside the field', 
 })
 
 it('ignores arrows before the first paint and taps after leaving the dual layout', () => {
+  const subscription = vi.spyOn(window, 'addEventListener')
   const view = mountView()
   view.dual.sync()
   view.canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }))
   readyCanvas(view)
+  const canvas = view.canvas
+  const blur = subscription.mock.calls.find(([type]) => type === 'blur')
+  const signal = blur[2].signal
+  canvas.hasPointerCapture = vi.fn(() => true)
+  canvas.releasePointerCapture = vi.fn()
   view.canvas.dispatchEvent(pointer('pointerdown'))
   view.setView('close')
   view.dual.sync()
+  expect(canvas.releasePointerCapture).toHaveBeenCalledWith(1)
+  expect(signal.aborted).toBe(true)
   view.setView('whole')
+  view.dual.sync()
+  expect(view.currentCanvas).not.toBe(canvas)
   view.canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).not.toHaveBeenCalled()
 })

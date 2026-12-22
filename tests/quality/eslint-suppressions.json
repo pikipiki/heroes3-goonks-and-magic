@@ -4413,13 +4413,10 @@
   },
   "web/battle-dual-view.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 5
+      "count": 1
     },
     "id-length": {
-      "count": 16
-    },
-    "no-restricted-syntax": {
-      "count": 2
+      "count": 12
     }
   },
   "web/battle-floor.mjs": {
