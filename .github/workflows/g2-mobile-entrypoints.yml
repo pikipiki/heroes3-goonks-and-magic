@@ -8,6 +8,10 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [multiplayer, strategic-battle, recruit-all]
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -25,6 +29,7 @@ jobs:
       - name: Verify the three public entrypoints and their acknowledged state
         env:
           GH_TOKEN: ${{ github.token }}
+          MOBILE_CASE: ${{ matrix.case }}
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/mobile-entrypoints-proof"
@@ -54,5 +59,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: mobile-entrypoints-proof
+          name: mobile-entrypoints-proof-${{ matrix.case }}
           path: ${{ runner.temp }}/mobile-entrypoints-proof

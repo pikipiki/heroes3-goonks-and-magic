@@ -22,7 +22,18 @@ const viewports = [
   { width: 716, height: 279 },
   { width: 1180, height: 820 },
 ]
-const kinds = ['multiplayer', 'strategic-battle', 'recruit-all']
+const visualCounts = {
+  multiplayer: 16,
+  'strategic-battle': 8,
+  'recruit-all': 32,
+}
+const contractsCounts = {
+  multiplayer: 16,
+  'strategic-battle': 8,
+  'recruit-all': 16,
+}
+const kind = process.env.MOBILE_CASE
+assert(Object.hasOwn(visualCounts, kind))
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 async function stableCapture(page) {
@@ -92,28 +103,20 @@ const interactions = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
   try {
-    for (const kind of kinds) {
-      for (const locale of ['fr', 'en']) {
-        for (const viewport of kind === 'strategic-battle'
-          ? portrait
-          : viewports) {
-          const key = { kind, engine, locale, viewport }
-          const before = await sample(
-            browser,
-            reference,
-            kind,
-            locale,
-            viewport,
-          )
-          const after = await sample(browser, workspace, kind, locale, viewport)
-          interactions.push({
-            ...key,
-            before: before.calls,
-            after: after.calls,
-          })
-          for (const stage of Object.keys(after.images)) {
-            visuals.push(await record({ ...key, stage }, before, after))
-          }
+    for (const locale of ['fr', 'en']) {
+      for (const viewport of kind === 'strategic-battle'
+        ? portrait
+        : viewports) {
+        const key = { kind, engine, locale, viewport }
+        const before = await sample(browser, reference, kind, locale, viewport)
+        const after = await sample(browser, workspace, kind, locale, viewport)
+        interactions.push({
+          ...key,
+          before: before.calls,
+          after: after.calls,
+        })
+        for (const stage of Object.keys(after.images)) {
+          visuals.push(await record({ ...key, stage }, before, after))
         }
       }
     }
@@ -129,6 +132,6 @@ await writeFile(
   join(output, 'contracts.json'),
   JSON.stringify(interactions, null, 2) + '\n',
 )
-assert.equal(visuals.length, 56)
-assert.equal(interactions.length, 40)
+assert.equal(visuals.length, visualCounts[kind])
+assert.equal(interactions.length, contractsCounts[kind])
 assert.ok(visuals.every(({ changedPixels }) => changedPixels === 0))

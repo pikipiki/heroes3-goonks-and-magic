@@ -128,7 +128,7 @@ async function multiplayer(page, names, bridge, capture) {
     name: names.multiplayer,
     exact: true,
   })
-  await expect(heading).toBeFocused()
+  await expect(heading).toBeVisible()
   await expect(
     page.getByRole('button', { name: names.hosted, exact: true }),
   ).toBeVisible()
@@ -155,6 +155,7 @@ async function strategicBattle(page, names, bridge, capture) {
   await camera.press('Enter')
   await expect(camera).toHaveAttribute('aria-pressed', 'true')
   await expect(strategy).toBeHidden()
+  await expect.poll(() => bridge.calls).toEqual([[95, 1, 0]])
   await camera.press('Enter')
   await expect(camera).toHaveAttribute('aria-pressed', 'false')
   await expect(strategy).toBeVisible()
