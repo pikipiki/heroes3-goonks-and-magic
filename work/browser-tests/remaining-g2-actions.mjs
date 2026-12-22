@@ -35,7 +35,7 @@ export async function exerciseLists(page, boundary, capture) {
   await blue.click()
   await expect.poll(() => native(boundary,5).map(([,index]) => index)).toEqual([1])
   await expect(sheet).toHaveCount(0)
-  await expect(page.getByText('Bastion Bleu',{exact:true}).first()).toBeVisible()
+  await expect(button(page,/^(Construire|Build)$/)).toBeVisible()
   const townSelected = await capture()
   return { heroes, 'hero-selected':heroSelected, 'town-list':townList, 'town-selected':townSelected }
 }

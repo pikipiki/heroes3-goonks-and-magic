@@ -105,6 +105,7 @@ async function sample(page, source, locale) {
     if (requested !== origin) return route.abort()
     if (pathname === '/coverage') return route.fulfill({ contentType:'text/html', body:fixture(locale) })
     if (pathname === '/native/command') return boundary.respond(route)
+    if (pathname === '/opfs-worker.js') return route.fulfill({ contentType:'text/javascript', body:'export const opfsList = async () => ({})' })
     const type = types[extname(pathname)]
     if (!type || !pathname.startsWith('/web/')) return route.fulfill({ status:404 })
     return route.fulfill({ contentType:type, path:resolve(source, '.' + pathname) })
@@ -115,6 +116,9 @@ async function sample(page, source, locale) {
     assert.deepEqual(errors, [])
     assert.deepEqual(navigations, [origin + '/coverage?mobile=1'])
     return images
+  } catch (error) {
+    const accessibility = await page.locator('body').ariaSnapshot().catch(() => '')
+    throw new Error(JSON.stringify({errors,accessibility,native:boundary.commands}),{cause:error})
   } finally { boundary.resume() }
 }
 
