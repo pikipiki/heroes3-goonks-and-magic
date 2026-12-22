@@ -3,7 +3,7 @@ import { readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 
 const browserClosed =
-  /^(?:page|locator|browserContext|browserType)\.[^:]+: Target page, context or browser has been closed$/m
+  /^(?:page|locator|browserContext|browserType)\.[^:]+: (?:Target page, context or browser has been closed|Target crashed)[ \t]*$/m
 
 export function runScreenCapture(runner, { cwd, env, label, destination }) {
   const existingFiles = new Set(readdirSync(destination))

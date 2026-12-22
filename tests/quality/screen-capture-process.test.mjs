@@ -11,6 +11,7 @@ const closed = {
   status: 1,
   stderr: 'locator.count: Target page, context or browser has been closed\n',
 }
+const crashed = { status: 1, stderr: 'page.evaluate: Target crashed \n' }
 const succeeded = { status: 0, stderr: '' }
 const scenarioFailure = { status: 1, stderr: 'Scenario assertion failed\n' }
 const stopped = { status: null, signal: 'SIGTERM', stderr: '' }
@@ -38,32 +39,36 @@ function capture() {
   })
 }
 
-it('restarts a closed browser once and discards the incomplete batch only', () => {
-  writeFileSync(join(destination, 'previous-batch.png'), '')
-  vi.mocked(spawnSync)
-    .mockImplementationOnce(() => {
-      writeFileSync(join(destination, 'incomplete-batch.png'), '')
-      return closed
-    })
-    .mockImplementationOnce(() => {
-      expect(readdirSync(destination)).toEqual(['previous-batch.png'])
-      writeFileSync(join(destination, 'complete-batch.png'), '')
-      return succeeded
-    })
+it.each([closed, crashed])(
+  'restarts a failed browser once and discards the incomplete batch only',
+  (browserFailure) => {
+    writeFileSync(join(destination, 'previous-batch.png'), '')
+    vi.mocked(spawnSync)
+      .mockImplementationOnce(() => {
+        writeFileSync(join(destination, 'incomplete-batch.png'), '')
+        return browserFailure
+      })
+      .mockImplementationOnce(() => {
+        expect(readdirSync(destination)).toEqual(['previous-batch.png'])
+        writeFileSync(join(destination, 'complete-batch.png'), '')
+        return succeeded
+      })
 
-  capture()
-  expect(console.warn).toHaveBeenCalledOnce()
-  expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(closed.stderr)
-  expect(spawnSync).toHaveBeenCalledTimes(2)
-  expect(spawnSync.mock.calls[0]).toEqual(spawnSync.mock.calls[1])
-  expect(readdirSync(destination).sort()).toEqual([
-    'complete-batch.png',
-    'previous-batch.png',
-  ])
-})
+    capture()
+    expect(console.warn).toHaveBeenCalledOnce()
+    expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(browserFailure.stderr)
+    expect(spawnSync).toHaveBeenCalledTimes(2)
+    expect(spawnSync.mock.calls[0]).toEqual(spawnSync.mock.calls[1])
+    expect(readdirSync(destination).sort()).toEqual([
+      'complete-batch.png',
+      'previous-batch.png',
+    ])
+  },
+)
 
 it.each([
   [[closed, closed], 2, 'exit 1'],
+  [[crashed, crashed], 2, 'exit 1'],
   [[scenarioFailure], 1, 'exit 1'],
   [[stopped], 1, 'SIGTERM'],
   [[{ error: startError, stderr: '' }], 1, startError.message],

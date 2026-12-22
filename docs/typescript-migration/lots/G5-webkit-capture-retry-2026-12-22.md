@@ -1,0 +1,3 @@
+# Reprise de capture WebKit
+
+Pages 50928782156 a reçu `page.evaluate: Target crashed` pendant la capture en anglais au format téléphone 430. Le lot rattache ce diagnostic précis à l’unique reprise de capture déjà prévue et conserve le nettoyage des images du lot incomplet. Les assertions fonctionnelles et les échecs de deuxième tentative bloquent toujours. Vérifier Vitest, le lint et le hook en CI avant intégration.
