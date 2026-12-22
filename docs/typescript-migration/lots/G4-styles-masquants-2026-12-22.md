@@ -182,9 +182,10 @@ L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans cor
 
 ## Lot TypeScript A, 22 décembre
 
-Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la fiche TS-a.
+Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la [fiche du lot](TS-a-modules-2026-12-22.md).
 
 - Ordres de combat et visée des sorts : sources `src/browser`, mêmes adresses servies.
 - Liste des sorts et disposition mobile : sources `src/browser`, mêmes adresses servies.
 - Scène de combat et siège : sources `src/browser`, mêmes adresses servies.
 - Armées, artefacts et transitions : sources `src/browser`, mêmes adresses servies.
+- Puissance des créatures et conseils d’échange : sources `src/browser`, mêmes adresses servies.

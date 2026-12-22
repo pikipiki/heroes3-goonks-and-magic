@@ -66,5 +66,9 @@
   "tests/quality/compare-temporary-boot.mjs",
   "tests/quality/visual/runner.mjs",
   "tests/quality/lint.mjs",
-  "web/battle-siege-gate.mjs"
+  "web/battle-siege-gate.mjs",
+  "web/creature-combat-traits.mjs",
+  "web/creature-exchange-report.mjs",
+  "web/creature-stack-damage.mjs",
+  "web/creature-team-compatibility.mjs"
 ]

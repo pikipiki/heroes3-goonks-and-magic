@@ -1,4 +1,9 @@
 {
+  "docs/typescript-migration/lots/TS-a-equivalence.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-a-modules-2026-12-22.md",
+    "owner": "migration",
+    "role": "historical_evidence"
+  },
   "prettier.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
@@ -329,6 +334,11 @@
   },
   "tests/quality/browser-modules.test.mjs": {
     "evidence": "tests/quality/browser-modules.test.mjs (Vitest)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/browser-typed-data.test.mjs": {
+    "evidence": "tests/quality/browser-typed-data.test.mjs (Vitest)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -2795,15 +2805,39 @@
     "owner": "distribution",
     "role": "third_party"
   },
+  "web/creature-combat-traits.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "web/creature-detail-tabs.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/creature-presentation-details.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/creature-exchange-report.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/creature-exchange-advisor.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "web/creature-rank-preview.mjs": {
     "control": "vitest",
     "evidence": "web/creature-presentation.mjs:11 (import); already in selected coverage; classification evidence, execution proof separate",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/creature-stack-damage.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/creature-power.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/creature-team-compatibility.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/creature-exchange-advisor-verdicts.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

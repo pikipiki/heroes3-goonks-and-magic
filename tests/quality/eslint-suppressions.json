@@ -4469,22 +4469,9 @@
       "count": 1
     }
   },
-  "web/creature-exchange-advisor.mjs": {
-    "id-length": {
-      "count": 24
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/creature-portraits.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/creature-power.mjs": {
-    "id-length": {
-      "count": 17
     }
   },
   "web/creature-presentation.mjs": {

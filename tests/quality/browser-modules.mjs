@@ -15,7 +15,16 @@ export const browserModules = {
   'src/browser/battle-scene.mts': 'web/battle-scene.mjs',
   'src/browser/battle-siege-gate.mts': 'web/battle-siege-gate.mjs',
   'src/browser/battle-siege.mts': 'web/battle-siege.mjs',
+  'src/browser/creature-combat-traits.mts': 'web/creature-combat-traits.mjs',
+  'src/browser/creature-exchange-advisor.mts':
+    'web/creature-exchange-advisor.mjs',
+  'src/browser/creature-exchange-report.mts':
+    'web/creature-exchange-report.mjs',
+  'src/browser/creature-power.mts': 'web/creature-power.mjs',
   'src/browser/creature-preview-source.mts': 'web/creature-preview-source.mjs',
+  'src/browser/creature-stack-damage.mts': 'web/creature-stack-damage.mjs',
+  'src/browser/creature-team-compatibility.mts':
+    'web/creature-team-compatibility.mjs',
   'src/browser/hero-transition.mts': 'web/hero-transition.mjs',
   'src/browser/mobile-layout.mts': 'web/mobile-layout.mjs',
   'src/browser/spell-schools.mts': 'web/spell-schools.mjs',
