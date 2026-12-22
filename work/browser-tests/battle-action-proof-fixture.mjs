@@ -49,9 +49,16 @@ function fixture(kind, locale) {
             .then((ack) => {
               if (!ack.accepted) return
               receive(states.received)
-              const {heroMana,spellTargeting=false,activeStack,round,battleUnits} = window.goonkMobileState
-              const {x,y} = battleUnits.find((unit) => unit.stackId===12)
-              void send('state',{heroMana,spellTargeting,activeStack,round,moved:{x,y}})
+              const rendered = () => {
+                if (window.goonkMobileState !== states.received) {
+                  requestAnimationFrame(rendered)
+                  return
+                }
+                const {heroMana,spellTargeting=false,activeStack,round,battleUnits} = window.goonkMobileState
+                const {x,y} = battleUnits.find((unit) => unit.stackId===12)
+                void send('state',{heroMana,spellTargeting,activeStack,round,moved:{x,y}})
+              }
+              requestAnimationFrame(rendered)
             })
         },
       }
