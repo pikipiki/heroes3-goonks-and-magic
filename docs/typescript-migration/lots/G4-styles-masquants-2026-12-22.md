@@ -208,3 +208,5 @@ Le rejeu de G2 reprend une installation de navigateurs bloquée.
 Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
+
+Quarante-deux tests DOM du lot C passent par des gestes de joueur et des requêtes accessibles. Preuves dans la [fiche du lot](DETTE-tests-dom-c-2026-12-22.md).

@@ -1,4 +1,6 @@
+import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
+import { exchangePlayer } from './exchange-player-fixtures.mjs'
 import {
   emptyStack,
   guardedGarrisonExchange,
@@ -6,91 +8,91 @@ import {
   mountExchange,
 } from './hero-exchange-fixtures.mjs'
 
-it('preserves scroll positions, selected destination and focus during an army update', () => {
-  const state = heroExchangeState()
-  const { click, command, exchange, select, slot } = mountExchange(state, 'fr')
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  slot(1, 1).click()
-  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+const scrollAreas = (panel) => {
+  const heroes = within(panel).getAllByRole('region')
+  const grids = heroes.map((hero) => hero.lastElementChild)
+  return [heroes[0].parentElement, ...heroes, ...grids]
+}
+const scrollOffsets = [14, 31, 47, 63, 79]
 
-  const scrollPositions = [
-    ['.exchange-inventories', 14],
-    ['.exchange-inventories > section:first-child', 31],
-    ['.exchange-inventories > section:last-child', 47],
-    ['.exchange-inventories > section:first-child .exchange-troop-grid', 63],
-    ['.exchange-inventories > section:last-child .exchange-troop-grid', 79],
-  ]
-  for (const [selector, offset] of scrollPositions) {
-    select(selector).scrollTop = offset
-  }
-  slot(1, 1).focus()
+it('preserves scroll positions, selected destination and focus during an army update', async () => {
+  const state = heroExchangeState()
+  const { command, exchange, panel } = mountExchange(state, 'fr')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.tap(0, 0)
+  await player.tap(1, 1)
+  expect(player.confirmation().disabled).toBe(false)
+
+  scrollAreas(panel).forEach((area, index) => {
+    area.scrollTop = scrollOffsets[index]
+  })
+  player.stack(1, 1).focus()
 
   const updated = structuredClone(state)
   updated.heroExchange.heroes[0].army.slots[0].count = 5
   exchange.update(updated)
 
-  expect(document.activeElement).toBe(slot(1, 1))
-  expect(select('.exchange-summary h3').textContent).toBe('Piquiers × 5')
-  expect(select('.exchange-route').textContent).toContain('Orrin')
-  expect(select('[data-exchange-confirm]').disabled).toBe(false)
-  for (const [selector, offset] of scrollPositions) {
-    expect(select(selector).scrollTop).toBe(offset)
-  }
+  expect(document.activeElement).toBe(player.stack(1, 1))
+  expect(player.selection()).toBe('Piquiers × 5')
+  expect(player.summary()).toContain('Orrin')
+  expect(player.confirmation().disabled).toBe(false)
+  expect(scrollAreas(panel).map((area) => area.scrollTop)).toEqual(
+    scrollOffsets,
+  )
   expect(command).not.toHaveBeenCalled()
 })
 
-it('reorders a locked garrison internally without donating its creatures', () => {
-  const { click, command, exchange, select, slot } = mountExchange(
+it('reorders a locked garrison internally without donating its creatures', async () => {
+  const { command, exchange, panel } = mountExchange(
     guardedGarrisonExchange(),
     'en',
   )
-  slot(0, 0).click()
-  slot(0, 1).click()
-  expect(select('[data-exchange-confirm]').disabled).toBe(false)
+  const player = exchangePlayer(panel)
+  await player.tap(0, 0)
+  await player.tap(0, 1)
+  expect(player.confirmation().disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
-  click('[data-exchange-confirm]')
+  await player.confirm()
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 2, 0, 1, 4, 1)
 
   const updated = guardedGarrisonExchange()
   updated.heroExchange.heroes[0].army.slots.reverse()
   exchange.update(updated)
-  expect(slot(0, 1).textContent).toContain('Piquiers')
-  expect(slot(1, 0).textContent).toContain('Archers')
+  expect(player.stack(0, 1).textContent).toContain('Piquiers')
+  expect(player.stack(1, 0).textContent).toContain('Archers')
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('keeps an empty split amount invalid after the destination army updates', () => {
+it('keeps an empty split amount invalid after the destination army updates', async () => {
   const state = heroExchangeState()
-  const { click, command, exchange, select, slot } = mountExchange(state, 'en')
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  click('.exchange-actions-menu [data-exchange-split]')
-  slot(1, 1).click()
-  const quantity = select('[data-exchange-quantity]')
-  expect(Number(quantity.value)).toBeGreaterThan(0)
-  quantity.value = ''
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  const { command, exchange, panel } = mountExchange(state, 'en')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.tap(0, 0)
+  await player.choose('Split')
+  await player.tap(1, 1)
+  expect(Number(player.amount().value)).toBeGreaterThan(0)
+  await player.user.clear(player.amount())
+  expect(player.confirmation().disabled).toBe(true)
 
   const updated = structuredClone(state)
   updated.heroExchange.heroes[1].army.slots[0].count += 1
   exchange.update(updated)
-  expect(select('[data-exchange-quantity]').value).toBe('')
-  expect(select('[data-exchange-confirm]').disabled).toBe(true)
-  click('[data-exchange-confirm]')
+  expect(player.amount().value).toBe('')
+  expect(player.confirmation().disabled).toBe(true)
+  await player.confirm()
   expect(command).not.toHaveBeenCalled()
 
-  click('[data-exchange-qty-delta="1"]')
-  expect(select('[data-exchange-quantity]').value).toBe('1')
-  click('[data-exchange-confirm]')
+  await player.press('Increase quantity')
+  expect(player.amount().value).toBe('1')
+  await player.confirm()
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 1, 1)
-  expect(select('[data-exchange-quantity]')).toBeNull()
-  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  expect(player.amount()).toBeNull()
+  expect(player.confirmation().disabled).toBe(true)
 })
 
-it('allows a donation when an allied army makes room without swapping its units', () => {
+it('allows a donation when an allied army makes room without swapping its units', async () => {
   const state = heroExchangeState()
   state.heroExchange.heroes[0].army.slots[1] = {
     id: 8,
@@ -104,11 +106,12 @@ it('allows a donation when an allied army makes room without swapping its units'
     name: `Allied unit ${index + 1}`,
     count: 3,
   }))
-  const { click, command, exchange, select, slot } = mountExchange(state, 'fr')
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  expect(slot(1, 0).disabled).toBe(true)
-  expect(select('.exchange-summary').textContent).toContain(
+  const { command, exchange, panel } = mountExchange(state, 'fr')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.tap(0, 0)
+  expect(player.stack(1, 0).disabled).toBe(true)
+  expect(player.summary()).toContain(
     'Aucun emplacement compatible chez l’autre héros.',
   )
   expect(command).not.toHaveBeenCalled()
@@ -116,13 +119,13 @@ it('allows a donation when an allied army makes room without swapping its units'
   const vacancy = structuredClone(state)
   vacancy.heroExchange.heroes[1].army.slots[6] = emptyStack()
   exchange.update(vacancy)
-  expect(slot(1, 0).disabled).toBe(true)
-  expect(slot(1, 6).disabled).toBe(false)
-  slot(1, 6).click()
-  expect(select('.exchange-summary').textContent).toContain(
+  expect(player.stack(1, 0).disabled).toBe(true)
+  expect(player.stack(1, 6).disabled).toBe(false)
+  await player.tap(1, 6)
+  expect(player.summary()).toContain(
     'Les créatures vont rejoindre l’autre héros.',
   )
-  click('[data-exchange-confirm]')
+  await player.confirm()
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 6, 6, 1)
 
   const accepted = structuredClone(vacancy)
@@ -130,9 +133,7 @@ it('allows a donation when an allied army makes room without swapping its units'
     accepted.heroExchange.heroes[0].army.slots[0]
   accepted.heroExchange.heroes[0].army.slots[0] = emptyStack()
   exchange.update(accepted)
-  expect(select('.exchange-summary').textContent).toContain(
-    'Transfert terminé.',
-  )
-  expect(slot(0, 1).textContent).toContain('Archer')
+  expect(player.summary()).toContain('Transfert terminé.')
+  expect(player.stack(0, 1).textContent).toContain('Archer')
   expect(command).toHaveBeenCalledOnce()
 })

@@ -1,10 +1,22 @@
 import { expect, it } from 'vitest'
+import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
+
+const split = () => screen.getByRole('checkbox', { name: 'Scinder' })
+const quantity = () => screen.queryByRole('spinbutton')
+const slot = (index) =>
+  screen.getAllByRole('button', { name: / × |Emplacement libre/u })[index]
+const openArmy = async (panel) => {
+  const player = playerIn(panel)
+  await player.press(/^Armée · /u)
+  return player.user
+}
 
 it.each([
   { reason: 'the turn ends', turn: false, owned: true },
   { reason: 'the hero becomes unowned', turn: true, owned: false },
-])('disarms splitting when $reason', ({ turn, owned }) => {
+])('disarms splitting when $reason', async ({ turn, owned }) => {
   const { panel, equipment, command } = setupArmyEquipment()
   const ready = {
     mode: 'hero',
@@ -12,16 +24,14 @@ it.each([
     heroWindow: { id: 5, name: 'Orrin', owned: true },
     armies: [{ id: 5, slots: [{ id: 1, name: 'Piquier', count: 8 }, null] }],
   }
-  const troop = () => panel.querySelector('[data-army-slot="0"]')
-  const split = () => panel.querySelector('#hero-army-split')
-  const quantity = () => panel.querySelector('#hero-army-split-num')
+  const troop = () => slot(0)
 
   equipment.update(ready)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  troop().click()
-  split().click()
+  const user = await openArmy(panel)
+  await user.click(troop())
+  await user.click(split())
   expect(split().checked).toBe(true)
-  quantity().focus()
+  await user.click(quantity())
 
   equipment.update({
     ...ready,
@@ -39,11 +49,11 @@ it.each([
   expect(split().disabled).toBe(false)
   expect(split().checked).toBe(false)
   expect(quantity()).toBeNull()
-  split().click()
+  await user.click(split())
   expect(quantity().value).toBe('4')
 })
 
-it('waits for the native army after splitting into a matching stack', () => {
+it('waits for the native army after splitting into a matching stack', async () => {
   const { panel, equipment, command } = setupArmyEquipment()
   const ready = {
     mode: 'hero',
@@ -59,23 +69,19 @@ it('waits for the native army after splitting into a matching stack', () => {
       },
     ],
   }
-  const slot = (index) => panel.querySelector(`[data-army-slot="${index}"]`)
   equipment.update(ready)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  slot(0).click()
-  panel.querySelector('#hero-army-split').click()
-
-  const quantity = panel.querySelector('#hero-army-split-num')
-  quantity.value = '3'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  quantity.dispatchEvent(new Event('change', { bubbles: true }))
+  const user = await openArmy(panel)
+  await user.click(slot(0))
+  await user.click(split())
+  await user.clear(quantity())
+  await user.type(quantity(), '3')
   expect(command).not.toHaveBeenCalled()
-  slot(1).click()
+  await user.click(slot(1))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 1, 3)
   expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')
   expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 2')
-  expect(panel.querySelector('#hero-army-split-num')).toBeNull()
+  expect(quantity()).toBeNull()
 
   const receipt = structuredClone(ready)
   receipt.armies[0].slots[0].count = 5
@@ -85,7 +91,7 @@ it('waits for the native army after splitting into a matching stack', () => {
   expect(slot(1).getAttribute('aria-label')).toBe('Piquier × 5')
 })
 
-it('merges equal troop types without swapping their provisional counts', () => {
+it('merges equal troop types without swapping their provisional counts', async () => {
   const { panel, equipment, command } = setupArmyEquipment()
   const pikeman = { id: 1, name: 'Piquier' }
   const army = {
@@ -102,11 +108,10 @@ it('merges equal troop types without swapping their provisional counts', () => {
       },
     ],
   }
-  const slot = (index) => panel.querySelector(`[data-army-slot="${index}"]`)
   equipment.update(army)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  slot(0).click()
-  slot(1).click()
+  const user = await openArmy(panel)
+  await user.click(slot(0))
+  await user.click(slot(1))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
   expect(slot(0).getAttribute('aria-label')).toBe('Piquier × 8')

@@ -1,5 +1,6 @@
 import React, { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
+import { screen, waitFor } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import MenuItem from '@mui/material/MenuItem'
 import { ThemeProvider } from '@mui/material/styles'
@@ -8,6 +9,7 @@ import * as uiComponents from '../../src/ui/components.mjs'
 import UpwardSelect from '../../src/ui/upward-select.mjs'
 import { VerticalTabs } from '../../src/ui/vertical-tabs.mjs'
 import { SplitButton } from '../../src/ui/split-button.mjs'
+import { reactPlayer, signalReact } from './react-player-fixtures.mjs'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -25,17 +27,23 @@ afterEach(async () => {
   document.body.innerHTML = ''
 })
 
-async function renderNode(element) {
-  const host = document.createElement('div')
-  document.body.append(host)
-  activeRoot = createRoot(host)
+async function show(element) {
+  if (!activeRoot) {
+    const host = document.createElement('div')
+    document.body.append(host)
+    activeRoot = createRoot(host)
+  }
   await act(async () => {
     activeRoot.render(
       createElement(ThemeProvider, { theme: heroesTheme }, element),
     )
   })
-  return host
 }
+
+const namedButton = (name) => screen.getByRole('button', { name })
+const direction = () =>
+  screen.getByRole('listbox').closest('[data-ui-select-direction]').dataset
+    .uiSelectDirection
 
 it('evaluates heroesTheme style overrides, exposes heroesTokens and re-exports src/ui components', () => {
   expect(heroesTokens.primary).toBe('#edca84')
@@ -62,7 +70,7 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
     { key: 'custom-two', label: 'Second', disabled: true },
     { label: 'Third' },
   ]
-  const host = await renderNode(
+  await show(
     createElement(VerticalTabs, {
       value: 'one',
       onChange: handleChange,
@@ -72,22 +80,28 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
       indicatorSide: 'right',
     }),
   )
-  expect(host.querySelector('.ui-vertical-tabs.extra-tabs')).toBeTruthy()
-  expect(host.querySelectorAll('[data-mui-component="Tab"]')).toHaveLength(3)
-  await act(async () => {
-    activeRoot.render(
-      createElement(
-        ThemeProvider,
-        { theme: heroesTheme },
-        createElement(VerticalTabs, {
-          value: 0,
-          onChange: handleChange,
-          orientation: 'responsive',
-          label: 'Responsive',
-        }),
-      ),
-    )
-  })
+  const sections = screen.getByRole('tablist', { name: 'Sections' })
+  expect([...sections.closest('nav').classList]).toEqual(
+    expect.arrayContaining(['ui-vertical-tabs', 'extra-tabs']),
+  )
+  expect(sections.getAttribute('aria-orientation')).toBe('vertical')
+  const tabs = screen.getAllByRole('tab')
+  expect(tabs.map((tab) => [tab.textContent, tab.disabled])).toEqual([
+    ['First', false],
+    ['Second', true],
+    ['Third', false],
+  ])
+  expect(tabs[0].getAttribute('aria-controls')).toBe('panel-1')
+  await reactPlayer().click(tabs[2])
+  expect(handleChange).toHaveBeenCalledExactlyOnceWith(expect.anything(), 2)
+  await show(
+    createElement(VerticalTabs, {
+      value: 0,
+      onChange: handleChange,
+      orientation: 'responsive',
+      label: 'Responsive',
+    }),
+  )
   vi.stubGlobal(
     'matchMedia',
     vi.fn(() => ({
@@ -98,28 +112,23 @@ it('renders VerticalTabs in vertical, horizontal and responsive orientations', a
       removeListener: vi.fn(),
     })),
   )
-  await act(async () => {
-    activeRoot.render(
-      createElement(
-        ThemeProvider,
-        { theme: heroesTheme },
-        createElement(VerticalTabs, {
-          value: 0,
-          onChange: handleChange,
-          orientation: 'responsive',
-          items: [{ label: 'Only' }],
-          label: 'Landscape',
-        }),
-      ),
-    )
-  })
-  expect(host.querySelector('.MuiTabs-vertical')).toBeTruthy()
+  await show(
+    createElement(VerticalTabs, {
+      value: 0,
+      onChange: handleChange,
+      orientation: 'responsive',
+      items: [{ label: 'Only' }],
+      label: 'Landscape',
+    }),
+  )
+  const landscape = screen.getByRole('tablist', { name: 'Landscape' })
+  expect(landscape.getAttribute('aria-orientation')).toBe('vertical')
 })
 
 it('renders SplitButton, triggers confirm, toggles menu and selects options', async () => {
   const onConfirm = vi.fn()
   const onSelect = vi.fn()
-  const host = await renderNode(
+  await show(
     createElement(
       SplitButton,
       {
@@ -136,43 +145,32 @@ it('renders SplitButton, triggers confirm, toggles menu and selects options', as
       'Confirm',
     ),
   )
-  const actionBtn = host.querySelector('.ui-split-button__action')
-  const toggleBtn = host.querySelector('.ui-split-button__toggle')
-  await act(async () => {
-    actionBtn.click()
-    toggleBtn.click()
-  })
+  const user = reactPlayer()
+  const toggleBtn = namedButton('Choose option')
+  await user.click(namedButton('Confirm'))
+  await user.click(toggleBtn)
   expect(onConfirm).toHaveBeenCalledTimes(1)
   expect(toggleBtn.getAttribute('aria-expanded')).toBe('true')
-  const menuItems = [...document.querySelectorAll('[role="menuitem"]')]
-  expect(menuItems).toHaveLength(2)
-  await act(async () => {
-    menuItems[0].click()
-  })
+  expect(
+    screen
+      .getAllByRole('menuitem')
+      .map((item) => [item.textContent, item.getAttribute('aria-disabled')]),
+  ).toEqual([
+    ['Attack', null],
+    ['Fallback', 'true'],
+  ])
+  await user.click(screen.getByRole('menuitem', { name: 'Attack' }))
   expect(onSelect).toHaveBeenCalledWith('atk', {
     value: 'atk',
     label: 'Attack',
   })
-  await act(async () => {
-    toggleBtn.click()
-  })
-  await act(async () => {
-    document.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-    )
-    document.querySelector('.MuiBackdrop-root')?.click()
-  })
+  await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
+  await user.click(toggleBtn)
+  expect(toggleBtn.getAttribute('aria-expanded')).toBe('true')
+  await user.keyboard('{Escape}')
   expect(toggleBtn.getAttribute('aria-expanded')).toBe('false')
-  await act(async () => {
-    activeRoot.render(
-      createElement(
-        ThemeProvider,
-        { theme: heroesTheme },
-        createElement(SplitButton, {}, 'Empty'),
-      ),
-    )
-  })
-  expect(host.querySelector('.ui-split-button__toggle').disabled).toBe(true)
+  await show(createElement(SplitButton, {}, 'Empty'))
+  expect(namedButton('Choose option').disabled).toBe(true)
 })
 
 it('measures UpwardSelect direction (auto, up, down), forwards refs and handles paper slotProps', async () => {
@@ -186,7 +184,7 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
     configurable: true,
   })
 
-  const host = await renderNode(
+  await show(
     createElement(
       UpwardSelect,
       {
@@ -204,59 +202,42 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
   )
   expect(refFn).toHaveBeenCalled()
   expect(paperSlotFn).toHaveBeenCalled()
-  window.dispatchEvent(new Event('resize'))
+  signalReact(window, 'resize')
 
-  await act(async () => {
-    activeRoot.render(
-      createElement(
-        ThemeProvider,
-        { theme: heroesTheme },
-        createElement(
-          UpwardSelect,
-          {
-            ref: refObj,
-            value: 'a',
-            menuDirection: 'up',
-            onOpen,
-            onClose,
-          },
-          createElement(MenuItem, { value: 'a' }, 'Alpha'),
-        ),
-      ),
-    )
-  })
+  await show(
+    createElement(
+      UpwardSelect,
+      {
+        ref: refObj,
+        value: 'a',
+        menuDirection: 'up',
+        onOpen,
+        onClose,
+      },
+      createElement(MenuItem, { value: 'a' }, 'Alpha'),
+    ),
+  )
   expect(refObj.current).toBeTruthy()
-  const combobox = host.querySelector('[role="combobox"]')
-  await act(async () => {
-    combobox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
-  })
+  const user = reactPlayer()
+  await user.click(screen.getByRole('combobox'))
   expect(onOpen).toHaveBeenCalledTimes(1)
-  await act(async () => {
-    document.querySelector('.MuiBackdrop-root')?.click()
-  })
+  expect(direction()).toBe('up')
+  await user.keyboard('{Escape}')
   expect(onClose).toHaveBeenCalledTimes(1)
 
-  await act(async () => {
-    activeRoot.render(
-      createElement(
-        ThemeProvider,
-        { theme: heroesTheme },
-        createElement(
-          UpwardSelect,
-          {
-            value: 'a',
-            open: true,
-            menuDirection: 'down',
-            MenuProps: { slotProps: { paper: { style: { minWidth: 100 } } } },
-          },
-          createElement(MenuItem, { value: 'a' }, 'Alpha'),
-        ),
-      ),
-    )
-  })
-  expect(
-    document.querySelector('[data-ui-select-direction="down"]'),
-  ).toBeTruthy()
+  await show(
+    createElement(
+      UpwardSelect,
+      {
+        value: 'a',
+        open: true,
+        menuDirection: 'down',
+        MenuProps: { slotProps: { paper: { style: { minWidth: 100 } } } },
+      },
+      createElement(MenuItem, { value: 'a' }, 'Alpha'),
+    ),
+  )
+  expect(direction()).toBe('down')
 })
 
 it('flips UpwardSelect upward when below space is smaller than above and handles missing rect', async () => {
@@ -265,7 +246,7 @@ it('flips UpwardSelect upward when below space is smaller than above and handles
     configurable: true,
   })
   const refObj = { current: null }
-  await renderNode(
+  await show(
     createElement(
       UpwardSelect,
       {
@@ -279,13 +260,9 @@ it('flips UpwardSelect upward when below space is smaller than above and handles
     ),
   )
   refObj.current.getBoundingClientRect = () => ({ top: 260, bottom: 290 })
-  await act(async () => {
-    window.dispatchEvent(new Event('resize'))
-  })
-  expect(document.querySelector('[data-ui-select-direction="up"]')).toBeTruthy()
+  signalReact(window, 'resize')
+  expect(direction()).toBe('up')
   refObj.current.getBoundingClientRect = () => ({})
-  await act(async () => {
-    window.dispatchEvent(new Event('resize'))
-  })
+  signalReact(window, 'resize')
   expect(refObj.current).toBeTruthy()
 })

@@ -1,5 +1,15 @@
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
+import { menuPlayer } from './game-menu-player-fixtures.mjs'
+
+const combatWarning = /^(?:Termine le combat|Finish combat) (?:avant|before)/u
+const iphoneHelp = (player) =>
+  player.inDialog().getByRole('link', { name: 'Apple iPhone help' })
+const sizes = (player) =>
+  player
+    .inDialog()
+    .getAllByRole('definition')
+    .map((size) => size.textContent)
 
 it.each([
   ['fr', { phase: 'saved' }, 'Partie sauvegardée.'],
@@ -13,6 +23,7 @@ it.each([
   'reports a manual save outcome in %s for %j',
   async (language, result, message) => {
     const menu = await mountGameMenu({ language })
+    const player = menuPlayer(menu)
     const requested = vi.fn()
     window.addEventListener('goonk-save-now', requested, { once: true })
     menu.sendState({
@@ -21,20 +32,18 @@ it.each([
       autosaveAllowed: true,
       heroMoving: true,
     })
-    menu.toggle().click()
-    expect(menu.action('save').disabled).toBe(true)
+    await player.open()
+    expect(player.find('save').disabled).toBe(true)
     menu.sendState({ mode: 'map', day: 1, autosaveAllowed: true })
-    menu.action('save').click()
+    await player.press('save')
     expect(requested).toHaveBeenCalledOnce()
 
     menu.emit('goonk-autosave-status', { phase: 'saving' })
-    expect(menu.action('save').disabled).toBe(true)
-    expect(menu.action('save').getAttribute('aria-busy')).toBe('true')
+    expect(player.find('save').disabled).toBe(true)
+    expect(player.find('save').getAttribute('aria-busy')).toBe('true')
     menu.emit('goonk-autosave-status', result)
-    expect(menu.dialog().querySelector('.game-menu-status').textContent).toBe(
-      message,
-    )
-    expect(menu.action('save').getAttribute('aria-busy')).toBe('false')
+    expect(player.status()).toBe(message)
+    expect(player.find('save').getAttribute('aria-busy')).toBe('false')
   },
 )
 
@@ -42,9 +51,12 @@ it.each(['fr', 'en'])(
   'shows when autosaving is deferred and when a saved copy exists in %s',
   async (language) => {
     const menu = await mountGameMenu({ language })
+    const player = menuPlayer(menu)
     menu.sendState({ mode: 'battle', day: 1 })
-    menu.toggle().click()
-    const autosave = menu.dialog().querySelector('.autosave-status')
+    await player.open()
+    const autosave = player
+      .inDialog()
+      .getByText(/^(?:Sauvegarde automatique|Auto-save)/u)
     menu.emit('goonk-autosave-status', { phase: 'idle', deferred: true })
     expect(autosave.textContent).toMatch(/sauvegarde différée|save deferred/i)
     const lastSaved = Date.UTC(2026, 11, 4, 10)
@@ -61,14 +73,16 @@ it.each(['fr', 'en'])(
 
 it('updates cheat availability and sends the chosen engine command only when allowed', async () => {
   const menu = await mountGameMenu({ language: 'fr' })
+  const player = menuPlayer(menu)
   menu.sendState({ mode: 'map', day: 1, cheatsAllowed: false })
-  menu.toggle().click()
-  expect(menu.action('cheats')).toBeNull()
+  await player.open()
+  expect(player.find('cheats')).toBeNull()
   menu.sendState({ mode: 'map', day: 1, cheatsAllowed: true })
-  menu.action('cheats').click()
-  expect(menu.dialog().querySelectorAll('[data-cheat]:disabled')).toHaveLength(
-    8,
-  )
+  await player.press('cheats')
+  const cheats = player
+    .inDialog()
+    .getAllByRole('button', { name: /^Appliquer/u })
+  expect(cheats.map((cheat) => cheat.disabled)).toEqual(Array(8).fill(true))
   menu.sendState({
     mode: 'map',
     day: 1,
@@ -76,20 +90,17 @@ it('updates cheat availability and sends the chosen engine command only when all
     cheatReady: true,
     heroName: 'Héros <Goonk>',
   })
-  expect(menu.dialog().querySelector('.game-menu-body p').textContent).toBe(
-    'Héros <Goonk>',
-  )
-  const movement = menu.dialog().querySelector('[data-cheat="1"]')
-  const buildings = menu.dialog().querySelector('[data-cheat="4"]')
+  expect(player.inDialog().getByText('Héros <Goonk>')).toBeTruthy()
+  const movementName = 'Appliquer : Déplacements illimités'
+  const movement = player.find(movementName)
+  const buildings = player.find('Appliquer : Tout construire dans la ville')
   expect(buildings.disabled).toBe(true)
   menu.sendState(window.goonkGameMenuState.native)
-  expect(menu.dialog().querySelector('[data-cheat="1"]')).toBe(movement)
-  buildings.click()
-  movement.click()
+  expect(player.find(movementName)).toBe(movement)
+  await player.user.click(buildings)
+  await player.user.click(movement)
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(29, 1, 0, 0, 0, 0)
-  expect(
-    menu.dialog().querySelector('.game-menu-status').textContent,
-  ).toContain('vcmimove')
+  expect(player.status()).toContain('vcmimove')
 })
 
 it('summarizes game data and saves and prevents leaving during combat', async () => {
@@ -99,34 +110,29 @@ it('summarizes game data and saves and prevents leaving during combat', async ()
     'Maps/folder': { isDir: true },
   })
   const menu = await mountGameMenu({ storageList })
+  const player = menuPlayer(menu)
   menu.sendState({ mode: 'battle', day: 1 })
-  menu.toggle().click()
-  menu.action('storage').click()
-  expect(menu.action('manage-storage').disabled).toBe(true)
-  const warning = menu.dialog().querySelector('.storage-combat')
-  expect(warning.textContent).toContain('Termine le combat')
+  await player.open()
+  await player.press('storage')
+  expect(player.find('manage-storage').disabled).toBe(true)
+  const warning = player.inDialog().getByText(combatWarning)
   menu.sendState({ mode: 'dialog', day: 1 })
-  expect(menu.dialog().querySelector('.storage-combat')).toBe(warning)
-  expect(menu.action('manage-storage').disabled).toBe(true)
+  expect(player.inDialog().getByText(combatWarning)).toBe(warning)
+  expect(player.find('manage-storage').disabled).toBe(true)
   await vi.waitFor(() =>
-    expect(menu.dialog().querySelector('[data-storage-game]').textContent).toBe(
-      '2 KB',
-    ),
+    expect(sizes(player)).toEqual(['2 KB', '1 KB · 1 file']),
   )
-  expect(menu.dialog().querySelector('[data-storage-saves]').textContent).toBe(
-    '1 KB · 1 file',
-  )
-  menu.action('storage-help').click()
+  await player.press('storage-help')
   expect(menu.dialog().dataset.page).toBe('storage-help')
-  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  await player.press('back')
   expect(menu.dialog().dataset.page).toBe('storage')
   menu.sendState({ mode: 'map', day: 1 })
-  expect(menu.action('manage-storage').disabled).toBe(false)
-  expect(menu.dialog().querySelector('.storage-combat')).toBeNull()
+  expect(player.find('manage-storage').disabled).toBe(false)
+  expect(player.inDialog().queryByText(combatWarning)).toBeNull()
   const assign = vi.fn()
   const destination = new URL(location.href)
   vi.stubGlobal('location', Object.assign(destination, { assign }))
-  menu.action('manage-storage').click()
+  await player.press('manage-storage')
   expect(assign).toHaveBeenCalledOnce()
   expect(assign.mock.calls[0][0].pathname).toMatch(/\/storage\.html$/)
 })
@@ -134,25 +140,22 @@ it('summarizes game data and saves and prevents leaving during combat', async ()
 it('shows a storage error and leaves temporary sessions isolated from local files', async () => {
   const storageList = vi.fn().mockRejectedValue(new Error('offline'))
   const menu = await mountGameMenu({ language: 'fr', storageList })
-  menu.toggle().click()
-  menu.action('storage').click()
+  const player = menuPlayer(menu)
+  await player.open()
+  await player.press('storage')
   await vi.waitFor(() =>
-    expect(menu.dialog().querySelector('[data-storage-game]').textContent).toBe(
+    expect(sizes(player)).toEqual([
       'Mesure indisponible',
-    ),
+      'Mesure indisponible',
+    ]),
   )
-  expect(menu.dialog().querySelector('[data-storage-saves]').textContent).toBe(
-    'Mesure indisponible',
-  )
-  menu.action('close').click()
+  await player.press('close')
   window.Module.goonkTemporaryStorage = true
-  menu.toggle().click()
-  menu.action('storage').click()
-  expect(menu.dialog().querySelector('.game-menu-body').textContent).toContain(
-    'Mode temporaire',
-  )
+  await player.open()
+  await player.press('storage')
+  expect(player.inDialog().getByText(/Mode temporaire/u)).toBeTruthy()
   menu.sendState({ mode: 'battle', day: 1 })
-  expect(menu.dialog().querySelector('.storage-combat')).toBeNull()
+  expect(player.inDialog().queryByText(combatWarning)).toBeNull()
   expect(storageList).toHaveBeenCalledOnce()
 })
 
@@ -160,19 +163,19 @@ it('does not replace the storage help when a pending size request finishes', asy
   const { promise: sizes, resolve: finishListing } = Promise.withResolvers()
   const storageList = vi.fn(() => sizes)
   const menu = await mountGameMenu({ storageList })
-  menu.toggle().click()
-  menu.action('storage').click()
-  const calculating = menu.dialog().querySelector('[data-storage-game]')
+  const player = menuPlayer(menu)
+  await player.open()
+  await player.press('storage')
+  const [calculating] = player.inDialog().getAllByRole('definition')
   menu.sendState({ mode: 'map' })
-  expect(menu.dialog().querySelector('[data-storage-game]')).toBe(calculating)
+  expect(player.inDialog().getAllByRole('definition')[0]).toBe(calculating)
   expect(storageList).toHaveBeenCalledOnce()
 
-  menu.action('storage-help').click()
-  const content = menu.dialog().querySelector('.game-menu-body')
-  const help = content.firstElementChild
+  await player.press('storage-help')
+  const help = iphoneHelp(player)
   finishListing({ 'Data/H3.lod': { length: 2048 } })
   await Promise.resolve()
   menu.sendState({ mode: 'map' })
-  expect(content.firstElementChild).toBe(help)
-  expect(menu.dialog().querySelector('[data-storage-game]')).toBeNull()
+  expect(iphoneHelp(player)).toBe(help)
+  expect(player.inDialog().queryByRole('definition')).toBeNull()
 })

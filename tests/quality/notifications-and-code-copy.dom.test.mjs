@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createTurnNotifications } from '../../web/turn-notifications.mjs'
 import { createHostedCodeCopy } from '../../web/hosted-code-copy.mjs'
@@ -10,6 +11,10 @@ afterEach(() => {
   document.body.innerHTML = ''
   localStorage.clear()
 })
+
+const fallbackField = (widget) => within(widget.element).queryByRole('textbox')
+const message = (widget) =>
+  within(widget.element).getByRole('status').textContent
 
 it('manages turn notification permissions, persistence, languages and error paths', async () => {
   const defaultApi = createTurnNotifications({
@@ -114,18 +119,16 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   const frWidget = createHostedCodeCopy(true)
   const enWidget = createHostedCodeCopy(false)
   document.body.append(frWidget.element, enWidget.element)
-  expect(frWidget.element.querySelector('input')).toBeNull()
-  expect(enWidget.element.querySelector('input')).toBeNull()
+  expect(fallbackField(frWidget)).toBeNull()
+  expect(fallbackField(enWidget)).toBeNull()
 
   await frWidget.copy()
   frWidget.setCode()
   frWidget.setCode('ABCD-1234')
   frWidget.setCode('ABCD-1234')
   await frWidget.copy()
-  expect(frWidget.element.querySelector('input')).toBeNull()
-  expect(frWidget.element.querySelector('[role=status]').textContent).toContain(
-    'copié',
-  )
+  expect(fallbackField(frWidget)).toBeNull()
+  expect(message(frWidget)).toContain('copié')
 
   let resolveSlow = null
   writeText.mockImplementationOnce(
@@ -138,36 +141,30 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   frWidget.setCode('NEXT-9999')
   resolveSlow()
   await staleCopy
-  expect(frWidget.element.querySelector('[role=status]').textContent).toBe('')
+  expect(message(frWidget)).toBe('')
 
   writeText.mockRejectedValueOnce(new Error('denied'))
   await frWidget.copy()
-  const fallback = frWidget.element.querySelector('input')
+  const fallback = fallbackField(frWidget)
   expect(document.activeElement).toBe(fallback)
   expect(fallback.value).toBe('NEXT-9999')
   expect([fallback.selectionStart, fallback.selectionEnd]).toEqual([0, 9])
-  expect(frWidget.element.querySelector('[role=status]').textContent).toContain(
-    'sélectionné',
-  )
+  expect(message(frWidget)).toContain('sélectionné')
   writeText.mockRejectedValueOnce(new Error('denied again'))
   await frWidget.copy()
-  expect(frWidget.element.querySelector('input')).toBe(fallback)
+  expect(fallbackField(frWidget)).toBe(fallback)
   await frWidget.copy()
-  expect(frWidget.element.querySelector('input')).toBeNull()
+  expect(fallbackField(frWidget)).toBeNull()
   expect(fallback.value).toBe('')
 
   enWidget.setCode('EN-1111')
   await enWidget.copy()
-  expect(enWidget.element.querySelector('[role=status]').textContent).toContain(
-    'copied',
-  )
+  expect(message(enWidget)).toContain('copied')
   writeText.mockRejectedValueOnce(new Error('denied'))
   await enWidget.copy()
-  expect(enWidget.element.querySelector('[role=status]').textContent).toContain(
-    'selected',
-  )
+  expect(message(enWidget)).toContain('selected')
   enWidget.setCode('EN-2222')
-  expect(enWidget.element.querySelector('input')).toBeNull()
+  expect(fallbackField(enWidget)).toBeNull()
 
   let rejectDetached = null
   writeText.mockImplementationOnce(

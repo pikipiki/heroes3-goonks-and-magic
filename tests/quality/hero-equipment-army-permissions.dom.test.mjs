@@ -1,9 +1,18 @@
 import { expect, it } from 'vitest'
+import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
+
+const armyTab = /^(?:Army|Armée) · /u
+const detailsButton = /(?:Details|Fiche)$/u
+const manageButton = /^(?:Manage troop|Gérer la troupe)$/u
+const upgradeButton = /^(?:Upgrade all|Tout améliorer)$/u
+const armySlots = () =>
+  screen.getAllByRole('button', { name: / × |Empty slot|Emplacement libre/u })
 
 it.each(['en', 'fr'])(
   'keeps army inspection available while native ownership or turn prevents changes in %s',
-  (language) => {
+  async (language) => {
     const { panel, equipment, command, onManage, onUpgradeAll } =
       setupArmyEquipment(language)
     const makeState = (owned, turn, slots) => ({
@@ -14,18 +23,20 @@ it.each(['en', 'fr'])(
     })
     const pikeman = { id: 1, name: 'Pikeman', count: 1 }
     const archer = { id: 2, name: 'Archer', count: 4 }
-    const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
-    const split = () => panel.querySelector('#hero-army-split')
-    const manage = () => panel.querySelector('[data-hero-manage-troops]')
-    const inspect = () => panel.querySelector('[data-hero-army-details]')
+    const player = playerIn(panel)
+    const slot = (number) => armySlots()[number]
+    const split = () =>
+      screen.getByRole('checkbox', { name: /^(?:Split|Scinder)$/u })
+    const manage = () => player.findButton(manageButton)
+    const inspect = () => player.button(detailsButton)
 
     equipment.update(makeState(false, true, [pikeman, archer]))
-    panel.querySelector('[data-hero-tab=army]').click()
-    slot(0).click()
+    await player.press(armyTab)
+    await player.user.click(slot(0))
     expect(manage()).toBeNull()
     expect(split().disabled).toBe(true)
     expect(inspect().disabled).toBe(false)
-    inspect().click()
+    await player.user.click(inspect())
     expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
     command.mockClear()
 
@@ -33,7 +44,7 @@ it.each(['en', 'fr'])(
     expect(slot(0).getAttribute('aria-pressed')).toBe('true')
     expect(manage().disabled).toBe(true)
     expect(split().disabled).toBe(true)
-    slot(1).click()
+    await player.user.click(slot(1))
     expect(inspect().disabled).toBe(false)
     expect(command).not.toHaveBeenCalled()
     expect(onManage).not.toHaveBeenCalled()
@@ -42,18 +53,20 @@ it.each(['en', 'fr'])(
     equipment.update(makeState(true, true, [pikeman, archer]))
     expect(manage().disabled).toBe(false)
     expect(split().disabled).toBe(false)
-    manage().click()
+    await player.user.click(manage())
     expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 1)
 
     const oldManage = manage()
-    slot(1).focus()
+    expect(document.activeElement).toBe(oldManage)
+    await player.user.click(slot(1))
+    await player.user.click(slot(1))
     equipment.update(makeState(false, true, [pikeman, archer]))
     expect(manage()).toBeNull()
     expect(oldManage.isConnected).toBe(false)
     expect(document.activeElement).toBe(slot(1))
     expect(inspect().disabled).toBe(false)
-    expect(panel.querySelector('[data-hero-classic]')).toBeNull()
-    oldManage.click()
+    expect(player.findButton('Classic')).toBeNull()
+    await player.user.click(oldManage)
     expect(onManage).toHaveBeenCalledTimes(1)
 
     equipment.update(makeState(true, true, []))
@@ -66,7 +79,7 @@ it.each(['en', 'fr'])(
   },
 )
 
-it('waits for the native army before offering inspection and troop management', () => {
+it('waits for the native army before offering inspection and troop management', async () => {
   const { panel, equipment, command, onManage, onUpgradeAll } =
     setupArmyEquipment('en')
   const hero = {
@@ -75,13 +88,14 @@ it('waits for the native army before offering inspection and troop management', 
     heroWindow: { id: 5, name: 'Orrin', owned: true },
   }
   equipment.update(hero)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  const firstSlot = panel.querySelector('[data-army-slot="0"]')
-  const inspect = panel.querySelector('[data-hero-army-details]')
-  const manage = panel.querySelector('[data-hero-manage-troops]')
-  const upgrade = panel.querySelector('[data-hero-upgrade-all]')
+  const player = playerIn(panel)
+  await player.press(armyTab)
+  const [firstSlot] = armySlots()
+  const inspect = player.button(detailsButton)
+  const manage = player.button(manageButton)
+  const upgrade = player.button(upgradeButton)
 
-  firstSlot.click()
+  await player.user.click(firstSlot)
   expect(firstSlot.getAttribute('aria-label')).toBe('Empty slot #1')
   expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
   expect([inspect.disabled, manage.disabled, upgrade.disabled]).toEqual([
@@ -97,16 +111,16 @@ it('waits for the native army before offering inspection and troop management', 
   })
   expect(firstSlot.getAttribute('aria-label')).toBe('Pikeman × 10')
   expect(firstSlot.getAttribute('aria-pressed')).toBe('false')
-  firstSlot.click()
-  manage.click()
-  upgrade.click()
-  inspect.click()
+  await player.user.click(firstSlot)
+  await player.user.click(manage)
+  await player.user.click(upgrade)
+  await player.user.click(inspect)
   expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 0)
   expect(onUpgradeAll).toHaveBeenCalledExactlyOnceWith(5)
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 5, 0)
 })
 
-it('moves a selected troop into a free slot in the owned army', () => {
+it('moves a selected troop into a free slot in the owned army', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
   equipment.update({
     mode: 'hero',
@@ -114,18 +128,18 @@ it('moves a selected troop into a free slot in the owned army', () => {
     heroWindow: { id: 5, name: 'Orrin', owned: true },
     armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
   })
-  panel.querySelector('[data-hero-tab="army"]').click()
-  const source = panel.querySelector('[data-army-slot="0"]')
-  const destination = panel.querySelector('[data-army-slot="1"]')
-  source.click()
-  destination.click()
+  const player = playerIn(panel)
+  await player.press(armyTab)
+  const [source, destination] = armySlots()
+  await player.user.click(source)
+  await player.user.click(destination)
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
   expect(source.getAttribute('aria-label')).toBe('Empty slot #1')
   expect(destination.getAttribute('aria-label')).toBe('Pikeman × 10')
 })
 
-it('restores the original army after an unchanged native response rejects a move', () => {
+it('restores the original army after an unchanged native response rejects a move', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
   const pikeman = { id: 1, name: 'Pikeman', count: 10 }
   const archer = { id: 2, name: 'Archer', count: 6 }
@@ -140,11 +154,11 @@ it('restores the original army after an unchanged native response rejects a move
   }
   const order = structuredClone(initial)
   equipment.update(order)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  const source = panel.querySelector('[data-army-slot="0"]')
-  const destination = panel.querySelector('[data-army-slot="1"]')
-  source.click()
-  destination.click()
+  const player = playerIn(panel)
+  await player.press(armyTab)
+  const [source, destination] = armySlots()
+  await player.user.click(source)
+  await player.user.click(destination)
 
   expect(command).toHaveBeenCalledExactlyOnceWith(10, 5, 0, 5, 1, 0)
   expect(source.ariaLabel).toBe('Archer × 6')
@@ -156,13 +170,14 @@ it('restores the original army after an unchanged native response rejects a move
   expect(order).toEqual(initial)
 })
 
-it('shows empty army slots while waiting for the hero record', () => {
+it('shows empty army slots while waiting for the hero record', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
   const snapshot = { mode: 'hero', turn: true }
   equipment.update(snapshot)
-  panel.querySelector('[data-hero-tab="army"]').click()
-  const slot = panel.querySelector('[data-army-slot="0"]')
-  slot.click()
+  const player = playerIn(panel)
+  await player.press(armyTab)
+  const [slot] = armySlots()
+  await player.user.click(slot)
   expect(slot.ariaLabel).toBe('Empty slot #1')
   expect(slot.ariaPressed).toBe('false')
   expect(command).not.toHaveBeenCalled()
@@ -172,7 +187,7 @@ it('shows empty army slots while waiting for the hero record', () => {
     heroWindow: { id: 5, name: 'Orrin', owned: true },
     armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
   })
-  const readySlot = panel.querySelector('[data-army-slot="0"]')
+  const [readySlot] = armySlots()
   expect(readySlot.ariaLabel).toBe('Pikeman × 10')
   expect(readySlot.ariaPressed).toBe('false')
 })

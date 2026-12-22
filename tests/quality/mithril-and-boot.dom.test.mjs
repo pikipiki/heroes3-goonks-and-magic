@@ -1,10 +1,12 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { screen } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import {
   renderMithrilOffers,
   createMithrilEnhancements,
 } from '../../web/mithril-enhancements.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { signalElement } from './dom-signal-fixtures.mjs'
+import './cloneable-event-fixtures.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language
@@ -126,7 +128,7 @@ it('renders mithril offers across locales', () => {
   expect(frHtml).toContain('Brouillard maléfique')
 })
 
-it('handles mithril panel open, prices, terrain selection, buying and closing', () => {
+it('handles mithril panel open, prices, terrain selection, buying and closing', async () => {
   localeSession.language = 'fr'
 
   const root = document.createElement('div')
@@ -148,7 +150,7 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
   })
   expect(mithril.active).toBe(false)
   const openBtn = screen.getByText('Mithril')
-  openBtn.click()
+  await userEvent.click(openBtn)
   expect(mithril.active).toBe(true)
   mithril.update({
     mode: 'map',
@@ -164,17 +166,28 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
   })
 
   const panel = screen.getByRole('dialog')
-  expect(panel.querySelector('#mithril-price-list')).toBeNull()
-  panel.querySelector('[data-mithril-prices]').click()
-  expect(panel.querySelector('#mithril-price-list')).not.toBeNull()
-  panel.querySelector('[data-mithril-prices]').click()
-  expect(panel.querySelector('#mithril-price-list')).toBeNull()
-  const terrainSelect = panel.querySelector('[data-mithril-terrain="4"]')
-  terrainSelect.value = '2'
-  terrainSelect.dispatchEvent(new Event('change', { bubbles: true }))
-  panel.dispatchEvent(new Event('change', { bubbles: true }))
+  const offers = within(panel)
+  const pricesButton = () => offers.getByRole('button', { name: 'Price table' })
+  const buy = (site) =>
+    within(
+      offers.getByRole('heading', { name: site }).closest('article'),
+    ).getByRole('button', { name: /^Améliorer/u })
+  expect(offers.queryByText('Mine: 1')).toBeNull()
+  await userEvent.click(pricesButton())
+  expect(offers.getByText('Mine: 1')).toBeTruthy()
+  await userEvent.click(pricesButton())
+  expect(offers.queryByText('Mine: 1')).toBeNull()
+  await userEvent.click(
+    offers.getByRole('combobox', { name: 'Terrain de siège' }),
+  )
+  await userEvent.click(
+    await screen.findByRole('option', { name: /^Brouillard maléfique/u }),
+  )
+  expect(offers.getByRole('button', { name: /4 Mithril$/u })).toBeTruthy()
+  signalElement(panel, 'change')
 
-  panel.querySelector('[data-mithril-buy="1"]').click()
+  await userEvent.click(buy(/Gold Mine/u))
+  expect(commands.at(-1)).toEqual([1200, 1, 0, 1])
   mithril.update({
     mode: 'map',
     turn: true,
@@ -183,10 +196,9 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
   })
   expect(mithril.active).toBe(true)
 
-  const buySix = panel.querySelector('[data-mithril-buy="6"]')
-  buySix.click()
+  await userEvent.click(buy(/Monolith/u))
   expect(commands.at(-1)).toEqual([1200, 6, 0, 2])
-  panel.querySelector('h2').click()
+  await userEvent.click(offers.getByRole('heading', { level: 2 }))
   mithril.update({
     mode: 'map',
     turn: true,
@@ -196,7 +208,7 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
   expect(mithril.active).toBe(false)
 })
 
-it('handles mithril fallback display mode and town exit closure', () => {
+it('handles mithril fallback display mode and town exit closure', async () => {
   localeSession.language = 'en'
   const root = document.createElement('div')
   const tools = document.createElement('div')
@@ -210,7 +222,7 @@ it('handles mithril fallback display mode and town exit closure', () => {
   })
   mithril.update({ mode: 'map', turn: true, mithrilEnabled: true })
   const openBtn = screen.getByText('Mithril')
-  openBtn.click()
+  await userEvent.click(openBtn)
   mithril.update({
     mode: 'map',
     turn: true,
@@ -223,9 +235,9 @@ it('handles mithril fallback display mode and town exit closure', () => {
     },
   })
   const panel = screen.getByRole('dialog')
-  const noRevBuy = panel.querySelector('[data-mithril-buy="77"]')
+  const noRevBuy = within(panel).getByRole('button', { name: /^Enhance/u })
   noRevBuy.dataset.mithrilBuy = '999'
-  noRevBuy.click()
+  await userEvent.click(noRevBuy)
   expect(commands.at(-1)).toEqual([1200, 999, 0, 0])
   mithril.update({
     mode: 'map',
@@ -239,10 +251,10 @@ it('handles mithril fallback display mode and town exit closure', () => {
     mithrilEnabled: true,
     mithril: { offers: [] },
   })
-  panel.querySelector('[data-mithril-close]').click()
+  await userEvent.click(within(panel).getByRole('button', { name: 'Close' }))
   expect(mithril.active).toBe(false)
 
-  openBtn.click()
+  await userEvent.click(openBtn)
   mithril.update({
     mode: 'town',
     turn: true,

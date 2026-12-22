@@ -1,6 +1,19 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
+
+const garrisonSlot = (number) =>
+  screen.queryByRole('button', {
+    name: new RegExp(`^Garnison, emplacement ${number} :`, 'u'),
+  })
+const openArmies = async (player) => {
+  await player.press('Autres actions')
+  await player.user.click(screen.getByRole('menuitem', { name: 'Armées' }))
+}
+const shownSheet = () =>
+  screen.getByRole('dialog', { name: 'Organiser les armées' })
 
 let environment
 let mobile
@@ -9,7 +22,7 @@ beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'fr' })
   await import('../../web/mobile.mjs')
-  mobile = document.querySelector('#mobile-app')
+  mobile = screen.getByRole('region', { name: 'Heroes Goonk tactile' })
 })
 
 afterAll(() => {
@@ -21,7 +34,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('opens garrison troop management and makes inspection a separate native command', () => {
+it('opens garrison troop management and makes inspection a separate native command', async () => {
   const command = environment.runtime._vcmiMobileCommand
   const town = {
     mode: 'town',
@@ -36,86 +49,82 @@ it('opens garrison troop management and makes inspection a separate native comma
     ],
   }
   sendState(town, environment)
-  mobile.querySelector('[data-ui=army]').click()
-  const drawer = mobile.querySelector('.sheet-body .army-panel')
-  const more = drawer.querySelector('.ui-overflow-trigger')
+  const player = playerIn(mobile)
+  await openArmies(player)
+  const more = player.button('Plus')
   command.mockClear()
 
   expect(more.disabled).toBe(true)
-  drawer.querySelector('[data-army="8"][data-slot="0"]').click()
+  await player.user.click(garrisonSlot(1))
   expect(more.disabled).toBe(false)
-  more.click()
-  const menuAction = (label) =>
-    [...drawer.querySelectorAll('button')].find(
-      (button) => button.textContent === label,
-    )
-  menuAction('Gérer').click()
-  const management = mobile.querySelector('.troop-actions-page')
-  expect(management.querySelector('h3').textContent).toBe('Piquier × 8')
-  expect(management.querySelector('[data-troop-action=leave]').disabled).toBe(
-    true,
+  await player.user.click(more)
+  await player.press('Gérer')
+  const management = screen.getByRole('dialog', { name: 'Gérer la troupe' })
+  const page = within(management)
+  expect(page.getByRole('heading', { level: 3 }).textContent).toBe(
+    'Piquier × 8',
   )
+  expect(
+    page.getByRole('button', { name: /^Laisser sur la carte/u }).disabled,
+  ).toBe(true)
   expect(management.textContent).toContain('Ferme le château')
   expect(command).not.toHaveBeenCalled()
-  management.querySelector('[data-troop-action=back]').click()
+  await player.user.click(page.getByRole('button', { name: 'Fermer' }))
   expect(management.isConnected).toBe(false)
 
-  if (more.getAttribute('aria-expanded') !== 'true') more.click()
-  menuAction('Fiche').click()
+  if (more.getAttribute('aria-expanded') !== 'true')
+    await player.user.click(more)
+  await player.press('Fiche')
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 8, 0, 0, 0, 0)
 
-  if (more.getAttribute('aria-expanded') !== 'true') more.click()
+  if (more.getAttribute('aria-expanded') !== 'true')
+    await player.user.click(more)
   expect(more.getAttribute('aria-expanded')).toBe('true')
-  menuAction('Fiche').click()
+  await player.press('Fiche')
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('waits for the garrison roster and reconciles a split without replacing its controls', () => {
+it('waits for the garrison roster and reconciles a split without replacing its controls', async () => {
   const command = environment.runtime._vcmiMobileCommand
   const town = { mode: 'town', turn: true, armyTownId: 7 }
   sendState({ mode: 'map', turn: true }, environment)
   vi.advanceTimersByTime(600)
   sendState(town, environment)
 
-  mobile.querySelector('[data-ui="army"]').click()
-  const body = mobile.querySelector('.sheet-body')
-  const slot = (number) =>
-    body.querySelector(`[data-army="8"][data-slot="${number}"]`)
-  expect(slot(0)).toBeNull()
-  expect(body.querySelector('.army-absent')).not.toBeNull()
-  expect(body.querySelector('.ui-overflow-trigger').disabled).toBe(true)
+  const player = playerIn(mobile)
+  await openArmies(player)
+  expect(garrisonSlot(1)).toBeNull()
+  expect(screen.getByText(/^Aucun héros en visite\./u)).toBeTruthy()
+  expect(player.button('Plus').disabled).toBe(true)
   command.mockClear()
 
   const pikeman = { id: 0, name: 'Piquier', count: 8 }
   const garrison = { id: 8, name: 'Garnison', slots: [pikeman] }
   sendState({ ...town, armies: [garrison] }, environment)
-  const originalSlot = slot(1)
-  slot(0).click()
-  body.querySelector('#army-split').click()
+  const originalSlot = garrisonSlot(2)
+  await player.user.click(garrisonSlot(1))
+  await player.user.click(screen.getByRole('checkbox', { name: 'Scinder' }))
   expect(
-    body.querySelector('[aria-label="Nombre de créatures à séparer"]').value,
+    screen.getByRole('spinbutton', { name: 'Nombre de créatures à séparer' })
+      .value,
   ).toBe('4')
-  originalSlot.click()
+  await player.user.click(originalSlot)
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 8, 0, 8, 1, 4)
-  expect(mobile.querySelector('.mobile-sheet').getAttribute('aria-busy')).toBe(
-    'true',
-  )
+  expect(shownSheet().getAttribute('aria-busy')).toBe('true')
 
   const split = { ...pikeman, count: 4 }
   sendState(
     { ...town, armies: [{ ...garrison, slots: [split, split] }] },
     environment,
   )
-  expect(slot(1)).toBe(originalSlot)
+  expect(garrisonSlot(2)).toBe(originalSlot)
   expect(originalSlot.getAttribute('aria-label')).toContain('Piquier, 4')
   expect(document.activeElement).toBe(originalSlot)
-  expect(mobile.querySelector('.mobile-sheet').hasAttribute('aria-busy')).toBe(
-    false,
-  )
+  expect(shownSheet().hasAttribute('aria-busy')).toBe(false)
 
   sendState(town, environment)
-  expect(slot(0)).toBeNull()
+  expect(garrisonSlot(1)).toBeNull()
   expect(originalSlot.isConnected).toBe(false)
-  expect(body.querySelector('.ui-overflow-trigger').disabled).toBe(true)
+  expect(player.button('Plus').disabled).toBe(true)
   expect(command).toHaveBeenCalledTimes(1)
 })

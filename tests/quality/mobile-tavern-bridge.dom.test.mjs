@@ -1,5 +1,8 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { mobileActions } from './battle-player-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -7,13 +10,11 @@ import {
 } from './mobile-fixtures.mjs'
 
 let environment
-let app
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
 })
 
 afterAll(() => {
@@ -25,10 +26,12 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('provides a single tavern close action and restores the map controls on the native receipt', () => {
+it('provides a single tavern close action and restores the map controls on the native receipt', async () => {
   sendState(sampleMapState, environment)
-  const nav = app.querySelector('.mobile-nav')
-  expect(nav.querySelector('[data-ui="move"]')).not.toBeNull()
+  const nav = mobileActions()
+  const moveButton = () =>
+    within(nav).queryByRole('button', { name: /(?:Marcher|Move)$/u })
+  expect(moveButton()).not.toBeNull()
   const candidate = { id: 8, name: 'Orrin', className: 'Knight', level: 2 }
   sendState(
     {
@@ -40,22 +43,24 @@ it('provides a single tavern close action and restores the map controls on the n
     },
     environment,
   )
-  const tavern = app.querySelector('.mobile-tavern')
-  expect(tavern.hidden).toBe(false)
-  expect(tavern.querySelector('.tavern-hero').textContent).toContain(
-    candidate.name,
-  )
-  expect(nav.querySelector('button')).toBeNull()
-  const closeActions = tavern.querySelectorAll('[data-tavern-close]')
+  const tavern = screen
+    .getByRole('heading', { name: 'Taverne' })
+    .closest('.mobile-tavern')
+  expect(within(tavern).getByText(candidate.name)).toBeTruthy()
+  expect(within(nav).queryByRole('button')).toBeNull()
+  const player = playerIn(tavern)
+  const closeActions = within(tavern).getAllByRole('button', {
+    name: /^Fermer/u,
+  })
   expect(closeActions).toHaveLength(1)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  closeActions[0].click()
+  await player.user.click(closeActions[0])
   expect(command).toHaveBeenCalledExactlyOnceWith(40, 0, 0, 0, 0, 0)
-  expect(nav.querySelector('[data-ui="move"]')).toBeNull()
+  expect(moveButton()).toBeNull()
 
   sendState(sampleMapState, environment)
   expect(tavern.isConnected).toBe(false)
-  expect(app.querySelector('.mobile-tavern')).toBeNull()
-  expect(nav.querySelector('[data-ui="move"]')).not.toBeNull()
+  expect(screen.queryByRole('heading', { name: 'Taverne' })).toBeNull()
+  expect(moveButton()).not.toBeNull()
 })

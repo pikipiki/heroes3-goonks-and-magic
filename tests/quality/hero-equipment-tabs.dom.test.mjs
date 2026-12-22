@@ -2,6 +2,8 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { firstPanel } from './first-panel.mjs'
+import { signalWindow, startDrag } from './dom-signal-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup
@@ -32,6 +34,8 @@ afterEach(() => {
   localeSession.language = 'en'
 })
 
+const announceArtifacts = () => signalWindow('goonk-artifacts')
+
 function setupEquipment(language = 'fr') {
   localeSession.language = language
   const root = document.createElement('main')
@@ -58,6 +62,7 @@ function setupEquipment(language = 'fr') {
   return {
     root,
     panel,
+    player: playerIn(root),
     equipment,
     command,
     onViewChange,
@@ -85,7 +90,7 @@ it('paints artifact icons across atlas version updates and formats armySlotMarku
   paintArtifactIcons(host)
   paintArtifactIcons(host)
   expect(drawImage).toHaveBeenCalledTimes(1)
-  window.dispatchEvent(new Event('goonk-artifacts'))
+  announceArtifacts()
   paintArtifactIcons(host)
   expect(drawImage).toHaveBeenCalledTimes(2)
 
@@ -112,19 +117,17 @@ it('paints artifact icons across atlas version updates and formats armySlotMarku
   expect(unitHtml).toContain('selected')
 })
 
-it('waits for the native army snapshot before opening a stack’s details', () => {
-  const { panel, equipment, command } = setupEquipment('en')
+it('waits for the native army snapshot before opening a stack’s details', async () => {
+  const { player, equipment, command } = setupEquipment('en')
   const state = {
     mode: 'hero',
     turn: true,
     heroWindow: { id: 21, name: 'Orrin', owned: true },
   }
-  const firstSlot = () => panel.querySelector('[data-army-slot="0"]')
-  const details = () => panel.querySelector('[data-hero-army-details]')
+  const details = () => player.button('🔍 Details')
   equipment.update({ ...state, armies: [] })
-  panel.querySelector('[data-hero-tab="army"]').click()
-  expect(firstSlot().getAttribute('aria-label')).toBe('Empty slot #1')
-  firstSlot().click()
+  await player.press('Army · 0')
+  await player.press('Empty slot #1')
   expect(details().disabled).toBe(true)
   expect(command).not.toHaveBeenCalled()
 
@@ -134,15 +137,15 @@ it('waits for the native army snapshot before opening a stack’s details', () =
     slots: [{ id: 2, name: 'Archer', count: 4 }],
   }
   equipment.update({ ...state, armies: [army] })
-  expect(firstSlot().getAttribute('aria-label')).toBe('Archer × 4')
-  firstSlot().click()
+  expect(player.findButton('Empty slot #1')).toBeNull()
+  await player.press('Archer × 4')
   expect(details().disabled).toBe(false)
-  details().click()
+  await player.user.click(details())
   expect(command).toHaveBeenCalledExactlyOnceWith(41, army.id, 0)
 })
 
-it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack and classic view', () => {
-  const { panel, equipment, command, onViewChange, notify } =
+it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack and classic view', async () => {
+  const { root, panel, player, equipment, command, onViewChange, notify } =
     setupEquipment('fr')
   const baseHero = {
     id: 7,
@@ -175,27 +178,29 @@ it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack
   const state = { mode: 'hero', turn: true, heroWindow: baseHero, armies: [] }
   equipment.update(state)
 
-  panel.dispatchEvent(new Event('dragstart', { cancelable: true }))
-  panel.querySelector('[data-hero-slot="0"]').click()
-  panel.querySelector('[data-hero-combine="0"]').click()
+  expect(startDrag(panel)).toBe(false)
+  await player.press('Head: Helm')
+  await player.press('Assembler')
   expect(command).toHaveBeenCalledWith(111, 7, 0, 0)
-  panel.querySelector('[data-hero-move]').click()
+  await player.press('Déplacer')
   expect(command).toHaveBeenCalledWith(62, 0)
 
-  panel.querySelector('[data-hero-slot="9"]').click()
-  panel.querySelector('[data-hero-combine="1"]').click()
+  await player.press(/: Combo Ring$/u)
+  await player.press('Démonter')
   expect(command).toHaveBeenCalledWith(111, 7, 9, 1)
 
-  panel.querySelector('[data-hero-slot="17"]').click()
+  await player.press(/: Spellbook$/u)
   expect(command).toHaveBeenCalledWith(62, 17)
 
-  const rebalance = panel.querySelector('[data-hero-source-rebalance]')
-  rebalance.focus()
-  rebalance.click()
+  await player.press('Rééquilibrer')
   expect(command).toHaveBeenCalledWith(102, 7)
-  expect(notify).toHaveBeenCalled()
+  expect(notify).toHaveBeenCalledExactlyOnceWith(
+    'Actualisation des bonus demandée.',
+  )
+  equipment.update({ ...state, heroWindow: { ...baseHero, mana: 12 } })
+  expect(document.activeElement).toBe(player.button('Rééquilibrer'))
 
-  panel.querySelector('[data-hero-commander]').click()
+  await player.press('Ouvrir le commandant')
   expect(command).toHaveBeenCalledWith(85)
 
   equipment.update({
@@ -207,23 +212,28 @@ it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack
       backpack: [{ slot: 19, name: '', allowed: true }],
     },
   })
-  panel.querySelector('[data-hero-slot="0"]').click()
-  expect(command).toHaveBeenCalledWith(62, 0)
-  panel.querySelector('[data-hero-cancel]').click()
-  expect(command).toHaveBeenCalledWith(64)
+  command.mockClear()
+  await player.press('Head: Empty')
+  expect(command).not.toHaveBeenCalled()
+  await player.press('Annuler')
+  expect(command).toHaveBeenCalledExactlyOnceWith(64)
+  await player.press('Head: Empty')
+  await player.press('Valider')
+  expect(command).toHaveBeenLastCalledWith(62, 0)
 
-  panel.querySelector('[data-hero-tab="backpack"]').click()
+  await player.press(/^Sac · /u)
   expect(panel.dataset.inventory).toBe('backpack')
 
-  panel.querySelector('[data-hero-classic]').click()
+  await player.press('Classic')
   expect(onViewChange).toHaveBeenCalled()
+  expect(root.dataset.heroView).toBe('classic')
   equipment.showMobile()
-  panel.querySelector('[data-hero-close]').click()
+  await player.press('Fermer')
   expect(command).toHaveBeenCalledWith(63)
 })
 
-it('renders skills, campaign/cave effects, henchman actions and paints hero/atlas canvases', () => {
-  const { panel, equipment, command } = setupEquipment('en')
+it('renders skills, campaign/cave effects, henchman actions and paints hero/atlas canvases', async () => {
+  const { panel, player, equipment, command } = setupEquipment('en')
   const hero = {
     id: 9,
     name: 'Christian',
@@ -264,7 +274,7 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
     backpack: [],
   }
   equipment.update({ mode: 'hero', turn: true, heroWindow: hero, armies: [] })
-  panel.querySelector('[data-hero-tab="skills"]').click()
+  await player.press('Skills')
   expect(panel.textContent).toContain('Campaign effects')
   expect(panel.textContent).toContain('Ballista, tent and cart')
   expect(panel.textContent).toContain('Archery')
@@ -278,10 +288,9 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
   expect(equipment.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawImage).toHaveBeenCalled()
 
-  panel.querySelector('[data-hero-tab="henchman"]').click()
-  const companionCandidate = () =>
-    panel.querySelector('[data-henchman-action="0"]')
-  companionCandidate().click()
+  await player.press('Henchman')
+  const companionCandidate = () => player.button('Archer')
+  await player.press('Archer')
   expect(command).toHaveBeenCalledExactlyOnceWith(112, 9, 0, 2, 17, 1)
   expect(companionCandidate().disabled).toBe(true)
   equipment.update({
@@ -291,7 +300,7 @@ it('renders skills, campaign/cave effects, henchman actions and paints hero/atla
     armies: [],
   })
   expect(companionCandidate().disabled).toBe(false)
-  companionCandidate().click()
+  await player.press('Archer')
   expect(command).toHaveBeenLastCalledWith(112, 10, 0, 2, 17, 1)
 
   equipment.update({ mode: 'map' })

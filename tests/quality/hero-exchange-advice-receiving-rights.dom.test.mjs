@@ -1,7 +1,14 @@
 import { expect, it } from 'vitest'
+import { signalElement } from './dom-signal-fixtures.mjs'
+import {
+  adviceSelection,
+  closeAdvice,
+  exchangePlayer,
+  openedAdvice,
+} from './exchange-player-fixtures.mjs'
 import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
 
-it('explains a swap with a full garrison without offering to remove its guards', () => {
+it('explains a swap with a full garrison without offering to remove its guards', async () => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })
   const garrison = state.heroExchange.heroes[1]
   garrison.withdrawAllowed = false
@@ -19,30 +26,32 @@ it('explains a swap with a full garrison without offering to remove its guards',
     name,
     count: index + 2,
   }))
-  const { click, command, select, slot } = mountExchange(state, 'en')
-  click('[data-exchange-advice="0:0"]')
-  const comparison = select('dialog.exchange-advice-dialog')
+  const { command, panel } = mountExchange(state, 'en')
+  const player = exchangePlayer(panel)
+  await player.askAdvice()
+  const comparison = openedAdvice()
   expect(comparison.textContent).toContain('Piquiers × 6')
-  expect(comparison.querySelector('[data-advice-select]')).toBeNull()
-  click('[data-advice-close]')
-  comparison.dispatchEvent(new Event('close'))
+  expect(adviceSelection()).toBeNull()
+  await closeAdvice()
+  signalElement(comparison, 'close')
 
-  slot(0, 0).click()
+  await player.tap(0, 0)
   for (let index = 0; index < 7; index += 1) {
-    expect(slot(1, index).disabled).toBe(true)
+    expect(player.stack(1, index).disabled).toBe(true)
   }
   expect(command).not.toHaveBeenCalled()
 })
 
-it('shows a comparison for an allied army without choosing its troops', () => {
+it('shows a comparison for an allied army without choosing its troops', async () => {
   const state = heroExchangeState()
   state.heroExchange.heroes[1].owned = false
-  const { click, command, select } = mountExchange(state, 'fr')
-  click('[data-exchange-tab="troops"]')
-  click('[data-exchange-advice="0:0"]')
-  const comparison = select('dialog.exchange-advice-dialog')
+  const { command, panel } = mountExchange(state, 'fr')
+  const player = exchangePlayer(panel)
+  await player.army()
+  await player.askAdvice()
+  const comparison = openedAdvice()
   expect(comparison.textContent).toContain('Conseillé : fusionner')
-  expect(comparison.querySelector('[data-advice-select]')).toBeNull()
-  click('[data-advice-close]')
+  expect(adviceSelection()).toBeNull()
+  await closeAdvice()
   expect(command).not.toHaveBeenCalled()
 })

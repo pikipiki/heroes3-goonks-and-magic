@@ -1,17 +1,14 @@
+import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
+import { signalElement, signalFromChild } from './dom-signal-fixtures.mjs'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
-
-async function confirmDialog(label) {
-  const dialog = document.querySelector('.MuiDialog-root [role="dialog"]')
-  const buttons = [...dialog.querySelectorAll('button')]
-  buttons.find((button) => button.textContent.trim() === label).click()
-  await vi.advanceTimersByTimeAsync(500)
-}
 
 function buildEquipmentAndTroopState() {
   return heroExchangeState({
@@ -63,29 +60,24 @@ function buildEquipmentAndTroopState() {
   })
 }
 
-it('covers English equipment swaps, missing target id fallback, and duplicate update no-op', () => {
+it('covers English equipment swaps, missing target id fallback, and duplicate update no-op', async () => {
   const state = buildEquipmentAndTroopState()
-  const { exchange, command, select, click, slot } = mountExchange(state, 'en')
+  const { panel, exchange, command } = mountExchange(state, 'en')
+  const player = exchangePlayer(panel)
 
-  slot(0, 99).click()
-  slot(1, 99).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Both items will swap heroes.',
-  )
-  slot(0, 100).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'No compatible slot on the other hero.',
-  )
+  await player.pick('Lys', 'Mystic Orb')
+  await player.pick('Orrin', 'Shield')
+  expect(player.summary()).toContain('Both items will swap heroes.')
+  await player.pick('Lys', 'Locked Ring')
+  expect(player.summary()).toContain('No compatible slot on the other hero.')
 
   const openTargetState = structuredClone(state)
   openTargetState.heroExchange.heroes[0].slots[0].destinations = [101]
   exchange.update(openTargetState)
-  slot(0, 99).click()
-  slot(1, 101).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'The item will join the other hero.',
-  )
-  click('[data-exchange-confirm]')
+  await player.pick('Lys', 'Mystic Orb')
+  await player.pick('Orrin', 'Place in backpack')
+  expect(player.summary()).toContain('The item will join the other hero.')
+  await player.press('Confirm transfer')
   expect(command).toHaveBeenCalledWith(92, 0, 99, 101, 30, -1)
 
   const idleState = structuredClone(openTargetState)
@@ -99,45 +91,39 @@ it('covers English equipment swaps, missing target id fallback, and duplicate up
   }
   exchange.update(idleState)
   exchange.update(idleState)
-  expect(select('.exchange-summary').textContent).toContain(
-    'Transfer complete.',
-  )
-  click('[data-exchange-close]')
+  expect(player.summary()).toContain('Transfer complete.')
+  await player.leave()
   expect(command).toHaveBeenCalledWith(93)
 })
 
-it('covers English split controls, quantity steppers without destination, and troop swap summary', () => {
+it('covers English split controls, quantity steppers without destination, and troop swap summary', async () => {
   const state = buildEquipmentAndTroopState()
-  const { command, select, click, slot } = mountExchange(state, 'en')
+  const { panel, command } = mountExchange(state, 'en')
+  const player = exchangePlayer(panel)
 
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [role="menu"]').click()
-  expect(select('[data-exchange-actions]').ariaExpanded).toBe('false')
+  await player.army()
+  await player.pick('Lys', 'Piquiers, 6')
+  await player.openActions('Split')
+  await player.user.click(screen.getByRole('menu', { name: 'Unit actions' }))
+  expect(player.button('Actions').ariaExpanded).toBe('false')
   expect(command).not.toHaveBeenCalled()
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-split]').click()
-  const qtyInput = select('[data-exchange-quantity]')
-  qtyInput.value = 'abc'
-  qtyInput.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  await player.choose('Split')
+  await player.user.clear(player.amount())
+  expect(player.button('Confirm').disabled).toBe(true)
 
-  click('[data-exchange-reset]')
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-split]').click()
-  expect(select('[data-exchange-quantity]').value).toBe('2')
+  await player.press('No split')
+  await player.choose('Split')
+  expect(player.amount().value).toBe('2')
 
-  click('[data-exchange-qty-delta="1"]')
-  click('[data-exchange-qty-delta="1"]')
-  click('[data-exchange-qty-delta="1"]')
-  expect(select('[data-exchange-qty-delta="1"]').disabled).toBe(true)
+  await player.press('Increase quantity')
+  await player.press('Increase quantity')
+  await player.press('Increase quantity')
+  expect(player.amount().value).toBe('5')
+  expect(player.button('Increase quantity').disabled).toBe(true)
 
-  click('[data-exchange-reset]')
-  slot(1, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Both units will swap heroes.',
-  )
+  await player.press('No split')
+  await player.pick('Orrin', 'Archers, 3')
+  expect(player.summary()).toContain('Both units will swap heroes.')
 })
 
 it('covers French dismissal receipt and timeout, closing re-render, and ignored events', async () => {
@@ -160,75 +146,69 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
       },
     ],
   })
-  const { panel, exchange, command, select, click, slot } = mountExchange(
-    state,
-    'fr',
-  )
+  const { panel, exchange, command } = mountExchange(state, 'fr')
+  const player = exchangePlayer(panel)
 
-  slot(0, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(
+  await player.pick('Créatures proposées', 'Piquiers, 1')
+  expect(player.summary()).toContain(
     'Chaque héros doit garder au moins une créature.',
   )
-  click('[data-exchange-reset]')
+  await player.press('Désélection')
 
-  slot(1, 0).click()
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-dismiss]').click()
-  await confirmDialog('Renvoyer')
+  await player.pick('Orrin', 'Piquiers, 4')
+  await player.choose('Faire partir')
+  await answerPrompt('Renvoyer')
   expect(command).toHaveBeenCalledWith(113, 24, 0, pikemen(4).id, 4)
   vi.advanceTimersByTime(8000)
-  expect(select('.exchange-summary').textContent).toContain(
-    'Renvoi non confirmé. Réessaie.',
-  )
+  expect(player.summary()).toContain('Renvoi non confirmé. Réessaie.')
 
-  slot(1, 0).click()
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-dismiss]').click()
-  await confirmDialog('Renvoyer')
+  await player.pick('Orrin', 'Piquiers, 4')
+  await player.choose('Faire partir')
+  await answerPrompt('Renvoyer')
   const dismissedState = structuredClone(state)
   dismissedState.heroExchange.heroes[1].army.slots[0] = emptyStack()
   exchange.update(dismissedState)
-  expect(select('.exchange-summary').textContent).toContain('Troupe renvoyée.')
+  expect(player.summary()).toContain('Troupe renvoyée.')
 
-  const closeBtn = select('[data-exchange-close]')
-  closeBtn.dispatchEvent(new Event('input', { bubbles: true }))
-  panel.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  signalFromChild(player.close(), 'input')
+  await player.user.click(panel)
+  expect(command).toHaveBeenCalledTimes(2)
 
-  closeBtn.click()
+  await player.leave()
+  expect(command).toHaveBeenLastCalledWith(1)
   const whileClosing = structuredClone(dismissedState)
   whileClosing.heroExchange.heroes[1].army.slots[1] = pikemen(3)
   exchange.update(whileClosing)
-  expect(select('[data-exchange-close]').disabled).toBe(true)
-  select('[data-exchange-close]').dispatchEvent(
-    new MouseEvent('click', { bubbles: true }),
-  )
+  expect(player.close().disabled).toBe(true)
+  signalFromChild(player.close(), 'click')
+  expect(command).toHaveBeenCalledTimes(3)
 })
 
 it('requires a new dismissal confirmation when the native troop count changes', async () => {
   const state = heroExchangeState({ troopsOnly: true })
   state.heroExchange.heroes[0].army.slots[1] = pikemen(2)
-  const { exchange, command, select, click, slot } = mountExchange(state, 'en')
-  const prompt = () => {
-    click('[data-exchange-actions]')
-    select('.exchange-actions-menu [data-exchange-dismiss]').click()
-    return document.querySelector('.MuiDialog-root [role="dialog"]')
+  const { panel, exchange, command } = mountExchange(state, 'en')
+  const player = exchangePlayer(panel)
+  const promptText = async () => {
+    await player.choose('Dismiss')
+    return screen.getByRole('dialog').textContent
   }
 
-  slot(0, 0).click()
-  expect(prompt().textContent).toContain('Piquiers × 6')
+  await player.pick('Available creatures', 'Piquiers, 6')
+  expect(await promptText()).toContain('Piquiers × 6')
   const updated = structuredClone(state)
   updated.heroExchange.heroes[0].army.slots[0] = pikemen(4)
   exchange.update(updated)
-  await confirmDialog('Dismiss')
+  await answerPrompt('Dismiss')
 
   expect(command).not.toHaveBeenCalled()
-  expect(select('.exchange-summary h3').textContent).toBe('Piquiers × 4')
-  expect(prompt().textContent).toContain('Piquiers × 4')
-  await confirmDialog('Dismiss')
+  expect(player.selection()).toBe('Piquiers × 4')
+  expect(await promptText()).toContain('Piquiers × 4')
+  await answerPrompt('Dismiss')
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 21, 0, pikemen(4).id, 4)
 })
 
-it('provides a fallback description when joining has no troops', () => {
+it('provides a fallback description when joining has no troops', async () => {
   const emptyJoining = heroExchangeState({
     troopsOnly: true,
     joining: true,
@@ -293,31 +273,33 @@ function armyWithAdvice() {
   })
 }
 
-it('can cancel finishing and shows advice for a unit with no target', () => {
-  const { panel, select, click } = mountExchange(armyWithAdvice(), 'en')
-  click('[data-exchange-close]')
-  expect(select('.exchange-summary').textContent).toContain(
-    'Finish without these units:',
+it('can cancel finishing and shows advice for a unit with no target', async () => {
+  const { panel } = mountExchange(armyWithAdvice(), 'en')
+  const player = exchangePlayer(panel)
+  await player.leave()
+  expect(player.summary()).toContain(
+    'Finish without these units: Angels × 10, Peasants × 1',
   )
-  click('[data-exchange-cancel-finish]')
+  await player.press('Back')
 
-  select('[data-exchange-advice="0:1"]').click()
-  const noTargetDialog = panel.querySelector('dialog.exchange-advice-dialog')
-  expect(noTargetDialog).not.toBeNull()
-  noTargetDialog.querySelector('button').click()
+  await player.press(/^Peasants : /u)
+  const noTargetDialog = screen.getByRole('dialog', { name: 'Peasants × 1' })
+  await playerIn(noTargetDialog).press('Close')
   expect(noTargetDialog.open).toBe(false)
-  noTargetDialog.dispatchEvent(new Event('close'))
+  signalElement(noTargetDialog, 'close')
   expect(noTargetDialog.isConnected).toBe(false)
 })
 
-it('discards an advice selection after the native exchange takes over', () => {
+it('discards an advice selection after the native exchange takes over', async () => {
   const adviceState = armyWithAdvice()
-  const { panel, exchange, select } = mountExchange(adviceState, 'en')
-  select('[data-exchange-advice="0:0"]').click()
+  const { panel, exchange } = mountExchange(adviceState, 'en')
+  const player = exchangePlayer(panel)
+  await player.press(/^Angels : /u)
+  expect(screen.getByRole('dialog', { name: 'Angels × 10' })).toBeTruthy()
   const staleClassic = structuredClone(adviceState)
   staleClassic.turn = false
   staleClassic.heroExchange.classicOnly = true
   exchange.update(staleClassic)
-  expect(panel.querySelector('dialog.exchange-advice-dialog')).toBeNull()
-  expect(select('.exchange-summary h3')).toBeNull()
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'Angels × 10' })).toBeNull()
 })

@@ -1,10 +1,19 @@
-import { screen } from 'storybook/test'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
+import { menuPlayer } from './game-menu-player-fixtures.mjs'
 
 const hostedConfig = {
   endpoint: 'https://hosted.example.test',
   publicKey: 'AA',
+}
+const joinPage = 'Join with a code'
+const codeField = (player) =>
+  player.inDialog().queryByLabelText(/(?:Invitation|personal|resume) code$/u)
+const joinWith = async (player, ticket) => {
+  await player.press(joinPage)
+  await player.user.click(codeField(player))
+  await player.user.paste(ticket)
+  await player.press(/^(?:Join game|Join match|Resume my seat)$/u)
 }
 const matchId = '12345678-4321-1234-9876-123456789012'
 
@@ -14,34 +23,33 @@ beforeEach(() => {
 
 it('opens hosted games from the desktop menu only in the main menu', async () => {
   const menu = await mountGameMenu({ hostedConfig })
+  const player = menuPlayer(menu)
   menu.sendState({ mode: 'map', day: 1 })
   menu.emit('goonk-open-hosted-match')
   expect(menu.dialog().open).toBe(false)
-  menu.toggle().click()
-  expect(menu.action('hosted-match')).toBeNull()
+  await player.open()
+  expect(player.find('hosted-match')).toBeNull()
   menu.sendState({ mode: 'menu' })
-  const hostedEntry = menu.action('hosted-match')
+  const hostedEntry = player.find('hosted-match')
   expect(hostedEntry.hidden).toBe(false)
   menu.sendState({ mode: 'menu' })
-  expect(menu.action('hosted-match')).toBe(hostedEntry)
-  hostedEntry.click()
-  expect(menu.action('hosted-match')).toBeNull()
+  expect(player.find('hosted-match')).toBe(hostedEntry)
+  await player.user.click(hostedEntry)
+  expect(player.find('hosted-match')).toBeNull()
   expect(menu.dialog().dataset.page).toBe('hosted-match')
-  expect(screen.queryByRole('textbox')).toBeNull()
-  menu.dialog().querySelector('[aria-controls="hosted-join-panel"]').click()
-  expect(screen.getByRole('textbox')).toBeTruthy()
-  menu.dialog().querySelector('footer [data-menu="back"]').click()
-  expect(screen.queryByRole('textbox')).toBeNull()
-  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  expect(codeField(player)).toBeNull()
+  await player.press(joinPage)
+  expect(codeField(player)).toBeTruthy()
+  await player.press('back')
+  expect(codeField(player)).toBeNull()
+  await player.press('back')
   expect(menu.dialog().dataset.page).toBe('home')
-  expect(screen.queryByRole('textbox')).toBeNull()
-  expect(menu.action('hosted-match').hidden).toBe(false)
-  menu.action('close').click()
-  await vi.waitFor(() => expect(menu.action('hosted-match')).toBeNull())
-  menu.toggle().click()
-  expect(
-    menu.dialog().querySelectorAll('[data-menu="hosted-match"]'),
-  ).toHaveLength(1)
+  expect(codeField(player)).toBeNull()
+  expect(player.find('hosted-match').hidden).toBe(false)
+  await player.press('close')
+  await vi.waitFor(() => expect(player.find('hosted-match')).toBeNull())
+  await player.open()
+  expect(player.find('hosted-match')).toBeTruthy()
 })
 
 it('handles the hosted-match deep link once the engine and main menu are ready', async () => {
@@ -52,23 +60,24 @@ it('handles the hosted-match deep link once the engine and main menu are ready',
     requestedMatch: matchId,
     engine: { _vcmiJoinHostedMatch: joinMatch },
   })
+  const player = menuPlayer(menu)
   menu.sendState({ mode: 'map', day: 1 })
   expect(menu.dialog().open).toBe(false)
   menu.sendState({ mode: 'menu' })
   expect(menu.dialog().open).toBe(true)
   expect(menu.dialog().dataset.page).toBe('hosted-match')
-  expect(screen.getByRole('textbox')).toBeTruthy()
+  expect(codeField(player)).toBeTruthy()
   expect(joinMatch).not.toHaveBeenCalled()
-  menu.action('close').click()
+  await player.press('close')
   await Promise.resolve()
-  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(codeField(player)).toBeNull()
   menu.sendState({ mode: 'menu' })
   expect(menu.dialog().open).toBe(false)
-  menu.toggle().click()
-  expect(menu.action('hosted-match')).toBeNull()
+  await player.open()
+  expect(player.find('hosted-match')).toBeNull()
   menu.emit('goonk-open-hosted-match')
   expect(menu.dialog().dataset.page).toBe('hosted-match')
-  menu.dialog().querySelector('footer [data-menu="back"]').click()
+  await player.press('back')
   expect(menu.dialog().open).toBe(false)
 })
 
@@ -84,16 +93,13 @@ it('closes the hosted menu only after the engine confirms entry into the match',
     hostedConfig,
     engine: { websocket, _vcmiJoinHostedMatch: joinMatch },
   })
+  const player = menuPlayer(menu)
   const ticket = '0000-0000-0000'
   fetch.mockResolvedValueOnce(Response.json({ matchId, playable: true }))
   menu.sendState({ mode: 'menu', sessionState: 0 })
   menu.emit('goonk-open-hosted-match')
   const dialog = menu.dialog()
-  dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
-  const input = dialog.querySelector('[data-hosted-seat-code]')
-  input.value = ticket
-  input.dispatchEvent(new Event('input', { bubbles: true }))
-  dialog.querySelector('[data-hosted-play]').click()
+  await joinWith(player, ticket)
 
   await vi.waitFor(() => expect(joinMatch).toHaveBeenCalledOnce())
   expect(websocket.url).toBe('wss://hosted.example.test/hosted/game/' + matchId)
@@ -114,22 +120,19 @@ it('ignores a completed access check after the player closes the hosted menu', a
     hostedConfig,
     engine: { _vcmiJoinHostedMatch: joinMatch },
   })
+  const player = menuPlayer(menu)
   const accessCheck = Promise.withResolvers()
   fetch.mockClear().mockReturnValueOnce(accessCheck.promise)
   menu.sendState({ mode: 'menu', sessionState: 0 })
   menu.emit('goonk-open-hosted-match')
   const dialog = menu.dialog()
-  dialog.querySelector('[aria-controls="hosted-join-panel"]').click()
-  expect(dialog.querySelector('.hosted-match-loading')).toBeNull()
-  const input = dialog.querySelector('[data-hosted-seat-code]')
-  input.value = '0000-0000-0000'
-  input.dispatchEvent(new Event('input', { bubbles: true }))
-  dialog.querySelector('[data-hosted-play]').click()
+  expect(player.inDialog().queryByText('Checking access…')).toBeNull()
+  await joinWith(player, '0000-0000-0000')
+  const input = codeField(player)
   await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce())
-  const loader = dialog.querySelector('.hosted-match-loading')
-  expect(loader.textContent).toBe('Checking access…')
+  const loader = player.inDialog().getByText('Checking access…')
 
-  menu.action('close').click()
+  await player.press('close')
   await vi.waitFor(() => expect(input.isConnected).toBe(false))
   expect(loader.isConnected).toBe(false)
   const reply = Response.json({ matchId, playable: true })
@@ -145,6 +148,7 @@ it('ignores a completed access check after the player closes the hosted menu', a
 
 it('lets MUI open and close the saved game personal code in the game menu', async () => {
   const menu = await mountGameMenu({ hostedConfig })
+  const player = menuPlayer(menu)
   localStorage.setItem(
     'heroes-goonk.hosted-seat',
     JSON.stringify([
@@ -161,25 +165,15 @@ it('lets MUI open and close the saved game personal code in the game menu', asyn
   )
   menu.sendState({ mode: 'menu' })
   menu.emit('goonk-open-hosted-match')
-  const dialog = menu.dialog()
-  const library = [...dialog.querySelectorAll('button')].find(
-    (button) => button.textContent === 'My games (1)',
-  )
-  library.click()
-  dialog.querySelector(`[data-saved-id="${matchId}"]`).click()
+  await player.press('My games (1)')
+  await player.press(/Saved game/u)
 
-  const summary = dialog.querySelector(
-    '.hosted-game-options [data-ui-accordion-summary]',
-  )
+  const summary = player.find('Personal code and alerts')
   expect(summary.getAttribute('aria-expanded')).toBe('false')
-  summary.click()
+  await player.user.click(summary)
   expect(summary.getAttribute('aria-expanded')).toBe('true')
-  expect(
-    dialog
-      .querySelector('.hosted-personal-code button')
-      .textContent.toLowerCase(),
-  ).toContain('copy')
-  summary.click()
+  expect(player.find(/copy/iu)).toBeTruthy()
+  await player.user.click(summary)
   expect(summary.getAttribute('aria-expanded')).toBe('false')
 })
 
@@ -210,28 +204,27 @@ it.each([
       serviceWorker: {},
     })
     const menu = await mountGameMenu({ language })
-    menu.toggle().click()
-    menu.action('settings').click()
-    const notifications = menu.action('turn-notifications')
+    const player = menuPlayer(menu)
+    await player.open()
+    await player.press('settings')
+    const notifications = player.inDialog().getByRole('switch', {
+      name: /^(?:Enable notifications|Activer les notifications)$/u,
+    })
     expect(notifications.disabled).toBe(false)
-    notifications.click()
+    await player.user.click(notifications)
     await vi.waitFor(() =>
       expect(notifications.getAttribute('aria-checked')).toBe('true'),
     )
     expect(notification.requestPermission).toHaveBeenCalledOnce()
     expect(localStorage.getItem('heroes-goonk.turn-notifications')).toBe('true')
-    expect(menu.dialog().querySelector('.game-menu-status').textContent).toBe(
-      enabledMessage,
-    )
-    notifications.click()
+    expect(player.status()).toBe(enabledMessage)
+    await player.user.click(notifications)
     await vi.waitFor(() =>
       expect(notifications.getAttribute('aria-checked')).toBe('false'),
     )
     expect(localStorage.getItem('heroes-goonk.turn-notifications')).toBe(
       'false',
     )
-    expect(menu.dialog().querySelector('.game-menu-status').textContent).toBe(
-      disabledMessage,
-    )
+    expect(player.status()).toBe(disabledMessage)
   },
 )

@@ -1,4 +1,5 @@
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
 import {
   heroExchangeState,
   mountExchange,
@@ -8,37 +9,22 @@ import {
 it('requires a new dismissal confirmation after the army owner changes', async () => {
   const initial = heroExchangeState({ troopsOnly: true })
   initial.heroExchange.heroes[0].army.slots[1] = pikemen(2)
-  const { exchange, command, select, click, slot } = mountExchange(
-    initial,
-    'en',
-  )
+  const { command, exchange, panel } = mountExchange(initial, 'en')
+  const player = exchangePlayer(panel)
 
-  function openDismissal() {
-    click('[data-exchange-actions]')
-    select('.exchange-actions-menu [data-exchange-dismiss]').click()
-    return document.querySelector('.MuiDialog-root [role="dialog"]')
-  }
-
-  async function confirmDismissal(dialog) {
-    const confirm = [...dialog.querySelectorAll('button')].find(
-      (button) => button.textContent.trim() === 'Dismiss',
-    )
-    confirm.click()
-    await vi.advanceTimersByTimeAsync(500)
-  }
-
-  slot(0, 0).click()
-  const originalConfirmation = openDismissal()
+  await player.tap(0, 0)
+  await player.choose('Dismiss')
   const received = structuredClone(initial)
   const replacementArmy = received.heroExchange.heroes[0]
   replacementArmy.id = 42
   exchange.update(received)
 
-  await confirmDismissal(originalConfirmation)
+  await answerPrompt('Dismiss')
   expect(command).not.toHaveBeenCalled()
-  expect(select('.exchange-summary h3')).toBeNull()
+  expect(player.selection()).toBeUndefined()
 
-  slot(0, 0).click()
-  await confirmDismissal(openDismissal())
+  await player.tap(0, 0)
+  await player.choose('Dismiss')
+  await answerPrompt('Dismiss')
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 42, 0, pikemen(6).id, 6)
 })

@@ -1,5 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { screen } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 
 vi.hoisted(() => {
   if (!HTMLImageElement.prototype.decode) {
@@ -27,7 +27,17 @@ function createPlayRoot() {
   play.className = 'mobile-play'
   root.append(play)
   document.body.append(root)
-  return { root, play }
+  return { root }
+}
+
+const user = userEvent.setup()
+const service = (name = 'Blacksmith') => screen.queryByRole('region', { name })
+const button = (panel, name) => within(panel).getByRole('button', { name })
+const addButton = (panel, attribute) => {
+  const extra = document.createElement('button')
+  if (attribute) extra.setAttribute(attribute, '')
+  panel.append(extra)
+  return extra
 }
 
 const smithState = {
@@ -41,8 +51,8 @@ const smithState = {
   },
 }
 
-it('renders blacksmith and thieves guild town services and paints previews', () => {
-  const { root, play } = createPlayRoot()
+it('renders blacksmith and thieves guild town services and paints previews', async () => {
+  const { root } = createPlayRoot()
 
   let now = 100
   vi.spyOn(performance, 'now').mockImplementation(() => now)
@@ -53,14 +63,14 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
   })
 
   services.update({ mode: 'town' })
-  expect(play.querySelector('.town-service')).toBeNull()
+  expect(service()).toBeNull()
   expect(services.paint({ width: 800, height: 600 })).toBe(false)
 
   services.update(smithState)
   services.update(smithState)
-  const panel = play.querySelector('.town-service')
+  const panel = service()
   const drawCalls = []
-  const canvas = panel.querySelector('canvas')
+  const canvas = within(panel).getByLabelText('Ballista & <Bolt>')
   canvas.getContext = () => ({ drawImage: (...args) => drawCalls.push(args) })
   expect(services.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawCalls).toHaveLength(0)
@@ -69,9 +79,9 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
   expect(services.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawCalls).toHaveLength(1)
 
-  panel.querySelector('[data-service-buy]').click()
+  await user.click(button(panel, 'Buy Ballista & <Bolt>'))
   expect(commands.at(-1)).toEqual([1])
-  panel.querySelector('[data-service-back]').click()
+  await user.click(button(panel, 'Close'))
   expect(commands.at(-1)).toEqual([0])
 
   services.update({
@@ -80,8 +90,8 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
     blacksmith: { canBuy: false, alreadyOwned: true },
   })
   expect(panel.textContent).toContain('already owns')
-  panel.querySelector('[data-service-buy]').click()
-  panel.querySelector('h3').click()
+  await user.click(button(panel, 'Buy war machine'))
+  await user.click(within(panel).getByRole('heading', { level: 3 }))
   services.update({
     mode: 'dialog',
     dialogKind: 'blacksmith',
@@ -91,9 +101,8 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
   now = 500
   expect(services.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawCalls).toHaveLength(1)
-  const extraBtn = document.createElement('button')
-  panel.append(extraBtn)
-  extraBtn.click()
+  await user.click(addButton(panel))
+  expect(commands).toHaveLength(2)
   services.update({
     mode: 'dialog',
     dialogKind: 'thieves-guild',
@@ -116,32 +125,29 @@ it('renders blacksmith and thieves guild town services and paints previews', () 
   expect(services.paint({ width: 800, height: 600 })).toBe(true)
   expect(iconDraws).toHaveLength(1)
 
-  const backBtn = document.createElement('button')
-  backBtn.setAttribute('data-service-back', '')
-  panel.append(backBtn)
-  backBtn.click()
+  await user.click(addButton(panel, 'data-service-back'))
   expect(commands.at(-1)).toEqual([1])
 })
 
-it('releases the service commands on exit and restores the current service on return', () => {
+it('releases the service commands on exit and restores the current service on return', async () => {
   const { root } = createPlayRoot()
   const command = vi.fn()
   const services = createTownServices({ root, command })
   services.update(smithState)
-  const panel = root.querySelector('.town-service')
-  const previousBuy = panel.querySelector('[data-service-buy]')
+  const purchase = () => button(service(), 'Buy Ballista & <Bolt>')
+  const previousBuy = purchase()
 
   services.update({ mode: 'town' })
-  expect(root.querySelector('.town-service')).toBeNull()
+  expect(service()).toBeNull()
   expect(previousBuy.isConnected).toBe(false)
-  previousBuy.click()
+  await user.click(previousBuy)
   expect(command).not.toHaveBeenCalled()
   expect(services.paint({ width: 800, height: 600 })).toBe(false)
 
   services.update(smithState)
-  const currentBuy = root.querySelector('[data-service-buy]')
+  const currentBuy = purchase()
   expect(currentBuy).not.toBe(previousBuy)
-  currentBuy.click()
+  await user.click(currentBuy)
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
 })
 
@@ -175,16 +181,16 @@ it.each([
         },
       },
     })
-    const stats = root.querySelector('.town-service .ui-stat-grid')
-    expect(stats.textContent).toContain(health)
-    expect(stats.textContent).toContain(healing)
-    expect(
-      [...stats.querySelectorAll('dd')].map((value) => value.textContent),
-    ).toEqual(['150 → 175', '160 → 180'])
+    const texts = (role) =>
+      within(service())
+        .getAllByRole(role)
+        .map((entry) => entry.textContent)
+    expect(texts('term')).toEqual([health, healing])
+    expect(texts('definition')).toEqual(['150 → 175', '160 → 180'])
   },
 )
 
-it('shows the current machine level, price and reasons an upgrade is blocked', () => {
+it('shows the current machine level, price and reasons an upgrade is blocked', async () => {
   const { root } = createPlayRoot()
   const command = vi.fn()
   const services = createTownServices({ root, command })
@@ -204,13 +210,14 @@ it('shows the current machine level, price and reasons an upgrade is blocked', (
         upgrade: { level: 3, remaining, qualified },
       },
     })
-    const panel = root.querySelector('.town-service')
-    const buy = panel.querySelector('[data-service-buy]')
+    const panel = service()
+    const buy = button(panel, 'Upgrade to level 3')
     expect(panel.textContent).toContain(expected)
-    expect(panel.querySelector('.service-cost').textContent).toBe('1,500')
-    expect(buy.textContent).toBe('Upgrade to level 3')
+    expect(within(panel).getByText('1,500').parentElement).toBe(
+      within(panel).getByRole('img', { name: 'Gold' }).parentElement,
+    )
     expect(buy.disabled).toBe(!canBuy)
-    buy.click()
+    await user.click(buy)
   }
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
 })
@@ -233,12 +240,10 @@ it.each([
         upgrade: { level: 4, remaining, qualified },
       },
     })
-    const panel = root.querySelector('.town-service')
+    const panel = service()
     expect(panel.textContent).toContain('Niveau actuel 3')
-    expect(panel.querySelector('[data-service-buy]').textContent).toBe(
-      'Passer au niveau 4',
-    )
-    expect(panel.querySelector('[role=status]').textContent).toBe(message)
+    expect(button(panel, 'Passer au niveau 4').disabled).toBe(true)
+    expect(within(panel).getByRole('status').textContent).toBe(message)
   },
 )
 
@@ -247,7 +252,11 @@ it.each([
   ['en', 'War machines', 'Level 2', 'No equipped war machines.'],
 ])(
   'groups the equipped war machines and their stats in %s',
-  (language, label, level, empty) => {
+  async (language, label, level, empty) => {
+    const [hold, resume] =
+      language === 'fr'
+        ? ['Garder en réserve', 'Remettre en service']
+        : ['Hold in reserve', 'Return to service']
     localeSession.language = language
     const { root } = createPlayRoot()
     const command = vi.fn()
@@ -259,8 +268,8 @@ it.each([
         turn,
         heroWindow: { ...hero, warMachines, picked },
       })
-    const tab = () => panel.querySelector('[data-hero-tab="war-machines"]')
-    const grid = () => panel.querySelector('.hero-equipment-grid')
+    const tab = () => within(panel).queryByRole('button', { name: label })
+    const grid = () => within(panel).getByLabelText(label)
 
     update(undefined)
     const panel = screen.getByLabelText('Hero equipment')
@@ -286,28 +295,25 @@ it.each([
     expect(tab().disabled).toBe(true)
     update(machines)
     expect(tab().textContent).toBe(label)
-    tab().click()
-    expect(grid().getAttribute('aria-label')).toBe(label)
+    await user.click(tab())
     expect(grid().textContent).toContain(level)
     for (const value of ['300', '160%', '175', '180', '110'])
       expect(grid().textContent).toContain(value)
-    expect(grid().querySelectorAll('h3')).toHaveLength(3)
+    expect(within(grid()).getAllByRole('heading', { level: 3 })).toHaveLength(3)
     expect(command).not.toHaveBeenCalled()
     const newMachines = [
       { ...machines[0], artifact: 4, active: true, count: 2 },
       { name: 'Catapult', artifact: 3, active: false, fieldOnly: true },
     ]
     update(newMachines, undefined, false)
-    const toggle = (artifact) =>
-      grid().querySelector(`[data-war-machine="${artifact}"]`)
-    expect(toggle(3).disabled).toBe(true)
+    const toggle = (name) => button(grid(), name)
+    expect(toggle(`${resume} · Catapult`).disabled).toBe(true)
     update(newMachines)
-    toggle(3).focus()
-    toggle(3).click()
+    await user.click(toggle(`${resume} · Catapult`))
     expect(command).toHaveBeenLastCalledWith(117, 21, 3, 1)
     update([newMachines[0], { ...newMachines[1], active: true }])
-    expect(document.activeElement).toBe(toggle(3))
-    toggle(4).click()
+    expect(document.activeElement).toBe(toggle(`${hold} · Catapult`))
+    await user.click(toggle(`${hold} · Ballista`))
     expect(command).toHaveBeenLastCalledWith(117, 21, 4, 0)
     update([])
     expect(grid().textContent).toContain(empty)

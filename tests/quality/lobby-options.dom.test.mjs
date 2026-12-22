@@ -1,7 +1,9 @@
+import { userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createLobbyOptions } from '../../web/lobby-options.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { signalElement } from './dom-signal-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -17,7 +19,7 @@ function setupLobby(initialState) {
   let current = initialState
   const menu = document.createElement('div')
   menu.innerHTML =
-    '<button data-ui="begin">Begin</button><select id="mobile-faction-select"><option value="2">Tower</option></select><div class="lobby-extra-options"></div>'
+    '<button data-ui="begin">Begin</button><select id="mobile-faction-select" aria-label="Faction"><option value="2">Tower</option></select><div class="lobby-extra-options"></div>'
   document.body.append(menu)
   const command = vi.fn()
   const onChange = vi.fn()
@@ -29,6 +31,7 @@ function setupLobby(initialState) {
   })
   return {
     menu,
+    area: menu.lastElementChild,
     command,
     onChange,
     lobby,
@@ -38,24 +41,35 @@ function setupLobby(initialState) {
   }
 }
 
-function expectCustomPlayerCounts(menu) {
-  const playersSel = menu.querySelector('[data-custom-players]')
-  const humansSel = menu.querySelector('[data-custom-humans]')
-  expect(playersSel.value).toBe('4')
-  expect(humansSel.value).toBe('2')
-  playersSel.value = '2'
-  playersSel.onchange()
-  expect(humansSel.value).toBe('2')
-  humansSel.value = '2'
-  playersSel.value = '3'
-  playersSel.onchange()
-  humansSel.value = '3'
-  playersSel.value = '2'
-  playersSel.onchange()
-  expect(humansSel.value).toBe('1')
+const player = () =>
+  userEvent.setup({
+    advanceTimers: (delay) =>
+      vi.isFakeTimers() ? vi.advanceTimersByTime(delay) : undefined,
+  })
+const field = (menu, label) => within(menu).getByLabelText(label)
+const generator = (menu) =>
+  within(menu).getByRole('button', { name: 'Random map generator' })
+const generateButton = (menu) =>
+  within(menu).getByRole('button', {
+    name: /^(?:Generate and start|Générer et commencer)$/u,
+  })
+const playersLabel = 'Players on the new map'
+const humansLabel = 'Human players on the new map (hotseat)'
+
+async function expectCustomPlayerCounts(user, menu) {
+  const players = field(menu, playersLabel)
+  const humans = field(menu, humansLabel)
+  expect(players.value).toBe('4')
+  expect(humans.value).toBe('2')
+  await user.selectOptions(players, '2')
+  expect(humans.value).toBe('2')
+  await user.selectOptions(players, '3')
+  await user.selectOptions(humans, '3')
+  await user.selectOptions(players, '2')
+  expect(humans.value).toBe('1')
 }
 
-it('renders custom map accordion, restores drafts, handles player castle/income changes and language switches', () => {
+it('renders custom map accordion, restores drafts, handles player castle/income changes and language switches', async () => {
   window.history.replaceState({}, '', '/?custom-game=[4,2,108,1]')
   const baseState = {
     mode: 'lobby',
@@ -75,20 +89,21 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
       },
     ],
   }
-  const { menu, command, lobby } = setupLobby(baseState)
+  const user = player()
+  const { menu, area, command, lobby } = setupLobby(baseState)
   lobby.update({ mode: 'map' })
   lobby.update(baseState)
 
-  expectCustomPlayerCounts(menu)
+  await user.click(generator(menu))
+  await expectCustomPlayerCounts(user, menu)
 
-  const castleSel = menu.querySelector('[data-player-castle="0"]')
-  castleSel.value = '1'
-  castleSel.onchange()
-  expect(command).toHaveBeenCalledWith(57, 0, 1)
+  const castleSel = field(menu, 'Red One')
+  expect(castleSel.value).toBe('1')
+  await user.selectOptions(castleSel, 'Rampart')
+  expect(command).toHaveBeenCalledWith(57, 0, 2)
 
-  const incomeSel = menu.querySelector('[data-player-income="0"]')
-  incomeSel.value = '85'
-  incomeSel.onchange()
+  const incomeSel = field(menu, 'Income for Red One')
+  await user.selectOptions(incomeSel, '85 %')
   expect(command).toHaveBeenCalledWith(1210, 0, 85)
   lobby.update(baseState)
   expect(incomeSel.value).toBe('85')
@@ -100,38 +115,39 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
 
   localeSession.language = 'fr'
   lobby.update({ ...baseState, players: [] }, true)
-  expect(menu.querySelector('[data-custom-generate]').textContent).toBe(
-    'Générer et commencer',
-  )
-  expect(menu.querySelector('.lobby-players')).toBeNull()
+  expect(generateButton(menu).textContent).toBe('Générer et commencer')
+  expect(
+    within(menu).queryByText('Players and castles on the selected map'),
+  ).toBeNull()
+  expect(castleSel.isConnected).toBe(false)
   command.mockClear()
-  castleSel.onchange()
-  incomeSel.onchange()
+  signalElement(castleSel, 'change')
+  signalElement(incomeSel, 'change')
   expect(command).not.toHaveBeenCalled()
 
   window.history.replaceState({}, '', '/?custom-game=[0,0,999,0]')
-  menu.querySelector('.lobby-extra-options').remove()
+  area.remove()
   lobby.update({
     ...baseState,
     players: [{ color: 1, name: null, faction: -1 }],
   })
-  menu.querySelector('[data-player-castle="1"]').remove()
-  menu.querySelector('[data-player-income="1"]').remove()
+  field(menu, 'Revenus de').remove()
+  within(menu).getByRole('combobox', { name: '' }).remove()
   lobby.update({
     ...baseState,
     players: [{ color: 1, name: null, faction: -1 }],
   })
   window.history.replaceState({}, '', '/?custom-game=bad-json')
-  menu.querySelector('.custom-game-options').remove()
+  generator(menu).closest('.custom-game-options').remove()
   lobby.update({
     ...baseState,
     players: [{ color: 2, name: 'Blue', faction: -1 }],
   })
-  expect(menu.querySelector('[data-player-castle="2"]')).toBeTruthy()
+  expect(field(menu, 'Blue')).toBeTruthy()
 })
 
-function triggerStarting(menu, lobby) {
-  menu.querySelector('[data-custom-generate]').click()
+async function triggerStarting(user, menu, lobby) {
+  await user.click(generateButton(menu))
   lobby.observe({
     mode: 'lobby',
     customMap: true,
@@ -140,8 +156,9 @@ function triggerStarting(menu, lobby) {
   })
 }
 
-it('drives reopen, map selection, custom map configuration, wog rule sync and start flow', () => {
+it('drives reopen, map selection, custom map configuration, wog rule sync and start flow', async () => {
   vi.useFakeTimers()
+  const user = player()
   const initial = {
     mode: 'lobby',
     lobbyReady: true,
@@ -154,14 +171,16 @@ it('drives reopen, map selection, custom map configuration, wog rule sync and st
   lobby.update(initial)
   expect(lobby.observe(initial)).toBe(false)
 
-  menu.querySelector('[data-custom-players]').value = '3'
-  menu.querySelector('[data-custom-players]').onchange()
-  menu.querySelector('[data-custom-humans]').value = '2'
-  menu.querySelector('[data-custom-underground]').checked = true
+  await user.click(generator(menu))
+  await user.selectOptions(field(menu, playersLabel), '3')
+  await user.selectOptions(field(menu, humansLabel), '2')
+  await user.click(
+    within(menu).getByRole('checkbox', { name: 'Underground level' }),
+  )
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('quota')
   })
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   expect(lobby.pending).toBe(true)
   expect(command).toHaveBeenCalledWith(0)
 
@@ -218,8 +237,9 @@ it('drives reopen, map selection, custom map configuration, wog rule sync and st
   expect(lobby.pending).toBe(false)
 })
 
-it('handles direct configure, dialog failures, non-lobby abort, timeouts and disabled guards', () => {
+it('handles direct configure, dialog failures, non-lobby abort, timeouts and disabled guards', async () => {
   vi.useFakeTimers()
+  const user = player()
   const ready = {
     mode: 'lobby',
     lobbyReady: true,
@@ -229,57 +249,58 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
   }
   const { menu, command, onChange, lobby, setState } = setupLobby(ready)
   lobby.update(ready)
-  menu.querySelector('#mobile-faction-select').remove()
+  field(menu, 'Faction').remove()
+  await user.click(generator(menu))
 
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   expect(command).toHaveBeenCalledWith(48, 2, 1, 144, 0, -1)
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   lobby.observe({ mode: 'dialog' })
   expect(lobby.error).toContain('Could not prepare')
 
   localeSession.language = 'fr'
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   lobby.observe({ mode: 'dialog' })
   expect(lobby.error).toContain('Impossible')
 
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   vi.advanceTimersByTime(31000)
   expect(lobby.error).toContain('Impossible')
   expect(onChange).toHaveBeenCalled()
 
   localeSession.language = 'en'
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   vi.advanceTimersByTime(31000)
   expect(lobby.error).toContain('Could not prepare')
 
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   lobby.observe({ mode: 'menu' })
   expect(lobby.pending).toBe(false)
 
-  triggerStarting(menu, lobby)
+  await triggerStarting(user, menu, lobby)
   expect(lobby.starting).toBe(true)
   lobby.observe({ mode: 'dialog', sessionState: 2 })
   expect(lobby.error).toContain('random map')
 
   localeSession.language = 'fr'
-  triggerStarting(menu, lobby)
+  await triggerStarting(user, menu, lobby)
   lobby.observe({ mode: 'dialog', sessionState: 2 })
   expect(lobby.error).toContain('carte aléatoire')
 
-  triggerStarting(menu, lobby)
+  await triggerStarting(user, menu, lobby)
   vi.advanceTimersByTime(91000)
   expect(lobby.error).toContain('trop de temps')
 
   localeSession.language = 'en'
-  triggerStarting(menu, lobby)
+  await triggerStarting(user, menu, lobby)
   vi.advanceTimersByTime(91000)
   expect(lobby.error).toContain('too long')
 
-  triggerStarting(menu, lobby)
+  await triggerStarting(user, menu, lobby)
   lobby.observe({ mode: 'lobby', sessionState: 6, heroId: 7 })
   expect(lobby.pending).toBe(false)
 
   setState({ ...ready, lobbyReady: false })
-  menu.querySelector('[data-custom-generate]').click()
+  await user.click(generateButton(menu))
   expect(lobby.pending).toBe(false)
 })
