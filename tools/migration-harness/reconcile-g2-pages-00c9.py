@@ -86,6 +86,7 @@ def observations(archive,names,prefix):
         filename=PurePosixPath(name).name
         if filename.endswith('-findings-after.json'):
             assert json.loads(archive.read(name))==[]
+            continue
         match=REPORT.fullmatch(filename)
         if match:
             _,raw_width,locale=match.groups()
