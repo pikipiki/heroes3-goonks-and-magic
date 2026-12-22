@@ -321,6 +321,22 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/browser-signal-fixtures.mjs": {
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/browser-signals.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/lint.mjs:11 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/browser-signals.test.mjs": {
+    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -898,6 +914,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-player-fixtures.mjs": {
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1334,6 +1355,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/mobile-game-fixtures.mjs": {
+    "evidence": "tests/quality/mobile-army-and-exchange.dom.test.mjs:9 (import); tests/quality/mobile-battle-and-gestures.dom.test.mjs:25 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/mobile-hero-carousel.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1462,6 +1488,11 @@
   "tests/quality/mobile-town-troop-actions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-user-fixtures.mjs": {
+    "evidence": "tests/quality/army-panel-refresh.dom.test.mjs:7 (import); tests/quality/hero-equipment-army-selection.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/mobile-viewport-compatibility.dom.test.mjs": {
@@ -2244,6 +2275,11 @@
   "tests/quality/town-machine-fleets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-menu-player-fixtures.mjs": {
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/town-portrait-fixtures.mjs": {

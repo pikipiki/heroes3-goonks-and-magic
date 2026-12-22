@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -6,11 +6,22 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import {
+  controlPointerCapture,
+  gameNavigation,
+  gameScene,
+  gameShell,
+  playerControls,
+  statusMatching,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
 let env
 let root
+let scene
+let player
 let limits
 
 async function reachArtworkLimit() {
@@ -23,9 +34,11 @@ beforeAll(async () => {
   limits = controlNetworkLimits()
   env = installMobileEnv()
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = gameShell()
+  scene = gameScene(root)
+  player = playerControls(root)
   setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
+  setElementSize(scene, 390, 620, 48, 0)
 })
 
 afterAll(() => {
@@ -59,6 +72,14 @@ const adibou = {
 }
 const royalAdibou = { ...adibou, id: 191, rank: 1, name: 'Adibou royal' }
 
+const sheet = () => screen.queryByRole('dialog')
+const inSheet = (name) => within(sheet()).queryByRole('button', { name })
+const closeSheet = () => player.pressKey(inSheet(/^(?:Fermer|Close)/u))
+const royalCard = () => player.button(/^Adibou royal, form/u)
+const recruitAll = () => player.button(/^(?:Tout recruter|Recruit all)/u)
+const confirmAll = /^(?:Tout recruter|Recruit all)/u
+const command = () => env.runtime._vcmiMobileCommand
+
 async function openConstruction(townId, overrides = {}) {
   const town = sampleTownState({
     armyTownId: townId,
@@ -69,9 +90,9 @@ async function openConstruction(townId, overrides = {}) {
   sendState(town, env)
   await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
-  root.querySelector('[data-building-id="1"]').click()
-  env.runtime._vcmiMobileCommand.mockClear()
-  root.querySelector('[data-building-action]').click()
+  await player.user.click(inSheet(/^Guilde des mages/u))
+  command().mockClear()
+  await player.user.click(inSheet(/^(?:Construire|Build)$/u))
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledExactlyOnceWith(
     8,
     1,
@@ -95,7 +116,7 @@ it('emphasizes a newly confirmed building only in the town that sent the command
   sendState({ ...town, armyTownId: 20, buildings: [built] }, env)
   await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await closeSheet()
 })
 
 it('leaves the construction list usable when the confirmation arrives after expiry', async () => {
@@ -106,41 +127,41 @@ it('leaves the construction list usable when the confirmation arrives after expi
   sendState({ ...town, buildings: [built] }, env)
   expect(screen.queryByText(/^New building:/u)).toBeNull()
   expect(root.dataset.sheet).toBe('build')
-  expect(root.querySelector('[data-building-action]')?.textContent).not.toMatch(
-    /^(Construire|Build)$/,
-  )
-  root.querySelector('[data-ui="close-sheet"]').click()
+  expect(inSheet(/^(?:Construire|Build)$/u)).toBeNull()
+  await closeSheet()
 })
 
 it('clears a delayed construction highlight when leaving the town', async () => {
   const town = await openConstruction(31)
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await closeSheet()
   const result = { ...town, buildings: [built] }
 
   sendState(result, env)
   await reachArtworkLimit()
   expect(root.dataset.sheet).toBeUndefined()
-  expect(root.querySelector('.toast-mobile').textContent).toBe(
+  expect(statusMatching(root, /./u).textContent).toBe(
     'New building: Guilde des mages',
   )
 
-  const command = env.runtime._vcmiMobileCommand
-  command.mockClear()
-  const exitTown = root.querySelector('.mobile-nav [data-ui="back"]')
-  exitTown.click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
+  command().mockClear()
+  await player.user.click(
+    within(gameNavigation(root)).getByRole('button', {
+      name: /^(?:Back|Retour)$/u,
+    }),
+  )
+  expect(command()).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
   sendState({ mode: 'map', turn: true }, env)
   sendState(result, env)
   await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await closeSheet()
 })
 
 it('clears the new building only when the player taps its position in the classic town', async () => {
-  const scene = root.querySelector('#mobile-scene')
   setElementSize(root, 844, 390)
   setElementSize(scene, 800, 374, 48, 0)
-  scene.setPointerCapture = vi.fn()
+  controlPointerCapture(scene, true)
+  const gestures = touchGestures(player.user, scene)
   try {
     const town = await openConstruction(25, { townFaction: undefined })
     const result = {
@@ -160,15 +181,8 @@ it('clears the new building only when the player taps its position in the classi
       [350, 200],
       [350, 150],
     ]) {
-      for (const type of ['pointerdown', 'pointerup']) {
-        const event = new MouseEvent(type, {
-          bubbles: true,
-          clientX: horizontal,
-          clientY: vertical + 48,
-        })
-        Object.defineProperty(event, 'pointerId', { value: 1 })
-        scene.dispatchEvent(event)
-      }
+      await gestures.press(horizontal, vertical + 48)
+      await gestures.release(horizontal, vertical + 48)
       expect(pointer).toHaveBeenLastCalledWith(horizontal, vertical, 1)
       sendState(result, env)
       await reachArtworkLimit()
@@ -177,7 +191,7 @@ it('clears the new building only when the player taps its position in the classi
       )
     }
     expect(pointer).toHaveBeenCalledTimes(5)
-    root.querySelector('[data-ui="close-sheet"]').click()
+    await closeSheet()
   } finally {
     setElementSize(root, 390, 844)
     setElementSize(scene, 390, 620, 48, 0)
@@ -202,22 +216,19 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
     buildings: [royalNest],
     fortFamilies: [{ level: 7, count: 2, variants: [adibou, royal] }],
   })
-  const command = env.runtime._vcmiMobileCommand
   sendState(hall, env)
-  root.querySelector('[data-family-select="191"]').click()
-  command.mockClear()
-  const unlock = root.querySelector('[data-hall-build]')
-  expect(unlock.hidden).toBe(false)
-  unlock.click()
+  await player.user.click(royalCard())
+  command().mockClear()
+  await player.press(/^(?:How to unlock|Comment débloquer)/u)
   await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
-  expect(root.querySelector('.building-detail h3').textContent).toBe(
-    royalNest.name,
-  )
-  expect(command.mock.calls.some(([code]) => code === 8)).toBe(false)
-  root.querySelector('[data-ui="close-sheet"]').click()
+  expect(
+    within(sheet()).getByRole('heading', { level: 3, name: royalNest.name }),
+  ).toBeTruthy()
+  expect(command().mock.calls.some(([code]) => code === 8)).toBe(false)
+  await closeSheet()
   env.runFrame()
-  const card = root.querySelector('[data-family-select="191"]')
+  const card = royalCard()
   expect(root.dataset.sheet).toBeUndefined()
   expect(card.getAttribute('aria-pressed')).toBe('true')
   expect(document.activeElement).toBe(card)
@@ -226,77 +237,66 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
 it('recruits the highest built evolution once and reports the native stock change', async () => {
   const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
   const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
-  const command = env.runtime._vcmiMobileCommand
 
   sendState(hall, env)
-  expect(
-    root.querySelector('.creature-view-head [data-presentation-close]'),
-  ).not.toBeNull()
-  expect(root.querySelector('.hall-return-dock')).toBeNull()
-  expect(
-    root.querySelector('[data-recruit-all]').classList.contains('primary'),
-  ).toBe(true)
-  command.mockClear()
-  root.querySelector('[data-recruit-all]').click()
+  expect(player.button(/^(?:Fermer|Close)/u)).toBeTruthy()
+  expect(player.findButton(/^(?:Back|Retour)/u)).toBeNull()
+  expect(recruitAll().classList.contains('primary')).toBe(true)
+  command().mockClear()
+  await player.user.click(recruitAll())
   expect(root.dataset.sheet).toBe('recruit-all')
   expect(
-    Array.from(
-      root.querySelectorAll('.recruit-all-roster h3'),
-      (heading) => heading.textContent,
-    ),
+    within(sheet())
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.textContent),
   ).toEqual([royalAdibou.name])
-  expect(command).not.toHaveBeenCalled()
+  expect(command()).not.toHaveBeenCalled()
 
-  const confirm = root.querySelector('[data-ui="confirm-recruit-all"]')
-  confirm.click()
+  const confirm = inSheet(confirmAll)
+  await player.user.click(confirm)
   expect(confirm.disabled).toBe(true)
-  confirm.click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(53, 0, 0, 0, 0, 0)
+  await player.user.click(confirm)
+  expect(command()).toHaveBeenCalledExactlyOnceWith(53, 0, 0, 0, 0, 0)
   expect(root.dataset.sheet).toBe('recruit-all')
 
   sendState({ ...hall, fortFamilies: [{ ...family, count: 0 }] }, env)
   await vi.advanceTimersByTimeAsync(350)
   expect(root.dataset.sheet).toBe('recruitment-summary')
-  expect(root.querySelector('.recruit-all-roster p').textContent).toMatch(
-    /2 (recruited|recrutées) · 0 (available|disponibles)/,
-  )
-  expect(root.querySelector('[data-ui="confirm-recruit-all"]')).toBeNull()
-  expect(command).toHaveBeenCalledTimes(1)
-  const recruitmentReturn = root.querySelector(
-    '.recruit-batch-actions [data-ui="close-sheet"]',
-  )
-  expect(recruitmentReturn.textContent).toMatch(/^(Back|Retour)$/)
-  recruitmentReturn.click()
+  expect(
+    within(sheet()).getByText(
+      /2 (recruited|recrutées) · 0 (available|disponibles)/u,
+    ),
+  ).toBeTruthy()
+  expect(inSheet(confirmAll)).toBeNull()
+  expect(command()).toHaveBeenCalledTimes(1)
+  const [footerReturn] = within(sheet()).getAllByRole('button', {
+    name: /^(?:Back|Retour)$/u,
+  })
+  await player.pressKey(footerReturn)
   expect(root.dataset.sheet).toBeUndefined()
 })
 
 it('closes the recruitment preview from its footer and keeps the existing stock', async () => {
   const family = { level: 7, count: 2, variants: [adibou, royalAdibou] }
   const hall = sampleTownState({ mode: 'fort', fortFamilies: [family] })
-  const command = env.runtime._vcmiMobileCommand
   sendState(hall, env)
-  const trigger = root.querySelector('[data-recruit-all]')
-  trigger.focus()
-  command.mockClear()
-  trigger.click()
+  const trigger = recruitAll()
+  command().mockClear()
+  await player.pressKey(trigger)
 
-  const footer = root.querySelector('.recruit-batch-actions')
-  const cancel = footer.querySelector('[data-ui="close-sheet"]')
-  expect(cancel.textContent).toBe('Annuler')
-  cancel.click()
-  expect(footer.isConnected).toBe(false)
+  const cancel = inSheet('Annuler')
+  await player.pressKey(cancel)
+  expect(cancel.isConnected).toBe(false)
   expect(root.dataset.sheet).toBeUndefined()
   expect(document.activeElement).toBe(trigger)
   await vi.advanceTimersByTimeAsync(2_200)
-  expect(command).not.toHaveBeenCalled()
+  expect(command()).not.toHaveBeenCalled()
 
-  trigger.click()
+  await player.user.click(trigger)
   expect(root.dataset.sheet).toBe('recruit-all')
-  expect(root.querySelector('.recruit-all-roster p').textContent).toBe(
-    '2 disponibles',
-  )
-  root.querySelector('.sheet-head [data-ui="close-sheet"]').click()
-  expect(command).not.toHaveBeenCalled()
-  root.querySelector('.creature-view-head [data-presentation-close]').click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
+  expect(within(sheet()).getByText('2 disponibles')).toBeTruthy()
+  await closeSheet()
+  expect(command()).not.toHaveBeenCalled()
+  await player.press(/^(?:Fermer|Close)/u)
+  expect(command()).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })

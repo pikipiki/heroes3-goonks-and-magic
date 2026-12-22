@@ -234,3 +234,7 @@ Le témoin de la page d’accueil hébergée relit de nouveau la publication en 
 Une relecture récente ne dispense pas de relire un changement d’écran publié plus tôt.
 
 Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality/agent-timers-20261222`. Détail et appels laissés dans la [fiche dédiée](TIMERS-2026-12-22.md). La suite Vitest complète passe, et le test Node du téléchargement du moteur commande maintenant sa limite.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Deux de ces tests sont alignés sur le lot du cycle de vie, avec ou sans sa fusion. Ils attrapent les 463 défauts volontaires que les anciens attrapaient. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
