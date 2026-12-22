@@ -112,7 +112,6 @@ async function demonstrateCandidate(index) {
     if (method === 'button') {
       await slot.locator('.hero-army-slot-name').tap()
       assert(await page.locator('#hero-army-split').isDisabled())
-      await page.locator('.hero-army-dock-tools .ui-overflow-trigger').tap()
       await page.locator('[data-hero-army-details]').tap()
     } else {
       await slot.locator('.hero-army-slot-art').tap()
