@@ -49,9 +49,7 @@ export async function runExtraDwellings({boot,state,command,wait,walk,nextDay,re
    const unit=(await state()).previewUnits.find(row=>row.key===added);assert(unit);
    await page().evaluate(p=>Module._vcmiMobilePointer(p.x+p.w/2,p.y+p.h/2,1),unit.preview);
    await wait(key=>goonkMobileState.recruitUnit?.key===key,added);
-   const slider=await page().locator('#recruit-range').boundingBox();assert(slider);
-   const x=slider.x+8+(slider.width-16)/12,y=slider.y+slider.height/2;
-   if(desktop)await page().mouse.click(x,y);else await page().touchscreen.tap(x,y);
+   await page().getByRole('slider',{name:/recru/i}).fill('1');
    await wait(()=>goonkMobileState.recruitAmount===1);
    await page().locator('[data-ui=confirm-recruit]:visible')[desktop?'click':'tap']();
    await wait(key=>goonkMobileState.mode==='map'||goonkMobileState.recruitUnit?.key===key&&goonkMobileState.recruitUnit?.count===11,added);

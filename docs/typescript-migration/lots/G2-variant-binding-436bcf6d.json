@@ -1,0 +1,2698 @@
+{
+ "revision": "436bcf6d95b0726b369621b54df83b25d447b544",
+ "counts": {
+  "live_revision": 173,
+  "identical_sources": 12
+ },
+ "limits": [
+  "identical_sources compares relative static imports and same-name CSS only",
+  "initial-download covers WebKit only",
+  "the town scene joins an opening assertion and a separate painter comparison"
+ ],
+ "variants": [
+  {
+   "entry": "mobile",
+   "variant_index": 1,
+   "variant": "Accueil",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "home"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 2,
+   "variant": "Multijoueur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay multiplayer"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 3,
+   "variant": "Préparer la partie",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "setup"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 4,
+   "variant": "Charger une partie",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "load"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 5,
+   "variant": "Catalogue des campagnes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaigns"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 6,
+   "variant": "Carte d’aventure",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "map"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 7,
+   "variant": "Château",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-portrait"
+    },
+    {
+     "run": 50995578355,
+     "job": "Replay town-transfer"
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 8,
+   "variant": "Combat classique",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995124670,
+     "case": "battle",
+     "samples": 32
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 9,
+   "variant": "Combat vertical",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-camera-switch"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 10,
+   "variant": "Combat stratégique",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay strategic-battle"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 11,
+   "variant": "Choix des cibles",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay spell-cancel"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 12,
+   "variant": "Inspection en combat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-inspection-ready"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 13,
+   "variant": "Recrutement global",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay recruit-all"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 14,
+   "variant": "Liste des héros",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay lists"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mobile",
+   "variant_index": 15,
+   "variant": "Liste des villes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay lists"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 1,
+   "variant": "Menu",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-route"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 2,
+   "variant": "Paramètres",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "settings"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 3,
+   "variant": "Triche",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "cheats"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 4,
+   "variant": "Audio",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay menu"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 5,
+   "variant": "Stockage",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-route"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 6,
+   "variant": "Aide au stockage",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-route"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-menu",
+   "variant_index": 7,
+   "variant": "Confirmation nouvelle partie",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay menu"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hosted-match-create",
+   "variant_index": 1,
+   "variant": "Créer une partie hébergée",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hosted-create-ready"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hosted-match-create",
+   "variant_index": 2,
+   "variant": "Catalogue des cartes hébergées",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hosted-create-empty",
+      "hosted-create-loading",
+      "hosted-create-ready"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hosted-match-create",
+   "variant_index": 3,
+   "variant": "Choisir les châteaux",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay hosted-castles"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hosted-match-create",
+   "variant_index": 4,
+   "variant": "Invitations et codes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hosted-join-invitation",
+      "hosted-recovery-personal-code"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "online-lobby",
+   "variant_index": 1,
+   "variant": "Liste des joueurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "online-browser"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-lobby",
+   "variant_index": 2,
+   "variant": "Création",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "online-create"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-lobby",
+   "variant_index": 3,
+   "variant": "Aperçu",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "online-preview"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-lobby",
+   "variant_index": 4,
+   "variant": "Invitation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "online-invite"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-lobby",
+   "variant_index": 5,
+   "variant": "Scénario",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "online-scenario"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-login",
+   "variant_index": 1,
+   "variant": "Connexion",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "login"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "online-login",
+   "variant_index": 2,
+   "variant": "Connexion en cours",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "login-pending"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "online-login",
+   "variant_index": 3,
+   "variant": "Erreur de connexion",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "login-error"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "lobby-choices",
+   "variant_index": 1,
+   "variant": "Cartes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay lobby-choices"
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "lobby-choices",
+   "variant_index": 2,
+   "variant": "Factions",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay lobby-choices"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "lobby-choices",
+   "variant_index": 3,
+   "variant": "Difficulté",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay lobby-choices"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "lobby-choices",
+   "variant_index": 4,
+   "variant": "Options de partie",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51001129021,
+     "job": "Replay lobby-choices"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "campaign-setup",
+   "variant_index": 1,
+   "variant": "Scénario",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-setup-scenario"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "campaign-setup",
+   "variant_index": 2,
+   "variant": "Bonus",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay campaign-bonus"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "campaign-setup",
+   "variant_index": 3,
+   "variant": "Introduction",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-setup-intro"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "campaign-setup",
+   "variant_index": 4,
+   "variant": "Chargement de campagne",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-setup-loading"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 1,
+   "variant": "Armée",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-army"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 2,
+   "variant": "Équipement",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-worn",
+      "hero-worn-filled"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 3,
+   "variant": "Sac",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-backpack"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 4,
+   "variant": "Compétences",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-skills"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 5,
+   "variant": "Compagnon",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-henchman-banner",
+      "hero-henchman-choose"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hero-equipment",
+   "variant_index": 6,
+   "variant": "Héros à recruter",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay tavern-candidate"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hero-exchange",
+   "variant_index": 1,
+   "variant": "Armées",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-exchange-split-troop-tabs"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hero-exchange",
+   "variant_index": 2,
+   "variant": "Artefacts",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay artifact-transfer"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hero-exchange",
+   "variant_index": 3,
+   "variant": "Échange confirmé",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay artifact-transfer"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "creature-presentation",
+   "variant_index": 1,
+   "variant": "Détails de créature",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "creature"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "creature-presentation",
+   "variant_index": 2,
+   "variant": "Recrutement château",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hall",
+      "recruit"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "creature-presentation",
+   "variant_index": 3,
+   "variant": "Recrutement carte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "recruit-single"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "creature-presentation",
+   "variant_index": 4,
+   "variant": "Évolutions",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995124670,
+     "case": "creature-upgrades",
+     "samples": 32
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "town-services",
+   "variant_index": 1,
+   "variant": "Machines de guerre",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "blacksmith"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "town-services",
+   "variant_index": 2,
+   "variant": "Guilde des voleurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "thieves-profiles",
+      "thieves-radar",
+      "thieves-rankings"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "thieves-guild-view",
+   "variant_index": 1,
+   "variant": "Classements 2 joueurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay rankings-two"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "thieves-guild-view",
+   "variant_index": 2,
+   "variant": "Classements 8 joueurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay guild-population"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "thieves-guild-view",
+   "variant_index": 3,
+   "variant": "Renseignements 2 joueurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay guild-population"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "thieves-guild-view",
+   "variant_index": 4,
+   "variant": "Renseignements 8 joueurs",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay guild-population"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "thieves-guild-view",
+   "variant_index": 5,
+   "variant": "Renseignements inconnus",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "thieves-radar-limited"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "town-building-menu",
+   "variant_index": 1,
+   "variant": "Catalogue des bâtiments",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-construction-list"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "town-building-menu",
+   "variant_index": 2,
+   "variant": "Détail de bâtiment",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-construction-ready",
+      "town-construction-built"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "town-building-menu",
+   "variant_index": 3,
+   "variant": "Construction indisponible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-construction-prerequisite",
+      "town-construction-unaffordable"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "army-upgrades",
+   "variant_index": 1,
+   "variant": "Devis",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17517268259,
+     "digest": "sha256:96de00634a88f1a4a280aea9de7e7dbcd2e3bad3fcc71429c2466eee03239d28",
+     "name": "army-upgrade-quote-visual-comparison",
+     "cases": [
+      "ready"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-upgrades",
+   "variant_index": 2,
+   "variant": "Confirmation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17517268259,
+     "digest": "sha256:96de00634a88f1a4a280aea9de7e7dbcd2e3bad3fcc71429c2466eee03239d28",
+     "name": "army-upgrade-quote-visual-comparison",
+     "cases": [
+      "pending"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-upgrades",
+   "variant_index": 3,
+   "variant": "Ressources insuffisantes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17517268259,
+     "digest": "sha256:96de00634a88f1a4a280aea9de7e7dbcd2e3bad3fcc71429c2466eee03239d28",
+     "name": "army-upgrade-quote-visual-comparison",
+     "cases": [
+      "insufficientResources"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-upgrades",
+   "variant_index": 4,
+   "variant": "Mauvais château",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17517268259,
+     "digest": "sha256:96de00634a88f1a4a280aea9de7e7dbcd2e3bad3fcc71429c2466eee03239d28",
+     "name": "army-upgrade-quote-visual-comparison",
+     "cases": [
+      "wrongTown"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-upgrades",
+   "variant_index": 5,
+   "variant": "Aucune évolution",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17517268259,
+     "digest": "sha256:96de00634a88f1a4a280aea9de7e7dbcd2e3bad3fcc71429c2466eee03239d28",
+     "name": "army-upgrade-quote-visual-comparison",
+     "cases": [
+      "noEvolution"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-panel",
+   "variant_index": 1,
+   "variant": "Garnison et héros",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-army-visitor"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "army-panel",
+   "variant_index": 2,
+   "variant": "Garnison seule",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-army-garrison"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "army-panel",
+   "variant_index": 3,
+   "variant": "Transfert",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-transfer"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "army-panel",
+   "variant_index": 4,
+   "variant": "Scinder",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "town-army-split"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "troop-actions",
+   "variant_index": 1,
+   "variant": "Gérer une troupe",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-actions"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-actions",
+   "variant_index": 2,
+   "variant": "Libérer",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-dismiss"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-actions",
+   "variant_index": 3,
+   "variant": "Laisser sur la carte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519092655,
+     "digest": "sha256:d1e1e560d9848983bd2328d34a2470691053bb5da4a6869441164ada157afc3a",
+     "name": "troop-deployment-native-checks",
+     "cases": [
+      "chromium",
+      "webkit"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "troop-deployment",
+   "variant_index": 1,
+   "variant": "Déployer",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-deploy",
+      "hero-troop-deploy-ready"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-deployment",
+   "variant_index": 2,
+   "variant": "Déploiement indisponible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-no-deployment-tile"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-equipment",
+   "variant_index": 1,
+   "variant": "Troupe",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-items-empty"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-equipment",
+   "variant_index": 2,
+   "variant": "Objet",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-troop-items-equip",
+      "hero-troop-items-remove"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "troop-equipment",
+   "variant_index": 3,
+   "variant": "Confirmation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519925681,
+     "digest": "sha256:90e427eb5be0ed1ccbce825a21515a67bf710a9d61cd0610e3305100eb22a868",
+     "name": "troop-equipment-native-checks",
+     "cases": [
+      "chromium",
+      "webkit"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mithril-enhancements",
+   "variant_index": 1,
+   "variant": "Améliorations de mithril",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "mithril-prices-closed",
+      "mithril-prices-open"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 1,
+   "variant": "Message",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "message"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 2,
+   "variant": "Choix de récompense",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "reward"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 3,
+   "variant": "Commandeur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "commander"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 4,
+   "variant": "Niveau du commandeur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "commander-level-skill",
+      "commander-level-tree"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 5,
+   "variant": "Formulaire ERM",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-dialog-checklist",
+      "campaign-dialog-radio",
+      "campaign-dialog-text"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "dialog-presentation",
+   "variant_index": 6,
+   "variant": "Meilleurs scores",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-score-defeat",
+      "campaign-score-victory"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "progression-choices",
+   "variant_index": 1,
+   "variant": "Tour",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "progression-tower"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "progression-choices",
+   "variant_index": 2,
+   "variant": "Choix de famille",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "progression-family"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "progression-choices",
+   "variant_index": 3,
+   "variant": "Choix de progression",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "progression-banners"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "commander-tree",
+   "variant_index": 1,
+   "variant": "Toutes les capacités",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay commander-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "commander-tree",
+   "variant_index": 2,
+   "variant": "Spécialisation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay commander-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "commander-tree",
+   "variant_index": 3,
+   "variant": "Choix de compétence",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay commander-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 1,
+   "variant": "Combat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "spellbook-reuse-confirmed",
+      "spellbook-unavailable"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 2,
+   "variant": "Aventure",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995124670,
+     "case": "spellbook-adventure",
+     "samples": 32
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 3,
+   "variant": "Lecture seule",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "spellbook-readonly"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 4,
+   "variant": "Sort indisponible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "spellbook-unavailable"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 5,
+   "variant": "Confirmation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay spell-confirmation"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "spellbook",
+   "variant_index": 6,
+   "variant": "Réutilisation",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "spellbook-reuse-confirmed"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mage-guild",
+   "variant_index": 1,
+   "variant": "Étages",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay mage-open-shelves"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "mage-guild",
+   "variant_index": 2,
+   "variant": "Sorts",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "mage-guild-missing-icon",
+      "mage-guild-research"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mage-guild",
+   "variant_index": 3,
+   "variant": "Étage fermé",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "mage-guild-sealed-level"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mage-guild",
+   "variant_index": 4,
+   "variant": "Recherche",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "mage-guild-research"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "marketplace",
+   "variant_index": 1,
+   "variant": "Échange",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "market-confirmed"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "marketplace",
+   "variant_index": 2,
+   "variant": "Ressource insuffisante",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "market-shortage"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "marketplace",
+   "variant_index": 3,
+   "variant": "Échange en cours",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "market-pending"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mobile-tavern",
+   "variant_index": 1,
+   "variant": "Héros disponibles",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "tavern-rumor-open"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "mobile-tavern",
+   "variant_index": 2,
+   "variant": "Taverne vide",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "tavern-empty"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mobile-tavern",
+   "variant_index": 3,
+   "variant": "Recrutement indisponible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "tavern-recruitment-unavailable"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "mobile-tavern",
+   "variant_index": 4,
+   "variant": "Rumeur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "tavern-rumor-open"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "town-portrait",
+   "variant_index": 1,
+   "variant": "Château portrait",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-portrait"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "town-portrait",
+   "variant_index": 2,
+   "variant": "Château paysage",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-portrait"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "town-portrait",
+   "variant_index": 3,
+   "variant": "Chaque faction",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-portrait"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "town-portrait",
+   "variant_index": 4,
+   "variant": "Bâtiment et sous-titre",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay town-portrait"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "town-recruitment",
+   "variant_index": 1,
+   "variant": "Fort classique adapté",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay town-recruitment"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "recruitment-families",
+   "variant_index": 1,
+   "variant": "Familles de créatures",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay town-recruitment"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "recruitment-families",
+   "variant_index": 2,
+   "variant": "Créature disponible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995124670,
+     "case": "hall",
+     "samples": 32
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "recruitment-families",
+   "variant_index": 3,
+   "variant": "Créature verrouillée",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay recruitment-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "weekly-recruits",
+   "variant_index": 1,
+   "variant": "Recrues hebdomadaires",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay weekly-roster"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage-page",
+   "variant_index": 1,
+   "variant": "Stockage autonome",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-route"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage-page",
+   "variant_index": 2,
+   "variant": "Aide",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage-page",
+   "variant_index": 3,
+   "variant": "Confirmation suppression",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage-page",
+   "variant_index": 4,
+   "variant": "Progression",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage-page",
+   "variant_index": 5,
+   "variant": "Erreur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay storage-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "session-recovery",
+   "variant_index": 1,
+   "variant": "Recherche de sauvegarde",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519310095,
+     "digest": "sha256:5fbc4c456ff0580cee611ba24f1eaef099773d3d0aea447e4085e5fd3371a1da",
+     "name": "session-recovery-visual-comparison",
+     "cases": [
+      "opening",
+      "failed"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "session-recovery",
+   "variant_index": 2,
+   "variant": "Reprise",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519310095,
+     "digest": "sha256:5fbc4c456ff0580cee611ba24f1eaef099773d3d0aea447e4085e5fd3371a1da",
+     "name": "session-recovery-visual-comparison",
+     "cases": [
+      "starting",
+      "ready"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "session-recovery",
+   "variant_index": 3,
+   "variant": "Erreur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519310095,
+     "digest": "sha256:5fbc4c456ff0580cee611ba24f1eaef099773d3d0aea447e4085e5fd3371a1da",
+     "name": "session-recovery-visual-comparison",
+     "cases": [
+      "failed"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "session-recovery",
+   "variant_index": 4,
+   "variant": "Choisir une autre partie",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519310095,
+     "digest": "sha256:5fbc4c456ff0580cee611ba24f1eaef099773d3d0aea447e4085e5fd3371a1da",
+     "name": "session-recovery-visual-comparison",
+     "cases": [
+      "custom-opening"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "boot-screen",
+   "variant_index": 1,
+   "variant": "Chargement temporaire",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519243729,
+     "digest": "sha256:dc24d7e50e1596dbbf2c0456a8f1d2fcbe3297e8bc1b63cbc3bbaf9c25ff6479",
+     "name": "temporary-boot-visual-comparison",
+     "cases": [
+      "engine",
+      "ready"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "boot-screen",
+   "variant_index": 2,
+   "variant": "Progression",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519243729,
+     "digest": "sha256:dc24d7e50e1596dbbf2c0456a8f1d2fcbe3297e8bc1b63cbc3bbaf9c25ff6479",
+     "name": "temporary-boot-visual-comparison",
+     "cases": [
+      "download",
+      "install-download"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "boot-screen",
+   "variant_index": 3,
+   "variant": "Erreur",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "archive": 17519243729,
+     "digest": "sha256:dc24d7e50e1596dbbf2c0456a8f1d2fcbe3297e8bc1b63cbc3bbaf9c25ff6479",
+     "name": "temporary-boot-visual-comparison",
+     "cases": [
+      "failure",
+      "install-catalogue-error"
+     ]
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "loading",
+   "variant_index": 1,
+   "variant": "Chargement des fichiers",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay initial-download"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "loading",
+   "variant_index": 2,
+   "variant": "Chargement interrompu",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay initial-download"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "campaign-media",
+   "variant_index": 1,
+   "variant": "Illustration",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-media-bitmap",
+      "campaign-media-intro"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "campaign-media",
+   "variant_index": 2,
+   "variant": "Vidéo de campagne",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-media-movie"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "game-calendar",
+   "variant_index": 1,
+   "variant": "Ressources",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay resource-amounts"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-calendar",
+   "variant_index": 2,
+   "variant": "Recrues",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay weekly-roster"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "game-calendar",
+   "variant_index": 3,
+   "variant": "Date",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay calendar-rollover"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hosted-turn-notifications",
+   "variant_index": 1,
+   "variant": "Notification de tour",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hosted-alerts-enabled",
+      "hosted-alerts-permission-denied"
+     ]
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hosted-turn-notifications",
+   "variant_index": 2,
+   "variant": "Partie hébergée",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649243,
+     "job": "compare"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "wog-options",
+   "variant_index": 1,
+   "variant": "Options WoG",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay wog-options"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "lobby-options",
+   "variant_index": 1,
+   "variant": "Options de nouvelle carte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51000097988,
+     "job": "Replay lobby-options"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "scenario-filters",
+   "variant_index": 1,
+   "variant": "Filtres de cartes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51000097988,
+     "job": "Replay scenario-filters"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "scenario-filters",
+   "variant_index": 2,
+   "variant": "Aucun résultat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51000097988,
+     "job": "Replay scenario-filters"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hosted-castles",
+   "variant_index": 1,
+   "variant": "Choix de château hébergé",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay hosted-castles"
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "hosted-code-copy",
+   "variant_index": 1,
+   "variant": "Copier un code",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay code-copy"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hosted-code-copy",
+   "variant_index": 2,
+   "variant": "Copie impossible",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay code-copy"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "material-select",
+   "variant_index": 1,
+   "variant": "Fermé",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "f86b3df7672ef51eaa1143e139dc21ae89e493af",
+     "source": "m"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "material-select",
+   "variant_index": 2,
+   "variant": "Ouvert",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "f86b3df7672ef51eaa1143e139dc21ae89e493af",
+     "source": "m"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "material-select",
+   "variant_index": 3,
+   "variant": "Désactivé",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "f86b3df7672ef51eaa1143e139dc21ae89e493af",
+     "source": "m"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "material-select",
+   "variant_index": 4,
+   "variant": "Clavier",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "f86b3df7672ef51eaa1143e139dc21ae89e493af",
+     "source": "m"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "campaign-dialog-form",
+   "variant_index": 1,
+   "variant": "Choix",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-dialog-checklist",
+      "campaign-dialog-radio"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "campaign-dialog-form",
+   "variant_index": 2,
+   "variant": "Champ texte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-dialog-text"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "campaign-dialog-form",
+   "variant_index": 3,
+   "variant": "Champ nombre",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay campaign-replies"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "campaign-dialog-form",
+   "variant_index": 4,
+   "variant": "Illustration",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-media-bitmap"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "battle-dual-view",
+   "variant_index": 1,
+   "variant": "Vue stratégique",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay strategic-battle"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "battle-dual-view",
+   "variant_index": 2,
+   "variant": "Vue de l’action",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay action-view"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "battle-controls",
+   "variant_index": 1,
+   "variant": "Interactions tactiles de combat",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "a4840977635226ea58998188388e7dabfe54d0b6",
+     "source": "s"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "battle-vertical",
+   "variant_index": 1,
+   "variant": "Rendu du champ de bataille",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-camera-switch"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "image-outline",
+   "variant_index": 1,
+   "variant": "Contours des sprites",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay sprite-outline"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "resources",
+   "variant_index": 1,
+   "variant": "Affichage des ressources",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "15926ac2be90a4a5d3b5db78174f6d7076578ecc",
+     "source": "u"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "henchman-sheet",
+   "variant_index": 1,
+   "variant": "Compagnon",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "hero-henchman-choose",
+      "hero-henchman-resurrect"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "henchman-sheet",
+   "variant_index": 2,
+   "variant": "Équipement du compagnon",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51003490007,
+     "job": "transfer"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "battle-inspection",
+   "variant_index": 1,
+   "variant": "Détails en combat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-inspection-ready",
+      "battle-inspection-illegal-spell-target",
+      "battle-inspection-wall-target"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "high-score-presentation",
+   "variant_index": 1,
+   "variant": "Victoire",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-score-victory"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "high-score-presentation",
+   "variant_index": 2,
+   "variant": "Défaite",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "campaign-score-defeat"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "high-score-presentation",
+   "variant_index": 3,
+   "variant": "Enregistrer le score",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "9480724b24811aa23aeb1cf863b950052a5a572c",
+     "source": "q"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "scenario-details",
+   "variant_index": 1,
+   "variant": "Détails de carte",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "ef8fa5d5c18a1f9eb93ae69201ec10e6211bc0ea",
+     "source": "lobby-choices"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "recruitment-summary",
+   "variant_index": 1,
+   "variant": "Coût et quantité",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay town-recruitment"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "hosting-index",
+   "variant_index": 1,
+   "variant": "Petit écran portrait",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "ecbb6880159b9f79e7562bcb8cfd4cb54b29e386",
+     "source": "hosting-small-screen"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "hosting-index",
+   "variant_index": 2,
+   "variant": "Petit écran paysage",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "ecbb6880159b9f79e7562bcb8cfd4cb54b29e386",
+     "source": "hosting-small-screen"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage",
+   "variant_index": 1,
+   "variant": "Petit écran portrait",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "5a8772ae5f4653821fbcb56f494f56d40c4002e1",
+     "source": "t"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "storage",
+   "variant_index": 2,
+   "variant": "Petit écran paysage",
+   "status": "identical_sources",
+   "proof": [
+    {
+     "revision": "5a8772ae5f4653821fbcb56f494f56d40c4002e1",
+     "source": "t"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "battle-result",
+   "variant_index": 1,
+   "variant": "Victoire de combat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995124670,
+     "case": "battle-result",
+     "samples": 32
+    }
+   ],
+   "previous": "case_association_pending_review"
+  },
+  {
+   "entry": "battle-result",
+   "variant_index": 2,
+   "variant": "Défaite de combat",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-result-defeat"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "battle-result",
+   "variant_index": 3,
+   "variant": "Une seule perte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 51002649302,
+     "job": "Replay single-loss"
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "battle-result",
+   "variant_index": 4,
+   "variant": "Aucune perte",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50986813710,
+     "cases": [
+      "battle-result-no-losses"
+     ]
+    }
+   ],
+   "previous": "capture_and_assertion"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 1,
+   "variant": "Démolition",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-demolition"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 2,
+   "variant": "Évacuation des occupants",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 3,
+   "variant": "Combat contre les occupants",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 4,
+   "variant": "Reconstruction",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 5,
+   "variant": "Recrutement des fantômes",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  },
+  {
+   "entry": "cave-builder",
+   "variant_index": 6,
+   "variant": "Récupération du Graal",
+   "status": "live_revision",
+   "proof": [
+    {
+     "run": 50995578355,
+     "job": "Replay cave-states"
+    }
+   ],
+   "previous": "no_direct_binding_in_this_audit"
+  }
+ ]
+}

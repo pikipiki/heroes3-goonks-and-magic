@@ -248,7 +248,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   if(checkCurrentInteractions&&['blacksmith','thieves-radar'].includes(entry[0]))await assertTownServiceRemount(p,entry[0],stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='login-error')await assertOnlineLoginRemount(p,stateFor(entry));
   if(checkCurrentInteractions&&entry[0]==='battle-result')await assertBattleResultRemount(p,stateFor(entry));
-  if(checkCurrentInteractions)await assertScreenReceipt(p,entry);
+  if(checkCurrentInteractions)await assertScreenReceipt(p,entry,language);
   if(checkCurrentInteractions&&entry[0]==='hero-army-split'){
    const current=stateFor(entry),quantity=p.locator('#hero-army-split-num'),split=p.locator('#hero-army-split');
    const troop=p.locator('.hero-army-slots [data-army-slot="0"]');

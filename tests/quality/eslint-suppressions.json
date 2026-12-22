@@ -13268,7 +13268,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 4
+      "count": 2
     }
   },
   "work/browser-tests/wog-map-double-artifacts-compatibility-cases.mjs": {
@@ -13309,10 +13309,10 @@
       "count": 4
     },
     "id-length": {
-      "count": 9
+      "count": 7
     },
     "playwright/no-raw-locators": {
-      "count": 3
+      "count": 2
     }
   },
   "work/browser-tests/wog-map-fortless-cases.mjs": {
@@ -13573,7 +13573,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 3
+      "count": 1
     }
   },
   "work/browser-tests/wog-mithril-random-isolation-native-cases.mjs": {
@@ -13824,9 +13824,6 @@
     },
     "id-length": {
       "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
     }
   },
   "work/browser-tests/wog-options169-native-e2e.mjs": {
@@ -13846,7 +13843,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 3
+      "count": 2
     }
   },
   "work/browser-tests/wog-orb-chaos238-native-e2e.mjs": {
