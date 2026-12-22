@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+
+const button = (page, name) => page.getByRole('button', { name })
+const native = (boundary, action) => boundary.commands.filter(([code]) => code===action)
+
+export async function exerciseLists(page, boundary, capture) {
+  const picker = button(page,/^(Choisir le héros|Choose hero)$/)
+  const before = button(page,/^Christian(?:\s|$)/)
+  const after = button(page,/^Catherine(?:\s|$)/)
+  if (await picker.isVisible()) await picker.click()
+  await expect(before).toHaveAttribute('aria-pressed','true')
+  await expect(after).toHaveAttribute('aria-pressed','false')
+  const heroes = await capture()
+  await after.click()
+  await expect.poll(() => native(boundary,4).map(([,index]) => index)).toEqual([1])
+  if (await picker.isVisible()) {
+    await expect(picker).toContainText('Catherine')
+  } else {
+    await expect(after).toHaveAttribute('aria-pressed','true')
+  }
+  const heroSelected = await capture()
+  const townName = /^(Villes|Towns)$/
+  const towns = button(page,townName)
+  if (await towns.isVisible()) await towns.click()
+  else {
+    await button(page,/^(Autres actions|More actions)$/).click()
+    await page.getByRole('menuitem',{name:townName}).click()
+  }
+  const sheet = page.getByRole('dialog',{ name:/Tes villes|Your towns|Your cities/ })
+  await expect(sheet.getByRole('button',{name:'Bastion Rouge'})).toBeVisible()
+  const blue = sheet.getByRole('button',{name:'Bastion Bleu'})
+  await expect(blue).toBeVisible()
+  const townList = await capture()
+  await blue.click()
+  await expect.poll(() => native(boundary,5).map(([,index]) => index)).toEqual([1])
+  await expect(sheet).toHaveCount(0)
+  await expect(page.getByText('Bastion Bleu',{exact:true}).first()).toBeVisible()
+  const townSelected = await capture()
+  return { heroes, 'hero-selected':heroSelected, 'town-list':townList, 'town-selected':townSelected }
+}
+
+async function openSettings(page) {
+  const menuToggle = button(page,/^(Menu du jeu|Game menu)$/)
+  await menuToggle.tap()
+  const menu = page.getByRole('dialog',{name:'Heroes Goonk'})
+  await menu.getByRole('button',{name:/^(Réglages|Settings)$/}).tap()
+  return menu
+}
+
+export async function exerciseMenu(page, boundary, capture) {
+  await openSettings(page)
+  const sound = page.getByRole('switch',{name:/^(Son|Sound)$/})
+  await sound.scrollIntoViewIfNeeded()
+  await expect(sound).toHaveAttribute('aria-checked','true')
+  await sound.tap()
+  await expect(sound).toHaveAttribute('aria-checked','false')
+  await expect(sound).toBeEnabled()
+  const muted = await capture()
+  await sound.tap()
+  await expect(sound).toHaveAttribute('aria-checked','true')
+  await expect(sound).toBeEnabled()
+  const toggles = native(boundary,28).filter(([, ,preview]) => preview===0).map(([,value]) => value)
+  assert.deepEqual(toggles,[1,0])
+  const audible = await capture()
+  await button(page,/^(Fermer le menu|Close menu)$/).tap()
+  const menuToggle = button(page,/^(Menu du jeu|Game menu)$/)
+  await menuToggle.tap()
+  const start = () => button(page,/^(New game|Nouvelle partie)$/).tap()
+  await start()
+  const question = page.getByRole('heading',{name:/Retourner au menu principal|Return to the main menu/})
+  await expect(question).toBeVisible()
+  assert.deepEqual(native(boundary,71),[])
+  await button(page,/^(Fermer le menu|Close menu)$/).tap()
+  await expect(question).toHaveCount(0)
+  assert.deepEqual(native(boundary,71),[])
+  await menuToggle.tap()
+  await start()
+  await expect(question).toBeVisible()
+  const confirmation = await capture()
+  const confirm = button(page,/^(Retour au menu principal|Return to main menu|Return to the main menu)$/)
+  await confirm.tap()
+  await expect(confirm).toBeDisabled()
+  await expect.poll(() => native(boundary,71).length).toBe(1)
+  const pending = await capture()
+  boundary.resume()
+  await expect(question).toHaveCount(0)
+  await expect(button(page,/^(Nouvelle aventure|New adventure)$/)).toBeVisible()
+  return { muted, unmuted:audible, confirmation, 'new-game-pending':pending }
+}
