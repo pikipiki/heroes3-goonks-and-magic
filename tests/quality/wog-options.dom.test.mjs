@@ -275,6 +275,27 @@ it('preserves a temporary lobby selection and resets it after leaving the lobby'
   expect(heading().getAttribute('aria-expanded')).toBe('false')
 })
 
+it('recreates options after the same preceding panel and after a replaced lobby shell', () => {
+  const view = mountOptions()
+  const available = lobby(Array(6).fill(-1))
+  const preceding = view.addFollowingSetting()
+  view.options.update(available)
+  view.options.update({ ...available, wogOptionsEditable: false })
+  const following = view.addFollowingSetting()
+  view.options.update(available)
+  const heading = () => screen.getByRole('button', { name: 'Options WoG' })
+  expect(screen.getAllByRole('button')).toEqual([
+    preceding,
+    heading(),
+    following,
+  ])
+  const original = heading()
+  view.replaceSettingsShell()
+  view.options.update(available)
+  expect(heading()).not.toBe(original)
+  expect(screen.getAllByRole('button')).toEqual([heading()])
+})
+
 it('offers the enhanced secondary skills separately in English and French', () => {
   const view = mountOptions()
   const choices = Array(69).fill(-1)

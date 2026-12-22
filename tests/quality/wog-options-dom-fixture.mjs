@@ -1,6 +1,7 @@
 import { afterAll, afterEach, vi } from 'vitest'
 import { createWogOptions } from '../../web/wog-options.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { renderMarkup } from '../../web/ui/material-components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 
 const styleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -41,7 +42,10 @@ export function mountOptions() {
     menu.firstElementChild.append(control)
     return control
   }
+  const replaceSettingsShell = () =>
+    renderMarkup(menu, '<div class="lobby-extra-options"></div>')
   return {
+    replaceSettingsShell,
     menu,
     command,
     onChange,
