@@ -32,11 +32,13 @@ jobs:
           gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
           revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
           git fetch origin "$revision" --no-tags --depth=1
-          git show "$revision:web/hosted-turn-notifications.mjs" | cmp - web/hosted-turn-notifications.mjs
+          for source in web/hosted-turn-notifications.mjs web/menu-press.mjs; do
+            git show "$revision:$source" | cmp - "$source"
+          done
           git diff --exit-code "$revision" HEAD -- src scripts/build-ui.mjs package.json package-lock.json
           git archive "$revision" web | tar -xf - -C "$reference"
           cp web/ui/mui-runtime.mjs web/ui/tokens.css web/ui/radar-runtime.mjs "$reference/web/ui/"
-          sha256sum web/hosted-turn-notifications.mjs web/session-recovery.mjs > "$proof/sources.sha256"
+          sha256sum web/hosted-turn-notifications.mjs web/session-recovery.mjs web/menu-press.mjs > "$proof/sources.sha256"
           export REVIEW_OUTPUT="$proof"
           export GOONK_HOSTED_ACK_REFERENCE="$reference/web"
           node --input-type=module - <<'JS'
@@ -73,6 +75,7 @@ jobs:
             <script type="module">
               import { mountHostedTurnNotifications } from '/web/hosted-turn-notifications.mjs';
               import { setLanguage } from '/web/i18n.mjs';
+              import { protectMenuButtons } from '/web/menu-press.mjs';
               setLanguage(${JSON.stringify(language)});
               const endpoint=${JSON.stringify(endpoint)}, matchId=${JSON.stringify(matchId)}, token=${JSON.stringify(token)};
               const seat={endpoint,matchId,token,name:'Dragon Pass',players:2};
@@ -85,7 +88,9 @@ jobs:
               };
               Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:{getRegistration:async()=>registration,ready:Promise.resolve(registration)}});
               Object.defineProperty(window,'Notification',{configurable:true,value:{permission:'granted'}});
-              mountHostedTurnNotifications(document.getElementById('hosted-purpose'),{endpoint,publicKey:'AQID'},()=>${JSON.stringify(language)},()=>{});
+              const menu=document.getElementById('game-menu');
+              const hosted=mountHostedTurnNotifications(document.getElementById('hosted-purpose'),{endpoint,publicKey:'AQID'},()=>${JSON.stringify(language)},()=>menu.close());
+              protectMenuButtons(menu,hosted.activate,{nativeClick:true});
             </script></html>`
           }
           
@@ -122,6 +127,7 @@ jobs:
           
           async function capture(browser, language, viewport, webRoot) {
             const page=await browser.newPage({viewport,hasTouch:true,serviceWorkers:'block',reducedMotion:'reduce'})
+            page.setDefaultTimeout(7500)
             const release=Promise.withResolvers()
             const requests=[]
             const errors=[]
@@ -156,7 +162,7 @@ jobs:
               assert.deepEqual(requests,[{method:'PUT',body:{subscription,language}}])
               assert.deepEqual(errors,[])
               await page.mouse.move(0,0)
-              const image=await main.screenshot({animations:'disabled',caret:'hide'})
+              const image=await page.screenshot({animations:'disabled',caret:'hide'})
               return {image,method:'PUT',response:200,checkedBefore:false,checkedAfter:true,confirmation:strings.ack,duplicateCount:0}
             } finally {
               release.resolve()
