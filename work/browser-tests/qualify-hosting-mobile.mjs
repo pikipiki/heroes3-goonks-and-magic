@@ -31,14 +31,31 @@ const isolation = {
   'cache-control': 'no-store',
 }
 const publishedCss = new Map()
+const sourceDigests = new Map(
+  (await readFile(resolve(input, 'published-sources.txt'), 'utf8'))
+    .trim()
+    .split('\n')
+    .map((line) => line.split('  ').reverse()),
+)
+assert.equal(digest(logoBytes), sourceDigests.get('dosvcmi.png'))
+
+function withoutCacheVersion(bytes) {
+  return Buffer.from(bytes.toString().replaceAll(/\?v=[a-f\d]{16}(?=')/g, ''))
+}
 
 async function loadStyle(pathname) {
   if (!publishedCss.has(pathname)) {
-    const response = await fetch(new URL(pathname.slice(1), base), {
-      redirect: 'error',
-    })
+    const address = new URL(pathname.slice(1), base)
+    address.searchParams.set('revision', publication.headSha)
+    const response = await fetch(address, { redirect: 'error' })
     assert(response.ok, pathname)
-    publishedCss.set(pathname, Buffer.from(await response.arrayBuffer()))
+    const bytes = Buffer.from(await response.arrayBuffer())
+    assert.equal(
+      digest(withoutCacheVersion(bytes)),
+      sourceDigests.get(pathname.slice(1)),
+      pathname,
+    )
+    publishedCss.set(pathname, bytes)
   }
   return publishedCss.get(pathname)
 }
@@ -167,11 +184,15 @@ try {
     }
   }
   assert.equal(cases.length, 8)
+  assert(publishedCss.has('/web/ui/material-components.css'))
   const report = {
     publication,
     indexSha256: digest(entry),
     bootstrapSha256: digest(bootstrap),
     logoSha256: digest(logoBytes),
+    stylesheetSha256: Object.fromEntries(
+      [...publishedCss].sort().map(([path, bytes]) => [path, digest(bytes)]),
+    ),
     cases,
   }
   await writeFile(

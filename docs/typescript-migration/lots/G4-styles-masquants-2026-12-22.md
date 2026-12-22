@@ -227,6 +227,12 @@ Six anciens parcours remis en état sont réunis, avec quatre défauts d’écra
 
 L’inventaire de cette réunion avait gardé des marques de conflit. Il est refait à partir des deux branches et contrôlé.
 
+Le contrôle de G2 distingue les suites déclarées à relire et les comparaisons sur un contenu identique.
+
+Le témoin de la page d’accueil hébergée relit de nouveau la publication en ligne.
+
+Une relecture récente ne dispense pas de relire un changement d’écran publié plus tôt.
+
 ## Tests DOM écrits comme un joueur, 22 décembre
 
 Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).

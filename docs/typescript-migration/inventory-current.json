@@ -597,7 +597,23 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/g2-evidence.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/g2-coverage.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/g2-hosting-entry.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/g2-proofs.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/g2-review.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
