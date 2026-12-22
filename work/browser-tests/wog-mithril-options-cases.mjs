@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 export async function runMithrilOptions({boot,panel,buy,state,command,wait,page,output,report,readCompletedNativeSave}){
  const inspect=async active=>{
-  assert.equal(await page().locator('button[data-mithril-open]').isVisible(),active,'Mithril follows native saved setting');
+  assert.equal((await state()).mithrilEnabled,active,'Mithril follows native saved setting');
   if(active){const data=await panel();assert(data.offers.some(row=>row.kind===0),'Native mine offers remain present');return data;}
+  assert.equal((await state()).mithril?.offers?.length??0,0,'Disabled enhancements expose no purchase');
   return null;
  };
  const save=async name=>{
@@ -42,7 +43,7 @@ export async function runMithrilOptions({boot,panel,buy,state,command,wait,page,
   const bytes=await save(`extended-${enabled}-${wogChoice}.vsgm1`);
   await page().close();await boot({save:bytes,enabled:!enabled});
   assert.equal(await page().locator('.wog-options').isVisible(),false,'Loaded game cannot change options');
-  assert.equal(await page().locator('button[data-mithril-open]').isVisible(),active,'Reload ignores changed module defaults');
+  assert.equal((await state()).mithrilEnabled,active,'Reload ignores changed module defaults');
   if(active){const loaded=await panel();assert.equal(loaded.amount,before.amount);assert.deepEqual(loaded.offers,before.offers);}
   else {await command(1200,0,7,0);await page().waitForTimeout(200);assert.equal((await state()).resources[7],100,'Disabled server rejects direct purchase');}
   report.scenarios.push({globalModule:enabled,choice:wogChoice,active,purchase:active,saveReload:true,input:mode==='options-desktop'?'mouse':'touch'});

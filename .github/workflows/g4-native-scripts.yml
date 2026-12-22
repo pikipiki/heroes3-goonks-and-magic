@@ -1,0 +1,70 @@
+name: Replay the four repaired native scripts
+on:
+  push:
+    branches: [quality/g4-native-scripts-20261222]
+permissions:
+  contents: read
+jobs:
+  witness:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        attempt: [1, 2]
+        scenario: [options, options169, double-artifacts, extra-dwellings]
+        include:
+          - { scenario: options, suite: mithril-enhancements }
+          - { scenario: options169, suite: options169 }
+          - { scenario: double-artifacts, suite: henchmen }
+          - { scenario: extra-dwellings, suite: mithril-enhancements }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 29
+    env:
+      PORT: '8794'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8794
+      CASES: ${{ matrix.scenario }}
+      GOONK_EXPECTED_SAVE_VERSION: '964'
+      MITHRIL_DISPLAY_SAVE_VERSION: '964'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Build and verify the exact native package
+        run: |
+          set -euo pipefail
+          node scripts/prepare-web.mjs
+          node scripts/build-ui.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - name: Replay the native scenario
+        run: |
+          set -euo pipefail
+          export REVIEW_OUTPUT="$RUNNER_TEMP/native-witness"
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
+          mkdir "$REVIEW_OUTPUT"
+          sha256sum web/mobile.mjs web/wog-options.mjs web/ui/accordion.mjs > "$REVIEW_OUTPUT/sources.sha256"
+          node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$REVIEW_OUTPUT/engine-build.json"
+          cmp "$REVIEW_OUTPUT/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          EXPECTED_ENGINE_SHA="$(jq -er .sha256 "$REVIEW_OUTPUT/engine-build.json")"
+          export EXPECTED_ENGINE_SHA
+          node "work/browser-tests/wog-${{ matrix.suite }}-native-e2e.mjs"
+          jq -e --arg engine "$EXPECTED_ENGINE_SHA" '.passed and (.errors==[]) and ((.engineSha256 // .report.engineMetadata.sha256) == $engine)' "$REVIEW_OUTPUT/result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-${{ matrix.scenario }}-${{ matrix.attempt }}
+          path: |
+            ${{ runner.temp }}/native-witness/*.json
+            ${{ runner.temp }}/native-witness/*.sha256
+            ${{ runner.temp }}/native-witness/*.log
+            ${{ runner.temp }}/native-witness/*.png
