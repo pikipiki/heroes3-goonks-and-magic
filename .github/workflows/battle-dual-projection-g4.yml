@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 6
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -38,8 +38,7 @@ jobs:
           node tests/quality/lint.mjs --prune-suppressions
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
           node scripts/install-ui-hook.mjs
-          git reset --soft 94d016821f2ea381ad45b94c34cfeea20482e77c
-          git restore --staged .github/workflows/battle-dual-projection-g4.yml
+          git reset --soft HEAD^
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
           "$(git rev-parse --git-path hooks)/pre-commit"
