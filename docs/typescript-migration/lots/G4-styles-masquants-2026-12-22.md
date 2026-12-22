@@ -74,3 +74,7 @@ En attendant cette mesure, `compare-hosted-library.sh` rejoue la comparaison, tr
 ## Témoin `source127`, 22 décembre, 17 h
 
 La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not settle », comme le run 51055897021. L’état final montre 20 500 pièces d’or contre 20 000 avant la visite : le jeu a donné la récompense, mais le test ne l’a pas vue. La boucle envoyait une confirmation toutes les 70 ms tant que l’ancien dialogue restait lisible ; un envoi tardif fermait alors le dialogue de récompense. `wog-rogue-ambush-cases.mjs` confirme maintenant une fois, puis attend un autre dialogue ou un autre mode. Trois essais natifs complets passent sur ce poste, avec le moteur publié `c7bfc89e`. L’échec n’a pas été reproduit localement avec l’ancien script.
+
+## Publication préparée, 22 décembre, 17 h
+
+Pages lit le rapport de couverture du run 51090838671, révision `1e158619` : 332 modules, seuils et inventaire vérifiés sur ce poste. Les sources du jeu sont identiques entre cette révision et le commit publié. Les fichiers liés au témoin `source127` n’ont pas changé, sa preuve reste donc valable. Ne pousser ce commit sur `main` que lorsque ce run est entièrement vert, après avoir rejoué `source127` et `hosted-library`. La vue de combat après rotation se qualifie à part dans le run 51100470494.
