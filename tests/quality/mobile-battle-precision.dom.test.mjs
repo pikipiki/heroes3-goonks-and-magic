@@ -36,46 +36,6 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('uses the precision arrows to refine a tapped destination before issuing the move', () => {
-  const previousPreference = battleOneClick()
-  setBattleOneClick(false)
-  try {
-    const startingCell = {
-      hex: 23,
-      x: 234,
-      y: 280,
-      reachable: true,
-      actionLabel: 'Move',
-    }
-    const nextCell = {
-      hex: 24,
-      x: 278,
-      y: 280,
-      reachable: true,
-      actionLabel: 'Move',
-    }
-    const battle = buildRichBattleState({
-      battleCells: [startingCell, nextCell],
-    })
-    const surface = openBattleSurface(env, root, 'landscape', battle)
-    const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
-      env.runtime
-    surface.setPointerCapture = vi.fn()
-    tapBattleCell(env, surface, startingCell)
-    expect(pointer).toHaveBeenLastCalledWith(234, 280, 0)
-    expect(command).not.toHaveBeenCalled()
-
-    const rightArrow = root.querySelector('[data-battle-step="44,0"]')
-    expect(rightArrow.disabled).toBe(false)
-    rightArrow.click()
-    expect(pointer).toHaveBeenLastCalledWith(278, 280, 0)
-    root.querySelector('.mobile-nav [data-ui="battle-action"]').click()
-    expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, 24, 0, 0, 0)
-  } finally {
-    setBattleOneClick(previousPreference)
-  }
-})
-
 it('clears the pending destination when direct movement is enabled during battle', () => {
   const previousPreference = battleOneClick()
   setBattleOneClick(false)
@@ -91,16 +51,13 @@ it('clears the pending destination when direct movement is enabled during battle
     const surface = openBattleSurface(env, root, 'landscape', battle)
     surface.setPointerCapture = vi.fn()
     const command = env.runtime._vcmiMobileCommand
-    const precision = root.querySelector('.battle-precision')
     const move = () =>
       root.querySelector('.mobile-nav [data-ui="battle-action"]')
     tapBattleCell(env, surface, cell)
-    expect(precision.hidden).toBe(false)
     expect(move().disabled).toBe(false)
     expect(command).not.toHaveBeenCalled()
 
     setBattleOneClick(true)
-    expect(precision.hidden).toBe(true)
     expect(move().disabled).toBe(true)
     expect(command).not.toHaveBeenCalled()
     tapBattleCell(env, surface, cell)
@@ -134,7 +91,6 @@ it('lets the catapult select a wall from the native siege cells outside the troo
   expect(root.querySelector('.battle-selection').textContent).toContain(
     'Choisis une section de rempart',
   )
-  expect(root.querySelector('.battle-unit-list .siege-target-icon')).toBeNull()
   root.querySelector('[data-ui="targets"]').click()
   expect(root.querySelector('[data-target-select]').value).toBe('542,280')
   const confirm = root.querySelector('[data-ui="target-picker-confirm"]')

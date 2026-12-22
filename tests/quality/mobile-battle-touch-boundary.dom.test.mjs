@@ -208,11 +208,6 @@ it('distinguishes English ally spells from unavailable targets before casting', 
       battleCells: [valid, invalid],
     })
 
-    const unavailable = app.querySelector(
-      `[data-battle-target="${enemy.x},${enemy.y}"]`,
-    )
-    expect(unavailable.disabled).toBe(true)
-    expect(unavailable.textContent).toContain('⊘ Cannot target')
     app.querySelector('[data-ui="targets"]').click()
     const confirm = app.querySelector('[data-ui="target-picker-confirm"]')
     expect(confirm.textContent).toContain('Cast · 1. Archer')

@@ -51,8 +51,7 @@ window.goonkAssetsReady=(async()=>{
  watchOfflineRelease(worker=>{
   const app=document.querySelector('#mobile-app');
   if(!app||app.dataset.mode==='menu'){refreshOfflineRelease(status).catch(()=>{});return;}
-  const toast=document.querySelector('.toast-mobile');
-  if(toast){toast.textContent='Mise à jour prête — recharge la page pour l’appliquer.';toast.hidden=false;}
+  window.dispatchEvent(new CustomEvent('goonk-notice',{detail:'Mise à jour prête — recharge la page pour l’appliquer.'}));
  });
  await holdGameStorage();
  return navigator.locks?navigator.locks.request('heroes-goonk-install',prepare):prepare();

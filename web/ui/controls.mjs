@@ -80,8 +80,8 @@ export function placeMithrilAction(root){
  const tools=root.querySelector('.scene-tools');
  const nav=root.querySelector('.mobile-nav');
  const overview=root.querySelector('#mobile-overview');
- if(!button||!tools||!nav||!overview)return false;
- const overlaps=root.dataset.mode==='map'&&!overview.hidden&&mithrilOverlapsOverview(button,tools,overview);
+ if(!button||!tools||!nav)return false;
+ const overlaps=root.dataset.mode==='map'&&!!overview&&mithrilOverlapsOverview(button,tools,overview);
  if(overlaps){
   if(button.parentElement===tools)nav.append(button);
  } else if(button.parentElement!==tools){

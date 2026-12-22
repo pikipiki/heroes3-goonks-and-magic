@@ -36,7 +36,7 @@ it('exports consistent Heroes UI control finish, typography tokens and component
 
 async function runInstallScenario(overrides = {}) {
   document.body.innerHTML =
-    '<div id="status"></div><div id="mobile-app" data-mode="menu"></div><div class="toast-mobile" hidden></div>'
+    '<div id="status"></div><div id="mobile-app" data-mode="menu"></div>'
   vi.resetModules()
   const syncMock =
     overrides.syncAssets ||
@@ -108,10 +108,15 @@ it('installs assets via locks, falls back to temporary mode on low quota or stor
   const stats = await window.goonkAssetsReady
   expect(stats).toEqual({ downloaded: 10, reused: 0, files: 1 })
   expect(window.goonkCacheStats).toEqual(stats)
+  const notice = vi.fn()
+  window.addEventListener('goonk-notice', notice)
   watchCallbacks[0]?.({})
+  expect(notice).not.toHaveBeenCalled()
   document.querySelector('#mobile-app').dataset.mode = 'map'
   watchCallbacks[0]?.({})
-  expect(document.querySelector('.toast-mobile').hidden).toBe(false)
+  expect(notice).toHaveBeenCalledOnce()
+  expect(notice.mock.lastCall[0].detail).toMatch(/^Mise à jour prête/u)
+  window.removeEventListener('goonk-notice', notice)
 
   await runInstallScenario({
     navigator: {
@@ -231,7 +236,6 @@ it('handles missing status/toast nodes and rejected offline refresh callbacks', 
   })
   await window.goonkAssetsReady
   document.querySelector('#status').remove()
-  document.querySelector('.toast-mobile').remove()
   watchCallbacks[0]?.({})
   document.querySelector('#mobile-app').dataset.mode = 'map'
   watchCallbacks[0]?.({})

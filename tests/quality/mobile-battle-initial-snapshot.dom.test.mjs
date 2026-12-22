@@ -69,7 +69,6 @@ it('waits for the round before previewing movement without the roster', () => {
     )
     tapBattleCell(environment, surface, cell)
     expect(pointer).toHaveBeenCalledExactlyOnceWith(cell.x, cell.y, 0)
-    expect(app.querySelector('.battle-precision').hidden).toBe(false)
     app.querySelector('[data-ui="battle-action"]').click()
     expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, cell.hex, 0, 0, 0)
   } finally {

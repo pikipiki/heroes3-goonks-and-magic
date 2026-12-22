@@ -51,7 +51,6 @@ it('pans a cropped native town and ignores drags or border taps in the whole vie
     environment,
   )
   const zoom = root.querySelector('.town-zoom-control')
-  expect(zoom.hidden).toBe(false)
   zoom.click()
   environment.runFrame(56)
   const cropped = draw.mock.lastCall

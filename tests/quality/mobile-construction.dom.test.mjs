@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -75,12 +76,11 @@ async function openConstruction(townId, overrides = {}) {
 
 it('emphasizes a newly confirmed building only in the town that sent the command', async () => {
   const town = await openConstruction(19)
-  const toast = root.querySelector('.toast-mobile')
   sendState({ ...town, armyTownId: 20, buildings: [built] }, env)
-  expect(toast.textContent).not.toContain('New building:')
+  expect(screen.queryByText(/^New building:/u)).toBeNull()
 
   sendState({ ...town, buildings: [built] }, env)
-  expect(toast.textContent).toBe('New building: Guilde des mages')
+  expect(screen.getByText('New building: Guilde des mages')).toBeTruthy()
   expect(root.dataset.sheet).toBeUndefined()
 
   sendState({ ...town, armyTownId: 20, buildings: [built] }, env)
@@ -92,11 +92,10 @@ it('emphasizes a newly confirmed building only in the town that sent the command
 it('leaves the construction list usable when the confirmation arrives after expiry', async () => {
   const town = await openConstruction(24)
   await vi.advanceTimersByTimeAsync(10001)
-  const toast = root.querySelector('.toast-mobile')
-  expect(toast.textContent).toBe('Construction non confirmée.')
+  expect(screen.getByText('Construction non confirmée.')).toBeTruthy()
 
   sendState({ ...town, buildings: [built] }, env)
-  expect(toast.textContent).not.toContain('New building:')
+  expect(screen.queryByText(/^New building:/u)).toBeNull()
   expect(root.dataset.sheet).toBe('build')
   expect(root.querySelector('[data-building-action]')?.textContent).not.toMatch(
     /^(Construire|Build)$/,

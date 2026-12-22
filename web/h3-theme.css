@@ -18,12 +18,9 @@
 #mobile-app[data-mode=recruit] .mobile-top .mobile-resources{font-size:var(--ui-type-micro)}
 #mobile-app[data-mode=recruit] .scene-tools{display:none}
 @container goonk-viewport (orientation:landscape) and (max-height:600px){.mobile-sheet{inset:var(--mobile-top-height,45px) 0 0 25%}#mobile-app[data-mode=recruit] #mobile-scene{height:calc(100% - 56px);margin-top:56px}.mobile-recruit-amount{top:66px}}
-.map-center{display:none}#mobile-app[data-mode=map] .map-center{display:block}
-.battle-panel[hidden]{display:none}#mobile-app[data-mode=battle] .mobile-play{display:flex;flex-direction:column}#mobile-app[data-mode=battle] #mobile-scene{width:100%;height:auto;aspect-ratio:800/600;max-height:46dvh;flex:0 0 auto}#mobile-app[data-mode=battle] .scene-tools,#mobile-app[data-mode=battle] .scene-hint,#mobile-app[data-mode=battle] #mobile-overview{display:none}
-.battle-panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px 10px 12px;border-top:2px solid var(--line);background:url('./h3-theme/stone.png')}.battle-turn{font-size:var(--ui-type-titleSmall);color:var(--gold);margin:0 0 5px}.battle-selection{font-size:var(--ui-type-body2);margin:5px 0 8px;min-height:1.4em}.battle-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}.battle-tools button{font-size:var(--ui-type-caption);min-height:44px;padding:5px 2px}.battle-unit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.battle-unit{display:flex;align-items:center;gap:7px;text-align:left;padding:4px;min-width:0}.battle-unit canvas{width:64px;height:64px;object-fit:contain;flex-shrink:0;border:1px solid var(--line)}.battle-unit span{min-width:0;overflow-wrap:anywhere;font-size:var(--ui-type-body2)}.battle-unit small{display:block;font-size:var(--ui-type-body1);color:var(--gold)}.battle-precision{display:flex;align-items:center;gap:8px}.battle-precision>canvas{width:48%;height:auto;border:1px solid var(--line)}.battle-arrows{display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:5px;flex:1}.battle-arrows button{min-height:44px;padding:4px;font-size:var(--ui-type-statLarge)}
-@container goonk-viewport (orientation:landscape) and (max-height:600px){#mobile-app[data-mode=battle] .mobile-play{display:block}#mobile-app[data-mode=battle] #mobile-scene{height:100%;max-height:none;aspect-ratio:auto;min-width:0}.battle-panel{border-top:0;border-left:2px solid var(--line);padding:6px;overflow-y:auto}.battle-unit-list{grid-template-columns:1fr}.battle-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-precision{flex-wrap:wrap}.battle-precision>canvas{width:100%}.battle-arrows{grid-template-columns:repeat(3,minmax(44px,1fr))}.battle-turn{font-size:var(--ui-type-body1)}}
-
-.battle-preview-only{justify-content:center;margin-top:8px}.battle-preview-only>canvas{width:176px;max-width:65%}.battle-arrows[hidden]{display:none}@container goonk-viewport (orientation:landscape) and (max-height:600px){.battle-precision{flex-wrap:nowrap}.battle-precision>canvas{width:84px;flex:0 0 84px}.battle-arrows{grid-template-columns:repeat(2,minmax(44px,1fr));gap:3px}.battle-preview-only{display:none}}
+.map-center{display:none}#mobile-app[data-mode=map] .map-center{display:block}#mobile-app[data-mode=battle] .mobile-play{display:flex;flex-direction:column}#mobile-app[data-mode=battle] #mobile-scene{width:100%;height:auto;aspect-ratio:800/600;max-height:46dvh;flex:0 0 auto}#mobile-app[data-mode=battle] .scene-tools,#mobile-app[data-mode=battle] .scene-hint,#mobile-app[data-mode=battle] #mobile-overview{display:none}
+.battle-panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:8px 10px 12px;border-top:2px solid var(--line);background:url('./h3-theme/stone.png')}.battle-turn{font-size:var(--ui-type-titleSmall);color:var(--gold);margin:0 0 5px}.battle-selection{font-size:var(--ui-type-body2);margin:5px 0 8px;min-height:1.4em}.battle-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}.battle-tools button{font-size:var(--ui-type-caption);min-height:44px;padding:5px 2px}.battle-unit{display:flex;align-items:center;gap:7px;text-align:left;padding:4px;min-width:0}.battle-unit canvas{width:64px;height:64px;object-fit:contain;flex-shrink:0;border:1px solid var(--line)}.battle-unit span{min-width:0;overflow-wrap:anywhere;font-size:var(--ui-type-body2)}.battle-unit small{display:block;font-size:var(--ui-type-body1);color:var(--gold)}
+@container goonk-viewport (orientation:landscape) and (max-height:600px){#mobile-app[data-mode=battle] .mobile-play{display:block}#mobile-app[data-mode=battle] #mobile-scene{height:100%;max-height:none;aspect-ratio:auto;min-width:0}.battle-panel{border-top:0;border-left:2px solid var(--line);padding:6px;overflow-y:auto}.battle-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-turn{font-size:var(--ui-type-body1)}}
 #mobile-app[data-mode=battle] .mobile-resources{display:none}.battle-view{min-width:76px;min-height:44px;padding:4px 8px}
 #save-toast{background:#302418 url('./h3-theme/stone.png');color:#fff0c2;border:1px solid #c7a85c;border-radius:0;font-family:Georgia,"Times New Roman",serif;pointer-events:none}
 
@@ -57,7 +54,6 @@
 #mobile-app[data-mode=battle][data-battle-view=native] .battle-turn{grid-column:2;grid-row:1;align-self:start;font-size:var(--ui-type-titleSmall);margin:3px 0 0;line-height:1.1;max-height:40px;overflow:hidden}
 #mobile-app[data-mode=battle][data-battle-view=native] .battle-selection{grid-column:2;grid-row:1;align-self:end;margin:0 0 5px;font-size:var(--ui-type-body2);line-height:1.2}
 #mobile-app[data-mode=battle][data-battle-view=native] .battle-tools{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:8px}
-#mobile-app[data-mode=battle][data-battle-view=native] .battle-panel .battle-unit-list,#mobile-app[data-mode=battle][data-battle-view=native] .battle-precision{display:none}
 @container goonk-viewport (orientation:landscape) and (max-height:600px){#mobile-app[data-mode=battle][data-battle-view=native] .mobile-play{display:block}#mobile-app[data-mode=battle][data-battle-view=native] #mobile-scene{height:100%;width:100%}}
 
 @container goonk-viewport (orientation:landscape) and (max-height:360px){#mobile-app[data-mode=battle][data-battle-view=native] .battle-selection{font-size:var(--ui-type-micro)}}
@@ -88,7 +84,6 @@
 #mobile-app[data-town-layout=portrait] .town-view{display:none}
 #mobile-app[data-town-layout=portrait] .town-recruit-strip{width:calc(100% - 116px)}
 /* Original Heroes III resource art, with one compact count per resource. */
-.mobile-resources[hidden]{display:none}
 .mobile-resources{display:grid;grid-template-columns:repeat(var(--resource-count,7),minmax(0,1fr));min-width:0;gap:2px;align-items:center}
 .mobile-resource{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;line-height:1}
 .mobile-resource img{display:block;width:22px;height:20px;object-fit:contain;image-rendering:pixelated}
@@ -135,7 +130,6 @@
 #mobile-app[data-mode=map] #mobile-overview:focus-visible{outline:3px solid #ffe894;outline-offset:3px}
 
 #mobile-app[data-mode=map] #mobile-overview{image-rendering:pixelated}
-#mobile-app[data-mode=map] #mobile-overview[hidden]{display:none}
 
 /* Army commands stay at the top; creature actions stay next to its portrait. */
 .battle-team-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

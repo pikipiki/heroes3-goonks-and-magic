@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
@@ -109,9 +110,8 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
     env,
   )
   const turn = root.querySelector('.battle-turn')
-  const stats = root.querySelector('.battle-unit-stats')
   expect(turn.textContent).toBe('Préparation du combat')
-  expect(stats.hidden).toBe(true)
+  expect(screen.queryByTitle('Dégâts')).toBeNull()
 
   const pikeman = {
     ...battle.activeUnit,
@@ -121,8 +121,7 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
   }
   sendState({ ...battle, activeUnit: pikeman, battleUnits: [pikeman] }, env)
   expect(turn.textContent).toBe('Piquier')
-  expect(stats.hidden).toBe(false)
-  expect(stats.querySelector('[title="Dégâts"]').textContent).toBe('💥 4')
+  expect(screen.getByTitle('Dégâts').textContent).toBe('💥 4')
 
   const legacyTroop = {
     stackId: pikeman.stackId,
@@ -134,8 +133,7 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
   }
   sendState({ ...battle, activeUnit: legacyTroop, battleUnits: undefined }, env)
   expect(turn.textContent).toBe('Piquier')
-  expect(stats.hidden).toBe(false)
-  expect(stats.querySelector('[title="Dégâts"]').textContent).toBe('💥 —')
+  expect(screen.getByTitle('Dégâts').textContent).toBe('💥 —')
 })
 
 it('drops the selected portrait when a target disappears from the native roster', () => {

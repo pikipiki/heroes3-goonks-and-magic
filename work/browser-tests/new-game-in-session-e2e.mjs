@@ -47,7 +47,7 @@ try {
  console.log('PASS after an automatic restore, New game returns to the main menu without reloading');
  await page.locator('[data-action="23"]').tap();
  await wait(() => goonkMobileState.mode === 'load' && goonkMobileState.maps?.some(save => /goonk-auto/i.test(save.file)));
- await page.locator('.lobby-footer [data-ui=back]').tap();
+ await page.getByRole('button', { name: /^(?:Close|Fermer)$/u }).tap();
  await page.locator('[data-action="20"]').tap();
  await waitForLobby();
  await sameSession();

@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import {
   applyScreenComponents,
@@ -24,19 +25,21 @@ function mount(className, markup, kind) {
 
 it('ignores the synthetic close while its native exit is disabled or gone', () => {
   const lobby = mount(
-    'mobile-menu',
-    '<div class="wrap"><div class="lobby-intro"><h2>Setup</h2></div></div><div class="lobby-footer"><button data-ui="back">Back</button></div>',
-    'lobby',
+    'dialog-presentation',
+    '<header><h2>Commander</h2></header><footer><button data-dialog-confirm>OK</button></footer>',
+    'commander',
   )
   const clicks = []
-  const exit = lobby.querySelector('[data-ui=back]')
-  exit.addEventListener('click', () => clicks.push('back'))
-  exit.disabled = true
+  const exit = screen.getByText('OK')
+  exit.addEventListener('click', () => clicks.push('confirm'))
   const close = lobby.querySelector('[data-ui-header-close]')
+  close.click()
+  expect(clicks).toEqual(['confirm'])
+  exit.disabled = true
   close.click()
   exit.remove()
   close.click()
-  expect(clicks).toEqual([])
+  expect(clicks).toEqual(['confirm'])
 })
 
 it('keeps a relabelled header return as the single close', () => {
@@ -52,13 +55,13 @@ it('keeps a relabelled header return as the single close', () => {
   expect(close.parentElement.tagName).toBe('HEADER')
 })
 
-it('leaves already hidden returns and docked statuses in place on repeat', () => {
+it('leaves docked returns and statuses in place on repeat', () => {
   const sheet = mount(
     'mobile-sheet',
-    '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button><span data-ui-close-only></span></div></div>',
+    '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button></div></div>',
   )
   applyScreenComponents(sheet)
-  expect(sheet.querySelector('[data-ui=sheet-back]').hidden).toBe(true)
+  expect(screen.getAllByText('Back')).toHaveLength(1)
   const tavern = mount(
     'mobile-tavern',
     '<header class="tavern-header"><h2>Tavern</h2><button data-tavern-close>✕</button></header><div class="tavern-heroes"></div><p class="tavern-status">Status</p><div class="tavern-extras"></div>',

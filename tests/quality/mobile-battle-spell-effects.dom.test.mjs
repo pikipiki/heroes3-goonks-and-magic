@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -137,7 +138,7 @@ it.each([
     sendState(waiting, environment)
     expect(title()).toBe(preparing)
     expect(inspect().disabled).toBe(true)
-    expect(stats().hidden).toBe(true)
+    expect(screen.queryByTitle(damage)).toBeNull()
     sendState(
       { ...waiting, tacticsMode: true, canEndTactics: true },
       environment,
@@ -173,7 +174,6 @@ it.each([
     expect(app.querySelector('.battle-unit-sub').textContent).toBe(
       `× 1 · 15/15 ${health}`,
     )
-    expect(stats().hidden).toBe(false)
     expect(stats().querySelector(`[title="${damage}"]`).textContent).toBe(
       '💥 4',
     )

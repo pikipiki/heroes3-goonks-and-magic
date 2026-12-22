@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -58,17 +59,13 @@ it('releases the new building focus after opening that building in the town port
 
   sendState({ ...town, openTownHall: false }, environment)
   expect(application.dataset.sheet).toBe('build')
-  expect(application.querySelector('.toast-mobile').textContent).not.toContain(
-    'New building:',
-  )
+  expect(screen.queryByText(/^New building:/u)).toBeNull()
 
   const commandCount = command.mock.calls.length
   sendState({ ...town, buildings: undefined }, environment)
   expect(window.goonkMobileState.buildings).toBeUndefined()
   expect(application.dataset.sheet).toBe('build')
-  expect(application.querySelector('.toast-mobile').textContent).not.toContain(
-    'New building:',
-  )
+  expect(screen.queryByText(/^New building:/u)).toBeNull()
   expect(command).toHaveBeenCalledTimes(commandCount)
 
   const builtTown = {

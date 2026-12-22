@@ -7,6 +7,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
+  setOverviewSize,
 } from './mobile-fixtures.mjs'
 
 let env
@@ -38,7 +39,7 @@ beforeAll(async () => {
   setElementSize(root.querySelector('.mobile-top'), 390, 48)
   setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
   setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  setOverviewSize(240, 240, 48, 0)
   const scene = root.querySelector('#mobile-scene')
   scene.setPointerCapture = vi.fn()
   scene.hasPointerCapture = vi.fn(() => true)
@@ -285,9 +286,6 @@ it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and w
     .dispatchEvent(makePointer('pointerdown', 60, 60, 1))
 
   sendState({ mode: 'dialog', dialogKind: 'other' }, env)
-  root
-    .querySelector('#mobile-overview')
-    .dispatchEvent(makePointer('pointerdown', 60, 60, 1))
 
   window.dispatchEvent(new Event('orientationchange'))
   window.dispatchEvent(new Event('blur'))

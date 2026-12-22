@@ -26,6 +26,7 @@ export function usePurchaseContext(root){
  const watched=sources.get(root);
  if(watched?.source!==source){
   watched?.observer.disconnect();
+  sources.delete(root);
   if(source){const observer=new MutationObserver(()=>usePurchaseContext(root));observer.observe(source,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-label']});sources.set(root,{source,observer});}
  }
  const landscape=root.clientWidth>root.clientHeight;

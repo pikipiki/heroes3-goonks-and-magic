@@ -1,3 +1,5 @@
+import { screen } from 'storybook/test'
+import { setElementSize } from './mobile-fixtures.mjs'
 import { it, expect, vi, afterEach } from 'vitest'
 import { useRailChrome } from '../../web/ui/rail-chrome.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -95,4 +97,33 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
   app.querySelector('.mobile-resources').remove()
   useRailChrome(app)
   expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
+})
+
+it('follows the resource strip again after it leaves the page and returns', async () => {
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  app.dataset.mode = 'town'
+  setElementSize(app, 844, 390)
+  const top = document.createElement('div')
+  top.className = 'mobile-top'
+  const strip = document.createElement('div')
+  strip.className = 'mobile-resources'
+  top.append(strip)
+  const paper = document.createElement('div')
+  paper.className = 'MuiDialog-paper'
+  paper.innerHTML =
+    '<header class="ui-rail-header"><button class="ui-header-close-control">✕</button></header>'
+  app.append(top, paper)
+  document.body.append(app)
+  setElementSize(top, 844, 40)
+  setElementSize(paper.firstElementChild, 844, 40)
+  useRailChrome(app)
+  strip.remove()
+  useRailChrome(app)
+  top.append(strip)
+  useRailChrome(app)
+  strip.innerHTML =
+    '<span data-resource="gold" aria-label="Or : 500"><b class="resource-quantity">500</b></span>'
+  await Promise.resolve()
+  expect(screen.getAllByText('500')).toHaveLength(2)
 })

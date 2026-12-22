@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -24,14 +25,14 @@ it('gives the campaign introduction the native video frame before restoring the 
   await import('../../web/mobile.mjs')
   const root = document.querySelector('#mobile-app')
   const scene = root.querySelector('#mobile-scene')
-  const overview = root.querySelector('#mobile-overview')
+  const overview = () => screen.queryByLabelText(/de la carte|map overview/iu)
   const scenePaint = scene.getContext('2d').drawImage
   const engine = environment.runtime._vcmiMobileCommand
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   sendState(sampleMapState, environment)
   expect(scenePaint).toHaveBeenCalled()
-  expect(overview.hidden).toBe(false)
+  expect(overview()).toBeTruthy()
 
   scenePaint.mockClear()
   sendState(
@@ -45,7 +46,7 @@ it('gives the campaign introduction the native video frame before restoring the 
   environment.runFrame(500)
 
   expect(intro.hidden).toBe(false)
-  expect(overview.hidden).toBe(true)
+  expect(overview()).toBeNull()
   expect(scenePaint).not.toHaveBeenCalled()
   expect(video.getContext('2d').drawImage).toHaveBeenLastCalledWith(
     environment.canvas,
@@ -67,6 +68,6 @@ it('gives the campaign introduction the native video frame before restoring the 
   environment.runFrame(960)
   expect(intro.isConnected).toBe(false)
   expect(root.querySelector('.campaign-setup')).toBeNull()
-  expect(overview.hidden).toBe(false)
+  expect(overview()).toBeTruthy()
   expect(scenePaint).toHaveBeenCalled()
 })

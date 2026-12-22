@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
@@ -57,7 +58,7 @@ it.each([
     vi.advanceTimersByTime(8000)
     expect(panel.hasAttribute('aria-busy')).toBe(false)
     expect(panel.querySelector('.army-panel')).toBeNull()
-    expect(application.querySelector('.toast-mobile').hidden).toBe(true)
+    expect(screen.queryByText('Déplacement non confirmé.')).toBeNull()
     expect(command).toHaveBeenCalledOnce()
   },
 )
@@ -103,7 +104,7 @@ it.each([
     ).toContain('Piquier')
 
     vi.advanceTimersByTime(8000)
-    expect(application.querySelector('.toast-mobile').hidden).toBe(true)
+    expect(screen.queryByText('Déplacement non confirmé.')).toBeNull()
     application.querySelector('[data-ui="close-sheet"]').click()
   },
 )

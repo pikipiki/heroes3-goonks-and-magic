@@ -360,9 +360,7 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle
   line-height:1.2;
  }
  html.goonk-mobile #mobile-app[data-mode=battle] .battle-selection,
- html.goonk-mobile #mobile-app[data-mode=battle] .battle-panel .battle-tools,
- html.goonk-mobile #mobile-app[data-mode=battle] .battle-panel .battle-unit-list,
- html.goonk-mobile #mobile-app[data-mode=battle] .battle-panel .battle-precision{
+ html.goonk-mobile #mobile-app[data-mode=battle] .battle-panel .battle-tools{
   display:none;
  }
  html.goonk-mobile #mobile-app[data-mode=battle] .battle-strategic-view{

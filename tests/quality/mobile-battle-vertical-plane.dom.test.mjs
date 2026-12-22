@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { verticalBattleGeometry } from '../../web/battle-vertical.mjs'
 import { battleHex } from '../../web/mobile-layout.mjs'
@@ -167,7 +168,7 @@ it('waits for the native battle planes before accepting targets on the vertical 
 
   environment.runFrame(520)
   expect(canvas.drawImage).toHaveBeenCalledWith(ground, 0, 0, 800, 600)
-  expect(root.querySelector('#mobile-overview').hidden).toBe(true)
+  expect(screen.queryByLabelText(/ensemble de la carte|overview/iu)).toBeNull()
   expectGesturesToLeaveBattleUntouched(
     scene,
     enemyPoint,

@@ -4,6 +4,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
+  setOverviewSize,
 } from './mobile-fixtures.mjs'
 
 let env
@@ -18,7 +19,7 @@ beforeAll(async () => {
   setElementSize(root.querySelector('.mobile-top'), 844, 48)
   setElementSize(root.querySelector('.mobile-nav'), 844, 56, 334, 0)
   setElementSize(root.querySelector('#mobile-scene'), 600, 320, 48, 0)
-  setElementSize(root.querySelector('#mobile-overview'), 240, 112, 48, 0)
+  setOverviewSize(240, 112, 48, 0)
   vi.advanceTimersByTime(500)
 })
 
@@ -62,7 +63,6 @@ it('opens town services for the buildings confirmed by the engine', () => {
   root.querySelector('[data-ui="town-market"]').click()
   root.querySelector('[data-ui="recruit-heroes"]').click()
   root.querySelector('[data-ui="town-blacksmith"]').click()
-  root.querySelector('[data-ui="town-view"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(54, 0, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 1, 0, 0, 0, 0)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(39, 4, 0, 0, 0, 0)
@@ -106,7 +106,7 @@ it('handles recruitment, online lobby and dialog controls', () => {
 
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
   expect(root.querySelector('.recruit-choices')).toBeNull()
-  expect(root.querySelector('#recruit-number')).toBe(numberInput)
+  expect(numberInput.isConnected).toBe(false)
 
   sendState({
     mode: 'online-lobby',

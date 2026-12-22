@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
@@ -40,7 +41,9 @@ it('casts a ground spell only at an empty hex authorized by the engine', async (
   tapBattleCell(environment, surface, waitingForPermission)
   expect(command).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
-  expect(root.querySelector('.toast-mobile').hidden).toBe(true)
+  expect(
+    screen.queryByText('This spell cannot target that unit or hex.'),
+  ).toBeNull()
 
   tapBattleCell(environment, surface, waitingForIndex)
   expect(command).not.toHaveBeenCalled()

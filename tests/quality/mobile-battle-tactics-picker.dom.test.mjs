@@ -45,15 +45,6 @@ it('selects a troop for tactics through both native roster controls', () => {
   root.querySelector('[data-ui="target-picker-confirm"]').click()
   expect(pointer).toHaveBeenCalledExactlyOnceWith(pikeman.x, pikeman.y, 1)
   expect(root.dataset.targetPicker).toBeUndefined()
-
-  pointer.mockClear()
-  const archerCard = root.querySelector(
-    `[data-battle-target="${archer.x},${archer.y}"]`,
-  )
-  expect(archerCard.textContent).toContain(archer.name)
-  archerCard.click()
-  expect(pointer).toHaveBeenCalledExactlyOnceWith(archer.x, archer.y, 1)
-  expect(root.dataset.targetPicker).toBeUndefined()
   expect(command).not.toHaveBeenCalled()
 })
 

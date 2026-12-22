@@ -119,14 +119,12 @@ describe('renderResources', () => {
     vi.stubGlobal('document', {createElement: createFakeElement});
     const container = createFakeElement('div');
     expect(renderResources(container, [1, 2, 3])).toBe(false);
-    expect(container.hidden).toBe(true);
 
     localeSession.language = 'fr';
     vi.stubGlobal('window', {goonkAssetURLs: [{path: 'sprites/mithril.png', url: 'blob:mithril'}]});
     const metadata = [{}, {}, {}, {}, {}, {}, {}, {key: 'mithril', name: 'Mithril', icon: 'mithril.png'}, {key: 'dust', name: 'Poussière'}];
     const values = [12, 0, 150000, 0, 0, 0, 250000, 4, 9];
     expect(renderResources(container, values, metadata)).toBe(true);
-    expect(container.hidden).toBe(false);
     expect(container.getAttribute('aria-label')).toBe('Ressources du royaume');
     expect(container.style.getPropertyValue('--resource-count')).toBe('9');
     expect(container.children).toHaveLength(9);
@@ -156,7 +154,6 @@ describe('renderResources', () => {
 
     expect(renderResources(container, undefined)).toBe(false);
     expect(container.children).toHaveLength(0);
-    expect(container.hidden).toBe(true);
     expect(renderResources(container, updatedValues, metadata)).toBe(true);
     expect(container.children).toHaveLength(9);
     expect(container.children[0]).not.toBe(firstChildRef);

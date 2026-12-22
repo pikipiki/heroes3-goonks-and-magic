@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -5,6 +6,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
+  setOverviewSize,
 } from './mobile-fixtures.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
@@ -20,7 +22,7 @@ beforeAll(async () => {
   setElementSize(root.querySelector('.mobile-top'), 844, 48)
   setElementSize(root.querySelector('.mobile-nav'), 844, 56, 334, 0)
   setElementSize(root.querySelector('#mobile-scene'), 600, 320, 48, 0)
-  setElementSize(root.querySelector('#mobile-overview'), 240, 112, 48, 0)
+  setOverviewSize(240, 112, 48, 0)
   vi.advanceTimersByTime(500)
 })
 
@@ -139,7 +141,6 @@ it('zooms the native castle panorama and restores the entire town', () => {
   expect(nativeFrame()).toEqual([0, 0, 800, 374])
 
   const zoom = root.querySelector('.town-zoom-control')
-  expect(zoom.hidden).toBe(false)
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
   zoom.click()
@@ -245,11 +246,11 @@ it.each([
       ],
     })
     showTown(receipt(6))
-    expect(toast().textContent).not.toContain('Recrutement confirmé')
+    expect(screen.queryByText(/^Recrutement confirmé/u)).toBeNull()
     showTown(receipt(7))
     expect(toast().textContent).toContain('Recrutement confirmé : 2 Adibou')
     vi.advanceTimersByTime(3000)
     showTown(receipt(7))
-    expect(toast().hidden).toBe(true)
+    expect(screen.queryByText(/^Recrutement confirmé/u)).toBeNull()
   },
 )

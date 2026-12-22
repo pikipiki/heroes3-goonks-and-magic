@@ -60,6 +60,32 @@ export function setElementSize(element, width, height, top = 0, left = 0) {
     if (observer.targets.has(element)) observer.callback([])
 }
 
+export function announceInstallNotice(text) {
+  window.dispatchEvent(new CustomEvent('goonk-notice', { detail: text }))
+}
+
+export function setOverviewSize(width, height, top = 0, left = 0) {
+  const canvas = HTMLCanvasElement.prototype
+  const sized = document.createElement('div')
+  setElementSize(sized, width, height, top, left)
+  for (const name of ['clientWidth', 'clientHeight']) {
+    const inherited = Object.getOwnPropertyDescriptor(Element.prototype, name)
+    Object.defineProperty(canvas, name, {
+      configurable: true,
+      get() {
+        return this.id === 'mobile-overview'
+          ? sized[name]
+          : inherited.get.call(this)
+      },
+    })
+  }
+  canvas.getBoundingClientRect = function getBoundingClientRect() {
+    return this.id === 'mobile-overview'
+      ? sized.getBoundingClientRect()
+      : Element.prototype.getBoundingClientRect.call(this)
+  }
+}
+
 function installBrowserGlobals(frames, resizeObservers) {
   vi.stubGlobal(
     'fetch',

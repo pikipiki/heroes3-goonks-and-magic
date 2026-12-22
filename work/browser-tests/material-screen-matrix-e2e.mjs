@@ -185,7 +185,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     }else{
      assert(actions.every(b=>b.y===actions[0].y&&b.height===actions[0].height),'Commander actions occupy one aligned row');assert(actions[0].x<actions[1].x,'Tree then classic action order');
     }
-    assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Cross is the only visible exit');
+    assert.equal(await p.getByRole('button',{name:/^(?:Retour|Return|Back|Fermer|Close|Valider|Confirm|OK)$/u}).count(),1,'Cross is the only visible exit');
     await description.evaluate(n=>n.scrollTop=n.scrollHeight);assert.equal((await preview.boundingBox())?.y,image.y,'Reading long skill text never hides the commander');
     if(await skillPicker.isVisible()){
      await skillPicker.tap({timeout:3000});
@@ -196,7 +196,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     assert(/^(Defense|Défense)/.test(await description.innerText()),'Skill selector changes the visible description');
    }
    if(!before&&entry[0]==='commander-tree'){
-    const panel=p.locator('.dialog-presentation[data-tree=true]');assert(await panel.isVisible());assert(await panel.locator('[data-dialog-confirm]').isHidden(),'Tree has no duplicate Return');
+    const panel=p.getByRole('dialog').first();assert(await panel.isVisible());assert.equal(await p.getByRole('button',{name:/^(?:Retour|Return|Back|Fermer|Close|Valider|Confirm|OK)$/u}).count(),2,'Tree has no duplicate Return');
     if(viewport.width>viewport.height){
      const header=await panel.locator('header').boundingBox(),tree=await panel.locator('.commander-tree').boundingBox();assert(header&&tree,'Commander tree and header are visible');assert(header.x>=tree.x+tree.width,'Shared modal title and cross occupy the right rail');assert(header.width<=Math.max(292,viewport.width/3)&&tree.width>=260,'Tree rail keeps space for the specialization tree');
      const title=await panel.locator('header h2').boundingBox(),railClose=panel.locator('.ui-modal-rail-chrome [data-ui-rail-close]:not([hidden])'),close=await (await railClose.count()?railClose:panel.locator('header button')).boundingBox();

@@ -109,42 +109,6 @@ it('closes inspection before cancelling an active spell for a deferred wait acti
   ])
 })
 
-it.each([
-  { focus: { x: 234, y: 280 }, destination: [278, 280] },
-  { focus: undefined, destination: [344, 322] },
-])(
-  'starts a precision preview from $focus when no previous cell remains',
-  ({ focus, destination }) => {
-    sendState({ mode: 'map', turn: true }, env)
-    sendState(buildRichBattleState({ focus }), env)
-    const pointer = env.runtime._vcmiMobilePointer
-    const command = env.runtime._vcmiMobileCommand
-    pointer.mockClear()
-    command.mockClear()
-
-    fireDynamicButton('', { 'data-battle-step': '44,0' })
-    expect(pointer).toHaveBeenCalledExactlyOnceWith(...destination, 0)
-    expect(command).not.toHaveBeenCalled()
-  },
-)
-
-it('closes the native target chooser before handling a queued tactics target', () => {
-  sendState({ mode: 'map', turn: true }, env)
-  const snapshot = buildRichBattleState({
-    tacticsMode: true,
-    canEndTactics: true,
-  })
-  sendState(snapshot, env)
-  root.querySelector('[data-ui="tactic-units"]').click()
-  expect(root.dataset.targetPicker).toBeDefined()
-  const pointer = env.runtime._vcmiMobilePointer
-  pointer.mockClear()
-
-  fireDynamicButton('', { 'data-battle-target': '160,260' })
-  expect(root.dataset.targetPicker).toBeUndefined()
-  expect(pointer).toHaveBeenCalledExactlyOnceWith(160, 260, 1)
-})
-
 it('ignores a strategic focus gesture while troop inspection is open', () => {
   const snapshot = buildRichBattleState()
   const strategy = openBattleSurface(env, root, 'portrait', snapshot)
@@ -162,22 +126,12 @@ it('ignores a strategic focus gesture while troop inspection is open', () => {
   root.querySelector('[data-ui="close-sheet"]').click()
 })
 
-it('does not paint an expired troop preview or stringify a missing native name', () => {
+it('does not paint an expired troop preview', () => {
   const snapshot = buildRichBattleState()
-  openBattleSurface(env, root, 'landscape', {
-    ...snapshot,
-    battleUnits: snapshot.battleUnits.map((unit) => ({
-      ...unit,
-      name: undefined,
-    })),
-  })
-  const list = root.querySelector('.battle-unit-list')
-  expect(list.querySelector('[data-battle-target]').textContent).not.toContain(
-    'undefined',
-  )
+  openBattleSurface(env, root, 'landscape', snapshot)
   const expired = document.createElement('canvas')
   expired.dataset.unitPreview = '619,260'
-  list.append(expired)
+  root.append(expired)
   const context = expired.getContext('2d')
   env.runFrame(540)
   expect(context.clearRect).toHaveBeenCalledWith(0, 0, 90, 90)

@@ -19,7 +19,7 @@
   "bindings": {
     "web/creature-presentation.mjs": {
       "historicalSha256": "53306f04b30df9ffd8283ca2add784ffbd70a5b832a4d0e5f33f699d06a47b3d",
-      "sha256": "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab"
+      "sha256": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003"
     },
     "web/ui/creature-overview.css": {
       "historicalSha256": "c87be396ff5cad7c1d70e2a9b329f40df16e15cb5ce72eff27819b7d4892b028",
@@ -31,7 +31,7 @@
     },
     "web/ui/screen.mjs": {
       "historicalSha256": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441",
-      "sha256": "1c7d1ca5e42d170a65498f25a881718b664708b0ba2033d82f7db92ae3102084"
+      "sha256": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c"
     },
     "web/ui/action-dock.mjs": {
       "historicalSha256": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
@@ -43,7 +43,7 @@
     },
     "web/ui/purchase-context.mjs": {
       "historicalSha256": "0a447520973f5fe062c5bbb353473b029d7b9584617a8db94d42708d07ce884e",
-      "sha256": "17eda553e323b658828bf94966b2c1a88e0206de53d1886e3379e8b2a5240609"
+      "sha256": "93e2b04baf300422306275999abed289398a373e69f024b08d723fac3752c2ad"
     }
   },
   "actionDockEvidence": {
@@ -116,5 +116,19 @@
       "sourceSha256": "431863ef2c0405694d2a0b53ea67552c29035fa32c063aeb4ab19bcfd8d210d1"
     },
     "sourceSha256": "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab"
+  },
+  "mainScreenEvidence": {
+    "prior": {
+      "sourceSha256": {
+        "web/creature-presentation.mjs": "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab",
+        "web/ui/screen.mjs": "1c7d1ca5e42d170a65498f25a881718b664708b0ba2033d82f7db92ae3102084",
+        "web/ui/purchase-context.mjs": "17eda553e323b658828bf94966b2c1a88e0206de53d1886e3379e8b2a5240609"
+      }
+    },
+    "sourceSha256": {
+      "web/creature-presentation.mjs": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
+      "web/ui/screen.mjs": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c",
+      "web/ui/purchase-context.mjs": "93e2b04baf300422306275999abed289398a373e69f024b08d723fac3752c2ad"
+    }
   }
 }

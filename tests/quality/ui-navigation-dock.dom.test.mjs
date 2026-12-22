@@ -81,7 +81,7 @@ it('keeps the Mithril action in the navigation while the overlap lasts', () => {
   expect(app.querySelector('[data-mithril-open]').parentElement.tagName).toBe(
     'NAV',
   )
-  app.querySelector('#mobile-overview').hidden = true
+  app.children[1].remove()
   expect(placeMithrilAction(app)).toBe(false)
   expect(placeMithrilAction(app)).toBe(false)
   expect(app.querySelector('[data-mithril-open]').parentElement.className).toBe(

@@ -10,6 +10,7 @@ import {
   sampleMapState,
   sendState,
   setElementSize,
+  setOverviewSize,
 } from './mobile-fixtures.mjs'
 
 let env
@@ -24,7 +25,7 @@ beforeAll(async () => {
   setElementSize(root.querySelector('.mobile-top'), 390, 48)
   setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
   setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  setOverviewSize(240, 240, 48, 0)
   vi.advanceTimersByTime(500)
 })
 
@@ -99,7 +100,6 @@ it('ignores a tap in the minimap border and centers the playable region', () => 
     rect: { ...sampleMapState.mapOverview.rect, h: 96 },
   }
   sendState({ ...sampleMapState, mapOverview }, env)
-  expect(overview.hidden).toBe(false)
   pointer.mockClear()
 
   const tap = (clientY) =>

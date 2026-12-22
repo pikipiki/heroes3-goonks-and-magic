@@ -1,9 +1,11 @@
+import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
+  setOverviewSize,
 } from './mobile-fixtures.mjs'
 
 let env
@@ -43,7 +45,7 @@ beforeAll(async () => {
   setElementSize(root.querySelector('.mobile-top'), 390, 48)
   setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
   setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setElementSize(root.querySelector('#mobile-overview'), 240, 240, 48, 0)
+  setOverviewSize(240, 240, 48, 0)
   vi.advanceTimersByTime(500)
 })
 
@@ -101,7 +103,7 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   window.goonkOnlineConfigured = false
   window.goonkHostedAlerts = false
   sendState({ mode: 'menu' })
-  expect(root.querySelector('[data-open-multiplayer]').hidden).toBe(true)
+  expect(screen.queryByRole('button', { name: 'Multijoueur' })).toBeNull()
 
   root.querySelector('[data-action="20"]').click()
   vi.advanceTimersByTime(26000)
@@ -221,7 +223,6 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
   }
   sendState(townState, env)
   flushTownTransition()
-  root.querySelector('[data-ui="sheet-back"]').click()
   root.querySelector('[data-ui="recruit-heroes"]').click()
   expect(root.querySelector('.toast-mobile').textContent).toContain('interdite')
 

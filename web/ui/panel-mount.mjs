@@ -4,7 +4,8 @@ import { useModalBoundary } from './modal-boundary.mjs'
 export function createPanelMount(panel, container) {
   const place = document.createComment('panel')
   let mounted = false
-  container.append(place)
+  if (container.contains(panel)) panel.before(place)
+  else container.append(place)
   detachMaterialPanel(panel, container)
 
   function show() {

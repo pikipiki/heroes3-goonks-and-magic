@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import {
   applyScreenComponents,
@@ -61,6 +62,7 @@ it('applies screen contracts, synthetic header closes, return deduplication, doc
   applyScreenComponents(lobby)
   lobby.querySelector('[data-ui-header-close]').click()
   expect(backClicks).toEqual(['back'])
+  expect(within(lobby).getByText('✕').dataset.ui).toBe('back')
 
   const onlineLogin = document.createElement('section')
   onlineLogin.className = 'online-login'
@@ -76,18 +78,15 @@ it('applies screen contracts, synthetic header closes, return deduplication, doc
     '<header><h2>Online</h2><button data-room-action="classic">Classic</button></header><div class="online-lobby-body"></div><div class="online-lobby-actions"><div class="ui-action-group"></div><button data-room-action="back">Exit</button></div>'
   app.append(onlineLobby)
   applyScreenComponents(onlineLobby)
-  expect(onlineLobby.querySelector('[data-room-action=back]').hidden).toBe(true)
+  expect(within(onlineLobby).getByText('✕')).toBeTruthy()
 
   const sheet = document.createElement('section')
   sheet.className = 'mobile-sheet'
   sheet.innerHTML =
-    '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button><span data-ui-close-only></span></div></div>'
+    '<header class="sheet-head"><h2>Recruit</h2><button data-ui="close-sheet">✕</button></header><div class="wrap"><div class="recruit-batch-actions"><button data-ui="sheet-back">Back</button></div></div>'
   app.append(sheet)
   applyScreenComponents(sheet)
-  expect(sheet.querySelector('[data-ui=sheet-back]').hidden).toBe(true)
-  sheet.querySelector('[data-ui-close-only]').remove()
-  applyScreenComponents(sheet)
-  expect(sheet.querySelector('[data-ui=sheet-back]').hidden).toBe(false)
+  expect(within(sheet).getAllByText('Back')).toHaveLength(1)
 
   const tavern = document.createElement('section')
   tavern.className = 'mobile-tavern'

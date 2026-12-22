@@ -306,7 +306,7 @@ try {
     return state?.mode === 'lobby' && map?.width === 144 && map.castleChoice && state.factions?.length > 1;
   });
   assert.equal(await page.locator('#mobile-map-select option').filter({hasText: /^Goonks?( Online)?$/}).count(), 0);
-  await page.locator('.lobby-footer [data-ui=back]').tap();
+  await page.getByRole('button', { name: /^(?:Close|Fermer)$/u }).tap();
   await openMultiplayer();
   await hostDevice.tap();
   await page.getByRole('heading', {name: 'Multiplayer on the host’s device', exact: true}).waitFor();

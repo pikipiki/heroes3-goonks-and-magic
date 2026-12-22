@@ -3471,7 +3471,7 @@
   },
   "tests/quality/install-and-ui-tokens.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 7
+      "count": 5
     }
   },
   "tests/quality/lobby-choices-refresh.dom.test.mjs": {
@@ -3529,7 +3529,7 @@
   },
   "tests/quality/mobile-army-closed-receipt.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 17
+      "count": 15
     }
   },
   "tests/quality/mobile-army-upgrade-entry.dom.test.mjs": {
@@ -3549,7 +3549,7 @@
   },
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 66
+      "count": 63
     }
   },
   "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs": {
@@ -3564,7 +3564,7 @@
   },
   "tests/quality/mobile-battle-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 10
+      "count": 7
     }
   },
   "tests/quality/mobile-battle-confirmation.dom.test.mjs": {
@@ -3574,12 +3574,12 @@
   },
   "tests/quality/mobile-battle-ground-spell.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 3
+      "count": 2
     }
   },
   "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 16
+      "count": 15
     }
   },
   "tests/quality/mobile-battle-long-press.dom.test.mjs": {
@@ -3599,12 +3599,12 @@
   },
   "tests/quality/mobile-battle-precision.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 13
+      "count": 9
     }
   },
   "tests/quality/mobile-battle-preview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 22
+      "count": 19
     }
   },
   "tests/quality/mobile-battle-result-receipt.dom.test.mjs": {
@@ -3639,17 +3639,17 @@
   },
   "tests/quality/mobile-battle-tactics-picker.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 15
+      "count": 14
     }
   },
   "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 28
+      "count": 27
     }
   },
   "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 4
     }
   },
   "tests/quality/mobile-battle-view-mount.dom.test.mjs": {
@@ -3669,7 +3669,7 @@
   },
   "tests/quality/mobile-campaign-intro.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 7
+      "count": 6
     }
   },
   "tests/quality/mobile-commander-dialog.dom.test.mjs": {
@@ -3679,7 +3679,7 @@
   },
   "tests/quality/mobile-construction.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 36
+      "count": 34
     }
   },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
@@ -3694,7 +3694,7 @@
   },
   "tests/quality/mobile-dialogs-and-town.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 43
+      "count": 40
     }
   },
   "tests/quality/mobile-hero-carousel.dom.test.mjs": {
@@ -3714,7 +3714,7 @@
   },
   "tests/quality/mobile-map-accessibility.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 17
+      "count": 16
     }
   },
   "tests/quality/mobile-map-gesture-owner.dom.test.mjs": {
@@ -3729,7 +3729,7 @@
   },
   "tests/quality/mobile-map-preview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 17
     }
   },
   "tests/quality/mobile-map-zoom-cycle.dom.test.mjs": {
@@ -3744,7 +3744,7 @@
   },
   "tests/quality/mobile-menus-and-map.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 52
+      "count": 51
     }
   },
   "tests/quality/mobile-native-controls.dom.test.mjs": {
@@ -3754,7 +3754,7 @@
   },
   "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 22
+      "count": 21
     }
   },
   "tests/quality/mobile-online-controls.dom.test.mjs": {
@@ -3779,7 +3779,7 @@
   },
   "tests/quality/mobile-sheet-close.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 3
     }
   },
   "tests/quality/mobile-spell-targeting.dom.test.mjs": {
@@ -3804,7 +3804,7 @@
   },
   "tests/quality/mobile-town-and-battle.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 52
+      "count": 49
     }
   },
   "tests/quality/mobile-town-classic-camera.dom.test.mjs": {
@@ -3814,12 +3814,12 @@
   },
   "tests/quality/mobile-town-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 19
+      "count": 18
     }
   },
   "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 8
+      "count": 6
     }
   },
   "tests/quality/mobile-town-troop-actions.dom.test.mjs": {
@@ -4154,7 +4154,7 @@
   },
   "tests/quality/ui-navigation-dock.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 16
+      "count": 15
     }
   },
   "tests/quality/ui-popup-menu.dom.test.mjs": {
@@ -4169,12 +4169,12 @@
   },
   "tests/quality/ui-screen-composition.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 21
+      "count": 17
     }
   },
   "tests/quality/ui-screen-repeat.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 3
     }
   },
   "tests/quality/ui-widgets.dom.test.mjs": {
@@ -4521,9 +4521,6 @@
     }
   },
   "web/creature-presentation.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 36
     },
@@ -4808,17 +4805,11 @@
     }
   },
   "web/mobile.mjs": {
-    "goonk/no-hidden-native-markup": {
-      "count": 1
-    },
-    "goonk/no-hidden-native-ui": {
-      "count": 24
-    },
     "goonk/no-set-timeout": {
-      "count": 4
+      "count": 3
     },
     "id-length": {
-      "count": 101
+      "count": 93
     },
     "max-lines": {
       "count": 1
@@ -4878,9 +4869,6 @@
     }
   },
   "web/resources.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 7
     },
@@ -5047,9 +5035,6 @@
     }
   },
   "web/ui/screen.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "id-length": {
       "count": 2
     }
@@ -8506,7 +8491,7 @@
       "count": 25
     },
     "playwright/no-raw-locators": {
-      "count": 65
+      "count": 62
     }
   },
   "work/browser-tests/material-select-e2e.mjs": {
@@ -9193,7 +9178,7 @@
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 24
+      "count": 23
     }
   },
   "work/browser-tests/newgame-loading-layout-e2e.mjs": {
@@ -9298,7 +9283,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 27
+      "count": 26
     }
   },
   "work/browser-tests/opfs-bridge-contention.mjs": {
