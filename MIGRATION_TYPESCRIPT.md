@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. Outillage pnpm intégré à main à `e5eedb39`. La dernière publication vérifiée est `7a1d74e8`. [Pages bloque sur trois rapports devenus obsolètes après formatage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50924168728). |
-| Lot en cours | P01 — qualification du démontage du bouton de fermeture du rail. |
+| Lot en cours | P01 — diagnostic ciblé de la récompense native avec le rail. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Confirmer les commandes préservées, la couverture et le contraste avant rapprochement commun. |
-| Dernier relais | [Démontage du bouton du rail](docs/typescript-migration/lots/G4-rail-close-2026-12-22.md) |
+| Prochaine action | Distinguer un incident de capture du témoin natif d’une régression du rail après rechargement. |
+| Dernier relais | [Témoin natif et rail](docs/typescript-migration/lots/G4-rail-native-diagnosis-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
 | Preuve de couverture | [Cumul 330/330 sur la révision qualifiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50915429263). Les arbres applicatifs `src`, `web` et `scripts` sont identiques à main `e5eedb39`. Trois fichiers de la sélection dans `tests/quality` nécessitent des mesures exactes après formatage. |
