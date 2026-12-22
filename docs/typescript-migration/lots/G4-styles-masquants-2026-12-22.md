@@ -45,3 +45,9 @@ Le nouveau test est inscrit à l’inventaire G0. Le parcours réparé passe tro
 La vague déléguée 2 répare `army-upgrades-ui` : contrat approuvé par Codex, réécriture par DeepSeek, relecture ici. Une erreur de nom accessible a été corrigée à la main. Le parcours passe trois fois dans Chromium et WebKit, en français et en anglais. L’import dynamique lancé depuis la page rendait l’ancien test instable : il échouait cinq fois sur six. Le parcours `material-select` échoue par son montage de test, qui ouvre une fenêtre native au lieu de la fenêtre MUI du jeu. Il convient au lot suivant.
 
 La [première qualification du menu](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51080465195) a été refusée : l’empreinte de `src/ui/runtime.mjs` liée aux témoins natifs n’était pas actualisée. Elle l’est dans cette révision. La capture en ligne de `battle-camera` a aussi échoué avant toute comparaison, comme lors d’une qualification précédente ; la suite est à rejouer.
+
+## Captures de référence instables, 22 décembre, 16 h
+
+Deux comparaisons échouaient par moments sur la capture de la version en ligne. `hosted-library` importait un module depuis la page : la promesse pouvait être perdue et Playwright signalait un contexte détruit. La langue est maintenant fixée avant le chargement. `battle-camera` lisait l’état du combat avant que le jeu l’ait appliqué : la capture attend le bouton de caméra. La bibliothèque passe 80 comparaisons sans différence sur ce poste.
+
+La qualification 51081837272 a aussi échoué sur `mithril-prices`, dans WebKit, pendant la capture de la version en ligne. Le délai de 15 secondes correspond au gel décrit dans la fiche G5. La publication de G4 et du menu passe désormais par une seule qualification.

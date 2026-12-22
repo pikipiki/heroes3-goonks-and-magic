@@ -85,6 +85,10 @@ export async function assertBattleCameraScreen(page, screen, language) {
     })
   }
   await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  await page
+    .getByText(language === 'fr' ? 'Vue verticale' : 'Vertical view')
+    .first()
+    .waitFor({ state: 'attached' })
   await installBattleCameraFrame(page)
   const camera = page.locator('.battle-view')
   await camera
