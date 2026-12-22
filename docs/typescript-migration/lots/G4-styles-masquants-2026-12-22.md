@@ -50,4 +50,4 @@ La [première qualification du menu](https://github.com/pikipiki/heroes3-goonks-
 
 Deux comparaisons échouaient par moments sur la capture de la version en ligne. `hosted-library` importait un module depuis la page : la promesse pouvait être perdue et Playwright signalait un contexte détruit. La langue est maintenant fixée avant le chargement. `battle-camera` lisait l’état du combat avant que le jeu l’ait appliqué : la capture attend le bouton de caméra. La bibliothèque passe 80 comparaisons sans différence sur ce poste.
 
-La qualification 51081837272 a aussi échoué sur `mithril-prices`, dans WebKit, pendant la capture de la version en ligne. Le délai de 15 secondes correspond au gel décrit dans la fiche G5. La publication de G4 et du menu passe désormais par une seule qualification.
+La qualification 51081837272 a aussi échoué sur `mithril-prices`, dans WebKit, pendant la capture de la version en ligne. Le script cherchait le bouton « Mithril » avant l’affichage des actions, puis attendait un menu « Plus » absent de cet écran. Il attend maintenant l’un des deux. La publication de G4 et du menu passe désormais par une seule qualification.

@@ -39,6 +39,11 @@ async function openInformation(page, language) {
     ),
   }
   const launcher = page.locator('[data-mithril-open]')
+  await launcher
+    .or(page.getByRole('button', { name: /^(Autres actions|More actions)$/ }))
+    .filter({ visible: true })
+    .first()
+    .waitFor()
   if (!(await launcher.isVisible())) {
     await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
   }
