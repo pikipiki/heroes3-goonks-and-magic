@@ -52,18 +52,15 @@ it('keeps native border controls outside the spell targeting area', () => {
   tapBattleCell(environment, surface, border)
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
-  const magic = () =>
-    within(app).getByRole('button', {
-      name: /^(?:Magic|Magie)$/u,
-      hidden: true,
-    })
-  expect(magic().disabled).toBe(false)
-  magic().click()
+  const cancelSpell = () =>
+    within(app).queryByRole('button', { name: 'Cancel spell' })
+  expect(cancelSpell().disabled).toBe(false)
+  cancelSpell().click()
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
-  expect(magic().disabled).toBe(true)
+  expect(cancelSpell().disabled).toBe(true)
 
   sendState(battle, environment)
-  expect(magic().disabled).toBe(false)
+  expect(cancelSpell()).toBeNull()
   expect(command).toHaveBeenCalledOnce()
 })
 

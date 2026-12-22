@@ -4,6 +4,7 @@
 
 - 73 règles CSS retirées ou réduites : elles visaient des éléments qui n’existent plus ou l’attribut `hidden`, que l’interface n’écrit plus.
 - Contrôles jamais visibles supprimés à la source : bouton « Vue », ancien bouton « Vue entière », doublon « Magie » du panneau de combat, date compacte et nom de ville du calendrier, titre de l’armée du héros, « Retour » de la fenêtre des armées.
+- L’annulation d’un sort est testée depuis le bouton visible « Annuler le sort ».
 - L’ancien menu déroulant des héros n’était plus affiché par le jeu. Son code, ses styles, ses tests et le parcours `map-rail-layout` sont supprimés.
 - Correction de deux défauts trouvés par la [qualification 51044767993](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51044767993) avant publication. L’arbre du commandant garde le fond rouge de sa croix. L’écran Construction ne superpose plus deux bandeaux de ressources après une réouverture en paysage ; un test couvre ce cas.
 
