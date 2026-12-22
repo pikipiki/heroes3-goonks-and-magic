@@ -1477,6 +1477,21 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/native-fixtures/screen-matrix-capture-fixture.mjs": {
+    "evidence": "Capture stand-in of the native screen matrix comparator contract",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-fixtures/screen-matrix-contract.mjs": {
+    "evidence": "Native screen matrix comparator contract, whole, shared and reused captures",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-fixtures/screen-matrix-observer.mjs": {
+    "evidence": "Module hook of the native screen matrix comparator contract",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/native-fixtures/storage-bootstrap-contract.mjs": {
     "evidence": "Native worker startup, queued message delivery and cleanup contract",
     "owner": "quality",
@@ -2407,6 +2422,11 @@
     "role": "active_test"
   },
   "tests/quality/visual-matrix-report.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/visual-matrix-shards.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

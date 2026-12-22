@@ -184,42 +184,66 @@ jobs:
           pnpm --dir tests/quality run lint
           pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
           pnpm --dir tests/quality run check:dom
+  packages:
+    name: Share the browser packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      name: ${{ steps.find.outputs.name }}
+      run: ${{ steps.find.outputs.run || github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/browser-packages.sh find
+      - id: collect
+        if: steps.find.outputs.run == ''
+        continue-on-error: true
+        run: bash tests/quality/browser-packages.sh collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.collect.outcome == 'success'
+        with:
+          name: ${{ steps.find.outputs.name }}
+          path: ${{ runner.temp }}/browser-packages
+          compression-level: 0
+          retention-days: 8
+          if-no-files-found: error
   compare:
-    name: Compare ${{ matrix.kind }}
+    name: Compare ${{ matrix.parts }}
+    needs: packages
+    if: ${{ !cancelled() }}
     strategy:
-      max-parallel: 8
+      max-parallel: 10
       fail-fast: false
       matrix:
-        kind:
-          [
-            gameplay,
-            construction,
-            tavern,
-            market,
-            mage-guild,
-            progression,
-            mithril-prices,
-            spellbook-states,
-            campaigns,
-            campaign-dialogs,
-            commander-level,
-            campaign-media,
-            troop-management,
-            hosted-flow,
-            hosted-alerts,
-            hosted-delete,
-            troop-equipment,
-            battle-inspection,
-            battle-camera,
-            battle-results,
-            henchman,
-            adventure-loading,
-            menu-launch,
-            hero-exchange-split,
-            online-login,
-            online-notices,
-            hosted-library,
-          ]
+        parts:
+          - gameplay:1/4
+          - gameplay:2/4
+          - gameplay:3/4
+          - gameplay:4/4
+          - henchman menu-launch
+          - troop-management
+          - campaigns battle-results
+          - construction:1/2 battle-camera
+          - hero-exchange-split commander-level
+          - market mithril-prices
+          - battle-inspection hosted-library
+          - troop-equipment adventure-loading
+          - tavern campaign-dialogs
+          - mage-guild campaign-media
+          - hosted-alerts hosted-delete
+          - progression spellbook-states
+          - online-notices online-login
+          - hosted-flow:1/2
+          - hosted-flow:2/2
+          - construction:2/2
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -233,39 +257,88 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
       - name: Compare with the last successful Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}
-          KIND: ${{ matrix.kind }}
         run: |
           set -euo pipefail
-          reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
-          test -n "$reference_sha"
-          echo "Reference $reference_sha"
-          GOONK_VISUAL_CHANGES="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
+          deployed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
+          read -r VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA <<< "$deployed"
+          test -n "$VISUAL_REFERENCE_SHA"
+          export VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA
+          echo "Reference $VISUAL_REFERENCE_SHA from run $VISUAL_REFERENCE_RUN"
+          GOONK_VISUAL_CHANGES="$(gh api "repos/$GITHUB_REPOSITORY/compare/$VISUAL_REFERENCE_SHA...$GITHUB_SHA" --jq '.commits[].commit.message' |
             { grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' || true; } |
             sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
           export GOONK_VISUAL_CHANGES
           echo "Declared visual changes: ${GOONK_VISUAL_CHANGES:-none}"
           if printf '%s\n' $GOONK_VISUAL_CHANGES | grep -qx all; then exit 1; fi
-          git fetch --no-tags --depth=1 origin "$reference_sha"
+          git fetch --no-tags --depth=1 origin "$VISUAL_REFERENCE_SHA"
           reference_dir="$RUNNER_TEMP/reference"
           mkdir "$reference_dir"
-          git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          git archive "$VISUAL_REFERENCE_SHA" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
           (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
-          if [ "$KIND" = hosted-library ]; then
-            bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/comparison"
-          else
-            node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/comparison" "$KIND"
-          fi
+          bash tests/quality/qualify-comparisons.sh "$reference_dir" ${{ matrix.parts }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: failure()
+        if: ${{ !cancelled() }}
         with:
-          name: comparison-${{ matrix.kind }}
-          path: ${{ runner.temp }}/comparison
+          name: compared-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-compared
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: comparison-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-review
+          if-no-files-found: ignore
+  compared:
+    name: Every screen was compared once
+    needs: compare
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/quality
+            work/browser-tests
+            web
+            mod/tum-era/content/translation
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: compared-*
+          path: ${{ runner.temp }}/compared
+          merge-multiple: true
+      - name: Join the parts and look for a missing or repeated screen
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
+          import assert from 'node:assert/strict'
+          import {readdirSync, readFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {comparisonGaps} from './tests/quality/visual/matrix-plan.mjs'
+          const folder = process.argv[2]
+          const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
+          for (const {part, images, seconds, reusedReference, compared, passed} of records)
+            console.log(`${part}: ${images.length} screens, ${seconds} s, reference ${reusedReference ? 'reused' : 'captured'}${compared ? '' : ', candidate only'}${passed ? '' : ', failed'}`)
+          assert.deepEqual(comparisonGaps(records), {missing: [], repeated: [], unexpected: []})
+          assert.equal(records.filter(({suite}) => suite === 'hosted-library').length, 1)
+          assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
+          console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
+          JS
   source127:
+    needs: packages
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
@@ -283,6 +356,13 @@ jobs:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Package the exact published source with the approved engine
         run: |

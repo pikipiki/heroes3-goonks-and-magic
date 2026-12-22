@@ -94,16 +94,65 @@ export function imageFile(engine, screen, language, width) {
   return `matrix-after-${engine}-${screen}-${language}-${width}.png`
 }
 
-export function expectedImages(suite) {
-  return engines.flatMap((engine) =>
-    Object.values(suiteFormats(suite)).flatMap(({ screens, widths }) =>
-      screens.flatMap((screen) =>
-        languages.flatMap((language) =>
-          widths.map((width) => imageFile(engine, screen, language, width)),
-        ),
+export function parseShard(text) {
+  if (!text) return { index: 1, count: 1 }
+  const [, index, count] = /^([1-9]\d*)\/([1-9]\d*)$/.exec(text) ?? []
+  if (!index || Number(index) > Number(count))
+    throw new Error(`Invalid screen matrix shard: ${text}`)
+  return { index: Number(index), count: Number(count) }
+}
+
+export function captureUnits(formats, shard = '') {
+  const { index, count } = parseShard(shard)
+  return Object.entries(formats)
+    .flatMap(([format, { screens, widths }]) =>
+      widths.flatMap((width) =>
+        languages.map((language) => ({ format, screens, width, language })),
       ),
+    )
+    .filter((unit, position) => position % count === index - 1)
+}
+
+export function expectedImages(suite, shard) {
+  const units = captureUnits(suiteFormats(suite), shard)
+  return engines.flatMap((engine) =>
+    units.flatMap(({ screens, width, language }) =>
+      screens.map((screen) => imageFile(engine, screen, language, width)),
     ),
   )
+}
+
+export function comparisonGaps(records) {
+  const compared = new Map()
+  for (const { suite, images } of records) {
+    for (const image of images) {
+      const key = `${suite}/${image}`
+      compared.set(key, (compared.get(key) ?? 0) + 1)
+    }
+  }
+  const expected = new Set(
+    matrixSuites.flatMap((suite) =>
+      expectedImages(suite).map((image) => `${suite}/${image}`),
+    ),
+  )
+  return {
+    missing: [...expected].filter((key) => !compared.has(key)),
+    repeated: [...compared.keys()].filter((key) => compared.get(key) > 1),
+    unexpected: [...compared.keys()].filter((key) => !expected.has(key)),
+  }
+}
+
+export function pagesComparisons(workflow) {
+  const comparisons = new Map()
+  for (const step of workflow.split(/\n {6}- /)) {
+    const owner = /matrix\.suite == '([^']+)'/.exec(step)?.[1]
+    const commands = step.matchAll(
+      /compare-screen-matrix\.mjs "[^"]+" "\$RUNNER_TEMP\/([^"]+)"(?: ([\w-]+))?/g,
+    )
+    for (const [, folder, suite = 'gameplay'] of commands)
+      comparisons.set(suite, { artifact: `visual-baseline-${owner}`, folder })
+  }
+  return comparisons
 }
 
 export function captureEnvironment({

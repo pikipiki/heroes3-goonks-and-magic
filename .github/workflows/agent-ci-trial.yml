@@ -1,0 +1,272 @@
+name: Trial of the shared comparisons
+on:
+  push:
+    branches: [quality/agent-ci-20261222]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  packages:
+    name: Share the browser packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      name: ${{ steps.find.outputs.name }}
+      run: ${{ steps.find.outputs.run || github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/browser-packages.sh find
+      - id: collect
+        if: steps.find.outputs.run == ''
+        continue-on-error: true
+        run: bash tests/quality/browser-packages.sh collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.collect.outcome == 'success'
+        with:
+          name: ${{ steps.find.outputs.name }}
+          path: ${{ runner.temp }}/browser-packages
+          compression-level: 0
+          retention-days: 8
+          if-no-files-found: error
+  compare:
+    name: Compare ${{ matrix.parts }}
+    needs: packages
+    if: ${{ !cancelled() }}
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        parts:
+          - gameplay:1/4
+          - gameplay:2/4
+          - gameplay:3/4
+          - gameplay:4/4
+          - tavern
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
+      - name: Compare with the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          deployed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
+          read -r VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA <<< "$deployed"
+          test -n "$VISUAL_REFERENCE_SHA"
+          export VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA
+          echo "Reference $VISUAL_REFERENCE_SHA from run $VISUAL_REFERENCE_RUN"
+          GOONK_VISUAL_CHANGES="$(gh api "repos/$GITHUB_REPOSITORY/compare/$VISUAL_REFERENCE_SHA...$GITHUB_SHA" --jq '.commits[].commit.message' |
+            { grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' || true; } |
+            sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
+          export GOONK_VISUAL_CHANGES
+          echo "Declared visual changes: ${GOONK_VISUAL_CHANGES:-none}"
+          if printf '%s\n' $GOONK_VISUAL_CHANGES | grep -qx all; then exit 1; fi
+          git fetch --no-tags --depth=1 origin "$VISUAL_REFERENCE_SHA"
+          : > "$RUNNER_TEMP/goonk-visual-root.txt"
+          reference_dir="$RUNNER_TEMP/reference"
+          mkdir "$reference_dir"
+          git archive "$VISUAL_REFERENCE_SHA" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          bash tests/quality/qualify-comparisons.sh "$reference_dir" ${{ matrix.parts }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: compared-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-compared
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: comparison-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-review
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: trial-${{ strategy.job-index }}
+          path: |
+            ${{ runner.temp }}/goonk-*/**/actual
+            !${{ runner.temp }}/goonk-visual-baseline/**
+            ${{ runner.temp }}/goonk-visual-root.txt
+          compression-level: 1
+  compared:
+    name: Every screen was compared once
+    needs: compare
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/quality
+            work/browser-tests
+            web
+            mod/tum-era/content/translation
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: compared-*
+          path: ${{ runner.temp }}/compared
+          merge-multiple: true
+      - name: Join the parts and look for a missing or repeated screen
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
+          import assert from 'node:assert/strict'
+          import {readdirSync, readFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {comparisonGaps} from './tests/quality/visual/matrix-plan.mjs'
+          const folder = process.argv[2]
+          const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
+          for (const {part, images, seconds, reusedReference, compared, passed} of records)
+            console.log(`${part}: ${images.length} screens, ${seconds} s, reference ${reusedReference ? 'reused' : 'captured'}${compared ? '' : ', candidate only'}${passed ? '' : ', failed'}`)
+          const gaps = comparisonGaps(records)
+          assert.deepEqual({...gaps, missing: gaps.missing.filter((key) => /^(gameplay|tavern)\//.test(key))}, {missing: [], repeated: [], unexpected: []})
+          assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
+          console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
+          JS
+  baseline:
+    needs: compare
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: trial-*
+          path: ${{ runner.temp }}/parts
+      - name: Lay the captures out as Pages publishes them
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          find parts -name actual -type d
+          mkdir -p gameplay/goonk-menu-comparison/actual town/goonk-tavern-comparison/actual
+          for folder in $(find parts -path '*goonk-menu-comparison/actual' -type d) $(find parts -path '*/gameplay-*/actual' -type d); do cp "$folder"/* gameplay/goonk-menu-comparison/actual/; done
+          for folder in $(find parts -path '*goonk-tavern-comparison/actual' -type d) $(find parts -path '*/tavern/actual' -type d); do cp "$folder"/* town/goonk-tavern-comparison/actual/; done
+          touch gameplay/goonk-visual-root.txt town/goonk-visual-root.txt
+          ls gameplay/goonk-menu-comparison/actual/*.png | wc -l
+          ls town/goonk-tavern-comparison/actual/*.png | wc -l
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-baseline-gameplay
+          path: ${{ runner.temp }}/gameplay
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-baseline-town-campaign
+          path: ${{ runner.temp }}/town
+  reuse:
+    name: Reuse ${{ matrix.case }}
+    needs: [packages, baseline]
+    if: ${{ !cancelled() }}
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        include:
+          - case: all-captured
+            parts: gameplay:1/4 tavern
+          - case: css-impact
+            parts: gameplay:1/4 tavern
+          - case: visible-regression
+            parts: gameplay:1/4 tavern
+          - case: browser-change
+            parts: tavern
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
+      - name: Compare a changed revision with the captures of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          export VISUAL_REFERENCE_RUN="$GITHUB_RUN_ID" VISUAL_REFERENCE_SHA="$GITHUB_SHA" GOONK_VISUAL_CHANGES=''
+          reference_dir="$RUNNER_TEMP/reference"
+          mkdir "$reference_dir"
+          git archive "$GITHUB_SHA" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          case "$CASE" in
+            all-captured) export GOONK_VISUAL_IMPACT=0 ;;
+            css-impact) sed -i 's/^\.tavern-actions{display:grid;/.tavern-actions{--trial:1;display:grid;/' web/mobile-tavern.css ;;
+            visible-regression) sed -i 's/background:#281b12a6}/background:#682b12a6}/' web/mobile-tavern.css ;;
+            browser-change) printf '\n# trial\n' >> pnpm-lock.yaml ;;
+          esac
+          if [ "$CASE" != all-captured ]; then
+            git diff --stat --exit-code && exit 1
+            git -c user.name=trial -c user.email=trial@example.invalid commit --no-verify -qam "Trial $CASE"
+          fi
+          status=0
+          bash tests/quality/qualify-comparisons.sh "$reference_dir" ${{ matrix.parts }} || status=$?
+          echo "Exit $status"
+          jq -c '{part, seconds, reusedReference, passed, screens: (.images | length)}' "$RUNNER_TEMP"/goonk-compared/*.json
+          if [ "$CASE" = visible-regression ]; then
+            test "$status" = 1
+            jq -s -e 'length == 2 and all(.[]; .passed == false)' "$RUNNER_TEMP"/goonk-compared/*.json
+            for report in "$RUNNER_TEMP"/goonk-review/*/comparison.json; do
+              jq -r '.failures[] | "\(.file) \(.changedPixels)"' "$report"
+              jq -e '(.failures | length) > 0 and all(.failures[]; .file | test("-tavern"))' "$report"
+            done
+          else
+            test "$status" = 0
+          fi
+          if [ "$CASE" = browser-change ]; then
+            jq -e '.reusedReference == false' "$RUNNER_TEMP"/goonk-compared/tavern.json
+          else
+            jq -s -e 'all(.[]; .reusedReference)' "$RUNNER_TEMP"/goonk-compared/*.json
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: reuse-${{ matrix.case }}
+          path: ${{ runner.temp }}/goonk-review
+          if-no-files-found: ignore
