@@ -154,3 +154,7 @@ Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux lang
 « Bâtisseur » recouvrait « Plus » en paysage et « Retour » à 320 px en portrait. Le bouton vit maintenant dans la scène de la ville, au-dessus de la barre d’actions en portrait et en bas à gauche en paysage ; sa fenêtre ouverte reste au même niveau. 24 captures fermées et 24 ouvertes, deux navigateurs et deux langues, aucune anomalie. La matrice ne capturait que la fenêtre ouverte, ce qui cachait le défaut.
 
 Le [relevé des preuves G0 à G5](G0-G5-preuves-2026-12-22.md) dit ce qui reste valable et ce qui est à refaire sur la révision commune.
+
+## Relecture des lots délégués, 22 décembre
+
+Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit les consignes. Le regard extérieur disparaît ; les contrôles automatiques de lignes et les essais dans les deux navigateurs ne changent pas. La vague 51133500154, déjà partie, termine avec l’ancien circuit. La voie de génération du dépôt privé exige encore un accord OpenAI et doit être adaptée avant la vague suivante.
