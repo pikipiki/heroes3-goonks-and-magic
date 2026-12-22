@@ -277,8 +277,8 @@ try {
     assert(await page.locator('[data-create-codes] [data-create-match=copy]').isVisible());
     assert(await page.getByRole('button', {name: 'Paste code', exact: true}).isHidden());
     await page.evaluate(() => {
-      const schedule = window.setTimeout.bind(window);
-      window.setTimeout = (callback, delay, ...args) => schedule(callback, delay === 30000 ? 25 : delay, ...args);
+      const limitAfter = AbortSignal.timeout.bind(AbortSignal);
+      AbortSignal.timeout = duration => limitAfter(duration === 30000 ? 25 : duration);
       Module._vcmiJoinHostedMatch = () => {};
     });
     const timeoutReport = page.waitForResponse(response => new URL(response.url()).searchParams.get('result') === 'socket-timeout');

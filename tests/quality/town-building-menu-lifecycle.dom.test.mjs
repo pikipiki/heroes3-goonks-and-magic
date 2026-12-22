@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
@@ -8,8 +9,11 @@ import {
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
 
+let limits
+
 beforeEach(() => {
   vi.useFakeTimers()
+  limits = controlNetworkLimits()
   ControllableImage.mode = 'complete'
   ControllableImage.instances = []
   MockResizeObserver.callbacks = []
@@ -49,14 +53,14 @@ it('drops an unlock request if there is another sheet by the time its artwork fi
   const route = { id: 7, name: 'Piquier' }
   const opening = view.menu.open(route)
   canOpen = false
-  await vi.advanceTimersByTimeAsync(1600)
+  limits[0].expire()
   await opening
   expect(view.openSheet).not.toHaveBeenCalled()
   expect(view.sheet.dataset.buildingView).toBeUndefined()
 
   canOpen = true
   const retry = view.menu.open(route)
-  await vi.advanceTimersByTimeAsync(1600)
+  limits[1].expire()
   await retry
   expect(view.openSheet).toHaveBeenCalledOnce()
   expect(view.body.querySelector('.building-detail h3').textContent).toBe(
@@ -68,17 +72,29 @@ it('discards an old preload after cancelling and opening a different town', asyn
   ControllableImage.mode = 'never'
   const view = await mountTownMenu()
   const previous = view.menu.open()
-  await vi.advanceTimersByTimeAsync(800)
   view.menu.cancel()
   view.setState(sampleTownState({ armyTownId: 8, townName: 'Erathia' }))
   const current = view.menu.open()
-  await vi.advanceTimersByTimeAsync(800)
+  expect(limits.map((limit) => limit.duration)).toEqual([1600, 1600])
+  limits[0].expire()
   await previous
   expect(view.openSheet).not.toHaveBeenCalled()
-  await vi.advanceTimersByTimeAsync(800)
+  limits[1].expire()
   await current
   expect(view.openSheet).toHaveBeenCalledOnce()
   expect(view.sheet.dataset.buildingView).toBe('list')
+})
+
+it('opens once when the artwork is ready and ignores its later loading limit', async () => {
+  ControllableImage.mode = 'never'
+  const view = await mountTownMenu()
+  const opening = view.menu.open()
+  for (const image of ControllableImage.instances) image.onload?.()
+  await opening
+  expect(view.openSheet).toHaveBeenCalledOnce()
+  limits[0].expire()
+  await vi.advanceTimersByTimeAsync(0)
+  expect(view.openSheet).toHaveBeenCalledOnce()
 })
 
 it('keeps an unfinished project in its own town across sheet closures', async () => {

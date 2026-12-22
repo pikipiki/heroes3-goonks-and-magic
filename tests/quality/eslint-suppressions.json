@@ -4545,11 +4545,6 @@
       "count": 2
     }
   },
-  "web/engine-startup.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    }
-  },
   "web/faction-art.mjs": {
     "no-restricted-syntax": {
       "count": 1
@@ -4652,7 +4647,7 @@
   },
   "web/hosted-turn-notifications.mjs": {
     "goonk/no-set-timeout": {
-      "count": 3
+      "count": 2
     },
     "id-length": {
       "count": 5
@@ -4665,9 +4660,6 @@
     }
   },
   "web/hosting-bootstrap.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
       "count": 1
     }
@@ -4815,7 +4807,7 @@
   },
   "web/offline-release.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 1
@@ -4868,7 +4860,7 @@
   },
   "web/runtime-scheduling.mjs": {
     "goonk/no-set-timeout": {
-      "count": 3
+      "count": 2
     },
     "id-length": {
       "count": 2
@@ -4942,7 +4934,7 @@
   },
   "web/town-building-menu.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 9
@@ -9235,7 +9227,7 @@
       "count": 16
     },
     "goonk/no-fixed-test-wait": {
-      "count": 3
+      "count": 1
     },
     "id-length": {
       "count": 1

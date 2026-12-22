@@ -922,6 +922,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-turn-notifications-limits.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1531,6 +1536,11 @@
   "tests/quality/native-fixtures/visual-runner-contract.mjs": {
     "evidence": "Native screenshot process outcomes and queue recovery contract",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/network-limit-fixture.mjs": {
+    "evidence": "tests/quality/engine-startup.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/no-fixed-test-wait.mjs": {

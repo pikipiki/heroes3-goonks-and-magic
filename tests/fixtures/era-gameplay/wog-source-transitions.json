@@ -314,8 +314,9 @@
     ]
   },
   "web/town-building-menu.mjs": {
-    "current": "79468d4e3ce7ff05ed25776d2df556fcf0e92b054833fb913d6020f755498eb3",
+    "current": "8b436e2e3f9db8e116447ed722a6e50c6c31d668cf901327984449722e6f4bc7",
     "previous": [
+      "79468d4e3ce7ff05ed25776d2df556fcf0e92b054833fb913d6020f755498eb3",
       "6673195aaf03fb3db14a924fc8588bdc7bb03fe051e48231565dd5bced731fa6"
     ]
   },
@@ -930,8 +931,9 @@
     ]
   },
   "web/hosted-turn-notifications.mjs": {
-    "current": "66e07c18f6539c138572f7c9229450590f874a2b0e19ecee29eef1ed94eb637a",
+    "current": "5e84848802b54f8498b4f502bedff111b1871ba2bfdc5a3710e777e98c9b5cf5",
     "previous": [
+      "66e07c18f6539c138572f7c9229450590f874a2b0e19ecee29eef1ed94eb637a",
       "5ddc7a81a7927e173ef321bf1d9e22ccb391ee9cd0e63ea0c699723e4c645b2c"
     ]
   },

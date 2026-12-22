@@ -6,13 +6,21 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
 let env
 let root
+let limits
+
+async function reachArtworkLimit() {
+  for (const limit of limits.splice(0)) limit.expire()
+  await vi.advanceTimersByTimeAsync(1600)
+}
 
 beforeAll(async () => {
   vi.useFakeTimers()
+  limits = controlNetworkLimits()
   env = installMobileEnv()
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
@@ -23,6 +31,7 @@ beforeAll(async () => {
 afterAll(() => {
   vi.clearAllTimers()
   vi.useRealTimers()
+  vi.restoreAllMocks()
   installScreenComponents().dispose()
   env.restore()
   vi.unstubAllGlobals()
@@ -58,7 +67,7 @@ async function openConstruction(townId, overrides = {}) {
     ...overrides,
   })
   sendState(town, env)
-  await vi.advanceTimersByTimeAsync(1600)
+  await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
   root.querySelector('[data-building-id="1"]').click()
   env.runtime._vcmiMobileCommand.mockClear()
@@ -84,7 +93,7 @@ it('emphasizes a newly confirmed building only in the town that sent the command
   expect(root.dataset.sheet).toBeUndefined()
 
   sendState({ ...town, armyTownId: 20, buildings: [built] }, env)
-  await vi.advanceTimersByTimeAsync(1600)
+  await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
   root.querySelector('[data-ui="close-sheet"]').click()
 })
@@ -109,7 +118,7 @@ it('clears a delayed construction highlight when leaving the town', async () => 
   const result = { ...town, buildings: [built] }
 
   sendState(result, env)
-  await vi.advanceTimersByTimeAsync(1600)
+  await reachArtworkLimit()
   expect(root.dataset.sheet).toBeUndefined()
   expect(root.querySelector('.toast-mobile').textContent).toBe(
     'New building: Guilde des mages',
@@ -122,7 +131,7 @@ it('clears a delayed construction highlight when leaving the town', async () => 
   expect(command).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
   sendState({ mode: 'map', turn: true }, env)
   sendState(result, env)
-  await vi.advanceTimersByTimeAsync(1600)
+  await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
   root.querySelector('[data-ui="close-sheet"]').click()
 })
@@ -162,7 +171,7 @@ it('clears the new building only when the player taps its position in the classi
       }
       expect(pointer).toHaveBeenLastCalledWith(horizontal, vertical, 1)
       sendState(result, env)
-      await vi.advanceTimersByTimeAsync(1600)
+      await reachArtworkLimit()
       expect(root.dataset.sheet).toBe(
         horizontal === 350 && vertical === 150 ? 'build' : undefined,
       )
@@ -200,7 +209,7 @@ it('routes locked Royal Adibou to its dwelling and returns to the selected card'
   const unlock = root.querySelector('[data-hall-build]')
   expect(unlock.hidden).toBe(false)
   unlock.click()
-  await vi.advanceTimersByTimeAsync(1600)
+  await reachArtworkLimit()
   expect(root.dataset.sheet).toBe('build')
   expect(root.querySelector('.building-detail h3').textContent).toBe(
     royalNest.name,

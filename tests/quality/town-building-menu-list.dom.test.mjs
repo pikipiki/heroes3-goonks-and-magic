@@ -8,6 +8,7 @@ import {
   vi,
 } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
@@ -117,6 +118,7 @@ it('computes prerequisite ordering and warms/caches town building art', async ()
 
 it('handles open guards, slow preload timeout, tabs, category filter and empty states', async () => {
   ControllableImage.mode = 'never'
+  const limits = controlNetworkLimits()
   let allowOpen = false
   const view = await mountTownMenu({
     canOpen: () => allowOpen,
@@ -129,6 +131,9 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   const firstOpen = view.menu.open()
   const duplicateOpen = view.menu.open()
   await vi.advanceTimersByTimeAsync(1600)
+  expect(view.openSheet).not.toHaveBeenCalled()
+  expect(limits.map((limit) => limit.duration)).toEqual([1600])
+  limits[0].expire()
   await Promise.all([firstOpen, duplicateOpen])
   expect(view.openSheet).toHaveBeenCalledWith('build', 'Bâtiments')
   expect(view.sheet.dataset.buildingView).toBe('list')
@@ -167,16 +172,17 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
 
 it('cancels pending open, handles townName change, ResizeObserver and missing grail', async () => {
   ControllableImage.mode = 'never'
+  const limits = controlNetworkLimits()
   const view = await mountTownMenu()
   const pendingOpen = view.menu.open()
   view.menu.cancel()
-  await vi.advanceTimersByTimeAsync(1600)
+  limits[0].expire()
   await pendingOpen
   expect(view.openSheet).not.toHaveBeenCalled()
 
   const switchedOpen = view.menu.open()
   view.setState(sampleTownState({ townName: 'Erathia' }))
-  await vi.advanceTimersByTimeAsync(1600)
+  limits[1].expire()
   await switchedOpen
   expect(view.openSheet).not.toHaveBeenCalled()
 

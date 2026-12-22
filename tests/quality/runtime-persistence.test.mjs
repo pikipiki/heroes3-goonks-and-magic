@@ -125,7 +125,7 @@ function persistenceSession(toastAvailable = true) {
   browser.addEventListener('goonk-save-persisted', event => events.push(event.detail));
   const label = {replaceChildren: vi.fn()};
   const toast = toastAvailable
-    ? {classList: {add: vi.fn(), remove: vi.fn()}, querySelector: vi.fn(() => label)}
+    ? {classList: {add: vi.fn(), remove: vi.fn()}, querySelector: vi.fn(() => label), getAnimations: vi.fn(() => [])}
     : null;
   const getItem = vi.fn(() => null);
   vi.stubGlobal('localStorage', {getItem});
@@ -145,6 +145,36 @@ it('reports local save success without cloud copies, even if storage settings ar
   expect(events).toEqual([{path: soloSavePath, ok: true}]);
   expect(filesystem.readFile).not.toHaveBeenCalled();
   expect(toast.classList.add).toHaveBeenCalledWith('hidden');
+});
+
+it('hides the save message once its fade has finished', async () => {
+  const {module, toast} = persistenceSession();
+  const fade = Promise.withResolvers();
+  toast.getAnimations.mockReturnValue([{finished: fade.promise}]);
+  const pending = module.persistLocalSave(soloSavePath);
+  await vi.advanceTimersByTimeAsync(0);
+  await pending;
+  await vi.advanceTimersByTimeAsync(200);
+  expect(toast.classList.add.mock.calls).toEqual([['opacity-0']]);
+  fade.resolve();
+  fade.resolve();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(toast.classList.add.mock.calls).toEqual([['opacity-0'], ['hidden']]);
+});
+
+it('keeps the message of a new save that interrupts the previous fade', async () => {
+  const {module, toast, filesystem} = persistenceSession();
+  const fade = Promise.withResolvers();
+  toast.getAnimations.mockReturnValue([{finished: fade.promise}]);
+  const pending = module.persistLocalSave(soloSavePath);
+  await vi.advanceTimersByTimeAsync(0);
+  await pending;
+  filesystem.syncfs.mockImplementation(() => {});
+  void module.persistLocalSave(saveDirectory + '/Manual.vsgm1');
+  fade.reject(new DOMException('The fade was cancelled.', 'AbortError'));
+  await vi.advanceTimersByTimeAsync(100);
+  expect(toast.classList.remove).toHaveBeenLastCalledWith('hidden', 'opacity-0');
+  expect(toast.classList.add.mock.calls).toEqual([['opacity-0']]);
 });
 
 it('reports temporary storage and does not upload even with a configured cloud key', async () => {
