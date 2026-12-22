@@ -285,10 +285,11 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
+    "current": "43d01f4355c9669431179469e64666fdc54f0645b0b9935b5e911a4658affeb6",
     "previous": [
       "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
-      "fbfd54a8e95fefa003195748c2a05155a1560fa54b0d8420ff92b2df397b122d"
+      "fbfd54a8e95fefa003195748c2a05155a1560fa54b0d8420ff92b2df397b122d",
+      "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc"
     ]
   },
   "web/progression.css": {
@@ -317,7 +318,7 @@
     ]
   },
   "web/wog-options.mjs": {
-    "current": "6d974c98989f3ff059f0b9cda32555c616adb31fb130e2f6b87a57ecf0d5e94c",
+    "current": "6438a37db36701574815c448f6ac1249955311b2f5aa5da971e5188ecee34c20",
     "previous": [
       "c7a21f2df928b7f5052b083d1a3226a261309bc17b2e355e9a15fecf1ea07b8a",
       "0f4639751539276547fe99a70f24e753a316825c102eb857580bfc0f1b85aad9",
@@ -344,7 +345,8 @@
       "f5820c8f10078ecf8c0c3ecc2cda89dc6cfb87a65deda950da119a401abf2205",
       "0c78f551aff78f0ed4082cb45bfa019aa58eccae8738504296c3fe0e91eb6d3a",
       "aa8022333a99189d8a5d12536adea549047adc5749eda06e9d1753deab302570",
-      "0ca1c2060f3586d6eb35e4075ab86b14913b7a396554426e09df194bc7b708db"
+      "0ca1c2060f3586d6eb35e4075ab86b14913b7a396554426e09df194bc7b708db",
+      "6d974c98989f3ff059f0b9cda32555c616adb31fb130e2f6b87a57ecf0d5e94c"
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
@@ -856,6 +858,12 @@
     "current": "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e",
     "previous": [
       "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec"
+    ]
+  },
+  "web/ui/accordion.mjs": {
+    "current": "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22",
+    "previous": [
+      "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d"
     ]
   }
 }

@@ -1,0 +1,109 @@
+{
+  "revision": "e5bc6724d2f02e583a923f531ad877c174f08de5",
+  "run": 50981557206,
+  "previous_run": 50972065635,
+  "retained_maps": 327,
+  "updated_maps": {
+    "web/mobile.mjs": {
+      "sha256": "43d01f4355c9669431179469e64666fdc54f0645b0b9935b5e911a4658affeb6",
+      "coverage_sha256": "472a2c53cf70ac69f8cc0c075257cb081034b22ee0fbbb0e35313a9b492f5fc5",
+      "summary_sha256": "927ac7c7c748d4f635b90c733f05ab67b5d77ca5587cc4f041c8bb78480ce6ef",
+      "metrics": {
+        "lines": {
+          "total": 589,
+          "covered": 589,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 1930,
+          "covered": 1930,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 182,
+          "covered": 182,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 2014,
+          "covered": 2014,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50949570171,
+      "artifact": 17501408081
+    },
+    "web/wog-options.mjs": {
+      "sha256": "6438a37db36701574815c448f6ac1249955311b2f5aa5da971e5188ecee34c20",
+      "coverage_sha256": "f13244f21f423c82ba4a2d1bf56c6bc6a7c36272d465f583ec0a163eb5667ddb",
+      "summary_sha256": "c133b8459e82f9e3e23868802503b0b7ebbaccfc0939b70009a50fbcc37f49bd",
+      "metrics": {
+        "lines": {
+          "total": 86,
+          "covered": 86,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 104,
+          "covered": 104,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 75,
+          "covered": 75,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50948312803,
+      "artifact": 17499344891
+    },
+    "web/ui/accordion.mjs": {
+      "sha256": "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22",
+      "coverage_sha256": "f13244f21f423c82ba4a2d1bf56c6bc6a7c36272d465f583ec0a163eb5667ddb",
+      "summary_sha256": "c133b8459e82f9e3e23868802503b0b7ebbaccfc0939b70009a50fbcc37f49bd",
+      "metrics": {
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50948312803,
+      "artifact": 17499344891
+    }
+  },
+  "coverage_final_sha256": "90e8199513610f15f4d880c1cd8b3692e3e4770f55aec924515aed23b45f7ad4",
+  "coverage_summary_sha256": "7bd14a368dd3dd883c5b383bb524a96f3088d965f952fcc51617663382c7aef9"
+}

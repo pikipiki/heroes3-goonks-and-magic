@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
 
-it('stays hidden until an editable lobby offers enough options', () => {
+it('mounts options only while an editable lobby offers enough rules', () => {
   const view = mountOptions()
   view.options.observe({ mode: 'map' })
   view.options.update({ mode: 'map' })
@@ -23,11 +23,12 @@ it('stays hidden until an editable lobby offers enough options', () => {
     'Options up to date.',
   )
   expect(view.form().getAttribute('aria-busy')).toBe('false')
+  const originalForm = view.form()
   view.options.update({ mode: 'map' })
-  expect(view.form().hidden).toBe(true)
+  expect(view.form()).toBeNull()
   view.options.update({ mode: 'map' })
   view.options.update(lobby())
-  expect(view.form().hidden).toBe(false)
+  expect(view.form()).not.toBe(originalForm)
   const choices = Array(92).fill(-1)
   const firstOption = view.input(0, 1)
   view.options.update(lobby(choices))
@@ -230,7 +231,9 @@ it('reports an unconfirmed rule after ten seconds, in French', () => {
   )
   expect(view.form().querySelector('legend').textContent).toBe('Commanders')
   view.options.observe({ mode: 'map' })
-  view.form().remove()
+  expect(view.form()).toBeTruthy()
+  view.options.update({ mode: 'map' })
+  expect(view.form()).toBeNull()
   view.options.update(lobby())
   expect(view.menu.querySelectorAll('.wog-options')).toHaveLength(1)
 })

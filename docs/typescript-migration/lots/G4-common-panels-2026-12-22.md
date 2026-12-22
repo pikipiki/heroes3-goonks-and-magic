@@ -26,3 +26,5 @@ Le [deuxième passage](https://github.com/pikipiki/heroes3-goonks-and-magic/acti
 Le CSS du rail et le module d’achat ont chacun leur attestation du source 127, obtenue séparément. Le workflow rejoue ce témoin sur les sources assemblées et produit l’attestation unique à enregistrer avant publication.
 
 La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50972065635) porte sur `decdd592`. La couverture des 330 modules, les suites complètes et le rejeu natif du source 127 sont verts. Le reçu de couverture et l’attestation unique sont enregistrés. La porte de `pages.yml` vise cette révision. Les workflows de qualification restent sur leur branche.
+
+Après le push de `aa9aa703`, la famille `battle-inspection` a échoué deux fois sous WebKit en tablette 820. Une [répétition croisée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50979053701) montre que le gel ne vient pas du lot. Il survient dans 4 captures sur 300 avec les panneaux et dans 8 sur 260 avec la version déjà en ligne, `37728bb3`. La cause du gel reste à chercher.
