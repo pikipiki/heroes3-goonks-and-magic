@@ -63,7 +63,7 @@ it('updates cheat availability and sends the chosen engine command only when all
   const menu = await mountGameMenu({ language: 'fr' })
   menu.sendState({ mode: 'map', day: 1, cheatsAllowed: false })
   menu.toggle().click()
-  expect(menu.action('cheats').hidden).toBe(true)
+  expect(menu.action('cheats')).toBeNull()
   menu.sendState({ mode: 'map', day: 1, cheatsAllowed: true })
   menu.action('cheats').click()
   expect(menu.dialog().querySelectorAll('[data-cheat]:disabled')).toHaveLength(

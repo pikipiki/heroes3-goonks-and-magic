@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { setBattleOneClick } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -28,12 +29,10 @@ beforeAll(async () => {
   environment = installMobileEnv()
   await import('../../web/mobile.mjs')
   root = document.querySelector('#mobile-app')
-  for (const selector of ['#mobile-scene', '#battle-strategic-scene']) {
-    const surface = root.querySelector(selector)
-    surface.setPointerCapture = vi.fn()
-    surface.hasPointerCapture = vi.fn(() => true)
-    surface.releasePointerCapture = vi.fn()
-  }
+  const scene = within(root).getByLabelText('Scène de jeu tactile')
+  scene.setPointerCapture = vi.fn()
+  scene.hasPointerCapture = vi.fn(() => true)
+  scene.releasePointerCapture = vi.fn()
 })
 
 afterAll(() => {

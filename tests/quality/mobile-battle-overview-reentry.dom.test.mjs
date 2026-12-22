@@ -1,6 +1,8 @@
+import { within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { fitNativeBattle } from '../../web/battle-scene.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -18,17 +20,16 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
+const strategicLabel = /^(?:Action view|Écran d’action)/
+
 it('returns from the portrait battle overview when the final order ends the battle immediately', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
   const root = document.querySelector('#mobile-app')
-  const overview = root.querySelector('#battle-strategic-scene')
   setElementSize(root, 390, 844)
   setElementSize(root.querySelector('.mobile-play'), 390, 730)
   setElementSize(root.querySelector('#mobile-scene'), 390, 460)
-  setElementSize(overview, 390, 270)
-  overview.setPointerCapture = vi.fn()
 
   const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }
   const enemy = {
@@ -57,8 +58,12 @@ it('returns from the portrait battle overview when the final order ends the batt
     if (category === 14 && operation === 4) sendState(landing, environment)
   })
   vi.advanceTimersByTime(500)
+  expect(within(root).queryByLabelText(strategicLabel)).toBeNull()
   sendState(battle, environment)
+  const overview = readyStrategicSurface(root, 390, 270)
+  environment.runFrame(520)
   expect(root.dataset.battleLayout).toBe('dual')
+  expect(within(root).getByLabelText(strategicLabel)).toBe(overview)
 
   const geometry = fitNativeBattle(390, 270, null, 'whole')
   const clientX = geometry.dx + (enemy.x - geometry.x) * geometry.scale
@@ -74,5 +79,6 @@ it('returns from the portrait battle overview when the final order ends the batt
   ])
   expect(root.dataset.mode).toBe('map')
   expect(root.dataset.battleLayout).toBe('native')
-  expect(overview.closest('.battle-strategic-view').hidden).toBe(true)
+  expect(overview.isConnected).toBe(false)
+  expect(within(root).queryByLabelText(strategicLabel)).toBeNull()
 })

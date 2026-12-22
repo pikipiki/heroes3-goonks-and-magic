@@ -1,4 +1,4 @@
-import {renderAvailableResources,renderRecruitCalendar} from './purchase-context.mjs';
+import {disposeRecruitCalendar,renderAvailableResources,renderRecruitCalendar} from './purchase-context.mjs';
 import {createMaterialElement} from './mui-runtime.mjs';
 import {decorateButton,uiText} from './primitives.mjs';
 const records=new WeakMap();
@@ -9,12 +9,16 @@ function createRailClose(record){
 // A single exit beside the kingdom resources. The original native handler is
 // retained on its screen, so rebuilding a panel never leaves a stale callback.
 export function useRailChrome(app){
- const chrome=app.querySelector(':scope>.mobile-top');if(!chrome)return;
+ let record=records.get(app);
+ const chrome=app.querySelector(':scope>.mobile-top');
+ if(!chrome){
+  if(record)record.calendar=disposeRecruitCalendar(record.calendar);
+  return;
+ }
  const landscape=app.clientWidth>app.clientHeight,visible=node=>node&&!node.closest('[hidden]')&&!node.closest('.MuiDialog-root[aria-hidden="true"]')&&node.getBoundingClientRect().height>0;
  const portraitHeader=null;
  const header=portraitHeader|| (landscape&&visible(chrome)&&!app.dataset.sheet&&!["map","battle"].includes(app.dataset.mode)?[...app.querySelectorAll('.ui-rail-header,.hero-card-head')].filter(visible).at(-1):null);
  const source=header?.querySelector('.ui-header-close-control,[data-ui-header-close],[data-hero-close]');
- let record=records.get(app);
  if(!record){record={source:null,header:null};records.set(app,record);}
  if(record.source!==source){
   if(record.source){record.source.removeAttribute('data-ui-rail-exit');if(record.sourceTabIndex===null)record.source.removeAttribute('tabindex');else record.source.setAttribute('tabindex',record.sourceTabIndex);}
@@ -33,10 +37,11 @@ export function useRailChrome(app){
  if(paper){
   if(!record.modalChrome?.isConnected||!record.modalChrome.contains(record.resources)){
    record.resourceObserver?.disconnect();
+   record.calendar=disposeRecruitCalendar(record.calendar);
    const bar=createMaterialElement('div');bar.classList.add('ui-modal-rail-chrome');
    const menu=createMaterialElement('button');menu.type='button';menu.textContent='≡';menu.dataset.uiModalMenu='';decorateButton(menu,{icon:true});menu.setAttribute('aria-label',uiText('Menu','Menu'));menu.addEventListener('click',()=>{if(menu.isConnected)chrome.querySelector('#game-menu-toggle')?.click();});
    const resources=createMaterialElement('div');resources.classList.add('ui-purchase-resources');
-   const calendar=createMaterialElement('div');calendar.classList.add('ui-header-calendar');calendar.dataset.uiRailCalendar='';record.calendar=calendar;bar.append(menu,resources,calendar);record.modalChrome=bar;record.resources=resources;
+   bar.append(menu,resources);record.modalChrome=bar;record.resources=resources;
    const nativeResources=chrome.querySelector('.mobile-resources');
    if(nativeResources){record.resourceObserver=new MutationObserver(()=>renderAvailableResources(resources,nativeResources));record.resourceObserver.observe(nativeResources,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-label']});}
   }
@@ -44,13 +49,18 @@ export function useRailChrome(app){
   for(const bar of paper.querySelectorAll(':scope>.ui-modal-rail-chrome'))if(bar!==record.modalChrome)bar.remove();
   if(record.modalChrome.parentElement!==paper)paper.append(record.modalChrome);
   if(record.close&&record.close.parentElement!==record.modalChrome)record.modalChrome.append(record.close);
-  const nativeResources=chrome.querySelector('.mobile-resources');if(nativeResources)renderAvailableResources(record.resources,nativeResources);renderRecruitCalendar(record.calendar,landscape&&source?NaN:Number(chrome.querySelector('.mobile-calendar')?.dataset.recruitDays));
+  const nativeResources=chrome.querySelector('.mobile-resources');
+  if(nativeResources)renderAvailableResources(record.resources,nativeResources);
+  const days=active?NaN:Number(chrome.querySelector('.mobile-calendar')?.dataset.recruitDays);
+  record.calendar=renderRecruitCalendar(record.modalChrome,record.calendar,days);
+  if(record.calendar)record.calendar.dataset.uiRailCalendar='';
  }else{
   if(record.close&&record.close.parentElement!==chrome)chrome.append(record.close);
   if(record.modalChrome){
    record.resourceObserver?.disconnect();
+   record.calendar=disposeRecruitCalendar(record.calendar);
    record.modalChrome.remove();
-   record.modalChrome=record.resourceObserver=record.resources=record.calendar=undefined;
+   record.modalChrome=record.resourceObserver=record.resources=undefined;
   }
  }
  if(active){source.setAttribute('data-ui-rail-exit','');source.tabIndex=-1;header.classList.add('ui-rail-title');if(record.close.disabled!==source.disabled)record.close.disabled=source.disabled;record.close.setAttribute('aria-label',uiText('Close','Fermer'));}

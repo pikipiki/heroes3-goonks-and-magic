@@ -1,0 +1,175 @@
+{
+  "revision": "decdd5923fa567011ad1b1b5a07f0e180435eaa4",
+  "run": 50972065635,
+  "previous_run": 50952538615,
+  "retained_maps": 325,
+  "updated_maps": {
+    "web/game-menu.mjs": {
+      "sha256": "b5b677f9dad78443408801184bd4ba26d26dd9c8d00a1f2923f4651cc9c40f24",
+      "coverage_sha256": "be75104f8534be5c0f4ac67ed9cfac811925ec05910c875d2e9558b1c48fab4a",
+      "summary_sha256": "a602902f522bc41e35452f63e715acc71392250e2f4456b0f1c758a80453b1e4",
+      "metrics": {
+        "lines": {
+          "total": 220,
+          "covered": 220,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 408,
+          "covered": 408,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 42,
+          "covered": 42,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 331,
+          "covered": 331,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50965441928,
+      "artifact": 17508831235
+    },
+    "web/hero-exchange.mjs": {
+      "sha256": "fce923bfbf246e3fdb4a113f9f0d47670f0a3e5afc56a39ec49420066690b218",
+      "coverage_sha256": "1b374405cacb6214abe328bc84cb7da0bc01751837dc752a7c51e4920f779d6e",
+      "summary_sha256": "bac8df89152c89fb2a79880f133c3cfe8f395bfb5d19c4c0be588d826182ab54",
+      "metrics": {
+        "lines": {
+          "total": 284,
+          "covered": 284,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 470,
+          "covered": 470,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 66,
+          "covered": 66,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 818,
+          "covered": 818,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50962862590,
+      "artifact": 17506728253
+    },
+    "web/hero-movement.mjs": {
+      "sha256": "58676c861c565a39d5db9e5d54d317685268e07491d37a2457973ef189da11d4",
+      "coverage_sha256": "623593b76a1c37052bef337f33d5fa0aeabfc0d1cb2eceaeecbfeaf9e2da4bae",
+      "summary_sha256": "de50c61ac20966aabd9247fea7eb09fd1369c5a82205ff28136eb814bfaae31d",
+      "metrics": {
+        "lines": {
+          "total": 44,
+          "covered": 44,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 76,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 12,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 122,
+          "covered": 122,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50955365039,
+      "artifact": 17503108367
+    },
+    "web/ui/purchase-context.mjs": {
+      "sha256": "17eda553e323b658828bf94966b2c1a88e0206de53d1886e3379e8b2a5240609",
+      "coverage_sha256": "da1c27df470e652c417edae3d078cb70e1b7c8ad8736e5e80d92181ea7103f33",
+      "summary_sha256": "858a93b33869b0baf31535e836e0c4de0df6731e4070c586e1a9c38de1e30fe7",
+      "metrics": {
+        "lines": {
+          "total": 52,
+          "covered": 52,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 91,
+          "covered": 91,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 69,
+          "covered": 69,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50964988098,
+      "artifact": 17508291628
+    },
+    "web/ui/rail-chrome.mjs": {
+      "sha256": "b2d603e6c44f539f8c647558ccc6bc80da1b92067b9ebbf8c67eddd54575158f",
+      "coverage_sha256": "da1c27df470e652c417edae3d078cb70e1b7c8ad8736e5e80d92181ea7103f33",
+      "summary_sha256": "858a93b33869b0baf31535e836e0c4de0df6731e4070c586e1a9c38de1e30fe7",
+      "metrics": {
+        "lines": {
+          "total": 51,
+          "covered": 51,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 99,
+          "covered": 99,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 79,
+          "covered": 79,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50964988098,
+      "artifact": 17508291628
+    }
+  },
+  "coverage_final_sha256": "4e3700eed635bc153f758588a2980dcfeef3b5ea293b3a83b0c81b4b7cdfd103",
+  "coverage_summary_sha256": "c7ccf710497d76f774ed43fb03427246053b80f7ca519c7cf98c06593400aace"
+}

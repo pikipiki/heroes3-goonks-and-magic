@@ -116,13 +116,13 @@ export function mountExchange(state, language = 'fr') {
     refresh,
     portrait: () => '',
   })
+  exchange.update(state)
   const panel = root.querySelector('.hero-exchange-page')
   const select = (name) => panel.querySelector(name)
   const click = (name) => select(name).click()
   const slot = (side, index) =>
     select(`[data-exchange-slot="${side}:${index}"]`)
   closeActiveExchange = () => exchange.update({ mode: 'map' })
-  exchange.update(state)
   return { root, panel, exchange, command, refresh, select, click, slot }
 }
 

@@ -189,7 +189,7 @@ it.each([
     expect(command.mock.calls).toEqual([[closeCommand], [closeCommand]])
     exchange.update({ mode: 'map' })
     vi.advanceTimersByTime(4000)
-    expect(panel.hidden).toBe(true)
+    expect(panel.isConnected).toBe(false)
     exchange.update(state)
     expect(close().disabled).toBe(false)
   },

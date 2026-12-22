@@ -17,7 +17,9 @@ function mountRail(withDialog = true) {
     <button class="ui-header-close-control" tabindex="0">Native action</button>
     </header>`
   app.innerHTML = `<nav class="mobile-top" aria-label="Kingdom"></nav>${
-    withDialog ? `<div class="MuiDialog-paper">${head}</div>` : head
+    withDialog
+      ? `<div class="MuiDialog-paper" role="dialog" aria-label="Hall">${head}</div>`
+      : head
   }`
   document.body.append(app)
   const controls = within(app)
@@ -87,4 +89,45 @@ it('retains the single rail close in the ordinary kingdom bar', async () => {
   expect(
     within(bar).queryByRole('button', { name: label, hidden: true }),
   ).toBeNull()
+})
+
+it('mounts the recruitment calendar only while the rail has no exit', () => {
+  const app = mountRail()
+  const controls = within(app)
+  const dialog = within(controls.getByRole('dialog', { name: 'Hall' }))
+  const kingdom = controls.getByRole('navigation', { name: 'Kingdom' })
+  const header = controls.getByLabelText('Fixture rail header')
+  const exit = controls.getByRole('button', { name: 'Native action' })
+  const native = document.createElement('div')
+  native.className = 'mobile-calendar'
+  native.dataset.recruitDays = '2'
+  kingdom.append(native)
+  const cue = () => dialog.queryByText(/^(Recruits|Recrues)$/)
+  setViewport(app, 844, 390)
+  useRailChrome(app)
+  expect(cue()).toBeNull()
+
+  exit.remove()
+  useRailChrome(app)
+  const mounted = cue()
+  expect(dialog.getByText(/^2\s?(d|j)$/)).not.toBeNull()
+  useRailChrome(app)
+  expect(cue()).toBe(mounted)
+  native.dataset.recruitDays = '3'
+  useRailChrome(app)
+  expect(dialog.getByText(/^3\s?(d|j)$/)).not.toBeNull()
+
+  header.append(exit)
+  useRailChrome(app)
+  expect(cue()).toBeNull()
+  expect(mounted.isConnected).toBe(false)
+
+  exit.remove()
+  useRailChrome(app)
+  const remounted = cue()
+  expect(remounted).not.toBe(mounted)
+  kingdom.remove()
+  useRailChrome(app)
+  expect(cue()).toBeNull()
+  expect(remounted.isConnected).toBe(false)
 })

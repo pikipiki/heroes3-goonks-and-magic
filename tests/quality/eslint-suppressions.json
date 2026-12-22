@@ -3569,7 +3569,7 @@
   },
   "tests/quality/mobile-battle-confirmation.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 17
+      "count": 16
     }
   },
   "tests/quality/mobile-battle-ground-spell.dom.test.mjs": {
@@ -3589,12 +3589,12 @@
   },
   "tests/quality/mobile-battle-overview-reentry.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 4
     }
   },
   "tests/quality/mobile-battle-overview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 5
+      "count": 4
     }
   },
   "tests/quality/mobile-battle-precision.dom.test.mjs": {
@@ -3695,11 +3695,6 @@
   "tests/quality/mobile-dialogs-and-town.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 43
-    }
-  },
-  "tests/quality/mobile-exchange-bridge.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
     }
   },
   "tests/quality/mobile-hero-carousel.dom.test.mjs": {
@@ -4169,7 +4164,7 @@
   },
   "tests/quality/ui-rail-chrome.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 16
     }
   },
   "tests/quality/ui-screen-composition.dom.test.mjs": {
@@ -4413,13 +4408,10 @@
   },
   "web/battle-dual-view.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 5
+      "count": 1
     },
     "id-length": {
-      "count": 16
-    },
-    "no-restricted-syntax": {
-      "count": 2
+      "count": 12
     }
   },
   "web/battle-floor.mjs": {
@@ -4583,11 +4575,8 @@
     }
   },
   "web/game-menu.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 5
-    },
     "id-length": {
-      "count": 9
+      "count": 7
     },
     "max-lines-per-function": {
       "count": 1
@@ -4628,14 +4617,11 @@
     }
   },
   "web/hero-exchange.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "goonk/no-set-timeout": {
       "count": 2
     },
     "id-length": {
-      "count": 16
+      "count": 14
     },
     "max-lines": {
       "count": 1
@@ -4645,11 +4631,8 @@
     }
   },
   "web/hero-movement.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
-      "count": 6
+      "count": 5
     }
   },
   "web/hero-transition.mjs": {
@@ -5091,11 +5074,6 @@
   "web/ui/primitives.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "web/ui/purchase-context.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
     }
   },
   "web/ui/screen.mjs": {

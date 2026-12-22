@@ -102,7 +102,7 @@ describe('heroMovementSummary', () => {
 });
 
 describe('watchHeroMovement', () => {
-  it('syncs popup menu lifecycle and horizontal scroll buttons on scroll and resize', () => {
+  it('syncs popup menu lifecycle through the persistent navigation observer', () => {
     const observed = [];
     vi.stubGlobal('ResizeObserver', class {
       constructor(callback) {
@@ -123,21 +123,15 @@ describe('watchHeroMovement', () => {
       return {dispose, list: {append}};
     });
 
-    const leftButton = {dataset: {heroScroll: '-1'}, hidden: false, disabled: false};
-    const rightButton = {dataset: {heroScroll: '1'}, hidden: false, disabled: false};
     let currentPicker = null;
-    let currentList = null;
     const listeners = [];
     const nav = {
       addEventListener: (eventName, handler, capture) => listeners.push({eventName, handler, capture}),
       querySelector(selector) {
         if (selector === '.hero-picker') return currentPicker;
-        if (selector === '.hero-movement-list') return currentList;
         return null;
       },
-      querySelectorAll(selector) {
-        return selector === '[data-hero-scroll]' ? [leftButton, rightButton] : [];
-      },
+      querySelectorAll: () => [],
     };
 
     const paint = watchHeroMovement(nav);
@@ -164,20 +158,7 @@ describe('watchHeroMovement', () => {
     expect(menuMocks.createPopupMenu).toHaveBeenCalledTimes(2);
 
     currentPicker = null;
-    currentList = {scrollWidth: 100, clientWidth: 100, scrollLeft: 0};
     paint();
     expect(disposers[1]).toHaveBeenCalledOnce();
-    expect(leftButton.hidden).toBe(true);
-    expect(rightButton.hidden).toBe(true);
-
-    currentList = {scrollWidth: 300, clientWidth: 100, scrollLeft: 0};
-    paint();
-    expect(leftButton).toMatchObject({hidden: false, disabled: true});
-    expect(rightButton).toMatchObject({hidden: false, disabled: false});
-
-    currentList.scrollLeft = 200;
-    paint();
-    expect(leftButton).toMatchObject({hidden: false, disabled: false});
-    expect(rightButton).toMatchObject({hidden: false, disabled: true});
   });
 });

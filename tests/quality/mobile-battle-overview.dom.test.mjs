@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -34,12 +35,9 @@ it('snaps an overview tap on a creature to its native hex before confirming move
   await import('../../web/mobile.mjs')
   const app = document.querySelector('#mobile-app')
   const scene = app.querySelector('#mobile-scene')
-  const overview = app.querySelector('#battle-strategic-scene')
   const bounds = { width: 400, height: 278, top: 60, left: 0 }
   setElementSize(app, bounds.width, 860)
   setElementSize(scene, bounds.width, 420, 341, 0)
-  setElementSize(overview, bounds.width, bounds.height, bounds.top, bounds.left)
-  overview.setPointerCapture = vi.fn()
 
   const pikeman = {
     stackId: 1,
@@ -69,11 +67,18 @@ it('snaps an overview tap on a creature to its native hex before confirming move
     },
     environment,
   )
+  const overview = readyStrategicSurface(
+    app,
+    bounds.width,
+    bounds.height,
+    bounds.top,
+    bounds.left,
+  )
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
   environment.runFrame(520)
   expect(app.dataset.battleLayout).toBe('dual')
-  expect(overview.closest('section').hidden).toBe(false)
+  expect(overview.isConnected).toBe(true)
 
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
