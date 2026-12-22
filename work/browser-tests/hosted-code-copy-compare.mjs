@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { writeFile } from 'node:fs/promises'
+import { extname, join, resolve } from 'node:path'
+import {
+  chromium,
+  expect,
+  webkit,
+} from '../../tests/quality/node_modules/playwright/test.mjs'
+import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+import { launchForCapture } from './stable-capture.mjs'
+
+const [workspace, reference, output] = process.argv.slice(2)
+const origin = 'http://localhost'
+const fakeCode = 'TEST-1234'
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 716, height: 279 },
+  { width: 820, height: 1180 },
+  { width: 1180, height: 820 },
+]
+const phrases = {
+  fr: {
+    copy: 'Copier mon code personnel',
+    input: 'Code personnel de reprise',
+    success: 'Code personnel copié.',
+    denied: 'Copie le code sélectionné.',
+  },
+  en: {
+    copy: 'Copy my personal code',
+    input: 'Personal resume code',
+    success: 'Personal code copied.',
+    denied: 'Copy the selected code.',
+  },
+}
+
+function fixture(locale) {
+  return `<!doctype html><html class="goonk-mobile" lang="${locale}">
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
+    <link rel="stylesheet" href="/web/game-menu.css">
+    <main id="mobile-app"><dialog id="game-menu" data-page="hosted-match" open><div id="copy-fixture" class="hosted-saved-actions"></div></dialog></main>
+    <script type="module">
+      import { setLanguage } from '/web/i18n.mjs'
+      import { createHostedCodeCopy } from '/web/hosted-code-copy.mjs'
+      setLanguage(${JSON.stringify(locale)})
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { async writeText(value) {
+          const result = await fetch('/clipboard', { method: 'POST', body: value })
+          if (!result.ok) throw new DOMException('Clipboard denied', 'NotAllowedError')
+        } },
+      })
+      const control = createHostedCodeCopy(${locale === 'fr'})
+      control.setCode(${JSON.stringify(fakeCode)})
+      control.button.addEventListener('click', control.copy)
+      document.getElementById('copy-fixture').append(control.element)
+    </script>`
+}
+
+const contentTypes = {
+  '.mjs': 'text/javascript',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+}
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
+
+async function sample(page, source, locale, denied) {
+  const calls = []
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await page.route('**/*', async (route) => {
+    const request = route.request()
+    const { origin: sourceOrigin, pathname } = new URL(request.url())
+    if (sourceOrigin !== origin) return route.abort()
+    if (pathname === '/fixture') {
+      return route.fulfill({
+        contentType: 'text/html',
+        body: fixture(locale),
+      })
+    }
+    if (pathname === '/clipboard' && request.method() === 'POST') {
+      calls.push(request.postData())
+      return route.fulfill({ status: denied ? 403 : 204 })
+    }
+    const mime = contentTypes[extname(pathname)]
+    if (!pathname.startsWith('/web/') || !mime)
+      return route.fulfill({ status: 404 })
+    return route.fulfill({
+      contentType: mime,
+      path: resolve(source, '.' + pathname),
+    })
+  })
+  await page.goto(origin + '/fixture')
+  const labels = phrases[locale]
+  const copy = page.getByRole('button', { name: labels.copy })
+  const status = page.getByRole('status')
+  const fallback = page.getByRole('textbox', {
+    name: labels.input,
+    includeHidden: true,
+  })
+  await expect(status).toBeEmpty()
+  await expect(fallback).toHaveCount(0)
+  await copy.press('Enter')
+  await expect(status).toHaveText(denied ? labels.denied : labels.success)
+  if (denied) {
+    await expect(fallback).toHaveValue(fakeCode)
+    await expect(fallback).toBeFocused()
+    await expect(fallback).toHaveJSProperty('selectionStart', 0)
+    await expect(fallback).toHaveJSProperty('selectionEnd', fakeCode.length)
+  } else {
+    await expect(fallback).toHaveCount(0)
+  }
+  assert.deepEqual(calls, [fakeCode])
+  assert.deepEqual(errors, [])
+  return page.screenshot({ animations: 'disabled', caret: 'hide' })
+}
+
+async function pair(browser, viewport, locale, denied) {
+  const images = []
+  for (const source of [reference, workspace]) {
+    const page = await browser.newPage({
+      viewport,
+      reducedMotion: 'reduce',
+      hasTouch: true,
+    })
+    try {
+      images.push(await sample(page, source, locale, denied))
+    } finally {
+      await page.close()
+    }
+  }
+  return images
+}
+
+const evidence = []
+for (const [engine, driver] of Object.entries({ chromium, webkit })) {
+  const browser = await launchForCapture(driver)
+  try {
+    for (const locale of Object.keys(phrases)) {
+      for (const viewport of viewports) {
+        for (const denied of [false, true]) {
+          const state = denied ? 'clipboard-denied' : 'clipboard-copied'
+          const [expected, actual] = await pair(
+            browser,
+            viewport,
+            locale,
+            denied,
+          )
+          const key = `${engine}-${locale}-${viewport.width}-${state}`
+          await writeFile(join(output, key + '-expected.png'), expected)
+          await writeFile(join(output, key + '-actual.png'), actual)
+          const { changedPixels } = compareStorybookPixels(expected, actual)
+          evidence.push({
+            entry: 'hosted-code-copy',
+            engine,
+            locale,
+            viewport,
+            state,
+            changedPixels,
+            assertions: denied
+              ? [
+                  'exact-clipboard-request',
+                  'localized-failure',
+                  'fallback-focus',
+                  'selected-code',
+                ]
+              : [
+                  'exact-clipboard-request',
+                  'localized-success',
+                  'fallback-absent',
+                ],
+            expectedSha256: hash(expected),
+            actualSha256: hash(actual),
+          })
+        }
+      }
+    }
+  } finally {
+    await browser.close()
+  }
+}
+await writeFile(
+  join(output, 'comparison.json'),
+  JSON.stringify(evidence, null, 2) + '\n',
+)
+assert.equal(evidence.length, 32)
+assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))

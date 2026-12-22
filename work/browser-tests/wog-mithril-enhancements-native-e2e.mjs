@@ -511,6 +511,13 @@ async function walk(dx,dy=0){
  throw Error('Site visit did not finish');
 }
 async function recruitmentStock(){
+ for(;;){
+  await wait(()=>['recruit','dialog'].includes(goonkMobileState.mode));
+  const current=await state();
+  if(current.mode==='recruit')break;
+  await command(1);
+  await wait(old=>goonkMobileState.mode!=='dialog'||goonkMobileState.windowToken!==old.token||goonkMobileState.dialogPresentation?.lines?.join(' ')!==old.text,{token:current.windowToken,text:current.dialogPresentation?.lines?.join(' ')});
+ }
  await wait(()=>goonkMobileState.mode==='recruit'&&goonkMobileState.previewUnits?.length);
  const choices=[...new Map((await state()).previewUnits.map(row=>[row.key,row])).values()],stock={};
  for(const unit of choices){

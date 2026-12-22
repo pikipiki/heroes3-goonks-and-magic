@@ -2782,6 +2782,31 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/artifact-transfer-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/artifact-transfer-fixture.mjs": {
+    "evidence": "work/browser-tests/artifact-transfer-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/battle-action-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/battle-action-proof-fixture.mjs": {
+    "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/battle-action-proof-scenarios.mjs": {
+    "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/battle-camera-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:42 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2823,9 +2848,29 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/campaign-replies-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/campaign-replies-fixture.mjs": {
+    "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/cave-builder-qualification-states.mjs": {
+    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/cave-builder-states-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/commander-level-screen-cases.mjs": {
@@ -2868,6 +2913,26 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-castles-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-castles-proof-fixture.mjs": {
+    "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-castles-proof-scenarios.mjs": {
+    "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-code-copy-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-flow-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:24 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2875,6 +2940,16 @@
   },
   "work/browser-tests/hosted-saved-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:30 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/initial-download-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/initial-download-fixture.mjs": {
+    "evidence": "work/browser-tests/initial-download-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -2938,6 +3013,21 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/lobby-choice-proof-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-choice-proof-fixture.mjs": {
+    "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-choice-proof-scenarios.mjs": {
+    "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2971,6 +3061,26 @@
   "work/browser-tests/mithril-price-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:74 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/mobile-variant-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/mobile-variant-fixture.mjs": {
+    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/mobile-variant-scenarios.mjs": {
+    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-resource-amounts-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/online-login-screen-cases.mjs": {
@@ -3073,11 +3183,121 @@
     "owner": "design",
     "role": "design_prototype"
   },
+  "work/browser-tests/qualify-battle-single-loss.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-campaign-bonus-action.mjs": {
+    "evidence": "work/browser-tests/qualify-campaign-bonus.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-campaign-bonus.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-cave-demolition-action.mjs": {
+    "evidence": "work/browser-tests/qualify-cave-demolition.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-cave-demolition.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-city-scene-actions.mjs": {
+    "evidence": "work/browser-tests/qualify-city-scenes.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-city-scenes.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-commander-states.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-guild-population.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-sprite-outline.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-storage-navigation-actions.mjs": {
+    "evidence": "work/browser-tests/qualify-storage-navigation.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-storage-navigation.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-tavern-candidate.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-recruitment-action.mjs": {
+    "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-recruitment-states.mjs": {
+    "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-recruitment.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-transfer-action.mjs": {
+    "evidence": "work/browser-tests/qualify-town-transfer.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-town-transfer.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/recruitment-states-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/remaining-g2-actions.mjs": {
+    "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/remaining-g2-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/retry-browser-crash.mjs": {
     "control": "vitest",
     "evidence": ".github/workflows/pages.yml:150 (explicit path); .github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "work/browser-tests/scenario-filter-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/screen-capture-process.mjs": {
     "control": "vitest",
@@ -3090,6 +3310,16 @@
     "evidence": "work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "work/browser-tests/screen-identity-cases.mjs": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/spell-cancel-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "work/browser-tests/spellbook-state-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:78 (import); classification evidence, execution proof separate",
@@ -3110,6 +3340,11 @@
   },
   "work/browser-tests/storage-progress-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:158 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/storage-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3137,6 +3372,11 @@
   "work/browser-tests/town-construction-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/town-portrait-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/town-service-screen-cases.mjs": {
@@ -3167,6 +3407,11 @@
   "work/browser-tests/troop-rank-native-check.mjs": {
     "evidence": "work/browser-tests/troop-equipment-native-e2e.mjs:15 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/weekly-roster-state-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
@@ -3402,6 +3647,11 @@
   "work/browser-tests/wog-monster-weeks-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:895 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:900 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/wog-options-compare.mjs": {
+    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/wog-options-slow-repro.mjs": {

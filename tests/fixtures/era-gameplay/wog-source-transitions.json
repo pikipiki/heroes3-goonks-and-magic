@@ -865,5 +865,41 @@
     "previous": [
       "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d"
     ]
+  },
+  "work/browser-tests/wog-map-double-artifacts-cases.mjs": {
+    "current": "ad19467d6f58d3f53aec62cbe345cec3a01092690be45b4e12638f0fd6f2cd43",
+    "previous": [
+      "f0fb6687e4f6ed29e144c0106cb771c32c90fa1ad4a3b024be1bd162887463db"
+    ]
+  },
+  "work/browser-tests/wog-map-extra-dwellings-cases.mjs": {
+    "current": "5a87cd93be1fbe5886bba9ffa3c985bfc287b1febb1333cc224461c8176706bb",
+    "previous": [
+      "0cbd422a9184ebf3963f2b4150c549a5de0b13f3dfbc7e11a71529ff3d5b63b1"
+    ]
+  },
+  "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs": {
+    "current": "11b0849e0017fb51c59b39c9b16a4f9de6de0fb2d5f361dba3715ebd75662abe",
+    "previous": [
+      "d770e44e1784eae9a99010308c65941b5ddc3c3143967d665a9ed20dc8a290ed"
+    ]
+  },
+  "work/browser-tests/wog-mithril-options-cases.mjs": {
+    "current": "3b75da46e1d49c199e2890da33fe965108e226de7045a308f642784ebfbeebb4",
+    "previous": [
+      "2f04d0e99f5eed70bab70378331a898d88e7f806079e8472ff8429c0774c7383"
+    ]
+  },
+  "work/browser-tests/wog-options169-cases.mjs": {
+    "current": "9abbc30c50f36f97a256ee56765631c39f2448db9d3c4ba3d299f94c306b8d3b",
+    "previous": [
+      "b7e32ae7df6a2dbe26e4701b1685ef81ca15bdf72ed6260d48a4745c310e2d7e"
+    ]
+  },
+  "work/browser-tests/wog-options169-native-e2e.mjs": {
+    "current": "089706de2d2f96f3cb13ac2eae3426838f8826a08481ce0c00672a58b5476118",
+    "previous": [
+      "8a0214e45833f713a75fbbb089436916f0e64886925d7138911c445760f6f210"
+    ]
   }
 }

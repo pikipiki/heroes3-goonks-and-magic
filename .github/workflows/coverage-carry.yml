@@ -1,0 +1,82 @@
+name: Carry the exact coverage report over unchanged sources
+on:
+  push:
+    branches: [quality/release-g2-g4-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRODUCER: e5bc6724d2f02e583a923f531ad877c174f08de5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Authenticate the producer and require identical measured sources
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/final-partition-coverage"
+          mkdir "$proof"
+          git fetch origin "$PRODUCER" --no-tags --depth=1
+          git diff --exit-code "$PRODUCER" HEAD -- src web scripts work/vcmi-wasm tests/quality package.json pnpm-lock.yaml pnpm-workspace.yaml work/browser-tests/pnpm-lock.yaml work/browser-tests/pnpm-workspace.yaml ':!tests/quality/eslint-suppressions.json'
+          git show "$PRODUCER:docs/typescript-migration/inventory-current.json" > "$RUNNER_TEMP/previous-inventory.json"
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {readFileSync} from 'node:fs'
+          import {coveredModules} from './tests/quality/covered-modules.mjs'
+          const read=path=>JSON.parse(readFileSync(path,'utf8'))
+          const previous=read(process.env.RUNNER_TEMP+'/previous-inventory.json')
+          const current=read('docs/typescript-migration/inventory-current.json')
+          for(const [path,entry] of Object.entries(previous)) assert.deepEqual(current[path],entry,path)
+          const added=Object.keys(current).filter(path=>!Object.hasOwn(previous,path))
+          for(const path of added) assert(path.startsWith('work/browser-tests/')&&current[path].role==='active_test',path)
+          const changes=new Set(execFileSync('git',['diff','--name-only',process.env.PRODUCER,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
+          assert.equal(coveredModules.length,330)
+          assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
+          console.log(`${added.length} test files registered, 330 measured modules unchanged`)
+          JS
+          gh run view 50981557206 -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$PRODUCER" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157390635160 and .name == "reconcile" and .conclusion == "success")'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17515685383/zip" > "$RUNNER_TEMP/coverage.zip"
+          printf '%s  %s\n' efc404a16cfb41a318ac5c57fd001c6dd06daf58fbc0a4dc09aefdeddf3820ca "$RUNNER_TEMP/coverage.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/coverage.zip" -d "$proof"
+          test "$(cat "$proof/qualification-sha.txt")" = "$PRODUCER"
+          printf '%s\n' "$PRODUCER" > "$proof/measured-sha.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/qualification-sha.txt"
+          node tests/quality/verify-coverage.mjs "$proof/coverage-summary.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$proof/coverage-summary.json" > "$proof/scope-reconciliation.json" || { cat "$proof/scope-reconciliation.json"; exit 1; }
+          jq -e '.ok and .coverageReportChecked' "$proof/scope-reconciliation.json"
+          sha256sum "$proof/coverage-final.json" "$proof/coverage-summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage
+          if-no-files-found: error
+  suites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Verify historical source bindings and the engine contracts
+        run: pnpm test
+      - name: Verify lint and the full Vitest suite on the assembled sources
+        run: |
+          pnpm --dir tests/quality run lint
+          pnpm --dir tests/quality run test

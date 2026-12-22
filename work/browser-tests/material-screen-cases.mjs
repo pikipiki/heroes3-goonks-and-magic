@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
+import { assertScreenIdentity } from './screen-identity-cases.mjs'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
 import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
@@ -169,7 +170,8 @@ async function assertBackpackLabels(page) {
   assert(fits, 'Full artefact names fit inside their backpack cards')
 }
 
-export async function assertScreenReceipt(page, entry) {
+export async function assertScreenReceipt(page, entry, language) {
+  await assertScreenIdentity(page, entry[0], language)
   if (entry[0] === 'hero-backpack') await assertBackpackLabels(page)
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
   if (entry[0].startsWith('campaign-dialog-')) await assertCampaignDialogReceipt(page, entry[0], stateFor(entry))

@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {silenceTestAudio} from './silent-audio.mjs';
+import {revealNativeAction} from './native-ui-actions.mjs';
 const [width,height]=(process.env.GOONK_TEST_VIEWPORT||'844x390').split('x').map(Number),viewport={width,height};
 const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-options169-native';fs.mkdirSync(out,{recursive:true});
 const origin=process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8794',browser=await chromium.launch({headless:true});
@@ -54,6 +55,6 @@ async function boot(options){
  await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);
 }
 async function resolve(maximumTicks=350){for(let i=0;i<maximumTicks;i++){const s=await state();if(s.mode==='map'&&!s.hasPath){await p.waitForTimeout(800);const settled=await state();if(settled.mode==='map'&&!settled.hasPath)return settled;continue;}if(s.mode==='battle'&&s.canAutoCombat&&!s.autoCombat)await cmd(44,1);else if(s.mode==='dialog')await cmd(1);await p.waitForTimeout(100);}throw Error('Battle did not resolve');}
-async function sheet(){await p.locator('[data-ui=heroes]').tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow);return state();}
+async function sheet(){await(await revealNativeAction(p,'[data-ui=heroes]')).tap();await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow);return state();}
 async function combat(tileOffset=64){await cmd(6);await p.waitForTimeout(150);const t=await p.evaluate(offset=>{const v=goonkMobileState.mapOverview.view;return{x:v.x+v.w/2+offset,y:v.y+v.h/2};},tileOffset);await p.evaluate(t=>Module._vcmiMobilePointer(t.x,t.y,1),t);await wait(()=>goonkMobileState.hasPath);await cmd(2);await wait(()=>goonkMobileState.mode==='battle');await cmd(15);await wait(()=>goonkMobileState.canUseMagic&&goonkMobileState.battleUnits?.length);return state();}
 try{const{runOptions169}=await import('./wog-options169-cases.mjs');await runOptions169({boot,combat,resolve,sheet,state,cmd,wait,page:()=>p,out,report});assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({passed:true,errors,report},null,2));}catch(e){console.error(e);if(p){const nativeLogs=await p.evaluate(()=>{try{const dir='/home/web_user/.cache/vcmi';return Object.fromEntries(Module.FS.readdir(dir).filter(n=>/log\.txt$/i.test(n)).map(n=>[n,Module.FS.readFile(dir+'/'+n,{encoding:'utf8'}).slice(-120000)]));}catch{return{};}}).catch(()=>({}));fs.writeFileSync(path.join(out,'failure-native-logs.json'),JSON.stringify(nativeLogs,null,2));fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await state().catch(()=>null),null,2));await p.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});}process.exitCode=1;}finally{await browser.close();}
