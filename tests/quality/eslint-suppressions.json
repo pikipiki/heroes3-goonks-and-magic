@@ -7578,20 +7578,6 @@
       "count": 14
     }
   },
-  "work/browser-tests/hero-equipment-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 17
-    },
-    "playwright/no-raw-locators": {
-      "count": 30
-    }
-  },
   "work/browser-tests/hero-equipment-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -7976,20 +7962,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 9
-    }
-  },
-  "work/browser-tests/lobby-income-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
     }
   },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
@@ -9821,17 +9793,6 @@
       "count": 7
     }
   },
-  "work/browser-tests/spell-confirmation-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
-    }
-  },
   "work/browser-tests/spell-schools-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -10390,17 +10351,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 10
-    }
-  },
-  "work/browser-tests/ui-hosting-fallback-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 6
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
     }
   },
   "work/browser-tests/ui-native-controls-e2e.mjs": {

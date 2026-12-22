@@ -37,6 +37,10 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 | `map-rail-fit` | 3 / 0 / 1 | vert |
 | `army-upgrades-ui` | 8 / 1 / 15 | vert |
 | `scenario-previews` | 3 / 0 / 8 | vert |
+| `hero-equipment` | 14 / 1 / 30 | échec : écriture dans `/private/tmp`. Avec un chemin corrigé, échec sur « Annuler », retiré par le jeu après une confirmation |
+| `lobby-income` | 10 / 0 / 2 | échec : écriture dans `/private/tmp`. Vert avec un chemin corrigé |
+| `ui-hosting-fallback` | 1 / 0 / 2 | vert |
+| `spell-confirmation` | 13 / 0 / 17 | échec : en paysage, le livre de sorts couvre le menu que le test touche |
 
 ## Frontière du moteur simulé
 
@@ -64,6 +68,10 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 - `wog-options-stability` : la position est lue sur quatre images après chaque état, au lieu d’un relevé continu. Un saut d’une seule image peut échapper.
 - `scenario-previews` : la source de l’image est décodée par `sharp` pour lire ses 128 px, puis l’image affichée doit être peinte.
 - `army-upgrades-ui` : les refus passent par un nouvel état du moteur, sans recharger la page.
+
+- `hero-equipment` : chaque emplacement accepte un appui sans que la page défile, au lieu de comparer `scrollHeight` et `clientHeight`. Annuler et confirmer sont vérifiés sur deux déplacements distincts, car la confirmation retire les deux boutons.
+- `lobby-income` : deux appuis écartés de 46 px en largeur et en hauteur donnent chacun une seule commande, au lieu de la boîte du `label`.
+- `spell-confirmation` : les réglages s’ouvrent depuis la carte, livre fermé.
 
 ## Contrôles exécutés
 
@@ -102,14 +110,20 @@ Un défaut volontaire dans une copie du jeu fait échouer chaque parcours suivan
 | `hero-spellbook` | noms coupés dans une colonne de quatre cadratins |
 | `army-upgrades-ui` | commande 120 au lieu de 121 |
 | `scenario-previews` | image d’aperçu non posée |
+| `hero-equipment` | déplacement confirmé encore proposé |
+| `lobby-income` | commande de revenus envoyée deux fois |
+| `ui-hosting-fallback` | bouton « Réessayer » sans composant MUI |
+| `spell-confirmation` | choix en un appui imposé |
 
-Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert.
+Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert. Retirer un des deux contrôles de lecture seule du livre laisse `spell-confirmation` vert, car le second bloque encore le sort.
 
 ## Défauts possibles du jeu
 
 - Avec toutes les feuilles livrées, l’en-tête de préparation en 716 x 279 se décale à gauche et son titre sort de 4 px de la colonne de droite. `session-recovery.css` est la cause supposée. Le parcours garde ses quatre feuilles d’origine et ne couvre pas ce cas.
 - En français, des noms de cartes sont traduits mot à mot, par exemple « Falasia - A Very Long Complete Carte Nom ».
 - L’écran de chargement affiche « Enregistré game » et la carte « Choisir un scénario » alors qu’une sauvegarde est prête.
+
+- La barre « Starting scenario » de l’écran de chargement d’une campagne a une largeur de 0 px en 390 x 844 : elle existe pour un lecteur d’écran mais ne se voit pas. Le centrage de `.campaign-interlude` dans `web/campaign-setup.css` est la cause supposée. `campaign-setup` reste donc dans sa version d’origine, déjà rouge avant ce lot sur l’indicateur du bonus choisi.
 
 ## Laissés tels quels
 
@@ -122,6 +136,6 @@ Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `
 
 ## Reprise
 
-- Fait : les 29 parcours du tableau.
-- En cours : aucun.
-- Prochaine commande : choisir un parcours encore en dette, relever son état avec `node work/browser-tests/<parcours>-e2e.mjs`.
+- Fait : les 33 parcours du tableau.
+- En cours : `campaign-setup`, réécrit hors Git, attend la correction de la barre de chargement.
+- Prochaine commande : après cette correction, `node work/browser-tests/campaign-setup-e2e.mjs`. Sinon choisir un parcours encore en dette et relever son état.

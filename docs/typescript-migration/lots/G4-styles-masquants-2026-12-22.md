@@ -171,4 +171,4 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 
 ## Parcours navigateur réécrits, 22 décembre
 
-Vingt-neuf parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).

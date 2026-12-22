@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "a30919e9284eeb5dbb3d929955e48cab29800193",
+  "sourceCommit": "807318ec01a36429b53f0316d7fa051bf47083af",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2200,
-    "comments": 1450,
-    "commentLines": 1665,
-    "fullCommentOnlyLines": 1642,
+    "files": 2202,
+    "comments": 1449,
+    "commentLines": 1664,
+    "fullCommentOnlyLines": 1641,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1642
+    "narrativeCandidateLines": 1641
   },
   "areas": {
     "docs": {
@@ -53,10 +53,10 @@
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 852,
-      "comments": 479,
-      "fullCommentOnlyLines": 509,
-      "narrativeCandidateLines": 509
+      "files": 854,
+      "comments": 478,
+      "fullCommentOnlyLines": 508,
+      "narrativeCandidateLines": 508
     }
   },
   "files": {
@@ -2569,9 +2569,6 @@
     },
     "work/browser-tests/source-g-fire-shield-cases.mjs": {
       "6c4d2fa7930a6e9505c114d96fc7f138d61ce5c66a4f7f3293e66ec7fd27b475": 1
-    },
-    "work/browser-tests/spell-confirmation-e2e.mjs": {
-      "9e86d10f22ab37adb737e2927cb8e779eefb30fc71ba4ecf7b5323374171531d": 1
     },
     "work/browser-tests/spellbook-menu-e2e.mjs": {
       "d7a044e8567f70c709135304718e2573e03fd986903e52adcf48f82f031afc84": 1,
