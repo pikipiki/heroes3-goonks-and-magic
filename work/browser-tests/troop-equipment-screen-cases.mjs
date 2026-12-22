@@ -60,6 +60,7 @@ export const troopEquipmentScreenCases = [
 
 export async function assertTroopEquipmentScreen(page, screen, language) {
   const open = page.locator('[data-hero-troop-equipment]')
+  await open.waitFor({ state: 'attached' })
   if (!(await open.isVisible())) {
     await page
       .locator('.hero-army-dock-tools .ui-overflow-trigger')

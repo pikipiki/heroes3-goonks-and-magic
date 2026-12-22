@@ -1,5 +1,4 @@
-import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';import{recordScreenDependencies}from'./screen-dependency-recorder.mjs';
-import { assertScreenReceipt, assertSupplementalScreen, isSupplementalScreen } from './material-screen-cases.mjs'
+import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{assertScreenReceipt,assertSupplementalScreen,isSupplementalScreen,matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';import{recordScreenDependencies}from'./screen-dependency-recorder.mjs';
 import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
@@ -41,6 +40,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   try{
    for(const selector of entry.slice(2)){
     const target=p.locator(selector);
+    if(isSupplementalScreen(entry[0]))await target.first().waitFor({state:'attached'});
     if(await target.count()&&!await target.isVisible()){
      if(selector==='button[data-mithril-open]'){
       await p.locator('.mobile-nav>.ui-overflow-trigger').tap({timeout:3000});

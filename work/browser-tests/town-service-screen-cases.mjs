@@ -92,6 +92,7 @@ export const townServiceScreenCases = [
 export async function showTownArmyScreen(page, screen) {
   if (!screen.startsWith('town-army-')) return
   const command = page.locator('[data-ui=army]')
+  await command.waitFor({ state: 'attached' })
   if (!(await command.isVisible())) {
     await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
   }

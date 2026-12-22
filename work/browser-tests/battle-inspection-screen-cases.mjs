@@ -67,6 +67,7 @@ export const battleInspectionScreenCases = [
 async function openBattleTargetPicker(page) {
   const nav = page.locator('.mobile-nav')
   const targets = nav.locator('[data-ui="targets"]')
+  await targets.waitFor({ state: 'attached' })
   if (!(await targets.isVisible())) {
     await nav.locator('.ui-overflow-trigger').tap()
   }
@@ -142,6 +143,7 @@ export async function assertBattleInspectionScreen(page, screen, language) {
     return
   }
   const inspect = page.locator('.mobile-nav [data-ui="battle-inspect"]')
+  await inspect.waitFor({ state: 'attached' })
   if (!(await inspect.isVisible())) {
     await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
   }

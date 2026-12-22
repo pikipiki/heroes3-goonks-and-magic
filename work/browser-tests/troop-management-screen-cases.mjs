@@ -76,6 +76,7 @@ export async function assertTroopManagementScreen(page, screen, language) {
     await firstSlot.locator('.hero-army-slot-name').tap()
   }
   const manage = page.locator('[data-hero-manage-troops]')
+  await manage.waitFor({ state: 'attached' })
   if (!(await manage.isVisible())) {
     await page
       .locator('.hero-army-dock-tools .ui-overflow-trigger')

@@ -52,4 +52,15 @@ Deux comparaisons échouaient par moments sur la capture de la version en ligne.
 
 La qualification 51081837272 a aussi échoué sur `mithril-prices`, dans WebKit, pendant la capture de la version en ligne. Le script cherchait le bouton « Mithril » avant l’affichage des actions, puis attendait un menu « Plus » absent de cet écran. Il attend maintenant l’un des deux. La publication de G4 et du menu passe désormais par une seule qualification.
 
-La vague déléguée 3 porte sur `material-select`. Codex a approuvé le contrat et DeepSeek a répondu en une fois. Le contrôle a refusé la réponse avant tout essai, car deux textes dépassaient la limite de 3 000 caractères par modification. Le contenu a été relu et appliqué à la main. Une assertion de rotation, issue d’une phrase ambiguë du contrat, a été corrigée. Le parcours passe trois fois dans Chromium et WebKit, en français et en anglais. Les prochains contrats doivent annoncer cette limite. Les anciens parcours encore en échec demandent d’abord un diagnostic : aucun n’est délégable en l’état.
+La vague déléguée 3 porte sur `material-select`. Codex a approuvé le contrat et DeepSeek a répondu en une fois. Le contrôle a refusé la réponse avant tout essai, car deux textes dépassaient la limite de 3 000 caractères par modification. Le contenu a été relu et appliqué à la main. Une assertion de rotation, issue d’une phrase ambiguë du contrat, a été corrigée. Le parcours passe trois fois dans Chromium et WebKit, en français et en anglais. La consigne annonçait cette limite pour l’ancien texte, mais pas pour le nouveau ; les prochains contrats doivent l’annoncer pour les deux. Les anciens parcours encore en échec demandent d’abord un diagnostic : aucun n’est délégable en l’état.
+
+La qualification 51084902087 a échoué de la même façon sur `commander-level`, dans WebKit. La cause est commune. La boucle de `material-screen-matrix-e2e.mjs` attend 120 ms fixes, puis saute sans erreur le clic d’ouverture si le bouton n’est pas encore affiché. L’écran attendu ne s’ouvre alors jamais. La boucle attend maintenant la présence du bouton pour les scénarios complémentaires. Quatre scripts d’ouverture reçoivent la même attente. Dix-neuf écrans passent sans constat dans Chromium et WebKit, en 320, 360 et 844 px. La pause de 120 ms demeure et reste à supprimer.
+
+## Diagnostic de `recruitment-view`, 22 décembre
+
+L’échec est reproductible et révèle deux défauts de mise en page, à traiter dans le lot visuel séparé :
+
+- en portrait de 640 px de haut ou moins, un nom sur deux lignes agrandit l’en-tête et décale l’animation de 9 px, car la hauteur réservée au titre est annulée dans `web/recruitment-view.css` ;
+- en paysage 716 × 279, la ligne « Total » descend 8 px sous le haut des boutons et se trouve coupée.
+
+Le parcours attend aussi des colonnes de même largeur pour l’animation et la description en paysage : 215 px contre 140 px mesurés. Il reste à établir si cette largeur est voulue.
