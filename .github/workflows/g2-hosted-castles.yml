@@ -1,0 +1,58 @@
+name: Qualify castles in hosted match creation
+on:
+  push:
+    branches: [quality/g2-hosted-castles-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs work/browser-tests/hosted-castles-proof-compare.mjs work/browser-tests/hosted-castles-proof-fixture.mjs work/browser-tests/hosted-castles-proof-scenarios.mjs
+      - run: pnpm run build:ui
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - name: Verify the hosted castle selections and creation request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/hosted-castles-proof"
+          reference="$RUNNER_TEMP/hosted-castles-reference"
+          mkdir "$proof" "$reference"
+          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
+          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
+          git fetch origin "$revision" --no-tags --depth=1
+          if git cat-file -e "$revision:pnpm-lock.yaml" 2>/dev/null; then
+            lockfiles=(pnpm-lock.yaml pnpm-workspace.yaml)
+          else
+            lockfiles=(package-lock.json)
+          fi
+          git archive "$revision" package.json "${lockfiles[@]}" scripts/build-ui.mjs src web | tar -xf - -C "$reference"
+          (
+            cd "$reference"
+            if test -f pnpm-lock.yaml; then
+              pnpm install --frozen-lockfile --ignore-scripts
+            else
+              npm ci --ignore-scripts
+            fi
+            node scripts/build-ui.mjs
+          )
+          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
+          sha256sum web/mobile.mjs web/game-menu.mjs web/hosted-turn-notifications.mjs web/hosted-match-create.mjs web/hosted-castles.mjs > "$proof/sources.sha256"
+          node work/browser-tests/hosted-castles-proof-compare.mjs "$GITHUB_WORKSPACE" "$reference" "$proof"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hosted-castles-proof
+          path: ${{ runner.temp }}/hosted-castles-proof
