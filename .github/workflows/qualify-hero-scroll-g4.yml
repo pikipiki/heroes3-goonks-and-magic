@@ -20,13 +20,15 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - name: Measure roster edges, native command and conditional mount
+      - name: Confirm that the measured test differs only in format
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/hero-scroll-proof"
           mkdir "$proof"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --maxWorkers=2 tests/quality/hero-movement.test.mjs tests/quality/mobile-hero-carousel.dom.test.mjs --coverage.enabled --coverage.include=web/hero-movement.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
-          sha256sum web/hero-movement.mjs web/mobile-upgrade.css > "$proof/sources.sha256"
+          test_path=tests/quality/mobile-hero-carousel.dom.test.mjs
+          git diff --exit-code HEAD^1 HEAD -- web tests/quality/hero-movement.test.mjs
+          git show "HEAD^1:$test_path" | node tests/quality/node_modules/prettier/bin/prettier.cjs --stdin-filepath "$test_path" | cmp - "$test_path"
+          sha256sum web/hero-movement.mjs web/mobile-upgrade.css "$test_path" > "$proof/sources.sha256"
       - name: Audit the lint decrement and installed hook
         run: |
           set -euo pipefail
@@ -45,6 +47,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: hero-scroll-proof
+          name: hero-scroll-hook-proof
           path: ${{ runner.temp }}/hero-scroll-proof
           if-no-files-found: warn

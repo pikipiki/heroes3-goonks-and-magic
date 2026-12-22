@@ -106,24 +106,35 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   expect(command).not.toHaveBeenCalled()
 
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-  await user.click(within(navigation).getByRole('button', { name: 'Previous heroes' }))
+  await user.click(
+    within(navigation).getByRole('button', { name: 'Previous heroes' }),
+  )
   await expectInteraction(previous).toHaveFocus()
   contentWidth = 160
   for (const notify of environment.resizeObservers) notify()
   expect(previous.isConnected).toBe(false)
   expect(next.isConnected).toBe(false)
-  await expectInteraction(within(navigation).getByRole('button', { pressed: true, name: /Catherine/ })).toHaveFocus()
+  await expectInteraction(
+    within(navigation).getByRole('button', {
+      pressed: true,
+      name: /Catherine/,
+    }),
+  ).toHaveFocus()
 
   contentWidth = 320
   for (const notify of environment.resizeObservers) notify()
-  const restored = within(navigation).getByRole('button', { name: 'Previous heroes' })
+  const restored = within(navigation).getByRole('button', {
+    name: 'Previous heroes',
+  })
   expect(restored).not.toBe(previous)
   expect(restored.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 
   sendState({ mode: 'menu' }, environment)
   expect(restored.isConnected).toBe(false)
-  expect(within(navigation).queryByRole('button', { name: 'Previous heroes' })).toBeNull()
+  expect(
+    within(navigation).queryByRole('button', { name: 'Previous heroes' }),
+  ).toBeNull()
 })
 
 it('accepts a hero selection only while multiple choices belong to the active player', () => {
