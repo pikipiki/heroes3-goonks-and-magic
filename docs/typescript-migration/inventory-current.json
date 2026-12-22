@@ -560,6 +560,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/g2-coverage-fixture.mjs": {
+    "evidence": "tests/quality/g2-coverage.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/g2-coverage-replay.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/g2-coverage.mjs": {
     "control": "vitest",
     "evidence": ".github/workflows/g2-replay.yml (coverage job); classification evidence, execution proof separate",
@@ -833,6 +843,11 @@
     "role": "active_test"
   },
   "tests/quality/hero-exchange.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-movement-arrows.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

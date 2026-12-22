@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url'
 
 const registryPath = 'docs/typescript-migration/g2-proofs.json'
 const cataloguePath = 'docs/ui-audit/component-needs.json'
+const revisionPattern = /^[a-f0-9]{40}$/u
+const downloadReference =
+  'folder=$(mktemp -d) && gh run download "$1" --name replay-reference --dir "$folder" && cat "$folder/reference.json" && rm -r "$folder"'
 const conclusive = new Set(['success', 'failure', 'timed_out'])
 
 const label = ({ entry, variant }) => `${entry} / ${variant}`
@@ -17,6 +20,7 @@ export function resolveControl(registry, proof) {
   const witness = registry.witnesses.find(({ name }) => name === proof.replay)
   if (!witness) throw new Error(`Unknown witness: ${proof.replay}`)
   return {
+    replayed: true,
     name: `Replay ${witness.name}`,
     job: `Replay ${witness.name}`,
     sources: [
@@ -32,11 +36,30 @@ function conclusionIn(run, { job, step }) {
   return match?.steps.find(({ name }) => name === step)?.conclusion
 }
 
-export function observeControl(control, runs, isFresh) {
+export function replayRefusal({ sha, evidence }, revision) {
+  const { mode, reference, candidate } = evidence ?? {}
+  if (!mode || !revisionPattern.test(reference) || !candidate)
+    return 'refused, no recorded reference'
+  if (mode !== 'published') return `refused, ${mode} mode`
+  if (candidate !== sha) return 'refused, recorded for another revision'
+  if (reference === candidate || reference === revision)
+    return 'refused, compared with itself'
+  return undefined
+}
+
+export function observeControl(control, runs, { isFresh, revision }) {
   let stale
+  let refused
   for (const run of runs) {
     const conclusion = conclusionIn(run, control)
     if (!conclusive.has(conclusion)) continue
+    if (control.replayed && conclusion === 'success') {
+      const refusal = replayRefusal(run, revision)
+      if (refusal) {
+        refused ??= { run: run.id, sha: run.sha, conclusion: refusal }
+        continue
+      }
+    }
     if (isFresh(run.sha, control.sources ?? [])) {
       const status = conclusion === 'success' ? 'proven' : 'missing'
       return { status, run: run.id, sha: run.sha, conclusion }
@@ -45,10 +68,16 @@ export function observeControl(control, runs, isFresh) {
   }
   return stale
     ? { status: 'stale', run: stale.id, sha: stale.sha }
-    : { status: 'missing' }
+    : { status: 'missing', ...refused }
 }
 
-export function coverVariants({ catalogue, registry, runs, isFresh }) {
+export function coverVariants({
+  catalogue,
+  registry,
+  runs,
+  isFresh,
+  revision,
+}) {
   const declared = new Map(
     registry.variants.map((variant) => [label(variant), variant.proofs]),
   )
@@ -56,7 +85,10 @@ export function coverVariants({ catalogue, registry, runs, isFresh }) {
   const observe = (proof) => {
     const control = resolveControl(registry, proof)
     if (!observed.has(control.name))
-      observed.set(control.name, observeControl(control, runs, isFresh))
+      observed.set(
+        control.name,
+        observeControl(control, runs, { isFresh, revision }),
+      )
     return { control: control.name, ...observed.get(control.name) }
   }
   const variants = catalogue.map((entry) => {
@@ -105,6 +137,22 @@ function parseOptions(args) {
   return options
 }
 
+function loadEvidence(execute, number, jobs) {
+  if (!jobs.some(({ name }) => /(?:^| )Replay /u.test(name))) return undefined
+  try {
+    return JSON.parse(
+      execute('sh', [
+        '-c',
+        downloadReference,
+        'reference',
+        String(number),
+      ]).toString(),
+    )
+  } catch {
+    return undefined
+  }
+}
+
 function loadRuns(execute, explicit) {
   const api = (path) =>
     JSON.parse(
@@ -119,11 +167,11 @@ function loadRuns(execute, explicit) {
   const unique = new Map([...recent, ...chosen].map((run) => [run.id, run]))
   return [...unique.values()]
     .sort((left, right) => right.id - left.id)
-    .map(({ id: number, head_sha: sha }) => ({
-      id: number,
-      sha,
-      jobs: api(`runs/${number}/jobs?per_page=100`).jobs,
-    }))
+    .map(({ id: number, head_sha: sha }) => {
+      const { jobs } = api(`runs/${number}/jobs?per_page=100`)
+      const evidence = loadEvidence(execute, number, jobs)
+      return { id: number, sha, jobs, evidence }
+    })
 }
 
 function freshnessCheck(execute, revision, common) {
@@ -190,6 +238,7 @@ export function runCoverage(args, execute, readJson) {
     registry,
     runs: loadRuns(execute, options.runs),
     isFresh: freshnessCheck(execute, revision, registry.sources),
+    revision,
   })
   return {
     passed: result.ok,

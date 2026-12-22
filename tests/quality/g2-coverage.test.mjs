@@ -6,43 +6,18 @@ import {
   resolveControl,
   runCoverage,
 } from './g2-coverage.mjs'
-
-const published = 'a'.repeat(40)
-const older = 'b'.repeat(40)
-const absent = 'c'.repeat(40)
-const registry = {
-  sources: ['web'],
-  pages: { menus: { job: 'Verify hosted', step: 'Compare menus' } },
-  witnesses: [
-    { name: 'alerts', script: 'alerts-compare' },
-    { name: 'banner', script: 'banner', sources: ['mod'] },
-  ],
-  variants: [
-    { entry: 'menu', variant: 'Open', proofs: [{ pages: 'menus' }] },
-    {
-      entry: 'menu',
-      variant: 'Alerts',
-      proofs: [{ pages: 'menus' }, { replay: 'alerts' }],
-    },
-  ],
-}
-const catalogue = [
-  { entry: 'menu', variant: 'Open' },
-  { entry: 'menu', variant: 'Alerts' },
-]
-const pagesRun = (number, sha, conclusion) => ({
-  id: number,
-  sha,
-  jobs: [
-    { name: 'Verify hosted', steps: [{ name: 'Compare menus', conclusion }] },
-  ],
-})
-const replayRun = (number, sha, conclusion) => ({
-  id: number,
-  sha,
-  jobs: [{ name: 'added / Replay alerts', conclusion, steps: [] }],
-})
-const isFresh = (sha) => sha === published
+import {
+  absent,
+  catalogue,
+  context,
+  fakeCommands,
+  older,
+  pagesRun,
+  published,
+  readJson,
+  registry,
+  replayRun,
+} from './g2-coverage-fixture.mjs'
 
 describe('G2 variant coverage', () => {
   it('accepts a variant only when each declared control is green on the same sources', () => {
@@ -50,14 +25,19 @@ describe('G2 variant coverage', () => {
       replayRun(3, published, 'success'),
       pagesRun(2, published, 'success'),
     ]
-    const result = coverVariants({ catalogue, registry, runs, isFresh })
+    const result = coverVariants({ catalogue, registry, runs, ...context })
     expect(result.ok).toBe(true)
     expect(result.counts).toEqual({ proven: 2, stale: 0, missing: 0 })
   })
   it('separates stale proofs, absent proofs and variants without a control', () => {
     const extra = [...catalogue, { entry: 'menu', variant: 'New' }]
     const runs = [pagesRun(2, older, 'success')]
-    const result = coverVariants({ catalogue: extra, registry, runs, isFresh })
+    const result = coverVariants({
+      catalogue: extra,
+      registry,
+      runs,
+      ...context,
+    })
     expect(result.ok).toBe(false)
     expect(result.variants.map(({ status }) => status)).toEqual([
       'stale',
@@ -71,7 +51,7 @@ describe('G2 variant coverage', () => {
       catalogue: catalogue.slice(0, 1),
       registry,
       runs,
-      isFresh,
+      ...context,
     })
     expect(result).toMatchObject({ ok: false, unknown: ['menu / Alerts'] })
   })
@@ -80,11 +60,11 @@ describe('G2 variant coverage', () => {
     const green = pagesRun(1, published, 'success')
     const skipped = pagesRun(3, published, 'skipped')
     const red = pagesRun(2, published, 'failure')
-    expect(observeControl(control, [skipped, green], isFresh)).toMatchObject({
+    expect(observeControl(control, [skipped, green], context)).toMatchObject({
       status: 'proven',
       run: 1,
     })
-    expect(observeControl(control, [skipped, red, green], isFresh)).toEqual({
+    expect(observeControl(control, [skipped, red, green], context)).toEqual({
       status: 'missing',
       run: 2,
       sha: published,
@@ -94,7 +74,7 @@ describe('G2 variant coverage', () => {
       observeControl(
         control,
         [pagesRun(5, older, 'failure'), pagesRun(4, older, 'success')],
-        isFresh,
+        context,
       ),
     ).toEqual({ status: 'stale', run: 4, sha: older })
   })
@@ -111,43 +91,6 @@ describe('G2 variant coverage', () => {
     ])
   })
 })
-
-function fakeCommands(runs) {
-  return vi.fn((command, args) => {
-    if (command === 'gh') {
-      const path = args[1].split('/actions/')[1]
-      const jobs = path.match(/^runs\/(\d+)\/jobs/u)
-      if (jobs)
-        return JSON.stringify({
-          jobs: runs.find((run) => run.id === Number(jobs[1])).jobs,
-        })
-      const single = path.match(/^runs\/(\d+)$/u)
-      const describeRun = (run) => ({ id: run.id, head_sha: run.sha })
-      if (single)
-        return JSON.stringify(
-          describeRun(runs.find((run) => run.id === Number(single[1]))),
-        )
-      return JSON.stringify({
-        workflow_runs: path.includes('pages.yml')
-          ? runs.slice(0, 1).map(describeRun)
-          : [],
-      })
-    }
-    if (args[0] === 'rev-parse') return `${published}\n`
-    if (args.includes(absent)) throw new Error('unknown revision')
-    if (args[0] === 'cat-file' && args[2].startsWith(older))
-      throw new Error('not fetched yet')
-    if (args[0] === 'cat-file' && args[2].startsWith(absent))
-      throw new Error('not fetched yet')
-    if (args[0] === 'diff' && args[2] !== published)
-      throw new Error('sources differ')
-    return ''
-  })
-}
-const readJson = (path) =>
-  path.endsWith('g2-proofs.json')
-    ? registry
-    : { screens: [{ id: 'menu', variants: ['Open', 'Alerts'] }] }
 
 describe('G2 coverage command', () => {
   it('reports each variant that still needs a run', () => {
@@ -230,7 +173,7 @@ describe('G2 coverage entry point', () => {
   ])('exits according to a %s conclusion', async (conclusion, exitCode) => {
     const runs = [
       {
-        ...pagesRun(2, published, 'success'),
+        ...replayRun(2, published, conclusion),
         jobs: [
           ...pagesRun(2, published, 'success').jobs,
           ...replayRun(2, published, conclusion).jobs,

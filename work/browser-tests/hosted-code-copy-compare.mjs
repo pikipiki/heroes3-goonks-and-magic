@@ -113,6 +113,7 @@ async function sample(page, source, locale, denied) {
   } else {
     await expect(fallback).toHaveCount(0)
     await expect(copy).toBeFocused()
+    await expect(copy).toHaveCSS('outline-style', 'solid')
     await copy.blur()
     await expect(copy).not.toBeFocused()
   }

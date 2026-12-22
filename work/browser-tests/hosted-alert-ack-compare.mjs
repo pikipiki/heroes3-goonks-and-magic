@@ -70,6 +70,7 @@ async function acknowledgeAlerts(page, main, strings, language, release) {
   await expect(toggle).toBeChecked()
   await expect(ack).toBeVisible()
   await expect(toggle).toBeFocused()
+  await expect(toggle).toHaveCSS('outline-style', 'solid')
   await toggle.blur()
   await expect(toggle).not.toBeFocused()
   await ack.scrollIntoViewIfNeeded()

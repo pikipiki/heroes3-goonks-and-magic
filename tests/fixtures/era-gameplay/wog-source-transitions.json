@@ -1147,8 +1147,9 @@
     ]
   },
   "web/hero-movement.mjs": {
-    "current": "62b0287e682d8e5420cc7b71bfa47e1551bc8c8c27e25f028f26a2e5db0e504d",
+    "current": "b4716fe6c6512276bc1e0273e80f75f0468371e2cc6688666443e0a82927a5f0",
     "previous": [
+      "62b0287e682d8e5420cc7b71bfa47e1551bc8c8c27e25f028f26a2e5db0e504d",
       "58676c861c565a39d5db9e5d54d317685268e07491d37a2457973ef189da11d4"
     ]
   },

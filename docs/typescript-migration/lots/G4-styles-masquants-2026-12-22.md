@@ -176,3 +176,5 @@ Les cinq témoins restés sur leurs branches rejoignent `g2-replay.yml`. Un cont
 Quatre témoins ajustés pour des captures stables ou pour le nouvel emplacement du « Bâtisseur ». Un défaut des flèches de la liste des héros reste à corriger.
 
 Les neuf témoins de G2 ajoutés ou ajustés sont verts sur GitHub. Le déclenchement propre à la branche est retiré.
+
+Les flèches de la liste des héros ne dépendent plus de l’affichage précédent. Le contrôle de G2 refuse un rejeu comparé à lui-même.

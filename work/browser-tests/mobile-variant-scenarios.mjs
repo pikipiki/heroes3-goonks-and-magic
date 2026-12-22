@@ -172,6 +172,7 @@ async function strategicBattle(page, names, bridge, capture) {
       [95, 0, 0],
     ])
   await expect(camera).toBeFocused()
+  await expect(camera).toHaveCSS('outline-style', 'solid')
   await camera.blur()
   await expect(camera).not.toBeFocused()
   return { dual: await capture() }

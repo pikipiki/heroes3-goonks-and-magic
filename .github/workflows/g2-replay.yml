@@ -1,4 +1,4 @@
-name: Replay the dedicated screen witnesses on the published revision
+name: Replay the dedicated screen witnesses against the published revision
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +12,7 @@ on:
         type: string
         default: ''
       reference:
-        description: published compares with the deployed revision, candidate replays the witness on this revision only
+        description: published compares with the last other published revision, candidate only checks that a witness runs and never counts as a proof
         type: string
         default: published
 permissions:
@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       witnesses: ${{ steps.select.outputs.witnesses }}
+      reference: ${{ steps.reference.outputs.reference }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -40,6 +41,28 @@ jobs:
             | [.witnesses[] | select($wanted == [] or IN(.name; $wanted[])) | {name, script, scope: (.scope // ""), argument: (.argument // "")}]
           ' docs/typescript-migration/g2-proofs.json > "$RUNNER_TEMP/witnesses.json"
           printf 'witnesses=%s\n' "$(cat "$RUNNER_TEMP/witnesses.json")" >> "$GITHUB_OUTPUT"
+      - id: reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.reference || 'published' }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            candidate) reference="$GITHUB_SHA" ;;
+            published) reference="$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 20 --json headSha --jq '[.[].headSha | select(. != env.GITHUB_SHA)][0]')" ;;
+            *) echo "Unknown reference mode: $MODE" >&2; exit 1 ;;
+          esac
+          jq -ne --arg mode "$MODE" --arg reference "$reference" --arg candidate "$GITHUB_SHA" '
+            {mode: $mode, reference: $reference, candidate: $candidate}
+            | if (.reference | test("^[a-f0-9]{40}$")) then . else error("No published revision to compare with") end
+          ' > "$RUNNER_TEMP/reference.json"
+          printf 'reference=%s\n' "$reference" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: replay-reference
+          path: ${{ runner.temp }}/reference.json
+          if-no-files-found: error
+          overwrite: true
   replay:
     needs: plan
     name: Replay ${{ matrix.name }}
@@ -73,6 +96,7 @@ jobs:
       - name: Compare with the reference revision
         env:
           GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.plan.outputs.reference }}
           MOBILE_CASE: ${{ matrix.scope }}
           SCRIPT: ${{ matrix.script }}
           ARGUMENT: ${{ matrix.argument }}
@@ -84,24 +108,19 @@ jobs:
           set -euo pipefail
           proof="$RUNNER_TEMP/proof"
           mkdir "$proof"
-          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha,attempt --jq '.[0]' > "$proof/reference.json"
-          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
-          git fetch origin "$revision" --no-tags --depth=1
+          git fetch origin "$REVISION" --no-tags --depth=1
           if test "$REFERENCE" = candidate; then
             reference="$GITHUB_WORKSPACE"
           else
             reference="$RUNNER_TEMP/reference"
             mkdir "$reference"
-            git diff --exit-code "$revision" HEAD -- src web scripts/build-ui.mjs package.json pnpm-lock.yaml
-            git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
+            git archive "$REVISION" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
             (
               cd "$reference"
               pnpm install --frozen-lockfile --ignore-scripts
               node scripts/build-ui.mjs
             )
           fi
-          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
-          printf '%s\n' "$REFERENCE" > "$proof/reference-mode.txt"
           arguments=("$GITHUB_WORKSPACE" "$reference" "$proof")
           if test "$SCRIPT" = qualify-cave-demolition; then
             trap 'rm -f "$proof/native-input.json"' EXIT
