@@ -6,7 +6,7 @@ import {bindPress} from './mobile-press.mjs';
 import {getLanguage} from './locale-state.mjs';
 
 // The roster never changes geometry when a troop is selected or split.
-export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransferAll,onInfo,onManage,onUpgradeAll,foldActions=false,showVisitorPlaceholder=false,readOnly=false,onMessage=()=>{}}){
+export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransferAll,onInfo,onManage,onUpgradeAll,showVisitorPlaceholder=false,readOnly=false,onMessage=()=>{}}){
  const fr=getLanguage()==='fr';
  const panel=document.createElement('div');panel.className='army-panel';panel.dataset.armyCount=String(showVisitorPlaceholder?Math.max(2,armies.length):armies.length);
  const rosters=document.createElement('div');rosters.className='army-rosters';
@@ -27,12 +27,12 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
  if(onInfo)addAction(fr?'Fiche':'Details',onInfo);
  let moreButton=null,moreMenu=null;
  if(!readOnly)tools.append(splitLabel,amountField.element);
- if(foldActions&&actions.length){
+ if(actions.length){
   moreButton=createUIElement('button');moreButton.type='button';moreButton.className='ui-overflow-trigger';moreButton.textContent=fr?'Plus':'More';moreButton.disabled=true;
   tools.append(moreButton);
   moreMenu=createPopupMenu({anchor:moreButton,container:tools,placement:'top-end',label:()=>fr?'Actions sur la troupe':'Troop actions'});
   moreMenu.list.append(...actions.slice().reverse());
- }else tools.append(...actions);
+ }
  dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
  let selection=null,pending=false,pendingTimer=null;const buttons=[],rosterByArmyId=new Map();
  const unlockControls=()=>{

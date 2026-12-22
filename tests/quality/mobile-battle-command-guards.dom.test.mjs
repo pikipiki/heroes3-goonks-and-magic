@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { within } from 'storybook/test'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
@@ -137,4 +138,23 @@ it('does not paint an expired troop preview', () => {
   expect(context.clearRect).toHaveBeenCalledWith(0, 0, 90, 90)
   expect(context.drawImage).not.toHaveBeenCalled()
   expired.remove()
+})
+
+it('cancels a targeted spell from the folded magic action', () => {
+  localeSession.language = 'en'
+  const battle = buildRichBattleState()
+  const { _vcmiMobileCommand: command } = env.runtime
+  sendState({ ...battle, spellTargeting: true, selectedSpell: 'Shield' }, env)
+  command.mockClear()
+  const dock = within(root).getByRole('navigation')
+  within(dock).getByRole('button', { name: 'More actions' }).click()
+  const magic = within(document.body).getByRole('menuitem', {
+    name: 'Magic',
+    hidden: true,
+  })
+  expect(magic.disabled).toBe(false)
+  magic.click()
+  expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
+
+  sendState(battle, env)
 })

@@ -288,13 +288,14 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "0bda65815ab2f2481afd0be0de0872c60793cf448941b3a94c9162485d5a6d7c",
+    "current": "5d2c9a84c9a6c44107124371e6038257a99799cacdbd51749fb3840023debc7a",
     "previous": [
       "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
       "fbfd54a8e95fefa003195748c2a05155a1560fa54b0d8420ff92b2df397b122d",
       "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
       "43d01f4355c9669431179469e64666fdc54f0645b0b9935b5e911a4658affeb6",
-      "f82953461ea565fe0511e800f50fe1be6dac8cd45cfcab1f984ee281a8d63b94"
+      "f82953461ea565fe0511e800f50fe1be6dac8cd45cfcab1f984ee281a8d63b94",
+      "0bda65815ab2f2481afd0be0de0872c60793cf448941b3a94c9162485d5a6d7c"
     ]
   },
   "web/progression.css": {
@@ -393,9 +394,10 @@
     ]
   },
   "work/browser-tests/wog-rogue-ambush-cases.mjs": {
-    "current": "757dd244bef906b3fb59c0fc7cfc673f362f32ef273b73e5a7bc89c6c4600366",
+    "current": "73cf652da2652d9cb11006ece4ad94bef267e0cbb7e4a60cede463116980c353",
     "previous": [
-      "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3"
+      "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3",
+      "757dd244bef906b3fb59c0fc7cfc673f362f32ef273b73e5a7bc89c6c4600366"
     ]
   },
   "work/vcmi-wasm/client/CPlayerInterface.cpp": {
@@ -1101,9 +1103,10 @@
     ]
   },
   "web/army-panel.mjs": {
-    "current": "b2564b08a325b5bb7a3aaff6c640eec307103490af029c7a1362956e6ed75231",
+    "current": "17fa94985674361fee2e386a2e6c736b1c4717b9524993aed71aca37a2c45f9e",
     "previous": [
-      "c0f1830b23ebce57b77740dc45a3e2b5c87714b91e97b342332fec10c4065fa5"
+      "c0f1830b23ebce57b77740dc45a3e2b5c87714b91e97b342332fec10c4065fa5",
+      "b2564b08a325b5bb7a3aaff6c640eec307103490af029c7a1362956e6ed75231"
     ]
   },
   "web/battle-controls.mjs": {

@@ -174,7 +174,7 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
     }
     const cooldown=await save();fs.writeFileSync(path.join(output,'cooldown.vsgm1'),cooldown);encounter.cooldown=snapshot(cooldown,'complete');
     assert.equal(encounter.cooldown.sequence,encounter.completed.sequence);
-    assert.deepEqual(encounter.cooldown.dates,encounter.completed.dates);
+    assert.deepEqual(encounter.cooldown.dates.map(row=>row.day),encounter.completed.dates.map(row=>row.day));
     assert.equal(encounter.cooldown.jobs.length,0);
    }
    break;

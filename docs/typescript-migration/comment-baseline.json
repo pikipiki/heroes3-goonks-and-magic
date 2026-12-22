@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "3256ec5f4b14375366843292987baf104f821a7b",
+  "sourceCommit": "7f5dae82a3eb940501a3a3b9c1bb096fdfca0769",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 1979,
-    "comments": 1466,
-    "commentLines": 1681,
-    "fullCommentOnlyLines": 1655,
+    "files": 2191,
+    "comments": 1464,
+    "commentLines": 1679,
+    "fullCommentOnlyLines": 1653,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1655
+    "narrativeCandidateLines": 1653
   },
   "areas": {
     "docs": {
@@ -29,31 +29,31 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 335,
+      "files": 336,
       "comments": 492,
       "fullCommentOnlyLines": 654,
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 16,
+      "files": 17,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 718,
+      "files": 806,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 169,
-      "comments": 395,
-      "fullCommentOnlyLines": 400,
-      "narrativeCandidateLines": 400
+      "files": 176,
+      "comments": 393,
+      "fullCommentOnlyLines": 398,
+      "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 733,
+      "files": 848,
       "comments": 493,
       "fullCommentOnlyLines": 520,
       "narrativeCandidateLines": 520
@@ -1882,10 +1882,6 @@
       "793a39d8de5cceb84c53feaea531b3adc2d0dcb69b56d654a79af1f6c863fb3c": 1,
       "b249da737c53b921f977a47a059693aff29541d706d3fec854ed99b3bf186fd8": 1,
       "e3e63ba5fcc7c4b699c2bf654f8ba8a7bc77c8fe67b5dd186c4ee409136da825": 1
-    },
-    "web/ui/screen.mjs": {
-      "7ac28f4c56080e5945d6a26fa2724d30d67eadf739862a13c6049d2e400403ad": 1,
-      "5d64eea23c3446857e2551ba703fe77554f3aca9ac520094f68f6d5fb449034c": 1
     },
     "web/ui/scroll-anchor.mjs": {
       "3df213f83c139743ce9def28793ebeaed6b34abc35464a80dbd57d5adda55e2c": 1,

@@ -3046,7 +3046,7 @@
   },
   "tests/quality/army-panel-moves.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 12
+      "count": 10
     }
   },
   "tests/quality/army-panel-refresh.dom.test.mjs": {
@@ -7980,7 +7980,7 @@
       "count": 14
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 4
     },
     "playwright/no-wait-for-selector": {
       "count": 1

@@ -68,7 +68,6 @@ const fixture = `<!doctype html><html class="goonk-mobile">
       ],
       showVisitorPlaceholder: true,
       onBack() {},
-      foldActions: true,
       onTransferAll() {},
       onUpgradeAll: (armyId) => upgrades.show(armyId),
     })

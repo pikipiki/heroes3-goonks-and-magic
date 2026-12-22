@@ -108,26 +108,8 @@ it('opens details and management from the More menu, in French', () => {
   expect(view.onManage).toHaveBeenCalledOnce()
 })
 
-it('puts details and management in the dock without a back action', () => {
-  const view = mountArmy(renderArmyPanel, { foldActions: false })
-  expect(view.panel.querySelector('.ui-overflow-trigger')).toBeNull()
-  const actions = [
-    ...view.panel.querySelectorAll('.army-transfer-tools > button'),
-  ]
-  expect(actions.map((button) => button.textContent)).toEqual([
-    'Manage',
-    'Details',
-  ])
-  expect(actions.every((button) => button.disabled)).toBe(true)
-  view.slot(1, 0).click()
-  actions.forEach((button) => button.click())
-  expect(view.onManage).toHaveBeenCalledExactlyOnceWith(1, 0)
-  expect(view.onInfo).toHaveBeenCalledExactlyOnceWith(1, 0)
-})
-
 it('omits controls with no command handler', () => {
   const view = mountArmy(renderArmyPanel, {
-    foldActions: false,
     onManage: undefined,
     onInfo: undefined,
   })
@@ -140,7 +122,6 @@ it('shows a read-only roster outside the player turn', () => {
   const view = mountArmy(renderArmyPanel, {
     readOnly: true,
     onManage: undefined,
-    foldActions: false,
   })
   expect(view.status()).toBe('Available on your turn')
   expect(view.panel.querySelector('#army-split')).toBeNull()

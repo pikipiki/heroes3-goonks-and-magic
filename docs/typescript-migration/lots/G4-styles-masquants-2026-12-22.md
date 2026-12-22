@@ -23,3 +23,15 @@ Requalifier l’ensemble sur GitHub, avec le témoin `source127`, puis publier. 
 La qualification 51055897021 a échoué sur deux points. Le test du calendrier attendait encore la date courte retirée : il vérifie maintenant la date affichée. Le parcours natif `source127` n’a pas atteint le message de récompense après l’embuscade. Il passait sur `e7886af4` et repart avec cette révision pour distinguer un aléa d’une régression.
 
 La règle d’orchestration du propriétaire figure désormais dans le point d’entrée. Les parcours `compact-battle-controls`, `quick-gestures` et `mobile-navigation-rotation` sont les premiers lots délégués : un fichier chacun, sans source applicative, revue avant et après.
+
+## Reprise du 22 décembre, 15 h
+
+La [qualification 51065409560](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51065409560) a relevé cinq points sur `7f5dae82`.
+
+- Lint : deux exceptions devenues inutiles restaient dans la référence. Elles sont retirées.
+- Couverture de `web/mobile.mjs` : l’annulation d’un sort depuis l’action « Magie » du menu « Plus » n’était plus testée. Un test l’exerce.
+- Couverture de `compare-army-upgrade-quotes.mjs` : sa mesure native ne vaut que pour un fichier inchangé. Le panneau des armées replie désormais toujours ses actions, comme dans le jeu, et l’option `foldActions` disparaît. Le script retrouve son contenu mesuré.
+- `source127` : l’embuscade et la récompense passent cette fois. L’échec vient de la comparaison finale, qui portait aussi sur le numéro d’une chaîne dans la table de la sauvegarde (645 puis 650). Ce numéro dépend des chaînes déjà enregistrées. Le test compare le nombre de dates et leur jour. L’arrêt avant la récompense vu dans la qualification 51055897021 n’est pas expliqué et reste à surveiller.
+- `battle-camera` : la capture de la version en ligne a échoué, avant toute comparaison avec ce lot. La suite est à rejouer.
+
+La première vague déléguée s’est arrêtée pendant les revues préalables, sans génération DeepSeek. Les trois parcours prévus sont repris à la main dans un lot séparé. Deux doublons sont apparus pendant ce travail : le choix du château et les services de ville affichent une croix et un bouton « Retour ». Ils contredisent la règle de navigation et demandent un lot visuel distinct.

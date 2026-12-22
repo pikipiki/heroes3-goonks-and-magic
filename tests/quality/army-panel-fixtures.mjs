@@ -32,7 +32,6 @@ export function mountArmy(renderArmyPanel, options = {}) {
     body,
     armies: armies(),
     portrait: (troop) => `<img alt="${troop.name}">`,
-    foldActions: true,
     ...callbacks,
     ...options,
   })
