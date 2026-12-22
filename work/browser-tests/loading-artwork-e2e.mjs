@@ -4,10 +4,12 @@ import {
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'
+import { screenCases } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const engineScreens = ['menu', 'lobby', 'load', 'campaign', 'dialog']
+const [, readyLobby] = screenCases.find(([name]) => name === 'setup')
 const viewports = {
   portrait: { size: { width: 390, height: 844 }, share: 0.3 },
   landscape: { size: { width: 844, height: 390 }, share: 0.5 },
@@ -22,8 +24,22 @@ async function artworkShare(page) {
   return visible / (data.length / 4)
 }
 
+async function followLaunch(page, show, context, share) {
+  await show({ mode: 'menu', sessionState: 0, windowToken: 1 })
+  await show({ ...readyLobby, sessionState: 3, windowToken: 2 })
+  await page
+    .getByRole('button', { name: 'Commencer l’aventure', exact: true })
+    .tap()
+  await show({ mode: 'menu', sessionState: 5, windowToken: 3 })
+  await expect
+    .poll(() => artworkShare(page), {
+      message: `${context}: artwork after the launch button`,
+    })
+    .toBeGreaterThan(share)
+}
+
 async function followLoading(page, context, share) {
-  const show = await openShell(page, [])
+  const show = await openShell(page, screenCases)
   const scene = page.getByLabel('Scène de jeu tactile', { exact: true })
   const progress = page.getByRole('progressbar', {
     name: 'Chargement de l’aventure…',
@@ -48,6 +64,7 @@ async function followLoading(page, context, share) {
     await expect(scene, message).toBeVisible()
     await show({ mode: 'lobby', sessionState: 0 })
   }
+  await followLaunch(page, show, context, share)
 }
 
 async function verifyOrientation(browser, context, { size, share }) {

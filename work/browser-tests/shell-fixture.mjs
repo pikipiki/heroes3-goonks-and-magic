@@ -21,6 +21,7 @@ const host = (
   Module._vcmiMobileCommand = (...command) => { commands.push(command); write() }
   addEventListener('hashchange', () => {
     const {step, state} = JSON.parse(decodeURIComponent(location.hash.slice(1)))
+    window.goonkNativeWindowToken = state.windowToken
     dispatchEvent(new CustomEvent('goonk-state', {detail: state}))
     focused = []
     commands = []

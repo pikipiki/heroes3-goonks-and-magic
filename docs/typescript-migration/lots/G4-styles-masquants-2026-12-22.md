@@ -186,3 +186,5 @@ Un contrôle bloquant refuse les masquages par opacité, découpe ou déplacemen
 La publication attend maintenant un job parallèle qui rejoue les parcours de cycle de vie et d’accessibilité de l’enveloppe.
 
 Le canvas du jeu reste affiché pendant le chargement d’une partie, même quand le moteur annonce encore le menu.
+
+Vérifié avec le vrai moteur : l’image de chargement est visible dès l’appui sur « Commencer l’aventure ».

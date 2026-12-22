@@ -2,7 +2,11 @@ import { userEvent, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import {
+  installMobileEnv,
+  sendState,
+  setElementSize,
+} from './mobile-fixtures.mjs'
 
 let environment
 const screen = within(document.body)
@@ -114,3 +118,46 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
     sendState({ mode, sessionState: 0 }, environment)
   },
 )
+
+it('draws the loading artwork as soon as the launch button is pressed', async () => {
+  const lobby = {
+    mode: 'lobby',
+    lobbyReady: true,
+    lobbyHumanCount: 1,
+    selectedMap: 'Arrogance',
+    difficulty: 1,
+    selectedFaction: 0,
+    factions: [{ id: 0, key: 'core:castle', name: 'Castle' }],
+    maps: [
+      {
+        index: 0,
+        name: 'Arrogance',
+        width: 72,
+        height: 72,
+        players: 2,
+        castleChoice: true,
+      },
+    ],
+    players: [],
+  }
+  sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+  const scene = screen.getByLabelText('Touch game scene')
+  const { drawImage } = scene.getContext('2d')
+  setElementSize(scene, 390, 844)
+  sendState({ mode: 'menu', sessionState: 0 }, environment)
+  sendState({ ...lobby, sessionState: 3, windowToken: 2 }, environment)
+  expect(scene.isConnected).toBe(false)
+
+  vi.stubGlobal('goonkNativeWindowToken', 3)
+  try {
+    await user.click(screen.getByRole('button', { name: 'Start adventure' }))
+    drawImage.mockClear()
+    sendState({ mode: 'menu', sessionState: 5, windowToken: 2 }, environment)
+    expect(scene.isConnected).toBe(true)
+    expect(drawImage).toHaveBeenCalled()
+    expect(drawImage.mock.calls[0][0]).toBe(environment.canvas)
+  } finally {
+    delete window.goonkNativeWindowToken
+    sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+  }
+})
