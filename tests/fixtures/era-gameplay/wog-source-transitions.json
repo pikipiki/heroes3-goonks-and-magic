@@ -397,8 +397,9 @@
     ]
   },
   "work/browser-tests/wog-options-layout-e2e.mjs": {
-    "current": "e30bc975d8438f0f027b61d396e3797c11dc273aafd5b6c18e5b38fe097bb307",
+    "current": "b00c1a4614d86e7bec037faf85402673a3cfdb40c6dc447468f9dc26c0630f68",
     "previous": [
+      "e30bc975d8438f0f027b61d396e3797c11dc273aafd5b6c18e5b38fe097bb307",
       "44516afa4c0b5cdd3d6140625b9afefa23c0ea26e7e010364b748b686ca47c21"
     ]
   },
