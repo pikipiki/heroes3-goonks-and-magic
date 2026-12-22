@@ -21,9 +21,11 @@ export function heroMovementSummary(state,language='en'){
 
 function paintRosterScroll(list, slots) {
   const max=list.scrollWidth-list.clientWidth;
+  const overflow=list.scrollWidth-list.parentElement.clientWidth;
+  let mounted=false;
   for (const slot of slots) {
     const current=slot.firstElementChild;
-    if (max<2) {
+    if (overflow<2) {
       if (current) {
         const focused=slot.contains(slot.ownerDocument.activeElement);
         disposeMaterialRoot(slot, false);
@@ -39,8 +41,10 @@ function paintRosterScroll(list, slots) {
       const label=escape(slot.dataset.heroScrollLabel);
       const glyph=previous?'‹':'›';
       renderMarkup(slot,`<button class="hero-scroll" data-hero-scroll="${direction}" aria-label="${label}" ${disabled?'disabled':''}>${glyph}</button>`);
+      mounted=true;
     }
   }
+  if (mounted) paintRosterScroll(list, slots);
 }
 
 // One observer for the persistent navigation, rather than one per state update.
@@ -56,6 +60,7 @@ export function watchHeroMovement(nav){
   if (list) paintRosterScroll(list, scrollSlots);
  };
  nav.addEventListener('scroll',paint,true);
+ nav.ownerDocument.addEventListener('load',event=>{if(event.target.matches('link[rel=stylesheet]'))paint();},true);
  const observer=new ResizeObserver(paint);observer.observe(nav);
  return paint;
 }

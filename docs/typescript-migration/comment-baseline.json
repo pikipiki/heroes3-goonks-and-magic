@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "7f5dae82a3eb940501a3a3b9c1bb096fdfca0769",
+  "sourceCommit": "caa7a4357b09b049d03315b30b568fa13b013536",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2191,
-    "comments": 1464,
-    "commentLines": 1679,
-    "fullCommentOnlyLines": 1653,
+    "files": 2201,
+    "comments": 1462,
+    "commentLines": 1677,
+    "fullCommentOnlyLines": 1651,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1653
+    "narrativeCandidateLines": 1651
   },
   "areas": {
     "docs": {
@@ -41,22 +41,22 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 806,
+      "files": 810,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 176,
+      "files": 177,
       "comments": 393,
       "fullCommentOnlyLines": 398,
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 848,
-      "comments": 493,
-      "fullCommentOnlyLines": 520,
-      "narrativeCandidateLines": 520
+      "files": 853,
+      "comments": 491,
+      "fullCommentOnlyLines": 518,
+      "narrativeCandidateLines": 518
     }
   },
   "files": {
@@ -2538,9 +2538,6 @@
       "c60533b21aed9c305e82e4cb76334b509bcf2ea30b7864634d140e43485f9529": 1,
       "c31060e97bdf53881011bdaa5cb796a08bb86f9be0e1014c583d2f49142733b0": 1
     },
-    "work/browser-tests/recruitment-view-e2e.mjs": {
-      "66bc863f17e5af50052be22f8e90d4c7b9a1c81c7ef813454d53204d3aee8ff8": 1
-    },
     "work/browser-tests/registry-save-compatibility-cases.mjs": {
       "4447a8fea132271eb4b6f2824a17c8ca40d6657c3b951e62ce1d483170900958": 1
     },
@@ -2561,9 +2558,6 @@
     },
     "work/browser-tests/server.mjs": {
       "64a29d206661ef1f50b24dc5b2ce2ecab23189bdc1d4a3471550f20d8183af1b": 1
-    },
-    "work/browser-tests/setup-choice-fields-e2e.mjs": {
-      "dbda349afad12bfd180a0a42b9636db6e911c365d1c4bdef5b236517e74f1f2b": 1
     },
     "work/browser-tests/shipyard-native-e2e.mjs": {
       "fbf4be4b0f9eed368da4d246d104e275a153c4996ac4ffd38a66cb83c905c372": 1

@@ -1,0 +1,2290 @@
+{
+  "sources": [
+    "src",
+    "web",
+    "scripts/build-ui.mjs",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "pages": {
+    "gameplay": {
+      "job": "Verify gameplay",
+      "step": "Compare game menu and gameplay screenshots"
+    },
+    "construction": {
+      "job": "Verify town-campaign",
+      "step": "Compare town construction layouts"
+    },
+    "tavern": {
+      "job": "Verify town-campaign",
+      "step": "Compare tavern empty, disabled and rumor layouts"
+    },
+    "market": {
+      "job": "Verify troop-management",
+      "step": "Compare trade and battle results"
+    },
+    "mage-guild": {
+      "job": "Verify town-campaign",
+      "step": "Compare spell library, creature progression and Mithril layouts"
+    },
+    "progression": {
+      "job": "Verify town-campaign",
+      "step": "Compare spell library, creature progression and Mithril layouts"
+    },
+    "mithril-prices": {
+      "job": "Verify town-campaign",
+      "step": "Compare spell library, creature progression and Mithril layouts"
+    },
+    "spellbook-states": {
+      "job": "Verify troop-management",
+      "step": "Compare spellbook availability, artwork and spell reuse"
+    },
+    "campaigns": {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign catalogue and score layouts"
+    },
+    "campaign-dialogs": {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign dialog forms"
+    },
+    "commander-level": {
+      "job": "Verify troop-management",
+      "step": "Compare commander level-up layouts"
+    },
+    "campaign-media": {
+      "job": "Verify town-campaign",
+      "step": "Compare campaign media layouts"
+    },
+    "troop-management": {
+      "job": "Verify troop-management",
+      "step": "Compare troop management layouts"
+    },
+    "hosted-flow": {
+      "job": "Verify hosted",
+      "step": "Compare hosted creation and entry layouts"
+    },
+    "hosted-alerts": {
+      "job": "Verify hosted",
+      "step": "Compare hosted turn alert layouts"
+    },
+    "troop-equipment": {
+      "job": "Verify troop-management",
+      "step": "Compare troop equipment layouts"
+    },
+    "battle-inspection": {
+      "job": "Verify gameplay",
+      "step": "Compare battle inspection layouts"
+    },
+    "battle-camera": {
+      "job": "Verify gameplay",
+      "step": "Compare vertical battle camera layouts"
+    },
+    "battle-results": {
+      "job": "Verify troop-management",
+      "step": "Compare trade and battle results"
+    },
+    "henchman": {
+      "job": "Verify packaged-game",
+      "step": "Compare henchman layouts"
+    },
+    "hero-exchange-split": {
+      "job": "Verify packaged-game",
+      "step": "Compare hero exchange split layouts"
+    },
+    "online-login": {
+      "job": "Verify hosted",
+      "step": "Compare online login layouts"
+    },
+    "army-upgrade-quotes": {
+      "job": "Verify town-campaign",
+      "step": "Compare army upgrade quote layouts"
+    },
+    "session-recovery": {
+      "job": "Verify hosted",
+      "step": "Compare session recovery layouts"
+    },
+    "packaged-game": {
+      "job": "Verify packaged-game",
+      "step": "Verify the packaged game in Chromium and WebKit",
+      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"]
+    }
+  },
+  "witnesses": [
+    {
+      "name": "campaign-bonus",
+      "script": "qualify-campaign-bonus",
+      "sources": [
+        "work/browser-tests/qualify-campaign-bonus-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "tavern-candidate",
+      "script": "qualify-tavern-candidate",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
+    },
+    {
+      "name": "town-recruitment",
+      "script": "qualify-town-recruitment",
+      "sources": [
+        "work/browser-tests/qualify-town-recruitment-action.mjs",
+        "work/browser-tests/qualify-town-recruitment-states.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "sprite-outline",
+      "script": "qualify-sprite-outline"
+    },
+    {
+      "name": "single-loss",
+      "script": "qualify-battle-single-loss",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
+    },
+    {
+      "name": "multiplayer",
+      "script": "mobile-variant-compare",
+      "scope": "multiplayer",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "strategic-battle",
+      "script": "mobile-variant-compare",
+      "scope": "strategic-battle",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "recruit-all",
+      "script": "mobile-variant-compare",
+      "scope": "recruit-all",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "spell-cancel",
+      "script": "spell-cancel-compare",
+      "sources": [
+        "work/browser-tests/battle-inspection-screen-cases.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "lists",
+      "script": "remaining-g2-compare",
+      "argument": "lists",
+      "sources": [
+        "work/browser-tests/remaining-g2-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "menu",
+      "script": "remaining-g2-compare",
+      "argument": "menu",
+      "sources": [
+        "work/browser-tests/remaining-g2-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "storage-route",
+      "script": "qualify-storage-navigation",
+      "sources": [
+        "work/browser-tests/qualify-storage-navigation-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "storage-states",
+      "script": "storage-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "lobby-choices",
+      "script": "lobby-choice-proof-compare",
+      "scope": "choices",
+      "sources": [
+        "work/browser-tests/lobby-choice-proof-fixture.mjs",
+        "work/browser-tests/lobby-choice-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "lobby-options",
+      "script": "lobby-choice-proof-compare",
+      "scope": "options",
+      "sources": [
+        "work/browser-tests/lobby-choice-proof-fixture.mjs",
+        "work/browser-tests/lobby-choice-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "artifact-transfer",
+      "script": "artifact-transfer-compare",
+      "sources": [
+        "work/browser-tests/artifact-transfer-fixture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "rankings-two",
+      "script": "qualify-city-scenes",
+      "argument": "rankings-two",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "mage-open-shelves",
+      "script": "qualify-city-scenes",
+      "argument": "mage-open-shelves",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "calendar-rollover",
+      "script": "qualify-city-scenes",
+      "argument": "calendar-rollover",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "guild-population",
+      "script": "qualify-guild-population",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
+    },
+    {
+      "name": "town-transfer",
+      "script": "qualify-town-transfer",
+      "sources": [
+        "work/browser-tests/qualify-town-transfer-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "commander-states",
+      "script": "qualify-commander-states",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
+    },
+    {
+      "name": "spell-confirmation",
+      "script": "battle-action-proof-compare",
+      "scope": "spell-confirmation",
+      "sources": [
+        "work/browser-tests/battle-action-proof-fixture.mjs",
+        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "action-view",
+      "script": "battle-action-proof-compare",
+      "scope": "action-view",
+      "sources": [
+        "work/browser-tests/battle-action-proof-fixture.mjs",
+        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "town-portrait",
+      "script": "town-portrait-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "recruitment-states",
+      "script": "recruitment-states-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "weekly-roster",
+      "script": "weekly-roster-state-compare",
+      "sources": [
+        "work/browser-tests/adventure-loading-screen-cases.mjs",
+        "work/browser-tests/battle-camera-screen-cases.mjs",
+        "work/browser-tests/battle-inspection-screen-cases.mjs",
+        "work/browser-tests/battle-result-screen-cases.mjs",
+        "work/browser-tests/campaign-media-screen-cases.mjs",
+        "work/browser-tests/campaign-screen-cases.mjs",
+        "work/browser-tests/commander-level-screen-cases.mjs",
+        "work/browser-tests/henchman-screen-cases.mjs",
+        "work/browser-tests/hero-exchange-split-screen-cases.mjs",
+        "work/browser-tests/hosted-flow-screen-cases.mjs",
+        "work/browser-tests/hosted-saved-screen-cases.mjs",
+        "work/browser-tests/mage-guild-screen-cases.mjs",
+        "work/browser-tests/market-screen-cases.mjs",
+        "work/browser-tests/material-screen-cases.mjs",
+        "work/browser-tests/menu-launch-screen-cases.mjs",
+        "work/browser-tests/mithril-price-screen-cases.mjs",
+        "work/browser-tests/online-login-screen-cases.mjs",
+        "work/browser-tests/online-notice-screen-cases.mjs",
+        "work/browser-tests/progression-screen-cases.mjs",
+        "work/browser-tests/screen-identity-cases.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/spellbook-state-screen-cases.mjs",
+        "work/browser-tests/stable-capture.mjs",
+        "work/browser-tests/tavern-screen-cases.mjs",
+        "work/browser-tests/town-construction-screen-cases.mjs",
+        "work/browser-tests/town-service-screen-cases.mjs",
+        "work/browser-tests/troop-equipment-screen-cases.mjs",
+        "work/browser-tests/troop-management-screen-cases.mjs"
+      ]
+    },
+    {
+      "name": "initial-download",
+      "script": "initial-download-compare",
+      "sources": ["work/browser-tests/initial-download-fixture.mjs"]
+    },
+    {
+      "name": "resource-amounts",
+      "script": "native-resource-amounts-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "wog-options",
+      "script": "wog-options-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "scenario-filters",
+      "script": "scenario-filter-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "code-copy",
+      "script": "hosted-code-copy-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "campaign-replies",
+      "script": "campaign-replies-compare",
+      "sources": [
+        "work/browser-tests/campaign-replies-fixture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "cave-demolition",
+      "script": "qualify-cave-demolition",
+      "sources": [
+        "work/browser-tests/attest-cave-demolition.py",
+        "work/browser-tests/qualify-cave-demolition-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "cave-states",
+      "script": "cave-builder-states-compare",
+      "sources": [
+        "work/browser-tests/cave-builder-qualification-states.mjs",
+        "work/browser-tests/settled-capture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "hosted-castles",
+      "script": "hosted-castles-proof-compare",
+      "sources": [
+        "work/browser-tests/hosted-castles-proof-fixture.mjs",
+        "work/browser-tests/hosted-castles-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "material-select",
+      "script": "material-select-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "resource-rows",
+      "script": "resource-rows-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "hosted-alert-ack",
+      "script": "hosted-alert-ack-compare",
+      "sources": [
+        "work/browser-tests/hosted-alert-ack-fixture.mjs",
+        "work/browser-tests/settled-capture.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
+    },
+    {
+      "name": "hosting-entry",
+      "script": "qualify-hosting-mobile",
+      "sources": ["work/browser-tests/fetch-hosting-entry.sh"]
+    },
+    {
+      "name": "companion-banner",
+      "script": "qualify-henchman-banner",
+      "sources": [
+        "game-data",
+        "maps",
+        "mod",
+        "scripts",
+        "work/browser-tests/henchman-banner-transfer.mjs",
+        "work/browser-tests/native-save-completed.mjs",
+        "work/browser-tests/native-ui-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/static-server.mjs",
+        "work/browser-tests/wog-henchmen-native-e2e.mjs",
+        "work/vcmi-wasm"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "entry": "mobile",
+      "variant": "Accueil",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["home"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Multijoueur",
+      "proofs": [
+        {
+          "replay": "multiplayer"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Préparer la partie",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["setup"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Charger une partie",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["load"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Catalogue des campagnes",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["campaigns"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Carte d’aventure",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["map"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Château",
+      "proofs": [
+        {
+          "replay": "town-portrait"
+        },
+        {
+          "replay": "town-transfer"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Combat classique",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["battle"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Combat vertical",
+      "proofs": [
+        {
+          "pages": "battle-camera",
+          "cases": ["battle-camera-switch"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Combat stratégique",
+      "proofs": [
+        {
+          "replay": "strategic-battle"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Choix des cibles",
+      "proofs": [
+        {
+          "replay": "spell-cancel"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Inspection en combat",
+      "proofs": [
+        {
+          "pages": "battle-inspection",
+          "cases": ["battle-inspection-ready"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Recrutement global",
+      "proofs": [
+        {
+          "replay": "recruit-all"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Liste des héros",
+      "proofs": [
+        {
+          "replay": "lists"
+        }
+      ]
+    },
+    {
+      "entry": "mobile",
+      "variant": "Liste des villes",
+      "proofs": [
+        {
+          "replay": "lists"
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Menu",
+      "proofs": [
+        {
+          "replay": "storage-route"
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Paramètres",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["settings"]
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Triche",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["cheats"]
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Audio",
+      "proofs": [
+        {
+          "replay": "menu"
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Stockage",
+      "proofs": [
+        {
+          "replay": "storage-route"
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Aide au stockage",
+      "proofs": [
+        {
+          "replay": "storage-route"
+        }
+      ]
+    },
+    {
+      "entry": "game-menu",
+      "variant": "Confirmation nouvelle partie",
+      "proofs": [
+        {
+          "replay": "menu"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-match-create",
+      "variant": "Créer une partie hébergée",
+      "proofs": [
+        {
+          "pages": "hosted-flow",
+          "cases": ["hosted-create-ready"]
+        }
+      ]
+    },
+    {
+      "entry": "hosted-match-create",
+      "variant": "Catalogue des cartes hébergées",
+      "proofs": [
+        {
+          "pages": "hosted-flow",
+          "cases": [
+            "hosted-create-empty",
+            "hosted-create-loading",
+            "hosted-create-ready"
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "hosted-match-create",
+      "variant": "Choisir les châteaux",
+      "proofs": [
+        {
+          "replay": "hosted-castles"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-match-create",
+      "variant": "Invitations et codes",
+      "proofs": [
+        {
+          "pages": "hosted-flow",
+          "cases": ["hosted-join-invitation", "hosted-recovery-personal-code"]
+        }
+      ]
+    },
+    {
+      "entry": "online-lobby",
+      "variant": "Liste des joueurs",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["online-browser"]
+        }
+      ]
+    },
+    {
+      "entry": "online-lobby",
+      "variant": "Création",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["online-create"]
+        }
+      ]
+    },
+    {
+      "entry": "online-lobby",
+      "variant": "Aperçu",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["online-preview"]
+        }
+      ]
+    },
+    {
+      "entry": "online-lobby",
+      "variant": "Invitation",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["online-invite"]
+        }
+      ]
+    },
+    {
+      "entry": "online-lobby",
+      "variant": "Scénario",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["online-scenario"]
+        }
+      ]
+    },
+    {
+      "entry": "online-login",
+      "variant": "Connexion",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["login"]
+        }
+      ]
+    },
+    {
+      "entry": "online-login",
+      "variant": "Connexion en cours",
+      "proofs": [
+        {
+          "pages": "online-login",
+          "cases": ["login-pending"]
+        }
+      ]
+    },
+    {
+      "entry": "online-login",
+      "variant": "Erreur de connexion",
+      "proofs": [
+        {
+          "pages": "online-login",
+          "cases": ["login-error"]
+        }
+      ]
+    },
+    {
+      "entry": "lobby-choices",
+      "variant": "Cartes",
+      "proofs": [
+        {
+          "replay": "lobby-choices"
+        }
+      ]
+    },
+    {
+      "entry": "lobby-choices",
+      "variant": "Factions",
+      "proofs": [
+        {
+          "replay": "lobby-choices"
+        }
+      ]
+    },
+    {
+      "entry": "lobby-choices",
+      "variant": "Difficulté",
+      "proofs": [
+        {
+          "replay": "lobby-choices"
+        }
+      ]
+    },
+    {
+      "entry": "lobby-choices",
+      "variant": "Options de partie",
+      "proofs": [
+        {
+          "replay": "lobby-choices"
+        }
+      ]
+    },
+    {
+      "entry": "campaign-setup",
+      "variant": "Scénario",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-setup-scenario"]
+        }
+      ]
+    },
+    {
+      "entry": "campaign-setup",
+      "variant": "Bonus",
+      "proofs": [
+        {
+          "replay": "campaign-bonus"
+        }
+      ]
+    },
+    {
+      "entry": "campaign-setup",
+      "variant": "Introduction",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-setup-intro"]
+        }
+      ]
+    },
+    {
+      "entry": "campaign-setup",
+      "variant": "Chargement de campagne",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-setup-loading"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Armée",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hero-army"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Équipement",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hero-worn", "hero-worn-filled"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Sac",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hero-backpack"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Compétences",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hero-skills"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Compagnon",
+      "proofs": [
+        {
+          "pages": "henchman",
+          "cases": ["hero-henchman-banner", "hero-henchman-choose"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-equipment",
+      "variant": "Héros à recruter",
+      "proofs": [
+        {
+          "replay": "tavern-candidate"
+        }
+      ]
+    },
+    {
+      "entry": "hero-exchange",
+      "variant": "Armées",
+      "proofs": [
+        {
+          "pages": "hero-exchange-split",
+          "cases": ["hero-exchange-split-troop-tabs"]
+        }
+      ]
+    },
+    {
+      "entry": "hero-exchange",
+      "variant": "Artefacts",
+      "proofs": [
+        {
+          "replay": "artifact-transfer"
+        }
+      ]
+    },
+    {
+      "entry": "hero-exchange",
+      "variant": "Échange confirmé",
+      "proofs": [
+        {
+          "replay": "artifact-transfer"
+        }
+      ]
+    },
+    {
+      "entry": "creature-presentation",
+      "variant": "Détails de créature",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["creature"]
+        }
+      ]
+    },
+    {
+      "entry": "creature-presentation",
+      "variant": "Recrutement château",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hall", "recruit"]
+        }
+      ]
+    },
+    {
+      "entry": "creature-presentation",
+      "variant": "Recrutement carte",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["recruit-single"]
+        }
+      ]
+    },
+    {
+      "entry": "creature-presentation",
+      "variant": "Évolutions",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["creature-upgrades"]
+        }
+      ]
+    },
+    {
+      "entry": "town-services",
+      "variant": "Machines de guerre",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["blacksmith"]
+        }
+      ]
+    },
+    {
+      "entry": "town-services",
+      "variant": "Guilde des voleurs",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["thieves-profiles", "thieves-radar", "thieves-rankings"]
+        }
+      ]
+    },
+    {
+      "entry": "thieves-guild-view",
+      "variant": "Classements 2 joueurs",
+      "proofs": [
+        {
+          "replay": "rankings-two"
+        }
+      ]
+    },
+    {
+      "entry": "thieves-guild-view",
+      "variant": "Classements 8 joueurs",
+      "proofs": [
+        {
+          "replay": "guild-population"
+        }
+      ]
+    },
+    {
+      "entry": "thieves-guild-view",
+      "variant": "Renseignements 2 joueurs",
+      "proofs": [
+        {
+          "replay": "guild-population"
+        }
+      ]
+    },
+    {
+      "entry": "thieves-guild-view",
+      "variant": "Renseignements 8 joueurs",
+      "proofs": [
+        {
+          "replay": "guild-population"
+        }
+      ]
+    },
+    {
+      "entry": "thieves-guild-view",
+      "variant": "Renseignements inconnus",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["thieves-radar-limited"]
+        }
+      ]
+    },
+    {
+      "entry": "town-building-menu",
+      "variant": "Catalogue des bâtiments",
+      "proofs": [
+        {
+          "pages": "construction",
+          "cases": ["town-construction-list"]
+        }
+      ]
+    },
+    {
+      "entry": "town-building-menu",
+      "variant": "Détail de bâtiment",
+      "proofs": [
+        {
+          "pages": "construction",
+          "cases": ["town-construction-ready", "town-construction-built"]
+        }
+      ]
+    },
+    {
+      "entry": "town-building-menu",
+      "variant": "Construction indisponible",
+      "proofs": [
+        {
+          "pages": "construction",
+          "cases": [
+            "town-construction-prerequisite",
+            "town-construction-unaffordable"
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "army-upgrades",
+      "variant": "Devis",
+      "proofs": [
+        {
+          "pages": "army-upgrade-quotes",
+          "cases": ["ready"]
+        }
+      ]
+    },
+    {
+      "entry": "army-upgrades",
+      "variant": "Confirmation",
+      "proofs": [
+        {
+          "pages": "army-upgrade-quotes",
+          "cases": ["pending"]
+        }
+      ]
+    },
+    {
+      "entry": "army-upgrades",
+      "variant": "Ressources insuffisantes",
+      "proofs": [
+        {
+          "pages": "army-upgrade-quotes",
+          "cases": ["insufficientResources"]
+        }
+      ]
+    },
+    {
+      "entry": "army-upgrades",
+      "variant": "Mauvais château",
+      "proofs": [
+        {
+          "pages": "army-upgrade-quotes",
+          "cases": ["wrongTown"]
+        }
+      ]
+    },
+    {
+      "entry": "army-upgrades",
+      "variant": "Aucune évolution",
+      "proofs": [
+        {
+          "pages": "army-upgrade-quotes",
+          "cases": ["noEvolution"]
+        }
+      ]
+    },
+    {
+      "entry": "army-panel",
+      "variant": "Garnison et héros",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["town-army-visitor"]
+        }
+      ]
+    },
+    {
+      "entry": "army-panel",
+      "variant": "Garnison seule",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["town-army-garrison"]
+        }
+      ]
+    },
+    {
+      "entry": "army-panel",
+      "variant": "Transfert",
+      "proofs": [
+        {
+          "replay": "town-transfer"
+        }
+      ]
+    },
+    {
+      "entry": "army-panel",
+      "variant": "Scinder",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["town-army-split"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-actions",
+      "variant": "Gérer une troupe",
+      "proofs": [
+        {
+          "pages": "troop-management",
+          "cases": ["hero-troop-actions"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-actions",
+      "variant": "Libérer",
+      "proofs": [
+        {
+          "pages": "troop-management",
+          "cases": ["hero-troop-dismiss"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-actions",
+      "variant": "Laisser sur la carte",
+      "proofs": [
+        {
+          "pages": "packaged-game"
+        }
+      ]
+    },
+    {
+      "entry": "troop-deployment",
+      "variant": "Déployer",
+      "proofs": [
+        {
+          "pages": "troop-management",
+          "cases": ["hero-troop-deploy", "hero-troop-deploy-ready"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-deployment",
+      "variant": "Déploiement indisponible",
+      "proofs": [
+        {
+          "pages": "troop-management",
+          "cases": ["hero-troop-no-deployment-tile"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-equipment",
+      "variant": "Troupe",
+      "proofs": [
+        {
+          "pages": "troop-equipment",
+          "cases": ["hero-troop-items-empty"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-equipment",
+      "variant": "Objet",
+      "proofs": [
+        {
+          "pages": "troop-equipment",
+          "cases": ["hero-troop-items-equip", "hero-troop-items-remove"]
+        }
+      ]
+    },
+    {
+      "entry": "troop-equipment",
+      "variant": "Confirmation",
+      "proofs": [
+        {
+          "pages": "packaged-game"
+        }
+      ]
+    },
+    {
+      "entry": "mithril-enhancements",
+      "variant": "Améliorations de mithril",
+      "proofs": [
+        {
+          "pages": "mithril-prices",
+          "cases": ["mithril-prices-closed", "mithril-prices-open"]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Message",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["message"]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Choix de récompense",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["reward"]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Commandeur",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["commander"]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Niveau du commandeur",
+      "proofs": [
+        {
+          "pages": "commander-level",
+          "cases": ["commander-level-skill", "commander-level-tree"]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Formulaire ERM",
+      "proofs": [
+        {
+          "pages": "campaign-dialogs",
+          "cases": [
+            "campaign-dialog-checklist",
+            "campaign-dialog-radio",
+            "campaign-dialog-text"
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "dialog-presentation",
+      "variant": "Meilleurs scores",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-score-defeat", "campaign-score-victory"]
+        }
+      ]
+    },
+    {
+      "entry": "progression-choices",
+      "variant": "Tour",
+      "proofs": [
+        {
+          "pages": "progression",
+          "cases": ["progression-tower"]
+        }
+      ]
+    },
+    {
+      "entry": "progression-choices",
+      "variant": "Choix de famille",
+      "proofs": [
+        {
+          "pages": "progression",
+          "cases": ["progression-family"]
+        }
+      ]
+    },
+    {
+      "entry": "progression-choices",
+      "variant": "Choix de progression",
+      "proofs": [
+        {
+          "pages": "progression",
+          "cases": ["progression-banners"]
+        }
+      ]
+    },
+    {
+      "entry": "commander-tree",
+      "variant": "Toutes les capacités",
+      "proofs": [
+        {
+          "replay": "commander-states"
+        }
+      ]
+    },
+    {
+      "entry": "commander-tree",
+      "variant": "Spécialisation",
+      "proofs": [
+        {
+          "replay": "commander-states"
+        }
+      ]
+    },
+    {
+      "entry": "commander-tree",
+      "variant": "Choix de compétence",
+      "proofs": [
+        {
+          "replay": "commander-states"
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Combat",
+      "proofs": [
+        {
+          "pages": "spellbook-states",
+          "cases": ["spellbook-reuse-confirmed", "spellbook-unavailable"]
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Aventure",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["spellbook-adventure"]
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Lecture seule",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["spellbook-readonly"]
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Sort indisponible",
+      "proofs": [
+        {
+          "pages": "spellbook-states",
+          "cases": ["spellbook-unavailable"]
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Confirmation",
+      "proofs": [
+        {
+          "replay": "spell-confirmation"
+        }
+      ]
+    },
+    {
+      "entry": "spellbook",
+      "variant": "Réutilisation",
+      "proofs": [
+        {
+          "pages": "spellbook-states",
+          "cases": ["spellbook-reuse-confirmed"]
+        }
+      ]
+    },
+    {
+      "entry": "mage-guild",
+      "variant": "Étages",
+      "proofs": [
+        {
+          "replay": "mage-open-shelves"
+        }
+      ]
+    },
+    {
+      "entry": "mage-guild",
+      "variant": "Sorts",
+      "proofs": [
+        {
+          "pages": "mage-guild",
+          "cases": ["mage-guild-missing-icon", "mage-guild-research"]
+        }
+      ]
+    },
+    {
+      "entry": "mage-guild",
+      "variant": "Étage fermé",
+      "proofs": [
+        {
+          "pages": "mage-guild",
+          "cases": ["mage-guild-sealed-level"]
+        }
+      ]
+    },
+    {
+      "entry": "mage-guild",
+      "variant": "Recherche",
+      "proofs": [
+        {
+          "pages": "mage-guild",
+          "cases": ["mage-guild-research"]
+        }
+      ]
+    },
+    {
+      "entry": "marketplace",
+      "variant": "Échange",
+      "proofs": [
+        {
+          "pages": "market",
+          "cases": ["market-confirmed"]
+        }
+      ]
+    },
+    {
+      "entry": "marketplace",
+      "variant": "Ressource insuffisante",
+      "proofs": [
+        {
+          "pages": "market",
+          "cases": ["market-shortage"]
+        }
+      ]
+    },
+    {
+      "entry": "marketplace",
+      "variant": "Échange en cours",
+      "proofs": [
+        {
+          "pages": "market",
+          "cases": ["market-pending"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile-tavern",
+      "variant": "Héros disponibles",
+      "proofs": [
+        {
+          "pages": "tavern",
+          "cases": ["tavern-rumor-open"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile-tavern",
+      "variant": "Taverne vide",
+      "proofs": [
+        {
+          "pages": "tavern",
+          "cases": ["tavern-empty"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile-tavern",
+      "variant": "Recrutement indisponible",
+      "proofs": [
+        {
+          "pages": "tavern",
+          "cases": ["tavern-recruitment-unavailable"]
+        }
+      ]
+    },
+    {
+      "entry": "mobile-tavern",
+      "variant": "Rumeur",
+      "proofs": [
+        {
+          "pages": "tavern",
+          "cases": ["tavern-rumor-open"]
+        }
+      ]
+    },
+    {
+      "entry": "town-portrait",
+      "variant": "Château portrait",
+      "proofs": [
+        {
+          "replay": "town-portrait"
+        }
+      ]
+    },
+    {
+      "entry": "town-portrait",
+      "variant": "Château paysage",
+      "proofs": [
+        {
+          "replay": "town-portrait"
+        }
+      ]
+    },
+    {
+      "entry": "town-portrait",
+      "variant": "Chaque faction",
+      "proofs": [
+        {
+          "replay": "town-portrait"
+        }
+      ]
+    },
+    {
+      "entry": "town-portrait",
+      "variant": "Bâtiment et sous-titre",
+      "proofs": [
+        {
+          "replay": "town-portrait"
+        }
+      ]
+    },
+    {
+      "entry": "town-recruitment",
+      "variant": "Fort classique adapté",
+      "proofs": [
+        {
+          "replay": "town-recruitment"
+        }
+      ]
+    },
+    {
+      "entry": "recruitment-families",
+      "variant": "Familles de créatures",
+      "proofs": [
+        {
+          "replay": "town-recruitment"
+        }
+      ]
+    },
+    {
+      "entry": "recruitment-families",
+      "variant": "Créature disponible",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["hall"]
+        }
+      ]
+    },
+    {
+      "entry": "recruitment-families",
+      "variant": "Créature verrouillée",
+      "proofs": [
+        {
+          "replay": "recruitment-states"
+        }
+      ]
+    },
+    {
+      "entry": "weekly-recruits",
+      "variant": "Recrues hebdomadaires",
+      "proofs": [
+        {
+          "replay": "weekly-roster"
+        }
+      ]
+    },
+    {
+      "entry": "storage-page",
+      "variant": "Stockage autonome",
+      "proofs": [
+        {
+          "replay": "storage-route"
+        }
+      ]
+    },
+    {
+      "entry": "storage-page",
+      "variant": "Aide",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "storage-page",
+      "variant": "Confirmation suppression",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "storage-page",
+      "variant": "Progression",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "storage-page",
+      "variant": "Erreur",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "session-recovery",
+      "variant": "Recherche de sauvegarde",
+      "proofs": [
+        {
+          "pages": "session-recovery",
+          "cases": ["opening", "failed"]
+        }
+      ]
+    },
+    {
+      "entry": "session-recovery",
+      "variant": "Reprise",
+      "proofs": [
+        {
+          "pages": "session-recovery",
+          "cases": ["starting", "ready"]
+        }
+      ]
+    },
+    {
+      "entry": "session-recovery",
+      "variant": "Erreur",
+      "proofs": [
+        {
+          "pages": "session-recovery",
+          "cases": ["failed"]
+        }
+      ]
+    },
+    {
+      "entry": "session-recovery",
+      "variant": "Choisir une autre partie",
+      "proofs": [
+        {
+          "pages": "session-recovery",
+          "cases": ["custom-opening"]
+        }
+      ]
+    },
+    {
+      "entry": "boot-screen",
+      "variant": "Chargement temporaire",
+      "proofs": [
+        {
+          "pages": "packaged-game",
+          "cases": ["engine", "ready"]
+        }
+      ]
+    },
+    {
+      "entry": "boot-screen",
+      "variant": "Progression",
+      "proofs": [
+        {
+          "pages": "packaged-game",
+          "cases": ["download", "install-download"]
+        }
+      ]
+    },
+    {
+      "entry": "boot-screen",
+      "variant": "Erreur",
+      "proofs": [
+        {
+          "pages": "packaged-game",
+          "cases": ["failure", "install-catalogue-error"]
+        }
+      ]
+    },
+    {
+      "entry": "loading",
+      "variant": "Chargement des fichiers",
+      "proofs": [
+        {
+          "replay": "initial-download"
+        }
+      ]
+    },
+    {
+      "entry": "loading",
+      "variant": "Chargement interrompu",
+      "proofs": [
+        {
+          "replay": "initial-download"
+        }
+      ]
+    },
+    {
+      "entry": "campaign-media",
+      "variant": "Illustration",
+      "proofs": [
+        {
+          "pages": "campaign-media",
+          "cases": ["campaign-media-bitmap", "campaign-media-intro"]
+        }
+      ]
+    },
+    {
+      "entry": "campaign-media",
+      "variant": "Vidéo de campagne",
+      "proofs": [
+        {
+          "pages": "campaign-media",
+          "cases": ["campaign-media-movie"]
+        }
+      ]
+    },
+    {
+      "entry": "game-calendar",
+      "variant": "Ressources",
+      "proofs": [
+        {
+          "replay": "resource-amounts"
+        }
+      ]
+    },
+    {
+      "entry": "game-calendar",
+      "variant": "Recrues",
+      "proofs": [
+        {
+          "replay": "weekly-roster"
+        }
+      ]
+    },
+    {
+      "entry": "game-calendar",
+      "variant": "Date",
+      "proofs": [
+        {
+          "replay": "calendar-rollover"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-turn-notifications",
+      "variant": "Notification de tour",
+      "proofs": [
+        {
+          "pages": "hosted-alerts",
+          "cases": ["hosted-alerts-enabled", "hosted-alerts-permission-denied"]
+        }
+      ]
+    },
+    {
+      "entry": "hosted-turn-notifications",
+      "variant": "Partie hébergée",
+      "proofs": [
+        {
+          "replay": "hosted-alert-ack"
+        }
+      ]
+    },
+    {
+      "entry": "wog-options",
+      "variant": "Options WoG",
+      "proofs": [
+        {
+          "replay": "wog-options"
+        }
+      ]
+    },
+    {
+      "entry": "lobby-options",
+      "variant": "Options de nouvelle carte",
+      "proofs": [
+        {
+          "replay": "lobby-options"
+        }
+      ]
+    },
+    {
+      "entry": "scenario-filters",
+      "variant": "Filtres de cartes",
+      "proofs": [
+        {
+          "replay": "scenario-filters"
+        }
+      ]
+    },
+    {
+      "entry": "scenario-filters",
+      "variant": "Aucun résultat",
+      "proofs": [
+        {
+          "replay": "scenario-filters"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-castles",
+      "variant": "Choix de château hébergé",
+      "proofs": [
+        {
+          "replay": "hosted-castles"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-code-copy",
+      "variant": "Copier un code",
+      "proofs": [
+        {
+          "replay": "code-copy"
+        }
+      ]
+    },
+    {
+      "entry": "hosted-code-copy",
+      "variant": "Copie impossible",
+      "proofs": [
+        {
+          "replay": "code-copy"
+        }
+      ]
+    },
+    {
+      "entry": "material-select",
+      "variant": "Fermé",
+      "proofs": [
+        {
+          "replay": "material-select"
+        }
+      ]
+    },
+    {
+      "entry": "material-select",
+      "variant": "Ouvert",
+      "proofs": [
+        {
+          "replay": "material-select"
+        }
+      ]
+    },
+    {
+      "entry": "material-select",
+      "variant": "Désactivé",
+      "proofs": [
+        {
+          "replay": "material-select"
+        }
+      ]
+    },
+    {
+      "entry": "material-select",
+      "variant": "Clavier",
+      "proofs": [
+        {
+          "replay": "material-select"
+        }
+      ]
+    },
+    {
+      "entry": "campaign-dialog-form",
+      "variant": "Choix",
+      "proofs": [
+        {
+          "pages": "campaign-dialogs",
+          "cases": ["campaign-dialog-checklist", "campaign-dialog-radio"]
+        }
+      ]
+    },
+    {
+      "entry": "campaign-dialog-form",
+      "variant": "Champ texte",
+      "proofs": [
+        {
+          "pages": "campaign-dialogs",
+          "cases": ["campaign-dialog-text"]
+        }
+      ]
+    },
+    {
+      "entry": "campaign-dialog-form",
+      "variant": "Champ nombre",
+      "proofs": [
+        {
+          "replay": "campaign-replies"
+        }
+      ]
+    },
+    {
+      "entry": "campaign-dialog-form",
+      "variant": "Illustration",
+      "proofs": [
+        {
+          "pages": "campaign-media",
+          "cases": ["campaign-media-bitmap"]
+        }
+      ]
+    },
+    {
+      "entry": "battle-dual-view",
+      "variant": "Vue stratégique",
+      "proofs": [
+        {
+          "replay": "strategic-battle"
+        }
+      ]
+    },
+    {
+      "entry": "battle-dual-view",
+      "variant": "Vue de l’action",
+      "proofs": [
+        {
+          "replay": "action-view"
+        }
+      ]
+    },
+    {
+      "entry": "battle-controls",
+      "variant": "Interactions tactiles de combat",
+      "proofs": [
+        {
+          "pages": "packaged-game"
+        },
+        {
+          "replay": "spell-cancel"
+        }
+      ]
+    },
+    {
+      "entry": "battle-vertical",
+      "variant": "Rendu du champ de bataille",
+      "proofs": [
+        {
+          "pages": "battle-camera",
+          "cases": ["battle-camera-switch"]
+        }
+      ]
+    },
+    {
+      "entry": "image-outline",
+      "variant": "Contours des sprites",
+      "proofs": [
+        {
+          "replay": "sprite-outline"
+        }
+      ]
+    },
+    {
+      "entry": "resources",
+      "variant": "Affichage des ressources",
+      "proofs": [
+        {
+          "replay": "resource-rows"
+        }
+      ]
+    },
+    {
+      "entry": "henchman-sheet",
+      "variant": "Compagnon",
+      "proofs": [
+        {
+          "pages": "henchman",
+          "cases": ["hero-henchman-choose", "hero-henchman-resurrect"]
+        }
+      ]
+    },
+    {
+      "entry": "henchman-sheet",
+      "variant": "Équipement du compagnon",
+      "proofs": [
+        {
+          "replay": "companion-banner"
+        }
+      ]
+    },
+    {
+      "entry": "battle-inspection",
+      "variant": "Détails en combat",
+      "proofs": [
+        {
+          "pages": "battle-inspection",
+          "cases": [
+            "battle-inspection-ready",
+            "battle-inspection-illegal-spell-target",
+            "battle-inspection-wall-target"
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "high-score-presentation",
+      "variant": "Victoire",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-score-victory"]
+        }
+      ]
+    },
+    {
+      "entry": "high-score-presentation",
+      "variant": "Défaite",
+      "proofs": [
+        {
+          "pages": "campaigns",
+          "cases": ["campaign-score-defeat"]
+        }
+      ]
+    },
+    {
+      "entry": "high-score-presentation",
+      "variant": "Enregistrer le score",
+      "proofs": [
+        {
+          "replay": "campaign-replies"
+        }
+      ]
+    },
+    {
+      "entry": "scenario-details",
+      "variant": "Détails de carte",
+      "proofs": [
+        {
+          "replay": "lobby-choices"
+        }
+      ]
+    },
+    {
+      "entry": "recruitment-summary",
+      "variant": "Coût et quantité",
+      "proofs": [
+        {
+          "replay": "town-recruitment"
+        }
+      ]
+    },
+    {
+      "entry": "hosting-index",
+      "variant": "Petit écran portrait",
+      "proofs": [
+        {
+          "replay": "hosting-entry"
+        }
+      ]
+    },
+    {
+      "entry": "hosting-index",
+      "variant": "Petit écran paysage",
+      "proofs": [
+        {
+          "replay": "hosting-entry"
+        }
+      ]
+    },
+    {
+      "entry": "storage",
+      "variant": "Petit écran portrait",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "storage",
+      "variant": "Petit écran paysage",
+      "proofs": [
+        {
+          "replay": "storage-states"
+        }
+      ]
+    },
+    {
+      "entry": "battle-result",
+      "variant": "Victoire de combat",
+      "proofs": [
+        {
+          "pages": "gameplay",
+          "cases": ["battle-result"]
+        }
+      ]
+    },
+    {
+      "entry": "battle-result",
+      "variant": "Défaite de combat",
+      "proofs": [
+        {
+          "pages": "battle-results",
+          "cases": ["battle-result-defeat"]
+        }
+      ]
+    },
+    {
+      "entry": "battle-result",
+      "variant": "Une seule perte",
+      "proofs": [
+        {
+          "replay": "single-loss"
+        }
+      ]
+    },
+    {
+      "entry": "battle-result",
+      "variant": "Aucune perte",
+      "proofs": [
+        {
+          "pages": "battle-results",
+          "cases": ["battle-result-no-losses"]
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Démolition",
+      "proofs": [
+        {
+          "replay": "cave-demolition"
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Évacuation des occupants",
+      "proofs": [
+        {
+          "replay": "cave-states"
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Combat contre les occupants",
+      "proofs": [
+        {
+          "replay": "cave-states"
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Reconstruction",
+      "proofs": [
+        {
+          "replay": "cave-states"
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Recrutement des fantômes",
+      "proofs": [
+        {
+          "replay": "cave-states"
+        }
+      ]
+    },
+    {
+      "entry": "cave-builder",
+      "variant": "Récupération du Graal",
+      "proofs": [
+        {
+          "replay": "cave-states"
+        }
+      ]
+    }
+  ]
+}
