@@ -57,7 +57,18 @@ async function openSettings(page) {
   return menu
 }
 
-export async function exerciseMenu(page, boundary, capture) {
+async function captureAtAudioEnd(page,capture) {
+  const notifications = page.getByRole('switch',{name:/notifications/i})
+  await notifications.scrollIntoViewIfNeeded()
+  const anchor = await notifications.boundingBox()
+  assert.ok(anchor)
+  await page.mouse.move(anchor.x + anchor.width / 2, anchor.y + anchor.height / 2)
+  await page.mouse.wheel(0,10000)
+  await expect(notifications).toBeInViewport()
+  return capture()
+}
+
+export async function exerciseMenu(page, boundary, capture, {menuState}) {
   await openSettings(page)
   const sound = page.getByRole('switch',{name:/^(Son|Sound)$/})
   await sound.scrollIntoViewIfNeeded()
@@ -65,12 +76,17 @@ export async function exerciseMenu(page, boundary, capture) {
   await sound.tap()
   await expect(sound).toHaveAttribute('aria-checked','false')
   await expect(sound).toBeEnabled()
-  const muted = await capture()
+  if (menuState==='muted') {
+    assert.deepEqual(native(boundary,28).filter(([, ,preview]) => preview===0).map(([,value]) => value),[1])
+    return { muted:await captureAtAudioEnd(page,capture) }
+  }
+  const muted = menuState ? null : await capture()
   await sound.tap()
   await expect(sound).toHaveAttribute('aria-checked','true')
   await expect(sound).toBeEnabled()
   const toggles = native(boundary,28).filter(([, ,preview]) => preview===0).map(([,value]) => value)
   assert.deepEqual(toggles,[1,0])
+  if (menuState==='unmuted') return { unmuted:await captureAtAudioEnd(page,capture) }
   const audible = await capture()
   await button(page,/^(Fermer(?: le menu)?|Close(?: menu)?)$/).tap()
   const menuToggle = button(page,/^(Menu du jeu|Game menu)$/)

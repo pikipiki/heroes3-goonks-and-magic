@@ -11,6 +11,8 @@ import { exerciseLists, exerciseMenu } from './remaining-g2-actions.mjs'
 const [workspace, reference, output, theme] = process.argv.slice(2)
 const origin = 'http://localhost'
 const focusedLists = process.env.FOCUSED_LISTS === '1'
+const focusedMenu = process.env.FOCUSED_MENU === '1'
+const menuTargets = new Map([['fr-320','muted'],['en-320','unmuted'],['en-1180','muted']])
 assert.ok(!focusedLists || theme === 'lists')
 const modes = { lists: exerciseLists, menu: exerciseMenu }
 assert.ok(theme in modes)
@@ -114,7 +116,7 @@ async function sample(page, source, locale) {
   })
   try {
     await page.goto(origin + '/coverage?mobile=1')
-    const images = await modes[theme](page, boundary, () => capture(page), { focusedLists })
+    const images = await modes[theme](page, boundary, () => capture(page), { focusedLists, menuState:focusedMenu ? menuTargets.get(`${locale}-${page.viewportSize().width}`) : undefined })
     assert.deepEqual(errors, [])
     assert.deepEqual(navigations, [origin + '/coverage?mobile=1'])
     return images
@@ -125,10 +127,11 @@ async function sample(page, source, locale) {
 }
 
 const rows = []
-for (const driver of focusedLists ? [chromium] : [chromium, webkit]) {
+for (const driver of focusedLists ? [chromium] : focusedMenu ? [webkit] : [chromium, webkit]) {
   const browser = await launchForCapture(driver)
   try {
     for (const locale of focusedLists ? ['fr'] : ['fr','en']) for (const viewport of focusedLists ? viewports.slice(-1) : viewports) {
+      if (focusedMenu && !menuTargets.has(`${locale}-${viewport.width}`)) continue
       const images = []
       for (const source of [reference, workspace]) {
         const page = await browser.newPage({ viewport, hasTouch:true, reducedMotion:'reduce', serviceWorkers:'block' })
@@ -149,5 +152,5 @@ for (const driver of focusedLists ? [chromium] : [chromium, webkit]) {
   } finally { await browser.close() }
 }
 await writeFile(join(output,'comparison.json'),JSON.stringify(rows,null,2))
-assert.equal(rows.length,focusedLists ? 2 : 64)
+assert.equal(rows.length,focusedLists ? 2 : focusedMenu ? 3 : 64)
 assert.ok(rows.every(row => row.changedPixels===0))

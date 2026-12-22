@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [lists]
+        scope: [menu]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
@@ -30,7 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CASE_SCOPE: ${{ matrix.scope }}
-          FOCUSED_LISTS: 1
+          FOCUSED_MENU: 1
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/remaining-g2-proof"
