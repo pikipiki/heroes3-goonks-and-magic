@@ -10,6 +10,7 @@ import { runScreenCapture } from '../../work/browser-tests/screen-capture-proces
 import { isDeclaredVisualChange } from './visual-changes.mjs'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
+import { captureUnits } from './visual/matrix-plan.mjs'
 import { reportMatrixComparison } from './visual/matrix-report.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -98,12 +99,16 @@ if (suite === 'gameplay')
 const engines = ['chromium', 'webkit']
 const languages = ['fr', 'en']
 
+const units = captureUnits(formats, process.env.GOONK_VISUAL_SHARD)
+const unitLabel = ({ format, width, language }) =>
+  `${format}-${width}-${language}`
+const unitLabels = new Set(units.map(unitLabel))
+
 async function captureScreens(source, destination, captureSource, only) {
   await mkdir(destination, { recursive: false })
-  for (const [format, { screens: allScreens, widths }] of Object.entries(
-    formats,
-  )) {
-    const screens = allScreens.filter((screen) => !only || only.has(screen))
+  for (const unit of units) {
+    const { format, width, language } = unit
+    const screens = unit.screens.filter((screen) => !only || only.has(screen))
     const recoveryScreens = screens.filter((screen) =>
       screen.startsWith('hosted-recovery-'),
     )
@@ -120,50 +125,49 @@ async function captureScreens(source, destination, captureSource, only) {
       ...isolatedScreens.map((screen) => [screen]),
       recoveryScreens,
     ].filter((group) => group.length)
-    for (const width of widths) {
-      for (const language of languages) {
-        for (const screenGroup of groups) {
-          const suffix =
-            screenGroup === standardScreens ? '' : `-${screenGroup[0]}`
-          const label = `${format}-${width}-${language}${suffix}`
-          console.log(`Capturing ${label} in ${destination}`)
-          runScreenCapture(runner, {
-            cwd: source,
-            destination,
-            label,
-            env: {
-              ...process.env,
-              UI_CASES: screenGroup.join(','),
-              UI_FORMAT: format,
-              UI_STABLE_MENU_CAPTURE: '1',
-              UI_CAPTURE_ALL: '1',
-              UI_CAPTURE_DIR: destination,
-              UI_REPORT_PREFIX: join(destination, label),
-              UI_COMPARE_BASELINE: '0',
-              UI_MATRIX_CAPTURE_SOURCE: captureSource,
-              UI_ENGINE: '',
-              UI_LANGUAGE: language,
-              UI_SIZE: String(width),
-              ...(captureSource === 'candidate'
-                ? { UI_DEPENDENCY_DIR: destination }
-                : {}),
-            },
-          })
-        }
-      }
+    for (const screenGroup of groups) {
+      const suffix = screenGroup === standardScreens ? '' : `-${screenGroup[0]}`
+      const label = `${unitLabel(unit)}${suffix}`
+      console.log(`Capturing ${label} in ${destination}`)
+      runScreenCapture(runner, {
+        cwd: source,
+        destination,
+        label,
+        env: {
+          ...process.env,
+          UI_CASES: screenGroup.join(','),
+          UI_FORMAT: format,
+          UI_STABLE_MENU_CAPTURE: '1',
+          UI_CAPTURE_ALL: '1',
+          UI_CAPTURE_DIR: destination,
+          UI_REPORT_PREFIX: join(destination, label),
+          UI_COMPARE_BASELINE: '0',
+          UI_MATRIX_CAPTURE_SOURCE: captureSource,
+          UI_ENGINE: '',
+          UI_LANGUAGE: language,
+          UI_SIZE: String(width),
+          ...(captureSource === 'candidate'
+            ? { UI_DEPENDENCY_DIR: destination }
+            : {}),
+        },
+      })
     }
   }
 }
 
 function expectedImages() {
   return engines.flatMap((engine) =>
-    Object.values(formats).flatMap(({ screens, widths }) =>
+    Object.entries(formats).flatMap(([format, { screens, widths }]) =>
       screens.flatMap((screen) =>
         languages.flatMap((language) =>
-          widths.map(
-            (width) =>
-              `matrix-after-${engine}-${screen}-${language}-${width}.png`,
-          ),
+          widths
+            .filter((width) =>
+              unitLabels.has(unitLabel({ format, width, language })),
+            )
+            .map(
+              (width) =>
+                `matrix-after-${engine}-${screen}-${language}-${width}.png`,
+            ),
         ),
       ),
     ),

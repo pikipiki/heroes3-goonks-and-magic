@@ -13,10 +13,15 @@ import {
 import {
   engines,
   languages,
+  pagesComparisons,
   screenInventory,
   suiteFormats,
 } from './matrix-plan.mjs'
-import { caseModuleSuites, toolingIndex } from './tooling-graph.mjs'
+import {
+  caseModuleSuites,
+  classifyTooling,
+  toolingIndex,
+} from './tooling-graph.mjs'
 import { fileChanges } from './workspace.mjs'
 
 export const baselineShaFile = 'baseline-sha.txt'
@@ -57,9 +62,7 @@ function baselineMap(suite, baselineDir) {
   return map
 }
 
-export async function screensToCapture(root, suite, baselineDir, log) {
-  if (process.env.GOONK_VISUAL_IMPACT === '0') return null
-  if (!baselineDir) return null
+function baselineCommit(root, baselineDir, log) {
   const shaFile = join(baselineDir, baselineShaFile)
   if (!existsSync(shaFile)) {
     log('Impact analysis off: the reused screenshots carry no commit.')
@@ -70,17 +73,70 @@ export async function screensToCapture(root, suite, baselineDir, log) {
     log(`Impact analysis off: commit ${baselineSha} is unavailable.`)
     return null
   }
-  const map = baselineMap(suite, baselineDir)
+  return baselineSha
+}
+
+async function captureTooling(root) {
   const caseSuites = await caseModuleSuites(root, {
     gameplay: screenCases,
     ...supplementalScreenSuites,
   })
+  return toolingIndex(root, caseSuites)
+}
+
+export async function referenceIsReusable(root, suite, baselineDir, log) {
+  const baselineSha = baselineCommit(root, baselineDir, log)
+  if (!baselineSha) return false
+  const tooling = await captureTooling(root)
+  const requested = new Set(
+    [...baselineMap(suite, baselineDir).screens.values()].flatMap(
+      ({ files }) => [...files],
+    ),
+  )
+  const reasons = fileChanges(root, baselineSha, 'HEAD').flatMap(
+    ({ path, before }) => {
+      if (/^(?:web|src)\//.test(path))
+        return before === null && requested.has(path)
+          ? [`file missing from the reused screenshots: ${path}`]
+          : []
+      const impact = classifyTooling(path, tooling)
+      return impact === 'full' || impact.includes(suite)
+        ? [`capture tool changed: ${path}`]
+        : []
+    },
+  )
+  if (reasons.length) log(`Reference captured again: ${reasons.join('; ')}`)
+  return !reasons.length
+}
+
+export async function outdatedReferences(
+  root,
+  { workflow, artifact, baselineDir },
+  log,
+) {
+  const outdated = []
+  for (const [suite, comparison] of pagesComparisons(workflow)) {
+    const directory = join(baselineDir, comparison.folder, 'actual')
+    if (comparison.artifact !== artifact || !existsSync(directory)) continue
+    if (!(await referenceIsReusable(root, suite, directory, log)))
+      outdated.push(directory)
+  }
+  return outdated
+}
+
+export async function screensToCapture(root, suite, baselineDir, log) {
+  if (process.env.GOONK_VISUAL_IMPACT === '0') return null
+  if (!baselineDir) return null
+  const baselineSha = baselineCommit(root, baselineDir, log)
+  if (!baselineSha) return null
+  const map = baselineMap(suite, baselineDir)
+  const tooling = await captureTooling(root)
   const inventory = { [suite]: screenInventory()[suite] }
   const impact = analyzeImpact({
     map,
     changes: fileChanges(root, baselineSha, 'HEAD'),
     inventory,
-    tooling: toolingIndex(root, caseSuites),
+    tooling,
   })
   if (impact.full) {
     log(`Every screen is captured: ${impact.fullReasons.join('; ')}`)

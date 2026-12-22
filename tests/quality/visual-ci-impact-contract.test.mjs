@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -17,7 +17,8 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
   screenCases: [],
   supplementalScreenSuites: {},
 }))
-vi.mock('./visual/matrix-plan.mjs', () => ({
+vi.mock('./visual/matrix-plan.mjs', async (importOriginal) => ({
+  pagesComparisons: (await importOriginal()).pagesComparisons,
   engines: ['chromium', 'webkit'],
   languages: ['fr', 'en'],
   screenInventory: () => ({ demo: ['alpha', 'beta', 'gamma'] }),
@@ -26,7 +27,12 @@ vi.mock('./visual/matrix-plan.mjs', () => ({
   }),
 }))
 
-import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
+import {
+  baselineShaFile,
+  outdatedReferences,
+  referenceIsReusable,
+  screensToCapture,
+} from './visual/ci-impact.mjs'
 
 const gitOptions = [
   '-c',
@@ -170,4 +176,98 @@ it('requires a complete capture when generic capture tooling changed since an ex
   expect(log).toHaveBeenCalledWith(
     'Every screen is captured: outil de capture : tests/quality/visual/matrix-plan.mjs',
   )
+})
+
+it('reuses the deployed screenshots only while the capture tools are unchanged', async () => {
+  const log = vi.fn()
+  expect(await referenceIsReusable(shallow, 'demo', baseline, log)).toBe(true)
+  expect(log).not.toHaveBeenCalled()
+  expect(await referenceIsReusable(source, 'demo', baseline, log)).toBe(false)
+  expect(log).toHaveBeenLastCalledWith(
+    'Reference captured again: capture tool changed: tests/quality/visual/matrix-plan.mjs',
+  )
+  write(join(missing, baselineShaFile), 'invalid\n')
+  expect(await referenceIsReusable(source, 'demo', missing, log)).toBe(false)
+  expect(log).toHaveBeenLastCalledWith(
+    'Impact analysis off: commit invalid is unavailable.',
+  )
+})
+it.each([
+  ['package.json', '{"devDependencies":{"playwright-core":"2.0.0"}}'],
+  ['pnpm-lock.yaml', 'playwright-core@2.0.0'],
+  ['tests/quality/pnpm-lock.yaml', 'playwright@2.0.0'],
+  ['work/browser-tests/fixture.json', '{}'],
+])(
+  'captures the reference again when %s changes the browser or its inputs',
+  async (path, content) => {
+    const clone = join(directory, path.replaceAll('/', '-'))
+    git(directory, 'clone', '-q', pathToFileURL(source).href, clone)
+    git(clone, 'checkout', '-q', 'HEAD~1')
+    write(join(clone, path), content)
+    commit(clone, 'browser change')
+    const log = vi.fn()
+    expect(await referenceIsReusable(clone, 'demo', baseline, log)).toBe(false)
+    expect(log).toHaveBeenLastCalledWith(
+      `Reference captured again: capture tool changed: ${path}`,
+    )
+  },
+)
+it('captures the reference again when a file its screens asked for in vain now exists', async () => {
+  const clone = join(directory, 'added-file')
+  git(directory, 'clone', '-q', pathToFileURL(source).href, clone)
+  git(clone, 'checkout', '-q', 'HEAD~1')
+  write(join(clone, 'web/unrelated.mjs'), 'export const other = 1\n')
+  const translation = 'mod/tum-era/content/translation/fixture.json'
+  write(join(clone, translation), '{}')
+  write(join(clone, 'README.md'), 'Fixture')
+  commit(clone, 'unrelated files')
+  const requested = join(directory, 'requested')
+  write(join(requested, baselineShaFile), `${first}\n`)
+  for (const engine of ['chromium', 'webkit'])
+    for (const lang of ['fr', 'en'])
+      write(
+        join(requested, `deps-matrix-after-${engine}-alpha-${lang}-320.json`),
+        JSON.stringify({ files: ['web/late.png'], tokens: [] }),
+      )
+  const log = vi.fn()
+  expect(await referenceIsReusable(clone, 'demo', requested, log)).toBe(true)
+  expect(
+    await referenceIsReusable(clone, 'mithril-prices', requested, log),
+  ).toBe(false)
+  expect(log).toHaveBeenLastCalledWith(
+    `Reference captured again: capture tool changed: ${translation}`,
+  )
+  write(join(clone, 'web/late.png'), 'late')
+  commit(clone, 'late file')
+  expect(await referenceIsReusable(clone, 'demo', requested, log)).toBe(false)
+  expect(log).toHaveBeenLastCalledWith(
+    'Reference captured again: file missing from the reused screenshots: web/late.png',
+  )
+})
+it('names the comparisons of a Pages suite whose deployed screenshots are outdated', async () => {
+  const comparison = (owner, folder) =>
+    `
+      - name: Compare ${folder}
+        if: matrix.suite == '${owner}'
+        run: node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/${folder}" demo`
+  const root = join(directory, 'deployed')
+  const actual = join(root, 'goonk-demo', 'actual')
+  mkdirSync(join(root, 'goonk-demo'), { recursive: true })
+  cpSync(baseline, actual, { recursive: true })
+  const log = vi.fn()
+  const inspect = (checkout, owner, folder = 'goonk-demo') =>
+    outdatedReferences(
+      checkout,
+      {
+        workflow: comparison(owner, folder),
+        artifact: 'visual-baseline-hosted',
+        baselineDir: root,
+      },
+      log,
+    )
+
+  expect(await inspect(shallow, 'hosted')).toEqual([])
+  expect(await inspect(source, 'hosted')).toEqual([actual])
+  expect(await inspect(source, 'gameplay')).toEqual([])
+  expect(await inspect(source, 'hosted', 'goonk-absent')).toEqual([])
 })

@@ -244,3 +244,7 @@ Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et ag
 Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).
 
 La publication 51169647291 a cinq contrôles verts sur six. L’essai de la taverne cherchait le bouton « Plus », alors que « Fiche » s’affiche maintenant seule. L’essai de transfert appuyait sur « Tout vers » avant que le panneau affiche la fin du déplacement, et l’appui était ignoré. Les deux essais suivent l’écran affiché. Reste : suivre la nouvelle publication, puis qualifier les lots réunis.
+
+## Qualification raccourcie, 22 décembre
+
+`gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite et les paquets des navigateurs sont partagés. Un vrai écart de couleur fait toujours échouer la comparaison. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md). Pages partage maintenant ces paquets et la même règle de réutilisation des captures ; la capture instable de `commander-tree` est corrigée. La qualification capture tous les écrans et refuse un paquet altéré. Une contre-épreuve sur GitHub le confirme pour le paquet. L’essai complet de Pages donne les mêmes résultats que `main` : « tavern army details » et « town army transfer » (WebKit) échouaient des deux côtés ; `main` les a corrigés depuis (`45b1ef05`).
