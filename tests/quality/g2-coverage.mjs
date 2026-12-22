@@ -75,13 +75,11 @@ function judgeDeclaredChange(control, run, runs, { reviews, readRecord }) {
   const review = findReview(reviews, control.suite, run.sha)
   const declares = (other) =>
     readRecord(other, control.job)?.declared.includes(control.suite)
-  if (declares(run)) {
-    if (!review)
-      return { status: 'review', conclusion: 'declared visual change' }
-    return review.decision === 'accepted'
-      ? { status: 'proven', reviewed: true }
-      : { status: 'missing', conclusion: 'rejected by review' }
-  }
+  const declared = declares(run)
+  if (declared && !review)
+    return { status: 'review', conclusion: 'declared visual change' }
+  if (declared && review.decision === 'rejected')
+    return { status: 'missing', conclusion: 'rejected by review' }
   const unread = runs.find(
     (other) =>
       other.id < run.id &&
@@ -97,7 +95,7 @@ function judgeDeclaredChange(control, run, runs, { reviews, readRecord }) {
         sha: unread.sha,
         conclusion: 'earlier declared visual change',
       }
-    : { status: 'proven' }
+    : { status: 'proven', reviewed: declared }
 }
 
 function pagesRefusal(record, run) {

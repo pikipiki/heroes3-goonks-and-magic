@@ -75,6 +75,10 @@ describe('G2 declared visual changes', () => {
       sha: older,
       conclusion: 'earlier declared visual change',
     })
+    const latest = [pagesRun(6, published, 'success', 'menus'), ...runs]
+    expect(
+      observeControl(control, latest, { ...context, reviews: [accepted] }),
+    ).toMatchObject({ status: 'review', run: 3 })
     const reviews = [{ ...accepted, revision: older }]
     expect(
       observeControl(control, runs, { ...context, reviews }),
