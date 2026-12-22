@@ -3,6 +3,8 @@ import { initial } from './lobby-choice-proof-fixture.mjs'
 
 const labels = {
   en: {
+    open: 'New adventure',
+    opening: 'Opening game options…',
     start: 'Start adventure',
     castle: /Starting faction Castle Choose castle/,
     tower: /Starting faction Tower Choose castle/,
@@ -27,6 +29,8 @@ const labels = {
     end: 'End turn',
   },
   fr: {
+    open: 'Nouvelle aventure',
+    opening: 'Ouverture des options de partie…',
     start: 'Commencer l’aventure',
     castle: /Faction de départ Château Choisir le château/,
     tower: /Faction de départ Tower Choisir le château/,
@@ -36,7 +40,7 @@ const labels = {
     hard: 'Difficile',
     difficulty: 'Difficulté',
     hardHelp: 'Planifie chaque mouvement',
-    map: /Riverlands Choix des cartes/,
+    map: /Riverlands Parcourir les cartes/,
     maps: 'Carte d’aventure',
     details:
       'Moon Road M · 4 joueurs · 1 humain · 3 ordinateurs · Faction imposée',
@@ -66,8 +70,18 @@ async function expectCommand(bridge, count, opcode, ...values) {
   expect(bridge.commands.at(-1)).toEqual(commandArguments(opcode, ...values))
 }
 async function choiceScenarios(page, label, bridge, capture) {
+  const opening = button(page, label.open)
+  await opening.click()
+  await expectCommand(bridge, 1, 20)
+  await expect(opening).toBeDisabled()
+  await expect(page.getByText(label.opening, { exact: true })).toBeVisible()
+  bridge.acknowledge(
+    { mode: 'lobby', lobbyReady: true },
+    { ...initial, players: [] },
+  )
   const start = button(page, label.start)
   await expect(start).toBeEnabled()
+  const lobbyOpen = await capture()
   await button(page, label.castle).click()
   const faction = dialogue(page, label.faction)
   await expect(button(faction, label.castleName)).toHaveAttribute(
@@ -79,12 +93,12 @@ async function choiceScenarios(page, label, bridge, capture) {
     'false',
   )
   const factionOpen = await capture()
-  expect(bridge.commands).toEqual([])
+  expect(bridge.commands).toHaveLength(1)
   await button(faction, 'Tower').click()
-  await expectCommand(bridge, 1, 37, 2)
+  await expectCommand(bridge, 2, 37, 2)
   await expect(faction).toBeHidden()
   await expect(start).toBeDisabled()
-  const towerState = { ...initial, selectedFaction: 2 }
+  const towerState = { ...initial, players: [], selectedFaction: 2 }
   bridge.acknowledge({ selectedFaction: 2 }, towerState)
   await expect(start).toBeEnabled()
   await expect(button(page, label.tower)).toBeEnabled()
@@ -98,7 +112,7 @@ async function choiceScenarios(page, label, bridge, capture) {
   const hard = radio(difficulty, label.hard)
   await expect(hard).not.toBeChecked()
   await hard.check()
-  await expectCommand(bridge, 2, 25, 2)
+  await expectCommand(bridge, 3, 25, 2)
   await expect(start).toBeDisabled()
   bridge.acknowledge({ difficulty: 2 }, { ...towerState, difficulty: 2 })
   await expect(start).toBeEnabled()
@@ -114,8 +128,14 @@ async function choiceScenarios(page, label, bridge, capture) {
   await button(maps, label.close).click()
   await expect(maps).toBeHidden()
   await expect(start).toBeEnabled()
-  expect(bridge.commands).toHaveLength(2)
-  return { factionOpen, factionSelected, difficultySelected, mapDetails }
+  expect(bridge.commands).toHaveLength(3)
+  return {
+    lobbyOpen,
+    factionOpen,
+    factionSelected,
+    difficultySelected,
+    mapDetails,
+  }
 }
 
 async function optionsScenarios(page, label, bridge, capture) {

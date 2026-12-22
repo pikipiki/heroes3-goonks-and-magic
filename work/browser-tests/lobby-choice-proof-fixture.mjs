@@ -51,7 +51,7 @@ export const initial = {
     { color: 1, name: 'Kyrre', faction: 2, factions, incomePercent: 100 },
   ],
 }
-function fixture(locale) {
+function fixture(kind, locale) {
   const sheets = [
     'mobile',
     'game-menu',
@@ -65,7 +65,7 @@ function fixture(locale) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
     <script>
-      const initial = ${JSON.stringify(initial)}
+      const initial = ${JSON.stringify(kind === 'choices' ? { mode: 'menu' } : initial)}
       const receive = (next) => dispatchEvent(new CustomEvent('goonk-state', {detail:next}))
       addEventListener('goonk-mobile-mounted', () => receive(initial), {once:true})
       window.Module = {
@@ -82,7 +82,7 @@ function fixture(locale) {
       await import('/web/mobile.mjs')
     </script></html>`
 }
-export async function setup(page, source, locale) {
+export async function setup(page, source, kind, locale) {
   await silenceTestAudio(page)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -96,7 +96,10 @@ export async function setup(page, source, locale) {
   await page.route('**/*', async (route) => {
     const { pathname } = new URL(route.request().url())
     if (pathname === '/fixture') {
-      return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
+      return route.fulfill({
+        contentType: 'text/html',
+        body: fixture(kind, locale),
+      })
     }
     if (pathname === '/engine/command') {
       const response = new Promise((complete) => replies.push(complete))

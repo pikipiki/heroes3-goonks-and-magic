@@ -23,7 +23,7 @@ const viewports = [
   { width: 1180, height: 820 },
 ]
 const visualCounts = {
-  choices: 64,
+  choices: 80,
   options: 48,
 }
 const contractsCounts = {
@@ -57,7 +57,7 @@ async function sample(browser, source, kind, locale, viewport) {
     hasTouch: true,
     reducedMotion: 'reduce',
   })
-  const bridge = await setup(page, source, locale)
+  const bridge = await setup(page, source, kind, locale)
   try {
     const images = await playCase(kind, page, locale, bridge, () =>
       stableCapture(page),
