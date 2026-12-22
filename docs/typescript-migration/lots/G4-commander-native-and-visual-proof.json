@@ -1,0 +1,502 @@
+{
+  "appSha": "bc7ffcff2d327e3ee22da68a74b3f11153533b3f",
+  "sourceSha256": {
+    "web/dialog-presentation.mjs": "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e",
+    "web/commander-tree.css": "b43824ee2f92cbb7d76d6a0b0c9558aad471d1232d60f335bbeaf5f4b47e3efe"
+  },
+  "native": {
+    "level-artifact-visit": {
+      "run": 50938011589,
+      "revision": "01199d5bb356751095cfbbfe8fe6a58fbb3af747",
+      "job": 157246705134,
+      "job_name": "witness (level-artifact-visit)",
+      "job_status": "success",
+      "step": "Replay native scenario and record the engine and frontend hashes",
+      "step_status": "success",
+      "artifact": 17495849218,
+      "sha256": "ff66c672d203ce061e7741b777036605aeb94c78729a0dfa8a2973e19028a2c5",
+      "reportSha256": "6123f1a8a336c63d05dec4557e0020939e2f4d962e7bfe3df1e5e86a468c79aa",
+      "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+      "scenarios": [
+        {
+          "object": false,
+          "skills": 3,
+          "summaries": 1,
+          "manaBefore": 0,
+          "manaAfter": 18,
+          "pendingSkillSaveReload": true,
+          "pendingSummarySaveReload": true,
+          "nonzeroSelectedRewardRestored": true,
+          "remainingTownBuildingVisited": true,
+          "sourceCampaignNotHoldingVisit": true,
+          "completedSaveReload": true,
+          "input": "touch"
+        }
+      ]
+    },
+    "prompt": {
+      "run": 50938011589,
+      "revision": "01199d5bb356751095cfbbfe8fe6a58fbb3af747",
+      "job": 157246705587,
+      "job_name": "witness (prompt)",
+      "job_status": "success",
+      "step": "Replay native scenario and record the engine and frontend hashes",
+      "step_status": "success",
+      "artifact": 17496796629,
+      "sha256": "8532230e58dd626b3b52cbe2077ef36431690bcb0f77cf81c47287d3ccb6f8db",
+      "reportSha256": "c1fdcb4727ca41d6eda408031cd4dd69e3e10f3cdf6791fa96523461920b75e4",
+      "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+      "scenarios": [
+        "touch-before-battle-question-and-seven-stack-choice-without-keyboard",
+        "declining-companion-question-survives-save-reload-and-does-not-repeat",
+        "cancelling-creature-choice-continues-battle-and-asks-at-next-encounter",
+        "last-army-creature-does-not-trigger-companion-question",
+        "disabled-module-does-not-trigger-companion-question"
+      ]
+    },
+    "town-resurrection": {
+      "run": 50942299383,
+      "revision": "1fb5ea8544777c1499c88ecbb6ec159c4ace9d93",
+      "job": 157261156878,
+      "job_name": "witness (candidate, bc7ffcff2d327e3ee22da68a74b3f11153533b3f)",
+      "job_status": "success",
+      "step": "Replay native scenario and record the engine and frontend hashes",
+      "step_status": "success",
+      "artifact": 17497533452,
+      "sha256": "a2ad2ba95d8708d0d1d6f1b7d36e305ab6a387c4fe8afeb42367fa79739ee33c",
+      "testSha256": "e12cf16650a2e339014eb7dca5eeb8cd14cc5044ac4f3b0733876eb081fe104e",
+      "reportSha256": "54846954703c812a2d5567ef856bbe4d3950d56dec0543ba252f65852e3f5137",
+      "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
+      "scenarios": [
+        "touch-town-resurrection-paid-preserves-companion-state",
+        "paid-town-resurrection-survives-native-save-reload",
+        "touch-town-resurrection-declined-preserves-companion-state",
+        "touch-town-resurrection-poor-preserves-companion-state",
+        "disabled-module-does-not-offer-town-resurrection",
+        "living-companion-does-not-offer-town-resurrection"
+      ]
+    }
+  },
+  "visual": {
+    "matrix": {
+      "run": 50940978372,
+      "revision": "ab953b8886f45da894350830ff8f2a6f7395186e",
+      "job": 157256702277,
+      "job_name": "visual",
+      "job_status": "failure",
+      "step": "Capture the 64 pairs with the existing MUI screen matrix",
+      "step_status": "failure",
+      "artifact": 17498421538,
+      "sha256": "32d92c88dba902215b64d87577335bc9e3030f5a1ba0eaba950c7bf5aceb0a7a",
+      "reference": {
+        "databaseId": 50907106465,
+        "headSha": "7a1d74e800e2a60c80e315322e8208df595f8005"
+      },
+      "exactPairCount": 61,
+      "pairs": [
+        {
+          "name": "matrix-after-chromium-commander-en-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "174d5e4223b73810e83d180593736a8f59f80b91ef702de9fb6167f3112af069",
+          "actualSha256": "174d5e4223b73810e83d180593736a8f59f80b91ef702de9fb6167f3112af069"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "4baae119cc9cadca7a1fa785f1c5c9c6f4f5d4b3f79ee5e44aa5081bda071fca",
+          "actualSha256": "4baae119cc9cadca7a1fa785f1c5c9c6f4f5d4b3f79ee5e44aa5081bda071fca"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "fb6c928274ef372b0a72575f8e76cf2a06d59bc7c554b73ac0078c450ca19aca",
+          "actualSha256": "fb6c928274ef372b0a72575f8e76cf2a06d59bc7c554b73ac0078c450ca19aca"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "b918efa802e9feff65dc32fb08d3ed7fe24dd86f0068b68c18dc2913d05c2d31",
+          "actualSha256": "b918efa802e9feff65dc32fb08d3ed7fe24dd86f0068b68c18dc2913d05c2d31"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "8079f994a129baf7ed9299e90929c2b56f717a4bbac1fc622317e71a9caca2e1",
+          "actualSha256": "8079f994a129baf7ed9299e90929c2b56f717a4bbac1fc622317e71a9caca2e1"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "9dafb9cac2dbc9e645ae093a1c89e26dbed54d2d88c9f2b574dabc4848ab6578",
+          "actualSha256": "9dafb9cac2dbc9e645ae093a1c89e26dbed54d2d88c9f2b574dabc4848ab6578"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "635614171a338dd8beac3d2e6b9ffc787b783c406a5e6f39443ca2561dced418",
+          "actualSha256": "635614171a338dd8beac3d2e6b9ffc787b783c406a5e6f39443ca2561dced418"
+        },
+        {
+          "name": "matrix-after-chromium-commander-en-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "df18aefeb8f60b77d75790aca9e2c6fe1c3240cbf97110c0433354529ebc872c",
+          "actualSha256": "df18aefeb8f60b77d75790aca9e2c6fe1c3240cbf97110c0433354529ebc872c"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "240b7f4ace69506b0dfeedf31357e36ad269c6c212eff43b28a679caaf4e1d57",
+          "actualSha256": "240b7f4ace69506b0dfeedf31357e36ad269c6c212eff43b28a679caaf4e1d57"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "68e34ce92271f6924f311ff159422d19c1f35e25b05c4896c836c63a794ba596",
+          "actualSha256": "68e34ce92271f6924f311ff159422d19c1f35e25b05c4896c836c63a794ba596"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "5df3d4ba31f79c764f01172330065a6da1593861c93a4f6a943859df989f80e0",
+          "actualSha256": "5df3d4ba31f79c764f01172330065a6da1593861c93a4f6a943859df989f80e0"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "858deec5488c21c5b80ea2f2d1bf359ea35e514eadc5560df603c3a465d79679",
+          "actualSha256": "858deec5488c21c5b80ea2f2d1bf359ea35e514eadc5560df603c3a465d79679"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "e2419b2dc53fae5413516baf4a3b70fbb523ece26bd6c565a238888179e33c4f",
+          "actualSha256": "e2419b2dc53fae5413516baf4a3b70fbb523ece26bd6c565a238888179e33c4f"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "a2dd2aa5914b24deae3a4888d17930b5992fa4fc4a2f594472c0f5427732c516",
+          "actualSha256": "a2dd2aa5914b24deae3a4888d17930b5992fa4fc4a2f594472c0f5427732c516"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "1fa73de12a62690c37c09478e67909496f3d39f69966fdfbd65e1789380eb38e",
+          "actualSha256": "1fa73de12a62690c37c09478e67909496f3d39f69966fdfbd65e1789380eb38e"
+        },
+        {
+          "name": "matrix-after-chromium-commander-fr-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "2b6abfce9d7af5ad57c9a3d57b3b392a4ab7b5fc13646068defb8915175f59cc",
+          "actualSha256": "2b6abfce9d7af5ad57c9a3d57b3b392a4ab7b5fc13646068defb8915175f59cc"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "fae7b19c0c6eff5652bfb2c264b7c37f8366a3281e7dc9c226c0cb29fac20a06",
+          "actualSha256": "fae7b19c0c6eff5652bfb2c264b7c37f8366a3281e7dc9c226c0cb29fac20a06"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "757c2b4db96199524d2c8ca91e7d3a76f5b4fe37c53cef849704c5a9b915be3a",
+          "actualSha256": "757c2b4db96199524d2c8ca91e7d3a76f5b4fe37c53cef849704c5a9b915be3a"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "b0633902b8b3af8433f7f73ea7207eb5289e7c528b71a22477974d9be0290ae2",
+          "actualSha256": "b0633902b8b3af8433f7f73ea7207eb5289e7c528b71a22477974d9be0290ae2"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "e7c1328428031d468a1545a7fef461dbd20d95df4f89f6b1fb7f728e30cd08e5",
+          "actualSha256": "e7c1328428031d468a1545a7fef461dbd20d95df4f89f6b1fb7f728e30cd08e5"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "595881cbc97db7c83cf26b30454ca610ebfc8ef7645983f0fc87ecfa765a5448",
+          "actualSha256": "595881cbc97db7c83cf26b30454ca610ebfc8ef7645983f0fc87ecfa765a5448"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "7f4a2102248d576b2a91af756e8412c3e8a5f74d0ce65f5c67e41ec21a5e52c8",
+          "actualSha256": "7f4a2102248d576b2a91af756e8412c3e8a5f74d0ce65f5c67e41ec21a5e52c8"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "b5213e5f9082086858793e962227cc6b4de9440f5c0d5cd9c6cb80927080ff55",
+          "actualSha256": "b5213e5f9082086858793e962227cc6b4de9440f5c0d5cd9c6cb80927080ff55"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "b74055d274db728be30c29b07045863983cf7d923ee02cbc6508b65712d609c4",
+          "actualSha256": "b74055d274db728be30c29b07045863983cf7d923ee02cbc6508b65712d609c4"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "793732fb79804a8bcbefaf05db67ef0b43ae30e1188eeb54e470553e5464f2f6",
+          "actualSha256": "793732fb79804a8bcbefaf05db67ef0b43ae30e1188eeb54e470553e5464f2f6"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "6d32ab34339f627e6ca722bdcb614d8ecf68de9539a571bbbfa63ad7ed51fbdd",
+          "actualSha256": "6d32ab34339f627e6ca722bdcb614d8ecf68de9539a571bbbfa63ad7ed51fbdd"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "336c56daa38c3f27a7a74e0b57a6cf27ee5d25a9ebb2654f9a2ff4ff5db975ac",
+          "actualSha256": "336c56daa38c3f27a7a74e0b57a6cf27ee5d25a9ebb2654f9a2ff4ff5db975ac"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "49d8bb65cb8b9706f44e49d18ac5e32e5bd1082d9ffd09f113b8ff090df63e2e",
+          "actualSha256": "49d8bb65cb8b9706f44e49d18ac5e32e5bd1082d9ffd09f113b8ff090df63e2e"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "79804b1756d116d841ee7414ad26004ac0f02a250568b3bb5ddca8dbcfcdd910",
+          "actualSha256": "79804b1756d116d841ee7414ad26004ac0f02a250568b3bb5ddca8dbcfcdd910"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "127258bc53fa0d3cca74aaa1d67740c7cef39fe46816203c036e9256509527fb",
+          "actualSha256": "127258bc53fa0d3cca74aaa1d67740c7cef39fe46816203c036e9256509527fb"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "eb6ef3151e78f42d0f8e5da188318f5b99e2df64b47224470307e780d1ed5151",
+          "actualSha256": "eb6ef3151e78f42d0f8e5da188318f5b99e2df64b47224470307e780d1ed5151"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "04ed882461afa92ac4e01fd8add6bd49bcff78b79d18c5a82a1f584cbfb1ad87",
+          "actualSha256": "04ed882461afa92ac4e01fd8add6bd49bcff78b79d18c5a82a1f584cbfb1ad87"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "c147fc8951e8bb318caa20f8d67a4c703b0dac208af48973c634a07a2387a505",
+          "actualSha256": "c147fc8951e8bb318caa20f8d67a4c703b0dac208af48973c634a07a2387a505"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "214bd9851f9060c7ec9babf26c3c40f7363874171f12b0d42b8bade59e77637a",
+          "actualSha256": "214bd9851f9060c7ec9babf26c3c40f7363874171f12b0d42b8bade59e77637a"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "7e248508b697192d2ab8d744af93da74e5058c781aff610a71cc293ae6ff3296",
+          "actualSha256": "7e248508b697192d2ab8d744af93da74e5058c781aff610a71cc293ae6ff3296"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "a9fab76dfa4a99d8822962514e65dffca63c72a4da6f1208c8a0af74605173b1",
+          "actualSha256": "a9fab76dfa4a99d8822962514e65dffca63c72a4da6f1208c8a0af74605173b1"
+        },
+        {
+          "name": "matrix-after-webkit-commander-en-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "234ba6a45f0e7443b9c4bf57437dfc13b0c04afd8b5fd57089bea3091b529c07",
+          "actualSha256": "234ba6a45f0e7443b9c4bf57437dfc13b0c04afd8b5fd57089bea3091b529c07"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "7ef3478549f4cfec4b9ef38b936e300e616af899207e07a25ea0cfe96e97d329",
+          "actualSha256": "7ef3478549f4cfec4b9ef38b936e300e616af899207e07a25ea0cfe96e97d329"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "e3fecfe9a3a6997aea1e0e38729ed45d45019a4d6a63924bd893ba45f229e0c1",
+          "actualSha256": "e3fecfe9a3a6997aea1e0e38729ed45d45019a4d6a63924bd893ba45f229e0c1"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "04f9a0b7b7c47683c84835d4d20808e64fd7b11a902b02b39722fb80d0ce5dad",
+          "actualSha256": "04f9a0b7b7c47683c84835d4d20808e64fd7b11a902b02b39722fb80d0ce5dad"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "30f006ee30897f492d7a655846e2a02507c38f9e66af55cbe9cce1856319d641",
+          "actualSha256": "30f006ee30897f492d7a655846e2a02507c38f9e66af55cbe9cce1856319d641"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "b30da87e08d9e382c7d37670d911df8ac78c514d1ff9ff595cdb34489efb8d83",
+          "actualSha256": "b30da87e08d9e382c7d37670d911df8ac78c514d1ff9ff595cdb34489efb8d83"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "525720d30859ccd83cf83f987b6eb1d566572ad84bd5c9833904891c890266c0",
+          "actualSha256": "525720d30859ccd83cf83f987b6eb1d566572ad84bd5c9833904891c890266c0"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "51e42d0445b5bf952d144fddecc2cd6964969979a6e06af105c1fc57d7c925c1",
+          "actualSha256": "51e42d0445b5bf952d144fddecc2cd6964969979a6e06af105c1fc57d7c925c1"
+        },
+        {
+          "name": "matrix-after-webkit-commander-fr-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "ab02f6072e97e7a16dbac87036e7d8f66d8cadd37eee8db6c8f43a1e69c4af64",
+          "actualSha256": "ab02f6072e97e7a16dbac87036e7d8f66d8cadd37eee8db6c8f43a1e69c4af64"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "36e504c2330730c727d9080968588d8f24f7b926e030f362053a83c4d7bf60ab",
+          "actualSha256": "36e504c2330730c727d9080968588d8f24f7b926e030f362053a83c4d7bf60ab"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "3392ceafce84407bd2e245425b2bc1af52b65a07d5bef2dee2856b22e4552cb6",
+          "actualSha256": "3392ceafce84407bd2e245425b2bc1af52b65a07d5bef2dee2856b22e4552cb6"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "f0a1eb1658be04714f0ff30701aa286b47fa49be928f6a50aadddfc0219f4b61",
+          "actualSha256": "f0a1eb1658be04714f0ff30701aa286b47fa49be928f6a50aadddfc0219f4b61"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "fac264aa5a552732c6a1e75cae01ddd512ff88facdceeb6cf446a66c24d54e39",
+          "actualSha256": "fac264aa5a552732c6a1e75cae01ddd512ff88facdceeb6cf446a66c24d54e39"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "b13df180450e5ac27780bcae57b3050cf2ed6d8742a619b8df0291115d0d1d38",
+          "actualSha256": "b13df180450e5ac27780bcae57b3050cf2ed6d8742a619b8df0291115d0d1d38"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "6e953cdf4dd0dd102828ff13131e5b14abab308d11dd684412369d6b74ac16d0",
+          "actualSha256": "6e953cdf4dd0dd102828ff13131e5b14abab308d11dd684412369d6b74ac16d0"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "cab58bf0d22a40d9a52941a99bd9ef3f552b3ec1a1b0970e7a1c3dc6f3859b78",
+          "actualSha256": "cab58bf0d22a40d9a52941a99bd9ef3f552b3ec1a1b0970e7a1c3dc6f3859b78"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-en-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "a28d4f183b26460939b9b83b965bc793704e65aa51752d4132c53bdb87966c6d",
+          "actualSha256": "a28d4f183b26460939b9b83b965bc793704e65aa51752d4132c53bdb87966c6d"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-1180.png",
+          "changedPixels": 0,
+          "expectedSha256": "ee82af4c3341b381ef2930ed709b574480af35eb0024b0208984a267249ae1c7",
+          "actualSha256": "ee82af4c3341b381ef2930ed709b574480af35eb0024b0208984a267249ae1c7"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "8709bc223bb7c8760eca3fd92097e2cae84b0af8731ecc22317b9233feac8857",
+          "actualSha256": "8709bc223bb7c8760eca3fd92097e2cae84b0af8731ecc22317b9233feac8857"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "4e1d7a7ed2dcaf71bf8f49bad18273efe9110d18023b6ce4e5524a42fb64fa02",
+          "actualSha256": "4e1d7a7ed2dcaf71bf8f49bad18273efe9110d18023b6ce4e5524a42fb64fa02"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "a830a0aaca17adacf2933beee227b1b1c67d36917449cb30363e2a14d80249f2",
+          "actualSha256": "a830a0aaca17adacf2933beee227b1b1c67d36917449cb30363e2a14d80249f2"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-568.png",
+          "changedPixels": 0,
+          "expectedSha256": "c0c21fd907991fba2bca7bbac77dac23b208f44b19a712387c1b4ed4c40647d1",
+          "actualSha256": "c0c21fd907991fba2bca7bbac77dac23b208f44b19a712387c1b4ed4c40647d1"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-716.png",
+          "changedPixels": 0,
+          "expectedSha256": "4da0f4d1c678bd76792d6189d616f7a9e4d6752f99ab15aece9317524cee5d61",
+          "actualSha256": "4da0f4d1c678bd76792d6189d616f7a9e4d6752f99ab15aece9317524cee5d61"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-820.png",
+          "changedPixels": 0,
+          "expectedSha256": "41e296bf9029a28a75dd0c87280706f4c0708225c33a9ad21b4006b43ffb1aad",
+          "actualSha256": "41e296bf9029a28a75dd0c87280706f4c0708225c33a9ad21b4006b43ffb1aad"
+        },
+        {
+          "name": "matrix-after-webkit-commander-tree-fr-844.png",
+          "changedPixels": 0,
+          "expectedSha256": "199785173934bf542e1670b14906bac6c41d5c2ef3433c7c367b03fe5efc8cd9",
+          "actualSha256": "199785173934bf542e1670b14906bac6c41d5c2ef3433c7c367b03fe5efc8cd9"
+        }
+      ]
+    },
+    "portraitRepeat": {
+      "run": 50942880898,
+      "revision": "7234ac5f68d46f88491b5d1278f4051d7dddae0f",
+      "job": 157263064627,
+      "job_name": "visual",
+      "job_status": "success",
+      "step": "Compare only the three Chromium portrait cases with neutral pointer",
+      "step_status": "success",
+      "artifact": 17497934170,
+      "sha256": "2bc14f5f04032788a27835c5a860e2656ca48d9a676c0eca5c883469d8d8953a",
+      "reference": {
+        "databaseId": 50928782156,
+        "headSha": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a"
+      },
+      "exactPairCount": 3,
+      "pairs": [
+        {
+          "name": "matrix-after-chromium-commander-tree-en-320.png",
+          "changedPixels": 0,
+          "expectedSha256": "c8f2fd585fa09a36f40f5183b3fe1f99320371c3d30f18285badd8eb24764aaf",
+          "actualSha256": "c8f2fd585fa09a36f40f5183b3fe1f99320371c3d30f18285badd8eb24764aaf"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-en-430.png",
+          "changedPixels": 0,
+          "expectedSha256": "f524dd4082fb28ef25926a8c8f6037adebd4e4c943f9c095badc16438d53a489",
+          "actualSha256": "f524dd4082fb28ef25926a8c8f6037adebd4e4c943f9c095badc16438d53a489"
+        },
+        {
+          "name": "matrix-after-chromium-commander-tree-fr-360.png",
+          "changedPixels": 0,
+          "expectedSha256": "4166076d8d42d028cb6fb69e5745e8b09585f254ba301aabcd9bba2761b2f426",
+          "actualSha256": "4166076d8d42d028cb6fb69e5745e8b09585f254ba301aabcd9bba2761b2f426"
+        }
+      ]
+    }
+  }
+}

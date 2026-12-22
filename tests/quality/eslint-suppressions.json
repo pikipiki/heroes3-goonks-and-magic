@@ -4552,7 +4552,7 @@
   },
   "web/dialog-presentation.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 5
+      "count": 4
     },
     "goonk/no-set-timeout": {
       "count": 1

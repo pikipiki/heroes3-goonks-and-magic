@@ -1,4 +1,5 @@
 import {createUIElement} from './ui/material-components.mjs';
+import {disposeMaterialRoot} from './ui/mui-runtime.mjs';
 import {useScreenComponents,renderMarkup,creatureStatsMarkup,commanderChoiceMarkup} from './ui/material-components.mjs';
 import {campaignDialogDraft,renderCampaignDialogForm,sendCampaignDialogReply,sendCampaignDialogDraft} from './campaign-dialog-form.mjs';
 import {highScorePresentation} from './high-score-presentation.mjs';
@@ -8,6 +9,20 @@ import {renderCommanderTree} from './commander-tree.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {createProgressionChoices} from './progression-choices.mjs';
 const text=value=>plainGameText(value||'');
+function buildDialogChoices(data,dialogKind,picker,inspect,icons){
+ const choices=document.createElement('div');choices.className='dialog-choices';
+  if(picker){renderMarkup(choices,commanderChoiceMarkup(data.choices,dialogKind==='commander'?inspect:data.choices.findIndex(choice=>choice.selected)));}
+  for(const [index,choice] of (picker?[]:data.choices||[]).entries()){
+   const inspectable=choice.inspectable||data.artifactGrantPhase==='summary'&&!!choice.description;
+   const item=createUIElement(choice.selectable||inspectable?'button':'article');item.className='dialog-choice';
+   if(choice.selectable){item.type='button';item.dataset.dialogChoice=index;item.setAttribute('aria-pressed',String(!!choice.selected));}
+   if(inspectable){item.type='button';item.dataset.dialogInfo=index;item.setAttribute('aria-controls','dialog-choice-description');item.title=data.artifactGrantPhase==='summary'?(getLanguage()==='fr'?'Lire les effets de cet artefact':'Read this artifact’s effects'):(getLanguage()==='fr'?'Lire la description de cette compétence':'Read this skill description');item.setAttribute('aria-pressed',String(index===inspect));}
+   const icon=document.createElement('canvas');icon.width=96;icon.height=96;icon.setAttribute('aria-hidden','true');
+   const label=document.createElement('strong');label.textContent=text(choice.label)||'Reward';item.append(icon,label);
+   choices.append(item);icons.push({canvas:icon,rect:choice.rect});
+  }
+ return choices;
+}
 // Keep all decisions native. The DOM is a responsive presentation of the live
 // components and sends clicks to their current logical coordinates.
 export function createDialogPresentation({root,command,pointer,refresh=()=>{},scriptReply=sendCampaignDialogReply,scriptDraft=sendCampaignDialogDraft}){
@@ -60,8 +75,10 @@ export function createDialogPresentation({root,command,pointer,refresh=()=>{},sc
   if(!data){closeCampaignMediaViewer();key=undefined;icons=[];hasSnapshot=false;campaignDraft=null;return;}
   const nextKey=JSON.stringify(data);if(nextKey===key)return;closeCampaignMediaViewer();key=nextKey;
   const oldTree=panel.querySelector('.commander-tree'),treeExpanded=oldTree?[...oldTree.querySelectorAll('[data-tree-ability][data-expanded=true]')].map(node=>Number(node.dataset.treeAbility)):null,masteryOpen=oldTree?.querySelector('.tree-mastery')?.open??false;
-  const scroll=oldTree?.scrollTop||0,choiceScroll=keepInspection?(panel.querySelector('.dialog-choices')?.scrollTop||0):0;
+  const previousChoices=panel.querySelector('.dialog-choices');
+  const scroll=oldTree?.scrollTop||0,choiceScroll=keepInspection?(previousChoices?.scrollTop||0):0;
   const previous=panel.querySelector('[data-dialog-choice]:focus')?.dataset.dialogChoice;
+  if(previousChoices)disposeMaterialRoot(previousChoices,false);
   panel.replaceChildren();panel.dataset.kind=next.dialogKind||'message';panel.dataset.commanderPicker=String(['commander','commander-level-up'].includes(next.dialogKind)&&!!data.choices?.length&&!treeOpen);panel.dataset.nativeRewards=String(['summary','assembly'].includes(data.artifactGrantPhase));panel.dataset.tree=String(treeOpen&&!!data.commanderTree);panel.dataset.selectable=String((data.choices||[]).some(c=>c.selectable||c.inspectable));panel.dataset.choices=String((data.choices||[]).length);panel.dataset.detailed=String((data.choices||[]).some(c=>c.selectable&&c.label?.length>35));
   const header=document.createElement('header'),title=document.createElement('h2');title.id='dialog-presentation-title';const heading=data.title==='Game message'?(data.lines||[]).map(line=>String(line).match(/^\{([^{}]+)\}\s*\n/)).find(Boolean)?.[1]:null;
   title.textContent=['commander','commander-level-up'].includes(next.dialogKind)?(getLanguage()==='fr'?(next.dialogKind==='commander-level-up'?'Progression du commandant':'Commandant'):(next.dialogKind==='commander-level-up'?'Commander level up':'Commander')):data.artifactGrantPhase==='summary'?(getLanguage()==='fr'?'Artefacts reçus':'Artifacts received'):['henchman-offer','henchman-choice','henchman-resurrection'].includes(next.dialogKind)?(getLanguage()==='fr'?'Compagnon':'Henchman'):heading||data.title;header.append(title);
@@ -73,17 +90,9 @@ export function createDialogPresentation({root,command,pointer,refresh=()=>{},sc
   if(data.unit){const preview=document.createElement('canvas');preview.className='commander-preview';preview.width=192;preview.height=240;preview.setAttribute('aria-label',data.unit.name);const summary=document.createElement('section');summary.className='commander-summary';summary.append(preview);const name=document.createElement('h3');name.textContent=text(data.unit.name);const speed=document.createElement('small');speed.className='commander-speed';speed.textContent='➟ '+data.unit.speed;speed.setAttribute('aria-label','Speed: '+data.unit.speed);name.append(speed);summary.append(name);const statsHost=document.createElement('div');renderMarkup(statsHost,creatureStatsMarkup(data.unit,{fields:['attack','defense','damage','health'],compact:true,className:'commander-facts'}));statsHost.style.display='contents';summary.append(statsHost);content.prepend(summary);}
   const selected=next.dialogKind==='commander'||data.artifactGrantPhase==='summary'?data.choices?.[inspect]:(data.choices||[]).find(choice=>choice.selected);
   if(selected?.description||panel.dataset.commanderPicker==='true'){const description=document.createElement('p');description.className='dialog-choice-description';description.id='dialog-choice-description';description.setAttribute('aria-live','polite');description.textContent=text(selected?.description)||(getLanguage()==='fr'?'Choisis une compétence pour lire ses effets.':'Choose a skill to read its effects.');content.append(description);}
-  const choices=document.createElement('div');choices.className='dialog-choices';icons=[];
-  if(panel.dataset.commanderPicker==='true'){renderMarkup(choices,commanderChoiceMarkup(data.choices,next.dialogKind==='commander'?inspect:data.choices.findIndex(choice=>choice.selected)));}
-  for(const [index,choice] of (panel.dataset.commanderPicker==='true'?[]:data.choices||[]).entries()){
-   const inspectable=choice.inspectable||data.artifactGrantPhase==='summary'&&!!choice.description;
-   const item=createUIElement(choice.selectable||inspectable?'button':'article');item.className='dialog-choice';
-   if(choice.selectable){item.type='button';item.dataset.dialogChoice=index;item.setAttribute('aria-pressed',String(!!choice.selected));}
-   if(inspectable){item.type='button';item.dataset.dialogInfo=index;item.setAttribute('aria-controls','dialog-choice-description');item.title=data.artifactGrantPhase==='summary'?(getLanguage()==='fr'?'Lire les effets de cet artefact':'Read this artifact’s effects'):(getLanguage()==='fr'?'Lire la description de cette compétence':'Read this skill description');item.setAttribute('aria-pressed',String(index===inspect));}
-   const icon=document.createElement('canvas');icon.width=96;icon.height=96;icon.setAttribute('aria-hidden','true');
-   const label=document.createElement('strong');label.textContent=text(choice.label)||'Reward';item.append(icon,label);
-   choices.append(item);icons.push({canvas:icon,rect:choice.rect});
-  }
+  icons=[];
+  const showTree=treeOpen&&!!data.commanderTree;
+  const choices=showTree?null:buildDialogChoices(data,next.dialogKind,panel.dataset.commanderPicker==='true',inspect,icons);
   if(data.scriptDialog){
    if(campaignDraft?.queryId!==data.scriptDialog.queryId)campaignDraft=campaignDialogDraft(data.scriptDialog);
    content.append(renderCampaignDialogForm(data.scriptDialog,campaignDraft,{icons,onDraft:scriptDraft,confirm:()=>panel.querySelector('[data-dialog-confirm]')?.click()}));
@@ -92,8 +101,8 @@ export function createDialogPresentation({root,command,pointer,refresh=()=>{},sc
   if(next.dialogKind==='shipyard'){confirm.textContent=getLanguage()==='fr'?'Construire le bateau':'Build boat';confirm.disabled=!!data.confirmDisabled;if(data.confirmDisabled){const reason=document.createElement('p');reason.textContent=getLanguage()==='fr'?'Ressources insuffisantes.':'Not enough resources.';content.append(reason);}}
   if(next.dialogKind==='commander'&&!treeOpen){const classicButton=createUIElement('button');classicButton.type='button';classicButton.dataset.dialogClassic='';classicButton.textContent='Classic view';actions.append(classicButton);}
   if((data.scriptDialog?data.scriptDialog.canCancel:data.cancel)&&next.dialogKind!=='commander'){const cancel=createUIElement('button');cancel.type='button';cancel.dataset.dialogCancel='';cancel.textContent=next.dialogKind==='high-score'?(getLanguage()==='fr'?'Continuer sans enregistrer':'Continue without saving'):next.dialogKind==='source-campaign'?(getLanguage()==='fr'?(data.scriptDialog?'← Annuler':'← Non'):(data.scriptDialog?'← Cancel':'← No')):'← Back';actions.append(cancel);}
-  panel.append(header,content,choices,actions);
-  if(treeOpen&&data.commanderTree){const pending=(data.choices||[]).find(c=>c.selected);if(next.dialogKind==='commander-level-up'&&pending){confirm.textContent='✓ '+text(pending.label);}const tree=renderCommanderTree(data.commanderTree,data.choices||[],{filter:treeFilter,expanded:treeExpanded,masteryOpen,onFilter:id=>{treeFilter=id;key=undefined;update(state);},onSelect:id=>command(96,id)});content.hidden=!data.unit;choices.hidden=true;panel.insertBefore(tree,actions);const toolbar=tree.querySelector('.tree-toolbar');if(toolbar)panel.insertBefore(toolbar,actions);}
+  panel.append(header,content);if(choices)panel.append(choices);panel.append(actions);
+  if(showTree){const pending=(data.choices||[]).find(c=>c.selected);if(next.dialogKind==='commander-level-up'&&pending){confirm.textContent='✓ '+text(pending.label);}const tree=renderCommanderTree(data.commanderTree,data.choices||[],{filter:treeFilter,expanded:treeExpanded,masteryOpen,onFilter:id=>{treeFilter=id;key=undefined;update(state);},onSelect:id=>command(96,id)});content.hidden=!data.unit;panel.insertBefore(tree,actions);const toolbar=tree.querySelector('.tree-toolbar');if(toolbar)panel.insertBefore(toolbar,actions);}
   dirty=true;captureAfter=performance.now()+80;panel.setAttribute('aria-busy','true');
   const geometry=JSON.stringify([data.title,next.dialogKind,state.rect,(data.choices||[]).map(c=>c.rect)]);
   if(hasSnapshot&&geometry===snapshotGeometry)drawIcons();else hasSnapshot=false;snapshotGeometry=geometry;
@@ -110,7 +119,7 @@ export function createDialogPresentation({root,command,pointer,refresh=()=>{},sc
   }
   // Material UI owns the controls; the snapshot painter keeps the live canvas refs.
   renderMarkup(header,header.innerHTML);renderMarkup(actions,actions.innerHTML);
-  const rects=icons.map(icon=>icon.rect);renderMarkup(choices,choices.innerHTML);icons=[...choices.querySelectorAll('canvas')].map((canvas,index)=>({canvas,rect:rects[index]}));choices.scrollTop=choiceScroll;
+  if(choices){const rects=icons.map(icon=>icon.rect);renderMarkup(choices,choices.innerHTML);icons=[...choices.querySelectorAll('canvas')].map((canvas,index)=>({canvas,rect:rects[index]}));choices.scrollTop=choiceScroll;}
   // Restore only after the real MUI header/actions have their final geometry.
   // Earlier restoration lets browser scroll anchoring shift the content again.
   const currentTree=panel.querySelector('.commander-tree');if(currentTree)currentTree.scrollTop=scroll;
