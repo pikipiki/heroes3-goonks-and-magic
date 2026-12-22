@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Ville vide et options WoG assemblées sur le cumul des panneaux. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Lire la matrice native de la ville et des options WoG, puis enregistrer les transitions prouvées. |
+| Prochaine action | Lire les treize scénarios natifs rejoués et leurs témoins sur main, puis enregistrer uniquement les transitions prouvées. |
 | Dernier relais | [Cumul de la ville vide et des options WoG](docs/typescript-migration/lots/G4-common-town-wog-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

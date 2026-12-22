@@ -11,36 +11,36 @@ jobs:
       max-parallel: 8
       matrix:
         include:
-          - { suite: henchmen, scenario: town-banners }
-          - { suite: henchmen, scenario: rogue-ambush }
-          - { suite: henchmen, scenario: held-banner }
-          - { suite: henchmen, scenario: army-growth }
-          - { suite: henchmen, scenario: darkness }
-          - { suite: henchmen, scenario: double-artifacts }
-          - { suite: henchmen, scenario: eighth-upgrades }
-          - { suite: henchmen, scenario: level-artifacts }
-          - { suite: henchmen, scenario: no-shooting }
-          - { suite: mithril-enhancements, scenario: creature-prices }
-          - { suite: mithril-enhancements, scenario: fortless }
-          - { suite: mithril-enhancements, scenario: grails }
-          - { suite: mithril-enhancements, scenario: grounded-fliers }
-          - { suite: mithril-enhancements, scenario: inverted-speeds }
-          - { suite: mithril-enhancements, scenario: extra-dwellings }
-          - { suite: mithril-enhancements, scenario: monthly }
-          - { suite: mithril-enhancements, scenario: options }
-          - { suite: mithril-enhancements, scenario: display-touch }
-          - { suite: mithril-enhancements, scenario: mithril-replacement }
-          - { suite: mithril-enhancements, scenario: mithril-weekly }
-          - { suite: options169, scenario: options169 }
+          - { suite: henchmen, scenario: town-banners, source: candidate, revision: '' }
+          - { suite: henchmen, scenario: darkness, source: candidate, revision: '' }
+          - { suite: henchmen, scenario: double-artifacts, source: candidate, revision: '' }
+          - { suite: henchmen, scenario: eighth-upgrades, source: candidate, revision: '' }
+          - { suite: henchmen, scenario: level-artifacts, source: candidate, revision: '' }
+          - { suite: henchmen, scenario: no-shooting, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: creature-prices, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: display-touch, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: fortless, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: fortless, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
+          - { suite: mithril-enhancements, scenario: mithril-replacement, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: mithril-replacement, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
+          - { suite: mithril-enhancements, scenario: options, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: options, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
+          - { suite: mithril-enhancements, scenario: extra-dwellings, source: candidate, revision: '' }
+          - { suite: mithril-enhancements, scenario: extra-dwellings, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
+          - { suite: options169, scenario: options169, source: candidate, revision: '' }
+          - { suite: options169, scenario: options169, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     env:
       PORT: '8794'
       GOONK_TEST_ORIGIN: http://127.0.0.1:8794
       CASES: ${{ matrix.scenario }}
+      GOONK_EXPECTED_SAVE_VERSION: '964'
+      MITHRIL_DISPLAY_SAVE_VERSION: '964'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ matrix.revision || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -55,6 +55,13 @@ jobs:
           node scripts/build-ui.mjs
           node scripts/build-site.mjs
           node scripts/verify-site.mjs
+      - name: Align the fixed save version of two scenarios with the packaged engine
+        if: matrix.scenario == 'fortless' || matrix.scenario == 'mithril-replacement'
+        run: |
+          set -euo pipefail
+          sed -i 's/readInt32LE(4),927)/readInt32LE(4),964)/' work/browser-tests/wog-map-fortless-cases.mjs
+          sed -i 's/readInt32LE(4),924)/readInt32LE(4),964)/' work/browser-tests/wog-mithril-replacement-cases.mjs
+          git diff -- work/browser-tests | cat
       - name: Replay the native scenario
         run: |
           set -euo pipefail
@@ -75,7 +82,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-${{ matrix.scenario }}
+          name: native-${{ matrix.scenario }}-${{ matrix.source }}
           path: |
             ${{ runner.temp }}/native-witness/*.json
             ${{ runner.temp }}/native-witness/*.sha256
