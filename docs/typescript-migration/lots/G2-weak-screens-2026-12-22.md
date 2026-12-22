@@ -22,3 +22,9 @@ Les cinq assertions d’identité sont vertes sur les 160 combinaisons (run 5099
 Un second lancement ne rejoue que ces quatre témoins.
 
 Le run 51000097988 valide les 48 comparaisons des options du salon et les 64 des filtres. Le menu attend maintenant la fin réelle du défilement. Le choix de carte se ferme de nouveau avec Échap, comme dans son témoin vert d’origine. Seuls ces deux témoins sont relancés.
+
+## 31 témoins verts, sept autres à rejouer
+
+Le run 51001129021 valide le menu et le choix de carte. Les 31 témoins sont donc verts sur la révision publiée.
+
+En rattachant les 185 variantes du catalogue, neuf restent prouvées seulement sur une révision antérieure. Leurs sept témoins (bonus de campagne, équipement du héros à recruter, recrutement de ville, contour des sprites, perte unique, alertes hébergées, bannière du compagnon) sont rejoués sur la révision publiée. La bannière utilise le paquet Pages du run 50986813710.

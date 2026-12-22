@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Rejeu G2 en cours. Pages a publié la ville vide et les options WoG à `436bcf6d`. Cinq écrans de la matrice reçoivent une assertion d’identité. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Lire le dernier lancement des témoins G2 du menu et du choix de carte. Les 29 autres sont verts sur la révision publiée. Réparer ensuite les quatre scripts natifs obsolètes pour G4. G2 et G4 restent ouvertes. |
+| Prochaine action | Lire les sept derniers témoins G2 et les quatre scripts natifs réparés, puis enregistrer le rattachement des 185 variantes. G2 et G4 restent ouvertes. |
 | Dernier relais | [Écrans à association faible](docs/typescript-migration/lots/G2-weak-screens-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

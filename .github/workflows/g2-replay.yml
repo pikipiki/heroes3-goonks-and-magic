@@ -16,15 +16,33 @@ jobs:
       matrix:
         include:
           - {
-              name: menu,
-              script: remaining-g2-compare,
+              name: campaign-bonus,
+              script: qualify-campaign-bonus,
               scope: '',
-              argument: 'menu',
+              argument: '',
             }
           - {
-              name: lobby-choices,
-              script: lobby-choice-proof-compare,
-              scope: 'choices',
+              name: tavern-candidate,
+              script: qualify-tavern-candidate,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: town-recruitment,
+              script: qualify-town-recruitment,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: sprite-outline,
+              script: qualify-sprite-outline,
+              scope: '',
+              argument: '',
+            }
+          - {
+              name: single-loss,
+              script: qualify-battle-single-loss,
+              scope: '',
               argument: '',
             }
     steps:
@@ -54,7 +72,7 @@ jobs:
           revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
           git fetch origin "$revision" --no-tags --depth=1
           git diff --exit-code "$revision" HEAD -- src web scripts/build-ui.mjs package.json pnpm-lock.yaml
-          git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
+          git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
           (
             cd "$reference"
             pnpm install --frozen-lockfile --ignore-scripts
