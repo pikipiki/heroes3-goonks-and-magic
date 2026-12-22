@@ -52,17 +52,24 @@ function fixture(locale, count) {
     label,
     ranks: Object.fromEntries(players.map(({ color }) => [color, color + 1])),
   }))
-  return `<!doctype html><html class="goonk-mobile" lang="${locale}">
+  const state = {
+    mode: 'dialog',
+    dialogKind: 'thieves-guild',
+    thievesGuild: { players, rows },
+  }
+  return `<!doctype html><html lang="${locale}">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
-  <div id="mobile-viewport"><main id="mobile-app" data-mode="dialog" data-town-service="thieves-guild"><div class="mobile-play">
-    <section class="town-service" data-kind="thieves-guild"></section>
-  </div></main></div>
+  <link rel="stylesheet" href="/web/mobile-upgrade.css"><link rel="stylesheet" href="/web/thieves-guild.css">
+  <canvas id="canvas" width="800" height="600"></canvas>
+  <script>window.Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(){},_vcmiMobilePointer(){}};</script>
   <script type="module">
     import { setLanguage } from '/web/i18n.mjs';
-    import { createThievesGuildView } from '/web/thieves-guild-view.mjs';
     setLanguage(${JSON.stringify(locale)});
-    createThievesGuildView(document.querySelector('.town-service')).update(${JSON.stringify({ players, rows })});
+    window.addEventListener('goonk-mobile-mounted', () => {
+      dispatchEvent(new CustomEvent('goonk-state', {detail:${JSON.stringify(state)}}));
+    }, {once:true});
+    await import('/web/mobile.mjs');
   </script>`
 }
 
@@ -77,6 +84,11 @@ async function install(page, source, locale, count) {
         contentType: 'text/html',
         body: fixture(locale, count),
       })
+    if (request.pathname === '/opfs-worker.js')
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
+      })
     const file = resolve(source, '.' + decodeURIComponent(request.pathname))
     const mime = mimes[extname(file)]
     if (
@@ -88,7 +100,7 @@ async function install(page, source, locale, count) {
       return route.abort()
     return route.fulfill({ contentType: mime, path: file })
   })
-  await page.goto(origin + '/fixture')
+  await page.goto(origin + '/fixture?mobile=1')
   return rejects
 }
 
