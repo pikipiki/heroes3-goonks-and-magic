@@ -15,9 +15,7 @@ function mountCalendar(header) {
   calendar.className = 'mobile-calendar'
   calendar.dataset.ui = 'weekly-recruits'
   const date = document.createElement('span')
-  const compactDate = document.createElement('span'),
-    cue = document.createElement('span')
-  compactDate.className = 'calendar-compact'
+  const cue = document.createElement('span')
   cue.className = 'calendar-recruit-cue'
   renderMarkup(
     cue,
@@ -25,11 +23,9 @@ function mountCalendar(header) {
   )
   const cueLabel = cue.querySelector('[data-recruit-label]'),
     cueDays = cue.querySelector('[data-recruit-days]')
-  const location = document.createElement('span')
-  location.className = 'calendar-location'
-  calendar.append(date, compactDate, cue, location)
+  calendar.append(date, cue)
   header.append(calendar)
-  return { calendar, date, compactDate, cueLabel, cueDays, location }
+  return { calendar, date, cueLabel, cueDays }
 }
 
 export function createGameCalendar(root) {
@@ -55,8 +51,7 @@ export function createGameCalendar(root) {
 }
 
 function updateCalendar(mountedCalendar, state, value, expanded) {
-  const { calendar, date, compactDate, cueLabel, cueDays, location } =
-    mountedCalendar
+  const { calendar, date, cueLabel, cueDays } = mountedCalendar
   const english = getLanguage() === 'en',
     daysLeft = 7 - value.weekday,
     englishDays = daysLeft === 1 ? '1 day left' : `${daysLeft} days left`,
@@ -72,7 +67,6 @@ function updateCalendar(mountedCalendar, state, value, expanded) {
         : `Encore ${daysLeft} j cette semaine`
   const town = state.mode === 'town' ? state.townName || '' : ''
   calendar.dataset.hasLocation = String(!!town)
-  if (location.textContent !== town) location.textContent = town
   const recruits = canViewWeeklyRecruits(state)
   calendar.disabled = !recruits
   if (recruits) {
@@ -112,13 +106,6 @@ function updateCalendar(mountedCalendar, state, value, expanded) {
     ? `${value.weekday}D ${value.week}W ${value.month}M`
     : `${value.weekday}J ${value.week}S ${value.month}M`
   if (date.textContent !== compact) date.textContent = compact
-  if (state.mode === 'map') {
-    const shortDate = english
-      ? `Day ${value.weekday} · W${value.week} · M${value.month}`
-      : `Jour ${value.weekday} · S${value.week} · M${value.month}`
-    if (compactDate.textContent !== shortDate)
-      compactDate.textContent = shortDate
-  }
   calendar.title = english
     ? `Game day ${state.day}. ${label}. ${status}.`
     : `Jour ${state.day} de la partie. ${label}. ${status}.`

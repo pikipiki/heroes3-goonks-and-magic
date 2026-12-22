@@ -146,10 +146,6 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   const mapState = buildMapState()
   sendState(mapState, env)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(4, 0, 0, 0, 0, 0)
-  expect(root.querySelector('[data-ui="overview"]').textContent).toBe(
-    'Quitter la vue',
-  )
-  root.querySelector('[data-ui="overview"]').click()
   root.querySelector('[data-ui="center"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(87, 0, 0, 0, 0, 0)
 

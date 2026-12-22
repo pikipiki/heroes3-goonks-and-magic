@@ -88,9 +88,6 @@ it('updates army slots in place and keeps troop management on the selection', ()
   expect(
     view.panel.querySelector('[data-army-slot="2"]').getAttribute('aria-label'),
   ).toBe('Pikeman × 10')
-  expect(view.panel.querySelector('.hero-army-help').textContent).toBe(
-    'Hero army (7 slots): tap a unit to split or view animated details.',
-  )
   const archerSlot = view.panel.querySelector('[data-army-slot="1"]')
   const manageTroopButton = view.panel.querySelector(
     '[data-hero-manage-troops]',

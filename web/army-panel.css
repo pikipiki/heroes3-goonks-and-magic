@@ -37,7 +37,6 @@
 .army-split-toggle{min-height:44px;display:flex;align-items:center;gap:7px;font-size:var(--ui-type-body1);cursor:pointer}.army-split-toggle input{width:22px;height:22px;accent-color:#dfc06e;margin:0}
 .army-transfer-tools input[type=number]{box-sizing:border-box;width:90px;min-height:44px;font:18px Georgia,serif;background:#1c150c;color:#ffedba;border:2px inset #a38a55;padding:4px 8px}
 #mobile-app[data-sheet=army] .army-transfer-tools button{min-height:44px;min-width:56px;padding:4px 8px;margin-left:auto;font-size:var(--ui-type-body1)}
-.army-transfer-tools button[hidden]{display:none}
 @container goonk-viewport (orientation:portrait){
  #mobile-app[data-sheet=army] .army-grid{max-height:310px}
 }

@@ -6,7 +6,7 @@ import {bindPress} from './mobile-press.mjs';
 import {getLanguage} from './locale-state.mjs';
 
 // The roster never changes geometry when a troop is selected or split.
-export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransferAll,onInfo,onManage,onUpgradeAll,onBack,showVisitorPlaceholder=false,readOnly=false,onMessage=()=>{}}){
+export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransferAll,onInfo,onManage,onUpgradeAll,foldActions=false,showVisitorPlaceholder=false,readOnly=false,onMessage=()=>{}}){
  const fr=getLanguage()==='fr';
  const panel=document.createElement('div');panel.className='army-panel';panel.dataset.armyCount=String(showVisitorPlaceholder?Math.max(2,armies.length):armies.length);
  const rosters=document.createElement('div');rosters.className='army-rosters';
@@ -27,19 +27,18 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
  if(onInfo)addAction(fr?'Fiche':'Details',onInfo);
  let moreButton=null,moreMenu=null;
  if(!readOnly)tools.append(splitLabel,amountField.element);
- if(onBack&&actions.length){
+ if(foldActions&&actions.length){
   moreButton=createUIElement('button');moreButton.type='button';moreButton.className='ui-overflow-trigger';moreButton.textContent=fr?'Plus':'More';moreButton.disabled=true;
   tools.append(moreButton);
   moreMenu=createPopupMenu({anchor:moreButton,container:tools,placement:'top-end',label:()=>fr?'Actions sur la troupe':'Troop actions'});
   moreMenu.list.append(...actions.slice().reverse());
  }else tools.append(...actions);
- if(onBack){const back=createUIElement('button');back.type='button';back.className='army-back back-button';back.textContent=fr?'Retour':'Back';bindPress(back,onBack);tools.append(back);}dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
+ dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
  let selection=null,pending=false,pendingTimer=null;const buttons=[],rosterByArmyId=new Map();
  const unlockControls=()=>{
   if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}
   pending=false;
   for(const entry of buttons)entry.button.disabled=false;
-  const backBtn=tools.querySelector('.army-back');if(backBtn)backBtn.disabled=false;
   for(const transfer of rosters.querySelectorAll('.army-transfer-all'))transfer.removeAttribute('aria-busy');
  };
  const select=record=>{

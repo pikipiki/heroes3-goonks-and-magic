@@ -1,7 +1,7 @@
 @layer ui-composition {
 /* Intelligence is a comparison table plus one readable player profile, never
    eight narrow columns of names. These rules replace the legacy compact grid. */
-#mobile-viewport #mobile-app .town-service[hidden]{display:none}
+
 #mobile-app[data-town-service]>.mobile-nav{display:none}
 html.goonk-mobile #mobile-viewport #mobile-app .town-service[data-kind=thieves-guild]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 48px minmax(0,1fr) auto;gap:8px;padding:8px;border-width:4px;min-height:0;overflow:hidden}
 #mobile-viewport #mobile-app .town-service[data-kind=thieves-guild]>.ui-screen-header{--ui-header-padding:8px;grid-area:1/1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:8px;min-height:64px}
@@ -11,7 +11,6 @@ html.goonk-mobile #mobile-viewport #mobile-app .town-service[data-kind=thieves-g
 #mobile-viewport #mobile-app .guild-workspace{grid-area:3/1;display:grid;grid-template-rows:minmax(0,1fr);gap:8px;min-width:0;min-height:0;overflow:hidden}
 #mobile-viewport #mobile-app .guild-view-tabs{grid-area:2/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;min-width:0;min-height:0}
 #mobile-viewport #mobile-app .guild-view-tabs>button{min-width:0;min-height:48px;padding:8px 4px;font:var(--ui-font-label);white-space:nowrap}
-#mobile-viewport #mobile-app .guild-workspace>[hidden]{display:none}
 #mobile-viewport #mobile-app .guild-workspace>.guild-rankings{grid-area:1/1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 #mobile-viewport #mobile-app .guild-workspace>.guild-rankings table{width:100%;height:100%;margin:0;table-layout:fixed;border-collapse:collapse;font:var(--ui-font-body);color:var(--ui-on-surface)}
 #mobile-viewport #mobile-app .guild-workspace>.guild-rankings :is(th,td){min-width:0;padding:0 2px;border-bottom:1px solid #705733;vertical-align:middle;position:static;overflow:visible;text-align:center}

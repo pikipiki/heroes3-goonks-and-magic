@@ -1,6 +1,5 @@
 /* Filters stay in the landscape command rail; the book keeps its reference area. */
 @layer ui-composition {
- #mobile-app .mobile-spellbook[hidden],#mobile-app .mobile-spellbook>footer[hidden]{display:none}
  #mobile-app .mobile-spellbook{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto 48px minmax(0,1fr) 48px;grid-template-areas:"title" "contexts" "schools" "book" "footer";gap:4px;padding:4px}
  #mobile-app .mobile-spellbook>.spell-workspace{display:contents}
  #mobile-app .mobile-spellbook>header.ui-screen-header{grid-area:title;box-sizing:border-box;min-height:56px;padding:4px 8px;gap:8px}
@@ -27,7 +26,6 @@
  #mobile-app .mobile-spellbook>footer{width:calc(50% - 2px);justify-self:start}
  #mobile-app .mobile-spellbook [data-reuse]{height:auto;min-height:48px;gap:4px;padding:4px 8px;font:var(--ui-font-body-small);white-space:normal}
  #mobile-app .mobile-spellbook [data-reuse]>.spell-reuse-detail{display:inline;white-space:normal;line-height:1.15}
- #mobile-app .mobile-spellbook .spell-reuse-short{display:none}
  #mobile-app .mobile-spellbook .last-spell-icon{width:24px;height:24px;flex:0 0 24px}
  #mobile-app .mobile-spellbook[data-read-only=true]>.spell-inspection-note{width:100%;font:var(--ui-font-body-small);padding:4px 8px;box-sizing:border-box}
  @container goonk-viewport (orientation:landscape){

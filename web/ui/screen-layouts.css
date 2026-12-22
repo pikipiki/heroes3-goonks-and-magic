@@ -30,7 +30,6 @@
  #mobile-app .spell-pagination{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;min-width:0}
  #mobile-app .spell-pagination button{min-width:0;height:auto}
  #mobile-app .mobile-spellbook[data-browsing=true]>.spell-workspace{grid-template-rows:auto auto minmax(0,1fr) auto}
- #mobile-app .mobile-spellbook>footer[hidden]{display:none}
  #mobile-app .mobile-spellbook>footer{grid-template-rows:auto;min-height:0;align-self:end}
  #mobile-app [data-ui-screen]:has(.MuiModal-root[data-ui-menu-open=true]){z-index:20}
  #mobile-app .mobile-spellbook .spell-contexts{grid-column:auto;grid-row:auto;min-width:0}
@@ -40,7 +39,6 @@
  #mobile-app .hero-army-dock-tools>.ui-overflow-trigger{flex:0 0 64px;min-width:64px}
  #mobile-app .hero-equipment-page[data-inventory=army]>.hero-artifact-detail{max-height:72px;overflow:auto;min-height:0;touch-action:pan-y;padding:8px}
  #mobile-app .hero-equipment-page[data-inventory=army]:not([data-army-selected=true])>.hero-artifact-detail{display:none}
- #mobile-app .hero-equipment-page[data-inventory=army] .hero-army-head{display:none}
  #mobile-app .online-player-count{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}
  #mobile-app .online-lobby-actions.ui-action-dock{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;min-width:0}
  #mobile-app .online-pair{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
@@ -70,8 +68,6 @@
 
 /* Native visibility is authoritative for every shared screen composition. */
 @layer ui-composition {
- #mobile-app [hidden],#game-menu [hidden],.ui-popup [hidden]{display:none}
- #mobile-app [data-ui-screen][hidden]{display:none}
  #mobile-app .lobby-native-label{display:none}
  #mobile-app .lobby-choice-radios label{padding:8px 4px}
  #mobile-app .mobile-menu:is([data-kind=lobby],[data-kind=load]){background:#24190f url('../h3-theme/stone.png')}
@@ -85,7 +81,7 @@
  #mobile-app[data-mode=connecting] :is(.mobile-top,.mobile-nav,.scene-tools,.scene-hint,#mobile-scene,#mobile-overview){display:none}
  #mobile-app[data-mode=connecting] .mobile-play{grid-column:1/-1;grid-row:1/-1;background:#24190f url('../h3-theme/stone.png')}
  #mobile-app[data-mode=spellbook] :is(.scene-tools,#mobile-scene,.scene-hint,.mobile-nav){display:none}
- #mobile-app[data-ui-loading=true] :is(.mobile-top,.mobile-nav,.scene-tools,.scene-hint,.mobile-menu,.mobile-overview,.mobile-battle-panel,.menu-launch-status){display:none}
+ #mobile-app[data-ui-loading=true] :is(.mobile-top,.mobile-nav,.scene-tools,.scene-hint,.mobile-menu,.mobile-overview,.menu-launch-status){display:none}
  @container goonk-viewport (orientation:landscape){
   #mobile-app:is([data-mode=hero],[data-mode=creature],[data-mode=recruit],[data-mode=spellbook],[data-mode=mage-guild],[data-mobile-tavern])>.mobile-top>:not(#game-menu-toggle):not(.mobile-brand){display:none}
  }

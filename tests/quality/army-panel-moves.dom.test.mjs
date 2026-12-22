@@ -100,8 +100,6 @@ it('opens details and management from the More menu, in French', () => {
   expect(view.onInfo).toHaveBeenCalledWith(1, 0)
   manage.click()
   expect(view.onManage).toHaveBeenCalledWith(1, 0)
-  view.panel.querySelector('.army-back').click()
-  expect(view.onBack).toHaveBeenCalledOnce()
   view.slot(2, 1).click()
   expect(view.status()).toBe('Déplacement en cours…')
   details.click()
@@ -111,7 +109,7 @@ it('opens details and management from the More menu, in French', () => {
 })
 
 it('puts details and management in the dock without a back action', () => {
-  const view = mountArmy(renderArmyPanel, { onBack: undefined })
+  const view = mountArmy(renderArmyPanel, { foldActions: false })
   expect(view.panel.querySelector('.ui-overflow-trigger')).toBeNull()
   const actions = [
     ...view.panel.querySelectorAll('.army-transfer-tools > button'),
@@ -129,7 +127,7 @@ it('puts details and management in the dock without a back action', () => {
 
 it('omits controls with no command handler', () => {
   const view = mountArmy(renderArmyPanel, {
-    onBack: undefined,
+    foldActions: false,
     onManage: undefined,
     onInfo: undefined,
   })
@@ -142,7 +140,7 @@ it('shows a read-only roster outside the player turn', () => {
   const view = mountArmy(renderArmyPanel, {
     readOnly: true,
     onManage: undefined,
-    onBack: undefined,
+    foldActions: false,
   })
   expect(view.status()).toBe('Available on your turn')
   expect(view.panel.querySelector('#army-split')).toBeNull()

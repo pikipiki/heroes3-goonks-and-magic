@@ -130,9 +130,6 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   const slots=heroArmy?.slots||[];
   const items=Array.from({length:7},(_,i)=>slots[i]||null);
   return `<div class="hero-army-panel">
-   <div class="hero-army-head">
-    <p class="hero-army-help">${hero.owned===false?(fr?'Armée du héros à recruter : touche une troupe pour consulter sa fiche.':'Hero for hire: tap a unit to inspect its details.'):(fr?'Armée du héros (7 emplacements) : touche une troupe pour la scinder ou voir sa fiche animée.':'Hero army (7 slots): tap a unit to split or view animated details.')}</p>
-   </div>
    <div class="hero-army-slots">
     ${items.map((unit,slot)=>{
      const isSelected=selectedArmySlot===slot;

@@ -225,7 +225,6 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
   expect(root.dataset.sheet).toBe('town-focus')
   root.querySelector('[data-ui="close-sheet"]').click()
 
-  root.querySelector('[data-ui="overview"]').click()
   root.querySelector('[data-ui="zoom-in"]').click()
   root.querySelector('[data-ui="zoom-out"]').click()
   root.querySelector('[data-ui="center"]').click()

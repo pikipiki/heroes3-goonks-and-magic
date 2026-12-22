@@ -27,7 +27,7 @@
  }
  @media(orientation:landscape) and (max-height:600px){#game-menu .ui-screen-header :is(h1,h2){font:var(--ui-font-title-compact)}}
  #mobile-app :is(#game-menu-toggle,.mobile-calendar,.scene-tools>button,.hero-movement-item>button,.hero-scroll){min-height:var(--ui-touch);min-width:var(--ui-touch);box-sizing:border-box;border-radius:0;transition:background-color 120ms linear,color 120ms linear}
- #mobile-app :is(.town-view,[data-ui=town-view]){min-height:48px;min-width:48px}
+ #mobile-app :is([data-ui=town-view]){min-height:48px;min-width:48px}
  #mobile-app[data-mode=town]>.mobile-nav.ui-action-dock{display:grid;grid-template-columns:minmax(0,1fr) 80px 64px;grid-auto-rows:96px;gap:8px;padding:8px}
  #mobile-app[data-mode=town]>.mobile-nav.ui-action-dock>button{grid-column:auto;min-width:0;margin:0;gap:4px;padding:4px}
  #mobile-app[data-mode=town]>.mobile-nav .town-action-icon{width:24px;height:24px}

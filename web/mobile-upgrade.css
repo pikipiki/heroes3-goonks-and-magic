@@ -18,23 +18,19 @@ button[aria-busy=true]::after{content:'';position:absolute;right:10px;top:calc(5
 #mobile-app .army-slot-art{min-height:56px}#mobile-app .army-slot-art canvas{height:100%;max-height:135px;width:auto;max-width:100%;aspect-ratio:1}
 #mobile-app .mobile-menu{box-sizing:border-box;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:16px;max-height:100%;width:100%;max-width:680px;margin:auto;touch-action:pan-y}
 #mobile-app[data-mode=menu] .mobile-menu{align-items:center}
-#mobile-app .mobile-menu[hidden]{display:none}
 #mobile-app .mobile-menu label:not(.lobby-checkbox),.custom-game-options label:not(.lobby-checkbox){display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;min-width:0;margin:4px 0}
 #mobile-app .mobile-menu select,.language-setting select{box-sizing:border-box;width:100%;max-width:100%;min-height:48px;border:2px ridge #b89c5d;background:#24190e;color:#ffedb6;font:16px Georgia,serif;padding:6px}
 .custom-game-options{display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;border:2px ridge #b89c5d}.custom-game-options p{font-size:var(--ui-type-body2)}.custom-game-options input[type=checkbox]{width:22px;height:22px}.campaign-list{display:grid;gap:10px}.language-setting{display:grid;gap:8px;margin:0 0 20px}
-#mobile-app[data-mode=town] #town-overview,#mobile-app[data-town-layout=portrait] #town-overview{left:0;right:0;width:100%;max-width:none}
 #mobile-app[data-mode=town] .town-recruit-strip,#mobile-app[data-town-layout=portrait] .town-recruit-strip{width:100%;padding:5px;display:flex;gap:6px}
 #mobile-app .town-recruit-strip button{flex:1 0 124px;min-width:124px;max-width:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:var(--ui-type-body2)}
 #mobile-app .town-recruit-strip img{width:36px;height:32px;object-fit:contain;flex-shrink:0}
-#mobile-app .battle-tools{grid-template-columns:minmax(0,1fr)}
 .equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.equipment-grid .mobile-card{margin:0;min-width:0}.equipment-grid h3{font-size:var(--ui-type-titleSmall)}.equipment-grid p{font-size:var(--ui-type-body2);line-height:1.5}.new-game-in-session{width:100%;margin:0}
 @container goonk-viewport (orientation:landscape) and (max-height:600px){
  .goonk-mobile #mobile-app[data-mode=town]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
  #mobile-app[data-mode=town] .mobile-top{grid-column:1;grid-row:1;min-height:0}
  #mobile-app[data-mode=town] .mobile-play{grid-column:1;grid-row:2;min-height:0}
  #mobile-app[data-mode=town] .mobile-nav{grid-column:1;grid-row:3;flex-direction:row;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));border-top:2px ridge #b89c5d;border-left:0;gap:6px}
- #mobile-app[data-mode=town] .mobile-nav button{min-height:48px;padding:4px;display:flex;align-items:center;justify-content:center;gap:8px}
- #mobile-app[data-mode=town] #town-overview{height:58px}#mobile-app[data-mode=town] .town-recruit-strip button{min-height:44px}
+ #mobile-app[data-mode=town] .mobile-nav button{min-height:48px;padding:4px;display:flex;align-items:center;justify-content:center;gap:8px}#mobile-app[data-mode=town] .town-recruit-strip button{min-height:44px}
  .equipment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 #save-toast{pointer-events:none;transition:opacity .08s linear}
@@ -48,7 +44,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-ba
  html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] #battle-creature-detail{grid-column:1;grid-row:1/3;width:46px;height:52px;min-height:0;margin:0;order:0}
  html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] .battle-turn{grid-column:2;grid-row:1;font-size:var(--ui-type-body2);margin:0}
  html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] .battle-selection{grid-column:2;grid-row:2;font-size:var(--ui-type-micro);margin:0}
- html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] .battle-tools{grid-column:3;grid-row:1/3;display:flex;align-items:center;margin:0}
 }
 /* Landscape towns give the panorama the full height; shortcuts span the viewport. */
 @container goonk-viewport (orientation:landscape) and (max-height:600px){
@@ -59,13 +54,10 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-ba
  html.goonk-mobile #mobile-app[data-mode=town] .mobile-nav{grid-column:2;grid-row:2;display:flex;flex-direction:column;overflow:auto;border-top:0;border-left:2px ridge #ba974b;padding:4px;gap:5px}
  html.goonk-mobile #mobile-app[data-mode=town] .mobile-nav button{flex:1;min-height:48px;flex-direction:column;gap:2px;font-size:var(--ui-type-caption)}
  html.goonk-mobile #mobile-app[data-mode=town] .mobile-nav button img{height:22px;width:28px}
- html.goonk-mobile #mobile-app[data-mode=town] #town-overview{position:fixed;left:0;right:0;bottom:0;width:100vw;height:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 }
 
 #mobile-app .mobile-nav:empty{display:none}
 
-@container goonk-viewport (orientation:landscape){
-}
 
 @container goonk-viewport (orientation:landscape) and (max-height:600px){
  html.goonk-mobile #mobile-app[data-mode=battle] .battle-view{flex:0 0 auto;min-width:110px;white-space:nowrap}
@@ -171,11 +163,6 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-ba
  box-shadow:inset 0 0 0 2px #ffe18a;
 }
 #mobile-app .hero-selected-mark{color:#ffe18a;font-weight:bold}
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] .battle-tools{min-width:0;width:100%;gap:6px}
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=dual] .battle-tools button{flex:1 1 0;width:0;min-width:44px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle-tools{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle-tools button{min-width:44px;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
-html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native] .battle-tools>[data-ui=battle-magic]:only-child{grid-column:1/-1}
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=native] .battle-panel{grid-template-rows:minmax(0,1fr) 52px}
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-battle-layout=native] #battle-creature-detail{max-height:100%}
 
@@ -314,9 +301,7 @@ html.goonk-mobile #mobile-app[data-mode=map]{grid-template-columns:minmax(0,1fr)
  #mobile-app[data-mode=map] .scene-tools button{min-height:44px;min-width:0;padding:3px;font-size:var(--ui-type-caption)}
  #mobile-app[data-mode=map] #mobile-overview{left:auto;right:8px;top:calc(var(--mobile-top-height,64px) + 150px);max-height:calc(100% - var(--mobile-top-height,64px) - 320px)}
  #mobile-app .scene-hint{right:calc(var(--control-rail) + 8px);left:8px}
- #mobile-app .town-view{left:auto;right:8px;top:calc(var(--mobile-top-height,48px) + 8px);bottom:auto}
  #mobile-app[data-mode=town] #mobile-scene{height:100%}
- #mobile-app[data-mode=town] #town-overview{display:none}
  html.goonk-mobile #mobile-app[data-mode=battle]>.battle-panel{grid-column:2;grid-row:2}
  html.goonk-mobile #mobile-app[data-mode=battle]>.mobile-nav>[data-ui=target]{grid-column:1/-1}
  html.goonk-mobile #mobile-app[data-mode=battle]>.mobile-play{position:relative}

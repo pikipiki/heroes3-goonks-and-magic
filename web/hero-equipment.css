@@ -1,6 +1,5 @@
 @layer legacy-screen {
 .hero-equipment-page{position:absolute;inset:0;display:grid;grid-template-rows:78px 50px 48px minmax(0,1fr) minmax(78px,auto);background:#291d13 url('./h3-theme/stone.png');color:#ffebbb;overflow:hidden;z-index:4}
-.hero-equipment-page[hidden]{display:none}
 #mobile-app[data-mode=hero]{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #mobile-app[data-mode=hero] .mobile-play{grid-column:1;grid-row:2}
 #mobile-app[data-mode=hero][data-hero-view=mobile] .mobile-play{touch-action:auto}
@@ -109,8 +108,6 @@
 /* Army & Creatures Roster: Style inspired by Hall of Recruitment */
 .hero-equipment-page[data-inventory=army] .hero-equipment-grid{display:block}
 .hero-army-panel{display:flex;flex-direction:column;gap:8px;padding:4px 2px;height:100%}
-.hero-army-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid #a5844a;background:#21170e;border-radius:6px}
-.hero-army-help{margin:0;font-size:var(--ui-type-caption);color:#f5df9e;flex:1;min-width:180px}
 .hero-army-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
 
 #mobile-app .hero-army-slot{
@@ -363,7 +360,6 @@
 .hero-equipment-page[data-inventory=backpack] .hero-equipment-grid{grid-auto-rows:auto}
 .hero-equipment-page[data-inventory=backpack] .hero-artifact-slot{min-height:110px}
 .hero-bag-help{grid-column:1/-1;margin:0 0 4px;padding:8px 10px;border:1px solid #a5844a;background:#21170e;color:#e9d4a1;font-size:var(--ui-type-body2);line-height:1.35}
-.hero-artifact-detail[hidden]{display:none}
 
 /* ========================================================
    LANDSCAPE LAYOUT (RIGHT CONTROLS FOR MAXIMUM 100% HEIGHT)
@@ -442,9 +438,7 @@
  .hero-army-panel{padding:0}
  
  /* Supprime le bandeau d'aide d'armée en paysage pour maximiser la hauteur */
- #mobile-app .hero-army-head{
-  display:none;
- }
+ 
 
  .hero-equipment-page[data-inventory=worn] .hero-equipment-grid{container:hero-inventory / size;padding:4px}
  .hero-body-layout{display:grid;grid-template-columns:minmax(138px,1fr) minmax(138px,.85fr);grid-template-rows:minmax(0,1fr);gap:4px;height:100%}

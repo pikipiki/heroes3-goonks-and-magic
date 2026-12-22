@@ -176,9 +176,6 @@ it('renders the hire army in French and queues one henchman action per revision'
   }
   view.equipment.update(armyState([pikemen], { owned: false }))
   view.tab('army')
-  expect(view.panel.querySelector('.hero-army-help').textContent).toBe(
-    'Armée du héros à recruter : touche une troupe pour consulter sa fiche.',
-  )
   view.equipment.update(armyState([pikemen, null], { owned: false }))
   view.panel.querySelector('[data-army-slot="1"]').click()
   view.tab('worn')

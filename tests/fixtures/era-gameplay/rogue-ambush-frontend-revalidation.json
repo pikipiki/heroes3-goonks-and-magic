@@ -43,7 +43,7 @@
     },
     "web/ui/purchase-context.mjs": {
       "historicalSha256": "0a447520973f5fe062c5bbb353473b029d7b9584617a8db94d42708d07ce884e",
-      "sha256": "93e2b04baf300422306275999abed289398a373e69f024b08d723fac3752c2ad"
+      "sha256": "b250b1ff1c7cd6170805008d516219024b06ec8979f305e511f3612a6f55cfc2"
     }
   },
   "actionDockEvidence": {
@@ -128,7 +128,7 @@
     "sourceSha256": {
       "web/creature-presentation.mjs": "711b5a7196b5220fc5aeaf5e1b91d99ec963efd40569124c57c649c432c6c003",
       "web/ui/screen.mjs": "e9d55cd507cad1b81200098aee690884bce1b39502310bc0a4f9d41ec916601c",
-      "web/ui/purchase-context.mjs": "93e2b04baf300422306275999abed289398a373e69f024b08d723fac3752c2ad"
+      "web/ui/purchase-context.mjs": "b250b1ff1c7cd6170805008d516219024b06ec8979f305e511f3612a6f55cfc2"
     }
   }
 }

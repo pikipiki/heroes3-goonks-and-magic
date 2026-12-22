@@ -112,30 +112,6 @@ it('ignores a tap in the minimap border and centers the playable region', () => 
   expect(pointer).toHaveBeenCalledExactlyOnceWith(682, 74, 5)
 })
 
-it('keeps the map zoom label in sync with the current magnification', () => {
-  sendState({ mode: 'menu' }, env)
-  sendState(sampleMapState, env)
-  env.runFrame(3000)
-  const overview = root.querySelector('[data-ui="overview"]')
-  expect(overview.getAttribute('aria-label')).toBe('Vue large')
-
-  overview.click()
-  env.runFrame(3020)
-  expect(overview.getAttribute('aria-label')).toBe('Vue normale')
-  overview.click()
-  env.runFrame(3040)
-  expect(overview.getAttribute('aria-label')).toBe('Vue large')
-
-  sendState({ ...sampleMapState, worldView: true }, env)
-  expect(overview.getAttribute('aria-label')).toBe('Quitter la vue')
-  const command = env.runtime._vcmiMobileCommand
-  command.mockClear()
-  overview.click()
-  expect(command).toHaveBeenCalledExactlyOnceWith(87, 0, 0, 0, 0, 0)
-  sendState(sampleMapState, env)
-  expect(overview.getAttribute('aria-label')).toBe('Vue large')
-})
-
 it('keeps the map canvas and hero focus when changing battle loss estimates', () => {
   sendState(sampleMapState, env)
   const command = env.runtime._vcmiMobileCommand

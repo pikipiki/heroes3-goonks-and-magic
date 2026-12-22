@@ -26,18 +26,18 @@ export function mountArmy(renderArmyPanel, options = {}) {
     onInfo: vi.fn(),
     onManage: vi.fn(),
     onUpgradeAll: vi.fn(),
-    onBack: vi.fn(),
     onMessage: vi.fn(),
   }
-  const panel = renderArmyPanel({
+  const view = renderArmyPanel({
     body,
     armies: armies(),
     portrait: (troop) => `<img alt="${troop.name}">`,
+    foldActions: true,
     ...callbacks,
     ...options,
   })
   const slot = (army, index) =>
-    panel.querySelector(`[data-army="${army}"][data-slot="${index}"]`)
-  const status = () => panel.querySelector('.army-selection').textContent
-  return { body, panel, slot, status, ...callbacks }
+    view.querySelector(`[data-army="${army}"][data-slot="${index}"]`)
+  const status = () => view.querySelector('.army-selection').textContent
+  return { body, panel: view, slot, status, ...callbacks }
 }

@@ -1,0 +1,18 @@
+# G4, styles qui masquent, 22 décembre 2026
+
+## Delta
+
+- 73 règles CSS retirées ou réduites : elles visaient des éléments qui n’existent plus ou l’attribut `hidden`, que l’interface n’écrit plus.
+- Contrôles jamais visibles supprimés à la source : bouton « Vue », ancien bouton « Vue entière », doublon « Magie » du panneau de combat, date compacte et nom de ville du calendrier, titre de l’armée du héros, « Retour » de la fenêtre des armées.
+- L’ancien menu déroulant des héros n’était plus affiché par le jeu. Son code, ses styles, ses tests et le parcours `map-rail-layout` sont supprimés.
+- Correction de deux défauts trouvés par la [qualification 51044767993](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51044767993) avant publication. L’arbre du commandant garde le fond rouge de sa croix. L’écran Construction ne superpose plus deux bandeaux de ressources après une réouverture en paysage ; un test couvre ce cas.
+
+## Validations locales
+
+Vitest DOM : 983 réussis. Chromium en français, image par image contre `1dd214a7` : 464 captures de la matrice et 704 captures des suites complémentaires, aucune différence. Ces comparaisons précèdent le retrait du menu des héros, qui n’était pas affiché.
+
+La qualification 51044767993 a échoué sur trois suites : `commander-level` et `construction`, corrigées ici, et `battle-inspection`, arrêtée par le [gel de WebKit](G5-gel-webkit-2026-12-22.md).
+
+## Reste à faire
+
+Requalifier l’ensemble sur GitHub, avec le témoin `source127`, puis publier. Démonter le titre, l’aide et les outils de scène que les styles cachent encore selon la vue. Le canvas, la navigation, les ressources et le calendrier restent montés, car d’autres contrôles lisent leur état. Trouver la cause du gel de WebKit. P02 reste bloquée.

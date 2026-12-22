@@ -44,7 +44,6 @@ it('transfers whole armies and unlocks after a refresh or a timeout', () => {
   expect(view.onUpgradeAll).not.toHaveBeenCalled()
   vi.advanceTimersByTime(4000)
   expect(toHero.hasAttribute('aria-busy')).toBe(false)
-  expect(view.panel.querySelector('.army-back').disabled).toBe(false)
   view.panel.querySelector('.army-upgrade-all').click()
   expect(view.onUpgradeAll).toHaveBeenCalledWith(1)
   transferButton(view, 'Garrison').click()

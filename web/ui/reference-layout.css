@@ -24,7 +24,7 @@
 @layer screen-layouts {
  @container goonk-viewport (orientation:portrait){
   #mobile-app>.mobile-top:has(>.mobile-resources:not([hidden])){display:grid;grid-template-columns:48px minmax(0,1fr) 68px;grid-template-rows:48px;gap:4px;padding:4px;height:56px;min-height:56px}
-  #mobile-app>.mobile-top:has(>.mobile-resources:not([hidden]))>:is(.mobile-title,.mobile-brand,.hero-mobile-switch,.recruit-close){display:none}
+  #mobile-app>.mobile-top:has(>.mobile-resources:not([hidden]))>:is(.mobile-title,.mobile-brand,.hero-mobile-switch){display:none}
   #mobile-app>.mobile-top:has(>.mobile-resources:not([hidden]))>#game-menu-toggle{grid-area:1/1;width:48px;height:48px;padding:0}
   #mobile-app>.mobile-top>.mobile-resources:not([hidden]){grid-area:1/2;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;min-width:0;gap:0;padding:0 4px 0 0;box-sizing:border-box}
   #mobile-app>.mobile-top .mobile-resource{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
@@ -36,7 +36,6 @@
   #mobile-app>.mobile-top .calendar-recruit-cue>[data-recruit-label]{grid-area:1/1}
   #mobile-app>.mobile-top .calendar-recruit-cue>[data-recruit-days]{grid-area:2/1;font:var(--ui-font-resource)}
   #mobile-app>.mobile-top .mobile-calendar>span:first-child{font:var(--ui-font-resource);line-height:12px}
-  #mobile-app>.mobile-top .mobile-calendar>:is(.calendar-compact,.calendar-next-week,.calendar-location){display:none}
  }
 }
 @layer screen-layouts {
@@ -223,7 +222,7 @@
   #mobile-app[data-mode=map]>.mobile-nav .troops-nav-icon{width:20px;height:20px}
  }
  #mobile-app[data-mode=map] .hero-movement-item>button{border:0;box-shadow:none;background:transparent;padding:4px;color:inherit}
- #mobile-app[data-mode=map] .hero-movement-summary[data-hero-solo=true] :is(.hero-picker,.hero-movement-item>button):disabled{opacity:1;cursor:default;pointer-events:none}
+ #mobile-app[data-mode=map] .hero-movement-summary[data-hero-solo=true] .hero-movement-item>button:disabled{opacity:1;cursor:default;pointer-events:none}
 }
 @layer screen-layouts {
  /* One thin outline for controls and cards; no inner bevel or selected ring. */
@@ -412,7 +411,7 @@
  :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .MuiButton-root:not(.ui-choice-tile):not(.hero-army-slot):not(.hall-form):not([data-guild-spell]):not([data-variant]):not([data-commander-tree]):not(.lobby-choice-card):not([data-choice-value]):not(.battle-view):not(.army-troop):not(.exchange-slot):is([aria-pressed=true],.selected),
  :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .MuiButton-root:not(.ui-choice-tile):not(.hero-army-slot):not(.hall-form):not([data-guild-spell]):not([data-variant]):not([data-commander-tree]):not(.lobby-choice-card):not([data-choice-value]):not(.battle-view):not(.army-troop):not(.exchange-slot):is([aria-pressed=true],.selected):hover,
  :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .MuiButton-root:not(.ui-choice-tile):not(.hero-army-slot):not(.hall-form):not([data-guild-spell]):not([data-variant]):not([data-commander-tree]):not(.lobby-choice-card):not([data-choice-value]):not(.battle-view):not(.army-troop):not(.exchange-slot):is([aria-pressed=true],.selected):focus-visible{border-color:#66bb6a;background:#163519;outline:2px solid #66bb6a;outline-offset:-2px;box-shadow:0 0 10px rgba(76,175,80,0.65)}
- :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) :is(button.back-button,.army-back,[data-ui="sheet-back"],[data-ui="back"],[data-ui="cancel-recruit"],[data-ui="target-picker-back"],[data-multiplayer-back]):not(:where(.ui-screen-header [data-ui-header-close])){background:linear-gradient(180deg,#741c17,#410d0b);border:1px solid #edca84;border-image:none;color:#fff2cf}
+ :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) :is(button.back-button,[data-ui="sheet-back"],[data-ui="back"],[data-ui="cancel-recruit"],[data-ui="target-picker-back"],[data-multiplayer-back]):not(:where(.ui-screen-header [data-ui-header-close])){background:linear-gradient(180deg,#741c17,#410d0b);border:1px solid #edca84;border-image:none;color:#fff2cf}
  :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .ui-overflow-trigger{border:1px solid #edca84;border-image:none}
  .MuiDialog-paper{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:1px solid #edca84;border-radius:0;background-color:#24160b;background-image:linear-gradient(180deg,rgba(84,52,26,0.65),rgba(46,26,12,0.75)),url('../h3-theme/stone.png');box-shadow:none}
  .MuiDialogTitle-root{background:linear-gradient(#7c261be6,#3e180fe6),url('../h3-theme/stone.png');border-bottom:1px solid #edca84;padding:10px 16px;color:#fff2cf}

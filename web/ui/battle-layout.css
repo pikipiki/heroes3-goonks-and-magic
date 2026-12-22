@@ -22,7 +22,6 @@
  #mobile-app[data-mode=battle] .battle-unit-stats:not([hidden]){grid-area:2/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:2px 8px;min-width:0;width:auto;margin:0}
  #mobile-app[data-mode=battle] .battle-stat-pill{font:var(--ui-font-resource);padding:0;min-width:0;display:flex;align-items:center;gap:4px;white-space:nowrap;border:0;background:transparent}
  #mobile-app[data-mode=battle] .battle-selection{max-height:16px;overflow-y:auto;touch-action:pan-y;flex:none;overflow-wrap:normal;word-break:normal;hyphens:none}
- #mobile-app[data-mode=battle] :is(.battle-spell-effects[hidden],.battle-tools){display:none}
  #mobile-app[data-mode=battle] .battle-spell-effects:not([hidden]){font:var(--ui-font-resource);margin:0;max-height:16px;overflow-y:auto;touch-action:pan-y}
  #mobile-app[data-mode=battle][data-target-picker]>.mobile-nav{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:8px;height:clamp(160px,30cqh,280px);max-height:40cqh;min-height:0;overflow:hidden;touch-action:pan-y}
  #mobile-app[data-mode=battle] .target-picker-head{flex:none;width:100%}

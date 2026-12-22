@@ -41,7 +41,6 @@
 @media(prefers-reduced-motion:reduce){.ui-button,.ui-icon-button,.ui-popup{transition:none;animation:none}}
 :is(#mobile-app,#game-menu,[data-ui-app],.ui-popup) .ui-popup-list>.ui-button{display:block;min-height:48px;width:100%;margin:0;border:0;border-radius:0;text-align:left;background:transparent;color:var(--ui-on-surface)}
 :is(#mobile-app,#game-menu,[data-ui-app]) .ui-action-dock>.ui-overflow-trigger{flex:0 1 96px}
-:is(#mobile-app,#game-menu,[data-ui-app]) :is(.ui-action-dock,.ui-button,.ui-icon-button)[hidden]{display:none}
 :is(#mobile-app,#game-menu,[data-ui-app]) .ui-button[aria-pressed=true]{outline:2px solid var(--ui-primary);outline-offset:-4px;background:var(--ui-surface-high)}
 :is(#mobile-app,#game-menu,[data-ui-app]) .ui-button[aria-busy=true]{position:relative;padding-inline-end:40px}
 :is(#mobile-app,#game-menu,[data-ui-app]) .ui-button[aria-busy=true]::after{content:'';position:absolute;right:12px;top:calc(50% - 8px);width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ui-busy 800ms linear infinite}

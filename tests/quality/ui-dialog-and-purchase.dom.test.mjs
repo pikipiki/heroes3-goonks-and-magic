@@ -200,6 +200,19 @@ it('preserves purchase headers inside open MUI dialogs and cleans up when hidden
   usePurchaseContext(app)
   expect(dlgHead.classList.contains('ui-purchase-header')).toBe(false)
 
+  dlgSheet.hidden = false
+  usePurchaseContext(app)
+  dlgHead.remove()
+  usePurchaseContext(app)
+  dlgSheet.append(dlgHead)
+  usePurchaseContext(app)
+  expect(
+    within(dlgHead).getAllByRole('list', {
+      name: 'Available resources',
+      hidden: true,
+    }),
+  ).toHaveLength(1)
+
   resources.remove()
   usePurchaseContext(app)
 })

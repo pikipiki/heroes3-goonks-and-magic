@@ -41,7 +41,7 @@ export function usePurchaseContext(root){
   // app's own stack makes a purchase header inactive.
   return !node.closest('[hidden],[inert]')&&(!hidden||dialog&&!dialog.contains(hidden))&&getComputedStyle(node).visibility!=='hidden'&&node.getBoundingClientRect().height>0;
  }).at(-1);
- if(!header){if(record?.host.isConnected)record.host.remove();disposeRecruitCalendar(record?.calendarHost);clearPurchaseHeader(record?.header);records.delete(root);return purchase;}
+ if(!header){record?.host.remove();disposeRecruitCalendar(record?.calendarHost);clearPurchaseHeader(record?.header);records.delete(root);return purchase;}
  if(!record){const host=createMaterialElement('div');host.classList.add('ui-purchase-resources');host.setAttribute('role','list');record={host,calendarHost:null,header:null};records.set(root,record);}
  if(record.header!==header){clearPurchaseHeader(record.header);record.header=header;}
  if(!header.classList.contains('ui-purchase-header'))header.classList.add('ui-purchase-header');
