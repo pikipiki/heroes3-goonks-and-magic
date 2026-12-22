@@ -10,6 +10,9 @@ export const browserModules = {
   'src/browser/battle-action.mts': 'web/battle-action.mjs',
   'src/browser/battle-autocombat.mts': 'web/battle-autocombat.mjs',
   'src/browser/battle-phase.mts': 'web/battle-phase.mjs',
+  'src/browser/mobile-layout.mts': 'web/mobile-layout.mjs',
+  'src/browser/spell-schools.mts': 'web/spell-schools.mjs',
+  'src/browser/spell-scroll.mts': 'web/spell-scroll.mjs',
   'src/browser/spell-targeting.mts': 'web/spell-targeting.mjs',
 }
 

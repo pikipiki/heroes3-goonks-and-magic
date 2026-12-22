@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "d6ab4fe849d187f6f42a58587f16fc7b8872c6f9",
+  "sourceCommit": "0c41d675b46843df718813894aa16bb47755515c",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2204,
-    "comments": 1456,
-    "commentLines": 1671,
-    "fullCommentOnlyLines": 1645,
+    "files": 2207,
+    "comments": 1451,
+    "commentLines": 1666,
+    "fullCommentOnlyLines": 1640,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1645
+    "narrativeCandidateLines": 1640
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 23,
+      "files": 26,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 385,
-      "fullCommentOnlyLines": 390,
-      "narrativeCandidateLines": 390
+      "comments": 380,
+      "fullCommentOnlyLines": 385,
+      "narrativeCandidateLines": 385
     },
     "work/browser-tests": {
       "files": 848,
@@ -1573,9 +1573,6 @@
       "f3f4698e5e51976a5630f1864639cfa146a33ddff8d8768a7ad20178af5a5599": 1,
       "fc365825f658d68aec3ee7c43f6a618145dc42ab960d17e119d1256475e8ea65": 1
     },
-    "web/mobile-layout.mjs": {
-      "1ddbea848987bb6b893cad092978aad868f6e7956b6359b8466e97e7013c41da": 1
-    },
     "web/mobile-press.mjs": {
       "b0f2018b94a879c1343b9ef14e02b607ac7747eaef44863ee9a45b0320b61d0a": 1,
       "dfda2d561d1d9d9a1e8fbc7b3ea66e08a359181742c1191056529e9aa369b97e": 1,
@@ -1691,14 +1688,6 @@
     "web/spell-icons.mjs": {
       "e07f735bcde806daaad59eedb30157b1ae20d5878e414dff815ec01f8126a1cf": 1,
       "b0965628b2eb947018e21e4086e712ae36abfce5ffa393296048a84daa5009b4": 1
-    },
-    "web/spell-schools.mjs": {
-      "362df887786e531b4e2e682b881860e1e210c0a89703d3a4d4e267417f51d5ea": 1,
-      "8d8892894de9ff71df06f4a40da5a41677c3d2707aece55be5795aab58d5bb63": 1
-    },
-    "web/spell-scroll.mjs": {
-      "0cdab073f2d65d740b66f6712624e52dab2e649f7b8d3041f9dabb329b8e1d55": 1,
-      "a8b295113ed6c790acecb89c6effcb4117d3a1cd6f561d9c2f00ede6baff4a31": 1
     },
     "web/spellbook.mjs": {
       "a9c534a2d1c680a9dab180dc50c8509e880dc3c0851acd9c61edfa1030b59ec8": 1,

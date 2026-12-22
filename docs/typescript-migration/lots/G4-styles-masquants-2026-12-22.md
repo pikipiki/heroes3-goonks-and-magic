@@ -185,3 +185,4 @@ L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans cor
 Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la fiche TS-a.
 
 - Ordres de combat et visée des sorts : sources `src/browser`, mêmes adresses servies.
+- Liste des sorts et disposition mobile : sources `src/browser`, mêmes adresses servies.

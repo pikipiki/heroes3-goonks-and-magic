@@ -4755,11 +4755,6 @@
       "count": 3
     }
   },
-  "web/mobile-layout.mjs": {
-    "id-length": {
-      "count": 10
-    }
-  },
   "web/mobile-press.mjs": {
     "id-length": {
       "count": 2
@@ -4893,11 +4888,6 @@
     }
   },
   "web/spell-icons.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
-  "web/spell-scroll.mjs": {
     "id-length": {
       "count": 2
     }
