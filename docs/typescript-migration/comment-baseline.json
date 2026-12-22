@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "e510b0adad9a11998db30377ca9a9677c089ec54",
+  "sourceCommit": "3bffd4ee551c887b4e9294a9c4e225d512ce4fb2",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"

@@ -10,6 +10,7 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | --- | --- | --- |
 | `recruitment-view-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 | `setup-choice-fields-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
+| `mobile-upgrade-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Non |
 
 ## Recrutement
 
@@ -60,3 +61,38 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Flèche du clavier, un appel 25 avec la valeur 2 | Conservé |
 
 **Contre-épreuves**, chacune fait échouer le parcours : correction des tuiles retirée, icônes invisibles, tuile choisie plus haute, revenu envoyé deux fois, choix perdu en attendant le moteur.
+
+## Carte, ville et combat sur téléphone
+
+**Échec d’origine** : `locator.tap: Timeout 30000ms exceeded`, en attente de `[data-ui=army]`, avec un serveur du dépôt sur le port attendu.
+
+**Attentes périmées**, avec le commit qui change l’écran :
+
+- « Troupes » ouvre la fiche du héros dans le jeu au lieu d’une feuille locale (`f586b50a`, 12 novembre).
+- La bande de recrutement de la ville a disparu au profit de « Plus » (`f1a5753b`, 11 novembre).
+- La double vue du combat ne sert plus qu’en portrait (`81b1957e`, 8 novembre).
+- « Magie » est passée dans « Plus » avec les actions contextuelles (`c473ab24`, 12 novembre).
+- Les écoles de magie sont une liste déroulante (`71e91b21`, 19 novembre).
+- Un sort demande une confirmation par défaut (`2efab0b5`, 17 novembre).
+
+| Ancienne assertion | Remplaçante |
+| --- | --- |
+| Page en anglais, « New adventure » | Conservé |
+| Calendrier visible sur la carte | Conservé, par son nom accessible |
+| Portrait de troupe peint dans la feuille d’armée | Portrait « Gnoll » de la fiche du héros, plus de 200 couleurs dessinées |
+| « Fin du tour » envoie 3, « Villes » envoie 5 | Appels complets vérifiés dans l’ordre, avec 55 pour « Troupes » et 63 pour sa fermeture |
+| Trois boutons de recrutement, aucun par niveau | Trois actions, salle de recrutement dans « Plus », aucune entrée par niveau |
+| Ville sur toute la largeur en paysage | Ville sur toute la hauteur, colonne d’actions accolée, bord droit atteint |
+| Double vue en paysage, vue d’ensemble à gauche | Double vue en portrait, vue d’ensemble au-dessus ; vue unique en paysage |
+| Pas de bouton de déplacement en combat | « Move » désactivé sans cible |
+| Bouton de vue d’au moins 110 px | Conservé, avec les appels 95 de la vue verticale |
+| Texte du calendrier dans son cadre | Conservé, sur la ville en paysage |
+| Magie envoie 14, aucune feuille ouverte | Conservé, depuis « Plus » |
+| Cinq écoles visibles à l’écran | Conservé, dans la liste ouverte |
+| Un appui sur le sort envoie 49 | Premier appui sans appel, puis « Choose target » envoie 49 |
+| Tout recruter demande une confirmation, puis envoie 53 | Conservé, sans appel avant la confirmation |
+| Douze allers-retours, une seule quantité, aucune image restante | Vérifié à chaque aller-retour |
+| Langue changée puis rétablie, confirmation de nouvelle partie conservée | Conservé |
+| Passage direct de la confirmation aux réglages | Remplacé par la fermeture : ce bouton n’existe plus dans la confirmation |
+
+**Contre-épreuves**, chacune fait échouer le parcours : portrait absent, bouton de vue étroit, calendrier hors de la colonne, magie envoyée deux fois, achat envoyé deux fois.

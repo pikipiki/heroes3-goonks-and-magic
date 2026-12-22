@@ -8869,20 +8869,6 @@
       "count": 16
     }
   },
-  "work/browser-tests/mobile-upgrade-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 6
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 45
-    }
-  },
   "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18

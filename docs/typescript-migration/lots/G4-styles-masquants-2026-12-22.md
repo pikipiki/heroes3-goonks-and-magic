@@ -174,3 +174,5 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 Le parcours du recrutement suit l’écran actuel et passe trois fois de suite dans les deux navigateurs. Il a révélé un vrai défaut : le motif d’un achat impossible passait sous les boutons en paysage bas. Détail dans la [fiche des anciens parcours](PARCOURS-anciens-2026-12-22.md).
 
 Le parcours des options de partie suit l’écran actuel. Il a révélé un second défaut, corrigé : « Moyenne » dépassait sa tuile à 320 px de large.
+
+Le parcours des écrans de téléphone suit la carte, la ville et le combat actuels. Il ne révèle pas de défaut.

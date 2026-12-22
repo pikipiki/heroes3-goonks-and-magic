@@ -3146,6 +3146,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/mobile-upgrade-states.mjs": {
+    "evidence": "work/browser-tests/mobile-upgrade-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/mobile-variant-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
