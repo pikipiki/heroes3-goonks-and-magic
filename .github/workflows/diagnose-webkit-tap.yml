@@ -48,11 +48,10 @@ jobs:
           }
           swap('const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);',
             'const matrixCases=Array.from({length:150},()=>matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES)).flat();')
-          swap('p.setDefaultTimeout(15000)', 'p.setDefaultTimeout(4000)')
           swap('const dependencies=await recordScreenDependencies(p);', `const dependencies=await recordScreenDependencies(p);
-          await p.addInitScript(()=>{window.seen=[];for(const type of ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','mousedown','click'])window.addEventListener(type,event=>{seen.push([Math.round(performance.now()),type,event.target.outerHTML?.slice(0,60),event.defaultPrevented]);if(seen.length>24)seen.shift();},true);});`)
+          await p.addInitScript(()=>{window.seen=[];for(const type of ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','mousedown','click'])window.addEventListener(type,event=>{seen.push([Math.round(performance.now()),type,event.target.outerHTML?.slice(-60),event.defaultPrevented]);if(seen.length>24)seen.shift();},true);});`)
           swap("scenarioFailures.push({rule:'scenario-interaction',target:closeSelector,detail:error.message});",
-            "scenarioFailures.push({rule:'lost-tap',target:closeSelector});console.log('LOST',report.samples.length,JSON.stringify(await p.evaluate(()=>window.seen)));")
+            "scenarioFailures.push({rule:'lost-tap',target:closeSelector});console.log('LOST',report.samples.length,entry[0],JSON.stringify(error.message),JSON.stringify(await p.evaluate(()=>window.seen)));")
           writeFileSync('work/browser-tests/tap-stress.mjs', text)
           JS
           for round in 1 2 3; do

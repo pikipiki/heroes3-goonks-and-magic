@@ -103,10 +103,10 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 
 Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
 
-## Appuis perdus sous WebKit, 22 décembre
+## Bâtisseur non ouvert sous WebKit, 22 décembre
 
-Le [diagnostic 51126644779](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51126644779) ouvre 900 écrans par version sous Linux. L’ancienne version de WebKit perd un appui, la récente deux. Dans les trois cas, la page ne reçoit aucun événement : l’appui disparaît avant le jeu. Le changement de version n’est donc pas en cause.
+Conclusion précédente retirée. Le diagnostic 51126644779 ramenait l’attente de 15 à 4 secondes. Ses échecs tombaient toujours sur les écrans 0 et 3, au démarrage à froid, et le run 51130181630 les reproduit à l’identique sans aucun appui répété. Il mesure donc une lenteur de démarrage. Il ne prouve pas qu’un appui se perd et ne met pas la nouvelle version hors de cause.
 
-`work/browser-tests/delivered-tap.mjs` observe `pointerdown`. Sans événement reçu en trois secondes, l’outil appuie une seconde fois et l’écrit dans le journal. Deux appuis perdus font échouer la capture. Un appui reçu par la page n’est jamais répété, pour qu’un défaut du jeu reste visible. Cinq tests, et 60 captures sans anomalie en Chromium et WebKit.
+L’échec d’origine (run 51118599894, WebKit, `builder`, français, 568 × 280) reste à expliquer : l’appui aboutit, puis la fenêtre n’apparaît pas en 15 secondes. Sur cet écran, « Bâtisseur » recouvre « Plus ». Le diagnostic reprend avec l’attente réelle, les événements reçus et le message complet.
 
-Le diagnostic reprend avec l’appui vérifié pour mesurer les reprises sous Linux.
+`work/browser-tests/delivered-tap.mjs` répète un appui seulement si la page n’a reçu aucun `pointerdown` en trois secondes, et l’écrit dans le journal. Son utilité reste à prouver.
