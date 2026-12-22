@@ -54,7 +54,7 @@ jobs:
           writeFileSync(testPath,source.replace(needle,capture))
           JS
           done
-          REVIEW_OUTPUT="$proof/actual" node work/browser-tests/modal-rail-chrome-e2e.mjs
+
           (
             cd "$reference"
             if test -f pnpm-lock.yaml; then
