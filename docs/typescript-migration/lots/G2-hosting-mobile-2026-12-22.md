@@ -1,0 +1,3 @@
+# Petits écrans de la page d’entrée publique
+
+Les captures historiques `hosted-home` désignent une commande du menu de jeu sur ordinateur. Ce parcours prend la véritable page d’entrée déployée et vérifie son empreinte dans le dernier workflow Pages réussi. Il observe le logo et l’annonce de chargement dans deux petites dimensions par orientation sous Chromium et WebKit. Il laisse ensuite le script de démarrage réel préserver la requête et le fragment pendant son transfert vers le jeu. Le serveur du témoin fournit l’isolation réseau et une page de réception dédiée à ce contrôle. Le moteur et les autres parcours déjà qualifiés ne sont pas démarrés.
