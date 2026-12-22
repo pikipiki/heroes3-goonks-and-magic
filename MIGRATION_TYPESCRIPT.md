@@ -8,11 +8,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Version en ligne avant ce lot : `02797b2d`. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51026359716). |
+| Mise à jour | 22 décembre 2026. Version en ligne : `d77f862b` (panneaux en plein écran). [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51041345085). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs sont réparés. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Qualifier et publier les panneaux en plein écran, puis traiter les 36 masquages natifs restants dans 6 fichiers et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
-| Dernier relais | [Panneaux en plein écran](docs/typescript-migration/lots/G4-panneaux-complets-2026-12-22.md) |
+| Prochaine action | Trouver la cause du gel de WebKit sous Linux avec `webkit-freeze.yml`, puis qualifier les 36 masquages natifs restants dans 6 fichiers. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
+| Dernier relais | [Gel occasionnel de WebKit](docs/typescript-migration/lots/G5-gel-webkit-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |

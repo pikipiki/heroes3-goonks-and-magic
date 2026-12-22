@@ -1,0 +1,88 @@
+name: Diagnose WebKit freeze
+
+on:
+  push:
+    branches: ['diagnose/webkit-freeze-*']
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+        parallel: [1, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - run: sudo apt-get install -y gdb
+      - name: Capture until a process fails or stalls
+        env:
+          PARALLEL: ${{ matrix.parallel }}
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/probe"; mkdir -p "$out/cores"
+          sudo sysctl -w kernel.core_pattern="$out/cores/core.%e.%p" kernel.yama.ptrace_scope=0
+          ulimit -c unlimited
+          battle="$(node -e "import('./work/browser-tests/material-screen-cases.mjs').then(m=>console.log(m.supplementalScreenSuites['battle-inspection'].map(c=>c[0]).join(',')))")"
+          construction="$(node -e "import('./work/browser-tests/material-screen-cases.mjs').then(m=>console.log(m.supplementalScreenSuites.construction.map(c=>c[0]).join(',')))")"
+          stacks() {
+            { date; uptime; free -m; ps -eo pid,ppid,stat,etimes,time,rss,wchan:24,args --sort=pid | grep -iE 'webkit|minibrowser|wpe|pw_run' | grep -v grep
+              for pid in $(pgrep -f 'WebKit|MiniBrowser'); do
+                echo "=== $pid $(tr '\0' ' ' < /proc/$pid/cmdline 2>/dev/null)"
+                sudo timeout 60 gdb -p "$pid" -batch -ex 'set pagination off' -ex 'thread apply all bt 25' 2>/dev/null | grep -E '^(Thread|#)'
+              done; } > "$1" 2>&1
+          }
+          one() {
+            local name="$1" cases="$2" format="$3" size="$4" language="$5" start elapsed code
+            mkdir -p "$out/$name"; start=$(date +%s)
+            DEBUG=pw:browser UI_CASES="$cases" UI_FORMAT="$format" UI_SIZE="$size" UI_LANGUAGE="$language" UI_ENGINE=webkit \
+              UI_CAPTURE_ALL=1 UI_STABLE_MENU_CAPTURE=1 UI_CAPTURE_DIR="$out/$name" UI_DEPENDENCY_DIR="$out/$name" UI_REPORT_PREFIX="$out/$name/report" \
+              timeout -k 5 240 node work/browser-tests/material-screen-matrix-e2e.mjs > "$out/$name.log" 2>&1 &
+            local child=$!
+            while kill -0 "$child" 2>/dev/null; do
+              sleep 1; elapsed=$(( $(date +%s) - start ))
+              if [ "$elapsed" -eq "$STALL" ] && mkdir "$out/stalled" 2>/dev/null; then stacks "$out/$name.stall.txt"; echo "STALL $name after ${elapsed}s"; fi
+            done
+            wait "$child"; code=$?; elapsed=$(( $(date +%s) - start ))
+            echo "$name exit=$code ${elapsed}s load=$(cut -d' ' -f1 /proc/loadavg)"
+            rm -rf "${out:?}/$name"
+            if [ "$code" -eq 0 ]; then rm -f "$out/$name.log"; else touch "$out/failed"; dmesg 2>/dev/null | tail -20 || true; sudo dmesg | tail -20; tail -40 "$out/$name.log"; fi
+          }
+          STALL=$(( PARALLEL == 1 ? 40 : 90 ))
+          end=$(( $(date +%s) + 2400 )); n=0
+          while [ "$(date +%s)" -lt "$end" ] && [ "$(ls "$out"/*.log 2>/dev/null | wc -l)" -lt 4 ]; do
+            for size in 430 568 844 820 1180; do for language in fr en; do for kind in battle construction; do
+              format=phone; [ "$size" -ge 820 ] && [ "$size" -ne 844 ] && format=tablet
+              n=$((n+1)); one "$n-$kind-$size-$language" "${!kind}" "$format" "$size" "$language" &
+              while [ "$(jobs -rp | wc -l)" -ge "$PARALLEL" ]; do wait -n || true; done
+            done; done; done
+          done
+          wait
+          echo "TOTAL $n"
+          for core in "$out"/cores/*; do
+            [ -f "$core" ] || continue
+            exe="$(file "$core" | sed -n "s/.*execfn: '\([^']*\)'.*/\1/p")"
+            echo "=== $core $exe"; sudo timeout 180 gdb -batch -ex 'bt 40' -ex 'info registers rip' "$exe" "$core" 2>/dev/null | grep -E '^(#|rip|Program|Core)' | tee "$out/$(basename "$core").bt.txt"
+          done
+          sudo rm -rf "$out/cores"
+          ls "$out"
+          [ ! -e "$out/failed" ] && [ ! -e "$out/stalled" ]
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: probe-${{ matrix.parallel }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/probe
