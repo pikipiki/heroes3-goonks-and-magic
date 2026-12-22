@@ -45,8 +45,8 @@ export async function observeClassicFort(page, boundary, capture) {
 export async function observeFamilies(page, boundary, capture) {
   const first = page.getByRole('button', { name: /^(Pikeman|Lancier|Piquier),/i })
   const second = page.getByRole('button', { name: /^(Archer|Arbalétrier),/i })
-  await expect(page.getByRole('heading', { name: 'Castle infantry' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Castle bowmen' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^(Castle|Château) infantry$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^(Castle|Château) bowmen$/ })).toBeVisible()
   await expect(first).toHaveAttribute('aria-pressed', 'true')
   await expect(second).toHaveAttribute('aria-pressed', 'false')
   await expect.poll(() => boundary.events).toContainEqual({ kind: 'command', args: [60, 0, 0, 0, 0, 0] })

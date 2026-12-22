@@ -4,4 +4,6 @@ La matrice existante capture le Hall, les créatures disponibles et l’état in
 
 Le premier essai 50955124195 a confirmé les deux aperçus et le centre du rang 2. Il a rencontré deux valeurs 75, pour le prix par créature et le total d’une seule unité. L’assertion du total cible désormais précisément son paragraphe.
 
+Le dictionnaire repéré pendant la relance 50955658920 traduit aussi « Castle » dans les titres de famille. La relance est arrêtée avant toute comparaison, puis les assertions acceptent les libellés accessibles des deux langues.
+
 Les comparaisons utilisent le vrai shell mobile, deux formats, deux navigateurs et les langues française et anglaise. L’état joué provient de la frontière instrumentée. La branche ne modifie aucun fichier produit.
