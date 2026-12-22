@@ -47,6 +47,7 @@ import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
+import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
 const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
@@ -117,8 +118,7 @@ function NativeTabs({props,items}){
  return h(Tabs,{...tabProps,key:vertical?'vertical':'horizontal',component:'nav',value,orientation:vertical?'vertical':'horizontal',variant:vertical?'standard':'fullWidth',onChange:(_,next)=>setValue(next)},items.map((item,index)=>{const native=propsFor(item);if(native.className)native.className=native.className.split(/\s+/).filter(c=>c&&c!=='ui-button').join(' ');return h(Tab,{...native,key:index,value:index,'data-mui-component':'Tab',label:h(Box,{component:'span',className:'ui-tab-label'},...[...item.childNodes].map(element))});}));
 }
 function NativeSplitButton({props,confirmNode,selectNode}){
- const [open,setOpen]=useState(false);
- const groupRef=useRef(null),selectRef=useRef(null);
+ const [open,setOpen]=useState(false),groupRef=useRef(null),selectRef=useRef(null),menuPress=useMenuPressAfterOpeningTouch();
  const options=selectNode?[...selectNode.options].map(o=>({value:o.value,label:o.textContent,disabled:o.disabled,selected:o.selected})):[];
  const selected=options.find(o=>o.selected)?.value??options[0]?.value??'';
  const [value,setValue]=useState(selected);useLayoutEffect(()=>setValue(selected),[selected]);
@@ -132,7 +132,7 @@ function NativeSplitButton({props,confirmNode,selectNode}){
    h(Button,{type:'button',variant:'contained',disableElevation:true,className:'ui-split-button__toggle',disabled:!options.length,'aria-label':menuLabel,'aria-haspopup':'menu','aria-expanded':open?'true':'false',onClick:()=>setOpen(v=>!v)},'▾')
   ),
   h('input',{...selectProps,ref:selectRef,type:'hidden',value,readOnly:true}),
-  h(Menu,{anchorEl:groupRef.current,open:open&&Boolean(groupRef.current),onClose:()=>setOpen(false),anchorOrigin:{vertical:'top',horizontal:'right'},transformOrigin:{vertical:'bottom',horizontal:'right'}},
+  h(Menu,{anchorEl:groupRef.current,open:open&&Boolean(groupRef.current),onClose:()=>setOpen(false),...menuPress,anchorOrigin:{vertical:'top',horizontal:'right'},transformOrigin:{vertical:'bottom',horizontal:'right'}},
    options.map((opt,index)=>h(MenuItem,{key:opt.value||index,selected:opt.value===value,disabled:opt.disabled,onClick:()=>{setOpen(false);setValue(opt.value);const selector=selectRef.current;selector.value=opt.value;selector.dispatchEvent(new Event('change',{bubbles:true}));}},opt.label))
   )
  );

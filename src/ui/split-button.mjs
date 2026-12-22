@@ -3,7 +3,21 @@ import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import { isPointerClick } from '../../web/touch-geometry.mjs';
 const h = React.createElement;
+
+export function useMenuPressAfterOpeningTouch() {
+  const pressed = useRef(false);
+  return {
+    onPointerDownCapture() {
+      pressed.current = true;
+    },
+    onClickCapture(event) {
+      if (isPointerClick(event.nativeEvent) && !pressed.current) event.stopPropagation();
+      pressed.current = false;
+    }
+  };
+}
 
 // Reusable Material UI Split Button (ButtonGroup + upward-friendly Menu).
 export function SplitButton({
@@ -20,6 +34,7 @@ export function SplitButton({
 }) {
   const [open, setOpen] = useState(false);
   const groupRef = useRef(null);
+  const menuPress = useMenuPressAfterOpeningTouch();
   const classes = ['ui-split-button', className].filter(Boolean).join(' ');
   return h(
     React.Fragment,
@@ -63,6 +78,7 @@ export function SplitButton({
         anchorEl: groupRef.current,
         open: open && Boolean(groupRef.current),
         onClose: () => setOpen(false),
+        ...menuPress,
         anchorOrigin: { vertical: 'top', horizontal: 'right' },
         transformOrigin: { vertical: 'bottom', horizontal: 'right' }
       },

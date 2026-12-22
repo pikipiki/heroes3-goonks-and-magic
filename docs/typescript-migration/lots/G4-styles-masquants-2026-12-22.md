@@ -35,3 +35,11 @@ La [qualification 51065409560](https://github.com/pikipiki/heroes3-goonks-and-ma
 - `battle-camera` : la capture de la version en ligne a échoué, avant toute comparaison avec ce lot. La suite est à rejouer.
 
 La première vague déléguée s’est arrêtée pendant les revues préalables, sans génération DeepSeek. Les trois parcours prévus sont repris à la main : `compact-battle-controls`, `quick-gestures` et `mobile-navigation-rotation` passent dans Chromium et WebKit sur ce poste. Leurs lignes modifiées utilisent des requêtes accessibles et la référence de lint baisse. Le troisième ne monte plus le choix des châteaux dans le menu : `hosted-castles-proof-compare` couvre déjà cet écran avec le vrai parcours. Trois doublons sont apparus pendant ce travail : le choix du château, la fenêtre des armées et le forgeron affichent une croix et un bouton « Retour ». Ils contredisent la règle de navigation et demandent un lot visuel distinct.
+
+## Menu de choix de cible au toucher, 22 décembre, 16 h
+
+Le parcours `spell-eligibility` a révélé un défaut présent en ligne. Au toucher, le bouton « Choisir la cible » ouvre le menu au relâchement, puis le navigateur envoie son propre clic à l’élément arrivé sous le doigt. Ce clic fermait le menu, ou choisissait une autre cible en paysage. Le menu n’accepte plus un clic de pointeur sans appui commencé dans le menu. Le clavier et les technologies d’assistance gardent leur accès.
+
+Le nouveau test est inscrit à l’inventaire G0. Le parcours réparé passe trois fois dans Chromium et WebKit, en portrait et en paysage. Les 54 tests ciblés des composants, le lint et le contrôle des commentaires passent. La correction touche `src/ui` : elle demande sa propre qualification avant publication.
+
+La vague déléguée 2 porte sur `army-upgrades-ui`. Le parcours `material-select` échoue par son montage de test, qui ouvre une fenêtre native au lieu de la fenêtre MUI du jeu. Il convient au lot suivant.

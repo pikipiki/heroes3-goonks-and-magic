@@ -17,10 +17,16 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'battle',round:1,activeStack:1,manualControl:true,spellTargeting:true,selectedSpell:offensive?'Magic Arrow':'Fire Shield',battleUnits:units,battleCells:units.map((u,i)=>({hex:i+1,x:u.x,y:u.y,spellTarget:offensive?i===2:i===0})),activeUnit:{controlled:true},canAct:false}}));
  },offensive);
  // Allies remain visible even when immune; invalid targets cannot be activated.
- if(!await page.locator('.target-picker-list').count())await page.locator('[data-ui=targets]').first().click();
- const ally=page.locator('.target-picker-list [data-battle-target="102,196"]'),immune=page.locator('.target-picker-list [data-battle-target="146,196"]');
- await immune.waitFor();assert(await immune.isDisabled());assert.match(await immune.textContent(),/Cannot target|Sort impossible/);
+ const bar=page.getByRole('navigation'),choose=bar.getByRole('button',{name:'Choose target'});
+ if(!await choose.count()){
+ await bar.getByRole('button',{name:'More actions'}).tap();
+ await page.getByRole('menuitem',{name:'Targets'}).tap();
+ }
+ await choose.tap();
+ const ally=page.getByRole('menuitem',{name:/^1\. Ally × 20/}),immune=page.getByRole('menuitem',{name:/^2\. Immune ally × 20/});
+ await immune.waitFor();assert(await immune.isDisabled());assert.match(await immune.textContent(),/Cannot target/);
  assert.equal(await ally.isDisabled(),offensive);
+ await page.touchscreen.tap(5,5);await immune.waitFor({state:'hidden'});
  }
  }
  assert.deepEqual(errors,[]);console.log(name+': protective/offensive eligibility passed in portrait and landscape');

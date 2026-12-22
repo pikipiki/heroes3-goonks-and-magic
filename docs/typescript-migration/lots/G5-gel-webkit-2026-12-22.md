@@ -12,6 +12,10 @@ Deux formes sont visibles : la page se ferme ou plante (`Target page, context or
 
 La première série trouve un vidage mémoire de `WPEWebProcess` alors que toutes les captures de la machine ont réussi. La sonde lit maintenant ces vidages et continue jusqu’à trois incidents.
 
+## Version récente de WebKit
+
+La [série 51066052007](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51066052007) passe 2 160 captures dans WebKit 2388 sur neuf machines. Aucune capture n’est perdue et l’arrêt sur une vérification interne n’est pas réapparu. Un vidage mémoire reste : une violation d’accès dans le pilote graphique logiciel Mesa (`libgallium`), appelé par le fil d’affichage de WebKit. La version récente réduit donc le risque sans l’éliminer.
+
 ## Reste à faire
 
-Lire les piles, isoler la cause, la corriger puis vérifier par répétition. Reprendre ensuite la qualification des lots G4. P02 reste bloquée.
+Qualifier la version récente de `playwright-core` avant de changer les tests. Garder la collecte des vidages mémoire pour suivre l’arrêt du pilote graphique. P02 reste bloquée.

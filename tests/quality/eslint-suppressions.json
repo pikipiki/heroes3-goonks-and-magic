@@ -10161,9 +10161,6 @@
     "id-length": {
       "count": 7
     },
-    "playwright/no-raw-locators": {
-      "count": 4
-    },
     "playwright/no-wait-for-selector": {
       "count": 1
     }
