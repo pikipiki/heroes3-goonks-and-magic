@@ -176,3 +176,5 @@ Le run [51125601738](https://github.com/pikipiki/heroes3-goonks-and-magic/action
 ## « Fiche » et bouton principal, 22 décembre, 20 h 45
 
 La qualification 51140190005 échoue sur la gestion des troupes à 568 × 280 : « Fiche » recouvrait « Gérer la troupe » en paysage. Quand un autre bouton est visible dans la barre, « Fiche » passe maintenant dans la troisième colonne. Contrôle sur serveur Linux : 192 captures des suites `troop-management`, `troop-equipment`, `henchman` et armée du héros, en français et en anglais, sans défaut. `battle-director-e2e.mjs` lisait trois textes une seule fois et échouait sous WebKit Linux. Il attend maintenant le texte exact et passe cinq fois de suite dans les deux moteurs.
+
+La correction est dans le commit qui suit la réunion avec `main`. Une nouvelle qualification repart de cette base.
