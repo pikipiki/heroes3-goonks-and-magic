@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Relier les trois états de l’arbre aux captures et confirmer le passage d’un choix au reçu. |
+| Prochaine action | Comparer les états avec les libellés accessibles français et anglais. |
 | Dernier relais | [Filtres et choix de compétence du commandant](docs/typescript-migration/lots/G2-commander-states-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

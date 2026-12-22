@@ -29,6 +29,7 @@ const mimes = {
 const names = {
   fr: {
     tree: 'Arbre de spécialisation',
+    flying: /^Volante(?: |$)/,
     filter: 'Filtrer les capacités',
     all: 'Toutes les capacités',
     attack: 'Attaque',
@@ -38,6 +39,7 @@ const names = {
   },
   en: {
     tree: 'Specialization tree',
+    flying: /^Flying(?: |$)/,
     filter: 'Filter abilities',
     all: 'All abilities',
     attack: 'Attack',
@@ -192,14 +194,14 @@ async function observe(browser, viewport, locale, source) {
     })
     await tree.press('Enter')
     await expect(filter).toHaveText(labels.all)
-    await expect(page.getByRole('button', { name: /Flying/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: labels.flying })).toBeVisible()
     await expect(
       page.getByRole('button', { name: /Arcane Guard/ }),
     ).toBeVisible()
     const all = await capture(page)
     await filter.press('Enter')
     await page.getByRole('option', { name: labels.attack, exact: true }).click()
-    await expect(page.getByRole('button', { name: /Flying/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: labels.flying })).toBeVisible()
     await expect(
       page.getByRole('button', { name: /Arcane Guard/ }),
     ).toHaveCount(0)
