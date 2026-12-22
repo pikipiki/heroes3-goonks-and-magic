@@ -1,0 +1,67 @@
+{
+  "base_catalogue": "docs/typescript-migration/lots/G2-variant-reconciliation-2026-12-22.json",
+  "disclosure": "Le serveur HTTP est une fixture de deux fichiers. Installateur, flux, affichage et worker OPFS sont réels. Le moteur WASM et le chargement d’une aventure restent hors de ce périmètre.",
+  "candidate_application_revision": "9d654356b241562cc6cabef1acf77824247908dc",
+  "reference_public_revision": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a",
+  "reference_pages_run": 50928782156,
+  "new_pairs": 24,
+  "new_images": 48,
+  "assertion_contexts": 8,
+  "common_gate_closed": false,
+  "variants": [
+    {
+      "entry": "loading",
+      "variant_index": 1,
+      "variant": "Chargement des fichiers",
+      "variant_en": "File loading",
+      "status": "capture_and_assertion",
+      "cases": [
+        "initial-download:loading",
+        "initial-download:resuming"
+      ],
+      "assertions": [
+        "Lire le vrai flux HTTP dans install.mjs et afficher 33,3 %, 66,7 % et 100 % avec createLoadingView.",
+        "Relire les deux fichiers via le worker OPFS et vérifier octets et index."
+      ],
+      "catalogue_source_path": "web/loading.mjs",
+      "catalogue_source_sha256": "1e7191ffc2ff7f7beee317eef2f660ec3c8fc0b52188fd5a22826672585b452e"
+    },
+    {
+      "entry": "loading",
+      "variant_index": 2,
+      "variant": "Chargement interrompu",
+      "variant_en": "Loading interrupted",
+      "status": "capture_and_assertion",
+      "cases": [
+        "initial-download:interrupted",
+        "initial-download:resuming"
+      ],
+      "assertions": [
+        "Afficher l’erreur 404 permanente et l’instruction de rechargement.",
+        "Recharger le même profil, réutiliser 4 Ko vérifiés, réessayer après 503 et terminer le téléchargement unique restant de 8 Ko."
+      ],
+      "catalogue_source_path": "web/loading.mjs",
+      "catalogue_source_sha256": "1e7191ffc2ff7f7beee317eef2f660ec3c8fc0b52188fd5a22826672585b452e"
+    }
+  ],
+  "evidence": {
+    "chromium": {
+      "run": 50945435193,
+      "revision": "4f0c653faea16d472b223f18ae1d1ff5fd803d6a",
+      "job": 157271594620,
+      "artifact": 17499818943,
+      "artifactSha256": "3de010c372208d60437e31d5e0b26b693fb22756caaa995f1d6c44362b4848e7",
+      "pairs": 12,
+      "scope": "Le job mixte a fini en échec au démarrage WebKit éphémère. Le parcours écrit chaque paire Chromium après toutes les assertions HTTP, stockage et progression sous référence et candidat. Le JSON global n’a pas été écrit."
+    },
+    "webkit": {
+      "run": 50946110726,
+      "revision": "7b9d2fb60804ba9395cdb8a4627583a788532860",
+      "job": 157273839629,
+      "artifact": 17500681880,
+      "artifactSha256": "4d59de2ff3c0c7e95dd4fcbb4b04d75671cff401b99094c0ecab9bfbb6e17c4a",
+      "pairs": 12,
+      "scope": "Le profil WebKit persistant, les quatre reçus et toutes les captures ont été authentifiés."
+    }
+  }
+}
