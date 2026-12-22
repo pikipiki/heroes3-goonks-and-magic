@@ -1,7 +1,11 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
-import { failImage, signalElement } from './browser-signal-fixtures.mjs'
+import {
+  failImage,
+  signalElement,
+  signalQueuedClick,
+} from './browser-signal-fixtures.mjs'
 import {
   closeGame,
   finishTransition,
@@ -80,6 +84,7 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   await player.user.click(deleteBtn)
   expect(deleteBtn.disabled).toBe(true)
   await player.user.click(deleteBtn)
+  signalQueuedClick(deleteBtn)
   expect(screen.getAllByRole('dialog')).toHaveLength(1)
   await clickDialogButton('Annuler')
   expect(deleteBtn.disabled).toBe(false)

@@ -75,6 +75,9 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
   await writeCount(player.user, '3')
   const countInput = await writeCount(player.user, '99')
   expect(countInput.value).toBe('99')
+  expect(document.activeElement).toBe(countInput)
+  signalChange(countInput)
+  expect(countInput.value).toBe('3')
   await player.user.tab()
   expect(countInput.value).toBe('3')
 

@@ -12,6 +12,8 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { requestDialogCancel } from './browser-signal-fixtures.mjs'
+import { deletionDialog } from './hosted-player-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -21,10 +23,6 @@ afterEach(() => {
   document.body.replaceChildren()
   localStorage.clear()
 })
-
-function dialogAllowsEscape(dialog) {
-  return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
-}
 
 function deletableMatchPreview(identifier) {
   return jsonResponse({
@@ -81,23 +79,21 @@ it('preserves both saved games while deletion is retried and removes only the ac
     await flushAsync()
     const savedGames = () => JSON.parse(localStorage.getItem(storageKey))
     const remove = buttonByText(view.container, 'Delete game from server')
-    const confirm = view.container.querySelector('[data-delete-confirm]')
-    const dialog = view.container.querySelector('.hosted-delete-dialog')
+    const { dialog, confirm, cancel } = deletionDialog(view.container)
     expect(remove.disabled).toBe(false)
     view.controller.activate(remove)
-    expect(dialogAllowsEscape(dialog)).toBe(true)
+    expect(requestDialogCancel(dialog)).toBe(true)
     view.controller.activate(confirm)
     await flushAsync(749)
     expect(deletion).toHaveBeenCalledTimes(1)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
     expect(confirm.disabled).toBe(true)
-    const cancel = dialog.querySelector('[data-delete-cancel]')
     expect(cancel.disabled).toBe(true)
     view.controller.activate(remove)
     view.controller.activate(cancel)
     view.controller.activate(confirm)
     expect(deletion).toHaveBeenCalledTimes(1)
-    expect(dialogAllowsEscape(dialog)).toBe(false)
+    expect(requestDialogCancel(dialog)).toBe(false)
     expect(dialog.open).toBe(true)
     expect(savedGames()).toEqual([requested, retained])
 
@@ -143,7 +139,7 @@ it('removes the saved code after a late deletion receipt without updating the de
   try {
     await flushAsync()
     const remove = buttonByText(view.container, 'Delete game from server')
-    const confirm = view.container.querySelector('[data-delete-confirm]')
+    const { confirm } = deletionDialog(view.container)
     expect(remove.disabled).toBe(false)
     view.controller.activate(remove)
     view.controller.activate(confirm)

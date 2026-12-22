@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -15,6 +15,7 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -34,9 +35,9 @@ afterEach(() => {
 })
 
 function findScenarioSelect(container) {
-  return [...container.querySelectorAll('label')]
-    .find((label) => label.textContent.startsWith('Hosted match scenario'))
-    ?.querySelector('select')
+  return within(container).queryByRole('combobox', {
+    name: /^Hosted match scenario/u,
+  })
 }
 
 async function prepareScenario() {
@@ -59,12 +60,10 @@ async function prepareScenario() {
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
   controller.activate(buttonByText(container, 'Join with a code'))
   const scenarioSelect = () => findScenarioSelect(container)
-  expect(scenarioSelect()).toBeUndefined()
+  expect(scenarioSelect()).toBeNull()
   expect(buttonByText(container, 'Start with this scenario')).toBeUndefined()
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  controller.activate(container.querySelector('[data-hosted-play]'))
+  await enterCode(container, legacyCode)
+  controller.activate(joinControl(container))
   await flushAsync()
 
   const start = buttonByText(container, 'Start with this scenario')
@@ -89,7 +88,6 @@ async function prepareScenario() {
     controller,
     start,
     scenarioSelect,
-    input,
     readiness,
     runtime,
     onJoining,
@@ -107,7 +105,6 @@ it.each([
       controller,
       start,
       scenarioSelect,
-      input,
       readiness,
       runtime,
       onJoining,
@@ -124,21 +121,20 @@ it.each([
     await flushAsync()
     expect(container.scrollTop).toBe(expectedScroll)
     expect(start.isConnected).toBe(false)
-    expect(scenarioSelect()).toBeUndefined()
+    expect(scenarioSelect()).toBeNull()
     expect(container.textContent).toContain(
       'The server is starting the scenario.',
     )
     expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
     expect(onJoining).not.toHaveBeenCalled()
 
-    controller.activate(container.querySelector('[data-hosted-play]'))
+    controller.activate(joinControl(container))
     await flushAsync()
     const nextStart = buttonByText(container, 'Start with this scenario')
     expect(nextStart.isConnected).toBe(true)
     expect(nextStart).not.toBe(start)
-    input.value = ''
-    input.dispatchEvent(new Event('input'))
-    expect(scenarioSelect()).toBeUndefined()
+    await enterCode(container, '')
+    expect(scenarioSelect()).toBeNull()
     expect(nextStart.isConnected).toBe(false)
     controller.dispose()
   },
@@ -147,9 +143,8 @@ it.each([
 it.each([
   [
     'the player changes the seat code',
-    ({ input }) => {
-      input.value = ''
-      input.dispatchEvent(new Event('input'))
+    async ({ container }) => {
+      await enterCode(container, '')
     },
   ],
   ['the menu is disposed', ({ controller }) => controller.dispose()],
@@ -170,7 +165,7 @@ it.each([
   await flushAsync()
   expect(status.textContent).toContain('The server is starting the scenario.')
   expect(frames.length).toBeGreaterThan(0)
-  invalidateReceipt(menu)
+  await invalidateReceipt(menu)
   viewBounds.mockClear()
   receiptBounds.mockClear()
   for (const frame of frames.splice(0)) frame(performance.now())
@@ -202,10 +197,8 @@ it('refreshes the available scenarios and starts the new selection only once', a
   window.Module = runtime
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
   controller.activate(buttonByText(container, 'Join with a code'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  await enterCode(container, legacyCode)
+  const join = joinControl(container)
   controller.activate(join)
   await flushAsync()
 

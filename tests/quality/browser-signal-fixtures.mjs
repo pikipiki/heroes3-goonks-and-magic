@@ -42,6 +42,10 @@ export function failImage(image) {
   image.dispatchEvent(new Event('error'))
 }
 
+export function signalQueuedClick(control) {
+  control.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+}
+
 export function requestDialogCancel(dialog) {
   return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
 }

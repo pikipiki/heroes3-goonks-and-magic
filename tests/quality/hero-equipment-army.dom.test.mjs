@@ -1,4 +1,4 @@
-import { screen, userEvent } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {
   armySlots,
@@ -246,7 +246,7 @@ it('inspects the candidate’s own troops when the native hero record has no ID'
   expect(onManage).not.toHaveBeenCalled()
   expect(onUpgradeAll).not.toHaveBeenCalled()
 
-  await userEvent.click(firstSlot.firstElementChild)
+  await userEvent.click(within(firstSlot).getByText('× 4'))
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 12, 0)
 })
 

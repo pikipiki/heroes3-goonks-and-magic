@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 import {
@@ -13,6 +14,7 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { emptyLibrary, savedGameButton } from './hosted-player-fixtures.mjs'
 
 const secondCode = 'WXYZ1234ABCD'
 const savedGames = [
@@ -85,11 +87,9 @@ it('forgets only the expired game from the saved games list', async () => {
   controller.activate(buttonByText(container, 'My games (2)'))
   await flushAsync()
 
-  const remaining = container.querySelector(`[data-saved-id="${matchId}"]`)
+  const remaining = savedGameButton(container, matchId)
   expect(remaining.textContent).toContain('1/2 players connected')
-  expect(
-    container.querySelector(`[data-saved-id="${secondMatchId}"]`),
-  ).toBeNull()
+  expect(savedGameButton(container, secondMatchId)).toBeNull()
   expect(fetchPreview).toHaveBeenCalledTimes(2)
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedGames[0]])
   controller.dispose()
@@ -106,7 +106,7 @@ it('marks presence unverified after a network failure and restores it on the nex
     .mockResolvedValueOnce(preview(2))
   vi.stubGlobal('fetch', fetchPreview)
   const { container, controller } = mountHosted({ language: 'en' })
-  const game = () => container.querySelector(`[data-saved-id="${matchId}"]`)
+  const game = () => savedGameButton(container, matchId)
 
   try {
     controller.activate(buttonByText(container, 'My games (1)'))
@@ -134,7 +134,7 @@ it('marks presence unverified after a network failure and restores it on the nex
 it('mounts the empty message only in the empty games list', async () => {
   localStorage.removeItem(storageKey)
   const { container, controller } = mountHosted({ language: 'en' })
-  const emptyMessage = () => container.querySelector('[data-library-empty]')
+  const emptyMessage = () => emptyLibrary(container)
 
   expect(emptyMessage()).toBeNull()
   controller.activate(buttonByText(container, 'My games'))
@@ -153,16 +153,16 @@ it('renders an empty list after the final saved access expires', async () => {
   const { container, controller } = mountHosted({ language: 'fr' })
 
   controller.activate(buttonByText(container, 'Mes parties (1)'))
-  const heading = container.querySelector('.hosted-game-library h3')
-  expect(container.querySelector(`[data-saved-id="${matchId}"]`)).not.toBeNull()
-  expect(container.querySelector('[data-library-empty]')).toBeNull()
+  const heading = screen.getByRole('heading', { name: 'Mes parties' })
+  expect(savedGameButton(container, matchId)).not.toBeNull()
+  expect(emptyLibrary(container)).toBeNull()
   expect(document.activeElement).toBe(heading)
 
   pendingPreview.resolve(jsonResponse({}, 401))
   await flushAsync()
 
-  expect(container.querySelector(`[data-saved-id="${matchId}"]`)).toBeNull()
-  expect(container.querySelector('[data-library-empty]').textContent).toBe(
+  expect(savedGameButton(container, matchId)).toBeNull()
+  expect(emptyLibrary(container).textContent).toBe(
     'Aucune partie mémorisée sur cet appareil.',
   )
   expect(document.activeElement).toBe(heading)
@@ -209,10 +209,8 @@ it('explains an expired resume in French while keeping the other saved game', as
     expect(container.textContent).toContain(
       'Cet accès a expiré. Saisis le code de ta place.',
     )
-    expect(container.querySelector(`[data-saved-id="${matchId}"]`)).toBeNull()
-    expect(
-      container.querySelector(`[data-saved-id="${secondMatchId}"]`),
-    ).not.toBeNull()
+    expect(savedGameButton(container, matchId)).toBeNull()
+    expect(savedGameButton(container, secondMatchId)).not.toBeNull()
     expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
       savedGames[1],
     ])

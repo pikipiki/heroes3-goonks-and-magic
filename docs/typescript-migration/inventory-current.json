@@ -856,6 +856,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-player-fixtures.mjs": {
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

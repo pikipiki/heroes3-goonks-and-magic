@@ -3360,7 +3360,7 @@
   },
   "tests/quality/hosted-castles.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 21
+      "count": 1
     }
   },
   "tests/quality/hosted-library-code-interactions.mjs": {
@@ -3370,67 +3370,7 @@
   },
   "tests/quality/hosted-match-create-submit.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 21
-    }
-  },
-  "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
-  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/hosted-turn-notifications-join.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
-    }
-  },
-  "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 12
-    }
-  },
-  "tests/quality/hosted-turn-notifications-presence.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/hosted-turn-notifications-scenario.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/hosted-turn-notifications-startup.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/hosted-turn-notifications-views.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
+      "count": 1
     }
   },
   "tests/quality/install-and-ui-tokens.dom.test.mjs": {
