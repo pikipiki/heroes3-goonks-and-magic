@@ -15,6 +15,7 @@ import {
   subscription,
 } from './hosted-alert-ack-fixture.mjs'
 import { launchForCapture } from './stable-capture.mjs'
+import { settledCapture } from './settled-capture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const labels = {
@@ -68,6 +69,9 @@ async function acknowledgeAlerts(page, main, strings, language, release) {
   assert.equal((await reply).status(), 200)
   await expect(toggle).toBeChecked()
   await expect(ack).toBeVisible()
+  await expect(toggle).toBeFocused()
+  await toggle.blur()
+  await expect(toggle).not.toBeFocused()
   await ack.scrollIntoViewIfNeeded()
   await expect(ack).toBeInViewport()
   await expect(main.getByRole('heading', { name: /Dragon Pass/ })).toBeVisible()
@@ -93,13 +97,14 @@ async function capture(browser, language, viewport, source) {
     )
     const strings = labels[language]
     const main = await openPersonalDetails(page, strings)
+    await settledCapture(page)
     await acknowledgeAlerts(page, main, strings, language, release.resolve)
     assert.deepEqual(requests, [
       { method: 'PUT', body: { subscription, language } },
     ])
     assert.deepEqual(errors, [])
     await page.mouse.move(0, 0)
-    return await page.screenshot({ animations: 'disabled', caret: 'hide' })
+    return await settledCapture(page)
   } finally {
     release.resolve()
     await page.close()

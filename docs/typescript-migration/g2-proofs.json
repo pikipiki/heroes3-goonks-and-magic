@@ -106,27 +106,33 @@
     "packaged-game": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
-      "sources": [
-        "scripts",
-        "work/vcmi-wasm",
-        "mod",
-        "maps",
-        "game-data"
-      ]
+      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"]
     }
   },
   "witnesses": [
     {
       "name": "campaign-bonus",
-      "script": "qualify-campaign-bonus"
+      "script": "qualify-campaign-bonus",
+      "sources": [
+        "work/browser-tests/qualify-campaign-bonus-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "tavern-candidate",
-      "script": "qualify-tavern-candidate"
+      "script": "qualify-tavern-candidate",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
     },
     {
       "name": "town-recruitment",
-      "script": "qualify-town-recruitment"
+      "script": "qualify-town-recruitment",
+      "sources": [
+        "work/browser-tests/qualify-town-recruitment-action.mjs",
+        "work/browser-tests/qualify-town-recruitment-states.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "sprite-outline",
@@ -134,169 +140,361 @@
     },
     {
       "name": "single-loss",
-      "script": "qualify-battle-single-loss"
+      "script": "qualify-battle-single-loss",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
     },
     {
       "name": "multiplayer",
       "script": "mobile-variant-compare",
-      "scope": "multiplayer"
+      "scope": "multiplayer",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "strategic-battle",
       "script": "mobile-variant-compare",
-      "scope": "strategic-battle"
+      "scope": "strategic-battle",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "recruit-all",
       "script": "mobile-variant-compare",
-      "scope": "recruit-all"
+      "scope": "recruit-all",
+      "sources": [
+        "work/browser-tests/mobile-variant-fixture.mjs",
+        "work/browser-tests/mobile-variant-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "spell-cancel",
-      "script": "spell-cancel-compare"
+      "script": "spell-cancel-compare",
+      "sources": [
+        "work/browser-tests/battle-inspection-screen-cases.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "lists",
       "script": "remaining-g2-compare",
-      "argument": "lists"
+      "argument": "lists",
+      "sources": [
+        "work/browser-tests/remaining-g2-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "menu",
       "script": "remaining-g2-compare",
-      "argument": "menu"
+      "argument": "menu",
+      "sources": [
+        "work/browser-tests/remaining-g2-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "storage-route",
-      "script": "qualify-storage-navigation"
+      "script": "qualify-storage-navigation",
+      "sources": [
+        "work/browser-tests/qualify-storage-navigation-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "storage-states",
-      "script": "storage-state-compare"
+      "script": "storage-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "lobby-choices",
       "script": "lobby-choice-proof-compare",
-      "scope": "choices"
+      "scope": "choices",
+      "sources": [
+        "work/browser-tests/lobby-choice-proof-fixture.mjs",
+        "work/browser-tests/lobby-choice-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "lobby-options",
       "script": "lobby-choice-proof-compare",
-      "scope": "options"
+      "scope": "options",
+      "sources": [
+        "work/browser-tests/lobby-choice-proof-fixture.mjs",
+        "work/browser-tests/lobby-choice-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "artifact-transfer",
-      "script": "artifact-transfer-compare"
+      "script": "artifact-transfer-compare",
+      "sources": [
+        "work/browser-tests/artifact-transfer-fixture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "rankings-two",
       "script": "qualify-city-scenes",
-      "argument": "rankings-two"
+      "argument": "rankings-two",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "mage-open-shelves",
       "script": "qualify-city-scenes",
-      "argument": "mage-open-shelves"
+      "argument": "mage-open-shelves",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "calendar-rollover",
       "script": "qualify-city-scenes",
-      "argument": "calendar-rollover"
+      "argument": "calendar-rollover",
+      "sources": [
+        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "guild-population",
-      "script": "qualify-guild-population"
+      "script": "qualify-guild-population",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
     },
     {
       "name": "town-transfer",
-      "script": "qualify-town-transfer"
+      "script": "qualify-town-transfer",
+      "sources": [
+        "work/browser-tests/qualify-town-transfer-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "commander-states",
-      "script": "qualify-commander-states"
+      "script": "qualify-commander-states",
+      "sources": ["work/browser-tests/stable-capture.mjs"]
     },
     {
       "name": "spell-confirmation",
       "script": "battle-action-proof-compare",
-      "scope": "spell-confirmation"
+      "scope": "spell-confirmation",
+      "sources": [
+        "work/browser-tests/battle-action-proof-fixture.mjs",
+        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "action-view",
       "script": "battle-action-proof-compare",
-      "scope": "action-view"
+      "scope": "action-view",
+      "sources": [
+        "work/browser-tests/battle-action-proof-fixture.mjs",
+        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "town-portrait",
-      "script": "town-portrait-compare"
+      "script": "town-portrait-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "recruitment-states",
-      "script": "recruitment-states-compare"
+      "script": "recruitment-states-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "weekly-roster",
-      "script": "weekly-roster-state-compare"
+      "script": "weekly-roster-state-compare",
+      "sources": [
+        "work/browser-tests/adventure-loading-screen-cases.mjs",
+        "work/browser-tests/battle-camera-screen-cases.mjs",
+        "work/browser-tests/battle-inspection-screen-cases.mjs",
+        "work/browser-tests/battle-result-screen-cases.mjs",
+        "work/browser-tests/campaign-media-screen-cases.mjs",
+        "work/browser-tests/campaign-screen-cases.mjs",
+        "work/browser-tests/commander-level-screen-cases.mjs",
+        "work/browser-tests/henchman-screen-cases.mjs",
+        "work/browser-tests/hero-exchange-split-screen-cases.mjs",
+        "work/browser-tests/hosted-flow-screen-cases.mjs",
+        "work/browser-tests/hosted-saved-screen-cases.mjs",
+        "work/browser-tests/mage-guild-screen-cases.mjs",
+        "work/browser-tests/market-screen-cases.mjs",
+        "work/browser-tests/material-screen-cases.mjs",
+        "work/browser-tests/menu-launch-screen-cases.mjs",
+        "work/browser-tests/mithril-price-screen-cases.mjs",
+        "work/browser-tests/online-login-screen-cases.mjs",
+        "work/browser-tests/online-notice-screen-cases.mjs",
+        "work/browser-tests/progression-screen-cases.mjs",
+        "work/browser-tests/screen-identity-cases.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/spellbook-state-screen-cases.mjs",
+        "work/browser-tests/stable-capture.mjs",
+        "work/browser-tests/tavern-screen-cases.mjs",
+        "work/browser-tests/town-construction-screen-cases.mjs",
+        "work/browser-tests/town-service-screen-cases.mjs",
+        "work/browser-tests/troop-equipment-screen-cases.mjs",
+        "work/browser-tests/troop-management-screen-cases.mjs"
+      ]
     },
     {
       "name": "initial-download",
-      "script": "initial-download-compare"
+      "script": "initial-download-compare",
+      "sources": ["work/browser-tests/initial-download-fixture.mjs"]
     },
     {
       "name": "resource-amounts",
-      "script": "native-resource-amounts-compare"
+      "script": "native-resource-amounts-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "wog-options",
-      "script": "wog-options-compare"
+      "script": "wog-options-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "scenario-filters",
-      "script": "scenario-filter-state-compare"
+      "script": "scenario-filter-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "code-copy",
-      "script": "hosted-code-copy-compare"
+      "script": "hosted-code-copy-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "campaign-replies",
-      "script": "campaign-replies-compare"
+      "script": "campaign-replies-compare",
+      "sources": [
+        "work/browser-tests/campaign-replies-fixture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "cave-demolition",
-      "script": "qualify-cave-demolition"
+      "script": "qualify-cave-demolition",
+      "sources": [
+        "work/browser-tests/attest-cave-demolition.py",
+        "work/browser-tests/qualify-cave-demolition-action.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "cave-states",
-      "script": "cave-builder-states-compare"
+      "script": "cave-builder-states-compare",
+      "sources": [
+        "work/browser-tests/cave-builder-qualification-states.mjs",
+        "work/browser-tests/settled-capture.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "hosted-castles",
-      "script": "hosted-castles-proof-compare"
+      "script": "hosted-castles-proof-compare",
+      "sources": [
+        "work/browser-tests/hosted-castles-proof-fixture.mjs",
+        "work/browser-tests/hosted-castles-proof-scenarios.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "material-select",
-      "script": "material-select-state-compare"
+      "script": "material-select-state-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "resource-rows",
-      "script": "resource-rows-compare"
+      "script": "resource-rows-compare",
+      "sources": [
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "hosted-alert-ack",
-      "script": "hosted-alert-ack-compare"
+      "script": "hosted-alert-ack-compare",
+      "sources": [
+        "work/browser-tests/hosted-alert-ack-fixture.mjs",
+        "work/browser-tests/settled-capture.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "hosting-entry",
-      "script": "qualify-hosting-mobile"
+      "script": "qualify-hosting-mobile",
+      "sources": ["work/browser-tests/fetch-hosting-entry.sh"]
     },
     {
       "name": "companion-banner",
       "script": "qualify-henchman-banner",
       "sources": [
-        "scripts",
-        "work/vcmi-wasm",
-        "mod",
+        "game-data",
         "maps",
-        "game-data"
+        "mod",
+        "scripts",
+        "work/browser-tests/henchman-banner-transfer.mjs",
+        "work/browser-tests/native-save-completed.mjs",
+        "work/browser-tests/native-ui-actions.mjs",
+        "work/browser-tests/silent-audio.mjs",
+        "work/browser-tests/static-server.mjs",
+        "work/browser-tests/wog-henchmen-native-e2e.mjs",
+        "work/vcmi-wasm"
       ]
     }
   ],
@@ -307,9 +505,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "home"
-          ]
+          "cases": ["home"]
         }
       ]
     },
@@ -328,9 +524,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "setup"
-          ]
+          "cases": ["setup"]
         }
       ]
     },
@@ -340,9 +534,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "load"
-          ]
+          "cases": ["load"]
         }
       ]
     },
@@ -352,9 +544,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "campaigns"
-          ]
+          "cases": ["campaigns"]
         }
       ]
     },
@@ -364,9 +554,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "map"
-          ]
+          "cases": ["map"]
         }
       ]
     },
@@ -388,9 +576,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "battle"
-          ]
+          "cases": ["battle"]
         }
       ]
     },
@@ -400,9 +586,7 @@
       "proofs": [
         {
           "pages": "battle-camera",
-          "cases": [
-            "battle-camera-switch"
-          ]
+          "cases": ["battle-camera-switch"]
         }
       ]
     },
@@ -430,9 +614,7 @@
       "proofs": [
         {
           "pages": "battle-inspection",
-          "cases": [
-            "battle-inspection-ready"
-          ]
+          "cases": ["battle-inspection-ready"]
         }
       ]
     },
@@ -478,9 +660,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "settings"
-          ]
+          "cases": ["settings"]
         }
       ]
     },
@@ -490,9 +670,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "cheats"
-          ]
+          "cases": ["cheats"]
         }
       ]
     },
@@ -538,9 +716,7 @@
       "proofs": [
         {
           "pages": "hosted-flow",
-          "cases": [
-            "hosted-create-ready"
-          ]
+          "cases": ["hosted-create-ready"]
         }
       ]
     },
@@ -573,10 +749,7 @@
       "proofs": [
         {
           "pages": "hosted-flow",
-          "cases": [
-            "hosted-join-invitation",
-            "hosted-recovery-personal-code"
-          ]
+          "cases": ["hosted-join-invitation", "hosted-recovery-personal-code"]
         }
       ]
     },
@@ -586,9 +759,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "online-browser"
-          ]
+          "cases": ["online-browser"]
         }
       ]
     },
@@ -598,9 +769,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "online-create"
-          ]
+          "cases": ["online-create"]
         }
       ]
     },
@@ -610,9 +779,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "online-preview"
-          ]
+          "cases": ["online-preview"]
         }
       ]
     },
@@ -622,9 +789,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "online-invite"
-          ]
+          "cases": ["online-invite"]
         }
       ]
     },
@@ -634,9 +799,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "online-scenario"
-          ]
+          "cases": ["online-scenario"]
         }
       ]
     },
@@ -646,9 +809,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "login"
-          ]
+          "cases": ["login"]
         }
       ]
     },
@@ -658,9 +819,7 @@
       "proofs": [
         {
           "pages": "online-login",
-          "cases": [
-            "login-pending"
-          ]
+          "cases": ["login-pending"]
         }
       ]
     },
@@ -670,9 +829,7 @@
       "proofs": [
         {
           "pages": "online-login",
-          "cases": [
-            "login-error"
-          ]
+          "cases": ["login-error"]
         }
       ]
     },
@@ -718,9 +875,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-setup-scenario"
-          ]
+          "cases": ["campaign-setup-scenario"]
         }
       ]
     },
@@ -739,9 +894,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-setup-intro"
-          ]
+          "cases": ["campaign-setup-intro"]
         }
       ]
     },
@@ -751,9 +904,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-setup-loading"
-          ]
+          "cases": ["campaign-setup-loading"]
         }
       ]
     },
@@ -763,9 +914,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hero-army"
-          ]
+          "cases": ["hero-army"]
         }
       ]
     },
@@ -775,10 +924,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hero-worn",
-            "hero-worn-filled"
-          ]
+          "cases": ["hero-worn", "hero-worn-filled"]
         }
       ]
     },
@@ -788,9 +934,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hero-backpack"
-          ]
+          "cases": ["hero-backpack"]
         }
       ]
     },
@@ -800,9 +944,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hero-skills"
-          ]
+          "cases": ["hero-skills"]
         }
       ]
     },
@@ -812,10 +954,7 @@
       "proofs": [
         {
           "pages": "henchman",
-          "cases": [
-            "hero-henchman-banner",
-            "hero-henchman-choose"
-          ]
+          "cases": ["hero-henchman-banner", "hero-henchman-choose"]
         }
       ]
     },
@@ -834,9 +973,7 @@
       "proofs": [
         {
           "pages": "hero-exchange-split",
-          "cases": [
-            "hero-exchange-split-troop-tabs"
-          ]
+          "cases": ["hero-exchange-split-troop-tabs"]
         }
       ]
     },
@@ -864,9 +1001,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "creature"
-          ]
+          "cases": ["creature"]
         }
       ]
     },
@@ -876,10 +1011,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hall",
-            "recruit"
-          ]
+          "cases": ["hall", "recruit"]
         }
       ]
     },
@@ -889,9 +1021,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "recruit-single"
-          ]
+          "cases": ["recruit-single"]
         }
       ]
     },
@@ -901,9 +1031,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "creature-upgrades"
-          ]
+          "cases": ["creature-upgrades"]
         }
       ]
     },
@@ -913,9 +1041,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "blacksmith"
-          ]
+          "cases": ["blacksmith"]
         }
       ]
     },
@@ -925,11 +1051,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "thieves-profiles",
-            "thieves-radar",
-            "thieves-rankings"
-          ]
+          "cases": ["thieves-profiles", "thieves-radar", "thieves-rankings"]
         }
       ]
     },
@@ -975,9 +1097,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "thieves-radar-limited"
-          ]
+          "cases": ["thieves-radar-limited"]
         }
       ]
     },
@@ -987,9 +1107,7 @@
       "proofs": [
         {
           "pages": "construction",
-          "cases": [
-            "town-construction-list"
-          ]
+          "cases": ["town-construction-list"]
         }
       ]
     },
@@ -999,10 +1117,7 @@
       "proofs": [
         {
           "pages": "construction",
-          "cases": [
-            "town-construction-ready",
-            "town-construction-built"
-          ]
+          "cases": ["town-construction-ready", "town-construction-built"]
         }
       ]
     },
@@ -1025,9 +1140,7 @@
       "proofs": [
         {
           "pages": "army-upgrade-quotes",
-          "cases": [
-            "ready"
-          ]
+          "cases": ["ready"]
         }
       ]
     },
@@ -1037,9 +1150,7 @@
       "proofs": [
         {
           "pages": "army-upgrade-quotes",
-          "cases": [
-            "pending"
-          ]
+          "cases": ["pending"]
         }
       ]
     },
@@ -1049,9 +1160,7 @@
       "proofs": [
         {
           "pages": "army-upgrade-quotes",
-          "cases": [
-            "insufficientResources"
-          ]
+          "cases": ["insufficientResources"]
         }
       ]
     },
@@ -1061,9 +1170,7 @@
       "proofs": [
         {
           "pages": "army-upgrade-quotes",
-          "cases": [
-            "wrongTown"
-          ]
+          "cases": ["wrongTown"]
         }
       ]
     },
@@ -1073,9 +1180,7 @@
       "proofs": [
         {
           "pages": "army-upgrade-quotes",
-          "cases": [
-            "noEvolution"
-          ]
+          "cases": ["noEvolution"]
         }
       ]
     },
@@ -1085,9 +1190,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "town-army-visitor"
-          ]
+          "cases": ["town-army-visitor"]
         }
       ]
     },
@@ -1097,9 +1200,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "town-army-garrison"
-          ]
+          "cases": ["town-army-garrison"]
         }
       ]
     },
@@ -1118,9 +1219,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "town-army-split"
-          ]
+          "cases": ["town-army-split"]
         }
       ]
     },
@@ -1130,9 +1229,7 @@
       "proofs": [
         {
           "pages": "troop-management",
-          "cases": [
-            "hero-troop-actions"
-          ]
+          "cases": ["hero-troop-actions"]
         }
       ]
     },
@@ -1142,9 +1239,7 @@
       "proofs": [
         {
           "pages": "troop-management",
-          "cases": [
-            "hero-troop-dismiss"
-          ]
+          "cases": ["hero-troop-dismiss"]
         }
       ]
     },
@@ -1163,10 +1258,7 @@
       "proofs": [
         {
           "pages": "troop-management",
-          "cases": [
-            "hero-troop-deploy",
-            "hero-troop-deploy-ready"
-          ]
+          "cases": ["hero-troop-deploy", "hero-troop-deploy-ready"]
         }
       ]
     },
@@ -1176,9 +1268,7 @@
       "proofs": [
         {
           "pages": "troop-management",
-          "cases": [
-            "hero-troop-no-deployment-tile"
-          ]
+          "cases": ["hero-troop-no-deployment-tile"]
         }
       ]
     },
@@ -1188,9 +1278,7 @@
       "proofs": [
         {
           "pages": "troop-equipment",
-          "cases": [
-            "hero-troop-items-empty"
-          ]
+          "cases": ["hero-troop-items-empty"]
         }
       ]
     },
@@ -1200,10 +1288,7 @@
       "proofs": [
         {
           "pages": "troop-equipment",
-          "cases": [
-            "hero-troop-items-equip",
-            "hero-troop-items-remove"
-          ]
+          "cases": ["hero-troop-items-equip", "hero-troop-items-remove"]
         }
       ]
     },
@@ -1222,10 +1307,7 @@
       "proofs": [
         {
           "pages": "mithril-prices",
-          "cases": [
-            "mithril-prices-closed",
-            "mithril-prices-open"
-          ]
+          "cases": ["mithril-prices-closed", "mithril-prices-open"]
         }
       ]
     },
@@ -1235,9 +1317,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "message"
-          ]
+          "cases": ["message"]
         }
       ]
     },
@@ -1247,9 +1327,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "reward"
-          ]
+          "cases": ["reward"]
         }
       ]
     },
@@ -1259,9 +1337,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "commander"
-          ]
+          "cases": ["commander"]
         }
       ]
     },
@@ -1271,10 +1347,7 @@
       "proofs": [
         {
           "pages": "commander-level",
-          "cases": [
-            "commander-level-skill",
-            "commander-level-tree"
-          ]
+          "cases": ["commander-level-skill", "commander-level-tree"]
         }
       ]
     },
@@ -1298,10 +1371,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-score-defeat",
-            "campaign-score-victory"
-          ]
+          "cases": ["campaign-score-defeat", "campaign-score-victory"]
         }
       ]
     },
@@ -1311,9 +1381,7 @@
       "proofs": [
         {
           "pages": "progression",
-          "cases": [
-            "progression-tower"
-          ]
+          "cases": ["progression-tower"]
         }
       ]
     },
@@ -1323,9 +1391,7 @@
       "proofs": [
         {
           "pages": "progression",
-          "cases": [
-            "progression-family"
-          ]
+          "cases": ["progression-family"]
         }
       ]
     },
@@ -1335,9 +1401,7 @@
       "proofs": [
         {
           "pages": "progression",
-          "cases": [
-            "progression-banners"
-          ]
+          "cases": ["progression-banners"]
         }
       ]
     },
@@ -1374,10 +1438,7 @@
       "proofs": [
         {
           "pages": "spellbook-states",
-          "cases": [
-            "spellbook-reuse-confirmed",
-            "spellbook-unavailable"
-          ]
+          "cases": ["spellbook-reuse-confirmed", "spellbook-unavailable"]
         }
       ]
     },
@@ -1387,9 +1448,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "spellbook-adventure"
-          ]
+          "cases": ["spellbook-adventure"]
         }
       ]
     },
@@ -1399,9 +1458,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "spellbook-readonly"
-          ]
+          "cases": ["spellbook-readonly"]
         }
       ]
     },
@@ -1411,9 +1468,7 @@
       "proofs": [
         {
           "pages": "spellbook-states",
-          "cases": [
-            "spellbook-unavailable"
-          ]
+          "cases": ["spellbook-unavailable"]
         }
       ]
     },
@@ -1432,9 +1487,7 @@
       "proofs": [
         {
           "pages": "spellbook-states",
-          "cases": [
-            "spellbook-reuse-confirmed"
-          ]
+          "cases": ["spellbook-reuse-confirmed"]
         }
       ]
     },
@@ -1453,10 +1506,7 @@
       "proofs": [
         {
           "pages": "mage-guild",
-          "cases": [
-            "mage-guild-missing-icon",
-            "mage-guild-research"
-          ]
+          "cases": ["mage-guild-missing-icon", "mage-guild-research"]
         }
       ]
     },
@@ -1466,9 +1516,7 @@
       "proofs": [
         {
           "pages": "mage-guild",
-          "cases": [
-            "mage-guild-sealed-level"
-          ]
+          "cases": ["mage-guild-sealed-level"]
         }
       ]
     },
@@ -1478,9 +1526,7 @@
       "proofs": [
         {
           "pages": "mage-guild",
-          "cases": [
-            "mage-guild-research"
-          ]
+          "cases": ["mage-guild-research"]
         }
       ]
     },
@@ -1490,9 +1536,7 @@
       "proofs": [
         {
           "pages": "market",
-          "cases": [
-            "market-confirmed"
-          ]
+          "cases": ["market-confirmed"]
         }
       ]
     },
@@ -1502,9 +1546,7 @@
       "proofs": [
         {
           "pages": "market",
-          "cases": [
-            "market-shortage"
-          ]
+          "cases": ["market-shortage"]
         }
       ]
     },
@@ -1514,9 +1556,7 @@
       "proofs": [
         {
           "pages": "market",
-          "cases": [
-            "market-pending"
-          ]
+          "cases": ["market-pending"]
         }
       ]
     },
@@ -1526,9 +1566,7 @@
       "proofs": [
         {
           "pages": "tavern",
-          "cases": [
-            "tavern-rumor-open"
-          ]
+          "cases": ["tavern-rumor-open"]
         }
       ]
     },
@@ -1538,9 +1576,7 @@
       "proofs": [
         {
           "pages": "tavern",
-          "cases": [
-            "tavern-empty"
-          ]
+          "cases": ["tavern-empty"]
         }
       ]
     },
@@ -1550,9 +1586,7 @@
       "proofs": [
         {
           "pages": "tavern",
-          "cases": [
-            "tavern-recruitment-unavailable"
-          ]
+          "cases": ["tavern-recruitment-unavailable"]
         }
       ]
     },
@@ -1562,9 +1596,7 @@
       "proofs": [
         {
           "pages": "tavern",
-          "cases": [
-            "tavern-rumor-open"
-          ]
+          "cases": ["tavern-rumor-open"]
         }
       ]
     },
@@ -1628,9 +1660,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "hall"
-          ]
+          "cases": ["hall"]
         }
       ]
     },
@@ -1703,10 +1733,7 @@
       "proofs": [
         {
           "pages": "session-recovery",
-          "cases": [
-            "opening",
-            "failed"
-          ]
+          "cases": ["opening", "failed"]
         }
       ]
     },
@@ -1716,10 +1743,7 @@
       "proofs": [
         {
           "pages": "session-recovery",
-          "cases": [
-            "starting",
-            "ready"
-          ]
+          "cases": ["starting", "ready"]
         }
       ]
     },
@@ -1729,9 +1753,7 @@
       "proofs": [
         {
           "pages": "session-recovery",
-          "cases": [
-            "failed"
-          ]
+          "cases": ["failed"]
         }
       ]
     },
@@ -1741,9 +1763,7 @@
       "proofs": [
         {
           "pages": "session-recovery",
-          "cases": [
-            "custom-opening"
-          ]
+          "cases": ["custom-opening"]
         }
       ]
     },
@@ -1753,10 +1773,7 @@
       "proofs": [
         {
           "pages": "packaged-game",
-          "cases": [
-            "engine",
-            "ready"
-          ]
+          "cases": ["engine", "ready"]
         }
       ]
     },
@@ -1766,10 +1783,7 @@
       "proofs": [
         {
           "pages": "packaged-game",
-          "cases": [
-            "download",
-            "install-download"
-          ]
+          "cases": ["download", "install-download"]
         }
       ]
     },
@@ -1779,10 +1793,7 @@
       "proofs": [
         {
           "pages": "packaged-game",
-          "cases": [
-            "failure",
-            "install-catalogue-error"
-          ]
+          "cases": ["failure", "install-catalogue-error"]
         }
       ]
     },
@@ -1810,10 +1821,7 @@
       "proofs": [
         {
           "pages": "campaign-media",
-          "cases": [
-            "campaign-media-bitmap",
-            "campaign-media-intro"
-          ]
+          "cases": ["campaign-media-bitmap", "campaign-media-intro"]
         }
       ]
     },
@@ -1823,9 +1831,7 @@
       "proofs": [
         {
           "pages": "campaign-media",
-          "cases": [
-            "campaign-media-movie"
-          ]
+          "cases": ["campaign-media-movie"]
         }
       ]
     },
@@ -1862,10 +1868,7 @@
       "proofs": [
         {
           "pages": "hosted-alerts",
-          "cases": [
-            "hosted-alerts-enabled",
-            "hosted-alerts-permission-denied"
-          ]
+          "cases": ["hosted-alerts-enabled", "hosted-alerts-permission-denied"]
         }
       ]
     },
@@ -1983,10 +1986,7 @@
       "proofs": [
         {
           "pages": "campaign-dialogs",
-          "cases": [
-            "campaign-dialog-checklist",
-            "campaign-dialog-radio"
-          ]
+          "cases": ["campaign-dialog-checklist", "campaign-dialog-radio"]
         }
       ]
     },
@@ -1996,9 +1996,7 @@
       "proofs": [
         {
           "pages": "campaign-dialogs",
-          "cases": [
-            "campaign-dialog-text"
-          ]
+          "cases": ["campaign-dialog-text"]
         }
       ]
     },
@@ -2017,9 +2015,7 @@
       "proofs": [
         {
           "pages": "campaign-media",
-          "cases": [
-            "campaign-media-bitmap"
-          ]
+          "cases": ["campaign-media-bitmap"]
         }
       ]
     },
@@ -2059,9 +2055,7 @@
       "proofs": [
         {
           "pages": "battle-camera",
-          "cases": [
-            "battle-camera-switch"
-          ]
+          "cases": ["battle-camera-switch"]
         }
       ]
     },
@@ -2089,10 +2083,7 @@
       "proofs": [
         {
           "pages": "henchman",
-          "cases": [
-            "hero-henchman-choose",
-            "hero-henchman-resurrect"
-          ]
+          "cases": ["hero-henchman-choose", "hero-henchman-resurrect"]
         }
       ]
     },
@@ -2125,9 +2116,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-score-victory"
-          ]
+          "cases": ["campaign-score-victory"]
         }
       ]
     },
@@ -2137,9 +2126,7 @@
       "proofs": [
         {
           "pages": "campaigns",
-          "cases": [
-            "campaign-score-defeat"
-          ]
+          "cases": ["campaign-score-defeat"]
         }
       ]
     },
@@ -2212,9 +2199,7 @@
       "proofs": [
         {
           "pages": "gameplay",
-          "cases": [
-            "battle-result"
-          ]
+          "cases": ["battle-result"]
         }
       ]
     },
@@ -2224,9 +2209,7 @@
       "proofs": [
         {
           "pages": "battle-results",
-          "cases": [
-            "battle-result-defeat"
-          ]
+          "cases": ["battle-result-defeat"]
         }
       ]
     },
@@ -2245,9 +2228,7 @@
       "proofs": [
         {
           "pages": "battle-results",
-          "cases": [
-            "battle-result-no-losses"
-          ]
+          "cases": ["battle-result-no-losses"]
         }
       ]
     },

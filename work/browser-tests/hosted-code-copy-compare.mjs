@@ -112,6 +112,9 @@ async function sample(page, source, locale, denied) {
     await expect(fallback).toHaveJSProperty('selectionEnd', fakeCode.length)
   } else {
     await expect(fallback).toHaveCount(0)
+    await expect(copy).toBeFocused()
+    await copy.blur()
+    await expect(copy).not.toBeFocused()
   }
   assert.deepEqual(calls, [fakeCode])
   assert.deepEqual(errors, [])

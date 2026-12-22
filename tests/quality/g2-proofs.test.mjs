@@ -60,3 +60,21 @@ it('only names screens captured by the declared suite', () => {
   for (const { pages, cases } of matrixProofs)
     for (const screen of cases) expect(suites[pages], screen).toContain(screen)
 })
+
+function importedHelpers(script, found = new Set()) {
+  const source = read(`work/browser-tests/${script}`)
+  for (const [, helper] of source.matchAll(
+    /(?:from|import) '\.\/([\w./-]+)'/gu,
+  )) {
+    if (found.has(helper)) continue
+    found.add(helper)
+    importedHelpers(helper, found)
+  }
+  return found
+}
+
+it('ties each witness proof to every helper it imports', () => {
+  for (const { name, script, sources = [] } of registry.witnesses)
+    for (const helper of importedHelpers(`${script}.mjs`))
+      expect(sources, name).toContain(`work/browser-tests/${helper}`)
+})
