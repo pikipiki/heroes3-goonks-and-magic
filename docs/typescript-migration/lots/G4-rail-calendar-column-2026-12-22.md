@@ -9,3 +9,5 @@ Le correctif ajoute `:not([hidden])` au sélecteur et retrouve la spécificité 
 La vue stratégique reste retenue. Son retrait hors combat laisse 37 tests Vitest en échec, car leurs fixtures cherchent le canvas stratégique avant le montage. Ces fixtures sont à corriger avant sa promotion.
 
 La branche de qualification compare huit familles d’écrans au dernier déploiement réussi.
+
+Le premier passage des comparaisons s’est arrêté à l’installation des navigateurs. `ubuntu-latest` désigne maintenant Ubuntu 26.04, que la version de Playwright du dépôt ne prend pas en charge. Le workflow fixe `ubuntu-24.04`.
