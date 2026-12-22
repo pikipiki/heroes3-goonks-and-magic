@@ -16,6 +16,11 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import {
+  enterCode,
+  joinControl,
+  savedGameButton,
+} from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -79,7 +84,7 @@ it('remembers a newly created game and launches it with the saved host seat', as
   view.controller.activate(buttonByText(view.container, 'Create new game'))
   await flushAsync()
   view.controller.activate(
-    view.container.querySelector('[data-create-match="submit"]'),
+    buttonByText(view.container, 'Create match and get code'),
   )
   await flushAsync()
   expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
@@ -144,7 +149,7 @@ it('records a late match creation while the saved game view is open', async () =
   try {
     controller.activate(buttonByText(container, 'Create new game'))
     await flushAsync()
-    controller.activate(container.querySelector('[data-create-match="submit"]'))
+    controller.activate(buttonByText(container, 'Create match and get code'))
     await flushAsync()
     expect(fetchMatch).toHaveBeenCalledWith(
       new URL('/hosted/matches', defaultPool),
@@ -152,9 +157,7 @@ it('records a late match creation while the saved game view is open', async () =
     )
     expect(controller.back()).toBe(true)
     controller.activate(buttonByText(container, 'My games (1)'))
-    controller.activate(
-      container.querySelector(`[data-saved-id="${secondMatchId}"]`),
-    )
+    controller.activate(savedGameButton(container, secondMatchId))
     await flushAsync()
     expect(screen.getByRole('button', { name: 'Resume match' })).toBeTruthy()
 
@@ -221,10 +224,8 @@ it('claims an invitation before requesting match readiness with the assigned sea
   window.Module = runtime
   const view = mountHosted({ language: 'en' })
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
-  const input = view.container.querySelector('[data-hosted-seat-code]')
-  input.value = 'abcd'
-  input.dispatchEvent(new Event('input'))
-  view.controller.activate(view.container.querySelector('[data-hosted-play]'))
+  await enterCode(view.container, 'abcd')
+  view.controller.activate(joinControl(view.container))
   await flushAsync()
 
   expect(view.container.textContent).toContain(

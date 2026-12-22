@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { hoveredControl } from './stable-capture.mjs'
 
 // Test-only inspection. Never imported by the public application.
 export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)){
@@ -114,11 +115,7 @@ async function focusActiveHeading(page, heading, resetModalScroll) {
   })
 }
 
-export async function prepareStableMatrixCapture(
-  page,
-  screen,
-  isolatedAdventureSetup,
-) {
+async function waitForScreenRoot(page, screen, isolatedAdventureSetup) {
   const screenRoot =
     stableScreenRoots[screen.startsWith('spellbook-') ? 'spellbook' : screen]
   if (screenRoot) await page.locator(screenRoot).waitFor({ state: 'visible' })
@@ -133,6 +130,14 @@ export async function prepareStableMatrixCapture(
         .waitFor({ state: 'visible' })
     }
   }
+}
+
+export async function prepareStableMatrixCapture(
+  page,
+  screen,
+  isolatedAdventureSetup,
+) {
+  await waitForScreenRoot(page, screen, isolatedAdventureSetup)
   const activeHeading = page
     .locator(
       '.MuiModal-root:not([aria-hidden="true"]) [role="dialog"] h2:visible',
@@ -156,7 +161,7 @@ export async function prepareStableMatrixCapture(
   if (hasActiveHeading && screen.startsWith('battle-inspection-'))
     await focusInspectionTitle(page, activeHeading)
   await page.evaluate(
-    async ({ focusedHeading, construction }) => {
+    async ({ focusedHeading, construction, hoveredControl }) => {
       const detail = {
         phase: 'waiting',
         pending: false,
@@ -180,8 +185,23 @@ export async function prepareStableMatrixCapture(
         ))
           control.scrollTo({ left: 0, top: 0, behavior: 'instant' })
       }
+      const captureRoot = document.documentElement
+      let hoverChanges = 0
+      let controlHovered = false
+      const recordHover = () => {
+        const hovered = captureRoot.matches(hoveredControl)
+        if (hovered !== controlHovered) hoverChanges += 1
+        controlHovered = hovered
+        captureRoot.dataset.testid = `capture-${hovered ? 'hovered' : 'clear'}-${hoverChanges}`
+        requestAnimationFrame(recordHover)
+      }
+      if (!captureRoot.dataset.testid) recordHover()
       await new Promise((resolve) => requestAnimationFrame(resolve))
     },
-    { focusedHeading: hasActiveHeading || troopEquipmentFocused, construction },
+    {
+      focusedHeading: hasActiveHeading || troopEquipmentFocused,
+      construction,
+      hoveredControl,
+    },
   )
 }

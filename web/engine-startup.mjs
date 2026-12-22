@@ -4,9 +4,8 @@
 export async function fetchEnginePackage(packageName,packageSize,{module=globalThis.Module||{},fetcher=globalThis.fetch,timeoutMs=90000,retries=1}={}){
  let failure;
  for(let attempt=0;attempt<=retries;attempt++){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-   const response=await fetcher(packageName,{signal:controller.signal,cache:attempt?'reload':'default'});
+   const response=await fetcher(packageName,{signal:AbortSignal.timeout(timeoutMs),cache:attempt?'reload':'default'});
    if(!response.ok)throw Error(`Engine data: HTTP ${response.status}`);
    const total=packageSize,chunks=[];let loaded=0;
    const reader=response.body.getReader();
@@ -17,7 +16,7 @@ export async function fetchEnginePackage(packageName,packageSize,{module=globalT
    if(loaded!==packageSize)throw Error('Engine data download is incomplete.');
    const bytes=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
    return bytes.buffer;
-  }catch(error){failure=error;}finally{clearTimeout(timer);}
+  }catch(error){failure=error;}
  }
  globalThis.goonkEngineStartupError=failure;
  globalThis.goonkTemporaryBoot?.fail(failure);

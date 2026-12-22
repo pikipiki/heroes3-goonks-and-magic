@@ -29,12 +29,13 @@ function connectHostedMatch(runtime, destination, token, onLoading, trace) {
     let started = false;
     let opened = false;
     let finished = false;
-    let timeout;
+    let limit;
+    const expire = () => fail(opened ? 'load-timeout' : 'socket-timeout');
     const finish = (error) => {
       if (finished) return;
       finished = true;
       trace.opened = opened;
-      clearTimeout(timeout);
+      limit.removeEventListener('abort', expire);
       restoreSettings();
       for (const event of ['open', 'close', 'error']) sockets.on(event, undefined);
       window.removeEventListener('goonk-state', update);
@@ -54,8 +55,9 @@ function connectHostedMatch(runtime, destination, token, onLoading, trace) {
     };
     const fail = phase => finish(new Error('Hosted connection failed.', {cause: phase}));
     const timeLimit = ms => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => fail(opened ? 'load-timeout' : 'socket-timeout'), ms);
+      limit?.removeEventListener('abort', expire);
+      limit = AbortSignal.timeout(ms);
+      limit.addEventListener('abort', expire, {once: true});
     };
     timeLimit(30000);
     try {

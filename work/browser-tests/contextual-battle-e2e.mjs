@@ -1,88 +1,199 @@
-import {execFileSync} from 'node:child_process';
-import{chromium}from'playwright-core';import fs from'node:fs';import assert from'node:assert/strict';
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}),context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,bypassCSP:true,serviceWorkers:'block'}),p=await context.newPage();p.setDefaultTimeout(120000);const errors=[];p.on('pageerror',e=>{errors.push(e.stack);console.log('PAGE ERROR',e.stack);});p.on('console',m=>{if(/Server encountered a problem|Assertion failed/.test(m.text()))errors.push(m.text());});
-const wait=f=>p.waitForFunction(f,null,{timeout:120000}),command=(...args)=>p.evaluate(args=>Module._vcmiMobileCommand(...args),[...args,...Array(6-args.length).fill(0)]);
-try{
- await p.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8777')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');console.log('Native engine ready');
- const fixture=execFileSync('python3',['-c',`import zipfile,json,io,sys
-out=io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap') as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as dst:
- for name in src.namelist():
-  data=src.read(name)
-  if name=='objects.json':
-   objects=[o for o in json.loads(data) if o.get('instanceName')!='trainingOgre']
-   for o in objects:
-    if o.get('instanceName')=='goonkTown':
-     o['subtype']='core:castle';o['template']['animation']='AVCCAST0.DEF';o['options']['name']='Castellatus';o['options']['buildings']={'allOf':['core:villageHall','core:tavern','core:fort','core:dwellingLvl1','core:blacksmith']}
-    if o.get('instanceName')=='goonkHero':o['x']=8;o['y']=9;o['options'].update({'type':'core:christian','spellBook':['core:magicArrow'],'artifacts':{'spellbook':'core:spellBook'},'army':[{'type':'core:archangel','amount':1},{'type':'core:pikeman','amount':20}]})
-    if o.get('instanceName')=='trainingGuard':o['x']=12;o['y']=9;o['options']['amount']=50
-   data=json.dumps(objects).encode()
-  dst.writestr(name,data)
-sys.stdout.buffer.write(out.getvalue())`]);
- await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',new Uint8Array(bytes)),[...fixture]);
- await command(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);await command(21);await wait(()=>goonkMobileState.selectedMap?.startsWith('000'));await command(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);console.log('Native fixture ready');await command(29,3);await command(6);await p.waitForTimeout(250);await p.evaluate(()=>Module._vcmiMobilePointer(433,281,4));await wait(()=>goonkMobileState.hasPath);await command(2);await wait(()=>goonkMobileState.mode==='battle');await command(15);await p.waitForTimeout(300);if(await p.evaluate(()=>goonkMobileState.canEndTactics))await command(35);await wait(()=>goonkMobileState.mode==='battle'&&goonkMobileState.round>0&&goonkMobileState.canAct);console.log('Native battle ready');
+import assert from 'node:assert/strict'
+import {
+  action,
+  actionsOf,
+  castle,
+  chooseMore,
+  endTurn,
+  guard,
+  hero,
+  magician,
+  meetGuard,
+  myTurn,
+  reachCommander,
+  startAdventure,
+} from './native-battle-steps.mjs'
+import { openNativeGame } from './native-game.mjs'
+import { bottom, right, steady } from './simulated-engine.mjs'
 
- console.log('CONTEXT',JSON.stringify(await p.evaluate(()=>({active:goonkMobileState.activeUnit,canCast:goonkMobileState.creatureCanCast,spell:goonkMobileState.creatureSpellName,units:goonkMobileState.battleUnits.map(u=>({name:u.name,enemy:u.enemy,x:u.x,y:u.y})),actions:goonkMobileState.battleCells.filter(c=>c.actionLabel&&c.actionLabel!=='Move')}))));
- for(const viewport of [{width:390,height:844},{width:844,height:390}]){
-  await p.setViewportSize(viewport);await p.waitForTimeout(500);
-  const buttons=p.locator('.mobile-nav>button');assert.equal(await buttons.count(),5);
-  assert.equal(await p.locator('.mobile-nav [data-ui=battle-confirm-spell]').count(),0);
-  assert.equal(await p.locator('.mobile-nav [data-ui=battle-confirm-move]').count(),0);
-  const boxes=await buttons.evaluateAll(bs=>bs.map(b=>{const r=b.getBoundingClientRect();return {text:b.textContent,x:r.x,y:r.y,w:r.width,h:r.height};}));
-  assert(Math.abs(boxes[0].y-boxes[2].y)<2);assert(boxes[3].y>boxes[0].y);assert(Math.abs(boxes[3].y-boxes[4].y)<2);
-  assert(boxes.every(b=>b.h>=44));console.log('LAYOUT',viewport,boxes);
-  await p.screenshot({path:'/tmp/contextual-battle-'+viewport.width+'.png'});
- }
- await p.setViewportSize({width:390,height:844});await p.waitForTimeout(500);
- const units=await p.evaluate(()=>goonkMobileState.battleUnits);
- for(const unit of units){
-  await p.locator('.mobile-nav [data-ui=targets]').tap();
-  await p.locator('[data-ui='+ (unit.enemy?'battle-enemies':'battle-allies')+']').tap();
-  const target=p.locator('.mobile-nav [data-battle-target="'+unit.x+','+unit.y+'"]');
-  if(await target.count()){
-   await target.first().tap();
-   const cell=await p.evaluate(u=>goonkMobileState.battleCells.find(c=>c.x===u.x&&c.y===u.y),unit);
-   const button=p.locator('.mobile-nav [data-ui=battle-action]');
-   const fallback=await p.evaluate(u=>!u.enemy&&goonkMobileState.creatureCanCast&&goonkMobileState.creatureSpellName?'Cast '+goonkMobileState.creatureSpellName:'Move',unit);
-   assert.equal(await button.textContent(),cell?.actionLabel||fallback);
-   assert.equal(await button.isEnabled(),!!cell?.actionLabel);
-   console.log('TARGET',unit.name,cell?.actionLabel||'unavailable');
-  }else await p.locator('[data-ui=target-picker-back]').tap();
- }
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const changes = {
+  goonkTown: castle,
+  goonkHero: hero(
+    [
+      ['archangel', 1],
+      ['pikeman', 20],
+    ],
+    magician,
+  ),
+  trainingGuard: guard(50),
+}
+const numbered = (kind, index) => new RegExp(`^${kind} · ${index + 1}\\. `, 'u')
+const labelOf = (state, unit) =>
+  state.battleCells.find((cell) => cell.x === unit.x && cell.y === unit.y)
+    ?.actionLabel || ''
 
- await p.locator('.mobile-nav [data-ui=battle-magic]').tap();
- await p.locator('[data-ui=cast-hero-spell]').tap();
- await wait(()=>goonkMobileState.mode==='spellbook');
- await p.locator('[data-spell="15"]').tap();await p.locator('[data-cast-spell]').tap();
- await wait(()=>goonkMobileState.mode==='battle'&&goonkMobileState.spellTargeting);
- const mana=await p.evaluate(()=>goonkMobileState.heroMana);
- assert.equal(await p.locator('.mobile-nav [data-ui=battle-magic]').textContent(),'Magic');
- await p.locator('.mobile-nav [data-ui=battle-magic]').tap();
- await wait(()=>!goonkMobileState.spellTargeting&&goonkMobileState.canAct);
- assert.equal(await p.evaluate(()=>goonkMobileState.heroMana),mana);
- console.log('PASS Magic exits targeting without spending mana or adding Cancel spell');
- const enemy=await p.evaluate(()=>goonkMobileState.battleUnits.find(u=>u.enemy&&goonkMobileState.battleCells.some(c=>c.x===u.x&&c.y===u.y&&c.actionLabel==='Attack')));
- if(enemy){
-  const actor=await p.evaluate(()=>goonkMobileState.activeStack);
-  await p.locator('.mobile-nav [data-ui=targets]').tap();await p.locator('[data-ui=battle-enemies]').tap();await p.locator('.mobile-nav [data-battle-target="'+enemy.x+','+enemy.y+'"]').tap();
-  await p.locator('.mobile-nav [data-ui=battle-action]').tap();
-  await wait(()=>!goonkMobileState.canAct||goonkMobileState.autoCombat||goonkMobileState.mode!=='battle');
-  await p.waitForFunction(id=>goonkMobileState.mode!=='battle'||goonkMobileState.activeStack!==id,null===actor?null:actor,{timeout:120000});
-  console.log('PASS contextual attack executes in native engine');
-  await wait(()=>goonkMobileState.mode!=='battle'||goonkMobileState.canAct);
-  const healing=await p.evaluate(()=>goonkMobileState.battleCells?.find(c=>c.actionLabel?.startsWith('Cast ')));
-  if(healing){
-   const ally=await p.evaluate(c=>goonkMobileState.battleUnits.find(u=>!u.enemy&&u.x===c.x&&u.y===c.y),healing);
-   if(ally){
-    await p.locator('.mobile-nav [data-ui=targets]').tap();await p.locator('[data-ui=battle-allies]').tap();await p.locator('.mobile-nav [data-battle-target="'+ally.x+','+ally.y+'"]').tap();
-    const casting=p.locator('.mobile-nav [data-ui=battle-action]');assert.equal(await casting.textContent(),healing.actionLabel);assert(await casting.isEnabled());
-    const actor=await p.evaluate(()=>goonkMobileState.activeStack);await casting.tap();
-    await p.waitForFunction(id=>goonkMobileState.mode!=='battle'||goonkMobileState.activeStack!==id,actor,{timeout:120000});
-    console.log('PASS contextual allied spell executes in native engine',healing.actionLabel);
-   }
+async function checkLayout(game, viewport) {
+  const { page } = game
+  await page.setViewportSize(viewport)
+  const buttons = actionsOf(page).getByRole('button')
+  const boxes = await steady(game, async () =>
+    Promise.all((await buttons.all()).map((button) => button.boundingBox())),
+  )
+  const details = JSON.stringify({ viewport, boxes })
+  assert.equal(boxes.length, 3, `Move, Defend and More ${details}`)
+  for (const [index, box] of boxes.entries()) {
+    assert(box.width >= 44 && box.height >= 44, `Touchable ${details}`)
+    assert(Math.abs(box.y - boxes[0].y) < 2, `One row ${details}`)
+    assert(
+      right(box) <= viewport.width + 1 && bottom(box) <= viewport.height + 1,
+      `On screen ${details}`,
+    )
+    if (index) assert(box.x >= right(boxes[index - 1]), `Apart ${details}`)
   }
+  await action(page, 'More actions').tap()
+  for (const name of ['Magic', 'Targets', 'Wait', 'Inspect'])
+    await page.getByRole('menuitem', { name, exact: true }).waitFor()
+  assert.equal(await page.getByRole('menuitem').count(), 4)
+  await page.keyboard.press('Escape')
+  await page.getByRole('menu').waitFor({ state: 'hidden' })
+}
 
- }
- console.log('PASS native contextual labels and compact layouts');assert.deepEqual(errors,[]);
-}catch(error){console.log('STATE',await p.evaluate(()=>({mode:window.goonkMobileState?.mode,recovery:window.goonkSessionRecovery,status:document.querySelector('#status')?.textContent,text:document.body.innerText.slice(-1500)})));await p.screenshot({path:'/tmp/contextual-battle-failed.png'});throw error;}finally{await browser.close();}
+async function openSide(page, side) {
+  await chooseMore(page, 'Targets')
+  await action(page, side).tap()
+  await actionsOf(page)
+    .getByRole('button', { name: side, exact: true, pressed: true })
+    .waitFor()
+}
+
+async function selectTarget(page, index, hint = '') {
+  await action(page, 'Choose target').tap()
+  const entry = page.getByRole('menuitem', {
+    name: new RegExp(`^${index + 1}\\. .*${hint}`, 'u'),
+  })
+  await entry.waitFor()
+  const total = await page.getByRole('menuitem').count()
+  await entry.tap()
+  return total
+}
+
+async function checkEnemies(game) {
+  const { page } = game
+  const state = game.state()
+  const enemies = state.battleUnits.filter(({ enemy }) => enemy)
+  assert(enemies.length > 1, 'Several enemies to choose from')
+  for (const [index, unit] of enemies.entries()) {
+    assert.equal(labelOf(state, unit), 'Attack', 'The Archangel reaches all')
+    await openSide(page, 'Enemies')
+    assert.equal(await selectTarget(page, index), enemies.length)
+    const card = actionsOf(page).getByRole('button', {
+      name: numbered('Attack', index),
+    })
+    await card.getByText(`× ${unit.count}`).waitFor()
+    await page
+      .getByRole('main')
+      .getByText(/^(?:Shot|Attack) · /u)
+      .waitFor()
+    await action(page, 'Back').tap()
+    assert(await action(page, 'Attack').isEnabled())
+  }
+}
+
+async function checkAllies(game) {
+  const { page } = game
+  const state = game.state()
+  const allies = state.battleUnits.filter(({ enemy }) => !enemy)
+  assert.equal(allies.length, 3)
+  assert.equal(state.creatureSpellName, 'Resurrection')
+  for (const [index, unit] of allies.entries()) {
+    assert.equal(labelOf(state, unit), '', 'Nobody to resurrect')
+    await openSide(page, 'Allies')
+    assert.equal(await selectTarget(page, index), allies.length)
+    await actionsOf(page)
+      .getByRole('button', { name: numbered('Target', index) })
+      .tap()
+    await action(page, 'Cast Resurrection').waitFor()
+    assert(await action(page, 'Cast Resurrection').isDisabled())
+  }
+}
+
+async function aimMagicArrow(game) {
+  const { page } = game
+  await chooseMore(page, 'Magic')
+  const book = page.getByRole('dialog', { name: 'Spellbook', exact: true })
+  await book.getByRole('button', { name: /^Magic Arrow/u }).tap()
+  await book.getByRole('button', { name: /^Choose target/u }).tap()
+  return myTurn(game, ({ spellTargeting }) => spellTargeting)
+}
+
+async function checkMagic(game) {
+  const { page } = game
+  const leave = [
+    () => chooseMore(page, 'Magic'),
+    () => action(page, 'Cancel spell').tap(),
+  ]
+  for (const cancel of leave) {
+    const { heroMana, activeStack } = await aimMagicArrow(game)
+    await cancel()
+    const after = await myTurn(game, ({ spellTargeting }) => !spellTargeting)
+    assert.equal(after.heroMana, heroMana, 'Leaving a spell costs no mana')
+    assert.equal(after.activeStack, activeStack, 'Leaving keeps the turn')
+    await action(page, 'Cancel spell').waitFor({ state: 'hidden' })
+  }
+}
+
+async function checkAttackAndCure(game) {
+  const { page } = game
+  const { activeStack, battleUnits } = game.state()
+  const [enemy] = battleUnits.filter((unit) => unit.enemy)
+  await openSide(page, 'Enemies')
+  await selectTarget(page, 0)
+  const attacked = await endTurn(game, () =>
+    actionsOf(page)
+      .getByRole('button', { name: numbered('Attack', 0) })
+      .tap(),
+  )
+  const struck = attacked.battleUnits.find(
+    ({ stackId }) => stackId === enemy.stackId,
+  )
+  assert(
+    !struck || struck.count < enemy.count,
+    `The attack hurts its target ${JSON.stringify({ enemy, struck })}`,
+  )
+  const state = await reachCommander(game, attacked)
+  const allies = state.battleUnits.filter((unit) => !unit.enemy)
+  const wounded = allies.findIndex(({ stackId }) => stackId === activeStack)
+  assert.equal(labelOf(state, allies[wounded]), 'Cast Cure')
+  await openSide(page, 'Allies')
+  await selectTarget(page, wounded, 'Heal / Buff')
+  const healed = await endTurn(game, () =>
+    actionsOf(page)
+      .getByRole('button', { name: numbered('Target', wounded) })
+      .tap(),
+  )
+  const castsOf = ({ battleUnits: units }) =>
+    units.find(({ stackId }) => stackId === state.activeStack).remainingCasts
+  assert(castsOf(healed) < castsOf(state), 'Cure spends one cast')
+}
+
+for (const kind of ['chromium', 'webkit']) {
+  const game = await openNativeGame(kind, { viewport: portrait, changes })
+  try {
+    await startAdventure(game)
+    await meetGuard(game)
+    for (const viewport of [landscape, portrait])
+      await checkLayout(game, viewport)
+    await checkEnemies(game)
+    await checkAllies(game)
+    await checkMagic(game)
+    await checkAttackAndCure(game)
+    game.finish()
+    console.log(
+      `PASS ${kind}: layouts, targets, spell cancellation, attack and Cure in the real engine`,
+    )
+  } finally {
+    await game.close()
+  }
+}

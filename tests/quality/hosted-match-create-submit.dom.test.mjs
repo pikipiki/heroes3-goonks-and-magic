@@ -1,6 +1,8 @@
+import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 
 class QuietImage {
   decode() {
@@ -46,7 +48,7 @@ beforeEach(() => {
   }
   HTMLDialogElement.prototype.close = function close() {
     this.open = false
-    this.dispatchEvent(new Event('close'))
+    announceDialogClosed(this)
   }
 })
 
@@ -63,6 +65,17 @@ async function flushAsync(milliseconds = 50) {
   await Promise.resolve()
   await Promise.resolve()
 }
+
+const controls = (view, name) =>
+  within(view.root).getAllByRole('button', { name })
+const submitButton = (view) =>
+  controls(view, /^(?:Create match and get|Créer la partie et obtenir)/u)[0]
+const copyInvitation = (view) =>
+  controls(view, /^(?:Copy code|Copier le code)$/u)[0]
+const announcements = (view) =>
+  within(view.root)
+    .getAllByRole('status')
+    .map((status) => status.textContent)
 
 function duelFetchMock(bodies, postResponses) {
   let postIndex = 0
@@ -113,20 +126,18 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
 
   const view = mountCreation()
   view.activate(view.open)
-  const submit = view.root.querySelector('[data-create-match="submit"]')
+  const submit = submitButton(view)
   view.activate(submit)
   expect(bodies).toHaveLength(0)
   await flushAsync()
   view.activate(submit)
   view.activate(submit)
   await flushAsync()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
-    'All dedicated slots are in use.',
-  )
+  expect(announcements(view)).toContain('All dedicated slots are in use.')
 
   view.activate(submit)
   await flushAsync()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
+  expect(announcements(view)).toContain(
     'Too many matches were created recently. Try again later.',
   )
   expect(bodies[1].requestId).toBe(bodies[0].requestId)
@@ -136,18 +147,18 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   await flushAsync()
   view.activate(submit)
   await flushAsync()
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
+  expect(announcements(view)).toContain(
     'Could not create the match. Try again.',
   )
 
   view.activate(submit)
   await flushAsync()
   expect(view.onCreated).toHaveBeenCalledWith('match-1', 'HOST1', 'Duel', 2)
-  expect(view.root.querySelector('[data-create-status]').textContent).toContain(
+  expect(announcements(view).join('\n')).toContain(
     'Share this code with your guests',
   )
 
-  const copyButton = view.root.querySelector('[data-create-match="copy"]')
+  const copyButton = copyInvitation(view)
   view.activate(copyButton)
   await flushAsync()
   expect(copyButton.textContent).toBe('Copied')
@@ -160,9 +171,7 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   expect(focusSpy).toHaveBeenCalled()
   expect(fieldWrapper.select).toHaveBeenCalled()
 
-  const launchButton = [...view.root.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Launch game',
-  )
+  const [launchButton] = controls(view, 'Launch game')
   view.activate(launchButton)
   expect(launchButton.disabled).toBe(true)
   await flushAsync()
@@ -216,13 +225,11 @@ it('creates solo and per-seat matches in French and falls back without clipboard
   const soloView = mountCreation({ french: true })
   soloView.activate(soloView.open)
   await flushAsync()
-  const computerButton = soloView.root.querySelector(
-    '[data-castle-role="computer"]',
-  )
+  const [computerButton] = controls(soloView, /Ordinateur$/u)
   soloView.activate(computerButton)
-  soloView.activate(soloView.root.querySelector('[data-create-match="submit"]'))
+  soloView.activate(submitButton(soloView))
   await flushAsync()
-  expect(soloView.root.querySelector('[data-create-status]').textContent).toBe(
+  expect(announcements(soloView)).toContain(
     'Ta partie est prête à être lancée.',
   )
   expect(soloView.activate(soloView.open)).toBe(true)
@@ -230,25 +237,17 @@ it('creates solo and per-seat matches in French and falls back without clipboard
   const seatView = mountCreation({ french: true })
   seatView.activate(seatView.open)
   await flushAsync()
-  seatView.activate(seatView.root.querySelector('[data-create-match="submit"]'))
+  seatView.activate(submitButton(seatView))
   await flushAsync()
-  expect(seatView.root.querySelector('[data-create-status]').textContent).toBe(
+  expect(announcements(seatView)).toContain(
     'Partage son code avec chaque joueur, puis lance la partie.',
   )
-  expect(
-    seatView.root.querySelector('[data-create-codes]').textContent,
-  ).toContain('Bleu')
+  expect(within(seatView.root).getByText('Bleu')).toBeTruthy()
 
-  const copyButton = seatView.root.querySelector('[data-create-match="copy"]')
+  const copyButton = copyInvitation(seatView)
   expect(() => seatView.activate(copyButton)).toThrow(TypeError)
 
-  const personalButton = [
-    ...seatView.root.querySelectorAll('[data-create-codes] button'),
-  ].find(
-    (button) =>
-      button.dataset.createMatch !== 'copy' &&
-      button.textContent !== 'Lancer la partie',
-  )
+  const [personalButton] = controls(seatView, /personnel/u)
   seatView.activate(personalButton)
 })
 
@@ -287,15 +286,13 @@ it('creates match without seats array and handles personal code copy', async () 
   const view = mountCreation()
   view.activate(view.open)
   await flushAsync()
-  view.activate(view.root.querySelector('[data-create-match="submit"]'))
+  view.activate(submitButton(view))
   await flushAsync()
   expect(view.onCreated).toHaveBeenCalledWith('classic-2', 'H1', 'Classic', 2)
-  expect(view.root.querySelector('[data-create-status]').textContent).toBe(
+  expect(announcements(view)).toContain(
     'Share each invitation code with its player, then launch the game.',
   )
-  expect(view.root.querySelector('[data-create-codes]').textContent).toContain(
-    'Tan',
-  )
+  expect(within(view.root).getByText('Tan')).toBeTruthy()
 })
 
 it('does not remount catalogue controls after the creation view is removed', async () => {
@@ -310,6 +307,7 @@ it('does not remount catalogue controls after the creation view is removed', asy
 
   await flushAsync(1500)
   expect(fetchMock).toHaveBeenCalledTimes(2)
-  expect(view.root.querySelector('[data-create-loading]')).toBeNull()
-  expect(view.root.querySelector('[data-create-match="retry"]')).toBeNull()
+  const removed = within(view.root)
+  expect(removed.queryByText(/^Loading/u)).toBeNull()
+  expect(removed.queryByRole('button', { name: /^Retry/u })).toBeNull()
 })

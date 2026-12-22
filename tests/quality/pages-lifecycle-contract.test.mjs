@@ -16,7 +16,13 @@ const actionsOf = (job) =>
   new Set(Array.from(job.matchAll(/uses: (\S+)/gu), ([, action]) => action))
 
 it('publishes only after every other job has passed', () => {
-  const verifying = Object.keys(jobs).filter((name) => name !== 'deploy')
+  const advisory = Object.keys(jobs).filter((name) =>
+    /^ {4}continue-on-error: true$/mu.test(jobs[name]),
+  )
+  expect(advisory).toEqual(['durations'])
+  const verifying = Object.keys(jobs).filter(
+    (name) => name !== 'deploy' && !advisory.includes(name),
+  )
   expect(verifying).toEqual(['build', 'lifecycle'])
   expect(jobs.deploy).toContain(`    needs: [${verifying.join(', ')}]\n`)
 })

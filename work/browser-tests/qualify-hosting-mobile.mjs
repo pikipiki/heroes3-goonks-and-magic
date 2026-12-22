@@ -1,0 +1,206 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFile, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { resolve } from 'node:path'
+import {
+  chromium,
+  expect,
+  webkit,
+} from '../../tests/quality/node_modules/playwright/test.mjs'
+
+const [input, output] = process.argv.slice(2)
+const publication = JSON.parse(
+  await readFile(resolve(output, 'publication.json'), 'utf8'),
+)
+const base = new URL('https://pikipiki.github.io/heroes3-goonks-and-magic/')
+const entry = await readFile(resolve(input, 'index.html'))
+const bootstrap = await readFile(resolve(input, 'hosting-bootstrap.mjs'))
+const logoBytes = await readFile(resolve(input, 'dosvcmi.png'))
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const initial = 'Ouverture du royaume des Goonks…'
+const pages = [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+  { width: 568, height: 280 },
+  { width: 716, height: 279 },
+]
+const isolation = {
+  'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-embedder-policy': 'require-corp',
+  'cache-control': 'no-store',
+}
+const publishedCss = new Map()
+const sourceDigests = new Map(
+  (await readFile(resolve(input, 'published-sources.txt'), 'utf8'))
+    .trim()
+    .split('\n')
+    .map((line) => line.split('  ').reverse()),
+)
+assert.equal(digest(logoBytes), sourceDigests.get('dosvcmi.png'))
+
+function withoutCacheVersion(bytes) {
+  return Buffer.from(bytes.toString().replaceAll(/\?v=[a-f\d]{16}(?=')/g, ''))
+}
+
+async function loadStyle(pathname) {
+  if (!publishedCss.has(pathname)) {
+    const address = new URL(pathname.slice(1), base)
+    address.searchParams.set('revision', publication.headSha)
+    const response = await fetch(address, { redirect: 'error' })
+    assert(response.ok, pathname)
+    const bytes = Buffer.from(await response.arrayBuffer())
+    assert.equal(
+      digest(withoutCacheVersion(bytes)),
+      sourceDigests.get(pathname.slice(1)),
+      pathname,
+    )
+    publishedCss.set(pathname, bytes)
+  }
+  return publishedCss.get(pathname)
+}
+
+function send(response, type, content, headers = {}) {
+  response.writeHead(200, { ...isolation, ...headers, 'content-type': type })
+  response.end(content)
+}
+
+async function serve(request, response) {
+  const { pathname, searchParams } = new URL(request.url, 'http://127.0.0.1')
+  if (pathname === '/index.html') {
+    const headers = searchParams.has('first-paint-fixture')
+      ? { 'content-security-policy': "script-src 'none'" }
+      : {}
+    return send(response, 'text/html; charset=utf-8', entry, headers)
+  }
+  if (pathname === '/hosting-bootstrap.mjs')
+    return send(response, 'text/javascript; charset=utf-8', bootstrap)
+  if (pathname === '/dosvcmi.png') return send(response, 'image/png', logoBytes)
+  if (pathname === '/game.html') {
+    return send(
+      response,
+      'text/html; charset=utf-8',
+      '<!doctype html><title>Game handoff</title><h1>Game handoff</h1>',
+    )
+  }
+  if (/^\/web\/[a-z\d/_-]+\.css$/i.test(pathname)) {
+    return send(response, 'text/css; charset=utf-8', await loadStyle(pathname))
+  }
+  response.writeHead(404).end()
+}
+
+const server = createServer((request, response) => {
+  serve(request, response).catch((error) => {
+    console.error(error.message)
+    if (!response.headersSent) response.writeHead(502)
+    response.end()
+  })
+})
+await new Promise((ready) => server.listen(0, '127.0.0.1', ready))
+const origin = 'http://127.0.0.1:' + server.address().port
+
+function within(rect, viewport) {
+  return (
+    rect &&
+    rect.width > 0 &&
+    rect.height > 0 &&
+    rect.x >= 0 &&
+    rect.y >= 0 &&
+    rect.x + rect.width <= viewport.width &&
+    rect.y + rect.height <= viewport.height
+  )
+}
+
+async function observe(browser, browserName, viewport) {
+  const page = await browser.newPage({
+    viewport,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  })
+  const errors = []
+  const key = `${browserName}-${viewport.width}x${viewport.height}`
+  const capture = key + '.png'
+  const routeSuffix = '?mobile=1#small-screen'
+  try {
+    await page.goto(
+      origin + '/index.html?mobile=1&first-paint-fixture=1#small-screen',
+      { waitUntil: 'domcontentloaded' },
+    )
+    const logo = page.getByRole('img', { name: 'Heroes Goonk', exact: true })
+    const status = page.getByRole('status').filter({ hasText: initial })
+    await expect(logo).toBeVisible()
+    await expect(logo).toHaveJSProperty('complete', true)
+    await expect(status).toHaveText(initial)
+    await expect(status).toBeVisible()
+    const screenshot = await page.screenshot({
+      path: resolve(output, capture),
+      animations: 'disabled',
+      caret: 'hide',
+    })
+    const logoBounds = await logo.boundingBox()
+    const statusBounds = await status.boundingBox()
+    assert(within(logoBounds, viewport), key + ' logo')
+    assert(within(statusBounds, viewport), key + ' status')
+    const landscape = viewport.width > viewport.height
+    assert(
+      landscape
+        ? logoBounds.x + logoBounds.width <= statusBounds.x
+        : logoBounds.y + logoBounds.height <= statusBounds.y,
+      key + ' layout',
+    )
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.goto(origin + '/index.html' + routeSuffix, {
+      waitUntil: 'commit',
+    })
+    await expect(page).toHaveURL(origin + '/game.html' + routeSuffix)
+    await expect(
+      page.getByRole('heading', { name: 'Game handoff', exact: true }),
+    ).toBeVisible()
+    assert.deepEqual(errors, [])
+    return {
+      browser: browserName,
+      viewport,
+      landscape,
+      capture,
+      sha256: digest(screenshot),
+      logoBounds,
+      statusBounds,
+      handoff: true,
+    }
+  } finally {
+    await page.close()
+  }
+}
+
+const cases = []
+try {
+  for (const [browserName, driver] of Object.entries({ chromium, webkit })) {
+    const browser = await driver.launch()
+    try {
+      for (const viewport of pages)
+        cases.push(await observe(browser, browserName, viewport))
+    } finally {
+      await browser.close()
+    }
+  }
+  assert.equal(cases.length, 8)
+  assert(publishedCss.has('/web/ui/material-components.css'))
+  const report = {
+    publication,
+    indexSha256: digest(entry),
+    bootstrapSha256: digest(bootstrap),
+    logoSha256: digest(logoBytes),
+    stylesheetSha256: Object.fromEntries(
+      [...publishedCss].sort().map(([path, bytes]) => [path, digest(bytes)]),
+    ),
+    cases,
+  }
+  await writeFile(
+    resolve(output, 'report.json'),
+    JSON.stringify(report, null, 2) + '\n',
+  )
+} finally {
+  await new Promise((done, reject) =>
+    server.close((error) => (error ? reject(error) : done())),
+  )
+}

@@ -373,12 +373,10 @@ export function createTownBuildingMenu({body, getState, asset, backButton, canOp
     pending = request;
     const entries = warm(state);
     if (entries.some(entry => !entry.ready)) {
-      let timeout;
       await Promise.race([
         Promise.all(entries.map(entry => entry.done)),
-        new Promise(resolve => { timeout = setTimeout(resolve, 1600); }),
+        new Promise(resolve => AbortSignal.timeout(1600).addEventListener('abort', resolve, {once: true})),
       ]);
-      clearTimeout(timeout);
     }
     if (pending !== request) return;
     pending = null;

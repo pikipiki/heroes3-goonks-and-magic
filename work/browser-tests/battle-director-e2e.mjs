@@ -29,8 +29,8 @@ try{for(const kind of ['chromium','webkit']){
  const update=patch=>page.evaluate(patch=>window.dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,...patch}})),patch);
  await update({mode:'dialog'});await update({mode:'battle'});await page.waitForTimeout(150);if(await page.locator('#mobile-app').getAttribute('data-battle-layout')!=='dual')throw Error('Spellbook return lost the close view');
  const ally={stackId:1,id:1,name:'Bobope',count:4,x:102,y:490,occupied:[154],enemy:false},enemy={stackId:2,id:2,name:'Adversaire',count:7,x:718,y:196,enemy:true};
- await update({battleUnits:[ally,enemy],battleCamera:{sequence:1,active:true,kind:'move',actor:{...ally,x:300,y:364},path:[{x:102,y:490},{x:300,y:364}],destination:{x:300,y:364}}});await page.waitForTimeout(300);
- if(!(await page.locator('#battle-detail-description').textContent()).includes('Déplacement en cours'))throw Error('Movement follow label');
+ await update({battleUnits:[ally,enemy],battleCamera:{sequence:1,active:true,kind:'move',actor:{...ally,x:300,y:364},path:[{x:102,y:490},{x:300,y:364}],destination:{x:300,y:364}}});
+ await page.getByText('Déplacement en cours').first().waitFor({state:'attached'});
  await update({battleCamera:{sequence:1,active:false}});
  const area=await scene.boundingBox(),from={x:area.x+area.width*.7,y:area.y+area.height*.75};
  await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(from.x-140,from.y,{steps:8});await page.mouse.up();
@@ -60,8 +60,10 @@ try{for(const kind of ['chromium','webkit']){
   await closePicker.tap();await closePicker.waitFor({state:'hidden'});
  }
  await update({spellTargeting:false,battleCells:currentCells});
- await update({battleCamera:{sequence:2,active:true,kind:'attack',actor:enemy,targets:[ally]}});await page.waitForTimeout(300);if(!(await page.locator('#battle-detail-description').textContent()).includes('Bobope'))throw Error('Enemy attack target');
- await update({battleCamera:{sequence:3,active:true,kind:'spell',actor:null,label:'Explosion',targets:[ally,enemy]}});await page.waitForTimeout(900);if(!(await page.locator('#battle-detail-description').textContent()).includes('2 cibles'))throw Error('Area spell targets');
+ await update({battleCamera:{sequence:2,active:true,kind:'attack',actor:enemy,targets:[ally]}});
+ await page.getByText(/^(?:Attaque|Tir) · Bobope$/u).first().waitFor({state:'attached'});
+ await update({battleCamera:{sequence:3,active:true,kind:'spell',actor:null,label:'Explosion',targets:[ally,enemy]}});
+ await page.getByText('Explosion · 2 cibles',{exact:true}).first().waitFor({state:'attached'});
  if(process.env.GOONK_TEST_OUTPUT)await page.screenshot({path:path.join(process.env.GOONK_TEST_OUTPUT,'battle-director-'+kind+'.png')});
  for(const [width,height] of [[320,568],[844,390],[390,844]]){
   const portrait=width<height;

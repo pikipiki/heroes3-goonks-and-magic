@@ -348,5 +348,6 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
   #mobile-app .recruitment-view .recruitment-sidebar{padding-top:58px}
   #mobile-app .recruitment-view .mobile-recruit-amount label{grid-row:2/span 2}
   #mobile-app .recruitment-view .mobile-recruit-amount .recruit-summary{grid-column:2}
+  #mobile-app .recruitment-view .mobile-recruit-amount .MuiSlider-root.Mui-disabled{height:28px;min-height:28px}
  }
 }

@@ -1,12 +1,14 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 let environment
 
 afterEach(() => {
   vi.clearAllTimers()
   vi.useRealTimers()
+  vi.restoreAllMocks()
   installScreenComponents().dispose()
   environment?.restore()
   vi.unstubAllGlobals()
@@ -34,6 +36,7 @@ const royalNest = {
 
 it('opens the required Royal Nest project from Royal Adibou in the recruitment hall', async () => {
   vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
   const root = document.querySelector('#mobile-app')
@@ -64,6 +67,8 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
   expect(help.hidden).toBe(false)
   expect(root.querySelector('[data-hall-buy]')).toBeNull()
   help.click()
+  expect(limits.map((limit) => limit.duration)).toEqual([1600])
+  limits[0].expire()
   await vi.advanceTimersByTimeAsync(1_650)
 
   expect(root.dataset.sheet).toBe('build')

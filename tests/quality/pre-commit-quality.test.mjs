@@ -38,6 +38,7 @@ beforeEach(() => {
   command('init', '-q')
   const quality = 'tests/quality'
   write(quality + '/eslint-suppressions.json', '{}\n')
+  write(quality + '/browser-signal-baseline.json', '{}\n')
   write('web/legacy.mjs', 'export const roster={alpha:1}\n')
   write('web/formatted.mjs', 'export const roster = { alpha: 1 }\n')
   write(
@@ -50,6 +51,8 @@ beforeEach(() => {
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',
     quality + '/lint.mjs',
+    quality + '/browser-signals.mjs',
+    quality + '/restrict-identifier.mjs',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }

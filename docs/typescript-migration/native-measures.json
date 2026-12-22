@@ -14,5 +14,13 @@
     "revision": "a31762009415512984c72c1c2f1881c3f8439b97",
     "artifact": 17573654495,
     "artifact_sha256": "13769872b6f4f5665669341c319e5aacbad8dc3741cd423a23264ac2da188a5b"
+  },
+  {
+    "path": "tests/quality/compare-screen-matrix.mjs",
+    "source_sha256": "7dd6e19a28b51effcf0ebbdecb8a80c6be8b5fe7e7585f3a44b90c9556ffc7b2",
+    "run": 51146264072,
+    "revision": "3434521dc1660489d9b69d4afee890479d871926",
+    "artifact": 17582494590,
+    "artifact_sha256": "9a417e643dd4cefdab92808a50e0fc1e759e043a7e5e47f621040bed3c343f6d"
   }
 ]

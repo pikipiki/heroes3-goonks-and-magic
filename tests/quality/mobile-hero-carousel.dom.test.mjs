@@ -75,6 +75,7 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
     clientWidth: { value: 160 },
     scrollWidth: { get: () => contentWidth },
   })
+  setElementSize(list.parentElement, 160, 48)
   list.scrollBy = vi.fn()
   list.scrollLeft = 0
   list.dispatchEvent(new Event('scroll'))

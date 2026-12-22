@@ -1,0 +1,124 @@
+import { vi } from 'vitest'
+import { parseVisualRecord } from './g2-evidence.mjs'
+
+export const published = 'a'.repeat(40)
+export const older = 'b'.repeat(40)
+export const absent = 'c'.repeat(40)
+export const online = 'd'.repeat(40)
+export const registry = {
+  sources: ['web'],
+  reviews: [],
+  comparators: { matrix: ['tests/quality/pixels.mjs'] },
+  pages: {
+    menus: {
+      job: 'Verify hosted',
+      step: 'Compare menus',
+      suite: 'menus',
+      comparator: 'matrix',
+    },
+    engine: {
+      job: 'Verify hosted',
+      step: 'Compare menus',
+      sources: ['mod', 'tests/engine.mjs'],
+    },
+  },
+  witnesses: [
+    { name: 'alerts', script: 'alerts-compare' },
+    { name: 'banner', script: 'banner', sources: ['mod'] },
+  ],
+  variants: [
+    { entry: 'menu', variant: 'Open', proofs: [{ pages: 'menus' }] },
+    {
+      entry: 'menu',
+      variant: 'Alerts',
+      proofs: [{ pages: 'menus' }, { replay: 'alerts' }],
+    },
+  ],
+}
+export const catalogue = [
+  { entry: 'menu', variant: 'Open' },
+  { entry: 'menu', variant: 'Alerts' },
+]
+export const pagesRun = (number, sha, conclusion, declared = 'none') => ({
+  id: number,
+  sha,
+  conclusion,
+  log: `job\tstep\t2026-12-22T19:12:41.61Z Visual reference: ${online}\njob\tstep\t2026-12-22T19:12:41.62Z Declared visual changes: ${declared}\n`,
+  jobs: [
+    {
+      id: number * 10,
+      name: 'Verify hosted',
+      steps: [{ name: 'Compare menus', conclusion }],
+    },
+  ],
+})
+export const replayRun = (number, sha, conclusion) => ({
+  id: number,
+  sha,
+  evidence: { mode: 'published', reference: online, candidate: sha },
+  jobs: [{ name: 'added / Replay alerts', conclusion, steps: [] }],
+})
+export const isFresh = (sha) => sha === published
+export const context = {
+  isFresh,
+  revision: published,
+  reviews: [],
+  readRecord: ({ log }) => parseVisualRecord(log),
+  compareContent: () => 'different',
+}
+
+export function fakeCommands(runs) {
+  return vi.fn((command, args) => {
+    if (command === 'gh' && args[0] === 'run') {
+      const { log } = runs.find(({ jobs }) =>
+        jobs.some((job) => job.id === Number(args[3])),
+      )
+      if (!log) throw new Error('log expired')
+      return log
+    }
+    if (command === 'gh') {
+      const path = args[1].split('/actions/')[1]
+      const jobs = path.match(/^runs\/(\d+)\/jobs/u)
+      if (jobs)
+        return JSON.stringify({
+          jobs: runs.find((run) => run.id === Number(jobs[1])).jobs,
+        })
+      const single = path.match(/^runs\/(\d+)$/u)
+      const describeRun = (run) => ({
+        id: run.id,
+        head_sha: run.sha,
+        conclusion: run.conclusion,
+      })
+      if (single)
+        return JSON.stringify(
+          describeRun(runs.find((run) => run.id === Number(single[1]))),
+        )
+      return JSON.stringify({
+        workflow_runs: path.includes('pages.yml')
+          ? runs.slice(0, 1).map(describeRun)
+          : [],
+      })
+    }
+    if (command === 'sh') {
+      const { evidence } = runs.find((run) => run.id === Number(args.at(-1)))
+      if (!evidence) throw new Error('no valid artifacts found')
+      return JSON.stringify(evidence)
+    }
+    if (args[0] === 'rev-parse') return `${published}\n`
+    if (args.includes(absent)) throw new Error('unknown revision')
+    if (args[0] === 'cat-file' && args[2].startsWith(older))
+      throw new Error('not fetched yet')
+    if (args[0] === 'cat-file' && args[2].startsWith(absent))
+      throw new Error('not fetched yet')
+    if (
+      args[0] === 'diff' &&
+      !args.slice(2, 4).every((sha) => sha === published)
+    )
+      throw new Error('sources differ')
+    return ''
+  })
+}
+export const readJson = (path) =>
+  path.endsWith('g2-proofs.json')
+    ? registry
+    : { screens: [{ id: 'menu', variants: ['Open', 'Alerts'] }] }

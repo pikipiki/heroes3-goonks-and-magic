@@ -11,6 +11,7 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 let env
 let root
@@ -75,7 +76,9 @@ it('returns from a building detail to the list before closing the construction s
     env,
   )
   flushTownTransition()
+  const limits = controlNetworkLimits()
   root.querySelector('[data-ui="build"]').click()
+  limits[0].expire()
   await vi.advanceTimersByTimeAsync(1700)
   expect(root.dataset.sheet).toBe('build')
   root.querySelector('[data-building-id="5"]').click()

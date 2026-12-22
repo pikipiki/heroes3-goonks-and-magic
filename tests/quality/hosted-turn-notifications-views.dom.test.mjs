@@ -20,6 +20,8 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { requestDialogCancel } from './browser-signal-fixtures.mjs'
+import { deletionDialog, savedGameButton } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -133,9 +135,7 @@ it.each(Object.keys(presenceLabels))(
     await flushAsync()
     expect(view.container.textContent).toContain(labels.unavailable)
 
-    const savedButton = view.container.querySelector(
-      `[data-saved-id="${matchId}"]`,
-    )
+    const savedButton = savedGameButton(view.container, matchId)
     expect(view.controller.activate(savedButton)).toBe(true)
     await flushAsync()
     expect(
@@ -144,9 +144,7 @@ it.each(Object.keys(presenceLabels))(
       }),
     ).toBeTruthy()
 
-    const legacyButton = view.container.querySelector(
-      `[data-saved-id="${secondMatchId}"]`,
-    )
+    const legacyButton = savedGameButton(view.container, secondMatchId)
     view.controller.activate(legacyButton)
     await flushAsync()
     const forgetButton = buttonByText(view.container, labels.forget)
@@ -196,9 +194,7 @@ it('keeps the active game’s alert state when a previous game responds late', a
   const alerts = buttonByText(view.container, 'Turn alerts')
   expect(alerts.hasAttribute('aria-checked')).toBe(false)
   expect(view.controller.back()).toBe(true)
-  const secondGame = view.container.querySelector(
-    `[data-saved-id="${secondMatchId}"]`,
-  )
+  const secondGame = savedGameButton(view.container, secondMatchId)
   expect(view.controller.activate(secondGame)).toBe(true)
   await flushAsync()
   expect(alerts.getAttribute('aria-checked')).toBe('false')
@@ -292,9 +288,11 @@ async function verifyServerDeletion({
   const removeButton = buttonByText(view.container, remove)
   expect(removeButton).toBeTruthy()
   expect(removeButton.disabled).toBe(false)
-  const cancelButton = view.container.querySelector('[data-delete-cancel]')
-  const confirmButton = view.container.querySelector('[data-delete-confirm]')
-  const dialog = view.container.querySelector('.hosted-delete-dialog')
+  const {
+    dialog,
+    cancel: cancelButton,
+    confirm: confirmButton,
+  } = deletionDialog(view.container)
 
   view.controller.activate(removeButton)
   expect(dialog.hasAttribute('open')).toBe(true)
@@ -306,7 +304,7 @@ async function verifyServerDeletion({
     view.controller.activate(confirmButton)
     view.controller.activate(confirmButton)
     expect(dialog.getAttribute('aria-busy')).toBe('true')
-    dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+    requestDialogCancel(dialog)
     await flushAsync()
     expect(view.container.textContent).toContain(expected)
     expect(deleteIndex).toBe(index + 1)

@@ -1,8 +1,10 @@
+import { screen } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { batchGameMount } from '../../web/game-mount.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
 import { markStorageFailed } from '../../web/game-storage.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -298,28 +300,26 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
 })
 
 it('reports a timeout when service worker isolation takes too long', async () => {
-  vi.useFakeTimers()
-  let registered = null
-  const registerReady = new Promise((resolve) => {
-    registered = resolve
-  })
+  const limits = controlNetworkLimits()
   const timeoutPromise = runHostingScenario(() => {
     vi.stubGlobal('isSecureContext', true)
     vi.stubGlobal('crossOriginIsolated', false)
     vi.stubGlobal('navigator', {
       serviceWorker: {
-        register: vi.fn(() => {
-          registered()
-          return Promise.resolve({})
-        }),
+        register: vi.fn().mockResolvedValue({}),
         ready: new Promise(() => {}),
         controller: null,
       },
     })
   })
-  await registerReady
-  await Promise.resolve()
-  await vi.advanceTimersByTimeAsync(120000)
+  await vi.waitFor(() => {
+    expect(limits.map((limit) => limit.duration)).toEqual([120000])
+  })
+  expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
+  limits[0].expire()
+  limits[0].expire()
   const result = await timeoutPromise
   expect(result.status).toContain('trop de temps')
+  expect(result.reload).not.toHaveBeenCalled()
+  expect(screen.getAllByRole('button', { name: 'Réessayer' })).toHaveLength(1)
 })

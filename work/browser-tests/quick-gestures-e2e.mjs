@@ -1,92 +1,273 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});
- try{
- const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];
- page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
- await page.route('**/eligibility',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><canvas id=canvas width=800 height=600></canvas><script>Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){(window.calls||=[]).push(args)}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
- await page.route('**/opfs-worker.js',r=>r.fulfill({path:path.resolve('work/vcmi-wasm/lib/html5/opfs-worker.js'),contentType:'text/javascript'}));
- await page.goto('http://localhost/eligibility');await page.waitForSelector('#mobile-app');
+import assert from 'node:assert/strict'
+import { fitNativeBattle } from '../../web/battle-scene.mjs'
+import { battleHex } from '../../web/mobile-layout.mjs'
+import {
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
 
- for(const spell of [false,true]){
- await page.waitForTimeout(650);
- await page.evaluate(spell=>{
- window.calls=[];
- const units=[{stackId:1,x:102,y:196,name:'Ally',enemy:false,count:20},{stackId:3,x:718,y:196,name:'Enemy',enemy:true,count:20,canShootAt:true}];
- dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'battle',round:1,activeStack:1,manualControl:true,canAct:!spell,spellTargeting:spell,selectedSpell:'Magic Arrow',battleUnits:units,battleCells:units.map((u,i)=>({hex:i+1,x:u.x,y:u.y,reachable:false,actionLabel:i===1?'Shoot':'',spellTarget:i===1})),activeUnit:{controlled:true}}}));
- },spell);
- const confirmTarget=page.getByRole('navigation').getByRole('button',{name:spell?/^Cast · 2\. / :/^Attack · 1\. /});
- if(!await confirmTarget.count()){
- await page.getByRole('navigation').getByRole('button',{name:/^(More actions|Autres actions)$/}).tap();
- await page.getByRole('menuitem',{name:/^(Targets|Cibles)$/}).tap();
- }
- await confirmTarget.tap();
-
- assert.deepEqual(await page.evaluate(()=>calls.filter(c=>c[0]===14).map(c=>c.slice(0,3))),[[14,spell?3:4,2]]);
- }
-
- await page.setViewportSize({width:844,height:390});await page.waitForTimeout(650);
- const destination=await page.evaluate(async()=>{
- const {battleHex}=await import('/web/mobile-layout.mjs'),cell={...battleHex({x:400,y:300}),hex:88,reachable:true,actionLabel:'Move'};
- window.calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'battle',round:2,activeStack:1,manualControl:true,canAct:true,battleUnits:[{stackId:1,x:102,y:196,name:'Ally',enemy:false,count:20}],battleCells:[cell],activeUnit:{controlled:true}}}));return cell;
- });
- await page.waitForTimeout(200);
- const position=await page.evaluate(async cell=>{
- const {fitNativeBattle}=await import('/web/battle-scene.mjs'),scene=document.querySelector('#mobile-scene'),r=scene.getBoundingClientRect(),l=fitNativeBattle(scene.clientWidth,scene.clientHeight,null,'whole');
- return {x:r.x+l.dx+(cell.x-l.x)*l.scale,y:r.y+l.dy+(cell.y-l.y)*l.scale};
- },destination);
- await page.touchscreen.tap(position.x,position.y);
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===14).length),0,'First tap only previews movement');
- await page.waitForTimeout(700);
- await page.touchscreen.tap(position.x,position.y);
-
- assert.deepEqual(await page.evaluate(()=>calls.filter(c=>c[0]===14).map(c=>c.slice(0,3))),[[14,4,88]]);
- await page.waitForTimeout(650);
- await page.evaluate(async()=>{const {setBattleOneClick}=await import('/web/battle-preferences.mjs');setBattleOneClick(true);calls=[];});
- await page.touchscreen.tap(position.x,position.y);
- assert.deepEqual(await page.evaluate(()=>calls.filter(c=>c[0]===14).map(c=>c.slice(0,3))),[[14,4,88]],'One-click option moves immediately to a reachable tile');
- await page.evaluate(async()=>{const {setBattleOneClick}=await import('/web/battle-preferences.mjs');setBattleOneClick(false);});
- await page.setViewportSize({width:390,height:844});
- await page.evaluate(()=>{
- calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map',turn:true,heroId:1,day:1,heroName:'Hero',resources:[],heroMovement:100,hasPath:true}}));
- });
- await page.waitForTimeout(200);
- const box=await page.locator('#mobile-scene').boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
- await page.touchscreen.tap(x,y);
- await page.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,hasPath:true}})));
-
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===2).length),1);
- assert.equal(await page.locator('[data-ui=move]').count(),1,'Map has its Move button');
- await page.locator('#game-menu-toggle').click();
- await page.locator('[data-menu=settings]').click();
- await page.getByRole('checkbox',{name:'One-click movement'}).uncheck();
- assert.equal(await page.evaluate(()=>localStorage.getItem('heroes-goonk.map-two-clicks')),'true');
- await page.locator('[data-menu=close]').click();
- await page.evaluate(()=>{calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,hasPath:false}}));});
- await page.waitForTimeout(150);await page.touchscreen.tap(x,y);
- await page.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,hasPath:true}})));
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===2).length),0,'First click only previews with the option enabled');
- await page.waitForTimeout(700);await page.touchscreen.tap(x,y);
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===2).length),1,'Second click confirms with no double-tap timer');
- for(const size of [{width:390,height:844},{width:844,height:390}]){
- await page.setViewportSize(size);await page.waitForTimeout(250);
- const move=page.locator('[data-ui=move]'),r=await move.boundingBox(),nav=await page.locator('.mobile-nav').boundingBox();
- assert(r&&r.x>=nav.x-1&&r.y>=nav.y-1&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1,'Move fits the action rail');
- assert(size.width<size.height?nav.y>size.height/2:nav.x>size.width/2,'Action rail is below in portrait and right in landscape');
- await page.evaluate(()=>calls=[]);await move.tap();
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===2).length),1,'Move follows the selected path exactly once');
- }
- await page.evaluate(()=>{
- calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'spellbook',heroId:1,spellbook:{inCombat:true,mana:30,school:-1,page:0,pages:1,spells:[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true,target:'enemy'}]}}}));
- });
- await page.locator('[data-spell="15"]').click();
- await page.getByRole('button',{name:/^(Choose target|Choisir une cible|Choisir la cible)/}).click();
- assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===49&&c[1]===15).length),1);
- await page.reload();await page.locator('#game-menu-toggle').click();await page.locator('[data-menu=settings]').click();
- assert(!await page.getByRole('checkbox',{name:'One-click movement'}).isChecked(),'Map click option survives a reload');
- assert.deepEqual(errors,[]);console.log(name+': two-click battle movement and single-click map/attack/spell passed');
- }finally{await browser.close();}
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const orderLock = 600
+const ally = {
+  stackId: 1,
+  x: 102,
+  y: 196,
+  name: 'Ally',
+  enemy: false,
+  count: 20,
 }
+const enemy = {
+  stackId: 3,
+  x: 718,
+  y: 196,
+  name: 'Enemy',
+  enemy: true,
+  count: 20,
+  canShootAt: true,
+}
+const turn = {
+  mode: 'battle',
+  activeStack: 1,
+  manualControl: true,
+  activeUnit: { controlled: true },
+}
+const map = {
+  mode: 'map',
+  turn: true,
+  heroId: 1,
+  day: 1,
+  heroName: 'Hero',
+  resources: [],
+  heroMovement: 100,
+}
+const orders = (bridge, code) =>
+  bridge.commands(code).map((args) => args.slice(0, 3))
+
+async function confirmTargets({ page, bridge }) {
+  const navigation = page.getByRole('navigation', { name: 'Game actions' })
+  for (const spell of [false, true]) {
+    await page.clock.fastForward(orderLock)
+    await bridge.clear()
+    await bridge.replace({
+      ...turn,
+      round: 1,
+      canAct: !spell,
+      spellTargeting: spell,
+      selectedSpell: 'Magic Arrow',
+      battleUnits: [ally, enemy],
+      battleCells: [ally, enemy].map((unit, index) => ({
+        hex: index + 1,
+        x: unit.x,
+        y: unit.y,
+        reachable: false,
+        actionLabel: index ? 'Shoot' : '',
+        spellTarget: index === 1,
+      })),
+    })
+    await navigation.getByRole('button', { name: 'More actions' }).tap()
+    await page.getByRole('menuitem', { name: 'Targets' }).tap()
+    await navigation
+      .getByRole('button', { name: spell ? /^Cast · 2\. / : /^Attack · 1\. / })
+      .tap()
+    await bridge.lastCommand([14, spell ? 3 : 4, 2])
+    assert.equal(bridge.commands(14).length, 1)
+  }
+}
+
+async function changeOption(page, name, checked) {
+  await page.getByRole('button', { name: 'Game menu' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('checkbox', { name, exact: true }).setChecked(checked)
+  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+}
+
+async function tapNativePoint(page, cell) {
+  const battlefield = page.getByLabel(/^Active creature/)
+  const box = await battlefield.boundingBox()
+  const layout = fitNativeBattle(box.width, box.height, null, 'whole')
+  const position = {
+    x: layout.dx + (cell.x - layout.x) * layout.scale,
+    y: layout.dy + (cell.y - layout.y) * layout.scale,
+  }
+  await battlefield.tap({ position })
+}
+
+async function confirmMovement({ page, bridge }) {
+  await page.setViewportSize(landscape)
+  await page.clock.fastForward(orderLock)
+  await bridge.clear()
+  const cell = {
+    ...battleHex({ x: 400, y: 300 }),
+    hex: 88,
+    reachable: true,
+    actionLabel: 'Move',
+  }
+  await bridge.replace({
+    ...turn,
+    round: 2,
+    canAct: true,
+    battleUnits: [ally],
+    battleCells: [cell],
+  })
+  await tapNativePoint(page, cell)
+  await eventually(
+    () => bridge.pointers().length,
+    (count) => count === 1,
+    'The first tap previews the route',
+  )
+  await bridge.settle()
+  assert.deepEqual(bridge.commands(14), [], 'First tap only previews movement')
+  await page.clock.fastForward(orderLock)
+  await tapNativePoint(page, cell)
+  await bridge.lastCommand([14, 4, 88])
+  assert.equal(bridge.commands(14).length, 1)
+  await page.clock.fastForward(orderLock)
+  await changeOption(page, 'One-click troop movement', true)
+  await bridge.clear()
+  await tapNativePoint(page, cell)
+  await bridge.lastCommand([14, 4, 88])
+  assert.equal(
+    bridge.commands(14).length,
+    1,
+    'One-click option moves immediately to a reachable tile',
+  )
+  await changeOption(page, 'One-click troop movement', false)
+}
+
+async function previewRoute({ page, bridge }) {
+  const previews = bridge.pointers().length
+  await page.getByLabel('Touch game scene').tap()
+  await eventually(
+    () => bridge.pointers().length,
+    (count) => count === previews + 1,
+    'The map tap asks for a route',
+  )
+  await bridge.patch({ hasPath: true })
+}
+
+async function moveOnMap({ page, bridge }) {
+  await page.setViewportSize(portrait)
+  await bridge.clear()
+  await bridge.replace({ ...map, hasPath: true })
+  await previewRoute({ page, bridge })
+  await bridge.lastCommand([2])
+  assert.equal(bridge.commands(2).length, 1)
+  await changeOption(page, 'One-click movement', false)
+  const [{ localStorage }] = (await page.context().storageState()).origins
+  assert.equal(
+    localStorage.find((entry) => entry.name === 'heroes-goonk.map-two-clicks')
+      ?.value,
+    'true',
+  )
+  await bridge.clear()
+  await bridge.patch({ hasPath: false })
+  await previewRoute({ page, bridge })
+  assert.deepEqual(
+    bridge.commands(2),
+    [],
+    'First click only previews with the option enabled',
+  )
+  await page.getByLabel('Touch game scene').tap()
+  await bridge.lastCommand([2])
+  assert.equal(
+    bridge.commands(2).length,
+    1,
+    'Second click confirms with no double-tap timer',
+  )
+}
+
+async function followSelectedPath({ page, bridge }) {
+  const navigation = page.getByRole('navigation', { name: 'Game actions' })
+  const move = navigation.getByRole('button', { name: 'Move', exact: true })
+  for (const size of [portrait, landscape]) {
+    await page.setViewportSize(size)
+    await bridge.clear()
+    await move.tap({ trial: true })
+    assert.equal(await move.count(), 1, 'Map has its Move button')
+    const [box, rail] = [
+      await move.boundingBox(),
+      await navigation.boundingBox(),
+    ]
+    assert(
+      box.x >= rail.x - 1 &&
+        box.y >= rail.y - 1 &&
+        box.x + box.width <= size.width + 1 &&
+        box.y + box.height <= size.height + 1,
+      'Move fits the action rail',
+    )
+    assert(
+      size === portrait ? rail.y > size.height / 2 : rail.x > size.width / 2,
+      'Action rail is below in portrait and right in landscape ' +
+        JSON.stringify({ rail, size }),
+    )
+    await move.tap()
+    await bridge.lastCommand([2])
+    assert.equal(
+      bridge.commands(2).length,
+      1,
+      'Move follows the selected path exactly once',
+    )
+  }
+}
+
+async function chooseSpellTarget({ page, bridge }) {
+  await bridge.clear()
+  await bridge.replace({
+    mode: 'spellbook',
+    heroId: 1,
+    spellbook: {
+      inCombat: true,
+      mana: 30,
+      school: -1,
+      page: 0,
+      pages: 1,
+      spells: [
+        {
+          id: 15,
+          name: 'Magic Arrow',
+          cost: 5,
+          level: 1,
+          enabled: true,
+          target: 'enemy',
+        },
+      ],
+    },
+  })
+  await page.getByRole('button', { name: /Magic Arrow/ }).click()
+  await page.getByRole('button', { name: /^Choose (a )?target/ }).click()
+  await bridge.lastCommand([49, 15])
+  assert.equal(bridge.commands(49).filter((args) => args[1] === 15).length, 1)
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const context = await browser.newContext({
+    viewport: portrait,
+    hasTouch: true,
+  })
+  const page = await context.newPage()
+  await page.clock.install()
+  const bridge = await openEngineBridge(page)
+  const journey = { page, bridge }
+  await confirmTargets(journey)
+  await confirmMovement(journey)
+  await moveOnMap(journey)
+  await followSelectedPath(journey)
+  await chooseSpellTarget(journey)
+  await page.reload()
+  await page.getByRole('button', { name: 'Game menu' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
+  const option = page.getByRole('checkbox', {
+    name: 'One-click movement',
+    exact: true,
+  })
+  await option.waitFor()
+  assert(!(await option.isChecked()), 'Map click option survives a reload')
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    name +
+      ': two-click battle movement and single-click map/attack/spell passed',
+  )
+})

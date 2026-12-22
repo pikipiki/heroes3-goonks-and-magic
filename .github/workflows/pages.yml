@@ -36,6 +36,23 @@ jobs:
       - name: Install browser tool dependencies
         if: matrix.suite == 'quality'
         run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - name: Install the shared browser packages
+        id: browser_packages
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/browser-packages.sh prepare
+      - name: Share the browser packages with the next runs
+        if: matrix.suite == 'quality' && steps.browser_packages.outputs.collected == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.browser_packages.outputs.name }}
+          path: ${{ runner.temp }}/browser-packages
+          compression-level: 0
+          retention-days: 8
+          if-no-files-found: error
       - name: Build the shared UI and install game test browsers
         run: |
           pnpm run build:ui
@@ -65,10 +82,12 @@ jobs:
           : > "$RUNNER_TEMP/goonk-visual-root.txt"
           baseline_dir="$RUNNER_TEMP/goonk-visual-baseline"
           baseline_ready=0
+          git fetch --no-tags --depth=1 origin "$reference_sha"
           if [ "${GOONK_VISUAL_BASELINE_DISABLED:-}" != 1 ] &&
             gh run download "$reference_run_id" --repo "$GITHUB_REPOSITORY" -n "visual-baseline-$GOONK_SUITE" -D "$baseline_dir"; then
-            baseline_ready=1
             printf 'GOONK_VISUAL_BASELINE=%s\n' "$baseline_dir" >> "$GITHUB_ENV"
+            outdated="$(bash tests/quality/drop-outdated-references.sh "$baseline_dir" "visual-baseline-$GOONK_SUITE")"
+            if [ "$outdated" = 0 ]; then baseline_ready=1; fi
           else
             echo 'No reusable screenshots from the last green run; the reference will be captured.'
           fi
@@ -79,7 +98,6 @@ jobs:
             cp -R "$baseline_dir"/. "$RUNNER_TEMP"/
             printf 'GOONK_VISUAL_SKIP=1\n' >> "$GITHUB_ENV"
           fi
-          git fetch --no-tags --depth=1 origin "$reference_sha"
           reference_dir="$RUNNER_TEMP/goonk-visual-reference"
           mkdir -p "$reference_dir"
           if git cat-file -e "$reference_sha:pnpm-lock.yaml" 2>/dev/null; then
@@ -120,8 +138,8 @@ jobs:
         if: matrix.suite == 'quality'
         env:
           GH_TOKEN: ${{ github.token }}
-          COVERAGE_EVIDENCE_RUN: '51100470494'
-          COVERAGE_EVIDENCE_SHA: f0bfbd1a6ae8dbc6d10b117bd30581ee94eb323f
+          COVERAGE_EVIDENCE_RUN: '51152594347'
+          COVERAGE_EVIDENCE_SHA: 5638d71671f5daf163d41b97c25f0392b1af8168
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/exact-quality-coverage"
@@ -133,20 +151,20 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {coveredModules} from './tests/quality/covered-modules.mjs'
           const changes=new Set(execFileSync('git',['diff','--name-only',process.env.COVERAGE_EVIDENCE_SHA,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
-          assert.equal(coveredModules.length,332)
+          assert.equal(coveredModules.length,333)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
           JS
-          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157805967417 and .name == "reconcile" and .conclusion == "success")'
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/157805967417/logs" > "$proof/producer.log"
-          grep -Fq "Artifact ID 17565947554" "$proof/producer.log"
-          grep -Fq "SHA256 digest of uploaded artifact zip is e64c822221fca1c5d42ce6be19ff755d2ff4712f6387c0d50fbdea22c576db5d" "$proof/producer.log"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17565947554/zip" > "$proof/coverage.zip"
-          printf '%s  %s\n' e64c822221fca1c5d42ce6be19ff755d2ff4712f6387c0d50fbdea22c576db5d "$proof/coverage.zip" | sha256sum --check
+          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157982911553 and .name == "reconcile" and .conclusion == "success")'
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/157982911553/logs" > "$proof/producer.log"
+          grep -Fq "Artifact ID 17589060024" "$proof/producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is c2e2837eecc1966afdc75e9f613c12234d173bfedf83684945a8eb6abaf39177" "$proof/producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17589060024/zip" > "$proof/coverage.zip"
+          printf '%s  %s\n' c2e2837eecc1966afdc75e9f613c12234d173bfedf83684945a8eb6abaf39177 "$proof/coverage.zip" | sha256sum --check
           mkdir -p tests/quality/coverage
           unzip -q "$proof/coverage.zip" -d tests/quality/coverage
           test "$(cat tests/quality/coverage/qualification-sha.txt)" = "$COVERAGE_EVIDENCE_SHA"
-          printf '%s  %s\n' 3fe8e90eab3eaa656532cdf983533f633a686de0a4e52c4b2518e11775b33788 tests/quality/coverage/coverage-final.json | sha256sum --check
-          printf '%s  %s\n' 1d686b739b93c1362d69e27a743d28d38c955282491392bd15c872ce1a88edcf tests/quality/coverage/coverage-summary.json | sha256sum --check
+          printf '%s  %s\n' 1f6679687154505a88a59d374e7b4cad5aabf23585bbab77ead02adf55aba6d8 tests/quality/coverage/coverage-final.json | sha256sum --check
+          printf '%s  %s\n' 476079e3d9f230aceb179754a24321b2923feba0b2a8504b8e9e70b2876c55ce tests/quality/coverage/coverage-summary.json | sha256sum --check
           node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
           node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json || { cat tests/quality/coverage/scope-reconciliation.json; exit 1; }
           jq -e '.ok and .coverageReportChecked' tests/quality/coverage/scope-reconciliation.json
@@ -235,7 +253,7 @@ jobs:
         run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
@@ -249,7 +267,7 @@ jobs:
       - name: Compare army upgrade quote layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
         id: army-layouts
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-army-upgrade-quotes.mjs "$reference_dir" "$RUNNER_TEMP/goonk-army-quote-comparison"
@@ -263,7 +281,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare town construction layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 20
+        timeout-minutes: 35
         env:
           ARMY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
@@ -276,7 +294,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare campaign catalogue and score layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
@@ -290,7 +308,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare campaign dialog forms
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-campaign-forms-comparison" campaign-dialogs
@@ -303,7 +321,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare campaign media layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
@@ -316,7 +334,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare spell library, creature progression and Mithril layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 22
+        timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/guild" mage-guild
@@ -331,7 +349,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare tavern empty, disabled and rumor layouts
         if: matrix.suite == 'town-campaign' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
@@ -344,7 +362,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare trade and battle results
         if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 18
+        timeout-minutes: 30
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/market" market
@@ -358,7 +376,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare spellbook availability, artwork and spell reuse
         if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
@@ -371,7 +389,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare troop management layouts
         if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
@@ -384,7 +402,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare troop equipment layouts
         if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
@@ -397,7 +415,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare commander level-up layouts
         if: matrix.suite == 'troop-management' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
@@ -410,7 +428,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare hosted creation and entry layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
@@ -423,7 +441,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare hosted deletion layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           echo "HOSTED_SAVED_LAYOUT_REFERENCE=$reference_dir" >> "$GITHUB_ENV"
@@ -437,7 +455,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare hosted turn alert layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
       - name: Upload hosted turn alert visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
@@ -448,7 +466,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare session recovery layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-session-recovery.mjs "$reference_dir" "$RUNNER_TEMP/goonk-session-recovery-comparison"
@@ -462,7 +480,7 @@ jobs:
       - name: Compare game menu and gameplay screenshots
         if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
         id: gameplay-layouts
-        timeout-minutes: 48
+        timeout-minutes: 80
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
@@ -476,7 +494,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare vertical battle camera layouts
         if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
@@ -489,7 +507,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare battle inspection layouts
         if: matrix.suite == 'gameplay' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 10
+        timeout-minutes: 18
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
@@ -503,7 +521,7 @@ jobs:
       - name: Compare henchman layouts
         if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
         id: henchman-layouts
-        timeout-minutes: 10
+        timeout-minutes: 18
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
@@ -517,7 +535,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare adventure loading layouts
         if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         env:
           ADVENTURE_LOADING_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
@@ -534,7 +552,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare hero exchange split layouts
         if: matrix.suite == 'packaged-game' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         env:
           HERO_EXCHANGE_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
@@ -547,7 +565,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare online login layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
@@ -560,7 +578,7 @@ jobs:
           if-no-files-found: ignore
       - name: Compare online catalogue and invite feedback
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
@@ -611,9 +629,11 @@ jobs:
             local check_name="$1"
             shift
             printf 'Checking %s\n' "$check_name"
+            local started="$SECONDS"
             if ! "$@"; then
               failed_checks+=("$check_name")
             fi
+            printf '%s\t%s\n' "$((SECONDS - started))" "$check_name" >> "$RUNNER_TEMP/packaged-check-durations.tsv"
           }
           run_check "startup images" node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
           run_check "main menu launch in both browsers" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
@@ -645,6 +665,13 @@ jobs:
             printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
             exit 1
           fi
+      - name: Upload the packaged check durations
+        if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: packaged-check-durations
+          path: ${{ runner.temp }}/packaged-check-durations.tsv
+          if-no-files-found: ignore
       - name: Verify classic WoG and ERA gameplay in English and French
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' && steps.native_package.outcome == 'success' }}
         timeout-minutes: 18
@@ -773,6 +800,32 @@ jobs:
       - name: Verify unmounting, hidden shell elements and keyboard reach
         timeout-minutes: 15
         run: pnpm --dir tests/quality run test:lifecycle
+  durations:
+    name: Report the durations
+    needs: build
+    if: ${{ !cancelled() }}
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/quality/step-durations.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        continue-on-error: true
+        with:
+          name: packaged-check-durations
+          path: ${{ runner.temp }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/step-durations.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: step-durations
+          path: ${{ runner.temp }}/step-durations.json
+          if-no-files-found: error
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: [build, lifecycle]

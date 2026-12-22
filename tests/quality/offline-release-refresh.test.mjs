@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { refreshOfflineRelease } from '../../web/offline-release.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import {
   FakeWorker,
   acceptOn,
@@ -182,9 +183,30 @@ it('waits briefly for an update check when a release appears meanwhile', async (
   })
   registration.update.mockReturnValue(new Promise(() => {}))
   stubBrowser({ registration })
+  const limits = controlNetworkLimits()
   const result = refreshOfflineRelease(vi.fn())
   await vi.advanceTimersByTimeAsync(1500)
-  await vi.advanceTimersByTimeAsync(1)
+  expect(limits.map((limit) => limit.duration)).toEqual([1500])
+  expect(worker.postMessage).not.toHaveBeenCalled()
+  limits[0].expire()
+  limits[0].expire()
   expect(await result).toBe(false)
+  expect(worker.postMessage).toHaveBeenCalledOnce()
+})
+
+it('applies the release as soon as the update check ends, without its limit', async () => {
+  const worker = new FakeWorker('installed')
+  acceptOn(worker, false)
+  const registration = fakeRegistration()
+  let reads = 0
+  Object.defineProperty(registration, 'waiting', {
+    get: () => (reads++ === 0 ? null : worker),
+  })
+  stubBrowser({ registration })
+  const limits = controlNetworkLimits()
+  expect(await refreshOfflineRelease(vi.fn())).toBe(false)
+  expect(worker.postMessage).toHaveBeenCalledOnce()
+  limits[0].expire()
+  await vi.advanceTimersByTimeAsync(0)
   expect(worker.postMessage).toHaveBeenCalledOnce()
 })
