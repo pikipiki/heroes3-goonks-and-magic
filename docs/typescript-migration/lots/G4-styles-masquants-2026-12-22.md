@@ -111,3 +111,5 @@ Branche `quality/recruitment-layout-20261222`, à qualifier après le lot G4.
 Vérifié en français sur 12 captures Chromium et WebKit : 8 identiques, 4 modifiées, aucune anomalie. En anglais, 12 captures sans anomalie.
 
 `recruitment-view-e2e.mjs` reste en échec sur deux attentes : des colonnes de même largeur, contraires aux largeurs écrites dans la feuille de style, et le repère des recrues sur tablette 1024 × 768, absent à l’écran. La seconde reste à diagnostiquer.
+
+Le registre des sources liées aux preuves natives connaît maintenant la feuille du recrutement ; ses contrôles passent.
