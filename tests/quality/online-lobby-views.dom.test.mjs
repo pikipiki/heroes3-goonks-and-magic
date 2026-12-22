@@ -38,11 +38,12 @@ function setupOnlineLobby(language = 'en') {
     _free: free,
     _vcmiOnlineRoomAction: roomAction,
   }
-  const lobby = createOnlineLobby(root, command)
+  const refresh = vi.fn()
+  const lobby = createOnlineLobby(root, command, refresh)
   expect(roomPanel()).toBeNull()
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const player = playerControls(root)
-  return { root, player, lobby, command, roomAction, malloc, free }
+  return { root, player, lobby, command, refresh, roomAction, malloc, free }
 }
 
 it.each([

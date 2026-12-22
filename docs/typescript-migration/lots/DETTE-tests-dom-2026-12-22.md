@@ -4,13 +4,19 @@ Règle visée : `goonk/no-dom-test-bypass` dans `tests/quality/*.dom.test.mjs`. 
 
 ## État
 
-- Fait : quatre groupes réécrits, chaque fichier vert trois fois de suite sur le serveur. Cinq pertes trouvées puis rétablies : trois dans `lobby-choices`, une dans `hosted-turn-notifications-edges`, une dans `hosted-match-create-catalog`.
-- En cours : campagne de mutation comparée, 805 défauts tirés au hasard et joués sur l’ancien puis le nouveau test. Alignement de `mobile-town-and-battle` et `online-lobby-views` sur le lot G4.
-- Prochaine commande : lire `/ephemeral/w/dom-a-mut1.jsonl` et `dom-a-mut2.jsonl` sur le serveur, puis relancer la couverture complète avec `/ephemeral/w/ag-dom-a-full.sh`.
+- Fait : quatre groupes réécrits, chaque fichier vert trois fois de suite sur le serveur. Signaux ramenés à ceux du navigateur, compteur bloquant ajouté. `mobile-town-and-battle` et `online-lobby-views` sont alignés sur G4.
+- En cours : mesure finale de couverture et rejeu final des 463 défauts que les anciens tests attrapaient.
+- Prochaine commande : lire sur le serveur `/ephemeral/w/ag-dom-a-cov/full.log` et `/ephemeral/w/dom-a-replay.jsonl`.
 
-## Couverture
+## Lot G4
 
-Au départ, 395 fichiers et 1 893 tests passent. Les modules de `web/` sont à 100 % sur les quatre mesures, sauf `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs`. La mesure après quatre groupes a montré une perte, la copie du code personnel dans `web/hosted-turn-notifications.mjs` (2 instructions, 1 branche). Le test est corrigé ; la mesure finale est à refaire.
+G4 (`d95adea4`) n’est pas encore dans `quality/agents-20261222`, et sa fusion touche un conflit de preuves ERA (`wog-source-transitions.json`) qui ne relève pas de ce lot. Un essai de fusion, non poussé, passe : 48 fichiers, 273 tests, avec les deux tests alignés. À l’intégration, garder la version de cette branche pour ces deux fichiers et ajouter une ligne dans `online-lobby-views`, après `expect(lobby.classic).toBe(true)` :
+
+```js
+expect(refresh).toHaveBeenCalledExactlyOnceWith()
+```
+
+Elle échoue tant que `web/online-lobby.mjs` n’a pas la version de G4.
 
 
 ## Fichiers réécrits

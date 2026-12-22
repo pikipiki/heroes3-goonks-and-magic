@@ -93,8 +93,12 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
   await player.press('Laisser la troupe ici')
   expect(commands).toEqual([[110, 10, 0, 4, 0, 1]])
 
-  await player.user.type(countInput, '1')
+  expect(countInput.disabled).toBe(true)
+  countInput.disabled = false
+  await writeCount(player.user, '2')
   await player.user.tab()
+  expect(countInput.value).toBe('2')
+  countInput.disabled = true
   await player.press('← Retour au héros')
   expect(page()).toBe(panel)
   deployment.update(sampleDeployState({ revision: 1 }))

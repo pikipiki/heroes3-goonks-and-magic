@@ -101,7 +101,7 @@ it('shows the spells of each guild level and inspects them', async () => {
   expect(screen.getByText('No spells at this level.')).toBeTruthy()
   await chooseLevel('Level 3')
   expect(selectedSpell()).toBe('Fireball')
-  await editUnrelatedField(userEvent, view.root)
+  await editUnrelatedField(userEvent, view.panel)
   expect(selectedSpell()).toBe('Fireball')
   view.guild.update(guildState({ levels: 2, built: 1 }))
   expect(selectedSpell()).toBe('Magic <Arrow>')

@@ -115,7 +115,12 @@ it('shows the commander summary, inspects skills and selects a skill by pointer'
   expect(description(view)).toBe('More attack')
   expect(button(view, '← Back')).toBeTruthy()
   expect(button(view, /^(?:Close|← No|Cancel)/u)).toBeNull()
+  const locked = select(view).options[2]
+  expect(locked.disabled).toBe(true)
+  locked.disabled = false
   await choose(view, 2)
+  expect(select(view).value).toBe('2')
+  expect(view.pointer).not.toHaveBeenCalled()
   await choose(view, 0)
   await Promise.resolve()
   expect(description(view)).toBe('More attack')

@@ -121,8 +121,6 @@ it('handles recruitment, online lobby and dialog controls', async () => {
   await act(/^Chrono/u)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
 
-  sendState({ mode: 'market' }, env)
-  await act(/Back|Retour/u)
   sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, env)
   await act(/Valider la compétence/u)
 })
