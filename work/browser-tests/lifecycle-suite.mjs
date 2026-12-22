@@ -14,6 +14,7 @@ process.chdir(root)
 const output = await mkdtemp(join(tmpdir(), 'goonk-lifecycle-'))
 const journeys = [
   ['shell-accessibility'],
+  ['battle-view-labels'],
   ['media-viewer-lifecycle'],
   ['material-menu-lifecycle'],
   ['material-dialog-adoption'],

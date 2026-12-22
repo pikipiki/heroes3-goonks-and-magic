@@ -2926,6 +2926,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/battle-view-labels-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-media-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:15 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

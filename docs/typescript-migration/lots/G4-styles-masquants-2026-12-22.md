@@ -178,3 +178,5 @@ Les dix essais natifs passent ([exécution 51142427670](https://github.com/pikip
 Les critères de sortie, les exceptions et les points encore ouverts sont dans [Preuves G3 et G4](G3-G4-preuves-2026-12-22.md).
 
 Le canvas du jeu quitte la page au menu principal, à la préparation, au chargement et dans les campagnes. Les deux tests ajoutés échouent sur l’ancien code.
+
+En combat, l’étiquette « Follow camera » s’affiche « Caméra de suivi » en français et suit le changement de langue.
