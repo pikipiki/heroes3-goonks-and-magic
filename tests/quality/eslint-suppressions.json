@@ -6206,20 +6206,6 @@
       "count": 6
     }
   },
-  "work/browser-tests/contextual-battle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 18
-    }
-  },
   "work/browser-tests/creature-catalog-focus-audit.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -7342,20 +7328,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 10
-    }
-  },
-  "work/browser-tests/general-review-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
     }
   },
   "work/browser-tests/goonk-animation-profiles.mjs": {
@@ -8841,20 +8813,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/mobile-services-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 7
-    },
-    "id-length": {
-      "count": 28
-    },
-    "playwright/no-raw-locators": {
-      "count": 31
-    }
-  },
   "work/browser-tests/mobile-settings-icons-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 10
@@ -8867,20 +8825,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 16
-    }
-  },
-  "work/browser-tests/mobile-upgrade-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 6
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 45
     }
   },
   "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
@@ -9811,23 +9755,6 @@
       "count": 14
     }
   },
-  "work/browser-tests/recruitment-view-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 12
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 24
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 2
@@ -9982,20 +9909,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 30
-    }
-  },
-  "work/browser-tests/setup-choice-fields-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
     }
   },
   "work/browser-tests/setup-header-layout-e2e.mjs": {

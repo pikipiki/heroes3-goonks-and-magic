@@ -3197,6 +3197,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/mobile-upgrade-states.mjs": {
+    "evidence": "work/browser-tests/mobile-upgrade-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/mobile-variant-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3209,6 +3214,16 @@
   },
   "work/browser-tests/mobile-variant-scenarios.mjs": {
     "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-battle-steps.mjs": {
+    "evidence": "work/browser-tests/contextual-battle-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-game.mjs": {
+    "evidence": "work/browser-tests/contextual-battle-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -3422,6 +3437,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/recruitment-view-measures.mjs": {
+    "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/remaining-g2-actions.mjs": {
     "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3465,8 +3485,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+<<<<<<< HEAD
   "work/browser-tests/settled-capture.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+=======
+  "work/browser-tests/simulated-engine.mjs": {
+    "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
+>>>>>>> origin/quality/agent-journeys-20261222
     "owner": "test-fixtures",
     "role": "active_test"
   },

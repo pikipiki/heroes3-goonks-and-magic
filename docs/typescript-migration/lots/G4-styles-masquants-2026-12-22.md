@@ -208,3 +208,19 @@ Le rejeu de G2 reprend une installation de navigateurs bloquée.
 Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
+
+## Anciens parcours remis en état, 22 décembre
+
+Le parcours du recrutement suit l’écran actuel et passe trois fois de suite dans les deux navigateurs. Il a révélé un vrai défaut : le motif d’un achat impossible passait sous les boutons en paysage bas. Détail dans la [fiche des anciens parcours](PARCOURS-anciens-2026-12-22.md).
+
+Le parcours des options de partie suit l’écran actuel. Il a révélé un second défaut, corrigé : « Moyenne » dépassait sa tuile à 320 px de large.
+
+Le parcours des écrans de téléphone suit la carte, la ville et le combat actuels. Il ne révèle pas de défaut.
+
+Le parcours du combat contextuel suit l’écran actuel sur le vrai moteur. L’interface anglaise y affichait « Tir » et « Attaque » en français : les deux libellés sont traduits.
+
+Le parcours des services de la ville tourne sur le vrai moteur. Il a révélé un défaut, corrigé : la barre des ressources couvrait le nombre de créatures disponibles en paysage.
+
+Le parcours de revue générale vérifie sur le vrai moteur que les boutons de la ville, de la forge et du résultat de combat restent entiers dans trois formats.
+
+Six anciens parcours remis en état sont réunis, avec quatre défauts d’écran corrigés : motif d’achat impossible, réglage « Moyenne » à 320 px, barre des ressources de la salle de recrutement et libellés « Shot » et « Attack » en anglais.
