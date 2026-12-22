@@ -60,9 +60,9 @@ jobs:
             export UI_LANGUAGE="${row%:*}" UI_SIZE="${row#*:}"
             (
               cd "$reference"
-              UI_MATRIX_CAPTURE_SOURCE=reference UI_CAPTURE_DIR="$proof/expected" UI_REPORT_PREFIX="$proof/reference-$row" node work/browser-tests/material-screen-matrix-e2e.mjs
+              UI_MATRIX_CAPTURE_SOURCE=reference UI_CAPTURE_DIR="$proof/expected" UI_REPORT_PREFIX="$proof/reference-$UI_LANGUAGE-$UI_SIZE" node work/browser-tests/material-screen-matrix-e2e.mjs
             )
-            UI_CAPTURE_DIR="$proof/actual" UI_REPORT_PREFIX="$proof/candidate-$row" node work/browser-tests/material-screen-matrix-e2e.mjs
+            UI_CAPTURE_DIR="$proof/actual" UI_REPORT_PREFIX="$proof/candidate-$UI_LANGUAGE-$UI_SIZE" node work/browser-tests/material-screen-matrix-e2e.mjs
           done
           sha256sum web/dialog-presentation.mjs web/commander-tree.css > "$proof/sources.sha256"
           node --input-type=module - "$proof" <<'JS'
@@ -88,87 +88,3 @@ jobs:
         with:
           name: commander-visual-three-portraits
           path: ${{ runner.temp }}/commander-visual
-  witness:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: candidate
-            revision: bc7ffcff2d327e3ee22da68a74b3f11153533b3f
-    runs-on: ubuntu-24.04
-    timeout-minutes: 22
-    env:
-      PORT: '8797'
-      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
-      ISOLATION_HEADERS: '0'
-      CASES: town-resurrection
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ matrix.revision }}
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Package exact frontend and the approved engine
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ matrix.revision }}"
-          node scripts/prepare-web.mjs
-          node scripts/build-ui.mjs
-          node scripts/build-site.mjs
-          node scripts/verify-site.mjs
-      - name: Replay native scenario and record the engine and frontend hashes
-        run: |
-          set -euo pipefail
-          export REVIEW_OUTPUT="$RUNNER_TEMP/commander-native"
-          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
-          export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
-          mkdir "$REVIEW_OUTPUT"
-          sha256sum web/dialog-presentation.mjs web/commander-tree.css > "$REVIEW_OUTPUT/sources.sha256"
-          node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
-          curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$REVIEW_OUTPUT/engine-build.json"
-          cmp "$REVIEW_OUTPUT/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          python3 - <<'PY_FIXTURE'
-          from pathlib import Path
-          path=Path('work/browser-tests/wog-henchmen-town-resurrection-cases.mjs')
-          source=path.read_text()
-          expected="   assert(layout.scroll<=layout.width+1&&layout.cancels===1&&!layout.small,JSON.stringify(layout));"
-          assert source.count(expected)==1
-          diagnostic="   console.log(JSON.stringify({viewport,buttons:await page().locator('.dialog-presentation button').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,label:node.getAttribute('aria-label'),role:node.getAttribute('role'),height:node.getBoundingClientRect().height,rendered:node.getClientRects().length>0})))}));"
-          prior="small:[...panel.querySelectorAll('button')].some(button=>button.getBoundingClientRect().height<44)"
-          assert source.count(prior)==1
-          replacement="small:[...panel.querySelectorAll('button')].filter(button=>button.getClientRects().length&&getComputedStyle(button).visibility==='visible').some(button=>button.getBoundingClientRect().height<44)"
-          assertion=expected.replace('&&!layout.small',"&&!layout.small&&await page().getByRole('button',{name:'Close',exact:true}).count()===1")
-          path.write_text(source.replace(prior,replacement).replace(expected,diagnostic+"\n"+assertion))
-          PY_FIXTURE
-          sha256sum work/browser-tests/wog-henchmen-town-resurrection-cases.mjs > "$REVIEW_OUTPUT/test.sha256"
-          node work/browser-tests/wog-henchmen-native-e2e.mjs
-          node --input-type=module - "$REVIEW_OUTPUT" <<'JS'
-          import assert from 'node:assert/strict'
-          import {createHash} from 'node:crypto'
-          import {readFileSync} from 'node:fs'
-          import {join} from 'node:path'
-          const output=process.argv[2]
-          const manifest=JSON.parse(readFileSync(join(output,'engine-build.json')))
-          const report=JSON.parse(readFileSync(join(output,'result.json')))
-          assert.equal(report.passed,true)
-          assert.deepEqual(report.errors,[])
-          assert.equal(report.engineSha256,manifest.sha256)
-          assert.equal(createHash('sha256').update(readFileSync(join('dist',manifest.wasm))).digest('hex'),manifest.sha256)
-          assert.ok(report.scenarios.length>0)
-          JS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: commander-town-${{ matrix.label }}
-          path: |
-            ${{ runner.temp }}/commander-native/*.json
-            ${{ runner.temp }}/commander-native/*.sha256
-            ${{ runner.temp }}/commander-native/*.log
-            ${{ runner.temp }}/commander-native/*.png
