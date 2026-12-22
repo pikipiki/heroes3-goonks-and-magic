@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -24,8 +24,8 @@ jobs:
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/wog-lifecycle"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/wog-options*.dom.test.mjs tests/quality/mobile-random-map.dom.test.mjs --coverage.enabled --coverage.include=web/wog-options.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$evidence"
-          sha256sum web/wog-options.mjs > "$evidence/source.sha256"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/wog-options*.dom.test.mjs tests/quality/mobile-random-map.dom.test.mjs tests/quality/ui-widgets.dom.test.mjs --coverage.enabled --coverage.include=web/wog-options.mjs --coverage.include=web/ui/accordion.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$evidence"
+          sha256sum web/wog-options.mjs web/ui/accordion.mjs > "$evidence/source.sha256"
       - name: Verify the full lint ratchet and installed hook
         run: |
           set -euo pipefail
@@ -35,7 +35,7 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$evidence/after.json"
           pnpm --dir tests/quality run lint
           node scripts/install-ui-hook.mjs
-          git reset --soft HEAD~3
+          git reset --soft HEAD~4
           git restore --staged .github/workflows/qualify-wog-options-g4.yml
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check

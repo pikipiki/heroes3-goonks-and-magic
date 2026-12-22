@@ -198,7 +198,7 @@ function optionLabels(index, french) {
 
 export function createWogOptions({menu, command, onChange}) {
   let form, formHost, formEvents, scrollAnchor, pending = null, timer, language, error = '';
-  let previousLocation;
+  let expanded = false;
   const fields = [];
   function finish(message = '') {
     if(pending)scrollAnchor?.begin();
@@ -221,32 +221,23 @@ export function createWogOptions({menu, command, onChange}) {
       language = null;
     }
   }
-  function unmount(preserveLocation) {
-    if (!preserveLocation) previousLocation = undefined;
-    if (!form) return;
-    if (preserveLocation && formHost.isConnected) {
-      previousLocation = {
-        parent: formHost.parentElement,
-        before: formHost.previousElementSibling,
-        after: formHost.nextElementSibling,
-        open: form.open,
-      };
+  function unmount(preserveHost) {
+    if (form) {
+      expanded = form.open;
+      formEvents.abort();
+      disposeMaterialRoot(formHost, false);
+      fields.length = 0;
+      form = formEvents = scrollAnchor = undefined;
     }
-    formEvents.abort();
-    disposeMaterialRoot(formHost, false);
-    formHost.remove();
-    fields.length = 0;
-    form = formHost = formEvents = scrollAnchor = undefined;
+    if (preserveHost) return;
+    formHost?.remove();
+    formHost = undefined;
   }
   function mount() {
-    if (form) unmount(false);
     const parent = menu.querySelector('.lobby-extra-options');
-    const saved = previousLocation?.parent === parent ? previousLocation : undefined;
-    form = createAccordion({parent,className:'wog-options lobby-panel',open:saved?.open,markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
+    if (formHost?.parentElement !== parent) unmount(false);
+    form = createAccordion({parent,existingHost:formHost,className:'wog-options lobby-panel',open:formHost && expanded,markup:'<summary>Options WoG</summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
     formHost = form.parentElement;
-    if (saved?.after?.parentElement === parent) saved.after.before(formHost);
-    else if (saved?.before?.parentElement === parent) saved.before.after(formHost);
-    previousLocation = undefined;
     formEvents = new AbortController();
     form.addEventListener('change', event => {
       const input = event.target.closest('input[data-wog-option]');
@@ -262,7 +253,6 @@ export function createWogOptions({menu, command, onChange}) {
       command(109, request.index, request.value);
     }, {signal:formEvents.signal});
     scrollAnchor = createScrollAnchor(form);
-    language = null;
   }
   return {
     get pending() { return pending !== null; },
@@ -283,7 +273,6 @@ export function createWogOptions({menu, command, onChange}) {
       const fr = getLanguage() === 'fr';
       if (language !== fr) {
         language = fr;
-        form.querySelector('[data-ui-accordion-label]').textContent = 'Options WoG';
         form.querySelector('.lobby-panel-body > p').textContent = fr
           ? '« Carte » conserve les règles de son auteur. Ces choix concernent uniquement la nouvelle partie et sont enregistrés avec sa sauvegarde.'
           : '“Map” keeps the author’s rules. These choices apply only to the new game and are stored in its save.';
