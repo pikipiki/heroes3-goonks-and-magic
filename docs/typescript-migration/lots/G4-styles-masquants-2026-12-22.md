@@ -90,3 +90,12 @@ Diagnostic pour la réécriture de `battle-director` : la première pression sur
 - Tests DOM verts, 102 tests de liaison verts. Cinq tests Node échouent sur ce Mac et restent à confirmer sur GitHub.
 
 Restent masqués par CSS : la barre du haut, la navigation, les ressources, le calendrier et le canvas `#mobile-scene` selon le mode, ainsi que l’état de chargement et les règles liées au témoin natif de `purchase-context.css`. Qualification à faire sur `qualify/g4-scene-controls-20261222`, après la vue de combat dont cette branche dépend.
+
+## Pilote TypeScript hors publication, 22 décembre, 18 h 30
+
+Franky a demandé l’essai d’un seul petit module sur une branche séparée, sans publication et avant la fermeture de G0 à G5. Branche `pilot/typescript-native-dialog-20261222`. P02 reste bloquée et aucune autre conversion n’est autorisée par cet essai.
+
+- `web/native-dialog.mjs` est émis depuis `src/browser/native-dialog.mts`, à la même adresse. Décision et points ouverts dans l’[ADR 0002](../../adr/0002-browser-typescript-pilot.md).
+- `tsc` strict passe ; un appel volontairement faux est refusé, puis retiré.
+- 300 000 appels aléatoires donnent les mêmes résultats avant et après.
+- Contrôles locaux : 67 tests Vitest et 104 tests Node verts, inventaire cohérent, lint vert. Aucune qualification GitHub ni parcours navigateur pour ce pilote.

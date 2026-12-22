@@ -18,6 +18,8 @@
     "lint:staged": "node check-staged-lint.mjs",
     "check:format": "node check-format.mjs",
     "check:dom": "node check-dom-css.mjs",
+    "build:browser": "node browser-modules.mjs",
+    "check:types": "tsc -p ../../tsconfig.browser.json && node browser-modules.mjs --check",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
     "test:storybook": "vitest run --config vitest.storybook.config.mjs",

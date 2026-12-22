@@ -321,6 +321,17 @@
     "owner": "migration",
     "role": "active_test"
   },
+  "tests/quality/browser-modules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json (check:types)",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/browser-modules.test.mjs": {
+    "evidence": "tests/quality/browser-modules.test.mjs (Vitest)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
