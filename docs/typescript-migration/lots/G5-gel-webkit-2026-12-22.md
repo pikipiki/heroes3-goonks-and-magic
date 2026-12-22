@@ -16,6 +16,10 @@ La première série trouve un vidage mémoire de `WPEWebProcess` alors que toute
 
 La [série 51066052007](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51066052007) passe 2 160 captures dans WebKit 2388 sur neuf machines. Aucune capture n’est perdue et l’arrêt sur une vérification interne n’est pas réapparu. Un vidage mémoire reste : une violation d’accès dans le pilote graphique logiciel Mesa (`libgallium`), appelé par le fil d’affichage de WebKit. La version récente réduit donc le risque sans l’éliminer.
 
+## Changement de version préparé, 22 décembre, 18 h
+
+La branche `quality/webkit-version-20261222` passe `playwright-core` de 1.56.1 à 1.65.2, à la racine et dans `work/browser-tests`. Cette version est déjà celle de `tests/quality`. La preuve du gestionnaire de paquets accepte ce seul changement d’outil et refuse toute autre version. Trente captures WebKit passent sur ce Mac. Les parcours natifs et les comparaisons complètes restent à qualifier sur GitHub.
+
 ## Reste à faire
 
 Qualifier la version récente de `playwright-core` avant de changer les tests. Garder la collecte des vidages mémoire pour suivre l’arrêt du pilote graphique. P02 reste bloquée.
