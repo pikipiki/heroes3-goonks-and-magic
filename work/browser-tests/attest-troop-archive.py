@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import zipfile
@@ -78,7 +79,7 @@ def capture_rows(label, path):
         assert summary['failures'] == []
         selected = {}
         for name in archive.namelist():
-            if not name.startswith('actual/') or not name.endswith('-after.json'):
+            if not re.fullmatch(r'actual/(?:phone|tablet)-[0-9]+-(?:fr|en)-after\.json',name):
                 continue
             report_bytes=archive.read(name)
             for sample in json.loads(report_bytes)['samples']:
