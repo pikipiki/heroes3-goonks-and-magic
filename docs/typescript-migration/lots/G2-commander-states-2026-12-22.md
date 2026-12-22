@@ -5,3 +5,5 @@ La CI compare le vrai arbre avec toutes les capacités, puis une spécialisation
 La première exécution a reconnu le bouton français Volante dans le rapport mais le cherchait avec son libellé anglais. Le scénario sélectionne désormais le libellé accessible de chaque langue. [Premier rapport](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50950448684)
 
 Dans le sélecteur de niveau, la composition transforme le retour de l’arbre en croix accessible Fermer/Close. Le témoin utilise ce contrôle avant de vérifier la conservation du filtre. [Rapport](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951039556)
+
+La commande 96,0 est reçue et la première compétence devient sélectionnée. L’action de confirmation française est libellée « ✓ Attaquer » après le reçu, tandis que le filtre affiche « Attaque ». Le scénario observe les deux états accessibles avec leurs libellés propres. [Rapport](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951938677)

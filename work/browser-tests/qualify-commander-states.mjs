@@ -33,6 +33,8 @@ const names = {
     filter: 'Filtrer les capacités',
     all: 'Toutes les capacités',
     attack: 'Attaque',
+    confirm: '✓ Attaquer',
+    selected: 'Sélectionnée',
     close: 'Fermer',
     mastery: '0/6 compétences Maître',
     improve: 'Améliorer',
@@ -43,6 +45,8 @@ const names = {
     filter: 'Filter abilities',
     all: 'All abilities',
     attack: 'Attack',
+    confirm: '✓ Attack',
+    selected: 'Selected',
     close: 'Close',
     mastery: '0/6 Master skills',
     improve: 'Improve',
@@ -221,9 +225,8 @@ async function observe(browser, viewport, locale, source) {
       .first()
       .press('Enter')
     await expect.poll(() => calls).toEqual([{ opcode: 96, index: 0 }])
-    await expect(
-      page.getByRole('button', { name: new RegExp(`^✓ ${labels.attack}$`) }),
-    ).toBeEnabled()
+    await expect(page.getByRole('button', { name: labels.selected, exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: labels.confirm, exact: true })).toBeEnabled()
     const choice = await capture(page)
     assert.deepEqual(errors, [])
     return { all, filtered, choice }
