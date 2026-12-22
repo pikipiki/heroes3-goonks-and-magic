@@ -19,6 +19,7 @@ jobs:
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs work/browser-tests/artifact-transfer-compare.mjs work/browser-tests/artifact-transfer-fixture.mjs
       - run: pnpm run build:ui
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
       - name: Verify artifact destinations, pending confirmation and retransmitted inventories
