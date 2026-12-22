@@ -74,3 +74,7 @@ En attendant cette mesure, `compare-hosted-library.sh` rejoue la comparaison, tr
 ## Témoin `source127`, 22 décembre, 17 h
 
 La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not settle », comme le run 51055897021. L’état final montre 20 500 pièces d’or contre 20 000 avant la visite : le jeu a donné la récompense, mais le test ne l’a pas vue. La boucle envoyait une confirmation toutes les 70 ms tant que l’ancien dialogue restait lisible ; un envoi tardif fermait alors le dialogue de récompense. `wog-rogue-ambush-cases.mjs` confirme maintenant une fois, puis attend un autre dialogue ou un autre mode. Trois essais natifs complets passent sur ce poste, avec le moteur publié `c7bfc89e`. L’échec n’a pas été reproduit localement avec l’ancien script.
+
+## Vue de combat après rotation, 22 décembre, 17 h 15
+
+`combat-view-regression` et `battle-director` décrivent l’ancien couple « vue entière, vue rapprochée ». En portrait, la vue classique est aujourd’hui double et le bouton passe à la vue verticale. En paysage, il alterne vue entière et zoom. Leur mesure a révélé un défaut du jeu dans Chromium et WebKit : après un zoom en paysage, la rotation en portrait gardait la caméra rapprochée et la vue double ne revenait plus. `web/mobile.mjs` ignore maintenant le zoom en portrait et le retrouve au retour en paysage. Le test `mobile-battle-rotation.dom.test.mjs` échoue sans la correction. Cette correction vit sur `quality/battle-rotation-20261222` et sera qualifiée après la publication de G4. Les deux parcours restent à réécrire.
