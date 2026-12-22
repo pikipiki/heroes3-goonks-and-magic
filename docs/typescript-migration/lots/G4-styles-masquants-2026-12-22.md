@@ -166,3 +166,16 @@ Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit 
 ## Lot WebKit et écrans corrigés envoyé en qualification, 22 décembre
 
 `qualify/webkit-and-screens-20261222` contient le lot de scène, la version récente de WebKit et les écrans corrigés. La qualification lit maintenant les lignes `Visual-change:` comme Pages. Trois suites sont déclarées : `gameplay` (recrutement, forgeron, « Bâtisseur », armée du héros), `troop-management` et `troop-equipment` (barre de l’armée). Leurs rapports d’écarts seront relus écran par écran avant publication. Toute autre suite qui change bloque.
+
+## Pilote TypeScript hors publication, 22 décembre, 18 h 30
+
+Franky a demandé l’essai d’un seul petit module sur une branche séparée, sans publication et avant la fermeture de G0 à G5. Branche `pilot/typescript-native-dialog-20261222`. P02 reste bloquée et aucune autre conversion n’est autorisée par cet essai.
+
+- `web/native-dialog.mjs` est émis depuis `src/browser/native-dialog.mts`, à la même adresse. Décision et points ouverts dans l’[ADR 0002](../../adr/0002-browser-typescript-pilot.md).
+- `tsc` strict passe ; un appel volontairement faux est refusé, puis retiré.
+- 300 000 appels aléatoires donnent les mêmes résultats avant et après.
+- Contrôles locaux : 67 tests Vitest et 104 tests Node verts, inventaire cohérent, lint vert. Aucune qualification GitHub ni parcours navigateur pour ce pilote.
+
+## Essai TypeScript sur la version récente, 22 décembre
+
+L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans corrigés. `pilot-typescript.yml` vérifie les types stricts, le module généré à l’identique, les tests et les fenêtres natives dans Chromium et WebKit. La branche n’est pas publiée.

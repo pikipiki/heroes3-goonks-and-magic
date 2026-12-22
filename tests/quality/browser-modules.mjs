@@ -1,0 +1,52 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { format } from 'prettier'
+import typescript from 'typescript'
+import prettierConfig from '../../prettier.config.mjs'
+
+export const browserModules = {
+  'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
+}
+
+export async function emitBrowserModule(source) {
+  const { outputText } = typescript.transpileModule(source, {
+    compilerOptions: {
+      target: typescript.ScriptTarget.ES2022,
+      module: typescript.ModuleKind.ESNext,
+      verbatimModuleSyntax: true,
+    },
+  })
+  return format(outputText, { ...prettierConfig, parser: 'babel' })
+}
+
+export async function syncBrowserModules(root, { check, modules }) {
+  const stale = []
+  for (const [source, target] of Object.entries(modules)) {
+    const emitted = await emitBrowserModule(
+      readFileSync(join(root, source), 'utf8'),
+    )
+    if (!check) writeFileSync(join(root, target), emitted)
+    else if (readFileSync(join(root, target), 'utf8') !== emitted)
+      stale.push(target)
+  }
+  return stale
+}
+
+export async function main(args, { root, modules, error }) {
+  const stale = await syncBrowserModules(root, {
+    check: args.includes('--check'),
+    modules,
+  })
+  for (const target of stale)
+    error(`${target} does not match its TypeScript source.`)
+  return stale.length ? 1 : 0
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exitCode = await main(process.argv.slice(2), {
+    root: resolve(import.meta.dirname, '../..'),
+    modules: browserModules,
+    error: console.error,
+  })
+}

@@ -1,0 +1,37 @@
+name: Check the TypeScript pilot
+on:
+  push:
+    branches: ['pilot/typescript-**']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Check strict types and the emitted module
+        run: pnpm --dir tests/quality run check:types
+      - name: Rebuild the module and refuse any difference
+        run: |
+          pnpm --dir tests/quality run build:browser
+          git diff --exit-code -- web/native-dialog.mjs
+      - run: pnpm run build:ui
+      - name: Run the tests of the module and its emitter
+        run: pnpm --dir tests/quality exec vitest run browser-modules native-dialog tavern mobile-menus modal-boundary
+      - run: node work/browser-tests/node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - name: Open the native dialogs in Chromium and WebKit
+        run: |
+          set -euo pipefail
+          for language in fr en; do
+            UI_LANGUAGE="$language" UI_STABLE_MENU_CAPTURE=1 UI_REPORT_PREFIX="$RUNNER_TEMP/pilot-$language" UI_CASES=message,reward,battle-result,tavern node work/browser-tests/material-screen-matrix-e2e.mjs
+          done

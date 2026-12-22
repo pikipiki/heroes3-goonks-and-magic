@@ -265,6 +265,7 @@ export const coveredModules = [
   'work/browser-tests/worker-coverage.mjs',
   'scripts/mod-assets.mjs',
   'scripts/wasm-native/pack-engine.mjs',
+  'tests/quality/browser-modules.mjs',
   'tests/quality/covered-modules.mjs',
   'tests/quality/eslint.config.mjs',
   ...toolingModules,
