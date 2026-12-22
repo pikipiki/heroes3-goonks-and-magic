@@ -9,6 +9,9 @@ const host = (
   language,
 ) => `<output aria-label="Shown state"></output><output aria-label="Focus trail"></output><output aria-label="Sent commands"></output><script>{
   localStorage.setItem('heroes-goonk.language', '${language}')
+  const artwork = document.querySelector('#canvas').getContext('2d')
+  artwork.fillStyle = '#ff00ff'
+  artwork.fillRect(0, 0, 800, 600)
   const [shown, trail, sent] = document.querySelectorAll('output')
   let focused = [], commands = []
   const write = () => {

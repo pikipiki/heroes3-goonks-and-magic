@@ -184,3 +184,5 @@ En combat, l’étiquette « Follow camera » s’affiche « Caméra de suivi »
 Un contrôle bloquant refuse les masquages par opacité, découpe ou déplacement hors écran. Les règles CSS qui cachent un élément ont été [relues une par une](G4-revue-masquages-2026-12-22.md) et les règles mortes ou en double sont supprimées.
 
 La publication attend maintenant un job parallèle qui rejoue les parcours de cycle de vie et d’accessibilité de l’enveloppe.
+
+Le canvas du jeu reste affiché pendant le chargement d’une partie, même quand le moteur annonce encore le menu.

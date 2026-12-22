@@ -94,3 +94,23 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
     expect(screen.getByLabelText(label)).toBe(scene)
   },
 )
+
+it.each(['menu', 'lobby', 'load', 'campaign'])(
+  'keeps the loading artwork while the engine still reports the %s screen',
+  (mode) => {
+    const label = 'Touch game scene'
+    sendState({ mode }, environment)
+    expect(screen.queryByLabelText(label)).toBeNull()
+
+    sendState({ mode, sessionState: 5 }, environment)
+    expect(
+      screen.getByRole('progressbar', { name: 'Loading adventure…' })
+        .isConnected,
+    ).toBe(true)
+    expect(screen.getByLabelText(label).isConnected).toBe(true)
+
+    sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
+    expect(screen.getByLabelText(label).isConnected).toBe(true)
+    sendState({ mode, sessionState: 0 }, environment)
+  },
+)

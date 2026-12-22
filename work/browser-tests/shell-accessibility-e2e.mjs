@@ -45,6 +45,7 @@ const outsideKingdom = new Set([
   'campaign',
   'connecting',
 ])
+const withoutControls = { connecting: 'Ouverture des options de partie' }
 const modalScreens = new Set([
   'market',
   'hero-army',
@@ -109,7 +110,17 @@ async function readTabOrder(page, engineName, context) {
 
 async function expectReachableFocus(page, engineName, name, present, context) {
   const trail = await readTabOrder(page, engineName, context)
+  if (Object.hasOwn(withoutControls, name)) {
+    const heading = page.getByRole('heading', { name: withoutControls[name] })
+    await expect(heading, context).toBeVisible()
+    await expect(page.getByRole('button'), context).toHaveCount(0)
+    expect(trail, context).toEqual([])
+    return
+  }
   const regions = new Set(trail.map(({ region }) => region))
+  expect(regions, `${context}: the keyboard reaches a control`).toContain(
+    present.includes('navigation') ? 'navigation' : 'screen',
+  )
   if (!present.includes('navigation'))
     expect(regions, context).not.toContain('navigation')
   if (modalScreens.has(name)) {

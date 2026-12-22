@@ -15,6 +15,7 @@ const output = await mkdtemp(join(tmpdir(), 'goonk-lifecycle-'))
 const journeys = [
   ['shell-accessibility'],
   ['battle-view-labels'],
+  ['loading-artwork'],
   ['media-viewer-lifecycle'],
   ['material-menu-lifecycle'],
   ['material-dialog-adoption'],

@@ -1,0 +1,74 @@
+import {
+  chromium,
+  expect,
+  webkit,
+} from '../../tests/quality/node_modules/playwright/test.mjs'
+import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'
+import { openShell } from './shell-fixture.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const engineScreens = ['menu', 'lobby', 'load', 'campaign', 'dialog']
+const viewports = {
+  portrait: { size: { width: 390, height: 844 }, share: 0.3 },
+  landscape: { size: { width: 844, height: 390 }, share: 0.5 },
+}
+
+async function artworkShare(page) {
+  const { data } = PNG.sync.read(await page.screenshot())
+  let visible = 0
+  for (let index = 0; index < data.length; index += 4)
+    if (data[index] > 240 && data[index + 1] < 15 && data[index + 2] > 240)
+      visible += 1
+  return visible / (data.length / 4)
+}
+
+async function followLoading(page, context, share) {
+  const show = await openShell(page, [])
+  const scene = page.getByLabel('Scène de jeu tactile', { exact: true })
+  const progress = page.getByRole('progressbar', {
+    name: 'Chargement de l’aventure…',
+  })
+  for (const mode of engineScreens) {
+    const message = `${context} ${mode}`
+    await show({ mode: 'menu', sessionState: 0 })
+    await expect(scene, message).toHaveCount(0)
+    expect(await artworkShare(page), `${message}: covered menu`).toBe(0)
+
+    await show({ mode, sessionState: 5 })
+    await expect(progress, message).toBeVisible()
+    await expect(scene, message).toBeVisible()
+    await expect
+      .poll(() => artworkShare(page), {
+        message: `${message}: loading artwork`,
+      })
+      .toBeGreaterThan(share)
+
+    await show({ mode: 'map', sessionState: 6, turn: true })
+    await expect(progress, message).toHaveCount(0)
+    await expect(scene, message).toBeVisible()
+    await show({ mode: 'lobby', sessionState: 0 })
+  }
+}
+
+async function verifyOrientation(browser, context, { size, share }) {
+  const page = await browser.newPage({ viewport: size, hasTouch: true })
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await followLoading(page, context, share)
+  expect(errors).toEqual([])
+  await page.close()
+}
+
+for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
+  const browser = await engine.launch({ headless: true })
+  try {
+    for (const [orientation, viewport] of Object.entries(viewports))
+      await verifyOrientation(browser, `${engineName} ${orientation}`, viewport)
+    console.log(
+      `PASS ${engineName}: the loading artwork stays visible from ${engineScreens.length} engine screens`,
+    )
+  } finally {
+    await browser.close()
+  }
+}

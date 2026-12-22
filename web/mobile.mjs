@@ -402,9 +402,9 @@ function mount(){
  const enable=()=>{if(window.Module?._vcmiMobileEnable){window.Module._vcmiMobileEnable(1);return true;}return false;};
  const ready=setInterval(()=>{enable();if(window.goonkMobileState)clearInterval(ready);},250);
  function syncScene(){
-  const inGame=!['menu','lobby','load','campaign'].includes(state.mode);
-  if(!inGame&&sceneMount.mounted){resetGestures();sceneSize.release(scene);layout=null;}
-  sceneMount.toggle(inGame);
+  const needed=root.dataset.uiLoading==='true'||!['menu','lobby','load','campaign'].includes(state.mode);
+  if(!needed&&sceneMount.mounted){resetGestures();sceneSize.release(scene);layout=null;}
+  sceneMount.toggle(needed);
  }
  function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();for(const id of pointers.keys()){try{if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);}catch{}}pointers.clear();gesture=null;initialDistance=0;selectedPoint=null;layout=null;paintedGeometry=null;}
  function paintPortraitBattle(tracking){
