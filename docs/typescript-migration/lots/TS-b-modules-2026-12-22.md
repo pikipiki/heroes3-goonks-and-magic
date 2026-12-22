@@ -13,8 +13,8 @@ La source est `src/browser/<module>.mts`, le module servi reste `web/<module>.mj
 | `menu-launch` | 5 077 | restructuré | Garde de type sur les actions 20, 23 et 47. |
 | `cheat-codes` | 978 | même code | |
 | `high-score-presentation` | 20 001 | restructuré | `filter(Boolean)` devient une garde de type. |
-| `scenario-title` | 40 051 | même code | |
-| `scenario-details` | 61 205 | restructuré | Valeur par défaut `NaN` pour les nombres absents : elle se compare comme `undefined`. |
+| `scenario-title` | 40 051 | même code | `isVisibleScenario` accepte un nom absent : `mobile.mjs` et `online-lobby.mjs` lui passent `selectedMap` avant tout choix de carte. |
+| `scenario-details` | 61 205 | restructuré | Valeur par défaut `NaN` pour `width`, `height`, `players` et `humans`, comparés d’abord avec `>` ou `Number.isInteger`, qui les écartent comme `undefined`. `castleChoices` et `humanSeats` restent facultatifs, car `===` et le texte affiché distinguent les deux. |
 | `setup-choice-icons` | 23 | restructuré | Paramètres inutilisés nommés. `difficultyIcon(1.5)` rend `undefined`, comme avant ; le type le dit. |
 | `town-action-icons` | 63 | restructuré | L’icône de repli a sa constante. |
 | `town/eighth/building-art` | 2 | même code | |
@@ -51,20 +51,29 @@ Base de comparaison : `origin/main` à `1a642c8d`.
 | Vitest complet sur le serveur de test Linux | 396 fichiers, 1 898 tests verts avec ces modules. Second passage complet sur `89d65bb0`, serveur très chargé : 1 896 verts et 2 arrêts à la limite de 20 s (`hero-exchange-viewport`, `pre-commit-quality`), verts trois fois de suite une fois relancés seuls |
 | Couverture V8 des 16 modules et des 4 modules de données | 100 % en lignes, instructions, fonctions et branches |
 | Tests Node (`tests/*.test.mjs`) sur le même serveur | 970 verts, 55 ignorés, 10 en échec ; les mêmes 10 échouent avec les anciens modules |
-| Tests liés aux preuves natives, sur le Mac | 102 verts, 4 ignorés, comme avant |
+| Tests liés aux preuves natives, sur le Mac : `node --test` sur les 42 fichiers `tests/*.test.mjs` qui citent `assert-native-source-bindings` | 106 au total : 102 verts, 4 ignorés, aucun échec. Trois ignorés demandent un compilateur Linux et Boost, le quatrième les sources TUM d’origine |
 | 29 écrans, 6 formats de téléphone, français et anglais, Chromium et WebKit | 696 captures avant et après, identiques au pixel ; aucune anomalie relevée |
 
 Aucun test existant n’a été modifié. Les captures viennent de l’état simulé de la matrice d’écrans, pas d’une partie réelle. Tablette, ordinateur et comparaisons officielles de GitHub : non exécutés.
 
 ## Reprendre ce lot
 
+Depuis la racine d’un clone neuf :
+
 ```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+pnpm run build:ui
 pnpm --dir tests/quality run check:types
 node docs/typescript-migration/evidence/ts-b/compare.mjs 1a642c8d .
 node docs/typescript-migration/evidence/ts-b/compare.mjs 1a642c8d . menu-launch
 ```
 
+Sans `build:ui`, `compare.mjs` et une partie de Vitest s’arrêtent sur `ERR_MODULE_NOT_FOUND` (`web/ui/mui-runtime.mjs`).
+
 `compare.mjs` prend la révision de référence, le dossier du candidat, puis des noms de modules facultatifs. Il extrait l’ancien module avec `git show`, compare les noms exportés et chaque résultat (valeurs, ordre des clés, erreurs), puis le code minifié. Il sort en erreur à la première différence. Après une fusion dans `main`, garder `1a642c8d` comme référence.
+
+Le guide a été suivi dans un clone neuf le 22 décembre : installation, `build:ui`, comparaison des 16 modules, types, contrôles de l’étape 5 et couverture de `scenario-title` passent.
 
 ## Points ouverts
 

@@ -1,5 +1,5 @@
 export interface NamedScenario {
-  readonly name: string
+  readonly name?: string | undefined
 }
 
 export interface SavedGame {
@@ -19,7 +19,7 @@ export function scenarioTitle(title = ''): string {
   )
 }
 
-const hiddenGoonkScenarios = new Set([
+const hiddenGoonkScenarios = new Set<string | undefined>([
   '000 - Château Goonk',
   'Goonks',
   'Goonks Online',
