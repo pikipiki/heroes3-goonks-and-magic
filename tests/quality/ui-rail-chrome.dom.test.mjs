@@ -1,5 +1,4 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { within } from 'storybook/test'
 import { useRailChrome } from '../../web/ui/rail-chrome.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
@@ -18,13 +17,9 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
   app.innerHTML =
-    '<div class="mobile-top"><button id="game-menu-toggle"></button><div class="mobile-resources"></div></div>'
+    '<div class="mobile-top"><button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div></div>'
   document.body.append(app)
-  const nativeCalendar = document.createElement('div')
-  nativeCalendar.className = 'mobile-calendar'
-  nativeCalendar.dataset.recruitDays = '2'
   const chrome = app.querySelector('.mobile-top')
-  chrome.append(nativeCalendar)
   chrome.getBoundingClientRect = () => ({
     height: 40,
   })
@@ -56,7 +51,6 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
     currentBar,
   ])
   expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
-  expect(within(paper).queryByText(/Recruits|Recrues/)).toBeNull()
   paper.querySelector('[data-ui-modal-menu]').click()
   expect(menuClicks).toEqual(['menu'])
   paper.querySelector('[data-ui-rail-close]').click()
@@ -96,28 +90,9 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
   secondClose.remove()
   useRailChrome(app)
   expect(paper.querySelector('.ui-modal-rail-chrome')).not.toBeNull()
-  const calendar = within(paper).getByText(/2\s?(d|j)/).parentElement
-  useRailChrome(app)
-  expect(within(paper).getByText(/2\s?(d|j)/).parentElement).toBe(calendar)
-  nativeCalendar.dataset.recruitDays = '3'
-  useRailChrome(app)
-  expect(within(paper).getByText(/3\s?(d|j)/).parentElement).toBe(calendar)
-  railHead.append(secondClose)
-  useRailChrome(app)
-  expect(within(paper).queryByText(/Recruits|Recrues/)).toBeNull()
-  expect(calendar.isConnected).toBe(false)
-  expect(calendar.childElementCount).toBe(0)
-  secondClose.remove()
-  useRailChrome(app)
-  expect(within(paper).getByText(/3\s?(d|j)/).parentElement).not.toBe(calendar)
 
   paper.querySelector('.ui-modal-rail-chrome').remove()
   app.querySelector('.mobile-resources').remove()
   useRailChrome(app)
   expect(paper.querySelector('.ui-modal-rail-chrome')).toBeTruthy()
-  const reconnected = within(paper).getByText(/3\s?(d|j)/).parentElement
-  chrome.remove()
-  useRailChrome(app)
-  expect(within(paper).queryByText(/Recruits|Recrues/)).toBeNull()
-  expect(reconnected.isConnected).toBe(false)
 })

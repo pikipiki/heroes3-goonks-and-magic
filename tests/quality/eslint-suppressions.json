@@ -5090,11 +5090,6 @@
       "count": 2
     }
   },
-  "web/ui/purchase-context.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    }
-  },
   "web/ui/screen.mjs": {
     "goonk/no-hidden-native-ui": {
       "count": 4

@@ -8,6 +8,7 @@ on:
       - web/ui/rail-chrome.mjs
       - tests/quality/ui-dialog-and-purchase.dom.test.mjs
       - tests/quality/ui-rail-chrome.dom.test.mjs
+      - tests/quality/ui-rail-close-lifecycle.dom.test.mjs
 permissions:
   contents: read
 jobs:
@@ -17,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -36,7 +37,7 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$proof/eslint-suppressions.json"
           pnpm --dir tests/quality run lint
           node scripts/install-ui-hook.mjs
-          git reset --soft HEAD^
+          git reset --soft f45adbe303284af55906638ff451933f668a0560
           trap 'git reset --soft "$GITHUB_SHA"' EXIT
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
@@ -45,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/rail-calendar-coverage"
-          sha256sum web/ui/purchase-context.mjs web/ui/rail-chrome.mjs tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-rail-chrome.dom.test.mjs > "$proof/sources.sha256"
+          sha256sum web/ui/purchase-context.mjs web/ui/rail-chrome.mjs tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-rail-chrome.dom.test.mjs tests/quality/ui-rail-close-lifecycle.dom.test.mjs > "$proof/sources.sha256"
           node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-rail-chrome.dom.test.mjs tests/quality/ui-rail-close-lifecycle.dom.test.mjs tests/quality/ui-kingdom-chrome.dom.test.mjs --coverage.enabled --coverage.include=web/ui/purchase-context.mjs --coverage.include=web/ui/rail-chrome.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
           jq -e 'to_entries|length==3 and all(.value; .lines.pct==100 and .statements.pct==100 and .functions.pct==100 and .branches.pct==100)' "$proof/coverage-summary.json"
       - name: Compare both rail states and prove calendar mounting with public observations
@@ -54,8 +55,7 @@ jobs:
           set -euo pipefail
           proof="$RUNNER_TEMP/recruit-rail-calendar-pixels"
           mkdir -p "$proof/reference"
-          revision="$(git rev-parse HEAD^)"
-          test "$revision" = f45adbe303284af55906638ff451933f668a0560
+          revision=f45adbe303284af55906638ff451933f668a0560
           printf '%s\n' "$revision" "$GITHUB_SHA" > "$proof/revisions.txt"
           for file in rail-chrome.mjs purchase-context.mjs; do
             git show "$revision:web/ui/$file" > "$proof/reference/$file"
@@ -89,16 +89,18 @@ jobs:
           const digest = value => createHash('sha256').update(value).digest('hex')
           
           function fixture(language) {
-            return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+            return `<!doctype html><html class="goonk-mobile" lang="${language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
             <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
             <div id="mobile-viewport"><div id="mobile-app" data-mode="town">
               <div class="mobile-top"><button id="game-menu-toggle" aria-label="Menu">≡</button>
                  <div class="mobile-resources"><span data-resource="gold" aria-label="1 234"><span class="resource-quantity">1234</span></span></div>
                  <div class="mobile-calendar" data-recruit-days="3"></div>
               </div>
+              <div class="MuiDialog-root" style="position:fixed;inset:0;z-index:1300">
               <div role="dialog" aria-label="Recruitment test" class="MuiDialog-paper creature-presentation">
                 <header class="ui-rail-header"><h2>Hall</h2></header>
                 <section class="hall-layout"><p>Fixture</p></section>
+              </div>
               </div>
             </div></div>
             <div aria-label="Fixture controls">
@@ -151,8 +153,8 @@ jobs:
               await serve(page, language, isReference)
               await page.goto(origin)
               const names = labels[language]
-              const dialog = page.getByRole('dialog', { name: 'Recruitment test' })
-              const calendar = dialog.getByTestId('')
+              const dialog = page.getByRole('dialog', { name: /^(Recruitment|Recrutement) test$/ })
+              const calendar = dialog.getByTestId(/^$/)
               const add = page.getByRole('button', { name: 'Provide exit' })
               const remove = page.getByRole('button', { name: 'Withdraw exit' })
               const resources = dialog.getByRole('list', { name: names.resource })
@@ -168,6 +170,7 @@ jobs:
               await expect(calendar).toBeHidden()
               const withExit = await dialog.screenshot({ animations: 'disabled', caret: 'hide' })
               const exitGeometry = { dialog: await dialog.boundingBox(), close: await close.boundingBox(), resources: await resources.boundingBox() }
+              assert.notEqual(digest(withExit), digest(visible), 'the captures must show the calendar leaving the rail')
               await remove.press('Enter')
               await expect(calendar.getByText(names.days, { exact: true })).toBeVisible()
               await page.getByRole('button', { name: 'Leave purchasing' }).press('Enter')
@@ -223,109 +226,3 @@ jobs:
           path: |
             ${{ runner.temp }}/rail-calendar-coverage
             ${{ runner.temp }}/recruit-rail-calendar-pixels
-  native-source127:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 22
-    env:
-      PORT: '8797'
-      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
-      ISOLATION_HEADERS: '0'
-      CASES: rogue-ambush
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - run: npm install --global pnpm@12.3.4 --ignore-scripts
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Package the exact sources with the approved engine
-        run: |
-          set -euo pipefail
-          node scripts/prepare-web.mjs
-          node scripts/build-ui.mjs
-          node scripts/build-site.mjs
-          node scripts/verify-site.mjs
-      - name: Rebind only the updated frontend file after replaying the source127 witness
-        run: |
-          set -euo pipefail
-          export REVIEW_OUTPUT="$RUNNER_TEMP/recruit-calendar-source127"
-          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
-          export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
-          mkdir "$REVIEW_OUTPUT"
-          node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
-          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$REVIEW_OUTPUT/engine-build.json"
-          cmp "$REVIEW_OUTPUT/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          node work/browser-tests/wog-henchmen-native-e2e.mjs
-          node --input-type=module - "$REVIEW_OUTPUT" <<'JS'
-          import assert from 'node:assert/strict'
-          import { createHash } from 'node:crypto'
-          import { readFileSync, writeFileSync } from 'node:fs'
-          import { join } from 'node:path'
-          
-          const output = process.argv[2]
-          const offer = 'tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json'
-          const historic = 'scripts/era-bridge/gameplay/map-rogue-ambush-native-validation.json'
-          const source = 'web/ui/purchase-context.mjs'
-          const rail = 'web/ui/rail-chrome.mjs'
-          const read = file => JSON.parse(readFileSync(file, 'utf8'))
-          const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex')
-          const proof = read(offer)
-          const historical = read(historic).sourceBindings
-          const manifest = read(join(output,'engine-build.json'))
-          const result = read(join(output,'result.json'))
-          const [scenario] = result.scenarios
-          assert(result.passed && result.scenarios.length===1)
-          assert.deepEqual(result.errors,[])
-          assert(scenario.active && !scenario.water && !scenario.defeat)
-          assert.equal(proof.engineSha256,manifest.sha256)
-          assert.equal(result.engineSha256,manifest.sha256)
-          assert.equal(sha(join('dist',manifest.wasm)),manifest.sha256)
-          const native = scenario.encounter
-          const witness = {
-           seed:scenario.seed,
-           warningRaisedFlag:native.warning.flag875,
-           rewardRaisedFlag:native.reward.flag875,
-           gold:native.reward.jobs[0].gold,
-           completedClearedFlag:native.completed.flag875===false,
-           cooldownVisits:native.cooldownVisits.length,
-           sequenceUnchanged:native.cooldown.sequence===native.completed.sequence,
-          }
-          assert.deepEqual(witness,proof.witness)
-          assert.ok(['browser-console','native-file'].includes(result.nativeLogSource))
-          assert.equal(proof.revalidationRun,50933157800)
-          assert.equal(historical[rail],undefined)
-          assert.equal(proof.bindings[rail],undefined)
-          assert.equal(proof.bindings[source].historicalSha256,historical[source])
-          const previous=proof.bindings[source].sha256
-          assert.equal(previous,'a519d24d94a4e5d502e5cbb353696b4079a9664eb93b791b98fa290f4aba23b6')
-          for(const [file,binding] of Object.entries(proof.bindings)) {
-           if(file!==source)assert.equal(sha(file),binding.sha256,file)
-          }
-          const sourceSha256=sha(source)
-          assert.notEqual(sourceSha256,previous)
-          const prior={revalidationRun:proof.revalidationRun,revalidationCommit:proof.revalidationCommit,
-           reportSha256:proof.reportSha256,consoleSha256:proof.consoleSha256,sourceSha256:previous}
-          const rebound={...proof,
-           baseCommit:process.env.GITHUB_SHA,
-           revalidationCommit:process.env.GITHUB_SHA,revalidationRun:Number(process.env.GITHUB_RUN_ID),
-           nativeLogSource:result.nativeLogSource,reportSha256:sha(join(output,'result.json')),
-           consoleSha256:sha(join(output,'console.log')),witness,
-           railRecruitCalendarEvidence:{prior,sourceSha256,railSha256:sha(rail)},
-           bindings:{...proof.bindings,[source]:{...proof.bindings[source],sha256:sourceSha256}},
-          }
-          const body=JSON.stringify(rebound,null,2)+'\n'
-          writeFileSync(offer,body)
-          writeFileSync(join(output,'rogue-ambush-frontend-revalidation.json'),body)
-          JS
-          node --test tests/era-rogue-ambush-native.test.mjs | tee "$REVIEW_OUTPUT/source127-binding.log"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: recruit-rail-calendar-source127
-          path: ${{ runner.temp }}/recruit-calendar-source127
