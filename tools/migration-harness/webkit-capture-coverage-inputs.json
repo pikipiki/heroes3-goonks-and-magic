@@ -11,6 +11,26 @@
     "sha256": "9e5aea5a619ad84266252d8972a300650eaff6ba6a17d62f57d48e4b84ad69c6",
     "report_sha256": "c8ff24ab0abe70aaa420a60d4a8a7c81865c6a3f3529c1e5b7d45d097a034451"
   },
-  "sources": {},
-  "allowed_critical_changes": []
+  "sources": {
+    "work/browser-tests/screen-capture-process.mjs": {
+      "run": 50940781820,
+      "revision": "655ec96589c8f28f9f4a2c0a2f92328caec6d2f4",
+      "job": 157256040797,
+      "job_name": "measure",
+      "job_status": "success",
+      "step": "Measure the retry boundary with the confirmed crash and failure controls",
+      "step_status": "success",
+      "artifact": 17498296800,
+      "sha256": "3629b4b8a19320899837498ed1910e119578cf33123b1af04844f757dcfe7795",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "work/browser-tests/screen-capture-process.mjs"
+  ]
 }

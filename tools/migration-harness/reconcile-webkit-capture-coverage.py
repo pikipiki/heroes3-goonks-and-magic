@@ -75,6 +75,7 @@ assert len(registry)==len(set(registry))==len(prior)==330
 assert set(prior)=={str(root / name) for name in registry}
 assert diff_paths(initial['revision'],'HEAD')&set(registry)==expected
 critical=['src','web','scripts','work/vcmi-wasm','package.json','pnpm-lock.yaml','pnpm-workspace.yaml',
+          'work/browser-tests/screen-capture-process.mjs',
           'tests/quality/pnpm-lock.yaml','tests/quality/pnpm-workspace.yaml','work/browser-tests/pnpm-lock.yaml',
           'work/browser-tests/pnpm-workspace.yaml','docs/typescript-migration/inventory-current.json']
 critical_changes=set(run('git','diff','--name-only','-z',initial['revision'],'HEAD','--',*critical,cwd=root).decode().split('\0'))-{''}
