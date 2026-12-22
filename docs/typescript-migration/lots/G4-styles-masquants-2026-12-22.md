@@ -180,3 +180,5 @@ La qualification 51140190005 échoue sur la gestion des troupes à 568 × 280 : 
 La correction est dans le commit qui suit la réunion avec `main`. Une nouvelle qualification repart de cette base.
 
 Trois attentes fixes et leurs lectures directes disparaissent aussi de la référence ESLint.
+
+Le guide commun de conversion TypeScript est ajouté au point d’entrée. Il vient du lot B, 16 modules convertis sur une branche non publiée et encore à relire.
