@@ -12,6 +12,10 @@ Deux formes sont visibles : la page se ferme ou plante (`Target page, context or
 
 La première série trouve un vidage mémoire de `WPEWebProcess` alors que toutes les captures de la machine ont réussi. La sonde lit maintenant ces vidages et continue jusqu’à trois incidents.
 
+La deuxième série donne trois vidages mémoire et une capture perdue sur 60 processus, à quatre captures simultanées. Les fils d’exécution en cause sont `SkiaGPUWorker`, `llvmpipe-1` et le fil principal de `WPEWebProcess`. Il s’agit du dessin graphique de WebKit, simulé par le processeur sur les machines GitHub sans carte graphique.
+
+La troisième série compare quatre réglages sur le même nombre de captures : référence, dessin par le processeur sans OpenGL, un seul fil `llvmpipe`, et version récente de WebKit.
+
 ## Reste à faire
 
 Lire les piles, isoler la cause, la corriger puis vérifier par répétition. Reprendre ensuite la qualification des lots G4. P02 reste bloquée.

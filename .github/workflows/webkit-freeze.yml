@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
-        parallel: [1, 4]
+        shard: [1, 2, 3]
+        arm: [reference, cpu-raster, single-llvmpipe-thread, recent-webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -28,12 +28,20 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
       - run: node node_modules/playwright-core/cli.js install --with-deps webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps webkit
       - run: sudo apt-get install -y gdb
-      - name: Capture until a process fails or stalls
+      - name: Count the captures that fail, stall or dump a core
         env:
-          PARALLEL: ${{ matrix.parallel }}
+          PARALLEL: 4
+          ARM: ${{ matrix.arm }}
+          DEBUGINFOD_URLS: https://debuginfod.ubuntu.com
         run: |
-          set -uo pipefail
+          set +e -u
+          case "$ARM" in
+            cpu-raster) export WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 ;;
+            single-llvmpipe-thread) export LP_NUM_THREADS=1 ;;
+            recent-webkit) sed -i "s#import('playwright-core')#import('../../tests/quality/node_modules/playwright/index.mjs')#" work/browser-tests/material-screen-matrix-e2e.mjs; git diff --stat ;;
+          esac
           out="$RUNNER_TEMP/probe"; mkdir -p "$out/cores"
           sudo sysctl -w kernel.core_pattern="$out/cores/core.%e.%p" kernel.yama.ptrace_scope=0
           ulimit -c unlimited
@@ -64,22 +72,26 @@ jobs:
           }
           STALL=$(( PARALLEL == 1 ? 40 : 90 ))
           end=$(( $(date +%s) + 2400 )); n=0
-          while [ "$(date +%s)" -lt "$end" ] && [ "$(ls "$out"/*.failed "$out"/cores/* 2>/dev/null | wc -l)" -lt 3 ]; do
+          while [ "$(date +%s)" -lt "$end" ] && [ "$n" -lt 240 ]; do
             for size in 430 568 844 820 1180; do for language in fr en; do for kind in battle construction; do
               format=phone; [ "$size" -ge 820 ] && [ "$size" -ne 844 ] && format=tablet
               n=$((n+1)); one "$n-$kind-$size-$language" "${!kind}" "$format" "$size" "$language" &
+              for core in $(ls -t "$out"/cores/ | tail -n +4); do
+                if [ -n "$(find "$out/cores/$core" -mmin +0.5)" ]; then echo "$core" >> "$out/extra-cores.txt"; sudo rm -f "$out/cores/$core"; fi
+              done
               while [ "$(jobs -rp | wc -l)" -ge "$PARALLEL" ]; do wait -n || true; done
             done; done; done
           done
           wait
-          echo "TOTAL $n"
+          echo "TOTAL arm=$ARM processes=$n failed=$(ls "$out"/*.failed 2>/dev/null | wc -l) cores=$(( $(ls "$out/cores" | wc -l) + $(cat "$out/extra-cores.txt" 2>/dev/null | wc -l) ))"
+          ls "$out/cores"; cat "$out/extra-cores.txt" 2>/dev/null
           for core in "$out"/cores/*; do
             [ -f "$core" ] || continue
-            process="$(basename "$core" | cut -d. -f2)"
-            exe="$(find "$HOME/.cache/ms-playwright" -type f -name "$process*" | grep wpe | head -1)"
+            build=webkit-2215; [ "$ARM" = recent-webkit ] && build=webkit-2388
+            exe="$(find "$HOME/.cache/ms-playwright/$build" -type f -name 'WPEWebProcess*' | head -1)"
             libraries="$(dirname "$(dirname "$exe")")/lib:$(dirname "$exe")"
             echo "=== $core $exe $(stat -c '%s %y' "$core")"
-            sudo timeout 400 gdb -batch -iex "set solib-search-path $libraries" -ex 'set pagination off' -ex 'bt 60' -ex 'p $_siginfo' -ex 'x/6i $pc' -ex 'info registers' -ex 'thread apply all bt 12' "$exe" "$core" > "$out/$(basename "$core").bt.txt" 2>&1 || true
+            sudo -E timeout 500 gdb -batch -iex 'set debuginfod enabled on' -iex "set solib-search-path $libraries" -ex 'set pagination off' -ex 'bt 60' -ex 'p $_siginfo' -ex 'x/6i $pc' -ex 'info registers' -ex 'thread apply all bt 12' "$exe" "$core" > "$out/$(basename "$core").bt.txt" 2>&1 || true
             head -150 "$out/$(basename "$core").bt.txt"
           done
           sudo rm -rf "$out/cores"
@@ -88,5 +100,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
-          name: probe-${{ matrix.parallel }}-${{ matrix.shard }}
+          name: probe-${{ matrix.arm }}-${{ matrix.shard }}
           path: ${{ runner.temp }}/probe
