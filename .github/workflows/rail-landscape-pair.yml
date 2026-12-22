@@ -1,0 +1,104 @@
+name: Diagnose equivalent landscape behaviour around inherited rail geometry
+on:
+  push:
+    branches: [quality/g4-rail-landscape-pair-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Compare close, focus, resource deltas and native exit in both browsers
+        env:
+          UNCHANGED_PARENT: 00c9a2e7da638bcb3639fb4e347a6bc496b4976a
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/rail-layout-proof"
+          reference="$RUNNER_TEMP/rail-layout-reference"
+          mkdir "$proof" "$reference"
+          git fetch origin "$UNCHANGED_PARENT" --no-tags --depth=1
+          git archive "$UNCHANGED_PARENT" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web work/browser-tests mod/tum-era/content/translation | tar -xf - -C "$reference"
+          git diff --exit-code "$UNCHANGED_PARENT" HEAD -- work/browser-tests/modal-rail-chrome-e2e.mjs
+          for target in "$GITHUB_WORKSPACE" "$reference"; do
+            node --input-type=module - "$target" <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          const testPath=join(process.argv[2],'work/browser-tests/modal-rail-chrome-e2e.mjs')
+          const source=readFileSync(testPath,'utf8')
+          const assertion="\"assert(capGeometry.quantities.every(q=>q.r.right<=capGeometry.close.x-3),JSON.stringify(capGeometry));\""
+          const needle=JSON.parse(assertion)
+          assert.equal(source.split(needle).length,2)
+          const capture=`try { ${needle} } catch (error) {
+            if (!(error instanceof assert.AssertionError)) throw error;
+            fs.appendFileSync(path.join(out,'inherited-geometry.ndjson'),JSON.stringify({
+              name,language,width:viewport.width,geometry:capGeometry
+            })+'\\n');
+          }`
+          writeFileSync(testPath,source.replace(needle,capture))
+          JS
+          done
+          REVIEW_OUTPUT="$proof/actual" node work/browser-tests/modal-rail-chrome-e2e.mjs
+          (
+            cd "$reference"
+            if test -f pnpm-lock.yaml; then
+              pnpm install --frozen-lockfile --ignore-scripts
+            else
+              npm ci --ignore-scripts
+            fi
+            node scripts/build-ui.mjs
+            REVIEW_OUTPUT="$proof/expected" node work/browser-tests/modal-rail-chrome-e2e.mjs
+          )
+          sha256sum web/ui/rail-chrome.mjs web/ui/purchase-context.css > "$proof/sources.sha256"
+          node --input-type=module - "$proof" <<'JS'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {compareStorybookPixels} from './tests/quality/storybook-pixels.mjs'
+          const output=process.argv[2]
+          const rows=[]
+          const geometry=folder=>{
+            const file=join(output,folder,'inherited-geometry.ndjson')
+            return existsSync(file)?readFileSync(file,'utf8').trim().split('\n').map(line=>JSON.parse(line)):[]
+          }
+          const inherited=geometry('expected')
+          assert.ok(inherited.length>0,'Reproduce the known geometric defect on unchanged sources')
+          assert.deepEqual(geometry('actual'),inherited,'The geometric observations must remain exactly identical')
+          const digest=value=>createHash('sha256').update(value).digest('hex')
+          for(const browser of ['chromium','webkit']){
+            for(const locale of ['fr','en']){
+              for(const width of [716,844]){
+                const image=`${browser}-${locale}-${width}.png`
+                const expected=readFileSync(join(output,'expected',image))
+                const actual=readFileSync(join(output,'actual',image))
+                const {changedPixels}=compareStorybookPixels(expected,actual)
+                rows.push({browser,locale,width,changedPixels,expectedSha256:digest(expected),actualSha256:digest(actual)})
+              }
+            }
+          }
+          writeFileSync(join(output,'comparison.json'),JSON.stringify(rows,null,2))
+          assert.equal(rows.length,8)
+          assert.ok(rows.every(row=>row.changedPixels===0))
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rail-inherited-geometry-pair
+          path: ${{ runner.temp }}/rail-layout-proof
