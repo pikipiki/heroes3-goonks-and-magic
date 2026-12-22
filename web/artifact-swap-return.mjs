@@ -1,5 +1,4 @@
 const settleLimit = 6
-
 export function artifactReturnSlot(heroWindow, sourceSlot) {
   const source = [...heroWindow.slots, ...heroWindow.backpack].find(
     (slot) => slot.slot === sourceSlot,
@@ -7,18 +6,16 @@ export function artifactReturnSlot(heroWindow, sourceSlot) {
   if (source?.allowed && !source.name) return sourceSlot
   return heroWindow.backpack.find((slot) => slot.allowed && !slot.name)?.slot
 }
-
 function placedAt(heroWindow, slotNumber) {
   return [...heroWindow.slots, ...heroWindow.backpack].find(
     (slot) => slot.slot === slotNumber,
   )?.name
 }
-
 export function createArtifactSwapReturn(command) {
   let pending = null
-  const waitAgain = () => {
-    pending.updates += 1
-    if (pending.updates < settleLimit) return true
+  const waitAgain = (swap) => {
+    swap.updates += 1
+    if (swap.updates < settleLimit) return true
     pending = null
     return false
   }
@@ -41,9 +38,9 @@ export function createArtifactSwapReturn(command) {
         pending = null
         return false
       }
-      if (pending.returning) return waitAgain()
+      if (pending.returning) return waitAgain(pending)
       if (placedAt(heroWindow, pending.targetSlot) !== pending.movingName)
-        return waitAgain()
+        return waitAgain(pending)
       const slot = artifactReturnSlot(heroWindow, pending.sourceSlot)
       if (slot === undefined) {
         pending = null

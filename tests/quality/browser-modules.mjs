@@ -7,12 +7,16 @@ import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
   'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
+  'src/browser/army-transfer.mts': 'web/army-transfer.mjs',
+  'src/browser/artifact-swap-return.mts': 'web/artifact-swap-return.mjs',
   'src/browser/battle-action.mts': 'web/battle-action.mjs',
   'src/browser/battle-autocombat.mts': 'web/battle-autocombat.mjs',
   'src/browser/battle-phase.mts': 'web/battle-phase.mjs',
   'src/browser/battle-scene.mts': 'web/battle-scene.mjs',
   'src/browser/battle-siege-gate.mts': 'web/battle-siege-gate.mjs',
   'src/browser/battle-siege.mts': 'web/battle-siege.mjs',
+  'src/browser/creature-preview-source.mts': 'web/creature-preview-source.mjs',
+  'src/browser/hero-transition.mts': 'web/hero-transition.mjs',
   'src/browser/mobile-layout.mts': 'web/mobile-layout.mjs',
   'src/browser/spell-schools.mts': 'web/spell-schools.mjs',
   'src/browser/spell-scroll.mts': 'web/spell-scroll.mjs',
