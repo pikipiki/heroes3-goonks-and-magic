@@ -1,26 +1,33 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { screen, within } from 'storybook/test'
+import { afterAll, beforeAll, expect, it } from 'vitest'
+import { signalChange } from './browser-signal-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
+let app
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
+  const game = await openGame()
+  environment = game.env
+  app = game.root
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
+
+const difficulties = () =>
+  within(app).queryAllByRole('radio', {
+    hidden: true,
+    name: /^(?:Facile|Normale|Difficile|Expert|Impossible)/u,
+  })
+const nativeDifficulty = () =>
+  within(app)
+    .getAllByRole('combobox', { hidden: true })
+    .find((field) => field.id === 'mobile-difficulty')
+const newGame = () =>
+  screen.queryAllByRole('button', { name: 'Nouvelle aventure' })
 
 it('unmounts the scenario controls during play and rebuilds them on return', () => {
-  const app = document.querySelector('#mobile-app')
   const command = environment.runtime._vcmiMobileCommand
   const scenario = { index: 4, name: 'Duel', width: 144, castleChoice: true }
   const lobby = {
@@ -32,21 +39,20 @@ it('unmounts the scenario controls during play and rebuilds them on return', () 
   }
   for (const turn of [1, 2, 3]) {
     sendState(lobby, environment)
-    expect(app.querySelectorAll('.mobile-menu')).toHaveLength(1)
-    const difficulty = app.querySelector('#mobile-difficulty')
+    expect(difficulties()).toHaveLength(5)
+    const difficulty = nativeDifficulty()
     expect(difficulty.isConnected).toBe(true)
 
     sendState({ mode: 'map', turn: true, day: turn }, environment)
-    expect(app.querySelector('.mobile-menu')).toBeNull()
+    expect(difficulties()).toHaveLength(0)
     expect(difficulty.isConnected).toBe(false)
     expect(difficulty.onchange).toBeNull()
     command.mockClear()
-    difficulty.dispatchEvent(new Event('change', { bubbles: true }))
+    signalChange(difficulty)
     expect(command).not.toHaveBeenCalled()
 
     sendState({ mode: 'menu' }, environment)
-    expect(app.querySelectorAll('.mobile-menu')).toHaveLength(1)
-    expect(app.querySelector('[data-action="20"]')).not.toBeNull()
-    expect(app.querySelector('#mobile-difficulty')).toBeNull()
+    expect(newGame()).toHaveLength(1)
+    expect(difficulties()).toHaveLength(0)
   }
 })

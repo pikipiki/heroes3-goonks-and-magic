@@ -1,8 +1,18 @@
+import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
+import {
+  gameMenuDialog,
+  menuPlayer,
+  openMenuPage,
+} from './game-menu-player-fixtures.mjs'
 
-const back = (menu) =>
-  menu.dialog().querySelector('footer [data-menu="back"]').click()
+const storageName = /^(?:Game storage|Stockage du jeu)$/u
+const settingsName = /^(?:Settings|Réglages)$/u
+const newGameName = /^(?:New game|Nouvelle partie)$/u
+const soundName = /^(?:Sound|Son)$/u
+const pressSound = () =>
+  menuPlayer.user.click(screen.getByRole('switch', { name: soundName }))
 
 it('ignores a storage failure reported after leaving the storage page', async () => {
   let reject
@@ -14,9 +24,8 @@ it('ignores a storage failure reported after leaving the storage page', async ()
   )
   const menu = await mountGameMenu({ storageList })
   menu.sendState({ mode: 'map', day: 1 })
-  menu.toggle().click()
-  menu.action('storage').click()
-  back(menu)
+  await openMenuPage(storageName)
+  await menuPlayer.press('Back')
   reject(new Error('offline'))
   await vi.waitFor(() => expect(storageList).toHaveBeenCalled())
   await Promise.resolve()
@@ -32,20 +41,18 @@ it('keeps a reopened storage page independent of the previous measurement', asyn
     .mockReturnValueOnce(firstMeasurement.promise)
     .mockReturnValueOnce(nextMeasurement.promise)
   const menu = await mountGameMenu({ language: 'fr', storageList })
-  const gameSize = () => menu.dialog().querySelector('[data-storage-game]')
+  const gameSize = () => gameMenuDialog().getAllByRole('definition')[0]
+  const combatWarning = () =>
+    screen.queryByText('Termine le combat avant de libérer l’espace du jeu.')
   menu.sendState({ mode: 'battle', day: 1 })
-  menu.toggle().click()
-  menu.action('storage').click()
-  expect(menu.dialog().querySelector('.storage-combat')).not.toBeNull()
-  menu.action('close').click()
+  await openMenuPage(storageName)
+  expect(combatWarning()).not.toBeNull()
+  await menuPlayer.press('Fermer')
   expect(menu.dialog().open).toBe(false)
-  await vi.waitFor(() =>
-    expect(menu.dialog().querySelector('.storage-combat')).toBeNull(),
-  )
+  await vi.waitFor(() => expect(combatWarning()).toBeNull())
 
   menu.sendState({ mode: 'map', day: 1 })
-  menu.toggle().click()
-  menu.action('storage').click()
+  await openMenuPage(storageName)
   await vi.waitFor(() => expect(storageList).toHaveBeenCalledTimes(2))
   const pendingText = gameSize().textContent
   firstMeasurement.resolve({ 'Data/old.lod': { length: 1024 } })
@@ -58,15 +65,14 @@ it('keeps a reopened storage page independent of the previous measurement', asyn
 it('returns home when the open menu is toggled from the new game prompt', async () => {
   const menu = await mountGameMenu()
   menu.sendState({ mode: 'map', day: 1 })
-  menu.toggle().click()
-  menu.action('new-game').click()
+  await openMenuPage(newGameName)
   expect(menu.dialog().dataset.page).toBe('new-game')
   menu.toggle().click()
   expect(menu.dialog().open).toBe(true)
   expect(menu.dialog().dataset.page).toBe('home')
-  menu.action('settings').click()
+  await menuPlayer.press(settingsName)
   expect(menu.dialog().dataset.page).toBe('settings')
-  expect(menu.action('sound')).not.toBeNull()
+  expect(screen.getByRole('switch', { name: soundName })).toBeTruthy()
 })
 
 it('keeps the mute chosen while the audio resume is still pending', async () => {
@@ -81,12 +87,11 @@ it('keeps the mute chosen while the audio resume is still pending', async () => 
   })
   menu.sendState({ mode: 'map', audioMuted: true })
   menu.sendState({ mode: 'map', audioMuted: true })
-  menu.toggle().click()
-  menu.action('settings').click()
-  menu.action('sound').click()
+  await openMenuPage(settingsName)
+  await pressSound()
   menu.sendState({ mode: 'map', audioMuted: false })
-  menu.action('sound').click()
-  const status = menu.dialog().querySelector('.game-menu-status')
+  await pressSound()
+  const status = gameMenuDialog().getAllByRole('status').at(-1)
   expect(status.textContent).toBe('Musique et effets coupés.')
   audioContext.state = 'running'
   finishResume()

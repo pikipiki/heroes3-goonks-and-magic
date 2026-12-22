@@ -1,3 +1,4 @@
+import { screen, within } from 'storybook/test'
 import React, { act, createElement } from 'react'
 import { expect, it, vi } from 'vitest'
 import { FittedText } from '../../src/ui/fitted-text.jsx'
@@ -33,6 +34,7 @@ import {
   Status,
 } from '../../src/ui/game/shared.jsx'
 import * as gameComponents from '../../src/ui/game-components.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 import {
   chooseMuiSelectOption,
   iconURL,
@@ -59,7 +61,7 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
   const host = await renderInGameTheme(
     createElement(FittedText, { maxFont: 14, minFont: 8 }, 'Long Name'),
   )
-  const span = host.querySelector('span')
+  const span = within(host).getByText('Long Name')
   let width = 80
   Object.defineProperty(span, 'clientWidth', {
     get: () => width,
@@ -87,7 +89,7 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
   )
   await act(async () => {
     width = 50
-    window.dispatchEvent(new Event('resize'))
+    signalWindow('resize')
   })
   expect(host.textContent).toContain('Fallback Resize')
   await rerenderInGameTheme(createElement('span', null, 'Replacement'))
@@ -154,7 +156,10 @@ it('renders heroes-kit shell, panels, art, evolution, stats, tables and dialogs'
       ]),
     ),
   )
-  expect(host.querySelector('table')).toBeTruthy()
+  expect(
+    within(host).getByRole('table', { name: 'Scores', hidden: true }),
+  ).not.toBeNull()
+  expect(screen.getByRole('dialog', { name: 'Sure?' })).not.toBeNull()
 })
 
 it('handles heroes-kit PurchaseSummary and QuantityControl numeric and slider inputs', async () => {
@@ -178,12 +183,13 @@ it('handles heroes-kit PurchaseSummary and QuantityControl numeric and slider in
       }),
     ]),
   )
-  const inputs = host.querySelectorAll('input[type="number"]')
+  const inputs = within(host).getAllByRole('spinbutton')
   await setInputValue(inputs[0], '3')
+  expect(onChange).toHaveBeenLastCalledWith(3)
   await setInputValue(inputs[1], 'abc')
-  const sliders = host.querySelectorAll('input[type="range"]')
+  const sliders = within(host).getAllByRole('slider')
   await setInputValue(sliders[0], '4')
-  expect(onChange).toHaveBeenCalled()
+  expect(onChange).toHaveBeenLastCalledWith(4)
 })
 
 it('renders shared game primitives in FR and EN and exports game-components barrel', async () => {
@@ -225,10 +231,7 @@ it('renders shared game primitives in FR and EN and exports game-components barr
   )
   expect(hostFr.textContent).toContain('Gratuit')
   expect(gameComponents.GameUIProvider).toBe(GameUIProvider)
-  await chooseMuiSelectOption(
-    hostFr.querySelector('[role="combobox"]'),
-    'Castle',
-  )
+  await chooseMuiSelectOption(within(hostFr).getByRole('combobox'), 'Castle')
   expect(onSelect).toHaveBeenCalledWith('castle')
 
   const hostEn = await renderInGameTheme(
@@ -270,7 +273,7 @@ it('renders and disposes radar-runtime chart cleanly', async () => {
       label: 'Radar',
     })
   })
-  expect(host.querySelector('svg')).toBeTruthy()
+  expect(within(host).getByLabelText('Radar')).not.toBeNull()
   await act(async () => {
     disposeRadar(host)
   })

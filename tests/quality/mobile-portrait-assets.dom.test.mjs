@@ -1,22 +1,17 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('refreshes army portraits after the asset registry becomes available', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv()
-  await import('../../web/mobile.mjs')
+  const game = await openGame()
+  environment = game.env
   vi.stubGlobal('goonkAssetURLs', undefined)
 
   const hero = { id: 7, name: 'Catherine', owned: true }
@@ -30,37 +25,39 @@ it('refreshes army portraits after the asset registry becomes available', async 
     },
     environment,
   )
-  const sheet = document.querySelector('.hero-equipment-page')
-  const tab = (section) => sheet.querySelector(`[data-hero-tab="${section}"]`)
-  const portrait = () =>
-    sheet.querySelector('[data-army-slot="0"] .unit-portrait')
-  const nativeImage = () => sheet.querySelector('img[data-native-portrait]')
-  const reopenArmy = () => {
-    tab('worn').click()
-    tab('army').click()
+  const sheet = screen.getByRole('region', { name: 'Hero equipment' })
+  const { user } = playerControls(sheet)
+  const openTab = (name) =>
+    user.click(within(sheet).getByRole('button', { name }))
+  const portrait = () => within(sheet).getByRole('img', { name: 'Guard' })
+  const reopenArmy = async () => {
+    await openTab(/^(?:Équipement|Equipment)/u)
+    await openTab(/^(?:Armée|Army)/u)
   }
-  tab('army').click()
-  expect(portrait().getAttribute('aria-label')).toBe('Guard')
-  expect(nativeImage()).toBeNull()
+  const silhouettes = () =>
+    within(sheet)
+      .getAllByRole('presentation')
+      .filter((image) => image.src?.endsWith('/hero-silhouette.svg'))
+  await openTab(/^(?:Armée|Army)/u)
+  expect(portrait()).toBeInstanceOf(HTMLCanvasElement)
 
   const standard = {
     path: '/sprites/guard.pcx',
     url: '/assets/guard-standard.png',
   }
   window.goonkAssetURLs = [standard]
-  reopenArmy()
-  expect(nativeImage().getAttribute('src')).toBe(standard.url)
-  expect(nativeImage().alt).toBe('Guard')
+  await reopenArmy()
+  expect(portrait().getAttribute('src')).toBe(standard.url)
 
   const highResolution = {
     path: '/sprites2x/GUARD.PCX',
     url: '/assets/guard-hd.png',
   }
   window.goonkAssetURLs = [standard, highResolution]
-  reopenArmy()
-  expect(nativeImage().getAttribute('src')).toBe(highResolution.url)
-  tab('worn').click()
-  const silhouette = sheet.querySelector('.hero-body-figure')
-  silhouette.dispatchEvent(new Event('error'))
-  expect(sheet.querySelector('.hero-body-figure')).toBe(silhouette)
+  await reopenArmy()
+  expect(portrait().getAttribute('src')).toBe(highResolution.url)
+  await openTab(/^(?:Équipement|Equipment)/u)
+  const [silhouette] = silhouettes()
+  failImage(silhouette)
+  expect(silhouettes()).toEqual([silhouette])
 })

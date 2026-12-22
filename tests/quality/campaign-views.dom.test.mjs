@@ -1,3 +1,4 @@
+import { screen, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createCampaignSetup } from '../../web/campaign-setup.mjs'
 import {
@@ -8,6 +9,12 @@ import { campaignMedia } from '../../web/campaign-media-data.mjs'
 import { campaignMovieMedia } from '../../web/campaign-movie-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalChange } from './browser-signal-fixtures.mjs'
+import {
+  chooseOption,
+  materialField,
+  playerControls,
+} from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -16,24 +23,32 @@ afterEach(() => {
   installScreenComponents().dispose()
   localeSession.language = defaultLanguage
   document.body.innerHTML = ''
+  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
 
-function stubCanvasPainting(container) {
+function stubCanvasPainting() {
   const drawCalls = []
-  for (const canvas of container.querySelectorAll('canvas')) {
-    Object.defineProperty(canvas, 'getBoundingClientRect', {
-      configurable: true,
-      value: () => ({ width: 200, height: 120 }),
-    })
-    canvas.getContext = () => ({
-      fillStyle: '',
-      fillRect: vi.fn(),
-      drawImage: (...args) => drawCalls.push(args),
-    })
-  }
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+    width: 200,
+    height: 120,
+  })
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    fillStyle: '',
+    fillRect: vi.fn(),
+    drawImage: (...args) => drawCalls.push(args),
+  })
   return drawCalls
 }
+
+const player = playerControls(document.body)
+const campaignPanel = () =>
+  screen.queryByRole('region', { name: 'Campaign setup' })
+const nativeScenario = () =>
+  screen
+    .getAllByLabelText('Scenario')
+    .find((field) => field instanceof HTMLSelectElement)
+const viewer = () => screen.queryByRole('dialog', { name: 'Illustration' })
 
 function createCampaignHarness() {
   const root = document.createElement('div')
@@ -80,7 +95,7 @@ const sampleScenarioState = {
 it('renders campaign scenario controls, clears .mobile-nav and dispatches commands', async () => {
   const { play, nav, commands, setup } = createCampaignHarness()
   expect(setup.active).toBe(false)
-  expect(play.querySelector('.campaign-setup')).toBeNull()
+  expect(campaignPanel()).toBeNull()
   expect(setup.paint({ width: 800, height: 600 })).toBe(false)
 
   setup.update(sampleScenarioState)
@@ -88,34 +103,33 @@ it('renders campaign scenario controls, clears .mobile-nav and dispatches comman
   expect(setup.active).toBe(true)
   expect(nav.childElementCount).toBe(0)
 
-  const panel = play.querySelector('.campaign-setup')
-  const bonusButton = panel.querySelector('[data-campaign-bonus="1"]')
-  bonusButton.focus()
+  const panel = campaignPanel()
+  player.button('Bonus 2').focus()
   const updatedBonus = {
     ...sampleScenarioState,
     campaignScenario: { ...sampleScenarioState.campaignScenario, bonus: 0 },
   }
   setup.update(updatedBonus)
   setup.update(updatedBonus)
-  panel.querySelector('[data-campaign-bonus="1"]').click()
+  expect(document.activeElement).toBe(player.button('Bonus 2'))
+  await player.press('Bonus 2')
   expect(commands.at(-1)).toEqual([66, 1])
 
-  const select = panel.querySelector('[data-campaign-scenario-select]')
-  select.focus()
-  select.value = '2'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
+  const scenario = await materialField('Scenario')
+  await chooseOption(scenario, 'Done · Completed')
   expect(commands.at(-1)).toEqual([65, 2])
   setup.update({
     ...sampleScenarioState,
     campaignScenario: { ...sampleScenarioState.campaignScenario, selected: 2 },
   })
+  nativeScenario().focus()
+  setup.update(sampleScenarioState)
+  expect(document.activeElement).toBe(nativeScenario())
 
-  const difficulty = panel.querySelector('[data-campaign-difficulty]')
-  difficulty.value = '4'
-  difficulty.dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseOption(await materialField('Difficulty'), 'Impossible')
   expect(commands.at(-1)).toEqual([69, 4])
 
-  const drawCalls = stubCanvasPainting(panel)
+  const drawCalls = stubCanvasPainting()
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
   expect(drawCalls.length).toBeGreaterThanOrEqual(3)
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
@@ -135,13 +149,13 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
       canStart: false,
     },
   })
-  const panel = play.querySelector('.campaign-setup')
+  const panel = campaignPanel()
   expect(panel.textContent).toContain('Set by the campaign')
 
   setup.update(sampleScenarioState)
-  panel.querySelector('[data-campaign-start]').click()
+  await player.press('Start scenario')
   expect(commands.at(-1)).toEqual([67])
-  panel.querySelector('[data-campaign-back]').click()
+  await player.press('Close')
   expect(commands.at(-1)).toEqual([0])
 
   setup.update({
@@ -154,31 +168,36 @@ it('handles fixed difficulty, intro, loading and closing states in campaign setu
       canStart: false,
     },
   })
-  panel.querySelector('[data-campaign-start]').click()
-  panel.querySelector('h1').click()
-  panel.dispatchEvent(new Event('change', { bubbles: true }))
+  const start = player.button('Starting scenario…')
+  expect(start.disabled).toBe(true)
+  const sent = commands.length
+  await player.user.click(start)
+  await player.user.click(within(panel).getByRole('heading', { level: 1 }))
+  signalChange(panel)
+  expect(commands).toHaveLength(sent)
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
 
   setup.update({ mode: 'campaign-intro', rect: { x: 0, y: 0, w: 800, h: 600 } })
-  panel.querySelector('[data-campaign-continue]').click()
+  await player.press('Continue →')
   expect(commands.at(-1)).toEqual([68])
-  stubCanvasPainting(panel)
+  const drawCalls = stubCanvasPainting()
   vi.stubGlobal('devicePixelRatio', 0)
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)
+  expect(drawCalls).toHaveLength(1)
 
   setup.update({ mode: 'campaign-loading' })
   expect(panel.textContent).toContain('Loading the adventure')
 
   setup.update({ mode: 'campaign-scenario', campaignScenario: { selected: 0 } })
-  const previous = panel.querySelector('[data-campaign-back]')
+  const previous = player.button('← Back')
   setup.update({ mode: 'map' })
   await Promise.resolve()
   expect(setup.active).toBe(false)
   expect(panel.isConnected).toBe(false)
-  expect(play.querySelector('.campaign-setup')).toBeNull()
+  expect(campaignPanel()).toBeNull()
   setup.update(sampleScenarioState)
-  expect(play.querySelector('.campaign-setup')).not.toBe(panel)
-  previous.click()
+  expect(campaignPanel()).not.toBe(panel)
+  await player.user.click(previous)
   expect(commands.at(-1)).toEqual([68])
 })
 
@@ -194,8 +213,8 @@ it('renders thumbnails for image or movie media, opens modal viewer and cleans u
   })
   document.body.append(imageButton)
   expect(imageButton.getAttribute('aria-label')).toBe('Agrandir l’image')
-  imageButton.click()
-  const firstDialog = document.querySelector('dialog.campaign-media-viewer')
+  await player.press('Agrandir l’image')
+  const firstDialog = viewer()
   expect(firstDialog).not.toBeNull()
   expect(firstDialog.open).toBe(true)
 
@@ -203,18 +222,20 @@ it('renders thumbnails for image or movie media, opens modal viewer and cleans u
   const movieButton = campaignMediaPicture({ mediaKey: movieKey })
   document.body.append(movieButton)
   expect(movieButton.getAttribute('aria-label')).toBe('Enlarge image')
-  movieButton.click()
+  await player.press('Enlarge image')
   await Promise.resolve()
-  const secondDialog = document.querySelector('dialog.campaign-media-viewer')
+  const secondDialog = viewer()
   expect(secondDialog).not.toBeNull()
   expect(secondDialog.open).toBe(true)
-  secondDialog.querySelector('[data-close]').click()
+  await player.user.click(
+    within(secondDialog).getByRole('button', { name: 'Close' }),
+  )
   await Promise.resolve()
-  expect(document.querySelector('dialog.campaign-media-viewer')).toBeNull()
+  expect(viewer()).toBeNull()
 
-  movieButton.click()
+  await player.user.click(movieButton)
   movieButton.remove()
   closeCampaignMediaViewer()
   await Promise.resolve()
-  expect(document.querySelector('dialog.campaign-media-viewer')).toBeNull()
+  expect(viewer()).toBeNull()
 })

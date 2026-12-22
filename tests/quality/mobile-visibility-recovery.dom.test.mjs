@@ -1,40 +1,28 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
 import {
-  installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('pauses map drawing and deferred viewport resets when the tab is hidden again', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv()
   const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
-  await import('../../web/mobile.mjs')
-  const application = document.querySelector('#mobile-app')
-  const scene = application.querySelector('#mobile-scene')
+  const { env, root: application, scene } = await openGame()
+  environment = env
   setElementSize(application, 390, 844)
-  setElementSize(application.querySelector('.mobile-top'), 390, 48)
   setElementSize(scene, 390, 620, 48, 0)
   const context = scene.getContext('2d')
   sendState(sampleMapState, environment)
   environment.runFrame(1000)
   expect(context.drawImage).toHaveBeenCalled()
 
-  window.dispatchEvent(new Event('focus'))
+  signalWindow('focus')
   const scrollTargets = [document.documentElement, document.body, application]
   for (const element of scrollTargets) {
     element.scrollTop = 45
@@ -42,7 +30,7 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
   }
   context.drawImage.mockClear()
   visibility.mockReturnValue(true)
-  document.dispatchEvent(new Event('visibilitychange'))
+  signalElement(document, 'visibilitychange')
   vi.advanceTimersByTime(600)
   environment.runFrame(1600)
   expect(context.drawImage).not.toHaveBeenCalled()
@@ -51,7 +39,7 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
   ).toEqual(scrollTargets.map(() => [45, 28]))
 
   visibility.mockReturnValue(false)
-  document.dispatchEvent(new Event('visibilitychange'))
+  signalElement(document, 'visibilitychange')
   environment.runFrame(1620)
   environment.runFrame(1640)
   expect(context.drawImage).toHaveBeenCalled()

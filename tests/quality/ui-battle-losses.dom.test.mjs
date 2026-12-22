@@ -10,6 +10,7 @@ import {
 } from '../../web/ui/battle-losses.mjs'
 import { setBattleLossEstimates } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -17,7 +18,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   localeSession.language = defaultLanguage
   localStorage.clear()
-  window.dispatchEvent(new Event('goonk-battle-loss-preference'))
+  signalWindow('goonk-battle-loss-preference')
 })
 
 function sampleBattleState(overrides = {}) {
@@ -166,7 +167,7 @@ it('computes spell unit estimates and respects storage preference updates', () =
   expect(enemyLossDescription(spellState)).toContain('Effet du sort estimé')
 
   setBattleLossEstimates(false)
-  window.dispatchEvent(new Event('storage'))
+  signalWindow('storage')
   expect(enemyLossEstimates(sampleBattleState())).toEqual([])
 })
 
@@ -240,16 +241,10 @@ it('paints enemy and spell losses onto rotated, cached and headless canvases', (
 
   const ctx = createMockLossCtx(canvas)
 
-  expect(
-    paintEnemyLosses(
-      ctx,
-      { mode: 'map' },
-      { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 },
-    ),
-  ).toEqual([])
+  const layout = { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 }
+  expect(paintEnemyLosses(ctx, { mode: 'map' }, layout)).toEqual([])
 
   const state = sampleBattleState()
-  const layout = { x: 0, y: 0, dx: 0, dy: 0, w: 400, h: 300, scale: 1 }
   const placedOne = paintEnemyLosses(ctx, state, layout)
   const placedTwo = paintEnemyLosses(ctx, state, layout)
   expect(placedOne).toHaveLength(2)
@@ -310,10 +305,11 @@ it('estimates nothing without units and falls back on unreadable spacing tokens'
   ).toEqual([])
   const canvas = document.createElement('canvas')
   canvas.style.setProperty('--ui-space-2', 'auto')
-  document.body.append(canvas)
   const ctx = createMockLossCtx(canvas)
-  const state = sampleBattleState()
+  document.body.append(canvas)
   const layout = { dx: 0, dy: 0, x: 0, y: 0, w: 800, h: 600, scale: 1 }
-  expect(paintEnemyLosses(ctx, state, layout).length).toBeGreaterThan(0)
+  expect(
+    paintEnemyLosses(ctx, sampleBattleState(), layout).length,
+  ).toBeGreaterThan(0)
   canvas.remove()
 })

@@ -1,5 +1,7 @@
+import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
 import {
   canvasContext,
   hallDouble,
@@ -78,6 +80,10 @@ const mount = (reduced = false) => {
   doubles.hall = hallDouble()
   return mountPresentation(createCreaturePresentation, reduced)
 }
+const creaturePicture = (view) =>
+  within(view.panel).getByLabelText(/^Animated Pikeman/u, {
+    selector: 'canvas',
+  })
 const preview = { x: 10, y: 20, w: 30, h: 40 }
 
 it('skips hidden panels and documents, and crops the live preview', () => {
@@ -89,10 +95,7 @@ it('skips hidden panels and documents, and crops the live preview', () => {
     creatureUnit: pikeman,
     previewUnits: [{ ...pikeman, preview }],
   })
-  const canvas = placed(
-    view.panel.querySelector('[data-preview-creature]'),
-    rect(0, 80, 0, 60),
-  )
+  const canvas = placed(creaturePicture(view), rect(0, 80, 0, 60))
   const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
   expect(view.presentation.paint(source)).toBe(true)
   expect(context.drawImage).not.toHaveBeenCalled()
@@ -133,10 +136,7 @@ it('paints atlas previews once per version', () => {
     creatureUnit: pikeman,
     previewUnits: [atlasUnit],
   })
-  placed(
-    view.panel.querySelector('[data-preview-creature]'),
-    rect(0, 80, 0, 60),
-  )
+  placed(creaturePicture(view), rect(0, 80, 0, 60))
   view.presentation.paint(source)
   expect(context.drawImage).not.toHaveBeenCalled()
   window.goonkCreaturePreviewRects = new Map([
@@ -165,10 +165,7 @@ it('paints atlas previews once per version', () => {
     creatureUnit: pikeman,
     previewUnits: [{ ...atlasUnit, previewKey: undefined }],
   })
-  placed(
-    view.panel.querySelector('[data-preview-creature]'),
-    rect(0, 80, 0, 60),
-  )
+  placed(creaturePicture(view), rect(0, 80, 0, 60))
   view.presentation.paint(source)
   expect(context.drawImage).toHaveBeenLastCalledWith(
     window.goonkCreaturePreviewAtlas,
@@ -193,10 +190,7 @@ it('falls back to HD portraits and the portrait atlas', () => {
     creatureUnit: pikeman,
     previewUnits: [pikeman],
   })
-  const canvas = placed(
-    view.panel.querySelector('[data-preview-creature]'),
-    rect(0, 20, 0, 10),
-  )
+  const canvas = placed(creaturePicture(view), rect(0, 20, 0, 10))
   view.presentation.paint(source)
   expect(doubles.paintHD).toHaveBeenCalledWith(context, portrait, 30, 60)
   doubles.portraits.clear()
@@ -285,10 +279,10 @@ it('paints the fort icons inside the gallery until every portrait is ready', () 
   window.goonkPortraitVersion = 7
   view.presentation.paint(source)
   expect(doubles.paintHD).toHaveBeenCalledTimes(4)
-  view.panel.dispatchEvent(new Event('scroll'))
+  signalElement(view.panel, 'scroll')
   view.presentation.paint(source)
-  window.dispatchEvent(new Event('resize'))
-  view.panel.dispatchEvent(new Event('pointerup'))
+  signalWindow('resize')
+  signalElement(view.panel, 'pointerup')
   view.presentation.paint(source)
   expect(doubles.paintHD).toHaveBeenCalledTimes(4)
   expect(icons.stage.width).toBe(60)

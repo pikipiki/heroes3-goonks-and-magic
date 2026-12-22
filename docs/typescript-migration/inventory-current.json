@@ -638,6 +638,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/game-menu-player-fixtures.mjs": {
+    "evidence": "tests/quality/game-menu-settings.dom.test.mjs:8 (import); tests/quality/game-menu-transitions.dom.test.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/game-menu-session.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -857,6 +862,11 @@
   "tests/quality/hero-exchange-locales.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-exchange-player-fixtures.mjs": {
+    "evidence": "tests/quality/hero-exchange-advice.dom.test.mjs:4 (import); tests/quality/hero-exchange-closed-content.dom.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/hero-exchange-portrait-frame.dom.test.mjs": {
@@ -1530,6 +1540,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/native-contract-signals.mjs": {
+    "evidence": "tests/quality/online-login-submission.dom.test.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/native-dialog.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1697,6 +1712,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/online-login-submission.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/pack-engine-tool.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
     "owner": "quality",
@@ -1745,6 +1765,11 @@
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/rank-slider-fixtures.mjs": {
+    "evidence": "tests/quality/creature-rank-preview-controls.dom.test.mjs:5 (import); tests/quality/creature-rank-preview.dom.test.mjs:13 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/react-hidden-and-identifier-edges.test.mjs": {

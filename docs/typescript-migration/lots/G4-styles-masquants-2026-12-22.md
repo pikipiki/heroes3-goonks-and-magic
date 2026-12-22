@@ -250,3 +250,9 @@ La publication 51169647291 a cinq contrôles verts sur six. L’essai de la tave
 `gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite et les paquets des navigateurs sont partagés. Un vrai écart de couleur fait toujours échouer la comparaison. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md). Pages partage maintenant ces paquets et la même règle de réutilisation des captures ; la capture instable de `commander-tree` est corrigée. La qualification capture tous les écrans et refuse un paquet altéré. Une contre-épreuve sur GitHub le confirme pour le paquet. L’essai complet de Pages donne les mêmes résultats que `main` : « tavern army details » et « town army transfer » (WebKit) échouaient des deux côtés ; `main` les a corrigés depuis (`45b1ef05`).
 
 Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-income`, `lobby-visual`, `wog-options-stability`) sont rattachés à leurs preuves natives. Une réécriture de parcours lié à une preuve ERA doit relancer les tests de liaison.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).

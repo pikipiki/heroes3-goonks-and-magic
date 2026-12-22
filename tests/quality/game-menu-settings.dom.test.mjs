@@ -1,29 +1,49 @@
+import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
+import {
+  gameMenuDialog,
+  menuPlayer,
+  openMenuPage,
+} from './game-menu-player-fixtures.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 
-function changeControl(dialog, attribute, value) {
-  const control = dialog.querySelector(`[${attribute}]`)
-  if (typeof value === 'boolean') control.checked = value
-  else control.value = value
-  control.dispatchEvent(new Event('change', { bubbles: true }))
-}
+const settingsName = /^(?:Réglages|Settings)$/u
+const openSettings = () => openMenuPage(settingsName)
+const choice = (name) => screen.getByRole('checkbox', { name })
+const toggle = (name) => menuPlayer.user.click(choice(name))
+const choose = async (field, option) =>
+  chooseOption(await materialField(field), option)
+const saveAction = () => menuPlayer.findButton(/^(?:Save|Sauvegarder)$/u)
+const soundSwitch = () =>
+  screen.getByRole('switch', { name: /^(?:Son|Sound)$/u })
+const speedName = 'Vitesse de marche des héros'
+const hideEnemyName = /ennemi/u
+const statusTexts = () =>
+  gameMenuDialog()
+    .getAllByRole('status')
+    .map((status) => status.textContent)
+const expectStatus = (message) =>
+  expect(statusTexts()).toContainEqual(expect.stringContaining(message))
 
 it('preserves application preferences and translates the save action when language changes', async () => {
   const menu = await mountGameMenu({ language: 'en' })
   menu.sendState({ mode: 'map', day: 1, autosaveAllowed: true })
-  menu.toggle().click()
-  menu.action('settings').click()
+  await openSettings()
   const dialog = menu.dialog()
   expect(dialog.dataset.page).toBe('settings')
-  expect(dialog.querySelector('header [data-menu="back"]')).toBeNull()
-  expect(dialog.querySelectorAll('[data-menu="back"]')).toHaveLength(1)
+  const header = within(gameMenuDialog().getByRole('banner'))
+  expect(header.queryByRole('button', { name: 'Back' })).toBeNull()
+  expect(
+    gameMenuDialog().getAllByRole('button', { name: 'Back' }),
+  ).toHaveLength(1)
 
-  changeControl(dialog, 'data-map-one-click', false)
-  changeControl(dialog, 'data-battle-one-click', true)
-  changeControl(dialog, 'data-spell-one-click', true)
-  changeControl(dialog, 'data-battle-loss-estimates', false)
-  changeControl(dialog, 'data-default-battle-view', 'vertical')
-  changeControl(dialog, 'data-language', 'fr')
+  await toggle('One-click movement')
+  await toggle('One-click troop movement')
+  await toggle('One-click spell selection')
+  await toggle('Casualty and healing estimates')
+  await choose('Battlefield', 'Vertical view')
+  await choose('Language', 'French')
   expect(localStorage.getItem('heroes-goonk.map-two-clicks')).toBe('true')
   expect(localStorage.getItem('heroes-goonk.battle-one-click')).toBe('true')
   expect(localStorage.getItem('heroes-goonk.spell-one-click')).toBe('true')
@@ -33,63 +53,54 @@ it('preserves application preferences and translates the save action when langua
   expect(localStorage.getItem('heroes-goonk.default-battle-view')).toBe(
     'vertical',
   )
-  expect(menu.action('save')).toBeNull()
-  dialog.querySelector('footer [data-menu="back"]').click()
-  expect(menu.action('save').textContent).toBe('Sauvegarder')
-  menu.action('settings').click()
-  expect(dialog.querySelector('[data-map-one-click]').checked).toBe(false)
-  expect(dialog.querySelector('[data-default-battle-view]').value).toBe(
-    'vertical',
+  expect(saveAction()).toBeNull()
+  await menuPlayer.press('Retour')
+  expect(saveAction().textContent).toBe('Sauvegarder')
+  await menuPlayer.press('Réglages')
+  expect(choice('Déplacement en un clic').checked).toBe(false)
+  expect((await materialField('Champ de bataille')).textContent).toBe(
+    'Vue verticale',
   )
-  expect(dialog.querySelector('[data-language]').value).toBe('fr')
-  changeControl(dialog, 'data-language', 'en')
-  expect(menu.action('save')).toBeNull()
-  menu.action('back').click()
-  expect(menu.action('save').textContent).toBe('Save')
+  expect((await materialField('Langue')).textContent).toBe('Français')
+  await choose('Langue', 'English')
+  expect(saveAction()).toBeNull()
+  await menuPlayer.press('Back')
+  expect(saveAction().textContent).toBe('Save')
 })
 
 it('waits for movement settings and sends the selected preferences to the engine', async () => {
   const menu = await mountGameMenu({ language: 'fr' })
-  menu.toggle().click()
-  menu.action('settings').click()
+  await openSettings()
   const dialog = menu.dialog()
-  expect(dialog.querySelector('[data-map-speed]').disabled).toBe(true)
-  expect(dialog.querySelector('.map-settings-health').textContent).toContain(
-    'Chargement',
-  )
+  expect(choice(hideEnemyName).disabled).toBe(true)
+  expectStatus('Chargement')
   menu.sendState({
     mode: 'map',
     mapSettings: { moveTime: 150, enemyMoveTime: 150 },
   })
-  expect(dialog.querySelector('[data-map-speed]').disabled).toBe(false)
-  dialog.querySelector('[data-map-speed]').focus()
-  const focusedSpeed = dialog.querySelector('[data-map-speed]')
+  expect(choice(hideEnemyName).disabled).toBe(false)
+  const nativeSpeed = screen
+    .getAllByLabelText(speedName)
+    .find((field) => field instanceof HTMLSelectElement)
+  nativeSpeed.focus()
   menu.sendState({
     mode: 'map',
     mapSettings: { moveTime: 50, enemyMoveTime: 50 },
   })
-  expect(focusedSpeed.value).toBe('150')
-  focusedSpeed.blur()
-  changeControl(dialog, 'data-map-speed', '0')
+  expect(nativeSpeed.value).toBe('150')
+  nativeSpeed.blur()
+  await choose(speedName, 'Instantanée')
   expect(menu.command).toHaveBeenLastCalledWith(46, 0, 0, 0, 0, 0)
-  expect(dialog.querySelector('#enemy-movement-help').textContent).toContain(
-    'instantanée',
-  )
-  expect(dialog.querySelector('.map-settings-health').textContent).toContain(
-    'Application',
-  )
-  changeControl(dialog, 'data-hide-enemy', true)
+  expect(dialog.textContent).toContain('instantanée')
+  expectStatus('Application')
+  await toggle(hideEnemyName)
   expect(menu.command).toHaveBeenLastCalledWith(46, 0, 1, 0, 0, 0)
-  expect(dialog.querySelector('#enemy-movement-help').textContent).toContain(
-    'sans animation',
-  )
+  expect(dialog.textContent).toContain('sans animation')
   menu.sendState({
     mode: 'map',
     mapSettings: { moveTime: 0, enemyMoveTime: -1 },
   })
-  expect(dialog.querySelector('.map-settings-health').textContent).toContain(
-    'conservés',
-  )
+  expectStatus('conservés')
   expect(JSON.parse(localStorage.getItem('heroes-goonk.map-settings'))).toEqual(
     {
       moveTime: 0,
@@ -104,17 +115,14 @@ it('applies movement settings for the session when browser storage is unavailabl
     mode: 'map',
     mapSettings: { moveTime: 150, enemyMoveTime: 150 },
   })
-  menu.toggle().click()
-  menu.action('settings').click()
+  await openSettings()
   vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
     throw new DOMException('Storage is full', 'QuotaExceededError')
   })
   const dialog = menu.dialog()
-  changeControl(dialog, 'data-hide-enemy', true)
+  await toggle(hideEnemyName)
   expect(menu.command).toHaveBeenLastCalledWith(46, 150, 1, 0, 0, 0)
-  expect(dialog.querySelector('.game-menu-status').textContent).toBe(
-    'Réglages appliqués pour cette session.',
-  )
+  expectStatus('Réglages appliqués pour cette session.')
   expect(localStorage.getItem('heroes-goonk.map-settings')).toBeNull()
 })
 
@@ -125,9 +133,8 @@ it('applies saved mute on initialization and waits for acknowledgement before re
     language: 'fr',
     engine: { SDL2: { audioContext } },
   })
-  menu.toggle().click()
-  menu.action('settings').click()
-  const sound = menu.action('sound')
+  await openSettings()
+  const sound = soundSwitch()
   expect(sound.disabled).toBe(true)
   menu.sendState({ mode: 'map', audioMuted: false })
   expect(menu.command).toHaveBeenLastCalledWith(28, 1, 0, 0, 0, 0)
@@ -137,10 +144,12 @@ it('applies saved mute on initialization and waits for acknowledgement before re
 
   menu.sendState({ mode: 'map', audioMuted: true })
   expect(sound.getAttribute('aria-checked')).toBe('false')
-  sound.click()
-  expect(menu.command).toHaveBeenLastCalledWith(28, 0, 0, 0, 0, 0)
+  await menuPlayer.user.click(sound)
   await vi.waitFor(() =>
-    expect(menu.command).toHaveBeenLastCalledWith(28, 0, 1, 0, 0, 0),
+    expect(menu.command.mock.calls.slice(-2)).toEqual([
+      [28, 0, 0, 0, 0, 0],
+      [28, 0, 1, 0, 0, 0],
+    ]),
   )
   expect(sound.disabled).toBe(true)
   menu.sendState({ mode: 'map', audioMuted: false })
@@ -155,20 +164,13 @@ it('reports when the browser audio context cannot be recovered', async () => {
     engine: { SDL2: { audioContext: { state: 'closed' } } },
   })
   menu.sendState({ mode: 'map', audioMuted: false })
-  menu.toggle().click()
-  menu.action('settings').click()
+  await openSettings()
   const dialog = menu.dialog()
-  expect(dialog.querySelector('.audio-health').textContent).toContain(
-    'indisponible',
-  )
-  menu.action('sound').click()
+  expectStatus('indisponible')
+  await menuPlayer.user.click(soundSwitch())
   menu.sendState({ mode: 'map', audioMuted: true })
-  menu.action('sound').click()
-  await vi.waitFor(() =>
-    expect(dialog.querySelector('.game-menu-status').textContent).toContain(
-      'relancer',
-    ),
-  )
+  await menuPlayer.user.click(soundSwitch())
+  await vi.waitFor(() => expectStatus('relancer'))
   expect(menu.command.mock.calls).toEqual([
     [28, 1, 0, 0, 0, 0],
     [28, 0, 0, 0, 0, 0],
@@ -185,10 +187,8 @@ it('distinguishes paused audio from a running game with zero volume', async () =
     engine: { SDL2: { audioContext } },
   })
   menu.sendState({ mode: 'map', audioMuted: false })
-  menu.toggle().click()
-  menu.action('settings').click()
-  const health = menu.dialog().querySelector('.audio-health')
-  expect(health.textContent).toContain('Audio en pause')
+  await openSettings()
+  expectStatus('Audio en pause')
   audioContext.state = 'running'
   menu.sendState({
     mode: 'map',
@@ -196,20 +196,19 @@ it('distinguishes paused audio from a running game with zero volume', async () =
     soundVolume: 0,
     musicVolume: 0,
   })
-  expect(health.textContent).toContain('Volume du jeu à zéro')
+  expectStatus('Volume du jeu à zéro')
 })
 
 it('keeps the mute request usable when the browser cannot persist the preference', async () => {
   const menu = await mountGameMenu()
   menu.sendState({ mode: 'map', audioMuted: false })
-  menu.toggle().click()
-  menu.action('settings').click()
+  await openSettings()
   vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
     throw new DOMException('Storage is full', 'QuotaExceededError')
   })
-  menu.action('sound').click()
+  await menuPlayer.user.click(soundSwitch())
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(28, 1, 0, 0, 0, 0)
   menu.sendState({ mode: 'map', audioMuted: true })
-  expect(menu.action('sound').getAttribute('aria-checked')).toBe('false')
+  expect(soundSwitch().getAttribute('aria-checked')).toBe('false')
   expect(localStorage.getItem('heroes-goonk.audio-muted')).toBeNull()
 })

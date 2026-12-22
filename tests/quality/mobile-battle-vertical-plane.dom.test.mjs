@@ -1,38 +1,39 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { verticalBattleGeometry } from '../../web/battle-vertical.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { battleHex } from '../../web/mobile-layout.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { interruptPointer } from './browser-signal-fixtures.mjs'
+import { landPen } from './native-contract-signals.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+  controlPointerCapture,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 let environment
-
-afterEach(() => {
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
-
-function sendProjectedPointer(scene, type, point, pointerId = 1) {
-  const pointer = new MouseEvent(type, {
-    bubbles: true,
-    clientX: point.x,
-    clientY: point.y + 48,
-  })
-  Object.defineProperty(pointer, 'pointerId', { value: pointerId })
-  scene.dispatchEvent(pointer)
+const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }
+const enemy = {
+  stackId: 2,
+  id: 2,
+  name: 'Goblin',
+  count: 1,
+  enemy: true,
+  canMeleeAt: true,
+  x: 420,
+  y: 260,
 }
 
-function tapProjectedCell(scene, point) {
-  sendProjectedPointer(scene, 'pointerdown', point)
-  sendProjectedPointer(scene, 'pointerup', point)
+afterEach(() => closeGame(environment))
+
+async function touch(hand, step, point) {
+  await hand[step](point.x, point.y + 48)
+}
+
+async function tapProjectedCell(hand, point) {
+  await touch(hand, 'press', point)
+  await touch(hand, 'release', point)
 }
 
 function deliverNativePlanes(units) {
@@ -63,31 +64,44 @@ function deliverNativePlanes(units) {
   return ground
 }
 
-function expectGesturesToLeaveBattleUntouched(
+async function expectGesturesToLeaveBattleUntouched(
   scene,
+  hand,
   enemyPoint,
   movePoint,
   pointer,
   command,
 ) {
   const dragStart = { x: enemyPoint.x - 25, y: enemyPoint.y }
-  sendProjectedPointer(scene, 'pointerdown', dragStart)
-  sendProjectedPointer(scene, 'pointermove', enemyPoint)
-  sendProjectedPointer(scene, 'pointerup', enemyPoint)
+  await touch(hand, 'press', dragStart)
+  await touch(hand, 'move', enemyPoint)
+  await touch(hand, 'release', enemyPoint)
   expect(pointer).not.toHaveBeenCalled()
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
 
-  sendProjectedPointer(scene, 'pointerdown', dragStart)
-  sendProjectedPointer(scene, 'pointerdown', movePoint, 2)
-  sendProjectedPointer(scene, 'pointercancel', movePoint, 2)
-  sendProjectedPointer(scene, 'pointermove', enemyPoint)
-  sendProjectedPointer(scene, 'pointerup', enemyPoint)
+  await touch(hand, 'press', dragStart)
+  const pointerId = 99
+  landPen(scene, {
+    clientX: movePoint.x,
+    clientY: movePoint.y + 48,
+    pointerId,
+  })
+  interruptPointer(scene, pointerId)
+  await touch(hand, 'move', enemyPoint)
+  await touch(hand, 'release', enemyPoint)
+  expect(pointer).not.toHaveBeenCalled()
+  expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
+
+  await touch(hand, 'press', enemyPoint)
+  hand.cancel()
+  await touch(hand, 'release', enemyPoint)
   expect(pointer).not.toHaveBeenCalled()
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
 }
 
-function expectCollapsedBattleToIgnoreTouch(
+async function expectCollapsedBattleToIgnoreTouch(
   scene,
+  hand,
   enemyPoint,
   pointer,
   command,
@@ -96,7 +110,7 @@ function expectCollapsedBattleToIgnoreTouch(
   const canvas = scene.getContext('2d')
   const drawn = canvas.drawImage.mock.calls.length
   setElementSize(scene, 0, height, 48, 0)
-  tapProjectedCell(scene, enemyPoint)
+  await tapProjectedCell(hand, enemyPoint)
   expect(canvas.drawImage).toHaveBeenCalledTimes(drawn)
   expect(pointer).not.toHaveBeenCalled()
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
@@ -104,29 +118,18 @@ function expectCollapsedBattleToIgnoreTouch(
 }
 
 it('waits for the native battle planes before accepting targets on the vertical field', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
-  const scene = root.querySelector('#mobile-scene')
+  const { env, root, scene, player } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
+  const hand = touchGestures(player.user, scene)
   const canvas = scene.getContext('2d')
   const width = 390
   const height = 620
   setElementSize(root, width, 844)
   setElementSize(scene, width, height, 48, 0)
-  scene.setPointerCapture = vi.fn()
+  controlPointerCapture(scene, true)
 
-  const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }
-  const enemy = {
-    stackId: 2,
-    id: 2,
-    name: 'Goblin',
-    count: 1,
-    enemy: true,
-    canMeleeAt: true,
-    x: 420,
-    y: 260,
-  }
   const moveCell = {
     ...battleHex({ x: 250, y: 340 }),
     hex: 12,
@@ -146,12 +149,11 @@ it('waits for the native battle planes before accepting targets on the vertical 
     },
     environment,
   )
-  const viewButton = root.querySelector('.battle-view')
   const command = environment.runtime._vcmiMobileCommand
   const pointer = environment.runtime._vcmiMobilePointer
   command.mockClear()
   canvas.fillRect.mockClear()
-  viewButton.click()
+  await player.press('Changer la vue du combat')
   expect(command).toHaveBeenLastCalledWith(95, 1, 0)
   expect(root.dataset.verticalBattle).toBe('true')
 
@@ -160,7 +162,7 @@ it('waits for the native battle planes before accepting targets on the vertical 
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
   expect(canvas.fillRect).toHaveBeenCalledWith(0, 0, width, height)
-  tapProjectedCell(scene, enemyPoint)
+  await tapProjectedCell(hand, enemyPoint)
   expect(pointer).not.toHaveBeenCalled()
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([])
 
@@ -169,20 +171,27 @@ it('waits for the native battle planes before accepting targets on the vertical 
   environment.runFrame(520)
   expect(canvas.drawImage).toHaveBeenCalledWith(ground, 0, 0, 800, 600)
   expect(screen.queryByLabelText(/ensemble de la carte|overview/iu)).toBeNull()
-  expectGesturesToLeaveBattleUntouched(
+  await expectGesturesToLeaveBattleUntouched(
     scene,
+    hand,
     enemyPoint,
     project(moveCell),
     pointer,
     command,
   )
 
-  expectCollapsedBattleToIgnoreTouch(scene, enemyPoint, pointer, command)
+  await expectCollapsedBattleToIgnoreTouch(
+    scene,
+    hand,
+    enemyPoint,
+    pointer,
+    command,
+  )
   environment.runFrame(540)
 
-  tapProjectedCell(scene, project(moveCell))
+  await tapProjectedCell(hand, project(moveCell))
   expect(pointer).toHaveBeenLastCalledWith(moveCell.x, moveCell.y, 0)
-  tapProjectedCell(scene, enemyPoint)
+  await tapProjectedCell(hand, enemyPoint)
   expect(command.mock.calls.filter(([category]) => category === 14)).toEqual([
     [14, 4, enemyCell.hex, 0, 0, 0],
   ])

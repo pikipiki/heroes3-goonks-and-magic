@@ -1,5 +1,7 @@
+import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { signalKey } from './browser-signal-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   createMaterialField,
@@ -17,7 +19,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it('relays one native change per checkbox activation and accepts engine updates', () => {
+it('relays one native change per checkbox activation and accepts engine updates', async () => {
   const field = createMaterialField({ type: 'checkbox', checked: false })
   document.body.append(field.element)
   const values = []
@@ -25,7 +27,8 @@ it('relays one native change per checkbox activation and accepts engine updates'
     values.push(event.target.checked)
   })
 
-  act(() => field.input.click())
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('checkbox'))
   expect(field.input.checked).toBe(true)
   expect(values).toEqual([true])
   act(() => {
@@ -35,12 +38,8 @@ it('relays one native change per checkbox activation and accepts engine updates'
   })
   expect(field.input.checked).toBe(false)
   expect(field.input.disabled).toBe(true)
-  expect(
-    field.element
-      .querySelector('.MuiCheckbox-root')
-      .classList.contains('Mui-disabled'),
-  ).toBe(true)
-  field.input.click()
+  await waitFor(() => expect(screen.getByRole('checkbox').disabled).toBe(true))
+  await user.click(screen.getByRole('checkbox'))
   expect(values).toEqual([true])
 })
 
@@ -51,32 +50,23 @@ it('reports a new slider value through both native bridge events', () => {
     host,
     '<input type="range" min="0" max="10" value="4" aria-label="Volume">',
   )
-  const slider = host.querySelector('input')
+  const slider = screen.getByRole('slider', { name: 'Volume' })
   const changes = []
-  const browserInput = new Event('input', { bubbles: true })
   for (const name of ['input', 'change']) {
     host.addEventListener(name, (event) => {
-      if (event !== browserInput) {
-        changes.push([event.type, event.target.value])
-      }
+      changes.push([event.type, event.target.value])
     })
   }
-  const value = Object.getOwnPropertyDescriptor(
-    HTMLInputElement.prototype,
-    'value',
-  )
-  act(() => {
-    value.set.call(slider, '7')
-    slider.dispatchEvent(browserInput)
-  })
-  expect(slider.value).toBe('7')
+  slider.focus()
+  signalKey(slider, 'ArrowRight')
+  expect(slider.value).toBe('5')
   expect(changes).toEqual([
-    ['input', '7'],
-    ['change', '7'],
+    ['input', '5'],
+    ['change', '5'],
   ])
 })
 
-it('passes the chosen option from the real MUI list to the native select adapter', () => {
+it('passes the chosen option from the real MUI list to the native select adapter', async () => {
   const host = document.createElement('div')
   document.body.append(host)
   const onChange = vi.fn()
@@ -91,21 +81,18 @@ it('passes the chosen option from the real MUI list to the native select adapter
     direction: 'down',
     onChange,
   })
-  const trigger = host.querySelector('[role="combobox"]')
+  const user = userEvent.setup()
+  const trigger = within(host).getByRole('combobox', { name: 'Faction' })
   vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(
     new DOMRect(10, 10, 180, 36),
   )
-  act(() =>
-    trigger.dispatchEvent(
-      new MouseEvent('mousedown', { button: 0, bubbles: true }),
-    ),
-  )
-  const list = document.querySelector('[role="listbox"]')
+  trigger.focus()
+  await user.keyboard('{Enter}')
+  const list = screen.getByRole('listbox')
   expect(
     list.closest('[data-ui-select-direction]').dataset.uiSelectDirection,
   ).toBe('down')
-  const tower = list.querySelector('[data-value="tower"]')
-  act(() => tower.click())
+  screen.getByRole('option', { name: 'Tower' }).click()
   expect(onChange).toHaveBeenCalledExactlyOnceWith('tower')
 })
 
@@ -126,31 +113,27 @@ it.each([
       host,
       `<button data-exchange-slot="0" ${attributes}>Pikemen</button><p id="instructions">Select a troop to transfer</p>`,
     )
-    const slot = host.querySelector('button')
+    const slot = screen.getByRole('button', { name: description })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     const selectTroop = vi.fn()
     slot.addEventListener('click', selectTroop)
 
     try {
       expect(slot.textContent).toBe('Pikemen')
       expect(slot.getAttribute('data-mui-component')).toBe('Button')
-      act(() => slot.focus())
-      act(() =>
-        slot.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })),
-      )
+      await user.tab()
+      expect(document.activeElement).toBe(slot)
+      await user.hover(slot)
       await act(() => vi.advanceTimersByTimeAsync(200))
-      const tip = document.querySelector('[role="tooltip"]')
+      const tip = screen.queryByRole('tooltip')
       expect(tip?.textContent).toBe(description)
       expect(slot.getAttribute('aria-describedby')).toBe(describedBy)
       expect(document.activeElement).toBe(slot)
-      act(() =>
-        slot.dispatchEvent(
-          new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }),
-        ),
-      )
+      await user.keyboard('{Escape}')
       await act(() => vi.advanceTimersByTimeAsync(300))
-      expect(document.querySelector('[role="tooltip"]')).toBeNull()
+      expect(screen.queryByRole('tooltip')).toBeNull()
       expect(document.activeElement).toBe(slot)
-      act(() => slot.click())
+      await user.click(slot)
       expect(selectTroop).toHaveBeenCalledOnce()
     } finally {
       disposeMaterialRoot(host)
@@ -159,14 +142,15 @@ it.each([
   },
 )
 
-it('keeps the original native listener after a stable button style and state update', () => {
+it('keeps the original native listener after a stable button style and state update', async () => {
   const host = document.createElement('div')
   document.body.append(host)
   renderMarkup(
     host,
     '<button type="button" class="previous" disabled>Choose</button>',
   )
-  const button = host.querySelector('button')
+  const user = userEvent.setup()
+  const button = screen.getByRole('button', { name: 'Choose' })
   const onChoice = vi.fn()
   button.addEventListener('click', onChoice)
   button.className = 'previous town-shortcut town-shortcut'
@@ -174,18 +158,18 @@ it('keeps the original native listener after a stable button style and state upd
     [...button.classList].filter((name) => name === 'town-shortcut'),
   ).toEqual(['town-shortcut'])
   expect(button.disabled).toBe(true)
-  button.click()
+  await user.click(button)
   expect(onChoice).not.toHaveBeenCalled()
 
   renderMarkup(host, '<button type="button" class="updated">Choose</button>', {
     stable: true,
   })
-  expect(host.querySelector('button')).toBe(button)
+  expect(screen.getByRole('button', { name: 'Choose' })).toBe(button)
   expect(button.classList.contains('previous')).toBe(false)
   expect(button.classList.contains('updated')).toBe(true)
   expect(button.classList.contains('town-shortcut')).toBe(true)
   expect(button.disabled).toBe(false)
-  button.click()
+  await user.click(button)
   expect(onChoice).toHaveBeenCalledTimes(1)
 })
 
@@ -237,6 +221,9 @@ it('releases closed modal portals and keeps the original native control and list
   const trigger = document.createElement('button')
   const nativeRoot = document.createElement('section')
   const nativeButton = document.createElement('button')
+  nativeButton.textContent = 'Dismiss troop'
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  const dialogs = () => within(home).queryAllByRole('dialog')
   const onNativeClick = vi.fn()
   nativeButton.addEventListener('click', onNativeClick)
   nativeRoot.append(nativeButton)
@@ -251,23 +238,27 @@ it('releases closed modal portals and keeps the original native control and list
     for (let cycle = 1; cycle <= 3; cycle += 1) {
       trigger.focus()
       boundary.setOpen(true)
-      expect(home.querySelectorAll('.MuiModal-root')).toHaveLength(1)
+      expect(dialogs()).toHaveLength(1)
+      expect(dialogs()[0].getAttribute('aria-label')).toBe('Troop details')
       expect(
         nativeRoot.parentElement.hasAttribute('data-ui-dialog-paper-host'),
       ).toBe(true)
-      nativeButton.click()
+      await user.click(
+        within(dialogs()[0]).getByRole('button', { name: 'Dismiss troop' }),
+      )
       expect(onNativeClick).toHaveBeenCalledTimes(cycle)
 
       boundary.setOpen(false)
       await act(() => vi.advanceTimersByTimeAsync(100))
-      expect(home.querySelector('.MuiModal-root')).toBeNull()
+      expect(dialogs()).toHaveLength(0)
+      expect(screen.queryByRole('presentation')).toBeNull()
       expect(nativeRoot.parentElement).toBe(home)
-      expect(nativeRoot.querySelector('button')).toBe(nativeButton)
+      expect(within(nativeRoot).getByRole('button')).toBe(nativeButton)
       expect(document.activeElement).toBe(trigger)
     }
   } finally {
     boundary.dispose()
     vi.useRealTimers()
   }
-  expect(home.querySelector('[data-ui-dialog-boundary]')).toBeNull()
+  expect([...home.children]).toEqual([trigger, nativeRoot])
 })
