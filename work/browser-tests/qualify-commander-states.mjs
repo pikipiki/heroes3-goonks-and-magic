@@ -33,7 +33,7 @@ const names = {
     filter: 'Filtrer les capacités',
     all: 'Toutes les capacités',
     attack: 'Attaque',
-    back: 'Retour',
+    close: 'Fermer',
     mastery: '0/6 compétences Maître',
     improve: 'Améliorer',
   },
@@ -43,7 +43,7 @@ const names = {
     filter: 'Filter abilities',
     all: 'All abilities',
     attack: 'Attack',
-    back: 'Back',
+    close: 'Close',
     mastery: '0/6 Master skills',
     improve: 'Improve',
   },
@@ -206,9 +206,9 @@ async function observe(browser, viewport, locale, source) {
       page.getByRole('button', { name: /Arcane Guard/ }),
     ).toHaveCount(0)
     assert.deepEqual(calls, [])
-    await page
-      .getByRole('button', { name: labels.back, exact: true })
-      .press('Enter')
+    const leaveTree = page.getByRole('button', { name: labels.close, exact: true })
+    await expect(leaveTree).toBeVisible()
+    await leaveTree.press('Enter')
     await expect(filter).toHaveCount(0)
     await tree.press('Enter')
     await expect(filter).toHaveText(labels.attack)
