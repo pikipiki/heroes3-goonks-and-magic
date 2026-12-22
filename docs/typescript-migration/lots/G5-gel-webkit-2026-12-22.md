@@ -10,6 +10,8 @@ Deux formes sont visibles : la page se ferme ou plante (`Target page, context or
 
 `webkit-freeze.yml` répète les captures sur douze machines GitHub, seules ou par quatre. Au premier blocage ou plantage, il conserve les piles d’exécution, la mémoire et le journal du navigateur. Ce workflow reste sur la branche de diagnostic. Le jeu n’est pas modifié.
 
+La première série trouve un vidage mémoire de `WPEWebProcess` alors que toutes les captures de la machine ont réussi. La sonde lit maintenant ces vidages et continue jusqu’à trois incidents.
+
 ## Reste à faire
 
 Lire les piles, isoler la cause, la corriger puis vérifier par répétition. Reprendre ensuite la qualification des lots G4. P02 reste bloquée.

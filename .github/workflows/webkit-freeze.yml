@@ -60,11 +60,11 @@ jobs:
             wait "$child"; code=$?; elapsed=$(( $(date +%s) - start ))
             echo "$name exit=$code ${elapsed}s load=$(cut -d' ' -f1 /proc/loadavg)"
             rm -rf "${out:?}/$name"
-            if [ "$code" -eq 0 ]; then rm -f "$out/$name.log"; else touch "$out/failed"; dmesg 2>/dev/null | tail -20 || true; sudo dmesg | tail -20; tail -40 "$out/$name.log"; fi
+            if [ "$code" -eq 0 ] && ! grep -qiE 'crash|core dumped' "$out/$name.log"; then rm -f "$out/$name.log"; else touch "$out/$name.failed"; sudo dmesg | tail -20; tail -40 "$out/$name.log"; fi
           }
           STALL=$(( PARALLEL == 1 ? 40 : 90 ))
           end=$(( $(date +%s) + 2400 )); n=0
-          while [ "$(date +%s)" -lt "$end" ] && [ "$(ls "$out"/*.log 2>/dev/null | wc -l)" -lt 4 ]; do
+          while [ "$(date +%s)" -lt "$end" ] && [ "$(ls "$out"/*.failed "$out"/cores/* 2>/dev/null | wc -l)" -lt 3 ]; do
             for size in 430 568 844 820 1180; do for language in fr en; do for kind in battle construction; do
               format=phone; [ "$size" -ge 820 ] && [ "$size" -ne 844 ] && format=tablet
               n=$((n+1)); one "$n-$kind-$size-$language" "${!kind}" "$format" "$size" "$language" &
@@ -75,12 +75,16 @@ jobs:
           echo "TOTAL $n"
           for core in "$out"/cores/*; do
             [ -f "$core" ] || continue
-            exe="$(file "$core" | sed -n "s/.*execfn: '\([^']*\)'.*/\1/p")"
-            echo "=== $core $exe"; sudo timeout 180 gdb -batch -ex 'bt 40' -ex 'info registers rip' "$exe" "$core" 2>/dev/null | grep -E '^(#|rip|Program|Core)' | tee "$out/$(basename "$core").bt.txt"
+            process="$(basename "$core" | cut -d. -f2)"
+            exe="$(find "$HOME/.cache/ms-playwright" -type f -name "$process*" | grep wpe | head -1)"
+            libraries="$(dirname "$(dirname "$exe")")/lib:$(dirname "$exe")"
+            echo "=== $core $exe $(stat -c '%s %y' "$core")"
+            sudo timeout 400 gdb -batch -iex "set solib-search-path $libraries" -ex 'set pagination off' -ex 'bt 60' -ex 'p $_siginfo' -ex 'x/6i $pc' -ex 'info registers' -ex 'thread apply all bt 12' "$exe" "$core" > "$out/$(basename "$core").bt.txt" 2>&1 || true
+            head -150 "$out/$(basename "$core").bt.txt"
           done
           sudo rm -rf "$out/cores"
           ls "$out"
-          [ ! -e "$out/failed" ] && [ ! -e "$out/stalled" ]
+          [ -z "$(ls "$out")" ]
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()
         with:
