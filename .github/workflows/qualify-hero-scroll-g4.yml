@@ -36,7 +36,8 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
           pnpm --dir tests/quality run lint
           node scripts/install-ui-hook.mjs
-          git reset --soft HEAD^1
+          git fetch origin f45adbe303284af55906638ff451933f668a0560 --no-tags --depth=1
+          git reset --soft f45adbe303284af55906638ff451933f668a0560
           git restore --staged .github/workflows/qualify-hero-scroll-g4.yml
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check

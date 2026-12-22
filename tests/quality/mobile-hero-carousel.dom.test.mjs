@@ -1,4 +1,4 @@
-import { within } from 'storybook/test'
+import { expect as expectInteraction, userEvent, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -67,7 +67,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('scrolls the hero list without selecting a hero and respects reduced motion', () => {
+it('scrolls the hero list without selecting a hero and respects reduced motion', async () => {
   sendState(sampleMapState, environment)
   const list = navigation.querySelector('.hero-movement-list')
   let contentWidth = 320
@@ -105,10 +105,14 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   expect(list.scrollBy).toHaveBeenCalledTimes(2)
   expect(command).not.toHaveBeenCalled()
 
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(within(navigation).getByRole('button', { name: 'Previous heroes' }))
+  await expectInteraction(previous).toHaveFocus()
   contentWidth = 160
   for (const notify of environment.resizeObservers) notify()
   expect(previous.isConnected).toBe(false)
   expect(next.isConnected).toBe(false)
+  await expectInteraction(within(navigation).getByRole('button', { pressed: true, name: /Catherine/ })).toHaveFocus()
 
   contentWidth = 320
   for (const notify of environment.resizeObservers) notify()
@@ -116,6 +120,10 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   expect(restored).not.toBe(previous)
   expect(restored.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
+
+  sendState({ mode: 'menu' }, environment)
+  expect(restored.isConnected).toBe(false)
+  expect(within(navigation).queryByRole('button', { name: 'Previous heroes' })).toBeNull()
 })
 
 it('accepts a hero selection only while multiple choices belong to the active player', () => {
