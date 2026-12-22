@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "path": "tests/quality/compare-hosted-library.mjs",
+    "source_sha256": "439b2486fc255eda957840c1a8ef7af7f1744ca88c4789433201824f27721603",
+    "run": 51111831319,
+    "revision": "429567e182c9f074f04cbf0f03d687bb0dbb6cb3",
+    "artifact": 17573227864,
+    "artifact_sha256": "808a48ec28b962600d13b28d73bff29abe0947526083340ba8ab6f72df1a78df"
+  },
+  {
+    "path": "tests/quality/dom-visibility.mjs",
+    "source_sha256": "7528e25f1e68030a9b30aee7ee0ca419ce0b90ba6dcd5eb94805056b24f5fb53",
+    "run": 51124891885,
+    "revision": "a31762009415512984c72c1c2f1881c3f8439b97",
+    "artifact": 17573654495,
+    "artifact_sha256": "13769872b6f4f5665669341c319e5aacbad8dc3741cd423a23264ac2da188a5b"
+  }
+]

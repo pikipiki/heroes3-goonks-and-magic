@@ -6,6 +6,7 @@ const factions=['Château','Rempart','Tour','Enfer','Nécropole','Donjon','Basti
 const resources=['Bois','Mercure','Minerai','Soufre','Cristal','Gemmes'];
 const ruinWarning=(b,all=[])=>{const buildings=(b?.ruinExtensionLosses||[]).map(x=>x.name),stocks=(b?.ruinStockLosses||[]).filter(x=>x.count>0).map(x=>`${x.count} recrues du niveau ${x.tier}`),ruins=b?.building>=10&&b.building<=13&&all.filter(x=>x.building>=10&&x.building<=13).length===1;return (ruins?'Cette démolition met la ville en ruine. ':'')+(buildings.length||stocks.length?'Les extensions '+[...buildings,...stocks].join(', ')+' seront supprimées sans récupération.':'');};
 export function createCaveBuilder({root,command}){
+ const scene=root.querySelector('.mobile-play')||root;
  const host=document.createElement('div');host.className='cave-builder';
  let resourceNames=[...resources,'Or'],data=null,nativeExtensions=[],open=false,key='',choice=null,pending=false,timer;
  let panel,boundary,body,status,confirm,timedOut=false;
@@ -36,7 +37,7 @@ export function createCaveBuilder({root,command}){
  }
  function patch(){
   if(!data?.available){host.remove();return;}
-  if(host.parentElement!==root)root.append(host);
+  const mount=open?root:scene;if(host.parentElement!==mount)mount.append(host);
   host.classList.toggle('is-open',open);
   if(!open){if(!host.querySelector('[data-builder-open]'))showLauncher();return;}
   const firstRender=!body;

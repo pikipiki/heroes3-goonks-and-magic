@@ -4,7 +4,6 @@ import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
 import { launchForCapture } from './stable-capture.mjs'
-import { createDeliveredTap } from './delivered-tap.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
@@ -20,7 +19,7 @@ const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
  const browser=await launchForCapture(engine);try{
- const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);const dependencies=await recordScreenDependencies(p);const press=desktop?target=>target.click():await createDeliveredTap(p);
+ const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);const dependencies=await recordScreenDependencies(p);const press=(target,options)=>desktop?target.click(options):target.tap(options);
  if(stableMenu){
   await p.addInitScript(()=>{
    window.addEventListener('goonk-autosave-status',event=>{
@@ -41,8 +40,8 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
   try{
    for(const selector of entry.slice(2)){
     const target=p.locator(selector);
-    if(isSupplementalScreen(entry[0]))await target.first().waitFor({state:'attached'});
-    if(await target.count()&&!await target.isVisible()){
+    await target.first().waitFor({state:'attached'});
+    if(!await target.isVisible()){
      if(selector==='button[data-mithril-open]'){
       await press(p.getByRole('navigation',{name:/^(?:Actions du jeu|Game actions)$/u}).getByRole('button',{name:/^(?:Autres actions|More actions)$/u}),{timeout:3000});
      }else if(selector.startsWith('[data-hero-tab')){
@@ -67,12 +66,10 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
       await p.locator('.hero-bag-tabs>.ui-overflow-trigger').tap();
      }
     }
-    if(await target.count()&&await target.isVisible()){
-     if(isolatedWeeklyRoster&&selector==='.mobile-calendar')await target.press('Enter');
-     else await press(target);
+    if(isolatedWeeklyRoster&&selector==='.mobile-calendar')await target.press('Enter');
+    else await press(target);
      await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
      await p.waitForTimeout(50);
-    }
    }
    if(stableMenu)await assertTownServiceScreen(p,entry[0]);
    await showTownArmyScreen(p,entry[0]);

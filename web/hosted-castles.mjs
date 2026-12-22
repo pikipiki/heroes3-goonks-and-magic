@@ -14,9 +14,8 @@ export function mountHostedCastles(root, fr, onRosterChange) {
   picker.className = 'lobby-picker';
   picker.dataset.kind = 'castle';
   picker.setAttribute('aria-labelledby', 'hosted-castle-title');
-  renderMarkup(picker,'<header><h2 id="hosted-castle-title" tabindex="-1" autofocus></h2><button type="button" data-castle-close data-native-click>✕</button></header><div class="lobby-picker-content"><div class="lobby-picker-grid" role="group" aria-labelledby="hosted-castle-title"></div></div><footer><button type="button" data-castle-close data-native-click></button></footer>');
+  renderMarkup(picker,'<header><h2 id="hosted-castle-title" tabindex="-1" autofocus></h2><button type="button" data-castle-close data-native-click>✕</button></header><div class="lobby-picker-content"><div class="lobby-picker-grid" role="group" aria-labelledby="hosted-castle-title"></div></div>');
   picker.querySelector('header button').setAttribute('aria-label', t('Close castle picker', 'Fermer le choix du château'));
-  picker.querySelector('footer button').textContent = t('← Back', '← Retour');
   root.replaceChildren(list, picker);
   useScreenComponents(picker);
   let records = [], activeSeat;

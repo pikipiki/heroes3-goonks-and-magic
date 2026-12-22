@@ -122,7 +122,7 @@ it('applies modal layouts, hero docks, exchange docks and MutationObserver refre
   const hero = document.createElement('section')
   hero.className = 'hero-equipment-page'
   hero.innerHTML =
-    '<header class="hero-card-head"><h2>Hero</h2><button data-hero-close>✕</button></header><div class="hero-primary"></div><nav class="hero-bag-tabs"><button data-hero-tab="worn" aria-pressed="true">Worn</button></nav><div class="hero-army-dock-tools"><button data-hero-army-back>Back</button><button>A</button><button>B</button></div>'
+    '<header class="hero-card-head"><h2>Hero</h2><button data-hero-close>✕</button></header><div class="hero-primary"></div><nav class="hero-bag-tabs"><button data-hero-tab="worn" aria-pressed="true">Worn</button></nav><div class="hero-army-dock-tools"><button>A</button><button>B</button></div>'
   app.append(hero)
   const handle = useScreenComponents(hero)
   handle.refresh()

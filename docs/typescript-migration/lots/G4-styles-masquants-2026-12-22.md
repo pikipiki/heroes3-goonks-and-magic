@@ -101,12 +101,66 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « Verify gameplay » : capture WebKit figée sur `phone-568-en`, gel déjà connu.
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
 
+## Publication de la version qualifiée avec la vue de combat, 22 décembre, 18 h
+
+La publication 51104927568 a échoué sur deux contrôles.
+
+- « Verify quality » : `check:dom` compare des sélecteurs entiers. Il a compté dix règles CSS raccourcies comme des masquages ajoutés. Chaque cible de ces règles existait déjà dans `d77f862b` ; le contrôle corrigé, sur `quality/g4-release-20261222`, les accepte et refuse toujours une cible nouvelle. Le contrôle publié ici reste inchangé, avec `efa790e4` pour base.
+- « Verify gameplay » : une capture WebKit figée, gel déjà connu.
+
+Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le menu et la vue de combat après rotation. Pages lit maintenant son rapport de couverture. Le titre, l’aide et les outils de scène suivent dans `quality/g4-release-20261222`.
+
+## Lot suivant envoyé en qualification, 22 décembre, 18 h 25
+
+`qualify/g4-release-20261222` : titre, aide et outils de scène démontés, contrôle `check:dom` corrigé, reprise unique du gel WebKit, comparateur `hosted-library`. Sa mesure native vient du run 51111831319, vert sur `429567e1`. L’ancien et le nouveau comparateur y passent sans reprise, chacun dix séries de 80 captures : la cause des contextes perdus n’est pas prouvée. Les comparaisons tournent par huit pour laisser des machines à la publication.
+
+## Mesure native de `dom-visibility.mjs`, 22 décembre
+
+La qualification 51121567143 s’arrête à la réconciliation : Vitest compte zéro appel à `splitTopLevel` alors que son corps s’exécute 1 008 fois. Les qualifications précédentes portaient déjà la même anomalie sur ce module, masquée par la reprise de sa mesure acceptée tant que la source ne changeait pas. Un contrat Node sans Vitest mesure la source exacte : 45/45 lignes, 60/60 instructions, 16/16 fonctions, 36/36 branches en local. La mesure GitHub part de la branche `quality/native-dom-visibility-20261222`.
+
+Mesure GitHub verte : [run 51124891885](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51124891885), quatre mesures à 100 %, rattachée dans `native-measures.json`. La qualification du lot repart sur cette base.
+
 Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
 
 ## Bâtisseur non ouvert sous WebKit, 22 décembre
 
-Conclusion précédente retirée. Le diagnostic 51126644779 ramenait l’attente de 15 à 4 secondes. Ses échecs tombaient toujours sur les écrans 0 et 3, au démarrage à froid, et le run 51130181630 les reproduit à l’identique sans aucun appui répété. Il mesure donc une lenteur de démarrage. Il ne prouve pas qu’un appui se perd et ne met pas la nouvelle version hors de cause.
+Le [diagnostic 51132891682](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51132891682) garde l’attente réelle de 15 secondes. Trois ouvertures échouent sur 1 800, au premier passage : une avec l’ancien WebKit, deux avec le récent. La page n’a reçu aucun événement et l’outil n’a signalé aucun appui répété. L’appui n’a donc pas été tenté.
 
-L’échec d’origine (run 51118599894, WebKit, `builder`, français, 568 × 280) reste à expliquer : l’appui aboutit, puis la fenêtre n’apparaît pas en 15 secondes. Sur cet écran, « Bâtisseur » recouvre « Plus ». Le diagnostic reprend avec l’attente réelle, les événements reçus et le message complet.
+La matrice sautait en silence un bouton absent ou encore invisible, puis attendait la fenêtre correspondante. Elle attend maintenant chaque bouton de son scénario. Un recensement sur tous les écrans de téléphone ne trouve aucun saut légitime. L’outil d’appui répété, inutile, est retiré. La vérification sous Linux reste à faire.
 
-`work/browser-tests/delivered-tap.mjs` répète un appui seulement si la page n’a reçu aucun `pointerdown` en trois secondes, et l’écrit dans le journal. Son utilité reste à prouver.
+La même matrice complète a révélé que le retrait de « Retour » laissait « Fiche » caché dans « Plus » dans l’armée du héros. « Fiche » prend la place libérée, avec zéro anomalie en Chromium et WebKit, en français et en anglais.
+
+## Recrutement : les deux défauts corrigés, 22 décembre, 18 h
+
+Branche `quality/recruitment-layout-20261222`, à qualifier après le lot G4.
+
+- Portrait de 640 px ou moins : le titre garde une hauteur fixe de 64 px. Un nom sur deux lignes ne déplace plus l’animation. Les captures avec un nom court sont identiques.
+- Paysage de 300 px de haut ou moins : la ligne « Total » passe sous le curseur et reste entière au-dessus des boutons. Avant, elle était coupée à 568 × 320 et 716 × 279, donc aussi dans la version en ligne. Ce changement visuel est voulu.
+
+Vérifié en français sur 12 captures Chromium et WebKit : 8 identiques, 4 modifiées, aucune anomalie. En anglais, 12 captures sans anomalie.
+
+`recruitment-view-e2e.mjs` reste en échec sur deux attentes : des colonnes de même largeur, contraires aux largeurs écrites dans la feuille de style, et le repère des recrues sur tablette 1024 × 768, absent à l’écran. La seconde reste à diagnostiquer.
+
+Le registre des sources liées aux preuves natives connaît maintenant la feuille du recrutement ; ses contrôles passent.
+
+## Un seul bouton de fermeture, 22 décembre
+
+Branche `quality/single-close-20261222`, au-dessus du recrutement. « Retour » disparaît à la source quand il faisait la même chose que la croix : choix du château et de la carte en partie hébergée, armée du héros, forge. Dans le détail d’un bâtiment, « Retour » reste, car il ramène à la liste.
+
+Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux langues, aucune anomalie. Les deux sélecteurs hébergés sont couverts par les tests DOM, sans capture dédiée. La barre d’armée garde « Scinder » et « Plus ». Le filtre `data-hero-army-back` de `web/ui/screen.mjs` ne sert plus ; ce fichier est lié à une preuve native et son nettoyage attend une nouvelle preuve.
+
+À adapter avec les anciens parcours : `mobile-services-native-e2e.mjs` et `general-review-native-e2e.mjs`, absents de la CI, cherchent encore « Retour » dans le pied de la forge.
+
+« Bâtisseur » recouvrait « Plus » en paysage et « Retour » à 320 px en portrait. Le bouton vit maintenant dans la scène de la ville, au-dessus de la barre d’actions en portrait et en bas à gauche en paysage ; sa fenêtre ouverte reste au même niveau. 24 captures fermées et 24 ouvertes, deux navigateurs et deux langues, aucune anomalie. La matrice ne capturait que la fenêtre ouverte, ce qui cachait le défaut.
+
+Le [relevé des preuves G0 à G5](G0-G5-preuves-2026-12-22.md) dit ce qui reste valable et ce qui est à refaire sur la révision commune.
+
+## Relecture des lots délégués, 22 décembre
+
+Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit les consignes. Le regard extérieur disparaît ; les contrôles automatiques de lignes et les essais dans les deux navigateurs ne changent pas. La vague 51133500154, déjà partie, termine avec l’ancien circuit. La voie de génération du dépôt privé exige encore un accord OpenAI et doit être adaptée avant la vague suivante.
+
+## Test des vues de combat réécrit, 22 décembre
+
+`combat-view-regression-e2e.mjs` suit l’écran actuel et passe trois fois de suite en Chromium et WebKit. Il cherche les commandes par rôle, sans attente fixe, et numérote les 18 commandes envoyées. Une commande ajoutée exprès le fait échouer. Le contrôle des pixels ne porte plus que sur le paysage, car la vue entière est tournée en portrait. Reste `battle-director-e2e.mjs` : DeepSeek a atteint sa limite sans rendre de code (run privé 51133500154), Claude l’écrit.
+
+Cette branche rejoue seulement le diagnostic sous Linux avec la matrice corrigée.

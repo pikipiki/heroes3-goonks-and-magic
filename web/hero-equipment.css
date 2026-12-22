@@ -544,3 +544,27 @@
 #mobile-app .hero-army-slot .creature-stats{flex:0 0 76px;height:76px;min-height:76px;grid-template-rows:repeat(2,minmax(0,1fr));margin-top:auto;padding:4px;box-sizing:border-box}
 
 }
+
+@layer screen-layouts {
+  #mobile-viewport #mobile-app .hero-army-dock-tools > .hero-army-dock__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    height: 48px;
+  }
+  #mobile-viewport #mobile-app .hero-army-dock__details > button {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    min-height: 48px;
+    margin: 0;
+    padding: 4px;
+    font: var(--ui-font-body-small);
+  }
+  @container goonk-viewport (orientation: landscape) {
+    #mobile-viewport #mobile-app .hero-army-dock-tools > .hero-army-dock__details {
+      grid-row: 2;
+      grid-column: 2;
+    }
+  }
+}

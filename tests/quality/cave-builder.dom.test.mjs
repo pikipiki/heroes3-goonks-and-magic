@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen, within } from 'storybook/test'
 import { createCaveBuilder } from '../../web/cave-builder.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
@@ -254,4 +255,24 @@ it('keeps native acknowledgement and cleanup working inside the Material dialog'
   dialog.querySelector('[data-builder-close]').click()
   expect(root.querySelector('.builder-scroll')).toBeNull()
   expect(document.activeElement).toBe(root.querySelector('[data-builder-open]'))
+})
+
+it('keeps the launcher in the town scene, away from the action dock', () => {
+  const root = document.createElement('main')
+  root.id = 'mobile-app'
+  const scene = document.createElement('div')
+  scene.className = 'mobile-play'
+  scene.setAttribute('role', 'region')
+  scene.setAttribute('aria-label', 'Ville')
+  root.append(scene)
+  document.body.append(root)
+  createCaveBuilder({ root, command: vi.fn() }).update(sampleTownState)
+
+  const launcher = () =>
+    within(screen.getByRole('region', { name: 'Ville' })).getByRole('button', {
+      name: 'Bâtisseur',
+    })
+  launcher().click()
+  screen.getByRole('button', { name: /^(Fermer|Close)/ }).click()
+  expect(launcher()).toBeTruthy()
 })
