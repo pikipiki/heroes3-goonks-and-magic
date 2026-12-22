@@ -178,3 +178,5 @@ Quatre témoins ajustés pour des captures stables ou pour le nouvel emplacement
 Les neuf témoins de G2 ajoutés ou ajustés sont verts sur GitHub. Le déclenchement propre à la branche est retiré.
 
 Les flèches de la liste des héros ne dépendent plus de l’affichage précédent. Le contrôle de G2 refuse un rejeu comparé à lui-même.
+
+Le témoin du « Bâtisseur » écarte le pointeur avant ses captures.

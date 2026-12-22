@@ -9,5 +9,5 @@ jobs:
   check:
     uses: ./.github/workflows/g2-replay.yml
     with:
-      witnesses: lists
+      witnesses: lists cave-states
       reference: candidate

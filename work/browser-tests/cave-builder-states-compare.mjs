@@ -122,6 +122,7 @@ async function sample(page, source, locale, name, example) {
       await expect(
         dialog.getByText(example.text, { exact: true }),
       ).toBeVisible()
+    await page.mouse.move(-1, -1)
     const sampleImage = await settledCapture(page)
     if (example.command) {
       await confirm.press('Enter')
