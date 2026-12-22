@@ -336,6 +336,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/check-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/check-dom-css.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
@@ -400,6 +406,17 @@
     "evidence": ".github/workflows/pages.yml:561 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/concealment-review.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/check-concealment.mjs:2 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/concealment-review.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/coverage-inventory.mjs": {
     "control": "vitest",
@@ -520,6 +537,17 @@
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/dom-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/dom-concealment.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

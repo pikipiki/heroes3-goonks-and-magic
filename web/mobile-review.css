@@ -36,7 +36,6 @@
  #mobile-app[data-mode=creature] .creature-stats dd{font-size:var(--ui-type-statLarge)}
  #mobile-app[data-mode=creature] .creature-abilities{font-size:var(--ui-type-body2);line-height:1.35}
  #mobile-app[data-mode=creature] .creature-upgrades{grid-column:2;grid-row:3;max-height:40dvh;padding:6px 10px;overflow:auto}
- html.goonk-mobile #mobile-app[data-mode=creature]>.mobile-nav{display:none}
  /* Native hero controls are a compact toolbar; Back changes the presentation. */
  html.goonk-mobile #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
  #mobile-app[data-mode=hero][data-hero-view=classic]>.mobile-nav>button{white-space:normal}
@@ -78,7 +77,6 @@
  html.goonk-mobile #mobile-app[data-mode=creature]>.mobile-top{grid-column:1/-1;grid-row:1/-1}
  html.goonk-mobile #mobile-app[data-mode=creature] .creature-view-head{position:static;inset:auto}
  html.goonk-mobile #mobile-app[data-mode=creature] .creature-view-head h2{display:block}
- #mobile-app[data-mode=creature] .creature-facts h3{display:none}
  #mobile-app[data-mode=creature] .creature-facts .creature-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 }
 @container goonk-viewport (orientation:portrait){
@@ -175,7 +173,6 @@ html.goonk-mobile #mobile-app[data-dialog-presentation]>.mobile-nav{display:none
  #game-menu .game-menu-body[data-view=cheats] .game-cheat button{margin-top:auto;min-height:44px}
 }
 @container goonk-viewport (orientation:landscape){
- #mobile-app .dialog-presentation[data-choices="0"] .dialog-choices{display:none}
  #mobile-app .dialog-presentation[data-choices="0"] .dialog-copy{grid-column:1;grid-row:1/-1;align-self:center;padding:clamp(20px,5vw,60px);font-size:clamp(16px,2vw,23px)}
 }
 @container goonk-viewport (orientation:landscape){

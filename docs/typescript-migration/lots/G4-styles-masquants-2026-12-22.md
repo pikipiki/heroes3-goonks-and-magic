@@ -180,3 +180,5 @@ Les critères de sortie, les exceptions et les points encore ouverts sont dans [
 Le canvas du jeu quitte la page au menu principal, à la préparation, au chargement et dans les campagnes. Les deux tests ajoutés échouent sur l’ancien code.
 
 En combat, l’étiquette « Follow camera » s’affiche « Caméra de suivi » en français et suit le changement de langue.
+
+Un contrôle bloquant refuse les masquages par opacité, découpe ou déplacement hors écran. Les règles CSS qui cachent un élément ont été [relues une par une](G4-revue-masquages-2026-12-22.md) et les règles mortes ou en double sont supprimées.

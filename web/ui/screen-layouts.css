@@ -6,9 +6,6 @@
  #mobile-app[data-mode=creature]{padding-bottom:0}
  #mobile-app[data-mode=creature]>.mobile-nav{display:none}
  #mobile-app[data-mode=creature] .creature-presentation{box-sizing:border-box;padding-bottom:max(8px,var(--safe-bottom,0px))}
- #mobile-app[data-battle-result]>.mobile-top,
- #mobile-app[data-dialog-presentation]>.mobile-top,
- #mobile-app[data-mode=hero-exchange][data-exchange-view=mobile]>.mobile-top{display:none}
  #mobile-app .mobile-tavern.ui-screen-layout{grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px;overflow:hidden}
  #mobile-app .tavern-heroes{overflow:auto;touch-action:pan-y;align-items:stretch}
  #mobile-app .tavern-hero{min-height:min-content;gap:8px;padding:8px}
@@ -33,7 +30,6 @@
  #mobile-app .mobile-spellbook>footer{grid-template-rows:auto;min-height:0;align-self:end}
  #mobile-app [data-ui-screen]:has(.MuiModal-root[data-ui-menu-open=true]){z-index:20}
  #mobile-app .mobile-spellbook .spell-contexts{grid-column:auto;grid-row:auto;min-width:0}
- #mobile-app .hero-exchange-page[data-army-view=true] .exchange-slot>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #mobile-app .hero-equipment-page>.hero-army-dock-tools.ui-action-dock{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;padding:8px;min-height:64px}
  #mobile-app .hero-army-dock-tools>.hero-army-split-toggle{flex:0 0 80px;margin:0}
  #mobile-app .hero-army-dock-tools>.ui-overflow-trigger{flex:0 0 64px;min-width:64px}
@@ -74,12 +70,10 @@
  #mobile-app[data-mode=menu] .mobile-menu{background:linear-gradient(#21140666,#1b100be6),var(--welcome-image) center/cover,#24190f url('../h3-theme/stone.png')}
  #mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle],[data-mode=hero-exchange],[data-mode=mage-guild])>.mobile-top>.mobile-resources{display:none}
  #mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=hero-exchange])>.mobile-top>.mobile-calendar{display:none}
- #mobile-app:not([data-mode=battle])>.mobile-top>.battle-view{display:none}
  #mobile-app[data-mode=hero]:not([data-hero-view=classic]) :is(#mobile-scene,.mobile-nav){display:none}
- #mobile-app[data-mode=connecting] :is(.mobile-top,.mobile-nav,#mobile-scene,#mobile-overview){display:none}
+ #mobile-app[data-mode=connecting] :is(.mobile-top,.mobile-nav,#mobile-scene){display:none}
  #mobile-app[data-mode=connecting] .mobile-play{grid-column:1/-1;grid-row:1/-1;background:#24190f url('../h3-theme/stone.png')}
  #mobile-app[data-mode=spellbook] :is(#mobile-scene,.mobile-nav){display:none}
- #mobile-app[data-ui-loading=true] :is(.mobile-top,.mobile-nav,.scene-tools,.scene-hint,.mobile-menu,.mobile-overview,.menu-launch-status){display:none}
  @container goonk-viewport (orientation:landscape){
   #mobile-app:is([data-mode=hero],[data-mode=creature],[data-mode=recruit],[data-mode=spellbook],[data-mode=mage-guild],[data-mobile-tavern])>.mobile-top>:not(#game-menu-toggle):not(.mobile-brand){display:none}
  }

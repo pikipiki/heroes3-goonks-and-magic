@@ -1,6 +1,5 @@
 @layer legacy-screen {
 /* Mobile combat: a complete native battlefield and a separate precision view. */
-.battle-strategic-view{display:none}
 .battle-detail-description{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .mobile-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--battle-overview-height) minmax(0,1fr);gap:0;background:#181b12;height:100%;overflow:hidden}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .battle-strategic-view{position:relative;display:block;grid-column:1;grid-row:1;width:100%;aspect-ratio:auto;height:100%;min-height:0;max-height:none;overflow:hidden;background:#181b12;border-bottom:2px ridge #ba974b;box-sizing:border-box;flex:none}
@@ -10,9 +9,6 @@
 .battle-view-tag{position:absolute;z-index:4;pointer-events:none;font-size:var(--ui-type-resource);font-weight:700;letter-spacing:.3px;padding:2px 7px;border-radius:4px;text-transform:uppercase;user-select:none;-webkit-user-select:none;line-height:14px}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .battle-view-tag.action-tag{top:6px;right:8px;background:rgba(22,14,7,0.82);border:1px solid rgba(255,215,0,0.5);color:#ffd54f;box-shadow:0 1px 4px rgba(0,0,0,0.6)}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .battle-view-tag.close-tag{grid-column:1;grid-row:2;align-self:start;justify-self:end;margin:6px 8px;background:rgba(10,16,24,0.8);border:1px solid rgba(130,170,220,0.4);color:#c4dcf8;box-shadow:0 1px 4px rgba(0,0,0,0.6)}
-#mobile-app:not([data-mode=battle]) .battle-view-tag,
-#mobile-app:not([data-battle-layout=dual]) .battle-view-tag{display:none}
-#mobile-app[data-mode=battle][data-battle-layout=dual] #mobile-overview{display:none}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .mobile-top{grid-template-columns:44px minmax(0,1fr) auto}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .battle-panel{grid-column:1;grid-row:3;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:18px auto minmax(0,1fr);gap:1px 6px;height:auto;min-height:56px;max-height:66px;padding:3px 6px;overflow:hidden;border-top:2px ridge #ba974b;box-sizing:border-box}
 #mobile-app[data-mode=battle][data-battle-layout=dual] #battle-creature-detail{grid-column:1;grid-row:1/4;width:44px;height:52px;min-height:0;border-width:1px}
@@ -29,10 +25,6 @@
 #mobile-app[data-mode=battle][data-battle-layout=dual] .mobile-nav>[data-ui=targets]{grid-column:2}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .mobile-nav>[data-ui=wait]{grid-column:3}
 #mobile-app[data-mode=battle][data-battle-layout=dual] .mobile-nav>[data-ui=defend]{grid-column:4}
-
-@container goonk-viewport (orientation:landscape){
- .battle-strategic-view{display:none}
-}
 
 /* Keep the portrait split within the available height on phones and tablets. */
 html.goonk-mobile #mobile-app[data-mode=battle][data-battle-layout=dual][data-vertical-battle]>.mobile-play{display:grid;grid-template-rows:var(--battle-overview-height) minmax(0,1fr)}

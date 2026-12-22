@@ -65,5 +65,8 @@
   "tests/quality/compare-storybook.mjs",
   "tests/quality/compare-temporary-boot.mjs",
   "tests/quality/visual/runner.mjs",
-  "tests/quality/lint.mjs"
+  "tests/quality/lint.mjs",
+  "tests/quality/check-concealment.mjs",
+  "tests/quality/concealment-review.mjs",
+  "tests/quality/dom-concealment.mjs"
 ]

@@ -1,0 +1,125 @@
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import {
+  exceptionsPath,
+  inspectConcealments,
+  reviewConcealments,
+} from './concealment-review.mjs'
+
+const hint = {
+  file: 'web/panel.css',
+  scope: '.hint',
+  declaration: 'opacity: 0',
+}
+const allowed = { ...hint, reason: 'Read aloud only.' }
+const finding = { ...hint, line: 3 }
+let root
+
+const git = (...args) =>
+  execFileSync(
+    'git',
+    [
+      '-c',
+      'user.name=Quality',
+      '-c',
+      'user.email=quality@example.invalid',
+    ].concat(args),
+    { cwd: root, encoding: 'utf8' },
+  ).trim()
+
+function save(path, content) {
+  mkdirSync(dirname(join(root, path)), { recursive: true })
+  writeFileSync(join(root, path), content)
+  git('add', path)
+}
+
+function commit() {
+  git('commit', '-q', '--no-verify', '-m', 'state')
+  return git('rev-parse', 'HEAD')
+}
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'goonk-concealment-'))
+  git('init', '-q')
+})
+
+afterEach(() => {
+  rmSync(root, { recursive: true, force: true })
+  vi.doUnmock('./concealment-review.mjs')
+  vi.restoreAllMocks()
+  process.exitCode = undefined
+})
+
+it('accepts a justified exception and reports a new or repeated concealment', () => {
+  expect(reviewConcealments([finding], [allowed], [allowed])).toEqual([])
+  const message =
+    'web/panel.css:3 .hint conceals UI with opacity: 0. Remove it at its source.'
+  expect(reviewConcealments([finding], [], null)).toEqual([message])
+  expect(reviewConcealments([finding, finding], [allowed], null)).toEqual([
+    message,
+  ])
+})
+
+it('requires a reason, removes unused exceptions and refuses additions', () => {
+  const label = 'web/panel.css .hint opacity: 0'
+  for (const reason of [undefined, ' '])
+    expect(reviewConcealments([finding], [{ ...hint, reason }], null)).toEqual([
+      `${label}: explain this exception.`,
+    ])
+  expect(reviewConcealments([], [allowed], null)).toEqual([
+    `${label}: remove this unused exception.`,
+  ])
+  expect(reviewConcealments([finding], [allowed], [])).toEqual([
+    `${label}: the exception list may only shrink.`,
+  ])
+})
+
+it('compares the tracked stylesheets with the exceptions of the base commit', () => {
+  save('web/panel.css', '.hint { color: red }')
+  save('docs/sample.css', '.sample { opacity: 0 }')
+  const withoutList = commit()
+  save('web/panel.css', '.hint { opacity: 0 }')
+  save(exceptionsPath, JSON.stringify([allowed]))
+  expect(inspectConcealments(root, withoutList)).toEqual([])
+  const withList = commit()
+  for (const base of [undefined, '0'.repeat(40), withList])
+    expect(inspectConcealments(root, base)).toEqual([])
+
+  save('src/card.css', '.card { opacity: 0 }')
+  const card = {
+    file: 'src/card.css',
+    scope: '.card',
+    declaration: 'opacity: 0',
+    reason: 'Convenient.',
+  }
+  save(exceptionsPath, JSON.stringify([allowed, card]))
+  expect(inspectConcealments(root, withList)).toEqual([
+    'src/card.css .card opacity: 0: the exception list may only shrink.',
+  ])
+  expect(() => inspectConcealments(root, 'main')).toThrow(
+    'QUALITY_BASE requires a full commit hash.',
+  )
+})
+
+it.each([
+  [[], undefined],
+  [['web/panel.css: problem'], 1],
+])('turns %j into exit code %s', async (problems, exitCode) => {
+  vi.resetModules()
+  const inspect = vi.fn(() => problems)
+  vi.doMock('./concealment-review.mjs', () => ({
+    inspectConcealments: inspect,
+  }))
+  const written = vi
+    .spyOn(process.stderr, 'write')
+    .mockImplementation(() => true)
+  await import('./check-concealment.mjs')
+  expect(inspect).toHaveBeenCalledOnce()
+  expect(written.mock.calls).toEqual(
+    problems.map((problem) => [`${problem}\n`]),
+  )
+  expect(process.exitCode).toBe(exitCode)
+})

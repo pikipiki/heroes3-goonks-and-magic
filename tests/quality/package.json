@@ -17,7 +17,7 @@
     "lint": "node lint.mjs",
     "lint:staged": "node check-staged-lint.mjs",
     "check:format": "node check-format.mjs",
-    "check:dom": "node check-dom-css.mjs",
+    "check:dom": "node check-dom-css.mjs && node check-concealment.mjs",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
     "test:lifecycle": "vitest run --maxWorkers=2 lifecycle lint-policy src-ui-runtime src-ui-kit-and-fitted ui-panel-mount ui-detached-panels scene-controls no-hidden hidden-rules react-hidden dom-visibility && node ../../work/browser-tests/lifecycle-suite.mjs",
