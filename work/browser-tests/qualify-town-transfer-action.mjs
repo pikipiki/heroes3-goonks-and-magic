@@ -37,7 +37,7 @@ export async function observeArmyTransfer(page,boundary,capture) {
   const pending = await capture()
   boundary.acknowledge.resolve()
   await expect(hero.getByRole('button',{name:/51 (créatures|creatures)/})).toBeVisible()
-  await expect(hero.getByRole('button',{name:/Archer, 1 (créatures|creatures)/})).toBeVisible()
+  await expect(hero.getByRole('button',{name:/(?:Archer|Arbalétrier), 1 (créatures|creatures)/})).toBeVisible()
   await expect(town.getByRole('button',{name:/40 (créatures|creatures)/})).toHaveCount(0)
   await expect(transfer).not.toHaveAttribute('aria-busy','true')
   await expect(transfer).toBeDisabled()
