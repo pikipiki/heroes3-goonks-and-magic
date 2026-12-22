@@ -71,9 +71,29 @@ export function factionPortraitBuildings(width,height,buildings,faction,{minimum
  return result;
 }
 export function createTownPortrait({root,scene,asset,command,getState,openBuildings}){
- const overlay=document.createElement('section');overlay.className='town-portrait-buildings';overlay.setAttribute('aria-label','Bâtiments de la ville');overlay.hidden=true;root.querySelector('.mobile-play').append(overlay);
+ let overlay;
  let layoutSource=null,layoutSize='',layoutLanguage='',layoutSignature='',layoutBuildings=[];const captionMeasure=document.createElement('canvas').getContext('2d');captionMeasure.font='10px Georgia';
  const images=new Map(),buttons=new Map(),decoded=new WeakSet(),failed=new WeakSet();let hovered=null,signature='',activeFaction=null,newBuilding=null;
+ const clearButtons=()=>{
+  for(const {listeners} of buttons.values())listeners.abort();
+  buttons.clear();
+  overlay?.replaceChildren();
+  hovered=null;
+  signature='';
+ };
+ const releaseOverlay=()=>{
+  if(!overlay)return;
+  clearButtons();
+  overlay.remove();
+  overlay=undefined;
+ };
+ const attachOverlay=()=>{
+  if(overlay)return;
+  overlay=document.createElement('section');
+  overlay.className='town-portrait-buildings';
+  overlay.setAttribute('aria-label','Bâtiments de la ville');
+  root.querySelector('.mobile-play').append(overlay);
+ };
  const image=url=>{if(!url)return null;if(!images.has(url)){const img=new Image();img.addEventListener('error',()=>failed.add(img),{once:true});img.addEventListener('load',()=>{if(img.decode)img.decode().then(()=>decoded.add(img),()=>failed.add(img));else decoded.add(img);},{once:true});img.src=url;images.set(url,img);}return images.get(url);};
  const ready=img=>img?.complete&&img.naturalWidth>0&&decoded.has(img);
  const settled=img=>!img||ready(img)||failed.has(img);
@@ -82,7 +102,7 @@ export function createTownPortrait({root,scene,asset,command,getState,openBuildi
  backgrounds.set('castle',image(new URL('./town/castle/portrait-v1.webp',import.meta.url).href));
  const assets=(state,width,height)=>{
   const faction=portraitTownFaction(state);
-  if(activeFaction!==faction){activeFaction=faction;buttons.clear();overlay.replaceChildren();hovered=null;signature='';}
+  if(activeFaction!==faction){activeFaction=faction;clearButtons();}
   if(!backgrounds.has(faction))backgrounds.set(faction,image(new URL('./town/'+faction+'/portrait-v1.webp',import.meta.url).href));
   const eighth=eighthTownRecruitment(state),view=eighth?eighthTownViewport(width,height):{x:0,y:0,width,height};
   const source=state.buildings||[],size=[view.width,view.height,faction].join(':'),language=getLanguage();
@@ -102,15 +122,16 @@ export function createTownPortrait({root,scene,asset,command,getState,openBuildi
 highlight(id){newBuilding=id;},
   paint(ctx,width,height,state,enabled){
    const faction=portraitTownFaction(state);
-   if(!enabled||state.mode!=='town'||!faction){overlay.hidden=true;delete root.dataset.townLayout;return false;}
+   if(!enabled||state.mode!=='town'||!faction){releaseOverlay();delete root.dataset.townLayout;return false;}
    const {background,buildings,artwork}=assets(state,width,height);
-   if(!settled(background)){overlay.hidden=true;return true;}
-   root.dataset.townLayout='portrait';overlay.dataset.faction=faction;overlay.hidden=false;overlay.style.width=width+'px';overlay.style.height=height+'px';
+   if(!settled(background)){releaseOverlay();return true;}
+   attachOverlay();
+   root.dataset.townLayout='portrait';overlay.dataset.faction=faction;overlay.style.width=width+'px';overlay.style.height=height+'px';
    const scale=Math.max(width/background.naturalWidth,height/background.naturalHeight),bw=width/scale,bh=height/scale;if(ready(background))ctx.drawImage(background,(background.naturalWidth-bw)/2,(background.naturalHeight-bh)/2,bw,bh,0,0,width,height);
    for(const {b,picture,outline}of artwork){if(!ready(picture))continue;drawTownBuilding(ctx,picture,b);if(newBuilding===b.id){paintBuildingOutline(ctx,picture,b.x,b.y,b.w,b.h,undefined,b.crop);}if(hovered===b.id){if(ready(outline))drawTownBuilding(ctx,outline,b);else{ctx.save();ctx.shadowColor='#ffe78a';ctx.shadowBlur=8;drawTownBuilding(ctx,picture,b);ctx.restore();}}}
    const next=JSON.stringify([faction,width,height,getLanguage(),buildings.map(b=>[b.id,b.name,b.hit])]);
-   if(signature!==next){signature=next;const active=new Set(buildings.map(b=>b.id));for(const [id,button]of buttons)if(!active.has(id)){button.remove();buttons.delete(id);if(hovered===id)hovered=null;}
-    for(const b of buildings){let button=buttons.get(b.id);if(!button){button=createUIElement('button');button.className='town-building-hit';button.translate=false;button.dataset.townBuilding=b.id;const label=document.createElement('span');label.className='town-building-name';label.translate=false;button.append(label);button.addEventListener('pointerenter',()=>hovered=b.id);button.addEventListener('pointerleave',()=>hovered=null);button.addEventListener('focus',()=>hovered=b.id);button.addEventListener('blur',()=>hovered=null);button.addEventListener('click',event=>{event.stopPropagation();const current=getState();if(current.mode==='town'&&current.buildings?.some(record=>record.id===b.id&&record.built)){hovered=b.id;if(/^dwelling(?:Up)?Lvl8$/.test(b.key))command(30,7);else command(39,b.id);}});buttons.set(b.id,button);overlay.append(button);}
+   if(signature!==next){signature=next;const active=new Set(buildings.map(b=>b.id));for(const [id,{button,listeners}]of buttons)if(!active.has(id)){listeners.abort();button.remove();buttons.delete(id);if(hovered===id)hovered=null;}
+    for(const b of buildings){let button=buttons.get(b.id)?.button;if(!button){const listeners=new AbortController(),options={signal:listeners.signal};button=createUIElement('button');button.className='town-building-hit';button.translate=false;button.dataset.townBuilding=b.id;const label=document.createElement('span');label.className='town-building-name';label.translate=false;button.append(label);button.addEventListener('pointerenter',()=>hovered=b.id,options);button.addEventListener('pointerleave',()=>hovered=null,options);button.addEventListener('focus',()=>hovered=b.id,options);button.addEventListener('blur',()=>hovered=null,options);button.addEventListener('click',event=>{event.stopPropagation();const current=getState();if(current.mode==='town'&&current.buildings?.some(record=>record.id===b.id&&record.built)){hovered=b.id;if(/^dwelling(?:Up)?Lvl8$/.test(b.key))command(30,7);else command(39,b.id);}},options);buttons.set(b.id,{button,listeners});overlay.append(button);}
      const name=b.label,isGrail=faction==='goonk'&&b.site==='grail';button.setAttribute('aria-label',name);button.toggleAttribute('data-town-grail',isGrail);const nameLabel=button.querySelector('span'),labelWidth=isGrail?64:Math.min(180,Math.max(70,name.length*6.5+16));button.title=name;const caption=(b.labelLines||[b.label]).join('\n');if(nameLabel.textContent!==caption)nameLabel.textContent=caption;nameLabel.style.width=b.hit.w+'px';nameLabel.style.height=(b.labelHeight||14)+'px';nameLabel.style.left='0px';Object.assign(button.style,{left:b.hit.x+'px',top:b.hit.y+'px',width:b.hit.w+'px',height:b.hit.h+'px'});
     }
    }

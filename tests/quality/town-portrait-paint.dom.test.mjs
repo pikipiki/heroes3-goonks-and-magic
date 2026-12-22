@@ -55,11 +55,11 @@ it('waits for the backdrop and building art before painting', async () => {
   expect(
     view.portrait.paint(context, 390, 700, goonkTown(buildings), false),
   ).toBe(false)
-  expect(view.overlay.hidden).toBe(true)
+  expect(view.overlay).toBeNull()
   expect(
     view.portrait.paint(context, 390, 700, goonkTown(buildings), true),
   ).toBe(true)
-  expect(view.overlay.hidden).toBe(true)
+  expect(view.overlay).toBeNull()
   await loadAll()
   expect(view.portrait.prepare(goonkTown(buildings))).toBe(true)
   expect(
@@ -70,6 +70,7 @@ it('waits for the backdrop and building art before painting', async () => {
   expect(context.drawImage.mock.calls.length).toBeGreaterThanOrEqual(3)
   view.portrait.paint(context, 390, 700, { mode: 'map' }, true)
   expect(view.root.dataset.townLayout).toBeUndefined()
+  expect(view.overlay).toBeNull()
 })
 
 it('creates labelled touch targets that open built buildings', async () => {

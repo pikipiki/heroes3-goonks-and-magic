@@ -5024,9 +5024,6 @@
     }
   },
   "web/town-portrait.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 3
-    },
     "id-length": {
       "count": 53
     },
