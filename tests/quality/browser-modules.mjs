@@ -14,6 +14,11 @@ export const browserModules = {
   'src/browser/runtime-manifest.mts': 'web/runtime-manifest.mjs',
   'src/browser/scenario-details.mts': 'web/scenario-details.mjs',
   'src/browser/scenario-title.mts': 'web/scenario-title.mjs',
+  'src/browser/setup-choice-icons.mts': 'web/setup-choice-icons.mjs',
+  'src/browser/town-action-icons.mts': 'web/town-action-icons.mjs',
+  'src/browser/town-building-sizes.mts': 'web/town-building-sizes.mjs',
+  'src/browser/town/eighth/building-art.mts':
+    'web/town/eighth/building-art.mjs',
 }
 
 export async function emitBrowserModule(source) {
