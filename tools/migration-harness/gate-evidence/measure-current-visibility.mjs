@@ -10,7 +10,7 @@ import { occurrenceId, validateDiagnosticInventory } from './lifecycle-occurrenc
 
 const [expected, output] = process.argv.slice(2)
 assert.match(expected, /^[a-f0-9]{40}$/)
-assert.equal(git(['rev-parse', 'HEAD^1']).trim(), expected)
+assert.equal(git(['rev-parse', 'HEAD~2']).trim(), expected)
 const scope = ['src', 'web', 'tests/quality']
 assert.equal(git(['diff', '--name-only', expected, 'HEAD', '--', ...scope]), '')
 assert.equal(git(['diff', '--name-only', 'HEAD', '--', ...scope]), '')
@@ -104,7 +104,7 @@ const result = {
   css,
   stylesheetOccurrences: css.reduce((total, file) => total + file.declarations.length, 0),
 }
-assert.equal(git(['rev-parse', 'HEAD^1']).trim(), expected)
+assert.equal(git(['rev-parse', 'HEAD~2']).trim(), expected)
 assert.equal(git(['diff', '--name-only', 'HEAD', '--', ...scope]), '')
 await writeFile(output, JSON.stringify(result, null, 2) + '\n')
 console.log(summary, 'CSS declarations', result.stylesheetOccurrences)

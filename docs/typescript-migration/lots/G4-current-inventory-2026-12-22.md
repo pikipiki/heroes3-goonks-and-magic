@@ -1,3 +1,5 @@
 # Inventaire G4 des sources exactes
 
 Le relevé historique reste la référence pour attribuer une preuve de cycle de vie à chaque occurrence. Ce contrôle recense les diagnostics encore émis sur le cumul stratégique, avec empreinte de source et coordonnées, puis vérifie leurs comptes contre les suppressions versionnées. Il applique également le détecteur CSS du projet pour documenter les déclarations existantes. La validation couvre la structure de l’inventaire et l’identité des fichiers tant avant qu’après la mesure. Elle ne permet pas de déduire qu’une exception native est nécessaire ni de fermer G4.
+
+La première exécution n’a effectué aucune analyse. Le validateur et ses modules étaient disponibles dans le checkout de travail mais absents du candidat distant. La branche de qualification contient maintenant la fermeture de ces imports. Les sources et le lint analysés sont toujours vérifiés contre le même commit. [Diagnostic](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50957076574)
