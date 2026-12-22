@@ -4,11 +4,10 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
-  mountTownMenu,
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 afterAll(() => {
   restoreImageDecode()
@@ -35,22 +34,6 @@ afterEach(() => {
   installScreenComponents().dispose()
   document.body.innerHTML = ''
 })
-
-async function openTownMenu(options) {
-  const view = await mountTownMenu(options)
-  const player = playerControls(view.sheet)
-  const title = (name) =>
-    within(view.sheet).queryByRole('heading', { level: 3, name })
-  const openBuilding = (name) =>
-    player.user.click(
-      within(view.body).getByRole('button', {
-        name: new RegExp(`^${name}`, 'u'),
-      }),
-    )
-  const openStep = (name) =>
-    player.user.click(within(view.body).getByRole('tab', { name }))
-  return { ...view, player, title, openBuilding, openStep }
-}
 
 it('shows town investment costs and keeps the selected improvement focused', async () => {
   const improvement = {

@@ -2209,6 +2209,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/town-menu-player-fixtures.mjs": {
+    "evidence": "tests/quality/lobby-choices.dom.test.mjs:4 (import); tests/quality/mage-guild.dom.test.mjs:9 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/town-portrait-fixtures.mjs": {
     "evidence": "tests/quality/mobile-town-portrait-receipt.dom.test.mjs:9 (import); tests/quality/town-portrait-paint.dom.test.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

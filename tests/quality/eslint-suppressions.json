@@ -3153,19 +3153,9 @@
       "count": 14
     }
   },
-  "tests/quality/creature-presentation-details.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 28
-    }
-  },
   "tests/quality/creature-presentation-paint.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 7
-    }
-  },
-  "tests/quality/creature-presentation-recruit.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
     }
   },
   "tests/quality/creature-rank-preview-controls.dom.test.mjs": {
@@ -3181,16 +3171,6 @@
   "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 22
-    }
-  },
-  "tests/quality/dialog-presentation-commander.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/dialog-presentation-message.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 26
     }
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
@@ -3358,18 +3338,8 @@
       "count": 2
     }
   },
-  "tests/quality/hosted-castles.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
   "tests/quality/hosted-library-code-interactions.mjs": {
     "testing-library/prefer-screen-queries": {
-      "count": 1
-    }
-  },
-  "tests/quality/hosted-match-create-submit.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
       "count": 1
     }
   },
@@ -3896,19 +3866,9 @@
       "count": 21
     }
   },
-  "tests/quality/town-building-menu-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 27
-    }
-  },
   "tests/quality/town-building-menu-list.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 10
-    }
-  },
-  "tests/quality/town-building-menu-projects.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 29
     }
   },
   "tests/quality/town-machine-fleets.dom.test.mjs": {

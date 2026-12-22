@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { screen } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -8,6 +8,7 @@ import {
   mountDialog,
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 
 const mocks = vi.hoisted(() => ({
   progressionUpdate: vi.fn(() => false),
@@ -36,6 +37,17 @@ const { createDialogPresentation } =
   await import('../../web/dialog-presentation.mjs')
 const mount = (options) => mountDialog(createDialogPresentation, options)
 
+const button = (view, name) =>
+  within(view.panel).queryByRole('button', { name })
+const press = (view, name) =>
+  userEvent.click(within(view.panel).getByRole('button', { name }))
+const title = (view) =>
+  within(view.panel).getByRole('heading', { level: 2 }).textContent
+const paragraphs = (view) =>
+  within(view.panel)
+    .queryAllByRole('paragraph')
+    .map((line) => line.textContent)
+
 beforeEach(() => {
   stubCanvasContext()
   mocks.progressionUpdate.mockReturnValue(false)
@@ -48,7 +60,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('renders a native message with unique lines, heading and default actions', () => {
+it('renders a native message with unique lines, heading and default actions', async () => {
   const view = mount()
   view.dialog.update({ mode: 'map' })
   expect(view.panel.isConnected).toBe(false)
@@ -63,26 +75,16 @@ it('renders a native message with unique lines, heading and default actions', ()
   )
   expect(view.root.hasAttribute('data-dialog-presentation')).toBe(true)
   expect(view.panel.dataset.kind).toBe('message')
-  expect(view.panel.querySelector('h2').textContent).toBe('Treasure')
-  expect(
-    [...view.panel.querySelectorAll('.dialog-copy p')].map(
-      (line) => line.textContent,
-    ),
-  ).toEqual(['You found gold'])
-  expect(
-    view.panel.querySelector('.visited-object-art').getAttribute('aria-label'),
-  ).toBe('Chest')
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Confirm',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]').textContent).toBe(
-    '← Back',
-  )
-  view.click('[data-dialog-confirm]')
+  expect(title(view)).toBe('Treasure')
+  expect(paragraphs(view)).toEqual(['You found gold'])
+  expect(within(view.panel).getByLabelText('Chest')).toBeTruthy()
+  expect(button(view, '✓ Confirm')).toBeTruthy()
+  expect(button(view, '← Back')).toBeTruthy()
+  await press(view, '✓ Confirm')
   expect(view.command).toHaveBeenLastCalledWith(1)
-  view.click('[data-dialog-cancel]')
+  await press(view, 'Close')
   expect(view.command).toHaveBeenLastCalledWith(0)
-  view.panel.querySelector('h2').click()
+  await userEvent.click(within(view.panel).getByRole('heading', { level: 2 }))
   expect(view.command).toHaveBeenCalledTimes(2)
   const closes = mocks.closeMedia.mock.calls.length
   view.dialog.update(
@@ -97,9 +99,9 @@ it('renders a native message with unique lines, heading and default actions', ()
   view.dialog.update(
     messageState({ title: 'Game message', lines: ['Plain line'] }),
   )
-  expect(view.panel.querySelector('h2').textContent).toBe('Game message')
+  expect(title(view)).toBe('Game message')
   view.dialog.update(messageState({ lines: undefined }))
-  expect(view.panel.querySelectorAll('.dialog-copy p')).toHaveLength(0)
+  expect(paragraphs(view)).toEqual([])
   view.dialog.update({ mode: 'map' })
   expect(view.panel.isConnected).toBe(false)
 })
@@ -109,50 +111,36 @@ it('labels shipyard, high score and source campaign actions in both languages', 
   view.dialog.update(
     messageState({ confirmDisabled: true }, { dialogKind: 'shipyard' }),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    'Build boat',
-  )
-  expect(view.panel.querySelector('[data-dialog-confirm]').disabled).toBe(true)
+  expect(button(view, 'Build boat')).toBeTruthy()
+  expect(button(view, 'Build boat').disabled).toBe(true)
   expect(view.panel.textContent).toMatch(/Not enough resources\./)
   view.dialog.update(
     messageState({}, { dialogKind: 'shipyard', windowToken: 2 }),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').disabled).toBe(false)
+  expect(button(view, 'Build boat').disabled).toBe(false)
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'high-score',
     highScore: { won: true, points: 5 },
   })
   expect(mocks.highScore).toHaveBeenCalledWith({ won: true, points: 5 }, 'en')
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Save score',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]').textContent).toBe(
-    'Continue without saving',
-  )
+  expect(button(view, '✓ Save score')).toBeTruthy()
+  expect(button(view, 'Continue without saving')).toBeTruthy()
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'high-score',
     highScore: { won: false, points: 6 },
   })
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Continue',
-  )
+  expect(button(view, '✓ Continue')).toBeTruthy()
   view.dialog.update(
     messageState({ cancel: true }, { dialogKind: 'source-campaign' }),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Yes',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]').textContent).toBe(
-    '← No',
-  )
+  expect(button(view, '✓ Yes')).toBeTruthy()
+  expect(button(view, '← No')).toBeTruthy()
   view.dialog.update(
     messageState({ title: 'Quest' }, { dialogKind: 'source-campaign' }),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Continue',
-  )
+  expect(button(view, '✓ Continue')).toBeTruthy()
 })
 
 it('labels campaign, shipyard and high score actions in French', () => {
@@ -161,48 +149,34 @@ it('labels campaign, shipyard and high score actions in French', () => {
     messageState({ title: 'Quest' }, { dialogKind: 'source-campaign' }),
   )
   localeSession.language = 'fr'
-  window.dispatchEvent(new Event('goonk-language'))
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Continuer',
-  )
+  signalWindow('goonk-language')
+  expect(button(view, '✓ Continuer')).toBeTruthy()
   view.dialog.update(
     messageState(
       { cancel: true, title: 'Quête' },
       { dialogKind: 'source-campaign' },
     ),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Oui',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]').textContent).toBe(
-    '← Non',
-  )
+  expect(button(view, '✓ Oui')).toBeTruthy()
+  expect(button(view, '← Non')).toBeTruthy()
   view.dialog.update(
     messageState({ confirmDisabled: true }, { dialogKind: 'shipyard' }),
   )
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    'Construire le bateau',
-  )
+  expect(button(view, 'Construire le bateau')).toBeTruthy()
   expect(view.panel.textContent).toMatch(/Ressources insuffisantes\./)
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'high-score',
     highScore: { won: true, points: 1 },
   })
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Enregistrer le score',
-  )
-  expect(view.panel.querySelector('[data-dialog-cancel]').textContent).toBe(
-    'Continuer sans enregistrer',
-  )
+  expect(button(view, '✓ Enregistrer le score')).toBeTruthy()
+  expect(button(view, 'Continuer sans enregistrer')).toBeTruthy()
   view.dialog.update({
     mode: 'dialog',
     dialogKind: 'high-score',
     highScore: { won: false, points: 2 },
   })
-  expect(view.panel.querySelector('[data-dialog-confirm]').textContent).toBe(
-    '✓ Continuer',
-  )
+  expect(button(view, '✓ Continuer')).toBeTruthy()
 })
 
 it('hands the screen to progression choices and to the classic native view', () => {
@@ -218,17 +192,17 @@ it('hands the screen to progression choices and to the classic native view', () 
   expect(view.refresh).toHaveBeenCalledOnce()
 })
 
-it('defaults the dialog kind and ignores unrelated buttons', () => {
+it('defaults the dialog kind and ignores unrelated buttons', async () => {
   const view = mount()
   view.dialog.update({
     mode: 'dialog',
     dialogPresentation: { title: 'Game message' },
   })
   expect(view.panel.dataset.kind).toBe('message')
-  expect(view.panel.querySelector('h2').textContent).toBe('Game message')
+  expect(title(view)).toBe('Game message')
   const plain = document.createElement('button')
   view.panel.append(plain)
-  plain.click()
+  await userEvent.click(plain)
   expect(view.command).not.toHaveBeenCalled()
   expect(view.pointer).not.toHaveBeenCalled()
 })
