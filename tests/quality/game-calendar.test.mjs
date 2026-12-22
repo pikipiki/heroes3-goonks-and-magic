@@ -131,7 +131,7 @@ describe('createGameCalendar', () => {
       'Recrues dans 7 jours',
     )
     expect(calendar.title).toContain('Jour 1 de la partie')
-    expect(calendar.children[1].textContent).toBe('Jour 1 · S1 · M1')
+    expect(calendar.children[0].textContent).toBe('1J 1S 1M')
     updateCalendar(mapDayOne, true)
     expect(topBar.children).toEqual([calendar])
 
@@ -151,8 +151,8 @@ describe('createGameCalendar', () => {
 
     localeSession.language = 'en'
     updateCalendar({ day: 6, mode: 'map', resources: fullResources })
-    expect(calendar.children[1].textContent).toBe('Day 6 · W1 · M1')
-    expect(calendar.children[2].className).toBe('calendar-recruit-cue')
+    expect(calendar.children[0].textContent).toBe('6D 1W 1M')
+    expect(calendar.children[1].className).toBe('calendar-recruit-cue')
 
     updateCalendar({ day: 7, mode: 'hero', resources: fullResources })
     expect(calendar.disabled).toBe(true)

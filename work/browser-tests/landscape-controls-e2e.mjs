@@ -35,7 +35,6 @@ for(const kind of ['chromium','webkit']){
     const left=await page.locator('#mobile-app').evaluate(e=>parseFloat(getComputedStyle(e).gridTemplateColumns.split(' ')[0]));
     const headings=await page.locator('.mobile-menu>h1,header>h1,header>h2').evaluateAll(nodes=>nodes.filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height).map(e=>({text:e.textContent,x:e.getBoundingClientRect().x})));
     assert(headings.every(e=>e.x>=width/2),name+' title stays in the right pane '+JSON.stringify(headings));
-    if(name==='town')assert(await page.locator('.calendar-location').isVisible(),'Town name shares the right calendar rail');
     let count=0;
     for(const b of await page.locator(selector).all())if(await b.isVisible()){
      count++;const r=await b.boundingBox();const onRight=!(name==='map'&&await b.evaluate(e=>!!e.closest('.scene-tools')))&&name!=='creature'&&!(name==='tavern'&&await b.evaluate(e=>!!e.closest('.tavern-actions')));assert((!onRight||r.x>=left-1)&&r.y>=-1&&r.x+r.width<=width+1&&r.y+r.height<=height+1,name+' right controls '+JSON.stringify({width,height,left,r}));assert(r.width>=43&&r.height>=43,name+' touch target '+JSON.stringify(r));

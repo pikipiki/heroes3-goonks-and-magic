@@ -17,3 +17,9 @@ La qualification 51044767993 a échoué sur trois suites : `commander-level` et 
 ## Reste à faire
 
 Requalifier l’ensemble sur GitHub, avec le témoin `source127`, puis publier. Démonter le titre, l’aide et les outils de scène que les styles cachent encore selon la vue. Le canvas, la navigation, les ressources et le calendrier restent montés, car d’autres contrôles lisent leur état. Trouver la cause du gel de WebKit. P02 reste bloquée.
+
+## Reprise du 22 décembre, 14 h
+
+La qualification 51055897021 a échoué sur deux points. Le test du calendrier attendait encore la date courte retirée : il vérifie maintenant la date affichée. Le parcours natif `source127` n’a pas atteint le message de récompense après l’embuscade. Il passait sur `e7886af4` et repart avec cette révision pour distinguer un aléa d’une régression.
+
+La règle d’orchestration du propriétaire figure désormais dans le point d’entrée. Les parcours `compact-battle-controls`, `quick-gestures` et `mobile-navigation-rotation` sont les premiers lots délégués : un fichier chacun, sans source applicative, revue avant et après.

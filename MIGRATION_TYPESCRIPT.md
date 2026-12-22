@@ -4,6 +4,17 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Orchestration obligatoire à chaque reprise
+
+Cette consigne s’applique à Claude Code et à Codex dès la lecture de ce fichier. L’assistant actif pilote le chantier. À chaque nouveau lot, il vérifie les jobs déjà lancés, détermine quelles tâches ont des fichiers et des dépendances disjoints, puis applique la répartition suivante.
+
+1. **DeepSeek exécute les lots indépendants et cadrés**, notamment les réécritures de tests dont le comportement attendu est établi. Utiliser jusqu’à quatre lots en parallèle dans des checkouts isolés, avec un seul rédacteur par lot. Un diagnostic de traces dont la cause reste à établir revient à l’assistant actif. Appliquer le [guide des modèles et efforts](docs/typescript-migration/coordination.md#moduler-leffort-par-signal-observable).
+2. **Codex revoit avant et après** les lots délégués admis par le harness. Utiliser **OpenCode pour les tâches complexes** si sa voie est qualifiée pour les opérations du lot. Partir de la boucle de revue et des preuves de qualification (`tools/migration-harness/OPENAI-OPENCODE-LOOP.md`) et du pont de dispatch V2 (`tools/migration-harness/REVIEWED-DISPATCH.md`). Reprendre le workflow privé qualifié avec un nouveau dossier de lot et les entrées exactes à revoir. Les anciens runs servent de preuves et leurs réservations ne sont pas réutilisables.
+3. **Vérifier le budget avant chaque vague.** Lire en consultation seule le registre partagé en vigueur dans `pikipiki/heroes-goonk-budget-ledger`. Vérifier les appels restants, la marge après réservations en cours et l’éligibilité du lot à la voie choisie. Quand ces contrôles et la revue préalable passent, lancer la vague dans l’enveloppe déjà autorisée, sans demander d’accord supplémentaire. Si un contrôle bloque, consigner le motif précis et poursuivre les travaux indépendants permis. Toute nouvelle dépense hors enveloppe exige une autorisation distincte. L’abonnement Claude authentifie le pilote et le registre existant borne les appels DeepSeek et Codex API.
+4. **Réduire le contexte et valider à distance.** Consulter Graphify avant les lectures de code et agréger les preuves avec des appels d’outils filtrés. Exécuter les validations lourdes sur GitHub Actions et les parcours Playwright lorsque le lot touche le comportement ou le rendu. Après revue, intégrer les lots en séquence, mettre à jour `docs/typescript-migration/progress.log` et enchaîner sur le prochain lot autorisé. Les portes G0 à G5 restent préalables à la conversion.
+
+Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans le checkout principal du propriétaire. Une session qui travaille dans un clone les lit à cet endroit.
+
 ## État courant
 
 | Champ | Valeur |
