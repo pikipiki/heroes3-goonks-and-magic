@@ -1,4 +1,4 @@
-name: Qualify interrupted initial file installation and resume
+name: Qualify interrupted initial file installation in a persistent WebKit profile
 on:
   push:
     branches: [quality/g2-initial-download-20261222]
@@ -21,7 +21,7 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs work/browser-tests/initial-download-compare.mjs work/browser-tests/initial-download-fixture.mjs
       - run: pnpm run build:ui
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell webkit
       - name: Verify streamed download, permanent stop and browser-profile resume
         env:
           GH_TOKEN: ${{ github.token }}

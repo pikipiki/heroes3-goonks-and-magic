@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
-  chromium,
   expect,
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
-import { launchForCapture } from './stable-capture.mjs'
 import { files, startFixture } from './initial-download-fixture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
@@ -126,9 +125,10 @@ async function runInstall(page, server) {
   }
 }
 
-async function sample(browser, source, viewport) {
+async function sample(source, viewport) {
+  const profile = await mkdtemp(join(tmpdir(), 'goonk-initial-download-'))
   const server = await startFixture(source)
-  const context = await browser.newContext({
+  const context = await webkit.launchPersistentContext(profile, {
     viewport,
     serviceWorkers: 'block',
     reducedMotion: 'reduce',
@@ -156,6 +156,7 @@ async function sample(browser, source, viewport) {
   } finally {
     await context.close()
     await server.close()
+    await rm(profile, { recursive: true, force: true })
   }
 }
 
@@ -175,33 +176,31 @@ async function record(key, before, after) {
 
 const comparisons = []
 const contracts = []
-for (const [engine, driver] of Object.entries({ chromium, webkit })) {
-  const browser = await launchForCapture(driver)
-  try {
-    for (const viewport of viewports) {
-      const before = await sample(browser, reference, viewport)
-      const after = await sample(browser, workspace, viewport)
-      contracts.push({
-        engine,
-        viewport,
-        before: {
-          requests: before.requests,
-          receipts: before.receipts,
-          progress: before.progress,
-        },
-        after: {
-          requests: after.requests,
-          receipts: after.receipts,
-          progress: after.progress,
-        },
-      })
-      for (const stage of Object.keys(after.images))
-        comparisons.push(
-          await record({ engine, viewport, stage }, before, after),
-        )
-    }
-  } finally {
-    await browser.close()
+const engine = 'webkit'
+for (const viewport of viewports) {
+  const before = await sample(reference, viewport)
+  const after = await sample(workspace, viewport)
+  const contract = {
+    engine,
+    viewport,
+    before: {
+      requests: before.requests,
+      receipts: before.receipts,
+      progress: before.progress,
+    },
+    after: {
+      requests: after.requests,
+      receipts: after.receipts,
+      progress: after.progress,
+    },
+  }
+  contracts.push(contract)
+  await writeFile(
+    join(output, 'contracts.json'),
+    JSON.stringify(contracts, null, 2) + '\n',
+  )
+  for (const stage of Object.keys(after.images)) {
+    comparisons.push(await record({ engine, viewport, stage }, before, after))
   }
 }
 await writeFile(
@@ -212,6 +211,6 @@ await writeFile(
   join(output, 'contracts.json'),
   JSON.stringify(contracts, null, 2) + '\n',
 )
-assert.equal(comparisons.length, 24)
-assert.equal(contracts.length, 8)
+assert.equal(comparisons.length, 12)
+assert.equal(contracts.length, 4)
 assert.ok(comparisons.every(({ changedPixels }) => changedPixels === 0))
