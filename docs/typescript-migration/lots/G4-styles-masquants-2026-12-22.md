@@ -102,3 +102,7 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
 
 Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
+
+## Appui perdu sous le nouveau WebKit, 22 décembre
+
+La comparaison 51118599894 échoue sur un seul écran : à 568×280 en français, l’appui sur « Bâtisseur » n’ouvre pas la fenêtre. Sur le Mac, 240 ouvertures réussissent avec la même version. La branche `diagnose/webkit-tap-20261222` compare sous Linux l’ancienne et la nouvelle version, avec les événements reçus. La capture montre aussi que le bouton « Bâtisseur » recouvre « Plus » en ville en paysage.

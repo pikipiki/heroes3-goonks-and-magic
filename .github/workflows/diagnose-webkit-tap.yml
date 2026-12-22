@@ -1,0 +1,61 @@
+name: Compare lost taps between WebKit versions
+on:
+  push:
+    branches: [diagnose/webkit-tap-20261222]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  taps:
+    name: Taps ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [current, previous]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - if: matrix.version == 'previous'
+        run: |
+          previous=1a642c8d46807113de499db120595a54e6231d8d
+          git fetch --quiet --depth=1 origin "$previous"
+          git checkout "$previous" -- package.json pnpm-lock.yaml work/browser-tests/package.json work/browser-tests/pnpm-lock.yaml
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node scripts/build-ui.mjs
+      - run: node work/browser-tests/node_modules/playwright-core/cli.js install --with-deps webkit
+        timeout-minutes: 8
+      - name: Open the builder repeatedly and record the received events
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          let text = readFileSync('work/browser-tests/material-screen-matrix-e2e.mjs', 'utf8')
+          const swap = (from, into) => {
+            assert.equal(text.split(from).length, 2, from)
+            text = text.replace(from, () => into)
+          }
+          swap('const matrixCases=matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES);',
+            'const matrixCases=Array.from({length:150},()=>matrixCasesFor(process.env.UI_FORMAT,process.env.UI_CASES)).flat();')
+          swap('p.setDefaultTimeout(15000)', 'p.setDefaultTimeout(4000)')
+          swap('const dependencies=await recordScreenDependencies(p);', `const dependencies=await recordScreenDependencies(p);
+          await p.addInitScript(()=>{window.seen=[];for(const type of ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','mousedown','click'])window.addEventListener(type,event=>{seen.push([Math.round(performance.now()),type,event.target.outerHTML?.slice(0,60),event.defaultPrevented]);if(seen.length>24)seen.shift();},true);});`)
+          swap("scenarioFailures.push({rule:'scenario-interaction',target:closeSelector,detail:error.message});",
+            "scenarioFailures.push({rule:'lost-tap',target:closeSelector});console.log('LOST',report.samples.length,JSON.stringify(await p.evaluate(()=>window.seen)));")
+          writeFileSync('work/browser-tests/tap-stress.mjs', text)
+          JS
+          for round in 1 2 3; do
+            UI_ENGINE=webkit UI_LANGUAGE=fr UI_SIZE=568 UI_STABLE_MENU_CAPTURE=1 UI_REPORT_PREFIX="$RUNNER_TEMP/taps-$round" UI_CAPTURE_DIR="$RUNNER_TEMP/shots" UI_CASES=mithril,builder node work/browser-tests/tap-stress.mjs | tee -a "$RUNNER_TEMP/taps.log" || true
+          done
+          echo "$(grep -c '^LOST' "$RUNNER_TEMP/taps.log" || true) lost taps out of 900 screens"
