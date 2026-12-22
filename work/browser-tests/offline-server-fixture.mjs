@@ -1,0 +1,45 @@
+import { createHash } from 'node:crypto'
+import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+
+const worker = readFileSync('web/coi-serviceworker.js', 'utf8')
+const digest = (value) => createHash('sha256').update(value).digest('base64')
+
+export function workerFor(version, files, htmlVersions = {}) {
+  const entries = Object.entries(files).map(([name, value]) => [
+    name,
+    digest(value),
+  ])
+  const release = {
+    id: version,
+    files: Object.fromEntries(entries),
+    htmlVersions,
+  }
+  return worker.replace('/* OFFLINE_RELEASE */ null', JSON.stringify(release))
+}
+
+export function sendFile(response, name, { status = 200, body } = {}) {
+  response.writeHead(body === undefined ? 404 : status, {
+    'Content-Type': name.endsWith('.html') ? 'text/html' : 'text/javascript',
+    'Cache-Control': 'no-store',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Cross-Origin-Embedder-Policy': 'require-corp',
+  })
+  response.end(body)
+}
+
+export async function startServer(answer) {
+  const server = createServer(answer)
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  return {
+    origin: `http://127.0.0.1:${server.address().port}`,
+    stop: async () => {
+      const closed = once(server, 'close')
+      server.close()
+      server.closeAllConnections()
+      await closed
+    },
+  }
+}

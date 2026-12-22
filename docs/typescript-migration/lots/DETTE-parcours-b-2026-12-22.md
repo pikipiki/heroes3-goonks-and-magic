@@ -4,13 +4,13 @@
 
 ## État du lot
 
-- Fait : `weekly-context-rail`, `menu-launch`, `map-rail-fit`, `storage-progress`.
-- En cours : `town-army-transfer-packaged`, puis les parcours verts appelés nulle part.
-- Prochaine commande : `node tests/quality/lint.mjs --prune-suppressions` depuis `tests/quality` après chaque groupe.
+- Fait : les 31 parcours du tableau, soit 297 contournements et 47 attentes fixes retirés.
+- Reste : voir « Reste à faire ».
+- Prochaine commande : remettre en état ou retirer un parcours orphelin en échec, par exemple `node work/browser-tests/recruitment-families-e2e.mjs`, avant de le réécrire avec `page-bridge-fixture.mjs`.
 
 ## Fichiers réécrits
 
-Les nombres sont les occurrences retirées : contournements, puis attentes fixes. Tous étaient verts au départ.
+Les nombres sont les occurrences retirées : contournements, puis attentes fixes. Tous étaient verts au départ, sauf `lobby-income`, arrêté par un dossier de sortie propre au Mac et vert une fois ce chemin changé.
 
 | Parcours | Avant | Appelé par |
 | --- | --- | --- |
@@ -18,6 +18,33 @@ Les nombres sont les occurrences retirées : contournements, puis attentes fixes
 | `menu-launch` | 10 / 0 | `pages.yml`, jeu assemblé |
 | `storage-progress` | 9 / 0 | `pages.yml`, avec couverture |
 | `map-rail-fit` | 3 / 0 | `pages.yml` |
+| `army-upgrades-ui` | 8 / 1 | aucun appel |
+| `commander-selector` | 9 / 0 | aucun appel |
+| `compact-battle-controls` | 17 / 5 | aucun appel |
+| `construction-flow` | 16 / 0 | aucun appel |
+| `construction-scroll` | 15 / 8 | aucun appel |
+| `creature-power` | 10 / 3 | aucun appel |
+| `guild-eight-players` | 15 / 1 | aucun appel |
+| `hero-map-composition` | 12 / 6 | aucun appel |
+| `hero-spellbook` | 17 / 1 | aucun appel |
+| `i18n-singleton` | 5 / 0 | aucun appel |
+| `ios-standalone-body-clip` | 10 / 2 | aucun appel |
+| `lobby-income` | 10 / 0 | aucun appel |
+| `map-town-transition` | 7 / 1 | aucun appel |
+| `material-dialog-adoption` | 28 / 10 | aucun appel |
+| `material-dialog-select` | 10 / 2 | aucun appel |
+| `material-real-gallery` | 1 / 0 | aucun appel |
+| `material-surfaces` | 4 / 1 | aucun appel |
+| `media-viewer-lifecycle` | 6 / 0 | aucun appel |
+| `mithril-information-components` | 6 / 0 | aucun appel |
+| `mithril-minimap-overflow` | 10 / 0 | aucun appel |
+| `mobile-navigation-rotation` | 20 / 5 | aucun appel |
+| `offline-install-retry` | 4 / 0 | aucun appel |
+| `offline-release` | 4 / 1 | aucun appel |
+| `scenario-previews` | 3 / 0 | aucun appel |
+| `town-army-transfer-packaged` | 3 / 0 | `pages.yml`, jeu assemblé |
+| `ui-hosting-fallback` | 1 / 0 | aucun appel |
+| `wog-options-components` | 11 / 0 | aucun appel |
 
 ## Auxiliaire
 
@@ -29,7 +56,29 @@ Les nombres sont les occurrences retirées : contournements, puis attentes fixes
 - Lancement du menu : l’horloge simulée du navigateur remplace la redéfinition de `Date.now`.
 - Barre de la carte : les boîtes des textes visibles remplacent les mesures dans la page.
 - Synchronisation : le nom de fichier vide est vérifié par l’absence de tout nom `.dat`.
+- Transfert d’armées : le parcours passe par le menu, la carte « Goonks — Trésors de WoG XL », la ville et la feuille « Organiser les armées ». Les totaux sont lus dans les noms accessibles des emplacements.
+- Mesures sans équivalent accessible (défilement interne, coupure des mots, classe de la bibliothèque, images décodées, images successives d’une transition) : le script de la page de test les relève et les envoie à Node. Le seuil reste le même. Ce n’est pas une action d’utilisateur ; à garder à cet endroit seulement.
+- Options WoG : les captures de l’ancienne version, sans assertion, sont retirées. L’attente de dix secondes passe par l’horloge simulée.
+- Aperçus de scénarios : l’attribut `data-preview-error` est remplacé par le texte de remplacement et l’infobulle de l’image.
+- Commandant, guilde des voleurs et composition du héros : les colonnes, les alignements, le nombre de fiches et le portrait, sans nom accessible, sont relevés par ce même script.
+- Construction : les trois parcours sur ce menu partagent `construction-menu-fixture.mjs`. Le glissement tactile garde les événements de confiance de Chromium.
+- Hors ligne : la page de test affiche l’état du service worker, et Node attend ce texte. La réponse lente de 4,5 s est retenue par le serveur pendant que l’horloge simulée avance d’autant.
+- Commandes de combat : la hauteur de référence vient toujours du commit `6514aa10`, extrait par `git archive`. Les gardes de 650 ms et de 2 050 ms passent par l’horloge simulée.
+- Revenus du salon et galerie : les captures et rapports sans assertion ne sont plus écrits. La galerie vérifie en plus que les 96 images sont montrées une fois.
 
 ## Contre-épreuves
 
 Chaque défaut a été introduit sur le serveur, puis retiré. Le parcours a échoué à chaque fois : fermeture sans commande 88, chiffres trop larges, panneau sans défilement, calendrier de 22 px, magie qui recouvre le nom, délai de relance à 60 s, fenêtre de synchronisation trop précoce, chemin complet du fichier affiché. Retirer seulement la garde de `menu-launch.mjs` contre un second lancement ne fait pas échouer le parcours, car les boutons sont aussi désactivés.
+
+Suite du lot, défaut par défaut, tous détectés sauf mention contraire : `aria-hidden` ajouté derrière le dialogue, élément parent non rendu, garde de l’observateur de langue retirée, outils recouverts, prix jamais dépliés, amélioration sans créature, double ordre au commandant, sens du transfert d’armées inversé dans le jeu assemblé, son toujours actif, choix de compétence ignoré, mauvais joueur de la guilde, mauvaise page de sorts, option WoG mal numérotée, bibliothèque chargée trop tôt, mauvaise commande de sortie, corps coupé sur iOS, boutons de 40 px dans la barre, croix de 30 px, ordre de construction erroné. Deux défauts n’ont pas été vus : la hauteur du viewport visuel remplacée par sa valeur de secours dans `mobile-navigation-rotation`, et `catalogueOnly` à faux dans `scenario-previews`. Dans la page de test, ces changements ne modifient probablement rien de visible.
+
+## Passages
+
+Trois passages verts de suite dans Chromium et WebKit sur le serveur pour chaque parcours du tableau, à l’exception de ceux-ci, verts une fois et dont la série est en cours : `commander-selector`, `lobby-income`, `compact-battle-controls`, `offline-release`, `offline-install-retry`, `material-real-gallery`.
+
+## Reste à faire
+
+- Contrats techniques à laisser : `opfs-bridge*` et `libopfs-bridge*` (workers et fichiers du navigateur), `session-recovery` (système de fichiers du moteur et fermeture brutale), `battle-losses` et `battle-spell-estimates` (fonctions de dessin appelées sans interface), `hero-transition`, `town-entry-flash`, `goonk-hero-portraits` et `adibou-hall` (pixels de canvas).
+- Bloqués par un auxiliaire partagé : les `*-screen-cases.mjs` lisent `window.calls` et publient les états depuis `material-matrix-routes.mjs` et `material-audit.mjs`. Ces deux fichiers doivent d’abord exposer un canal d’état et de commandes.
+- `commander-tree-layout` appartient au lot voisin `parcours-a`.
+- Une centaine de parcours appelés nulle part échouaient déjà au départ : ancienne mise en page, serveurs et chemins locaux figés, fixtures absentes. Décider de leur retrait ou de leur remise en état avant de les réécrire.

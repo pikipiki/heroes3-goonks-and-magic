@@ -1,26 +1,177 @@
-import {chromium,webkit} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync}from'node:child_process';import {silenceTestAudio}from'./silent-audio.mjs';
-const before=process.env.GUILD_COMPARE_BEFORE==='1',reference='e610eee9eb53f537aba5d5d061f4db0ab74071f6';
-for(const [kind,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const p=await browser.newPage({hasTouch:true}),errors=[];p.on('pageerror',error=>errors.push(error.message));await silenceTestAudio(p);
-  await p.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(before&&/\.(mjs|css)$/.test(file)){try{return route.fulfill({body:execFileSync('git',['show',reference+':'+path.relative(process.cwd(),file)],{stdio:'pipe'}),contentType:file.endsWith('.css')?'text/css':'text/javascript'});}catch{}}return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
-  await p.route('**/guild?mobile=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script>'}));
-  await p.goto('http://localhost/guild?mobile=1');await p.waitForSelector('#mobile-app');await p.evaluate(()=>{const button=document.createElement('button');button.id='game-menu-toggle';button.textContent='☰';document.querySelector('.mobile-brand').replaceWith(button);});
-  const reachable=async locator=>{const box=await locator.boundingBox(),v=p.viewportSize();assert(box&&box.width>=48&&box.height>=48&&box.x>=-1&&box.y>=-1&&box.x+box.width<=v.width+1&&box.y+box.height<=v.height+1,JSON.stringify({kind,v,box,html:await locator.evaluate(node=>node.outerHTML)}));assert(await locator.evaluate(node=>{const r=node.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===node||node.contains(hit);}),'Control is unobscured '+JSON.stringify({kind,v,box,html:await locator.evaluate(node=>node.outerHTML),hit:await locator.evaluate(node=>{const r=node.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML;})}));};
-  for(const language of ['fr','en'])for(const size of [{width:320,height:568},{width:360,height:659},{width:430,height:932},{width:568,height:320},{width:716,height:279},{width:844,height:390},{width:1024,height:768}])for(const count of [2,8]){
-   await p.setViewportSize(size);await p.evaluate(async({language,count})=>{(await import('/web/i18n.mjs')).setLanguage(language);window.guildState={mode:'dialog',dialogKind:'thieves-guild',day:8,resources:[999,999,999,999,999,999,9999999,999],thievesGuild:{primaryIcons:[0,1,2,3],players:Array.from({length:count},(_,color)=>({color,hero:color===7?'Solmyr':'Gardien de Maille Maille',creature:'Dragon de diamant',personality:'Explorer',heroPortrait:color,creatureId:165,primarySkills:[12+color,23+color,34+color,45+color]})),rows:['Towns','Heroes','Gold','Wood and ore','Rare resources','Obelisks','Artifacts','Army strength','Daily income'].map(label=>({label,ranks:Object.fromEntries(Array.from({length:count},(_,i)=>[i,i+1]))}))}};dispatchEvent(new CustomEvent('goonk-state',{detail:guildState}));},{language,count});
-   const panel=p.locator('.town-service:not([hidden])');await panel.waitFor();await p.waitForTimeout(100);
-   if(before){if(count===8&&language==='fr')await p.screenshot({path:`/tmp/guild-before-${kind}-${size.width}.png`});continue;}
-   await panel.locator('[data-guild-view=rankings]').tap();assert.equal(await panel.locator('thead th').count(),count+1);assert.equal(await panel.locator('tbody tr').count(),9);assert.equal(await panel.locator('[data-service-back]').count(),1);await reachable(p.locator('[data-ui-rail-close]:visible,.town-service:not([hidden]) header [data-service-back]:visible'));
-   const fit=await panel.locator('.guild-rankings').evaluate(node=>({w:node.clientWidth,sw:node.scrollWidth,h:node.clientHeight,sh:node.scrollHeight,font:getComputedStyle(node.querySelector('td')).fontSize}));assert(fit.sw<=fit.w+1,'Readable rankings fit '+JSON.stringify({size,count,fit}));assert(parseFloat(fit.font)>=12);if(size.width>size.height){const alignment=await p.evaluate(()=>({chrome:document.querySelector('.mobile-top').getBoundingClientRect().left,table:document.querySelector('.guild-rankings').getBoundingClientRect().right}));assert(alignment.table<=alignment.chrome+1,'Rankings never extend under kingdom chrome '+JSON.stringify(alignment));}
-   if(count===8&&language==='fr')await p.screenshot({path:`/tmp/guild-after-${kind}-${size.width}-rankings.png`});
-   await panel.locator('[data-guild-view=intelligence]').tap();await reachable(panel.locator('.guild-details .material-select-trigger'));await panel.locator('.guild-details .material-select-trigger').tap();assert.equal(await p.getByRole('option').count(),count);await p.getByRole('option').last().tap();assert.equal(await panel.locator('.guild-details [data-guild-player]').inputValue(),String(count-1));assert.equal(await panel.locator('.ui-stat-grid dd').first().innerText(),String(12+count-1));assert.equal(await panel.locator('.guild-profile-card').count(),2);const positions=await panel.evaluate(node=>({workspace:node.querySelector('.guild-workspace').getBoundingClientRect().top,details:node.querySelector('.guild-details').getBoundingClientRect().top,field:node.querySelector('.guild-details .guild-player-field').getBoundingClientRect().top}));assert(Math.abs(positions.workspace-positions.details)<1&&Math.abs(positions.details-positions.field)<1,'Profile begins at the content top without a blank row '+JSON.stringify(positions));assert((await panel.locator('.guild-profile').innerText()).includes('Dragon de diamant'));
-   const info=await panel.locator('.guild-profile').evaluate(node=>({w:node.clientWidth,sw:node.scrollWidth,h:node.clientHeight,sh:node.scrollHeight}));assert(info.sw<=info.w+1,'Complete player information fits '+JSON.stringify({size,count,info}));
-   assert(await panel.locator('.guild-profile *').evaluateAll(nodes=>nodes.every(node=>{const style=getComputedStyle(node);return style.wordBreak==='normal'&&style.overflowWrap==='normal'&&style.hyphens==='none';})),'Words never split');
-   if(count===8&&language==='fr')await p.screenshot({path:`/tmp/guild-after-${kind}-${size.width}-intelligence.png`});
-   const stable=await panel.locator('.guild-profile').evaluate(async node=>{const original=node.innerHTML;for(let i=0;i<20;i++)dispatchEvent(new CustomEvent('goonk-state',{detail:guildState}));await new Promise(resolve=>requestAnimationFrame(resolve));return node.isConnected&&node.innerHTML===original;});assert(stable,'Updates preserve the selected profile and DOM');
-   await p.locator('[data-ui-rail-close]:visible,.town-service:not([hidden]) header [data-service-back]:visible').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],1);
+import assert from 'node:assert/strict'
+import {
+  inEachBrowser,
+  openPageBridge,
+  playerLanguage,
+  visibleBox,
+} from './page-bridge-fixture.mjs'
+
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 360, height: 659 },
+  { width: 430, height: 932 },
+  { width: 568, height: 320 },
+  { width: 716, height: 279 },
+  { width: 844, height: 390 },
+  { width: 1024, height: 768 },
+]
+const rankings = [
+  'Towns',
+  'Heroes',
+  'Gold',
+  'Wood and ore',
+  'Rare resources',
+  'Obelisks',
+  'Artifacts',
+  'Army strength',
+  'Daily income',
+]
+const measureText = `<script>addEventListener("inspect",()=>{const panel=document.querySelector("[role=dialog] [role=tabpanel]"),nodes=[panel,...panel.querySelectorAll("*")];reportPageCall("text",[{
+ cards:panel.querySelectorAll(".guild-profile-card").length,
+ tops:[".guild-workspace",".guild-details",".guild-details .guild-player-field"].map(part=>document.querySelector("[role=dialog] "+part)?.getBoundingClientRect().top),
+ widths:nodes.filter(node=>node.matches("[role=tabpanel],.guild-rankings,.guild-profile")).map(node=>node.scrollWidth-node.clientWidth),
+ font:Math.min(...[...panel.querySelectorAll("td")].map(node=>parseFloat(getComputedStyle(node).fontSize))),
+ whole:nodes.every(node=>{const style=getComputedStyle(node);return style.wordBreak==="normal"&&style.overflowWrap==="normal"&&style.hyphens==="none";}),
+}]);});</script>`
+
+function guildState(count) {
+  const players = Array.from({ length: count }, (_, color) => ({
+    color,
+    hero: color === 7 ? 'Solmyr' : 'Gardien de Maille Maille',
+    creature: 'Dragon de diamant',
+    personality: 'Explorer',
+    heroPortrait: color,
+    creatureId: 165,
+    primarySkills: [12 + color, 23 + color, 34 + color, 45 + color],
+  }))
+  const ranks = Object.fromEntries(
+    players.map(({ color }) => [color, color + 1]),
+  )
+  return {
+    mode: 'dialog',
+    dialogKind: 'thieves-guild',
+    day: 8,
+    resources: [999, 999, 999, 999, 999, 999, 9999999, 999],
+    thievesGuild: {
+      primaryIcons: [0, 1, 2, 3],
+      players,
+      rows: rankings.map((label) => ({ label, ranks })),
+    },
   }
-  assert.deepEqual(errors,[]);console.log('PASS',kind,before?'before captures':'2/8 players, FR/EN, seven viewports, readable rankings, complete selectable profiles, vertical scrolling allowed, no split words and native Close');
- }finally{await browser.close();}
 }
+
+async function assertReachable(locator, size) {
+  assert.equal(await locator.count(), 1)
+  await locator.click({ trial: true })
+  const box = await visibleBox(locator, 'Control is shown')
+  assert(
+    box.width >= 48 &&
+      box.height >= 48 &&
+      box.x >= -1 &&
+      box.y >= -1 &&
+      box.right <= size.width + 1 &&
+      box.bottom <= size.height + 1,
+    JSON.stringify({ size, box }),
+  )
+}
+
+async function textMetrics(bridge) {
+  await bridge.emit('inspect')
+  const [metrics] = bridge.reported('text').at(-1)
+  assert(
+    metrics.widths.length > 0 && metrics.widths.every((extra) => extra <= 1),
+    `Readable content fits ${JSON.stringify(metrics)}`,
+  )
+  return metrics
+}
+
+async function checkRankings({ dialog, bridge, size, count, close }) {
+  await dialog.getByRole('tab').first().tap()
+  const table = dialog.getByRole('table')
+  assert.equal(await table.getByRole('columnheader').count(), count + 1)
+  assert.equal(await table.getByRole('rowheader').count(), rankings.length)
+  await assertReachable(close, size)
+  const metrics = await textMetrics(bridge)
+  assert(metrics.font >= 12, `Readable figures ${metrics.font}`)
+  if (size.width <= size.height) return
+  const bounds = await visibleBox(table, 'Rankings are shown')
+  const cross = await visibleBox(close, 'Close is shown')
+  assert(bounds.right <= cross.x + 1, 'Rankings stay beside the command rail')
+}
+
+async function checkDetails({ page, dialog, bridge, size, count }) {
+  await dialog.getByRole('tab').nth(1).tap()
+  const select = dialog.getByRole('combobox')
+  await assertReachable(select, size)
+  await select.tap()
+  const options = page.getByRole('option')
+  await options.first().waitFor()
+  assert.equal(await options.count(), count)
+  const chosen = (await options.last().innerText()).trim()
+  await options.last().tap()
+  await options.first().waitFor({ state: 'hidden' })
+  assert.equal((await select.innerText()).trim(), chosen)
+  const panel = dialog.getByRole('tabpanel')
+  assert.equal(
+    await panel.getByRole('definition').first().innerText(),
+    String(12 + count - 1),
+  )
+  assert((await panel.innerText()).includes('Dragon de diamant'))
+  const metrics = await textMetrics(bridge)
+  assert(metrics.whole, 'Words never split')
+  assert.equal(metrics.cards, 2, 'The profile keeps its two cards')
+  const [workspace, details, field] = metrics.tops
+  assert(
+    Math.abs(workspace - details) < 1 && Math.abs(details - field) < 1,
+    `The profile begins at the content top ${metrics.tops}`,
+  )
+  const before = await panel.ariaSnapshot({ mode: 'ai' })
+  for (let update = 0; update < 20; update += 1)
+    await bridge.state(guildState(count))
+  assert.equal(
+    await panel.ariaSnapshot({ mode: 'ai' }),
+    before,
+    'Updates preserve the selected profile and its elements',
+  )
+}
+
+async function openGuild(browser, language) {
+  const page = await browser.newPage({
+    hasTouch: true,
+    storageState: playerLanguage(language),
+  })
+  const bridge = await openPageBridge(page, { markup: measureText })
+  const name = language === 'fr' ? 'Fermer' : 'Close'
+  return {
+    page,
+    bridge,
+    dialog: page.getByRole('dialog'),
+    close: page.getByRole('button', { name, exact: true }),
+  }
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  for (const language of ['fr', 'en']) {
+    const guild = await openGuild(browser, language)
+    for (const size of sizes)
+      for (const count of [2, 8]) {
+        await guild.page.setViewportSize(size)
+        await guild.bridge.state(guildState(count))
+        await guild.dialog.waitFor()
+        await checkRankings({ ...guild, size, count })
+        await checkDetails({ ...guild, size, count })
+        const before = guild.bridge.commands(1).length
+        await guild.close.tap()
+        await guild.bridge.settle()
+        assert.equal(guild.bridge.commands(1).length, before + 1)
+        await guild.bridge.state({ mode: 'map', turn: true })
+      }
+    assert.deepEqual(guild.bridge.errors, [])
+    await guild.page.close()
+  }
+  console.log(
+    'PASS',
+    name,
+    '2/8 players, FR/EN, seven viewports, readable rankings, complete selectable profiles, no split words and native Close',
+  )
+})

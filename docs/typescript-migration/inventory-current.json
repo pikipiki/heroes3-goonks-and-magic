@@ -2921,6 +2921,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/battle-controls-fixture.mjs": {
+    "evidence": "work/browser-tests/compact-battle-controls-e2e.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/battle-inspection-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:38 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2984,6 +2989,11 @@
   },
   "work/browser-tests/commander-level-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/construction-menu-fixture.mjs": {
+    "evidence": "work/browser-tests/construction-flow-e2e.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -3215,6 +3225,11 @@
   "work/browser-tests/native-resource-amounts-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/offline-server-fixture.mjs": {
+    "evidence": "work/browser-tests/offline-release-e2e.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/online-login-screen-cases.mjs": {

@@ -1,19 +1,248 @@
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
-for(const kind of['chromium','webkit']){const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});await p.route('**/hero-equipment-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8783/hero-equipment-test?mobile=1');await p.waitForSelector('#mobile-app');
-await p.evaluate(()=>{const atlas=document.createElement('canvas');atlas.width=768;atlas.height=96;atlas.getContext('2d').fillStyle='red';atlas.getContext('2d').fillRect(0,0,768,96);window.goonkArtifactAtlas=atlas;window.goonkArtifactIds=new Map([[1,0]]);window.heroTest={mode:'hero',turn:true,heroName:'Assis',heroId:1,resources:[1,2,3,4,5,6,200],day:19,heroWindow:{owned:true,name:'Assis',className:'Heretic',level:3,mana:3,manaLimit:10,primarySkills:[3,1,3,1],portrait:{x:0,y:0,w:58,h:64},slots:Array.from({length:19},(_,slot)=>({slot,...(slot===2?{name:'Amulet',icon:1,description:'Increases the hero’s primary skills.',movable:true}:{})})),backpack:[{slot:19,allowed:false}]}};window.sendHero=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(heroTest)}));sendHero();});
+import assert from 'node:assert/strict'
+import {
+  inEachBrowser,
+  openPageBridge,
+  playerLanguage,
+  untilAccepted,
+  visibleBox,
+} from './page-bridge-fixture.mjs'
 
-await p.evaluate(()=>{heroTest.heroWindow.slots[17]={slot:17,name:'Spell Book',icon:1,movable:false};sendHero();});await p.locator('[data-hero-slot="17"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[62,17],'One tap opens the native book');
-await p.evaluate(()=>{window.bookTest={mana:5,page:0,pages:1,school:-1,inCombat:false,combatSpells:false,spells:[]};window.sendBook=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...heroTest,mode:'spellbook',spellbook:structuredClone(bookTest)}}));sendBook();});
-await p.locator('.spell-contexts').waitFor();await p.locator('[data-spell-context="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[70,1]);
-await p.evaluate(()=>{bookTest.combatSpells=true;bookTest.spells=[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true,description:'Combat spell preview'}];sendBook();});assert.match(await p.locator('[data-cast-spell]').textContent(),/View spell/);
-for(const size of[{width:390,height:844},{width:844,height:390},{width:568,height:320}]){await p.setViewportSize(size);await p.waitForTimeout(600);for(const selector of['[data-close-book]','[data-spell-context="0"]','[data-spell-context="1"]','[data-cast-spell]']){const r=await p.locator(selector).boundingBox();assert(r.width>=44&&r.height>=44&&r.x>=0&&r.y>=0&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1,selector+' remains accessible '+JSON.stringify({r,size}));}}
-await p.evaluate(()=>{bookTest.inCombat=true;bookTest.spells=[{id:17,name:'Lightning Bolt',cost:10,level:2,enabled:true,description:'Causes a bolt of lightning to strike the selected enemy unit.',target:'enemy'},{id:19,name:'Chain Lightning',cost:24,level:4,enabled:true,description:'Lightning jumps between targets.',target:'enemy'},{id:38,name:'Resurrection',cost:20,level:4,enabled:true,description:'Restores lost creatures.',target:'ally'}];bookTest.heroSpellPower={original:17,effective:7,interference:true};sendBook();});
-for(const size of[{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:844,height:390},{width:768,height:1024},{width:1024,height:768},{width:1180,height:820}]){
- await p.setViewportSize(size);await p.waitForFunction(()=>document.querySelector('.mobile-spellbook').getBoundingClientRect().width<=innerWidth+1);const power=p.locator('.spell-effective-power');assert.match(await power.textContent(),/17 → 7/);const rect=await power.boundingBox();assert(rect.x>=-1&&rect.y>=0&&rect.x+rect.width<=size.width+1&&rect.y+rect.height<=size.height+1,JSON.stringify({kind,size,rect}));
- const brokenWords=await p.evaluate(()=>Array.from(document.querySelectorAll('.spell-row strong,.spell-selection h3')).flatMap(el=>{const text=el.firstChild;if(!text||text.nodeType!==Node.TEXT_NODE)return[];return Array.from(text.textContent.matchAll(/\S+/g)).filter(m=>{const range=document.createRange();range.setStart(text,m.index);range.setEnd(text,m.index+m[0].length);return range.getClientRects().length>1;}).map(m=>m[0]);}));assert.deepEqual(brokenWords,[],kind+' readable spell words '+JSON.stringify(size));
- if(process.env.REVIEW_OUTPUT){fs.mkdirSync(process.env.REVIEW_OUTPUT,{recursive:true});await p.screenshot({path:path.join(process.env.REVIEW_OUTPUT,kind+'-'+size.width+'x'+size.height+'.png')});}
- const stable=await p.evaluate(async()=>{const el=document.querySelector('.spell-effective-power'),panel=document.querySelector('.mobile-spellbook');let removed=0;const o=new MutationObserver(rs=>removed+=rs.reduce((n,r)=>n+r.removedNodes.length,0));o.observe(panel,{childList:true,subtree:true});for(let i=0;i<30;i++)sendBook();await new Promise(r=>requestAnimationFrame(r));o.disconnect();return{same:el===document.querySelector('.spell-effective-power'),removed};});assert.deepEqual(stable,{same:true,removed:0});
+const markup = `<script>
+const atlas=document.createElement("canvas");atlas.width=768;atlas.height=96;atlas.getContext("2d").fillRect(0,0,768,96);
+window.goonkArtifactAtlas=atlas;window.goonkArtifactIds=new Map([[1,0]]);
+const splitWords=node=>{const text=node.firstChild;if(text?.nodeType!==Node.TEXT_NODE)return[];
+ return[...text.textContent.matchAll(/\\S+/g)].filter(match=>{const range=document.createRange();range.setStart(text,match.index);range.setEnd(text,match.index+match[0].length);return range.getClientRects().length>1;}).map(match=>match[0]);};
+addEventListener("inspect",()=>{const names=[...document.querySelectorAll("[role=dialog] button strong,[role=dialog] article h3")];reportPageCall("words",[names.length,names.flatMap(splitWords)]);});
+</script>`
+const hero = {
+  mode: 'hero',
+  turn: true,
+  heroName: 'Assis',
+  heroId: 1,
+  resources: [1, 2, 3, 4, 5, 6, 200],
+  day: 19,
+  heroWindow: {
+    owned: true,
+    name: 'Assis',
+    className: 'Heretic',
+    level: 3,
+    mana: 3,
+    manaLimit: 10,
+    primarySkills: [3, 1, 3, 1],
+    portrait: { x: 0, y: 0, w: 58, h: 64 },
+    slots: Array.from({ length: 19 }, (_, slot) => ({ slot })),
+    backpack: [{ slot: 19, allowed: false }],
+  },
 }
-await p.evaluate(()=>{bookTest.heroSpellPower.effective=17;sendBook();});assert.equal(await p.locator('.spell-effective-power').count(),0);await p.evaluate(()=>{bookTest.inCombat=false;sendBook();});
-await p.locator('[data-spell-context="0"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[70,0]);await p.locator('[data-close-book]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],0);await p.evaluate(()=>sendHero());await p.waitForFunction(()=>goonkMobileState.mode==='hero');assert(await p.locator('.hero-equipment-page').isVisible());assert.deepEqual(errors,[]);console.log('PASS',kind,'one-tap book opening, adventure/combat lists and return to equipment');
-}finally{await browser.close();}}
+const equipment = {
+  2: {
+    name: 'Amulet',
+    icon: 1,
+    description: 'Increases the hero’s primary skills.',
+    movable: true,
+  },
+  17: { name: 'Spell Book', icon: 1, movable: false },
+}
+const heroWith = (...filled) => ({
+  ...hero,
+  heroWindow: {
+    ...hero.heroWindow,
+    slots: hero.heroWindow.slots.map(({ slot }) => ({
+      slot,
+      ...(filled.includes(slot) ? equipment[slot] : {}),
+    })),
+  },
+})
+const adventureBook = {
+  mana: 5,
+  page: 0,
+  pages: 1,
+  school: -1,
+  inCombat: false,
+  combatSpells: false,
+  spells: [],
+}
+const previewBook = {
+  ...adventureBook,
+  combatSpells: true,
+  spells: [
+    {
+      id: 15,
+      name: 'Magic Arrow',
+      cost: 5,
+      level: 1,
+      enabled: true,
+      description: 'Combat spell preview',
+    },
+  ],
+}
+const battleSpell = (id, name, cost, level, target, description) => ({
+  id,
+  name,
+  cost,
+  level,
+  target,
+  description,
+  enabled: true,
+})
+const battleBook = {
+  ...previewBook,
+  inCombat: true,
+  heroSpellPower: { original: 17, effective: 7, interference: true },
+  spells: [
+    battleSpell(
+      17,
+      'Lightning Bolt',
+      10,
+      2,
+      'enemy',
+      'Causes a bolt of lightning to strike the selected enemy unit.',
+    ),
+    battleSpell(
+      19,
+      'Chain Lightning',
+      24,
+      4,
+      'enemy',
+      'Lightning jumps between targets.',
+    ),
+    battleSpell(38, 'Resurrection', 20, 4, 'ally', 'Restores lost creatures.'),
+  ],
+}
+
+async function openScene(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    storageState: playerLanguage('en'),
+  })
+  const bridge = await openPageBridge(page, { markup })
+  const book = page.getByRole('dialog', { name: 'Spellbook' })
+  return {
+    page,
+    bridge,
+    book,
+    close: page.getByRole('button', { name: 'Close', exact: true }),
+    adventure: book.getByRole('tab', { name: 'Adventure spells' }),
+    combat: book.getByRole('tab', { name: 'Combat spells' }),
+    power: book.getByText(/17 → 7/),
+    show: (spellbook) =>
+      bridge.state({ ...heroWith(2, 17), mode: 'spellbook', spellbook }),
+    lastCommand: async () => {
+      await bridge.settle()
+      return bridge.commands().at(-1)
+    },
+  }
+}
+
+const insideScreen = (box, size) =>
+  box.x >= -1 &&
+  box.y >= 0 &&
+  box.right <= size.width + 1 &&
+  box.bottom <= size.height + 1
+
+async function checkOpening(scene) {
+  const { page, bridge, show, adventure, combat, lastCommand } = scene
+  await bridge.state(heroWith(2))
+  await bridge.state(heroWith(2, 17))
+  await page.getByRole('button', { name: /Spell Book/ }).tap()
+  assert.deepEqual(
+    (await lastCommand()).slice(0, 2),
+    [62, 17],
+    'One tap opens the native book',
+  )
+  await show(adventureBook)
+  await adventure.waitFor()
+  await combat.tap()
+  assert.deepEqual((await lastCommand()).slice(0, 2), [70, 1])
+}
+
+async function checkPreview(scene) {
+  const { page, show, book, close, adventure, combat } = scene
+  await show(previewBook)
+  const view = book.getByRole('button', { name: /View spell/ })
+  await view.waitFor()
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+    { width: 568, height: 320 },
+  ]) {
+    await page.setViewportSize(size)
+    for (const control of [close, adventure, combat, view])
+      await untilAccepted(
+        () => visibleBox(control, 'Spell book control'),
+        (box) =>
+          box.width >= 44 &&
+          box.height >= 44 &&
+          box.x >= 0 &&
+          insideScreen(box, size),
+        `${control} remains accessible at ${size.width}`,
+      )
+  }
+}
+
+async function checkBattleBook({ page, bridge, show, book, power }) {
+  await show(battleBook)
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 390, height: 844 },
+    { width: 568, height: 320 },
+    { width: 844, height: 390 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+    { width: 1180, height: 820 },
+  ]) {
+    await page.setViewportSize(size)
+    await untilAccepted(
+      () => visibleBox(book, 'Spell book'),
+      (box) => box.width <= size.width + 1,
+      'The book follows the viewport',
+    )
+    await untilAccepted(
+      () => visibleBox(power, 'Effective power'),
+      (box) => insideScreen(box, size),
+      'Effective power stays visible',
+    )
+    await bridge.emit('inspect')
+    assert.deepEqual(
+      bridge.reported('words').at(-1),
+      [4, []],
+      `Readable spell words at ${size.width}`,
+    )
+    const before = await book.ariaSnapshot({ mode: 'ai' })
+    for (let update = 0; update < 30; update += 1) await show(battleBook)
+    assert.equal(
+      await book.ariaSnapshot({ mode: 'ai' }),
+      before,
+      'Identical updates keep every element',
+    )
+  }
+}
+
+async function checkReturn(scene) {
+  const { page, bridge, show, power, adventure, close, lastCommand } = scene
+  const restored = { ...battleBook.heroSpellPower, effective: 17 }
+  await show({ ...battleBook, heroSpellPower: restored })
+  assert.equal(await power.count(), 0)
+  await show({ ...battleBook, inCombat: false, heroSpellPower: restored })
+  await adventure.tap()
+  assert.deepEqual((await lastCommand()).slice(0, 2), [70, 0])
+  await close.tap()
+  assert.equal((await lastCommand())[0], 0)
+  await bridge.state(heroWith(2, 17))
+  await page.getByRole('dialog', { name: 'Hero equipment' }).waitFor()
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  const scene = await openScene(browser)
+  await checkOpening(scene)
+  await checkPreview(scene)
+  await checkBattleBook(scene)
+  await checkReturn(scene)
+  assert.deepEqual(scene.bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'one-tap book opening, adventure/combat lists and return to equipment',
+  )
+})

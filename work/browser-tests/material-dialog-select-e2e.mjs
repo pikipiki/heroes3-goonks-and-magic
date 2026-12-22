@@ -1,21 +1,118 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage(),errors=[];page.setDefaultTimeout(7000);page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});
-  await page.route('**/dialog-select',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}#mobile-app{position:relative;width:100vw;height:100vh}.native-pane{position:absolute;inset:16px;margin:0;width:auto;max-width:none;background:#302318;color:white}.native-pane[hidden]{display:none!important}</style><section id=mobile-app></section><script type=module>import{renderMarkup,renderMaterialSelect,createMaterialDialogBoundary,createMaterialMenu,createMaterialElement}from"/web/ui/mui-runtime.mjs";import{createPopupMenu}from"/web/ui/material-components.mjs";const app=document.querySelector("#mobile-app");renderMarkup(app,`<button id=launch>Open settings</button><dialog id=pane class=native-pane aria-hidden=true aria-labelledby=pane-title open hidden><h2 id=pane-title>Settings</h2><div id=select-host></div><button id=menu-anchor>More actions</button><div id=menu-host></div></dialog>`);window.pane=document.querySelector("#pane");window.closeReasons=[];window.menuReasons=[];window.selected="a";window.changes=0;window.paint=()=>renderMaterialSelect(document.querySelector("#select-host"),{label:"Army filter",value:selected,options:[{value:"a",label:"All armies"},{value:"b",label:"Commanders"}],onChange:value=>{selected=value;changes++;paint();}});paint();window.boundary=createMaterialDialogBoundary(pane,{onClose:(event,reason)=>{closeReasons.push(reason);pane.hidden=true;boundary.setOpen(false);}});window.popup=createPopupMenu({anchor:document.querySelector("#menu-anchor"),container:pane,role:"menu",label:"Army actions"});const action=createMaterialElement("button");action.id="menu-action";action.textContent="Inspect army";popup.setItems([action]);document.querySelector("#launch").addEventListener("click",()=>{pane.hidden=false;boundary.setOpen(true);});window.ready=true;</script>'}));
-  await page.goto('http://localhost/dialog-select');await page.waitForFunction(()=>window.ready);
-  for(const viewport of[{width:320,height:568},{width:716,height:279}]){
-   await page.setViewportSize(viewport);await page.locator('#launch').click();await page.waitForTimeout(250);
-   assert(await page.locator('#pane').evaluate(n=>!n.closest('[aria-hidden=true]')),'Active native Paper clears stale aria-hidden');
-   const before=await page.evaluate(()=>({changes,selected,closes:closeReasons.length}));await page.getByRole('combobox').click();const list=page.getByRole('listbox');await list.waitFor();
-   assert(await list.evaluate(n=>!n.closest('dialog')&&!n.closest('[aria-hidden=true]')),'Select body portal is accessible outside the native dialog');
-   await page.keyboard.press('Escape');await list.waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>closeReasons.length),before.closes,'Select Escape does not close its parent');assert(await page.getByRole('combobox').evaluate(n=>document.activeElement===n),'Select restores its trigger focus');
-   await page.getByRole('combobox').click();const value=before.selected==='a'?'b':'a';await page.locator(`[role=option][data-value=${value}]`).click();assert.equal(await page.evaluate(()=>changes),before.changes+1,'Selection produces one native change');
-   await page.locator('#menu-anchor').click();await page.locator('#menu-action').focus();await page.keyboard.press('Escape');await page.getByRole('menu').waitFor({state:'hidden'});
-   assert.equal(await page.evaluate(()=>popup.open),false,'Nested actual popup MUI Menu receives Escape');assert.equal(await page.evaluate(()=>closeReasons.length),before.closes,'Nested Menu Escape does not close its parent');
-   await page.getByRole('combobox').focus();await page.keyboard.press('Escape');await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>closeReasons.length),before.closes+1);assert.equal(await page.locator('#pane').getAttribute('aria-hidden'),'true','Original native aria-hidden is restored on close');
-  }
-  await page.evaluate(()=>{popup.dispose();boundary.dispose();});assert.deepEqual(errors,[]);console.log('PASS',name,'native dialog Select body portal, one change, nested Menu Escape, active Paper accessibility and restoration');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  activeElement,
+  inEachBrowser,
+  openPageBridge,
+  untilAccepted,
+} from './page-bridge-fixture.mjs'
+
+const markup = `<style>body{margin:0}canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh}.native-pane{position:absolute;inset:16px;margin:0;width:auto;max-width:none;background:#302318;color:white}.native-pane[hidden]{display:none!important}</style><section id="mobile-app"></section><script type="module">
+import{renderMarkup,renderMaterialSelect,createMaterialDialogBoundary,createMaterialElement}from"/web/ui/mui-runtime.mjs";
+import{createPopupMenu}from"/web/ui/material-components.mjs";
+renderMarkup(document.querySelector("#mobile-app"),\`<button id="launch">Open settings</button><dialog id="pane" class="native-pane" aria-hidden="true" aria-labelledby="pane-title" open hidden><h2 id="pane-title">Settings</h2><div id="select-host"></div><button id="menu-anchor">More actions</button><div id="menu-host"></div></dialog>\`);
+const pane=document.querySelector("#pane");
+let selected="a";
+const paint=()=>renderMaterialSelect(document.querySelector("#select-host"),{label:"Army filter",value:selected,options:[{value:"a",label:"All armies"},{value:"b",label:"Commanders"}],onChange:value=>{selected=value;reportPageCall("change",[value]);paint();}});
+paint();
+const boundary=createMaterialDialogBoundary(pane,{onClose:(event,reason)=>{reportPageCall("close",[reason]);pane.hidden=true;boundary.setOpen(false);}});
+const popup=createPopupMenu({anchor:document.querySelector("#menu-anchor"),container:pane,role:"menu",label:"Army actions"});
+const action=createMaterialElement("button");action.textContent="Inspect army";popup.setItems([action]);
+document.querySelector("#launch").addEventListener("click",()=>{pane.hidden=false;boundary.setOpen(true);});
+addEventListener("inspect",()=>reportPageCall("pane",[pane.getAttribute("aria-hidden"),popup.open]));
+addEventListener("dispose",()=>{popup.dispose();boundary.dispose();});
+</script>`
+
+async function checkSelect({ page, bridge, settings }) {
+  const filter = settings.getByRole('combobox', { name: 'Army filter' })
+  const list = page.getByRole('listbox')
+  const closes = bridge.reported('close').length
+  const changes = bridge.reported('change').length
+  await filter.click()
+  await list.waitFor()
+  assert.equal(
+    await settings.getByRole('listbox', { includeHidden: true }).count(),
+    0,
+    'The accessible list opens outside the native dialog',
+  )
+  await page.keyboard.press('Escape')
+  await list.waitFor({ state: 'hidden' })
+  await untilAccepted(
+    () => activeElement(filter),
+    Boolean,
+    'Select restores its trigger focus',
+  )
+  const previous = await filter.innerText()
+  const next = previous === 'All armies' ? 'Commanders' : 'All armies'
+  await filter.click()
+  await page.getByRole('option', { name: next, exact: true }).click()
+  await list.waitFor({ state: 'hidden' })
+  await settings.getByText(next, { exact: true }).waitFor()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.reported('change').slice(changes),
+    [[next === 'Commanders' ? 'b' : 'a']],
+    'Selection produces one native change',
+  )
+  assert.equal(
+    bridge.reported('close').length,
+    closes,
+    'Select Escape does not close its parent',
+  )
 }
+
+async function checkNestedMenu({ page, bridge, settings }) {
+  const closes = bridge.reported('close').length
+  await settings
+    .getByRole('button', { name: 'More actions', exact: true })
+    .click()
+  const menu = page.getByRole('menu', { name: 'Army actions' })
+  await page.getByText('Inspect army', { exact: true }).focus()
+  await page.keyboard.press('Escape')
+  await menu.waitFor({ state: 'hidden' })
+  await bridge.emit('inspect')
+  const [paneHidden, menuOpen] = bridge.reported('pane').at(-1)
+  assert.equal(menuOpen, false, 'Nested actual popup menu receives Escape')
+  assert.notEqual(paneHidden, 'true', 'The active pane stays accessible')
+  assert.equal(
+    bridge.reported('close').length,
+    closes,
+    'Nested Menu Escape does not close its parent',
+  )
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(7000)
+  const bridge = await openPageBridge(page, { styles: [], modules: [], markup })
+  const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 716, height: 279 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.getByRole('button', { name: 'Open settings' }).click()
+    await settings.waitFor()
+    const closes = bridge.reported('close').length
+    await checkSelect({ page, bridge, settings })
+    await checkNestedMenu({ page, bridge, settings })
+    await settings.getByRole('combobox').focus()
+    await page.keyboard.press('Escape')
+    await settings.waitFor({ state: 'hidden' })
+    assert.equal(bridge.reported('close').length, closes + 1)
+    await untilAccepted(
+      async () => {
+        await bridge.emit('inspect')
+        return bridge.reported('pane').at(-1)[0]
+      },
+      (paneHidden) => paneHidden === 'true',
+      'Original native aria-hidden is restored on close',
+    )
+  }
+  await bridge.emit('dispose')
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'native dialog Select body portal, one change, nested Menu Escape, active Paper accessibility and restoration',
+  )
+})

@@ -1,15 +1,69 @@
-import {chromium,webkit} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {silenceTestAudio} from './silent-audio.mjs';
-for(const [name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  for(const fail of [false,true]){
-   const page=await browser.newPage({viewport:{width:320,height:568}});await silenceTestAudio(page);const requests=[],errors=[];page.on('request',r=>requests.push(new URL(r.url()).pathname));page.on('pageerror',e=>errors.push(e.message));
-   await page.addInitScript(fail=>{Object.defineProperty(window,'isSecureContext',{value:!fail});Object.defineProperty(window,'crossOriginIsolated',{value:true});},fail);
-   await page.route('http://localhost/**',route=>{const pathname=new URL(route.request().url()).pathname;if(pathname==='/landing')return route.fulfill({body:fs.readFileSync('web/hosting-index.html'),contentType:'text/html'});if(pathname==='/game.html')return route.fulfill({body:'<!doctype html><title>Game ready</title><p>Game ready</p>',contentType:'text/html'});const file=pathname==='/hosting-bootstrap.mjs'?'web/hosting-bootstrap.mjs':pathname.startsWith('/web/')?'.'+pathname:null;if(!file||!fs.existsSync(file))return route.abort();return route.fulfill({path:path.resolve(file),contentType:file.endsWith('.mjs')?'text/javascript':file.endsWith('.css')?'text/css':undefined});});
-   await page.goto('http://localhost/landing');
-   if(fail){const retry=page.locator('#hosting-retry');await retry.waitFor();assert(await retry.evaluate(n=>n.classList.contains('MuiButton-root')));assert.equal(await retry.getAttribute('type'),'button');assert(await page.locator('#hosting-status').innerText().then(t=>t.includes('HTTPS')));}
-   else{await page.waitForURL('**/game.html');assert(!requests.some(p=>p.endsWith('mui-runtime.mjs')),'Successful isolation handoff must not wait for React/MUI');}
-   assert.deepEqual(errors,[]);await page.close();
-  }
-  console.log('PASS',name,'instant isolation handoff; lazy real MUI retry only on error');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { inEachBrowser } from './page-bridge-fixture.mjs'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const contentTypes = { '.mjs': 'text/javascript', '.css': 'text/css' }
+
+function answer(route) {
+  const { pathname } = new URL(route.request().url())
+  if (pathname === '/landing')
+    return route.fulfill({
+      path: path.resolve('web/hosting-index.html'),
+      contentType: 'text/html',
+    })
+  if (pathname === '/game.html')
+    return route.fulfill({
+      body: '<!doctype html><title>Game ready</title><p>Game ready</p>',
+      contentType: 'text/html',
+    })
+  const file =
+    pathname === '/hosting-bootstrap.mjs'
+      ? 'web/hosting-bootstrap.mjs'
+      : `.${pathname}`
+  const served = file.startsWith('web/') || file.startsWith('./web/')
+  if (!served || !existsSync(file)) return route.abort()
+  return route.fulfill({
+    path: path.resolve(file),
+    contentType: contentTypes[path.extname(file)],
+  })
 }
+
+async function openLanding(browser, secure) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 } })
+  const requests = []
+  const errors = []
+  page.on('request', (request) => requests.push(request.url()))
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await page.addInitScript((value) => {
+    Object.defineProperty(window, 'isSecureContext', { value })
+    Object.defineProperty(window, 'crossOriginIsolated', { value: true })
+  }, secure)
+  await page.route('http://localhost/**', answer)
+  await page.goto('http://localhost/landing')
+  return { page, requests, errors }
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  const isolated = await openLanding(browser, true)
+  await isolated.page.waitForURL('**/game.html')
+  assert(
+    !isolated.requests.some((url) => url.endsWith('mui-runtime.mjs')),
+    'Successful isolation handoff must not wait for React/MUI',
+  )
+  assert.deepEqual(isolated.errors, [])
+  const refused = await openLanding(browser, false)
+  const retry = refused.page.getByRole('button')
+  await retry.waitFor()
+  assert.match(await retry.getAttribute('class'), /\bMuiButton-root\b/)
+  assert.equal(await retry.getAttribute('type'), 'button')
+  await refused.page.getByText(/HTTPS/).first().waitFor()
+  assert.deepEqual(refused.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'instant isolation handoff; lazy real MUI retry only on error',
+  )
+})

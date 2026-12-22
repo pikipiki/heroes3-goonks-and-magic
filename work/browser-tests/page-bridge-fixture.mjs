@@ -61,8 +61,13 @@ export function playerLanguage(value, origin = pageOrigin) {
   return { cookies: [], origins: [{ origin, localStorage }] }
 }
 
-export async function untilAccepted(read, accept, message) {
-  const deadline = Date.now() + responseLimit
+export async function untilAccepted(
+  read,
+  accept,
+  message,
+  limit = responseLimit,
+) {
+  const deadline = Date.now() + limit
   let value = await read()
   while (!accept(value) && Date.now() < deadline) {
     await nextTurn()
@@ -89,6 +94,12 @@ export function boxesOverlap(first, second) {
   const height =
     Math.min(first.bottom, second.bottom) - Math.max(first.y, second.y)
   return width > 1 && height > 1
+}
+
+export async function activeElement(locator) {
+  const tree = await locator.ariaSnapshot({ mode: 'ai' })
+  const line = tree.split('\n').find((entry) => entry.includes('[active]'))
+  return line?.trim() ?? ''
 }
 
 function createMessageQueue() {
@@ -168,16 +179,18 @@ export async function openPageBridge(
   await page.goto((publishedOrigin || pageOrigin) + '/page-bridge?mobile=1')
   const settle = () => queue.send(null)
   await settle()
+  const reported = (kind) =>
+    calls.filter((call) => call.kind === kind).map(({ args }) => args)
   return {
     errors,
     received,
     settle,
+    reported,
     emit: (name, detail) => queue.send({ name, detail }),
     state: (detail) => queue.send({ name: 'goonk-state', detail }),
     commands: (code) =>
-      calls
-        .filter(({ kind }) => kind === 'command')
-        .map(({ args }) => args)
-        .filter(([command]) => code === undefined || command === code),
+      reported('command').filter(
+        ([command]) => code === undefined || command === code,
+      ),
   }
 }

@@ -1,25 +1,103 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
-const data=JSON.parse(fs.readFileSync('web/scenario-previews.json')),paths=Object.keys(data.previews);
-for(const [kind,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});
- try{
-  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.route('**/web/**',r=>r.fulfill({path:path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1])}));
-  await p.route('**/preview-test',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><link rel=stylesheet href=/web/lobby-choices.css><div id=mobile-app style="display:block"><div id=menu></div></div><script type=module>
-  import{createLobbyChoices}from'/web/lobby-choices.mjs';import{setLanguage}from'/web/i18n.mjs';setLanguage('fr');window.nativeCalls=0;window.Module={_vcmiMobilePreviewMap(){nativeCalls++;throw Error('Catalogue browsing must never parse a native map');}};const paths=${JSON.stringify(paths)};const menu=document.querySelector('#menu');const label=document.createElement('label'),select=document.createElement('select');select.id='mobile-map-select';for(const [i,path]of paths.entries())select.add(new Option(path.split('/').at(-1),i));label.append(select);menu.append(label);window.state={mode:'lobby',maps:paths.map((path,index)=>({path,index,name:path,width:144,height:144,players:2,humanSeats:1,castleChoice:1})),selectedMap:paths[0]};window.choices=createLobbyChoices({menu,getState:()=>state});choices.update(state);window.ready=true;
-  </script>`}));
-  await p.goto('http://localhost/preview-test');await p.waitForFunction(()=>window.ready);
-  await p.locator('.lobby-choice-card').click();await p.waitForSelector('.lobby-picker[open]');
-  const images=p.locator('.lobby-picker-grid img');assert.equal(await images.count(),357);
-  await p.waitForFunction(()=>document.querySelectorAll('.lobby-picker-grid img[data-preview-ready=true]').length===356);
-  const first=images.first();await p.waitForFunction(()=>document.querySelector('.lobby-picker-grid img').naturalWidth===128);
-  for(const size of [{width:390,height:844},{width:844,height:390}]){
-   await p.setViewportSize(size);await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await first.scrollIntoViewIfNeeded();
-   const r=await first.boundingBox();assert(r.width>=96&&r.width<=128.1&&Math.abs(r.width-r.height)<1,JSON.stringify(r));const card=await first.locator('..').boundingBox();assert(r.x>=card.x&&r.x+r.width<=card.x+card.width);await p.screenshot({path:'/tmp/scenario-previews-'+kind+'-'+size.width+'.png'});
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import {
+  inEachBrowser,
+  openPageBridge,
+  playerLanguage,
+  untilAccepted,
+  visibleBox,
+} from './page-bridge-fixture.mjs'
+
+const catalogue = JSON.parse(
+  await readFile('web/scenario-previews.json', 'utf8'),
+)
+const paths = Object.keys(catalogue.previews)
+const styles = [
+  'mobile.css',
+  'h3-theme.css',
+  'mobile-upgrade.css',
+  'lobby-choices.css',
+]
+const markup = `<style>canvas#canvas{display:none}#mobile-app{display:block}</style><div id="mobile-app"><div id="menu"><label><select id="mobile-map-select"></select></label></div></div><script type="module">
+import"/web/i18n.mjs";import{createLobbyChoices}from"/web/lobby-choices.mjs";
+window.Module={_vcmiMobilePreviewMap(){reportPageCall("native",[]);throw Error("Catalogue browsing must never parse a native map");}};
+const paths=${JSON.stringify(paths)},menu=document.querySelector("#menu"),select=document.querySelector("select");
+paths.forEach((path,index)=>select.add(new Option(path.split("/").at(-1),index)));
+const state={mode:"lobby",maps:paths.map((path,index)=>({path,index,name:path,width:144,height:144,players:2,humanSeats:1,castleChoice:1})),selectedMap:paths[0]};
+createLobbyChoices({menu,getState:()=>state}).update(state);
+addEventListener("inspect",()=>{const images=[...document.querySelectorAll("[role=listbox] img,dialog img")];reportPageCall("images",[{total:images.length,ready:images.filter(image=>image.dataset.previewReady==="true").length,first:images[0]?.naturalWidth,last:images.at(-1)?.naturalWidth}]);});
+</script>`
+
+async function checkThumbnails({ page, picker, images }) {
+  const first = images.first()
+  const card = picker
+    .getByRole('button')
+    .filter({ has: page.getByAltText(/Aperçu/) })
+    .first()
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize(size)
+    await first.scrollIntoViewIfNeeded()
+    await untilAccepted(
+      () => visibleBox(first, 'First thumbnail'),
+      (box) =>
+        box.width >= 96 &&
+        box.width <= 128.1 &&
+        Math.abs(box.width - box.height) < 1,
+      'Large square thumbnails',
+    )
+    const image = await visibleBox(first, 'First thumbnail')
+    const bounds = await visibleBox(card, 'First map')
+    assert(
+      image.x >= bounds.x && image.right <= bounds.right,
+      JSON.stringify({ image, bounds }),
+    )
   }
-  await p.locator('.lobby-picker input[type=search]').fill('XL_WARZONE_A');assert.equal(await p.locator('[data-choice-value]:visible').count(),1);assert.equal(await p.locator('.lobby-picker-grid img:not([data-preview-ready])').getAttribute('alt'),'Aperçu indisponible');assert.equal(await p.locator('.lobby-choice-copy[data-preview-error]').getAttribute('data-preview-error'),'Aperçu indisponible');
-  await p.locator('.lobby-picker input[type=search]').fill('');await images.last().scrollIntoViewIfNeeded();await p.waitForFunction(()=>{const images=[...document.querySelectorAll('.lobby-picker-grid img')];return images.at(-1).naturalWidth===128;});
-  assert.equal(await p.evaluate(()=>nativeCalls),0);assert.deepEqual(errors,[]);console.log('PASS',kind,'357 preloaded entries, 356 real previews, explicit unavailable map, large stable thumbnails and zero native map loads');
- }finally{await browser.close();}
 }
+
+await inEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    storageState: playerLanguage('fr'),
+  })
+  const bridge = await openPageBridge(page, { styles, modules: [], markup })
+  const loaded = (accept, message) =>
+    untilAccepted(
+      async () => {
+        await bridge.emit('inspect')
+        return bridge.reported('images').at(-1)[0]
+      },
+      accept,
+      message,
+      30000,
+    )
+  await page.getByRole('button').first().click()
+  const picker = page.getByRole('dialog')
+  const images = picker.getByAltText(/Aperçu/)
+  await loaded(
+    ({ total, ready, first }) =>
+      total === 357 && ready === 356 && first === 128,
+    '357 entries and 356 real previews',
+  )
+  assert.equal(await images.count(), 357)
+  await checkThumbnails({ page, picker, images })
+  const search = picker.getByRole('searchbox')
+  await search.fill('XL_WARZONE_A')
+  const missing = picker.getByAltText('Aperçu indisponible')
+  await missing.waitFor()
+  assert.equal(await missing.getAttribute('title'), 'Aperçu indisponible')
+  assert.equal(await picker.getByRole('img').count(), 1)
+  await search.fill('')
+  await images.last().scrollIntoViewIfNeeded()
+  await loaded(({ last }) => last === 128, 'The last thumbnail loads on demand')
+  assert.deepEqual(bridge.reported('native'), [])
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    '357 preloaded entries, 356 real previews, explicit unavailable map, large stable thumbnails and zero native map loads',
+  )
+})

@@ -1,57 +1,243 @@
-import {chromium,webkit} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {silenceTestAudio} from './silent-audio.mjs';
-const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-navigation-rotation';fs.mkdirSync(out,{recursive:true});
-for(const kind of ['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true});const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
- try{
-  await silenceTestAudio(p);
-  await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});
-  await p.route('**/opfs-worker.js',r=>r.fulfill({path:path.resolve('work/vcmi-wasm/lib/html5/opfs-worker.js')}));
-  await p.route('**/navigation-review?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)},_vcmiMobilePointer(){}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
-  await p.goto('http://localhost/navigation-review?mobile=1');await p.waitForSelector('#game-menu-toggle');
-  const send=s=>p.evaluate(s=>dispatchEvent(new CustomEvent('goonk-state',{detail:s})),s);
-  const base={mode:'map',turn:true,day:1,week:1,month:1,resources:[20,10,20,10,10,10,15000,0],heroName:'Christian',heroMovement:1500,heroMana:10};
-  await send(base);
-  const verifyToolbarBounds=async()=>{
-  // Chrome iOS may keep 100dvh/innerHeight taller than the visible toolbar area.
-  await p.evaluate(()=>Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>720}));
-  await p.evaluate(()=>visualViewport.dispatchEvent(new Event('resize')));await p.waitForTimeout(300);
-  const visible=await p.locator('#mobile-viewport').boundingBox();assert.equal(Math.round(visible.height),720,'Visible toolbar bounds override a stale 844px CSS height');
-  const endTurn=p.locator('[data-ui=endturn]'),endBox=await endTurn.boundingBox();assert(endBox.y+endBox.height<=720,'Bottom action remains above browser toolbar');
-  const before=await p.evaluate(()=>calls.length);await endTurn.tap();assert.deepEqual(await p.evaluate(n=>calls.slice(n).filter(c=>c[0]===3).length,before),1,'Tap activates the displayed button exactly once');
-  await p.screenshot({path:path.join(out,kind+'-short-visible-viewport.png')});
-  await send({...base,mode:'battle',round:1,canAct:true,activeStack:1,activeUnit:{name:'Winged Magog',count:8,controlled:true,attack:10,defense:7,speed:9,damageMin:2,damageMax:4},battleUnits:[{stackId:1,name:'Winged Magog',count:8,x:100,y:200}],battleCells:[]});
-  await p.locator('[data-ui=battle-view]').tap();await p.waitForTimeout(150);
-  for(const button of await p.locator('.mobile-nav button:visible').all()){const r=await button.boundingBox();assert(r.y>=0&&r.y+r.height<=720,'Every battle action fits above the toolbar');}
-  const battleBefore=await p.evaluate(()=>calls.length);await p.locator('[data-ui=defend]').tap();
-  assert.deepEqual(await p.evaluate(n=>calls.slice(n).filter(c=>[12,13].includes(c[0])).map(c=>c[0]),battleBefore),[13],'Defend never activates Wait underneath');
-  await p.screenshot({path:path.join(out,kind+'-battle-short-visible-viewport.png')});
-  await send(base);
+import assert from 'node:assert/strict'
+import {
+  inEachBrowser,
+  openPageBridge,
+  playerLanguage,
+  untilAccepted,
+  visibleBox,
+} from './page-bridge-fixture.mjs'
 
-  await p.evaluate(()=>{delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'));});await p.waitForTimeout(200);
-
-  };
-  await verifyToolbarBounds();
-  // Reproduce the stale JS measurements and auto-scale visible in the iPhone photo.
-  await p.evaluate(()=>{window.savedViewportProperties=Object.fromEntries(['orientation','innerWidth','innerHeight'].map(key=>[key,Object.getOwnPropertyDescriptor(window,key)]));window.stale={orientation:0,width:390,height:844,vw:390,vh:844,scale:1};for(const [key,value]of[['orientation','orientation'],['innerWidth','width'],['innerHeight','height']])Object.defineProperty(window,key,{configurable:true,get:()=>stale[value]});for(const [key,value]of[['width','vw'],['height','vh'],['scale','scale']])Object.defineProperty(visualViewport,key,{configurable:true,get:()=>stale[value]});});
-  for(const size of [{width:844,height:390},{width:390,height:844},{width:1280,height:590},{width:590,height:1280}]){
-   await p.setViewportSize(size);await p.evaluate(size=>{Object.assign(stale,{orientation:size.width>size.height?0:90,width:size.height,height:size.width,vw:size.height,vh:size.width,scale:1});dispatchEvent(new Event('resize'));},size);await p.waitForTimeout(400);
-   const bounds=await p.locator('#mobile-viewport').boundingBox();assert(Math.abs(bounds.width-size.width)<2&&Math.abs(bounds.height-size.height)<2,'CSS viewport overrides stale physical orientation: '+JSON.stringify({size,bounds}));
-   await p.evaluate(size=>{Object.assign(stale,{vw:size.width,vh:size.height,scale:size.width>size.height?.46:2});dispatchEvent(new Event('orientationchange'));},size);await p.waitForTimeout(400);
-   const rect=await p.locator('#mobile-viewport').boundingBox();assert(Math.abs(rect.width-size.width)<2&&Math.abs(rect.height-size.height)<2,'Auto-scale never leaves half the viewport black '+JSON.stringify({size,rect}));await p.screenshot({path:path.join(out,kind+'-rotation-'+size.width+'.png')});
-  }
-  await p.evaluate(()=>{for(const key of ['orientation','innerWidth','innerHeight']){const descriptor=savedViewportProperties[key];if(descriptor)Object.defineProperty(window,key,descriptor);else delete window[key];}for(const key of ['width','height','scale'])delete visualViewport[key];dispatchEvent(new Event('resize'));});await p.setViewportSize({width:390,height:844});await verifyToolbarBounds();
-  await send({...base,mode:'town',townName:'Castle',armyTownId:1,armies:[{id:1,name:'Garrison',slots:[]},{id:2,name:'Christian',needsLastStack:true,slots:[]}]});
-  await p.getByRole('navigation').getByRole('button',{name:'More actions'}).tap();await p.getByRole('menuitem',{name:'Armies'}).tap();
-  const armies=p.getByRole('dialog',{name:'Organize armies'}),closeArmies=armies.getByRole('button',{name:'Close'});
-  await closeArmies.waitFor({state:'visible'});assert.equal(await closeArmies.count(),1,'The army sheet has a single cross');
-  await closeArmies.tap();await armies.waitFor({state:'hidden'});
-  await send({...base,mode:'creature',creatureUnit:{id:1,name:'Sprite',count:0,attack:2,defense:2,health:3,speed:9,damageMin:1,damageMax:3}});await p.locator('[data-presentation-close]').waitFor({state:'visible'});assert.equal(await p.locator('.mobile-nav button:visible').count(),0,'Creature detail owns its single Back');await p.locator('[data-presentation-close]').tap();assert(await p.evaluate(()=>calls.at(-1)[0]===43));
-  for(const [dialogKind,name] of [['blacksmith','Blacksmith'],['thieves-guild','Thieves’ Guild']]){
-   await send({...base,mode:'dialog',dialogKind,blacksmith:{cost:2500,unit:{name:'Ballista'},alreadyOwned:true},thievesGuild:{players:[],rows:[]}});
-   const closeService=p.getByRole('dialog',{name}).getByRole('button',{name:'Close'});
-   await closeService.waitFor({state:'visible'});assert.equal(await closeService.count(),1,'Single service cross');
-  }
-  await send(base);
-  assert.deepEqual(errors,[]);console.log('PASS',kind,'stale iPhone rotation/scale and unique return controls');
- }finally{await browser.close();}
+const deviceScript = `<script>
+const natives=new Map();
+const force=(target,key,value)=>{if(!natives.has(target))natives.set(target,new Map());const saved=natives.get(target);if(!saved.has(key))saved.set(key,Object.getOwnPropertyDescriptor(target,key));Object.defineProperty(target,key,{configurable:true,get:()=>value});};
+addEventListener("device",({detail:{view={},visual={},announce}})=>{
+ for(const [key,value] of Object.entries(view))force(window,key,value);
+ for(const [key,value] of Object.entries(visual))force(visualViewport,key,value);
+ (announce==="visual"?visualViewport:window).dispatchEvent(new Event(announce==="visual"?"resize":announce));
+});
+addEventListener("device-restored",()=>{
+ for(const [target,saved] of natives)for(const [key,descriptor] of saved){if(descriptor)Object.defineProperty(target,key,descriptor);else delete target[key];}
+ natives.clear();visualViewport.dispatchEvent(new Event("resize"));window.dispatchEvent(new Event("resize"));
+});
+</script>`
+const mapState = {
+  mode: 'map',
+  turn: true,
+  day: 1,
+  week: 1,
+  month: 1,
+  resources: [20, 10, 20, 10, 10, 10, 15000, 0],
+  heroName: 'Christian',
+  heroMovement: 1500,
+  heroMana: 10,
 }
+const battleState = {
+  ...mapState,
+  mode: 'battle',
+  round: 1,
+  canAct: true,
+  activeStack: 1,
+  activeUnit: {
+    name: 'Winged Magog',
+    count: 8,
+    controlled: true,
+    attack: 10,
+    defense: 7,
+    speed: 9,
+    damageMin: 2,
+    damageMax: 4,
+  },
+  battleUnits: [{ stackId: 1, name: 'Winged Magog', count: 8, x: 100, y: 200 }],
+  battleCells: [],
+}
+
+async function openGame(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    storageState: playerLanguage('en'),
+  })
+  const bridge = await openPageBridge(page, { markup: deviceScript })
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  return {
+    page,
+    bridge,
+    button,
+    game: page.getByRole('region', { name: 'Heroes Goonk touch interface' }),
+    navigation: page.getByRole('navigation', { name: 'Game actions' }),
+    device: (detail) => bridge.emit('device', detail),
+  }
+}
+
+async function commandsDuring(bridge, action) {
+  const before = bridge.commands().length
+  await action()
+  await bridge.settle()
+  return bridge.commands().slice(before)
+}
+
+async function checkToolbarBounds(scene) {
+  const { bridge, game, navigation, device, button } = scene
+  await device({ visual: { height: 720 }, announce: 'visual' })
+  await untilAccepted(
+    () => visibleBox(game, 'Game viewport'),
+    (box) => Math.round(box.height) === 720,
+    'Visible toolbar bounds override a stale 844px CSS height',
+  )
+  const endTurn = button('End turn')
+  const end = await visibleBox(endTurn, 'End turn')
+  assert(end.bottom <= 720, 'Bottom action remains above browser toolbar')
+  const turns = await commandsDuring(bridge, () => endTurn.tap())
+  assert.equal(
+    turns.filter(([code]) => code === 3).length,
+    1,
+    'Tap activates the displayed button exactly once',
+  )
+  await bridge.state(battleState)
+  await button('Change battle view').tap()
+  const defend = navigation.getByRole('button', { name: /Defend/ })
+  await defend.waitFor()
+  await untilAccepted(
+    async () => {
+      const actions = await navigation.getByRole('button').all()
+      return Promise.all(actions.map((action) => action.boundingBox()))
+    },
+    (boxes) =>
+      boxes.length > 1 &&
+      boxes.every((box) => box && box.y >= 0 && box.y + box.height <= 720),
+    'Every battle action fits above the toolbar',
+  )
+  const orders = await commandsDuring(bridge, () => defend.tap())
+  assert.deepEqual(
+    orders.map(([code]) => code).filter((code) => [12, 13].includes(code)),
+    [13],
+    'Defend never activates Wait underneath',
+  )
+  await bridge.state(mapState)
+  await bridge.emit('device-restored')
+}
+
+async function checkStaleRotation({ page, game, device }) {
+  const fills = (size, message) =>
+    untilAccepted(
+      () => visibleBox(game, 'Game viewport'),
+      (box) =>
+        Math.abs(box.width - size.width) < 2 &&
+        Math.abs(box.height - size.height) < 2,
+      `${message} ${JSON.stringify(size)}`,
+    )
+  for (const size of [
+    { width: 844, height: 390 },
+    { width: 390, height: 844 },
+    { width: 1280, height: 590 },
+    { width: 590, height: 1280 },
+  ]) {
+    const landscape = size.width > size.height
+    const view = {
+      orientation: landscape ? 0 : 90,
+      innerWidth: size.height,
+      innerHeight: size.width,
+    }
+    await page.setViewportSize(size)
+    await device({
+      view,
+      visual: { width: size.height, height: size.width, scale: 1 },
+      announce: 'resize',
+    })
+    await fills(size, 'CSS viewport overrides stale physical orientation')
+    await device({
+      visual: { ...size, scale: landscape ? 0.46 : 2 },
+      announce: 'orientationchange',
+    })
+    await fills(size, 'Auto-scale never leaves half the viewport black')
+  }
+}
+
+async function checkArmySheet({ page, bridge, navigation }) {
+  await bridge.state({
+    ...mapState,
+    mode: 'town',
+    townName: 'Castle',
+    armyTownId: 1,
+    armies: [
+      { id: 1, name: 'Garrison', slots: [] },
+      { id: 2, name: 'Christian', needsLastStack: true, slots: [] },
+    ],
+  })
+  await navigation.getByRole('button', { name: 'More actions' }).tap()
+  await page.getByRole('menuitem', { name: 'Armies' }).tap()
+  const armies = page.getByRole('dialog', { name: 'Organize armies' })
+  const close = armies.getByRole('button', { name: 'Close' })
+  await close.waitFor()
+  assert.equal(await close.count(), 1, 'The army sheet has a single cross')
+  await close.tap()
+  await armies.waitFor({ state: 'hidden' })
+}
+
+async function checkReturns({ page, bridge, navigation }) {
+  await bridge.state({
+    ...mapState,
+    mode: 'creature',
+    creatureUnit: {
+      id: 1,
+      name: 'Sprite',
+      count: 0,
+      attack: 2,
+      defense: 2,
+      health: 3,
+      speed: 9,
+      damageMin: 1,
+      damageMax: 3,
+    },
+  })
+  const creature = page.getByRole('dialog', { name: 'Creature overview' })
+  const back = creature.getByRole('button', { name: 'Close' })
+  await back.waitFor()
+  assert.equal(
+    await navigation.getByRole('button').count(),
+    0,
+    'Creature detail owns its single Back',
+  )
+  await back.tap()
+  await bridge.settle()
+  assert.equal(bridge.commands().at(-1)[0], 43)
+  for (const [dialogKind, name] of [
+    ['blacksmith', 'Blacksmith'],
+    ['thieves-guild', 'Thieves’ Guild'],
+  ]) {
+    await bridge.state({
+      ...mapState,
+      mode: 'dialog',
+      dialogKind,
+      blacksmith: {
+        cost: 2500,
+        unit: { name: 'Ballista' },
+        alreadyOwned: true,
+      },
+      thievesGuild: { players: [], rows: [] },
+    })
+    const close = page
+      .getByRole('dialog', { name })
+      .getByRole('button', { name: 'Close' })
+    await close.waitFor()
+    assert.equal(await close.count(), 1, 'Single service cross')
+  }
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  const scene = await openGame(browser)
+  await scene.bridge.state(mapState)
+  await checkToolbarBounds(scene)
+  await checkStaleRotation(scene)
+  await scene.bridge.emit('device-restored')
+  await scene.page.setViewportSize({ width: 390, height: 844 })
+  await checkToolbarBounds(scene)
+  await checkArmySheet(scene)
+  await checkReturns(scene)
+  assert.deepEqual(scene.bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'stale iPhone rotation/scale and unique return controls',
+  )
+})

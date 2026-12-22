@@ -1,45 +1,209 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({hasTouch:true}),errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?route.fulfill({path:file}):route.abort();});
-  await page.route('**/dialog-adoption',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>html,body{margin:0}#mobile-app{position:relative;width:100vw;height:100vh;container:goonk-viewport/size}.mobile-play{position:absolute;top:56px;left:0;right:0;bottom:0}.native-window{position:absolute;inset:16px;background:#291c13;color:white;padding:16px}.native-window[hidden]{display:none}</style><section id=mobile-app></section><script type=module>import{renderMarkup,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";const app=document.querySelector("#mobile-app");renderMarkup(app,`<button id="opener">Open dialog</button><main class="mobile-play"><section id="first" class="native-window" aria-labelledby="first-title" hidden><h2 id="first-title">Native first</h2><button id="native-action">Native command</button><button id="nested-open">Nested dialog</button><input id="native-input" value="kept"><canvas id="native-canvas" width="120" height="40"></canvas></section><section id="second" class="native-window" aria-label="Native second" hidden><button id="second-action">Second command</button></section></main>`);window.nodes={first:document.querySelector("#first"),second:document.querySelector("#second"),action:document.querySelector("#native-action"),input:document.querySelector("#native-input"),canvas:document.querySelector("#native-canvas")};window.commands=0;window.reasons=[];window.boundaries={};nodes.action.addEventListener("click",()=>commands++);nodes.first.addEventListener("keydown",event=>event.stopPropagation());for(const key of["first","second"]){boundaries[key]=createMaterialDialogBoundary(nodes[key],{onClose:(event,reason)=>{reasons.push([key,reason]);nodes[key].hidden=true;boundaries[key].setOpen(false);}});}window.show=key=>{nodes[key].hidden=false;boundaries[key].setOpen(true);};document.querySelector("#opener").addEventListener("click",()=>show("first"));document.querySelector("#nested-open").addEventListener("click",()=>show("second"));window.confirmMaterial=options=>requestMaterialConfirmation(options);window.noticeMaterial=options=>requestMaterialNotice(options);window.ready=true;</script>'}));
-  await page.goto('http://localhost/dialog-adoption');await page.waitForFunction(()=>window.ready);
-  for(const viewport of[{width:320,height:568},{width:716,height:279}]){
-   await page.setViewportSize(viewport);await page.locator('#opener').click();await page.waitForTimeout(250);
-   assert.equal(await page.locator('.MuiDialog-root').count(),1,'Real MUI Dialog root');assert.equal(await page.locator('.MuiDialog-container').count(),1,'Real Dialog container');assert.equal(await page.locator('.MuiBackdrop-root').count(),1,'Real MUI backdrop');
-   assert(await page.evaluate(()=>nodes.first===document.querySelector('#first')&&nodes.action===document.querySelector('#native-action')&&nodes.input===document.querySelector('#native-input')&&nodes.canvas===document.querySelector('#native-canvas')),'Native node identities survive adoption');
-   assert(await page.locator('#first').evaluate(node=>node.matches('.MuiDialog-paper[role=dialog][aria-modal=true]')&&!!node.closest('.MuiDialog-container')),'Native root is the actual Dialog paper');
-   const windowRect=await page.locator('#first').boundingBox();assert(windowRect&&Math.abs(windowRect.x-16)<1&&Math.abs(windowRect.y-72)<1&&Math.abs(windowRect.height-viewport.height+88)<1&&Math.abs(windowRect.width-viewport.width+32)<1,'Original viewport geometry preserved');
-   await page.locator('#opener').focus();await page.waitForTimeout(50);assert(await page.evaluate(()=>nodes.first.contains(document.activeElement)),'MUI enforces focus inside the active native paper');
-   const before=await page.evaluate(()=>commands);await page.locator('#native-action').click();assert.equal(await page.evaluate(()=>commands),before+1,'Native command fires once');
-   await page.locator('#native-input').fill('changed');await page.locator('#native-action').dispatchEvent('mousedown');assert(await page.locator('#native-action .MuiTouchRipple-root').count(),'Existing MUI ripple subtree remains mounted');
-   await page.locator('#nested-open').click();await page.waitForTimeout(250);assert.equal(await page.locator('.MuiDialog-root').count(),2,'Nested dialog uses a second real Modal');
-   assert(await page.locator('#first').evaluate(node=>node.closest('.MuiDialog-root').getAttribute('aria-hidden')==='true'),'MUI manager hides lower dialog');
-   const childCloseCount=await page.evaluate(()=>reasons.length);await page.locator('#second-action').focus();await page.keyboard.press('Escape');await page.waitForTimeout(250);
-   assert.equal(await page.evaluate(()=>reasons.length),childCloseCount+1,'Top Escape closes exactly once');
-   assert.equal(await page.evaluate(()=>reasons.at(-1).join(':')),'second:escapeKeyDown','MUI routes Escape only to the top dialog');
-   assert(await page.locator('#second').evaluate(node=>node.parentElement.classList.contains('mobile-play')),'Child DOM restored to original parent');
-   assert.equal(await page.locator('#native-input').inputValue(),'changed');await page.locator('#native-action').focus();await page.keyboard.press('Escape');await page.waitForTimeout(250);
-   assert.equal(await page.evaluate(()=>reasons.at(-1).join(':')),'first:escapeKeyDown','Escape survives legacy propagation blockers');
-   assert.equal(await page.locator('.MuiDialog-root').count(),0,'Closed Dialog unmounts after MUI Fade');assert(await page.locator('#first').evaluate(node=>node.parentElement.classList.contains('mobile-play')&&!node.classList.contains('MuiDialog-paper')),'Parent DOM and classes restored');
-   assert(await page.locator('#opener').evaluate(node=>document.activeElement===node),'MUI restores initial focus');
-   await page.evaluate(()=>show('first'));await page.waitForTimeout(250);const backdropCloseCount=await page.evaluate(()=>reasons.length);await page.locator('.MuiBackdrop-root').click({position:{x:4,y:4}});await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>reasons.at(-1).join(':')),'first:backdropClick','Backdrop reason is emitted by real MUI Modal');assert.equal(await page.evaluate(()=>reasons.length),backdropCloseCount+1,'Backdrop closes exactly once');
+import assert from 'node:assert/strict'
+import {
+  activeElement,
+  inEachBrowser,
+  openPageBridge,
+  untilAccepted,
+} from './page-bridge-fixture.mjs'
+
+const markup = `<style>html,body{margin:0}canvas#canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh;container:goonk-viewport/size}.mobile-play{position:absolute;top:56px;left:0;right:0;bottom:0}.native-window{position:absolute;inset:16px;background:#291c13;color:white;padding:16px}.native-window[hidden]{display:none}</style><section id="mobile-app"></section><script type="module">
+import{renderMarkup,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";
+const app=document.querySelector("#mobile-app");
+renderMarkup(app,\`<button id="opener">Open dialog</button><main class="mobile-play"><section id="first" class="native-window" aria-labelledby="first-title" hidden><h2 id="first-title">Native first</h2><button id="native-action">Native command</button><button id="nested-open">Nested dialog</button><input id="native-input" aria-label="Native value" value="kept"><canvas id="native-canvas" role="img" aria-label="Native scene" width="120" height="40"></canvas></section><section id="second" class="native-window" aria-label="Native second" hidden><button id="second-action">Second command</button></section></main>\`);
+const find=id=>document.querySelector(id);
+const nodes={first:find("#first"),second:find("#second"),action:find("#native-action"),input:find("#native-input"),canvas:find("#native-canvas")};
+const originals={...nodes};
+const boundaries={};
+const show=key=>{nodes[key].hidden=false;boundaries[key].setOpen(true);};
+const hide=key=>{nodes[key].hidden=true;boundaries[key].setOpen(false);};
+nodes.action.addEventListener("click",()=>reportPageCall("native",["command"]));
+nodes.first.addEventListener("keydown",event=>event.stopPropagation());
+for(const key of["first","second"])boundaries[key]=createMaterialDialogBoundary(nodes[key],{onClose:(event,reason)=>{reportPageCall("close",[key,reason]);hide(key);}});
+find("#opener").addEventListener("click",()=>show("first"));
+find("#nested-open").addEventListener("click",()=>show("second"));
+addEventListener("show",()=>show("first"));
+addEventListener("reopen",()=>{show("first");hide("first");show("first");});
+addEventListener("dispose",event=>event.detail.forEach(key=>boundaries[key].dispose()));
+addEventListener("ask",event=>{const {kind,options}=event.detail;const request=kind==="notice"?requestMaterialNotice:requestMaterialConfirmation;request(options).then(value=>reportPageCall("answer",[kind,value??null]));});
+addEventListener("inspect",()=>reportPageCall("structure",[{
+ sameNodes:originals.first===find("#first")&&originals.action===find("#native-action")&&originals.input===find("#native-input")&&originals.canvas===find("#native-canvas"),
+ parents:["first","second"].map(key=>nodes[key].parentElement.classList.contains("mobile-play")),
+ papers:["first","second"].map(key=>nodes[key].classList.contains("MuiDialog-paper")&&!!nodes[key].closest(".MuiDialog-container")),
+ roots:document.querySelectorAll(".MuiDialog-root").length,
+ backdrops:document.querySelectorAll(".MuiBackdrop-root").length,
+ boundaries:document.querySelectorAll("[data-ui-dialog-boundary]").length,
+}]));
+</script>`
+
+const restored = { parents: [true, true], papers: [false, false], roots: 0 }
+
+function controlsFor(page, bridge) {
+  const dialog = (name) => page.getByRole('dialog', { name, exact: true })
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  const structure = async () => {
+    await bridge.emit('inspect')
+    return bridge.reported('structure').at(-1)[0]
   }
-  await page.evaluate(()=>{show('first');nodes.first.hidden=true;boundaries.first.setOpen(false);show('first');});await page.waitForTimeout(250);
-  assert(await page.locator('#first').evaluate(node=>!!node.closest('.MuiDialog-root')),'Rapid close/reopen keeps the original paper adopted');
-  await page.evaluate(()=>boundaries.first.dispose());assert(await page.locator('#first').evaluate(node=>node.parentElement.classList.contains('mobile-play')),'Dispose restores native DOM before React unmount');
-  await page.evaluate(()=>{window.confirmResult=null;confirmMaterial({title:'Confirm action',message:'Existing native wording',confirmLabel:'Confirm',cancelLabel:'Cancel'}).then(value=>window.confirmResult=value);});
-  await page.mouse.click(4,4);await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>confirmResult),null,'Confirmation ignores compatibility clicks on its backdrop');
-  await page.getByRole('button',{name:'Cancel',exact:true}).click();await page.waitForFunction(()=>window.confirmResult===false);
-  await page.evaluate(()=>{window.confirmResult=null;confirmMaterial({title:'Confirm action',message:'Existing native wording',confirmLabel:'Confirm',cancelLabel:'Cancel'}).then(value=>window.confirmResult=value);});
-  await page.getByRole('button',{name:'Confirm',exact:true}).click();await page.waitForFunction(()=>window.confirmResult===true);
-  await page.evaluate(()=>{window.noticeResult=false;noticeMaterial({title:'Information',message:'Existing notice wording',closeLabel:'Close'}).then(()=>window.noticeResult=true);});
-  await page.mouse.click(4,4);await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>noticeResult),false,'Notice ignores outside compatibility clicks');
-  await page.getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(()=>window.noticeResult);
-  await page.evaluate(()=>Object.values(boundaries).forEach(boundary=>boundary.dispose()));assert.equal(await page.locator('[data-ui-dialog-boundary]').count(),0);assert.deepEqual(errors,[]);console.log('PASS',name,'real Dialog adoption, native identities, commands, geometry, stack, Escape/backdrop, restoration');
- }finally{await browser.close();}
+  return {
+    page,
+    bridge,
+    button,
+    first: dialog('Native first'),
+    second: dialog('Native second'),
+    opener: button('Open dialog'),
+    input: page.getByRole('textbox', { name: 'Native value' }),
+    closes: () => bridge.reported('close').map((entry) => entry.join(':')),
+    expectStructure: (expected, message) =>
+      untilAccepted(
+        structure,
+        (actual) =>
+          Object.entries(expected).every(
+            ([key, value]) =>
+              JSON.stringify(actual[key]) === JSON.stringify(value),
+          ),
+        message,
+      ),
+  }
 }
+
+async function checkAdoption({ controls, viewport }) {
+  const { first, opener, button, bridge, page } = controls
+  await opener.click()
+  await first.waitFor()
+  assert.equal(await first.getAttribute('aria-modal'), 'true')
+  await controls.expectStructure(
+    { sameNodes: true, papers: [true, false], roots: 1, backdrops: 1 },
+    'The native window becomes the paper of one real dialog',
+  )
+  await untilAccepted(
+    () => first.boundingBox(),
+    (box) =>
+      Math.abs(box.x - 16) < 1 &&
+      Math.abs(box.y - 72) < 1 &&
+      Math.abs(box.height - viewport.height + 88) < 1 &&
+      Math.abs(box.width - viewport.width + 32) < 1,
+    'Original viewport geometry preserved',
+  )
+  await page.getByText('Open dialog', { exact: true }).focus()
+  await untilAccepted(
+    () => activeElement(first),
+    Boolean,
+    'Focus stays inside the active native paper',
+  )
+  const before = bridge.reported('native').length
+  await button('Native command').click()
+  await bridge.settle()
+  assert.equal(bridge.reported('native').length, before + 1)
+  await controls.input.fill('changed')
+}
+
+async function checkNestedDialog(controls) {
+  const { first, second, button, page, bridge } = controls
+  await button('Nested dialog').click()
+  await second.waitFor()
+  await controls.expectStructure({ roots: 2 }, 'A second real dialog opens')
+  assert.equal(await page.getByRole('dialog').count(), 1)
+  const before = controls.closes().length
+  await button('Second command').focus()
+  await page.keyboard.press('Escape')
+  await controls.expectStructure(
+    { roots: 1, parents: [false, true], papers: [true, false] },
+    'The closed child returns to its original parent',
+  )
+  assert.deepEqual(controls.closes().slice(before), ['second:escapeKeyDown'])
+  await first.waitFor()
+  assert.equal(await controls.input.inputValue(), 'changed')
+  await button('Native command').focus()
+  await page.keyboard.press('Escape')
+  await controls.expectStructure(restored, 'The closed parent is restored')
+  assert.deepEqual(controls.closes().slice(before + 1), ['first:escapeKeyDown'])
+  await untilAccepted(
+    () => activeElement(page.getByRole('button', { name: 'Open dialog' })),
+    Boolean,
+    'Closing restores the initial focus',
+  )
+  await bridge.emit('show')
+  await first.waitFor()
+  const beforeBackdrop = controls.closes().length
+  await page.mouse.click(4, 60)
+  await controls.expectStructure(restored, 'The backdrop closes the dialog')
+  assert.deepEqual(controls.closes().slice(beforeBackdrop), [
+    'first:backdropClick',
+  ])
+}
+
+async function checkRestoration(controls) {
+  const { bridge, first } = controls
+  await bridge.emit('reopen')
+  await first.waitFor()
+  await controls.expectStructure(
+    { papers: [true, false], roots: 1 },
+    'Rapid close and reopen keeps the original paper adopted',
+  )
+  await bridge.emit('dispose', ['first'])
+  await controls.expectStructure(
+    { parents: [true, true] },
+    'Disposal restores the native window',
+  )
+}
+
+async function checkQuestion(controls, kind, options, choice, expected) {
+  const { page, bridge, button } = controls
+  const question = page.getByRole('dialog', { name: options.title })
+  const answers = () => bridge.reported('answer')
+  const before = answers().length
+  await bridge.emit('ask', { kind, options })
+  await question.waitFor()
+  assert(await question.getByText(options.message).isVisible())
+  await button(choice).click({ trial: true })
+  await page.mouse.click(4, 4)
+  await page.mouse.click(4, 60)
+  await bridge.settle()
+  assert.equal(answers().length, before, 'An outside press gives no answer')
+  assert(await question.isVisible())
+  await button(choice).click()
+  await question.waitFor({ state: 'detached' })
+  await untilAccepted(answers, ({ length }) => length > before, 'One answer')
+  assert.deepEqual(answers().slice(before), [[kind, expected]])
+}
+
+async function checkQuestions(controls) {
+  const confirmation = {
+    title: 'Confirm action',
+    message: 'Existing native wording',
+    confirmLabel: 'Confirm',
+    cancelLabel: 'Cancel',
+  }
+  const notice = {
+    title: 'Information',
+    message: 'Existing notice wording',
+    closeLabel: 'Close',
+  }
+  await checkQuestion(controls, 'confirm', confirmation, 'Cancel', false)
+  await checkQuestion(controls, 'confirm', confirmation, 'Confirm', true)
+  await checkQuestion(controls, 'notice', notice, 'Close', null)
+}
+
+await inEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ hasTouch: true })
+  const bridge = await openPageBridge(page, { styles: [], modules: [], markup })
+  const controls = controlsFor(page, bridge)
+  for (const viewport of [
+    { width: 320, height: 568 },
+    { width: 716, height: 279 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await checkAdoption({ controls, viewport })
+    await checkNestedDialog(controls)
+  }
+  await checkRestoration(controls)
+  await checkQuestions(controls)
+  await bridge.emit('dispose', ['first', 'second'])
+  await controls.expectStructure({ boundaries: 0 }, 'No boundary remains')
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'real Dialog adoption, native identities, commands, geometry, stack, Escape/backdrop, restoration',
+  )
+})

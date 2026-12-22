@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "7f5dae82a3eb940501a3a3b9c1bb096fdfca0769",
+  "sourceCommit": "72d3d34d149daf7f119f4f157d0effedd792eb9b",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2191,
-    "comments": 1464,
-    "commentLines": 1679,
-    "fullCommentOnlyLines": 1653,
+    "files": 2214,
+    "comments": 1448,
+    "commentLines": 1662,
+    "fullCommentOnlyLines": 1636,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1653
+    "narrativeCandidateLines": 1636
   },
   "areas": {
     "docs": {
@@ -41,22 +41,22 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 806,
+      "files": 816,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 176,
+      "files": 177,
       "comments": 393,
       "fullCommentOnlyLines": 398,
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 848,
-      "comments": 493,
-      "fullCommentOnlyLines": 520,
-      "narrativeCandidateLines": 520
+      "files": 860,
+      "comments": 477,
+      "fullCommentOnlyLines": 503,
+      "narrativeCandidateLines": 503
     }
   },
   "files": {
@@ -2027,9 +2027,6 @@
       "b80aa4f184d868510e16d17e7577c908863667f58e3904a2168664de3cdf5a57": 1,
       "801071a986c208ab4f12161615b75e0e72735b6509dca5c1d5c7ed11a3cf6b43": 1
     },
-    "work/browser-tests/compact-battle-controls-e2e.mjs": {
-      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
-    },
     "work/browser-tests/conflux355-preemptive-cases.mjs": {
       "e77c4785e77632d57291179a5e5c41795e0149bd7d1efa068cda9ac8268204e1": 1
     },
@@ -2039,19 +2036,8 @@
     "work/browser-tests/construction-catalogue.mjs": {
       "5760234c33a6026bd9db0d32881d092c67ba94ba3aacaf901a16b2ed0edfd724": 1
     },
-    "work/browser-tests/construction-flow-e2e.mjs": {
-      "72c1c06c2c7c14a6c701d5cb74da9d1518d8f7dcda9a5c03cfce88cfd3e8357c": 1,
-      "59fded7da01613e5aa45af0e5440aa94bfdab2eee4d89624cdb9760504bb59f8": 1
-    },
     "work/browser-tests/construction-purchase-header-e2e.mjs": {
       "e7d3d1400d3958173b5ea180a2aed69458ddfc0a7e5eddb037837868ce972a81": 1
-    },
-    "work/browser-tests/construction-scroll-e2e.mjs": {
-      "c24200dc9f66f99832559df784fea7df2ee8e3e37c0accb0baedf02c95ba2b11": 1,
-      "2f40b63b5a0dc00919e18c37dbc91600f23426bc92f7f7230b7ce0c7dc2bf87f": 1,
-      "0bf987af09382146153dabacce7c78ba35d5de086743e61d39d0791dd73ea609": 1,
-      "0be890fefd9e62e0b1e434eb61318931172e039f9a00efb9f3c8bab6d52c0749": 1,
-      "28974e9104ab94af74d7e3dd5bb45e39ed3a81be0cabff42f971b789bf02c4ce": 1
     },
     "work/browser-tests/creature-purchase-composition-e2e.mjs": {
       "d748a295fc54c5956e5950eb0ad530be58a079eccd0afc10bfa628a2a5018968": 1
@@ -2345,9 +2331,6 @@
       "9d5a42981143bc3b1f6678b13707c6a2e60b2d1d738289f11b7f00c5940ef2b9": 1,
       "4c841616f5b6e3c3c98a3cb2c5bdf0eb27c973a6eff0fe11ef47b48355114a47": 1
     },
-    "work/browser-tests/hero-map-composition-e2e.mjs": {
-      "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1
-    },
     "work/browser-tests/hero-transition-e2e.mjs": {
       "b66b0b28799ec5bb43752768a91fbc43fd6627ac4b3224a8a389cd3504021f82": 1
     },
@@ -2360,9 +2343,6 @@
     },
     "work/browser-tests/imp42-overlay.mjs": {
       "aadec84dd24c5865fd3c5848bbf209ee02caccab892a6cf5e7b7ca18659995a4": 1
-    },
-    "work/browser-tests/ios-standalone-body-clip-e2e.mjs": {
-      "87687d0bc93ad2df6b6b31fcd0e3c671a40dcb042ffdb2c3646e9de790ae56c0": 1
     },
     "work/browser-tests/landscape-controls-e2e.mjs": {
       "45330b77e0aef4d86f7c1b8f6ce60c127bd5648a9ce9ac9e4a7e3d4f287105a6": 1
@@ -2379,20 +2359,11 @@
     "work/browser-tests/map-rotation-native-e2e.mjs": {
       "2f59650831fb9c11d4a9a3afde3be56759ffa47a2bad3efe644de3a24ff386e8": 1
     },
-    "work/browser-tests/map-town-transition-e2e.mjs": {
-      "1f76ff2289647ee0eda081935520e31233080f37411e0a13004442dfd1974f6b": 1
-    },
     "work/browser-tests/material-audit.mjs": {
       "484999dfd5d1de4f0387247dca7081f063220fb220c24353cc5e9da5e6cce3f0": 1
     },
-    "work/browser-tests/material-real-gallery-e2e.mjs": {
-      "5812614cd98d5ab3388aad64d248758e07a0f337e01b37b8a5bc00dc07d7a3be": 1
-    },
     "work/browser-tests/material-screen-cases.mjs": {
       "5a0fb91d91fc9eac2fe56f741fb6371f79f856e5aac4c3765087aa6d44579f90": 1
-    },
-    "work/browser-tests/material-surfaces-e2e.mjs": {
-      "c5a0aa9f7f27dc5d6a0643d3a65c601c94d21f020b67139fa41e5c993096747d": 1
     },
     "work/browser-tests/mixed-session-soak-native-e2e.mjs": {
       "1a841ce0387f0794d3347d590341f4f0008fa7f742c09eee4fb2704101524720": 1
@@ -2406,10 +2377,6 @@
     "work/browser-tests/mobile-memory-e2e.mjs": {
       "c1af3c73ea6278f52fa3a1293c81f32669920d62a75f07d136b949a05915e841": 1,
       "f7783d8ac1466a2d4bc4f8298725978153a05b52a2bb71a8ca52bfbf9f5583d6": 1
-    },
-    "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
-      "95931ccbd71ebd905f0ac382cc6c51b87f60158148db29b587cd9b1f5869746e": 1,
-      "3df4746b48301036f1e25f28a8caf49e9d99907a6a0a704c94ca61282ee433be": 1
     },
     "work/browser-tests/mobile-refinement-native-e2e.mjs": {
       "4a7684825c4fe703ea5f61a2aea9211cb89661351493384e90150c13d8dcf3c0": 1
@@ -2478,9 +2445,6 @@
     },
     "work/browser-tests/oblivion-overlay.mjs": {
       "3678799df476910553ab09b6bae5e47998cabea9b5a30cbd9ba79497979ec612": 1
-    },
-    "work/browser-tests/offline-install-retry-e2e.mjs": {
-      "8aaf1eb709d241f2d3cba4b88b1850acff7521a6e6e4f14af61bf583cd4d983e": 1
     },
     "work/browser-tests/online-scenarios-native-e2e.mjs": {
       "0b49babdee8d5d1dce6a4ce134adb367c43604dff46356208ccd4f373bb4aec6": 1
