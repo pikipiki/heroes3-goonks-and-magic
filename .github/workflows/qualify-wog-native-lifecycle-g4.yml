@@ -42,7 +42,7 @@ jobs:
         if: matrix.scenario != 'stability'
         run: |
           set -euo pipefail
-          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium
           node scripts/prepare-web.mjs
           node scripts/build-site.mjs
           node scripts/verify-site.mjs

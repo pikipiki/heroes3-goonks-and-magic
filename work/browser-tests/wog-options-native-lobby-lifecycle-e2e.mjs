@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { chromium } from 'playwright-core'
+import { chromium, expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN
