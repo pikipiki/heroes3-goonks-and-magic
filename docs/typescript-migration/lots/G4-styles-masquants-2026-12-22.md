@@ -238,3 +238,7 @@ Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality
 ## Tests DOM écrits comme un joueur, 22 décembre
 
 Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Deux de ces tests sont alignés sur le lot du cycle de vie, avec ou sans sa fusion. Ils attrapent les 463 défauts volontaires que les anciens attrapaient. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+
+## Parcours navigateur réécrits, 22 décembre
+
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).

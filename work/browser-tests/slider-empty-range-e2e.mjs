@@ -1,22 +1,84 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
-for(const[name,engine]of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({viewport:{width:360,height:640}});
-  await page.route('**/web/**',route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);return route.fulfill({path:file})});
-  await page.route('**/fixture',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><link rel="stylesheet" href="/web/ui/tokens.css"><style>main{width:240px;margin:24px}</style><main></main>'}));
-  await page.goto('http://localhost/fixture');
-  await page.evaluate(async()=>{const ui=await import('/web/ui/mui-runtime.mjs');window.ui=ui;ui.renderMarkup(document.querySelector('main'),'<input id="amount" type="range" min="0" max="0" value="0" aria-label="Quantity" disabled>');window.events=[];for(const name of['input','change'])document.querySelector('main').addEventListener(name,event=>events.push([name,event.target.value]));});
-  const state=()=>page.locator('.MuiSlider-root').evaluate(n=>({left:n.querySelector('.MuiSlider-thumb').style.left,track:n.querySelector('.MuiSlider-track').style.width,value:n.querySelector('input').value,max:n.querySelector('input').max,aria:n.querySelector('input').getAttribute('aria-valuemax'),disabled:n.querySelector('input').disabled}));
-  assert.deepEqual(await state(),{left:'0%',track:'0%',value:'0',max:'0',aria:'0',disabled:true});
-  await page.evaluate(()=>{const n=document.getElementById('amount');n.max='10';n.disabled=false;n.value='5';ui.syncMaterialFields(document.body)});
-  assert.equal((await state()).left,'50%');assert.equal((await state()).value,'5');assert.equal((await state()).disabled,false);
-  await page.locator('#amount').focus();await page.keyboard.press('ArrowRight');assert.equal((await state()).value,'6');
-  assert.deepEqual(await page.evaluate(()=>events),[['input','6'],['change','6']]);
-  await page.evaluate(()=>{const n=document.getElementById('amount');n.max='0';n.value='0';n.disabled=true;ui.syncMaterialFields(document.body)});
-  assert.deepEqual(await state(),{left:'0%',track:'0%',value:'0',max:'0',aria:'0',disabled:true});
-  await page.evaluate(()=>{const n=document.getElementById('amount');n.max='4';n.value='0';n.disabled=false;ui.syncMaterialFields(document.body)});
-  assert.equal((await state()).left,'0%');assert.equal((await state()).disabled,false);
-  console.log('PASS',name,'empty range stays left, native bounds preserved, midpoint/keyboard and stock refill remain functional');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import sharp from 'sharp'
+import {
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
+
+const markup = `<style>main{width:240px;margin:24px}</style><main></main><script type="module">import*as ui from"/web/ui/mui-runtime.mjs";const host=document.querySelector("main");ui.renderMarkup(host,'<input id="amount" type="range" min="0" max="0" value="0" aria-label="Quantity" disabled>');for(const name of["input","change"])host.addEventListener(name,event=>reportEngineCall("field",[name,event.target.value]));window.addEventListener("stock",event=>{const field=document.getElementById("amount"),{max,value}=event.detail;field.max=String(max);field.disabled=max===0;field.value=String(value);ui.syncMaterialFields(document.body);});</script>`
+
+const rail = { x: 32, width: 240 }
+
+async function railColour(page, share, middle) {
+  const clip = {
+    x: Math.round(rail.x + rail.width * share),
+    y: Math.round(middle),
+    width: 2,
+    height: 1,
+  }
+  const { channels } = await sharp(await page.screenshot({ clip })).stats()
+  return channels.slice(0, 3).map(({ mean }) => mean)
 }
+
+async function expectSlider(page, { value, max, share }) {
+  const slider = page.getByRole('slider', { name: 'Quantity' })
+  assert.equal(await slider.inputValue(), String(value))
+  assert.equal(await slider.getAttribute('max'), String(max))
+  assert.equal(await slider.getAttribute('aria-valuemax'), String(max))
+  assert.equal(await slider.isDisabled(), max === 0)
+  const position = async () => {
+    const thumb = await slider.boundingBox()
+    return (thumb.x + thumb.width / 2 - rail.x) / rail.width
+  }
+  await eventually(
+    position,
+    (place) => Math.abs(place - share) < 0.01,
+    `The thumb stands at ${share} of the rail`,
+  )
+  const box = await slider.boundingBox()
+  const middle = box.y + box.height / 2
+  const filled = await railColour(page, 0.25, middle)
+  const empty = await railColour(page, 0.85, middle)
+  const contrast = Math.max(
+    ...filled.map((level, index) => Math.abs(level - empty[index])),
+  )
+  assert.equal(
+    contrast > 20,
+    share > 0.25,
+    `The track fills up to the thumb: ${filled} / ${empty}`,
+  )
+  return slider
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 } })
+  const bridge = await openEngineBridge(page, {
+    styles: ['ui/tokens.css'],
+    modules: [],
+    eventName: 'stock',
+    markup,
+  })
+  await page.getByRole('slider', { name: 'Quantity' }).waitFor()
+  await expectSlider(page, { value: 0, max: 0, share: 0 })
+  await bridge.replace({ max: 10, value: 5 })
+  const slider = await expectSlider(page, { value: 5, max: 10, share: 0.5 })
+  await slider.focus()
+  await page.keyboard.press('ArrowRight')
+  await bridge.settle()
+  await expectSlider(page, { value: 6, max: 10, share: 0.6 })
+  assert.deepEqual(bridge.recorded('field'), [
+    ['input', '6'],
+    ['change', '6'],
+  ])
+  await bridge.replace({ max: 0, value: 0 })
+  await expectSlider(page, { value: 0, max: 0, share: 0 })
+  await bridge.replace({ max: 4, value: 0 })
+  await expectSlider(page, { value: 0, max: 4, share: 0 })
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'empty range stays left, native bounds preserved, midpoint/keyboard and stock refill remain functional',
+  )
+})

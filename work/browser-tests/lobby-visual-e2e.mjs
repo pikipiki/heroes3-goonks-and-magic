@@ -1,50 +1,308 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const kind of(process.env.GOONK_UI_ENGINE?[process.env.GOONK_UI_ENGINE]:['chromium','webkit'])){const b=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});let releaseArtwork;const delayedArtwork=new Promise(resolve=>releaseArtwork=resolve);await p.route('**/web/h3-theme/lobby/tower.webp',async r=>{await delayedArtwork;await r.fulfill({path:'web/h3-theme/lobby/tower.webp'});});await p.route('**/lobby-visual-test*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));await p.goto('http://127.0.0.1:8783/lobby-visual-test?mobile=1');await p.waitForSelector('#mobile-app');const artworkRequested=p.waitForRequest('**/web/h3-theme/lobby/tower.webp');await p.evaluate(()=>{const keys=['castle','rampart','tower','inferno','necropolis','dungeon','stronghold','fortress','conflux','goonk'],factions=keys.map((key,id)=>({id,key:(id===9?'goonk:':'core:')+key,name:key==='goonk'?'Goonk Castle':key[0].toUpperCase()+key.slice(1)}));window.lobbyState={mode:'lobby',lobbyReady:true,lobbyHumanCount:1,selectedMap:'',difficulty:1,selectedFaction:-1,allowRandomFaction:true,factions:factions.filter(f=>f.id!==5),maps:[{index:0,name:'The King and Queen',width:144,height:144,players:5,castleChoice:true},{index:1,name:'The River of Dreams',width:72,height:108,players:2}],players:[{color:0,name:'Player 1',faction:9,factions},{color:1,name:'Computer',faction:5,factions}]};window.sendLobby=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(lobbyState)}));sendLobby();});await p.waitForSelector('[data-setting=mobile-map-select]');
-const setting=id=>p.locator('[data-setting="'+id+'"]'),start=p.locator('.lobby-footer [data-ui=begin]');
-await artworkRequested;
-assert.equal(await setting('mobile-faction-select').locator('figure img').count(),0,'The initial random castle must not flash while the default map is being selected');
-await p.evaluate(()=>{lobbyState.selectedMap='The King and Queen';lobbyState.selectedFaction=9;sendLobby();});
-await p.waitForFunction(()=>document.querySelector('[data-setting=mobile-faction-select] figure img')?.src.includes('/goonk.webp'));
-assert(await start.isEnabled());
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  colourSpread,
+  elementReference,
+  expectClass,
+  forEachBrowser,
+} from './engine-bridge-fixture.mjs'
+import {
+  artwork,
+  checkCustomValues,
+  customise,
+  decorative,
+  lobby,
+  openLobby,
+  players,
+  portrait,
+  sizes,
+  waitForArtwork,
+} from './lobby-visual-journey.mjs'
 
-await p.waitForFunction(()=>document.querySelector('[data-setting=mobile-faction-select] figure img')?.complete);
-await p.evaluate(()=>{window.firstCastleArt=document.querySelector('[data-setting=mobile-faction-select] figure');});
+const pictures = process.env.REVIEW_OUTPUT || '/tmp'
 
-const castleChoice=setting('mobile-faction-select').locator('button');
-await castleChoice.tap();
-assert.equal(await castleChoice.getAttribute('aria-busy'),'true');
-assert(await p.locator('.lobby-picker').isHidden(),'The castle picker waits for the preloading artwork');
-releaseArtwork();
-await p.waitForSelector('.lobby-picker[open]');
-assert(await p.locator('.lobby-picker .lobby-faction-art img').evaluateAll(images=>images.length>10&&images.every(image=>image.complete&&image.naturalWidth>0)));
-await p.locator('[data-picker-close]').tap();
-await p.waitForFunction(()=>document.querySelector('[data-setting=player-1] img.lobby-castle-symbol')?.src.endsWith('/town/dungeon/structures/castle.webp'));
-await p.evaluate(()=>{window.choicePressGeometry=[];window.recordChoicePress=event=>{const button=event.target.closest?.('[data-setting="player-1"] button');if(button){const box=button.getBoundingClientRect();choicePressGeometry.push({type:event.type,x:box.x,y:box.y,width:box.width,height:box.height,choice:button.classList.contains('ui-choice-tile')});}};for(const type of ['pointerdown','pointerup'])document.addEventListener(type,recordChoicePress,true);});await setting('player-1').locator('button').scrollIntoViewIfNeeded();await p.waitForTimeout(150);await setting('player-1').locator('button').tap();
-await p.waitForSelector('.lobby-picker[open] [data-choice-value="5"] img[src$="/town/dungeon/structures/castle.webp"]');const press=await p.evaluate(()=>{for(const type of ['pointerdown','pointerup'])document.removeEventListener(type,recordChoicePress,true);return choicePressGeometry;});assert.equal(press.length,2,'One pointer pair opens the player faction picker');assert(press.every(sample=>sample.choice),'The MUI focus/ripple keeps the shared choice class');for(const key of ['x','y','width','height'])assert(Math.abs(press[0][key]-press[1][key])<=1,'Choice card '+key+' remains stable through the tap');
-await p.locator('[data-picker-close]').tap();
+async function preloadCastles(browser) {
+  let release
+  const delayed = new Promise((resolve) => {
+    release = resolve
+  })
+  let requested
+  const journey = await openLobby(browser, 'en', async (page) => {
+    await page.route('**/web/h3-theme/lobby/tower.webp', async (route) => {
+      await delayed
+      await route.fallback()
+    })
+    requested = page.waitForRequest('**/web/h3-theme/lobby/tower.webp')
+  })
+  const { bridge, own, start, picker, closePicker } = journey
+  await bridge.replace(lobby)
+  await requested
+  assert.equal(
+    await artwork(own).count(),
+    0,
+    'The initial random castle must not flash while the default map is being selected',
+  )
+  await bridge.patch({ selectedMap: 'The King and Queen', selectedFaction: 9 })
+  await waitForArtwork(own, '/goonk.webp')
+  assert(await start.isEnabled())
+  await own.tap()
+  assert.equal(await own.getAttribute('aria-busy'), 'true')
+  await bridge.settle()
+  assert.equal(
+    await picker.count(),
+    0,
+    'The castle picker waits for the preloading artwork',
+  )
+  release()
+  await picker.waitFor()
+  const tiles = picker.getByRole('figure')
+  assert.equal(await tiles.count(), 10)
+  assert((await picker.getByRole('presentation', decorative).count()) > 10)
+  for (const tile of await tiles.all()) {
+    await tile.scrollIntoViewIfNeeded()
+    assert(
+      (await colourSpread(tile)) > 12,
+      'Every castle illustration is drawn',
+    )
+  }
+  await closePicker()
+  return journey
+}
 
-for(const size of[{width:390,height:844},{width:844,height:390},{width:320,height:740},{width:568,height:320}]){await p.setViewportSize(size);await p.waitForTimeout(120);await p.locator('.lobby-scroll').evaluate(e=>e.scrollTop=0);const r=await start.boundingBox();assert(r.width>=48&&r.height>=48&&r.y+r.height<=size.height+1);assert.equal(await p.locator('select:visible').count(),0);await setting('mobile-faction-select').locator('button').tap();await p.waitForSelector('.lobby-picker[open]');const first=p.locator('.lobby-picker-grid [data-choice-value="0"]');await first.scrollIntoViewIfNeeded();const box=await first.boundingBox();assert(box.width>=44&&box.height>=44&&box.x+box.width<=size.width+1);const label=await first.locator('span:not(.lobby-choice-check)').boundingBox();assert(label.y+label.height<=box.y+box.height+1,'Faction name must stay inside its tile');await p.screenshot({path:'/private/tmp/lobby-castle-picker-'+kind+'-'+size.width+'.png'});await p.locator('[data-picker-close]').tap();await p.locator('.lobby-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);assert.deepEqual(await start.boundingBox(),r);await p.locator('.lobby-scroll').evaluate(e=>e.scrollTop=0);await p.screenshot({path:'/private/tmp/lobby-visual-'+kind+'-'+size.width+'.png'});}
-await p.setViewportSize({width:390,height:844});await setting('mobile-map-select').locator('button').tap();assert.deepEqual(await p.locator('.lobby-map-meta').allTextContents(),['XL · 5 players · 1 human · 4 computers · Faction choice','72 × 108 · 2 players · 1 human · 1 computer']);await p.locator('.lobby-picker input[type=search]').fill('No such scenario');assert(await p.locator('.lobby-picker-empty').isVisible());await p.locator('.lobby-picker input[type=search]').fill('River');assert.equal(await p.locator('.lobby-picker-grid button:visible').count(),1);await p.locator('[data-choice-value="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[24,1]);assert(await start.isDisabled());assert(await setting('mobile-faction-select').locator('button').isDisabled());assert(await p.evaluate(()=>firstCastleArt===document.querySelector('[data-setting=mobile-faction-select] figure')),'Pending map changes keep the current castle image');assert(await setting('player-0').locator('button').isDisabled());await p.evaluate(()=>{lobbyState.selectedMap='The River of Dreams';sendLobby();});assert(await start.isEnabled());
-await setting('mobile-faction-select').locator('button').tap();await p.locator('[data-choice-value="0"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[37,0]);assert(await start.isDisabled());assert(await setting('mobile-map-select').locator('button').isDisabled());await p.evaluate(()=>{lobbyState.selectedFaction=0;sendLobby();});assert(await start.isEnabled());
-await setting('mobile-difficulty').locator('label:has([data-setup-choice][value="3"])').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[25,3]);assert(await start.isDisabled());assert.equal(await setting('mobile-difficulty').getAttribute('aria-busy'),'true');await p.evaluate(()=>{lobbyState.difficulty=3;sendLobby();});assert(await start.isEnabled());assert.equal(await setting('mobile-difficulty').locator('[data-setup-choice]:checked').inputValue(),'3');
-await p.locator('.custom-game-options [data-ui-accordion-summary]').tap();for(let i=0;i<2;i++)await setting('players').locator('[data-counter="1"]').tap();assert.equal(await p.locator('[data-custom-players]').inputValue(),'4');await setting('humans').locator('[data-counter="1"]').tap();assert.equal(await p.locator('[data-custom-humans]').inputValue(),'2');await setting('size').locator('label:has([data-setup-choice][value="108"])').tap();assert.equal(await p.locator('[data-custom-size]').inputValue(),'108');
-await setting('player-0').locator('button').tap();await p.locator('[data-choice-value="2"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,3),[57,0,2]);await p.evaluate(()=>{lobbyState.players[0].faction=2;sendLobby();});
-await setting('mobile-map-select').locator('button').focus();await p.keyboard.press('Enter');assert(await p.locator('.lobby-picker').isVisible());await p.keyboard.press('Escape');assert(await p.locator('.lobby-picker').isHidden());
-await p.evaluate(async()=>{const{setLanguage}=await import('/web/i18n.mjs');setLanguage('fr');sendLobby();});assert.match(await setting('mobile-faction-select').textContent(),/Ton château/);await p.evaluate(()=>{window.savedLobby=structuredClone(lobbyState);lobbyState={...lobbyState,mode:'load',selectedMap:'Autosave',maps:[{index:0,name:'Autosave'},{index:1,name:'My adventure'}]};sendLobby();});assert.equal(await p.locator('select:visible').count(),0);assert(await setting('mobile-faction-select').isHidden());assert(await setting('mobile-difficulty').isHidden());await setting('mobile-map-select').locator('button').tap();await p.locator('[data-choice-value="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[27,1]);await p.evaluate(()=>{lobbyState.selectedMap='My adventure';sendLobby();});assert(await start.isEnabled());
-await p.evaluate(async()=>{const{setLanguage}=await import('/web/i18n.mjs');setLanguage('en');lobbyState={...savedLobby,selectedMap:'The King and Queen'};sendLobby();});await p.locator('.custom-game-options [data-ui-accordion-summary]').tap();for(let i=0;i<2;i++)await setting('players').locator('[data-counter="1"]').tap();await setting('humans').locator('[data-counter="1"]').tap();await setting('size').locator('label:has([data-setup-choice][value="108"])').tap();const draftState=await p.evaluate(()=>lobbyState);
-await p.evaluate(()=>{window.firstMapEmblem=document.querySelector('.lobby-map-emblem');lobbyState.maps.push({index:2,name:'Another scenario'});sendLobby();});
-assert(await p.evaluate(()=>firstMapEmblem===document.querySelector('.lobby-map-emblem')),'Catalog updates preserve the icon');
-const url=p.url(),generate=p.locator('[data-custom-generate]');await generate.tap();
-assert(await generate.isDisabled());assert(await start.isDisabled());
-assert.equal(await p.evaluate(()=>calls.at(-1)[0]),0);
-await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'menu'}})));
-assert.deepEqual(await p.evaluate(()=>calls.at(-1).slice(0,2)),[20,2]);
-await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...state,lobbyHumanCount:2}})),draftState);
-assert.deepEqual(await p.evaluate(()=>calls.at(-1).slice(0,5)),[48,4,2,108,0]);
-await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:{...state,lobbyHumanCount:2,customMap:true,selectedMap:'Random Map',customMapOptions:{players:4,humans:2,size:108,levels:1}}})),draftState);
-assert.equal(p.url(),url);assert.equal((await p.evaluate(()=>calls.at(-1)))[0],22,'Generating starts only after native settings acknowledgement');
-assert.equal(await setting('mobile-map-select').locator('strong').textContent(),'Random Map');
-assert(await p.evaluate(()=>firstMapEmblem===document.querySelector('.lobby-map-emblem')),'Custom maps keep the same icon element');
-assert.equal(await p.locator('[data-custom-players]').inputValue(),'4');assert.equal(await p.locator('[data-custom-humans]').inputValue(),'2');assert.equal(await p.locator('[data-custom-size]').inputValue(),'108');
-await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map',turn:true}})));assert.deepEqual(errors,[]);console.log('PASS',kind,'illustrated castles, searchable maps, difficulty acknowledgement, counts, player factions, keyboard, French and four viewports');
-}finally{await b.close();}}
+async function pressChoiceCard({ page, player, picker, closePicker }) {
+  const card = player(1)
+  await waitForArtwork(card, '/town/dungeon/structures/castle.webp')
+  await card.scrollIntoViewIfNeeded()
+  await card.hover()
+  await expectClass(card, 'ui-choice-tile', 'Faction cards share the tile')
+  const released = await card.boundingBox()
+  await page.mouse.down()
+  const pressed = await card.boundingBox()
+  await page.mouse.up()
+  for (const key of ['x', 'y', 'width', 'height'])
+    assert(
+      Math.abs(pressed[key] - released[key]) <= 1,
+      'Choice card ' + key + ' remains stable through the press',
+    )
+  await waitForArtwork(
+    picker.getByRole('button', { name: 'Dungeon' }),
+    '/town/dungeon/structures/castle.webp',
+  )
+  assert.equal(
+    await picker.count(),
+    1,
+    'One press opens the player faction picker',
+  )
+  await closePicker()
+}
+
+async function checkPicker(journey, size, name) {
+  const { page, own, start, picker, closePicker, maps, player } = journey
+  await page.setViewportSize(size)
+  await maps.scrollIntoViewIfNeeded()
+  await start.tap({ trial: true })
+  const fixed = await start.boundingBox()
+  assert(
+    fixed.width >= 48 &&
+      fixed.height >= 48 &&
+      fixed.y + fixed.height <= size.height + 1,
+  )
+  assert.equal(await page.getByRole('combobox').count(), 0)
+  await own.tap()
+  const tile = picker.getByRole('button', { name: 'Castle', exact: true })
+  await tile.scrollIntoViewIfNeeded()
+  const box = await tile.boundingBox()
+  assert(
+    box.width >= 44 && box.height >= 44 && box.x + box.width <= size.width + 1,
+  )
+  assertInside(
+    await tile.getByText('Castle', { exact: true }).boundingBox(),
+    box,
+    'Faction name must stay inside its tile',
+  )
+  await page.screenshot({
+    path: `${pictures}/lobby-castle-picker-${name}-${size.width}.png`,
+  })
+  await closePicker()
+  await player(1).scrollIntoViewIfNeeded()
+  assert.deepEqual(
+    await start.boundingBox(),
+    fixed,
+    'The start action does not scroll',
+  )
+  await maps.scrollIntoViewIfNeeded()
+  await page.screenshot({
+    path: `${pictures}/lobby-visual-${name}-${size.width}.png`,
+  })
+}
+
+async function searchMaps(journey) {
+  const { page, bridge, picker, maps, own, start, player } = journey
+  const group = picker.getByRole('group').getByRole('button')
+  await page.setViewportSize(portrait)
+  await own.tap({ trial: true })
+  const figure = await elementReference(own.getByRole('figure'))
+  await maps.tap()
+  await picker
+    .getByText('XL · 5 players · 1 human · 4 computers · Faction choice', {
+      exact: true,
+    })
+    .waitFor()
+  await picker
+    .getByText('72 × 108 · 2 players · 1 human · 1 computer', { exact: true })
+    .waitFor()
+  assert.equal(await group.count(), 2)
+  await picker.getByRole('searchbox').fill('No such scenario')
+  await picker.getByText('No maps match your filters.').waitFor()
+  assert.equal(await group.count(), 0)
+  await picker.getByRole('searchbox').fill('River')
+  await group.getByText('The River of Dreams').waitFor()
+  assert.equal(await group.count(), 1)
+  await group.tap()
+  await bridge.lastCommand([24, 1])
+  for (const control of [start, own, player(0)])
+    assert(await control.isDisabled())
+  await waitForArtwork(own, '/goonk.webp')
+  await bridge.patch({ selectedMap: 'The River of Dreams' })
+  assert(await start.isEnabled())
+  assert.equal(
+    await elementReference(own.getByRole('figure')),
+    figure,
+    'Pending map changes keep the current castle image',
+  )
+}
+
+async function acknowledgeChoices(journey) {
+  const { page, bridge, maps, own, start, player, picker, choose } = journey
+  await choose(own, /^Castle$/)
+  await bridge.lastCommand([37, 0])
+  assert(await start.isDisabled())
+  assert(await maps.isDisabled())
+  await bridge.patch({ selectedFaction: 0 })
+  assert(await start.isEnabled())
+  await page
+    .getByRole('radiogroup', { name: 'Difficulty' })
+    .getByText('Expert')
+    .tap()
+  await bridge.lastCommand([25, 3])
+  assert(await start.isDisabled())
+  for (const level of await page
+    .getByRole('radiogroup', { name: 'Difficulty' })
+    .getByRole('radio')
+    .all())
+    assert(await level.isDisabled(), 'Difficulty waits for the engine')
+  await bridge.patch({ difficulty: 3 })
+  assert(await start.isEnabled())
+  assert(await page.getByRole('radio', { name: 'Expert' }).isChecked())
+  await choose(player(0), 'Tower')
+  await bridge.lastCommand([57, 0, 2])
+  await bridge.patch({ players: [{ ...players[0], faction: 2 }, players[1]] })
+  await maps.focus()
+  await page.keyboard.press('Enter')
+  await picker.waitFor()
+  await page.keyboard.press('Escape')
+  await picker.waitFor({ state: 'hidden' })
+}
+
+async function generateMap(journey) {
+  const { page, bridge, maps, start } = journey
+  const card = maps.getByRole('emphasis')
+  const emblem = maps.getByRole('presentation', decorative)
+  await bridge.replace({
+    ...lobby,
+    selectedMap: 'The King and Queen',
+    selectedFaction: 9,
+  })
+  await customise(journey)
+  await checkCustomValues(journey)
+  const reference = await elementReference(card)
+  const source = await emblem.getAttribute('src')
+  const expectSameIcon = async (message) => {
+    assert.equal(await emblem.getAttribute('src'), source, message)
+    assert((await colourSpread(emblem)) > 12, message)
+  }
+  const catalogue = [...lobby.maps, { index: 2, name: 'Another scenario' }]
+  await bridge.patch({ maps: catalogue })
+  await expectSameIcon('Catalog updates preserve the icon')
+  assert.equal(
+    await elementReference(card),
+    reference,
+    'Catalog updates keep the map card mounted',
+  )
+  const address = page.url()
+  const generate = page.getByRole('button', { name: 'Generate and start' })
+  await generate.tap()
+  assert(await generate.isDisabled())
+  assert(await start.isDisabled())
+  await bridge.lastCommand([0])
+  await bridge.replace({ mode: 'menu' })
+  await bridge.lastCommand([20, 2])
+  const draft = {
+    ...lobby,
+    maps: catalogue,
+    selectedMap: 'The King and Queen',
+    selectedFaction: 9,
+    lobbyHumanCount: 2,
+  }
+  await bridge.replace(draft)
+  await bridge.lastCommand([48, 4, 2, 108, 0])
+  await bridge.replace({
+    ...draft,
+    customMap: true,
+    selectedMap: 'Random Map',
+    customMapOptions: { players: 4, humans: 2, size: 108, levels: 1 },
+  })
+  assert.equal(page.url(), address)
+  await bridge.lastCommand([22])
+  await maps.getByText('Random Map', { exact: true }).waitFor()
+  await expectSameIcon('Custom maps keep the same icon')
+  await checkCustomValues(journey)
+  await bridge.replace({ mode: 'map', turn: true })
+}
+
+async function loadInFrench(browser) {
+  const journey = await openLobby(browser, 'fr')
+  const { page, bridge, own, choose } = journey
+  await bridge.replace({
+    ...lobby,
+    selectedMap: 'The King and Queen',
+    selectedFaction: 9,
+  })
+  await page.getByRole('heading', { name: 'Ton château' }).waitFor()
+  await bridge.replace({
+    ...lobby,
+    mode: 'load',
+    selectedMap: 'Autosave',
+    maps: [
+      { index: 0, name: 'Autosave' },
+      { index: 1, name: 'My adventure' },
+    ],
+  })
+  const saves = page.getByRole('button', { name: /Choisir une sauvegarde/ })
+  await saves.waitFor()
+  const load = page.getByRole('button', { name: 'Charger une partie' })
+  assert.equal(await page.getByRole('combobox').count(), 0)
+  assert(await own.isHidden())
+  assert.equal(await page.getByRole('radiogroup').count(), 0)
+  await choose(saves, /adventure/i)
+  await bridge.lastCommand([27, 1])
+  await bridge.patch({ selectedMap: 'My adventure' })
+  assert(await load.isEnabled())
+  assert.deepEqual(bridge.errors, [])
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const journey = await preloadCastles(browser)
+  await pressChoiceCard(journey)
+  for (const size of sizes) await checkPicker(journey, size, name)
+  await searchMaps(journey)
+  await acknowledgeChoices(journey)
+  await generateMap(journey)
+  assert.deepEqual(journey.bridge.errors, [])
+  await loadInFrench(browser)
+  console.log(
+    'PASS',
+    name,
+    'illustrated castles, searchable maps, difficulty acknowledgement, counts, player factions, keyboard, French and four viewports',
+  )
+})

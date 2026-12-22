@@ -1,22 +1,109 @@
-/** Long campaign catalogue: real mobile UI, touchscreen scrolling and stable state updates. */
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{silenceTestAudio}from'./silent-audio.mjs';
-const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-campaign183-catalogue';fs.mkdirSync(out,{recursive:true});const results=[];
-for(const kind of['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH}));
- try{const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];await silenceTestAudio(page);page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});
- await page.route('**/campaign-catalogue-test*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));
- await page.goto('http://127.0.0.1:8877/campaign-catalogue-test?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>{window.catalogue={mode:'campaign',lobbyReady:true,campaigns:Array.from({length:30},(_,index)=>({index,name:'Campagne '+(index+1)+' — Les terres oubliées des Goonks'}))};window.sendCatalogue=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(catalogue)}));sendCatalogue();});
- for(const[width,height]of[[320,568],[568,320],[390,844],[844,390],[768,1024],[1024,768],[820,1180]]){
-  await page.setViewportSize({width,height});await page.waitForTimeout(250);
-  const list=page.locator('.campaign-list'),exit=page.locator('.campaign-catalogue-controls [data-action="0"]');
-  for(const index of[0,29]){await page.locator(`[data-campaign="${index}"]`).tap();assert.deepEqual((await page.evaluate(()=>calls.at(-1))).slice(0,2),[52,index]);}
-  const box=await exit.boundingBox();assert(box&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1&&box.width>=48&&box.height>=48,JSON.stringify({kind,width,height,box}));
-  assert.equal(await page.locator('.mobile-menu [data-action="0"]:visible').count(),1);
-  const stable=await list.evaluate(async element=>{const previous=element.scrollTop;for(let i=0;i<12;i++){sendCatalogue();await new Promise(r=>requestAnimationFrame(r));}const ancestors=[];for(let p=element;p;p=p.parentElement)ancestors.push(getComputedStyle(p).touchAction);return{sameNode:element===document.querySelector('.campaign-list'),sameScroll:element.scrollTop===previous,scrollable:element.scrollHeight>element.clientHeight,scrollTop:previous,noScrollBlock:!ancestors.includes('none')};});
-  assert(stable.sameNode&&stable.sameScroll&&stable.scrollable&&stable.scrollTop>0&&stable.noScrollBlock,JSON.stringify({kind,width,height,...stable}));await exit.tap();assert.equal((await page.evaluate(()=>calls.at(-1)))[0],0);results.push({kind,width,height,...stable});
- }
- assert.deepEqual(errors,[]);await page.screenshot({path:path.join(out,kind+'.png')});
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import {
+  assertInside,
+  elementReference,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
+import { restingBox, swipe } from './touch-gestures.mjs'
+
+const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-campaign183-catalogue'
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 568, height: 320 },
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 820, height: 1180 },
+]
+const catalogue = {
+  mode: 'campaign',
+  lobbyReady: true,
+  campaigns: Array.from({ length: 30 }, (_unused, index) => ({
+    index,
+    name: `Campagne ${index + 1} — Les terres oubliées des Goonks`,
+  })),
 }
-fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({passed:true,scope:'Mobile catalogue only;30 entries, first/last buttons, one exit and stable list node/scroll across state updates on Chromium/WebKit.',results},null,2));
+const results = []
+mkdirSync(output, { recursive: true })
+
+async function checkCatalogue({ page, bridge, kind, size }) {
+  const campaign = (index) =>
+    page.getByRole('button', {
+      name: new RegExp(`^Campa(gne|ign) ${index + 1} `),
+    })
+  const exit = page.getByRole('main').getByRole('button', { name: 'Close' })
+  await page.setViewportSize(size)
+  await bridge.replace(catalogue)
+  for (const index of [0, 29]) {
+    await campaign(index).tap()
+    await bridge.lastCommand([52, index])
+  }
+  const box = await exit.boundingBox()
+  assert(box.width >= 48 && box.height >= 48)
+  assertInside(box, { x: 0, y: 0, ...size }, 'The exit stays on screen')
+  assert.equal(await exit.count(), 1)
+  const last = campaign(28)
+  const reference = await elementReference(last)
+  const before = await restingBox(last, bridge)
+  assert(
+    (await campaign(0).boundingBox()).y < 0,
+    'The long catalogue has scrolled',
+  )
+  for (let update = 0; update < 12; update += 1) await bridge.replace(catalogue)
+  assert.equal(
+    await elementReference(last),
+    reference,
+    'The list stays mounted',
+  )
+  assert.deepEqual(
+    await last.boundingBox(),
+    before,
+    'The list keeps its scroll position',
+  )
+  if (kind === 'chromium') {
+    const middle = before.x + before.width / 2
+    await swipe(
+      page,
+      bridge,
+      { x: middle, y: before.y - 120 },
+      { x: middle, y: before.y },
+    )
+    assert(
+      (await restingBox(last, bridge)).y > before.y + 20,
+      'A finger scrolls the catalogue',
+    )
+  }
+  await exit.tap()
+  await bridge.lastCommand([0])
+  results.push({ kind, ...size })
+}
+
+await forEachBrowser(async ({ name: kind, browser }) => {
+  const page = await browser.newPage({ viewport: sizes[0], hasTouch: true })
+  const bridge = await openEngineBridge(page)
+  for (const size of sizes) await checkCatalogue({ page, bridge, kind, size })
+  assert.deepEqual(bridge.errors, [])
+  await page.screenshot({ path: path.join(output, kind + '.png') })
+  console.log(
+    'PASS',
+    kind,
+    '30 campaigns, first/last buttons, one exit, touch scroll and stable list across seven sizes',
+  )
+})
+writeFileSync(
+  path.join(output, 'result.json'),
+  JSON.stringify(
+    {
+      passed: true,
+      scope:
+        'Mobile catalogue only; 30 entries, first/last buttons, one exit and stable list across state updates on Chromium/WebKit.',
+      results,
+    },
+    null,
+    2,
+  ),
+)
