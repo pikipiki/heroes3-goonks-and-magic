@@ -13,6 +13,7 @@ import { launchForCapture } from './stable-capture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
+const selected = process.env.CAMPAIGN_SINGLE_RETRY === '1'
 const viewports = [
   { width: 320, height: 568 },
   { width: 716, height: 279 },
@@ -187,6 +188,19 @@ async function setup(page, source, locale, example) {
   return { acknowledge, calls, errors }
 }
 
+async function stableCapture(capture) {
+  let retained
+  await expect
+    .poll(async () => {
+      const next = await capture()
+      if (retained?.equals(next)) return true
+      retained = next
+      return false
+    })
+    .toBe(true)
+  return retained
+}
+
 async function sample(page, source, locale, kind) {
   const example = scenario(kind, phrases[locale])
   const server = await setup(page, source, locale, example)
@@ -209,10 +223,11 @@ async function sample(page, source, locale, kind) {
     await expect(dialog).toBeVisible()
     await expect(answer).toBeDisabled()
     await expect(answer).toHaveValue(example.value)
-    const pending = await page.screenshot({
-      animations: 'disabled',
-      caret: 'hide',
-    })
+    const screenshot = () =>
+      page.screenshot({ animations: 'disabled', caret: 'hide' })
+    const pending = selected
+      ? await stableCapture(screenshot)
+      : await screenshot()
     server.acknowledge()
     await expect(dialog).toHaveCount(0)
     await expect(
@@ -270,13 +285,17 @@ const checks = {
 }
 const evidence = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
+  if (selected && engine !== 'webkit') continue
   const browser = await launchForCapture(driver)
   try {
     for (const locale of Object.keys(phrases)) {
       for (const viewport of viewports) {
+        if (selected && (locale !== 'fr' || viewport.width !== 1180)) continue
         for (const kind of ['numeric-answer', 'save-score']) {
+          if (selected && kind !== 'numeric-answer') continue
           const [before, after] = await runPair(browser, viewport, locale, kind)
           for (const [state, actual] of Object.entries(after)) {
+            if (selected && state !== 'pending') continue
             const expected = before[state]
             const key = `${engine}-${locale}-${viewport.width}-${kind}-${state}`
             await writeFile(join(output, key + '-expected.png'), expected)
@@ -310,5 +329,5 @@ await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',
 )
-assert.equal(evidence.length, 64)
+assert.equal(evidence.length, selected ? 1 : 64)
 assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))

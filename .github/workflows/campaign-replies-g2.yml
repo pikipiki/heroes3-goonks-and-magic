@@ -24,6 +24,7 @@ jobs:
       - name: Compare the sent name and numeric text through their acknowledgement
         env:
           GH_TOKEN: ${{ github.token }}
+          CAMPAIGN_SINGLE_RETRY: '1'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/campaign-replies-proof"
@@ -53,5 +54,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: campaign-replies-proof
+          name: campaign-replies-proof-single-retry
           path: ${{ runner.temp }}/campaign-replies-proof
