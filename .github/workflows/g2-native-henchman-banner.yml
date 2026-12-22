@@ -34,6 +34,7 @@ jobs:
           artifact=17520060365
           revision=436bcf6d95b0726b369621b54df83b25d447b544
           checksum=dc0db01bb814f4f45da3cad76cb9874c94567b490cd3d6b0d0e2ad11bef37386
+          git fetch --no-tags --depth=1 origin "$revision"
           git diff --exit-code "$revision" HEAD -- web src scripts work/vcmi-wasm work/browser-tests/wog-henchmen-native-e2e.mjs mod maps game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$proof/pages-artifact.json"
           jq -e --arg sha "$revision" --arg sum "sha256:$checksum" '.workflow_run.id==50986813710 and .workflow_run.head_sha==$sha and .digest==$sum and .name=="github-pages"' "$proof/pages-artifact.json"

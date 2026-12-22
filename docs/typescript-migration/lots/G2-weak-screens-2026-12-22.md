@@ -28,3 +28,5 @@ Le run 51000097988 valide les 48 comparaisons des options du salon et les 64 des
 Le run 51001129021 valide le menu et le choix de carte. Les 31 témoins sont donc verts sur la révision publiée.
 
 En rattachant les 185 variantes du catalogue, neuf restent prouvées seulement sur une révision antérieure. Leurs sept témoins (bonus de campagne, équipement du héros à recruter, recrutement de ville, contour des sprites, perte unique, alertes hébergées, bannière du compagnon) sont rejoués sur la révision publiée. La bannière utilise le paquet Pages du run 50986813710.
+
+Le premier essai de la bannière (run 51002649086) s’est arrêté avant le jeu : la révision publiée manquait au clone. Elle est maintenant récupérée avant la comparaison.
