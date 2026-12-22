@@ -187,7 +187,7 @@ export async function steady(engine, read) {
   for (let attempt = 0; attempt < 20; attempt += 1) {
     await engine.settle()
     const current = await read()
-    if (previous && isDeepStrictEqual(previous, current)) return current
+    if (attempt && isDeepStrictEqual(previous, current)) return current
     previous = current
   }
   throw new Error(`The screen never settled: ${JSON.stringify(previous)}`)

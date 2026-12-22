@@ -176,3 +176,5 @@ Le parcours du recrutement suit l’écran actuel et passe trois fois de suite d
 Le parcours des options de partie suit l’écran actuel. Il a révélé un second défaut, corrigé : « Moyenne » dépassait sa tuile à 320 px de large.
 
 Le parcours des écrans de téléphone suit la carte, la ville et le combat actuels. Il ne révèle pas de défaut.
+
+Le parcours du combat contextuel suit l’écran actuel sur le vrai moteur. L’interface anglaise y affichait « Tir » et « Attaque » en français : les deux libellés sont traduits.

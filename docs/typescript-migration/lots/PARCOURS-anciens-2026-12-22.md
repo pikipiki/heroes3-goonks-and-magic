@@ -11,6 +11,7 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | `recruitment-view-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 | `setup-choice-fields-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 | `mobile-upgrade-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Non |
+| `contextual-battle-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 
 ## Recrutement
 
@@ -96,3 +97,31 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Passage direct de la confirmation aux réglages | Remplacé par la fermeture : ce bouton n’existe plus dans la confirmation |
 
 **Contre-épreuves**, chacune fait échouer le parcours : portrait absent, bouton de vue étroit, calendrier hors de la colonne, magie envoyée deux fois, achat envoyé deux fois.
+
+## Vrai moteur
+
+`work/browser-tests/native-game.mjs` ouvre le jeu construit, y dépose une carte d’essai et suit les états et les appels du moteur par le même canal simulé. `native-battle-steps.mjs` contient les gestes communs : partie lancée depuis les menus, rencontre de la garde, fin de tour. La rencontre du combat reste préparée par des commandes techniques du moteur. `GOONK_TEST_ORIGIN` donne l’adresse du jeu servi.
+
+## Combat contextuel
+
+**Échec d’origine** : `3 !== 5`, nombre de boutons d’action.
+
+**Attentes périmées** : le combat garde trois actions, et « Magie », « Cibles », « Attendre » et « Inspecter » passent dans « Plus » (`c473ab24`, 12 novembre). Le choix d’une cible se fait dans une liste numérotée. « Annuler le sort » remplace l’action principale pendant une visée (`a204d61f`, 4 novembre).
+
+**Défaut corrigé** : l’interface anglaise affichait « Tir · » et « Attaque · » en français au-dessus du combat. Les deux libellés sont ajoutés au dictionnaire.
+
+**Constats non corrigés** :
+
+- L’étiquette « Tir » sert aussi pour un allié ou une créature sans tir, dès que la cible est à plus de 65 px (`web/battle-director.mjs`). Des tests attendent ce libellé.
+- Dans la liste des alliés, la carte « Target » lance le sort dès que l’allié peut le recevoir. Seule la liste annonce « + Heal / Buff », la carte ne nomme pas le sort.
+
+| Ancienne assertion | Remplaçante |
+| --- | --- |
+| Cinq boutons sur deux rangs, en portrait et en paysage | Trois boutons de 44 px au moins, sur un rang, entiers et séparés, puis quatre entrées dans « Plus » |
+| Libellé et état de l’action pour chaque unité | Chaque ennemi choisi donne « Attack » actif, chaque allié indemne donne « Cast Resurrection » désactivé, comparé aux cases du moteur |
+| « Magic » quitte la visée sans dépenser de mana | Conservé, avec le même tour |
+| Aucun bouton « Cancel spell » | « Cancel spell » quitte aussi la visée sans mana, puis disparaît |
+| L’attaque passe à une autre troupe | Attaque depuis la liste, cible blessée ou détruite, tour suivant attendu même si le moral redonne la main |
+| Sort allié exécuté si une cible existe | Toujours exécuté : l’Archange blessé est soigné et le commandant dépense un lancer |
+
+**Contre-épreuves**, chacune fait échouer le parcours : action alliée toujours active, nom du sort perdu, boutons de 30 px, « Magie » qui n’annule plus, ordre de combat jamais envoyé.

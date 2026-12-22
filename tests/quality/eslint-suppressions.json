@@ -6206,20 +6206,6 @@
       "count": 6
     }
   },
-  "work/browser-tests/contextual-battle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 18
-    }
-  },
   "work/browser-tests/creature-catalog-focus-audit.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
