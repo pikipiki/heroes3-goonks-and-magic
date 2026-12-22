@@ -1,0 +1,10 @@
+{
+  "revision": "fbe805dfa79310a33545dabb5d8dcaf61bf29327",
+  "run": 50943211648,
+  "retained_maps": 330,
+  "updated_maps": {},
+  "sourceRun": 50941531369,
+  "sourceRevision": "ec3793ffdbb4a6ddbf9071ed5dcdf07b8d2ef1c9",
+  "coverage_final_sha256": "6cca93fd818aa51a97cef1870b4360b0f9b4543f213e58d54803d1263dc6250b",
+  "coverage_summary_sha256": "a1d881e2f03d9c809c7364ee2049ece7041b085c7b9de316dcedbc2401b081ef"
+}

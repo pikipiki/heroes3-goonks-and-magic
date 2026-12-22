@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
+| Mise à jour | 22 décembre 2026. La publication 00c9a2e7 est vérifiée. Le test du portrait du lot suivant figure désormais à l’inventaire strict, avec le même code et les mêmes mesures. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication des trois lots et leurs fichiers publics. Poursuivre la qualification commune G2 et G4. |
-| Dernier relais | [Reprise de capture WebKit](docs/typescript-migration/lots/G5-webkit-capture-retry-2026-12-22.md) |
+| Prochaine action | Observer le déploiement des lots qualifiés et vérifier les empreintes des fichiers publics. Poursuivre les preuves G2 et G4. |
+| Dernier relais | [Inventaire du test de démontage du portrait](docs/typescript-migration/lots/G0-town-portrait-test-inventory-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
-| Preuve de couverture | [Cumul 330/330 commun au portrait, aux ressources et au runner de capture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50941531369). Les quatre seuils restent bloquants. |
+| Preuve de couverture | [Cumul exact sans remesure des 330 sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50943211648). La classification du test est vérifiée. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
