@@ -97,6 +97,13 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
   await page().locator('[data-dialog-confirm]')[desktop?'click':'tap']();
   await wait(id=>goonkMobileState.mode!=='dialog'||goonkMobileState.dialogPresentation?.queryId!==id,before);
  };
+ const signature=view=>JSON.stringify([view.mode,view.dialogPresentation]);
+ const acknowledge=async(seen)=>{
+  const before=signature(seen);
+  if(signature(await state())!==before)return;
+  await command(1);
+  await wait(shown=>JSON.stringify([goonkMobileState.mode,goonkMobileState.dialogPresentation])!==shown,before,5000).catch(error=>{if(error.name!=='TimeoutError')throw error;});
+ };
  const text=s=>(s.dialogPresentation?.lines||[]).join('\n');
  async function visit(target){
   if((await state()).mode==='dialog')await settle();
@@ -130,8 +137,8 @@ export async function runRogueAmbush({boot,sheet,state,command,wait,page,report,
     if(post){position={x:Number(post[1]),y:Number(post[2])};posts.push({...position,date:Number(post[3]),flag:Number(post[4])});assert.equal(Number(post[4]),0);await press();}
     else if(current.dialogKind==='commander-level-up'){
      const option=current.dialogPresentation?.choices?.find(c=>c.selectable&&Number.isInteger(c.skillId));
-     if(option)await command(96,option.skillId);await command(1);
-    }else await command(1);
+     if(option)await command(96,option.skillId);await acknowledge(await state());
+    }else await acknowledge(current);
    }else if(current.mode==='battle'){
     if(!encounter?.units){await command(15);await wait(()=>goonkMobileState.battleUnits?.some(u=>u.enemy));encounter.units=(await state()).battleUnits.filter(u=>u.enemy&&u.armySlot>=0);}
     if(current.canAutoCombat&&!current.autoCombat)await command(44,1);

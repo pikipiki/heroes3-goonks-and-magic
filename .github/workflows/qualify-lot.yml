@@ -216,7 +216,7 @@ jobs:
           git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
           (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
           if [ "$KIND" = hosted-library ]; then
-            node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/comparison"
+            bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/comparison"
           else
             node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/comparison" "$KIND"
           fi

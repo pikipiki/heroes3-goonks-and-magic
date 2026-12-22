@@ -394,8 +394,9 @@
     ]
   },
   "work/browser-tests/wog-rogue-ambush-cases.mjs": {
-    "current": "73cf652da2652d9cb11006ece4ad94bef267e0cbb7e4a60cede463116980c353",
+    "current": "0443897647f70d95bd01c81ed17612f229505ccec24486994e2843f83f7bdd46",
     "previous": [
+      "73cf652da2652d9cb11006ece4ad94bef267e0cbb7e4a60cede463116980c353",
       "4f023930bc278b688285ab1ffa14c674983c0acaecdc3b851780c0ebb6588fd3",
       "757dd244bef906b3fb59c0fc7cfc673f362f32ef273b73e5a7bc89c6c4600366"
     ]

@@ -68,3 +68,9 @@ Le parcours attend aussi des colonnes de même largeur pour l’animation et la 
 ## Comparateur `hosted-library`, 22 décembre, 16 h 15
 
 La qualification 51086673483 a refusé la couverture de `compare-hosted-library.mjs`. Ce module est mesuré à part, dans les navigateurs, et sa preuve n’est reprise que si le fichier est inchangé. Il revient donc à l’octet près à la version mesurée `75c99246`. Son échec intermittent « contexte détruit » peut réapparaître sur la capture de la version en ligne ; dans ce cas, rejouer la tâche. Lot à part : fixer la langue par `addInitScript` avant le chargement, puis refaire la mesure native selon la branche `quality/g1-three-comparator-replay-20261221`. La correction essayée passait 80 comparaisons sans différence.
+
+En attendant cette mesure, `compare-hosted-library.sh` rejoue la comparaison, trois essais au plus, seulement si la capture a échoué avec l’erreur « Execution context was destroyed ». Une différence d’images ou toute autre erreur arrête la tâche au premier essai. Pages et la qualification utilisent ce script.
+
+## Témoin `source127`, 22 décembre, 17 h
+
+La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not settle », comme le run 51055897021. L’état final montre 20 500 pièces d’or contre 20 000 avant la visite : le jeu a donné la récompense, mais le test ne l’a pas vue. La boucle envoyait une confirmation toutes les 70 ms tant que l’ancien dialogue restait lisible ; un envoi tardif fermait alors le dialogue de récompense. `wog-rogue-ambush-cases.mjs` confirme maintenant une fois, puis attend un autre dialogue ou un autre mode. Trois essais natifs complets passent sur ce poste, avec le moteur publié `c7bfc89e`. L’échec n’a pas été reproduit localement avec l’ancien script.

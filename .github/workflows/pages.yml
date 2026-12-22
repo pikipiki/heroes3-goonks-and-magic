@@ -235,10 +235,10 @@ jobs:
         run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
+          bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
       - name: Upload hosted saved games visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
