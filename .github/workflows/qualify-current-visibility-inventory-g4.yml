@@ -1,0 +1,33 @@
+name: Reconcile the current G4 diagnostic inventory
+on:
+  push:
+    branches: [quality/g4-current-inventory-20261222]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Inventory the exact visibility diagnostics and stylesheet declarations
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/g4-current-inventory"
+          mkdir "$output"
+          node tools/migration-harness/gate-evidence/measure-current-visibility.mjs f45adbe303284af55906638ff451933f668a0560 "$output/inventory.json"
+          sha256sum "$output/inventory.json" > "$output/inventory.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: g4-current-diagnostic-inventory
+          path: ${{ runner.temp }}/g4-current-inventory
+          if-no-files-found: warn

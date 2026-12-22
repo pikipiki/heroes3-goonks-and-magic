@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — qualifier la projection stratégique sur le cumul du rail. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Préserver la file des publications vérifiées avant d’intégrer le lot de la projection stratégique. |
-| Dernier relais | [Démontage de la vue stratégique et couverture commune](docs/typescript-migration/lots/G4-battle-projection-common-2026-12-22.md) |
+| Prochaine action | Identifier les diagnostics du cumul stratégique et les masques de feuilles de style encore à examiner. |
+| Dernier relais | [Inventaire G4 des sources exactes](docs/typescript-migration/lots/G4-current-inventory-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330 cartes exactes sur le rail et la projection stratégique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50952538615). Seule la carte de la projection est remplacée. |

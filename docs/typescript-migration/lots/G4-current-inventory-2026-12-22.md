@@ -1,0 +1,3 @@
+# Inventaire G4 des sources exactes
+
+Le relevé historique reste la référence pour attribuer une preuve de cycle de vie à chaque occurrence. Ce contrôle recense les diagnostics encore émis sur le cumul stratégique, avec empreinte de source et coordonnées, puis vérifie leurs comptes contre les suppressions versionnées. Il applique également le détecteur CSS du projet pour documenter les déclarations existantes. La validation couvre la structure de l’inventaire et l’identité des fichiers tant avant qu’après la mesure. Elle ne permet pas de déduire qu’une exception native est nécessaire ni de fermer G4.
