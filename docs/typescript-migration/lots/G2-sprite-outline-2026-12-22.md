@@ -1,3 +1,5 @@
 # Pixels de contour du sprite de taverne
 
 Les captures de créatures et de recrutement précédemment rapprochées ne font pas intervenir le module de contour des bâtiments. Ce témoin transmet le véritable sprite de taverne au même module que le portrait de ville. Il mesure le contour rouge en dehors de la silhouette, l’étendue des huit projections et la conservation des pixels opaques. Il compare le sprite entier et un recadrage avec la dernière publication vérifiée, sous Chromium et WebKit. Il s’agit d’un contrat raster ciblé. Le geste de construction et sa preuve moteur relèvent des témoins de ville existants.
+
+Le premier passage trouve le contour rouge et aucun pixel hors des huit projections. Le redimensionnement interpolait les seuls pixels opaques du sprite et enlevait le témoin de conservation. Le test redessine désormais le sprite au rapport natif 1:1, avec un recadrage délimité en pixels entiers. [Diagnostic](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50955017903)

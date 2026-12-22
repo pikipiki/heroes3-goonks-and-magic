@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Town sprite outline raster contract</title>
-<canvas role="img" aria-label="Full tavern sprite outline" width="160" height="128"></canvas>
-<canvas role="img" aria-label="Cropped tavern sprite outline" width="160" height="128"></canvas>
+<canvas role="img" aria-label="Full tavern sprite outline" width="220" height="202"></canvas>
+<canvas role="img" aria-label="Cropped tavern sprite outline" width="220" height="202"></canvas>
 <p role="status">Measuring sprite outlines</p>
 <script type="module">
   import { paintBuildingOutline } from '/image-outline.mjs';
@@ -38,11 +38,14 @@
   const measured = [];
   for (const [index, canvas] of [...document.querySelectorAll('canvas')].entries()) {
     const context = canvas.getContext('2d');
-    const clip = index === 0 ? null : [0.125, 0.125, 0.75, 0.75];
-    const rect = [16, 16, 128, 96];
+    const width = picture.naturalWidth, height = picture.naturalHeight;
+    const inset = 16;
+    const cropPixels = [inset, inset, width - 2 * inset, height - 2 * inset];
+    const clip = index === 0 ? null : [cropPixels[0] / width, cropPixels[1] / height, cropPixels[2] / width, cropPixels[3] / height];
+    const rect = [inset, inset, clip ? cropPixels[2] : width, clip ? cropPixels[3] : height];
+    context.imageSmoothingEnabled = false;
     if (clip) {
-      const [left, top, width, height] = clip;
-      context.drawImage(picture, left * picture.naturalWidth, top * picture.naturalHeight, width * picture.naturalWidth, height * picture.naturalHeight, ...rect);
+      context.drawImage(picture, ...cropPixels, ...rect);
     } else context.drawImage(picture, ...rect);
     const original = context.getImageData(0, 0, canvas.width, canvas.height).data;
     context.clearRect(0, 0, canvas.width, canvas.height);
