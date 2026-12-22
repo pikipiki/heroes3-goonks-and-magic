@@ -68,5 +68,6 @@
   "tests/quality/lint.mjs",
   "tests/quality/check-concealment.mjs",
   "tests/quality/concealment-review.mjs",
-  "tests/quality/dom-concealment.mjs"
+  "tests/quality/dom-concealment.mjs",
+  "tests/quality/script-concealment.mjs"
 ]

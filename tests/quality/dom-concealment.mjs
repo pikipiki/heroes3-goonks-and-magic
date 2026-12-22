@@ -94,7 +94,7 @@ function movesAway(value) {
   )
 }
 
-function conceals(property, value) {
+export function conceals(property, value) {
   if (property === 'opacity') return isTransparent(value)
   if (property === 'filter')
     return functionCalls(value).some(
@@ -108,12 +108,63 @@ function conceals(property, value) {
   return placements.test(property) && isPlacedAway(value)
 }
 
-export function concealments(css, file) {
+export function collectVariables(css, variables = new Map()) {
+  parse(css).walkDecls(/^--/u, ({ prop, value }) =>
+    recordVariable(variables, prop, value),
+  )
+  return variables
+}
+
+export function recordVariable(variables, name, value) {
+  if (!variables.has(name)) variables.set(name, new Set())
+  variables.get(name).add(value.trim().toLowerCase())
+}
+
+function findReference(value) {
+  const start = value.search(/\bvar\(/u)
+  if (start < 0) return null
+  let depth = 0
+  for (let index = start + 3; index < value.length; index += 1) {
+    depth += { '(': 1, ')': -1 }[value[index]] ?? 0
+    if (depth === 0) {
+      const content = value.slice(start + 4, index)
+      const [name, ...fallback] = content.split(',')
+      return {
+        before: value.slice(0, start),
+        after: value.slice(index + 1),
+        name: name.trim(),
+        fallback: fallback.length ? [fallback.join(',').trim()] : [],
+      }
+    }
+  }
+  return null
+}
+
+export function possibleValues(value, variables, visited = []) {
+  const reference = findReference(value)
+  if (!reference || visited.includes(reference.name)) return [value]
+  const { before, after, name, fallback } = reference
+  const known = [...(variables.get(name) ?? []), ...fallback]
+  const replacements = known.flatMap((entry) =>
+    possibleValues(entry, variables, [...visited, name]),
+  )
+  const endings = possibleValues(after, variables, visited)
+  return replacements.flatMap((replacement) =>
+    endings.map((ending) => `${before}${replacement}${ending}`),
+  )
+}
+
+const concealsWith = (property, value, variables) =>
+  possibleValues(value, variables).some((candidate) =>
+    conceals(property, candidate),
+  )
+
+export function concealments(css, file, variables = collectVariables(css)) {
   const findings = []
   parse(css, { from: file }).walkDecls((declaration) => {
     const property = declaration.prop.toLowerCase().replace(/^-webkit-/u, '')
     const value = declaration.value.trim().toLowerCase()
-    if (!conceals(property, value)) return
+    if (!concealsWith(property, value, variables)) return
     const scope = []
     for (
       let node = declaration.parent;

@@ -3804,7 +3804,7 @@
   },
   "tests/quality/mobile-town-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 17
     }
   },
   "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {

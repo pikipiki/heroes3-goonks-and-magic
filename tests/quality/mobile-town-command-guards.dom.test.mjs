@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -80,12 +81,15 @@ it('returns from a building detail to the list before closing the construction s
   root.querySelector('[data-building-id="5"]').click()
   expect(root.querySelector('.building-detail')).not.toBeNull()
 
-  const back = root.querySelector('[data-ui="sheet-back"]')
-  back.click()
+  const panel = within(
+    within(document.body).getByRole('dialog', { name: 'Bâtiments' }),
+  )
+  panel.getByRole('button', { name: 'Retour' }).click()
   expect(root.dataset.sheet).toBe('build')
   expect(root.querySelector('.building-detail')).toBeNull()
   expect(root.querySelector('[data-building-id="5"]')).not.toBeNull()
-  back.click()
+  expect(panel.queryByRole('button', { name: 'Retour' })).toBeNull()
+  panel.getByRole('button', { name: 'Fermer' }).click()
   expect(root.dataset.sheet).toBeUndefined()
 })
 

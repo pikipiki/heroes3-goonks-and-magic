@@ -465,9 +465,10 @@ function mount(){
  }
  bindPress(sheet.querySelector('[data-ui="close-sheet"]'),closeSheet);
  const sheetBack=sheet.querySelector('[data-ui="sheet-back"]');
- bindPress(sheetBack,()=>{if(sheetKind!=='build'||!townBuildings.back())closeSheet();});
+ bindPress(sheetBack,closeSheet);
+ const sheetsWithOwnReturn=new Set(['build','recruit-all','recruitment-summary','weekly-recruits']);
 
- function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(kind==='weekly-recruits')detachUIPanel(sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector(kind==='build'?'[data-ui=sheet-back]':'[data-ui=close-sheet]').focus({preventScroll:true});}
+ function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(sheetsWithOwnReturn.has(kind))detachUIPanel(sheetBack.closest('.ui-action-dock')??sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector('[data-ui=close-sheet]').focus({preventScroll:true});}
  function waitForArmyReceipt(message){
   sheet.setAttribute('aria-busy','true');
   clearTimeout(armyTimer);

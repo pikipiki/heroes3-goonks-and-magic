@@ -293,8 +293,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "7193ee769d89e99b48ad4c9994a98fe6823014e359b6078d7464f1253722f15b",
+    "current": "a8ab90b544aba411801042c577ac0eaeaa3854b68017022c42994cbca72ede01",
     "previous": [
+      "7193ee769d89e99b48ad4c9994a98fe6823014e359b6078d7464f1253722f15b",
       "f6227e90787d920b235f714723e3771e3669eb2a63034c9e5593cb841df79acc",
       "54f2a4fb12a6beda4dc90b147f2f70135c9b03d638e35bceddba6b462df76f1c",
       "6274a1ec76b32e9a4fc2a94f0667e401dbedb4c67688e8347bc1d52778c67c6c",
@@ -1037,8 +1038,9 @@
     ]
   },
   "web/h3-theme.css": {
-    "current": "1d91a625316551aa47fc257de14fcc4b6a3922a247f58df5fd49fc1dc0844437",
+    "current": "a4eb8eaf83f2a04f780e0883a7e60062adb1e363b63f0a8997852b60cbc12888",
     "previous": [
+      "1d91a625316551aa47fc257de14fcc4b6a3922a247f58df5fd49fc1dc0844437",
       "7c00ab0036294695926d5d88735ebe3f5d8bf93b07a7f63128b8af7dbab05037",
       "f96057f81167ba6f810c1c7e0f1423522a90b09fe67fdbf33272405015b9c524",
       "bacd45f04dac2eee0199e175489957fd6e769eb2d3b2c0ced2cb2cc5a955a30e",
@@ -1078,8 +1080,9 @@
     ]
   },
   "web/ui/construction-layout.css": {
-    "current": "3a87888c945327c95fe031e1c6f1b3ef3d7b58579a36e64f3645475b551978f2",
+    "current": "a12d00659d4595c29483a6ab8fee0f6cc04b145e75e1b28f563640ed206c93b2",
     "previous": [
+      "3a87888c945327c95fe031e1c6f1b3ef3d7b58579a36e64f3645475b551978f2",
       "5c054c666e64fa98bc3778ae06345a7af0f731fbeeb983cde2e60edaddc97ed7",
       "3cd0890fd6706d4041ecd152a53ad663616f3bdac2a10e469f5ea6392e799338",
       "f5ea45b183908f4133e893c9cdbb58e0423ec88b1f3dba16efc9a4bc066b5f95"
@@ -1167,8 +1170,10 @@
     ]
   },
   "web/lobby.css": {
-    "current": "29d3a13c417113eb5e5429daf69bef2bc00b79b9d5c1de1acbad0f1475a178d4",
+    "current": "a1e3be1a5bba9f009bd252de414b2f176fda4c14f752f5f0995e145594f1bc81",
     "previous": [
+      "c7c96b1edfe6f8269772991c4f3430c6cc87be21422d14eb3d0d2d835d90152a",
+      "29d3a13c417113eb5e5429daf69bef2bc00b79b9d5c1de1acbad0f1475a178d4",
       "056dc78d4cb3373fc65af6d189b709eb69b06b5a1298b326fbfa63e99953ef03",
       "b244a541a4a7d6b91529fcf01e14437c6985202fa622b6db7da0960a09a2ea39"
     ]
@@ -1217,6 +1222,42 @@
     "current": "4a051376320a6abb6daf19b57e570f0d69c6b3f2fcadb956e376b00f43aa837e",
     "previous": [
       "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf"
+    ]
+  },
+  "web/battle-controls.css": {
+    "current": "311e7f610c4df078dc24db11c56d81fcf1b7b765e553e1b703aee78c3446744a",
+    "previous": [
+      "cac58f458c86d93f7496b626d9fa9db5f0fd0080f937deb656cb38b8bdf703f6"
+    ]
+  },
+  "web/game-calendar.css": {
+    "current": "52d9ca97565c3fd1863211c913d450484b3a5ad12ce35c7b3b0499777bc25942",
+    "previous": [
+      "9536c7800df0e7e26aaeeb91984f0024a57ea57bb545ea79cf16a353ea2a20f8"
+    ]
+  },
+  "web/mobile-followup.css": {
+    "current": "26ee196a3fbbc95c1ec4e0a266c624854dcd26beb248cc6d6f4703cb3ff1b3b1",
+    "previous": [
+      "4a9b279c757e2c66aafe2ac7695b8aa23942d9e8094b6c104fe8152c86409819"
+    ]
+  },
+  "web/mobile-upgrade.css": {
+    "current": "b902effb5721820fab9a42a8ea4f0235ae80a72a83e829d4769dcba29c44f887",
+    "previous": [
+      "653808d2763a9d6a447402989ccdd5ff8c0e08e7b54b33b730f7fde6d95cc6e4"
+    ]
+  },
+  "web/recruitment-batch.css": {
+    "current": "a73ca10b92664efd1399c128ba1b5e15f4d8e68c4ce13aff609ababd4fe1ec27",
+    "previous": [
+      "d44d81f19cc01b57d8d9b4dd2ad69bae07bb6fd6613217d498798a938b4fcbed"
+    ]
+  },
+  "web/ui/reference-layout.css": {
+    "current": "dafa6c585d5de00e7cff8488883764aa73900c10398bbd628eda86a8e77eaaf0",
+    "previous": [
+      "f23ec31eecf7e076ad63517f93e8ed6022c43eee758ba9f90d877011c5378219"
     ]
   }
 }

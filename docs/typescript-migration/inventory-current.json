@@ -1795,6 +1795,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/script-concealment.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/script-concealment.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/scripts-adibou-and-attacks-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

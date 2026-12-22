@@ -190,3 +190,5 @@ Le canvas du jeu reste affiché pendant le chargement d’une partie, même quan
 Vérifié avec le vrai moteur : l’image de chargement est visible dès l’appui sur « Commencer l’aventure ».
 
 Le workflow `g3-lifecycle.yml` n’a plus de déclencheur de branche.
+
+Le contrôle des masquages lit aussi les scripts et les variables CSS. Douze règles de masquage de plus sont supprimées.

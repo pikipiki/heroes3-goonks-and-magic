@@ -1,6 +1,6 @@
 # Revue des masquages CSS, 22 décembre 2026
 
-Chaque déclaration de `web` et `src` qui cache un élément a été relue. Le relevé ouvre 146 écrans de la matrice à cinq tailles et note les éléments réellement cachés. Il reste 123 déclarations : 103 gardées, 11 candidates au retrait et 9 à reprendre.
+Chaque déclaration de `web` et `src` qui cache un élément a été relue. Le relevé ouvre 146 écrans de la matrice à cinq tailles et note les éléments réellement cachés. Il reste 111 déclarations : 103 gardées, 1 candidate au retrait et 7 à reprendre.
 
 ## Contrôle bloquant
 
@@ -16,8 +16,10 @@ Les cas légitimes sont dans `tests/quality/concealment-exceptions.json`, avec l
 Limites :
 
 - Le contrôle lit la feuille de style, pas la page. Il ne sait pas si l’élément est interactif, donc il signale tout.
-- Une valeur portée par une variable CSS n’est pas résolue.
-- Les styles écrits en JavaScript ne sont pas lus. `src/ui/theme.mjs` rend transparents la case à cocher et le bouton radio natifs sous le dessin de MUI.
+- Une variable CSS est remplacée par toutes les valeurs écrites dans `src` et `web`, feuilles et scripts. Une valeur calculée pendant le jeu reste inconnue.
+- Les scripts et futurs fichiers TypeScript sont lus : objets de style, `style.opacity = …`, `setProperty` et `style="…"` dans un texte. Une valeur venue d’une fonction reste inconnue.
+- Les styles internes de MUI ne sont pas lus. MUI rend lui-même transparents la case à cocher et le bouton radio natifs sous son dessin. Le thème le répète. Cette copie est inutile, mais `src/ui/theme.mjs` est lié par son empreinte à une preuve native, donc elle reste sur la liste d’exceptions.
+- Ces deux exceptions ont été ajoutées en même temps que la lecture des scripts. La liste redevient strictement décroissante dès que la base contient `script-concealment.mjs`.
 
 ## Règles supprimées
 
@@ -33,6 +35,14 @@ Limites :
 | `.lobby-native-label`, `.mobile-nav` (service de ville, créature, grimoire), `.dialog-choices`, titre du fortin, image du salon, barre du haut de l’échange, écran de chargement | Selon la règle | Une autre feuille porte déjà la même règle |
 | Pied de feuille de la construction | Construction | Remplacée par une règle plus large de la même feuille |
 
+## Second passage, 23 décembre
+
+- **Dix candidates retirées.** Une règle plus forte les annulait toujours. Vérifié sur 146 écrans et 14 tailles, de 320 × 480 à 1180 × 820 : affichage et dimensions identiques avant et après.
+- **Pieds en double de « Construire » et de « Tout recruter ».** Ces feuilles ont déjà leurs actions et leur croix. `openSheet` dans `web/mobile.mjs` détache maintenant le bouton « Retour » générique et son pied, comme il le faisait pour les recrues de la semaine. Les deux règles de masquage sont supprimées.
+- **Trois règles à reprendre ont été mesurées.** La sortie du rail, les onglets du héros et les sélecteurs natifs de préparation sont cachés, mais portent encore les commandes que leur copie visible déclenche. Les retirer demande de déplacer ces commandes, écran par écran, pendant la migration React.
+
+La feuille `purchase-context.css` est figée : sa règle reste candidate. Les quatre autres règles à reprendre dépendent de `web/ui/screen.mjs`, figé lui aussi, ou d’une feuille liée à une preuve native.
+
 ## Règles restantes
 
 « Gardée » : la raison tient. « Candidate au retrait » : l’élément existe sur des écrans de la matrice et la règle ne l’y cache jamais. « À reprendre » : la règle cache un contrôle ou dépend d’un fichier figé.
@@ -43,7 +53,6 @@ Limites :
 | --- | --- | --- | --- | --- |
 | `army-panel.css` | `.army-slot-count:empty` | Jamais atteinte dans la matrice | Pastille de quantité vide, sans texte | Gardée |
 | `army-panel.css` | `#mobile-app[data-sheet=army] .army-upgrade-cell>.army-slot-name` | Jamais atteinte dans la matrice | Cale invisible qui aligne la tuile « Tout améliorer » sur les noms des troupes. Elle ne contient qu’un espace | Gardée |
-| `battle-controls.css` | `(orientation:landscape) › html.goonk-mobile #mobile-app[data-mode=battle] .battle-selection` | Élément présent sur 7 écrans, jamais caché | Le paysage affiche l’unité choisie dans le rail | Candidate au retrait |
 | `battle-dual-view.css` | `.battle-detail-description` | 7 écrans, dont battle, storage-blocked | Texte de lecteur d’écran, inscrit sur la liste d’exceptions | Gardée |
 | `battle-result.css` | `html.goonk-mobile #mobile-app[data-battle-result]>*:not(.battle-result):not(.MuiDialog-root):not([data-ui-dialog-boundary])` | 3 écrans : battle-result, battle-result-defeat, battle-result-no-losses | Le résultat remplace toute l’enveloppe. Les commandes cachées sont inertes | Gardée |
 | `boot-screen.css` | `#spinner strong` | Démarrage, hors matrice | Pourcentage en double de la barre de progression | Gardée |
@@ -55,13 +64,11 @@ Limites :
 | `commander-tree.css` | `(orientation:portrait) › #mobile-app .dialog-presentation[data-tree=true]>.dialog-copy` | Jamais atteinte dans la matrice | L’arbre des compétences remplace le texte du message | Gardée |
 | `commander-tree.css` | `(orientation:landscape) › #mobile-app .dialog-presentation[data-commander-picker=true]>.dialog-copy>p:not(.dialog-choice-description)` | 2 écrans : commander-level-skill, commander-level-tree | Le rail en paysage garde la description du choix et retire le texte d’introduction | Gardée |
 | `commander-tree.css` | `(orientation:landscape) › #mobile-app .dialog-presentation[data-tree=true]>.dialog-copy:not([hidden])` | Jamais atteinte dans la matrice | Même raison que la règle en portrait | Gardée |
-| `game-calendar.css` | `(orientation:landscape) and (max-height:600px) › #mobile-app[data-mode=map] .mobile-calendar>span:first-child` | Élément présent sur 8 écrans, jamais caché | Le mot « Semaine » cède la place au compteur quand la hauteur manque | Candidate au retrait |
 | `game-menu.css` | `#game-menu[data-page=hosted-match] .autosave-status` | Jamais atteinte dans la matrice | L’état de la sauvegarde locale ne concerne pas une partie en ligne | Gardée |
 | `game-menu.css` | `#game-menu .hosted-match-settings small:empty,#game-menu .hosted-match-settings p:empty` | Jamais atteinte dans la matrice | Paragraphes vides avant la réponse du serveur | Gardée |
 | `h3-theme.css` | `#mobile-app[data-mode=battle] .mobile-resources` | 7 écrans, dont battle, storage-blocked | Aucun achat en combat | Gardée |
 | `h3-theme.css` | `#mobile-app[data-town-layout=portrait] #mobile-overview` | Jamais atteinte dans la matrice | La vue d’ensemble en double avec le portrait de la ville. Règle signalée comme voulue | Gardée |
 | `h3-theme.css` | `.town-building-name` | Élément présent sur 2 écrans, jamais caché | Étiquette montrée au survol, au focus et en portrait | Gardée |
-| `h3-theme.css` | `(max-height:650px) and (orientation:portrait) › .creature-description` | Élément présent sur 2 écrans, jamais caché | Petits téléphones : la description passe sous l’onglet Détails | Candidate au retrait |
 | `h3-theme.css` | `#mobile-app:not([data-mode=town]) .town-portrait-buildings` | 13 écrans, dont tavern-empty, tavern-recruitment-unavailable | Liste des bâtiments propre à l’écran de ville | Gardée |
 | `hero-equipment.css` | `#mobile-app[data-mode=hero] #mobile-scene,#mobile-app[data-mode=hero] .mobile-nav,#mobile-app[data-mode=hero] .mobile-resources,#mobile-app[data-mode=hero] .mobile-calendar` | 21 écrans, dont hero-army, hero-worn | La fiche du héros affiche ses propres ressources et son calendrier | Gardée |
 | `hero-equipment.css` | `.hero-bag-tabs::-webkit-scrollbar` | Élément présent sur 21 écrans, jamais caché | Barre de défilement seulement. Le défilement reste possible | Gardée |
@@ -73,7 +80,6 @@ Limites :
 | `loading.css` | `body:has(#asset-loading) #spinner strong` | Jamais atteinte dans la matrice | Le chargement des données affiche son propre titre | Gardée |
 | `lobby-choices.css` | `#game-menu .hosted-role-toggle button span` | Jamais atteinte dans la matrice | Coche du rôle non choisi. Elle garde sa place pour que le bouton ne bouge pas | Gardée |
 | `lobby.css` | `#mobile-app:is([data-mode=lobby],[data-mode=load]) .mobile-nav` | 2 écrans : setup, load | La préparation a sa propre barre d’actions | Gardée |
-| `lobby.css` | `(orientation:landscape) and (max-height:500px) › #mobile-app .lobby-intro` | Élément présent sur 2 écrans, jamais caché | Texte d’introduction, retiré quand la hauteur manque | Candidate au retrait |
 | `mage-guild.css` | `#mobile-app[data-mode=mage-guild] .mobile-nav` | 4 écrans, dont mage-guild, mage-guild-sealed-level | La guilde a sa propre barre d’actions | Gardée |
 | `mage-guild.css` | `#mobile-app[data-mage-guild-view=mobile] #mobile-scene` | 4 écrans, dont mage-guild, mage-guild-sealed-level | Le moteur lit la taille du canvas pendant que la guilde est ouverte | Gardée |
 | `marketplace.css` | `#mobile-app[data-market-view=mobile] :is(.mobile-nav,#mobile-scene,#mobile-overview)` | 5 écrans, dont market, market-shortage | Le marché occupe tout l’écran | Gardée |
@@ -82,7 +88,6 @@ Limites :
 | `mobile-compact.css` | `#mobile-app .dialog-presentation[data-kind=source-campaign]:not([data-native-rewards=true]) .dialog-choices` | 6 écrans, dont reward, campaign-dialog-text | Zone de choix vide : les choix de campagne sont dans la barre d’actions | Gardée |
 | `mobile-compact.css` | `(orientation:landscape) › html.goonk-mobile #game-menu[data-page=home]>.game-menu-body` | Jamais atteinte dans la matrice | Le corps du menu est vide sur la page d’accueil | Gardée |
 | `mobile-followup.css` | `(orientation:landscape) › html.goonk-mobile #mobile-app[data-target-picker]>.battle-panel` | Jamais atteinte dans la matrice | Le choix de la cible remplace le panneau de combat | Gardée |
-| `mobile-followup.css` | `(orientation:landscape) › html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head h2` | Élément présent sur 3 écrans, jamais caché | Le titre est répété par le rail | Candidate au retrait |
 | `mobile-followup.css` | `html.goonk-mobile #mobile-app:is([data-mode=creature],[data-mode=fort])>.mobile-nav:empty` | 5 écrans, dont creature, creature-upgrades | Barre vide | Gardée |
 | `mobile-refinement.css` | `(orientation:portrait) › #mobile-app .dialog-presentation[data-choices="0"] .dialog-choices` | 10 écrans, dont message, reward | Zone de choix vide | Gardée |
 | `mobile-refinement.css` | `(orientation:landscape) › #mobile-app .dialog-presentation[data-choices="0"] .dialog-choices` | 10 écrans, dont message, reward | Zone de choix vide | Gardée |
@@ -95,11 +100,8 @@ Limites :
 | `mobile-tavern.css` | `#mobile-app[data-mobile-tavern] :is(.mobile-nav,#mobile-overview)` | 4 écrans, dont tavern, tavern-empty | La taverne occupe tout l’écran | Gardée |
 | `mobile-tavern.css` | `#mobile-app[data-mobile-tavern] #mobile-scene` | 4 écrans, dont tavern, tavern-empty | Le moteur lit la taille du canvas pendant que la taverne est ouverte | Gardée |
 | `mobile-upgrade.css` | `#mobile-app .mobile-nav:empty` | 115 écrans, dont home, connecting | Barre vide | Gardée |
-| `mobile-upgrade.css` | `(orientation:landscape) › #mobile-app[data-mode=creature] .creature-view-head h2` | Élément présent sur 2 écrans, jamais caché | Le titre est répété par le rail | Candidate au retrait |
 | `mobile-upgrade.css` | `(orientation:landscape) › .creature-upgrades>h3` | 1 écran : creature-upgrades | Titre répété par les boutons d’amélioration | Gardée |
-| `mobile-upgrade.css` | `(orientation:landscape) and (max-height:400px) › #mobile-app .hero-card-head p` | Élément présent sur 21 écrans, jamais caché | Sous-titre du héros, retiré quand la hauteur manque | Candidate au retrait |
 | `mobile-upgrade.css` | `(orientation:landscape) › #mobile-app:is([data-mode=hero],[data-mode=creature],[data-mode=recruit],[data-mode=spellbook],[data-mode=mage-guild],[data-mobile-tavern])>.mobile-top>:not(#game-menu-toggle):not(.mobile-brand)` | 39 écrans, dont hero-army, hero-worn | Le rail de la vue affiche ses ressources et son calendrier. Le menu du jeu reste accessible | Gardée |
-| `mobile-upgrade.css` | `(orientation:landscape) and (max-height:400px) › #mobile-app .hero-card-head .hero-face` | Élément présent sur 21 écrans, jamais caché | Portrait en double, retiré quand la hauteur manque | Candidate au retrait |
 | `mobile.css` | `#mobile-app` | Élément présent sur 146 écrans, jamais caché | L’enveloppe tactile n’existe que sous `goonk-mobile` | Gardée |
 | `mobile.css` | `.goonk-mobile #canvas` | 146 écrans, dont home, connecting | Surface du moteur, inscrite sur la liste d’exceptions | Gardée |
 | `mobile.css` | `#mobile-app[data-mode=menu] .mobile-nav,#mobile-app[data-mode=lobby] .mobile-nav` | 17 écrans, dont home, setup | Le menu et la préparation ont leurs propres actions. Barre vide | Gardée |
@@ -109,7 +111,6 @@ Limites :
 | `progression.css` | `#mobile-app:is([data-troop-equipment],[data-progression-choice])>.mobile-nav` | 3 écrans : progression-tower, progression-family, progression-banners | Garde la hauteur de la barre, pour que l’image ne bouge pas | Gardée |
 | `progression.css` | `#mobile-app[data-troop-deployment]>.mobile-nav` | Jamais atteinte dans la matrice | Même raison, pour le déploiement | Gardée |
 | `progression.css` | `#mobile-app[data-troop-actions]>.mobile-nav` | Jamais atteinte dans la matrice | Même raison, pour les actions d’une troupe | Gardée |
-| `recruitment-batch.css` | `#mobile-app:is([data-sheet=recruit-all],[data-sheet=recruitment-summary]) .mobile-sheet>footer:not(.recruit-batch-actions)` | Jamais atteinte dans la matrice | Pied de feuille générique en double des actions d’achat et de la croix. Bibliothèque d’écrans figée | À reprendre |
 | `recruitment-families.css` | `#mobile-app[data-creature-view=fort] .mobile-nav` | 3 écrans : hall, hall-locked, hall-adibou-sold-out | Le recrutement a sa propre barre d’actions | Gardée |
 | `recruitment-view.css` | `html.goonk-mobile #mobile-app[data-mode=recruit] #mobile-scene` | 2 écrans : recruit, recruit-single | Le recrutement occupe tout l’écran | Gardée |
 | `storage.css` | `[hidden]` | Page de stockage, hors matrice | Attribut standard de la page autonome de stockage | Gardée |
@@ -126,7 +127,6 @@ Limites :
 | `ui/components.css` | `[data-ui-creature-stats][data-compact=true] .ui-stat-full` | 8 écrans, dont commander, commander-tree | La forme courte du nom de la caractéristique est affichée à la place | Gardée |
 | `ui/construction-layout.css` | `#mobile-app[data-sheet=build] .building-dock-cost` | Jamais atteinte dans la matrice | Coût en double, montré selon la place disponible | Gardée |
 | `ui/construction-layout.css` | `(orientation:landscape) › #mobile-app[data-sheet=build] .building-price>small` | Jamais atteinte dans la matrice | Précision en double du prix | Gardée |
-| `ui/construction-layout.css` | `#mobile-app[data-sheet=build] .mobile-sheet>.ui-action-dock:not(.building-actions)` | Jamais atteinte dans la matrice | Pied de feuille générique en double des actions du bâtiment. Bibliothèque d’écrans figée | À reprendre |
 | `ui/construction-layout.css` | `(orientation:portrait) › #mobile-app[data-sheet=build] .building-side-info[data-dock-cost=true] .building-price` | Jamais atteinte dans la matrice | Coût déjà affiché dans la barre d’actions | Gardée |
 | `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app[data-mode=creature] .ui-creature-overview .creature-facts>h3` | Jamais atteinte dans la matrice | Aucun titre h3 n’est créé dans ce bloc. Feuille liée à une preuve native, non modifiée | À reprendre |
 | `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app[data-mode=creature]>.mobile-nav` | 2 écrans : creature, creature-upgrades | Barre vide en paysage | Gardée |
@@ -148,8 +148,6 @@ Limites :
 | `ui/reference-layout.css` | `#mobile-app[data-battle-result]>.mobile-top.mobile-top, #mobile-app[data-dialog-presentation]>.mobile-top.mobile-top, #mobile-app[data-mode=hero-exchange][data-exchange-view=mobile]>.mobile-top.mobile-top` | 25 écrans, dont commander, commander-tree | Le message, le résultat ou l’échange occupe tout l’écran | Gardée |
 | `ui/reference-layout.css` | `#mobile-app .army-slot-art::before` | Jamais atteinte dans la matrice | Reflet d’ornement | Gardée |
 | `ui/reference-layout.css` | `#mobile-app .hero-stat-label-short` | 21 écrans, dont hero-army, hero-worn | Forme courte, montrée sur les petits écrans | Gardée |
-| `ui/reference-layout.css` | `(orientation:landscape) and (max-height:420px) › #mobile-app .hero-card-head>.hero-face` | Élément présent sur 21 écrans, jamais caché | Portrait en double, retiré quand la hauteur manque | Candidate au retrait |
-| `ui/reference-layout.css` | `(orientation:landscape) and (max-height:420px) › #mobile-app .hero-card-head p` | Élément présent sur 21 écrans, jamais caché | Sous-titre, retiré quand la hauteur manque | Candidate au retrait |
 | `ui/reference-layout.css` | `(orientation:landscape) and (max-height:420px) › #mobile-app .hero-primary .hero-stat-label-full` | 21 écrans, dont hero-army, hero-worn | La forme courte est affichée à la place | Gardée |
 | `ui/reference-layout.css` | `(orientation:landscape) and (max-height:420px) › #mobile-app .hero-equipment-page[data-inventory=army]>.hero-artifact-detail` | Jamais atteinte dans la matrice | Aucun objet à décrire dans l’onglet de l’armée | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app[data-mode=creature]>.mobile-nav` | 2 écrans : creature, creature-upgrades | Barre vide : la fiche porte ses actions | Gardée |

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { concealments } from './dom-concealment.mjs'
+import { concealments, possibleValues } from './dom-concealment.mjs'
 
 const found = (css) =>
   concealments(css, 'web/panel.css').map(({ declaration }) => declaration)
@@ -86,4 +86,38 @@ it('describes where the concealment sits and ignores vendor prefixes and case', 
       line: 4,
     },
   ])
+})
+
+it.each([
+  ['opacity: var(--fade)', '--fade: 0'],
+  ['opacity: var(--fade, 0)', '--fade: 1'],
+  ['opacity: var(--fade)', '--fade: var(--level); --level: 0'],
+  ['filter: blur(2px) opacity(var(--fade))', '--fade: 0%'],
+  ['clip-path: inset(var(--top) 0 var(--bottom))', '--top: 40%; --bottom: 60%'],
+  ['left: var(--away)', '--away: 0; --away: -100vw'],
+])('reports %s when %s', (declaration, variables) => {
+  expect(found(`.app { ${variables} } .panel { ${declaration}; }`)).toEqual([
+    declaration,
+  ])
+})
+
+it.each([
+  ['opacity: var(--fade)', '--fade: 0.4'],
+  ['opacity: var(--fade, 1)', '--other: 0'],
+  ['opacity: var(--fade)', '--fade: var(--fade)'],
+  ['left: var(--away)', '--away: -8px'],
+])('accepts %s when %s', (declaration, variables) => {
+  const css = `.app { ${variables} } .panel { ${declaration} }`
+  expect(concealments(css, 'web/panel.css')).toEqual([])
+})
+
+it('tries every known value of each variable and its fallback', () => {
+  const variables = new Map([
+    ['--row', new Set(['1px', '2px'])],
+    ['--column', new Set(['3px'])],
+  ])
+  expect(
+    possibleValues('var(--row) var(--column, var(--row))', variables),
+  ).toEqual(['1px 3px', '1px 1px', '1px 2px', '2px 3px', '2px 1px', '2px 2px'])
+  expect(possibleValues('var(--row', variables)).toEqual(['var(--row'])
 })

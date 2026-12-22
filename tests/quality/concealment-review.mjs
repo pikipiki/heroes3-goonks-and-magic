@@ -1,7 +1,11 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { concealments } from './dom-concealment.mjs'
+import { collectVariables, concealments } from './dom-concealment.mjs'
+import {
+  collectScriptVariables,
+  scriptConcealments,
+} from './script-concealment.mjs'
 
 export const exceptionsPath = 'tests/quality/concealment-exceptions.json'
 
@@ -36,9 +40,33 @@ export function reviewConcealments(findings, exceptions, previous) {
   return problems
 }
 
-function readPreviousExceptions(git, base) {
-  if (!git(['ls-tree', '--name-only', base, '--', exceptionsPath])) return null
-  return JSON.parse(git(['show', `${base}:${exceptionsPath}`]))
+const scriptScanner = 'tests/quality/script-concealment.mjs'
+
+function readPreviousExceptions(git, base, exceptions) {
+  const existed = (path) => git(['ls-tree', '--name-only', base, '--', path])
+  if (!existed(exceptionsPath)) return null
+  const previous = JSON.parse(git(['show', `${base}:${exceptionsPath}`]))
+  return existed(scriptScanner)
+    ? previous
+    : [...previous, ...exceptions.filter(({ file }) => !file.endsWith('.css'))]
+}
+
+const sourcePatterns = ['css', '[cm]js', 'js', 'jsx', '[cm]ts', 'ts', 'tsx']
+  .flatMap((extension) => [`src/**/*.${extension}`, `web/**/*.${extension}`])
+  .map((pattern) => `:(glob)${pattern}`)
+
+function inspectSources(sources) {
+  const variables = new Map()
+  for (const { file, text } of sources)
+    if (file.endsWith('.css')) collectVariables(text, variables)
+    else collectScriptVariables(text, file, variables)
+  return sources.flatMap(({ file, text }) =>
+    (file.endsWith('.css') ? concealments : scriptConcealments)(
+      text,
+      file,
+      variables,
+    ),
+  )
 }
 
 export function inspectConcealments(root, requestedBase = '') {
@@ -48,18 +76,13 @@ export function inspectConcealments(root, requestedBase = '') {
   const git = (args) =>
     execFileSync('git', args, { cwd: root, encoding: 'utf8' })
   const read = (file) => readFileSync(join(root, file), 'utf8')
-  const files = git([
-    'ls-files',
-    '-z',
-    '--',
-    ':(glob)src/**/*.css',
-    ':(glob)web/**/*.css',
-  ])
+  const files = git(['ls-files', '-z', '--', ...sourcePatterns])
     .split('\0')
     .filter(Boolean)
+  const exceptions = JSON.parse(read(exceptionsPath))
   return reviewConcealments(
-    files.flatMap((file) => concealments(read(file), file)),
-    JSON.parse(read(exceptionsPath)),
-    readPreviousExceptions(git, base),
+    inspectSources(files.map((file) => ({ file, text: read(file) }))),
+    exceptions,
+    readPreviousExceptions(git, base, exceptions),
   )
 }

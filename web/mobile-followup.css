@@ -223,7 +223,6 @@ html.goonk-mobile #mobile-app .mobile-calendar{border:0;border-top:1px solid #b5
 }
 @container goonk-viewport (orientation:landscape){
  html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:4px}
- html.goonk-mobile #mobile-app[data-creature-view=fort] .creature-view-head h2{display:none}
 }
 #mobile-app .siege-target-icon{display:grid;place-items:center;width:44px;height:44px;border:2px ridge #d9ac65;background:#4d1b12;color:#ff8b78;font-size:var(--ui-type-quantity)}
 .online-cheats-option{display:flex;align-items:center;gap:.65rem;padding:.65rem;border-top:1px solid #b99b5c;color:#ffe5a2}.online-cheats-option input{flex:0 0 auto;width:1.35rem;height:1.35rem;accent-color:#a67b29}
