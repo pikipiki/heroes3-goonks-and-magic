@@ -273,6 +273,11 @@ it('blocks a stale spell target and accepts a new legal target from the picker',
   expect(battlePanel()).toBeUndefined()
   expect(panel.isConnected).toBe(false)
   expect(confirm().disabled).toBe(false)
+  expect(confirm().textContent).toContain('+ Spell · Ally')
+  localeSession.language = 'fr'
+  sendState({ ...battle, round: 2 }, environment)
+  expect(player.findButton(/^Lancer.*Archer.*\+ Sort · Allié/u)).not.toBeNull()
+  localeSession.language = 'en'
 
   sendState(
     {

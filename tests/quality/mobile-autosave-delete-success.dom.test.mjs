@@ -1,7 +1,9 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
 import { requestMaterialConfirmation } from '../../web/ui/material-components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { closeGame } from './mobile-game-fixtures.mjs'
+import { gameShell, playerControls } from './mobile-user-fixtures.mjs'
 
 vi.mock(
   import('../../web/ui/material-components.mjs'),
@@ -13,13 +15,7 @@ vi.mock(
 
 let environment
 
-afterEach(() => {
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('deletes only the selected automatic save before reopening the save picker', async () => {
   vi.useFakeTimers()
@@ -50,8 +46,9 @@ it('deletes only the selected automatic save before reopening the save picker', 
     },
     environment,
   )
-  const removeSave = document.querySelector('[data-delete-solo-autosave]')
-  removeSave.click()
+  const { user } = playerControls(gameShell())
+  const removeSave = screen.getByRole('button', { name: /Delete|Supprimer/u })
+  await user.click(removeSave)
   expect(requestMaterialConfirmation).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({ confirmLabel: 'Delete' }),
   )

@@ -3,9 +3,10 @@ import { requestMaterialConfirmation } from '../../web/ui/material-components.mj
 import {
   emptyStack,
   heroExchangeState,
-  mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { signalQueuedClick } from './browser-signal-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
 vi.mock(
   import('../../web/ui/material-components.mjs'),
@@ -15,16 +16,16 @@ vi.mock(
   }),
 )
 
-function startConfirmation(openPrompt) {
+async function startConfirmation(openPrompt) {
   const confirmation = Promise.withResolvers()
   vi.mocked(requestMaterialConfirmation)
     .mockClear()
     .mockReturnValueOnce(confirmation.promise)
-  openPrompt()
-  return confirmation
+  await openPrompt()
+  return { confirmation }
 }
 
-async function confirmPrompt(confirmation, label) {
+async function confirmPrompt({ confirmation }, label) {
   expect(requestMaterialConfirmation).toHaveBeenCalledExactlyOnceWith(
     expect.objectContaining({ confirmLabel: label }),
   )
@@ -32,7 +33,7 @@ async function confirmPrompt(confirmation, label) {
   await confirmation.promise
 }
 
-it('clears stale selections, shrinks split quantities and toggles slot deselection', () => {
+it('clears stale selections, shrinks split quantities and toggles slot deselection', async () => {
   const state = heroExchangeState({
     troopsOnly: true,
     heroes: [
@@ -52,39 +53,39 @@ it('clears stale selections, shrinks split quantities and toggles slot deselecti
       },
     ],
   })
-  const { exchange, select, click, slot } = mountExchange(state, 'fr')
+  const { button, press, pick, act, quantity, selection, exchange } =
+    playExchange(state, 'fr')
 
-  slot(0, 0).click()
-  slot(1, 0).click()
-  slot(1, 0).click()
-  expect(select('[data-exchange-confirm]')).toBeNull()
-  slot(0, 0).click()
-  expect(select('[data-exchange-actions]')).toBeNull()
+  await pick(0, 0)
+  await pick(1, 0)
+  await pick(1, 0)
+  expect(button('confirm')).toBeNull()
+  await pick(0, 0)
+  expect(button('actions')).toBeNull()
 
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  select('.exchange-actions-menu [data-exchange-split]').click()
-  click('[data-exchange-reset]')
-  expect(select('[data-exchange-quantity]')).toBeNull()
-  click('[data-exchange-reset]')
-  expect(select('[data-exchange-actions]')).toBeNull()
+  await pick(0, 0)
+  await act('split')
+  await press('reset')
+  expect(quantity()).toBeNull()
+  await press('reset')
+  expect(button('actions')).toBeNull()
 
-  slot(0, 0).click()
-  slot(1, 0).click()
+  await pick(0, 0)
+  await pick(1, 0)
   const shrunk = structuredClone(state)
   shrunk.heroExchange.heroes[0].army.slots[0] = pikemen(3)
   exchange.update(shrunk)
-  expect(select('[data-exchange-confirm]').textContent).toContain('Confirmer')
+  expect(button('confirm').textContent).toContain('Confirmer')
 
   const locked = structuredClone(shrunk)
   locked.turn = false
   exchange.update(locked)
-  expect(select('[data-exchange-confirm]')).toBeNull()
+  expect(button('confirm')).toBeNull()
 
   const removed = structuredClone(locked)
   removed.heroExchange.heroes[0].army.slots[0] = emptyStack()
   exchange.update(removed)
-  expect(select('.exchange-summary h3')).toBeNull()
+  expect(selection()).toBeNull()
 })
 
 it.each([
@@ -100,34 +101,35 @@ it.each([
     keepOne: 'Each hero must keep at least one creature.',
     swap: 'Both units will swap places.',
   },
-])('protects the last creature but permits a swap in $language', (scenario) => {
-  const state = heroExchangeState({ troopsOnly: scenario.troopsOnly })
-  state.heroExchange.heroes[0].army.slots = [pikemen(1)]
-  state.heroExchange.heroes[1].army.slots = [pikemen(2), emptyStack()]
-  const { exchange, command, select, click, slot } = mountExchange(
-    state,
-    scenario.language,
-  )
-  if (!scenario.troopsOnly) click('[data-exchange-tab="troops"]')
+])(
+  'protects the last creature but permits a swap in $language',
+  async (scenario) => {
+    const state = heroExchangeState({ troopsOnly: scenario.troopsOnly })
+    state.heroExchange.heroes[0].army.slots = [pikemen(1)]
+    state.heroExchange.heroes[1].army.slots = [pikemen(2), emptyStack()]
+    const { slot, press, pick, openTab, command, exchange, panel } =
+      playExchange(state, scenario.language)
+    if (!scenario.troopsOnly) await openTab('troops')
 
-  slot(0, 0).click()
-  expect(slot(1, 0).disabled).toBe(true)
-  expect(select('.exchange-summary').textContent).toContain(scenario.keepOne)
-  expect(command).not.toHaveBeenCalled()
+    await pick(0, 0)
+    expect(slot(1, 0).disabled).toBe(true)
+    expect(panel.textContent).toContain(scenario.keepOne)
+    expect(command).not.toHaveBeenCalled()
 
-  const offeredSwap = structuredClone(state)
-  offeredSwap.heroExchange.heroes[1].army.slots[0] = {
-    id: 2,
-    name: 'Archer',
-    count: 2,
-  }
-  exchange.update(offeredSwap)
-  expect(slot(1, 0).disabled).toBe(false)
-  slot(1, 0).click()
-  expect(select('.exchange-summary').textContent).toContain(scenario.swap)
-  click('[data-exchange-confirm]')
-  expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
-})
+    const offeredSwap = structuredClone(state)
+    offeredSwap.heroExchange.heroes[1].army.slots[0] = {
+      id: 2,
+      name: 'Archer',
+      count: 2,
+    }
+    exchange.update(offeredSwap)
+    expect(slot(1, 0).disabled).toBe(false)
+    await pick(1, 0)
+    expect(panel.textContent).toContain(scenario.swap)
+    await press('confirm')
+    expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 1, 1)
+  },
+)
 
 function joiningArmies() {
   return heroExchangeState({
@@ -156,20 +158,20 @@ function joiningArmies() {
 }
 
 it('re-enables Skip after a confirmed close receives no response', async () => {
-  const { command, select, click } = mountExchange(joiningArmies(), 'en')
-  const confirmation = startConfirmation(() => click('[data-exchange-skip]'))
+  const { button, press, command } = playExchange(joiningArmies(), 'en')
+  const confirmation = await startConfirmation(() => press('skip'))
   await confirmPrompt(confirmation, 'Transfer nothing')
   expect(command).toHaveBeenCalledWith(1)
   vi.advanceTimersByTime(4000)
-  expect(select('[data-exchange-skip]').disabled).toBe(false)
+  expect(button('skip').disabled).toBe(false)
 })
 
 it.each(['changed offer', 'reopened exchange', 'paused exchange'])(
   'requires fresh confirmation to skip troops after a %s',
   async (change) => {
     const state = joiningArmies()
-    const { exchange, command, select, click } = mountExchange(state, 'en')
-    const previous = startConfirmation(() => click('[data-exchange-skip]'))
+    const { button, press, command, exchange } = playExchange(state, 'en')
+    const previous = await startConfirmation(() => press('skip'))
 
     const next = structuredClone(state)
     if (change === 'changed offer') {
@@ -184,46 +186,41 @@ it.each(['changed offer', 'reopened exchange', 'paused exchange'])(
     await confirmPrompt(previous, 'Transfer nothing')
     expect(command).not.toHaveBeenCalled()
     exchange.update(next)
-    expect(select('[data-exchange-skip]').disabled).toBe(false)
+    expect(button('skip').disabled).toBe(false)
 
-    const current = startConfirmation(() => click('[data-exchange-skip]'))
+    const current = await startConfirmation(() => press('skip'))
     await confirmPrompt(current, 'Transfer nothing')
     expect(command).toHaveBeenCalledExactlyOnceWith(1)
   },
 )
 
 it('reports when dismissal receives no response', async () => {
-  const { command, select, click, slot } = mountExchange(joiningArmies(), 'en')
-  slot(1, 0).click()
-  click('[data-exchange-actions]')
-  const confirmation = startConfirmation(() =>
-    select('.exchange-actions-menu [data-exchange-dismiss]').click(),
-  )
+  const { pick, act, command, panel } = playExchange(joiningArmies(), 'en')
+  await pick(1, 0)
+  const confirmation = await startConfirmation(() => act('dismiss'))
   await confirmPrompt(confirmation, 'Dismiss')
   expect(command).toHaveBeenCalledWith(113, 24, 0, pikemen(3).id, 3)
   vi.advanceTimersByTime(8000)
-  expect(select('.exchange-summary').textContent).toContain(
-    'Dismissal not confirmed. Retry.',
-  )
+  expect(panel.textContent).toContain('Dismissal not confirmed. Retry.')
 })
 
-it('re-enables the final confirmation after troops join and the close times out', () => {
+it('re-enables the final confirmation after troops join and the close times out', async () => {
   const state = joiningArmies()
-  const { exchange, select, click, slot } = mountExchange(state, 'en')
-  slot(0, 0).click()
-  slot(1, 0).click()
-  click('[data-exchange-confirm]')
+  const { button, press, pick, exchange } = playExchange(state, 'en')
+  await pick(0, 0)
+  await pick(1, 0)
+  await press('confirm')
   const afterMerge = structuredClone(state)
   afterMerge.heroExchange.heroes[0].army.slots[0] = emptyStack()
   afterMerge.heroExchange.heroes[1].army.slots[0] = pikemen(8)
   exchange.update(afterMerge)
-  click('[data-exchange-commit-joined]')
-  expect(select('[data-exchange-commit-joined]').disabled).toBe(true)
+  await press('joined')
+  expect(button('joined').disabled).toBe(true)
   vi.advanceTimersByTime(4000)
-  expect(select('[data-exchange-commit-joined]').disabled).toBe(false)
+  expect(button('joined').disabled).toBe(false)
 })
 
-it('handles hold during campaignPending, classicOnly switching, stale advice and canvas painting', () => {
+it('handles hold during campaignPending, classicOnly switching, stale advice and canvas painting', async () => {
   const state = heroExchangeState({
     troopsOnly: true,
     heroes: [
@@ -258,7 +255,7 @@ it('handles hold during campaignPending, classicOnly switching, stale advice and
       },
     ],
   })
-  const { exchange, panel, select } = mountExchange(state, 'en')
+  const { button, press, selection, exchange } = playExchange(state, 'en')
 
   const drawImage = vi.fn()
   const origGetContext = HTMLCanvasElement.prototype.getContext
@@ -271,14 +268,15 @@ it('handles hold during campaignPending, classicOnly switching, stale advice and
   expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
   expect(exchange.paint(sourceCanvas)).toBe(true)
   exchange.update(state)
-  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(button('close').disabled).toBe(false)
 
-  select('[data-exchange-advice="0:0"]').click()
+  await press('advice')
+  const preselect = button('preselect')
   const staleState = structuredClone(state)
   staleState.turn = false
   exchange.update(staleState)
-  panel.querySelector('dialog.exchange-advice-dialog .primary')?.click()
-  expect(select('.exchange-summary h3')).toBeNull()
+  signalQueuedClick(preselect)
+  expect(selection()).toBeNull()
 
   const classicOnlyState = structuredClone(state)
   classicOnlyState.heroExchange.classicOnly = true

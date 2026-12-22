@@ -1,5 +1,11 @@
+import { screen, userEvent } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import {
+  armySlots,
+  quantity,
+  setupArmyEquipment,
+  splitToggle,
+} from './hero-equipment-army-fixtures.mjs'
 
 it.each([
   {
@@ -14,8 +20,8 @@ it.each([
   },
 ])(
   'preserves splitting on return and clears it when a $record snapshot changes heroes',
-  ({ firstHero, otherHero }) => {
-    const { panel, equipment, command } = setupArmyEquipment('en')
+  async ({ firstHero, otherHero }) => {
+    const { equipment, command } = setupArmyEquipment('en')
     const firstArmy = {
       id: 21,
       name: firstHero.name,
@@ -28,33 +34,32 @@ it.each([
     }
     const armies = [firstArmy, otherArmy]
     const hero = { mode: 'hero', turn: true, heroWindow: firstHero, armies }
-    const slot = (number) => panel.querySelector(`[data-army-slot="${number}"]`)
-    const split = () => panel.querySelector('#hero-army-split')
-    const amount = () => panel.querySelector('#hero-army-split-num')
+    const amounts = () => screen.queryAllByRole('spinbutton')
+    const press = (control) => userEvent.click(control)
 
     equipment.update(hero)
-    panel.querySelector('[data-hero-tab="army"]').click()
-    slot(0).click()
-    split().click()
-    expect(amount().value).toBe('4')
+    await press(screen.getByRole('button', { name: /^Army/u }))
+    await press(armySlots()[0])
+    await press(splitToggle())
+    expect(quantity().value).toBe('4')
 
     equipment.update({ mode: 'creature', turn: true, armies })
     equipment.update(hero)
-    expect(split().checked).toBe(true)
-    expect(amount().value).toBe('4')
+    expect(splitToggle().checked).toBe(true)
+    expect(quantity().value).toBe('4')
 
     equipment.update({ ...hero, heroWindow: otherHero })
-    expect(slot(0).ariaLabel).toBe('Griffin × 12')
-    expect(slot(0).ariaPressed).toBe('false')
-    expect(split().checked).toBe(false)
-    expect(amount()).toBeNull()
-    slot(1).click()
+    expect(armySlots()[0].ariaLabel).toBe('Griffin × 12')
+    expect(armySlots()[0].ariaPressed).toBe('false')
+    expect(splitToggle().checked).toBe(false)
+    expect(amounts()).toEqual([])
+    await press(armySlots()[1])
     expect(command).not.toHaveBeenCalled()
 
-    slot(0).click()
-    split().click()
-    expect(amount().value).toBe('6')
-    slot(1).click()
+    await press(armySlots()[0])
+    await press(splitToggle())
+    expect(quantity().value).toBe('6')
+    await press(armySlots()[1])
     expect(command).toHaveBeenCalledExactlyOnceWith(11, 24, 0, 24, 1, 6)
   },
 )

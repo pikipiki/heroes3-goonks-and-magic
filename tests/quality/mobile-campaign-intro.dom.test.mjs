@@ -1,30 +1,22 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import {
-  installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('gives the campaign introduction the native video frame before restoring the adventure map', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
-  const scene = root.querySelector('#mobile-scene')
+  const { env, root, scene, player } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
   const overview = () => screen.queryByLabelText(/de la carte|map overview/iu)
   const scenePaint = scene.getContext('2d').drawImage
   const engine = environment.runtime._vcmiMobileCommand
@@ -39,13 +31,12 @@ it('gives the campaign introduction the native video frame before restoring the 
     { mode: 'campaign-intro', rect: { x: 120, y: 80, w: 360, h: 240 } },
     environment,
   )
-  const intro = root.querySelector('.campaign-setup')
-  const video = intro.querySelector('.campaign-video')
+  const introduction = () => screen.queryByLabelText('Campaign introduction')
+  const video = introduction()
   setElementSize(video, 300, 240)
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
 
-  expect(intro.hidden).toBe(false)
   expect(overview()).toBeNull()
   expect(scenePaint).not.toHaveBeenCalled()
   expect(video.getContext('2d').drawImage).toHaveBeenLastCalledWith(
@@ -61,13 +52,13 @@ it('gives the campaign introduction the native video frame before restoring the 
   )
 
   engine.mockClear()
-  intro.querySelector('[data-campaign-continue]').click()
+  await player.press(/^Continue/u)
   expect(engine).toHaveBeenCalledExactlyOnceWith(68, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
   vi.advanceTimersByTime(450)
   environment.runFrame(960)
-  expect(intro.isConnected).toBe(false)
-  expect(root.querySelector('.campaign-setup')).toBeNull()
+  expect(video.isConnected).toBe(false)
+  expect(introduction()).toBeNull()
   expect(overview()).toBeTruthy()
   expect(scenePaint).toHaveBeenCalled()
 })

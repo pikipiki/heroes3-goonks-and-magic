@@ -6,8 +6,8 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 
 ## Reprise
 
-- Fait : groupes 1 à 4 ci-dessous.
-- En cours : les sept tests `hero-exchange-*` de la liste, puis `mobile-battle-spell-effects`.
+- Fait : groupes 1 à 7 ci-dessous.
+- En cours : fin de la liste, hors les fichiers laissés tels quels.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -103,12 +103,85 @@ Couverture : aucune perte sur les 333 modules mesurés, tests propres de `battle
 
 Les signaux du moteur (`goonk-state`) passent par `announceGameState` dans `native-contract-signals.mjs`.
 
+## Groupe 5
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `hero-exchange-advice` | 10 | Les conseils se demandent, se lisent et se ferment par les boutons du dialogue nommé. |
+| `hero-exchange-commands` | 4 | Objets et troupes choisis dans l’échange, quantités saisies au clavier. Chaque commande envoyée au moteur reste comparée. |
+| `hero-exchange-command-guards` | 2 | Sélection, onglets et menu manipulés en joueur. Les clics tardifs restent envoyés à des contrôles déjà retirés. |
+| `hero-exchange-joining-receipt` | 2 | Confirmation annulée par son bouton « Cancel » ; le dialogue est ensuite vérifié absent. |
+| `hero-exchange-closed-content` | 1 | Le menu des actions s’ouvre en joueur ; le panneau fermé est vérifié entièrement vide. |
+| `hero-exchange-held-receipt` | 1 | Transfert et fermeture demandés par les boutons nommés ; tous les contrôles sont vérifiés inactifs pendant l’attente. |
+| `hero-exchange-lifecycle` | 1 | Sélection, partage et renvoi par les boutons et le menu. Le conseil périmé reçoit un clic tardif. |
+
+Défauts volontaires : 9 sur 12 détectés, au moins un par fichier. Survivent : la remise à zéro du conseil lors d’une fermeture périmée, et deux mutations du verrouillage pendant l’attente d’un reçu.
+
+L’auxiliaire `hero-exchange-player-fixtures.mjs` ouvre l’échange et nomme ses contrôles.
+
+## Groupe 6
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `mobile-battle-spell-effects` | 9 | Titres, santé et statistiques lus par leur rôle et leur infobulle. |
+| `creature-presentation-paint` | 7 | L’aperçu animé est désigné par son nom. |
+| `mobile-portrait-assets` | 7 | Onglets et portrait désignés par leur nom. |
+| `src-ui-kit-and-fitted` | 7 | Les valeurs reçues par `onChange` sont maintenant vérifiées. Avant, seul l’appel l’était. |
+| `mobile-adibou-royal-nest` | 6 | Le bouton d’aide, puis le bâtiment requis, sont désignés par leur nom. |
+| `mobile-campaign-intro` | 6 | La vidéo est désignée par son nom et quittée par « Continue ». |
+| `mobile-visibility-recovery` | 6 | Les signaux du navigateur passent par les auxiliaires communs. |
+| `ui-layout-adapters` | 6 | La position de défilement est vérifiée après chaque geste. Avant, le test ne vérifiait pas l’effet. |
+| `mobile-battle-result-receipt` | 5 | Le résultat est lu par son titre et confirmé par son bouton. |
+| `hero-equipment-army-owner` | 4 | Troupes, case de séparation et quantité désignées par leur rôle. |
+| `mobile-battle-overview-reentry` | 4 | Le toucher de la vue d’ensemble passe par `userEvent.pointer`. |
+
+Défauts volontaires : 13 sur 13 détectés, au moins un par fichier.
+
+## Groupe 7
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `mobile-battle-autocombat-timeout` | 3 | Bouton et message lus par leur texte. |
+| `mobile-desktop-boundary` | 3 | La page entière est comparée avant et après le chargement. |
+| `mobile-online-controls` | 3 | Chaque commande en ligne est désignée par son libellé. |
+| `mobile-spellbook-reuse` | 3 | Sort choisi et relancé par son bouton. |
+| `portraits-and-previews` | 3 | Les aperçus du moteur passent par `announceMapPreview`. |
+| `ui-battle-losses` | 2 | Les signaux de préférence passent par les auxiliaires communs. |
+| `ui-kingdom-chrome` | 3 | Les éléments de la fixture sont gardés en référence au lieu d’être recherchés. |
+| `mobile-optional-art-preload` | 4 | Titre et nouvelle aventure désignés par leur nom. |
+| `mobile-viewport-compatibility` | 4 | Changement de vue par le bouton nommé. |
+| `ui-widgets` | 4 | Le bouton désactivé est maintenant vérifié sans effet. La section du héros se choisit dans la liste. |
+| `mobile-battle-vertical-plane` | 4 | Gestes par `userEvent.pointer`. L’annulation du premier doigt est ajoutée. |
+| `mobile-battle-ground-spell` | 2 | Refus lu par son texte. |
+| `mobile-battle-tactics-occupation` | 2 | Placement par le bouton nommé. |
+| `mobile-battle-row-confirmation` | 1 | Ouverture et fermeture par les auxiliaires communs. La préférence de double toucher reste fixée au départ. |
+| `mobile-bootstrap-bridge` | 2 | Écran et scène désignés par les auxiliaires communs. |
+| `ui-modal-boundary-paths` | 2 | Échap et le fond passent par les auxiliaires communs. |
+| `mobile-autosave-delete-success` | 1 | Suppression par le bouton nommé. |
+| `town-machine-fleets` | 1 | Achat et état lus par leur rôle. |
+| `wog-options-classic` | 3 | Chaque réglage est retrouvé par sa légende, et son numéro d’option est vérifié. |
+
+Défauts volontaires : 24 sur 32 détectés, au moins un par fichier. Les huit survivants :
+
+- `ui-modal-boundary-paths`, trois : fond, parent masqué et bouton de fermeture absent. La réécriture garde les vérifications de l’original.
+- `mobile-viewport-compatibility`, deux : écoute du redimensionnement et densité d’écran de la vue verticale.
+- `ui-battle-losses`, `mobile-battle-vertical-plane` et `mobile-battle-row-confirmation`, un chacun : la mutation visait une ligne que le test n’emprunte pas. D’autres mutations y sont détectées.
+
+Dans `mobile-battle-vertical-plane`, un stylet se pose en même temps que le doigt. En combat, `web/battle-controls.mjs` arrête un second doigt, que le navigateur annonce comme non principal. Un stylet reste principal et atteint la scène, comme dans l’ancien test.
+
+## Couverture de la suite entière
+
+Comparaison des 241 fichiers DOM avec la base `1ca38085` : aucune perte sur 333 modules, 996 tests réussis.
+
+Un premier passage montrait deux branches de `web/mobile.mjs` perdues, que les comparaisons par groupe n’avaient pas vues. L’une venait du groupe 2 : `mobile-spell-targeting` ne lisait plus le repère « + Sort · Allié » en français. Il le vérifie maintenant dans les deux langues. L’autre venait de `mobile-battle-vertical-plane`, corrigé comme indiqué au groupe 7.
+
 ## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
 
 1. **Réglages, vitesse des héros.** Le menu ne doit pas changer la valeur affichée pendant que le joueur a la liste sous le focus. La garde compare le focus à l’ancien champ natif, masqué par MUI. Reproduire : régler 150, placer le focus sur la liste, recevoir un état à 50. L’affichage passe de « Normale » à « Très rapide ». Source : `web/game-menu.mjs`, `document.activeElement!==speed`.
 2. **Préparation de campagne.** Après le choix d’un scénario, le focus du clavier retombe sur la page au lieu de rester sur la liste. La même confusion entre champ natif et liste MUI l’explique. Source : `web/campaign-setup.mjs`, `selectFocused`.
+3. **Combat sans créature active.** Le bouton de la fiche, inactif, s’annonce « Voir la fiche de » sans nom. Source : `web/mobile.mjs`, commande `battle-inspect-current`.
 
-Les deux tests gardent la vérification sur le champ natif, sans s’adapter au défaut.
+Les deux premiers tests gardent la vérification sur le champ natif, sans s’adapter au défaut.
 
 Le dictionnaire `web/i18n-dictionary.json` n’est pas chargé dans les tests mobiles. Des libellés français y restent donc visibles en anglais, comme « Changer la vue du combat ». Le jeu les traduit : ce n’est pas un défaut.
 

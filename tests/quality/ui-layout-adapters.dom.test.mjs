@@ -1,8 +1,11 @@
+import { userEvent } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { useCreatureOverview } from '../../web/ui/creature-overview.mjs'
 import { createNativeViewport } from '../../web/ui/native-viewport.mjs'
 import { createScrollAnchor } from '../../web/ui/scroll-anchor.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement, signalKey } from './browser-signal-fixtures.mjs'
+import { signalTouchMove } from './native-contract-signals.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -107,7 +110,7 @@ it('mounts, re-mounts and restores native viewport nodes cleanly', () => {
   expect(nullViewport.element).toBeUndefined()
 })
 
-it('captures, restores and cancels scroll anchors on pointer, touch, wheel and keyboard input', () => {
+it('captures, restores and cancels scroll anchors on pointer, touch, wheel and keyboard input', async () => {
   const frames = []
   vi.stubGlobal('requestAnimationFrame', (callback) => {
     frames.push(callback)
@@ -148,36 +151,47 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
   while (frames.length) frames.shift()()
   expect(scroller.scrollTop).toBe(120)
 
-  radio.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
-  )
-  radio.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
-  )
-  anchor.restore()
-  const down = new Event('pointerdown', { bubbles: true })
-  down.clientX = 10
-  down.clientY = 10
-  root.dispatchEvent(down)
-  const smallMove = new Event('pointermove', { bubbles: true })
-  smallMove.clientX = 12
-  smallMove.clientY = 12
-  root.dispatchEvent(smallMove)
-  const bigTouch = new Event('touchmove', { bubbles: true })
-  bigTouch.touches = [{ clientX: 50, clientY: 50 }]
-  root.dispatchEvent(bigTouch)
-  while (frames.length) frames.shift()()
+  const drift = (position) => {
+    scroller.scrollTop = position
+    anchor.restore()
+    return scroller.scrollTop
+  }
+  const settle = () => {
+    while (frames.length) frames.shift()()
+    return scroller.scrollTop
+  }
+  signalKey(radio, 'ArrowDown')
+  scroller.scrollTop = 0
+  signalKey(radio, 'Enter')
+  expect(drift(0)).toBe(120)
+  const user = userEvent.setup()
+  const hand = (keys, coords) =>
+    user.pointer({
+      keys,
+      target: root,
+      coords: { clientX: coords, clientY: coords },
+    })
+  await hand('[TouchA>]', 10)
+  await user.pointer({
+    pointerName: 'TouchA',
+    target: root,
+    coords: { clientX: 12, clientY: 12 },
+  })
+  expect(drift(0)).toBe(120)
+  signalTouchMove(root, [{ clientX: 50, clientY: 50 }])
+  expect(drift(40)).toBe(40)
+  expect(settle()).toBe(40)
 
   anchor.begin()
-  root.dispatchEvent(new Event('wheel', { bubbles: true }))
-  anchor.restore()
+  signalElement(root, 'wheel')
+  expect(drift(60)).toBe(60)
 
   anchor.begin()
   Object.defineProperty(scroller, 'scrollHeight', {
     configurable: true,
     value: 600,
   })
-  anchor.restore()
+  expect(drift(10)).toBe(10)
   root.remove()
   while (frames.length) frames.shift()()
 })

@@ -1,29 +1,22 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('casts a ground spell only at an empty hex authorized by the engine', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const { env, root } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
   const allowed = { hex: 56, x: 256, y: 238, spellTarget: true }
   const denied = { hex: 58, x: 344, y: 238, spellTarget: false }
   const waitingForIndex = { x: 432, y: 322, spellTarget: true }
@@ -50,9 +43,9 @@ it('casts a ground spell only at an empty hex authorized by the engine', async (
   expect(pointer).not.toHaveBeenCalled()
 
   tapBattleCell(environment, surface, denied)
-  expect(root.querySelector('.toast-mobile').textContent).toBe(
-    'This spell cannot target that unit or hex.',
-  )
+  expect(
+    screen.getByText('This spell cannot target that unit or hex.'),
+  ).not.toBeNull()
   expect(command).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
