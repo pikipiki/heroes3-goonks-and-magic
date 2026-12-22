@@ -42,6 +42,16 @@ Le lint `goonk/no-fixed-test-wait` bloque les nouvelles pauses arbitraires dans 
 
 Appliquer les configurations officielles ESLint Testing Library React et Playwright, et les règles complémentaires `goonk/no-browser-test-bypass`, `goonk/no-dom-test-bypass`, `goonk/no-unawaited-browser-action`. Toute migration de tests remplace les interactions internes par des actions publiques et des assertions observables. Les tests de contrat technique sont séparés ; la référence historique est strictement décroissante. Voir le [relais dédié](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md).
 
+## Exception temporaire du 22 décembre 2026
+
+Accordée par Franky pour employer un surplus de tokens, **du 22 décembre au soir au 23 décembre à 6 h**. Ensuite, la règle normale reprend : aucune conversion avant la validation de G0 à G5.
+
+- **Permis :** convertir en TypeScript les modules simples (calculs, modèles, contrats) sans accès au DOM, sur des branches non publiées `quality/agent-ts-*-20261222`.
+- **Interdit :** publier ces conversions, convertir un écran, changer un comportement, déclarer P02 ouverte.
+- **Méthode :** la source `src/browser/*.mts` génère le `.mjs` déjà servi, comme dans l’essai `pilot/typescript-on-release-20261222`. Chaque module exige types stricts, tests, couverture à 100 % et preuve d’équivalence avec le fichier d’origine.
+- **Après G0 à G5 :** rejouer chaque lot sur la révision commune, refaire ses preuves, puis publier par petits lots. Un module dont l’original a changé entre-temps est à reconvertir.
+- **Reprise par Codex, Claude ou Antigravity :** lire le guide et les registres `TS-*-modules-2026-12-22.md` sur ces branches, puis cette section. Une branche sans registre est à considérer comme non vérifiée.
+
 ## Relais avant épuisement des tokens
 
 Appliquer le [protocole écrit](docs/typescript-migration/handover.md) à **10 %, 5 % et 3 % du budget restant** : premier relais complet, actualisation avec gel des modifications, puis sauvegarde finale et restitution. Il doit couvrir tous les changements réalisés et tout le reste à faire. Sans compteur fiable, écrire des checkpoints préventifs fréquents et noter cette limite ; ne jamais attendre une coupure ni inventer un pourcentage. Cette règle vaut pour chaque LLM et client, y compris Antigravity.
