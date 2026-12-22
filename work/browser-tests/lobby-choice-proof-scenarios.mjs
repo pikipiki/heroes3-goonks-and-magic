@@ -155,7 +155,6 @@ async function optionsScenarios(page, label, bridge, capture) {
   bridge.acknowledge({ incomePercent: [85, 70] }, options)
   await expect(radio(income, '85 %')).toBeChecked()
   await expect(radio(otherIncome, '70 %')).toBeChecked()
-  const gameOptions = await capture()
 
   const generator = button(page, label.generator)
   await expect(generator).toHaveAttribute('aria-expanded', 'false')
@@ -173,9 +172,13 @@ async function optionsScenarios(page, label, bridge, capture) {
   await expect(medium).toBeChecked()
   await expect(underground).toBeChecked()
   expect(bridge.commands).toHaveLength(1)
+  const generate = button(page, label.generate)
+  await generate.hover()
+  await page.mouse.wheel(0, page.viewportSize().height)
+  await expect(generate).toBeInViewport()
   const mapOptions = await capture()
 
-  await button(page, label.generate).click()
+  await generate.click()
   await expectCommand(bridge, 2, 0)
   await expect(start).toBeDisabled()
   await expect(page.getByText(label.pending, { exact: true })).toBeVisible()
@@ -195,9 +198,8 @@ async function optionsScenarios(page, label, bridge, capture) {
     { mode: 'map', day: 1, heroId: 7, heroName: 'Sylvia', turn: true },
   )
   await expect(button(page, label.end)).toBeEnabled()
-  const mapStarted = await capture()
   expect(bridge.commands).toHaveLength(5)
-  return { gameOptions, mapOptions, mapStarted }
+  return { mapOptions }
 }
 
 export function playCase(kind, page, locale, bridge, capture) {
