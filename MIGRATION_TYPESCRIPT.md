@@ -19,10 +19,10 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Version en ligne : `1a642c8d` (G4, menu de choix de cible, vue de combat après rotation), [publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51115441800). |
+| Mise à jour | 22 décembre 2026. Version en ligne avant ce commit : `57737624` (titre, aide et outils de scène), [publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51145489742). Ce commit publie les écrans corrigés et la version récente de WebKit, [qualification verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51152594347). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs et six parcours d’interface sont réparés, dont deux par délégation. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Publier le lot de scène `qualify/g4-release-20261222` dès qu’il est vert. Suivre ensuite la qualification de `qualify/webkit-and-screens-20261222` : version récente de WebKit, matrice qui attend chaque bouton, écrans corrigés du recrutement, des fermetures, de l’armée du héros et du « Bâtisseur ». Les deux parcours de vues de combat sont réécrits et leurs exceptions de lint retirées. Ensuite, valider G0 à G5 sur une révision commune, selon le [relevé des preuves](docs/typescript-migration/lots/G0-G5-preuves-2026-12-22.md). Les portes restent ouvertes jusque-là. La qualification raccourcie est prête à intégrer sur `quality/agent-ci-20261222` ; mesures, contre-épreuve et limites dans la [fiche CI](docs/typescript-migration/lots/CI-qualification-2026-12-22.md). |
+| Prochaine action | Vérifier la publication de ce commit : la première (51166641664) comparait des captures de deux versions de WebKit et a dépassé son délai. Relire puis réunir les branches des agents : `quality/agent-ci-20261222` (qualification plus courte), `quality/agent-g2-20261222` (rejeu de G2), `quality/agent-g4-20261222` (cycle de vie, salon en ligne, masquages), `quality/agent-journeys-20261222`, `quality/agent-dom-a-20261222`, `quality/agent-parcours-a-20261222`. Qualifier l’ensemble, le publier, puis rejouer G2, G3 et G4 et valider G0 à G5 sur cette révision commune, selon le [relevé des preuves](docs/typescript-migration/lots/G0-G5-preuves-2026-12-22.md). Les portes restent ouvertes jusque-là. La qualification raccourcie et Pages partagent leurs outils ; mesures, contre-épreuve et limites dans la [fiche CI](docs/typescript-migration/lots/CI-qualification-2026-12-22.md). |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
@@ -41,6 +41,16 @@ Le lint `goonk/no-fixed-test-wait` bloque les nouvelles pauses arbitraires dans 
 ## Tests utilisateur et contournements
 
 Appliquer les configurations officielles ESLint Testing Library React et Playwright, et les règles complémentaires `goonk/no-browser-test-bypass`, `goonk/no-dom-test-bypass`, `goonk/no-unawaited-browser-action`. Toute migration de tests remplace les interactions internes par des actions publiques et des assertions observables. Les tests de contrat technique sont séparés ; la référence historique est strictement décroissante. Voir le [relais dédié](docs/typescript-migration/lots/SESSION-2026-12-20-tests-utilisateur.md).
+
+## Exception temporaire du 22 décembre 2026
+
+Accordée par Franky pour employer un surplus de tokens, **du 22 décembre au soir au 23 décembre à 6 h**. Ensuite, la règle normale reprend : aucune conversion avant la validation de G0 à G5.
+
+- **Permis :** convertir en TypeScript les modules simples (calculs, modèles, contrats) sans accès au DOM, sur des branches non publiées `quality/agent-ts-*-20261222`.
+- **Interdit :** publier ces conversions, convertir un écran, changer un comportement, déclarer P02 ouverte.
+- **Méthode :** la source `src/browser/*.mts` génère le `.mjs` déjà servi, comme dans l’essai `pilot/typescript-on-release-20261222`. Chaque module exige types stricts, tests, couverture à 100 % et preuve d’équivalence avec le fichier d’origine.
+- **Après G0 à G5 :** rejouer chaque lot sur la révision commune, refaire ses preuves, puis publier par petits lots. Un module dont l’original a changé entre-temps est à reconvertir.
+- **Reprise par Codex, Claude ou Antigravity :** lire le [guide de conversion](docs/typescript-migration/guide-conversion-module.md), puis les registres `TS-*-modules-2026-12-22.md` sur ces branches. Une branche sans registre est à considérer comme non vérifiée. Le lot B (16 modules, `cf0e703d`) a passé une relecture indépendante sans différence de comportement.
 
 ## Relais avant épuisement des tokens
 

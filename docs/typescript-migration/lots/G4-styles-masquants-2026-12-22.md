@@ -169,6 +169,28 @@ Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit 
 
 La première qualification (51139436023) s’est arrêtée au lint : la référence gardait des exceptions que les deux tests réécrits n’utilisent plus. Elles sont retirées. Le message « suppressions left » fait échouer le lint et ne doit pas être ignoré.
 
+## Publication du lot de scène, 22 décembre, 20 h 15
+
+Le run [51125601738](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51125601738) est entièrement vert sur `f2fb946a` : 32 contrôles, 333 modules mesurés. Pages lit maintenant son rapport de couverture. Aucun changement visuel n’est déclaré.
+
+## « Fiche » et bouton principal, 22 décembre, 20 h 45
+
+La qualification 51140190005 échoue sur la gestion des troupes à 568 × 280 : « Fiche » recouvrait « Gérer la troupe » en paysage. Quand un autre bouton est visible dans la barre, « Fiche » passe maintenant dans la troisième colonne. Contrôle sur serveur Linux : 192 captures des suites `troop-management`, `troop-equipment`, `henchman` et armée du héros, en français et en anglais, sans défaut. `battle-director-e2e.mjs` lisait trois textes une seule fois et échouait sous WebKit Linux. Il attend maintenant le texte exact et passe cinq fois de suite dans les deux moteurs.
+
+La correction est dans le commit qui suit la réunion avec `main`. Une nouvelle qualification repart de cette base.
+
+Trois attentes fixes et leurs lectures directes disparaissent aussi de la référence ESLint.
+
+Le guide commun de conversion TypeScript est ajouté au point d’entrée. Il vient du lot B, 16 modules convertis sur une branche non publiée et encore à relire.
+
+Le guide précise maintenant l’installation, les dossiers de travail et la règle sur `NaN`, après relecture indépendante du lot B.
+
+## Publication des écrans corrigés, 22 décembre, 21 h 50
+
+La qualification 51152594347 est verte sur `5638d716` : 32 contrôles, dont la gestion des troupes et les écrans de combat sur tablette avec la version récente de WebKit. Les preuves de couverture de `pages.yml` pointent vers cette exécution. Les commits suivants ne changent que la documentation. Reste à vérifier la publication, puis à réunir les branches des agents.
+
+La première publication (51166641664) a dépassé le délai de 10 minutes sur les compagnons. Pages réutilisait les captures faites avec l’ancien WebKit, jugeait tout différent et recapturait chaque écran deux fois. La référence est maintenant recapturée quand la version de Playwright change. Les délais maximaux des comparaisons augmentent, car ce cas demande deux captures au lieu d’une.
+
 ## Qualification raccourcie, 22 décembre
 
 `gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite et les paquets des navigateurs sont partagés. Un vrai écart de couleur fait toujours échouer la comparaison. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md).

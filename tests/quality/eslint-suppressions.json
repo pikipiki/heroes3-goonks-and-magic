@@ -5497,13 +5497,13 @@
       "count": 6
     },
     "goonk/no-fixed-test-wait": {
-      "count": 5
+      "count": 2
     },
     "id-length": {
       "count": 8
     },
     "playwright/no-raw-locators": {
-      "count": 10
+      "count": 7
     },
     "playwright/no-wait-for-selector": {
       "count": 1
