@@ -1,0 +1,29 @@
+name: Reconcile the verified Pages revision 00c9a2e7 without replay
+on:
+  push:
+    branches: [quality/g2-pages-00c9-archive-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        group: [gameplay, town-campaign, troop-management, hosted, packaged-game]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Authenticate published archives and link comparison and assertion records
+        run: python3 tools/migration-harness/reconcile-g2-pages-00c9.py '${{ matrix.group }}' "$RUNNER_TEMP/observations"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g2-pages-${{ matrix.group }}-archive
+          path: ${{ runner.temp }}/observations/catalogue-observations.json
+          if-no-files-found: error
