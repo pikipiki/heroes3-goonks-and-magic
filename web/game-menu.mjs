@@ -23,9 +23,14 @@ function createMenuChrome({title,content,status,hostedTitle,getState}){
   footer.className='game-menu-return';
   footer.dataset.uiSourceDock='true';
   let navigationMarkup='',saveButton,saving=window.goonkAutosaveStatus?.phase==='saving';
+  function focusTitle(){
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+    title.addEventListener('blur',()=>title.removeAttribute('tabindex'),{once:true});
+  }
   function removeChrome(section){
     if(!section.isConnected)return;
-    if(section.contains(document.activeElement))title.focus({preventScroll:true});
+    if(section.contains(document.activeElement))focusTitle();
     disposeMaterialRoot(section);
     section.remove();
   }
@@ -56,7 +61,7 @@ function createMenuChrome({title,content,status,hostedTitle,getState}){
       const focused=navigation.contains(document.activeElement);
       if(!navigation.isConnected)content.before(navigation);
       renderMarkup(navigation,markup,{stable:true});
-      if(focused&&!navigation.contains(document.activeElement))title.focus({preventScroll:true});
+      if(focused&&!navigation.contains(document.activeElement))focusTitle();
       navigationMarkup=markup;
       saveButton=navigation.querySelector('[data-menu=save]');
     }
@@ -73,14 +78,8 @@ function createMenuChrome({title,content,status,hostedTitle,getState}){
       renderNavigation(page==='home');
       renderReturn(page!=='home'&&page!=='new-game'&&page!=='cheats');
     },
-    clear(){
-      renderNavigation(false);
-      renderReturn(false);
-    },
-    setSaving(pending){
-      saving=pending;
-      updateSaveButton();
-    },
+    clear(){renderNavigation(false);renderReturn(false);},
+    setSaving(pending){saving=pending;updateSaveButton();},
   };
 }
 function mountGameMenu(){
@@ -92,7 +91,7 @@ function mountGameMenu(){
   const toggle=createUIElement('button');toggle.id='game-menu-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Menu du jeu');
   const brand=document.querySelector('#mobile-app .mobile-brand');if(brand)brand.replaceWith(toggle);else document.body.append(toggle);
   const dialog=document.createElement('dialog');dialog.id='game-menu';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','game-menu-title');
-  renderMarkup(dialog,'<header><h2 id="game-menu-title" tabindex="-1">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><div class="game-menu-body"></div><p class="game-menu-status" role="status"></p>');
+  renderMarkup(dialog,'<header><h2 id="game-menu-title">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><div class="game-menu-body"></div><p class="game-menu-status" role="status"></p>');
   (document.querySelector('#mobile-viewport')||document.body).append(dialog);
   const onlineTurn=document.createElement('p');
   onlineTurn.className='desktop-online-turn';onlineTurn.setAttribute('role','status');
@@ -253,8 +252,7 @@ function mountGameMenu(){
       tab=tab==='storage-help'?'storage':'home';
       delete content.dataset.view;
       render();
-      const returnAction=previousTab==='storage-help'?'storage-help':previousTab;
-      dialog.querySelector('[data-menu="'+returnAction+'"]')?.focus({preventScroll:true});
+      dialog.querySelector('[data-menu="'+previousTab+'"]')?.focus({preventScroll:true});
       return;
     }
     if(action==='storage-help'){tab='storage-help';render();return;}

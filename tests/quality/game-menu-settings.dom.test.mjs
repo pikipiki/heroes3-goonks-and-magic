@@ -44,7 +44,7 @@ it('preserves application preferences and translates the save action when langua
   expect(dialog.querySelector('[data-language]').value).toBe('fr')
   changeControl(dialog, 'data-language', 'en')
   expect(menu.action('save')).toBeNull()
-  dialog.querySelector('footer [data-menu="back"]').click()
+  menu.action('back').click()
   expect(menu.action('save').textContent).toBe('Save')
 })
 

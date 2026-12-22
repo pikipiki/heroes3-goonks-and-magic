@@ -2,7 +2,7 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
 const label = {
   toggle: /^(Game menu|Menu du jeu)$/,
-  home: 'Heroes Goonk',
+  home: /^(Heroes Goonk|Héros Goonk)$/,
   settings: /^(Settings|Réglages)$/,
   cheats: /^(Cheat codes|Codes de triche)$/,
   storage: /^(Game storage|Stockage du jeu)$/,

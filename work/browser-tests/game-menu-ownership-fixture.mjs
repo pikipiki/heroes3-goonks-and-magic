@@ -28,7 +28,9 @@ function fixture(locale, state) {
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
     <script>
       window.goonkHostedAlerts = { endpoint:'/relay', poolEndpoint:'http://localhost/relay', publicKey:'AA' }
-      window.Module = { _vcmiMobileEnable(){}, _vcmiMobileCommand(){} }
+      const declineAutosave = (action, id) => action === 34 && queueMicrotask(() =>
+        dispatchEvent(new CustomEvent('goonk-autosave-accepted', {detail:{id, accepted:false}})))
+      window.Module = { _vcmiMobileEnable(){}, _vcmiMobileCommand:declineAutosave }
       addEventListener('goonk-mobile-mounted', () => {
         queueMicrotask(() => dispatchEvent(new CustomEvent('goonk-state', {detail:${JSON.stringify(state)}})))
       }, {once:true})

@@ -4583,11 +4583,8 @@
     }
   },
   "web/game-menu.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 5
-    },
     "id-length": {
-      "count": 9
+      "count": 7
     },
     "max-lines-per-function": {
       "count": 1
