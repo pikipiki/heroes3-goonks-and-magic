@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import {
   chromium,
   expect,
+  webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { launchForCapture } from './stable-capture.mjs'
@@ -12,9 +13,23 @@ import { setup } from './lobby-choice-proof-fixture.mjs'
 import { playCase } from './lobby-choice-proof-scenarios.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
-const viewports = [{ width: 390, height: 844 }]
-const visualCounts = { options: 1 }
-const contractsCounts = { options: 1 }
+const portrait = [
+  { width: 390, height: 844 },
+  { width: 820, height: 1180 },
+]
+const viewports = [
+  ...portrait,
+  { width: 716, height: 279 },
+  { width: 1180, height: 820 },
+]
+const visualCounts = {
+  choices: 80,
+  options: 48,
+}
+const contractsCounts = {
+  choices: 16,
+  options: 16,
+}
 const kind = process.env.MOBILE_CASE
 assert(Object.hasOwn(visualCounts, kind))
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
@@ -91,10 +106,10 @@ async function record(key, before, after) {
 
 const visuals = []
 const interactions = []
-for (const [engine, driver] of Object.entries({ chromium })) {
+for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
   try {
-    for (const locale of ['fr']) {
+    for (const locale of ['fr', 'en']) {
       for (const viewport of viewports) {
         const key = { kind, engine, locale, viewport }
         const before = await sample(browser, reference, kind, locale, viewport)

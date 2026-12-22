@@ -11,3 +11,12 @@ Quatre profils Chromium sont verts en local. Le workflow vérifie les 160 combin
 Une matrice de 31 témoins rejoue les 70 variantes à rattacher, les châteaux hébergés et les choix de carte sur la révision publiée. Elle refuse tout écart de sources entre la branche et cette révision. Les anciens réglages qui limitaient certains témoins à un sous-ensemble ne sont pas repris.
 
 Le rejeu 50995515133 a été remplacé avant ses résultats, pour corriger un nombre attendu resté lié à un ancien réglage.
+
+## Premier rejeu complet
+
+Les cinq assertions d’identité sont vertes sur les 160 combinaisons (run 50995124670). Dans le run 50995578355, 28 témoins sur 31 sont verts sans pixel d’écart. Le témoin de téléchargement initial ne couvre que WebKit.
+
+- Le menu et les filtres de scénario diffèrent alors que les sources des deux côtés sont identiques. Ce sont des écarts de capture. Le menu est capturé en fin de défilement et les filtres après deux images égales. Les seuils ne changent pas.
+- Le témoin du salon avait été réduit à une combinaison. Il retrouve ses 128 comparaisons. Le vert obtenu sur une seule combinaison ne compte pas.
+
+Un second lancement ne rejoue que ces quatre témoins.

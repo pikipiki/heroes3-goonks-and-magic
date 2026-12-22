@@ -147,6 +147,22 @@ function describeCaptures({ initial, filtered, empty, restored }) {
   ]
 }
 
+async function stableCapture(page) {
+  let retained
+  await expect
+    .poll(async () => {
+      const image = await page.screenshot({
+        animations: 'disabled',
+        caret: 'hide',
+      })
+      if (retained?.equals(image)) return true
+      retained = image
+      return false
+    })
+    .toBe(true)
+  return retained
+}
+
 async function sample(page, source, locale, names) {
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
@@ -169,8 +185,7 @@ async function sample(page, source, locale, names) {
   })
   const desert = dialog.getByRole('button', { name: new RegExp(names.desert) })
   const island = dialog.getByRole('button', { name: new RegExp(names.island) })
-  const capture = () =>
-    page.screenshot({ animations: 'disabled', caret: 'hide' })
+  const capture = () => stableCapture(page)
 
   await expect(status).toHaveText(names.both)
   await expect(filters).toHaveAttribute('aria-expanded', 'false')

@@ -102,7 +102,7 @@ export async function exerciseMenu(page, boundary, capture, { menuState }) {
     )
     return { muted: await captureAtAudioEnd(page, capture) }
   }
-  const muted = menuState ? null : await capture()
+  const muted = menuState ? null : await captureAtAudioEnd(page, capture)
   await sound.tap()
   await expect(sound).toHaveAttribute('aria-checked', 'true')
   await expect(sound).toBeEnabled()
@@ -112,7 +112,7 @@ export async function exerciseMenu(page, boundary, capture, { menuState }) {
   assert.deepEqual(toggles, [1, 0])
   if (menuState === 'unmuted')
     return { unmuted: await captureAtAudioEnd(page, capture) }
-  const audible = await capture()
+  const audible = await captureAtAudioEnd(page, capture)
   await button(page, /^(Fermer(?: le menu)?|Close(?: menu)?)$/).tap()
   const menuToggle = button(page, /^(Menu du jeu|Game menu)$/)
   await menuToggle.tap()

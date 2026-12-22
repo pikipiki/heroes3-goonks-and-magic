@@ -155,6 +155,7 @@ async function optionsScenarios(page, label, bridge, capture) {
   bridge.acknowledge({ incomePercent: [85, 70] }, options)
   await expect(radio(income, '85 %')).toBeChecked()
   await expect(radio(otherIncome, '70 %')).toBeChecked()
+  const gameOptions = await capture()
 
   const generator = button(page, label.generator)
   await expect(generator).toHaveAttribute('aria-expanded', 'false')
@@ -198,8 +199,9 @@ async function optionsScenarios(page, label, bridge, capture) {
     { mode: 'map', day: 1, heroId: 7, heroName: 'Sylvia', turn: true },
   )
   await expect(button(page, label.end)).toBeEnabled()
+  const mapStarted = await capture()
   expect(bridge.commands).toHaveLength(5)
-  return { mapOptions }
+  return { gameOptions, mapOptions, mapStarted }
 }
 
 export function playCase(kind, page, locale, bridge, capture) {
