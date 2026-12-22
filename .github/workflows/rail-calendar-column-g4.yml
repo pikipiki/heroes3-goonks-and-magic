@@ -1,0 +1,46 @@
+name: Compare the screens skipped after the campaign score regression
+on:
+  push:
+    branches: [quality/g4-rail-calendar-column-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [campaigns, campaign-dialogs, campaign-media, mage-guild, progression, mithril-prices, tavern, construction]
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Compare with the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
+          test -n "$reference_sha"
+          echo "Reference $reference_sha"
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          reference_dir="$RUNNER_TEMP/reference"
+          mkdir "$reference_dir"
+          git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/comparison" "${{ matrix.kind }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: comparison-${{ matrix.kind }}
+          path: ${{ runner.temp }}/comparison

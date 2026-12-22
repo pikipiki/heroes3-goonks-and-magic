@@ -7,3 +7,5 @@ Le retrait du bouton de fermeture inactif a remplacé `:has(>[data-ui-rail-close
 Le correctif ajoute `:not([hidden])` au sélecteur et retrouve la spécificité d’origine. Aucun changement visuel n’est attendu sur ces écrans. Les comparaisons que l’échec avait empêchées dans la même suite sont exécutées sur la branche de qualification avant le nouveau push.
 
 La vue stratégique reste retenue. Son retrait hors combat laisse 37 tests Vitest en échec, car leurs fixtures cherchent le canvas stratégique avant le montage. Ces fixtures sont à corriger avant sa promotion.
+
+La branche de qualification compare huit familles d’écrans au dernier déploiement réussi.
