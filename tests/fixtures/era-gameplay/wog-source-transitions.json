@@ -1223,5 +1223,11 @@
     "previous": [
       "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f"
     ]
+  },
+  "work/browser-tests/setup-accordions-e2e.mjs": {
+    "current": "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
+    "previous": [
+      "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
+    ]
   }
 }
