@@ -95,8 +95,27 @@ Avec la version finale et le vrai lanceur de la matrice : 60 captures identiques
 
 [Run 51177184493](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51177184493), job `altered-packages` : 231 paquets reçus, sept octets de `fonts-freefont-ttf` changés sans toucher à sa taille. La restauration garde 230 paquets et supprime celui-là, l’installation le retélécharge (5,6 Mo sur 222) et le paquet installé est conforme.
 
+## Essai complet de Pages sans déploiement
+
+[Run 51177184493](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51177184493), sur `d7fe38cc`, comparé à la publication [51169647291](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51169647291) de `main` (`1ca38085`). Les deux recapturent la référence, car Playwright a changé.
+
+| Suite | Résultat | Essai | `main` |
+| --- | --- | --- | --- |
+| `quality` | vert, 1 923 tests Vitest | 9,0 min | 9,5 min |
+| `troop-management` | vert | 35,2 min | 45,9 min |
+| `hosted` | vert | 40,0 min | 43,7 min |
+| `gameplay` | vert, mêmes 149 écarts déclarés que `main` | 62,2 min | 60,0 min |
+| `town-campaign` | vert | 62,6 min | 55,0 min |
+| `packaged-game` | rouge, mêmes trois échecs que `main` | 49,1 min | 73,2 min |
+
+- Les trois échecs de `packaged-game` existent sur `main` sans ce lot : « tavern army details » dans les deux moteurs (le bouton « Plus » de l’armée est introuvable) et « town army transfer » dans WebKit. Ils bloquent la publication et restent à corriger.
+- Paquets : les cinq suites visuelles ont restauré 231 paquets conformes, avec 0 octet à retélécharger.
+- Captures : 41 reprises pour survol, toutes réussies au deuxième essai.
+- Écrans copiés, job `reused-reference` sur `tavern` : sans `GOONK_VISUAL_IMPACT=0`, 96 écrans copiés sur 96 sont signalés. Avec le script livré, la référence est réutilisée, 96 écrans sont capturés et aucun n’est signalé.
+- Durées : dans `packaged-game`, le jeu livré prend 21,1 min, dont aucun contrôle ne dépasse 1,6 min. C’est l’étape à découper d’abord une fois la référence réutilisée.
+
 ## Reprise
 
-- Fait : le code ci-dessus. Le workflow d’essai est retiré de la branche ; il reste lisible au commit `d7fe38cc`.
-- En cours : le run 51177184493, copie de `pages.yml` sans déploiement, puis le job `reused-reference` qui vérifie le refus des écrans copiés.
-- Prochaine commande : `gh run view 51177184493`. Noter ici le résultat de chaque suite.
+- Fait : les deux missions et les trois points de la relecture. Workflow d’essai retiré, lisible au commit `d7fe38cc`.
+- Reste : relire et intégrer la branche, corriger les trois contrôles du jeu livré, refaire les preuves de couverture épinglées sur la révision intégrée.
+- Prochaine commande : `git log origin/main..quality/agent-ci-20261222`.
