@@ -1,11 +1,47 @@
 name: Replay the dedicated screen witnesses on the published revision
 on:
   workflow_dispatch:
+    inputs:
+      witnesses:
+        description: Witness names separated by spaces, every witness when empty
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      witnesses:
+        type: string
+        default: ''
+      reference:
+        description: published compares with the deployed revision, candidate replays the witness on this revision only
+        type: string
+        default: published
 permissions:
   actions: read
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      witnesses: ${{ steps.select.outputs.witnesses }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          WITNESSES: ${{ inputs.witnesses }}
+        run: |
+          set -euo pipefail
+          jq -ce --arg names "$WITNESSES" '
+            ($names | split(" ") | map(select(. != ""))) as $wanted
+            | ([.witnesses[].name]) as $known
+            | if ($wanted - $known) != [] then error("Unknown witness: \($wanted - $known)") else . end
+            | [.witnesses[] | select($wanted == [] or IN(.name; $wanted[])) | {name, script, scope: (.scope // ""), argument: (.argument // "")}]
+          ' docs/typescript-migration/g2-proofs.json > "$RUNNER_TEMP/witnesses.json"
+          printf 'witnesses=%s\n' "$(cat "$RUNNER_TEMP/witnesses.json")" >> "$GITHUB_OUTPUT"
   replay:
+    needs: plan
     name: Replay ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -13,223 +49,7 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        include:
-          - {
-              name: campaign-bonus,
-              script: qualify-campaign-bonus,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: tavern-candidate,
-              script: qualify-tavern-candidate,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: town-recruitment,
-              script: qualify-town-recruitment,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: sprite-outline,
-              script: qualify-sprite-outline,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: single-loss,
-              script: qualify-battle-single-loss,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: multiplayer,
-              script: mobile-variant-compare,
-              scope: 'multiplayer',
-              argument: '',
-            }
-          - {
-              name: strategic-battle,
-              script: mobile-variant-compare,
-              scope: 'strategic-battle',
-              argument: '',
-            }
-          - {
-              name: recruit-all,
-              script: mobile-variant-compare,
-              scope: 'recruit-all',
-              argument: '',
-            }
-          - {
-              name: spell-cancel,
-              script: spell-cancel-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: lists,
-              script: remaining-g2-compare,
-              scope: '',
-              argument: 'lists',
-            }
-          - {
-              name: menu,
-              script: remaining-g2-compare,
-              scope: '',
-              argument: 'menu',
-            }
-          - {
-              name: storage-route,
-              script: qualify-storage-navigation,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: storage-states,
-              script: storage-state-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: lobby-choices,
-              script: lobby-choice-proof-compare,
-              scope: 'choices',
-              argument: '',
-            }
-          - {
-              name: lobby-options,
-              script: lobby-choice-proof-compare,
-              scope: 'options',
-              argument: '',
-            }
-          - {
-              name: artifact-transfer,
-              script: artifact-transfer-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: rankings-two,
-              script: qualify-city-scenes,
-              scope: '',
-              argument: 'rankings-two',
-            }
-          - {
-              name: mage-open-shelves,
-              script: qualify-city-scenes,
-              scope: '',
-              argument: 'mage-open-shelves',
-            }
-          - {
-              name: calendar-rollover,
-              script: qualify-city-scenes,
-              scope: '',
-              argument: 'calendar-rollover',
-            }
-          - {
-              name: guild-population,
-              script: qualify-guild-population,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: town-transfer,
-              script: qualify-town-transfer,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: commander-states,
-              script: qualify-commander-states,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: spell-confirmation,
-              script: battle-action-proof-compare,
-              scope: 'spell-confirmation',
-              argument: '',
-            }
-          - {
-              name: action-view,
-              script: battle-action-proof-compare,
-              scope: 'action-view',
-              argument: '',
-            }
-          - {
-              name: town-portrait,
-              script: town-portrait-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: recruitment-states,
-              script: recruitment-states-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: weekly-roster,
-              script: weekly-roster-state-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: initial-download,
-              script: initial-download-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: resource-amounts,
-              script: native-resource-amounts-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: wog-options,
-              script: wog-options-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: scenario-filters,
-              script: scenario-filter-state-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: code-copy,
-              script: hosted-code-copy-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: campaign-replies,
-              script: campaign-replies-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: cave-demolition,
-              script: qualify-cave-demolition,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: cave-states,
-              script: cave-builder-states-compare,
-              scope: '',
-              argument: '',
-            }
-          - {
-              name: hosted-castles,
-              script: hosted-castles-proof-compare,
-              scope: '',
-              argument: '',
-            }
+        include: ${{ fromJSON(needs.plan.outputs.witnesses) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -242,33 +62,63 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
-      - name: Compare with the published revision
+      - name: Build the game package for the native witness
+        if: matrix.script == 'qualify-henchman-banner'
+        run: |
+          set -euo pipefail
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node scripts/prepare-web.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - name: Compare with the reference revision
         env:
           GH_TOKEN: ${{ github.token }}
           MOBILE_CASE: ${{ matrix.scope }}
           SCRIPT: ${{ matrix.script }}
           ARGUMENT: ${{ matrix.argument }}
+          REFERENCE: ${{ inputs.reference || 'published' }}
+          PORT: '8797'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8797
+          ISOLATION_HEADERS: '0'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/proof"
-          reference="$RUNNER_TEMP/reference"
-          mkdir "$proof" "$reference"
-          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
+          mkdir "$proof"
+          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha,attempt --jq '.[0]' > "$proof/reference.json"
           revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
           git fetch origin "$revision" --no-tags --depth=1
-          git diff --exit-code "$revision" HEAD -- src web scripts/build-ui.mjs package.json pnpm-lock.yaml
-          git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
-          (
-            cd "$reference"
-            pnpm install --frozen-lockfile --ignore-scripts
-            node scripts/build-ui.mjs
-          )
+          if test "$REFERENCE" = candidate; then
+            reference="$GITHUB_WORKSPACE"
+          else
+            reference="$RUNNER_TEMP/reference"
+            mkdir "$reference"
+            git diff --exit-code "$revision" HEAD -- src web scripts/build-ui.mjs package.json pnpm-lock.yaml
+            git archive "$revision" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web mod/tum-era/content/translation mod/goonk/Content/Sprites2x/goonk/{structure,outline}-fort.png mod/goonk/Content/Sprites2x/goonk/structure-tavern.png work/vcmi-wasm/lib/html5/{index.html,dosvcmi.png,opfs-worker.js} | tar -xf - -C "$reference"
+            (
+              cd "$reference"
+              pnpm install --frozen-lockfile --ignore-scripts
+              node scripts/build-ui.mjs
+            )
+          fi
           printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
+          printf '%s\n' "$REFERENCE" > "$proof/reference-mode.txt"
           arguments=("$GITHUB_WORKSPACE" "$reference" "$proof")
           if test "$SCRIPT" = qualify-cave-demolition; then
             trap 'rm -f "$proof/native-input.json"' EXIT
             python3 work/browser-tests/attest-cave-demolition.py "$proof" "$GITHUB_REPOSITORY"
             arguments+=("$proof/native-input.json")
+          elif test "$SCRIPT" = qualify-hosting-mobile; then
+            entry="$RUNNER_TEMP/hosting-entry"
+            bash work/browser-tests/fetch-hosting-entry.sh "$entry" "$proof"
+            arguments=("$entry" "$proof")
+          elif test "$SCRIPT" = qualify-henchman-banner; then
+            export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+            export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
+            node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+            curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/engine-build.json"
+            cmp "$proof/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
           elif test -n "$ARGUMENT"; then
             arguments+=("$ARGUMENT")
           fi
@@ -279,3 +129,20 @@ jobs:
           name: replay-${{ matrix.name }}
           path: ${{ runner.temp }}/proof
           if-no-files-found: error
+  coverage:
+    name: List the variants without a current proof
+    needs: replay
+    if: ${{ !cancelled() && (inputs.reference || 'published') == 'published' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node tests/quality/g2-coverage.mjs --run "$GITHUB_RUN_ID"
