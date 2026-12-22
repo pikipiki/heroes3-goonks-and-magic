@@ -134,6 +134,9 @@
  #mobile-app .ui-modal-rail-chrome{display:none}
  @container goonk-viewport (orientation:landscape){
   #mobile-app .ui-modal-rail-chrome:not([hidden]){position:absolute;inset:0 0 auto auto;z-index:40;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:4px;width:var(--control-rail,244px);height:56px;min-height:56px;padding:4px;box-sizing:border-box;background:var(--ui-surface,#2b1d11);border-bottom:1px solid var(--ui-outline)}
+  #mobile-app .creature-presentation:has(>.hall-layout)>.ui-modal-rail-chrome:not([hidden]):has(>[data-ui-rail-close]:not([hidden])):has(>.ui-purchase-resources>[role=listitem]:nth-child(3)) {
+   min-width: 256px;
+  }
   #mobile-app .ui-modal-rail-chrome>button{width:48px;height:48px;min-width:48px;min-height:48px;padding:0;margin:0}
   #mobile-app .ui-modal-rail-chrome>.ui-purchase-resources{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:12px;align-content:center;gap:0 2px}
   #mobile-app .ui-modal-rail-chrome>.ui-purchase-resources .mobile-resource{font:var(--ui-font-resource)}

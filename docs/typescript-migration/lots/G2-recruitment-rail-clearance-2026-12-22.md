@@ -1,0 +1,5 @@
+# Dégagement des ressources du rail de recrutement
+
+Le rail paysager du hall dispose d’au moins 256 px quand une croix active et trois colonnes de ressources sont présentes. Le bord droit du rail et les cibles de 48 px gardent leur position et leurs dimensions. Le correctif n’agit ni sur la fermeture du hall, ni sur le cycle de vie du proxy. Le test exige 3 px entre la dernière quantité et le bord gauche de la croix, ainsi que l’absence de chevauchement entre les trois valeurs d’une même ligne. Le rail reste aligné sur l’intérieur du panneau, séparé du bord extérieur par sa bordure de 1 px.
+
+Le scénario comparatif utilise le hall réel et un état de ressources injecté à la frontière native sur Chromium et WebKit. Il compare les formats 716×279 et 844×390 et vérifie aussi le portrait 390×844, en français et en anglais. La dernière version publiée fournit la référence. Les régions hors rail restent bloquantes dans la comparaison dédiée. [Dépassement initial sur la publication](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50937991768) · [Dimensions intérieures](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50940931036)
