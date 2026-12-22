@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Town sprite outline raster contract</title>
+<canvas role="img" aria-label="Full tavern sprite outline" width="160" height="128"></canvas>
+<canvas role="img" aria-label="Cropped tavern sprite outline" width="160" height="128"></canvas>
+<p role="status">Measuring sprite outlines</p>
+<script type="module">
+  import { paintBuildingOutline } from '/image-outline.mjs';
+
+  function measure(base, rendered, width, height) {
+    const offsets = [[-3, 0], [3, 0], [0, -3], [0, 3], [-2, -2], [2, -2], [-2, 2], [2, 2]];
+    const totals = { outline: 0, red: 0, outside: 0, changedOpaque: 0, opaque: 0 };
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        const channel = (row * width + column) * 4;
+        if (base[channel + 3] === 255) {
+          totals.opaque++;
+          if (base.slice(channel, channel + 4).some((value, index) => value !== rendered[channel + index])) totals.changedOpaque++;
+        }
+        if (base[channel + 3] !== 0 || rendered[channel + 3] === 0) continue;
+        totals.outline++;
+        if (rendered[channel] === 255 && rendered[channel + 1] === 69 && rendered[channel + 2] === 61 && rendered[channel + 3] === 255) totals.red++;
+        const near = offsets.some(([shiftX, shiftY]) => {
+          const neighborX = column + shiftX, neighborY = row + shiftY;
+          return neighborX >= 0 && neighborX < width && neighborY >= 0 && neighborY < height &&
+            base[(neighborY * width + neighborX) * 4 + 3] > 0;
+        });
+        if (!near) totals.outside++;
+      }
+    }
+    return totals;
+  }
+
+  const picture = new Image();
+  picture.src = '/tavern.png';
+  await picture.decode();
+  const measured = [];
+  for (const [index, canvas] of [...document.querySelectorAll('canvas')].entries()) {
+    const context = canvas.getContext('2d');
+    const clip = index === 0 ? null : [0.125, 0.125, 0.75, 0.75];
+    const rect = [16, 16, 128, 96];
+    if (clip) {
+      const [left, top, width, height] = clip;
+      context.drawImage(picture, left * picture.naturalWidth, top * picture.naturalHeight, width * picture.naturalWidth, height * picture.naturalHeight, ...rect);
+    } else context.drawImage(picture, ...rect);
+    const original = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    paintBuildingOutline(context, picture, ...rect, undefined, clip);
+    const painted = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    measured.push(measure(original, painted, canvas.width, canvas.height));
+  }
+  await fetch('/measurements', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(measured) });
+  document.querySelector('[role=status]').textContent = 'Measured both sprite outlines';
+</script>
+</html>

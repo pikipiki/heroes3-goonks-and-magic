@@ -1,0 +1,3 @@
+# Pixels de contour du sprite de taverne
+
+Les captures de créatures et de recrutement précédemment rapprochées ne font pas intervenir le module de contour des bâtiments. Ce témoin transmet le véritable sprite de taverne au même module que le portrait de ville. Il mesure le contour rouge en dehors de la silhouette, l’étendue des huit projections et la conservation des pixels opaques. Il compare le sprite entier et un recadrage avec la dernière publication vérifiée, sous Chromium et WebKit. Il s’agit d’un contrat raster ciblé. Le geste de construction et sa preuve moteur relèvent des témoins de ville existants.
