@@ -100,3 +100,5 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « Verify quality » : `check:dom` comparait les sélecteurs entiers. Une liste raccourcie était donc comptée comme un masquage ajouté. La comparaison porte maintenant sur chaque cible, et toute nouvelle cible reste refusée.
 - « Verify gameplay » : capture WebKit figée sur `phone-568-en`, gel déjà connu.
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
+
+Essai 51111831319 : l’ancien script réussit cinq séries de 80 comparaisons, le nouveau dix. La cause n’est pas prouvée. `diagnose/hosted-library-20261222` rejoue 120 démarrages par machine et conserve l’erreur brute de Chromium.

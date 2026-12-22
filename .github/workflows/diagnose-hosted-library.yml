@@ -1,0 +1,63 @@
+name: Diagnose lost hosted library contexts
+on:
+  push:
+    branches: ['diagnose/hosted-library-20261222']
+permissions:
+  contents: read
+jobs:
+  repeat:
+    name: ${{ matrix.version }} ${{ matrix.attempt }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [previous, corrected]
+        attempt: [1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Start the first captures repeatedly and keep the raw browser error
+        run: |
+          set -uo pipefail
+          git fetch --quiet --depth=1 origin d77f862bd2df41c2f7f15cd66daf7d893b311c74 1e15861982b0018af73852f3dd26a0ca3740c833
+          reference="$RUNNER_TEMP/reference"
+          mkdir "$reference"
+          git archive d77f862bd2df41c2f7f15cd66daf7d893b311c74 package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference"
+          (cd "$reference" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          script=tests/quality/compare-hosted-library.mjs
+          if [ '${{ matrix.version }}' = previous ]; then
+            git show "1e15861982b0018af73852f3dd26a0ca3740c833:$script" > "$script"
+          fi
+          sed -i 's/{ chromium, webkit }))/{ chromium }))/; s/\[.fr., .en.\]/["fr"]/; s/^const viewports = \[/const viewports = [].concat([/; ' "$script"
+          node -e '
+            const fs = require("fs"), file = process.argv[1]
+            let text = fs.readFileSync(file, "utf8")
+            const end = text.indexOf("\n]\n", text.indexOf("const viewports = [].concat(["))
+            text = text.slice(0, end) + "\n]).slice(0, 3)\n" + text.slice(end + 3)
+            fs.writeFileSync(file, text)
+          ' "$script"
+          node -e '
+            const fs = require("fs"), file = "node_modules/playwright-core/lib/server/chromium/crExecutionContext.js"
+            const text = fs.readFileSync(file, "utf8"), known = "most likely because of a navigation.\")"
+            if (!text.includes(known)) throw new Error("Unexpected Playwright source")
+            fs.writeFileSync(file, text.replaceAll(known, "most likely because of a navigation. RAW: \" + error.message)"))
+          '
+          lost=0
+          for round in $(seq 1 120); do
+            if ! node "$script" "$reference" "$RUNNER_TEMP/round" > "$RUNNER_TEMP/output.txt" 2>&1; then
+              lost=$((lost + 1))
+              grep -E 'capture failed|cause\]|RAW|at openSavedGames' "$RUNNER_TEMP/output.txt" | cut -c1-300 | head -6
+            fi
+          done
+          tail -2 "$RUNNER_TEMP/output.txt"
+          echo "$lost lost starts out of 120"
