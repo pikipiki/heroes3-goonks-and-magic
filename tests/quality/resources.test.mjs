@@ -154,6 +154,13 @@ describe('renderResources', () => {
     expect(mithril.lastElementChild).toBe(quantity);
     expect(quantity.textContent).toBe('8');
 
+    expect(renderResources(container, undefined)).toBe(false);
+    expect(container.children).toHaveLength(0);
+    expect(container.hidden).toBe(true);
+    expect(renderResources(container, updatedValues, metadata)).toBe(true);
+    expect(container.children).toHaveLength(9);
+    expect(container.children[0]).not.toBe(firstChildRef);
+
     localeSession.language = 'en';
     vi.stubGlobal('window', undefined);
     expect(renderResources(container, [1, 2, 3, 4, 5, 6, 7])).toBe(true);

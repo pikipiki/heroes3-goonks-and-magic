@@ -1,0 +1,43 @@
+{
+  "revision": "0f2d46813e12195c73ad42597f15b63c485d236d",
+  "run": 50930210398,
+  "previous_run": 50927105539,
+  "retained_maps": 329,
+  "updated_maps": {
+    "web/resources.mjs": {
+      "sha256": "4d777a67d60e016e09c42cca70cb5247d710f5b76159c98998e7f50366ac0f1a",
+      "coverage_sha256": "4c63703002fa1fbf2e1762ddfe74123e330c7719f5dd9c43bf7b264999145fbc",
+      "summary_sha256": "db7bb2a382a6b76ad0df31fccc0818676c2685434b931b2f1b30f4ba9d4b2865",
+      "metrics": {
+        "lines": {
+          "total": 57,
+          "covered": 57,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 110,
+          "covered": 110,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 20,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 85,
+          "covered": 85,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50927685990,
+      "artifact": 17491429445
+    }
+  },
+  "coverage_final_sha256": "c8ff24ab0abe70aaa420a60d4a8a7c81865c6a3f3529c1e5b7d45d097a034451",
+  "coverage_summary_sha256": "a1d881e2f03d9c809c7364ee2049ece7041b085c7b9de316dcedbc2401b081ef"
+}

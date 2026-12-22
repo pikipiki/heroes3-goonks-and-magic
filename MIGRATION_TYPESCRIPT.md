@@ -8,14 +8,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
+| Mise à jour | 22 décembre 2026. Portrait et lignes de ressources qualifiés avec leurs sources exactes. |
 | Lot en cours | P01 — qualification du portrait et du cycle de vie des ressources. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Observer le prochain contrôle Pages après la qualification du portrait et des ressources. |
-| Dernier relais | [Démontage du portrait de ville](docs/typescript-migration/lots/G4-town-portrait-2026-12-22.md) |
+| Prochaine action | Vérifier la publication groupée et les fichiers publics. Achever les preuves G2 et G4 avant P02. |
+| Dernier relais | [Cycle de vie des lignes de ressources](docs/typescript-migration/lots/G4-resource-rows-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
-| Preuve de couverture | [Cumul 330/330 sur le portrait](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50927105539). Les 329 autres cartes sont conservées. |
+| Preuve de couverture | [Cumul 330/330 commun au portrait et aux ressources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50930210398). Les quatre seuils restent bloquants. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

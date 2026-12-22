@@ -1,0 +1,3 @@
+# Cycle de vie des lignes de ressources
+
+Quand une trame ne contient pas les ressources, la fabrique retire leurs lignes et invalide leur signature. Le slot du shell conserve son identité pour ses observateurs et la disposition. Les valeurs sont recréées à leur retour. La couverture ciblée et les 64 comparaisons passent. Le hook passe sur les mêmes octets applicatifs. [Contrats et captures](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50927685990) · [Hook](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50928394306) · [Cumul](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50930210398)
