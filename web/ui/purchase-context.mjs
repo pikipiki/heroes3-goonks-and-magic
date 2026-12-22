@@ -12,12 +12,6 @@ function compactPurchaseTitle(root,header){
  titleMeasure.font=getComputedStyle(title).font;
  return titleMeasure.measureText(title.textContent.trim()).width<=header.clientWidth-64;
 }
-function detachCalendar(record){
- if(!record?.calendarHost)return;
- disposeMaterialRoot(record.calendarHost,false);
- record.calendarHost.remove();
- record.calendarHost=null;
-}
 function clearPurchaseHeader(header){
  if(!header)return;
  header.classList.remove('ui-purchase-header');
@@ -46,7 +40,7 @@ export function usePurchaseContext(root){
   // app's own stack makes a purchase header inactive.
   return !node.closest('[hidden],[inert]')&&(!hidden||dialog&&!dialog.contains(hidden))&&getComputedStyle(node).visibility!=='hidden'&&node.getBoundingClientRect().height>0;
  }).at(-1);
- if(!header){if(record?.host.isConnected)record.host.remove();detachCalendar(record);clearPurchaseHeader(record?.header);records.delete(root);return purchase;}
+ if(!header){if(record?.host.isConnected)record.host.remove();disposeRecruitCalendar(record?.calendarHost);clearPurchaseHeader(record?.header);records.delete(root);return purchase;}
  if(!record){const host=createMaterialElement('div');host.classList.add('ui-purchase-resources');host.setAttribute('role','list');record={host,calendarHost:null,header:null};records.set(root,record);}
  if(record.header!==header){clearPurchaseHeader(record.header);record.header=header;}
  if(!header.classList.contains('ui-purchase-header'))header.classList.add('ui-purchase-header');
@@ -54,17 +48,10 @@ export function usePurchaseContext(root){
  record.host.setAttribute('aria-label',uiText('Available resources','Ressources disponibles'));
  renderAvailableResources(record.host,source);
  const provider=header.parentElement.querySelector('[data-ui-header-calendar]'),calendar=root.querySelector('.mobile-calendar');
- const days=Number(provider?.dataset.days??calendar?.dataset.recruitDays),valid=Number.isInteger(days)&&days>0;
+ const days=Number(provider?.dataset.days??calendar?.dataset.recruitDays);
  const compactTitle=String(!!provider?.hasAttribute('data-compact-title')||compactPurchaseTitle(root,header));
  if(header.dataset.purchaseCompactTitle!==compactTitle)header.dataset.purchaseCompactTitle=compactTitle;
- if(valid){
-  if(!record.calendarHost){
-   record.calendarHost=createMaterialElement('div');
-   record.calendarHost.classList.add('ui-header-calendar');
-  }
-  renderRecruitCalendar(record.calendarHost,days);
-  if(record.calendarHost.parentElement!==header)header.append(record.calendarHost);
- }else detachCalendar(record);
+ record.calendarHost=renderRecruitCalendar(header,record.calendarHost,days);
 
  return purchase;
 }
@@ -77,9 +64,23 @@ export function renderAvailableResources(host,source){
 }
 
 // Both sheet headers and dialog rails share the same two-line weekly cue.
-export function renderRecruitCalendar(host,days){
- const hidden=!(Number.isInteger(days)&&days>0);if(host.hidden!==hidden)host.hidden=hidden;
- if(host.hidden)return;
+export function renderRecruitCalendar(parent,host,days){
+ if(!Number.isInteger(days)||days<=0)return disposeRecruitCalendar(host);
+ const calendar=host??createMaterialElement('div');
+ calendar.classList.add('ui-header-calendar');
  const markup=`<span class="ui-header-recruits">${uiText('Recruits','Recrues')}</span><span class="ui-header-days">${days}${uiText('d',' j')}</span>`;
- if(host._calendarMarkup!==markup){host._calendarMarkup=markup;renderMarkup(host,markup);}
+ if(calendar._calendarMarkup!==markup){
+  calendar._calendarMarkup=markup;
+  renderMarkup(calendar,markup);
+ }
+ if(calendar.parentElement!==parent)parent.append(calendar);
+ return calendar;
+}
+
+export function disposeRecruitCalendar(host){
+ if(host){
+  disposeMaterialRoot(host,false);
+  host.remove();
+ }
+ return null;
 }

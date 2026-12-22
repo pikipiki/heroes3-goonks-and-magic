@@ -212,11 +212,13 @@ it('renders available resource strips and recruit calendar cues idempotently', (
   const host = document.createElement('div')
   renderAvailableResources(host, resources)
   renderAvailableResources(host, resources)
-  renderRecruitCalendar(host, 3)
-  renderRecruitCalendar(host, 3)
-  renderRecruitCalendar(host, 0)
-  renderRecruitCalendar(host, 0)
-  expect(host.hidden).toBe(true)
+  const calendar = renderRecruitCalendar(host, null, 3)
+  expect(renderRecruitCalendar(host, calendar, 3)).toBe(calendar)
+  const cue = within(calendar).getByText(/3\s?(d|j)/)
+  expect(renderRecruitCalendar(host, calendar, 0)).toBeNull()
+  expect(renderRecruitCalendar(host, null, Number.NaN)).toBeNull()
+  expect(calendar.parentElement).toBeNull()
+  expect(calendar.contains(cue)).toBe(false)
 })
 
 it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachment', async () => {

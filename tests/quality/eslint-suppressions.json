@@ -4169,7 +4169,7 @@
   },
   "tests/quality/ui-rail-chrome.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 17
     }
   },
   "tests/quality/ui-screen-composition.dom.test.mjs": {
