@@ -188,3 +188,5 @@ Le guide précise maintenant l’installation, les dossiers de travail et la rè
 ## Publication des écrans corrigés, 22 décembre, 21 h 50
 
 La qualification 51152594347 est verte sur `5638d716` : 32 contrôles, dont la gestion des troupes et les écrans de combat sur tablette avec la version récente de WebKit. Les preuves de couverture de `pages.yml` pointent vers cette exécution. Les commits suivants ne changent que la documentation. Reste à vérifier la publication, puis à réunir les branches des agents.
+
+La première publication (51166641664) a dépassé le délai de 10 minutes sur les compagnons. Pages réutilisait les captures faites avec l’ancien WebKit, jugeait tout différent et recapturait chaque écran deux fois. La référence est maintenant recapturée quand la version de Playwright change. Les délais maximaux des comparaisons augmentent, car ce cas demande deux captures au lieu d’une.
