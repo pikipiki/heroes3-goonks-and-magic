@@ -90,3 +90,9 @@ Diagnostic pour la réécriture de `battle-director` : la première pression sur
 - Tests DOM verts, 102 tests de liaison verts. Cinq tests Node échouent sur ce Mac et restent à confirmer sur GitHub.
 
 Restent masqués par CSS : la barre du haut, la navigation, les ressources, le calendrier et le canvas `#mobile-scene` selon le mode, ainsi que l’état de chargement et les règles liées au témoin natif de `purchase-context.css`. Qualification à faire sur `qualify/g4-scene-controls-20261222`, après la vue de combat dont cette branche dépend.
+
+## Échecs de la publication 51104927568, 22 décembre, 18 h 45
+
+- « Verify quality » : `check:dom` comparait les sélecteurs entiers. Une liste raccourcie était donc comptée comme un masquage ajouté. La comparaison porte maintenant sur chaque cible, et toute nouvelle cible reste refusée.
+- « Verify gameplay » : capture WebKit figée sur `phone-568-en`, gel déjà connu.
+- « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.

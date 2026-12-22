@@ -107,21 +107,22 @@ async function serveFixture(page, source, mobile) {
 }
 
 async function openSavedGames(page, language, mobile, populated) {
+  await page.addInitScript((locale) => {
+    localStorage.setItem('heroes-goonk.language', locale)
+  }, language)
   await page.goto(`${origin}/fixture?mobile=${mobile ? '1' : '0'}`, {
     waitUntil: 'commit',
   })
   const launcher = page.locator('#game-menu-toggle')
   await launcher.waitFor()
   await page.evaluate(
-    async ({ locale, games }) => {
-      const { setLanguage } = await import('/web/i18n.mjs')
-      setLanguage(locale)
+    ({ games }) => {
       localStorage.setItem('heroes-goonk.hosted-seat', JSON.stringify(games))
       window.dispatchEvent(
         new CustomEvent('goonk-state', { detail: { mode: 'menu' } }),
       )
     },
-    { locale: language, games: populated ? [savedGame] : [] },
+    { games: populated ? [savedGame] : [] },
   )
   const menu = page.locator('#game-menu')
   if (mobile) {

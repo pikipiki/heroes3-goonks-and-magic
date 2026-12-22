@@ -34,3 +34,22 @@ test('rejects adding a second copy of an existing hide rule', () => {
 test('allows redundant hiding to be removed at the source', () => {
   expect(additionalHiddenDeclarations('.hero-slot { display: none; }', '', filename)).toEqual([]);
 });
+
+test('accepts a hiding rule whose selectors only shrink', () => {
+  const before = `.menu, .hint, #app[data-mode="a,b"]:is([data-mode=map], [data-mode=town]) > :is(.title, .brand, .tools) { display: none; }`;
+  const after = `.hint { display: none; }
+  #app[data-mode="a,b"][data-mode=town] > :is(.brand) { display: none; }
+  #app[data-mode="a,b"]:is([data-mode=map], [data-mode=town]) > .tools { display: none; }`;
+  expect(additionalHiddenDeclarations(before, after, filename)).toEqual([]);
+});
+
+test.each([
+  ['a new target', '.menu, .other { display: none; }'],
+  ['a wider scope', ':is(.menu, .menu *) { display: none; }'],
+  ['another property', '.menu { visibility: hidden; }'],
+  ['another condition', '@media (width > 1px) { .menu { display: none; } }'],
+  ['a repeated rule', '.menu, .hint { display: none; } .menu, .hint { display: none; }'],
+])('reports %s next to an existing hiding rule', (_label, after) => {
+  const before = '.menu, .hint { display: none; }';
+  expect(additionalHiddenDeclarations(before, after, filename)).toHaveLength(1);
+});
