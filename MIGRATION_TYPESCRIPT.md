@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
-| Lot en cours | P01 — corriger le recouvrement des grandes quantités dans le rail du hall. |
+| Lot en cours | P01 — qualifier le retrait du proxy sur le rail corrigé. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Mesurer le dégagement et vérifier les captures avant/après sur Chromium et WebKit. |
-| Dernier relais | [Dégagement des ressources du rail de recrutement](docs/typescript-migration/lots/G2-recruitment-rail-clearance-2026-12-22.md) |
+| Prochaine action | Vérifier l’identité visuelle du rail actif et le retrait réel du proxy. |
+| Dernier relais | [Cycle de vie du rail après correction du dégagement](docs/typescript-migration/lots/G4-rail-lifecycle-corrected-geometry-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul exact 330/330](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50926540721). Les trois outils formatés sont mesurés et les 327 autres cartes restent identiques. |

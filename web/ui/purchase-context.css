@@ -102,7 +102,7 @@
 @layer ui-composition {
  @container goonk-viewport (orientation:landscape){
   #mobile-app .ui-modal-rail-chrome>.ui-purchase-resources{padding-inline:3px;box-sizing:border-box}
-  #mobile-app .ui-modal-rail-chrome:has(>[data-ui-rail-close][hidden]){grid-template-columns:48px minmax(0,1fr) 40px}
+  #mobile-app .ui-modal-rail-chrome:not(:has(>[data-ui-rail-close])){grid-template-columns:48px minmax(0,1fr) 40px}
   #mobile-app .ui-modal-rail-chrome>[data-ui-rail-calendar]{grid-column:3;grid-row:1;padding-right:4px;box-sizing:border-box}
  }
 }
