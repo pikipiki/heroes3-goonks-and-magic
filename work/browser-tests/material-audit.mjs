@@ -180,6 +180,15 @@ export async function prepareStableMatrixCapture(
         ))
           control.scrollTo({ left: 0, top: 0, behavior: 'instant' })
       }
+      const captureRoot = document.documentElement
+      let hoveredFrames = 0
+      const recordHover = () => {
+        const hovered = captureRoot.matches(':hover')
+        if (hovered) hoveredFrames += 1
+        captureRoot.dataset.testid = `capture-${hovered ? 'hovered' : 'clear'}-${hoveredFrames}`
+        requestAnimationFrame(recordHover)
+      }
+      if (!captureRoot.dataset.testid) recordHover()
       await new Promise((resolve) => requestAnimationFrame(resolve))
     },
     { focusedHeading: hasActiveHeading || troopEquipmentFocused, construction },

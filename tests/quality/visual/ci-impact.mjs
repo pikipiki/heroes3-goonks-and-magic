@@ -13,6 +13,7 @@ import {
 import {
   engines,
   languages,
+  pagesComparisons,
   screenInventory,
   suiteFormats,
 } from './matrix-plan.mjs'
@@ -106,6 +107,21 @@ export async function referenceIsReusable(root, suite, baselineDir, log) {
   )
   if (reasons.length) log(`Reference captured again: ${reasons.join('; ')}`)
   return !reasons.length
+}
+
+export async function outdatedReferences(
+  root,
+  { workflow, artifact, baselineDir },
+  log,
+) {
+  const outdated = []
+  for (const [suite, comparison] of pagesComparisons(workflow)) {
+    const directory = join(baselineDir, comparison.folder, 'actual')
+    if (comparison.artifact !== artifact || !existsSync(directory)) continue
+    if (!(await referenceIsReusable(root, suite, directory, log)))
+      outdated.push(directory)
+  }
+  return outdated
 }
 
 export async function screensToCapture(root, suite, baselineDir, log) {

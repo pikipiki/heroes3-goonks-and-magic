@@ -1614,6 +1614,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/pages-workflow.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/portraits-and-previews.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

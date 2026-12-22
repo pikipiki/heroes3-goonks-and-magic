@@ -20,27 +20,80 @@ shared_run() {
       | .workflow_run.id][0] // empty'
 }
 
+use_main_archive() {
+  echo 'The default Ubuntu mirror is too slow: the main archive takes over.'
+  echo 'http://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt
+}
+
+refresh_index() {
+  sudo timeout --kill-after=10 60 apt-get update && return
+  use_main_archive
+  sudo timeout --kill-after=10 180 apt-get update
+}
+
 download_packages() {
-  sudo apt-get update
   sudo timeout --kill-after=10 "$1" apt-get install -y --no-install-recommends --download-only "${packages[@]}"
+}
+
+missing_packages() {
+  if [ -f node_modules/playwright-core/cli.js ]; then
+    node node_modules/playwright-core/cli.js install-deps --dry-run chromium webkit || true
+  else
+    (cd "$RUNNER_TEMP" && npx --yes "playwright-core@$1" install-deps --dry-run chromium webkit) || true
+  fi
 }
 
 collect() {
   local version missing
   version="$(playwright_version)"
-  sudo timeout --kill-after=10 120 apt-get update || true
-  missing="$(cd "$RUNNER_TEMP" && npx --yes "playwright-core@$version" install-deps --dry-run chromium webkit || true)"
+  refresh_index
+  missing="$(missing_packages "$version")"
   mapfile -t packages < <(sed -n 's/^  \([a-z0-9][a-z0-9.+-]*\)$/\1/p' <<< "$missing")
   echo "${#packages[@]} packages to download"
   test "${#packages[@]}" -gt 0
   if ! download_packages 60; then
-    echo 'The default Ubuntu mirror is too slow: the main archive takes over.'
-    echo 'http://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt
+    use_main_archive
+    sudo timeout --kill-after=10 180 apt-get update
     download_packages 420
   fi
   mkdir -p "$packages_dir"
   cp "$archives"/*.deb "$packages_dir/"
   du -sh "$packages_dir"
+}
+
+keep_signed_packages() {
+  local signed package name digest kept=0
+  signed="$RUNNER_TEMP/signed-packages.txt"
+  apt-cache dumpavail | awk '/^Package: /{name = $2} /^SHA256: /{print $2, name}' > "$signed"
+  test -s "$signed"
+  for package in "$packages_dir"/*.deb; do
+    name="$(basename "$package")"
+    digest="$(sha256sum "$package" | cut -d' ' -f1)"
+    if grep -qxF "$digest ${name%%_*}" "$signed"; then
+      sudo cp "$package" "$archives/"
+      kept=$((kept + 1))
+    else
+      echo "Ignored $name: its checksum is not in the signed Ubuntu index."
+    fi
+  done
+  echo "$kept shared packages match the signed Ubuntu index"
+  test "$kept" -gt 0
+}
+
+restore() {
+  gh run download "$PACKAGES_RUN" --repo "$GITHUB_REPOSITORY" -n "$PACKAGES_NAME" -D "$packages_dir"
+  refresh_index
+  keep_signed_packages
+}
+
+prepare() {
+  PACKAGES_NAME="$(artifact_name)"
+  PACKAGES_RUN="$(shared_run "$PACKAGES_NAME" || true)"
+  printf 'name=%s\n' "$PACKAGES_NAME" >> "$GITHUB_OUTPUT"
+  if [ -n "$PACKAGES_RUN" ] && (restore); then return; fi
+  rm -rf "$packages_dir"
+  collect
+  printf 'collected=true\n' >> "$GITHUB_OUTPUT"
 }
 
 case "$1" in
@@ -49,9 +102,5 @@ case "$1" in
     run="$(shared_run "$name")"
     printf 'name=%s\nrun=%s\n' "$name" "$run" | tee -a "$GITHUB_OUTPUT"
     ;;
-  collect) collect ;;
-  restore)
-    gh run download "$PACKAGES_RUN" --repo "$GITHUB_REPOSITORY" -n "$PACKAGES_NAME" -D "$packages_dir"
-    sudo cp "$packages_dir"/*.deb "$archives/"
-    ;;
+  collect | restore | prepare) "$1" ;;
 esac

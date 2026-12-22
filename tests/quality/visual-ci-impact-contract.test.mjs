@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -17,7 +17,8 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
   screenCases: [],
   supplementalScreenSuites: {},
 }))
-vi.mock('./visual/matrix-plan.mjs', () => ({
+vi.mock('./visual/matrix-plan.mjs', async (importOriginal) => ({
+  pagesComparisons: (await importOriginal()).pagesComparisons,
   engines: ['chromium', 'webkit'],
   languages: ['fr', 'en'],
   screenInventory: () => ({ demo: ['alpha', 'beta', 'gamma'] }),
@@ -28,6 +29,7 @@ vi.mock('./visual/matrix-plan.mjs', () => ({
 
 import {
   baselineShaFile,
+  outdatedReferences,
   referenceIsReusable,
   screensToCapture,
 } from './visual/ci-impact.mjs'
@@ -241,4 +243,31 @@ it('captures the reference again when a file its screens asked for in vain now e
   expect(log).toHaveBeenLastCalledWith(
     'Reference captured again: file missing from the reused screenshots: web/late.png',
   )
+})
+it('names the comparisons of a Pages suite whose deployed screenshots are outdated', async () => {
+  const comparison = (owner, folder) =>
+    `
+      - name: Compare ${folder}
+        if: matrix.suite == '${owner}'
+        run: node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/${folder}" demo`
+  const root = join(directory, 'deployed')
+  const actual = join(root, 'goonk-demo', 'actual')
+  mkdirSync(join(root, 'goonk-demo'), { recursive: true })
+  cpSync(baseline, actual, { recursive: true })
+  const log = vi.fn()
+  const inspect = (checkout, owner, folder = 'goonk-demo') =>
+    outdatedReferences(
+      checkout,
+      {
+        workflow: comparison(owner, folder),
+        artifact: 'visual-baseline-hosted',
+        baselineDir: root,
+      },
+      log,
+    )
+
+  expect(await inspect(shallow, 'hosted')).toEqual([])
+  expect(await inspect(source, 'hosted')).toEqual([actual])
+  expect(await inspect(source, 'gameplay')).toEqual([])
+  expect(await inspect(source, 'hosted', 'goonk-absent')).toEqual([])
 })
