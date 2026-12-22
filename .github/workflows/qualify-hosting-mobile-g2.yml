@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps webkit
       - name: Verify the deployed entry and collect small-screen captures
         run: |
           set -euo pipefail

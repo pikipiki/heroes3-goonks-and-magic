@@ -1,3 +1,5 @@
 # Petits écrans de la page d’entrée publique
 
 Les captures historiques `hosted-home` désignent une commande du menu de jeu sur ordinateur. Ce parcours prend la véritable page d’entrée déployée et vérifie son empreinte dans le dernier workflow Pages réussi. Il observe le logo et l’annonce de chargement dans deux petites dimensions par orientation sous Chromium et WebKit. Il laisse ensuite le script de démarrage réel préserver la requête et le fragment pendant son transfert vers le jeu. Le serveur du témoin fournit l’isolation réseau et une page de réception dédiée à ce contrôle. Le moteur et les autres parcours déjà qualifiés ne sont pas démarrés.
+
+Les quatre cas Chromium ont écrit leurs captures dans la première exécution. WebKit attendait la fin du chargement des polices pendant que le script de démarrage retenait la navigation. La relance ouvre d’abord les octets publics déjà vérifiés sans exécuter ce module. Elle recharge ensuite le même document avec le module réel et vérifie le transfert. Seuls les quatre cas WebKit sont rejoués. [Première exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951725400)

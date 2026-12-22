@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
-import { chromium, expect, webkit } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { expect, webkit } from '../../tests/quality/node_modules/playwright/test.mjs'
 
 const [input, output] = process.argv.slice(2)
 const publication = JSON.parse(await readFile(resolve(output, 'publication.json'), 'utf8'))
@@ -24,7 +24,7 @@ const isolation = {
   'cross-origin-embedder-policy': 'require-corp',
   'cache-control': 'no-store',
 }
-let bootstrapGate
+let preview = true
 const publishedCss = new Map()
 
 async function loadStyle(pathname) {
@@ -45,7 +45,7 @@ async function serve(request, response) {
   const { pathname } = new URL(request.url, 'http://127.0.0.1')
   if (pathname === '/index.html') return send(response, 'text/html; charset=utf-8', entry)
   if (pathname === '/hosting-bootstrap.mjs') {
-    await bootstrapGate.promise
+    if (preview) return response.writeHead(204, isolation).end()
     return send(response, 'text/javascript; charset=utf-8', bootstrap)
   }
   if (pathname === '/dosvcmi.png') return send(response, 'image/png', logoBytes)
@@ -77,12 +77,12 @@ async function observe(browser, browserName, viewport) {
   const page = await browser.newPage({ viewport, hasTouch: true, reducedMotion: 'reduce' })
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
-  bootstrapGate = Promise.withResolvers()
+  preview = true
   const key = `${browserName}-${viewport.width}x${viewport.height}`
   const capture = key + '.png'
   const routeSuffix = '?mobile=1#small-screen'
   try {
-    await page.goto(origin + '/index.html' + routeSuffix, { waitUntil: 'commit' })
+    await page.goto(origin + '/index.html' + routeSuffix, { waitUntil: 'domcontentloaded' })
     const logo = page.getByRole('img', { name: 'Heroes Goonk', exact: true })
     const status = page.getByRole('status').filter({ hasText: initial })
     await expect(logo).toBeVisible()
@@ -102,20 +102,20 @@ async function observe(browser, browserName, viewport) {
     assert(landscape
       ? logoBounds.x + logoBounds.width <= statusBounds.x
       : logoBounds.y + logoBounds.height <= statusBounds.y, key + ' layout')
-    bootstrapGate.resolve()
+    preview = false
+    await page.goto(origin + '/index.html' + routeSuffix, { waitUntil: 'commit' })
     await expect(page).toHaveURL(origin + '/game.html' + routeSuffix)
     await expect(page.getByRole('heading', { name: 'Game handoff', exact: true })).toBeVisible()
     assert.deepEqual(errors, [])
     return { browser: browserName, viewport, landscape, capture, sha256: digest(screenshot), logoBounds, statusBounds, handoff: true }
   } finally {
-    bootstrapGate.resolve()
     await page.close()
   }
 }
 
 const cases = []
 try {
-  for (const [browserName, driver] of Object.entries({ chromium, webkit })) {
+  for (const [browserName, driver] of Object.entries({ webkit })) {
     const browser = await driver.launch()
     try {
       for (const viewport of pages) cases.push(await observe(browser, browserName, viewport))
@@ -123,7 +123,7 @@ try {
       await browser.close()
     }
   }
-  assert.equal(cases.length, 8)
+  assert.equal(cases.length, 4)
   const report = { publication, indexSha256: digest(entry), bootstrapSha256: digest(bootstrap), logoSha256: digest(logoBytes), cases }
   await writeFile(resolve(output, 'report.json'), JSON.stringify(report, null, 2) + '\n')
 } finally {
