@@ -100,3 +100,16 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « Verify quality » : `check:dom` comparait les sélecteurs entiers. Une liste raccourcie était donc comptée comme un masquage ajouté. La comparaison porte maintenant sur chaque cible, et toute nouvelle cible reste refusée.
 - « Verify gameplay » : capture WebKit figée sur `phone-568-en`, gel déjà connu.
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
+
+## Publication de la version qualifiée avec la vue de combat, 22 décembre, 18 h
+
+La publication 51104927568 a échoué sur deux contrôles.
+
+- « Verify quality » : `check:dom` compare des sélecteurs entiers. Il a compté dix règles CSS raccourcies comme des masquages ajoutés. Chaque cible de ces règles existait déjà dans `d77f862b` ; le contrôle corrigé, sur `quality/g4-release-20261222`, les accepte et refuse toujours une cible nouvelle. Le contrôle publié ici reste inchangé, avec `efa790e4` pour base.
+- « Verify gameplay » : une capture WebKit figée, gel déjà connu.
+
+Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le menu et la vue de combat après rotation. Pages lit maintenant son rapport de couverture. Le titre, l’aide et les outils de scène suivent dans `quality/g4-release-20261222`.
+
+## Lot suivant envoyé en qualification, 22 décembre, 18 h 25
+
+`qualify/g4-release-20261222` : titre, aide et outils de scène démontés, contrôle `check:dom` corrigé, reprise unique du gel WebKit, comparateur `hosted-library`. Sa mesure native vient du run 51111831319, vert sur `429567e1`. L’ancien et le nouveau comparateur y passent sans reprise, chacun dix séries de 80 captures : la cause des contextes perdus n’est pas prouvée. Les comparaisons tournent par huit pour laisser des machines à la publication.
