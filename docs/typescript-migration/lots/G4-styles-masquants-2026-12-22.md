@@ -119,3 +119,7 @@ Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le men
 La qualification 51121567143 s’arrête à la réconciliation : Vitest compte zéro appel à `splitTopLevel` alors que son corps s’exécute 1 008 fois. Les qualifications précédentes portaient déjà la même anomalie sur ce module, masquée par la reprise de sa mesure acceptée tant que la source ne changeait pas. Un contrat Node sans Vitest mesure la source exacte : 45/45 lignes, 60/60 instructions, 16/16 fonctions, 36/36 branches en local. La mesure GitHub part de la branche `quality/native-dom-visibility-20261222`.
 
 Mesure GitHub verte : [run 51124891885](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51124891885), quatre mesures à 100 %, rattachée dans `native-measures.json`. La qualification du lot repart sur cette base.
+
+## Publication du lot de scène, 22 décembre, 20 h 15
+
+Le run [51125601738](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51125601738) est entièrement vert sur `f2fb946a` : 32 contrôles, 333 modules mesurés. Pages lit maintenant son rapport de couverture. Aucun changement visuel n’est déclaré.
