@@ -24,7 +24,6 @@ const isolation = {
   'cross-origin-embedder-policy': 'require-corp',
   'cache-control': 'no-store',
 }
-let preview = true
 const publishedCss = new Map()
 
 async function loadStyle(pathname) {
@@ -36,18 +35,18 @@ async function loadStyle(pathname) {
   return publishedCss.get(pathname)
 }
 
-function send(response, type, content) {
-  response.writeHead(200, { ...isolation, 'content-type': type })
+function send(response, type, content, headers = {}) {
+  response.writeHead(200, { ...isolation, ...headers, 'content-type': type })
   response.end(content)
 }
 
 async function serve(request, response) {
-  const { pathname } = new URL(request.url, 'http://127.0.0.1')
-  if (pathname === '/index.html') return send(response, 'text/html; charset=utf-8', entry)
-  if (pathname === '/hosting-bootstrap.mjs') {
-    if (preview) return response.writeHead(204, isolation).end()
-    return send(response, 'text/javascript; charset=utf-8', bootstrap)
+  const { pathname, searchParams } = new URL(request.url, 'http://127.0.0.1')
+  if (pathname === '/index.html') {
+    const headers = searchParams.has('first-paint-fixture') ? { 'content-security-policy': "script-src 'none'" } : {}
+    return send(response, 'text/html; charset=utf-8', entry, headers)
   }
+  if (pathname === '/hosting-bootstrap.mjs') return send(response, 'text/javascript; charset=utf-8', bootstrap)
   if (pathname === '/dosvcmi.png') return send(response, 'image/png', logoBytes)
   if (pathname === '/game.html') {
     return send(response, 'text/html; charset=utf-8', '<!doctype html><title>Game handoff</title><h1>Game handoff</h1>')
@@ -76,13 +75,11 @@ function within(rect, viewport) {
 async function observe(browser, browserName, viewport) {
   const page = await browser.newPage({ viewport, hasTouch: true, reducedMotion: 'reduce' })
   const errors = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  preview = true
   const key = `${browserName}-${viewport.width}x${viewport.height}`
   const capture = key + '.png'
   const routeSuffix = '?mobile=1#small-screen'
   try {
-    await page.goto(origin + '/index.html' + routeSuffix, { waitUntil: 'domcontentloaded' })
+    await page.goto(origin + '/index.html?mobile=1&first-paint-fixture=1#small-screen', { waitUntil: 'domcontentloaded' })
     const logo = page.getByRole('img', { name: 'Heroes Goonk', exact: true })
     const status = page.getByRole('status').filter({ hasText: initial })
     await expect(logo).toBeVisible()
@@ -102,7 +99,7 @@ async function observe(browser, browserName, viewport) {
     assert(landscape
       ? logoBounds.x + logoBounds.width <= statusBounds.x
       : logoBounds.y + logoBounds.height <= statusBounds.y, key + ' layout')
-    preview = false
+    page.on('pageerror', (error) => errors.push(error.message))
     await page.goto(origin + '/index.html' + routeSuffix, { waitUntil: 'commit' })
     await expect(page).toHaveURL(origin + '/game.html' + routeSuffix)
     await expect(page.getByRole('heading', { name: 'Game handoff', exact: true })).toBeVisible()
