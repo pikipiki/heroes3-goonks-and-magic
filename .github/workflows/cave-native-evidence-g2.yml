@@ -1,0 +1,100 @@
+name: Authenticate the cave ghost purchase evidence
+on:
+  push:
+    branches: [quality/g2-cave-native-evidence-20261222]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  cave-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the native stock, army, gold, quota and reconstruction observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/cave-evidence"
+          mkdir "$evidence"
+          repository="repos/$GITHUB_REPOSITORY"
+          historical='outputs/wog-priorities-0.4.147/campaign-runtime/native-original-town-conversion-218.json'
+          gh api "$repository/contents/$historical?ref=78cfe6e1be62ec5b8728a0957b81c3aa0ca6709e" -H 'Accept: application/vnd.github.raw+json' > "$evidence/native.json"
+          echo "b4c77ba6dd2e0b37472e61975d3aa68681ccc9d4b772ccf53b9fef78c74680da  $evidence/native.json" | sha256sum --check
+          cmp "$historical" "$evidence/native.json"
+          gh api "$repository/actions/runs/50929630302" --jq '{conclusion,head_sha}' > "$evidence/producer.json"
+          jq -e '.conclusion == "success" and .head_sha == "705288c96b57ccce9131822366698577b7d24931"' "$evidence/producer.json"
+          gh api "$repository/actions/runs/50929630302/artifacts" --jq '.artifacts[]|select(.id==17493508202 and .name=="cave-builder-states-proof" and .expired==false)' > "$evidence/artifact.json"
+          jq -e '.digest == "sha256:1f0f1ac7c59067ee0c11ed49e8e1b43d4d12928d117c8796dad853249a518bcf"' "$evidence/artifact.json"
+          gh api "$repository/actions/artifacts/17493508202/zip" > "$evidence/visual.zip"
+          echo "1f0f1ac7c59067ee0c11ed49e8e1b43d4d12928d117c8796dad853249a518bcf  $evidence/visual.zip" | sha256sum --check
+          python3 - "$evidence" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          directory = Path(sys.argv[1])
+          native = json.loads((directory / 'native.json').read_bytes())
+          assert native['passed'] and native['originalCampaign'] == 'zc4'
+          assert native['engineSha256'] == '00d0c7926cd8f45b41ad467f2173d6533cdc6439b895731d9f562633b40d85dc'
+          ready, bought, rebuilt = (native[key] for key in ('ready', 'ghosts', 'rebuilt'))
+          assert ready['day'] == bought['day'] == rebuilt['day'] == 7
+          before, after, final = (state['caveBuilder'] for state in (ready, bought, rebuilt))
+          assert before['town'] == after['town'] == final['town']
+          assert before['hero'] == after['hero'] == final['hero']
+          assert before['ghostsReady'] and before['ghostArmySpace']
+          assert before['ruined'] and after['ruined'] and not final['ruined']
+          assert [before['ghosts'], after['ghosts'], final['ghosts']] == [5, 0, 0]
+          assert [before['remaining'], after['remaining'], final['remaining']] == [4, 4, 4]
+          assert [before['rebuildReady'], after['rebuildReady']] == [False, True]
+          assert before['rebuildReason'] == 'Recrute les fantômes avant de reconstruire.'
+          cost = [0, 0, 0, 0, 0, 0, 2500, 0]
+          assert before['ghostRecruitment'][-1] == {'cost': cost, 'count': 5, 'enabled': True}
+          assert [start - end for start, end in zip(ready['resources'], bought['resources'], strict=True)] == cost
+          assert ready['townFaction'] == 'core:castle' and rebuilt['townFaction'] == 'core:necropolis'
+
+          def ghosts(state):
+              hero = next(army for army in state['armies'] if army['id'] == before['hero'])
+              return sum(slot['count'] for slot in hero['slots'] if slot and slot['key'] == 'wake-of-gods.creatures:ghost')
+
+          assert [ghosts(ready), ghosts(bought), ghosts(rebuilt)] == [0, 5, 5]
+          with zipfile.ZipFile(directory / 'visual.zip') as archive:
+              visual_sha = archive.read('candidate-sha.txt').decode().strip()
+              reference = json.loads(archive.read('reference.json'))
+              assert visual_sha == '705288c96b57ccce9131822366698577b7d24931'
+              pairs = json.loads(archive.read('comparison.json'))
+              known = set()
+              for row in pairs:
+                  key = f"{row['engine']}-{row['locale']}-{row['viewport']['width']}-{row['state']}"
+                  assert key not in known and row['changedPixels'] == 0
+                  known.add(key)
+                  for version in ('expected', 'actual'):
+                      assert hashlib.sha256(archive.read(f'{key}-{version}.png')).hexdigest() == row[f'{version}Sha256']
+              assert len(known) == 128
+              assert {row['engine'] for row in pairs} == {'webkit', 'chromium'}
+              assert {row['locale'] for row in pairs} == {'en', 'fr'}
+              assert len({row['viewport']['width'] for row in pairs}) == 4
+              assert len({row['state'] for row in pairs}) == 8
+              assert sum(row['state'] == 'recruit-ghosts' for row in pairs) == 16
+          receipt = {
+              'native_revision': '78cfe6e1be62ec5b8728a0957b81c3aa0ca6709e',
+              'historical_wasm_sha256': native['engineSha256'],
+              'historical_original_campaign': native['originalCampaign'],
+              'army_ghosts': [0, 5, 5], 'stock': [5, 0], 'gold_paid': 2500,
+              'demolition_quota': [4, 4, 4], 'rebuild_ready': [False, True], 'rebuilt': True,
+              'visual_run': 50929630302, 'visual_sha': visual_sha, 'visual_reference': reference,
+              'visual_pairs': 128, 'visual_images_sha256_checked': 256,
+              'shared_native_visual_revision': False,
+          }
+          (directory / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cave-native-visual-receipt
+          path: ${{ runner.temp }}/cave-evidence/receipt.json

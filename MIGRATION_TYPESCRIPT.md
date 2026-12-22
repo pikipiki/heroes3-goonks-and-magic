@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. La réattestation du cumul exact est sur main à `00c9a2e7`. Le [déploiement Pages corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50928782156) est en file. La dernière publication aux empreintes vérifiées reste `7a1d74e8`. |
-| Lot en cours | P01 — qualifier les états secondaires de la Grotte du Bâtisseur. |
+| Lot en cours | P01 — attestation du témoin historique natif et des captures de la Grotte du Bâtisseur. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Relier les états de la Grotte au catalogue et distinguer le contrat navigateur du reçu moteur. |
-| Dernier relais | [Grotte du Bâtisseur](docs/typescript-migration/lots/G2-cave-builder-states-2026-12-22.md) |
+| Prochaine action | Contrôler le reçu CI puis reporter les deux preuves G2 avec leurs révisions et leurs limites. |
+| Dernier relais | [Achat de fantômes et reconstruction](docs/typescript-migration/lots/G2-cave-native-evidence-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
 | Preuve de couverture | [Cumul exact 330/330 sur les mêmes sources que main pnpm](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50926540721), avec trois outils remesurés et 327 cartes conservées. [Cumul du portrait](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50927105539) sur la branche de qualification. |
