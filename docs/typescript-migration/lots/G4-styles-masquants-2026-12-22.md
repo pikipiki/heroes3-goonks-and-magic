@@ -121,3 +121,5 @@ Branche `quality/single-close-20261222`, au-dessus du recrutement. « Retour » 
 Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux langues, aucune anomalie. Les deux sélecteurs hébergés sont couverts par les tests DOM, sans capture dédiée. La barre d’armée garde « Scinder » et « Plus ». Le filtre `data-hero-army-back` de `web/ui/screen.mjs` ne sert plus ; ce fichier est lié à une preuve native et son nettoyage attend une nouvelle preuve.
 
 À adapter avec les anciens parcours : `mobile-services-native-e2e.mjs` et `general-review-native-e2e.mjs`, absents de la CI, cherchent encore « Retour » dans le pied de la forge.
+
+« Bâtisseur » recouvrait « Plus » en paysage et « Retour » à 320 px en portrait. Le bouton vit maintenant dans la scène de la ville, au-dessus de la barre d’actions en portrait et en bas à gauche en paysage ; sa fenêtre ouverte reste au même niveau. 24 captures fermées et 24 ouvertes, deux navigateurs et deux langues, aucune anomalie. La matrice ne capturait que la fenêtre ouverte, ce qui cachait le défaut.
