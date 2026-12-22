@@ -34,7 +34,23 @@ export function mountOptions() {
     radio.checked = true
     radio.dispatchEvent(new Event('change', { bubbles: true }))
   }
-  return { menu, command, onChange, options, form, input, choose }
+  const addFollowingSetting = () => {
+    const control = document.createElement('button')
+    control.type = 'button'
+    control.textContent = 'Other settings'
+    menu.firstElementChild.append(control)
+    return control
+  }
+  return {
+    menu,
+    command,
+    onChange,
+    options,
+    form,
+    input,
+    choose,
+    addFollowingSetting,
+  }
 }
 
 export const lobby = (wogOptions = [1, 0, -1, 1, 0, 1], extra = {}) => ({

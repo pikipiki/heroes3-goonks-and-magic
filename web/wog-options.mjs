@@ -1,7 +1,7 @@
 import {getLanguage} from './locale-state.mjs';
 import {radioChoicesMarkup,renderMarkup,createAccordion} from './ui/material-components.mjs';
 import {createScrollAnchor} from './ui/scroll-anchor.mjs';
-import {syncMaterialFields} from './ui/mui-runtime.mjs';
+import {disposeMaterialRoot,syncMaterialFields} from './ui/mui-runtime.mjs';
 
 const rules = [
   ['Commanders', 'Commandants', 'A commander accompanies each eligible hero.', 'Un commandant accompagne chaque héros compatible.'],
@@ -197,7 +197,8 @@ function optionLabels(index, french) {
 }
 
 export function createWogOptions({menu, command, onChange}) {
-  let form, scrollAnchor, pending = null, timer, language, error = '';
+  let form, formHost, formEvents, scrollAnchor, pending = null, timer, language, error = '';
+  let previousLocation;
   const fields = [];
   function finish(message = '') {
     if(pending)scrollAnchor?.begin();
@@ -206,7 +207,10 @@ export function createWogOptions({menu, command, onChange}) {
     error = message;
   }
   function resizeFields(length) {
-    for (const field of fields.splice(length)) field.remove();
+    for (const field of fields.splice(length)) {
+      disposeMaterialRoot(field, false);
+      field.remove();
+    }
     const container = form.querySelector('.wog-rules');
     for (let index = fields.length; index < length; index++) {
       const field = document.createElement('fieldset');
@@ -217,9 +221,33 @@ export function createWogOptions({menu, command, onChange}) {
       language = null;
     }
   }
-  function mount() {
-    form = createAccordion({parent:menu.querySelector('.lobby-extra-options'),className:'wog-options lobby-panel',markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
+  function unmount(preserveLocation) {
+    if (!preserveLocation) previousLocation = undefined;
+    if (!form) return;
+    if (preserveLocation && formHost.isConnected) {
+      previousLocation = {
+        parent: formHost.parentElement,
+        before: formHost.previousElementSibling,
+        after: formHost.nextElementSibling,
+        open: form.open,
+      };
+    }
+    formEvents.abort();
+    disposeMaterialRoot(formHost, false);
+    formHost.remove();
     fields.length = 0;
+    form = formHost = formEvents = scrollAnchor = undefined;
+  }
+  function mount() {
+    if (form) unmount(false);
+    const parent = menu.querySelector('.lobby-extra-options');
+    const saved = previousLocation?.parent === parent ? previousLocation : undefined;
+    form = createAccordion({parent,className:'wog-options lobby-panel',open:saved?.open,markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
+    formHost = form.parentElement;
+    if (saved?.after?.parentElement === parent) saved.after.before(formHost);
+    else if (saved?.before?.parentElement === parent) saved.before.after(formHost);
+    previousLocation = undefined;
+    formEvents = new AbortController();
     form.addEventListener('change', event => {
       const input = event.target.closest('input[data-wog-option]');
       if (!input || input.disabled || pending) return;
@@ -232,8 +260,8 @@ export function createWogOptions({menu, command, onChange}) {
       }, 10000);
       onChange();
       command(109, request.index, request.value);
-    });
-    scrollAnchor=createScrollAnchor(form);
+    }, {signal:formEvents.signal});
+    scrollAnchor = createScrollAnchor(form);
     language = null;
   }
   return {
@@ -244,9 +272,11 @@ export function createWogOptions({menu, command, onChange}) {
     },
     update(state, busy = false) {
       const visible = state.mode === 'lobby' && state.wogOptionsEditable && state.wogOptions?.length >= 6;
-      if (!visible) { if (form?.isConnected && !form.hidden) form.hidden = true; return; }
+      if (!visible) {
+        unmount(state.mode === 'lobby');
+        return;
+      }
       if (!form?.isConnected) mount();
-      if (form.hidden) form.hidden = false;
       resizeFields(Math.min(state.wogOptions.length, rules.length));
       const feedbackChanged=form.getAttribute('aria-busy')!==String(!!pending);
       if(feedbackChanged)scrollAnchor.begin();

@@ -1,8 +1,9 @@
 import { expect, it, vi } from 'vitest'
+import { screen, userEvent, within } from 'storybook/test'
 import { localeSession } from '../../web/locale-state.mjs'
 import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
 
-it('stays hidden until an editable lobby offers enough options', () => {
+it('mounts options only while an editable lobby offers enough rules', () => {
   const view = mountOptions()
   view.options.observe({ mode: 'map' })
   view.options.update({ mode: 'map' })
@@ -23,11 +24,12 @@ it('stays hidden until an editable lobby offers enough options', () => {
     'Options up to date.',
   )
   expect(view.form().getAttribute('aria-busy')).toBe('false')
+  const originalForm = view.form()
   view.options.update({ mode: 'map' })
-  expect(view.form().hidden).toBe(true)
+  expect(view.form()).toBeNull()
   view.options.update({ mode: 'map' })
   view.options.update(lobby())
-  expect(view.form().hidden).toBe(false)
+  expect(view.form()).not.toBe(originalForm)
   const choices = Array(92).fill(-1)
   const firstOption = view.input(0, 1)
   view.options.update(lobby(choices))
@@ -230,9 +232,47 @@ it('reports an unconfirmed rule after ten seconds, in French', () => {
   )
   expect(view.form().querySelector('legend').textContent).toBe('Commanders')
   view.options.observe({ mode: 'map' })
-  view.form().remove()
+  expect(view.form()).toBeTruthy()
+  view.options.update({ mode: 'map' })
+  expect(view.form()).toBeNull()
   view.options.update(lobby())
   expect(view.menu.querySelectorAll('.wog-options')).toHaveLength(1)
+})
+
+it('preserves a temporary lobby selection and resets it after leaving the lobby', async () => {
+  const view = mountOptions()
+  const user = userEvent.setup()
+  const available = lobby(Array(6).fill(-1))
+  const unavailable = { ...available, wogOptionsEditable: false }
+  view.options.update(available)
+  const firstForm = view.form()
+  const following = view.addFollowingSetting()
+  const heading = () => screen.getByRole('button', { name: 'Options WoG' })
+  await user.click(heading())
+  await user.click(
+    within(screen.getByRole('group', { name: 'Commanders' })).getByRole(
+      'radio',
+      { name: 'On', exact: true },
+    ),
+  )
+  expect(view.command).toHaveBeenCalledExactlyOnceWith(109, 0, 1)
+  view.options.update(unavailable)
+  expect(view.form()).toBeNull()
+  expect(view.options.pending).toBe(true)
+  view.options.update(available)
+  expect(view.form()).not.toBe(firstForm)
+  expect(screen.getAllByRole('button')).toEqual([heading(), following])
+  expect(heading()).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('status')).toHaveTextContent('Applying setting…')
+  const received = lobby([1, -1, -1, -1, -1, -1])
+  view.options.observe(received)
+  view.options.update(received)
+  expect(view.options.pending).toBe(false)
+  expect(screen.getByRole('status')).toHaveTextContent('Options up to date.')
+  view.options.update({ mode: 'map' })
+  expect(view.form()).toBeNull()
+  view.options.update(available)
+  expect(heading()).toHaveAttribute('aria-expanded', 'false')
 })
 
 it('offers the enhanced secondary skills separately in English and French', () => {
