@@ -3485,13 +3485,13 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-<<<<<<< HEAD
   "work/browser-tests/settled-capture.mjs": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
-=======
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/simulated-engine.mjs": {
     "evidence": "work/browser-tests/recruitment-view-e2e.mjs (import); classification evidence, execution proof separate",
->>>>>>> origin/quality/agent-journeys-20261222
     "owner": "test-fixtures",
     "role": "active_test"
   },

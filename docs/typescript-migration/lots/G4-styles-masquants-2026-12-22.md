@@ -224,3 +224,5 @@ Le parcours des services de la ville tourne sur le vrai moteur. Il a révélé u
 Le parcours de revue générale vérifie sur le vrai moteur que les boutons de la ville, de la forge et du résultat de combat restent entiers dans trois formats.
 
 Six anciens parcours remis en état sont réunis, avec quatre défauts d’écran corrigés : motif d’achat impossible, réglage « Moyenne » à 320 px, barre des ressources de la salle de recrutement et libellés « Shot » et « Attack » en anglais.
+
+L’inventaire de cette réunion avait gardé des marques de conflit. Il est refait à partir des deux branches et contrôlé.
