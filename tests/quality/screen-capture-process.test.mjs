@@ -12,6 +12,16 @@ const closed = {
   stderr: 'locator.count: Target page, context or browser has been closed\n',
 }
 const crashed = { status: 1, stderr: 'page.evaluate: Target crashed \n' }
+const frozen = {
+  status: 1,
+  stderr:
+    'page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at capture.mjs:1:1\n',
+}
+const missingFonts = {
+  status: 1,
+  stderr:
+    'page.screenshot: Timeout 15000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n\n    at capture.mjs:1:1\n',
+}
 const succeeded = { status: 0, stderr: '' }
 const scenarioFailure = { status: 1, stderr: 'Scenario assertion failed\n' }
 const stopped = { status: null, signal: 'SIGTERM', stderr: '' }
@@ -39,7 +49,7 @@ function capture() {
   })
 }
 
-it.each([closed, crashed])(
+it.each([closed, crashed, frozen])(
   'restarts a failed browser once and discards the incomplete batch only',
   (browserFailure) => {
     writeFileSync(join(destination, 'previous-batch.png'), '')
@@ -71,6 +81,8 @@ it.each([closed, crashed])(
 it.each([
   [[closed, closed], 2, 'exit 1'],
   [[crashed, crashed], 2, 'exit 1'],
+  [[frozen, frozen], 2, 'exit 1'],
+  [[missingFonts], 1, 'exit 1'],
   [[scenarioFailure], 1, 'exit 1'],
   [[stopped], 1, 'SIGTERM'],
   [[{ error: startError, stderr: '' }], 1, startError.message],

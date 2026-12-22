@@ -4,6 +4,8 @@ import { join } from 'node:path'
 
 const browserClosed =
   /^(?:page|locator|browserContext|browserType)\.[^:]+: (?:Target page, context or browser has been closed|Target crashed)[ \t]*$/m
+const screenshotFrozen =
+  /^page\.screenshot: Timeout \d+ms exceeded\.\nCall log:\n(?:[ \t]+- .*\n)*[ \t]+- fonts loaded[ \t]*$/m
 
 export function runScreenCapture(runner, { cwd, env, label, destination }) {
   const existingFiles = new Set(readdirSync(destination))
@@ -20,9 +22,12 @@ export function runScreenCapture(runner, { cwd, env, label, destination }) {
     if (
       attempt === 1 &&
       result.status === 1 &&
-      browserClosed.test(result.stderr)
+      (browserClosed.test(result.stderr) ||
+        screenshotFrozen.test(result.stderr))
     ) {
-      console.warn(`Browser closed during ${label}. Retrying the capture once.`)
+      console.warn(
+        `Browser stopped responding during ${label}. Retrying the capture once.`,
+      )
       for (const file of readdirSync(destination)) {
         if (!existingFiles.has(file)) unlinkSync(join(destination, file))
       }

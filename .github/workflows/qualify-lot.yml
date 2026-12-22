@@ -83,6 +83,22 @@ jobs:
           test "$(cat "$RUNNER_TEMP/measures/measure-candidate/measured-sha.txt")" = "$GITHUB_SHA"
           git fetch origin "$revision" --no-tags --depth=1
           git diff --name-only "$revision" HEAD > "$RUNNER_TEMP/changes.txt"
+          mkdir "$RUNNER_TEMP/native"
+          jq -c '.[]' docs/typescript-migration/native-measures.json | while read -r measure; do
+            field() { jq -er "$1" <<< "$measure"; }
+            source="$(field .path)"
+            if ! printf '%s  %s\n' "$(field .source_sha256)" "$source" | sha256sum --check --status; then
+              echo "Native measure of $source is out of date"
+              continue
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$(field .run)" | jq -e --arg revision "$(field .revision)" '.head_sha == $revision and .conclusion == "success"'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$(field .artifact)" | jq -e --argjson run "$(field .run)" '.workflow_run.id == $run'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$(field .artifact)/zip" > "$RUNNER_TEMP/native.zip"
+            printf '%s  %s\n' "$(field .artifact_sha256)" "$RUNNER_TEMP/native.zip" | sha256sum --check
+            unzip -q -o "$RUNNER_TEMP/native.zip" -d "$RUNNER_TEMP/native/$(field .artifact)"
+            printf '%s\n' "$RUNNER_TEMP/native/$(field .artifact)/coverage-final.json" >> "$RUNNER_TEMP/native/reports.txt"
+          done
+          touch "$RUNNER_TEMP/native/reports.txt"
           cat > "$RUNNER_TEMP/combine.mjs" <<'JS'
           import assert from 'node:assert/strict'
           import {createRequire} from 'node:module'
@@ -99,6 +115,8 @@ jobs:
           const candidate = read('measures/measure-candidate/coverage-final.json')
           const previous = read('measures/measure-previous/coverage-final.json')
           const accepted = read('accepted/coverage-final.json')
+          const native = Object.assign({}, ...readFileSync(join(temporary, 'native/reports.txt'), 'utf8').split('\n').filter(Boolean)
+            .map((file) => JSON.parse(readFileSync(file, 'utf8'))))
           const changes = new Set(readFileSync(join(temporary, 'changes.txt'), 'utf8').trim().split('\n'))
           const complete = (entry) => {
             if (!entry) return false
@@ -112,6 +130,11 @@ jobs:
             if (complete(candidate[key])) { combined[key] = candidate[key]; continue }
             if (!changes.has(name) && !complete(previous[key]) && complete(accepted[key])) {
               combined[key] = accepted[key]
+              carried.push(name)
+              continue
+            }
+            if (complete(native[key])) {
+              combined[key] = native[key]
               carried.push(name)
               continue
             }
@@ -150,7 +173,17 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm test
-      - run: pnpm --dir tests/quality run lint
+      - name: Run the publication ratchets against the published branch
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          QUALITY_BASE="$(git rev-parse FETCH_HEAD)"
+          export QUALITY_BASE
+          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
+          node scripts/check-comments.mjs check --base "$QUALITY_BASE"
+          pnpm --dir tests/quality run lint
+          pnpm --dir tests/quality run check:format --base "$QUALITY_BASE"
+          pnpm --dir tests/quality run check:dom
   compare:
     name: Compare ${{ matrix.kind }}
     strategy:
