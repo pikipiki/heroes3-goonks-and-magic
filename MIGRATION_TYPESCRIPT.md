@@ -22,7 +22,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Mise à jour | 22 décembre 2026. Version en ligne : `1a642c8d` (G4, menu de choix de cible, vue de combat après rotation), [publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51115441800). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs et six parcours d’interface sont réparés, dont deux par délégation. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Essai TypeScript d’un seul module, sur une branche qui n’est pas publiée (`pilot/typescript-on-release-20261222`). La migration reste bloquée par G0 à G5. Pour le lot en cours, suivre `qualify/g4-release-20261222` puis `qualify/webkit-and-screens-20261222`. |
+| Prochaine action | Essai TypeScript d’un seul module, sur une branche qui n’est pas publiée (`pilot/typescript-on-release-20261222`). La migration reste bloquée par G0 à G5. Pour le lot en cours, suivre `qualify/g4-release-20261222` puis `qualify/webkit-and-screens-20261222`. Lot TypeScript A hors publication : 4 modules sur 15, branche `quality/agent-ts-a-20261222`. |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. Un pilote hors publication sur `pilot/typescript-native-dialog-20261222`. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

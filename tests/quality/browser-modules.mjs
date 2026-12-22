@@ -7,6 +7,10 @@ import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
   'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
+  'src/browser/battle-action.mts': 'web/battle-action.mjs',
+  'src/browser/battle-autocombat.mts': 'web/battle-autocombat.mjs',
+  'src/browser/battle-phase.mts': 'web/battle-phase.mjs',
+  'src/browser/spell-targeting.mts': 'web/spell-targeting.mjs',
 }
 
 export async function emitBrowserModule(source) {
