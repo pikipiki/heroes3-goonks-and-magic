@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { placeTroopDuringTactics } from './battle-tactics-native-interaction.mjs'
+import { verifySpellCancellation } from './verify-battle-spell-cancellation.mjs'
 
 const requireQualityPackage = createRequire(
   new URL('../../tests/quality/package.json', import.meta.url),
@@ -211,7 +212,6 @@ async function inspectOpponent(tapAction) {
 
 try {
   await openBattle()
-  await verifyVerticalBattleView()
   const nav = page.locator('.mobile-nav')
   const tapAction = async (label) => {
     const button = nav.locator(`[data-ui=${label}]`)
@@ -219,58 +219,65 @@ try {
       await nav.locator('.ui-overflow-trigger').tap()
     await button.tap({ timeout: 5000 })
   }
-  await inspectOpponent(tapAction)
-  await tapAction('battle-magic')
-  await wait(() => goonkMobileState.mode === 'spellbook')
-  const cost = await page.evaluate(
-    () =>
-      goonkMobileState.spellbook.spells.find((spell) => spell.id === 15).cost,
-  )
-  assert(Number.isInteger(cost) && cost > 0)
-  await page.locator('[data-spell="15"]').tap({ timeout: 5000 })
-  await page.locator('[data-cast-spell]').tap({ timeout: 5000 })
-  await wait(
-    () => goonkMobileState.mode === 'battle' && goonkMobileState.spellTargeting,
-  )
-  assert.equal(await nav.locator('[data-ui=target]').count(), 0)
-  await tapAction('targets')
-  const confirm = nav.locator('[data-ui=target-picker-confirm]')
-  const target = await page.evaluate(() =>
-    goonkMobileState.battleCells.find(
-      (cell) =>
-        cell.spellTarget &&
-        goonkMobileState.battleUnits.some(
-          (unit) => unit.enemy && unit.x === cell.x && unit.y === cell.y,
-        ),
-    ),
-  )
-  assert(target)
-  assert.equal(
-    await nav.locator('[data-target-select]').inputValue(),
-    target.x + ',' + target.y,
-  )
-  assert.equal(await confirm.isEnabled(), true)
-  const selectionBounds = await confirm.boundingBox()
-  assert(selectionBounds.width >= 44 && selectionBounds.height >= 44)
-  const beforeCast = await page.evaluate(() => goonkMobileState.heroMana)
-  assert(Number.isInteger(beforeCast) && beforeCast >= cost)
-  await confirm.tap()
-  await wait(
-    (previousMana) =>
-      goonkMobileState.mode === 'battle' &&
-      !goonkMobileState.spellTargeting &&
-      goonkMobileState.heroMana < previousMana,
-    beforeCast,
-  )
-  assert.equal(await nav.locator('[data-ui=target-picker-confirm]').count(), 0)
-  const afterCast = await page.evaluate(() => goonkMobileState.heroMana)
-  assert.equal(afterCast, beforeCast - cost)
-  assert.deepEqual(errors, [])
-  console.log(
-    'PASS',
-    engine,
-    'tactical placement, camera rotation, read-only inspection and native spell acknowledgement',
-  )
+  if (process.env.GOONK_CANCEL_PROOF) {
+    await verifySpellCancellation({ page, wait, combatSnapshot, tapAction, engine,
+      language, viewport, output: process.env.GOONK_CANCEL_PROOF })
+    assert.deepEqual(errors, [])
+  } else {
+    await verifyVerticalBattleView()
+    await inspectOpponent(tapAction)
+    await tapAction('battle-magic')
+    await wait(() => goonkMobileState.mode === 'spellbook')
+    const cost = await page.evaluate(
+      () =>
+        goonkMobileState.spellbook.spells.find((spell) => spell.id === 15).cost,
+    )
+    assert(Number.isInteger(cost) && cost > 0)
+    await page.locator('[data-spell="15"]').tap({ timeout: 5000 })
+    await page.locator('[data-cast-spell]').tap({ timeout: 5000 })
+    await wait(
+      () => goonkMobileState.mode === 'battle' && goonkMobileState.spellTargeting,
+    )
+    assert.equal(await nav.locator('[data-ui=target]').count(), 0)
+    await tapAction('targets')
+    const confirm = nav.locator('[data-ui=target-picker-confirm]')
+    const target = await page.evaluate(() =>
+      goonkMobileState.battleCells.find(
+        (cell) =>
+          cell.spellTarget &&
+          goonkMobileState.battleUnits.some(
+            (unit) => unit.enemy && unit.x === cell.x && unit.y === cell.y,
+          ),
+      ),
+    )
+    assert(target)
+    assert.equal(
+      await nav.locator('[data-target-select]').inputValue(),
+      target.x + ',' + target.y,
+    )
+    assert.equal(await confirm.isEnabled(), true)
+    const selectionBounds = await confirm.boundingBox()
+    assert(selectionBounds.width >= 44 && selectionBounds.height >= 44)
+    const beforeCast = await page.evaluate(() => goonkMobileState.heroMana)
+    assert(Number.isInteger(beforeCast) && beforeCast >= cost)
+    await confirm.tap()
+    await wait(
+      (previousMana) =>
+        goonkMobileState.mode === 'battle' &&
+        !goonkMobileState.spellTargeting &&
+        goonkMobileState.heroMana < previousMana,
+      beforeCast,
+    )
+    assert.equal(await nav.locator('[data-ui=target-picker-confirm]').count(), 0)
+    const afterCast = await page.evaluate(() => goonkMobileState.heroMana)
+    assert.equal(afterCast, beforeCast - cost)
+    assert.deepEqual(errors, [])
+    console.log(
+      'PASS',
+      engine,
+      'tactical placement, camera rotation, read-only inspection and native spell acknowledgement',
+    )
+  }
 } catch (error) {
   console.error(
     await page.evaluate(() => ({

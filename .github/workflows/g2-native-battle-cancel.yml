@@ -1,0 +1,64 @@
+name: Verify cancellation of native battle spell targeting
+on:
+  push:
+    branches: [quality/g2-native-battle-cancel-20261222]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      PORT: '8797'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
+      ISOLATION_HEADERS: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Package exact main sources with the approved engine
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 00c9a2e7da638bcb3639fb4e347a6bc496b4976a
+          git diff --exit-code HEAD^ HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
+          node scripts/prepare-web.mjs
+          node scripts/build-ui.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - name: Cancel targeting and verify native mana and turn state in both browsers
+        run: |
+          set -euo pipefail
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          proof="$RUNNER_TEMP/native-battle-cancel"
+          mkdir -p "$proof/chromium" "$proof/webkit"
+          git rev-parse HEAD HEAD^ > "$proof/revisions.txt"
+          node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/engine-build.json"
+          cmp "$proof/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          sha256sum web/mobile.mjs web/spell-targeting.mjs web/spellbook.mjs > "$proof/sources.sha256"
+          BROWSER=chromium GOONK_CANCEL_PROOF="$proof/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs > "$proof/chromium/browser.log" 2>&1 &
+          chromium_pid=$!
+          BROWSER=webkit GOONK_CANCEL_PROOF="$proof/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs > "$proof/webkit/browser.log" 2>&1 &
+          webkit_pid=$!
+          failed=0
+          wait "$chromium_pid" || failed=1
+          wait "$webkit_pid" || failed=1
+          cat "$proof/chromium/browser.log" "$proof/webkit/browser.log"
+          test "$failed" -eq 0
+          test -s "$proof/chromium/receipt.json"
+          test -s "$proof/webkit/receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-battle-cancel
+          path: ${{ runner.temp }}/native-battle-cancel
