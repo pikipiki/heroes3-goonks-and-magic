@@ -131,7 +131,7 @@ export function createTownServices({ root, command }) {
         const { machine, description, action, status } = blacksmithDetails(data)
         renderMarkup(
           panel,
-          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3>${description ? `<p>${esc(description)}</p>` : ''}${fleetDetails(data?.fleet)}${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${esc(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button>${fleetAction(data)}<button type="button" data-service-back>← Back</button></footer>`,
+          `${head('Blacksmith')}<div class="service-art"><canvas width="640" height="480" aria-label="${machine}"></canvas></div><section class="service-description"><h3>${machine}</h3>${description ? `<p>${esc(description)}</p>` : ''}${fleetDetails(data?.fleet)}${warMachineStatsMarkup(data?.upgrade?.currentStats, data?.upgrade?.nextStats)}<div class="service-cost"><img src="./web/h3-theme/resource-gold.png" alt="Gold"><strong>${new Intl.NumberFormat('en-US').format(data?.cost || 0)}</strong></div>${data?.canBuy ? '' : `<p role="status">${esc(status)}</p>`}</section><footer><button type="button" class="primary" data-service-buy ${data?.canBuy ? '' : 'disabled'}>${action}</button>${fleetAction(data)}</footer>`,
         )
         captureAt = performance.now() + 80
       } else {

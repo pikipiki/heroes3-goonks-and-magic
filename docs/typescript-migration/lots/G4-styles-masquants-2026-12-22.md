@@ -113,3 +113,11 @@ Vérifié en français sur 12 captures Chromium et WebKit : 8 identiques, 4 modi
 `recruitment-view-e2e.mjs` reste en échec sur deux attentes : des colonnes de même largeur, contraires aux largeurs écrites dans la feuille de style, et le repère des recrues sur tablette 1024 × 768, absent à l’écran. La seconde reste à diagnostiquer.
 
 Le registre des sources liées aux preuves natives connaît maintenant la feuille du recrutement ; ses contrôles passent.
+
+## Un seul bouton de fermeture, 22 décembre
+
+Branche `quality/single-close-20261222`, au-dessus du recrutement. « Retour » disparaît à la source quand il faisait la même chose que la croix : choix du château et de la carte en partie hébergée, armée du héros, forge. Dans le détail d’un bâtiment, « Retour » reste, car il ramène à la liste.
+
+Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux langues, aucune anomalie. Les deux sélecteurs hébergés sont couverts par les tests DOM, sans capture dédiée. La barre d’armée garde « Scinder » et « Plus ». Le filtre `data-hero-army-back` de `web/ui/screen.mjs` ne sert plus ; ce fichier est lié à une preuve native et son nettoyage attend une nouvelle preuve.
+
+À adapter avec les anciens parcours : `mobile-services-native-e2e.mjs` et `general-review-native-e2e.mjs`, absents de la CI, cherchent encore « Retour » dans le pied de la forge.

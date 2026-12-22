@@ -105,8 +105,6 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
   panel.querySelector('[data-hero-army-details]').click()
   expect(command).toHaveBeenCalledWith(41, 5, 0)
   panel.querySelector('[data-hero-troop-equipment]').click()
-  panel.querySelector('[data-hero-army-back]').click()
-  expect(command).toHaveBeenCalledWith(63)
 })
 
 it.each([
