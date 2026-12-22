@@ -188,3 +188,5 @@ L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans cor
 `cheat-codes`, `high-score-presentation`, `scenario-title` et `scenario-details` suivent, à résultats égaux.
 
 `setup-choice-icons`, `town-action-icons`, `town-building-sizes` et `town/eighth/building-art` suivent, à résultats égaux.
+
+`town-building-layout` est émis depuis sa source typée. Quatre fichiers de données gardent leur `.mjs` et reçoivent un type.

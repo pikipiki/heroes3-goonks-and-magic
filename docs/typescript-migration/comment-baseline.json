@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "c3641093fc8c595a93ba5565bbceace6c86dd385",
+  "sourceCommit": "c9fa129d57a05cc364a124eb4c0715f30648271d",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2215,
-    "comments": 1451,
-    "commentLines": 1666,
-    "fullCommentOnlyLines": 1640,
+    "files": 2220,
+    "comments": 1447,
+    "commentLines": 1662,
+    "fullCommentOnlyLines": 1636,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1640
+    "narrativeCandidateLines": 1636
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 29,
+      "files": 34,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 380,
-      "fullCommentOnlyLines": 385,
-      "narrativeCandidateLines": 385
+      "comments": 376,
+      "fullCommentOnlyLines": 381,
+      "narrativeCandidateLines": 381
     },
     "work/browser-tests": {
       "files": 848,
@@ -1727,12 +1727,6 @@
     },
     "web/town-building-crops.mjs": {
       "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1
-    },
-    "web/town-building-layout.mjs": {
-      "69d77a39af114a34ac1a1446a48bb09612b9244716fbf0c0382c8236da935def": 1,
-      "5fa73393b8e72c6e851412b378e41c157081d7170126f1fdeb83c17af79c0968": 1,
-      "134118b22111383858a6accde5c1546f06ba4406238bca15b92c1c45e74c78e4": 1,
-      "abea25e56b2c12f469f81c590f0773a90436bfdac612113dd149ea60acc06a85": 1
     },
     "web/town-building-names.mjs": {
       "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,

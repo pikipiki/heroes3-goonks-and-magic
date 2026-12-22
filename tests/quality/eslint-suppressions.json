@@ -4915,11 +4915,6 @@
       "count": 5
     }
   },
-  "web/town-building-layout.mjs": {
-    "id-length": {
-      "count": 16
-    }
-  },
   "web/town-building-menu.mjs": {
     "goonk/no-set-timeout": {
       "count": 2
