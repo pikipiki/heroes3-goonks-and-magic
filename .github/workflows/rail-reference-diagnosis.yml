@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        reference: [unchanged-parent, published-pages]
+        reference: [published-pages]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     env:
@@ -48,7 +48,7 @@ jobs:
             else
               lockfiles=(package-lock.json)
             fi
-            git archive "$revision" package.json "${lockfiles[@]}" scripts/build-ui.mjs src web work/browser-tests | tar -xf - -C "$reference"
+            git archive "$revision" package.json "${lockfiles[@]}" scripts/build-ui.mjs src web work/browser-tests mod/tum-era/content/translation | tar -xf - -C "$reference"
             cd "$reference"
             if [[ -f pnpm-lock.yaml ]]; then
               pnpm install --frozen-lockfile --ignore-scripts
