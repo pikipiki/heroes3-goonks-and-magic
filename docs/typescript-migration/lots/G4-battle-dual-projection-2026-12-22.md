@@ -13,3 +13,5 @@ Les trois suites de Vitest atteignent les quatre seuils à 100 %. Le hook a cepe
 Le lanceur français récupère explicitement l’objet de base après les commits de preuve intermédiaires. Le premier essai français corrigé s’est arrêté avant Playwright faute de cet objet dans le checkout peu profond. [Vérification de référence](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50950825833)
 
 Le hook suit les interactions historiques et la couverture exacte a passé. Le dernier contrôle cible uniquement l’identité du canvas encore monté et le hook sur les assertions finales, avec les mêmes octets applicatifs. [Couverture et hook](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951156803)
+
+Le test ciblé a validé l’identité du canvas encore monté. Le hook du même run a exigé l’index dans le changement indexé. Le dernier contrôle reprend toute la différence depuis la base de travail et réutilise le résultat du test. [Identité active](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951644136)

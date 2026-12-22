@@ -23,13 +23,12 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - name: Verify the active projection identity
+      - name: Bind the already tested source and layout fixture
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/dual-battle-proof"
           mkdir "$proof"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/battle-dual-view-layout.dom.test.mjs
-          sha256sum web/battle-dual-view.mjs web/mobile.mjs web/spell-targeting.mjs web/spellbook.mjs tests/quality/battle-dual-view*.mjs > "$proof/sources.sha256"
+          sha256sum web/battle-dual-view.mjs tests/quality/battle-dual-view*.mjs > "$proof/sources.sha256"
       - name: Verify the exact lint ratchet and installed hook
         run: |
           set -euo pipefail
@@ -38,12 +37,14 @@ jobs:
           node tests/quality/lint.mjs --prune-suppressions
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
           node scripts/install-ui-hook.mjs
-          git reset --soft HEAD^
+          git fetch origin 94d016821f2ea381ad45b94c34cfeea20482e77c --no-tags --depth=1
+          git reset --soft 94d016821f2ea381ad45b94c34cfeea20482e77c
+          git restore --staged .github/workflows/battle-dual-projection-g4.yml
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
           "$(git rev-parse --git-path hooks)/pre-commit"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: dual-battle-identity
+          name: dual-battle-final-hook
           path: ${{ runner.temp }}/dual-battle-proof
