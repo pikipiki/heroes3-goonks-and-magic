@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -26,8 +26,8 @@ jobs:
           set -euo pipefail
           proof="$RUNNER_TEMP/screen-close-proof"
           mkdir "$proof"
-          git diff --exit-code HEAD^ HEAD -- web src work/browser-tests
-          git rev-parse HEAD^ > "$proof/base-revision.txt"
+          git diff --exit-code 00c9a2e7da638bcb3639fb4e347a6bc496b4976a HEAD -- web src work/browser-tests
+          git rev-parse HEAD^^ > "$proof/base-revision.txt"
           sha256sum web/ui/screen.mjs web/ui/modal-boundary.mjs web/ui/contracts.mjs web/online-lobby.mjs web/weekly-recruits.mjs web/mobile.mjs web/recruitment-families.mjs > "$proof/sources.sha256"
           node tests/quality/ui-screen-close-probe.mjs | tee "$proof/outcomes.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
