@@ -42,15 +42,15 @@ async function observeRankings(page, capture) {
 async function observeMage(page, locale, capture) {
   const french = locale==='fr'
   const selector = page.getByRole('combobox',{name:french?'Niveau de magie':'Spell level'})
-  const magic = page.getByRole('button',{name:/Magic Arrow|Flèche magique/})
-  const ice = page.getByRole('button',{name:/Ice Bolt|Éclair de glace/})
+  const magic = page.getByRole('button',{name:/Magic Arrow|Flèche magique/i})
+  const ice = page.getByRole('button',{name:/Ice Bolt|Éclair de glace/i})
   await expect(magic).toHaveAttribute('aria-pressed','true')
   await expect(ice).toHaveCount(0)
   const levelOne = await capture()
   await selector.press('Enter')
   await page.getByRole('option',{name:french?'Niveau 2':'Level 2',exact:true}).click()
   await expect(ice).toHaveAttribute('aria-pressed','true')
-  await expect(page.getByRole('heading',{name:/Ice Bolt|Éclair de glace/})).toBeVisible()
+  await expect(page.getByRole('heading',{name:/Ice Bolt|Éclair de glace/i})).toBeVisible()
   await expect(magic).toHaveCount(0)
   return { 'mage-level-one':levelOne, 'mage-level-two':await capture() }
 }
