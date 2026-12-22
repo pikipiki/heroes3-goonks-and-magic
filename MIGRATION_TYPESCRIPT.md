@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Dernière publication vérifiée : `02797b2d`, [verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51026359716). Celle de `d77f862b` est [à vérifier](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51041345085). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs sont réparés. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Publier les panneaux en plein écran, puis qualifier ensemble le salon et l’écran principal. Traiter ensuite les déclarations CSS `display:none` recensées par G4 et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
+| Prochaine action | Vérifier la publication des panneaux en plein écran, puis qualifier de nouveau le salon et l’écran principal après la correction du style de l’arbre. Traiter ensuite les déclarations CSS `display:none` recensées par G4 et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
 | Dernier relais | [Carte et écran principal](docs/typescript-migration/lots/G4-ecran-principal-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

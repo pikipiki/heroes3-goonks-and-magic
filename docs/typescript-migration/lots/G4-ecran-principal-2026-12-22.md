@@ -25,3 +25,5 @@ Le témoin natif `source127` est à rejouer sur GitHub pour les nouvelles emprei
 Qualifier ce lot avec le salon et les listes, puis le publier. Traiter les déclarations CSS `display:none` recensées par G4, dont `.battle-tools`, puis le gel intermittent de WebKit sur tablette. Valider G0 à G5 sur une révision commune. P02 reste bloquée.
 
 Le lot précédent, `d77f862b`, est intégré à cette branche. La qualification porte sur l’ensemble.
+
+La première qualification, [51044767993](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51044767993), a trouvé un écart dans `commander-level` : le bouton ✕ du pied de l’arbre de niveau perdait son fond rouge. L’exclusion de style est maintenant limitée à l’en-tête. Les captures locales de cet écran sont de nouveau identiques sous WebKit. Sous Chromium, deux captures sur 42 gardent un léger écart de teinte sur ce bouton. `battle-inspection` s’est arrêtée pendant la capture de la version en ligne, avec le gel WebKit déjà connu.
