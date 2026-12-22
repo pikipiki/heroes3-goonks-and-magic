@@ -1,0 +1,51 @@
+name: Measure tablet WebKit capture freezes
+on:
+  push:
+    branches: [quality/g4-tablet-webkit-freeze-20261222]
+permissions:
+  contents: read
+jobs:
+  repeat:
+    name: repeat (${{ matrix.source }}, ${{ matrix.copy }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [candidate, reference]
+        copy: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - name: Repeat the tablet battle inspection captures
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          set -uo pipefail
+          work="$GITHUB_WORKSPACE"
+          if [ "$SOURCE" = reference ]; then
+            git fetch --no-tags --depth=1 origin 37728bb3347e90633ca29ed1f1f72f6b42a4e1c4
+            work="$RUNNER_TEMP/reference"; mkdir "$work"
+            git archive 37728bb3347e90633ca29ed1f1f72f6b42a4e1c4 package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$work"
+            (cd "$work" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          fi
+          failed=0; total=0; end=$((SECONDS+540))
+          while [ $SECONDS -lt $end ]; do
+            for language in fr en; do
+              out="$RUNNER_TEMP/captures"; rm -rf "$out"; mkdir "$out"; total=$((total+1))
+              if ! (cd "$work" && UI_CASES='battle-inspection-ready,battle-inspection-waiting,battle-inspection-illegal-spell-target,battle-inspection-wall-target' UI_FORMAT=tablet UI_STABLE_MENU_CAPTURE=1 UI_CAPTURE_ALL=1 UI_CAPTURE_DIR="$out" UI_REPORT_PREFIX="$out/report" UI_COMPARE_BASELINE=0 UI_MATRIX_CAPTURE_SOURCE="$SOURCE" UI_ENGINE=webkit UI_LANGUAGE=$language UI_SIZE=820 timeout -k 5 60 node "$GITHUB_WORKSPACE/work/browser-tests/material-screen-matrix-e2e.mjs") > "$RUNNER_TEMP/out.log" 2>&1; then
+                failed=$((failed+1)); echo "FAILED $language attempt $total"; tail -12 "$RUNNER_TEMP/out.log"; ls "$out"
+              fi
+            done
+          done
+          echo "RESULT $SOURCE failed=$failed total=$total"
+          [ "$failed" = 0 ]

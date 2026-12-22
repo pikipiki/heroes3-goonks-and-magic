@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Le rail corrigé, la vue stratégique, l’échange de héros, le menu, le calendrier et le défilement sont réunis et qualifiés à `decdd592`. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication Pages de cet assemblage, puis intégrer la ville vide et les options WoG. G2 et G4 restent ouvertes. |
+| Prochaine action | Lire les répétitions WebKit en tablette avant de laisser Pages déployer les panneaux. |
 | Dernier relais | [Cumul des panneaux](docs/typescript-migration/lots/G4-common-panels-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
