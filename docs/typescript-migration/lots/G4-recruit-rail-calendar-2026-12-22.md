@@ -13,3 +13,7 @@ Le run 50961991044 a passé le lint puis s’est arrêté sur des espaces en fin
 Le clone du workflow remonte à huit commits pour atteindre la base `f45adbe3`. Le run précédent est annulé, il ne contenait pas cette base.
 
 Le run 50962919102 a refusé une sélection directe déplacée dans le test historique du rail. Le test construit maintenant sa barre du royaume, ce qui retire deux sélections directes. Le hook complet passe en local contre `f45adbe3`.
+
+Le run [50964181289](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50964181289) à `753d2271` a passé le hook, les 11 tests et les 16 comparaisons à zéro pixel. Il s’est arrêté ensuite sur le filtre `jq` qui relit le résumé de couverture, mal écrit et jamais exécuté jusque-là. Le filtre est corrigé. Le reçu source127 du run 50958495388 est enregistré dans `tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json`, archive `f567a3624e03e379be32666784d763930ffd53793eae955dfeb2748ec7e9fee9`, et ses sept empreintes correspondent aux sources du lot.
+
+Reste à faire avant intégration. Relire ce run corrigé, puis requalifier le cumul des 330 modules après la publication du rail et de la vue stratégique.

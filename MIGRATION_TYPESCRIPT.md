@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — démonter le calendrier de recrutement dans la colonne qui porte la fermeture. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la qualification complète du cycle du calendrier et des captures exactes, puis enregistrer le reçu source127 déjà vert au run 50958495388. |
+| Prochaine action | Relire la qualification du calendrier après correction du filtre de couverture. Le reçu source127 du run 50958495388 est enregistré. Requalifier ensuite le cumul après le rail et la vue stratégique. |
 | Dernier relais | [Calendrier dans la colonne de recrutement](docs/typescript-migration/lots/G4-recruit-rail-calendar-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

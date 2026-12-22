@@ -48,7 +48,7 @@ jobs:
           proof="$RUNNER_TEMP/rail-calendar-coverage"
           sha256sum web/ui/purchase-context.mjs web/ui/rail-chrome.mjs tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-rail-chrome.dom.test.mjs tests/quality/ui-rail-close-lifecycle.dom.test.mjs > "$proof/sources.sha256"
           node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/ui-dialog-and-purchase.dom.test.mjs tests/quality/ui-rail-chrome.dom.test.mjs tests/quality/ui-rail-close-lifecycle.dom.test.mjs tests/quality/ui-kingdom-chrome.dom.test.mjs --coverage.enabled --coverage.include=web/ui/purchase-context.mjs --coverage.include=web/ui/rail-chrome.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof"
-          jq -e 'to_entries|length==3 and all(.value; .lines.pct==100 and .statements.pct==100 and .functions.pct==100 and .branches.pct==100)' "$proof/coverage-summary.json"
+          jq -e '[.[]] | length==3 and all(.[]; .lines.pct==100 and .statements.pct==100 and .functions.pct==100 and .branches.pct==100)' "$proof/coverage-summary.json"
       - name: Compare both rail states and prove calendar mounting with public observations
         if: ${{ !cancelled() }}
         run: |
