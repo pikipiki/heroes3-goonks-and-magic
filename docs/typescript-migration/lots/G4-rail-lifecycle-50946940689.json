@@ -1,0 +1,815 @@
+{
+  "run": 50946940689,
+  "job": 157276629421,
+  "revision": "e00f1c4730ff0b40a73f23c71493c56ae54356c0",
+  "archive": 17498949329,
+  "archiveSha256": "61e84a32dc501d44c1d9c893e8ce1d7cd40de8acf6cca19ecba81e3fe6de678d",
+  "reference": "33f52a407cb3f12e168f203397da219eaa40e8f9",
+  "sourceHashes": [
+    "5fef9cddc425c5b358e7cdde474066416d4898b2ba6dbe82833cd651edaaf7f9  web/ui/phone-composition.css",
+    "0860223cbe088b8f1b14cbba8c9ac6271fa096724c6a3841447e024863dc1600  web/ui/purchase-context.css",
+    "b74a6050a4877cc8869b39288c01dbde3d16239d2b591ccefbc5c6aa14570a0d  web/ui/rail-chrome.mjs"
+  ],
+  "pairs": [
+    {
+      "label": "chromium-fr-716-279",
+      "viewport": {
+        "width": 716,
+        "height": 279
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "2c50ff298849bd69cb945d59e9c28c8506d473fabf49c455988f61c9790d7311",
+      "actualSha256": "2c50ff298849bd69cb945d59e9c28c8506d473fabf49c455988f61c9790d7311"
+    },
+    {
+      "label": "chromium-fr-844-390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "40fe283ec5760d17a9289c00e25be8f5968bf02a50976044a67e1b3b30b2fe98",
+      "actualSha256": "40fe283ec5760d17a9289c00e25be8f5968bf02a50976044a67e1b3b30b2fe98"
+    },
+    {
+      "label": "chromium-en-716-279",
+      "viewport": {
+        "width": 716,
+        "height": 279
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "a57c8031cc5e233d9722286403ec06b647b24d550c24c22fde7631c58e678cd9",
+      "actualSha256": "a57c8031cc5e233d9722286403ec06b647b24d550c24c22fde7631c58e678cd9"
+    },
+    {
+      "label": "chromium-en-844-390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "20865aceb30d0e2dc391a2f625b6ab2921bee765e384b733383825db6291e770",
+      "actualSha256": "20865aceb30d0e2dc391a2f625b6ab2921bee765e384b733383825db6291e770"
+    },
+    {
+      "label": "webkit-fr-716-279",
+      "viewport": {
+        "width": 716,
+        "height": 279
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "c7430f19261acb9f1c41659a1c7382e84705ac60ad92b4f20e48a196986282ad",
+      "actualSha256": "c7430f19261acb9f1c41659a1c7382e84705ac60ad92b4f20e48a196986282ad"
+    },
+    {
+      "label": "webkit-fr-844-390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.421875,
+          57.765625,
+          7.09375,
+          108.421875,
+          57.765625,
+          7.09375,
+          83.390625,
+          25.09375
+        ],
+        "columnClearances": [
+          2.078125,
+          2.09375,
+          2.078125,
+          2.09375,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "548cc64ae7d423d60be09a28c08de4f4b381f2d76b77f4102d4cc06234b93851",
+      "actualSha256": "548cc64ae7d423d60be09a28c08de4f4b381f2d76b77f4102d4cc06234b93851"
+    },
+    {
+      "label": "webkit-en-716-279",
+      "viewport": {
+        "width": 716,
+        "height": 279
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 716,
+          "height": 279
+        },
+        "exit": {
+          "x": 663,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 451,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 479,
+          "y": 61,
+          "width": 228,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "8c22a2185ea23164a272771fc0f2b6c917401b9450e29d5f048045054f0a18d6",
+      "actualSha256": "8c22a2185ea23164a272771fc0f2b6c917401b9450e29d5f048045054f0a18d6"
+    },
+    {
+      "label": "webkit-en-844-390",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "expected": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "actual": {
+        "paper": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        },
+        "exit": {
+          "x": 791,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "entry": {
+          "x": 579,
+          "y": 5,
+          "width": 48,
+          "height": 48
+        },
+        "title": {
+          "x": 606.25,
+          "y": 61,
+          "width": 228.75,
+          "height": 24
+        },
+        "clearances": [
+          108.40625,
+          57.75,
+          7.078125,
+          108.40625,
+          57.75,
+          7.078125,
+          83.390625,
+          25.078125
+        ],
+        "columnClearances": [
+          2.0625,
+          2.078125,
+          2.0625,
+          2.078125,
+          27.71875
+        ]
+      },
+      "assessment": {
+        "changedPixels": 0,
+        "referenceInactiveProxyCount": 1,
+        "candidateInactiveProxyCount": 0
+      },
+      "expectedSha256": "95bb1aac4e590b34f8203c90b03bce09b9b89150d8af921f27ffd7b9a597042b",
+      "actualSha256": "95bb1aac4e590b34f8203c90b03bce09b9b89150d8af921f27ffd7b9a597042b"
+    }
+  ]
+}

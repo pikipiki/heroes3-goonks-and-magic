@@ -1,0 +1,83 @@
+{
+  "sourceSha256": {
+    "web/ui/rail-chrome.mjs": "b74a6050a4877cc8869b39288c01dbde3d16239d2b591ccefbc5c6aa14570a0d",
+    "web/ui/purchase-context.css": "0860223cbe088b8f1b14cbba8c9ac6271fa096724c6a3841447e024863dc1600",
+    "web/ui/phone-composition.css": "5fef9cddc425c5b358e7cdde474066416d4898b2ba6dbe82833cd651edaaf7f9",
+    "tests/quality/ui-rail-close-lifecycle.dom.test.mjs": "1e49cb10b5349f195ea50ced1b823e818ebe46a18b26ab6ae30818da56e05ecd"
+  },
+  "producers": {
+    "initial": {
+      "run": 50944235552,
+      "revision": "fded64509ba08552ef5b1f5cd061243cdb84a9c4",
+      "job": 157267622823,
+      "job_name": "reconcile",
+      "job_status": "success",
+      "step": "Authenticate producer jobs, exact source trees and coverage archives",
+      "step_status": "success",
+      "artifact": 17497894023,
+      "sha256": "82106b6bd3589bd5128e892368ede2656fc418bf0e1f88c21105c0c8b893977b",
+      "report_sha256": "bcd7c540306bc155d7967dec2f31376a3fe0b3b9a413397c259a0d93bac1b42b"
+    },
+    "coverage": {
+      "run": 50925817871,
+      "revision": "7d696e911a5a5240433f29d1b5bcde1d27f025a8",
+      "job": 157205580564,
+      "job_name": "qualify",
+      "job_status": "failure",
+      "step": "Measure exact rail coverage and ownership",
+      "step_status": "success",
+      "artifact": 17489629754,
+      "sha256": "a44d83334f9747984d76824fa537cec107a5fd3264189ec374ba55ded00c8339",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "lint": {
+      "run": 50926931329,
+      "revision": "09765202419e2bc2cc33676f847ad07a00f03852",
+      "job": 157209278701,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Verify the full lint ratchet and installed hook",
+      "step_status": "success",
+      "artifact": 17492002249,
+      "sha256": "b978f422fb4d229c648963971306d781b4cc30c4351f1396fd727b746431ed84"
+    },
+    "native": {
+      "run": 50933157800,
+      "revision": "8a702d4833708a5a8f05826653763c54d77a131a",
+      "job": 157230368978,
+      "job_name": "verify (rail-candidate, 09765202419e2bc2cc33676f847ad07a00f03852)",
+      "job_status": "success",
+      "step": "Replay the established native warning, reward, save and cooldown witness",
+      "step_status": "success",
+      "artifact": 17494708233,
+      "sha256": "e4301479d713895465a97352f90a6b6cecc00d31f436a5839e1564fa106a5ce8"
+    },
+    "geometry": {
+      "run": 50946098038,
+      "revision": "33f52a407cb3f12e168f203397da219eaa40e8f9",
+      "job": 157273796070,
+      "job_name": "compare",
+      "job_status": "success",
+      "step": "Compare clearance and unchanged areas against the last published layout",
+      "step_status": "success",
+      "artifact": 17501180412,
+      "sha256": "5164535ce262fc1b7d822726f2e0c6a3c5e6a926770b20c582a9c5bc02e5359f"
+    },
+    "lifecycle": {
+      "run": 50946940689,
+      "revision": "e00f1c4730ff0b40a73f23c71493c56ae54356c0",
+      "job": 157276629421,
+      "job_name": "compare",
+      "job_status": "success",
+      "step": "Keep the active rail identical and physically remove its inactive proxy",
+      "step_status": "success",
+      "artifact": 17498949329,
+      "sha256": "61e84a32dc501d44c1d9c893e8ce1d7cd40de8acf6cca19ecba81e3fe6de678d"
+    }
+  }
+}

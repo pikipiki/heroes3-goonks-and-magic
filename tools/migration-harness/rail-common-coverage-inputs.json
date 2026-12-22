@@ -1,0 +1,59 @@
+{
+  "initial": {
+    "run": 50944235552,
+    "revision": "fded64509ba08552ef5b1f5cd061243cdb84a9c4",
+    "job": 157267622823,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17497894023,
+    "sha256": "82106b6bd3589bd5128e892368ede2656fc418bf0e1f88c21105c0c8b893977b",
+    "report_sha256": "bcd7c540306bc155d7967dec2f31376a3fe0b3b9a413397c259a0d93bac1b42b"
+  },
+  "sources": {
+    "web/ui/rail-chrome.mjs": {
+      "run": 50925817871,
+      "revision": "7d696e911a5a5240433f29d1b5bcde1d27f025a8",
+      "job": 157205580564,
+      "job_name": "qualify",
+      "job_status": "failure",
+      "step": "Measure exact rail coverage and ownership",
+      "step_status": "success",
+      "artifact": 17489629754,
+      "sha256": "a44d83334f9747984d76824fa537cec107a5fd3264189ec374ba55ded00c8339",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "docs/typescript-migration/inventory-current.json",
+    "tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json",
+    "tests/quality/eslint-suppressions.json",
+    "tests/quality/ui-rail-close-lifecycle.dom.test.mjs",
+    "web/ui/phone-composition.css",
+    "web/ui/purchase-context.css",
+    "web/ui/rail-chrome.mjs"
+  ],
+  "allowed_changes": [
+    ".github/workflows/rail-common-coverage-g4.yml",
+    "MIGRATION_TYPESCRIPT.md",
+    "docs/typescript-migration/inventory-current.json",
+    "docs/typescript-migration/lots/G2-recruitment-rail-clearance-50946098038.json",
+    "docs/typescript-migration/lots/G4-rail-common-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-rail-common-support.json",
+    "docs/typescript-migration/lots/G4-rail-lifecycle-50946940689.json",
+    "tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json",
+    "tests/quality/eslint-suppressions.json",
+    "tests/quality/ui-rail-close-lifecycle.dom.test.mjs",
+    "tools/migration-harness/rail-common-coverage-inputs.json",
+    "tools/migration-harness/reconcile-rail-common-coverage.py",
+    "web/ui/phone-composition.css",
+    "web/ui/purchase-context.css",
+    "web/ui/rail-chrome.mjs"
+  ]
+}
