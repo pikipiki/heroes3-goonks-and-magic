@@ -120,8 +120,8 @@ jobs:
         if: matrix.suite == 'quality'
         env:
           GH_TOKEN: ${{ github.token }}
-          COVERAGE_EVIDENCE_RUN: '50930210398'
-          COVERAGE_EVIDENCE_SHA: 0f2d46813e12195c73ad42597f15b63c485d236d
+          COVERAGE_EVIDENCE_RUN: '50941531369'
+          COVERAGE_EVIDENCE_SHA: ec3793ffdbb4a6ddbf9071ed5dcdf07b8d2ef1c9
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/exact-quality-coverage"
@@ -136,16 +136,16 @@ jobs:
           assert.equal(coveredModules.length,330)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
           JS
-          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157220365495 and .name == "reconcile" and .conclusion == "success")'
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/157220365495/logs" > "$proof/producer.log"
-          grep -Fq "Artifact ID 17493362322" "$proof/producer.log"
-          grep -Fq "SHA256 digest of uploaded artifact zip is 9e5aea5a619ad84266252d8972a300650eaff6ba6a17d62f57d48e4b84ad69c6" "$proof/producer.log"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17493362322/zip" > "$proof/coverage.zip"
-          printf '%s  %s\n' 9e5aea5a619ad84266252d8972a300650eaff6ba6a17d62f57d48e4b84ad69c6 "$proof/coverage.zip" | sha256sum --check
+          gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 157258553696 and .name == "reconcile" and .conclusion == "success")'
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/157258553696/logs" > "$proof/producer.log"
+          grep -Fq "Artifact ID 17499175245" "$proof/producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is eba01ac83723421e2b1c6cdc06a007fc3b27a1478e85474ce1eaa209cd1101df" "$proof/producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17499175245/zip" > "$proof/coverage.zip"
+          printf '%s  %s\n' eba01ac83723421e2b1c6cdc06a007fc3b27a1478e85474ce1eaa209cd1101df "$proof/coverage.zip" | sha256sum --check
           mkdir -p tests/quality/coverage
           unzip -q "$proof/coverage.zip" -d tests/quality/coverage
           test "$(cat tests/quality/coverage/qualification-sha.txt)" = "$COVERAGE_EVIDENCE_SHA"
-          printf '%s  %s\n' c8ff24ab0abe70aaa420a60d4a8a7c81865c6a3f3529c1e5b7d45d097a034451 tests/quality/coverage/coverage-final.json | sha256sum --check
+          printf '%s  %s\n' 6cca93fd818aa51a97cef1870b4360b0f9b4543f213e58d54803d1263dc6250b tests/quality/coverage/coverage-final.json | sha256sum --check
           printf '%s  %s\n' a1d881e2f03d9c809c7364ee2049ece7041b085c7b9de316dcedbc2401b081ef tests/quality/coverage/coverage-summary.json | sha256sum --check
           node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
           node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json

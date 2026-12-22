@@ -1,0 +1,43 @@
+{
+  "revision": "ec3793ffdbb4a6ddbf9071ed5dcdf07b8d2ef1c9",
+  "run": 50941531369,
+  "previous_run": 50930210398,
+  "retained_maps": 329,
+  "updated_maps": {
+    "work/browser-tests/screen-capture-process.mjs": {
+      "sha256": "b1a544171f2766a33093fc46495aaf2c07fdbb54258f6628859f1ba8f4f6fd45",
+      "coverage_sha256": "a89a6554829dc2b2a1da312402c20bfee1c0efd10db4d390f93fd5ac8f6ea4bc",
+      "summary_sha256": "ebcc910b56e50963fd82723c20976d4d3ee3d88e49845b845495405d3486a2de",
+      "metrics": {
+        "lines": {
+          "total": 13,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 17,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "run": 50940781820,
+      "artifact": 17498296800
+    }
+  },
+  "coverage_final_sha256": "6cca93fd818aa51a97cef1870b4360b0f9b4543f213e58d54803d1263dc6250b",
+  "coverage_summary_sha256": "a1d881e2f03d9c809c7364ee2049ece7041b085c7b9de316dcedbc2401b081ef"
+}
