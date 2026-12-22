@@ -1,0 +1,301 @@
+{
+  "english": {
+    "run": 50950102615,
+    "job": 157287079921,
+    "artifact": 17501682591,
+    "artifactSha256": "0db89282fb2e7e33fb69b028c218f61bcbb9b37f1004af81e08fdc4e6ff964dd",
+    "sources": {
+      "web/battle-dual-view.mjs": "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9",
+      "web/battle-dual-view.css": "98353ef8edbf590e6804954b0be6c50442279a1c272b424965208ac055caad83"
+    },
+    "reference": {
+      "databaseId": 50928782156,
+      "headSha": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a"
+    },
+    "pairs": [
+      {
+        "label": "chromium-en-390",
+        "changedPixels": 0,
+        "first": "1:400,279",
+        "strategyBox": {
+          "x": 0,
+          "y": 42,
+          "width": 390,
+          "height": 269
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 313,
+          "width": 390,
+          "height": 507
+        },
+        "expectedSha256": "f605952db950739c57327057ca163769ab8a5ae8939bff77cb04292fc3f05e3c",
+        "actualSha256": "f605952db950739c57327057ca163769ab8a5ae8939bff77cb04292fc3f05e3c"
+      },
+      {
+        "label": "chromium-en-768",
+        "changedPixels": 0,
+        "first": "1:400,278",
+        "strategyBox": {
+          "x": 0,
+          "y": 21,
+          "width": 768,
+          "height": 531
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 554,
+          "width": 768,
+          "height": 425
+        },
+        "expectedSha256": "20252498ba18f708442938911e61b53c6a8228f433e8816c31b283689a610edc",
+        "actualSha256": "20252498ba18f708442938911e61b53c6a8228f433e8816c31b283689a610edc"
+      },
+      {
+        "label": "webkit-en-390",
+        "changedPixels": 0,
+        "first": "1:400,279",
+        "strategyBox": {
+          "x": 0,
+          "y": 75,
+          "width": 390,
+          "height": 269
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 346,
+          "width": 390,
+          "height": 507
+        },
+        "expectedSha256": "384184846f1e66a07c110b39f6845d52fd743d457e43f50bfabb32611e707d5f",
+        "actualSha256": "384184846f1e66a07c110b39f6845d52fd743d457e43f50bfabb32611e707d5f"
+      },
+      {
+        "label": "webkit-en-768",
+        "changedPixels": 0,
+        "first": "1:400,278",
+        "strategyBox": {
+          "x": 0,
+          "y": 28,
+          "width": 768,
+          "height": 531
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 561,
+          "width": 768,
+          "height": 425
+        },
+        "expectedSha256": "a519f31d806b389783d66eeafd1e851c443d0602adefb5005491ff5bb31882f1",
+        "actualSha256": "a519f31d806b389783d66eeafd1e851c443d0602adefb5005491ff5bb31882f1"
+      }
+    ]
+  },
+  "french": {
+    "run": 50951287697,
+    "job": 157291037096,
+    "artifact": 17502951421,
+    "artifactSha256": "2a27955c40ada98dc4da1884ec0527234ddd6fdeebe7abd6f4bf6d903ab84e54",
+    "sources": {
+      "web/battle-dual-view.mjs": "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9",
+      "web/battle-dual-view.css": "98353ef8edbf590e6804954b0be6c50442279a1c272b424965208ac055caad83"
+    },
+    "reference": {
+      "databaseId": 50928782156,
+      "headSha": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a"
+    },
+    "pairs": [
+      {
+        "label": "chromium-fr-390",
+        "changedPixels": 0,
+        "first": "1:400,279",
+        "strategyBox": {
+          "x": 0,
+          "y": 42,
+          "width": 390,
+          "height": 269
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 313,
+          "width": 390,
+          "height": 507
+        },
+        "expectedSha256": "e54e9141bc34f9004a76465740f6e1b7191419393cb7d21fb2822d583293b68c",
+        "actualSha256": "e54e9141bc34f9004a76465740f6e1b7191419393cb7d21fb2822d583293b68c"
+      },
+      {
+        "label": "chromium-fr-768",
+        "changedPixels": 0,
+        "first": "1:400,278",
+        "strategyBox": {
+          "x": 0,
+          "y": 21,
+          "width": 768,
+          "height": 531
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 554,
+          "width": 768,
+          "height": 425
+        },
+        "expectedSha256": "2eb71d0b88b1c51cb08122b1252e000fc2698a9ed30d07f39c6a12429d982322",
+        "actualSha256": "2eb71d0b88b1c51cb08122b1252e000fc2698a9ed30d07f39c6a12429d982322"
+      },
+      {
+        "label": "webkit-fr-390",
+        "changedPixels": 0,
+        "first": "1:400,279",
+        "strategyBox": {
+          "x": 0,
+          "y": 75,
+          "width": 390,
+          "height": 269
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 346,
+          "width": 390,
+          "height": 507
+        },
+        "expectedSha256": "8093e60b8a9ecd43550aec0e3aebd6e6ee8bf563f0be21e69d58c489dfc34f95",
+        "actualSha256": "8093e60b8a9ecd43550aec0e3aebd6e6ee8bf563f0be21e69d58c489dfc34f95"
+      },
+      {
+        "label": "webkit-fr-768",
+        "changedPixels": 0,
+        "first": "1:400,278",
+        "strategyBox": {
+          "x": 0,
+          "y": 28,
+          "width": 768,
+          "height": 531
+        },
+        "sceneBox": {
+          "x": 0,
+          "y": 561,
+          "width": 768,
+          "height": 425
+        },
+        "expectedSha256": "b0deb26e06e6f248dc5fe4cd2c5b8e0d1f1d06325cc515255652c0ca7da388b8",
+        "actualSha256": "b0deb26e06e6f248dc5fe4cd2c5b8e0d1f1d06325cc515255652c0ca7da388b8"
+      }
+    ]
+  },
+  "coverage": {
+    "run": 50951156803,
+    "job": 157290596441,
+    "artifact": 17500574556,
+    "artifactSha256": "71f1fc22b2b38f2bfd24377e594691843d7c53546f26adba81ed9f1c4635e461",
+    "sources": {
+      "web/battle-dual-view.mjs": "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9",
+      "web/mobile.mjs": "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
+      "web/spell-targeting.mjs": "74172f111da8b21fe8430501ead0c7d4c2604e4ccf3a1c22340db34b740cb529",
+      "web/spellbook.mjs": "40e0bf84fd5cacb47e2e9c229f30a3c41174ba3c4baf3ba353d7ff5dba18ad0d",
+      "tests/quality/battle-dual-view-fixtures.mjs": "30af62ea39aa036b2f36bd19d1de06479899d7eebe71ce20216fd6d07ee1f078",
+      "tests/quality/battle-dual-view-geometry.dom.test.mjs": "7367c93d3448225e26b8d82aa52467dc5314a24cacb33027139d1dfe92fa98e4",
+      "tests/quality/battle-dual-view-layout.dom.test.mjs": "11ddd05a3ddff92ee1171963eed6dfb4e6c5c7f043c0f85910e8f4837ba9bd58",
+      "tests/quality/battle-dual-view-pointer.dom.test.mjs": "6a5186c674455213a976ac1f99f169c2b0bbfe1f5f833100d3cd3a0ae509fd57"
+    },
+    "metrics": {
+      "lines": {
+        "total": 97,
+        "covered": 97,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 30,
+        "covered": 30,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 181,
+        "covered": 181,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 110,
+        "covered": 110,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "coverageSha256": "dbd7e33649c4b046bca62f254bb0cf4b9ee7d76e127b1e2bfcff63e6de09276d",
+    "ratchet": {
+      "web/battle-dual-view.mjs": {
+        "before": {
+          "goonk/no-hidden-native-ui": {
+            "count": 5
+          },
+          "id-length": {
+            "count": 16
+          },
+          "no-restricted-syntax": {
+            "count": 2
+          }
+        },
+        "after": {
+          "goonk/no-hidden-native-ui": {
+            "count": 1
+          },
+          "id-length": {
+            "count": 12
+          }
+        }
+      }
+    }
+  },
+  "existingNativeCancellation": {
+    "run": 50933176433,
+    "job": 157230429841,
+    "artifact": 17494152890,
+    "artifactSha256": "f2570124612ffa9cd27e4509f2af5e7f67817fb022f0affe311342d35ea31624",
+    "sources": {
+      "web/mobile.mjs": "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
+      "web/spell-targeting.mjs": "74172f111da8b21fe8430501ead0c7d4c2604e4ccf3a1c22340db34b740cb529",
+      "web/spellbook.mjs": "40e0bf84fd5cacb47e2e9c229f30a3c41174ba3c4baf3ba353d7ff5dba18ad0d"
+    }
+  },
+  "finalIdentity": {
+    "run": 50951644136,
+    "revision": "e4e2ff3af22c94358780240f9d334a1a96275344",
+    "job": 157292224409,
+    "job_name": "qualify",
+    "job_status": "failure",
+    "step": "Verify the active projection identity",
+    "step_status": "success",
+    "artifact": 17502691549,
+    "sha256": "ccf0518ca7e85094264244678dd359df645bafd51d575769559b71105ea6d020"
+  },
+  "finalHook": {
+    "run": 50952131970,
+    "revision": "98de0a681cf6a02505363121cbc90e19746e401a",
+    "job": 157293866121,
+    "job_name": "qualify",
+    "job_status": "success",
+    "step": "Verify the exact lint ratchet and installed hook",
+    "step_status": "success",
+    "artifact": 17502572155,
+    "sha256": "1970ca6e4374cf9de17059c56429c8ec9d8648f2c8114e7516bd69e76e82b06c"
+  },
+  "verifiedUnchangedDependencies": {
+    "web/battle-director.mjs": "71cbc897e71fbe2a63b4a6471b9e3ba168c47cb6e59f92dea40691ade7d024bc",
+    "web/battle-dual-view.css": "98353ef8edbf590e6804954b0be6c50442279a1c272b424965208ac055caad83",
+    "web/battle-floor.mjs": "28bbcfcbe6bb5672b7e31e2e0084c4d91c8bf6b756e00c09f789cb1f0275154c",
+    "web/battle-guidance.mjs": "379fb45c9d7a20b8992146331eca8fcd8d398e4c662cbd79dec1a9fe28f7add8",
+    "web/battle-scene.mjs": "72488c03ccd9416e5afc3f8fed8dd6521cef5f78efefd66b9b5193eb70cc1e19",
+    "web/battle-siege.mjs": "9ee719cfbcbb204afdc78adb21e7ffa88c4c2f5f21004cb93a908174915379b6",
+    "web/mobile-layout.mjs": "d5997bcf3d33cf948a1adf418fd4795adc8323b1dc143baf53eea3a66575582b",
+    "web/mobile-render.mjs": "7770f9cca9ba144cf86e4a84450b99c3d3e645add3fdbd240bdf630f3ae29242",
+    "web/mobile.mjs": "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
+    "web/spell-targeting.mjs": "74172f111da8b21fe8430501ead0c7d4c2604e4ccf3a1c22340db34b740cb529",
+    "web/spellbook.mjs": "40e0bf84fd5cacb47e2e9c229f30a3c41174ba3c4baf3ba353d7ff5dba18ad0d",
+    "web/touch-geometry.mjs": "1ed461051c2e9516e49a61a0d371e0dc1e24d2f4e2cfe21384acd78d82699fcd",
+    "web/ui/battle-losses.mjs": "0768c06665b79e7fbcfc8c9b2c668a44a47718d01d44f5a644f58f94098b6a47",
+    "web/ui/primitives.mjs": "7e4ded5f9bd10e1c4292ca40d983c5a9e0167fe067cc062195e723a7bb52710b"
+  }
+}

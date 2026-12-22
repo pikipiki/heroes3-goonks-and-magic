@@ -564,6 +564,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/game-menu-owned-controls.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/game-menu-session.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2823,9 +2828,29 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/game-menu-ownership-cases.mjs": {
+    "evidence": "Playwright comparison states for the game menu in GitHub Actions 50964003283",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/game-menu-ownership-fixture.mjs": {
+    "evidence": "Fixture served to the game menu comparison in GitHub Actions 50964003283",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/game-menu-ownership-visual.mjs": {
+    "evidence": "112 exact game menu comparisons in GitHub Actions 50964003283",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/henchman-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:46 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": {
+    "evidence": "24 exact exchange lifecycle comparisons in GitHub Actions 50962862590",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hero-exchange-split-screen-cases.mjs": {

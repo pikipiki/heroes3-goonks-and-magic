@@ -1,0 +1,158 @@
+{
+  "initial": {
+    "run": 50952538615,
+    "revision": "17bbebb67c7ab5660431ded6cb03b23d21091bff",
+    "job": 157295193771,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17501214988,
+    "sha256": "a96013b678d7e263bda4f1510465183ec49d07a4f46141ba2bcbd7437ed44c83",
+    "report_sha256": "86564a3b3f55da6dbc95946495603df76fee61a48f77c83cb2065cc6edf335aa"
+  },
+  "sources": {
+    "web/game-menu.mjs": {
+      "run": 50965441928,
+      "revision": "492a4c445f9194a0b8d37a74b84b7b16f308bb9a",
+      "job": 157337834871,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Check focused game menu tests and exact module coverage",
+      "step_status": "success",
+      "artifact": 17508831235,
+      "sha256": "1d4f20275af2fb61c67ef3ab582d2b5375e9a09ea5c6be51fe92235efc6413c1",
+      "coverage_names": [
+        "coverage/coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage/coverage-summary.json"
+      ]
+    },
+    "web/hero-exchange.mjs": {
+      "run": 50962862590,
+      "revision": "0d77e48bc55037d21e1a88813fef8279ecdb9707",
+      "job": 157329300608,
+      "job_name": "quality",
+      "job_status": "success",
+      "step": "Verify the exact exchange coverage",
+      "step_status": "success",
+      "artifact": 17506728253,
+      "sha256": "b706553a72bb5a8b26685830b23cd6a2e9f0144ea5dd1dc8d5dba710d090187e",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "web/hero-movement.mjs": {
+      "run": 50955365039,
+      "revision": "0dd66b9b66f5f9433ea95b36286b36c1a04d232a",
+      "job": 157304602099,
+      "job_name": "qualify",
+      "job_status": "failure",
+      "step": "Measure roster edges, native command and conditional mount",
+      "step_status": "success",
+      "artifact": 17503108367,
+      "sha256": "7b5c833289cd66b6c2bfaf353b88e7f331dccc04ec817d2d35b17be3253134d0",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "web/ui/purchase-context.mjs": {
+      "run": 50964988098,
+      "revision": "0d1720724233bbf12065d39eedf6996f912a739d",
+      "job": 157336330929,
+      "job_name": "browser-and-coverage",
+      "job_status": "success",
+      "step": "Measure exact coverage of both owners and the shared calendar",
+      "step_status": "success",
+      "artifact": 17508291628,
+      "sha256": "2fa6ec04e7e96623ba92903ba992cea314ddbfa75853fbf7add506ebc50545ca",
+      "coverage_names": [
+        "rail-calendar-coverage/coverage-final.json"
+      ],
+      "summary_names": [
+        "rail-calendar-coverage/coverage-summary.json"
+      ]
+    },
+    "web/ui/rail-chrome.mjs": {
+      "run": 50964988098,
+      "revision": "0d1720724233bbf12065d39eedf6996f912a739d",
+      "job": 157336330929,
+      "job_name": "browser-and-coverage",
+      "job_status": "success",
+      "step": "Measure exact coverage of both owners and the shared calendar",
+      "step_status": "success",
+      "artifact": 17508291628,
+      "sha256": "2fa6ec04e7e96623ba92903ba992cea314ddbfa75853fbf7add506ebc50545ca",
+      "coverage_names": [
+        "rail-calendar-coverage/coverage-final.json"
+      ],
+      "summary_names": [
+        "rail-calendar-coverage/coverage-summary.json"
+      ]
+    }
+  },
+  "proof": "common-panels-coverage-proof.json",
+  "allowed_changes": [
+    ".github/workflows/commander-coverage-g4.yml",
+    ".github/workflows/common-panels-coverage-g4.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/rail-common-coverage-g4.yml",
+    ".github/workflows/reconcile-portrait-test-inventory.yml",
+    "MIGRATION_TYPESCRIPT.md",
+    "docs/typescript-migration/inventory-current.json",
+    "docs/typescript-migration/lots/G0-town-portrait-test-inventory-2026-12-22.md",
+    "docs/typescript-migration/lots/G0-town-portrait-test-inventory-proof.json",
+    "docs/typescript-migration/lots/G1-battle-projection-common-coverage-archive.json",
+    "docs/typescript-migration/lots/G1-battle-projection-common-coverage-proof.json",
+    "docs/typescript-migration/lots/G1-commander-common-coverage-proof.json",
+    "docs/typescript-migration/lots/G1-rail-common-coverage-proof.json",
+    "docs/typescript-migration/lots/G4-battle-projection-common-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-commander-common-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-common-panels-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-game-menu-ownership-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-hero-exchange-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-hero-scroll-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-rail-common-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-recruit-rail-calendar-2026-12-22.md",
+    "tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json",
+    "tests/quality/eslint-suppressions.json",
+    "tests/quality/game-menu-owned-controls.dom.test.mjs",
+    "tests/quality/game-menu-session.dom.test.mjs",
+    "tests/quality/game-menu-settings.dom.test.mjs",
+    "tests/quality/game-menu.dom.test.mjs",
+    "tests/quality/hero-exchange-closed-content.dom.test.mjs",
+    "tests/quality/hero-exchange-commands.dom.test.mjs",
+    "tests/quality/hero-exchange-fixtures.mjs",
+    "tests/quality/hero-exchange-held-receipt.dom.test.mjs",
+    "tests/quality/hero-exchange-joining.dom.test.mjs",
+    "tests/quality/hero-exchange.dom.test.mjs",
+    "tests/quality/hero-movement.test.mjs",
+    "tests/quality/mobile-exchange-bridge.dom.test.mjs",
+    "tests/quality/mobile-hero-carousel.dom.test.mjs",
+    "tests/quality/ui-dialog-and-purchase.dom.test.mjs",
+    "tests/quality/ui-rail-chrome.dom.test.mjs",
+    "tests/quality/ui-rail-close-lifecycle.dom.test.mjs",
+    "tools/migration-harness/commander-common-coverage-inputs.json",
+    "tools/migration-harness/common-panels-coverage-inputs.json",
+    "tools/migration-harness/rail-common-coverage-inputs.json",
+    "tools/migration-harness/reconcile-common-coverage.py",
+    "tools/migration-harness/reconcile-rail-common-coverage.py",
+    "web/game-menu.mjs",
+    "web/hero-exchange.mjs",
+    "web/hero-movement.mjs",
+    "web/mobile-upgrade.css",
+    "web/ui/purchase-context.mjs",
+    "web/ui/rail-chrome.mjs",
+    "work/browser-tests/game-menu-ownership-cases.mjs",
+    "work/browser-tests/game-menu-ownership-fixture.mjs",
+    "work/browser-tests/game-menu-ownership-visual.mjs",
+    "work/browser-tests/hero-exchange-lifecycle-e2e.mjs"
+  ]
+}

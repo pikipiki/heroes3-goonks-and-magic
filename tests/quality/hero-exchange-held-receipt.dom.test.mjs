@@ -13,7 +13,7 @@ it('keeps the original exchange locked while a campaign receipt is still pending
   expect(previous.disabled).toBe(true)
   vi.advanceTimersByTime(4_001)
 
-  expect(panel.hidden).toBe(false)
+  expect(panel.isConnected).toBe(true)
   const controls = [...panel.querySelectorAll('button,input')]
   expect(controls.length).toBeGreaterThan(0)
   expect(controls.every((control) => control.disabled)).toBe(true)
@@ -48,7 +48,7 @@ it('keeps the in-flight troop transfer locked until the campaign map returns', (
   expect(command).toHaveBeenCalledTimes(1)
 
   exchange.update({ mode: 'map' })
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
   expect(inventory.isConnected).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
 })

@@ -154,7 +154,7 @@ it('recovers a timed-out transfer and stops accepting actions when the exchange 
   menu.exchange.update(state)
   expect(menu.select('[data-exchange-confirm]').disabled).toBe(false)
   menu.exchange.update({ mode: 'map' })
-  expect(menu.panel.hidden).toBe(true)
+  expect(menu.panel.isConnected).toBe(false)
   expect(menu.root.dataset.exchangeView).toBeUndefined()
 })
 
@@ -185,7 +185,7 @@ it('paints hero portraits and preserves the engine-owned classic exchange', () =
   expect(menu.exchange.classic).toBe(true)
   expect(menu.refresh).toHaveBeenCalledOnce()
   menu.exchange.showMobile()
-  expect(menu.panel.hidden).toBe(true)
+  expect(menu.panel.isConnected).toBe(false)
   expect(menu.exchange.paint(canvas)).toBe(false)
 })
 

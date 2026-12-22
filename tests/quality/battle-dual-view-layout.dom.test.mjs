@@ -3,6 +3,7 @@ import {
   context,
   mountView as mountWith,
   pointer,
+  releaseViews,
   readyCanvas,
   size,
 } from './battle-dual-view-fixtures.mjs'
@@ -59,6 +60,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  releaseViews()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   document.body.innerHTML = ''
@@ -70,7 +72,9 @@ it('switches between the dual portrait layout and the native layout', () => {
   expect(document.head.querySelector('link').href).toMatch(
     /battle-dual-view\.css$/,
   )
+  expect(view.currentCanvas).toBeNull()
   expect(view.dual.sync()).toBe(true)
+  const canvas = view.canvas
   expect(view.dual.active).toBe(true)
   expect(view.root.dataset.battleLayout).toBe('dual')
   expect(view.root.style.getPropertyValue('--battle-overview-height')).toBe(
@@ -81,11 +85,16 @@ it('switches between the dual portrait layout and the native layout', () => {
   )
   view.root.dataset.battleDualMode = 'legacy'
   view.dual.sync()
+  expect(view.currentCanvas).toBe(canvas)
   expect(view.root.dataset.battleDualMode).toBeUndefined()
   view.setView('close')
   expect(view.dual.sync()).toBe(false)
   expect(view.root.dataset.battleLayout).toBe('native')
   expect(view.scene.hasAttribute('aria-describedby')).toBe(false)
+  expect(view.currentCanvas).toBeNull()
+  expect(canvas.width).toBe(0)
+  expect(canvas.height).toBe(0)
+  expect(view.scene.isConnected).toBe(true)
   view.state.mode = 'map'
   view.setView('whole')
   expect(view.dual.sync()).toBe(false)
@@ -197,4 +206,6 @@ it('defaults to the whole view and taps before the first paint', () => {
   canvas.dispatchEvent(pointer('pointerdown'))
   canvas.dispatchEvent(pointer('pointerup'))
   expect(onFocus).toHaveBeenCalledWith({ x: 400, y: 276 }, null)
+  size(root, 844, 390)
+  dual.sync()
 })

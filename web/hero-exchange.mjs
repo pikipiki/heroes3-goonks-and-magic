@@ -11,14 +11,13 @@ const slotName=(slot,fr=true)=>slot.backpack?(fr?'Sac à dos':'Backpack'):equipm
 
 export function createHeroExchange({root,command,refresh,portrait}){
  const fr=getLanguage()==='fr';
+ const play=root.querySelector('.mobile-play');
  const panel=document.createElement('section');
  panel.className='hero-exchange-page';useScreenComponents(panel);
  panel.setAttribute('aria-label',fr?'Échange entre héros':'Hero exchange');
- panel.hidden=true;
- root.querySelector('.mobile-play').append(panel);
  let joining=false,confirmFinish=false,joinExchanged=false;let garrison=false,heroes=[],classic=false,turn=false,classicOnly=false,troopsOnly=false,signature='',tab='equipment';
  let source=null,destination=null,quantity=1,splitMode=false,pending=null,message='',lastJoiningName='';
- let held=false,closing=false,actionsMenu=null,adviceDialog=null;
+ let held=false,closing=false,actionsMenu=null,adviceDialog=null,classicPosition=null;
  const slots=side=>tab==='troops'?heroes[side]?.roster:heroes[side]?.slots;
  // Native garrison windows (troops only) answer a server CGarrisonDialogQuery
  // through their OK button: action 1 presses it so the reply is sent. Action 93
@@ -60,24 +59,42 @@ export function createHeroExchange({root,command,refresh,portrait}){
   splitMode=false;
  }
  const disposeAdvice=()=>{adviceDialog?.remove();adviceDialog=null;};
+ const isMounted=()=>panel.isConnected;
+ function viewPosition(){
+  return {
+   scroll:panel.querySelector('.exchange-inventories')?.scrollTop||0,
+   sideScrolls:[...panel.querySelectorAll('.exchange-inventories > section')].map(element=>element.scrollTop),
+   gridScrolls:[...panel.querySelectorAll('.exchange-troop-grid')].map(element=>element.scrollTop),
+  };
+ }
+ function unmountPanel(){
+  disposeAdvice();
+  if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
+  if(panel.firstChild)renderMarkup(panel,'');
+  panel.remove();
+ }
+ function mountPanel(){
+  if(!isMounted())play.append(panel);
+ }
  function setView(value){
-  if(value)disposeAdvice();
   classic=value;
-  panel.hidden=classic;
+  if(classic){
+   if(isMounted())classicPosition=viewPosition();
+   unmountPanel();
+  }else mountPanel();
   root.dataset.exchangeView=classic?'classic':'mobile';
   refresh();
  }
  function render(){
+  if(!isMounted())return;
   disposeAdvice();
   const troops=tab==='troops',item=itemAt(source),target=itemAt(destination);
   panel.dataset.armyView=String(troops);panel.dataset.joining=String(joining);
   const targetHero=heroes[destination?.side];
   const countLimit=target?maximum(item,destination.side,target):0;
   const swap=target?.name&&(troops?troopSwap(item,target):true);
-  const scroller=panel.querySelector('.exchange-inventories');
-  const scroll=scroller?.scrollTop||0;
-  const sideScrolls=[...panel.querySelectorAll('.exchange-inventories > section')].map(el=>el.scrollTop||0);
-  const gridScrolls=[...panel.querySelectorAll('.exchange-troop-grid')].map(el=>el.scrollTop||0);
+  const {scroll,sideScrolls,gridScrolls}=classicPosition??viewPosition();
+  classicPosition=null;
   const active=document.activeElement;
   const focused=panel.contains(active)?active.dataset.exchangeFocus:null;
   const focusedSlot=panel.contains(active)?active.dataset.exchangeSlot:null;
@@ -277,7 +294,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     confirmLabel:fr?'Renvoyer':'Dismiss',
     cancelLabel:fr?'Annuler':'Cancel'
    });
-   if(!confirmed||closing||held||panel.hidden||source!==selection)return;
+   if(!confirmed||closing||held||!isMounted()||source!==selection)return;
    const currentHero=heroes[selection.side];
    const currentTroop=itemAt(selection);
    if(!canDismissTroop(currentHero,currentTroop)||currentHero.id!==hero.id||currentTroop.count!==selected.count)return;
@@ -296,7 +313,7 @@ export function createHeroExchange({root,command,refresh,portrait}){
     confirmLabel:fr?'Ne rien transférer':'Transfer nothing',
     cancelLabel:fr?'Annuler':'Cancel'
    });
-   if(confirmed&&heroes===offeredExchange&&!held&&!closing&&!panel.hidden){
+   if(confirmed&&heroes===offeredExchange&&!held&&!closing&&isMounted()){
     beginClose();
    }
    return;
@@ -357,19 +374,17 @@ export function createHeroExchange({root,command,refresh,portrait}){
 
  return {
   hold(next){
-   if(troopsOnly&&!panel.hidden&&next.mode==='map'&&next.campaignPending){disposeAdvice();held=true;lockControls();return true;}
+   if(troopsOnly&&isMounted()&&next.mode==='map'&&next.campaignPending){disposeAdvice();held=true;lockControls();return true;}
    return false;
   },
   get classic(){return classic;},
-  showMobile(){if(!classicOnly){setView(false);render();}},
+  showMobile(){if(!classicOnly&&heroes.length===2){setView(false);render();}},
   update(state){
    if(state.mode!=='hero-exchange'||state.heroExchange?.heroes?.length!==2){
-    disposeAdvice();
     resetExchangeInteraction();
-    if(actionsMenu){actionsMenu.dispose();actionsMenu=null;}
     joining=false;confirmFinish=false;heroes=[];signature='';classic=false;classicOnly=false;troopsOnly=false;held=false;tab='equipment';
-    panel.hidden=true;
-    if(panel.firstChild)renderMarkup(panel,'');
+    classicPosition=null;
+    unmountPanel();
     delete root.dataset.exchangeView;
     return;
    }
@@ -399,12 +414,11 @@ export function createHeroExchange({root,command,refresh,portrait}){
    if(!item)clearSelection();
    else if(!target||!maximum(item,destination.side,target))destination=null;
    else quantity=Math.min(quantity,maximum(item,destination.side,target));
-   panel.hidden=classic;
    root.dataset.exchangeView=classic?'classic':'mobile';
-   if(!classic)render();
+   if(!classic){mountPanel();render();}
   },
   paint(canvas){
-   if(panel.hidden)return false;
+   if(!isMounted())return false;
    if(held)return true;
    for(const face of panel.querySelectorAll('[data-exchange-face]')){
     const rect=heroes[Number(face.dataset.exchangeFace)].portrait;
