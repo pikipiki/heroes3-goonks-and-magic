@@ -228,3 +228,5 @@ Six anciens parcours remis en état sont réunis, avec quatre défauts d’écra
 L’inventaire de cette réunion avait gardé des marques de conflit. Il est refait à partir des deux branches et contrôlé.
 
 Le contrôle de G2 distingue les suites déclarées à relire et les comparaisons sur un contenu identique.
+
+Le témoin de la page d’accueil hébergée relit de nouveau la publication en ligne.
