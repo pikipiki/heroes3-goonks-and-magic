@@ -1,0 +1,632 @@
+{
+  "pagesRun": 50948939939,
+  "job": 157283235560,
+  "candidate": "94d016821f2ea381ad45b94c34cfeea20482e77c",
+  "reference": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a",
+  "session": {
+    "artifact": 17502651831,
+    "artifactSha256": "14f0e6eb57b55d7779ba4f90750a77bbcc6aeb2e5fe774794caba31ee715d86e",
+    "comparisonSha256": "66ef9cceec9e29bab8b43ed6a8af5d69d689d4bae50a4ca78083a59d9fdc7677",
+    "pairs": [
+      {
+        "name": "chromium-fr-360x640-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "698a0a3864c2c332d955279d5c1ffc3f1b10c57c7543f343cc017780e8e5e1b7",
+        "actualSha256": "698a0a3864c2c332d955279d5c1ffc3f1b10c57c7543f343cc017780e8e5e1b7"
+      },
+      {
+        "name": "chromium-fr-360x640-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "02535490d711f5487717ebf2f8928c3930677f5d46259f1ee12f4c7ba1ec512f",
+        "actualSha256": "02535490d711f5487717ebf2f8928c3930677f5d46259f1ee12f4c7ba1ec512f"
+      },
+      {
+        "name": "chromium-fr-716x279-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "6e81700f821c63e5c1ffdbcea1004bc9098a037fc2f1aed3d1b104856f72c656",
+        "actualSha256": "6e81700f821c63e5c1ffdbcea1004bc9098a037fc2f1aed3d1b104856f72c656"
+      },
+      {
+        "name": "chromium-fr-716x279-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "6832757bd5ee0615532f0d10a5a82091c23600bfe208f2346bb2cd998e5879e2",
+        "actualSha256": "6832757bd5ee0615532f0d10a5a82091c23600bfe208f2346bb2cd998e5879e2"
+      },
+      {
+        "name": "chromium-fr-820x1180-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "9be0b71486b9389491e1903c43be382c13af6393834377e17495a2d6f4102e1b",
+        "actualSha256": "9be0b71486b9389491e1903c43be382c13af6393834377e17495a2d6f4102e1b"
+      },
+      {
+        "name": "chromium-fr-820x1180-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "1ff8233938c5cda182cff42826331cd6a90351b7456ead83dc5eed717d3c0a8f",
+        "actualSha256": "1ff8233938c5cda182cff42826331cd6a90351b7456ead83dc5eed717d3c0a8f"
+      },
+      {
+        "name": "chromium-fr-1180x820-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "40d346d174e1c163e786682648a25550006541250be2cf6e4e44c53a62291f19",
+        "actualSha256": "40d346d174e1c163e786682648a25550006541250be2cf6e4e44c53a62291f19"
+      },
+      {
+        "name": "chromium-fr-1180x820-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "fb9a986441f508dc03723834de344391dabd06c305d24c8cf124528aa3a87df2",
+        "actualSha256": "fb9a986441f508dc03723834de344391dabd06c305d24c8cf124528aa3a87df2"
+      },
+      {
+        "name": "chromium-en-360x640-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "e84682cc3e584fa2eda83828f6db2c84addf5897ce69c500e05b2bcb9199c26b",
+        "actualSha256": "e84682cc3e584fa2eda83828f6db2c84addf5897ce69c500e05b2bcb9199c26b"
+      },
+      {
+        "name": "chromium-en-360x640-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "341aaf1e87b7920321a1937b62563b5dccbdf4a36859494f661b731c303c4066",
+        "actualSha256": "341aaf1e87b7920321a1937b62563b5dccbdf4a36859494f661b731c303c4066"
+      },
+      {
+        "name": "chromium-en-716x279-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "d15e34e11d836b01e0415b31774e09f2c10c9a9475a79adc2a9726dc68d39633",
+        "actualSha256": "d15e34e11d836b01e0415b31774e09f2c10c9a9475a79adc2a9726dc68d39633"
+      },
+      {
+        "name": "chromium-en-716x279-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "5b704ca911493cb39ce1e1c65ee08c0819059b7bad8700f69aaacba4072223b0",
+        "actualSha256": "5b704ca911493cb39ce1e1c65ee08c0819059b7bad8700f69aaacba4072223b0"
+      },
+      {
+        "name": "chromium-en-820x1180-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "ef728c9136485a988717457c5c16b63ab4e7bae1cd57c14c9f73b54e86a4cc3f",
+        "actualSha256": "ef728c9136485a988717457c5c16b63ab4e7bae1cd57c14c9f73b54e86a4cc3f"
+      },
+      {
+        "name": "chromium-en-820x1180-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "1d12ce536cb4c22c21c50d0fbf2a80e69a960edc6d7a20ebecacb12669997425",
+        "actualSha256": "1d12ce536cb4c22c21c50d0fbf2a80e69a960edc6d7a20ebecacb12669997425"
+      },
+      {
+        "name": "chromium-en-1180x820-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "7663319bdf5b2194b77277406386b74439c4ae8f13155b9915c9559c6bf48498",
+        "actualSha256": "7663319bdf5b2194b77277406386b74439c4ae8f13155b9915c9559c6bf48498"
+      },
+      {
+        "name": "chromium-en-1180x820-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "216b3ff398eb73cf75bc5f2e4a530938c52223e83cd4ffe34673aecfc6aa3a96",
+        "actualSha256": "216b3ff398eb73cf75bc5f2e4a530938c52223e83cd4ffe34673aecfc6aa3a96"
+      },
+      {
+        "name": "webkit-fr-360x640-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "8be6773576115d3367055b53159c50b0dc897cd053c6b54ee342a7c94be609bb",
+        "actualSha256": "8be6773576115d3367055b53159c50b0dc897cd053c6b54ee342a7c94be609bb"
+      },
+      {
+        "name": "webkit-fr-360x640-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "c10dc480dd1d3d9fffbb1ff376e97a325b6019f6bca496938c931c8df74e12cc",
+        "actualSha256": "c10dc480dd1d3d9fffbb1ff376e97a325b6019f6bca496938c931c8df74e12cc"
+      },
+      {
+        "name": "webkit-fr-716x279-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "df18b00270f80cf1697ad0cbc4539dae44ee4def0b41e5dd04f46e25543439f2",
+        "actualSha256": "df18b00270f80cf1697ad0cbc4539dae44ee4def0b41e5dd04f46e25543439f2"
+      },
+      {
+        "name": "webkit-fr-716x279-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "7f21261be35b4ceaecacea461bd0f2642528e123bc9a4ed86aa47f61e0c68c02",
+        "actualSha256": "7f21261be35b4ceaecacea461bd0f2642528e123bc9a4ed86aa47f61e0c68c02"
+      },
+      {
+        "name": "webkit-fr-820x1180-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "3f3b085888f0fae79d4644833274a2dee4ab033f37c44caef97894b16fbfb6e7",
+        "actualSha256": "3f3b085888f0fae79d4644833274a2dee4ab033f37c44caef97894b16fbfb6e7"
+      },
+      {
+        "name": "webkit-fr-820x1180-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "c25e6354e09e04fe0c1d202bae3df02123f75ee333354700c47d8d6b949fce2f",
+        "actualSha256": "c25e6354e09e04fe0c1d202bae3df02123f75ee333354700c47d8d6b949fce2f"
+      },
+      {
+        "name": "webkit-fr-1180x820-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "3e04ad8578be11405873d9c2034decab70c79929763262fa7ff20f4e0fd456e6",
+        "actualSha256": "3e04ad8578be11405873d9c2034decab70c79929763262fa7ff20f4e0fd456e6"
+      },
+      {
+        "name": "webkit-fr-1180x820-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "2221ccf438d127042b1c0bef9bc88bb17f7419e67daca5850406f6797032a917",
+        "actualSha256": "2221ccf438d127042b1c0bef9bc88bb17f7419e67daca5850406f6797032a917"
+      },
+      {
+        "name": "webkit-en-360x640-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "3721b99bee90a95415d93e5f5540488a5322b9295b263c71eec02a0f240d72ec",
+        "actualSha256": "3721b99bee90a95415d93e5f5540488a5322b9295b263c71eec02a0f240d72ec"
+      },
+      {
+        "name": "webkit-en-360x640-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "6aa7e2c83e706c17a315f4f4abd22f256b035cb98fec378d2c38881b68ef284e",
+        "actualSha256": "6aa7e2c83e706c17a315f4f4abd22f256b035cb98fec378d2c38881b68ef284e"
+      },
+      {
+        "name": "webkit-en-716x279-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "1f9cf293b7c901ed67e360896beabcc8b2fd0498386dcfb916ade1e8375ca892",
+        "actualSha256": "1f9cf293b7c901ed67e360896beabcc8b2fd0498386dcfb916ade1e8375ca892"
+      },
+      {
+        "name": "webkit-en-716x279-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "15d805b5a9ad8aeeaf7fa1416c533f7406239a79a376b81c6b68f6973e32119b",
+        "actualSha256": "15d805b5a9ad8aeeaf7fa1416c533f7406239a79a376b81c6b68f6973e32119b"
+      },
+      {
+        "name": "webkit-en-820x1180-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "88c6df6a47f34d280cb11c3874f13162353802a7c7af8a559790c1f79510c2c5",
+        "actualSha256": "88c6df6a47f34d280cb11c3874f13162353802a7c7af8a559790c1f79510c2c5"
+      },
+      {
+        "name": "webkit-en-820x1180-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "28de1230669656d0ab268ae39855825885167a381a1a48f19647d2ff1d7794b0",
+        "actualSha256": "28de1230669656d0ab268ae39855825885167a381a1a48f19647d2ff1d7794b0"
+      },
+      {
+        "name": "webkit-en-1180x820-opening",
+        "changedPixels": 0,
+        "phase": "opening",
+        "expectedSha256": "799b4f7ae76cbe4adb807563ec3f87346a9abcb116702e458d7538356fdedbc6",
+        "actualSha256": "799b4f7ae76cbe4adb807563ec3f87346a9abcb116702e458d7538356fdedbc6"
+      },
+      {
+        "name": "webkit-en-1180x820-failed",
+        "changedPixels": 0,
+        "phase": "failed",
+        "expectedSha256": "8cbfe150673f9eee20e2774da7c72f51e9b6aad5ba2f0d7bfcb78c422544094c",
+        "actualSha256": "8cbfe150673f9eee20e2774da7c72f51e9b6aad5ba2f0d7bfcb78c422544094c"
+      }
+    ],
+    "scope": "Simulated native menu\u2192load with empty maps. No compatible save and manual fallback. Native command log contains [23,0] then [0,0] on fallback and no select/load command. No real filesystem negative witness in the archive.",
+    "byteIdenticalPairs": 32
+  },
+  "alerts": {
+    "artifact": 17503110599,
+    "artifactSha256": "654ddf16f247c1f22448e7809fb22409bfd2818490bb42c5289d714b5650ec42",
+    "comparisonSha256": "b50b20c66dc17a973134fb4346bed424e73109b983008a5bcb72c9c1f2de72f4",
+    "pairs": [
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "8c67df85a79516faf9d8066db83e65830eeca87d913cf03c9f39b2f321992f39",
+        "actualSha256": "8c67df85a79516faf9d8066db83e65830eeca87d913cf03c9f39b2f321992f39"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "210bf2fc83bf3e77d12ba317e8f5cdfe5759d120cab5fb7b85728e758defe362",
+        "actualSha256": "210bf2fc83bf3e77d12ba317e8f5cdfe5759d120cab5fb7b85728e758defe362"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "a566da79f4879f93f00e7d36c3fe2ad97f81e42d8584c4b9c31b501a48187432",
+        "actualSha256": "a566da79f4879f93f00e7d36c3fe2ad97f81e42d8584c4b9c31b501a48187432"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "fcca067108a2b14a68431c1a78b17eca05100fd340dc99aed2771421f10dff19",
+        "actualSha256": "fcca067108a2b14a68431c1a78b17eca05100fd340dc99aed2771421f10dff19"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "4fa54edbab68164916ca37447f44f79bac3338b006de7f5472982272104ce535",
+        "actualSha256": "4fa54edbab68164916ca37447f44f79bac3338b006de7f5472982272104ce535"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "9bddeb785cc37d153c6e8933a78fd16cbf28f50f77ddfaf6f87764d26ac3d8ad",
+        "actualSha256": "9bddeb785cc37d153c6e8933a78fd16cbf28f50f77ddfaf6f87764d26ac3d8ad"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "897fe568b92c8ddb448650293d76b0f9ad660f07aac4a90695c35e429a53f482",
+        "actualSha256": "897fe568b92c8ddb448650293d76b0f9ad660f07aac4a90695c35e429a53f482"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "0a18b7f6a36bdc3dd643a966cff0301851c05ee4074980b17a9f85092e4b7f4d",
+        "actualSha256": "0a18b7f6a36bdc3dd643a966cff0301851c05ee4074980b17a9f85092e4b7f4d"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "e86b717bd9e971f846e79fe57fcde4db26a265732fcba32f6d564006f44da5f4",
+        "actualSha256": "e86b717bd9e971f846e79fe57fcde4db26a265732fcba32f6d564006f44da5f4"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "d988a46694d1586dd977e62377a5e948dcb187c6564f4b8e11fc0172ccb02f08",
+        "actualSha256": "d988a46694d1586dd977e62377a5e948dcb187c6564f4b8e11fc0172ccb02f08"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "2b0fca34d1bb13af39fbdd59c558d1c71e651286807ae84afa0f2ea1fd588702",
+        "actualSha256": "2b0fca34d1bb13af39fbdd59c558d1c71e651286807ae84afa0f2ea1fd588702"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "1820f7f6847a61771e64a3a17811a2041b3f41078f054d47410da39755041e75",
+        "actualSha256": "1820f7f6847a61771e64a3a17811a2041b3f41078f054d47410da39755041e75"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "1701e460d6b51fc8e02c165cf81649d54ac89a99f67bdf205584cd154059cc7a",
+        "actualSha256": "1701e460d6b51fc8e02c165cf81649d54ac89a99f67bdf205584cd154059cc7a"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "6e1d174bff4f0a23f51c1b0d6b970484e515a3ee1838c6866d0e2e5a4a6a55f6",
+        "actualSha256": "6e1d174bff4f0a23f51c1b0d6b970484e515a3ee1838c6866d0e2e5a4a6a55f6"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "26db9e5fc1745b37eeb227464b85c2bba2b24578a5dd6468256414377cb0432e",
+        "actualSha256": "26db9e5fc1745b37eeb227464b85c2bba2b24578a5dd6468256414377cb0432e"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "8972102d64b5d0e2de3a83ca294935b95ff7b40d7101228e085c0b7d6308b4b3",
+        "actualSha256": "8972102d64b5d0e2de3a83ca294935b95ff7b40d7101228e085c0b7d6308b4b3"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "9e551715303d0d2857d61738c32dafb7d5e171c81e32d2bb8cdcdccfd439db1e",
+        "actualSha256": "9e551715303d0d2857d61738c32dafb7d5e171c81e32d2bb8cdcdccfd439db1e"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "b19c6be903c230276b074c9b34a3933f692468e0fc0df34a924c4691eeb9e7f3",
+        "actualSha256": "b19c6be903c230276b074c9b34a3933f692468e0fc0df34a924c4691eeb9e7f3"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "13dab627961db57865aedb4ce0a410067d3313ef60b30ba8764278e7f252cfa7",
+        "actualSha256": "13dab627961db57865aedb4ce0a410067d3313ef60b30ba8764278e7f252cfa7"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "2af62b2dccd47edc373df46c13f40f1f05b03af9cbeda658041d6ebadd5a2578",
+        "actualSha256": "2af62b2dccd47edc373df46c13f40f1f05b03af9cbeda658041d6ebadd5a2578"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "1bff3029e65e43af96b7cf525c04ebfdc31207a31dbaaaff3d39078a2b7fa1b4",
+        "actualSha256": "1bff3029e65e43af96b7cf525c04ebfdc31207a31dbaaaff3d39078a2b7fa1b4"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "5882fdd824ba71f3b10b30a470c4251e2dab11787cc6200fd324915216dfd15a",
+        "actualSha256": "5882fdd824ba71f3b10b30a470c4251e2dab11787cc6200fd324915216dfd15a"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "0d1a1b227ddf097aac5e7c3280dfd6e8a52ec49c133dfb39672ff587aeb494ac",
+        "actualSha256": "0d1a1b227ddf097aac5e7c3280dfd6e8a52ec49c133dfb39672ff587aeb494ac"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "a5e576ee5dbd14ff8ba089a4d1936b0fd4eadb8a6591de5ed0a0b1d8cb83ed19",
+        "actualSha256": "a5e576ee5dbd14ff8ba089a4d1936b0fd4eadb8a6591de5ed0a0b1d8cb83ed19"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "147ade694bcb10e63805803887b4c9aa8429442ddfd4a51d410d785403aaf558",
+        "actualSha256": "147ade694bcb10e63805803887b4c9aa8429442ddfd4a51d410d785403aaf558"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-fr-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "9f75d2b34a6e0835dd23dd1f1bc833f2161df22094d568c3084492201efd70ba",
+        "actualSha256": "9f75d2b34a6e0835dd23dd1f1bc833f2161df22094d568c3084492201efd70ba"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "61ec854f8a1f77adff0dc619eeed11dd2405b240624ee4605f87b38fb33c42e1",
+        "actualSha256": "61ec854f8a1f77adff0dc619eeed11dd2405b240624ee4605f87b38fb33c42e1"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-enabled-en-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "307f8c5828215d651ac3ca43bb90e17c2c079f0a2fbadcc634fb76fddc8f58eb",
+        "actualSha256": "307f8c5828215d651ac3ca43bb90e17c2c079f0a2fbadcc634fb76fddc8f58eb"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "aebbb93be8459c47cdd20d0768cf0b1673ee65277abc8ab621bae12faf4b4bfe",
+        "actualSha256": "aebbb93be8459c47cdd20d0768cf0b1673ee65277abc8ab621bae12faf4b4bfe"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-fr-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "e4a0f76bb11bd07e32564fce2ce3be8bcef305641d5c0f83739375e89d3913fe",
+        "actualSha256": "e4a0f76bb11bd07e32564fce2ce3be8bcef305641d5c0f83739375e89d3913fe"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "cf0a1d4d3f223add172383bdbb85023d39b0bc8cb5bb4bba507f3ca6376e3eff",
+        "actualSha256": "cf0a1d4d3f223add172383bdbb85023d39b0bc8cb5bb4bba507f3ca6376e3eff"
+      },
+      {
+        "file": "matrix-after-chromium-hosted-alerts-permission-denied-en-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "95cfe0c5cfb3e82629a4b58d9d223eb2e22a31e2bb8c436576750c485eccd9b1",
+        "actualSha256": "95cfe0c5cfb3e82629a4b58d9d223eb2e22a31e2bb8c436576750c485eccd9b1"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "dbae702ecc088476fc6178298f0fffd71032796bba42a2b2bbac8b5336b88ede",
+        "actualSha256": "dbae702ecc088476fc6178298f0fffd71032796bba42a2b2bbac8b5336b88ede"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "5adb399236de747776d89d677a5cc8432f405211c120c1f37f04511a12682148",
+        "actualSha256": "5adb399236de747776d89d677a5cc8432f405211c120c1f37f04511a12682148"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "78048122c1fd7be5aa6e26f0d39e46c18d6271e12fc7bfe91336af90d943cfc7",
+        "actualSha256": "78048122c1fd7be5aa6e26f0d39e46c18d6271e12fc7bfe91336af90d943cfc7"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "443e623aa459b3c7eaea91069856a3f37086299d792e8669dc54f1ed3b23f155",
+        "actualSha256": "443e623aa459b3c7eaea91069856a3f37086299d792e8669dc54f1ed3b23f155"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "c3b20b6cf2b484609f7c6d66f159f66047ff817d85d69e92e90a0a39f3b40781",
+        "actualSha256": "c3b20b6cf2b484609f7c6d66f159f66047ff817d85d69e92e90a0a39f3b40781"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "d03c8a09f281405b45ce83ccdb06e5a6942be3ea3c31fb91dcf94d422b3aaeef",
+        "actualSha256": "d03c8a09f281405b45ce83ccdb06e5a6942be3ea3c31fb91dcf94d422b3aaeef"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "1985436d04cc1d025a61b89c5d723901798a124c5ae2edd8a95e8601eaf47d75",
+        "actualSha256": "1985436d04cc1d025a61b89c5d723901798a124c5ae2edd8a95e8601eaf47d75"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "4b633d193123e0acdb0f3a9b7df0fa30495297f4ad279d43139d359bd08a7f0b",
+        "actualSha256": "4b633d193123e0acdb0f3a9b7df0fa30495297f4ad279d43139d359bd08a7f0b"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "600d93c8a5c2d9659baf98a504af32c8a58e4ae5104d3e3911fd8e6623c78f26",
+        "actualSha256": "600d93c8a5c2d9659baf98a504af32c8a58e4ae5104d3e3911fd8e6623c78f26"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "9e5b96590e1c27d15ed79a4c2cf2ad7065ee94c0d392e20aa7a283b4f3d2e530",
+        "actualSha256": "9e5b96590e1c27d15ed79a4c2cf2ad7065ee94c0d392e20aa7a283b4f3d2e530"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "e21c607aeb67837c2d51ad39e58cf81d0d2c5670ccfe9cd63f78951495dcc13b",
+        "actualSha256": "e21c607aeb67837c2d51ad39e58cf81d0d2c5670ccfe9cd63f78951495dcc13b"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "04cf591c111283531e15eebf683602758084e80495fbab100ce3b79780c60f03",
+        "actualSha256": "04cf591c111283531e15eebf683602758084e80495fbab100ce3b79780c60f03"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "c4ab8d59b45405e1a8f733df9b7121f95d503d5a6c400ff5555272e6e520c0b1",
+        "actualSha256": "c4ab8d59b45405e1a8f733df9b7121f95d503d5a6c400ff5555272e6e520c0b1"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "d9ba4a5d170ba0df67c0b68486a0721ce671d3d8b67339f0e6c7e83d2183c90e",
+        "actualSha256": "d9ba4a5d170ba0df67c0b68486a0721ce671d3d8b67339f0e6c7e83d2183c90e"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "4de8543a4ff3610e98ef7552784a4e5c76207524a700fce57d6336c3db16243f",
+        "actualSha256": "4de8543a4ff3610e98ef7552784a4e5c76207524a700fce57d6336c3db16243f"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "edd3df126649f5e53e316b6de8481349205c58076d1b265c3693ec70b621ab23",
+        "actualSha256": "edd3df126649f5e53e316b6de8481349205c58076d1b265c3693ec70b621ab23"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "d46d48d625e1720cf549b3ee37f2ff62024d9cfbd019db6f102c6926ddf1fa82",
+        "actualSha256": "d46d48d625e1720cf549b3ee37f2ff62024d9cfbd019db6f102c6926ddf1fa82"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "1c6c07bf2bcbcbc4de3992df70c2f9d50b9aa98bb80fa6161ffc0584c3c45a83",
+        "actualSha256": "1c6c07bf2bcbcbc4de3992df70c2f9d50b9aa98bb80fa6161ffc0584c3c45a83"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-320.png",
+        "changedPixels": 0,
+        "expectedSha256": "557ca33cd8957c025b58cf50e553d80e26aaa21fc6e23581a900d39365874447",
+        "actualSha256": "557ca33cd8957c025b58cf50e553d80e26aaa21fc6e23581a900d39365874447"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-360.png",
+        "changedPixels": 0,
+        "expectedSha256": "60a2befcdde027f92e6cbc41334e9cd35243b9aa311427b46186606eb5a3fae9",
+        "actualSha256": "60a2befcdde027f92e6cbc41334e9cd35243b9aa311427b46186606eb5a3fae9"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-430.png",
+        "changedPixels": 0,
+        "expectedSha256": "e5c7a4f95c1a033635e1e3c0d978086807bec11c9e6b0974bb7ba70278b5f04c",
+        "actualSha256": "e5c7a4f95c1a033635e1e3c0d978086807bec11c9e6b0974bb7ba70278b5f04c"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-568.png",
+        "changedPixels": 0,
+        "expectedSha256": "5ce119cad2c88f092aa376fbbacd5bbf54c2caa0935e747465014d538519115f",
+        "actualSha256": "5ce119cad2c88f092aa376fbbacd5bbf54c2caa0935e747465014d538519115f"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-716.png",
+        "changedPixels": 0,
+        "expectedSha256": "776cd0745cea613943314f9b179939a36eb94e05d23efe5bcf4826dadff68ade",
+        "actualSha256": "776cd0745cea613943314f9b179939a36eb94e05d23efe5bcf4826dadff68ade"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-844.png",
+        "changedPixels": 0,
+        "expectedSha256": "4e004655bf40fe7ccc1556349a3139abf71f80f476f793058cffa79ba7f39090",
+        "actualSha256": "4e004655bf40fe7ccc1556349a3139abf71f80f476f793058cffa79ba7f39090"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "30ff4ce7a84cd8cb746c4aaff127ff1310bb04ea92d48daef7e9864564d4dabc",
+        "actualSha256": "30ff4ce7a84cd8cb746c4aaff127ff1310bb04ea92d48daef7e9864564d4dabc"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-fr-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "0ac2f1c256071253d08416463a271bf67455f27754a2029ce01cb2c5917c1fb3",
+        "actualSha256": "0ac2f1c256071253d08416463a271bf67455f27754a2029ce01cb2c5917c1fb3"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "a4d3f2d2005d5c2e1d8e65311c9be2bb881de10bcd337f991ab9eac81e4ffe2a",
+        "actualSha256": "a4d3f2d2005d5c2e1d8e65311c9be2bb881de10bcd337f991ab9eac81e4ffe2a"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-enabled-en-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "c9884d32e03fe5a7bf2f0ccd6f55d5cd200a2678b3a66a60f982e86bb5514559",
+        "actualSha256": "c9884d32e03fe5a7bf2f0ccd6f55d5cd200a2678b3a66a60f982e86bb5514559"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "13c446ae24c68359f9b80ee7d894963347f47a2b22e1332e65d0c5067dffbecd",
+        "actualSha256": "13c446ae24c68359f9b80ee7d894963347f47a2b22e1332e65d0c5067dffbecd"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-fr-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "f2101a68d42f80a0c868ccc1d3adcfec2017a500e5e8f447b796effec1b04a91",
+        "actualSha256": "f2101a68d42f80a0c868ccc1d3adcfec2017a500e5e8f447b796effec1b04a91"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-820.png",
+        "changedPixels": 0,
+        "expectedSha256": "a038de609edcf07bed8278c50ca841094678744fcc19746b13141b7072770c3b",
+        "actualSha256": "a038de609edcf07bed8278c50ca841094678744fcc19746b13141b7072770c3b"
+      },
+      {
+        "file": "matrix-after-webkit-hosted-alerts-permission-denied-en-1180.png",
+        "changedPixels": 0,
+        "expectedSha256": "a8869ea9b4b08d5858e1509814130acfaaa970ec69a97f02c08558aecc93220e",
+        "actualSha256": "a8869ea9b4b08d5858e1509814130acfaaa970ec69a97f02c08558aecc93220e"
+      }
+    ],
+    "scope": "Archived enabled view reads GET alertsEnabled:true. Permission-denied view asserts no Push API subscription. No positive PUT or confirmation-after-PUT witness.",
+    "byteIdenticalPairs": 64
+  }
+}
