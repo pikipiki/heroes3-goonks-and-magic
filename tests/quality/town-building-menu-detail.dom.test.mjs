@@ -1,3 +1,4 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -7,6 +8,7 @@ import {
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 afterAll(() => {
   restoreImageDecode()
@@ -34,6 +36,22 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+async function openTownMenu(options) {
+  const view = await mountTownMenu(options)
+  const player = playerControls(view.sheet)
+  const title = (name) =>
+    within(view.sheet).queryByRole('heading', { level: 3, name })
+  const openBuilding = (name) =>
+    player.user.click(
+      within(view.body).getByRole('button', {
+        name: new RegExp(`^${name}`, 'u'),
+      }),
+    )
+  const openStep = (name) =>
+    player.user.click(within(view.body).getByRole('tab', { name }))
+  return { ...view, player, title, openBuilding, openStep }
+}
+
 it('shows town investment costs and keeps the selected improvement focused', async () => {
   const improvement = {
     current: 0,
@@ -54,19 +72,20 @@ it('shows town investment costs and keeps the selected improvement focused', asy
         }
       }),
     })
-  const view = await mountTownMenu({ initialState: withImprovement() })
-  const improve = () => view.body.querySelector('[data-building-improve]')
+  const view = await openTownMenu({ initialState: withImprovement() })
+  const improve = () => view.player.button('Améliorer')
   const update = (changes, turn) => {
     const state = withImprovement(changes, turn)
     view.setState(state)
     view.menu.update(state)
   }
   await view.menu.open()
-  view.body.querySelector('[data-building-tab="built"]').click()
-  view.body.querySelector('[data-building-id="10"]').click()
+  await view.player.user.click(
+    screen.getByRole('tab', { name: /^Construits/u }),
+  )
+  await view.openBuilding('Fort')
   expect(view.body.textContent.replace(/\s/g, '')).toContain('5000')
-  improve().focus()
-  improve().click()
+  await view.player.user.click(improve())
   expect(view.command).toHaveBeenCalledWith(116, 10)
 
   update({ growth: true, current: 7, amount: 7 })
@@ -86,62 +105,49 @@ it('shows town investment costs and keeps the selected improvement focused', asy
 
 it('navigates project prerequisites, steps, scroll restoration and back()', async () => {
   const state = sampleTownState()
-  const view = await mountTownMenu({
+  const view = await openTownMenu({
     initialState: state,
     width: 800,
     height: 400,
   })
   await view.menu.open()
 
-  view.body.querySelector('.building-list').scrollTop = 73
-  view.body.querySelector('[data-building-id="3"]').click()
+  const buildingList = () => within(view.body).getByRole('tabpanel')
+  buildingList().scrollTop = 73
+  await view.openBuilding('Château')
   expect(view.sheet.dataset.buildingView).toBe('detail')
   expect(view.sheet.dataset.buildingProject).toBe('true')
   expect(view.body.textContent).toContain('Croissance de base des créatures')
   expect(view.body.textContent).toContain('+100 %')
 
-  const projectDetails = view.body.querySelector('.building-project')
-  projectDetails.open = false
-  projectDetails.dispatchEvent(new Event('toggle'))
+  const project = () => view.player.button('ObjectifChâteau')
+  expect(project().getAttribute('aria-expanded')).toBe('true')
+  await view.player.user.click(project())
+  expect(project().getAttribute('aria-expanded')).toBe('false')
 
-  const nextButton = view.sheet.querySelector(
-    '[data-building-prerequisite="10"]',
-  )
-  nextButton.click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Fort',
-  )
+  await view.player.press('Aller à Fort ›')
+  expect(view.title('Fort')).toBeTruthy()
 
-  const stepCitadel = view.body.querySelector(
-    '[data-building-project-step="2"]',
-  )
-  stepCitadel.focus()
-  stepCitadel.click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Citadelle',
-  )
+  expect(project().getAttribute('aria-expanded')).toBe('false')
+  await view.player.user.click(project())
+  await view.openStep('Citadelle')
+  expect(view.title('Citadelle')).toBeTruthy()
   expect(view.body.textContent).toContain('+50 %')
 
   expect(view.menu.back()).toBe(true)
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Château',
-  )
+  expect(view.title('Château')).toBeTruthy()
 
-  view.sheet.querySelector('[data-building-back]').click()
+  await view.player.press('Retour')
   expect(view.sheet.dataset.buildingView).toBe('list')
-  expect(view.body.querySelector('.building-list').scrollTop).toBe(73)
+  expect(buildingList().scrollTop).toBe(73)
 
-  view.body.querySelector('[data-building-id="3"]').click()
-  view.body.querySelector('[data-building-project-step="10"]').click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Fort',
-  )
+  await view.openBuilding('Château')
+  await view.openStep('Fort')
+  expect(view.title('Fort')).toBeTruthy()
 
   view.menu.cancel()
   await view.menu.open()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Château',
-  )
+  expect(view.title('Château')).toBeTruthy()
 
   view.menu.cancel(true)
   await view.menu.open()
@@ -150,25 +156,21 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
 
 it('builds a building, handles completion, timeout, built view and Grail install', async () => {
   const state = sampleTownState()
-  const view = await mountTownMenu({ initialState: state })
+  const view = await openTownMenu({ initialState: state })
   await view.menu.open()
 
-  view.body.querySelector('[data-building-id="3"]').click()
-  view.sheet.querySelector('[data-building-prerequisite="10"]').click()
+  await view.openBuilding('Château')
+  await view.player.press('Aller à Fort ›')
 
-  const buildButton = view.sheet.querySelector('[data-building-action]')
-  buildButton.focus()
-  buildButton.click()
+  const buildButton = view.player.button('Construire')
+  await view.player.user.click(buildButton)
   expect(view.command).toHaveBeenCalledWith(8, 10)
-  expect(view.sheet.querySelector('[data-building-action]').disabled).toBe(true)
-  expect(view.sheet.querySelector('[data-building-action]').textContent).toBe(
-    'Construction en cours…',
-  )
+  expect(view.player.button('Construction en cours…').disabled).toBe(true)
 
   await vi.advanceTimersByTimeAsync(8000)
   expect(view.notify).toHaveBeenCalledWith('Construction non confirmée.')
 
-  view.sheet.querySelector('[data-building-action]').click()
+  await view.player.press('Construire')
   const builtState = sampleTownState({
     buildings: state.buildings.map((item) =>
       item.id === 10 || item.id === 3 ? { ...item, built: true } : item,
@@ -177,22 +179,15 @@ it('builds a building, handles completion, timeout, built view and Grail install
   view.setState(builtState)
   view.menu.update(builtState)
   expect(view.notify).toHaveBeenCalledWith('Bâtiment construit · Fort')
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Château',
-  )
+  expect(view.title('Château')).toBeTruthy()
 
-  const viewButton = view.sheet.querySelector('[data-building-action]')
-  expect(viewButton.textContent).toBe('Voir')
-  viewButton.click()
+  await view.player.press('Voir')
   expect(view.closeSheet).toHaveBeenCalledOnce()
   expect(view.command).toHaveBeenCalledWith(39, 3)
 
   view.menu.back()
-  view.body.querySelector('[data-building-grail]').click()
-  expect(view.sheet.querySelector('[data-building-action]').textContent).toBe(
-    'Installer le Graal',
-  )
-  view.sheet.querySelector('[data-building-action]').click()
+  await view.player.press('Graal')
+  await view.player.press('Installer le Graal')
   expect(view.command).toHaveBeenCalledWith(8, 8)
   expect(view.closeSheet).toHaveBeenCalledTimes(2)
 })
@@ -204,7 +199,7 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
       item.id === 8 ? { ...item, allowed: false, state: 4 } : item,
     ),
   })
-  const view = await mountTownMenu({
+  const view = await openTownMenu({
     initialState: fortState,
     width: 390,
     height: 844,
@@ -218,7 +213,7 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   expect(view.body.textContent).toContain('déjà construit aujourd’hui')
   expect(view.menu.back()).toBe(false)
 
-  view.sheet.querySelector('[data-building-back]').click()
+  await view.player.press('Retour')
   expect(view.closeSheet).toHaveBeenCalledOnce()
 
   const completedFort = sampleTownState({
@@ -233,20 +228,24 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   expect(view.body.textContent).toContain('Créature débloquée')
   expect(view.menu.cancel()).toEqual({ id: 7, name: 'Piquier' })
 
-  const townView = await mountTownMenu({
+  const townView = await openTownMenu({
     initialState: sampleTownState({
       armyTownId: null,
       buildings: fortState.buildings,
     }),
   })
   await townView.menu.open()
-  townView.body.querySelector('[data-building-tab="built"]').click()
-  townView.body.querySelector('[data-building-id="4"]').click()
+  await townView.player.user.click(
+    within(townView.body).getByRole('tab', { name: /^Construits/u }),
+  )
+  await townView.openBuilding('Mairie')
   expect(townView.body.textContent).toContain('Effets selon la variante')
 
   townView.menu.back()
-  townView.body.querySelector('[data-building-tab="unbuilt"]').click()
-  townView.body.querySelector('[data-building-grail]').click()
+  await townView.player.user.click(
+    within(townView.body).getByRole('tab', { name: /^À construire/u }),
+  )
+  await townView.player.press('Graal')
   expect(townView.body.textContent).toContain('Graal')
 
   townView.backButton.focus()
@@ -256,26 +255,26 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   const offTurn = sampleTownState({ turn: false })
   townView.setState(offTurn)
   townView.menu.update(offTurn)
-  townView.body.querySelector('[data-building-id="1"]').click()
+  await townView.openBuilding('Guilde des mages 1')
   expect(townView.body.textContent).toContain('Disponible à ton tour')
-  expect(townView.sheet.querySelector('[data-building-action]').disabled).toBe(
-    true,
-  )
-  townView.sheet.querySelector('[data-building-action]').click()
-  townView.body.querySelector('.building-detail').click()
+  const build = townView.player.button('Construire')
+  expect(build.disabled).toBe(true)
+  await townView.player.user.click(build)
+  await townView.player.user.click(townView.title('Guilde des mages 1'))
 
   townView.setState(sampleTownState({ mode: 'map' }))
-  townView.body.querySelector('.building-detail h3').click()
+  await townView.player.user.click(townView.title('Guilde des mages 1'))
+  expect(townView.command).not.toHaveBeenCalled()
 })
 
 it('ignores a construction action left over after the engine changes screens', async () => {
-  const view = await mountTownMenu()
+  const view = await openTownMenu()
   await view.menu.open()
-  view.body.querySelector('[data-building-id="1"]').click()
-  const build = view.sheet.querySelector('[data-building-action]')
+  await view.openBuilding('Guilde des mages 1')
+  const build = view.player.button('Construire')
   expect(build.disabled).toBe(false)
   view.setState(sampleTownState({ mode: 'map' }))
-  build.click()
+  await view.player.user.click(build)
   expect(view.command).not.toHaveBeenCalled()
   expect(view.closeSheet).not.toHaveBeenCalled()
 })
@@ -288,14 +287,12 @@ it('replaces construction with the building visit action after engine confirmati
         : item,
     ),
   })
-  const view = await mountTownMenu({ initialState })
+  const view = await openTownMenu({ initialState })
   await view.menu.open()
-  view.body.querySelector('[data-building-id="1"]').click()
-  expect(view.body.querySelector('.building-detail h3').textContent).toBe(
-    'Tour & <Étoile> "d’or" \'rare\'',
-  )
-  const build = view.sheet.querySelector('[data-building-action]')
-  build.click()
+  await view.openBuilding('Tour & <Étoile>')
+  expect(view.title('Tour & <Étoile> "d’or" \'rare\'')).toBeTruthy()
+  const build = view.player.button('Construire')
+  await view.player.user.click(build)
   expect(view.command).toHaveBeenCalledExactlyOnceWith(8, 1)
   const completedState = {
     ...initialState,
@@ -305,23 +302,22 @@ it('replaces construction with the building visit action after engine confirmati
   }
   view.setState(completedState)
   view.menu.update(completedState)
-  const visit = view.sheet.querySelector('[data-building-action]')
+  const visit = view.player.button('Voir')
   expect(visit.disabled).toBe(false)
-  expect(visit.textContent).toBe('Voir')
   expect(view.notify).toHaveBeenCalledWith(
     'Bâtiment construit · Tour & <Étoile> "d’or" \'rare\'',
   )
-  visit.click()
+  await view.player.user.click(visit)
   expect(view.closeSheet).toHaveBeenCalledOnce()
   expect(view.command).toHaveBeenLastCalledWith(39, 1)
 })
 
 it('clears a stale remembered project when reopening after external build', async () => {
   const state = sampleTownState()
-  const view = await mountTownMenu({ initialState: state })
+  const view = await openTownMenu({ initialState: state })
   await view.menu.open()
-  view.body.querySelector('[data-building-id="3"]').click()
-  view.sheet.querySelector('[data-building-prerequisite="10"]').click()
+  await view.openBuilding('Château')
+  await view.player.press('Aller à Fort ›')
   view.menu.cancel()
 
   const alreadyBuilt = sampleTownState({

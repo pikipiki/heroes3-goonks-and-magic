@@ -1,7 +1,9 @@
+import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -11,6 +13,15 @@ afterEach(() => {
   delete window.Module
   localeSession.language = 'en'
 })
+
+const roomPanel = () => screen.queryByRole('region')
+const heading = (name) => screen.queryByRole('heading', { name })
+const searchField = () => screen.getByRole('searchbox')
+const playerInvitations = () =>
+  screen
+    .getAllByRole('button')
+    .filter((button) => button.textContent !== 'Back to room')
+    .map((button) => [button.textContent, button.disabled])
 
 function setupOnlineLobby(language = 'en') {
   localeSession.language = language
@@ -28,26 +39,32 @@ function setupOnlineLobby(language = 'en') {
     _vcmiOnlineRoomAction: roomAction,
   }
   const lobby = createOnlineLobby(root, command)
-  expect(root.querySelector('.online-lobby')).toBeNull()
+  expect(roomPanel()).toBeNull()
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
-  const panel = root.querySelector('.online-lobby')
-  return { root, panel, lobby, command, roomAction, malloc, free }
+  const player = playerControls(root)
+  return { root, player, lobby, command, roomAction, malloc, free }
 }
 
 it.each([
-  ['en', 'Close'],
-  ['fr', 'Fermer'],
+  ['en', 'Close', 'Invite players', 'Back to room'],
+  ['fr', 'Fermer', 'Inviter des joueurs', 'Retour au salon'],
 ])(
   'renders one working online lobby close control in %s',
-  (language, closeLabel) => {
-    const { panel, lobby, command } = setupOnlineLobby(language)
+  async (language, closeLabel, inviteLabel, returnLabel) => {
+    const { player, lobby, command } = setupOnlineLobby(language)
+    const closeControls = () =>
+      screen.queryAllByRole('button', { name: closeLabel })
+    const headerButtons = () =>
+      within(screen.getByRole('banner'))
+        .queryAllByRole('button')
+        .map((button) => button.getAttribute('aria-label') ?? 'classic')
 
     lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
     installScreenComponents().refresh()
-    const close = panel.querySelector('header [data-room-action="back"]')
-    expect(panel.querySelectorAll('[data-room-action="back"]')).toHaveLength(1)
-    expect(close?.getAttribute('aria-label')).toBe(closeLabel)
-    close.click()
+    expect(closeControls()).toHaveLength(1)
+    const [close] = closeControls()
+    expect(headerButtons()).toContain(closeLabel)
+    await player.user.click(close)
     expect(command).toHaveBeenCalledExactlyOnceWith(0)
     command.mockClear()
 
@@ -57,7 +74,7 @@ it.each([
       onlineCreating: true,
     })
     expect(close.disabled).toBe(true)
-    close.click()
+    await player.user.click(close)
     expect(command).not.toHaveBeenCalled()
 
     lobby.update({
@@ -65,26 +82,25 @@ it.each([
       onlinePage: 'match',
       onlineHost: true,
     })
-    panel.querySelector('[data-room-action="invite"]').click()
-    expect(panel.querySelector('[data-room-action="back"]')).toBeNull()
-    expect(panel.querySelector('[data-ui-header-close]')).toBeNull()
-    panel.querySelector('[data-room-action="room"]').click()
+    await player.press(inviteLabel)
+    expect(headerButtons()).toEqual([])
+    expect(closeControls()).toHaveLength(0)
+    await player.press(returnLabel)
     installScreenComponents().refresh()
-    expect(
-      panel.querySelectorAll('header [data-room-action="back"]'),
-    ).toHaveLength(1)
+    expect(closeControls()).toHaveLength(1)
+    expect(headerButtons()).toContain(closeLabel)
     expect(command).not.toHaveBeenCalled()
   },
 )
 
-it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', () => {
+it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', async () => {
   vi.useFakeTimers()
-  const { root, panel, lobby, command, roomAction, malloc, free } =
+  const { root, player, lobby, command, roomAction, malloc, free } =
     setupOnlineLobby('en')
 
   lobby.update({ mode: 'map' })
   expect(lobby.active).toBe(false)
-  expect(root.querySelector('.online-lobby')).toBeNull()
+  expect(roomPanel()).toBeNull()
 
   lobby.update({
     mode: 'online-lobby',
@@ -98,32 +114,34 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
     ],
   })
   expect(lobby.active).toBe(true)
-  panel.querySelector('[data-room-id="inv-1"]').click()
+  const panel = roomPanel()
+  await player.press('Invitation from Alice · New game · 1/2')
   expect(roomAction).toHaveBeenCalledWith(0, 16, 5)
   expect(free).toHaveBeenCalledWith(16)
-  panel.click()
+  await player.user.click(heading('Public rooms'))
 
   malloc.mockReturnValueOnce(0)
-  panel.querySelector('[data-room-id="pub-1"]').click()
+  const publicRoom = 'Bob · Arena & <1> · 2/4'
+  await player.press(publicRoom)
   expect(roomAction).toHaveBeenCalledTimes(1)
   const savedAction = window.Module._vcmiOnlineRoomAction
   window.Module._vcmiOnlineRoomAction = null
-  panel.querySelector('[data-room-id="pub-1"]').click()
+  await player.press(publicRoom)
   window.Module._vcmiOnlineRoomAction = savedAction
 
-  const create = panel.querySelector('[data-room-action="create"]')
-  panel.querySelector('[data-room-action="classic"]').click()
+  const create = player.button('Create game')
+  await player.choose(roomPanel(), 'Classic view')
   expect(lobby.classic).toBe(true)
-  expect(root.querySelector('.online-lobby')).toBeNull()
+  expect(roomPanel()).toBeNull()
   expect(root.hasAttribute('data-mobile-online')).toBe(false)
-  create.click()
+  await player.user.click(create)
   expect(command).not.toHaveBeenCalled()
   lobby.show()
   expect(lobby.classic).toBe(false)
-  expect(root.querySelector('.online-lobby')).toBe(panel)
+  expect(roomPanel()).toBe(panel)
 
-  panel.querySelector('[data-room-action="back"]').click()
-  panel.querySelector('[data-room-action="create"]').click()
+  await player.press('Close')
+  await player.press('Create game')
   expect(command).toHaveBeenCalledWith(0)
   expect(command).toHaveBeenCalledWith(81)
 
@@ -132,7 +150,7 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
     mode: 'online-lobby',
     onlinePage: 'browser',
   })
-  expect(panel.textContent).toContain('Aucun salon public disponible.')
+  expect(screen.getByText('Aucun salon public disponible.')).toBeTruthy()
   lobby.update({ mode: 'online-lobby' })
   expect(lobby.active).toBe(false)
   lobby.update({
@@ -146,10 +164,11 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
     onlinePage: 'preview',
     onlinePreview: { host: 'Alice', name: 'Duel', size: 1, limit: 2 },
   })
-  panel.querySelector('[data-room-action="join"]').click()
+  await player.press('Rejoindre')
   expect(command).toHaveBeenCalledWith(83)
+  expect(player.button('Connexion…').disabled).toBe(true)
   vi.advanceTimersByTime(6100)
-  expect(panel.querySelector('[data-room-action="join"]').disabled).toBe(false)
+  expect(player.button('Rejoindre').disabled).toBe(false)
 
   lobby.update({
     mode: 'online-lobby',
@@ -157,31 +176,30 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
     onlinePreview: null,
     onlineJoinError: 'Room full',
   })
-  expect(panel.querySelector('[data-room-action="join"]').disabled).toBe(true)
+  expect(player.button('Rejoindre').disabled).toBe(true)
 })
 
-it('configures create-room options, handles busy states and sends invite searches', () => {
+it('configures create-room options, handles busy states and sends invite searches', async () => {
   vi.useFakeTimers()
-  const { panel, lobby, command, roomAction } = setupOnlineLobby('en')
+  const { player, lobby, command, roomAction } = setupOnlineLobby('en')
 
   lobby.update({ mode: 'online-lobby', onlinePage: 'create' })
-  panel.querySelector('[data-room-action="limit"][data-room-id="4"]').click()
-  panel.querySelector('[data-room-action="public"]').click()
-  panel.querySelector('[data-room-action="private"]').click()
-  panel.querySelector('[data-room-action="load"]').click()
-  panel.querySelector('[data-room-action="new"]').click()
-  panel.querySelector('[data-room-action="confirm-room"]').click()
+  await player.press('4')
+  await player.press('Public')
+  await player.press('Private')
+  await player.press('Load game')
+  await player.press('New game')
+  await player.press('Create room')
   expect(command).toHaveBeenCalledWith(82, 4, 1, 0)
-  expect(
-    panel.querySelector('[data-room-action="confirm-room"]').disabled,
-  ).toBe(true)
+  expect(player.button('Creating room…').disabled).toBe(true)
 
   lobby.update({
     mode: 'online-lobby',
     onlinePage: 'create',
     onlineCreating: true,
   })
-  expect(panel.querySelector('[data-room-action="classic"]')).toBeNull()
+  expect(screen.queryByText('Classic view')).toBeNull()
+  expect(player.findButton('More actions')).toBeNull()
 
   lobby.update({
     mode: 'online-lobby',
@@ -195,32 +213,27 @@ it('configures create-room options, handles busy states and sends invite searche
       { id: 'unknown', invited: false },
     ],
   })
-  panel.querySelector('[data-room-action="invite"]').click()
-  const search = panel.querySelector('[data-online-player-search]')
-  search.value = 'char'
-  search.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(panel.querySelector('[data-no-players]')).toBeNull()
-  expect(panel.querySelector('[data-room-id="u3"]')).toBeNull()
-  expect(panel.querySelector('[data-room-id="unknown"]')).toBeNull()
-  panel.querySelector('[data-room-id="u2"]').click()
+  await player.press('Invite players')
+  const search = searchField()
+  await player.user.type(search, 'char')
+  expect(screen.queryByText('No matching players online.')).toBeNull()
+  expect(playerInvitations()).toEqual([['Charlie', false]])
+  await player.press('Charlie')
   expect(roomAction).toHaveBeenCalledWith(1, 16, 2)
-  expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
-  const previousInvite = panel.querySelector('[data-room-id="u2"]')
-  search.value = 'zzz'
-  search.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(panel.querySelector('[data-room-id="u2"]')).toBeNull()
-  previousInvite.click()
+  expect(playerInvitations()).toEqual([['Charlie · Sending…', true]])
+  const previousInvite = player.button('Charlie · Sending…')
+  await player.user.clear(search)
+  await player.user.type(search, 'zzz')
+  expect(playerInvitations()).toEqual([])
+  await player.user.click(previousInvite)
   expect(roomAction).toHaveBeenCalledTimes(1)
-  expect(panel.querySelector('[data-no-players]').textContent).toBe(
-    'No matching players online.',
-  )
-  search.value = ''
-  search.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(panel.querySelector('[data-online-player-search]')).toBe(search)
-  expect(panel.querySelector('[data-room-id="u2"]').disabled).toBe(true)
-  expect(panel.querySelector('[data-room-id="u3"]').disabled).toBe(true)
-  panel.querySelector('[data-room-action="room"]').click()
-  expect(panel.dataset.onlineView).toBe('match')
+  expect(screen.getByText('No matching players online.')).toBeTruthy()
+  await player.user.clear(search)
+  expect(searchField()).toBe(search)
+  expect(playerInvitations()).toContainEqual(['Charlie · Sending…', true])
+  expect(playerInvitations()).toContainEqual(['Dana · Invited', true])
+  await player.press('Back to room')
+  expect(heading('Your room')).toBeTruthy()
 
   lobby.update({
     mode: 'online-lobby',
@@ -228,10 +241,8 @@ it('configures create-room options, handles busy states and sends invite searche
     onlineHost: true,
     onlinePlayers: ['Self'],
   })
-  panel.querySelector('[data-room-action="invite"]').click()
-  expect(panel.querySelector('[data-no-players]').textContent).toBe(
-    'No matching players online.',
-  )
+  await player.press('Invite players')
+  expect(screen.getByText('No matching players online.')).toBeTruthy()
 
   delete window.Module._vcmiOnlineRoomAction
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })

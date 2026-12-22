@@ -168,3 +168,7 @@ Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit 
 `qualify/webkit-and-screens-20261222` contient le lot de scène, la version récente de WebKit et les écrans corrigés. La qualification lit maintenant les lignes `Visual-change:` comme Pages. Trois suites sont déclarées : `gameplay` (recrutement, forgeron, « Bâtisseur », armée du héros), `troop-management` et `troop-equipment` (barre de l’armée). Leurs rapports d’écarts seront relus écran par écran avant publication. Toute autre suite qui change bloque.
 
 La première qualification (51139436023) s’est arrêtée au lint : la référence gardait des exceptions que les deux tests réécrits n’utilisent plus. Elles sont retirées. Le message « suppressions left » fait échouer le lint et ne doit pas être ignoré.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Les 15 tests DOM les plus chargés cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).

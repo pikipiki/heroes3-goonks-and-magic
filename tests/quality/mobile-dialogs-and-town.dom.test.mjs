@@ -1,63 +1,53 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { failImage, signalElement } from './browser-signal-fixtures.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-  setOverviewSize,
-} from './mobile-fixtures.mjs'
+  closeGame,
+  finishTransition,
+  openGame,
+  pressStaleButton,
+} from './mobile-game-fixtures.mjs'
 
 let env
 let root
+let navigation
+let player
 
-function fireDynamicButton(uiName) {
-  const button = document.createElement('button')
-  button.dataset.ui = uiName
-  root.append(button)
-  button.click()
-  button.remove()
-}
+const act = (name) => player.choose(navigation, name)
+const confirmation = () => screen.getByRole('dialog')
+const toast = () =>
+  screen
+    .getAllByRole('status')
+    .map((status) => status.textContent)
+    .join(' ')
 
 async function clickDialogButton(label) {
-  const dialog = document.querySelector('.MuiDialog-root [role="dialog"]')
-  const buttons = [...dialog.querySelectorAll('button')]
-  buttons.find((button) => button.textContent.trim() === label).click()
+  await player.user.click(
+    within(confirmation()).getByRole('button', { name: label }),
+  )
   await vi.advanceTimersByTimeAsync(500)
 }
 
-function flushTownTransition() {
-  vi.advanceTimersByTime(450)
-  env.runFrame(500)
-  env.runFrame(520)
+async function writeRecruits(amount) {
+  const field = within(root).getByRole('spinbutton', {
+    name: 'Quantité à recruter',
+  })
+  await player.user.clear(field)
+  await player.user.type(field, amount)
 }
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  env = installMobileEnv({ language: 'fr' })
-  window.goonkAssetURLs.push({
-    path: '/sprites/archer.png',
-    url: '/assets/sprites/archer.png',
-  })
-  await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
-  setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('.mobile-top'), 390, 48)
-  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setOverviewSize(240, 240, 48, 0)
-  vi.advanceTimersByTime(500)
+  ;({ env, root, navigation, player } = await openGame({
+    prepare: () =>
+      window.goonkAssetURLs.push({
+        path: '/sprites/archer.png',
+        url: '/assets/sprites/archer.png',
+      }),
+  }))
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  installScreenComponents().dispose()
-  env.restore()
-  document.body.innerHTML = ''
-})
+afterAll(() => closeGame(env))
 
 it('handles lobby map switches, autosave deletion prompts, and launch retry states', async () => {
   sendState({
@@ -73,9 +63,10 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
       { index: 1, name: 'Map "B"', width: 72, castleChoice: true },
     ],
   })
-  const mapSelect = root.querySelector('#mobile-map-select')
-  mapSelect.value = '1'
-  mapSelect.dispatchEvent(new Event('change'))
+  await player.press(/Browse maps/u)
+  await player.user.click(
+    within(confirmation()).getByRole('button', { name: /Map "B"/u }),
+  )
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
   sendState({
@@ -85,17 +76,15 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
     selectedMap: 'goonk-auto',
     maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
   })
-  const deleteBtn = root.querySelector('[data-delete-solo-autosave]')
-  deleteBtn.click()
+  const deleteBtn = player.button('Supprimer la sauvegarde automatique')
+  await player.user.click(deleteBtn)
   expect(deleteBtn.disabled).toBe(true)
-  deleteBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }))
-  expect(
-    document.querySelectorAll('.MuiDialog-root [role="dialog"]'),
-  ).toHaveLength(1)
+  await player.user.click(deleteBtn)
+  expect(screen.getAllByRole('dialog')).toHaveLength(1)
   await clickDialogButton('Annuler')
   expect(deleteBtn.disabled).toBe(false)
 
-  deleteBtn.click()
+  await player.user.click(deleteBtn)
   await clickDialogButton('Supprimer')
   await clickDialogButton('Fermer')
   expect(deleteBtn.disabled).toBe(false)
@@ -105,9 +94,9 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   sendState({ mode: 'menu' })
   expect(screen.queryByRole('button', { name: 'Multijoueur' })).toBeNull()
 
-  root.querySelector('[data-action="20"]').click()
+  await player.press('Nouvelle aventure')
   vi.advanceTimersByTime(26000)
-  expect(root.querySelector('[data-ui="restart-launch"]')).not.toBeNull()
+  expect(player.button('Restart and try again')).toBeTruthy()
 })
 
 function buildMapState() {
@@ -142,42 +131,42 @@ function buildMapState() {
   }
 }
 
-it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callbacks', () => {
+it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callbacks', async () => {
   const mapState = buildMapState()
   sendState(mapState, env)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(4, 0, 0, 0, 0, 0)
-  root.querySelector('[data-ui="center"]').click()
+  await player.press('Quitter la vue aérienne et revenir au héros')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(87, 0, 0, 0, 0, 0)
 
   sendState({ ...mapState, worldView: false, heroName: 'Catherine' }, env)
-  root.querySelector('[data-hero-index="1"]')?.click()
+  await player.press(/^Orrin/u)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(4, 1, 0, 0, 0, 0)
-  root.querySelector('[data-ui="towns"]').click()
+  await act('Villes')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
-  root.querySelector('[data-ui="hero-exchange"]').click()
+  await act('Échanger')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 9, 0, 0, 0, 0)
-  root.querySelector('[data-ui="center-town"]').click()
+  await player.press('Recentrer sur le château')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(56, 0, 0, 0, 0, 0)
-  root.dispatchEvent(new Event('goonk-open-army'))
+  signalElement(root, 'goonk-open-army')
   expect(root.dataset.sheet).toBe('army')
-  root.querySelector('[data-ui="center"]').click()
+  await player.press('Recentrer sur le héros')
   expect(root.dataset.sheet).toBeUndefined()
-  root.querySelector('[data-ui="heroes"]').click()
+  await act('Troupes')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(55, 0, 0, 0, 0, 0)
 
-  fireDynamicButton('save')
+  pressStaleButton(root, 'save')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(7, 0, 0, 0, 0, 0)
-  fireDynamicButton('weekly-recruits')
+  pressStaleButton(root, 'weekly-recruits')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 1, 0, 0, 0, 0)
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 0, 0, 0, 0, 0)
 
-  root.dispatchEvent(new Event('goonk-open-army'))
+  signalElement(root, 'goonk-open-army')
   const brokenImg = document.createElement('img')
   brokenImg.dataset.nativePortrait = '2'
   brokenImg.alt = 'Archer'
   root.append(brokenImg)
-  brokenImg.dispatchEvent(new Event('error'))
+  failImage(brokenImg)
   brokenImg.remove()
 
   sendState(
@@ -198,11 +187,11 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   sendState({ mode: 'creature', creatureUnit: { id: 1, name: 'Pikeman' } }, env)
   sendState({ ...mapState, worldView: false, heroName: 'Catherine' }, env)
   expect(root.dataset.sheet).toBe('army')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
   vi.advanceTimersByTime(3000)
 })
 
-it('buys through the recruitment hall and validates standalone dwelling recruitment', () => {
+it('buys through the recruitment hall and validates standalone dwelling recruitment', async () => {
   const townState = {
     mode: 'town',
     turn: true,
@@ -218,13 +207,13 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     recruits: [],
   }
   sendState(townState, env)
-  flushTownTransition()
-  root.querySelector('[data-ui="recruit-heroes"]').click()
-  expect(root.querySelector('.toast-mobile').textContent).toContain('interdite')
+  finishTransition(env)
+  await act('Recruter des héros')
+  expect(toast()).toContain('interdite')
 
   const command = env.runtime._vcmiMobileCommand
   command.mockClear()
-  root.querySelector('[data-ui="town-fort"]').click()
+  await act('Recrutement')
   expect(command).toHaveBeenCalledExactlyOnceWith(54, 0, 0, 0, 0, 0)
 
   const hallTroop = { level: 1, id: 1, name: 'Pikeman', count: 5, built: true }
@@ -237,7 +226,7 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     env,
   )
   command.mockClear()
-  root.querySelector('[data-hall-buy]').click()
+  await player.pressKey(player.button(/^(?:Recruter|Acheter|Recruit|Buy)/u))
   expect(command.mock.calls).toEqual([
     [60, 1, 1, 0, 0, 0],
     [61, 1, 1, 1, 0, 0],
@@ -253,15 +242,13 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     },
     env,
   )
-  expect(root.querySelector('.recruit-description').textContent).toContain(
-    'Garde loyal.',
-  )
+  expect(screen.getByText(/Garde loyal\./u)).toBeTruthy()
 
-  root.querySelector('#recruit-number').value = '99'
-  root.querySelector('[data-ui="confirm-recruit"]').click()
-  expect(root.querySelector('.toast-mobile').textContent).toContain('entre 1')
-  root.querySelector('#recruit-number').value = '2'
-  root.querySelector('[data-ui="confirm-recruit"]').click()
+  await writeRecruits('99')
+  await act('Recruter')
+  expect(toast()).toContain('entre 1')
+  await writeRecruits('2')
+  await act('Recruter')
 
   sendState(
     {
@@ -271,13 +258,11 @@ it('buys through the recruitment hall and validates standalone dwelling recruitm
     },
     env,
   )
-  flushTownTransition()
-  expect(root.querySelector('.toast-mobile').textContent).toContain(
-    'Recrutement confirmé',
-  )
+  finishTransition(env)
+  expect(toast()).toContain('Recrutement confirmé')
 })
 
-it('handles online resume, classic exchange, dialog modes, and shortcut buttons', () => {
+it('handles online resume, classic exchange, dialog modes, and shortcut buttons', async () => {
   sendState({
     mode: 'online-lobby',
     onlineMatch: true,
@@ -287,7 +272,7 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     onlineCanResume: true,
     selectedMap: 'Duel',
   })
-  root.querySelector('[data-ui="online-save"]').click()
+  await act('Dernière partie en ligne')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(80, 0, 0, 0, 0, 0)
 
   sendState(
@@ -304,7 +289,7 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     },
     env,
   )
-  root.querySelector('[data-ui="exchange-close"]').click()
+  await player.press(/^(?:Fermer|Close)/u)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(93, 0, 0, 0, 0, 0)
 
   for (const kind of ['fort', 'commander', 'blacksmith', 'thieves-guild']) {
@@ -314,6 +299,6 @@ it('handles online resume, classic exchange, dialog modes, and shortcut buttons'
     sendState({ mode }, env)
   const actions =
     'presentation-back market-mobile online-mobile online-scenario hero-mobile hero-back commander-mobile'
-  for (const uiName of actions.split(' ')) fireDynamicButton(uiName)
+  for (const uiName of actions.split(' ')) pressStaleButton(root, uiName)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(43, 0, 0, 0, 0, 0)
 })

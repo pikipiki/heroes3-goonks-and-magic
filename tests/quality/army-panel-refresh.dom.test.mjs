@@ -1,14 +1,10 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { screen, within } from 'storybook/test'
+import { afterEach, expect, it, vi } from 'vitest'
 import { renderArmyPanel } from '../../web/army-panel.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { armies, mountArmy, unit } from './army-panel-fixtures.mjs'
-
-beforeEach(() => {
-  vi.stubGlobal('CSS', {
-    escape: (value) => String(value).replace(/["\\]/g, '\\$&'),
-  })
-})
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -19,12 +15,18 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const roster = (view, name) =>
+  within(within(view.panel).getByRole('region', { name }))
 const transferButton = (view, name) =>
-  view.panel.querySelector(
-    `.army-roster[aria-label="${CSS.escape(name)}"] .army-transfer-all`,
-  )
+  roster(view, name).getByRole('button', {
+    name: /^(?:Transfer all: |Tout transférer : |No visiting hero$|Aucun héros en visite$)/u,
+  })
+const upgradeButtons = (panel) =>
+  within(panel).getAllByRole('button', { name: /Upgrade all|Tout améliorer/u })
+const slotTexts = (slot) => [...slot.children].map((child) => child.textContent)
+const { user } = playerControls(document.body)
 
-it('transfers whole armies and unlocks after a refresh or a timeout', () => {
+it('transfers whole armies and unlocks after a refresh or a timeout', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
   const toHero = transferButton(view, 'Hero "Orrin"')
@@ -32,51 +34,47 @@ it('transfers whole armies and unlocks after a refresh or a timeout', () => {
   expect(toHero.getAttribute('aria-label')).toBe(
     'Transfer all: Garrison → Hero "Orrin"',
   )
-  expect(view.panel.querySelectorAll('.army-upgrade-all')).toHaveLength(2)
-  toHero.click()
+  expect(upgradeButtons(view.panel)).toHaveLength(2)
+  await user.click(toHero)
   expect(view.onTransferAll).toHaveBeenCalledWith(1, 2)
   expect(toHero.getAttribute('aria-busy')).toBe('true')
   expect(view.status()).toBe('Transferring and merging…')
-  toHero.click()
-  view.slot(1, 0).click()
-  view.panel.querySelector('.army-upgrade-all').click()
+  await user.click(toHero)
+  await user.click(view.slot(1, 0))
+  await user.click(upgradeButtons(view.panel)[0])
   expect(view.onTransferAll).toHaveBeenCalledOnce()
   expect(view.onUpgradeAll).not.toHaveBeenCalled()
   vi.advanceTimersByTime(4000)
   expect(toHero.hasAttribute('aria-busy')).toBe(false)
-  view.panel.querySelector('.army-upgrade-all').click()
+  await user.click(upgradeButtons(view.panel)[0])
   expect(view.onUpgradeAll).toHaveBeenCalledWith(1)
-  transferButton(view, 'Garrison').click()
+  await user.click(transferButton(view, 'Garrison'))
   const next = armies()
   next[1].slots = [unit(10, 'Pikemen', 3), unit(12, 'Griffins', 2)]
   expect(view.panel.refreshArmies(next)).toBe(true)
-  expect(
-    view.panel.querySelector('.army-transfer-all').hasAttribute('aria-busy'),
-  ).toBe(false)
+  expect(transferButton(view, 'Garrison').hasAttribute('aria-busy')).toBe(false)
 })
 
-it('explains the missing visitor and disables impossible transfers, in French', () => {
+it('explains the missing visitor and disables impossible transfers, in French', async () => {
   localeSession.language = 'fr'
   const lonely = [{ id: 1, name: 'Garnison', slots: [] }]
   const view = mountArmy(renderArmyPanel, {
     armies: lonely,
     showVisitorPlaceholder: true,
   })
-  const transfer = view.panel.querySelector('.army-transfer-all')
+  const transfer = transferButton(view, 'Garnison')
   expect(transfer.textContent).toBe('Transférer vers le héros')
   expect(transfer.getAttribute('aria-label')).toBe('Aucun héros en visite')
   expect(transfer.disabled).toBe(true)
-  expect(view.panel.querySelector('.army-absent h3').textContent).toBe(
-    'Héros en visite',
-  )
-  expect(view.panel.querySelector('.army-upgrade-all').disabled).toBe(true)
+  expect(screen.getByRole('heading', { name: 'Héros en visite' })).toBeTruthy()
+  expect(upgradeButtons(view.panel)[0].disabled).toBe(true)
   expect(view.panel.dataset.armyCount).toBe('2')
   expect(view.slot(1, 0).getAttribute('aria-label')).toBe(
     'Garnison, emplacement 1 : libre',
   )
-  expect(view.panel.querySelector('.army-slot-name').textContent).toBe('Libre')
+  expect(within(view.slot(1, 0)).getByText('Libre')).toBeTruthy()
   transfer.disabled = false
-  transfer.click()
+  await user.click(transfer)
   expect(view.onTransferAll).not.toHaveBeenCalled()
   const named = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
   expect(transferButton(named, 'Garrison').textContent).toBe(
@@ -87,40 +85,31 @@ it('explains the missing visitor and disables impossible transfers, in French', 
   )
 })
 
-it('refreshes slots in place and rejects a different roster shape', () => {
+it('refreshes slots in place and rejects a different roster shape', async () => {
   const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
-  view.slot(1, 0).click()
-  const art = view.slot(1, 0).querySelector('.army-slot-art')
+  await user.click(view.slot(1, 0))
+  const art = within(view.slot(1, 0)).getByText('12').parentElement
   expect(view.panel.refreshArmies(armies().slice(0, 1))).toBe(false)
   expect(view.panel.refreshArmies([armies()[1], armies()[0]])).toBe(false)
   const next = armies()
   next[0].slots = [unit(10, 'Pikemen', 9), unit(13, 'Monks', 2), null]
   next[1].slots = []
   expect(view.panel.refreshArmies(next)).toBe(true)
-  expect(view.slot(1, 0).querySelector('.army-slot-art')).toBe(art)
-  expect(view.slot(1, 0).querySelector('.army-slot-count').textContent).toBe(
-    '9',
-  )
-  expect(view.slot(1, 1).querySelector('.army-slot-name').textContent).toBe(
-    'Monks',
-  )
-  expect(view.slot(1, 1).querySelector('img').alt).toBe('Monks')
+  expect(within(view.slot(1, 0)).getByText('9').parentElement).toBe(art)
+  expect(within(view.slot(1, 1)).getByText('Monks')).toBeTruthy()
+  expect(within(view.slot(1, 1)).getByRole('img').alt).toBe('Monks')
   expect(view.slot(1, 2).hasAttribute('data-empty')).toBe(true)
-  expect(view.slot(1, 2).querySelector('.army-slot-count').textContent).toBe('')
-  expect(view.slot(2, 0).querySelector('.army-slot-name').textContent).toBe(
-    'Empty',
-  )
+  expect(slotTexts(view.slot(1, 2))).toEqual(['＋', 'Empty'])
+  expect(within(view.slot(2, 0)).getByText('Empty')).toBeTruthy()
   expect(view.slot(1, 0).getAttribute('aria-pressed')).toBe('false')
   expect(transferButton(view, 'Garrison').disabled).toBe(true)
-  expect(view.panel.querySelectorAll('.army-upgrade-all')[1].disabled).toBe(
-    true,
-  )
+  expect(upgradeButtons(view.panel)[1].disabled).toBe(true)
   expect(view.panel.refreshArmies(next)).toBe(true)
-  view.slot(1, 1).querySelector('.army-slot-count').remove()
-  view.slot(1, 1).querySelector('.army-slot-name').remove()
+  within(view.slot(1, 1)).getByText('2').remove()
+  within(view.slot(1, 1)).getByText('Monks').remove()
   next[0].slots[1] = unit(13, 'Monks', 3)
   expect(view.panel.refreshArmies(next)).toBe(true)
-  view.slot(1, 1).querySelector('.army-slot-art').remove()
+  within(view.slot(1, 1)).getByRole('img').parentElement.remove()
   next[0].slots[1] = unit(14, 'Zealots', 1)
   expect(view.panel.refreshArmies(next)).toBe(true)
   const nextFew = [next[0], { ...next[1], slots: undefined }]
@@ -128,29 +117,29 @@ it('refreshes slots in place and rejects a different roster shape', () => {
   expect(view.panel.refreshArmies()).toBe(false)
 })
 
-it('reenables transfer controls when the roster has been translated', () => {
+it('reenables transfer controls when the roster has been translated', async () => {
   const view = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
-  const roster = view.slot(1, 0).closest('.army-roster')
-  const toGarrison = roster.querySelector('.army-transfer-all')
+  const garrison = screen.getByRole('region', { name: 'Garrison' })
+  const toGarrison = transferButton(view, 'Garrison')
   const toHero = transferButton(view, 'Hero "Orrin"')
-  roster.setAttribute('aria-label', 'Garnison')
+  garrison.setAttribute('aria-label', 'Garnison')
 
-  toHero.click()
+  await user.click(toHero)
   expect(toGarrison.disabled).toBe(true)
   const next = armies()
   next[0].slots = []
   next[1].slots = [unit(10, 'Pikemen', 15), unit(11, 'Archers', 1)]
   expect(view.panel.refreshArmies(next)).toBe(true)
 
-  expect(roster.getAttribute('aria-label')).toBe('Garnison')
+  expect(garrison.getAttribute('aria-label')).toBe('Garnison')
   expect(toHero.disabled).toBe(true)
   expect(toGarrison.disabled).toBe(false)
-  expect(roster.querySelector('.army-upgrade-all').disabled).toBe(true)
-  toGarrison.click()
+  expect(upgradeButtons(garrison)[0].disabled).toBe(true)
+  await user.click(toGarrison)
   expect(view.onTransferAll).toHaveBeenLastCalledWith(2, 1)
 })
 
-it('handles armies without slots, a missing portrait and a renamed roster', () => {
+it('handles armies without slots, a missing portrait and a renamed roster', async () => {
   localeSession.language = 'fr'
   const bare = [
     { id: 1, name: 'Vide' },
@@ -163,13 +152,11 @@ it('handles armies without slots, a missing portrait and a renamed roster', () =
     showVisitorPlaceholder: true,
     onTransferAll: vi.fn(),
   })
-  expect(view.querySelector('.army-transfer-all').textContent).toBe(
-    'Tout vers Vide',
-  )
-  expect(view.querySelector('.army-selection').textContent).toBe(
+  expect(within(view).getByText('Tout vers Vide')).toBeTruthy()
+  expect(within(view).getByRole('status').textContent).toBe(
     'Choisis une troupe, puis sa destination.',
   )
-  expect(view.querySelector('.ui-overflow-trigger')).toBeNull()
+  expect(within(view).queryByRole('button', { name: 'Plus' })).toBeNull()
   const renamed = [{ id: 1, name: 'Renommée', slots: [] }, bare[1]]
   expect(view.refreshArmies(renamed)).toBe(true)
   const empty = renderArmyPanel({
@@ -178,7 +165,7 @@ it('handles armies without slots, a missing portrait and a renamed roster', () =
   expect(empty.dataset.armyCount).toBe('0')
 })
 
-it('covers French refresh labels, id-less units and guarded actions', () => {
+it('covers French refresh labels, id-less units and guarded actions', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   localeSession.language = 'fr'
   const plain = renderArmyPanel({
@@ -186,14 +173,16 @@ it('covers French refresh labels, id-less units and guarded actions', () => {
     armies: armies(),
     onMove: vi.fn(),
   })
-  const pick = (army, slot) =>
-    plain.querySelector(`[data-army="${army}"][data-slot="${slot}"]`).click()
-  pick(1, 0)
-  plain.querySelector('#army-split').checked = true
-  pick(2, 0)
-  plain.querySelector('input[type=number]').value = '40'
-  pick(1, 1)
-  expect(plain.querySelector('.army-selection').textContent).toBe(
+  const inPlain = within(plain)
+  const pick = (name) =>
+    user.click(inPlain.getByRole('button', { name: new RegExp(name, 'u') }))
+  await pick('^Garrison, emplacement 1 : Pikemen')
+  await user.click(inPlain.getByRole('checkbox', { name: 'Scinder' }))
+  await pick('^Hero "Orrin", emplacement 1 : Pikemen')
+  await user.clear(inPlain.getByRole('spinbutton'))
+  await user.type(inPlain.getByRole('spinbutton'), '40')
+  await pick('^Garrison, emplacement 2 : libre')
+  expect(inPlain.getByRole('status').textContent).toBe(
     'Pikemen × 12 · Choisis la destination.',
   )
   const french = mountArmy(renderArmyPanel, { showVisitorPlaceholder: true })
@@ -203,28 +192,22 @@ it('covers French refresh labels, id-less units and guarded actions', () => {
   expect(french.slot(1, 0).getAttribute('aria-label')).toBe(
     'Garrison, emplacement 1 : Sans id, 2 créatures',
   )
-  expect(french.slot(1, 2).querySelector('.army-slot-name').textContent).toBe(
-    'Libre',
-  )
-  french.slot(1, 0).querySelector('.army-slot-count').remove()
+  expect(within(french.slot(1, 2)).getByText('Libre')).toBeTruthy()
+  within(french.slot(1, 0)).getByText('2').remove()
   loose[0].slots[0] = { name: 'Autre', count: 1 }
   expect(french.panel.refreshArmies(loose)).toBe(true)
-  const details = [...french.panel.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Fiche',
-  )
-  const manage = [...french.panel.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Gérer',
-  )
+  const details = within(french.panel).getByText('Fiche')
+  const manage = within(french.panel).getByText('Gérer')
   details.disabled = false
   manage.disabled = false
-  details.click()
-  manage.click()
+  await user.click(details)
+  await user.click(manage)
   expect(french.onInfo).not.toHaveBeenCalled()
-  french.panel.querySelector('.army-transfer-all').click()
+  await user.click(transferButton(french, 'Garrison'))
   expect(french.status()).toBe('Transfert et fusion en cours…')
-  const upgrade = french.panel.querySelector('.army-upgrade-all')
+  const [upgrade] = upgradeButtons(french.panel)
   upgrade.disabled = false
-  upgrade.click()
+  await user.click(upgrade)
   expect(french.onUpgradeAll).not.toHaveBeenCalled()
   vi.advanceTimersByTime(4000)
   localeSession.language = 'en'
@@ -232,12 +215,12 @@ it('covers French refresh labels, id-less units and guarded actions', () => {
     armies: [{ id: 1, name: 'Alone', slots: [{ name: 'Ghost', count: 1 }] }],
     showVisitorPlaceholder: true,
   })
-  expect(lonely.panel.querySelector('.army-transfer-all').textContent).toBe(
-    'Transfer to hero',
-  )
-  expect(lonely.panel.querySelector('.army-absent p').textContent).toBe(
-    'No visiting hero. Move your hero into this town to exchange troops.',
-  )
+  expect(transferButton(lonely, 'Alone').textContent).toBe('Transfer to hero')
+  expect(
+    within(lonely.panel).getByText(
+      'No visiting hero. Move your hero into this town to exchange troops.',
+    ),
+  ).toBeTruthy()
   localeSession.language = 'fr'
   const readOnlyFrench = mountArmy(renderArmyPanel, { readOnly: true })
   expect(readOnlyFrench.panel.refreshArmies(armies())).toBe(true)
@@ -247,7 +230,7 @@ it('covers French refresh labels, id-less units and guarded actions', () => {
     readOnly: true,
     showVisitorPlaceholder: false,
   })
-  readOnly.slot(1, 0).click()
+  await user.click(readOnly.slot(1, 0))
   expect(readOnly.panel.refreshArmies(armies())).toBe(true)
   expect(readOnly.status()).toBe('Available on your turn')
 })

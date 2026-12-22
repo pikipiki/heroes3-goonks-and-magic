@@ -1,44 +1,32 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { screen } from 'storybook/test'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { screen, within } from 'storybook/test'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   mapTwoClicks,
   setMapTwoClicks,
 } from '../../web/map-click-preferences.mjs'
+import { sampleMapState, sendState } from './mobile-fixtures.mjs'
+import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
 import {
-  installMobileEnv,
-  sampleMapState,
-  sendState,
-  setElementSize,
-  setOverviewSize,
-} from './mobile-fixtures.mjs'
+  controlPointerCapture,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let env
 let root
+let navigation
+let scene
+let player
+
+const act = (name) => player.choose(navigation, name)
+const openSheet = () => within(screen.getByRole('dialog'))
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  env = installMobileEnv({ language: 'fr' })
-  await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
-  setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('.mobile-top'), 390, 48)
-  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setOverviewSize(240, 240, 48, 0)
-  vi.advanceTimersByTime(500)
+  ;({ env, root, navigation, scene, player } = await openGame())
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  installScreenComponents().dispose()
-  env.restore()
-  document.body.innerHTML = ''
-})
+afterAll(() => closeGame(env))
 
 it.each([
   {
@@ -107,6 +95,11 @@ it.each([
   },
 )
 
+const menuButtons = () =>
+  within(scene.parentElement)
+    .queryAllByRole('button')
+    .map((button) => button.textContent)
+
 it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menus', async () => {
   const command = env.runtime._vcmiMobileCommand
   expect(root).toBeTruthy()
@@ -116,20 +109,22 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
   sendState({ mode: 'menu' }, env)
   const hostedEvent = vi.fn()
   window.addEventListener('goonk-open-hosted-match', hostedEvent)
-  root.querySelector('[data-open-multiplayer]').click()
-  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('multiplayer')
-  root.querySelector('[data-open-hosted-match]').click()
+  await player.pressKey(player.button('Multijoueur'))
+  expect(screen.getByRole('heading', { name: 'Multijoueur' })).toBeTruthy()
+  await player.press('Serveur dédié')
   expect(hostedEvent).toHaveBeenCalledOnce()
-  root.querySelector('[data-multiplayer-back]').click()
-  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('menu')
+  await player.pressKey(player.button('Retour'))
+  expect(screen.queryByRole('heading', { name: 'Multijoueur' })).toBeNull()
+  expect(document.activeElement).toBe(player.button('Multijoueur'))
 
   sendState({ mode: 'connecting' })
-  expect(root.querySelector('.mobile-menu').dataset.kind).toBe('connecting')
+  expect(menuButtons()).toEqual([])
 
   sendState({ mode: 'campaign' })
-  const campaignList = root.querySelector('.campaign-list')
-  expect(campaignList.querySelector('[data-campaign]')).toBeNull()
-  expect(campaignList.querySelector('p')).not.toBeNull()
+  const campaignList = within(screen.getByLabelText('Campagnes disponibles'))
+  const noCampaign = 'No compatible campaigns are installed.'
+  expect(campaignList.queryByRole('button')).toBeNull()
+  expect(campaignList.getByText(noCampaign)).toBeTruthy()
   command.mockClear()
 
   const campaigns = {
@@ -137,16 +132,17 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     campaigns: [{ index: 0, name: 'Long Live the Queen' }],
   }
   sendState(campaigns)
-  const campaign = campaignList.querySelector('[data-campaign="0"]')
-  expect(campaign.textContent).toBe('Long Live the Queen')
-  expect(campaignList.querySelector('p')).toBeNull()
+  const campaign = campaignList.getByRole('button', {
+    name: 'Long Live the Queen',
+  })
+  expect(campaignList.queryByText(noCampaign)).toBeNull()
   sendState(campaigns)
-  expect(campaignList.querySelector('[data-campaign="0"]')).toBe(campaign)
+  expect(campaignList.getByRole('button')).toBe(campaign)
   expect(command).not.toHaveBeenCalled()
-  campaign.click()
+  await player.user.click(campaign)
   expect(command).toHaveBeenCalledExactlyOnceWith(52, 0, 0, 0, 0, 0)
 
-  sendState({
+  const lobby = {
     mode: 'lobby',
     lobbyReady: true,
     mapsLoading: false,
@@ -158,17 +154,19 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
       { index: 0, name: 'Small Map', width: 36, castleChoice: false },
       { index: 1, name: 'XL Map', width: 144, castleChoice: true },
     ],
-  })
+  }
+  sendState(lobby)
   expect(command).toHaveBeenCalledWith(24, 1, 0, 0, 0, 0)
 
-  const difficulty = root.querySelector('#mobile-difficulty')
-  difficulty.value = '2'
-  difficulty.dispatchEvent(new Event('change'))
+  await player.user.click(screen.getByRole('radio', { name: 'Difficile' }))
   expect(command).toHaveBeenCalledWith(25, 2, 0, 0, 0, 0)
 
-  const faction = root.querySelector('#mobile-faction-select')
-  faction.value = '-1'
-  faction.dispatchEvent(new Event('change'))
+  sendState({ ...lobby, selectedMap: 'XL Map', difficulty: 2 }, env)
+  await player.press(/Choose castle/u)
+  await vi.advanceTimersByTimeAsync(100)
+  await player.user.click(
+    openSheet().getByRole('button', { name: /Aléatoire/u }),
+  )
   expect(command).toHaveBeenCalledWith(37, -1, 0, 0, 0, 0)
 
   sendState({
@@ -178,18 +176,21 @@ it('mounts mobile shell and navigates home, multiplayer, campaign and lobby menu
     selectedMap: 'goonk-auto',
     maps: [{ index: 0, name: 'goonk-auto', file: 'saves/goonk-auto.vsgm1' }],
   })
-  expect(root.querySelector('[data-delete-solo-autosave]').hidden).toBe(false)
+  expect(player.button('Supprimer la sauvegarde automatique')).toBeTruthy()
 })
 
-it('reuses launch status until the requested screen is ready and then unmounts it', () => {
-  const status = () => root.querySelector('.menu-launch-status')
+it('reuses launch status until the requested screen is ready and then unmounts it', async () => {
+  const status = () =>
+    screen
+      .queryByRole('progressbar', { name: 'Opening game options' })
+      ?.closest('[role=status]') ?? null
   const command = env.runtime._vcmiMobileCommand
   sendState({ mode: 'menu' }, env)
   command.mockClear()
   expect(status()).toBeNull()
-  root.querySelector('[data-action="23"]').click()
+  await player.press('Charger une partie')
   const waiting = status()
-  expect(waiting.querySelector('[role=progressbar]')).not.toBeNull()
+  expect(waiting).not.toBeNull()
   expect(command).toHaveBeenCalledExactlyOnceWith(23, 0, 0, 0, 0, 0)
 
   sendState({ mode: 'connecting', launchAction: 23 }, env)
@@ -198,68 +199,62 @@ it('reuses launch status until the requested screen is ready and then unmounts i
   expect(status()).toBeNull()
 
   sendState({ mode: 'menu' }, env)
-  root.querySelector('[data-action="20"]').click()
+  await player.press('Nouvelle aventure')
   expect(status()).not.toBeNull()
   expect(status()).not.toBe(waiting)
   sendState({ mode: 'dialog', dialogKind: 'message' }, env)
   expect(status()).toBeNull()
 })
 
-it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
+it('handles map actions, sheets, pointers, overview and wake lifecycle', async () => {
+  const command = env.runtime._vcmiMobileCommand
   sendState(sampleMapState, env)
 
-  root.querySelector('[data-ui="move"]').click()
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(2, 0, 0, 0, 0, 0)
+  await act('Marcher')
+  expect(command).toHaveBeenCalledWith(2, 0, 0, 0, 0, 0)
 
-  root.querySelector('[data-ui="towns"]').click()
+  await act('Villes')
   expect(root.dataset.sheet).toBe('towns')
-  root.querySelector('.sheet-body button').click()
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
+  await player.pressKey(openSheet().getByRole('button', { name: 'Steadwick' }))
+  expect(command).toHaveBeenCalledWith(5, 0, 0, 0, 0, 0)
 
-  root.querySelector('[data-ui="hero-exchange"]').click()
+  await act('Échanger')
   expect(root.dataset.sheet).toBe('exchange-partner')
-  root.querySelector('.sheet-body button').click()
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 2, 0, 0, 0, 0)
+  await player.pressKey(openSheet().getByRole('button', { name: 'Orrin' }))
+  expect(command).toHaveBeenCalledWith(91, 2, 0, 0, 0, 0)
 
-  root.querySelector('[data-ui="center-town"]').click()
+  await player.press('Recentrer sur le château')
   expect(root.dataset.sheet).toBe('town-focus')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
 
-  root.querySelector('[data-ui="center"]').click()
-  root.querySelector('[data-ui="endturn"]').click()
-  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)
+  await player.press('Recentrer sur le héros')
+  await act('Fin tour')
+  expect(command).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)
 
-  root.dispatchEvent(new Event('goonk-open-army'))
+  signalElement(root, 'goonk-open-army')
   expect(root.dataset.sheet).toBe('army')
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
 
   vi.advanceTimersByTime(2100)
   env.runFrame(2200)
-  const scene = root.querySelector('#mobile-scene')
-  scene.setPointerCapture = vi.fn()
-  scene.hasPointerCapture = vi.fn(() => false)
-  const gestures = [
-    ['pointerdown', 120, 180],
-    ['pointermove', 122, 182],
-    ['pointerup', 122, 182],
-  ]
-  for (const [type, clientX, clientY] of gestures) {
-    const pointer = new MouseEvent(type, { clientX, clientY, bubbles: true })
-    pointer.pointerId = 1
-    scene.dispatchEvent(pointer)
-  }
-  expect(env.runtime._vcmiMobilePointer).toHaveBeenCalled()
-
-  const overview = root.querySelector('#mobile-overview')
+  controlPointerCapture(scene, false)
+  const touch = touchGestures(player.user, scene)
+  await touch.press(120, 180)
+  await touch.move(122, 182)
+  await touch.release(122, 182)
   const overviewPointer = env.runtime._vcmiMobilePointer
+  expect(overviewPointer).toHaveBeenCalled()
+
+  const overview = screen.getByLabelText(/^Vue d’ensemble/u)
   overviewPointer.mockClear()
-  overview.dispatchEvent(
-    new MouseEvent('pointerdown', { clientX: 50, clientY: 50, bubbles: true }),
-  )
+  await player.user.pointer({
+    keys: '[TouchA]',
+    target: overview,
+    coords: { clientX: 50, clientY: 50 },
+  })
   expect(overviewPointer).toHaveBeenCalledExactlyOnceWith(640, 27, 5)
-  overview.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
-  )
+  overview.focus()
+  await player.user.keyboard('{ArrowRight}')
   expect(overviewPointer).toHaveBeenCalledTimes(2)
   expect(overviewPointer).toHaveBeenLastCalledWith(
     expect.any(Number),
@@ -267,50 +262,54 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', () => {
     5,
   )
 
-  window.dispatchEvent(new Event('resize'))
-  window.dispatchEvent(new Event('focus'))
+  signalWindow('resize')
+  signalWindow('focus')
   vi.advanceTimersByTime(600)
 })
 
-it('ends only the active turn and restores the map from the world view', () => {
+it('ends only the active turn and restores the map from the world view', async () => {
   const command = env.runtime._vcmiMobileCommand
   sendState({ ...sampleMapState, turn: false }, env)
   command.mockClear()
-  const endTurn = () => root.querySelector('[data-ui="endturn"]')
+  const endTurn = () =>
+    within(navigation).getByRole('button', { name: 'Fin tour' })
   expect(endTurn().disabled).toBe(true)
-  endTurn().click()
+  await player.user.click(endTurn())
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...sampleMapState, worldView: true }, env)
   expect(endTurn().disabled).toBe(false)
-  root.querySelector('[data-ui="center"]').click()
-  endTurn().click()
+  await player.press('Quitter la vue aérienne et revenir au héros')
+  await player.user.click(endTurn())
   expect(command.mock.calls).toEqual([
     [87, 0, 0, 0, 0, 0],
     [3, 0, 0, 0, 0, 0],
   ])
 })
 
-it('centers directly on a single castle and waits for a choice when there are two', () => {
+it('centers directly on a single castle and waits for a choice when there are two', async () => {
   const command = env.runtime._vcmiMobileCommand
-  const centerTown = () => root.querySelector('[data-ui="center-town"]')
+  const centerTown = () => player.press('Recentrer sur le château')
   sendState({ ...sampleMapState, towns: [sampleMapState.towns[1]] }, env)
   command.mockClear()
-  centerTown().click()
+  await centerTown()
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
 
   sendState(sampleMapState, env)
   command.mockClear()
-  centerTown().click()
+  await centerTown()
   expect(root.dataset.sheet).toBe('town-focus')
   expect(command).not.toHaveBeenCalled()
-  const towns = [...root.querySelectorAll('.sheet-body .mobile-card')]
+  const towns = openSheet()
+    .getAllByRole('button')
+    .filter((town) => town.getAttribute('aria-label') !== 'Fermer')
   expect(towns.map((town) => town.textContent)).toEqual([
     'Steadwick',
     'Brettonia',
+    'Retour',
   ])
-  towns[1].click()
+  await player.pressKey(towns[1])
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')
 })
