@@ -232,3 +232,5 @@ Le contrôle de G2 distingue les suites déclarées à relire et les comparaison
 Le témoin de la page d’accueil hébergée relit de nouveau la publication en ligne.
 
 Une relecture récente ne dispense pas de relire un changement d’écran publié plus tôt.
+
+Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality/agent-timers-20261222`. Détail et appels laissés dans la [fiche dédiée](TIMERS-2026-12-22.md). La suite Vitest complète passe, et le test Node du téléchargement du moteur commande maintenant sa limite.

@@ -84,6 +84,6 @@ export function installRuntimeScheduling(module){
     }).catch(error=>{
       failed=true;clearTimeout(module._goonkToastTimer);toast?.classList.remove('hidden','opacity-0');window.dispatchEvent(new CustomEvent('goonk-save-persisted',{detail:{path,ok:false,error:String(error)}}));console.error('Save persistence failed',error);
       toast?.querySelector('.save-toast__subtitle')?.replaceChildren('Sauvegarde locale non enregistrée. Réessaie avant de fermer le jeu.');
-    }).finally(()=>{if(!failed){toast?.classList.add('opacity-0');setTimeout(()=>toast?.classList.add('hidden'),180);}});
+    }).finally(()=>{if(failed||!toast)return;toast.classList.add('opacity-0');Promise.all(toast.getAnimations().map(animation=>animation.finished)).then(()=>toast.classList.add('hidden'),()=>{});});
   };
 }

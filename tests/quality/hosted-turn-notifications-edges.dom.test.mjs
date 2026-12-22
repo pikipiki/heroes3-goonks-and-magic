@@ -14,6 +14,7 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -115,6 +116,7 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
 
 it('handles connectHostedMatch socket-close, engine-ended, load-timeout and report rejection', async () => {
   localStorage.setItem(storageKey, '{corrupt')
+  const limits = controlNetworkLimits()
   let attemptCount = 0
   const { runtime } = createMockRuntime((listeners) => {
     attemptCount++
@@ -157,8 +159,12 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
   input.value = shortCode
   input.dispatchEvent(new Event('input', { bubbles: true }))
   controller.activate(joinBtn)
-  await flushAsync(35000)
-  await flushAsync(95000)
+  await flushAsync()
+  limits.find((limit) => limit.duration === 90000).expire()
+  await flushAsync(6500)
+  expect(attemptCount).toBe(4)
+  limits.findLast((limit) => limit.duration === 30000).expire()
+  await flushAsync()
   expect(container.textContent).toContain('The game connection was interrupted')
 })
 

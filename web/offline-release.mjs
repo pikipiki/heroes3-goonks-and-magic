@@ -17,7 +17,7 @@ async function findPendingRelease(registration) {
   if (registration.waiting) return registration.waiting;
   const updating = registration.update().catch(() => {});
   if (registration.installing) await updating;
-  else if (registration.waiting) await Promise.race([updating, new Promise(resolve => setTimeout(resolve, 1500))]);
+  else if (registration.waiting) await Promise.race([updating, new Promise(resolve => AbortSignal.timeout(1500).addEventListener('abort', resolve, {once: true}))]);
   else await updating;
   return registration.installing || registration.waiting;
 }

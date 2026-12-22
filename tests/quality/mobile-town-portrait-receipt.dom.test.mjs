@@ -6,6 +6,7 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'
 
@@ -14,6 +15,7 @@ let environment
 afterEach(() => {
   vi.clearAllTimers()
   vi.useRealTimers()
+  vi.restoreAllMocks()
   installScreenComponents().dispose()
   environment?.restore()
   vi.unstubAllGlobals()
@@ -23,6 +25,7 @@ afterEach(() => {
 
 it('releases the new building focus after opening that building in the town portrait', async () => {
   vi.useFakeTimers()
+  const limits = controlNetworkLimits()
   environment = installMobileEnv()
   vi.stubGlobal('Image', FakeImage)
   await import('../../web/mobile.mjs')
@@ -50,6 +53,7 @@ it('releases the new building focus after opening that building in the town port
   expect(application.dataset.sheet).toBeUndefined()
   application.querySelector('[data-ui="build"]').click()
   await loadAll()
+  for (const limit of limits.splice(0)) limit.expire()
   await vi.advanceTimersByTimeAsync(1600)
   expect(application.dataset.sheet).toBe('build')
   application.querySelector('[data-building-id="1"]').click()
@@ -86,6 +90,7 @@ it('releases the new building focus after opening that building in the town port
   expect(command).toHaveBeenLastCalledWith(39, 1, 0, 0, 0, 0)
 
   sendState(builtTown, environment)
+  for (const limit of limits.splice(0)) limit.expire()
   await vi.advanceTimersByTimeAsync(1600)
   expect(application.dataset.sheet).toBe('build')
 })
