@@ -176,3 +176,5 @@ La branche `quality/agent-g4-20261222` rejoue `g4-native-scripts.yml` sur l’in
 Les dix essais natifs passent ([exécution 51142427670](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51142427670)). La vérification des exceptions a trouvé un défaut en paysage : le salon en ligne affichait les boutons du jeu par-dessus les siens, sous une barre qui cachait son titre. La barre d’actions est maintenant vide sous le salon et le marché mobiles, et revient en vue classique.
 
 Les critères de sortie, les exceptions et les points encore ouverts sont dans [Preuves G3 et G4](G3-G4-preuves-2026-12-22.md).
+
+Le canvas du jeu quitte la page au menu principal, à la préparation, au chargement et dans les campagnes. Les deux tests ajoutés échouent sur l’ancien code.

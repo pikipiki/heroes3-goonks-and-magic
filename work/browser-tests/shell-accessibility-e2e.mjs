@@ -10,6 +10,10 @@ import { silenceTestAudio } from './silent-audio.mjs'
 const everyPart = ['menu', 'resources', 'calendar', 'navigation', 'scene']
 const kingdom = ['menu', 'resources', 'calendar']
 const screens = {
+  home: { portrait: ['menu'], landscape: ['menu'] },
+  setup: { portrait: ['menu'], landscape: ['menu'] },
+  load: { portrait: ['menu'], landscape: ['menu'] },
+  campaigns: { portrait: ['menu'], landscape: ['menu'] },
   town: { portrait: everyPart, landscape: everyPart },
   market: { portrait: kingdom, landscape: ['menu', 'resources'] },
   'online-create': { portrait: ['menu'], landscape: ['menu'] },
@@ -32,6 +36,10 @@ const screens = {
   },
 }
 const outsideKingdom = new Set([
+  'home',
+  'setup',
+  'load',
+  'campaigns',
   'online-create',
   'online-match',
   'campaign',

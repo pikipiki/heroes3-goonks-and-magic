@@ -364,6 +364,7 @@ function mount(){
   if(change&&state.mode==='creature'&&sheetKind==='army')detailReturn='army';
   if(change){battleTargetPicker=false;delete root.dataset.targetPicker;if(!['lobby','load'].includes(state.mode))requestedMapName=null;mode=state.mode;if(mode==='battle'){if(!battleSession){resetVerticalBattle();portraitVertical=defaultBattleView()==='vertical';window.goonkBattleSpriteBounds=[];window.goonkBattlePlanes=null;command(15);battleCamera=null;battleView='whole';}battleSession=true;}if(mode==='town')townWhole=true;selectedPoint=null;zoom=1;focus=null;if(sheetKind)closeSheet();}
   if(state.mode==='battle'&&(change||changedActor||changedPhase)){selectedPoint=null;battleMove=false;const actor=battleGuidance(state).actor;if(actor){focus=state.focus||actor;battleCamera={...focus};}}
+  syncScene();
   battleResult.update(state);dialogPresentation.update(state);
   tavern.update(state);townServices.update(state);caveBuilder.update(state);
   if(sheetKind==='battle-inspection'&&state.mode==='battle')showBattleInspection(true);
@@ -400,6 +401,11 @@ function mount(){
  });
  const enable=()=>{if(window.Module?._vcmiMobileEnable){window.Module._vcmiMobileEnable(1);return true;}return false;};
  const ready=setInterval(()=>{enable();if(window.goonkMobileState)clearInterval(ready);},250);
+ function syncScene(){
+  const inGame=!['menu','lobby','load','campaign'].includes(state.mode);
+  if(!inGame&&sceneMount.mounted){resetGestures();sceneSize.release(scene);layout=null;}
+  sceneMount.toggle(inGame);
+ }
  function resetGestures(){touches.cancel();battleControls.cancel();mapPan.cancel();for(const id of pointers.keys()){try{if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);}catch{}}pointers.clear();gesture=null;initialDistance=0;selectedPoint=null;layout=null;paintedGeometry=null;}
  function paintPortraitBattle(tracking){
   const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return false;
@@ -774,6 +780,7 @@ function mount(){
  window.addEventListener('resize',()=>{touches.cancel();resize();controls();});window.addEventListener('orientationchange',()=>{resetGestures();resize();controls();});window.visualViewport?.addEventListener('resize',()=>{resize();syncOrientationControls();});window.visualViewport?.addEventListener('scroll',resize);window.addEventListener('blur',resetGestures);window.addEventListener('focus',onWake);window.addEventListener('pageshow',onWake);document.addEventListener('visibilitychange',onWake);const viewportObserver=new ResizeObserver(()=>{syncOrientationControls();resize();});viewportObserver.observe(root);const topEl=root.querySelector('.mobile-top');if(topEl)viewportObserver.observe(topEl);resize();
 
  window.goonkAssetsReady?.then(()=>{const image=(window.goonkAssetURLs||[]).find(x=>x.path.endsWith('/goonk/town.png'));if(image)menu.style.setProperty('--welcome-image',`url("${image.url}")`);});
+ const sceneMount=mountPanel('#mobile-scene');sceneMount.show();
  controls();window.dispatchEvent(new Event('goonk-mobile-mounted'));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();

@@ -75,3 +75,22 @@ it('leaves no game action under the mobile online lobby', async () => {
   sendState({ mode: 'map', turn: true }, environment)
   expect(labels()).not.toEqual([])
 })
+
+it.each(['menu', 'lobby', 'load', 'campaign'])(
+  'keeps the game scene out of the %s screen and restores the same canvas',
+  (mode) => {
+    const label = 'Touch game scene'
+    sendState({ mode: 'map', turn: true }, environment)
+    const scene = screen.getByLabelText(label)
+    expect(scene.isConnected).toBe(true)
+
+    sendState({ mode }, environment)
+    expect(screen.queryByLabelText(label)).toBeNull()
+    expect([scene.width, scene.height]).toEqual([0, 0])
+    sendState({ mode }, environment)
+    expect(screen.queryByLabelText(label)).toBeNull()
+
+    sendState({ mode: 'map', turn: true }, environment)
+    expect(screen.getByLabelText(label)).toBe(scene)
+  },
+)
