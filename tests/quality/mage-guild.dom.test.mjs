@@ -1,6 +1,17 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import {
+  failImage,
+  signalChange,
+  signalWindow,
+} from './browser-signal-fixtures.mjs'
+import {
+  chooseOption,
+  materialField,
+  readOptions,
+} from './mobile-user-fixtures.mjs'
 
 const viewport = vi.hoisted(() => ({ restore: vi.fn(), mount: vi.fn() }))
 vi.mock('../../web/ui/native-viewport.mjs', () => ({
@@ -15,6 +26,15 @@ afterEach(() => {
   installScreenComponents().dispose()
   document.body.innerHTML = ''
 })
+
+const guildPanel = () =>
+  screen.queryByRole('region', { name: /^(?:Mage Guild|Tour de magie)$/u })
+const button = (name) => screen.getByRole('button', { name })
+const press = (name) => userEvent.click(button(name))
+const selectedSpell = () =>
+  screen.getByRole('heading', { level: 4 }).textContent
+const levelField = () => materialField(/^(?:Spell level|Niveau de magie)$/u)
+const chooseLevel = async (name) => chooseOption(await levelField(), name)
 
 function mountGuild() {
   const root = document.createElement('div')
@@ -31,16 +51,9 @@ function mountGuild() {
     resetView,
     asset: (name) => (name.endsWith('mageGuild2.png') ? 'guild-2.png' : ''),
   })
-  expect(root.querySelector('.mobile-mage-guild')).toBeNull()
+  expect(guildPanel()).toBeNull()
   guild.update(guildState())
-  const panel = root.querySelector('.mobile-mage-guild')
-  const click = (selector) => panel.querySelector(selector).click()
-  const level = (value) => {
-    const select = panel.querySelector('[data-guild-level-select]')
-    select.value = String(value)
-    select.dispatchEvent(new Event('change', { bubbles: true }))
-  }
-  return { root, command, pointer, resetView, guild, panel, click, level }
+  return { root, command, pointer, resetView, guild, panel: guildPanel() }
 }
 
 const spells = [
@@ -67,55 +80,48 @@ const guildState = (extra = {}) => ({
   },
 })
 
-it('shows the spells of each guild level and inspects them', () => {
+it('shows the spells of each guild level and inspects them', async () => {
   const view = mountGuild()
   view.guild.update({ mode: 'map' })
-  expect(view.root.querySelector('.mobile-mage-guild')).toBeNull()
+  expect(guildPanel()).toBeNull()
   view.guild.update(guildState())
   expect(view.guild.active).toBe(true)
   expect(view.root.dataset.mageGuildView).toBe('mobile')
-  expect(
-    view.panel.querySelector('.mage-guild-title-art').getAttribute('src'),
-  ).toBe('guild-2.png')
-  expect(view.panel.querySelectorAll('option')).toHaveLength(3)
-  expect(view.panel.querySelector('.mage-guild-detail h4').textContent).toBe(
-    'Magic <Arrow>',
-  )
-  expect(view.panel.querySelector('[data-guild-inspect]')).toBeNull()
-  view.click('[data-guild-spell="16"]')
-  expect(
-    view.panel.querySelector('[data-guild-inspect]').textContent.trim(),
-  ).toBe('View spell')
-  view.click('[data-guild-inspect]')
+  const [titleArt] = within(screen.getByRole('banner')).getAllByAltText('')
+  expect(titleArt.getAttribute('src')).toBe('guild-2.png')
+  expect(await readOptions(await levelField())).toEqual([
+    'Level 1',
+    'Level 2',
+    'Level 3',
+  ])
+  expect(selectedSpell()).toBe('Magic <Arrow>')
+  expect(screen.queryByRole('button', { name: 'View spell' })).toBeNull()
+  await press('Bless')
+  await press('View spell')
   expect(view.pointer).toHaveBeenCalledWith(spells[1], 1)
-  view.level(2)
-  expect(view.panel.querySelector('.mage-guild-empty').textContent).toBe(
-    'No spells at this level.',
-  )
-  view.level(3)
-  expect(view.panel.querySelector('.mage-guild-detail h4').textContent).toBe(
-    'Fireball',
-  )
-  view.panel
-    .querySelector('h2')
-    .dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseLevel('Level 2')
+  expect(screen.getByText('No spells at this level.')).toBeTruthy()
+  await chooseLevel('Level 3')
+  expect(selectedSpell()).toBe('Fireball')
+  signalChange(screen.getByRole('heading', { level: 2 }))
+  expect(selectedSpell()).toBe('Fireball')
   view.guild.update(guildState({ levels: 2, built: 1 }))
-  expect(view.panel.querySelector('.mage-guild-detail h4').textContent).toBe(
-    'Magic <Arrow>',
-  )
+  expect(selectedSpell()).toBe('Magic <Arrow>')
   view.guild.update(guildState({ levels: 2, built: 1 }))
-  view.click('[data-guild-close]')
+  await press('Close')
   expect(view.command).toHaveBeenCalledWith(0)
-  const spellButton = view.panel.querySelector('[data-guild-spell]')
-  const spellIcon = spellButton.querySelector('img')
-  spellIcon.dispatchEvent(new Event('error'))
+  const spellButton = button('Magic <Arrow>')
+  const spellIcon = within(spellButton).getByAltText('')
+  failImage(spellIcon)
   expect(spellIcon.isConnected).toBe(false)
-  expect(spellButton.querySelector('img')).toBeNull()
+  expect(within(spellButton).queryByAltText('')).toBeNull()
   expect(spellButton.textContent).toContain('Magic <Arrow>')
-  view.panel.querySelector('h2').dispatchEvent(new Event('error'))
+  const title = screen.getByRole('heading', { level: 2 })
+  failImage(title)
+  expect(title.isConnected).toBe(true)
 })
 
-it('researches, opens all spells and explains unavailable levels in French', () => {
+it('researches, opens all spells and explains unavailable levels in French', async () => {
   localeSession.language = 'fr'
   const view = mountGuild()
   view.guild.update(
@@ -126,14 +132,14 @@ it('researches, opens all spells and explains unavailable levels in French', () 
       faction: 'core:castle',
     }),
   )
+  expect(button('Rechercher')).toBeTruthy()
+  expect((await readOptions(await levelField()))[0]).toBe('Niveau 1')
+  await chooseLevel('Niveau 5')
   expect(
-    view.panel.querySelector('[data-guild-inspect]').textContent.trim(),
-  ).toBe('Rechercher')
-  expect(view.panel.querySelector('option').textContent).toBe('Niveau 1')
-  view.level(5)
-  expect(view.panel.querySelector('.mage-guild-empty').textContent).toBe(
-    'Construis ce niveau de la guilde pour découvrir ses sorts.',
-  )
+    screen.getByText(
+      'Construis ce niveau de la guilde pour découvrir ses sorts.',
+    ),
+  ).toBeTruthy()
   view.guild.update(
     guildState({
       levels: 4,
@@ -142,29 +148,24 @@ it('researches, opens all spells and explains unavailable levels in French', () 
       spells: undefined,
     }),
   )
-  expect(view.panel.querySelector('.mage-guild-title-art')).toBeNull()
-  view.level(4)
+  expect(within(screen.getByRole('banner')).queryByAltText('')).toBeNull()
+  await chooseLevel('Niveau 4')
   view.guild.update(
     guildState({ levels: 2, built: 0, faction: 'core:unknown', town: 4 }),
   )
-  expect(view.panel.querySelector('[data-guild-level-select]').value).toBe('1')
+  expect((await levelField()).textContent).toBe('Niveau 1')
   view.guild.update(guildState({ levels: 0, built: 0, town: 7, spells: [] }))
-  expect(view.panel.querySelector('.mage-guild-empty').textContent).toBe(
-    'Cette faction ne peut pas construire ce niveau.',
-  )
+  expect(
+    screen.getByText('Cette faction ne peut pas construire ce niveau.'),
+  ).toBeTruthy()
   view.guild.update(
     guildState({ levels: 0, built: 0, town: 5, allSpells: { x: 9, y: 9 } }),
   )
-  expect(view.panel.querySelector('[data-guild-all]').textContent).toBe(
-    'Tous les sorts',
-  )
-  view.click('[data-guild-all]')
+  await press('Tous les sorts')
   expect(view.pointer).toHaveBeenCalledWith({ x: 9, y: 9 }, 1)
   localeSession.language = 'en'
-  window.dispatchEvent(new Event('goonk-language'))
-  expect(view.panel.querySelector('[data-guild-all]').textContent).toBe(
-    'All spells',
-  )
+  signalWindow('goonk-language')
+  expect(button('All spells')).toBeTruthy()
   view.guild.update(
     guildState({
       levels: 2,
@@ -173,7 +174,7 @@ it('researches, opens all spells and explains unavailable levels in French', () 
       spells: [{ id: 15, name: 'Arrow', level: 1 }],
     }),
   )
-  view.level(2)
+  await chooseLevel('Level 2')
   view.guild.update(
     guildState({
       levels: 1,
@@ -182,7 +183,7 @@ it('researches, opens all spells and explains unavailable levels in French', () 
       spells: [{ id: 15, name: 'Arrow', level: 1 }],
     }),
   )
-  expect(view.panel.querySelector('[data-guild-level-select]').value).toBe('1')
+  expect((await levelField()).textContent).toBe('Level 1')
   view.guild.update(
     guildState({
       levels: 3,
@@ -191,45 +192,42 @@ it('researches, opens all spells and explains unavailable levels in French', () 
       spells: [{ id: 99, name: 'Gone', level: 1 }],
     }),
   )
-  view.panel.querySelector('[data-guild-inspect]').dataset.guildInspect = '15'
-  view.click('[data-guild-inspect]')
+  button('View spell').dataset.guildInspect = '15'
+  await press('View spell')
   expect(view.pointer).toHaveBeenCalledOnce()
 })
 
-it('switches to the classic native view and back', () => {
+it('switches to the classic native view and back', async () => {
   const view = mountGuild()
-  window.dispatchEvent(new Event('goonk-language'))
+  signalWindow('goonk-language')
   view.guild.update(guildState())
-  view.click('[data-guild-view]')
+  await press('Classic view')
   expect(view.guild.active).toBe(false)
   expect(view.root.dataset.mageGuildView).toBe('classic')
   expect(view.resetView).toHaveBeenCalledOnce()
   expect(viewport.mount).toHaveBeenCalledWith(view.panel)
-  expect(view.panel.querySelector('[data-guild-view]').textContent).toBe(
-    'Mobile view',
-  )
-  view.click('[data-guild-view]')
+  await press('Mobile view')
   expect(view.root.dataset.mageGuildView).toBe('mobile')
-  view.click('[data-guild-view]')
+  await press('Classic view')
   view.guild.update(guildState())
   expect(viewport.mount).toHaveBeenCalledTimes(3)
   view.guild.update({ mode: 'map' })
-  expect(view.root.querySelector('.mobile-mage-guild')).toBeNull()
+  expect(guildPanel()).toBeNull()
   expect(view.root.dataset.mageGuildView).toBeUndefined()
   view.guild.update(guildState())
   expect(view.guild.active).toBe(false)
   view.guild.update({ mode: 'town' })
   view.guild.update(guildState())
   expect(view.guild.active).toBe(true)
-  const removedClose = view.panel.querySelector('[data-guild-close]')
+  const removedClose = button('Close')
   view.guild.update({ mode: 'town' })
-  removedClose.click()
+  await userEvent.click(removedClose)
   expect(view.command).not.toHaveBeenCalled()
   const disabled = document.createElement('button')
   disabled.disabled = true
   view.panel.append(disabled)
   view.guild.update(guildState({ town: 9 }))
-  disabled.click()
-  view.panel.querySelector('h2').click()
+  await userEvent.click(disabled)
+  await userEvent.click(screen.getByRole('heading', { level: 2 }))
   expect(view.command).not.toHaveBeenCalled()
 })

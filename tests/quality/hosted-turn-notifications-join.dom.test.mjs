@@ -13,6 +13,7 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { enterCode, joinControl } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -92,19 +93,16 @@ it.each([
 
     const view = mountHosted({ language: scenario.language })
     view.controller.activate(buttonByText(view.container, scenario.joinLabel))
-    const joinButton = view.container.querySelector('[data-hosted-play]')
+    const joinButton = joinControl(view.container)
     view.controller.activate(joinButton)
     expect(view.container.textContent).toContain(scenario.invalidCode)
 
-    const input = view.container.querySelector('[data-hosted-seat-code]')
-    input.value = '#abcdef'
-    input.dispatchEvent(new Event('input'))
+    await enterCode(view.container, '#abcdef')
     view.controller.activate(joinButton)
     expect(view.container.textContent).toContain(scenario.matchNumber)
     expect(fetchMock).not.toHaveBeenCalled()
 
-    input.value = shortCode
-    input.dispatchEvent(new Event('input'))
+    await enterCode(view.container, shortCode)
     view.controller.activate(joinButton)
     expect(view.container.textContent).toContain(scenario.engineLoading)
 
@@ -253,11 +251,9 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
   })
   view.controller.back()
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
-  const input = view.container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
+  await enterCode(view.container, shortCode)
   dispatchEngineState({ sessionState: 2 })
-  view.controller.activate(view.container.querySelector('[data-hosted-play]'))
+  view.controller.activate(joinControl(view.container))
   await flushAsync(6500)
   expect(view.container.textContent).toContain(
     'The game connection was interrupted.',

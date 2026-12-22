@@ -1,7 +1,10 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen, within } from 'storybook/test'
 import { createTroopDeployment } from '../../web/troop-deployment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalChange, signalInput } from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -35,100 +38,116 @@ function sampleDeployState(overrides = {}) {
   }
 }
 
-it('manages troop deployment selection, quantity inputs, confirm, timeout and closure', () => {
-  vi.useFakeTimers()
+const page = () => screen.queryByRole('dialog')
+const summary = (message) => within(page()).getByText(message)
+
+function mountDeployment(command) {
   const root = document.createElement('div')
   document.body.append(root)
+  const deployment = createTroopDeployment({ root, command })
+  return { root, deployment, player: playerControls(root) }
+}
+
+async function writeCount(user, amount) {
+  const field = screen.getByRole('spinbutton', { name: 'Quantité' })
+  await user.clear(field)
+  await user.type(field, amount)
+  return field
+}
+
+it('manages troop deployment selection, quantity inputs, confirm, timeout and closure', async () => {
+  vi.useFakeTimers()
   const commands = []
-  const deployment = createTroopDeployment({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { deployment, player } = mountDeployment((...args) =>
+    commands.push(args),
+  )
   deployment.show(0)
   expect(deployment.paint()).toBe(false)
-  expect(root.querySelector('.troop-deployment-page')).toBeNull()
+  expect(page()).toBeNull()
 
   deployment.update(sampleDeployState())
   deployment.show(9)
   expect(deployment.paint()).toBe(true)
-  const panel = root.querySelector('.troop-deployment-page')
+  const panel = page()
 
   localeSession.language = 'fr'
   deployment.update(sampleDeployState())
-  const countInput = panel.querySelector('[data-deploy-count]')
-  countInput.focus()
-  countInput.value = '3'
-  countInput.dispatchEvent(new Event('input', { bubbles: true }))
-  countInput.value = '99'
-  countInput.dispatchEvent(new Event('input', { bubbles: true }))
-  countInput.dispatchEvent(new Event('change', { bubbles: true }))
+  await writeCount(player.user, '3')
+  const countInput = await writeCount(player.user, '99')
+  expect(countInput.value).toBe('99')
+  expect(document.activeElement).toBe(countInput)
+  signalChange(countInput)
+  expect(countInput.value).toBe('3')
+  await player.user.tab()
   expect(countInput.value).toBe('3')
 
-  countInput.blur()
-  panel.querySelector('[data-deploy-delta="1"]').click()
-  panel.querySelector('[data-deploy-max]').click()
-  panel.querySelector('[data-deploy-direction="0"]').click()
-  panel.querySelector('[data-deploy-return]').checked = true
-  panel.querySelector('[data-deploy-confirm]').click()
+  const returnTroop = () =>
+    screen.getByRole('checkbox', {
+      name: 'Me permettre de récupérer cette troupe gratuitement',
+    })
+  await player.press('+')
+  await player.press('Max')
+  await player.press('N · 4, 5')
+  await player.user.click(returnTroop())
+  await player.press('Laisser la troupe ici')
   expect(commands).toEqual([[110, 10, 0, 4, 0, 1]])
 
-  panel
-    .querySelector('[data-deploy-count]')
-    .dispatchEvent(new Event('input', { bubbles: true }))
-  panel
-    .querySelector('[data-deploy-troop]')
-    .dispatchEvent(new Event('change', { bubbles: true }))
-  panel.querySelector('[data-deploy-back]').click()
+  signalInput(countInput)
+  signalChange(screen.getByRole('combobox', { name: 'Troupe' }))
+  await player.press('← Retour au héros')
+  expect(page()).toBe(panel)
   deployment.update(sampleDeployState({ revision: 1 }))
 
   vi.advanceTimersByTime(5000)
-  expect(panel.querySelector('[data-deploy-summary]').textContent).toContain(
-    'Dépôt non confirmé',
-  )
+  expect(summary(/Dépôt non confirmé/u)).toBeTruthy()
 
-  panel.querySelector('[data-deploy-return]').checked = false
-  panel.querySelector('[data-deploy-confirm]').click()
+  await player.user.click(returnTroop())
+  await player.press('Laisser la troupe ici')
+  expect(commands.at(-1)).toEqual([110, 10, 0, 4, 0, 0])
   deployment.update(sampleDeployState({ revision: 2 }))
   expect(panel.isConnected).toBe(false)
   expect(deployment.paint()).toBe(false)
 })
 
-it('handles troop deployment edge cases, invalid confirms and hero switching', () => {
+it('handles troop deployment edge cases, invalid confirms and hero switching', async () => {
   localeSession.language = 'en'
-  const root = document.createElement('div')
-  document.body.append(root)
   const commands = []
-  const deployment = createTroopDeployment({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { root, deployment, player } = mountDeployment((...args) =>
+    commands.push(args),
+  )
   const opener = document.createElement('button')
   root.append(opener)
   opener.focus()
-  deployment.update(sampleDeployState())
+  const state = sampleDeployState()
+  deployment.update(state)
   deployment.show(2)
-  const panel = root.querySelector('.troop-deployment-page')
-  const select = panel.querySelector('[data-deploy-troop]')
-  select.value = '1'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
-  expect(panel.querySelector('[data-deploy-summary]').textContent).toContain(
-    'cannot be left here',
+  const panel = page()
+  await player.user.selectOptions(
+    screen.getByRole('combobox', { name: 'Troop' }),
+    'Pikeman × 5',
   )
+  expect(summary('Select a destination.')).toBeTruthy()
+  const [pikeman, ...others] = state.troopDeployment.troops
+  deployment.update(
+    sampleDeployState({ troops: [{ ...pikeman, maximum: 0 }, ...others] }),
+  )
+  expect(summary(/cannot be left here/u)).toBeTruthy()
 
-  const confirmBtn = panel.querySelector('[data-deploy-confirm]')
+  const confirmBtn = player.button('Leave troops here')
+  expect(confirmBtn.disabled).toBe(true)
   confirmBtn.disabled = false
-  confirmBtn.click()
-  panel.querySelector('h2').click()
-  panel.dispatchEvent(new Event('input', { bubbles: true }))
+  await player.user.click(confirmBtn)
+  await player.user.click(screen.getByRole('heading', { name: 'Leave troops' }))
+  signalInput(panel)
   expect(commands).toEqual([])
 
-  panel.querySelector('[data-deploy-back]').focus()
-  panel.querySelector('[data-deploy-back]').click()
+  await player.pressKey(player.button('← Back to hero'))
   expect(panel.isConnected).toBe(false)
   expect(document.activeElement).toBe(opener)
 
+  deployment.update(state)
   deployment.show(0)
-  expect(root.querySelectorAll('.troop-deployment-page')).toHaveLength(1)
+  expect(screen.getAllByRole('dialog')).toHaveLength(1)
   opener.remove()
   deployment.update(sampleDeployState({ troops: [] }))
   expect(panel.isConnected).toBe(false)
@@ -142,37 +161,32 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', (
   expect(panel.isConnected).toBe(false)
 })
 
-it('keeps a second deployment pending for its own deadline after synchronous native acceptance', () => {
+it('keeps a second deployment pending for its own deadline after synchronous native acceptance', async () => {
   vi.useFakeTimers()
   localeSession.language = 'en'
-  const root = document.createElement('div')
-  document.body.append(root)
   let state = sampleDeployState()
   const command = vi.fn().mockImplementationOnce(() => {
     state = sampleDeployState({ revision: 2 })
     deployment.update(state)
   })
-  const deployment = createTroopDeployment({ root, command })
+  const { deployment, player } = mountDeployment(command)
   deployment.update(state)
 
-  const confirmDeployment = () => {
+  const confirmDeployment = async () => {
     deployment.show(0)
-    const panel = root.querySelector('.troop-deployment-page')
-    panel.querySelector('[data-deploy-direction="0"]').click()
-    panel.querySelector('[data-deploy-confirm]').click()
-    return panel
+    await player.press('N · 4, 5')
+    await player.pressKey(player.button('Leave troops here'))
   }
-  const firstPanel = confirmDeployment()
-  expect(firstPanel.isConnected).toBe(false)
+  await confirmDeployment()
+  expect(page()).toBeNull()
   vi.advanceTimersByTime(2000)
 
-  const secondPanel = confirmDeployment()
-  const summary = secondPanel.querySelector('[data-deploy-summary]')
+  await confirmDeployment()
   vi.advanceTimersByTime(3000)
-  expect(summary.textContent).toBe('Waiting for the game…')
-  expect(secondPanel.querySelector('[data-deploy-confirm]').disabled).toBe(true)
+  expect(summary('Waiting for the game…')).toBeTruthy()
+  expect(player.button('Leave troops here').disabled).toBe(true)
   vi.advanceTimersByTime(2000)
-  expect(summary.textContent).toContain('Deployment not confirmed')
+  expect(summary(/Deployment not confirmed/u)).toBeTruthy()
   expect(command.mock.calls).toEqual([
     [110, 10, 0, 1, 0, 0],
     [110, 10, 0, 1, 0, 0],

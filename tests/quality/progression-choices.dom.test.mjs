@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen, within } from 'storybook/test'
 import {
   createProgressionChoices,
   paintProgressionArtifacts,
@@ -6,6 +7,8 @@ import {
 import { localeSession } from '../../web/locale-state.mjs'
 import { setLanguage } from '../../web/i18n.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalChange, signalWindow } from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -56,14 +59,27 @@ const sampleProgressionState = {
   },
 }
 
-it('uses the commander career title and native dialog commands without purchase controls', () => {
+const page = () => screen.queryByRole('dialog')
+const title = () => within(page()).getByRole('heading').textContent
+const offer = (name) => within(page()).queryByRole('button', { name })
+const familyField = () =>
+  within(page()).getByRole('combobox', {
+    name: /^(?:Goonk family|Famille de Goonks)/u,
+  })
+
+function mountChoices(command) {
   const root = document.createElement('div')
   document.body.append(root)
+  const progression = createProgressionChoices({ root, command })
+  return { root, progression, player: playerControls(root) }
+}
+
+it('uses the commander career title and native dialog commands without purchase controls', async () => {
   localeSession.language = 'en'
   const command = vi.fn()
-  const choices = createProgressionChoices({ root, command })
+  const { progression, player } = mountChoices(command)
   expect(
-    choices.update({
+    progression.update({
       mode: 'dialog',
       windowToken: 5,
       dialogPresentation: {
@@ -87,41 +103,29 @@ it('uses the commander career title and native dialog commands without purchase 
       },
     }),
   ).toBe(true)
-  expect(root.querySelector('h2').textContent).toBe('Commander career')
-  expect(root.querySelector('details')).toBeNull()
-  expect(root.querySelector('.career-effects').textContent).toContain(
-    'Defense -30%',
-  )
-  expect(root.querySelector('.career-effects').textContent).toContain(
+  expect(title()).toBe('Commander career')
+  expect(screen.queryByText('Rules and price')).toBeNull()
+  expect(offer(/^Fighter/u).textContent).toContain('Defense -30%')
+  expect(offer(/^Fighter/u).textContent).toContain(
     'Improves with kills · Damage',
   )
   setLanguage('fr')
-  expect(root.querySelector('h2').textContent).toBe('Carrière du commandant')
-  expect(root.querySelector('[data-progression-choice]').textContent).toContain(
-    'Combattant',
-  )
-  expect(root.querySelector('.career-effects').textContent).toContain(
-    'Défense -30 %',
-  )
+  expect(title()).toBe('Carrière du commandant')
+  expect(offer(/Combattant/u).textContent).toContain('Défense -30 %')
   setLanguage('en')
-  expect(root.querySelector('.progression-summary').textContent).toBe('Fighter')
-  root.querySelector('[data-progression-confirm]').click()
+  expect(screen.getByText('Fighter', { selector: 'p' })).toBeTruthy()
+  await player.press('Confirm specialization')
   expect(command).toHaveBeenLastCalledWith(99, 0, 7)
-  root.querySelector('header [data-progression-cancel]').click()
+  await player.press(/^Close/u)
   expect(command).toHaveBeenLastCalledWith(100, 0, 7)
 })
 
 it('renders progression choices, handles families, selection, confirm, cancel and artifact icons', async () => {
-  const root = document.createElement('div')
-  document.body.append(root)
   const commands = []
-  const progression = createProgressionChoices({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { progression, player } = mountChoices((...args) => commands.push(args))
 
   expect(progression.update({ mode: 'map' })).toBe(false)
-  expect(root.querySelector('.progression-choices')).toBeNull()
+  expect(page()).toBeNull()
   expect(progression.paint()).toBe(false)
 
   const state = sampleProgressionState
@@ -129,26 +133,23 @@ it('renders progression choices, handles families, selection, confirm, cancel an
   expect(progression.update(state)).toBe(true)
   expect(progression.paint()).toBe(true)
 
-  const panel = root.querySelector('.progression-choices')
-  expect(panel.querySelector('[data-progression-choice="1"]')).toBeNull()
-  const iconDraws = []
-  for (const canvas of panel.querySelectorAll('[data-progression-icon]')) {
-    canvas.getContext = () => ({ drawImage: (...args) => iconDraws.push(args) })
-  }
+  const panel = page()
+  expect(offer(/^Upgrade \+1/u)).not.toBeNull()
+  expect(offer(/^Upgrade \+2/u)).toBeNull()
+  const drawImage = vi.fn()
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    drawImage,
+  })
   window.goonkArtifactAtlas = { width: 768, height: 768 }
   window.goonkArtifactIds = new Map([[4, 10]])
   paintProgressionArtifacts(panel)
   paintProgressionArtifacts(panel)
-  expect(iconDraws).toHaveLength(1)
+  expect(drawImage).toHaveBeenCalledOnce()
 
-  const familySelect = panel.querySelector('[data-progression-family]')
-  familySelect.value = '2'
-  familySelect.dispatchEvent(new Event('change', { bubbles: true }))
+  await player.user.selectOptions(familyField(), '2')
   expect(commands.at(-1)).toEqual([98, 1, 9])
-  expect(panel.querySelector('[data-progression-choice="0"]')).toBeNull()
-  expect(panel.querySelector('[data-progression-choice="2"]').disabled).toBe(
-    true,
-  )
+  expect(offer(/^Upgrade \+1/u)).toBeNull()
+  expect(offer(/^Locked/u).disabled).toBe(true)
 
   const selectedState = {
     ...state,
@@ -161,27 +162,22 @@ it('renders progression choices, handles families, selection, confirm, cancel an
     },
   }
   progression.update(selectedState)
-  panel.querySelector('[data-progression-choice="1"]').click()
+  await player.press(/^Upgrade \+2/u)
   expect(commands.at(-1)).toEqual([98, 1, 9])
 
   progression.update(selectedState)
-  panel.querySelector('[data-progression-confirm]').click()
+  await player.press('Confirmer l’achat')
   expect(commands.at(-1)).toEqual([99, 1, 9])
-  panel.querySelector('[data-progression-cancel]').click()
+  await player.press('Repartir sans payer')
   expect(commands.at(-1)).toEqual([100, 0, 9])
 })
 
-it('removes the previous dialog and its handlers across independently keyed queries', () => {
-  const root = document.createElement('div')
-  document.body.append(root)
+it('removes the previous dialog and its handlers across independently keyed queries', async () => {
   const commands = []
-  const progression = createProgressionChoices({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { progression, player } = mountChoices((...args) => commands.push(args))
   progression.update(sampleProgressionState)
-  window.dispatchEvent(new Event('goonk-language'))
-  const panel = root.querySelector('.progression-choices')
+  signalWindow('goonk-language')
+  const panel = page()
   localeSession.language = 'en'
   progression.update({
     mode: 'dialog',
@@ -204,53 +200,48 @@ it('removes the previous dialog and its handlers across independently keyed quer
       ],
     },
   })
-  panel.querySelector('h2').click()
-  const lockedBtn = panel.querySelector('[data-progression-choice="1"]')
+  await player.user.click(
+    within(panel).getByRole('heading', { name: 'Plain Choice' }),
+  )
+  const lockedBtn = offer(/^Locked/u)
+  expect(lockedBtn.disabled).toBe(true)
   lockedBtn.disabled = false
-  lockedBtn.click()
+  await player.user.click(lockedBtn)
   expect(panel.textContent).toContain('Choose an improvement.')
 
-  const confirmBtn = panel.querySelector('[data-progression-confirm]')
+  const confirmBtn = player.button('Confirm purchase')
   progression.update({ mode: 'map' })
   expect(panel.isConnected).toBe(false)
-  expect(root.querySelector('.progression-choices')).toBeNull()
+  expect(page()).toBeNull()
   confirmBtn.disabled = false
   confirmBtn.click()
   expect(commands).toEqual([])
   progression.update(sampleProgressionState)
-  expect(root.querySelector('.progression-choices')).not.toBe(panel)
+  expect(page()).not.toBeNull()
+  expect(page()).not.toBe(panel)
 })
 
 it('handles invalid family selection and focused select in progression choices', () => {
-  const root = document.createElement('div')
-  document.body.append(root)
   const commands = []
-  const progression = createProgressionChoices({
-    root,
-    command: (...args) => commands.push(args),
-  })
+  const { progression } = mountChoices((...args) => commands.push(args))
   progression.update(sampleProgressionState)
-  const panel = root.querySelector('.progression-choices')
-  const famSel = panel.querySelector('[data-progression-family]')
+  const famSel = familyField()
   famSel.focus()
   progression.update(sampleProgressionState)
   famSel.value = ''
-  famSel.dispatchEvent(new Event('change', { bubbles: true }))
-  panel.dispatchEvent(new Event('change', { bubbles: true }))
+  signalChange(famSel)
+  signalChange(page())
   expect(commands).toEqual([])
 })
 
-it('allows a native selection callback to close the panel synchronously', () => {
-  const root = document.createElement('div')
-  document.body.append(root)
-  const progression = createProgressionChoices({
-    root,
-    command: () => progression.update({ mode: 'map' }),
-  })
+it('allows a native selection callback to close the panel synchronously', async () => {
+  const { progression, player } = mountChoices(() =>
+    progression.update({ mode: 'map' }),
+  )
 
   progression.update(sampleProgressionState)
-  root.querySelector('[data-progression-choice="0"]').click()
-  expect(root.querySelector('.progression-choices')).toBeNull()
+  await player.pressKey(player.button(/^Upgrade \+1/u))
+  expect(page()).toBeNull()
 })
 
 it('imports progression-choices safely when document is unavailable', async () => {

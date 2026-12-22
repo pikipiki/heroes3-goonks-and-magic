@@ -208,3 +208,9 @@ Le rejeu de G2 reprend une installation de navigateurs bloquée.
 Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires.

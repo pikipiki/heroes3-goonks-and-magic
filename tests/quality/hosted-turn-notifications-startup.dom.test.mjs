@@ -15,6 +15,12 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import {
+  enterCode,
+  joinControl,
+  loadingNotice,
+  personalCode,
+} from './hosted-player-fixtures.mjs'
 
 let mounted
 
@@ -38,7 +44,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function beginPendingJoin() {
+async function beginPendingJoin() {
   const requests = []
   vi.stubGlobal(
     'fetch',
@@ -57,11 +63,9 @@ function beginPendingJoin() {
   mounted = mountHosted({ language: 'fr' })
   const { controller, container } = mounted
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
-  expect(container.querySelector('.hosted-match-loading')).toBeNull()
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  expect(loadingNotice(container)).toBeNull()
+  await enterCode(container, shortCode)
+  const join = joinControl(container)
   controller.activate(join)
   return { container, controller, join, requests, runtime }
 }
@@ -102,10 +106,10 @@ it('uses the loopback relay socket for a locally hosted match', async () => {
 })
 
 it('ends a French startup wait at the deadline without opening a native connection', async () => {
-  const { container, join, requests, runtime } = beginPendingJoin()
-  const loader = container.querySelector('.hosted-match-loading')
+  const { container, join, requests, runtime } = await beginPendingJoin()
+  const loader = loadingNotice(container)
   await flushAsync(89000)
-  expect(container.querySelector('.hosted-match-loading')).toBe(loader)
+  expect(loadingNotice(container)).toBe(loader)
   expect(loader.textContent).toBe('Démarrage de la partie dédiée…')
   expect(join.disabled).toBe(true)
   expect(requests.length).toBeGreaterThan(1)
@@ -115,7 +119,7 @@ it('ends a French startup wait at the deadline without opening a native connecti
   expect(container.textContent).toContain(
     'Le serveur met trop de temps à démarrer la partie.',
   )
-  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(loadingNotice(container)).toBeNull()
   expect(join.disabled).toBe(false)
   expect(new Set(requests.map(({ attempt }) => attempt)).size).toBe(1)
   expect(requests.at(-1).result).toBe('server-timeout')
@@ -124,12 +128,12 @@ it('ends a French startup wait at the deadline without opening a native connecti
 })
 
 it('stops readiness polling when the hosted screen closes', async () => {
-  const { container, controller, requests, runtime } = beginPendingJoin()
+  const { container, controller, requests, runtime } = await beginPendingJoin()
   await flushAsync()
   expect(requests).toHaveLength(1)
   expect(controller.back()).toBe(true)
   controller.dispose()
-  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(loadingNotice(container)).toBeNull()
   container.remove()
 
   await flushAsync(5000)
@@ -147,16 +151,12 @@ it('ignores a playable match response after the player closes the join panel', a
   window.Module = runtime
   mounted = mountHosted({ language: 'en', poolEndpoint: '' })
   const { container, controller, onJoining } = mounted
-  expect(
-    container.querySelector('[aria-controls="hosted-create-panel"]'),
-  ).toBeNull()
-  expect(container.querySelector('#hosted-create-panel')).toBeNull()
+  expect(buttonByText(container, 'Create new game')).toBeUndefined()
+  expect(buttonByText(container, 'Create match and get code')).toBeUndefined()
   controller.activate(buttonByText(container, 'Join with a code'))
-  controller.activate(container.querySelector('[data-code-kind="personal"]'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  controller.activate(personalCode(container))
+  await enterCode(container, legacyCode)
+  const join = joinControl(container)
   expect(controller.activate(join)).toBe(true)
   await flushAsync()
   expect(fetchMock).toHaveBeenCalledOnce()
@@ -184,15 +184,11 @@ it('abandons a native reconnect when the player leaves during its first retry', 
   mounted = mountHosted({ language: 'en', poolEndpoint: '' })
   const { container, controller, onJoining } = mounted
   controller.activate(buttonByText(container, 'Join with a code'))
-  controller.activate(container.querySelector('[data-code-kind="personal"]'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  controller.activate(container.querySelector('[data-hosted-play]'))
+  controller.activate(personalCode(container))
+  await enterCode(container, legacyCode)
+  controller.activate(joinControl(container))
   await flushAsync()
-  expect(container.querySelector('.hosted-match-loading').textContent).toBe(
-    'Retrying the connection…',
-  )
+  expect(loadingNotice(container).textContent).toBe('Retrying the connection…')
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
   controller.dispose()
@@ -224,11 +220,9 @@ it('reports a French native connection failure after the engine has time to disc
   mounted = mountHosted({ language: 'fr', poolEndpoint: '' })
   const { container, controller, onJoining } = mounted
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
-  controller.activate(container.querySelector('[data-code-kind="personal"]'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  controller.activate(personalCode(container))
+  await enterCode(container, legacyCode)
+  const join = joinControl(container)
   controller.activate(join)
   await flushAsync(300)
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
@@ -243,7 +237,7 @@ it('reports a French native connection failure after the engine has time to disc
     'La connexion à la partie a été interrompue. Réessaie.',
   )
   expect(join.disabled).toBe(false)
-  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(loadingNotice(container)).toBeNull()
   expect(onJoining).not.toHaveBeenCalled()
   expect(localStorage.getItem(storageKey)).toBeNull()
 })
@@ -274,16 +268,14 @@ it('retries an older personal code through the hosted pool and reports a termina
   mounted = mountHosted({ language: 'fr' })
   const { container, controller, onJoining } = mounted
   controller.activate(buttonByText(container, 'Rejoindre avec un code'))
-  controller.activate(container.querySelector('[data-code-kind="personal"]'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = legacyCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  controller.activate(personalCode(container))
+  await enterCode(container, legacyCode)
+  const join = joinControl(container)
 
   expect(controller.activate(join)).toBe(true)
   await flushAsync()
   expect(join.disabled).toBe(true)
-  expect(container.querySelector('.hosted-match-loading').textContent).toBe(
+  expect(loadingNotice(container).textContent).toBe(
     'Démarrage de la partie dédiée…',
   )
   await flushAsync(1500)
@@ -292,7 +284,7 @@ it('retries an older personal code through the hosted pool and reports a termina
   expect(readiness[1].href).toBe(readiness[2].href)
   expect(reports).toEqual(['request-error'])
   expect(container.textContent).toContain('Partie indisponible.')
-  expect(container.querySelector('.hosted-match-loading')).toBeNull()
+  expect(loadingNotice(container)).toBeNull()
   expect(join.disabled).toBe(false)
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()

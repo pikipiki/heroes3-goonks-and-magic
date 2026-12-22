@@ -1,5 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { screen, userEvent } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 
 vi.hoisted(() => {
   if (
@@ -19,6 +19,8 @@ import {
 import { createThievesGuildView } from '../../web/thieves-guild-view.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalChange } from './browser-signal-fixtures.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -54,7 +56,7 @@ it('builds campaign dialog drafts from fallback fields', () => {
   })
 })
 
-it('renders campaign dialog inputs, pictures, radio and checklist forms', () => {
+it('renders campaign dialog inputs, pictures, radio and checklist forms', async () => {
   localeSession.language = 'fr'
   const icons = []
   const confirmed = vi.fn()
@@ -84,25 +86,23 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', () => 
   document.body.append(form)
   expect(icons).toHaveLength(3)
 
-  const textInput = form.querySelector('[data-campaign-input]')
-  textInput.value = 'Updated'
-  textInput.dispatchEvent(new Event('input', { bubbles: true }))
+  const textInput = screen.getByRole('textbox', { name: 'Name' })
+  await userEvent.clear(textInput)
+  await userEvent.type(textInput, 'Updated')
   expect(draft.text).toBe('Updated')
 
-  const checks = form.querySelectorAll('[data-campaign-choice]')
-  checks[1].checked = true
-  checks[1].dispatchEvent(new Event('change', { bubbles: true }))
+  await userEvent.click(screen.getByRole('checkbox', { name: /^Second/u }))
   expect(draft.selection).toBe(3)
-  checks[0].checked = false
-  checks[0].dispatchEvent(new Event('change', { bubbles: true }))
+  await userEvent.click(screen.getByRole('checkbox', { name: /^First/u }))
   expect(draft.selection).toBe(2)
+  expect(drafts.at(-1)).toEqual({ queryId: 5, selection: 2, text: 'Updated' })
 
-  form.dispatchEvent(new Event('submit', { cancelable: true }))
+  form.requestSubmit()
   expect(confirmed).toHaveBeenCalledTimes(1)
 
   localeSession.language = 'en'
   const picIcons = []
-  const picDraft = { queryId: 6, selection: 1, text: '' }
+  const picDraft = { queryId: 6, selection: 0, text: '' }
   const picForm = renderCampaignDialogForm(
     {
       queryId: 6,
@@ -117,9 +117,8 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', () => 
     { confirm: vi.fn(), icons: picIcons },
   )
   expect(picIcons).toHaveLength(2)
-  picForm
-    .querySelector('[data-campaign-choice="1"]')
-    .dispatchEvent(new Event('change', { bubbles: true }))
+  document.body.append(picForm)
+  await userEvent.click(screen.getByRole('radio', { name: 'Pic 1' }))
   expect(picDraft.selection).toBe(1)
 
   const emptyForm = renderCampaignDialogForm(
@@ -127,7 +126,7 @@ it('renders campaign dialog inputs, pictures, radio and checklist forms', () => 
     { queryId: 7, selection: 0, text: '' },
     { confirm: vi.fn(), icons: [] },
   )
-  expect(emptyForm.querySelectorAll('fieldset')).toHaveLength(0)
+  expect(within(emptyForm).queryByRole('group')).toBeNull()
 })
 
 it('validates and marshals campaign dialog replies and drafts to WASM memory', () => {
@@ -211,14 +210,25 @@ const guildRows = [
   { label: 'Custom Metric', ranks: { 0: 1 } },
 ]
 
+const openView = (name) => userEvent.click(screen.getByRole('tab', { name }))
+const inspected = () => materialField('Royaume à consulter')
+const compared = () => materialField('Comparer avec')
+
 it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparisons', async () => {
+  const observed = []
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      observe() {}
+      observe(element) {
+        observed.push(element)
+      }
       disconnect() {}
     },
   )
+  const radarShown = () =>
+    observed.some(
+      (host) => host.isConnected && host.hasAttribute('data-guild-radar'),
+    )
   const panel = document.createElement('section')
   panel.dataset.kind = 'thieves-guild'
   document.body.append(panel)
@@ -227,12 +237,10 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
   localeSession.language = 'en'
   guild.update(null)
   await userEvent.click(screen.getByText('Details'))
-  expect(panel.querySelector('.guild-profile').textContent).toContain(
-    'No intelligence available.',
-  )
+  expect(screen.getByText('No intelligence available.')).toBeTruthy()
   guild.update({ players: guildPlayers, rows: guildRows })
   expect(screen.getByText(/Warrior/)).toBeTruthy()
-  panel.querySelector('[data-guild-view="radar"]').click()
+  await openView('Radar')
 
   localeSession.language = 'fr'
   guild.update({
@@ -240,55 +248,45 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
     rows: guildRows,
     primaryIcons: [1, 2, 3, 4],
   })
-  panel.querySelector('[data-guild-view="intelligence"]').click()
-  expect(panel.querySelector('[data-guild-radar]')).toBeNull()
-  const playerSelect = panel.querySelector('[data-guild-player]')
-  playerSelect.value = '99'
-  playerSelect.dispatchEvent(new Event('change', { bubbles: true }))
-  playerSelect.value = '1'
-  playerSelect.dispatchEvent(new Event('change', { bubbles: true }))
-  expect(panel.querySelector('.guild-profile').textContent).toContain(
-    'CustomAI',
-  )
+  expect(radarShown()).toBe(true)
+  await openView('Détails')
+  expect(radarShown()).toBe(false)
+  await chooseOption(await inspected(), 'Royaume')
+  await chooseOption(await inspected(), 'Bleu')
+  expect(screen.getByText(/CustomAI/u)).toBeTruthy()
 
-  panel.querySelector('[data-guild-view="radar"]').click()
-  const compareSelect = panel.querySelector('[data-guild-compare]')
-  compareSelect.value = '0'
-  compareSelect.dispatchEvent(new Event('change', { bubbles: true }))
-  expect(panel.querySelector('.guild-radar-status').textContent).toContain(
+  await openView('Radar')
+  await chooseOption(await compared(), 'Rouge')
+  expect(screen.getByRole('status').textContent).toContain(
     '3 classements connus',
   )
   guild.update({ players: guildPlayers, rows: guildRows })
   guild.update({ players: [guildPlayers[0], guildPlayers[2]], rows: guildRows })
-  const nextCompare = panel.querySelector('[data-guild-compare]')
-  nextCompare.value = '99'
-  nextCompare.dispatchEvent(new Event('change', { bubbles: true }))
-  const nextPlayer = panel.querySelector('[data-guild-player]')
-  nextPlayer.value = '99'
-  nextPlayer.dispatchEvent(new Event('change', { bubbles: true }))
-  nextCompare.value = '0'
-  nextCompare.dispatchEvent(new Event('change', { bubbles: true }))
-  nextCompare.remove()
-  nextPlayer.value = '0'
-  nextPlayer.dispatchEvent(new Event('change', { bubbles: true }))
-  panel.dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseOption(await compared(), 'Royaume')
+  await chooseOption(await inspected(), 'Royaume')
+  expect((await compared()).textContent).toBe('Sans comparaison')
+  await chooseOption(await compared(), 'Rouge')
+  await openView('Détails')
+  await chooseOption(await inspected(), 'Rouge')
+  await openView('Radar')
+  expect((await compared()).textContent).toBe('Sans comparaison')
+  signalChange(panel)
 
   panel.dataset.kind = 'other'
-  panel.querySelector('[data-guild-view="rankings"]').click()
+  await openView('Tableau')
+  expect(screen.queryByRole('table')).toBeNull()
   panel.dataset.kind = 'thieves-guild'
   localeSession.language = 'en'
   guild.update({
     players: guildPlayers,
     rows: [{ label: undefined, ranks: {} }],
   })
-  expect(panel.querySelector('.guild-radar-status').textContent).toContain(
+  expect(screen.getByRole('status').textContent).toContain(
     'at least 3 known rankings',
   )
-  panel.querySelector('[data-guild-compare]').value = ''
-  panel
-    .querySelector('[data-guild-compare]')
-    .dispatchEvent(new Event('change', { bubbles: true }))
-  expect(panel.querySelector('[data-guild-radar]')).toBeNull()
+  await chooseOption(await materialField('Compare with'), 'Blue')
+  await chooseOption(await materialField('Compare with'), 'No comparison')
+  expect(radarShown()).toBe(false)
 })
 
 it('formats radar chart values in English and French for thieves guild', async () => {
@@ -312,7 +310,7 @@ it('formats radar chart values in English and French for thieves guild', async (
   const guild = createMockedGuild(panel)
   localeSession.language = 'en'
   guild.update({ players: guildPlayers, rows: guildRows })
-  panel.querySelector('[data-guild-view="radar"]').click()
+  await openView('Radar')
   expect(capturedModels[0].series[0].valueFormatter(2)).toBe('Rank 2')
 
   localeSession.language = 'fr'

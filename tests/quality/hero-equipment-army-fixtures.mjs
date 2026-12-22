@@ -1,3 +1,4 @@
+import { screen, userEvent } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -45,4 +46,16 @@ export function setupArmyEquipment(language = 'fr') {
     heroWindow: {},
   })
   return { panel, equipment, command, notify, onManage, onUpgradeAll }
+}
+
+export const splitToggle = () =>
+  screen.getByRole('checkbox', { name: /Split|Scinder/u })
+export const quantity = () => screen.getByRole('spinbutton')
+export const armySlots = () =>
+  screen.getAllByRole('button', { name: / × |Empty slot|Emplacement libre/u })
+
+export async function pasteQuantity(amount) {
+  await userEvent.clear(quantity())
+  await userEvent.click(quantity())
+  await userEvent.paste(amount)
 }
