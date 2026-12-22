@@ -9,9 +9,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
-| Lot en cours | P01 — qualifier la frontière de la commande de fermeture native. |
+| Lot en cours | P01 — frontière de fermeture native qualifiée sur Chromium et WebKit. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Distinguer la source native nécessaire de l’ancien filet du salon et du Retour du shell de feuille. |
+| Prochaine action | Conserver le point de délégation nécessaire et qualifier séparément les autres masques historiques. |
 | Dernier relais | [Propriété de la fermeture des écrans](docs/typescript-migration/lots/G4-screen-close-ownership-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

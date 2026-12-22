@@ -1,0 +1,45 @@
+{
+  "head": "5673b32c887c9c6d1d6c1a2946eb8bac08af39f0",
+  "base": "00c9a2e7da638bcb3639fb4e347a6bc496b4976a",
+  "run": 50944210085,
+  "job": 157267539272,
+  "artifact": 17498428182,
+  "artifactSha256": "5342dec00396caf7c95bf5f9af56ed3d9cee8a1232375119d7ab290cbdfa165a",
+  "fingerprints": [
+    "1c7d1ca5e42d170a65498f25a881718b664708b0ba2033d82f7db92ae3102084  web/ui/screen.mjs",
+    "6fb85c62af80476b3f0534536f39730de0227d59c536908826b48d6503a60295  web/ui/modal-boundary.mjs",
+    "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e  web/ui/contracts.mjs",
+    "ea8f2af19023eeb78476eab9f903b678d5d4fcf026d399241a815cfb2a8222f1  web/online-lobby.mjs",
+    "69d13324ce0bd00cea30d18de9192c4ab3e64caaffc6d068dcc9e0131a4507f5  web/weekly-recruits.mjs",
+    "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc  web/mobile.mjs",
+    "ea78b42010b61cda4289ced1b9d3b958b41c04b6b4ae9fcbc91b8b7a407443ae  web/recruitment-families.mjs"
+  ],
+  "outcomes": [
+    {
+      "engineName": "chromium",
+      "accessibleClose": 1,
+      "hiddenBack": true,
+      "disabledPropagates": true,
+      "acknowledgements": 3,
+      "replacementUsedByEscape": true,
+      "openerFocusAfterRemoval": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "engineName": "webkit",
+      "accessibleClose": 1,
+      "hiddenBack": true,
+      "disabledPropagates": true,
+      "acknowledgements": 3,
+      "replacementUsedByEscape": true,
+      "openerFocusAfterRemoval": [
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}
