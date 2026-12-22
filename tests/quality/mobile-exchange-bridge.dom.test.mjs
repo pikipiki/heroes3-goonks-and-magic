@@ -35,13 +35,13 @@ afterAll(() => {
 
 it('keeps the classic exchange until the engine allows the mobile view', () => {
   const command = environment.runtime._vcmiMobileCommand
-  const panel = app.querySelector('.hero-exchange-page')
+  const panel = () => app.querySelector('.hero-exchange-page')
   const mobileView = () => app.querySelector('[data-ui="exchange-mobile"]')
   sendState(
     { ...exchange, heroExchange: { heroes, classicOnly: true } },
     environment,
   )
-  expect(panel.hidden).toBe(true)
+  expect(panel()).toBeNull()
   expect(mobileView().textContent).toBe('Mobile view')
   expect(app.querySelector('[data-ui="exchange-close"]').textContent).toBe(
     'Close exchange',
@@ -49,34 +49,34 @@ it('keeps the classic exchange until the engine allows the mobile view', () => {
   command.mockClear()
 
   mobileView().click()
-  expect(panel.hidden).toBe(true)
+  expect(panel()).toBeNull()
   sendState(exchange, environment)
   mobileView().click()
-  expect(panel.hidden).toBe(false)
+  expect(panel()).not.toBeNull()
   expect(mobileView()).toBeNull()
   expect(command).not.toHaveBeenCalled()
-  panel.querySelector('[data-exchange-close]').click()
+  panel().querySelector('[data-exchange-close]').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(93, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
-  expect(panel.hidden).toBe(true)
+  expect(panel()).toBeNull()
 })
 
 it('keeps a native garrison exchange on screen while the campaign is loading', () => {
   const command = environment.runtime._vcmiMobileCommand
-  const panel = app.querySelector('.hero-exchange-page')
-  const close = () => panel.querySelector('[data-exchange-close]')
+  const panel = () => app.querySelector('.hero-exchange-page')
+  const close = () => panel().querySelector('[data-exchange-close]')
   const garrison = {
     ...exchange,
     heroExchange: { heroes, troopsOnly: true, garrison: true },
   }
   sendState(garrison, environment)
-  expect(panel.hidden).toBe(false)
+  expect(panel()).not.toBeNull()
   expect(close().disabled).toBe(false)
   command.mockClear()
 
   sendState({ ...sampleMapState, campaignPending: true }, environment)
   expect(app.dataset.mode).toBe('hero-exchange')
-  expect(panel.hidden).toBe(false)
+  expect(panel()).not.toBeNull()
   expect(close().disabled).toBe(true)
   close().click()
   expect(command).not.toHaveBeenCalled()
@@ -86,5 +86,5 @@ it('keeps a native garrison exchange on screen while the campaign is loading', (
   close().click()
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
-  expect(panel.hidden).toBe(true)
+  expect(panel()).toBeNull()
 })
