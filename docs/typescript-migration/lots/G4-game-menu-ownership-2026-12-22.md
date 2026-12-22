@@ -11,3 +11,5 @@ Le run [50964003283](https://github.com/pikipiki/heroes3-goonks-and-magic/action
 Le workflow mesure maintenant `web/game-menu.mjs` seul à 100 % et recalcule les imports versionnés avec `versionModuleImports` avant de comparer. Les captures ne sont pas rejouées, car les sources du menu sont inchangées. Elles restent disponibles par déclenchement manuel. Le contrôle local donne 44 tests et quatre mesures complètes, 408 instructions, 331 branches, 42 fonctions et 220 lignes.
 
 Reste à faire avant intégration. Relire le témoin natif, puis requalifier le cumul des 330 modules après la publication du rail et de la vue stratégique.
+
+Le run [50965441928](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50965441928) a validé le hook, les 44 tests et la couverture exacte du module, puis la comparaison du module empaqueté. Le jeu n’a pas démarré dans le témoin natif, car la politique de scripts du paquet n’autorisait pas l’adresse locale. La préparation reçoit maintenant `GOONK_TEST_ORIGIN`, comme dans `pages.yml`. Le menu lui-même n’a pas encore été exercé dans le vrai jeu.

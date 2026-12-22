@@ -116,6 +116,8 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
       - name: Package the public game from the existing engine archive
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
         run: |
           set -euo pipefail
           pnpm run prepare:web
