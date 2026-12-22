@@ -56,6 +56,7 @@ jobs:
           writeFileSync('work/browser-tests/tap-stress.mjs', text)
           JS
           for round in 1 2 3; do
-            UI_ENGINE=webkit UI_LANGUAGE=fr UI_SIZE=568 UI_STABLE_MENU_CAPTURE=1 UI_REPORT_PREFIX="$RUNNER_TEMP/taps-$round" UI_CAPTURE_DIR="$RUNNER_TEMP/shots" UI_CASES=mithril,builder node work/browser-tests/tap-stress.mjs | tee -a "$RUNNER_TEMP/taps.log" || true
+            UI_ENGINE=webkit UI_LANGUAGE=fr UI_SIZE=568 UI_STABLE_MENU_CAPTURE=1 UI_REPORT_PREFIX="$RUNNER_TEMP/taps-$round" UI_CAPTURE_DIR="$RUNNER_TEMP/shots" UI_CASES=mithril,builder node work/browser-tests/tap-stress.mjs 2>&1 | tee -a "$RUNNER_TEMP/taps.log" || true
           done
+          echo "$(grep -c 'dropped a tap' "$RUNNER_TEMP/taps.log" || true) repeated taps"
           echo "$(grep -c '^LOST' "$RUNNER_TEMP/taps.log" || true) lost taps out of 900 screens"

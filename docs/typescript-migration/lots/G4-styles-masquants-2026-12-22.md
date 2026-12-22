@@ -103,6 +103,10 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 
 Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
 
-## Appui perdu sous le nouveau WebKit, 22 décembre
+## Appuis perdus sous WebKit, 22 décembre
 
-La comparaison 51118599894 échoue sur un seul écran : à 568×280 en français, l’appui sur « Bâtisseur » n’ouvre pas la fenêtre. Sur le Mac, 240 ouvertures réussissent avec la même version. La branche `diagnose/webkit-tap-20261222` compare sous Linux l’ancienne et la nouvelle version, avec les événements reçus. La capture montre aussi que le bouton « Bâtisseur » recouvre « Plus » en ville en paysage.
+Le [diagnostic 51126644779](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51126644779) ouvre 900 écrans par version sous Linux. L’ancienne version de WebKit perd un appui, la récente deux. Dans les trois cas, la page ne reçoit aucun événement : l’appui disparaît avant le jeu. Le changement de version n’est donc pas en cause.
+
+`work/browser-tests/delivered-tap.mjs` observe `pointerdown`. Sans événement reçu en trois secondes, l’outil appuie une seconde fois et l’écrit dans le journal. Deux appuis perdus font échouer la capture. Un appui reçu par la page n’est jamais répété, pour qu’un défaut du jeu reste visible. Cinq tests, et 60 captures sans anomalie en Chromium et WebKit.
+
+Le diagnostic reprend avec l’appui vérifié pour mesurer les reprises sous Linux.
