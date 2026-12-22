@@ -1,2 +1,3 @@
 export const spellSchoolIds = Object.freeze([-1, 0, 2, 1, 3])
-export const spellSchoolIndex = (school) => spellSchoolIds.indexOf(school)
+export const spellSchoolIndex = (school) =>
+  spellSchoolIds.findIndex((schoolId) => schoolId === school)

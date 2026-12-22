@@ -50,8 +50,9 @@ Fichiers de types seulement, sans module servi :
 - Un accès de tableau hors limites donnait `undefined` dans un calcul, donc `NaN`. `Number(...)` donne le même `NaN`.
 - `addInfo` peut être un nombre, une liste ou un objet : `Object(valeur)[rang]` lit la même chose que `valeur?.[rang]`.
 - `configureMobileBattle` : un fichier de réglages JSON qui n’est pas un objet (`null`, `5`, `"texte"`) levait déjà une `TypeError` sans rien écrire. Seul le message change.
-- Dans `swapAdvice`, une réduction remplace une variable vide au départ. En cas d’égalité, la première pile reste choisie.
-- `tsconfig.browser.json` déclare `ES2023.Array`, car `hero-transition` utilise déjà `findLast` dans la version servie.
+- Dans `swapAdvice`, une réduction remplace une variable vide au départ. En cas d’égalité, la première pile reste choisie ; un test le fixe et échoue si `>` devient `>=`.
+- `src/browser/array-find-last.d.mts` déclare seulement `findLast` et `findLastIndex`, car `hero-transition` utilise déjà `findLast` dans la version servie. `ES2023.Array` aurait aussi autorisé `toSorted`, `toReversed`, `toSpliced` et `with`, qui demandent Chrome 110, alors que `scripts/build-ui.mjs` vise Chrome 100 et Safari 16.4. `findLast` demande Chrome 97 et Safari 15.4 ([données de compatibilité MDN](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Array.json)). `tsc` refuse ces méthodes (essai avec `toSorted`, `toSpliced` et `with`).
+- `spellSchoolIndex` accepte une école absente : `web/spellbook.mjs` part de `book={}`. `findIndex` avec `===` remplace `indexOf` et rend toujours `-1` dans ce cas.
 
 ## À revoir
 
@@ -59,6 +60,7 @@ Fichiers de types seulement, sans module servi :
 - `hero-transition` et `creature-preview-source` déclarent chacun leur `PreviewUnit` ; à réunir quand l’état global sera typé.
 - `opensMobileWindow` garde ses numéros de commande bruts ; les nommer relève de P03.
 - L’équivalence couvre des entrées tirées au hasard et les tests existants. Ce n’est pas une preuve pour toute entrée possible.
+- `check:types` devra entrer dans `pages.yml` au moment de P02. Aujourd’hui, seuls les workflows des branches d’essai le lancent.
 
 ## Reprendre
 

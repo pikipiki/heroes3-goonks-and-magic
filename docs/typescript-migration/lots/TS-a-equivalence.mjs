@@ -487,7 +487,8 @@ function layoutCases(modules) {
     hex: ({ mobile }) => mobile.battleHex(target),
     town: ({ mobile }) => mobile.fitTown(width, height, focus),
     whole: ({ mobile }) => mobile.fitTown(width, height, focus, true),
-    schools: ({ schools }) => schools.spellSchoolIndex(state),
+    schools: ({ schools }) =>
+      [state, undefined, null, NaN, -0, '0'].map(schools.spellSchoolIndex),
   }
   return compareAll(cases, modules)
 }
