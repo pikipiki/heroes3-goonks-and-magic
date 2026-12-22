@@ -11,11 +11,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — qualifier la projection stratégique sur le cumul du rail. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer les 329 cartes conservées et celle de la projection avant de mettre ce lot en file. |
+| Prochaine action | Préserver la file des publications vérifiées avant d’intégrer le lot de la projection stratégique. |
 | Dernier relais | [Démontage de la vue stratégique et couverture commune](docs/typescript-migration/lots/G4-battle-projection-common-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
-| Preuve de couverture | [Cumul 330/330 commun au portrait, aux ressources et au runner de capture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50941531369). Les quatre seuils restent bloquants. |
+| Preuve de couverture | [330 cartes exactes sur le rail et la projection stratégique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50952538615). Seule la carte de la projection est remplacée. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

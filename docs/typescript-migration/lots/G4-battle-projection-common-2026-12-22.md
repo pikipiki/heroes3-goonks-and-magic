@@ -7,3 +7,5 @@ Le rapprochement part du cumul du rail. Le module et ses dépendances ont été 
 [Comparaison anglaise](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50950102615) · [Comparaison française](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951287697) · [Carte exacte et lint](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951156803)
 
 [Hook final du lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50952131970) · [Contrôle d’identité](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50951644136)
+
+Le cumul conserve 329 cartes identiques à la qualification du rail. La seule carte remplacée couvre 97 lignes, 181 instructions, 30 fonctions et 110 branches à 100 %. Le registre global du masquage compte désormais 79 occurrences sur 20 couples dans cette branche. [Rapport commun et archive](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50952538615)
