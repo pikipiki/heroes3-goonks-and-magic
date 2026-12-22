@@ -5098,11 +5098,6 @@
       "count": 1
     }
   },
-  "web/ui/rail-chrome.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 2
-    }
-  },
   "web/ui/screen.mjs": {
     "goonk/no-hidden-native-ui": {
       "count": 4

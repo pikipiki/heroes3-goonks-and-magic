@@ -2248,6 +2248,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/ui-rail-close-lifecycle.dom.test.mjs": {
+    "evidence": "Vitest DOM teardown coverage and hook in GitHub Actions 50925817871 and 50926931329",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/ui-screen-composition.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
