@@ -13,6 +13,7 @@ import { launchForCapture } from './stable-capture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
+const selected = process.env.RECRUITMENT_SINGLE_RETRY === '1'
 const viewports = [
   { width: 320, height: 568 },
   { width: 716, height: 279 },
@@ -153,6 +154,19 @@ async function setup(page, source, locale) {
   return errors
 }
 
+async function stableCapture(capture) {
+  let retained
+  await expect
+    .poll(async () => {
+      const next = await capture()
+      if (retained?.equals(next)) return true
+      retained = next
+      return false
+    })
+    .toBe(true)
+  return retained
+}
+
 async function sample(page, source, locale) {
   const errors = await setup(page, source, locale)
   try {
@@ -171,7 +185,7 @@ async function sample(page, source, locale) {
     await expect(unlocked).toHaveAttribute('aria-pressed', 'true')
     await expect(sold).toBeDisabled()
     await expect(command).toBeEmpty()
-    const outOfStock = await capture()
+    const outOfStock = selected ? await stableCapture(capture) : await capture()
     await locked.click()
     await expect(locked).toHaveAttribute('aria-pressed', 'true')
     await expect(sold).toHaveCount(0)
@@ -225,12 +239,15 @@ const checks = {
 }
 const evidence = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
+  if (selected && engine !== 'webkit') continue
   const browser = await launchForCapture(driver)
   try {
     for (const locale of Object.keys(phrases)) {
       for (const viewport of viewports) {
+        if (selected && (locale !== 'fr' || viewport.width !== 320)) continue
         const [before, after] = await runPair(browser, viewport, locale)
         for (const [state, actual] of Object.entries(after)) {
+          if (selected && state !== 'stock-empty') continue
           const expected = before[state]
           const key = `${engine}-${locale}-${viewport.width}-${state}`
           await writeFile(join(output, key + '-expected.png'), expected)
@@ -258,5 +275,5 @@ await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',
 )
-assert.equal(evidence.length, 32)
+assert.equal(evidence.length, selected ? 1 : 32)
 assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))

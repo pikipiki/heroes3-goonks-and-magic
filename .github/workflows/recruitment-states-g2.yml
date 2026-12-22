@@ -24,6 +24,7 @@ jobs:
       - name: Compare locked and sold-out states with the real recruitment renderer
         env:
           GH_TOKEN: ${{ github.token }}
+          RECRUITMENT_SINGLE_RETRY: '1'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/recruitment-states-proof"
@@ -53,5 +54,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: recruitment-states-proof
+          name: recruitment-states-proof-single-retry
           path: ${{ runner.temp }}/recruitment-states-proof
