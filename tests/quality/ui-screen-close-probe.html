@@ -20,6 +20,7 @@
   <script type="module">
     import { installScreenComponents } from '/web/ui/screen.mjs'
     import { localeSession } from '/web/locale-state.mjs'
+    import { useModalBoundary } from '/web/ui/modal-boundary.mjs'
 
     localeSession.language = 'en'
     const panels = document.getElementById('panels')
@@ -44,6 +45,7 @@
           acknowledgements += 1
           result.textContent = label + ' exit ' + acknowledgements
           panel.remove()
+          useModalBoundary(panel)
         })
         footer.append(button)
         source = button
