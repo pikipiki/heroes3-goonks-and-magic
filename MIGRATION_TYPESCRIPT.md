@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer le registre, la couverture et les contrats natifs liés sur la même révision avant publication. |
-| Dernier relais | [Consommateurs natifs et couverture commune du commandant](docs/typescript-migration/lots/G4-commander-common-2026-12-22.md) |
+| Prochaine action | Relier les trois états de l’arbre aux captures et confirmer le passage d’un choix au reçu. |
+| Dernier relais | [Filtres et choix de compétence du commandant](docs/typescript-migration/lots/G2-commander-states-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul 330/330 commun au portrait, aux ressources et au runner de capture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50941531369). Les quatre seuils restent bloquants. |
