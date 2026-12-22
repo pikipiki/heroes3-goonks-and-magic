@@ -1,0 +1,140 @@
+name: Qualify the native companion banner handoff
+on:
+  push:
+    branches: [quality/g2-native-henchman-banner-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PORT: '8797'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
+      ISOLATION_HEADERS: '0'
+      CASES: held-banner
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Authenticate the previously deployed game package
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/henchman-banner-proof"
+          mkdir -p "$proof" "$RUNNER_TEMP/henchman-game" "$RUNNER_TEMP/henchman-engine"
+          artifact=17504536763
+          revision=94d016821f2ea381ad45b94c34cfeea20482e77c
+          checksum=11d47f688502114d7bca7c2dc33ef10a85b9cc7c0b765cc15110b2fbfa12a484
+          git diff --exit-code "$revision" HEAD -- web src scripts work mod maps game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$proof/pages-artifact.json"
+          jq -e --arg sha "$revision" --arg sum "sha256:$checksum" '.workflow_run.id==50948939939 and .workflow_run.head_sha==$sha and .digest==$sum and .name=="github-pages"' "$proof/pages-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/henchman-pages.zip"
+          printf '%s  %s\n' "$checksum" "$RUNNER_TEMP/henchman-pages.zip" | sha256sum --check
+          unzip -p "$RUNNER_TEMP/henchman-pages.zip" artifact.tar | tar -xf - -C "$RUNNER_TEMP/henchman-game"
+          game="$RUNNER_TEMP/henchman-game"
+          wasm="$(jq -er '.wasm|select(test("^vcmiclient\\.[0-9a-f]{16}\\.wasm$"))' "$game/engine-build.json")"
+          engine="$(jq -er '.sha256' "$game/engine-build.json")"
+          printf '%s  %s\n' "$engine" "$game/$wasm" | sha256sum --check
+          ln -s "$game/$wasm" "$RUNNER_TEMP/henchman-engine/vcmiclient.wasm"
+          cp "$game/engine-build.json" "$proof/"
+          sha256sum web/henchman-sheet.mjs web/hero-equipment.mjs web/mobile.mjs work/vcmi-wasm/client/MobileBridge.cpp work/vcmi-wasm/server/era/EraHenchmanRuntime.h work/browser-tests/wog-henchmen-native-e2e.mjs > "$proof/source.sha256"
+          (cd "$game" && sha256sum web/henchman-sheet.mjs web/hero-equipment.mjs web/mobile.mjs) > "$proof/packed-source.sha256"
+          git rev-parse HEAD "$revision" > "$proof/revisions.txt"
+          {
+            printf 'GOONK_ENGINE_DIR=%s\n' "$RUNNER_TEMP/henchman-engine"
+            printf 'GOONK_TEST_SITE_ROOT=%s\n' "$game"
+            printf 'REVIEW_OUTPUT=%s\n' "$proof"
+          } >> "$GITHUB_ENV"
+      - name: Capture the real companion sheet before and after the WASM acknowledgement
+        run: |
+          set -euo pipefail
+          temporary_case=work/browser-tests/.g2-native-henchman-banner.mjs
+          node work/browser-tests/static-server.mjs > "$REVIEW_OUTPUT/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; rm -f "$temporary_case"' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" | cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          cat > "$RUNNER_TEMP/qualified-case.mjs" <<'CASE'
+           if (process.env.CASES === 'held-banner') {
+            await boot({henchmanType:'core:peasant',bannerInventory:true,artifactLanguage:'fr',adventureSeed:1});
+            const initial = await sheet();
+            assert(initial.henchman.alive && initial.henchman.bannerStyle === -1);
+            assert(initial.backpack.some(item => item.slot === 19 && item.name));
+            await command(62,19);
+            await wait(() => goonkMobileState.heroWindow?.henchman?.canEquipHeldBanner && goonkMobileState.heroWindow.picked);
+            const before = (await state()).heroWindow;
+            await selectHeroTab(page,'henchman');
+            const give = page.getByRole('button',{name:'Donner la bannière portée',exact:true});
+            await give.waitFor();
+            assert(await give.isEnabled());
+            await give.scrollIntoViewIfNeeded();
+            await page.screenshot({path:path.join(output,'before-transfer.png'),animations:'disabled',caret:'hide'});
+          
+            // Observe only the calls reaching the real WASM export and forward them untouched.
+            await page.evaluate(() => {
+             const nativeCommand = Module._vcmiMobileCommand;
+             window.goonkBannerCommands = [];
+             Module._vcmiMobileCommand = function (...values) {
+              if (values[0] === 112) window.goonkBannerCommands.push(values);
+              return nativeCommand.apply(this,values);
+             };
+            });
+            await give.tap();
+            await wait(({hero,revision}) => {
+             const current=goonkMobileState.heroWindow;
+             return current?.id === hero && current.henchman?.revision > revision &&
+              current.henchman.bannerStyle === 0 && !current.picked;
+            },{hero:before.id,revision:before.henchman.revision});
+            const after = (await state()).heroWindow;
+            assert.equal(after.henchman.unit.key,before.henchman.unit.key);
+            assert(after.henchman.alive);
+            assert(after.henchman.canReturnBanner);
+            assert.equal(after.backpack.filter(item => item.name).length,initial.backpack.filter(item => item.name).length-1);
+            const sent = await page.evaluate(() => window.goonkBannerCommands);
+            assert.deepEqual(sent,[[112,before.id,6,-1,-1,before.henchman.revision]]);
+            const equipped = page.getByText(/^Style équipé\s*:\s*Vitalité$/);
+            await equipped.waitFor();
+            await equipped.scrollIntoViewIfNeeded();
+            assert(await page.getByRole('button',{name:'Remettre dans le sac',exact:true}).isEnabled());
+            assert.equal(await give.count(),0);
+            await page.screenshot({path:path.join(output,'after-native-ack.png'),animations:'disabled',caret:'hide'});
+          
+            report.scenarios.push('held-banner-transferred-to-live-companion-through-real-hero-sheet');
+            report.banner = {
+             command:sent[0],viewport:page.viewportSize(),language:'fr',
+             before:{revision:before.henchman.revision,style:before.henchman.bannerStyle,picked:before.picked.name,occupiedBackpack:before.backpack.filter(item=>item.name).length},
+             after:{revision:after.henchman.revision,style:after.henchman.bannerStyle,picked:after.picked??null,occupiedBackpack:after.backpack.filter(item=>item.name).length,canReturn:after.henchman.canReturnBanner},
+            };
+            await page.close();
+           }
+          CASE
+          python3 - "$temporary_case" "$RUNNER_TEMP/qualified-case.mjs" <<'PY'
+          from pathlib import Path
+          import sys
+          original = Path('work/browser-tests/wog-henchmen-native-e2e.mjs').read_text()
+          start_marker = " if(process.env.CASES==='held-banner'){"
+          assert original.count(start_marker) == 1
+          start = original.index(start_marker)
+          end = original.index(" if(process.env.CASES==='banner-experience'){", start)
+          observed_case = Path(sys.argv[2]).read_text()
+          Path(sys.argv[1]).write_text(original[:start] + observed_case + original[end:])
+          PY
+          node --check "$temporary_case"
+          node "$temporary_case"
+          test -s "$REVIEW_OUTPUT/before-transfer.png"
+          test -s "$REVIEW_OUTPUT/after-native-ack.png"
+          jq -e '.passed and (.errors|length)==0 and .banner.command[0]==112 and .banner.command[2]==6 and .banner.after.style==0' "$REVIEW_OUTPUT/result.json"
+          (cd "$REVIEW_OUTPUT" && sha256sum before-transfer.png after-native-ack.png result.json) > "$REVIEW_OUTPUT/witness.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-henchman-banner-proof
+          path: ${{ runner.temp }}/henchman-banner-proof

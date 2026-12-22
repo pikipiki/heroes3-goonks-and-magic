@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. La publication 00c9a2e7 est vérifiée. Le test du portrait du lot suivant figure désormais à l’inventaire strict, avec le même code et les mêmes mesures. |
-| Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
+| Lot en cours | P01 — rattacher la remise d’une bannière au compagnon à un acquittement natif archivé. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Observer le déploiement des lots qualifiés et vérifier les empreintes des fichiers publics. Poursuivre les preuves G2 et G4. |
-| Dernier relais | [Inventaire du test de démontage du portrait](docs/typescript-migration/lots/G0-town-portrait-test-inventory-2026-12-22.md) |
+| Prochaine action | Rattacher la commande d’équipement et les deux captures de la fiche du compagnon à la variante G2 correspondante. |
+| Dernier relais | [Bannière remise au compagnon depuis sa fiche](docs/typescript-migration/lots/G2-native-henchman-banner-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul exact sans remesure des 330 sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50943211648). La classification du test est vérifiée. |
