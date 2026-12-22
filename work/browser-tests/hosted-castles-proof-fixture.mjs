@@ -68,6 +68,14 @@ export async function setup(page, source, locale) {
   const requests = []
   const requestsIds = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (
+      response.status() >= 400 &&
+      response.request().resourceType() === 'script'
+    ) {
+      errors.push(response.status() + ' ' + new URL(response.url()).pathname)
+    }
+  })
   page.on('console', (message) => {
     if (message.text().includes('Translation catalogue unavailable'))
       errors.push(message.text())
@@ -81,6 +89,12 @@ export async function setup(page, source, locale) {
     if (hostname !== 'localhost') return route.abort()
     if (pathname === '/fixture') {
       return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
+    }
+    if (pathname === '/opfs-worker.js') {
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
+      })
     }
     if (pathname === '/hosted/matches' && route.request().method() === 'GET') {
       queries.push([searchParams.get('players'), searchParams.get('mixed')])
