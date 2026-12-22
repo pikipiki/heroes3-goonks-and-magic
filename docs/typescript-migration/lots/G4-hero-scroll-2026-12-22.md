@@ -1,0 +1,3 @@
+# Démontage des commandes de défilement des héros
+
+La liste de héros monte ses commandes de défilement dans deux emplacements dédiés lorsqu’elle déborde. La bibliothèque MUI les libère quand toute la liste tient ou que le producteur démonte la liste. Elle conserve les commandes existantes dans les états où elles sont utiles et rend le focus au héros sélectionné si une flèche disparaît pendant qu’elle le détient. L’observateur du navigateur suit toujours la navigation persistante. Le contrôle DOM caractérise le débordement, ses deux extrémités, le mouvement réduit, la disparition et le remontage. Les comparaisons visuelles et le cumul restent nécessaires avant intégration.

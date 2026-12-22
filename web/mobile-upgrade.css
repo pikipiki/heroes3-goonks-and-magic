@@ -159,7 +159,7 @@ html.goonk-mobile #mobile-app[data-mode=battle][data-battle-view=native][data-ba
 #mobile-app .hero-movement-item{padding:0;min-height:44px;flex:0 0 auto;scroll-snap-align:none}
 #mobile-app .hero-movement-item>button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;white-space:nowrap;padding:4px 8px;font-size:var(--ui-type-body2);border:0;background:transparent;color:inherit}
 #mobile-app .hero-movement-summary .hero-scroll{flex:0 0 44px;width:44px;min-height:44px;padding:0;font-size:var(--ui-type-icon)}
-#mobile-app .hero-scroll[hidden]{display:none}
+#mobile-app .hero-movement-summary__scroll-slot{display:contents}
 #mobile-app .hero-movement-item>button span{font-size:var(--ui-type-body2);line-height:1.2;margin:0}
 
 /* Colour supplements the exact remaining MP number and the active outline. */

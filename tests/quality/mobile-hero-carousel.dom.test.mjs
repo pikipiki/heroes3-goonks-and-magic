@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -69,9 +70,10 @@ afterAll(() => {
 it('scrolls the hero list without selecting a hero and respects reduced motion', () => {
   sendState(sampleMapState, environment)
   const list = navigation.querySelector('.hero-movement-list')
+  let contentWidth = 320
   Object.defineProperties(list, {
     clientWidth: { value: 160 },
-    scrollWidth: { value: 320 },
+    scrollWidth: { get: () => contentWidth },
   })
   list.scrollBy = vi.fn()
   list.scrollLeft = 0
@@ -82,7 +84,7 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
   command.mockClear()
 
   expect(next.getAttribute('aria-label')).toBe('More heroes')
-  expect(next.hidden).toBe(false)
+  expect(next.isConnected).toBe(true)
   expect(previous.disabled).toBe(true)
   next.click()
   expect(list.scrollBy).toHaveBeenLastCalledWith({
@@ -101,6 +103,18 @@ it('scrolls the hero list without selecting a hero and respects reduced motion',
     behavior: 'instant',
   })
   expect(list.scrollBy).toHaveBeenCalledTimes(2)
+  expect(command).not.toHaveBeenCalled()
+
+  contentWidth = 160
+  for (const notify of environment.resizeObservers) notify()
+  expect(previous.isConnected).toBe(false)
+  expect(next.isConnected).toBe(false)
+
+  contentWidth = 320
+  for (const notify of environment.resizeObservers) notify()
+  const restored = within(navigation).getByRole('button', { name: 'Previous heroes' })
+  expect(restored).not.toBe(previous)
+  expect(restored.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
 
