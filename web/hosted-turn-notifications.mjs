@@ -1,5 +1,6 @@
 import {createUIElement,createAccordion} from './ui/material-components.mjs';
 import {renderMarkup,useScreenComponents} from './ui/material-components.mjs';
+import {disposeMaterialRoot} from './ui/mui-runtime.mjs';
 import {requestHostedMatch} from './hosted-match-request.mjs';
 import {mountHostedMatchCreation} from './hosted-match-create.mjs';
 import {createHostedCodeCopy} from './hosted-code-copy.mjs';
@@ -78,6 +79,67 @@ function connectHostedMatch(runtime, destination, token, onLoading, trace) {
   });
 }
 
+function createSavedActions(parent, fr, disclosure) {
+  const savedActions = document.createElement('div');
+  const resume = createUIElement('button');
+  const alerts = createUIElement('button');
+  alerts.type = 'button';
+  alerts.dataset.nativeClick = '';
+  const personalCode = createHostedCodeCopy(fr);
+  const forget = createUIElement('button');
+  const savedTitle = document.createElement('h3');
+  const occupancy = document.createElement('p');
+  const savedCodeHelp = document.createElement('p');
+
+  savedActions.className = 'hosted-match-actions hosted-saved-actions';
+  resume.type = forget.type = 'button';
+  resume.className = 'primary';
+  resume.textContent = fr ? 'Reprendre la partie' : 'Resume match';
+  forget.textContent = fr ? 'Retirer de cet appareil' : 'Remove from this device';
+  savedCodeHelp.id = 'hosted-saved-code-help';
+  savedCodeHelp.textContent = fr
+    ? 'Ton code personnel permet de retrouver la partie après avoir retiré ce raccourci.'
+    : 'Your personal code lets you recover this game after removing this shortcut.';
+  forget.setAttribute('aria-describedby', savedCodeHelp.id);
+  const extras=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.code,markup:`<summary>${fr?'Code personnel et alertes':'Personal code and alerts'}</summary>`});
+  const extraContent=extras.querySelector('[data-ui-accordion-content]');
+  extraContent.append(personalCode.element);
+  const management=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.management,markup:`<summary>${fr?'Gérer cette partie':'Manage this game'}</summary>`});
+  const remove = createUIElement('button');
+  remove.type = 'button';
+  remove.dataset.nativeClick = '';
+  remove.className = 'hosted-delete';
+  remove.textContent = fr ? 'Supprimer la partie du serveur' : 'Delete game from server';
+  const removeHelp = document.createElement('p');
+  management.querySelector('[data-ui-accordion-content]').append(remove, removeHelp, forget, savedCodeHelp);
+  savedActions.prepend(savedTitle, occupancy, resume);
+  const alertsLabel = fr ? 'Alertes de tour' : 'Turn alerts';
+  alerts.textContent = alertsLabel;
+  const alertsStatus = document.createElement('p');
+  alertsStatus.id = 'hosted-turn-alerts-status';
+  alertsStatus.setAttribute('role', 'status');
+  const alertsIndicator = document.createElement('strong');
+  alertsIndicator.className = 'hosted-alert-indicator';
+  alertsStatus.append(alertsLabel + ' · ', alertsIndicator);
+  const alertsHelp = document.createElement('p');
+  alertsHelp.id = 'hosted-turn-alerts-help';
+  alerts.setAttribute('aria-describedby', alertsStatus.id + ' ' + alertsHelp.id);
+  extraContent.append(alerts, alertsStatus, alertsHelp);
+  const accordionHosts = [extras.parentElement, management.parentElement];
+  parent.append(savedActions);
+  return {
+    alerts, alertsHelp, alertsIndicator, alertsStatus, forget, occupancy,
+    personalCode, remove, removeHelp, resume, savedTitle,
+    dispose() {
+      const current = {code: extras.open, management: management.open};
+      for (const host of accordionHosts) disposeMaterialRoot(host, false);
+      personalCode.setCode('');
+      savedActions.remove();
+      return current;
+    },
+  };
+}
+
 export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint, publicKey}, language, onJoining, requested = null) {
   if (!endpoint || !publicKey) return;
   const fr = language() === 'fr';
@@ -145,12 +207,12 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     void updateOccupancy();
   }
   field.className = 'hosted-match-settings';
-  renderMarkup(field,'<label><span></span><input type="password" data-hosted-seat-code autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label><div class="hosted-match-actions"><button type="button"></button><button type="button"></button></div><p role="status"></p>');
+  renderMarkup(field,'<label><span></span><input type="password" data-hosted-seat-code autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label><div class="hosted-match-actions"><button type="button"></button></div><p role="status"></p>');
   const input = field.querySelector('input');
   input.placeholder = fr ? 'Colle ou saisis ton code' : 'Paste or enter your code';
-  const [join, alerts] = field.querySelectorAll('button');
+  const join = field.querySelector('button');
   // Let the browser deliver the click even if the keyboard changes the viewport.
-  join.dataset.nativeClick = alerts.dataset.nativeClick = '';
+  join.dataset.nativeClick = '';
   join.dataset.hostedPlay = '';
   const status = field.querySelector('[role=status]');
   let loadingNotice;
@@ -180,36 +242,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     scenarioControls.remembered = remembered;
     scenarioControls.select.replaceChildren(...scenarios.map(scenario => new Option(scenario.name, scenario.id)));
   }
-  const savedActions = document.createElement('div');
-  const resume = createUIElement('button');
-  const personalCode = createHostedCodeCopy(fr);
-  const forget = createUIElement('button');
-  const savedTitle = document.createElement('h3');
-  const occupancy = document.createElement('p');
-  const savedCodeHelp = document.createElement('p');
-
-  savedActions.className = 'hosted-match-actions hosted-saved-actions';
-  resume.type = forget.type = 'button';
-  resume.className = 'primary';
-  resume.textContent = fr ? 'Reprendre la partie' : 'Resume match';
-  forget.textContent = fr ? 'Retirer de cet appareil' : 'Remove from this device';
-  savedCodeHelp.id = 'hosted-saved-code-help';
-  savedCodeHelp.textContent = fr
-    ? 'Ton code personnel permet de retrouver la partie après avoir retiré ce raccourci.'
-    : 'Your personal code lets you recover this game after removing this shortcut.';
-  forget.setAttribute('aria-describedby', savedCodeHelp.id);
-  const extras=createAccordion({parent:savedActions,className:'hosted-game-options',markup:`<summary>${fr?'Code personnel et alertes':'Personal code and alerts'}</summary>`});
-  const extraContent=extras.querySelector('[data-ui-accordion-content]');
-  extraContent.append(personalCode.element);
-  const management=createAccordion({parent:savedActions,className:'hosted-game-options',markup:`<summary>${fr?'Gérer cette partie':'Manage this game'}</summary>`});
-  const remove = createUIElement('button');
-  remove.type = 'button';
-  remove.dataset.nativeClick = '';
-  remove.className = 'hosted-delete';
-  remove.textContent = fr ? 'Supprimer la partie du serveur' : 'Delete game from server';
-  const removeHelp = document.createElement('p');
-  management.querySelector('[data-ui-accordion-content]').append(remove, removeHelp, forget, savedCodeHelp);
-  savedActions.prepend(savedTitle, occupancy, resume);
+  let savedControls;
+  let disclosure = {code: false, management: false};
+  function releaseSavedActions() {
+    if (!savedControls) return;
+    disclosure = savedControls.dispose();
+    savedControls = undefined;
+  }
   const deleteDialog = document.createElement('dialog');
   deleteDialog.className = 'hosted-delete-dialog';
   deleteDialog.setAttribute('aria-labelledby', 'hosted-delete-title');
@@ -222,23 +261,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   confirmDelete.textContent = fr ? 'Supprimer' : 'Delete';
   let deleteTarget;
   deleteDialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-  deleteDialog.addEventListener('close', () => { if (remove.isConnected && !savedPanel.hidden) remove.focus({preventScroll: true}); });
+  deleteDialog.addEventListener('close', () => {
+    const remove = savedControls?.remove;
+    if (remove?.isConnected && !savedPanel.hidden) remove.focus({preventScroll: true});
+  });
   const intro = document.createElement('p');
   intro.textContent = 'Le serveur garde la partie disponible quand l’hôte ferme le jeu.';
-  savedPanel.append(savedActions);
   field.querySelector('label span').textContent = fr ? 'Code d’invitation ou code personnel' : 'Invitation or personal code';
-  const alertsLabel = fr ? 'Alertes de tour' : 'Turn alerts';
-  alerts.textContent = alertsLabel;
-  const alertsStatus = document.createElement('p');
-  alertsStatus.id = 'hosted-turn-alerts-status';
-  alertsStatus.setAttribute('role', 'status');
-  const alertsIndicator = document.createElement('strong');
-  alertsIndicator.className = 'hosted-alert-indicator';
-  alertsStatus.append(alertsLabel + ' · ', alertsIndicator);
-  const alertsHelp = document.createElement('p');
-  alertsHelp.id = 'hosted-turn-alerts-help';
-  alerts.setAttribute('aria-describedby', alertsStatus.id + ' ' + alertsHelp.id);
-  extraContent.append(alerts, alertsStatus, alertsHelp);
   const codeKinds = document.createElement('div');
   codeKinds.className = 'hosted-match-actions hosted-code-kinds';
   codeKinds.setAttribute('role', 'group');
@@ -356,40 +385,44 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       }));
     }
     for (const button of gameList.querySelectorAll('button')) button.disabled = pending;
-    savedActions.hidden = !saved;
-    savedTitle.textContent = saved ? (saved.name || (fr ? 'Partie dédiée' : 'Hosted game')) + ' · #' + saved.matchId.slice(0, 6) : '';
-    occupancy.textContent = saved ? presenceText(saved) : '';
-    const summary = summaries.get(saved?.matchId);
-    remove.disabled = pending || summary?.canDelete !== true;
-    removeHelp.textContent = summary?.isHost === false ?
-      (fr ? 'Seul le créateur peut supprimer la partie du serveur.' : 'Only the creator can delete this game from the server.') :
-      summary?.connectedPlayers > 0 ? (fr ? 'Suppression disponible quand tous les joueurs sont déconnectés.' : 'Available when all players are disconnected.') :
-        (fr ? 'Le serveur vérifie qu’aucun joueur n’est connecté avant la suppression.' : 'The server checks that no players are connected before deleting.');
-    personalCode.setCode(saved?.token);
-    personalCode.button.disabled = pending;
-    resume.disabled = pending || !window.Module?._vcmiJoinHostedMatch;
-    forget.disabled = pending;
-    const selectedSeat = alertSeat();
-    const {token} = selectedSeat;
-    const {enabled, checking} = sameAlertSeat(alertsState, selectedSeat) ? alertsState : {};
-    const known = typeof enabled === 'boolean';
-    const alertText = known
-      ? (enabled ? (fr ? 'Activées' : 'On') : (fr ? 'Désactivées' : 'Off'))
-      : checking ? (fr ? 'Vérification…' : 'Checking…') : (fr ? 'Non vérifiées' : 'Unverified');
-    alertsIndicator.dataset.state = known ? (enabled ? 'on' : 'off') : 'unknown';
-    if (alertsIndicator.textContent !== alertText) alertsIndicator.textContent = alertText;
-    if (known) {
-      alerts.setAttribute('role', 'switch');
-      alerts.setAttribute('aria-checked', String(enabled));
-    } else {
-      alerts.removeAttribute('role');
-      alerts.removeAttribute('aria-checked');
-    }
-    alertsHelp.textContent = token
-      ? (fr ? 'État des alertes pour cette place. Active-les sur cet appareil. Les couper les arrête sur tous les appareils.'
-        : 'Alert status for this seat. Switch on to receive alerts on this device. Switching off stops them on all devices.')
-      : (fr ? 'Rejoins une partie ou sélectionne une partie mémorisée pour régler les alertes.'
-        : 'Join a game or select a saved game to manage turn alerts.');
+    if (view === 'saved' && saved) {
+      savedControls ??= createSavedActions(savedPanel, fr, disclosure);
+      const {alerts, alertsHelp, alertsIndicator, forget, occupancy,
+        personalCode, remove, removeHelp, resume, savedTitle} = savedControls;
+      savedTitle.textContent = (saved.name || (fr ? 'Partie dédiée' : 'Hosted game')) + ' · #' + saved.matchId.slice(0, 6);
+      occupancy.textContent = presenceText(saved);
+      const summary = summaries.get(saved.matchId);
+      remove.disabled = pending || summary?.canDelete !== true;
+      removeHelp.textContent = summary?.isHost === false ?
+        (fr ? 'Seul le créateur peut supprimer la partie du serveur.' : 'Only the creator can delete this game from the server.') :
+        summary?.connectedPlayers > 0 ? (fr ? 'Suppression disponible quand tous les joueurs sont déconnectés.' : 'Available when all players are disconnected.') :
+          (fr ? 'Le serveur vérifie qu’aucun joueur n’est connecté avant la suppression.' : 'The server checks that no players are connected before deleting.');
+      personalCode.setCode(saved.token);
+      personalCode.button.disabled = pending;
+      resume.disabled = pending || !window.Module?._vcmiJoinHostedMatch;
+      forget.disabled = pending;
+      const selectedSeat = alertSeat();
+      const {token} = selectedSeat;
+      const {enabled, checking} = sameAlertSeat(alertsState, selectedSeat) ? alertsState : {};
+      const known = typeof enabled === 'boolean';
+      const alertText = known
+        ? (enabled ? (fr ? 'Activées' : 'On') : (fr ? 'Désactivées' : 'Off'))
+        : checking ? (fr ? 'Vérification…' : 'Checking…') : (fr ? 'Non vérifiées' : 'Unverified');
+      alertsIndicator.dataset.state = known ? (enabled ? 'on' : 'off') : 'unknown';
+      if (alertsIndicator.textContent !== alertText) alertsIndicator.textContent = alertText;
+      if (known) {
+        alerts.setAttribute('role', 'switch');
+        alerts.setAttribute('aria-checked', String(enabled));
+      } else {
+        alerts.removeAttribute('role');
+        alerts.removeAttribute('aria-checked');
+      }
+      alertsHelp.textContent = token
+        ? (fr ? 'État des alertes pour cette place. Active-les sur cet appareil. Les couper les arrête sur tous les appareils.'
+          : 'Alert status for this seat. Switch on to receive alerts on this device. Switching off stops them on all devices.')
+        : (fr ? 'Rejoins une partie ou sélectionne une partie mémorisée pour régler les alertes.'
+          : 'Join a game or select a saved game to manage turn alerts.');
+    } else releaseSavedActions();
     if (scenarioControls) {
       scenarioControls.start.disabled = !(valid || scenarioControls.remembered) || !scenarioControls.select.value || pending;
       scenarioControls.select.disabled = pending;
@@ -605,7 +638,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     const selectedSeat = alertSeat();
     const current = alertsState;
     if (current.checking && sameAlertSeat(current, selectedSeat)) {
-      alertsStatus.scrollIntoView({block: 'nearest'});
+      savedControls.alertsStatus.scrollIntoView({block: 'nearest'});
       return;
     }
     const {token} = selectedSeat;
@@ -871,8 +904,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       codeChanged();
       return true;
     }
-    if (button === remove) {
-      if (remove.disabled || !saved) return true;
+    if (button === savedControls?.remove) {
+      if (savedControls.remove.disabled || !saved) return true;
       deleteTarget = {...saved};
       deleteDialog.querySelector('[data-delete-name]').textContent = saved.name || '#' + saved.matchId.slice(0, 6);
       deleteDialog.showModal();
@@ -886,15 +919,15 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       void joinMatch({scenario: scenarioControls.select.value, remembered: scenarioControls.remembered});
       return true;
     }
-    if (button === resume) {
+    if (button === savedControls?.resume) {
       if (saved) void joinMatch({remembered: saved});
       return true;
     }
-    if (button === personalCode.button) {
-      void personalCode.copy();
+    if (button === savedControls?.personalCode.button) {
+      void savedControls.personalCode.copy();
       return true;
     }
-    if (button === forget) {
+    if (button === savedControls?.forget) {
       forgetSeat(saved);
       saved = availableSeats()[0];
       showMode('saved-list');
@@ -906,14 +939,14 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       void joinMatch();
       return true;
     }
-    if (button !== alerts) return false;
+    if (button !== savedControls?.alerts) return false;
     void toggleAlerts();
     return true;
   }
 
   return {
     activate,
-    dispose() {disposed = true;removeLoadingNotice();clearTimeout(presenceTimer);backgroundRequests.abort();},
+    dispose() {disposed = true;releaseSavedActions();removeLoadingNotice();clearTimeout(presenceTimer);backgroundRequests.abort();},
     back() {
       if (view === 'saved' && !pending) {showMode('saved-list');return true;}
       if (modes.hidden) {
