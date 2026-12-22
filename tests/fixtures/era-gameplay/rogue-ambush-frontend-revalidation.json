@@ -1,18 +1,10 @@
 {
-<<<<<<< HEAD
   "baseCommit": "754b3a442e8ce74260889f0d1b3a585bfbdff5a0",
-=======
-  "baseCommit": "851be1d343fecee61b7d95da7488e0c1d9250bca",
->>>>>>> origin/main
   "nativeCase": "rogue-ambush",
   "engineSha256": "c7bfc89ec53d8fc14abe5cc0aa65acfb06fffcfa7fcc781de67331d109b4b061",
   "nativeLogSource": "browser-console",
   "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
-<<<<<<< HEAD
   "consoleSha256": "de10299ec4359df9422e63a4fadfb3aed7b292120f759744502c66360d368f9b",
-=======
-  "consoleSha256": "63576bffa4f64d26ff139f69816392467e87cba6ff99f282a33ff4fdb80ae144",
->>>>>>> origin/main
   "passed": true,
   "errors": [],
   "witness": {
@@ -94,7 +86,6 @@
     "artifactId": 17487838911,
     "artifactSha256": "367b4844456e5662913838d5048face5bb24b35ade36159c3cde992046a1716e"
   },
-<<<<<<< HEAD
   "revalidationRun": 50958495388,
   "revalidationCommit": "754b3a442e8ce74260889f0d1b3a585bfbdff5a0",
   "railRecruitCalendarEvidence": {
@@ -107,9 +98,13 @@
     },
     "sourceSha256": "17eda553e323b658828bf94966b2c1a88e0206de53d1886e3379e8b2a5240609",
     "railSha256": "b2d603e6c44f539f8c647558ccc6bc80da1b92067b9ebbf8c67eddd54575158f"
+  },
+  "modalCalendarColumnEvidence": {
+    "baseCommit": "851be1d343fecee61b7d95da7488e0c1d9250bca",
+    "revalidationRun": 50968207710,
+    "revalidationCommit": "4b0f25690752076a4dedbee73c9a22406accab01",
+    "reportSha256": "11d498b4bface0255bad998e3d81443731b0b68ef7b112b9859c3e1f7ad3116c",
+    "consoleSha256": "63576bffa4f64d26ff139f69816392467e87cba6ff99f282a33ff4fdb80ae144",
+    "sourceSha256": "039d4931e5ce271a293ad7dd9017703580f1db857cdfda0a9ba8bc768898aba1"
   }
-=======
-  "revalidationRun": 50968207710,
-  "revalidationCommit": "4b0f25690752076a4dedbee73c9a22406accab01"
->>>>>>> origin/main
 }
