@@ -11,6 +11,7 @@ const type = {
   '.woff2': 'font/woff2',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
+  '.json': 'application/json',
 }
 
 function fixture(kind, locale) {
@@ -64,6 +65,10 @@ export async function setup(page, source, kind, locale) {
   await silenceTestAudio(page)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.text().includes('Translation catalogue unavailable'))
+      errors.push(message.text())
+  })
   const calls = []
   let acknowledge
   const ack = new Promise((complete) => {
