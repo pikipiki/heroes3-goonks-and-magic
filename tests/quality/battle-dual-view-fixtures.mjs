@@ -1,5 +1,11 @@
 import { vi } from 'vitest'
 
+const cleanup = []
+
+export function releaseViews() {
+  cleanup.splice(0).forEach((dispose) => dispose())
+}
+
 export const context = {
   setTransform: vi.fn(),
   clearRect: vi.fn(),
@@ -42,13 +48,18 @@ export function mountView(
     getView: () => currentView,
     onFocus,
   })
-  const canvas = root.querySelector('#battle-strategic-scene')
+  cleanup.push(() => {
+    state.mode = 'map'
+    dual.sync()
+  })
   return {
     root,
     scene,
     state,
     dual,
-    canvas,
+    get canvas() {
+      return root.querySelector('#battle-strategic-scene')
+    },
     onFocus,
     setView(next) {
       currentView = next
@@ -69,6 +80,7 @@ export function pointer(type, extra = {}) {
 }
 
 export function readyCanvas(view) {
+  view.dual.sync()
   size(view.canvas, 390, 271)
   view.canvas.setPointerCapture = vi.fn()
   vi.spyOn(view.canvas, 'getBoundingClientRect').mockReturnValue({

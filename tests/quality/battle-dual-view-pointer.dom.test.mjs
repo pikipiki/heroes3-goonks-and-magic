@@ -3,6 +3,7 @@ import {
   context,
   mountView as mountWith,
   pointer,
+  releaseViews,
   readyCanvas,
   size,
 } from './battle-dual-view-fixtures.mjs'
@@ -59,6 +60,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  releaseViews()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   document.body.innerHTML = ''
@@ -127,9 +129,10 @@ it('cancels presses, ignores stale geometry and keeps arrows inside the field', 
   view.canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).not.toHaveBeenCalled()
 
+  const canvas = view.canvas
   const key = (name) => {
     const event = new KeyboardEvent('keydown', { key: name, cancelable: true })
-    view.canvas.dispatchEvent(event)
+    canvas.dispatchEvent(event)
     return event.defaultPrevented
   }
   expect(key('Enter')).toBe(false)
@@ -156,20 +159,30 @@ it('cancels presses, ignores stale geometry and keeps arrows inside the field', 
   view.setView('close')
   view.dual.sync()
   expect(key('ArrowLeft')).toBe(false)
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  canvas.dispatchEvent(pointer('pointerdown'))
+  canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).toHaveBeenCalledTimes(4)
 })
 
 it('ignores arrows before the first paint and taps after leaving the dual layout', () => {
+  const subscription = vi.spyOn(window, 'addEventListener')
   const view = mountView()
   view.dual.sync()
   view.canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }))
   readyCanvas(view)
-  view.canvas.dispatchEvent(pointer('pointerdown'))
+  const canvas = view.canvas
+  const blur = subscription.mock.calls.find(([type]) => type === 'blur')
+  const signal = blur[2].signal
+  canvas.hasPointerCapture = vi.fn(() => true)
+  canvas.releasePointerCapture = vi.fn()
+  canvas.dispatchEvent(pointer('pointerdown'))
   view.setView('close')
   view.dual.sync()
+  expect(canvas.releasePointerCapture).toHaveBeenCalledWith(1)
+  expect(signal.aborted).toBe(true)
   view.setView('whole')
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  view.dual.sync()
+  expect(view.canvas).not.toBe(canvas)
+  canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).not.toHaveBeenCalled()
 })
