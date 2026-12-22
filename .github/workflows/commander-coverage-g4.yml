@@ -1,0 +1,38 @@
+name: Qualify exact commander ownership, scope and native bindings
+on:
+  push:
+    branches: [quality/g4-common-commander-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Authenticate producer jobs, exact source trees and coverage archives
+        run: |
+          set -euo pipefail
+          mapfile -t revisions < <(jq -er '[.initial.revision, (.sources[].revision)] | unique[]' tools/migration-harness/commander-common-coverage-inputs.json)
+          git fetch origin "${revisions[@]}" --no-tags --depth=1
+          python3 tools/migration-harness/reconcile-commander-common-coverage.py
+          node tests/quality/verify-coverage.mjs "$RUNNER_TEMP/final-partition-coverage/coverage-summary.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$RUNNER_TEMP/final-partition-coverage/coverage-summary.json" > "$RUNNER_TEMP/final-partition-coverage/scope-reconciliation.json" || { cat "$RUNNER_TEMP/final-partition-coverage/scope-reconciliation.json"; exit 1; }
+          jq -e '.ok and .coverageReportChecked' "$RUNNER_TEMP/final-partition-coverage/scope-reconciliation.json"
+      - name: Verify the native historic source contracts with their reviewed transition
+        run: node --test tests/era-map-level-artifacts.test.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage
+          if-no-files-found: error

@@ -492,6 +492,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mjs": {
+    "evidence": "Vitest DOM teardown coverage and hook, GitHub Actions 50930572990",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/dialog-presentation-commander.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

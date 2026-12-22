@@ -36,7 +36,6 @@
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])>.dialog-copy{display:block;min-height:0;min-width:0;max-height:none;overflow-y:auto;touch-action:pan-y;align-self:stretch;padding:4px}
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])>.dialog-copy[hidden]{display:none}
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])>.dialog-choices{min-height:0;overflow-y:auto;touch-action:pan-y;align-content:start}
- #mobile-app .dialog-presentation[data-tree=true]>.dialog-choices{display:none}
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up])>.ui-action-dock{gap:8px;padding:8px}
  #mobile-app .dialog-presentation:is([data-kind=commander],[data-kind=commander-level-up]) [data-commander-tree]{width:100%;max-width:none;min-height:48px;flex:none;font:var(--ui-font-label)}
  #mobile-app .commander-summary{grid-template-columns:minmax(64px,.75fr) minmax(0,1fr);gap:4px 8px;align-items:start}

@@ -1,0 +1,39 @@
+{
+  "initial": {
+    "run": 50943211648,
+    "revision": "fbe805dfa79310a33545dabb5d8dcaf61bf29327",
+    "job": 157264197103,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate the report and qualify the updated test inventory",
+    "step_status": "success",
+    "artifact": 17499191396,
+    "sha256": "d93936c62877a17fb9bc6c41e779b7d2ef9bb48c9e2a08129a5694b1b51969a2",
+    "report_sha256": "6cca93fd818aa51a97cef1870b4360b0f9b4543f213e58d54803d1263dc6250b"
+  },
+  "sources": {
+    "web/dialog-presentation.mjs": {
+      "run": 50930572990,
+      "revision": "bc7ffcff2d327e3ee22da68a74b3f11153533b3f",
+      "job": 157221630454,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Measure dialog coverage and repeated chooser teardown",
+      "step_status": "success",
+      "artifact": 17492837807,
+      "sha256": "7ebd9916c7990f5a82f3830deb2a89e213df8bb330d441dfca6dcdab2ce3cfd3",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "allowed_critical_changes": [
+    "docs/typescript-migration/inventory-current.json",
+    "tests/fixtures/era-gameplay/wog-source-transitions.json",
+    "web/commander-tree.css",
+    "web/dialog-presentation.mjs"
+  ]
+}
