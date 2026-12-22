@@ -80,6 +80,8 @@ async function sample(browser, source, kind, locale, viewport) {
         source,
         calls: bridge.calls,
         errors: bridge.errors,
+        headings: await page.getByRole('heading').allTextContents(),
+        buttons: await page.getByRole('button').allTextContents(),
       }),
       { cause: error },
     )

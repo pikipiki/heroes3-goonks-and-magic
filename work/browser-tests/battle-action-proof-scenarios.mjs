@@ -111,7 +111,9 @@ export function snapshots(kind) {
 }
 
 async function spellConfirmation(page, _locale, bridge, capture) {
-  const panel = page.getByRole('dialog', { name: /^(?:spellbook|grimoire)$/i })
+  const panel = page.getByRole('dialog', {
+    name: /^(?:spellbook|livre de sorts|grimoire)$/i,
+  })
   const cast = panel.getByRole('button', {
     name: /^(?:cast spell|lancer le sort) · 8 mana$/i,
   })
