@@ -61,7 +61,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
       - name: Resolve the latest published Pages reference
         env:
           GH_TOKEN: ${{ github.token }}

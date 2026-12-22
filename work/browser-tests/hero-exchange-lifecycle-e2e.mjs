@@ -139,12 +139,10 @@ async function stableCapture(page) {
 }
 
 async function closeAndReopen(page, boundary) {
-  const panel = page.getByRole('region', {
+  const panel = page.getByRole('dialog', {
     name: /^(Hero exchange|Échange entre héros)$/,
   })
-  const close = panel.getByRole('button', {
-    name: /^(Close exchange|Fermer l’échange)$/,
-  })
+  const close = panel.getByRole('button', { name: /^(Close|Fermer)$/ })
   await expect(close).toBeEnabled()
   const opened = await stableCapture(page)
   await close.press('Enter')

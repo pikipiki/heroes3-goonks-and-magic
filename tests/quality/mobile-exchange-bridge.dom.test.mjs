@@ -58,9 +58,7 @@ it('keeps the classic exchange until the engine allows the mobile view', async (
   expect(active).not.toBeNull()
   expect(mobileView()).toBeNull()
   expect(command).not.toHaveBeenCalled()
-  await user.click(
-    within(active).getByRole('button', { name: 'Close exchange' }),
-  )
+  await user.click(within(active).getByRole('button', { name: 'Close' }))
   expect(command).toHaveBeenCalledExactlyOnceWith(93, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
   expect(active.isConnected).toBe(false)
