@@ -10,6 +10,8 @@ import { exerciseLists, exerciseMenu } from './remaining-g2-actions.mjs'
 
 const [workspace, reference, output, theme] = process.argv.slice(2)
 const origin = 'http://localhost'
+const focusedLists = process.env.FOCUSED_LISTS === '1'
+assert.ok(!focusedLists || theme === 'lists')
 const modes = { lists: exerciseLists, menu: exerciseMenu }
 assert.ok(theme in modes)
 const nativeMap = {
@@ -112,7 +114,7 @@ async function sample(page, source, locale) {
   })
   try {
     await page.goto(origin + '/coverage?mobile=1')
-    const images = await modes[theme](page, boundary, () => capture(page))
+    const images = await modes[theme](page, boundary, () => capture(page), { focusedLists })
     assert.deepEqual(errors, [])
     assert.deepEqual(navigations, [origin + '/coverage?mobile=1'])
     return images
@@ -123,10 +125,10 @@ async function sample(page, source, locale) {
 }
 
 const rows = []
-for (const driver of [chromium, webkit]) {
+for (const driver of focusedLists ? [chromium] : [chromium, webkit]) {
   const browser = await launchForCapture(driver)
   try {
-    for (const locale of ['fr','en']) for (const viewport of viewports) {
+    for (const locale of focusedLists ? ['fr'] : ['fr','en']) for (const viewport of focusedLists ? viewports.slice(-1) : viewports) {
       const images = []
       for (const source of [reference, workspace]) {
         const page = await browser.newPage({ viewport, hasTouch:true, reducedMotion:'reduce', serviceWorkers:'block' })
@@ -147,5 +149,5 @@ for (const driver of [chromium, webkit]) {
   } finally { await browser.close() }
 }
 await writeFile(join(output,'comparison.json'),JSON.stringify(rows,null,2))
-assert.equal(rows.length,64)
+assert.equal(rows.length,focusedLists ? 2 : 64)
 assert.ok(rows.every(row => row.changedPixels===0))

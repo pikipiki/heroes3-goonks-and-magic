@@ -4,10 +4,17 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 const button = (page, name) => page.getByRole('button', { name })
 const native = (boundary, action) => boundary.commands.filter(([code]) => code===action)
 
-export async function exerciseLists(page, boundary, capture) {
+async function refreshViewport(page) {
+  const { width, height } = page.viewportSize()
+  await page.setViewportSize({ width:width+1, height })
+  await page.setViewportSize({ width, height })
+}
+
+export async function exerciseLists(page, boundary, capture, { focusedLists }) {
   const picker = button(page,/^(Choisir le héros|Choose hero)$/)
   const before = button(page,/^Christian(?:\s|$)/)
   const after = button(page,/^Catherine(?:\s|$)/)
+  if (focusedLists) await refreshViewport(page)
   if (await picker.isVisible()) await picker.click()
   await expect(before).toHaveAttribute('aria-pressed','true')
   await expect(after).toHaveAttribute('aria-pressed','false')
@@ -19,7 +26,9 @@ export async function exerciseLists(page, boundary, capture) {
   } else {
     await expect(after).toHaveAttribute('aria-pressed','true')
   }
+  if (focusedLists) await refreshViewport(page)
   const heroSelected = await capture()
+  if (focusedLists) return { heroes, 'hero-selected':heroSelected }
   const townName = /^(Villes|Towns)$/
   const towns = button(page,townName)
   if (await towns.isVisible()) await towns.click()
