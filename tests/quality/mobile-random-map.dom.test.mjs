@@ -1,15 +1,18 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { mobileShell } from './battle-player-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 let environment
-let mobile
+let player
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  mobile = document.querySelector('#mobile-app')
+  player = playerIn(mobileShell())
 })
 
 afterAll(() => {
@@ -31,17 +34,17 @@ const lobby = {
   maps: [{ index: 0, name: 'Starter Map', width: 144 }],
 }
 
-it('locks random map actions until native confirmation and recovers from timeout', () => {
+const start = () => player.button('Start adventure')
+
+it('locks random map actions until native confirmation and recovers from timeout', async () => {
   sendState(lobby, environment)
   const command = environment.runtime._vcmiMobileCommand
-  const generate = () => mobile.querySelector('[data-custom-generate]')
-  const start = () => mobile.querySelector('[data-ui=begin]')
-  const status = () => mobile.querySelector('.lobby-status').textContent
+  const generate = () => player.button('Generate and start')
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
   command.mockClear()
 
-  generate().click()
+  await player.user.click(generate())
   expect(command).toHaveBeenCalledExactlyOnceWith(48, 2, 1, 144, 0, -1)
   expect(generate().disabled).toBe(true)
   expect(start().disabled).toBe(true)
@@ -52,9 +55,11 @@ it('locks random map actions until native confirmation and recovers from timeout
   vi.advanceTimersByTime(1)
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
-  expect(status()).toBe('Could not prepare the custom map. Try again.')
+  expect(
+    screen.getByText('Could not prepare the custom map. Try again.'),
+  ).toBeTruthy()
 
-  generate().click()
+  await player.user.click(generate())
   expect(command).toHaveBeenNthCalledWith(2, 48, 2, 1, 144, 0, -1)
   sendState(
     {
@@ -72,11 +77,13 @@ it('locks random map actions until native confirmation and recovers from timeout
   vi.advanceTimersByTime(1)
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
-  expect(status()).toBe('Starting took too long. You can retry.')
+  expect(
+    screen.getByText('Starting took too long. You can retry.'),
+  ).toBeTruthy()
   expect(command).toHaveBeenCalledTimes(3)
 })
 
-it('keeps the adventure locked until a WoG rule is acknowledged by the engine', () => {
+it('keeps the adventure locked until a WoG rule is acknowledged by the engine', async () => {
   const wogLobby = {
     ...lobby,
     wogOptionsEditable: true,
@@ -84,19 +91,23 @@ it('keeps the adventure locked until a WoG rule is acknowledged by the engine', 
   }
   sendState(wogLobby, environment)
   const command = environment.runtime._vcmiMobileCommand
-  const form = mobile.querySelector('.wog-options')
-  const start = () => mobile.querySelector('[data-ui=begin]')
-  const eightTiers = form.querySelector('input[data-wog-option="5"][value="1"]')
-  const commander = form.querySelector('input[data-wog-option="0"][value="0"]')
+  const choice = (rule, value) =>
+    within(
+      screen.getByText(rule, { selector: 'legend' }).parentElement,
+    ).getByLabelText(value)
+  await player.press('Options WoG')
+  const eightTiers = choice('Eighth creature families', 'On')
+  const commander = choice('Commanders', 'Off')
+  const form = eightTiers.closest('.wog-options')
   expect(start().disabled).toBe(false)
   command.mockClear()
 
-  eightTiers.click()
+  await player.user.click(eightTiers)
   expect(command).toHaveBeenCalledExactlyOnceWith(109, 5, 1, 0, 0, 0)
   expect(form.getAttribute('aria-busy')).toBe('true')
   expect(start().disabled).toBe(true)
   expect(commander.disabled).toBe(true)
-  commander.click()
+  await player.user.click(commander)
   expect(command).toHaveBeenCalledOnce()
 
   sendState({ ...wogLobby, wogOptions: [-1, -1, -1, -1, -1, 1] }, environment)

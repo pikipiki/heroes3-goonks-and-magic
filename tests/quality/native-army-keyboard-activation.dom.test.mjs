@@ -1,21 +1,29 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
 import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
+import { setupPlayer } from './panel-player-fixtures.mjs'
 
 afterEach(() => {
   vi.restoreAllMocks()
   document.body.replaceChildren()
 })
 
-function sendKey(target, type, key) {
-  const activation = new KeyboardEvent(type, {
-    key,
-    cancelable: true,
-    bubbles: true,
-  })
-  target.dispatchEvent(activation)
-  return activation
+async function pressKey(button, key) {
+  const strokes = []
+  const record = (stroke) => strokes.push(stroke)
+  for (const type of ['keydown', 'keyup'])
+    window.addEventListener(type, record, true)
+  button.focus()
+  await setupPlayer().keyboard(key)
+  for (const type of ['keydown', 'keyup'])
+    window.removeEventListener(type, record, true)
+  expect(strokes.map(({ type }) => type)).toEqual(['keydown', 'keyup'])
+  return strokes
 }
+
+const reachButton = (strokes) =>
+  strokes.every(({ defaultPrevented }) => !defaultPrevented)
 
 function mountKeyboardBoundary(markup) {
   const root = document.createElement('main')
@@ -33,36 +41,38 @@ function mountKeyboardBoundary(markup) {
   return { root, engineKeys }
 }
 
-it('preserves native button activation while keeping deployment keys from the engine', () => {
+it('preserves native button activation while keeping deployment keys from the engine', async () => {
   const { root, engineKeys } = mountKeyboardBoundary(
     '<section class="troop-deployment-page"><button>Return</button></section>',
   )
-  const button = root.querySelector('button')
-  expect(sendKey(button, 'keydown', 'Enter').defaultPrevented).toBe(false)
+  const button = screen.getByRole('button', { name: 'Return' })
+  expect(reachButton(await pressKey(button, '{Enter}'))).toBe(true)
   protectTouchClicks(root)
-  for (const key of ['Enter', ' ']) {
-    expect(sendKey(button, 'keydown', key).defaultPrevented).toBe(false)
+  for (const key of ['{Enter}', ' ']) {
+    expect(reachButton(await pressKey(button, key))).toBe(true)
   }
   expect(engineKeys).not.toHaveBeenCalled()
 })
 
-it('keeps focused army actions independent of the engine key handler', () => {
+it('keeps focused army actions independent of the engine key handler', async () => {
   const { root, engineKeys } = mountKeyboardBoundary(
     '<div class="hero-army-dock-tools"><button>More</button></div><button>Other</button>',
   )
-  const [more, outside] = root.querySelectorAll('button')
+  const more = screen.getByRole('button', { name: 'More' })
+  const outside = screen.getByRole('button', { name: 'Other' })
   protectTouchClicks(root)
   const opened = vi.fn()
   bindPress(more, opened)
-  more.focus()
-  expect(sendKey(more, 'keydown', 'Enter').defaultPrevented).toBe(false)
-  expect(sendKey(more, 'keyup', ' ').defaultPrevented).toBe(false)
+  expect(reachButton(await pressKey(more, '{Enter}'))).toBe(true)
+  expect(reachButton(await pressKey(more, ' '))).toBe(true)
   expect(engineKeys).not.toHaveBeenCalled()
   more.click()
   expect(opened).toHaveBeenCalledOnce()
 
-  outside.focus()
-  const engineEvent = sendKey(outside, 'keydown', 'Enter')
-  expect(engineKeys).toHaveBeenCalledExactlyOnceWith(engineEvent)
-  expect(engineEvent.defaultPrevented).toBe(true)
+  const engineStrokes = await pressKey(outside, '{Enter}')
+  expect(engineKeys.mock.calls).toEqual(engineStrokes.map((stroke) => [stroke]))
+  expect(engineStrokes.every(({ defaultPrevented }) => defaultPrevented)).toBe(
+    true,
+  )
+  expect(opened).toHaveBeenCalledOnce()
 })

@@ -17,3 +17,15 @@ export const signalFromChild = (element, name) =>
 
 export const signalSubmit = (form) =>
   form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+
+export function signalPointer(element, name, details) {
+  const event = new Event(name, { bubbles: true, cancelable: true })
+  element.dispatchEvent(Object.assign(event, details))
+  return event
+}
+
+export function signalCancelable(element, name) {
+  const event = new Event(name, { cancelable: true })
+  element.dispatchEvent(event)
+  return event
+}

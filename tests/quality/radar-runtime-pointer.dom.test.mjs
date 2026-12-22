@@ -1,4 +1,5 @@
 import { act } from 'react'
+import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { disposeRadar, renderRadar } from '../../src/ui/radar-runtime.mjs'
 
@@ -24,7 +25,7 @@ it('shows the radar tooltip only with a precise pointer', async () => {
     await act(async () => {
       renderRadar(host, chart)
     })
-    expect(host.querySelector('svg')).toBeTruthy()
+    expect(screen.getByLabelText('Kingdom radar').tagName).toBe('svg')
   }
   vi.unstubAllGlobals()
   await act(async () => {

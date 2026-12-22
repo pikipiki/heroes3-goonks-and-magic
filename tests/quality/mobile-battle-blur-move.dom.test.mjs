@@ -1,5 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
+import { signalWindow } from './dom-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,
@@ -22,7 +24,7 @@ it('requires a new battle preview after the window loses focus', async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const root = mobileShell()
   const moveCell = {
     hex: 56,
     x: 256,
@@ -34,19 +36,20 @@ it('requires a new battle preview after the window loses focus', async () => {
   const surface = openBattleSurface(environment, root, 'landscape', battle)
   surface.setPointerCapture = vi.fn()
   const command = environment.runtime._vcmiMobileCommand
-  const action = () => root.querySelector('[data-ui="battle-action"]')
+  const player = battlePlayer()
+  const { action } = player
   const picks = environment.runtime._vcmiMobilePointer
 
   tapBattleCell(environment, surface, moveCell)
   expect(picks).toHaveBeenLastCalledWith(moveCell.x, moveCell.y, 0)
   expect(action().disabled).toBe(false)
-  window.dispatchEvent(new Event('blur'))
-  action().click()
+  signalWindow('blur')
+  await player.user.click(action())
   expect(command).not.toHaveBeenCalled()
 
   environment.runFrame(540)
   tapBattleCell(environment, surface, moveCell)
   expect(picks).toHaveBeenCalledTimes(2)
-  action().click()
+  await player.user.click(action())
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 4, moveCell.hex, 0, 0, 0)
 })

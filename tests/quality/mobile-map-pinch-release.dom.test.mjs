@@ -1,5 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { mobileScene, mobileShell, tapAt } from './battle-player-fixtures.mjs'
+import { playerHand } from './touch-player-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -22,8 +24,8 @@ it('waits for separated pinch points and requires a fresh map tap after release'
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
-  const scene = root.querySelector('#mobile-scene')
+  const root = mobileShell()
+  const scene = mobileScene()
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   scene.setPointerCapture = vi.fn()
@@ -37,30 +39,26 @@ it('waits for separated pinch points and requires a fresh map tap after release'
       ([canvas]) => canvas === environment.canvas,
     )
   }
-  const gesture = (type, pointerId, clientX) => {
-    const event = new MouseEvent(type, { bubbles: true, clientX, clientY: 224 })
-    Object.defineProperty(event, 'pointerId', { value: pointerId })
-    scene.dispatchEvent(event)
-  }
+  const finger = playerHand(scene)
+  const [thumb, index] = [finger('thumb'), finger('index')]
 
   const initialWidth = drawAt(500)[3]
-  gesture('pointerdown', 1, 200)
-  gesture('pointerdown', 2, 200)
-  gesture('pointermove', 2, 220)
+  thumb.press(200, 224)
+  index.press(200, 224)
+  index.move(220, 224)
   expect(drawAt(520)[3]).toBe(initialWidth)
-  gesture('pointermove', 2, 240)
+  index.move(240, 224)
   const pinchedWidth = drawAt(540)[3]
   expect(pinchedWidth).toBeLessThan(initialWidth)
 
-  gesture('pointerup', 2, 240)
-  gesture('pointermove', 1, 230)
-  gesture('pointerup', 1, 230)
+  index.release(240, 224)
+  thumb.move(230, 224)
+  thumb.release(230, 224)
   expect(drawAt(560)[3]).toBe(pinchedWidth)
   expect(pointer).not.toHaveBeenCalled()
   expect(pan).not.toHaveBeenCalled()
 
-  gesture('pointerdown', 3, 200)
-  gesture('pointerup', 3, 200)
+  await tapAt(scene, 200, 224)
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),

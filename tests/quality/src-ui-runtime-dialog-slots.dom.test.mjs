@@ -1,4 +1,6 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
+import { setupPlayer } from './panel-player-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,
@@ -47,7 +49,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-it('adopts an unfocused paper slot and forwards only attributes owned by the dialog', () => {
+it('adopts an unfocused paper slot and forwards only attributes owned by the dialog', async () => {
   const native = document.createElement('section')
   native.title = 'Native title'
   native.style.opacity = '0.5'
@@ -67,7 +69,10 @@ it('adopts an unfocused paper slot and forwards only attributes owned by the dia
   expect(native.style.opacity).toBe('1')
   field.focus()
   expect(document.activeElement).toBe(field)
-  field.dispatchEvent(new Event('change', { bubbles: true }))
+  const player = setupPlayer()
+  await player.keyboard('12')
+  await player.tab()
+  expect(field.value).toBe('12')
   expect(fieldChange).toHaveBeenCalledOnce()
 
   boundary.setOpen(false)
@@ -86,19 +91,19 @@ it('restores the disabled state once a deferred button slot mounts', () => {
     host,
     '<button disabled data-test-button-slot="pending">Apply</button>',
   )
-  expect(host.querySelector('button')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Apply' })).toBeNull()
 
   renderMarkup(host, '<button data-test-button-slot="ready">Apply</button>', {
     stable: true,
   })
-  const button = host.querySelector('button')
+  const button = screen.queryByRole('button', { name: 'Apply' })
   expect(button.disabled).toBe(false)
   renderMarkup(
     host,
     '<button disabled data-test-button-slot="ready">Apply</button>',
     { stable: true },
   )
-  expect(host.querySelector('button')).toBe(button)
+  expect(screen.queryByRole('button', { name: 'Apply' })).toBe(button)
   expect(button.disabled).toBe(true)
   expect(button.classList.contains('Mui-disabled')).toBe(true)
 })

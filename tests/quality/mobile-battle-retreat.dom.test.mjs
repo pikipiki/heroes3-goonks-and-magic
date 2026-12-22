@@ -1,8 +1,11 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { playerIn } from './panel-player-fixtures.mjs'
 
 let environment
 
@@ -19,7 +22,7 @@ it('waits for spell cancellation and permission before retreating', async () => 
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const root = mobileShell()
   const battle = buildRichBattleState({
     spellTargeting: true,
     selectedSpell: 'Fire Wall',
@@ -27,14 +30,23 @@ it('waits for spell cancellation and permission before retreating', async () => 
   })
   openBattleSurface(environment, root, 'landscape', battle)
   const command = environment.runtime._vcmiMobileCommand
-  const retreat = () => root.querySelector('[data-ui="battle-retreat"]')
-  expect(retreat().disabled).toBe(false)
-  retreat().click()
+  const player = playerIn(
+    screen.getByRole('group', { name: 'Commandes de l’équipe' }),
+  )
+  const retreat = async () => {
+    await player.press('More actions')
+    return screen.getByRole('menuitem', { name: /^(?:Retreat|Retraite)$/u })
+  }
+  const available = await retreat()
+  expect(available.disabled).toBe(false)
+  await player.user.click(available)
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
 
   sendState(battle, environment)
-  expect(retreat().disabled).toBe(true)
-  retreat().click()
+  const blocked = await retreat()
+  expect(blocked.disabled).toBe(true)
+  await player.user.click(blocked)
+  await player.user.keyboard('{Escape}')
   const cancelled = { ...battle, spellTargeting: false }
   sendState({ ...cancelled, canRetreat: false }, environment)
   expect(command).toHaveBeenCalledTimes(1)

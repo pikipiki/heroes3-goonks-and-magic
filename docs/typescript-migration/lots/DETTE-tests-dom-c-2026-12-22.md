@@ -4,9 +4,9 @@ Règle visée : `goonk/no-dom-test-bypass` dans les 74 fichiers `tests/quality/*
 
 ## État
 
-- Fait : les fichiers du tableau.
-- En cours : la suite de la liste, du plus chargé au moins chargé.
-- Prochaine commande : `node lint.mjs` dans `tests/quality`, puis reprendre le premier fichier qui garde une exception.
+- Fait : les 72 fichiers du tableau. Les deux autres viennent du lot A.
+- En cours : rien.
+- Prochaine commande : aucune dans ce lot. Relire puis intégrer la branche `quality/agent-dom-c-20261222`.
 
 ## Fichiers réécrits
 
@@ -50,16 +50,46 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 | mobile-tavern-bridge | 10 | 0 | 0 |
 | ui-menus-and-docks | 10 | 0 | 0 |
 | mobile-battle-precision | 9 | 0 | 0 |
+| mobile-battle-resurrection-preview | 8 | 0 | 0 |
+| mobile-random-map | 8 | 0 | 0 |
+| war-machine-cards | 8 | 0 | 0 |
+| mobile-battle-command-guards | 7 | 0 | 0 |
+| progression-and-portraits | 7 | 0 | 3 |
+| src-ui-runtime-overlays | 7 | 0 | 0 |
+| mobile-and-battle-controls | 6 | 0 | 7 |
+| mobile-map-gesture-owner | 6 | 0 | 0 |
+| session-recovery-state | 6 | 0 | 1 |
+| battle-dual-view-layout | 5 | 0 | 0 |
+| install-and-ui-tokens | 5 | 0 | 0 |
+| mobile-bootstrap-document | 5 | 0 | 1 |
+| hero-equipment-henchman-transition | 4 | 0 | 1 |
 | hero-exchange-joining | 4 | 0 | 0 |
+| mobile-battle-overview | 4 | 0 | 0 |
+| mobile-delayed-options | 4 | 0 | 0 |
+| mobile-town-classic-camera | 4 | 0 | 0 |
+| src-ui-runtime-dialog-slots | 4 | 0 | 0 |
 | hero-exchange-advice-receiving-rights | 3 | 0 | 1 |
+| mobile-battle-blur-move | 3 | 0 | 1 |
+| mobile-map-pinch-release | 3 | 0 | 0 |
+| mobile-sheet-close | 3 | 0 | 0 |
+| native-army-keyboard-activation | 3 | 0 | 0 |
+| root-size | 3 | 0 | 3 |
+| ui-screen-repeat | 3 | 0 | 0 |
+| hero-equipment-classic-wog | 2 | 0 | 0 |
 | hero-exchange-dismissal-owner | 2 | 0 | 0 |
 | hero-exchange | 2 | 0 | 0 |
+| mobile-battle-retreat | 2 | 0 | 0 |
+| mobile-battle-view-mount | 2 | 0 | 0 |
+| src-ui-runtime-detached-slider | 2 | 0 | 0 |
+| ui-dialog-and-purchase | 2 | 0 | 0 |
 | hero-exchange-advice-boundary | 1 | 0 | 0 |
 | hero-exchange-early-roster | 1 | 0 | 0 |
 | hero-exchange-immediate-receipt | 1 | 0 | 0 |
 | hero-exchange-viewport | 1 | 0 | 0 |
+| mobile-battle-long-press | 1 | 0 | 0 |
+| radar-runtime-pointer | 1 | 0 | 0 |
 
-42 fichiers sur 74. Exceptions supprimées : `goonk/no-dom-test-bypass` 576, `testing-library/render-result-naming-convention` 14, `testing-library/no-unnecessary-act` 5.
+72 fichiers sur 74. Exceptions supprimées : `goonk/no-dom-test-bypass` 704, `testing-library/render-result-naming-convention` 14, `testing-library/no-unnecessary-act` 5.
 
 <!-- fin -->
 
@@ -74,6 +104,7 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 - `cloneable-event-fixtures.mjs` : MUI recopie l’événement natif et jsdom refuse la fenêtre fournie par `userEvent`. L’aide rend la copie possible.
 - `exchange-player-fixtures.mjs` : troupes, objets, conseil et confirmation dans l’échange entre héros.
 - `dom-signal-fixtures.mjs` : signaux du navigateur ou du jeu.
+- `touch-player-fixtures.mjs` : plusieurs doigts sur une surface. Ces gestes restent des événements envoyés par l’aide et ne comptent pas dans la colonne « signaux » : `userEvent` retient `pointerup` tant qu’un autre doigt touche l’écran, contrairement à un navigateur. Utilisée par `mobile-map-gesture-owner`, `mobile-map-pinch-release` et `mobile-and-battle-controls`.
 
 ## Assertions modifiées
 
@@ -93,6 +124,15 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 - `mobile-battle-precision` : l’icône de rempart est lue dans le texte du bouton de validation.
 - `hero-exchange-edges` : le message de fin nomme les troupes laissées. La quantité scindée s’arrête à 5.
 - `hero-exchange` : l’assertion sur le nom du héros disparaît, car le test trouve déjà l’objet par « Lys <Rouge>, Hache ».
+- `mobile-battle-resurrection-preview` : le nom et les points de vie de la troupe sont lus à l’écran, dans le panneau, au lieu de deux classes CSS.
+- `mobile-map-gesture-owner` : le doigt étranger touche d’abord la page hors de la carte. Sans aperçu fourni par le jeu, ou dans un dialogue, le test vérifie que l’aperçu quitte la page, au lieu d’envoyer un clic droit à un élément démonté.
+- `mobile-battle-retreat` et `mobile-sheet-close` : la retraite et les villes passent par le menu « Autres actions ». Après fermeture de la liste des villes, le focus revient sur ce menu.
+- `native-army-keyboard-activation` : l’appui et le relâchement sont vérifiés pour chaque touche. L’ouverture reste prouvée par `click()`, car `userEvent` donne au clic du clavier un type de pointeur que le jeu prend pour un toucher.
+- `src-ui-runtime-overlays` : Échap dans une fenêtre imbriquée appelle la fermeture une seule fois.
+- `src-ui-runtime-dialog-slots` : le champ reçoit une vraie saisie, puis perd le focus.
+- `ui-dialog-and-purchase` : Échap doit maintenant déclencher le bouton de fermeture. L’ancien test ne lisait pas ce résultat.
+
+`radar-runtime-pointer` promet dans son titre une infobulle réservée aux pointeurs précis, mais ne vérifie que la présence du graphique, avant comme après. À compléter dans un navigateur.
 
 ## Preuves
 
@@ -105,10 +145,14 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 | 2 (héros, marché, carte, réglages, ville) | 194 | 68 | 67 |
 | 3 (combat, rail, dock, choix du héros) | 195 | 65 | 65 |
 | 4 (échange entre héros, armée, mithril, taverne, guilde) | 260 | 103 | 103 |
+| 5 (carte aléatoire, gestes, reprise, machines de guerre) | 262 | 82 | 78 |
+| 6 (derniers fichiers) | en cours | | |
 
 Le groupe 2 avait perdu un défaut dans `web/material-select.mjs`. `town-views` vérifie de nouveau que le champ remplacé quitte la page, et 15 autres défauts donnent le même résultat avant et après.
 
-Couverture de la suite complète : 1 922 tests verts. Tous les modules de `web/` et `src/` sont à 100 %, sauf `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs`, dans le même état avec les anciens tests. La première mesure avait révélé trois branches perdues (`hero-equipment`, `market-loan-bank`, `services.jsx`), couvertes de nouveau.
+Le groupe 5 avait perdu quatre défauts dans `web/battle-controls.mjs`. Le clic de compatibilité et le second doigt sont de nouveau vérifiés ; ce module est rejoué dans le groupe 6.
+
+Couverture des 42 premiers fichiers, suite complète : 1 922 tests verts. Tous les modules de `web/` et `src/` sont à 100 %, sauf `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs`, dans le même état avec les anciens tests. La première mesure avait révélé trois branches perdues (`hero-equipment`, `market-loan-bank`, `services.jsx`), couvertes de nouveau.
 
 Sous forte charge, `hero-exchange-viewport` a échoué deux fois avec le test d’origine et une fois avec le nouveau. Il est vert ensuite, trois passages de suite et dans la suite complète. La lenteur de la machine est la cause supposée.
 

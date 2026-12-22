@@ -1,8 +1,9 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { playerFinger } from './panel-player-fixtures.mjs'
 import {
   context,
   mountView as mountWith,
-  pointer,
   releaseViews,
   readyCanvas,
   size,
@@ -69,9 +70,7 @@ afterEach(() => {
 
 it('switches between the dual portrait layout and the native layout', () => {
   const view = mountView()
-  expect(document.head.querySelector('link').href).toMatch(
-    /battle-dual-view\.css$/,
-  )
+  expect(document.head.firstElementChild.href).toMatch(/battle-dual-view\.css$/)
   expect(view.currentCanvas).toBeNull()
   expect(view.dual.sync()).toBe(true)
   const canvas = view.canvas
@@ -121,8 +120,8 @@ it('paints the overview with guidance, actions and losses', () => {
   view.dual.paint(original, null, null, null)
   expect(context.drawImage).not.toHaveBeenCalled()
   expect(
-    view.root.querySelector('#battle-detail-description').textContent,
-  ).toBe('Vue rapprochée · Choisissez une case ou une cible')
+    screen.getByText('Vue rapprochée · Choisissez une case ou une cible').id,
+  ).toBe('battle-detail-description')
   size(view.canvas, 390, 271)
   vi.stubGlobal('devicePixelRatio', 3)
   view.dual.paint(
@@ -178,7 +177,7 @@ it('paints the overview with guidance, actions and losses', () => {
   expect(context.drawImage).toHaveBeenCalledTimes(2)
 })
 
-it('defaults to the whole view and taps before the first paint', () => {
+it('defaults to the whole view and taps before the first paint', async () => {
   const root = document.createElement('div')
   const scene = document.createElement('canvas')
   root.append(scene)
@@ -192,7 +191,7 @@ it('defaults to the whole view and taps before the first paint', () => {
     onFocus,
   })
   expect(dual.sync()).toBe(true)
-  const canvas = root.querySelector('#battle-strategic-scene')
+  const canvas = screen.getByRole('group', { name: /^Écran d’action\./u })
   size(canvas, 390, 271)
   canvas.setPointerCapture = vi.fn()
   vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
@@ -203,8 +202,9 @@ it('defaults to the whole view and taps before the first paint', () => {
     right: 390,
     bottom: 271,
   })
-  canvas.dispatchEvent(pointer('pointerdown'))
-  canvas.dispatchEvent(pointer('pointerup'))
+  const finger = playerFinger(canvas)
+  await finger.press(195, 135)
+  await finger.release(195, 135)
   expect(onFocus).toHaveBeenCalledWith({ x: 400, y: 276 }, null)
   size(root, 844, 390)
   dual.sync()

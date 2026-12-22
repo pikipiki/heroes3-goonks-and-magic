@@ -1,5 +1,7 @@
+import { within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
@@ -19,7 +21,8 @@ it('previews the base health of a fallen ally before sending resurrection to its
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const root = mobileShell()
+  const player = battlePlayer()
   const battle = buildRichBattleState()
   const [active] = battle.battleUnits
   const fallen = {
@@ -50,16 +53,16 @@ it('previews the base health of a fallen ally before sending resurrection to its
   openBattleSurface(environment, root, 'landscape', targeting)
   const command = environment.runtime._vcmiMobileCommand
 
-  root.querySelector('[data-ui="targets"]').click()
-  const picker = root.querySelector('[data-ui="target-picker-confirm"]')
-  expect(picker.textContent).toContain('Pikeman')
-  root.querySelector('[data-ui="target-picker-back"]').click()
-  expect(root.querySelector('.battle-turn').textContent).toBe('Pikeman')
-  expect(root.querySelector('.battle-unit-sub').textContent).toBe('10 HP')
+  await player.pressMore('Targets')
+  expect(player.targetConfirmation().textContent).toContain('Pikeman')
+  await player.press('Back')
+  const panel = within(root)
+  expect(panel.getByRole('heading', { name: 'Pikeman' })).toBeTruthy()
+  expect(panel.getByText('10 HP')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
-  root.querySelector('[data-ui="targets"]').click()
-  root.querySelector('[data-ui="target-picker-confirm"]').click()
+  await player.pressMore('Targets')
+  await player.user.click(player.targetConfirmation())
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 25, 0, 0, 0)
   sendState(
     {

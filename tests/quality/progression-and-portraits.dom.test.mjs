@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 
 vi.hoisted(() => {
@@ -15,6 +16,7 @@ import {
 } from '../../web/creature-portraits.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { signalWindow } from './dom-signal-fixtures.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language
@@ -61,7 +63,9 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
   document.body.append(root)
 
   const draws = []
-  for (const canvas of root.querySelectorAll('canvas')) {
+  for (const canvas of ['A', 'B', 'C'].map((name) =>
+    screen.getByLabelText(name),
+  )) {
     Object.defineProperty(canvas, 'getBoundingClientRect', {
       value: () => ({ width: 120, height: 120 }),
     })
@@ -77,14 +81,14 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
   paintCreaturePortraits(root)
   expect(draws).toHaveLength(1)
 
-  const firstCanvas = root.querySelector('[data-creature-portrait="1"]')
+  const firstCanvas = screen.getByLabelText('A')
   firstCanvas.remove()
   await Promise.resolve()
   paintCreaturePortraits(root)
   window.goonkPortraitVersion = 0
-  window.dispatchEvent(new Event('goonk-portraits'))
-  window.dispatchEvent(new Event('goonk-portraits'))
-  window.dispatchEvent(new Event('goonk-hd-portraits'))
+  signalWindow('goonk-portraits')
+  signalWindow('goonk-portraits')
+  signalWindow('goonk-hd-portraits')
   resizeCallback?.([{ target: firstCanvas }])
 
   vi.resetModules()
@@ -126,7 +130,7 @@ it('paints HD creature portraits with and without ResizeObserver', async () => {
     name: 'Pikeman',
   })
   document.body.append(hdRoot)
-  const hdCanvas = hdRoot.querySelector('canvas')
+  const hdCanvas = screen.getByLabelText('Pikeman')
   Object.defineProperty(hdCanvas, 'getBoundingClientRect', {
     value: () => ({ width: 128, height: 128 }),
   })
@@ -149,7 +153,7 @@ it('paints HD creature portraits with and without ResizeObserver', async () => {
     key: castleKey,
     name: 'Pikeman',
   })
-  const noObsCanvas = noObserverRoot.querySelector('canvas')
+  const noObsCanvas = noObserverRoot.firstElementChild
   Object.defineProperty(noObsCanvas, 'getBoundingClientRect', {
     value: () => ({ width: 100, height: 100 }),
   })
