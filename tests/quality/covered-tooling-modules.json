@@ -65,5 +65,6 @@
   "tests/quality/compare-storybook.mjs",
   "tests/quality/compare-temporary-boot.mjs",
   "tests/quality/visual/runner.mjs",
-  "tests/quality/lint.mjs"
+  "tests/quality/lint.mjs",
+  "web/battle-siege-gate.mjs"
 ]

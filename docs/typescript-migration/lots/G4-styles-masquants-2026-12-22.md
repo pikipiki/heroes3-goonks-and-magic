@@ -186,3 +186,4 @@ Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la 
 
 - Ordres de combat et visée des sorts : sources `src/browser`, mêmes adresses servies.
 - Liste des sorts et disposition mobile : sources `src/browser`, mêmes adresses servies.
+- Scène de combat et siège : sources `src/browser`, mêmes adresses servies.

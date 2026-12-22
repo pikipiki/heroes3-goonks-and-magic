@@ -1,34 +1,182 @@
-import {fitRegion} from './mobile-layout.mjs';
-export const NATIVE_BATTLE_REGION={x:0,y:0,w:800,h:555};
-// The native framebuffer is never rotated, flattened or rebuilt from unit icons.
-export function fitNativeBattle(width,height,focus,view='auto'){
- const base=Math.min(width/800,height/555),close=view==='close'||(view==='auto'&&height>width),cover=Math.max(width/800,height/555);
- return fitRegion(width,height,NATIVE_BATTLE_REGION,close?cover/base:1,focus);
+import { fitRegion } from './mobile-layout.mjs'
+export const NATIVE_BATTLE_REGION = { x: 0, y: 0, w: 800, h: 555 }
+export function fitNativeBattle(width, height, focus, view = 'auto') {
+  const base = Math.min(width / 800, height / 555)
+  const close = view === 'close' || (view === 'auto' && height > width)
+  const cover = Math.max(width / 800, height / 555)
+  return fitRegion(
+    width,
+    height,
+    NATIVE_BATTLE_REGION,
+    close ? cover / base : 1,
+    focus,
+  )
 }
-export function nativeBattleClose(width,height,view){return view==='close'||(view==='auto'&&height>width);}
-export function paintMovementRange(ctx,cells,layout,units=[],occlusion=[]){
- const boxes=units.map(u=>({left:u.x-44,right:u.x+44,top:u.y-88,bottom:u.y+16}));
- boxes.push(...occlusion);
- ctx.save();ctx.strokeStyle='#ffe082';ctx.fillStyle='#f7d77430';ctx.lineWidth=1.5;
- for(const cell of cells||[]){
-  if(!cell.reachable||boxes.some(b=>cell.x+22>b.left&&cell.x-22<b.right&&cell.y+26>b.top&&cell.y-26<b.bottom))continue;
-  ctx.beginPath();BATTLE_HEX_VERTICES.forEach(([x,y],i)=>{const xx=layout.dx+(cell.x+x-layout.x)*layout.scale,yy=layout.dy+(cell.y+y-layout.y)*layout.scale;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);});ctx.closePath();ctx.fill();ctx.stroke();
- }
- ctx.restore();
+export function nativeBattleClose(width, height, view) {
+  return view === 'close' || (view === 'auto' && height > width)
 }
-export function battleFocus(state,manual,previous){return manual||state.focus||(state.battleUnits||[]).find(u=>state.activeStack!==undefined&&u.stackId===state.activeStack)||(state.battleUnits||[]).find(u=>state.activeUnit?.id!==undefined&&u.id===state.activeUnit.id&&!u.enemy)||(state.battleUnits||[]).find(u=>!u.enemy)||previous||{x:400,y:277};}
-export const BATTLE_HEX_VERTICES=[[0,-26],[22,-16],[22,16],[0,26],[-22,16],[-22,-16]];
-export function paintBattleGrid(ctx,cells,layout,units=[],occlusion=[]){
- const boxes=units.map(u=>{const occupied=(cells||[]).filter(c=>u.occupied?.includes(c.hex)),xs=[u.x,...occupied.map(c=>c.x)];return {left:Math.min(...xs)-44,right:Math.max(...xs)+44,top:u.y-88,bottom:u.y+16};});
- boxes.push(...occlusion);
- ctx.save();ctx.beginPath();for(const cell of cells||[]){if(boxes.some(b=>cell.x+22>b.left&&cell.x-22<b.right&&cell.y+26>b.top&&cell.y-26<b.bottom))continue;BATTLE_HEX_VERTICES.forEach(([x,y],i)=>{const xx=layout.dx+(cell.x+x-layout.x)*layout.scale,yy=layout.dy+(cell.y+y-layout.y)*layout.scale;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);});ctx.closePath();}
- ctx.strokeStyle='#16160ed9';ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='#f8e8af85';ctx.lineWidth=.8;ctx.stroke();ctx.restore();
+function isCovered(cell, boxes) {
+  return boxes.some(
+    (box) =>
+      cell.x + 22 > box.left &&
+      cell.x - 22 < box.right &&
+      cell.y + 26 > box.top &&
+      cell.y - 26 < box.bottom,
+  )
 }
-export function configureMobileBattle(FS,enabled){if(!enabled)return;const path='/home/web_user/.config/vcmi/settings.json';let value={};try{const existing=FS.readFile(path,{encoding:'utf8'});if(existing.trim())value=JSON.parse(existing);}catch(error){if(FS.analyzePath(path).exists)throw error;}
- value.video={...value.video,useHdTextures:false,upscalingFilter:'none',resolution:{...value.video?.resolution,scaling:100}};
- value.battle={...value.battle,cellBorders:false,stackRange:false,movementHighlightOnHover:false,rangeLimitHighlightOnHover:false,stickyHeroInfoWindows:false,showQueue:false,queueSize:'small',queueSmallSlots:8};
- value.gameTweaks={...value.gameTweaks,skipBattleIntroMusic:true};FS.writeFile(path,JSON.stringify(value));}
-
-export function drawUnit(ctx,unit,atlas,ids,x,y,size){
- const index=ids?.get(unit.stackId);if(atlas&&index!==undefined){ctx.drawImage(atlas,index%8*128+8,Math.floor(index/8)*128+8,112,112,x-size/2,y-size/2,size,size);return true;}return false;
+function traceHex(ctx, cell, layout) {
+  BATTLE_HEX_VERTICES.forEach(([offsetX, offsetY], index) => {
+    const sceneX = layout.dx + (cell.x + offsetX - layout.x) * layout.scale
+    const sceneY = layout.dy + (cell.y + offsetY - layout.y) * layout.scale
+    index ? ctx.lineTo(sceneX, sceneY) : ctx.moveTo(sceneX, sceneY)
+  })
+  ctx.closePath()
+}
+export function paintMovementRange(
+  ctx,
+  cells,
+  layout,
+  units = [],
+  occlusion = [],
+) {
+  const boxes = units.map((unit) => ({
+    left: unit.x - 44,
+    right: unit.x + 44,
+    top: unit.y - 88,
+    bottom: unit.y + 16,
+  }))
+  boxes.push(...occlusion)
+  ctx.save()
+  ctx.strokeStyle = '#ffe082'
+  ctx.fillStyle = '#f7d77430'
+  ctx.lineWidth = 1.5
+  for (const cell of cells || []) {
+    if (!cell.reachable || isCovered(cell, boxes)) continue
+    ctx.beginPath()
+    traceHex(ctx, cell, layout)
+    ctx.fill()
+    ctx.stroke()
+  }
+  ctx.restore()
+}
+export function battleFocus(state, manual, previous) {
+  return (
+    manual ||
+    state.focus ||
+    (state.battleUnits || []).find(
+      (unit) =>
+        state.activeStack !== undefined && unit.stackId === state.activeStack,
+    ) ||
+    (state.battleUnits || []).find(
+      (unit) =>
+        state.activeUnit?.id !== undefined &&
+        unit.id === state.activeUnit.id &&
+        !unit.enemy,
+    ) ||
+    (state.battleUnits || []).find((unit) => !unit.enemy) ||
+    previous || { x: 400, y: 277 }
+  )
+}
+export const BATTLE_HEX_VERTICES = [
+  [0, -26],
+  [22, -16],
+  [22, 16],
+  [0, 26],
+  [-22, 16],
+  [-22, -16],
+]
+export function paintBattleGrid(
+  ctx,
+  cells,
+  layout,
+  units = [],
+  occlusion = [],
+) {
+  const boxes = units.map((unit) => {
+    const occupied = (cells || []).filter((cell) =>
+      unit.occupied?.includes(cell.hex),
+    )
+    const positions = [unit.x, ...occupied.map((cell) => cell.x)]
+    return {
+      left: Math.min(...positions) - 44,
+      right: Math.max(...positions) + 44,
+      top: unit.y - 88,
+      bottom: unit.y + 16,
+    }
+  })
+  boxes.push(...occlusion)
+  ctx.save()
+  ctx.beginPath()
+  for (const cell of cells || []) {
+    if (isCovered(cell, boxes)) continue
+    traceHex(ctx, cell, layout)
+  }
+  ctx.strokeStyle = '#16160ed9'
+  ctx.lineWidth = 2
+  ctx.stroke()
+  ctx.strokeStyle = '#f8e8af85'
+  ctx.lineWidth = 0.8
+  ctx.stroke()
+  ctx.restore()
+}
+function engineSettings(value) {
+  if (typeof value !== 'object' || value === null)
+    throw new TypeError('The engine settings must be a JSON object.')
+  return value
+}
+function settingsSection(value) {
+  return Object(value)
+}
+export function configureMobileBattle(engineFiles, enabled) {
+  if (!enabled) return
+  const path = '/home/web_user/.config/vcmi/settings.json'
+  let parsed = {}
+  try {
+    const existing = engineFiles.readFile(path, { encoding: 'utf8' })
+    if (existing.trim()) parsed = JSON.parse(existing)
+  } catch (error) {
+    if (engineFiles.analyzePath(path).exists) throw error
+  }
+  const settings = engineSettings(parsed)
+  const video = settingsSection(settings.video)
+  settings.video = {
+    ...video,
+    useHdTextures: false,
+    upscalingFilter: 'none',
+    resolution: { ...settingsSection(video.resolution), scaling: 100 },
+  }
+  settings.battle = {
+    ...settingsSection(settings.battle),
+    cellBorders: false,
+    stackRange: false,
+    movementHighlightOnHover: false,
+    rangeLimitHighlightOnHover: false,
+    stickyHeroInfoWindows: false,
+    showQueue: false,
+    queueSize: 'small',
+    queueSmallSlots: 8,
+  }
+  settings.gameTweaks = {
+    ...settingsSection(settings.gameTweaks),
+    skipBattleIntroMusic: true,
+  }
+  engineFiles.writeFile(path, JSON.stringify(settings))
+}
+export function drawUnit(ctx, unit, atlas, ids, centerX, centerY, size) {
+  const index = ids?.get(unit.stackId)
+  if (atlas && index !== undefined) {
+    ctx.drawImage(
+      atlas,
+      (index % 8) * 128 + 8,
+      Math.floor(index / 8) * 128 + 8,
+      112,
+      112,
+      centerX - size / 2,
+      centerY - size / 2,
+      size,
+      size,
+    )
+    return true
+  }
+  return false
 }

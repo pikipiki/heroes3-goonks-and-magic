@@ -2784,6 +2784,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "web/battle-siege-gate.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "web/coi-serviceworker.js": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
     "owner": "distribution",

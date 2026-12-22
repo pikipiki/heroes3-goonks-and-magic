@@ -4417,19 +4417,6 @@
       "count": 6
     }
   },
-  "web/battle-scene.mjs": {
-    "id-length": {
-      "count": 23
-    }
-  },
-  "web/battle-siege.mjs": {
-    "id-length": {
-      "count": 40
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "web/battle-vertical.mjs": {
     "id-length": {
       "count": 42
