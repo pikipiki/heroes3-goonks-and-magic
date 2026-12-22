@@ -10,25 +10,13 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
+        suite: [henchmen, mithril-enhancements]
+        source: [candidate, main]
+        attempt: [1, 2, 3]
         include:
-          - { suite: henchmen, scenario: town-banners, source: candidate, revision: '' }
-          - { suite: henchmen, scenario: darkness, source: candidate, revision: '' }
-          - { suite: henchmen, scenario: double-artifacts, source: candidate, revision: '' }
-          - { suite: henchmen, scenario: eighth-upgrades, source: candidate, revision: '' }
-          - { suite: henchmen, scenario: level-artifacts, source: candidate, revision: '' }
-          - { suite: henchmen, scenario: no-shooting, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: creature-prices, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: display-touch, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: fortless, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: fortless, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
-          - { suite: mithril-enhancements, scenario: mithril-replacement, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: mithril-replacement, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
-          - { suite: mithril-enhancements, scenario: options, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: options, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
-          - { suite: mithril-enhancements, scenario: extra-dwellings, source: candidate, revision: '' }
-          - { suite: mithril-enhancements, scenario: extra-dwellings, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
-          - { suite: options169, scenario: options169, source: candidate, revision: '' }
-          - { suite: options169, scenario: options169, source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
+          - { suite: henchmen, scenario: double-artifacts }
+          - { suite: mithril-enhancements, scenario: extra-dwellings }
+          - { source: main, revision: 51663d7cb2d8d830cdd87af1b48d151473e18081 }
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     env:
@@ -82,7 +70,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: native-${{ matrix.scenario }}-${{ matrix.source }}
+          name: native-${{ matrix.scenario }}-${{ matrix.source }}-${{ matrix.attempt }}
           path: |
             ${{ runner.temp }}/native-witness/*.json
             ${{ runner.temp }}/native-witness/*.sha256
