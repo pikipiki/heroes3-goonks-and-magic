@@ -209,4 +209,4 @@ Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
 
-Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality/agent-timers-20261222`. Détail et appels laissés dans la [fiche dédiée](TIMERS-2026-12-22.md).
+Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality/agent-timers-20261222`. Détail et appels laissés dans la [fiche dédiée](TIMERS-2026-12-22.md). La suite Vitest complète passe, et le test Node du téléchargement du moteur commande maintenant sa limite.
