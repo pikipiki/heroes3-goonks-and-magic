@@ -38,15 +38,9 @@ async function inspectTroop(journey, slots, method) {
       ? slot.getByText(troop.name, { exact: true })
       : slot.getByRole('img', { name: troop.name })
   if ((await slot.getAttribute('aria-pressed')) === 'true') await target.tap()
-  for (const pressed of ['true', 'false', 'true']) {
+  for (const pressed of [true, false, true]) {
     await target.tap()
-    await page
-      .getByRole('button', {
-        name: `${troop.name} × ${troop.count}`,
-        exact: true,
-        pressed: pressed === 'true',
-      })
-      .waitFor()
+    await troopSlot(journey, troop, pressed).waitFor()
   }
   const { previewUnits } = await openTroopDetails(journey, language, troop)
   assert(previewUnits.length, 'The engine prepares the troop preview')

@@ -2,16 +2,19 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
-  chromium,
-  webkit,
-} from '../../tests/quality/node_modules/playwright/index.mjs'
+  beginAdventure,
+  closePanel,
+  openLobby,
+  openNativeJourney,
+  selectScenario,
+} from './native-journey.mjs'
 import {
-  revealNativeAction,
-  selectHeroTab,
-  selectNativeOption,
-} from './native-ui-actions.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+  openHeroSheet,
+  selectHeroSection,
+  selectTroop,
+} from './native-hero-sheet.mjs'
 import { verifyFixtureRanks } from './troop-rank-native-check.mjs'
 
 const browserName =
@@ -23,7 +26,7 @@ const output = join(
   browserName,
 )
 const siteRoot = process.env.GOONK_TEST_SITE_ROOT
-const mapName = 'Troop equipment fixture'
+const mapName = '000 - Troop equipment fixture'
 const map = execFileSync('python3', [
   '-c',
   `import io, json, sys, zipfile
@@ -52,218 +55,198 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
 sys.stdout.buffer.write(out.getvalue())`,
   mapName,
 ])
-
-await mkdir(output, { recursive: true })
-const browser = await (browserName === 'webkit' ? webkit : chromium).launch()
 const viewport = { width: 844, height: 390 }
-const page = await browser.newPage({ viewport, hasTouch: true })
-const errors = []
-page.on('pageerror', (error) => errors.push(error.message))
-const wait = (predicate, parameters) =>
-  page.waitForFunction(predicate, parameters, { timeout: 120000 })
-const troopEquipment = () =>
-  page.evaluate(() => goonkMobileState.troopEquipment)
+const words = {
+  en: {
+    experience: 'Troop experience',
+    enabled: 'On',
+    more: 'More actions',
+    items: 'Troop items',
+    equipment: 'Troop equipment',
+    troop: 'Troop',
+    equip: 'Confirm equipment',
+    stow: 'Return to backpack',
+    remove: 'Confirm removal',
+    back: '← Back to hero',
+    split: 'Split',
+    free: /^Empty slot/,
+  },
+  fr: {
+    experience: 'Expérience des troupes',
+    enabled: 'Oui',
+    more: 'Autres actions',
+    items: 'Objets de troupe',
+    equipment: 'Équipement des troupes',
+    troop: 'Troupe',
+    equip: 'Confirmer l’équipement',
+    stow: 'Remettre dans le sac',
+    remove: 'Confirmer le retrait',
+    back: '← Retour au héros',
+    split: 'Scinder',
+    free: /^Emplacement libre/,
+  },
+}[language]
 
-async function startScenario() {
-  await silenceTestAudio(page)
-  await page.addInitScript((locale) => {
-    localStorage.setItem('heroes-goonk.language', locale)
-    sessionStorage.setItem('heroes-goonk.storage-failed', 'true')
-  }, language)
-  const manifest = await page.request.get(`${origin}/engine-build.json`)
-  assert(manifest.ok())
-  if (siteRoot) {
-    assert.deepEqual(
-      await manifest.body(),
-      await readFile(join(siteRoot, 'engine-build.json')),
-    )
-  }
-  await page.goto(`${origin}/?mobile=1`)
-  await wait(
-    () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
-  )
-  assert.equal(await page.locator('html').getAttribute('lang'), language)
-  await page.evaluate(
-    (bytes) => {
-      Module.FS.writeFile(
-        '/home/web_user/.local/share/vcmi/Maps/TroopEquipmentFixture.vmap',
-        new Uint8Array(bytes),
-      )
-      Module._vcmiMobileCommand(20, 1, 0, 0, 0, 0)
-    },
-    [...map],
-  )
-  await wait(
-    (name) =>
-      goonkMobileState.lobbyReady &&
-      goonkMobileState.maps?.some((candidate) => candidate.name === name),
-    mapName,
-  )
-  const scenario = await page.evaluate(
-    (name) =>
-      goonkMobileState.maps.find((candidate) => candidate.name === name),
-    mapName,
-  )
-  await page
-    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
-    .tap()
-  await page
-    .locator(`.lobby-picker [data-choice-value="${scenario.index}"]`)
-    .tap()
-  await wait(
-    (name) =>
-      goonkMobileState.lobbyReady && goonkMobileState.selectedMap === name,
-    mapName,
-  )
-  await page.evaluate(() => Module._vcmiMobileCommand(109, 1, 1, 0, 0, 0))
-  await wait(() => goonkMobileState.wogOptions?.[1] === 1)
-  await page.locator('.lobby-footer [data-ui=begin]').tap()
-  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
-  await (await revealNativeAction(page, '[data-ui=heroes]')).tap()
-  await wait(
-    () =>
-      goonkMobileState.mode === 'hero' &&
-      goonkMobileState.troopEquipment?.troops?.length,
-  )
-  await page.locator('.hero-equipment-page').waitFor()
-  await selectHeroTab(page, 'army')
-  return manifest.json()
+async function readEngineBuild() {
+  const manifest = await fetch(`${origin}/engine-build.json`)
+  assert(manifest.ok)
+  const bytes = Buffer.from(await manifest.arrayBuffer())
+  if (siteRoot)
+    assert.deepEqual(bytes, await readFile(join(siteRoot, 'engine-build.json')))
+  return JSON.parse(bytes.toString())
 }
 
-async function verifySplitControls(sourceSlot) {
-  const army = await page.evaluate(() =>
-    goonkMobileState.armies.find(
-      (candidate) => candidate.id === goonkMobileState.heroWindow.id,
-    ),
+async function startWithTroopExperience(journey) {
+  const { page, engine } = journey
+  await openLobby(journey)
+  await selectScenario(journey, mapName)
+  await page.getByRole('button', { name: 'Options WoG' }).tap()
+  await page
+    .getByRole('radiogroup', { name: words.experience, exact: true })
+    .getByRole('radio', { name: words.enabled, exact: true })
+    .tap()
+  await engine.until(
+    ({ wogOptions }) => wogOptions?.[1] === 1,
+    'The engine enables troop experience',
   )
-  const source = army?.slots[sourceSlot]
+  await beginAdventure(journey)
+  await openHeroSheet(journey, language)
+  await selectHeroSection(journey, language, 'army')
+  const { troopEquipment } = await engine.until(
+    ({ troopEquipment: equipment }) => equipment?.troops?.length > 0,
+    'The engine lists the troop equipment',
+  )
+  return troopEquipment
+}
+
+const heroArmy = ({ engine }) => {
+  const { armies, heroWindow } = engine.current()
+  return armies.find((army) => army.id === heroWindow.id)
+}
+
+async function verifySplitControls(journey, { slot }) {
+  const { page, engine } = journey
+  const army = heroArmy(journey)
+  const source = army.slots[slot]
   const destination = Array.from({ length: 7 }, (_unused, index) => index).find(
-    (index) => !army?.slots[index],
+    (index) => !army.slots[index],
   )
   assert(source?.count > 2 && destination !== undefined)
-  const editor = page.locator('#hero-army-split-num')
-  const toggle = page.locator('.hero-army-split-toggle')
-  const selectSlot = (slot) =>
-    page.locator(`[data-army-slot="${slot}"] .hero-army-slot-num`).tap()
-
+  const editor = page.getByRole('spinbutton')
+  const toggle = page.getByRole('checkbox', { name: words.split })
   assert.equal(await editor.count(), 0)
-  await selectSlot(sourceSlot)
+  await selectTroop(journey, source)
   await toggle.tap()
   await editor.waitFor()
   await toggle.tap()
   await editor.waitFor({ state: 'detached' })
   await toggle.tap()
   await editor.fill('2')
-  await selectSlot(destination)
-  await wait(
-    ({ armyId, sourceSlot, destination, previousCount, creatureId }) => {
-      const current = goonkMobileState.armies.find(
-        (candidate) => candidate.id === armyId,
-      )
-      return (
-        current?.slots[sourceSlot]?.count === previousCount - 2 &&
-        current.slots[destination]?.count === 2 &&
-        current.slots[destination]?.id === creatureId
-      )
-    },
-    {
-      armyId: army.id,
-      sourceSlot,
-      destination,
-      previousCount: source.count,
-      creatureId: source.id,
-    },
-  )
+  await page
+    .getByRole('button', { name: words.free })
+    .filter({ hasText: `#${destination + 1}` })
+    .tap()
+  await engine.until(() => {
+    const { slots } = heroArmy(journey)
+    return (
+      slots[slot]?.count === source.count - 2 &&
+      slots[destination]?.count === 2 &&
+      slots[destination].id === source.id
+    )
+  }, 'The engine splits the troop')
   await editor.waitFor({ state: 'detached' })
 }
 
-try {
-  const engine = await startScenario()
-  const baseline = await troopEquipment()
-  const troop = baseline.troops.find((unit) => unit.key === 'goonk:glouglou')
-  assert(troop, 'The fixture starts with Bobope')
+async function openEquipment({ page }, troop) {
+  const panel = page.getByRole('dialog', { name: words.equipment })
+  assert.equal(await panel.count(), 0)
+  await page.getByRole('button', { name: words.more }).tap()
+  await page.getByRole('menuitem', { name: words.items }).tap()
+  await panel.waitFor()
+  assert.equal(await panel.count(), 1)
+  const selector = panel.getByRole('combobox', { name: words.troop })
+  await selector.tap()
+  await page.getByRole('option', { name: troop.name, exact: true }).tap()
+  await expect(selector).toHaveText(troop.name)
+  return panel
+}
+
+async function closeEquipment({ engine }, panel) {
+  await panel.getByRole('button', { name: words.back }).tap()
+  await panel.waitFor({ state: 'detached' })
+  assert.equal(engine.current().mode, 'hero')
+}
+
+const attackOf = (equipment, troop) =>
+  equipment.troops.find((unit) => unit.slot === troop.slot).attack
+const otherAttacks = (equipment, troop) =>
+  equipment.troops
+    .filter((unit) => unit.slot !== troop.slot)
+    .map((unit) => unit.attack)
+
+async function equipAndRestore(journey, baseline, troop) {
+  const { engine } = journey
   const banner = troop.inventory.find((item) =>
     /Attack|Attaque/i.test(item.name),
   )
   assert(banner, 'The attack banner is in the troop inventory')
+  const wornItem = ({ troopEquipment }) =>
+    troopEquipment.troops.find((unit) => unit.slot === troop.slot).equipped
+  const fitting = await openEquipment(journey, troop)
+  await fitting.getByRole('button', { name: banner.name }).tap()
+  await fitting.getByRole('button', { name: words.equip }).tap()
+  const { troopEquipment: equipped } = await engine.until(
+    (state) => wornItem(state)?.id === banner.id,
+    'The engine equips the banner',
+  )
+  assert(attackOf(equipped, troop) > troop.attack)
+  assert.deepEqual(otherAttacks(equipped, troop), otherAttacks(baseline, troop))
+  await closeEquipment(journey, fitting)
+
+  const removal = await openEquipment(journey, troop)
+  await removal.getByRole('button', { name: words.stow }).tap()
+  await removal.getByRole('button', { name: words.remove }).tap()
+  const { troopEquipment: restored } = await engine.until(
+    (state) => !wornItem(state),
+    'The engine returns the banner to the backpack',
+  )
+  assert.equal(attackOf(restored, troop), troop.attack)
+  await closeEquipment(journey, removal)
+  return {
+    initial: troop.attack,
+    equipped: attackOf(equipped, troop),
+    restored: attackOf(restored, troop),
+  }
+}
+
+await mkdir(output, { recursive: true })
+const engineBuild = await readEngineBuild()
+const journey = await openNativeJourney({
+  origin,
+  browserName,
+  language,
+  viewport,
+  scenario: map,
+  prepare: (page) =>
+    page.addInitScript(() =>
+      sessionStorage.setItem('heroes-goonk.storage-failed', 'true'),
+    ),
+})
+try {
+  const baseline = await startWithTroopExperience(journey)
+  const troop = baseline.troops.find((unit) => unit.key === 'goonk:glouglou')
+  assert(troop, 'The fixture starts with Bobope')
   const ranks = await verifyFixtureRanks({
-    page,
+    journey,
+    language,
     troops: baseline.troops,
     output,
     viewport,
   })
-  await selectHeroTab(page, 'worn')
-  await selectHeroTab(page, 'army')
-
-  const panel = page.locator('.troop-equipment-page')
-  const openEquipment = async () => {
-    assert.equal(await panel.count(), 0)
-    const trigger = page.locator('[data-hero-troop-equipment]')
-    if (!(await trigger.isVisible())) {
-      await page.locator('.hero-army-dock-tools .ui-overflow-trigger').tap()
-    }
-    await trigger.tap()
-    await panel.waitFor()
-    assert.equal(await panel.count(), 1)
-    await selectNativeOption(
-      page,
-      '.troop-equipment-page [data-troop-select]',
-      troop.slot,
-    )
-  }
-  const closeEquipment = async () => {
-    await panel.locator('[data-troop-back]').tap()
-    await panel.waitFor({ state: 'detached' })
-    assert.equal(await page.evaluate(() => goonkMobileState.mode), 'hero')
-  }
-  const selectedAttack = (equipment) =>
-    equipment.troops.find((unit) => unit.slot === troop.slot).attack
-  const otherAttacks = (equipment) =>
-    equipment.troops
-      .filter((unit) => unit.slot !== troop.slot)
-      .map((unit) => unit.attack)
-
-  await openEquipment()
-  await panel.locator(`[data-troop-item="${banner.id}"]`).tap()
-  await panel.locator('[data-troop-confirm]').tap()
-  await wait(
-    ({ slot, itemId }) =>
-      goonkMobileState.troopEquipment.troops.some(
-        (unit) => unit.slot === slot && unit.equipped?.id === itemId,
-      ),
-    { slot: troop.slot, itemId: banner.id },
-  )
-  const equipped = await troopEquipment()
-  assert(selectedAttack(equipped) > troop.attack)
-  assert.deepEqual(otherAttacks(equipped), otherAttacks(baseline))
-  await closeEquipment()
-
-  await openEquipment()
-  await panel.locator('[data-troop-remove]').tap()
-  await panel.locator('[data-troop-confirm]').tap()
-  await wait(
-    (slot) =>
-      goonkMobileState.troopEquipment.troops.some(
-        (unit) => unit.slot === slot && !unit.equipped,
-      ),
-    troop.slot,
-  )
-  const restored = await troopEquipment()
-  assert.equal(selectedAttack(restored), troop.attack)
-  await closeEquipment()
-  await verifySplitControls(troop.slot)
-  await page
-    .locator(
-      '[data-hero-close]:visible, [data-ui-hero-close]:visible, .ui-modal-rail-chrome [data-ui-rail-close]:visible',
-    )
-    .first()
-    .tap()
-  await wait(() => goonkMobileState.mode === 'map')
-  assert.equal(await panel.count(), 0)
-  assert.deepEqual(errors, [])
-
+  const attack = await equipAndRestore(journey, baseline, troop)
+  await verifySplitControls(journey, troop)
+  await closePanel(journey, 'map')
+  assert.deepEqual(journey.errors, [])
   await writeFile(
     join(output, 'result.json'),
     JSON.stringify(
@@ -271,32 +254,19 @@ try {
         browserName,
         language,
         viewport,
-        engine,
+        engine: engineBuild,
         ranks,
-        attack: {
-          initial: troop.attack,
-          equipped: selectedAttack(equipped),
-          restored: selectedAttack(restored),
-        },
-        errors,
+        attack,
+        errors: journey.errors,
       },
       null,
       2,
     ),
   )
+  console.log(`PASS troop equipment and ranks (${browserName}, ${language})`)
 } catch (error) {
-  const state = await page
-    .evaluate(() => ({
-      path: location.pathname,
-      isolated: crossOriginIsolated,
-      hostingStatus: document.querySelector('#hosting-status')?.textContent,
-      mode: window.goonkMobileState?.mode,
-      recovery: window.goonkSessionRecovery?.phase,
-      lobbyReady: window.goonkMobileState?.lobbyReady,
-    }))
-    .catch(() => null)
-  console.error(JSON.stringify({ state, errors }))
+  await journey.page.screenshot({ path: join(output, 'failure.png') })
   throw error
 } finally {
-  await browser.close()
+  await journey.close()
 }

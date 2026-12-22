@@ -5624,22 +5624,6 @@
       "count": 25
     }
   },
-  "work/browser-tests/battle-tactics-native-interaction.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    }
-  },
-  "work/browser-tests/battle-target-picker-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
-    }
-  },
   "work/browser-tests/boot-screen-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 10
@@ -10504,25 +10488,6 @@
       "count": 9
     }
   },
-  "work/browser-tests/troop-deployment-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 16
-    }
-  },
-  "work/browser-tests/troop-equipment-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
-    }
-  },
   "work/browser-tests/troop-equipment-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -10534,14 +10499,6 @@
   "work/browser-tests/troop-management-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
-    }
-  },
-  "work/browser-tests/troop-rank-native-check.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 1
     },
     "playwright/no-raw-locators": {
       "count": 13

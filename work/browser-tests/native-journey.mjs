@@ -5,7 +5,7 @@ import { followPublishedState } from './native-published-state.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const engines = { chromium, webkit }
-const installationLimit = 240000
+const installationLimit = Number(process.env.GOONK_INSTALLATION_LIMIT || 240000)
 const answerLimit = 30000
 const scenarioPath = 'Maps/003-Goonks-WoG.vmap'
 
@@ -104,29 +104,44 @@ export async function chooseAction({ page, words }, name) {
 export async function openLobby({ page, engine, words }) {
   await page.getByRole('button', { name: words.adventure }).tap()
   return engine.until(
-    ({ mode, lobbyReady, selectedMap }) =>
-      mode === 'lobby' && lobbyReady && Boolean(selectedMap),
-    'The engine opens its scenario list',
+    ({ mode, lobbyReady, selectedMap, mapsLoading }) =>
+      mode === 'lobby' && lobbyReady && Boolean(selectedMap) && !mapsLoading,
+    'The engine publishes its whole scenario list',
   )
 }
 
-export async function startScenario(journey, name) {
-  const { page, engine, words } = journey
-  await openLobby(journey)
+export async function selectScenario({ page, engine, words }, name) {
+  await engine.until(
+    ({ maps }) => maps?.some((map) => map.name === name),
+    `The engine lists ${name}`,
+  )
   await page.getByRole('button', { name: words.browse }).tap()
   const catalogue = page.getByRole('dialog', { name: words.catalogue })
-  await catalogue.getByRole('searchbox').fill(name)
-  await catalogue.getByRole('button', { name }).tap()
-  await engine.until(
+  const [title] = /^\d{3} - /.exec(name) ?? [name]
+  await catalogue.getByRole('searchbox').fill(title)
+  await catalogue
+    .getByRole('button')
+    .filter({ has: page.getByText(title, { exact: title === name }) })
+    .tap()
+  return engine.until(
     ({ selectedMap, lobbyReady }) => selectedMap === name && lobbyReady,
     `The engine selects ${name}`,
   )
+}
+
+export async function beginAdventure({ page, engine, words }) {
   await page.getByRole('button', { name: words.start }).tap()
   await engine.until(
     ({ mode, turn, heroName }) => mode === 'map' && turn && Boolean(heroName),
     'The engine starts the first turn',
   )
   await page.getByRole('button', { name: words.centre }).waitFor()
+}
+
+export async function startScenario(journey, name) {
+  await openLobby(journey)
+  await selectScenario(journey, name)
+  await beginAdventure(journey)
 }
 
 export async function openTown(journey, name) {

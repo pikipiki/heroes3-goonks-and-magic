@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import { closePanel, countDistinctFrames } from './native-journey.mjs'
+import {
+  chooseAction,
+  closePanel,
+  countDistinctFrames,
+} from './native-journey.mjs'
 
 const wornSlots = 14
 
@@ -34,10 +38,9 @@ const phrases = {
   },
 }
 
-export async function openHeroSheet({ page, engine }, language) {
-  const words = phrases[language]
-  await page.getByRole('button', { name: words.army, exact: true }).tap()
-  return engine.until(
+export async function openHeroSheet(journey, language) {
+  await chooseAction(journey, phrases[language].army)
+  return journey.engine.until(
     ({ mode, heroWindow }) =>
       mode === 'hero' && heroWindow?.slots.length === 19,
     'The engine opens the hero sheet',
@@ -87,8 +90,21 @@ export async function stowWornArtifacts(journey, language) {
   )
 }
 
-export const troopSlot = ({ page }, { name, count }) =>
-  page.getByRole('button', { name: `${name} × ${count}`, exact: true })
+export const troopSlot = ({ page }, { name, count }, pressed) =>
+  page.getByRole('button', { name: `${name} × ${count}`, exact: true, pressed })
+
+export async function selectTroop(journey, troop) {
+  const slot = troopSlot(journey, troop)
+  await slot.waitFor()
+  if ((await slot.getAttribute('aria-pressed')) !== 'true')
+    await slot.getByText(troop.name).tap()
+  await troopSlot(journey, troop, true).waitFor()
+}
+
+export async function releaseTroop(journey, troop) {
+  await troopSlot(journey, troop, true).getByText(troop.name).tap()
+  await troopSlot(journey, troop, false).waitFor()
+}
 
 export async function openTroopDetails({ page, engine }, language, troop) {
   await page.getByRole('button', { name: phrases[language].details }).tap()

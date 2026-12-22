@@ -209,4 +209,4 @@ Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
 
-Premiers parcours natifs pilotés par l’état publié du moteur, détail dans la [fiche du lot C](DETTE-parcours-c-2026-12-22.md).
+Huit parcours natifs pilotés par l’état publié du moteur, détail dans la [fiche du lot C](DETTE-parcours-c-2026-12-22.md).
