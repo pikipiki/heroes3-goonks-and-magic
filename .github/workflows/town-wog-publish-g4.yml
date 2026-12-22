@@ -75,7 +75,7 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        kind: [adventure-loading, battle-camera, battle-inspection, battle-results, campaign-dialogs, campaign-media, campaigns, commander-level, construction, henchman, hero-exchange-split, hosted-alerts, hosted-delete, hosted-flow, mage-guild, market, menu-launch, mithril-prices, online-login, online-notices, progression, spellbook-states, tavern, troop-equipment, troop-management]
+        kind: [troop-management]
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     steps:
@@ -103,6 +103,8 @@ jobs:
           mkdir "$reference_dir"
           git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
           (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          mkdir "$RUNNER_TEMP/warm"
+          (cd "$reference_dir" && UI_CASES=hero-troop-actions UI_FORMAT=phone UI_STABLE_MENU_CAPTURE=1 UI_CAPTURE_ALL=1 UI_CAPTURE_DIR="$RUNNER_TEMP/warm" UI_REPORT_PREFIX="$RUNNER_TEMP/warm/report" UI_COMPARE_BASELINE=0 UI_MATRIX_CAPTURE_SOURCE=reference UI_LANGUAGE=fr UI_SIZE=320 node "$GITHUB_WORKSPACE/work/browser-tests/material-screen-matrix-e2e.mjs") || echo "Warm capture result discarded"
           node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/comparison" "${{ matrix.kind }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: failure()

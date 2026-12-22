@@ -19,3 +19,5 @@ Dix-sept rapports historiques sont couverts par un rejeu natif vert des sources 
 L’inventaire de compatibilité est régénéré avec son outil et les sources TUM. Une seule empreinte change.
 
 La branche `quality/g4-town-wog-publish-20261222` repose sur le commit de publication des panneaux. Elle réconcilie la couverture, lance les suites, la stabilité des options et toutes les familles d’écrans de Pages.
+
+Le [run complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50974351421) est vert pour la couverture, les suites, la stabilité et 24 familles d’écrans. `troop-management` y échoue trois fois pendant la capture de la version en ligne, avant le candidat. Le premier écran WebKit dépasse 15 secondes à froid. Cette famille est relancée après une capture de chauffe dont le résultat est jeté. Le comparateur et ses seuils ne changent pas.
