@@ -112,7 +112,7 @@ Avec la version finale et le vrai lanceur de la matrice : 60 captures identiques
 - Paquets : les cinq suites visuelles ont restauré 231 paquets conformes, avec 0 octet à retélécharger.
 - Captures : 41 reprises pour survol, toutes réussies au deuxième essai.
 - Écrans copiés, job `reused-reference` sur `tavern` : sans `GOONK_VISUAL_IMPACT=0`, 96 écrans copiés sur 96 sont signalés. Avec le script livré, la référence est réutilisée, 96 écrans sont capturés et aucun n’est signalé.
-- Durées : dans `packaged-game`, le jeu livré prend 21,1 min, dont aucun contrôle ne dépasse 1,6 min. C’est l’étape à découper d’abord une fois la référence réutilisée.
+- Durées : dans `packaged-game`, le jeu livré prend 21,1 min, et aucun de ses contrôles ne dépasse 2,2 min. C’est l’étape à découper d’abord une fois la référence réutilisée.
 
 ## Reprise
 
