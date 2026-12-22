@@ -33,9 +33,9 @@ collect() {
   mapfile -t packages < <(sed -n 's/^  \([a-z0-9][a-z0-9.+-]*\)$/\1/p' <<< "$missing")
   echo "${#packages[@]} packages to download"
   test "${#packages[@]}" -gt 0
-  if ! download_packages 180; then
+  if ! download_packages 60; then
     echo 'The default Ubuntu mirror is too slow: the main archive takes over.'
-    sudo sed -i 's|http://azure.archive.ubuntu.com|http://archive.ubuntu.com|g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list.d/ubuntu.sources
+    echo 'http://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt
     download_packages 420
   fi
   mkdir -p "$packages_dir"

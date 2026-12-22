@@ -106,6 +106,6 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: |
           set -euo pipefail
-          sed -i 's/download_packages 180/false/' tests/quality/browser-packages.sh
+          sed -i 's/download_packages 60/false/' tests/quality/browser-packages.sh
           bash tests/quality/browser-packages.sh collect | tee "$RUNNER_TEMP/mirror.log"
           grep -c '^Get:.* http://archive.ubuntu.com' "$RUNNER_TEMP/mirror.log"

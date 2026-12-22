@@ -171,4 +171,4 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 
 ## Qualification raccourcie, 22 décembre
 
-`gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md).
+`gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite et les paquets des navigateurs sont partagés. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md).
