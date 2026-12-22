@@ -10,6 +10,7 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
+import { settledCapture } from './settled-capture.mjs'
 import { initial, scenarios } from './cave-builder-qualification-states.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)
@@ -25,7 +26,7 @@ function fixture(locale, example) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
     <link rel="stylesheet" href="/web/mobile-followup.css"><link rel="stylesheet" href="/web/cave-builder.css">
-    <main id="mobile-app" data-mode="town"><div class="mobile-play"></div></main>
+    <section id="mobile-app" data-mode="town"><header class="mobile-top"></header><main class="mobile-play"></main><nav class="mobile-nav"></nav></section>
     <script type="module">
       import { setLanguage } from '/web/i18n.mjs'
       import { createCaveBuilder } from '/web/cave-builder.mjs'
@@ -121,10 +122,8 @@ async function sample(page, source, locale, name, example) {
       await expect(
         dialog.getByText(example.text, { exact: true }),
       ).toBeVisible()
-    const sampleImage = await page.screenshot({
-      animations: 'disabled',
-      caret: 'hide',
-    })
+    await page.mouse.move(-1, -1)
+    const sampleImage = await settledCapture(page)
     if (example.command) {
       await confirm.press('Enter')
       await expect(dialog.getByRole('status')).toHaveText('En attente du jeu…')

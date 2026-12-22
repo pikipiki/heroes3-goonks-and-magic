@@ -190,3 +190,21 @@ Le guide précise maintenant l’installation, les dossiers de travail et la rè
 La qualification 51152594347 est verte sur `5638d716` : 32 contrôles, dont la gestion des troupes et les écrans de combat sur tablette avec la version récente de WebKit. Les preuves de couverture de `pages.yml` pointent vers cette exécution. Les commits suivants ne changent que la documentation. Reste à vérifier la publication, puis à réunir les branches des agents.
 
 La première publication (51166641664) a dépassé le délai de 10 minutes sur les compagnons. Pages réutilisait les captures faites avec l’ancien WebKit, jugeait tout différent et recapturait chaque écran deux fois. La référence est maintenant recapturée quand la version de Playwright change. Les délais maximaux des comparaisons augmentent, car ce cas demande deux captures au lieu d’une.
+
+## Rejeu de G2 préparé, 22 décembre
+
+Les cinq témoins restés sur leurs branches rejoignent `g2-replay.yml`. Un contrôle liste les variantes prouvées, périmées ou sans preuve. Détail dans la [fiche de rejeu](G2-rejeu-2026-12-22.md). G2 reste ouverte.
+
+Quatre témoins ajustés pour des captures stables ou pour le nouvel emplacement du « Bâtisseur ». Un défaut des flèches de la liste des héros reste à corriger.
+
+Les neuf témoins de G2 ajoutés ou ajustés sont verts sur GitHub. Le déclenchement propre à la branche est retiré.
+
+Les flèches de la liste des héros ne dépendent plus de l’affichage précédent. Le contrôle de G2 refuse un rejeu comparé à lui-même.
+
+Le témoin du « Bâtisseur » écarte le pointeur avant ses captures.
+
+Le rejeu de G2 reprend une installation de navigateurs bloquée.
+
+Le déclenchement propre à la branche de G2 est de nouveau retiré.
+
+Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.

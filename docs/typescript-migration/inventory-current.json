@@ -560,6 +560,32 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/g2-coverage-fixture.mjs": {
+    "evidence": "tests/quality/g2-coverage.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/g2-coverage-replay.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/g2-coverage.mjs": {
+    "control": "vitest",
+    "evidence": ".github/workflows/g2-replay.yml (coverage job); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/g2-coverage.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/g2-proofs.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/game-calendar.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -817,6 +843,11 @@
     "role": "active_test"
   },
   "tests/quality/hero-exchange.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-movement-arrows.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -2971,6 +3002,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/henchman-banner-transfer.mjs": {
+    "evidence": "work/browser-tests/qualify-henchman-banner.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/henchman-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:46 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2989,6 +3025,16 @@
   "work/browser-tests/hill-fort-native-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:15 (explicit scenario); docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md:13 (manual execution requested); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-alert-ack-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-alert-ack-fixture.mjs": {
+    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/hosted-castles-proof-compare.mjs": {
@@ -3129,6 +3175,11 @@
   "work/browser-tests/material-matrix-routes.mjs": {
     "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/material-select-state-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
@@ -3311,6 +3362,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/qualify-henchman-banner.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/qualify-hosting-mobile.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/qualify-sprite-outline.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3371,6 +3432,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/resource-rows-compare.mjs": {
+    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/retry-browser-crash.mjs": {
     "control": "vitest",
     "evidence": ".github/workflows/pages.yml:150 (explicit path); .github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
@@ -3396,6 +3462,11 @@
   },
   "work/browser-tests/screen-identity-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/settled-capture.mjs": {
+    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
