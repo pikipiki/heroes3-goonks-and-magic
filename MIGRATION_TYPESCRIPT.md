@@ -8,11 +8,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Le rail corrigé, la vue stratégique, l’échange de héros, le menu, le calendrier et le défilement sont réunis et qualifiés à `decdd592`. |
+| Mise à jour | 22 décembre 2026. Ville vide et options WoG assemblées sur les panneaux publiables, avec dix-sept rejeux natifs verts. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication Pages de cet assemblage, puis intégrer la ville vide et les options WoG. G2 et G4 restent ouvertes. |
-| Dernier relais | [Cumul des panneaux](docs/typescript-migration/lots/G4-common-panels-2026-12-22.md) |
+| Prochaine action | Lire la qualification de cette branche, puis la publier après la vérification Pages des panneaux. |
+| Dernier relais | [Cumul de la ville vide et des options WoG](docs/typescript-migration/lots/G4-common-town-wog-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |

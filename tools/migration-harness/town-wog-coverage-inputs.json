@@ -1,0 +1,96 @@
+{
+  "initial": {
+    "run": 50972065635,
+    "revision": "decdd5923fa567011ad1b1b5a07f0e180435eaa4",
+    "job": 157359607620,
+    "job_name": "reconcile",
+    "job_status": "success",
+    "step": "Authenticate producer jobs, exact source trees and coverage archives",
+    "step_status": "success",
+    "artifact": 17511590395,
+    "sha256": "e9eafa497e544471301028780c2e592d9a46e76280bbac2169d8d9062033d4f5",
+    "report_sha256": "4e3700eed635bc153f758588a2980dcfeef3b5ea293b3a83b0c81b4b7cdfd103"
+  },
+  "sources": {
+    "web/mobile.mjs": {
+      "run": 50949570171,
+      "revision": "38d124370f12fa187ba2d7c79151c2db488a9c25",
+      "job": 157285354482,
+      "job_name": "measure",
+      "job_status": "success",
+      "step": "Measure the exact mobile shell behavior and town contract",
+      "step_status": "success",
+      "artifact": 17501408081,
+      "sha256": "1e832d7b62494756bfbd1c324f874ddccf53a2029cc1ff032b4403d7824e4622",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "web/wog-options.mjs": {
+      "run": 50948312803,
+      "revision": "011d2ee8172238170afa49c49737d4c3868a76c3",
+      "job": 157281183573,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Measure owned accordion teardown and retained acknowledgement",
+      "step_status": "success",
+      "artifact": 17499344891,
+      "sha256": "1ddba72a218d869bdb770467b1d079c2e0ed2a86d1f87799dcb0441a4edca97b",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    },
+    "web/ui/accordion.mjs": {
+      "run": 50948312803,
+      "revision": "011d2ee8172238170afa49c49737d4c3868a76c3",
+      "job": 157281183573,
+      "job_name": "qualify",
+      "job_status": "success",
+      "step": "Measure owned accordion teardown and retained acknowledgement",
+      "step_status": "success",
+      "artifact": 17499344891,
+      "sha256": "1ddba72a218d869bdb770467b1d079c2e0ed2a86d1f87799dcb0441a4edca97b",
+      "coverage_names": [
+        "coverage-final.json"
+      ],
+      "summary_names": [
+        "coverage-summary.json"
+      ]
+    }
+  },
+  "proof": "town-wog-coverage-proof.json",
+  "allowed_changes": [
+    ".github/workflows/battle-projection-common-coverage.yml",
+    ".github/workflows/common-panels-coverage-g4.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/town-wog-publish-g4.yml",
+    "MIGRATION_TYPESCRIPT.md",
+    "docs/typescript-migration/inventory-current.json",
+    "docs/typescript-migration/lots/G1-common-panels-coverage-proof.json",
+    "docs/typescript-migration/lots/G4-common-panels-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-common-town-wog-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-common-town-wog-native-proof.json",
+    "docs/typescript-migration/lots/G4-unused-town-overview-2026-12-22.md",
+    "docs/typescript-migration/lots/G4-wog-options-2026-12-22.md",
+    "outputs/era-compatibility/inventory.json",
+    "tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json",
+    "tests/fixtures/era-gameplay/wog-source-transitions.json",
+    "tests/quality/eslint-suppressions.json",
+    "tests/quality/wog-options-dom-fixture.mjs",
+    "tests/quality/wog-options-lifecycle.dom.test.mjs",
+    "tests/quality/wog-options.dom.test.mjs",
+    "tools/migration-harness/battle-projection-common-coverage-inputs.json",
+    "tools/migration-harness/common-panels-coverage-inputs.json",
+    "tools/migration-harness/reconcile-battle-projection-common-coverage.py",
+    "tools/migration-harness/town-wog-coverage-inputs.json",
+    "web/mobile.mjs",
+    "web/ui/accordion.mjs",
+    "web/wog-options.mjs"
+  ]
+}

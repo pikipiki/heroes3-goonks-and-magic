@@ -1,7 +1,7 @@
 import {getLanguage} from './locale-state.mjs';
 import {radioChoicesMarkup,renderMarkup,createAccordion} from './ui/material-components.mjs';
 import {createScrollAnchor} from './ui/scroll-anchor.mjs';
-import {syncMaterialFields} from './ui/mui-runtime.mjs';
+import {disposeMaterialRoot,syncMaterialFields} from './ui/mui-runtime.mjs';
 
 const rules = [
   ['Commanders', 'Commandants', 'A commander accompanies each eligible hero.', 'Un commandant accompagne chaque héros compatible.'],
@@ -197,7 +197,8 @@ function optionLabels(index, french) {
 }
 
 export function createWogOptions({menu, command, onChange}) {
-  let form, scrollAnchor, pending = null, timer, language, error = '';
+  let form, formHost, formEvents, scrollAnchor, pending = null, timer, language, error = '';
+  let expanded = false;
   const fields = [];
   function finish(message = '') {
     if(pending)scrollAnchor?.begin();
@@ -206,7 +207,10 @@ export function createWogOptions({menu, command, onChange}) {
     error = message;
   }
   function resizeFields(length) {
-    for (const field of fields.splice(length)) field.remove();
+    for (const field of fields.splice(length)) {
+      disposeMaterialRoot(field, false);
+      field.remove();
+    }
     const container = form.querySelector('.wog-rules');
     for (let index = fields.length; index < length; index++) {
       const field = document.createElement('fieldset');
@@ -217,9 +221,24 @@ export function createWogOptions({menu, command, onChange}) {
       language = null;
     }
   }
+  function unmount(preserveHost) {
+    if (form) {
+      expanded = form.open;
+      formEvents.abort();
+      disposeMaterialRoot(formHost, false);
+      fields.length = 0;
+      form = formEvents = scrollAnchor = undefined;
+    }
+    if (preserveHost) return;
+    formHost?.remove();
+    formHost = undefined;
+  }
   function mount() {
-    form = createAccordion({parent:menu.querySelector('.lobby-extra-options'),className:'wog-options lobby-panel',markup:'<summary></summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
-    fields.length = 0;
+    const parent = menu.querySelector('.lobby-extra-options');
+    if (formHost?.parentElement !== parent) unmount(false);
+    form = createAccordion({parent,existingHost:formHost,className:'wog-options lobby-panel',open:formHost && expanded,markup:'<summary>Options WoG</summary><div class="lobby-panel-body"><p class="lobby-help"></p><div class="wog-rules"></div><p class="wog-options-status" role="status"></p></div>'});
+    formHost = form.parentElement;
+    formEvents = new AbortController();
     form.addEventListener('change', event => {
       const input = event.target.closest('input[data-wog-option]');
       if (!input || input.disabled || pending) return;
@@ -232,9 +251,8 @@ export function createWogOptions({menu, command, onChange}) {
       }, 10000);
       onChange();
       command(109, request.index, request.value);
-    });
-    scrollAnchor=createScrollAnchor(form);
-    language = null;
+    }, {signal:formEvents.signal});
+    scrollAnchor = createScrollAnchor(form);
   }
   return {
     get pending() { return pending !== null; },
@@ -244,16 +262,17 @@ export function createWogOptions({menu, command, onChange}) {
     },
     update(state, busy = false) {
       const visible = state.mode === 'lobby' && state.wogOptionsEditable && state.wogOptions?.length >= 6;
-      if (!visible) { if (form?.isConnected && !form.hidden) form.hidden = true; return; }
+      if (!visible) {
+        unmount(state.mode === 'lobby');
+        return;
+      }
       if (!form?.isConnected) mount();
-      if (form.hidden) form.hidden = false;
       resizeFields(Math.min(state.wogOptions.length, rules.length));
       const feedbackChanged=form.getAttribute('aria-busy')!==String(!!pending);
       if(feedbackChanged)scrollAnchor.begin();
       const fr = getLanguage() === 'fr';
       if (language !== fr) {
         language = fr;
-        form.querySelector('[data-ui-accordion-label]').textContent = 'Options WoG';
         form.querySelector('.lobby-panel-body > p').textContent = fr
           ? '« Carte » conserve les règles de son auteur. Ces choix concernent uniquement la nouvelle partie et sont enregistrés avec sa sauvegarde.'
           : '“Map” keeps the author’s rules. These choices apply only to the new game and are stored in its save.';

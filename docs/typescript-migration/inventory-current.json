@@ -2558,6 +2558,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/wog-options-lifecycle.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/wog-options.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",

@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "web/mobile.mjs": {
+      "previous": "3f6b23c2ae9f3730455627ef291926bee13f4a9d0043fb289ac62edad8bbabcc",
+      "current": "43d01f4355c9669431179469e64666fdc54f0645b0b9935b5e911a4658affeb6"
+    },
+    "web/wog-options.mjs": {
+      "previous": "6d974c98989f3ff059f0b9cda32555c616adb31fb130e2f6b87a57ecf0d5e94c",
+      "current": "6438a37db36701574815c448f6ac1249955311b2f5aa5da971e5188ecee34c20"
+    },
+    "web/ui/accordion.mjs": {
+      "previous": "04839a96b177c29a53343634be130d8a255dccf8fa3c852b84b0a60c6b23154d",
+      "current": "0a4e76ad21891c721f40d17e00f63b605ccbdd74ed1cf97e6ead47fdee3c4e22"
+    }
+  },
+  "candidateRevisions": [
+    "ba789ee1c9d5cf63dbf1fb1069aa51b5361ec3d2",
+    "3bd0dff8250cb1ecbe6ca1bbfc26e9b37dcedb47"
+  ],
+  "controlRevision": "51663d7cb2d8d830cdd87af1b48d151473e18081",
+  "saveVersion": 964,
+  "passed": [
+    {
+      "scenario": "army-growth",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442417,
+      "artifact": 17509183422,
+      "sha256": "636a9fe317422bbaae3d976fec8cfecc1d0f8ae10725fd8ca79715879e0e8784"
+    },
+    {
+      "scenario": "creature-prices",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351657941,
+      "artifact": 17509643201,
+      "sha256": "5adcc2dd2934b96818aa60eef1d6843dd3183f712074da66be4ae49fd2d0c28a"
+    },
+    {
+      "scenario": "darkness",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658025,
+      "artifact": 17509707988,
+      "sha256": "c9898ae0b16f878f74bb497679e06223ebb8beebd0ac1293de5f3e5fd93f90ec"
+    },
+    {
+      "scenario": "display-touch",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658019,
+      "artifact": 17510556342,
+      "sha256": "45dfc3d18a5bcd7922a0f68adea1eeaf2d5b180c8b806e5c4bc8e7a15de1100f"
+    },
+    {
+      "scenario": "eighth-upgrades",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658099,
+      "artifact": 17509887444,
+      "sha256": "1f38bb8d7c895b6fd0075f521ecc8c30b4e90d93f26b6d7c11568f6e38fa50cf"
+    },
+    {
+      "scenario": "fortless",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351657892,
+      "artifact": 17510196971,
+      "sha256": "4f7c21c1793a2ba1e775dd9912dab22faf1acdd043640a08204cc58af97bb64b"
+    },
+    {
+      "scenario": "fortless",
+      "suite": "mithril-enhancements",
+      "source": "main",
+      "run": 50969654747,
+      "job": 157351658105,
+      "artifact": 17510197077,
+      "sha256": "a35f326c5863bfb1c1ea4b3ed6ec15d377a6b56195896d77d284210bd2b984ac"
+    },
+    {
+      "scenario": "grails",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442484,
+      "artifact": 17509342364,
+      "sha256": "0ab41d6ea0fbe502e09c5fb5f4608f562404b9f3fdc3256d14eb2874d317c0ce"
+    },
+    {
+      "scenario": "grounded-fliers",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442475,
+      "artifact": 17509982498,
+      "sha256": "237b23ed74d35091f2319bd5ec32279e6c8da6173fad6cc3056bcff6ff180900"
+    },
+    {
+      "scenario": "held-banner",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442423,
+      "artifact": 17509945181,
+      "sha256": "0f79be73045a0b12dde8b46b2c3c388d0ba8793df6d362faa421598a38ee7806"
+    },
+    {
+      "scenario": "inverted-speeds",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442402,
+      "artifact": 17510440308,
+      "sha256": "d9840babf1f56cd338480c24dbf31c0af429c952e9d8fc3839c0890f7e8bcd2c"
+    },
+    {
+      "scenario": "level-artifacts",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658092,
+      "artifact": 17510502647,
+      "sha256": "94e485896cbe42930f2c9d273351a698495884598241cb88031d1b84f710f579"
+    },
+    {
+      "scenario": "mithril-replacement",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351657968,
+      "artifact": 17509698758,
+      "sha256": "8ea44917837a5ee65d1035f36931dbc4ad273d84d86e903efa2849e4d0c6b25e"
+    },
+    {
+      "scenario": "mithril-replacement",
+      "suite": "mithril-enhancements",
+      "source": "main",
+      "run": 50969654747,
+      "job": 157351658126,
+      "artifact": 17510084399,
+      "sha256": "e601adf6f135a12a4f9cd39ac642c5626416eecdc98d63c87ad6277652b13ca1"
+    },
+    {
+      "scenario": "mithril-weekly",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345444742,
+      "artifact": 17509679430,
+      "sha256": "32b4d3b1e32fbfa29dc473a9a7d9f136aa0bb2ac156957cbfab6278e0eb645e9"
+    },
+    {
+      "scenario": "monthly",
+      "suite": "mithril-enhancements",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442280,
+      "artifact": 17509928493,
+      "sha256": "36e16806783c0735c96139847efd38dcbdea628b47751a12e35661ed92cd6445"
+    },
+    {
+      "scenario": "no-shooting",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658134,
+      "artifact": 17509809222,
+      "sha256": "cf911be3a7d4c24bc7fb1fc088a541374752806b3ce0ba4d12868a405e08fdf6"
+    },
+    {
+      "scenario": "rogue-ambush",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50967762975,
+      "job": 157345442407,
+      "artifact": 17509528184,
+      "sha256": "ab8a9c1b4be602314ee2ea82cb581a197da65c1f82f15d9104a2fcdfdaf32a03"
+    },
+    {
+      "scenario": "town-banners",
+      "suite": "henchmen",
+      "source": "candidate",
+      "run": 50969654747,
+      "job": 157351658195,
+      "artifact": 17510455832,
+      "sha256": "ef0f28d4e46ae8a17260c1d028a1af1958e20849d96cf97101c0be26f92edbab"
+    }
+  ],
+  "notProven": [
+    {
+      "scenario": "options",
+      "reason": "Same assertion fails on the control and on the candidate",
+      "run": 50969654747
+    },
+    {
+      "scenario": "options169",
+      "reason": "Same timeout on the control and on the candidate",
+      "run": 50969654747
+    },
+    {
+      "scenario": "double-artifacts",
+      "reason": "Same assertion fails in three control and three candidate attempts",
+      "run": 50971954693
+    },
+    {
+      "scenario": "extra-dwellings",
+      "reason": "Timeout in three control and three candidate attempts, at varying steps",
+      "run": 50971954693
+    }
+  ]
+}

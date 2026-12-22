@@ -4836,7 +4836,7 @@
       "count": 1
     },
     "goonk/no-hidden-native-ui": {
-      "count": 26
+      "count": 24
     },
     "goonk/no-set-timeout": {
       "count": 4
@@ -5090,9 +5090,6 @@
     }
   },
   "web/wog-options.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },
