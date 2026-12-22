@@ -189,4 +189,23 @@ Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la 
 - Scène de combat et siège : sources `src/browser`, mêmes adresses servies.
 - Armées, artefacts et transitions : sources `src/browser`, mêmes adresses servies.
 - Puissance des créatures et conseils d’échange : sources `src/browser`, mêmes adresses servies.
-- `typescript-lot-a.yml` répète les contrôles du lot sur sa seule branche. À retirer à l’intégration.
+
+## Lot TypeScript B, 22 décembre
+
+`game-text`, `runtime-manifest` et `menu-launch` sont émis depuis `src/browser/`. `evidence/ts-b/compare.mjs` compare l’ancien et le nouveau module.
+
+`cheat-codes`, `high-score-presentation`, `scenario-title` et `scenario-details` suivent, à résultats égaux.
+
+`setup-choice-icons`, `town-action-icons`, `town-building-sizes` et `town/eighth/building-art` suivent, à résultats égaux.
+
+`town-building-layout` est émis depuis sa source typée. Quatre fichiers de données gardent leur `.mjs` et reçoivent un type.
+
+`town-building-summary`, `faction-art`, `ui/contracts` et `ui/radar-chart` sont liés à une preuve native. Leurs nouvelles empreintes sont enregistrées sur équivalence ; le scénario natif n’a pas été rejoué.
+
+Preuves, limites et points à relire : [fiche du lot B](TS-b-modules-2026-12-22.md). Marche à suivre commune : [guide de conversion](../guide-conversion-module.md). Le second passage complet de Vitest a eu deux arrêts à la limite de temps, expliqués dans la fiche.
+
+Après relecture indépendante : type élargi pour un scénario sans nom, installation et `build:ui` ajoutés au guide, guide rejoué dans un clone neuf. Aucun module servi ne change.
+
+## Lots TypeScript A et B réunis, 22 décembre
+
+Branche `quality/agent-ts-ab-20261222`, non publiée. `typescript-lots.yml` remplace le workflow du lot A et sert à toutes les branches `quality/agent-ts-*`.

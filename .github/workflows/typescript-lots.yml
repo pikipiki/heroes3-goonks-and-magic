@@ -1,0 +1,49 @@
+name: Check the TypeScript lots
+on:
+  push:
+    branches: ['quality/agent-ts-*']
+permissions:
+  contents: read
+concurrency:
+  group: typescript-lots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REFERENCE: 1a642c8d46807113de499db120595a54e6231d8d
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Check strict types and the emitted modules
+        run: pnpm --dir tests/quality run check:types
+      - run: pnpm run build:ui
+      - name: Compare the modules with the published version
+        run: |
+          git fetch --depth=1 origin "$REFERENCE"
+          node docs/typescript-migration/lots/TS-a-equivalence.mjs "$REFERENCE" 10000
+          node docs/typescript-migration/evidence/ts-b/compare.mjs "$REFERENCE" .
+      - name: Run every quality test and require full coverage of the converted modules
+        run: |
+          mapfile -t modules < <(node --input-type=module -e "import {browserModules} from './tests/quality/browser-modules.mjs';for(const target of Object.values(browserModules))console.log('--coverage.include='+target)")
+          test "${#modules[@]}" -gt 0
+          tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --testTimeout=60000 --coverage "${modules[@]}"
+      - name: Run the Node tests of the converted modules
+        run: node --test tests/battle-*.test.mjs tests/spell-*.test.mjs tests/mobile-*.test.mjs tests/native-*.test.mjs tests/army-transfer.test.mjs tests/creature-*.test.mjs tests/hero-transition.test.mjs tests/cheat-codes.test.mjs tests/high-score-presentation.test.mjs tests/menu-launch.test.mjs tests/runtime-manifest.test.mjs tests/scenario-title.test.mjs tests/town-building-*.test.mjs
+      - run: node work/browser-tests/node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - name: Play the combat journeys and open the screens in Chromium and WebKit
+        run: |
+          set -euo pipefail
+          (cd work/browser-tests && PORT=8776 node server.mjs) &
+          node work/browser-tests/combat-view-regression-e2e.mjs
+          node work/browser-tests/battle-director-e2e.mjs
+          UI_LANGUAGE=fr UI_STABLE_MENU_CAPTURE=1 UI_REPORT_PREFIX="$RUNNER_TEMP/lots-fr" UI_CASES=battle,battle-inspection-ready,spellbook-combat,exchange,recruit,hero-army,creature,builder,hall,town-construction-list node work/browser-tests/material-screen-matrix-e2e.mjs

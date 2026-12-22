@@ -6,7 +6,6 @@ import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
-  'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
   'src/browser/army-transfer.mts': 'web/army-transfer.mjs',
   'src/browser/artifact-swap-return.mts': 'web/artifact-swap-return.mjs',
   'src/browser/battle-action.mts': 'web/battle-action.mjs',
@@ -15,6 +14,7 @@ export const browserModules = {
   'src/browser/battle-scene.mts': 'web/battle-scene.mjs',
   'src/browser/battle-siege-gate.mts': 'web/battle-siege-gate.mjs',
   'src/browser/battle-siege.mts': 'web/battle-siege.mjs',
+  'src/browser/cheat-codes.mts': 'web/cheat-codes.mjs',
   'src/browser/creature-combat-traits.mts': 'web/creature-combat-traits.mjs',
   'src/browser/creature-exchange-advisor.mts':
     'web/creature-exchange-advisor.mjs',
@@ -25,11 +25,28 @@ export const browserModules = {
   'src/browser/creature-stack-damage.mts': 'web/creature-stack-damage.mjs',
   'src/browser/creature-team-compatibility.mts':
     'web/creature-team-compatibility.mjs',
+  'src/browser/faction-art.mts': 'web/faction-art.mjs',
+  'src/browser/game-text.mts': 'web/game-text.mjs',
   'src/browser/hero-transition.mts': 'web/hero-transition.mjs',
+  'src/browser/high-score-presentation.mts': 'web/high-score-presentation.mjs',
+  'src/browser/menu-launch.mts': 'web/menu-launch.mjs',
   'src/browser/mobile-layout.mts': 'web/mobile-layout.mjs',
+  'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
+  'src/browser/runtime-manifest.mts': 'web/runtime-manifest.mjs',
+  'src/browser/scenario-details.mts': 'web/scenario-details.mjs',
+  'src/browser/scenario-title.mts': 'web/scenario-title.mjs',
+  'src/browser/setup-choice-icons.mts': 'web/setup-choice-icons.mjs',
   'src/browser/spell-schools.mts': 'web/spell-schools.mjs',
   'src/browser/spell-scroll.mts': 'web/spell-scroll.mjs',
   'src/browser/spell-targeting.mts': 'web/spell-targeting.mjs',
+  'src/browser/town-action-icons.mts': 'web/town-action-icons.mjs',
+  'src/browser/town-building-layout.mts': 'web/town-building-layout.mjs',
+  'src/browser/town-building-sizes.mts': 'web/town-building-sizes.mjs',
+  'src/browser/town-building-summary.mts': 'web/town-building-summary.mjs',
+  'src/browser/town/eighth/building-art.mts':
+    'web/town/eighth/building-art.mjs',
+  'src/browser/ui/contracts.mts': 'web/ui/contracts.mjs',
+  'src/browser/ui/radar-chart.mts': 'web/ui/radar-chart.mjs',
 }
 
 export async function emitBrowserModule(source) {

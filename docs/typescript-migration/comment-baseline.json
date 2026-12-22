@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "e64f4833405777d47eb3f997438a6a6c16a3ee61",
+  "sourceCommit": "726811b09e3144ccee82f53aa93dacf5d701c4ff",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2228,
-    "comments": 1407,
-    "commentLines": 1622,
-    "fullCommentOnlyLines": 1596,
+    "files": 2254,
+    "comments": 1388,
+    "commentLines": 1603,
+    "fullCommentOnlyLines": 1577,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1596
+    "narrativeCandidateLines": 1577
   },
   "areas": {
     "docs": {
-      "files": 8,
+      "files": 13,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 40,
+      "files": 61,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 182,
-      "comments": 336,
-      "fullCommentOnlyLines": 341,
-      "narrativeCandidateLines": 341
+      "comments": 317,
+      "fullCommentOnlyLines": 322,
+      "narrativeCandidateLines": 322
     },
     "work/browser-tests": {
       "files": 848,
@@ -1337,9 +1337,6 @@
     "web/castle-hd-portraits-data.mjs": {
       "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
     },
-    "web/cheat-codes.mjs": {
-      "8e38c7b351bc0ae7d7d761947bedde2e41cf1079f55670922f40ba40b249483a": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1417,9 +1414,6 @@
       "8604e7da4b3bd2270b14d033e47f60b119373ba3197c910458b08b5f632a6a3e": 1,
       "6a2f8def7511e962879d8c6150852be9bada0789cc76dfdcdd4de064f8ba6afc": 1,
       "3f978cb500b3a37cba171a3beff80e2317c6b475ec8e6f4034fd2705696ab690": 1
-    },
-    "web/game-text.mjs": {
-      "ffaa26134fabe60c485b8ecf21728d5f08caaf2f086f007c954317225c17df1c": 1
     },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
@@ -1593,9 +1587,6 @@
       "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
       "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
     },
-    "web/runtime-manifest.mjs": {
-      "d003984565f08dd8611769c78715203d017082a3b09c8459609223bf7a2f5fe4": 1
-    },
     "web/runtime-scheduling.mjs": {
       "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,
       "9dff3014ae4a2d4bc3ac488c66de50b7d7828e0009e0b7059867579367a6c818": 1,
@@ -1610,19 +1601,11 @@
       "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
       "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
     },
-    "web/scenario-title.mjs": {
-      "b5485338f8246977afb865d7a0b2474957566b7e8f1090ecdf48c2eaa5867c51": 1,
-      "4758119fe35a020a7d67e5c93f0edded2df78ba00c244f5a9184a1b1131f77b6": 1
-    },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,
       "2a9f65453a6f98a5c9e317a68c57ffde8d0ca088ab7d0e86160b8023d3e97f04": 1,
       "46fbba31bc8cc52dc523913347e06048917fa7bc325b8a2138ba2fcfc1270e35": 1,
       "9275edd3b0ae753247dd107bd7ee1392efb117d00567e49a619811463474728d": 1
-    },
-    "web/setup-choice-icons.mjs": {
-      "7de7c7616a1c4850e17b95a3bfabefbfe435b7b72e4bb07ee3be019c50edf6dd": 1,
-      "6a81d255a4006c1d11322cebb18314f84564c2b4607f7b851538449cb2a5e88a": 1
     },
     "web/spell-icons-data.mjs": {
       "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
@@ -1661,28 +1644,12 @@
       "0a824e3c37d5ff298cf0a8599cf9e2d7091b1341a696b9f92e99b23770d49777": 1,
       "e260dc4f8759122b2e6f77e948a32b07f66897f336eceadcc495b2525bb35460": 1
     },
-    "web/town-action-icons.mjs": {
-      "fb584f5e02cf193f1ed8c7b316fc83c78f0e03dcae7a870469651da5162d5238": 1,
-      "187b9708fd82125fb2e9c73a7375a9747f37c8dfe3644ea6e24e7e8a6e5cd3ca": 1
-    },
     "web/town-building-crops.mjs": {
       "eb2f9963ce95383709c4975f8a6cecc46d795a9c88bcd683bc2ff4a769daad54": 1
-    },
-    "web/town-building-layout.mjs": {
-      "69d77a39af114a34ac1a1446a48bb09612b9244716fbf0c0382c8236da935def": 1,
-      "5fa73393b8e72c6e851412b378e41c157081d7170126f1fdeb83c17af79c0968": 1,
-      "134118b22111383858a6accde5c1546f06ba4406238bca15b92c1c45e74c78e4": 1,
-      "abea25e56b2c12f469f81c590f0773a90436bfdac612113dd149ea60acc06a85": 1
     },
     "web/town-building-names.mjs": {
       "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,
       "f5b17f2d5627e2967e7c24c3bf9beaff07d23a6e6c2b1c764684e90d8cdf9b5b": 1
-    },
-    "web/town-building-sizes.mjs": {
-      "577fdea47c2b77d1fe34d4dc5c3fca4e21aeec3d8f5625cc70f05bb70f4d27fd": 1
-    },
-    "web/town-building-summary.mjs": {
-      "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1
     },
     "web/town-portrait.mjs": {
       "87ed2746474c58342a7e50a721c2c87057215a408a74e9d1c6ee3e04ee4e2a83": 1,
@@ -1694,9 +1661,6 @@
     },
     "web/town-services.mjs": {
       "318ad68366b3e416b956d159a8dcb1f5f139b8f5a58b351b9e013aadfed8ea9c": 1
-    },
-    "web/town/eighth/building-art.mjs": {
-      "3a59a144ff6b748c6933b73e9d09d995b3017e751e4a109da201b8fc5919421d": 1
     },
     "web/troop-deployment.mjs": {
       "af4714b51e5837a51c4ef92f1aa97855bacca50f49b71bad74f08d716fbeda04": 1
@@ -1731,11 +1695,6 @@
       "002663c44017bea3edcd59d22a93830ac01a7d8bb0f78f82bfb53d332a126dac": 1,
       "d8a023b1d0862e0cd97e3cc069d7e0e5543f2bc38da898e9f8ee69c1a5fa832e": 1,
       "3e4cfd20c807f89230b80ff4dd0d4fc64780e7fb67c9031dab1f70f796719b35": 1
-    },
-    "web/ui/contracts.mjs": {
-      "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
-      "2879cb17a5a64c5e73c7a86005d693fb905407c9e30d2e8743813142531c70b7": 1,
-      "2dc473242e7ff917bcb1dd447f2b4197f3bebab4c4833b6d90b3ce1463f2ed73": 1
     },
     "web/ui/controls.mjs": {
       "4cb8bc65005a89fc9e5ab560228d24bbf9ee1c5dccbe9cd28d54caf5306edb73": 1,

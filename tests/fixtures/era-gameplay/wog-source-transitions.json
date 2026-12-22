@@ -998,8 +998,9 @@
     ]
   },
   "web/faction-art.mjs": {
-    "current": "1cf068bd2980c47c8feff1908ce71acc1f0afe009ea9bee66452683ecb075aee",
+    "current": "89f29a061752a6ad62b63d7441ae1c3cb10b9a967aad30ed53c0cb599d053227",
     "previous": [
+      "1cf068bd2980c47c8feff1908ce71acc1f0afe009ea9bee66452683ecb075aee",
       "49f8ca154bd3f643abde61654a86021750aa9d2e63e33d2dbb1bb20aec434bb2"
     ]
   },
@@ -1197,6 +1198,24 @@
     "current": "4a051376320a6abb6daf19b57e570f0d69c6b3f2fcadb956e376b00f43aa837e",
     "previous": [
       "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf"
+    ]
+  },
+  "web/town-building-summary.mjs": {
+    "current": "fc375149c9b53d9b356bfc4b82f26a2175fe228cd971ecedeb80e34c00b08920",
+    "previous": [
+      "18e7f3a8de1cc29c7f23c4e4b9da0adbb6c58f065cb8f891f7626d5739138e2e"
+    ]
+  },
+  "web/ui/contracts.mjs": {
+    "current": "eeccc11c09b9940b1f5aaa849f72bc7601da447edc0f7498994d1286fb0e8299",
+    "previous": [
+      "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
+    ]
+  },
+  "web/ui/radar-chart.mjs": {
+    "current": "05fe8c000aa7b87941fe67edb4977e71ee529790c88bccb57a14717d7ce14577",
+    "previous": [
+      "6eb2e0fe30730aede9fd3f4e0335b4bf97b7bc80c385381ff52cb0bbf3ecf9b9"
     ]
   }
 }

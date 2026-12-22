@@ -4509,11 +4509,6 @@
       "count": 1
     }
   },
-  "web/faction-art.mjs": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "web/game-menu.mjs": {
     "id-length": {
       "count": 7
@@ -4570,11 +4565,6 @@
   "web/hero-movement.mjs": {
     "id-length": {
       "count": 3
-    }
-  },
-  "web/high-score-presentation.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "web/hosted-castles.mjs": {
@@ -4821,11 +4811,6 @@
       "count": 2
     }
   },
-  "web/scenario-details.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/scenario-filters.mjs": {
     "max-lines-per-function": {
       "count": 1
@@ -4839,11 +4824,6 @@
   "web/session-recovery.mjs": {
     "id-length": {
       "count": 9
-    }
-  },
-  "web/setup-choice-icons.mjs": {
-    "id-length": {
-      "count": 3
     }
   },
   "web/spell-icons.mjs": {
@@ -4872,11 +4852,6 @@
   "web/touch-geometry.mjs": {
     "id-length": {
       "count": 5
-    }
-  },
-  "web/town-building-layout.mjs": {
-    "id-length": {
-      "count": 16
     }
   },
   "web/town-building-menu.mjs": {
