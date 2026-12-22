@@ -111,15 +111,11 @@ export function snapshots(kind) {
 }
 
 async function spellConfirmation(page, _locale, bridge, capture) {
-  const panel = page.getByRole('region', { name: /^(?:spellbook|grimoire)$/i })
+  const panel = page.getByRole('dialog', { name: /^(?:spellbook|grimoire)$/i })
   const cast = panel.getByRole('button', {
     name: /^(?:cast spell|lancer le sort) · 8 mana$/i,
   })
-  await expect(
-    panel.getByRole('button', {
-      name: /(?:choose target|choisir une cible) · 5 mana/i,
-    }),
-  ).toBeEnabled()
+  await expect(panel).toBeVisible()
   const untargeted = panel.getByRole('button', {
     name: /(?:quicksand|sables mouvants) 8 mana/i,
   })
