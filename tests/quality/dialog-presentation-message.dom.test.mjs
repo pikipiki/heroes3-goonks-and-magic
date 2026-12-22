@@ -8,7 +8,6 @@ import {
   mountDialog,
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
 
 const mocks = vi.hoisted(() => ({
   progressionUpdate: vi.fn(() => false),
@@ -148,8 +147,7 @@ it('labels campaign, shipyard and high score actions in French', () => {
   view.dialog.update(
     messageState({ title: 'Quest' }, { dialogKind: 'source-campaign' }),
   )
-  localeSession.language = 'fr'
-  signalWindow('goonk-language')
+  setLanguage('fr')
   expect(button(view, '✓ Continuer')).toBeTruthy()
   view.dialog.update(
     messageState(

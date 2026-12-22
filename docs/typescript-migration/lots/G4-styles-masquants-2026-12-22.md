@@ -229,4 +229,4 @@ L’inventaire de cette réunion avait gardé des marques de conflit. Il est ref
 
 ## Tests DOM écrits comme un joueur, 22 décembre
 
-Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).

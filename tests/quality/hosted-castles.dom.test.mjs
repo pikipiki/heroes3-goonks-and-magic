@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedCastles } from '../../web/hosted-castles.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 
 class QuietImage {
   static count = 0
@@ -24,7 +24,7 @@ beforeEach(() => {
   }
   HTMLDialogElement.prototype.close = function close() {
     this.open = false
-    signalElement(this, 'close')
+    announceDialogClosed(this)
   }
 })
 afterEach(() => {
@@ -197,6 +197,6 @@ it('uses French labels and colours', () => {
   expect(fixedSeat.closest('button')).toBeNull()
   view.castles.activate(view.castleButton())
   const focus = vi.spyOn(view.castleButton(), 'focus')
-  signalElement(view.picker, 'close')
+  announceDialogClosed(view.picker)
   expect(focus).toHaveBeenCalledWith({ preventScroll: true })
 })

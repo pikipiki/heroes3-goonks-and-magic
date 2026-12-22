@@ -1,4 +1,4 @@
-import { screen, within } from 'storybook/test'
+import { screen, within, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   createSessionRecovery,
@@ -9,8 +9,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import {
   changePageVisibility,
   requestDialogCancel,
-  signalElement,
-  signalKey,
+  signalWindow,
 } from './browser-signal-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import {
@@ -82,7 +81,7 @@ it('shows progress, closes when done and cleans its timer', () => {
   expect(wake).toHaveBeenCalledOnce()
   tick()
   expect(recovery.tick).toHaveBeenCalledOnce()
-  signalElement(win, 'pageshow')
+  signalWindow('pageshow', win)
   changePageVisibility(true)
   expect(wake).toHaveBeenCalledTimes(2)
   emitState(win, { mode: 'map', day: 1 })
@@ -98,7 +97,7 @@ it('shows progress, closes when done and cleans its timer', () => {
   expect(listener).toHaveBeenCalledTimes(2)
   expect(command).toHaveBeenCalledTimes(stoppedCalls)
   changePageVisibility(false)
-  signalElement(win, 'pageshow')
+  signalWindow('pageshow', win)
   expect(wake).not.toHaveBeenCalled()
   delete document.hidden
 })
@@ -244,7 +243,10 @@ it('ignores invalid custom games and returns failures to the menu', async () => 
   const closed = allRecoveries().at(-1)
   const escapes = vi.fn()
   document.addEventListener('keydown', escapes)
-  signalKey(closed, 'Escape')
+  closed.tabIndex = -1
+  closed.focus()
+  expect(document.activeElement).toBe(closed)
+  await userEvent.keyboard('{Escape}')
   document.removeEventListener('keydown', escapes)
   expect(escapes).toHaveBeenCalledOnce()
   const failing = fakeWindow('https://game.test/', {

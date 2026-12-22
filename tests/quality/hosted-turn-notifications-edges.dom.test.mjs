@@ -245,6 +245,11 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
   })
   await flushAsync(100)
 
+  controller.activate(buttonByText(container, 'Copy my personal code'))
+  expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith(
+    shortCode,
+  )
+
   const removeBtn = buttonByText(container, 'Delete game from server')
   expect(removeBtn.disabled).toBe(false)
   controller.activate(removeBtn)

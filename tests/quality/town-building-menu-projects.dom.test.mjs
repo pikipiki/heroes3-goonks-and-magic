@@ -7,8 +7,7 @@ import {
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
-import { materialField } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, materialField } from './mobile-user-fixtures.mjs'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 beforeEach(() => {
@@ -164,7 +163,7 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
   expect(view.lockedGroupOpen()).toBe(true)
 
   const panel = view.body.firstElementChild
-  signalChange(panel)
+  await editUnrelatedField(view.player.user, panel)
   const category = await materialField(/^Catégorie de bâtiment/u)
   category.focus()
   await view.player.user.keyboard('{Enter}')

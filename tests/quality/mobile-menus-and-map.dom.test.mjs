@@ -6,7 +6,7 @@ import {
   setMapTwoClicks,
 } from '../../web/map-click-preferences.mjs'
 import { sampleMapState, sendState } from './mobile-fixtures.mjs'
-import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
+import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mjs'
 import {
   controlPointerCapture,
   touchGestures,
@@ -231,7 +231,7 @@ it('handles map actions, sheets, pointers, overview and wake lifecycle', async (
   await act('Fin tour')
   expect(command).toHaveBeenCalledWith(3, 0, 0, 0, 0, 0)
 
-  signalElement(root, 'goonk-open-army')
+  requestArmySheet(root)
   expect(root.dataset.sheet).toBe('army')
   await player.press('Fermer')
 

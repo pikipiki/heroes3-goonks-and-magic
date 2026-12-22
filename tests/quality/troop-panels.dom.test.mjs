@@ -3,8 +3,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { createTroopEquipment } from '../../web/troop-equipment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -195,7 +194,7 @@ it('handles troop equipment slot changes, invalid confirms, hero changes and mis
   equipment.update(baseState)
   await user.selectOptions(troopField(), '0')
   expect(screen.getByRole('heading', { name: 'Archer & <1>' })).toBeTruthy()
-  signalChange(panel)
+  await editUnrelatedField(user, panel)
   await user.click(screen.getByRole('heading', { name: 'Troop equipment' }))
 
   const confirmBtn = confirmButton()

@@ -2,12 +2,8 @@ import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createMarketplace } from '../../web/marketplace.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import {
-  signalChange,
-  signalInput,
-  signalWindow,
-} from './browser-signal-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 class QuietImage {
@@ -211,7 +207,7 @@ it('validates typed lot counts and keeps a focused field untouched', async () =>
 
 it('switches to the classic screen, closes and follows the language', async () => {
   const view = mountMarket()
-  signalWindow('goonk-language')
+  setLanguage(localeSession.language)
   view.market.update(marketState())
   await view.pick('give', 'Wood')
   await view.pick('receive', 'Gold')
@@ -224,9 +220,11 @@ it('switches to the classic screen, closes and follows the language', async () =
   expect(view.refresh).toHaveBeenCalledOnce()
   staleTrade.click()
   staleClose.click()
-  staleAmount.value = '3'
-  signalInput(staleAmount)
-  signalChange(staleAmount)
+  document.body.append(staleAmount)
+  await view.user.clear(staleAmount)
+  await view.user.type(staleAmount, '3')
+  await view.user.tab()
+  staleAmount.remove()
   expect(view.command).not.toHaveBeenCalled()
   view.market.showMobile()
   expect(marketPage()).toBe(view.panel)
@@ -234,8 +232,7 @@ it('switches to the classic screen, closes and follows the language', async () =
   expect(amount().value).toBe('1')
   await view.press('close')
   expect(view.command).toHaveBeenCalledWith(74)
-  localeSession.language = 'fr'
-  signalWindow('goonk-language')
+  setLanguage('fr')
   const heading = screen.getByRole('heading', { name: 'Marché' })
   expect(resource('give', 'Bois').textContent).toMatch(/Bois/u)
   await view.user.click(heading)

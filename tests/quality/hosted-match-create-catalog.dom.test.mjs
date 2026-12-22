@@ -2,7 +2,8 @@ import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import { flushAsync } from './hosted-turn-notifications-fixtures.mjs'
 import { chooseOption, playerControls } from './mobile-user-fixtures.mjs'
 
 class QuietImage {
@@ -75,7 +76,7 @@ beforeEach(() => {
   }
   HTMLDialogElement.prototype.close = function close() {
     this.open = false
-    signalElement(this, 'close')
+    announceDialogClosed(this)
   }
 })
 
@@ -87,12 +88,6 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-async function flushAsync(milliseconds = 50) {
-  await vi.advanceTimersByTimeAsync(milliseconds)
-  await Promise.resolve()
-  await Promise.resolve()
-}
-
 const mapButton = () =>
   screen.getByRole('button', {
     name: /(?:Browse maps|Parcourir les cartes) ›$/u,
@@ -103,6 +98,10 @@ const playersField = () =>
   screen.getByRole('combobox', {
     name: /^(?:Total players|Nombre total de joueurs)/u,
   })
+const mapsNotice = () =>
+  screen.queryByText(
+    /^(?:Loading more maps…|Some maps could not be loaded\.)$/u,
+  )
 const mapPicker = () =>
   screen.queryByRole('dialog', {
     name: /^(?:Adventure maps|Cartes d’aventure)$/u,
@@ -323,9 +322,9 @@ it('handles 503 server wake wait and picker closing before background catalogues
   resolveSlow(jsonResponse({ scenarios: sampleScenarios(3) }))
   await flushAsync(1000)
   expect(picker.open).toBe(false)
-  expect(screen.queryByText('Loading more maps…')).toBeNull()
+  expect(mapsNotice()).toBeNull()
 
   view.activate(mapButton())
   await flushAsync()
-  expect(screen.queryByText('Loading more maps…')).toBeNull()
+  expect(mapsNotice()).toBeNull()
 })

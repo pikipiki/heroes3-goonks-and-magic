@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 
 class QuietImage {
   decode() {
@@ -48,7 +48,7 @@ beforeEach(() => {
   }
   HTMLDialogElement.prototype.close = function close() {
     this.open = false
-    signalElement(this, 'close')
+    announceDialogClosed(this)
   }
 })
 

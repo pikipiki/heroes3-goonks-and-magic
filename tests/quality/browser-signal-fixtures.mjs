@@ -1,17 +1,14 @@
-export function signalWindow(name) {
-  window.dispatchEvent(new Event(name))
-}
+const windowSignals = new Set([
+  'blur',
+  'focus',
+  'orientationchange',
+  'pageshow',
+  'resize',
+])
 
-export function signalElement(element, name) {
-  element.dispatchEvent(new Event(name))
-}
-
-export function signalChange(element) {
-  element.dispatchEvent(new Event('change', { bubbles: true }))
-}
-
-export function signalInput(element) {
-  element.dispatchEvent(new Event('input', { bubbles: true }))
+export function signalWindow(name, target = window) {
+  if (!windowSignals.has(name)) throw new Error(`Unknown signal: ${name}`)
+  target.dispatchEvent(new Event(name))
 }
 
 export function changeStorageElsewhere(key) {
@@ -32,24 +29,18 @@ export function interruptPointer(surface, pointerId) {
   )
 }
 
-export function liftFinger(surface, position) {
-  surface.dispatchEvent(
-    new PointerEvent('pointerup', { bubbles: true, ...position }),
-  )
-}
-
 export function failImage(image) {
   image.dispatchEvent(new Event('error'))
 }
 
-export function signalQueuedClick(control) {
-  control.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+export function announceDialogClosed(dialog) {
+  dialog.dispatchEvent(new Event('close'))
 }
 
 export function requestDialogCancel(dialog) {
   return dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
 }
 
-export function signalKey(element, key) {
-  element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+export function requestArmySheet(root) {
+  root.dispatchEvent(new Event('goonk-open-army'))
 }

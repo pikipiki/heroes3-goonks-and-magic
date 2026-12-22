@@ -19,8 +19,11 @@ import {
 import { createThievesGuildView } from '../../web/thieves-guild-view.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
-import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
+import {
+  chooseOption,
+  editUnrelatedField,
+  materialField,
+} from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -270,7 +273,7 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
   await chooseOption(await inspected(), 'Rouge')
   await openView('Radar')
   expect((await compared()).textContent).toBe('Sans comparaison')
-  signalChange(panel)
+  await editUnrelatedField(userEvent, panel)
 
   panel.dataset.kind = 'other'
   await openView('Tableau')

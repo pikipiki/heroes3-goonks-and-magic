@@ -3,8 +3,7 @@ import { screen, within } from 'storybook/test'
 import { createTroopDeployment } from '../../web/troop-deployment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange, signalInput } from './browser-signal-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -76,8 +75,10 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
   const countInput = await writeCount(player.user, '99')
   expect(countInput.value).toBe('99')
   expect(document.activeElement).toBe(countInput)
-  signalChange(countInput)
-  expect(countInput.value).toBe('3')
+  countInput.addEventListener('change', () => countInput.focus(), {
+    capture: true,
+    once: true,
+  })
   await player.user.tab()
   expect(countInput.value).toBe('3')
 
@@ -92,8 +93,8 @@ it('manages troop deployment selection, quantity inputs, confirm, timeout and cl
   await player.press('Laisser la troupe ici')
   expect(commands).toEqual([[110, 10, 0, 4, 0, 1]])
 
-  signalInput(countInput)
-  signalChange(screen.getByRole('combobox', { name: 'Troupe' }))
+  await player.user.type(countInput, '1')
+  await player.user.tab()
   await player.press('← Retour au héros')
   expect(page()).toBe(panel)
   deployment.update(sampleDeployState({ revision: 1 }))
@@ -138,7 +139,7 @@ it('handles troop deployment edge cases, invalid confirms and hero switching', a
   confirmBtn.disabled = false
   await player.user.click(confirmBtn)
   await player.user.click(screen.getByRole('heading', { name: 'Leave troops' }))
-  signalInput(panel)
+  await editUnrelatedField(player.user, panel)
   expect(commands).toEqual([])
 
   await player.pressKey(player.button('← Back to hero'))

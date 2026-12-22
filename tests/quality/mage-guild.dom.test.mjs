@@ -1,14 +1,12 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import {
-  failImage,
-  signalChange,
-  signalWindow,
-} from './browser-signal-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mjs'
 import {
   chooseOption,
+  editUnrelatedField,
   materialField,
   readOptions,
 } from './mobile-user-fixtures.mjs'
@@ -103,7 +101,7 @@ it('shows the spells of each guild level and inspects them', async () => {
   expect(screen.getByText('No spells at this level.')).toBeTruthy()
   await chooseLevel('Level 3')
   expect(selectedSpell()).toBe('Fireball')
-  signalChange(screen.getByRole('heading', { level: 2 }))
+  await editUnrelatedField(userEvent, view.root)
   expect(selectedSpell()).toBe('Fireball')
   view.guild.update(guildState({ levels: 2, built: 1 }))
   expect(selectedSpell()).toBe('Magic <Arrow>')
@@ -163,8 +161,7 @@ it('researches, opens all spells and explains unavailable levels in French', asy
   )
   await press('Tous les sorts')
   expect(view.pointer).toHaveBeenCalledWith({ x: 9, y: 9 }, 1)
-  localeSession.language = 'en'
-  signalWindow('goonk-language')
+  setLanguage('en')
   expect(button('All spells')).toBeTruthy()
   view.guild.update(
     guildState({
@@ -199,7 +196,7 @@ it('researches, opens all spells and explains unavailable levels in French', asy
 
 it('switches to the classic native view and back', async () => {
   const view = mountGuild()
-  signalWindow('goonk-language')
+  setLanguage(localeSession.language)
   view.guild.update(guildState())
   await press('Classic view')
   expect(view.guild.active).toBe(false)

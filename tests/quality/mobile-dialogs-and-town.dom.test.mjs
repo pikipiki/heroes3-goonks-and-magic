@@ -1,11 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
-import {
-  failImage,
-  signalElement,
-  signalQueuedClick,
-} from './browser-signal-fixtures.mjs'
+import { failImage, requestArmySheet } from './browser-signal-fixtures.mjs'
 import {
   closeGame,
   finishTransition,
@@ -84,7 +80,9 @@ it('handles lobby map switches, autosave deletion prompts, and launch retry stat
   await player.user.click(deleteBtn)
   expect(deleteBtn.disabled).toBe(true)
   await player.user.click(deleteBtn)
-  signalQueuedClick(deleteBtn)
+  deleteBtn.disabled = false
+  await player.user.click(deleteBtn)
+  deleteBtn.disabled = true
   expect(screen.getAllByRole('dialog')).toHaveLength(1)
   await clickDialogButton('Annuler')
   expect(deleteBtn.disabled).toBe(false)
@@ -152,7 +150,7 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(91, 9, 0, 0, 0, 0)
   await player.press('Recentrer sur le château')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(56, 0, 0, 0, 0, 0)
-  signalElement(root, 'goonk-open-army')
+  requestArmySheet(root)
   expect(root.dataset.sheet).toBe('army')
   await player.press('Recentrer sur le héros')
   expect(root.dataset.sheet).toBeUndefined()
@@ -166,7 +164,7 @@ it('handles map worldView, hero shortcuts, weekly recruits, and army sheet callb
   await player.press('Fermer')
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(88, 0, 0, 0, 0, 0)
 
-  signalElement(root, 'goonk-open-army')
+  requestArmySheet(root)
   const brokenImg = document.createElement('img')
   brokenImg.dataset.nativePortrait = '2'
   brokenImg.alt = 'Archer'

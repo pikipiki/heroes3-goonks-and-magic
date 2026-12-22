@@ -7,8 +7,7 @@ import {
 import { localeSession } from '../../web/locale-state.mjs'
 import { setLanguage } from '../../web/i18n.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange, signalWindow } from './browser-signal-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -176,7 +175,7 @@ it('removes the previous dialog and its handlers across independently keyed quer
   const commands = []
   const { progression, player } = mountChoices((...args) => commands.push(args))
   progression.update(sampleProgressionState)
-  signalWindow('goonk-language')
+  setLanguage(localeSession.language)
   const panel = page()
   localeSession.language = 'en'
   progression.update({
@@ -221,16 +220,18 @@ it('removes the previous dialog and its handlers across independently keyed quer
   expect(page()).not.toBe(panel)
 })
 
-it('handles invalid family selection and focused select in progression choices', () => {
+it('handles invalid family selection and focused select in progression choices', async () => {
   const commands = []
-  const { progression } = mountChoices((...args) => commands.push(args))
+  const { progression, player } = mountChoices((...args) => commands.push(args))
   progression.update(sampleProgressionState)
   const famSel = familyField()
   famSel.focus()
   progression.update(sampleProgressionState)
-  famSel.value = ''
-  signalChange(famSel)
-  signalChange(page())
+  const withdrawn = new Option('Aucune', '')
+  famSel.append(withdrawn)
+  await player.user.selectOptions(famSel, withdrawn)
+  expect(famSel.value).toBe('')
+  await editUnrelatedField(player.user, page())
   expect(commands).toEqual([])
 })
 

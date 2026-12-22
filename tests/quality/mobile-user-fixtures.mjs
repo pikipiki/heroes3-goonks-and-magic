@@ -1,6 +1,6 @@
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { interruptPointer, liftFinger } from './browser-signal-fixtures.mjs'
+import { interruptPointer } from './browser-signal-fixtures.mjs'
 
 export function gameShell() {
   return screen.getByRole('region', { name: 'Heroes Goonk tactile' })
@@ -109,6 +109,14 @@ export async function chooseOption(combobox, name) {
   await optionsClosed()
 }
 
+export async function editUnrelatedField(user, area) {
+  const field = document.createElement('input')
+  area.append(field)
+  await user.type(field, '1')
+  await user.tab()
+  field.remove()
+}
+
 export function controlPointerCapture(surface, captured) {
   surface.setPointerCapture = vi.fn()
   surface.hasPointerCapture = vi.fn(() => captured)
@@ -124,7 +132,10 @@ export function touchGestures(user, target) {
   const press = async (clientX, clientY, finger = 'TouchA') => {
     target.addEventListener(
       'pointerdown',
-      (event) => (pointers[finger] = event.pointerId),
+      (event) => {
+        pointers[finger] = event.pointerId
+        if (finger !== 'TouchA') event.preventDefault = vi.fn()
+      },
       { once: true, capture: true },
     )
     await user.pointer({ keys: `[${finger}>]`, ...place(clientX, clientY) })
@@ -141,14 +152,8 @@ export function touchGestures(user, target) {
       user.pointer({ pointerName: finger, ...place(clientX, clientY) }),
     release: (clientX, clientY) =>
       user.pointer({ keys: '[/TouchA]', ...place(clientX, clientY) }),
-    async liftSecondFinger(clientX, clientY) {
-      await user.pointer({ keys: '[/TouchB]', ...place(clientX, clientY) })
-      liftFinger(target, {
-        clientX,
-        clientY,
-        pointerId: pointers.TouchB,
-      })
-    },
+    liftSecondFinger: (clientX, clientY) =>
+      user.pointer({ keys: '[/TouchB]', ...place(clientX, clientY) }),
     cancel: () => interruptPointer(target, pointers.TouchA),
   }
 }

@@ -2,11 +2,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { screen, userEvent, within } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
 import {
   mountDialog,
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mjs'
+import { editUnrelatedField } from './mobile-user-fixtures.mjs'
 
 const mocks = vi.hoisted(() => ({
   tree: vi.fn((tree, choices, options) => {
@@ -96,11 +96,13 @@ const description = (view) => {
     (_text, element) => element.id === 'dialog-choice-description',
   ).textContent
 }
-const select = (view) => within(view.panel).getByRole('combobox')
-const choose = (view, value) => {
-  select(view).value = String(value)
-  signalChange(select(view))
-}
+const select = (view) =>
+  within(view.panel).getByLabelText(
+    /^(?:Commander skill|Compétence du commandant)/u,
+    { selector: 'select' },
+  )
+const choose = (view, value) =>
+  userEvent.selectOptions(select(view), String(value))
 
 it('shows the commander summary, inspects skills and selects a skill by pointer', async () => {
   const view = mount()
@@ -113,16 +115,17 @@ it('shows the commander summary, inspects skills and selects a skill by pointer'
   expect(description(view)).toBe('More attack')
   expect(button(view, '← Back')).toBeTruthy()
   expect(button(view, /^(?:Close|← No|Cancel)/u)).toBeNull()
-  choose(view, 2)
-  choose(view, 0)
+  await choose(view, 2)
+  await choose(view, 0)
   await Promise.resolve()
   expect(description(view)).toBe('More attack')
-  choose(view, 1)
+  await choose(view, 1)
   expect(view.pointer).toHaveBeenCalledWith({ x: 26, y: 26 }, 1)
-  choose(view, 9)
-  signalChange(area.getByRole('heading', { level: 2 }))
+  select(view).append(new Option('Withdrawn skill', '9'))
+  await choose(view, 9)
+  await editUnrelatedField(userEvent, view.panel)
   await Promise.resolve()
-  await press(view, '← Back')
+  await press(view, 'Close')
   expect(view.command).toHaveBeenLastCalledWith(43)
   await press(view, 'Classic view')
   expect(view.dialog.classic).toBe(true)
@@ -212,9 +215,9 @@ it('covers default refresh, stale choices, French fallback and a tree without ch
   expect(description(view)).toBe('Choisis une compétence pour lire ses effets.')
   const stale = document.createElement('input')
   stale.setAttribute('data-commander-choice', '')
-  stale.value = '9'
   view.panel.append(stale)
-  signalChange(stale)
+  await userEvent.type(stale, '9')
+  await userEvent.tab()
   expect(view.pointer).not.toHaveBeenCalled()
   await press(view, 'Classic view')
   expect(view.dialog.classic).toBe(true)
