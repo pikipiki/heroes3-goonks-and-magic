@@ -182,3 +182,5 @@ Les flèches de la liste des héros ne dépendent plus de l’affichage précéd
 Le témoin du « Bâtisseur » écarte le pointeur avant ses captures.
 
 Le rejeu de G2 reprend une installation de navigateurs bloquée.
+
+Le déclenchement propre à la branche de G2 est de nouveau retiré.
