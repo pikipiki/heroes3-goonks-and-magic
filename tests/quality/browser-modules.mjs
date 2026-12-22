@@ -6,7 +6,10 @@ import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
+  'src/browser/game-text.mts': 'web/game-text.mjs',
+  'src/browser/menu-launch.mts': 'web/menu-launch.mjs',
   'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
+  'src/browser/runtime-manifest.mts': 'web/runtime-manifest.mjs',
 }
 
 export async function emitBrowserModule(source) {

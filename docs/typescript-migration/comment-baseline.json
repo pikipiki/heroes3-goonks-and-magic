@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "sourceCommit": "4e4cab1bf4ac5254389cba06e683de88a115dc51",
+  "sourceCommit": "d6ab4fe849d187f6f42a58587f16fc7b8872c6f9",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2195,
-    "comments": 1462,
-    "commentLines": 1677,
-    "fullCommentOnlyLines": 1651,
+    "files": 2207,
+    "comments": 1460,
+    "commentLines": 1675,
+    "fullCommentOnlyLines": 1649,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1651
+    "narrativeCandidateLines": 1649
   },
   "areas": {
     "docs": {
-      "files": 7,
+      "files": 12,
       "comments": 2,
       "fullCommentOnlyLines": 2,
       "narrativeCandidateLines": 2
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 17,
+      "files": 21,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 809,
+      "files": 812,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
       "files": 177,
-      "comments": 391,
-      "fullCommentOnlyLines": 396,
-      "narrativeCandidateLines": 396
+      "comments": 389,
+      "fullCommentOnlyLines": 394,
+      "narrativeCandidateLines": 394
     },
     "work/browser-tests": {
       "files": 848,
@@ -1477,9 +1477,6 @@
       "6a2f8def7511e962879d8c6150852be9bada0789cc76dfdcdd4de064f8ba6afc": 1,
       "3f978cb500b3a37cba171a3beff80e2317c6b475ec8e6f4034fd2705696ab690": 1
     },
-    "web/game-text.mjs": {
-      "ffaa26134fabe60c485b8ecf21728d5f08caaf2f086f007c954317225c17df1c": 1
-    },
     "web/goonk-hd-portraits-data.mjs": {
       "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
     },
@@ -1661,9 +1658,6 @@
     "web/resources.mjs": {
       "8b0009487980304048749acd3d7ac474c37f3afbedda4adeafb3adb7668affc9": 1,
       "9349943efc9ee6cd6fa8a9195b0937c1c05c6edb729000085e44bd9511ec80b5": 1
-    },
-    "web/runtime-manifest.mjs": {
-      "d003984565f08dd8611769c78715203d017082a3b09c8459609223bf7a2f5fe4": 1
     },
     "web/runtime-scheduling.mjs": {
       "439bd3a08508396193c2b1f2ef53c186649a4e09812f976a2f579828b78b2bb9": 1,

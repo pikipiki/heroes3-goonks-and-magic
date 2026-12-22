@@ -179,3 +179,8 @@ Franky a demandé l’essai d’un seul petit module sur une branche séparée, 
 ## Essai TypeScript sur la version récente, 22 décembre
 
 L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans corrigés. `pilot-typescript.yml` vérifie les types stricts, le module généré à l’identique, les tests et les fenêtres natives dans Chromium et WebKit. La branche n’est pas publiée.
+
+## Lot TypeScript B, 22 décembre
+
+
+`game-text`, `runtime-manifest` et `menu-launch` sont émis depuis `src/browser/`. `evidence/ts-b/compare.mjs` compare l’ancien et le nouveau module.

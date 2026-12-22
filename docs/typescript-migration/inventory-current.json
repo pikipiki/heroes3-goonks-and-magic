@@ -1,4 +1,29 @@
 {
+  "docs/typescript-migration/evidence/ts-b/compare.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-b-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/ts-b/data-cases.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-b-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/ts-b/inputs.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-b-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/ts-b/interactive-cases.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-b-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/ts-b/layout-cases.mjs": {
+    "evidence": "docs/typescript-migration/lots/TS-b-modules-2026-12-22.md",
+    "owner": "quality",
+    "role": "historical_evidence"
+  },
   "prettier.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
