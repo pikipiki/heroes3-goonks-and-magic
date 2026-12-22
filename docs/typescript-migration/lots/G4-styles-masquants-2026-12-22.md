@@ -78,3 +78,18 @@ La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not
 ## Publication préparée, 22 décembre, 17 h
 
 Pages lit le rapport de couverture du run 51090838671, révision `1e158619` : 332 modules, seuils et inventaire vérifiés sur ce poste. Les sources du jeu sont identiques entre cette révision et le commit publié. Les fichiers liés au témoin `source127` n’ont pas changé, sa preuve reste donc valable. Le run est entièrement vert au deuxième passage : `source127`, `hosted-library` et `adventure-loading`, bloquée à l’installation du navigateur, ont été rejouées. La vue de combat après rotation se qualifie à part dans le run 51100470494.
+
+## Vue de combat après rotation, 22 décembre, 17 h 15
+
+`combat-view-regression` et `battle-director` décrivent l’ancien couple « vue entière, vue rapprochée ». En portrait, la vue classique est aujourd’hui double et le bouton passe à la vue verticale. En paysage, il alterne vue entière et zoom. Leur mesure a révélé un défaut du jeu dans Chromium et WebKit : après un zoom en paysage, la rotation en portrait gardait la caméra rapprochée et la vue double ne revenait plus. `web/mobile.mjs` ignore maintenant le zoom en portrait et le retrouve au retour en paysage. Le test `mobile-battle-rotation.dom.test.mjs` échoue sans la correction. Cette correction vit sur `quality/battle-rotation-20261222` et sera qualifiée après la publication de G4. Les deux parcours restent à réécrire.
+
+Diagnostic pour la réécriture de `battle-director` : la première pression sur le bouton de vue est à retirer. Toucher l’aperçu choisit maintenant une destination ou une cible, comme le fixe `mobile-battle-overview.dom.test.mjs`. L’exploration manuelle passe par un glissement dans la vue détaillée, et l’aperçu ne dessine plus de cadre pointillé. Les étapes suivantes du parcours ne sont pas encore relevées. Dans `combat-view-regression`, la retraite est passée dans « Autres actions » ; le relevé complet reste à faire avant tout contrat délégué.
+
+## Publication de la version qualifiée avec la vue de combat, 22 décembre, 18 h
+
+La publication 51104927568 a échoué sur deux contrôles.
+
+- « Verify quality » : `check:dom` compare des sélecteurs entiers. Il a compté dix règles CSS raccourcies comme des masquages ajoutés. Chaque cible de ces règles existait déjà dans `d77f862b` ; le contrôle corrigé, sur `quality/g4-release-20261222`, les accepte et refuse toujours une cible nouvelle. Le contrôle publié ici reste inchangé, avec `efa790e4` pour base.
+- « Verify gameplay » : une capture WebKit figée, gel déjà connu.
+
+Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le menu et la vue de combat après rotation. Pages lit maintenant son rapport de couverture. Le titre, l’aide et les outils de scène suivent dans `quality/g4-release-20261222`.
