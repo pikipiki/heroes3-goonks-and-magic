@@ -244,6 +244,12 @@ jobs:
           reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
           test -n "$reference_sha"
           echo "Reference $reference_sha"
+          GOONK_VISUAL_CHANGES="$(gh api "repos/$GITHUB_REPOSITORY/compare/$reference_sha...$GITHUB_SHA" --jq '.commits[].commit.message' |
+            { grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' || true; } |
+            sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
+          export GOONK_VISUAL_CHANGES
+          echo "Declared visual changes: ${GOONK_VISUAL_CHANGES:-none}"
+          if printf '%s\n' $GOONK_VISUAL_CHANGES | grep -qx all; then exit 1; fi
           git fetch --no-tags --depth=1 origin "$reference_sha"
           reference_dir="$RUNNER_TEMP/reference"
           mkdir "$reference_dir"

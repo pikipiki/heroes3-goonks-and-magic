@@ -162,3 +162,7 @@ Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit 
 ## Test des vues de combat réécrit, 22 décembre
 
 `combat-view-regression-e2e.mjs` suit l’écran actuel et passe trois fois de suite en Chromium et WebKit. Il cherche les commandes par rôle, sans attente fixe, et numérote les 18 commandes envoyées. Une commande ajoutée exprès le fait échouer. Le contrôle des pixels ne porte plus que sur le paysage, car la vue entière est tournée en portrait. `battle-director-e2e.mjs` est réécrit de la même façon par Claude, après un essai DeepSeek arrêté à sa limite sans code (run privé 51133500154). Il passe trois fois de suite, et une commande ajoutée exprès le fait échouer. En portrait, 2 px séparent les deux vues : le test accepte cet écart, à décider avec Franky.
+
+## Lot WebKit et écrans corrigés envoyé en qualification, 22 décembre
+
+`qualify/webkit-and-screens-20261222` contient le lot de scène, la version récente de WebKit et les écrans corrigés. La qualification lit maintenant les lignes `Visual-change:` comme Pages. Trois suites sont déclarées : `gameplay` (recrutement, forgeron, « Bâtisseur », armée du héros), `troop-management` et `troop-equipment` (barre de l’armée). Leurs rapports d’écarts seront relus écran par écran avant publication. Toute autre suite qui change bloque.
