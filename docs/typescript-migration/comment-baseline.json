@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "7f5dae82a3eb940501a3a3b9c1bb096fdfca0769",
+  "sourceCommit": "05d13a1fa7aa033c48b5ae28c54963e99c55fd8c",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2191,
-    "comments": 1464,
-    "commentLines": 1679,
-    "fullCommentOnlyLines": 1653,
-    "mixedLines": 26,
+    "files": 2200,
+    "comments": 1455,
+    "commentLines": 1670,
+    "fullCommentOnlyLines": 1646,
+    "mixedLines": 24,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1653
+    "narrativeCandidateLines": 1646
   },
   "areas": {
     "docs": {
@@ -41,22 +41,22 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 806,
+      "files": 810,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 176,
+      "files": 177,
       "comments": 393,
       "fullCommentOnlyLines": 398,
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 848,
-      "comments": 493,
-      "fullCommentOnlyLines": 520,
-      "narrativeCandidateLines": 520
+      "files": 852,
+      "comments": 484,
+      "fullCommentOnlyLines": 513,
+      "narrativeCandidateLines": 513
     }
   },
   "files": {
@@ -2435,10 +2435,6 @@
       "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9": 1,
       "e273eb69af2aedde91fd25761b99649e4d5127d079667fd7868b890da1699703": 1
     },
-    "work/browser-tests/modal-boundary-e2e.mjs": {
-      "7ce3fa316314bb75beb9e88ff3944f3c64054cb0fb5414a4a54cee1526a02d1a": 1,
-      "1ce77433f3d6cf3eafba5ddc8827bd00621a83f72f3afe4488d1633203ffdbff": 1
-    },
     "work/browser-tests/modal-inventory-e2e.mjs": {
       "dd388ed809ed64d9685138dbb2f3a62be43b33f4b7d404a721701750f4a59115": 1,
       "cfd2660fbbf31fbae2a6096f8a9a027e7450cd9253196ca07c079108f2a8cd33": 1,
@@ -2472,9 +2468,6 @@
       "39d481e614c592a2428543958f4e619ccf9b8eb371126d4644b43fb635da005a": 1,
       "bd81cf8c562437a953e372af41c4ff6ff93a12a5d42e181a8003065d208b49d7": 1,
       "ca24d412b4568cfa852d19b4ceb98d48ecd05dc7b832d4efde146b570f301950": 1
-    },
-    "work/browser-tests/newgame-loading-layout-e2e.mjs": {
-      "97e94e492b6cee0cf6e17667f49adf5bfadea7dfa54da31094313b1c49dca036": 1
     },
     "work/browser-tests/oblivion-overlay.mjs": {
       "3678799df476910553ab09b6bae5e47998cabea9b5a30cbd9ba79497979ec612": 1
@@ -2527,10 +2520,6 @@
       "3ba8e5b02ab5c0e3e922b1a78599d5c81ed7c7df636fada1211f867d3028cb07": 1,
       "ef358396aea0d7ff713c0f96c1fb31e486ce898acf7960046faf3f81764307ed": 1,
       "2a4f49b59ba5a5042e0e33693e39f4b194a55639985d4a135873c852b14cf13f": 1
-    },
-    "work/browser-tests/recruitment-locale-e2e.mjs": {
-      "cdcf057084d3b788b48dcd462ffb023d6952380827e2343fb497e95b333daed1": 1,
-      "fc79572d29e7d7c51ae0aa8c063616b458e22b77f755c7d625724ff55b0fb2b0": 1
     },
     "work/browser-tests/recruitment-screens-regression-e2e.mjs": {
       "ebcbad07f5836e17a8e2daf663a39408600f1d54dfde1663dad574bce5309b43": 1,
@@ -2586,14 +2575,6 @@
     },
     "work/browser-tests/spell-confirmation-e2e.mjs": {
       "9e86d10f22ab37adb737e2927cb8e779eefb30fc71ba4ecf7b5323374171531d": 1
-    },
-    "work/browser-tests/spell-eligibility-e2e.mjs": {
-      "93327dab528ec96306d4ac589bee7c56ec76b0bdb045e571b739120cae4085d7": 1
-    },
-    "work/browser-tests/spell-reuse-transition-e2e.mjs": {
-      "41aec1d570e74199fd4d8d856b6512c4d6ef373c648a4d8834dfb4d8b317a9e0": 1,
-      "98cc61c4686f4f54aa47c20545b70270826a4b2dfd2b256193df17cb9139a68f": 1,
-      "70867cb3c359b64a6379903092cd993c468db0af4608a3d914e9e535ef78da2c": 1
     },
     "work/browser-tests/spellbook-menu-e2e.mjs": {
       "d7a044e8567f70c709135304718e2573e03fd986903e52adcf48f82f031afc84": 1,

@@ -1,0 +1,235 @@
+import { EventEmitter, once } from 'node:events'
+import { existsSync } from 'node:fs'
+import { setImmediate as nextTurn } from 'node:timers/promises'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import { chromium, webkit } from 'playwright-core'
+import sharp from 'sharp'
+import { silenceTestAudio } from './silent-audio.mjs'
+
+const responseLimit = 15000
+const fixtureOrigin = 'http://127.0.0.1:8776'
+const sources = path.resolve(import.meta.dirname, '../../web')
+const shippedStyles = [
+  'mobile.css',
+  'battle-result.css',
+  'loading.css',
+  'game-menu.css',
+  'h3-theme.css',
+  'session-recovery.css',
+  'mobile-upgrade.css',
+  'marketplace.css',
+  'online-login.css',
+  'online-lobby.css',
+]
+const shippedModules = ['mobile.mjs', 'game-menu.mjs']
+const launchOptions = {
+  chromium: process.env.CHROME_PATH,
+  webkit: process.env.WEBKIT_PATH,
+}
+
+const driver = (modules, eventName) => `<script>
+const report=kind=>(...args)=>{reportEngineCall(kind,args);};
+window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand:report('command'),_vcmiMobilePointer:report('pointer')};
+</script><script type="module">
+for(const source of ${JSON.stringify(modules)})await import(source);
+const painted=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+for(;;){
+ const state=await nextEngineState();
+ if(state)window.dispatchEvent(new CustomEvent('${eventName}',{detail:state}));
+ await painted();
+}
+</script>`
+
+export async function forEachBrowser(run) {
+  const selected = process.env.GOONK_UI_ENGINE
+  for (const [name, engine] of Object.entries({ chromium, webkit })) {
+    if (selected && selected !== name) continue
+    const browser = await engine.launch({
+      headless: true,
+      ...(launchOptions[name] ? { executablePath: launchOptions[name] } : {}),
+    })
+    try {
+      await run({ name, browser })
+    } finally {
+      await browser.close()
+    }
+  }
+}
+
+export async function serveSources(page, overrides = {}) {
+  await page.route('**/web/**', (route) => {
+    const relative = new URL(route.request().url()).pathname.split('/web/')[1]
+    const file =
+      overrides[relative] || path.join(sources, decodeURIComponent(relative))
+    return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
+  })
+  await page.route('**/opfs-worker.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
+    }),
+  )
+}
+
+export async function eventually(read, accept, message) {
+  const deadline = Date.now() + responseLimit
+  let value = await read()
+  while (!accept(value) && Date.now() < deadline) {
+    await nextTurn()
+    value = await read()
+  }
+  assert(accept(value), `${message}: ${JSON.stringify(value)}`)
+  return value
+}
+
+export function savedLanguage(value) {
+  const localStorage = [{ name: 'heroes-goonk.language', value }]
+  return { cookies: [], origins: [{ origin: fixtureOrigin, localStorage }] }
+}
+
+export async function expectClass(locator, expected, message) {
+  const names = (await locator.getAttribute('class')) ?? ''
+  assert(names.split(/\s+/).includes(expected), message + ': ' + names)
+}
+
+export async function colourSpread(locator) {
+  const { channels } = await sharp(await locator.screenshot()).stats()
+  return Math.max(...channels.map((channel) => channel.stdev))
+}
+
+export function assertInside(box, frame, message) {
+  const inside =
+    box.x >= frame.x - 1 &&
+    box.y >= frame.y - 1 &&
+    box.x + box.width <= frame.x + frame.width + 1 &&
+    box.y + box.height <= frame.y + frame.height + 1
+  assert(inside, message + ': ' + JSON.stringify({ box, frame }))
+}
+
+export async function elementReference(locator) {
+  const tree = await locator.ariaSnapshot({ mode: 'ai' })
+  const reference = tree.match(/^- [^\n]*\[ref=(e\d+)\]/)?.[1]
+  assert(reference, 'The element has a stable reference: ' + tree)
+  return reference
+}
+
+export async function focusedElement(page) {
+  const tree = await page.ariaSnapshot({ mode: 'ai' })
+  const line = tree.split('\n').find((entry) => entry.includes('[active]'))
+  return line?.trim().replace(/^- /, '') ?? ''
+}
+
+function createStateChannel() {
+  const waiting = []
+  let deliver = null
+  let delivered = null
+  const flush = () => {
+    if (!deliver || !waiting.length) return
+    const entry = waiting.shift()
+    delivered = entry.done
+    deliver(entry.state)
+    deliver = null
+  }
+  return {
+    next: () => {
+      delivered?.()
+      delivered = null
+      return new Promise((resolve) => {
+        deliver = resolve
+        flush()
+      })
+    },
+    send: (state) =>
+      new Promise((done) => {
+        waiting.push({ state, done })
+        flush()
+      }),
+  }
+}
+
+async function serveFixture(page, body) {
+  await page.route('**/engine-bridge*', (route) =>
+    route.fulfill({ contentType: 'text/html', body }),
+  )
+  await page.route('**/fixtures/*', (route) =>
+    route.fulfill({
+      path: path.join(
+        import.meta.dirname,
+        path.basename(new URL(route.request().url()).pathname),
+      ),
+    }),
+  )
+}
+
+export async function openEngineBridge(
+  page,
+  {
+    styles = shippedStyles,
+    modules = shippedModules.map((name) => '/web/' + name),
+    markup = '',
+    eventName = 'goonk-state',
+    overrides = {},
+  } = {},
+) {
+  const errors = []
+  const calls = []
+  const received = new EventEmitter()
+  const channel = createStateChannel()
+  let state = {}
+  page.on('pageerror', (error) => errors.push(error.message))
+  await silenceTestAudio(page)
+  await serveSources(page, overrides)
+  await page.exposeFunction('nextEngineState', channel.next)
+  await page.exposeFunction('reportEngineCall', (kind, args) => {
+    calls.push({ kind, args })
+    received.emit('call')
+  })
+  const links = styles.map(
+    (name) => `<link rel="stylesheet" href="/web/${name}">`,
+  )
+  const body = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${links.join('')}${markup}<canvas id="canvas" width="800" height="600"></canvas>${driver(modules, eventName)}`
+  await serveFixture(page, body)
+  const settle = () => channel.send(null)
+  const recorded = (kind, code) =>
+    calls
+      .filter((call) => call.kind === kind)
+      .map((call) => call.args)
+      .filter((args) => code === undefined || args[0] === code)
+  const replace = (next) => {
+    state = structuredClone(next)
+    return channel.send(state)
+  }
+  const bridge = {
+    errors,
+    settle,
+    recorded,
+    replace,
+    patch: (change) => replace({ ...state, ...change }),
+    commands: (code) => recorded('command', code),
+    pointers: () => recorded('pointer'),
+    clear: async () => {
+      await settle()
+      calls.length = 0
+    },
+    lastCommand: async (expected) => {
+      const matches = () =>
+        JSON.stringify(
+          recorded('command').at(-1)?.slice(0, expected.length),
+        ) === JSON.stringify(expected)
+      const signal = AbortSignal.timeout(responseLimit)
+      while (!matches())
+        await once(received, 'call', { signal }).catch(() =>
+          assert.deepEqual(
+            recorded('command').at(-1)?.slice(0, expected.length),
+            expected,
+          ),
+        )
+      await settle()
+      assert(matches(), 'The command stays the last one: ' + expected)
+    },
+  }
+  await page.goto(fixtureOrigin + '/engine-bridge?mobile=1')
+  await settle()
+  return bridge
+}

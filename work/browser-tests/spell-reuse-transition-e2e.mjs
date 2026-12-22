@@ -1,38 +1,150 @@
-import {chromium,webkit} from 'playwright-core';
-import path from 'node:path';import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
- const p=await browser.newPage({viewport:{width:390,height:844}});
- await p.route('**/web/**',r=>r.fulfill({path:path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1])}));
- await p.route('**/reuse-test',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><div id="root"><main class="mobile-play"></main></div><script type="module">import {createMobileSpellbook} from "/web/spellbook.mjs";window.calls=[];window.ui=createMobileSpellbook({root:document.querySelector("#root"),command:(...a)=>calls.push(a)});</script>'}));
- await silenceTestAudio(p);await p.goto('http://localhost/reuse-test');await p.waitForFunction(()=>window.ui);
- await p.evaluate(()=>{
-  window.book={inCombat:true,mana:30,school:-1,page:0,pages:1,spells:[{id:15,name:'Magic Arrow',cost:5,enabled:true,target:'enemy'}]};
-  window.send=(mode='spellbook',extra={})=>ui.update({mode,heroId:1,heroMana:30,...(mode==='spellbook'?{spellbook:structuredClone(book)}:{}),...extra});send();
- });
- await p.locator('[data-spell="15"]').click();
- await p.locator('[data-cast-spell]').click();assert.deepEqual(await p.evaluate(()=>calls.at(-1)),[49,15]);
- await p.evaluate(()=>{
-  send('battle',{canAct:true,spellTargeting:false}); // Book closes before targeting is published.
-  send('battle',{canAct:false,spellTargeting:true});
-  send('battle',{canAct:true,spellTargeting:false}); // Target accepted, mana snapshot arrives later.
-  send('battle',{canAct:true,spellTargeting:false,heroMana:25});
-  book.mana=25;send();
- });
- assert.equal(await p.locator('[data-reuse]').isDisabled(),false,'Successful cast survives intermediate battle snapshots');
- assert.equal(await p.locator('[data-reuse] strong').textContent(),'Magic Arrow');
- await p.locator('[data-reuse]').click();assert.deepEqual(await p.evaluate(()=>calls.at(-1)),[49,15]);
- await p.evaluate(()=>{send('battle',{spellTargeting:true,canAct:false,heroMana:25});send('battle',{spellTargeting:false,canAct:true,heroMana:25});send();});
- assert.equal(await p.locator('[data-reuse] strong').textContent(),'Magic Arrow','Canceling a target keeps the last confirmed spell');
- // A different canceled selection must never replace the last successful spell.
- await p.evaluate(()=>{book.spells.push({id:16,name:'Ice Bolt',cost:5,enabled:true,target:'enemy'});send();});
- await p.locator('[data-spell="16"]').click();await p.locator('[data-cast-spell]').click();assert.deepEqual(await p.evaluate(()=>calls.at(-1)),[49,16]);await p.evaluate(()=>{send('battle',{spellTargeting:true,canAct:false,heroMana:25});send('battle',{spellTargeting:false,canAct:true,heroMana:25});send();});
- assert.equal(await p.locator('[data-reuse] strong').textContent(),'Magic Arrow');
- await p.evaluate(()=>send('spellbook',{heroId:2}));assert(await p.locator('[data-reuse]').isDisabled(),'History is separate for each hero');
- await p.evaluate(()=>{book.mana=2;send();});assert(await p.locator('[data-reuse]').isDisabled(),'Insufficient mana still disables reuse');
- await p.evaluate(()=>{book.readOnly=true;book.mana=30;book.spells.forEach(s=>s.enabled=true);send();calls=[];});
- assert.equal(await p.locator('[data-cast-spell],[data-reuse]').count(),0,'Read-only spellbooks expose no casting controls');await p.locator('[data-spell="16"]').click();assert.equal(await p.locator('.spell-selection h3').textContent(),'Ice Bolt');assert.deepEqual(await p.evaluate(()=>calls),[],'Inspecting a spell sends no cast request');
- console.log('PASS',name,'late mana, intermediate targeting states, canceled selection and per-hero history');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { forEachBrowser, openEngineBridge } from './engine-bridge-fixture.mjs'
+
+const arrow = {
+  id: 15,
+  name: 'Magic Arrow',
+  cost: 5,
+  enabled: true,
+  target: 'enemy',
 }
+const bolt = {
+  id: 16,
+  name: 'Ice Bolt',
+  cost: 5,
+  enabled: true,
+  target: 'enemy',
+}
+const emptyBook = {
+  inCombat: true,
+  mana: 30,
+  school: -1,
+  page: 0,
+  pages: 1,
+  spells: [arrow],
+}
+
+function createJourney(page, bridge) {
+  const sheet = page.getByRole('dialog', { name: 'Spellbook' })
+  const list = sheet.getByLabel('Spells', { exact: true })
+  const openBook = (book, heroId = 1) =>
+    bridge.replace({
+      mode: 'spellbook',
+      heroId,
+      heroMana: 30,
+      spellbook: { ...emptyBook, ...book },
+    })
+  const battle = (spellTargeting, heroMana = 25) =>
+    bridge.replace({
+      mode: 'battle',
+      heroId: 1,
+      heroMana,
+      canAct: !spellTargeting,
+      spellTargeting,
+    })
+  return {
+    bridge,
+    list,
+    openBook,
+    battle,
+    sheet,
+    cast: sheet.getByRole('button', { name: /^Choose target/ }),
+    reuse: sheet
+      .getByRole('button', { name: /^(Reuse last spell|Magic Arrow|Ice Bolt)/ })
+      .first(),
+    cancelTarget: async (book) => {
+      await battle(true)
+      await battle(false)
+      await openBook(book)
+    },
+  }
+}
+
+async function keepConfirmedSpell({
+  bridge,
+  list,
+  openBook,
+  battle,
+  cast,
+  reuse,
+  cancelTarget,
+}) {
+  await openBook({})
+  assert(await reuse.isDisabled())
+  await list.getByRole('button', { name: 'Magic Arrow' }).click()
+  await cast.click()
+  await bridge.lastCommand([49, 15])
+  await battle(false, 30)
+  await battle(true, 30)
+  await battle(false, 30)
+  await battle(false, 25)
+  await openBook({ mana: 25 })
+  assert(
+    await reuse.isEnabled(),
+    'Successful cast survives intermediate battle snapshots',
+  )
+  await reuse.getByText('Magic Arrow', { exact: true }).waitFor()
+  await bridge.clear()
+  await reuse.click()
+  await bridge.lastCommand([49, 15])
+  assert.equal(bridge.commands().length, 1)
+  await cancelTarget({ mana: 25 })
+  await reuse.getByText('Magic Arrow', { exact: true }).waitFor()
+}
+
+async function ignoreCanceledSelection({
+  bridge,
+  list,
+  openBook,
+  cast,
+  reuse,
+  cancelTarget,
+}) {
+  const book = { mana: 25, spells: [arrow, bolt] }
+  await openBook(book)
+  await list.getByRole('button', { name: 'Ice Bolt' }).click()
+  await cast.click()
+  await bridge.lastCommand([49, 16])
+  await cancelTarget(book)
+  await reuse.getByText('Magic Arrow', { exact: true }).waitFor()
+  assert(await reuse.isEnabled())
+  await openBook(book, 2)
+  assert(await reuse.isDisabled(), 'History is separate for each hero')
+  await openBook({ ...book, mana: 2 })
+  assert(await reuse.isDisabled(), 'Insufficient mana still disables reuse')
+}
+
+async function inspectReadOnly({ bridge, sheet, list, openBook }) {
+  await openBook({ readOnly: true, spells: [arrow, bolt] })
+  await bridge.clear()
+  await sheet.getByText(/read only/).waitFor()
+  const labels = await sheet.getByRole('button').allTextContents()
+  assert.equal(
+    labels.length,
+    3,
+    'Read-only spellbooks expose no casting controls: ' + labels,
+  )
+  await list.getByRole('button', { name: 'Ice Bolt' }).click()
+  await sheet.getByRole('heading', { name: 'Ice Bolt', level: 3 }).waitFor()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands(),
+    [],
+    'Inspecting a spell sends no cast request',
+  )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const bridge = await openEngineBridge(page)
+  const journey = createJourney(page, bridge)
+  await keepConfirmedSpell(journey)
+  await ignoreCanceledSelection(journey)
+  await inspectReadOnly(journey)
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'late mana, intermediate targeting states, canceled selection and per-hero history',
+  )
+})

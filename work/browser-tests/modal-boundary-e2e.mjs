@@ -1,96 +1,239 @@
-import {chromium,webkit} from 'playwright-core';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-modal-boundary';fs.mkdirSync(out,{recursive:true});
-const baseline=process.env.MODAL_BOUNDARY_BASELINE==='1',boundarySource=process.env.MODAL_BOUNDARY_SOURCE||(baseline?'/tmp/modal-boundary-before.mjs':null),reports=[];
-for(const [name,engine] of Object.entries({chromium,webkit})){
- const browser=await engine.launch({headless:true});try{
-  const page=await browser.newPage({hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/web/**',route=>{const relative='web/'+new URL(route.request().url()).pathname.split('/web/')[1];return boundarySource&&relative==='web/ui/modal-boundary.mjs'?route.fulfill({path:boundarySource,contentType:'text/javascript'}):route.fulfill({path:path.resolve(relative)});});
-  await page.route('**/modal-fixture',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/ui/material-components.css><style>body{margin:0;background:#241a10;color:#fff0cc}main{padding:8px}#mobile-app{position:fixed;inset:0;box-sizing:border-box}[data-fixture-dialog]{display:block!important}section[aria-modal]{position:fixed;inset:8px;padding:16px;background:#302318;border:1px solid #a88c63;z-index:2}section[aria-modal][hidden]{display:none!important}button{margin:4px!important}</style>'}));
-  await page.goto('http://localhost/modal-fixture');
-  await page.evaluate(async()=>{
-   const ui=await import('/web/ui/material-components.mjs'),{createMaterialSelects}=await import('/web/material-select.mjs'),{useModalBoundary}=await import('/web/ui/modal-boundary.mjs');
-   window.applyLanguage=(await import('/web/i18n.mjs')).setLanguage;window.setup=()=>{for(const root of Object.values(window.panels||{})){root.hidden=true;useModalBoundary(root);}document.body.replaceChildren();const app=ui.createUIElement('main');app.id='mobile-app';document.body.append(app);ui.renderMarkup(app,'<button id="launch">Open army</button><aside id="permanent" inert><button id="permanent-button">Unavailable</button></aside><div id="background"><button>Map action</button></div>');app.querySelector('#permanent').inert=true;window.app=app;window.panels={};window.homes={};window.actions=[];window.closes={};window.backgroundCommands=0;app.querySelector('#background button').addEventListener('click',()=>backgroundCommands++);app.querySelector('#launch').focus();};
-   window.panel=(id,parent=app)=>{const root=ui.createUIElement('section');root.id=id;root.className='progression-page test-modal';root.setAttribute('data-fixture-dialog','');root.style.zIndex=String({army:10,upgrade:20,confirm:30}[id]);root.hidden=true;root.setAttribute('aria-modal','true');root.setAttribute('role','dialog');root.setAttribute('aria-label',id);ui.renderMarkup(root,`<h2>${id}</h2><button id="${id}-first">Choose</button><button id="${id}-last" data-progression-cancel>Close</button><button disabled>Disabled</button>`);const home=ui.createUIElement('div');home.dataset.fixtureHome=id;parent.append(home);home.append(root);homes[id]=home;root.querySelector(`#${id}-last`).addEventListener('click',()=>{closes[id]=(closes[id]||0)+1;closePanel(id);});root.addEventListener('click',event=>{if(event.target.closest('button'))actions.push(id);});panels[id]=root;useModalBoundary(root);return root;};
-   window.recheck=id=>useModalBoundary(panels[id]);window.openPanel=id=>{panels[id].hidden=false;useModalBoundary(panels[id]);};window.closePanel=id=>{panels[id].hidden=true;useModalBoundary(panels[id]);};window.removePanel=id=>{panels[id].remove();useModalBoundary(panels[id]);};
-   window.portalFixture=nested=>{setup();panel('army');if(nested)panel('upgrade',panels.army);openPanel('army');if(nested)openPanel('upgrade');window.portalParent=nested?'upgrade':'army';const root=panels[portalParent],host=ui.createUIElement('div');root.append(host);ui.renderMarkup(host,'<label>Army filter<select id=portal-select aria-label="Army filter"><option value=a>All armies</option><option value=b>Commanders</option></select></label><button id=portal-anchor>More actions</button>');window.selectChanges=0;host.querySelector('select').addEventListener('change',()=>selectChanges++);window.selects=createMaterialSelects(host);selects.update();window.popupActions=0;window.popup=ui.createPopupMenu({anchor:host.querySelector('#portal-anchor'),container:root,label:'Army actions'});const action=ui.createUIElement('button');action.id='portal-action';action.textContent='Inspect army';action.addEventListener('click',()=>popupActions++);popup.setItems([action]);window.results=[];};
-   window.askMaterialPrompt=kind=>{window.promptResult='pending';const options={container:app,title:kind==='notice'?'Saved game notice':'Delete saved game?',message:'Test confirmation only; no save is changed.',confirmLabel:'Delete',cancelLabel:'Cancel',closeLabel:'Close'};if(kind==='notice')ui.requestMaterialNotice(options).then(()=>promptResult='notice-closed');else ui.requestMaterialConfirmation(options).then(value=>promptResult=value);};
-   window.nativeFixture=()=>{setup();window.results=[];const root=ui.createUIElement('dialog');root.className='native-dialog-fixture';root.setAttribute('aria-labelledby','native-title');ui.renderMarkup(root,'<header><h2 id=native-title>Native choices</h2><button id=native-close data-close>Close native choices</button></header>');app.append(root);window.nativeDialog=root;window.nativeEvents={cancel:0,close:0,prevent:true};root.addEventListener('cancel',event=>{nativeEvents.cancel++;if(nativeEvents.prevent)event.preventDefault();});root.addEventListener('close',()=>nativeEvents.close++);root.querySelector('button').addEventListener('click',()=>root.close('accepted'));useModalBoundary(root);root.showModal();};
-   window.requiredFixture=()=>{setup();window.results=[];const root=ui.createUIElement('section');root.className='dialog-presentation';root.hidden=true;root.setAttribute('aria-modal','true');root.setAttribute('role','dialog');root.setAttribute('aria-label','Required choice');ui.renderMarkup(root,'<header><h2>Required choice</h2></header><footer><button id=required-confirm data-dialog-confirm>Confirm choice</button></footer>');app.append(root);window.requiredDialog=root;window.requiredCommands=0;root.querySelector('button').addEventListener('click',()=>{requiredCommands++;root.hidden=true;useModalBoundary(root);});root.hidden=false;useModalBoundary(root);};
-   window.isolated=node=>!node||!!node.closest('[hidden],[inert],[aria-hidden="true"]')||!node.getClientRects().length;window.usable=id=>!isolated(panels[id]);window.dialogShape=id=>{const root=panels[id],dialog=root.closest('.MuiDialog-root');return root.matches('.MuiDialog-paper[role=dialog]')&&!!root.closest('.MuiDialog-container')&&!!dialog?.querySelector('.MuiBackdrop-root');};
-   window.check=(name,value)=>{window.results.push({name,pass:!!value});};
-  });
-  for(const language of ['fr','en'])for(const viewport of [{width:390,height:844},{width:844,height:390}])for(const nested of [false,true]){
-   await page.setViewportSize(viewport);await page.evaluate(language=>applyLanguage(language),language);await page.evaluate(nested=>{
-    setup();window.results=[];panel('army');panel('upgrade',nested?panels.army:app);panel('confirm',nested?panels.upgrade:app);
-    check('fixture begins with native inert',document.querySelector('#permanent').inert);openPanel('army');check('first boundary usable',usable('army'));check('first uses real MUI Dialog structure',dialogShape('army'));check('background isolated by MUI',isolated(document.querySelector('#background')));check('pre-existing inert retained',document.querySelector('#permanent').inert);
-    panels.army.querySelector('#army-last').focus();openPanel('upgrade');check('second boundary usable',usable('upgrade'));check('second uses real MUI Dialog structure',dialogShape('upgrade'));check('lower controls excluded',isolated(document.querySelector('#army-first')));
-    panels.upgrade.querySelector('#upgrade-last').focus();openPanel('confirm');check('third boundary usable',usable('confirm'));check('third uses real MUI Dialog structure',dialogShape('confirm'));check('second controls excluded',isolated(document.querySelector('#upgrade-first')));
-    if(nested)panels.army.prepend(homes.upgrade);else app.append(homes.army);recheck('army');check('DOM reorder does not steal top ownership',usable('confirm')&&isolated(document.querySelector('#army-first')));
-   },nested);
-   await page.evaluate(()=>document.querySelector('#background button').focus());await page.waitForTimeout(60);
-   await page.evaluate(()=>check('MUI enforces top focus against an outside focus attempt',panels.confirm.contains(document.activeElement)));
-   const backgroundPoint=await page.evaluate(()=>{const r=document.querySelector('#background button').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});await page.mouse.click(backgroundPoint.x,backgroundPoint.y);
-   await page.evaluate(()=>{check('background pointer input cannot activate a covered command',backgroundCommands===0);const backdrop=panels.confirm.closest('.MuiDialog-root')?.querySelector('.MuiBackdrop-root'),r=backdrop?.getBoundingClientRect();check('MUI backdrop covers the viewport and accepts pointer events',!!r&&r.width>=innerWidth-1&&r.height>=innerHeight-1&&getComputedStyle(backdrop).pointerEvents!=='none');});
-   // Use real keyboard input, not synthetic keydown: browser inertness and the
-   // MUI Dialog must own the active top-level focus trap and backdrop.
-   await page.evaluate(()=>document.querySelector('#confirm-last').focus());await page.keyboard.press('Tab');
-   await page.evaluate(()=>check('Tab wraps to first of top dialog',document.activeElement.id==='confirm-first'));
-   await page.keyboard.press('Shift+Tab');await page.evaluate(()=>check('ShiftTab wraps to last of top dialog',document.activeElement.id==='confirm-last'));
-   if(await page.evaluate(()=>usable('confirm'))){await page.locator('#confirm-first').click();await page.evaluate(()=>check('real click reaches top dialog',actions.includes('confirm')));}
-   await page.screenshot({path:path.join(out,`${name}-${language}-${viewport.width}x${viewport.height}-${nested?'nested':'siblings'}.png`)});
-   await page.evaluate(()=>{
-    closePanel('confirm');check('second reactivated after close',usable('upgrade'));check('focus restored to second trigger',document.activeElement.id==='upgrade-last');
-    closePanel('upgrade');check('first reactivated after close',usable('army'));check('focus restored to first trigger',document.activeElement.id==='army-last');
-    closePanel('army');check('background restored',!isolated(document.querySelector('#background')));check('pre-inert survives full close',document.querySelector('#permanent').inert);check('focus restored to launch',document.activeElement.id==='launch');
-   });
-   const normal=await page.evaluate(()=>results);
-   await page.evaluate(async nested=>{
-    setup();window.results=[];panel('army');panel('upgrade',nested?panels.army:app);panel('confirm',nested?panels.upgrade:app);
-    openPanel('army');panels.army.querySelector('#army-last').focus();openPanel('upgrade');openPanel('confirm');
-    closePanel('upgrade');check('closing middle selects visible top',usable(nested?'army':'confirm'));await new Promise(resolve=>setTimeout(resolve,100));check('focus stays inside visible top',panels[nested?'army':'confirm'].contains(document.activeElement));
-    closePanel('confirm');check('hidden middle is skipped',usable('army'));await new Promise(resolve=>setTimeout(resolve,100));check('focus skips closed middle',panels.army.contains(document.activeElement)&&!isolated(document.activeElement));
-    openPanel('upgrade');openPanel('confirm');closePanel('army');check('closing lower selects visible boundary',nested?!isolated(document.querySelector('#background')):usable('confirm'));removePanel('confirm');check('removed top restores next visible boundary',nested?!isolated(document.querySelector('#background')):usable('upgrade'));closePanel('upgrade');check('all background restored after irregular closes',!isolated(document.querySelector('#background')));check('original inert preserved after irregular closes',document.querySelector('#permanent').inert);
-   },nested);
-   const irregular=await page.evaluate(()=>results),report={browser:name,language,...viewport,nested,checks:[...normal,...irregular]};reports.push(report);
-   await page.evaluate(nested=>portalFixture(nested),nested);
-   await page.locator('.material-select-trigger [role=combobox]').click();await page.getByRole('listbox').waitFor();
-   await page.evaluate(()=>{for(let i=0;i<12;i++)recheck(portalParent);const list=document.querySelector('[role=listbox]');check('MUI Select listbox is a body portal',!!list&&!panels[portalParent].contains(list));check('repeated parent refresh leaves MUI Select portal interactive',!!list&&!isolated(list));});
-   if(await page.getByRole('listbox').evaluate(n=>!isolated(n))){await page.locator('[role=option][data-value=b]').click();await page.getByRole('listbox').waitFor({state:'hidden'});await page.evaluate(()=>{check('Select option issues one native bridge change',document.querySelector('#portal-select').value==='b'&&selectChanges===1);check('Select restores focus to its trigger',document.activeElement.getAttribute('role')==='combobox');});}
-   else {await page.getByRole('listbox').evaluate(node=>node.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})));await page.getByRole('listbox').waitFor({state:'hidden'});}
-   await page.locator('#portal-anchor').click();await page.locator('[role=menu].ui-popup-list:visible').waitFor();
-   await page.evaluate(()=>{for(let i=0;i<12;i++)recheck(portalParent);check('native popup MUI Menu remains inside its modal',panels[portalParent].contains(popup.list)&&popup.list.closest('.MuiMenu-root')!==null);check('native popup remains interactive after parent refresh',!isolated(popup.list));});
-   await page.locator('#portal-action').click();await page.evaluate(()=>check('native popup action is dispatched exactly once',popupActions===1));
-   await page.locator('#portal-anchor').click();await page.locator('[role=menu].ui-popup-list:visible').waitFor();await page.keyboard.press('Escape');await page.evaluate(()=>{check('native popup Escape restores anchor focus',document.activeElement.id==='portal-anchor');check('Menu Escape does not close its parent Dialog',usable(portalParent)&&!(closes[portalParent]>0));});
-   await page.evaluate(()=>askMaterialPrompt('confirmation'));await page.locator('.MuiDialogActions-root').last().waitFor();await page.locator('.MuiDialogActions-root').last().getByRole('button').first().click();await page.waitForFunction(()=>promptResult!== 'pending');await page.evaluate(()=>check('shared MUI confirmation Cancel resolves false',promptResult===false));
-   await page.evaluate(()=>askMaterialPrompt('confirmation'));await page.locator('.MuiDialogActions-root').last().waitFor();await page.locator('.MuiDialogActions-root').last().getByRole('button').last().click();await page.waitForFunction(()=>promptResult!== 'pending');await page.evaluate(()=>check('shared MUI confirmation approval resolves true',promptResult===true));
-   await page.evaluate(()=>askMaterialPrompt('notice'));await page.locator('.MuiDialogActions-root').last().waitFor();await page.evaluate(()=>{const paper=document.querySelector('.MuiDialogActions-root')?.closest('.MuiDialog-paper');check('shared notices use real MUI Dialog',!!paper?.closest('.MuiDialog-root')&&paper.getAttribute('role')==='dialog');});await page.locator('.MuiDialogActions-root').last().getByRole('button').click();await page.waitForFunction(()=>promptResult==='notice-closed');
-   await page.evaluate(()=>{check('shared notice resolves without closing native parent',promptResult==='notice-closed'&&usable(portalParent)&&!(closes[portalParent]>0));popup.dispose();closePanel(portalParent);if(portalParent==='upgrade')closePanel('army');check('portal dismissal restores background isolation',!isolated(document.querySelector('#background'))&&document.querySelector('#permanent').inert);});
-   report.checks.push(...await page.evaluate(()=>results));
-   await page.evaluate(()=>{setup();window.results=[];panel('army');openPanel('army');});
-   await page.waitForFunction(()=>dialogShape('army'));await page.locator('#army-last').click();await page.waitForFunction(()=>!usable('army'));
-   await page.evaluate(()=>{check('native close button issues exactly one command',closes.army===1);openPanel('army');});await page.waitForFunction(()=>dialogShape('army')&&usable('army'));await page.keyboard.press('Escape');await page.waitForFunction(()=>!usable('army'));
-   await page.evaluate(()=>{check('Dialog Escape delegates exactly one native close command',closes.army===2);check('MUI Dialog closing restores outside focus',document.activeElement.id==='launch');});
-   report.checks.push(...await page.evaluate(()=>results));
-   if(!nested){
-    await page.evaluate(()=>nativeFixture());await page.waitForFunction(()=>nativeDialog.closest('.MuiDialog-root')&&nativeDialog.matches('.MuiDialog-paper[role=dialog]'));
-    await page.evaluate(()=>{check('HTML dialog is adopted into real MUI Dialog',!!nativeDialog.closest('.MuiDialog-container'));check('native browser top-layer modality is not also active',!nativeDialog.matches(':modal'));check('showModal compatibility reflects open',nativeDialog.open);});
-    await page.keyboard.press('Escape');await page.waitForTimeout(100);await page.evaluate(()=>{check('cancel event is sent exactly once',nativeEvents.cancel===1);check('preventDefault retains the native dialog',nativeDialog.open&&nativeEvents.close===0);nativeEvents.prevent=false;});
-    await page.keyboard.press('Escape');await page.waitForFunction(()=>!nativeDialog.open);await page.evaluate(()=>{check('accepted Escape sends one close event',nativeEvents.cancel===2&&nativeEvents.close===1);nativeDialog.showModal();});
-    await page.locator('#native-close').click();await page.waitForFunction(()=>!nativeDialog.open);await page.evaluate(()=>{check('native close method retains returnValue and one event',nativeDialog.returnValue==='accepted'&&nativeEvents.close===2);});
-    report.checks.push(...await page.evaluate(()=>results));
-    await page.evaluate(()=>requiredFixture());await page.waitForFunction(()=>requiredDialog.closest('.MuiDialog-root'));
-    await page.keyboard.press('Escape');await page.waitForTimeout(100);await page.evaluate(()=>{check('required choice cannot be dismissed by Escape',!requiredDialog.hidden&&requiredCommands===0);check('required choice has no invented close control',!requiredDialog.querySelector('[data-ui-header-close]'));});
-    await page.locator('#required-confirm').click();await page.waitForFunction(()=>requiredDialog.hidden);await page.evaluate(()=>check('required confirmation delegates one native command',requiredCommands===1));report.checks.push(...await page.evaluate(()=>results));
-   }
-   console.log(name,language,viewport.width,viewport.height,nested?'nested':'siblings',report.checks.filter(x=>!x.pass));
-  }
-  assert.deepEqual(errors,[]);
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import sharp from 'sharp'
+import {
+  eventually,
+  expectClass,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+import {
+  closeInOrder,
+  closeOutOfOrder,
+  createJourney,
+  expectMaterial,
+  stackThreeLevels,
+  trapInput,
+} from './modal-boundary-stack.mjs'
+
+const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-modal-boundary'
+const replacement = process.env.MODAL_BOUNDARY_SOURCE
+const markup = `<style>body{margin:0;background:#241a10;color:#fff0cc}main{padding:8px}#mobile-app{position:fixed;inset:0;box-sizing:border-box}#mobile-app>:nth-child(3){position:absolute;top:0;left:0}section[aria-modal]{position:fixed;inset:8px;box-sizing:border-box;width:calc(100% - 16px);height:calc(100% - 16px);padding:16px;background:#302318;border:1px solid #a88c63;z-index:10}section[aria-label=upgrade]{z-index:20}section[aria-label=confirm]{z-index:30}</style>`
+const viewports = [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+]
+const reports = []
+mkdirSync(output, { recursive: true })
+
+async function useSelect({ page, bridge, panel, focused, counted, run }, name) {
+  const filter = panel(name).getByRole('combobox', { name: 'Army filter' })
+  await filter.click()
+  const list = page.getByRole('listbox')
+  await list.waitFor()
+  await run(...Array(12).fill(['refresh', name]))
+  assert.equal(await list.count(), 1, 'The listbox stays interactive')
+  assert.equal(
+    await panel(name).getByRole('listbox').count(),
+    0,
+    'The MUI Select listbox is a body portal',
+  )
+  await list.getByRole('option', { name: 'Commanders' }).click()
+  await list.waitFor({ state: 'hidden' })
+  await counted('filter', [['b']])
+  await focused('combobox', 'Select returns focus to its trigger')
+  assert.match(await filter.textContent(), /Commanders/)
+  await bridge.clear()
 }
-fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({baseline,reports},null,2));
-const failed=reports.flatMap(r=>r.checks.filter(c=>!c.pass).map(c=>({...r,...c,checks:undefined})));
-assert.deepEqual(failed,[],`${failed.length} modal boundary regressions`);
-console.log('PASS 16 modal compositions FR/EN and MUI portals, 3 levels, focus traps, irregular closes, preserved inert state');
+
+async function useMenu({ page, panel, focused, counted, run }, name) {
+  const anchor = panel(name).getByRole('button', { name: 'Actions menu' })
+  const menu = panel(name).getByRole('menu', { name: 'Army actions' })
+  await anchor.click()
+  await menu.waitFor()
+  await run(...Array(12).fill(['refresh', name]))
+  await menu.waitFor()
+  await expectClass(
+    menu,
+    'MuiMenu-list',
+    'The popup is a real MUI Menu inside its modal',
+  )
+  await menu.getByText('Inspect army').click()
+  await counted('inspect', [[]])
+  await menu.waitFor({ state: 'hidden' })
+  await anchor.click()
+  await menu.waitFor()
+  await page.keyboard.press('Escape')
+  await menu.waitFor({ state: 'hidden' })
+  await focused('button "Actions menu"', 'Menu Escape returns to its anchor')
+  await panel(name).waitFor()
+  await counted('close', [])
+}
+
+async function answerPrompts(journey, name) {
+  const { panel, button, counted, run, background, preserved } = journey
+  const question = 'Delete saved game?'
+  await run(['ask', 'confirmation'])
+  await button(question, 'Cancel').click()
+  await counted('answer', [[false]])
+  await panel(question).waitFor({ state: 'hidden' })
+  await run(['ask', 'confirmation'])
+  await button(question, 'Delete').click()
+  await counted('answer', [[false], [true]])
+  await panel(question).waitFor({ state: 'hidden' })
+  await run(['ask', 'notice'])
+  await expectMaterial(journey, 'Saved game notice')
+  await panel('Saved game notice').getByRole('button').last().click()
+  await counted('notice', [[]])
+  await panel(name).waitFor()
+  await counted('close', [])
+  const parents = name === 'upgrade' ? [['close', 'army']] : []
+  await run(['close', name], ...parents)
+  await background.waitFor()
+  await preserved()
+}
+
+async function dimBackground({ page, panel, run }, { width, height }) {
+  const square = { width: 2, height: 2 }
+  const [right, bottom] = [width - 2, height - 2]
+  const corners = [
+    { x: 0, y: 0, ...square },
+    { x: right, y: 0, ...square },
+    { x: 0, y: bottom, ...square },
+    { x: right, y: bottom, ...square },
+  ]
+  const brightness = async () => {
+    const levels = []
+    for (const clip of corners) {
+      const { channels } = await sharp(await page.screenshot({ clip })).stats()
+      levels.push(channels[0].mean + channels[1].mean + channels[2].mean)
+    }
+    return levels
+  }
+  await run(['setup'], ['addPanel', 'army'])
+  const initial = await brightness()
+  await run(['open', 'army'])
+  await panel('army').waitFor()
+  await eventually(
+    brightness,
+    (levels) => levels.every((level, index) => level < initial[index] * 0.7),
+    'The MUI backdrop dims the four corners from ' + initial,
+  )
+}
+
+async function closeWithControls(journey) {
+  const { page, panel, button, counted, focused, run } = journey
+  await run(['setup'], ['addPanel', 'army'], ['open', 'army'])
+  await expectMaterial(journey, 'army')
+  await button('army', 'Close').click()
+  await panel('army').waitFor({ state: 'hidden' })
+  await counted('close', [['army']])
+  await run(['open', 'army'])
+  await expectMaterial(journey, 'army')
+  await page.keyboard.press('Escape')
+  await panel('army').waitFor({ state: 'hidden' })
+  await counted('close', [['army'], ['army']])
+  await focused('button "Open army"', 'Closing returns outside focus')
+}
+
+async function keepNativeContract(journey) {
+  const { page, panel, button, counted, run } = journey
+  const name = 'Native choices'
+  await run(['native'])
+  await expectMaterial(journey, name)
+  await counted('opened', [[true, 'outside the native top layer']])
+  await page.keyboard.press('Escape')
+  await counted('cancel', [[]])
+  await counted('closed', [])
+  await panel(name).waitFor()
+  await run(['allowCancel'])
+  await page.keyboard.press('Escape')
+  await panel(name).waitFor({ state: 'hidden' })
+  await counted('cancel', [[], []])
+  await counted('closed', [[false, '']])
+  await run(['reopen'])
+  await button(name, 'Close native choices').click()
+  await panel(name).waitFor({ state: 'hidden' })
+  await counted('closed', [
+    [false, ''],
+    [false, 'accepted'],
+  ])
+}
+
+async function requireChoice(journey) {
+  const { page, panel, counted, run } = journey
+  const choice = panel('Required choice')
+  await run(['required'])
+  await expectMaterial(journey, 'Required choice')
+  await page.keyboard.press('Escape')
+  await counted('required', [])
+  await choice.waitFor()
+  assert.deepEqual(
+    await choice.getByRole('button').allTextContents(),
+    ['Confirm choice'],
+    'No invented close control',
+  )
+  await choice.getByRole('button').click()
+  await choice.waitFor({ state: 'hidden' })
+  await counted('required', [[]])
+}
+
+async function runComposition(journey, { viewport, nested, picture }) {
+  const { page, bridge } = journey
+  await bridge.clear()
+  await page.setViewportSize(viewport)
+  await stackThreeLevels(journey, nested)
+  await trapInput(journey)
+  await page.screenshot({ path: path.join(output, picture) })
+  await closeInOrder(journey)
+  await closeOutOfOrder(journey, nested)
+  const name = nested ? 'upgrade' : 'army'
+  await bridge.clear()
+  await journey.run(['portals', name])
+  await useSelect(journey, name)
+  await useMenu(journey, name)
+  await answerPrompts(journey, name)
+  await dimBackground(journey, viewport)
+  await closeWithControls(journey)
+  if (nested) return
+  await keepNativeContract(journey)
+  await requireChoice(journey)
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const language of ['fr', 'en']) {
+    const context = await browser.newContext({
+      hasTouch: true,
+      storageState: savedLanguage(language),
+    })
+    const page = await context.newPage()
+    const bridge = await openEngineBridge(page, {
+      styles: ['ui/material-components.css'],
+      modules: ['/fixtures/modal-boundary-fixture.mjs'],
+      eventName: 'fixture-command',
+      overrides: replacement ? { 'ui/modal-boundary.mjs': replacement } : {},
+      markup,
+    })
+    const journey = createJourney(page, bridge)
+    for (const viewport of viewports)
+      for (const nested of [false, true]) {
+        const size = viewport.width + 'x' + viewport.height
+        const shape = nested ? 'nested' : 'siblings'
+        const picture = [name, language, size, shape].join('-') + '.png'
+        await runComposition(journey, { viewport, nested, picture })
+        reports.push({ browser: name, language, ...viewport, nested })
+        console.log(name, language, size, shape, 'passed')
+      }
+    assert.deepEqual(bridge.errors, [])
+    await context.close()
+  }
+})
+writeFileSync(
+  path.join(output, 'result.json'),
+  JSON.stringify(reports, null, 2),
+)
+console.log(
+  'PASS modal compositions FR/EN and MUI portals, 3 levels, focus traps, irregular closes, preserved inert state',
+)

@@ -2956,6 +2956,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/engine-bridge-fixture.mjs": {
+    "evidence": "work/browser-tests/quick-gestures-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/game-menu-ownership-cases.mjs": {
     "evidence": "Playwright comparison states for the game menu in GitHub Actions 50964003283",
     "owner": "quality",
@@ -3106,6 +3111,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/lobby-visual-journey.mjs": {
+    "evidence": "work/browser-tests/lobby-visual-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3158,6 +3168,16 @@
   },
   "work/browser-tests/mobile-variant-scenarios.mjs": {
     "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/modal-boundary-fixture.mjs": {
+    "evidence": "work/browser-tests/modal-boundary-stack.mjs (served by); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/modal-boundary-stack.mjs": {
+    "evidence": "work/browser-tests/modal-boundary-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
