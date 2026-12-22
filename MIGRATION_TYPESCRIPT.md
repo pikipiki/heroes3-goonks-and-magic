@@ -50,7 +50,7 @@ Accordée par Franky pour employer un surplus de tokens, **du 22 décembre au so
 - **Interdit :** publier ces conversions, convertir un écran, changer un comportement, déclarer P02 ouverte.
 - **Méthode :** la source `src/browser/*.mts` génère le `.mjs` déjà servi, comme dans l’essai `pilot/typescript-on-release-20261222`. Chaque module exige types stricts, tests, couverture à 100 % et preuve d’équivalence avec le fichier d’origine.
 - **Après G0 à G5 :** rejouer chaque lot sur la révision commune, refaire ses preuves, puis publier par petits lots. Un module dont l’original a changé entre-temps est à reconvertir.
-- **Reprise par Codex, Claude ou Antigravity :** lire le [guide de conversion](docs/typescript-migration/guide-conversion-module.md), puis les registres `TS-*-modules-2026-12-22.md` sur ces branches. Une branche sans registre est à considérer comme non vérifiée.
+- **Reprise par Codex, Claude ou Antigravity :** lire le [guide de conversion](docs/typescript-migration/guide-conversion-module.md), puis les registres `TS-*-modules-2026-12-22.md` sur ces branches. Une branche sans registre est à considérer comme non vérifiée. Le lot B (16 modules, `cf0e703d`) a passé une relecture indépendante sans différence de comportement.
 
 ## Relais avant épuisement des tokens
 

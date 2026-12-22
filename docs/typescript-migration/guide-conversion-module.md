@@ -12,6 +12,18 @@ Guide commun à Codex, Claude et Antigravity. Il a servi aux seize modules du lo
 
 Le choix est expliqué dans l’ADR 0002, `docs/adr/0002-browser-typescript-pilot.md` sur la branche `pilot/typescript-on-release-20261222`.
 
+## 0. Installer les outils
+
+Depuis la racine, une fois par clone, puis `build:ui` après chaque changement dans `src/ui/` :
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+pnpm run build:ui
+```
+
+`build:ui` crée `web/ui/mui-runtime.mjs` et `web/ui/radar-runtime.mjs`, que Git ignore. Sans eux, `compare.mjs` et une partie de Vitest s’arrêtent sur `ERR_MODULE_NOT_FOUND`. Sauf mention contraire, toutes les commandes de ce guide partent de la racine. Le clone doit contenir la révision de référence : un clone superficiel ne l’a pas.
+
 ## 1. Choisir le module
 
 ```sh
@@ -77,9 +89,8 @@ node scripts/check-comments.mjs shrink
 node scripts/check-comments.mjs check --base $QUALITY_BASE
 node tests/quality/scope-reconcile.mjs
 node tests/quality/check-format.mjs --base $QUALITY_BASE
-cd tests/quality
-node lint.mjs --prune-suppressions && node lint.mjs
-node check-dom-css.mjs
+(cd tests/quality && node lint.mjs --prune-suppressions && node lint.mjs)
+(cd tests/quality && node check-dom-css.mjs)
 ```
 
 Un nouveau `.mjs` demande une entrée dans `inventory-current.json`. Les `.mts` n’en ont pas encore.
@@ -107,13 +118,14 @@ Si une preuve native contient l’empreinte du module, ajoute la nouvelle emprei
 | Problème | Solution qui garde le comportement |
 | --- | --- |
 | `split(':').at(-1)` peut être `undefined` pour `tsc` | `replace(/^.*:/s, '')`. Ne pas ajouter `?? ''` : cette branche ne sert jamais et fait baisser la couverture. |
-| Un nombre facultatif est comparé avec `>` | Valeur par défaut `NaN`, qui se compare comme `undefined`. `0` changerait le résultat de `>=`. |
+| Un nombre facultatif est comparé avec `>` | Valeur par défaut `NaN`, seulement si la valeur ne sert qu’à des comparaisons d’ordre (`<`, `>`, `<=`, `>=`) : `NaN` et `undefined` y donnent toujours `false`, alors que `0` changerait `>=`. Avec `===` ou dans un texte (`${valeur}`), les deux diffèrent : garder `undefined` dans le type. |
 | `match()` peut rendre `null` | `const [, partie] = texte.match(motif) ?? []`, si un test couvre l’absence de résultat. |
 | `Map.has()` ne précise pas le type | Garde `(valeur: unknown): valeur is Type => table.has(valeur)`. |
 | `filter(Boolean)` garde `undefined` dans le type | Garde de type nommée. |
 | Une fonction qui lève toujours une erreur ne précise rien | L’annoter : `const fail: () => never = () => { … }`. |
 | Un objet est complété après sa création | Le créer complet. Vérifier l’ordre des appels avec la comparaison. |
 | `Missing initializer in const declaration` dans un `.d.mts` | Écrire `export declare const`, que le contrôle des commentaires sait lire. |
+| `ERR_PNPM_IGNORED_BUILDS` pendant une commande ou un commit | `pnpm` a relancé une installation. Restaurer `tests/quality/pnpm-workspace.yaml` avec Git, puis relancer la deuxième commande de l’étape 0. |
 | « suppressions left » au lint | `node lint.mjs --prune-suppressions` : le module émis respecte mieux les règles, la dette baisse. |
 
 ## Rejouer les lots après G0 à G5
