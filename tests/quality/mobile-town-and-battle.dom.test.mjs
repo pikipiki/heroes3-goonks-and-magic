@@ -1,7 +1,11 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import {
+  closeGame,
+  openGame,
+  pressStaleButton,
+} from './mobile-game-fixtures.mjs'
 
 let env
 let root
@@ -121,6 +125,9 @@ it('handles recruitment, online lobby and dialog controls', async () => {
   await act(/^Chrono/u)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
 
+  sendState({ mode: 'market' }, env)
+  pressStaleButton(root, 'market-back')
+  expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(74, 0, 0, 0, 0, 0)
   sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, env)
   await act(/Valider la compétence/u)
 })

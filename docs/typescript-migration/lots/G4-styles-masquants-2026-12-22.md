@@ -235,4 +235,4 @@ Une relecture récente ne dispense pas de relire un changement d’écran publi�
 
 ## Tests DOM écrits comme un joueur, 22 décembre
 
-Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Deux de ces tests sont alignés sur le lot du cycle de vie. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Deux de ces tests sont alignés sur le lot du cycle de vie, avec ou sans sa fusion. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).

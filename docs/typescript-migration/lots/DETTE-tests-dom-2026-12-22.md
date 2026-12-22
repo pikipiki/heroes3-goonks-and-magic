@@ -107,6 +107,7 @@ Les deux occurrences restantes portent sur un champ caché vidé par le moteur e
 - `troop-deployment-panel` ne force plus une option désactivée. La troupe devient indéployable par une mise à jour de l’état.
 - La copie du code personnel dans `hosted-turn-notifications-edges` vérifie maintenant le texte copié. Une première réécriture avait perdu cette étape ; la couverture complète l’a montré.
 - Le second doigt se relève avec `userEvent`. La simulation neutralise `preventDefault` sur cet appui, sinon `userEvent` n’émet pas le relâchement.
+- `mobile-town-and-battle` appuyait sur « Retour » dans le marché, que G4 retire. Il utilise maintenant un bouton resté d’un ancien écran et vérifie la commande 74, ce que l’ancien test ne faisait pas.
 - `lobby-choices-refresh` et `mobile-menus-and-map` attendent la confirmation du moteur avant de changer un champ désactivé.
 
 ## Laissés tels quels
