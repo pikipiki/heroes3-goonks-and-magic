@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [choices]
+        case: [options]
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -25,7 +25,7 @@ jobs:
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: node tests/quality/node_modules/eslint/bin/eslint.js --config tests/quality/eslint.config.mjs work/browser-tests/lobby-choice-proof-compare.mjs work/browser-tests/lobby-choice-proof-fixture.mjs work/browser-tests/lobby-choice-proof-scenarios.mjs
       - run: pnpm run build:ui
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --only-shell chromium
       - name: Verify public lobby choices and their bridge acknowledgements
         env:
           GH_TOKEN: ${{ github.token }}
