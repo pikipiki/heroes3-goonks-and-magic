@@ -16,13 +16,13 @@ it('renders modal rail chrome in landscape, tracks sources, observers and portra
   app.dataset.mode = 'town'
   Object.defineProperty(app, 'clientWidth', { configurable: true, value: 844 })
   Object.defineProperty(app, 'clientHeight', { configurable: true, value: 390 })
-  app.innerHTML =
-    '<div class="mobile-top"><button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div></div>'
+  const chrome = document.createElement('div')
+  chrome.className = 'mobile-top'
+  chrome.innerHTML =
+    '<button id="game-menu-toggle"></button><div class="mobile-resources"></div><div class="mobile-calendar" data-recruit-days="2"></div>'
+  app.append(chrome)
   document.body.append(app)
-  const chrome = app.querySelector('.mobile-top')
-  chrome.getBoundingClientRect = () => ({
-    height: 40,
-  })
+  chrome.getBoundingClientRect = () => ({ height: 40 })
 
   const menuClicks = []
   app.querySelector('#game-menu-toggle').addEventListener('click', () => {

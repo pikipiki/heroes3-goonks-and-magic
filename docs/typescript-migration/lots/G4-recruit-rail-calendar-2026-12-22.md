@@ -11,3 +11,5 @@ Le run 50958495388 a validé le témoin natif source127 sur ces mêmes sources, 
 Le run 50961991044 a passé le lint puis s’est arrêté sur des espaces en fin de ligne dans le workflow de qualification. Ils sont retirés, sans autre changement.
 
 Le clone du workflow remonte à huit commits pour atteindre la base `f45adbe3`. Le run précédent est annulé, il ne contenait pas cette base.
+
+Le run 50962919102 a refusé une sélection directe déplacée dans le test historique du rail. Le test construit maintenant sa barre du royaume, ce qui retire deux sélections directes. Le hook complet passe en local contre `f45adbe3`.
