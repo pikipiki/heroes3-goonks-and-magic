@@ -9,7 +9,8 @@ export function factionArtPaths({id, key} = {}) {
   return [backdrop, crest];
 }
 
-export function factionArt(faction) {
+export function factionArt(faction, missing = new Set()) {
   const [backdrop, crest] = factionArtPaths(faction);
-  return `<figure class="lobby-faction-art"><img src="${backdrop}" alt=""><img class="lobby-castle-symbol" src="${crest}" alt=""></figure>`;
+  const image = (path, className = '') => missing.has(path) ? '' : `<img${className} src="${path}" alt="">`;
+  return `<figure class="lobby-faction-art">${image(backdrop)}${image(crest, ' class="lobby-castle-symbol"')}</figure>`;
 }

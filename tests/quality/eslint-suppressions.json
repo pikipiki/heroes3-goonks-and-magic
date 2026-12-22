@@ -3481,7 +3481,7 @@
   },
   "tests/quality/lobby-choices.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 67
+      "count": 59
     }
   },
   "tests/quality/lobby-options.dom.test.mjs": {
@@ -4716,9 +4716,6 @@
     }
   },
   "web/lobby-choices.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "id-length": {
       "count": 37
     },
@@ -4908,9 +4905,6 @@
     }
   },
   "web/scenario-filters.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
     }

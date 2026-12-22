@@ -121,6 +121,15 @@ export function createOnlineLobby(root, command) {
 
   let defaultScenario = false;
   let scenarioFilters;
+  function showSelectedPreview(list, matches) {
+    const index = matches.findIndex(({map}) => map.index === state.onlineScenarioIndex);
+    const row = list.children[index];
+    if (!row || row.querySelector('img')) return;
+    const image = document.createElement('img');
+    image.width = image.height = 80;
+    row.prepend(image);
+    showScenarioPreview(image, matches[index].map.path);
+  }
   function renderScenarios() {
     const humans = state.onlineRoomLimit;
     const fr = getLanguage() === 'fr';
@@ -129,14 +138,19 @@ export function createOnlineLobby(root, command) {
     }));
     const list = body.querySelector('[data-online-scenarios]');
     scenarioFilters.setCatalogueLoading(!!state.mapsLoading && !scenarios.length);
-    const markup = scenarios.map(map => button(scenarioTitle(map.name), 'choose-scenario', {
+    const rowMarkup = map => button(scenarioTitle(map.name), 'choose-scenario', {
       details: scenarioDetails(map, fr), id: String(map.index),
       pressed: map.index === state.onlineScenarioIndex, disabled: !!sending,
-    })).join('');
+    });
+    const markup = scenarios.map(rowMarkup).join('');
     if (markup !== list.dataset.markup) {
-      write(list, markup);
-      for(const [index,row]of [...list.children].entries()){const map=scenarios[index];if(map?.index===state.onlineScenarioIndex){const image=document.createElement('img');image.width=image.height=80;image.alt='';row.prepend(image);showScenarioPreview(image,map.path);}}
-      scenarioFilters.update([...list.children].map((row, index) => ({row, map: scenarios[index]})), {french: fr});
+      list.dataset.markup = markup;
+      let stable = false;
+      scenarioFilters.update(scenarios.map(map => ({name: scenarioTitle(map.name), map})), {french: fr, show(matches) {
+        renderMarkup(list, matches.map(({map}) => rowMarkup(map)).join(''), {stable});
+        stable = true;
+        showSelectedPreview(list, matches);
+      }});
     }
     updateNotice(body, 'data-online-scenario-loading role="status"', state.mapsLoading
       ? t('Loading scenarios…', 'Chargement des scénarios…') : '');

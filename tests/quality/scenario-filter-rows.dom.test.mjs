@@ -1,0 +1,55 @@
+import { screen, userEvent } from 'storybook/test'
+import { afterEach, expect, it } from 'vitest'
+import { mountScenarioFilters } from '../../web/scenario-filters.mjs'
+import {
+  createUIElement,
+  renderMarkup,
+} from '../../web/ui/material-components.mjs'
+
+afterEach(() => document.body.replaceChildren())
+
+function mountRows(names) {
+  const root = document.createElement('section')
+  const label = document.createElement('label')
+  const search = document.createElement('input')
+  search.type = 'search'
+  label.append(search)
+  const list = document.createElement('div')
+  list.className = 'lobby-picker-grid'
+  root.append(label, list)
+  document.body.append(root)
+  const filters = mountScenarioFilters(root)
+  const update = (labels) => {
+    const rows = labels.map((name) => {
+      const row = createUIElement('button')
+      renderMarkup(row, `<span>${name}</span>`)
+      return { row, name }
+    })
+    list.replaceChildren(...rows.map(({ row }) => row))
+    filters.update(rows)
+    return rows
+  }
+  return { search, list, update, rows: update(names) }
+}
+
+const order = (list) => [...list.children].map((row) => row.textContent)
+
+it('returns retained native rows to their place after a search', async () => {
+  const { search, list, rows } = mountRows(['Alpha', 'Beta', 'Gamma', 'Delta'])
+  await userEvent.type(search, 'ta')
+  expect(order(list)).toEqual(['Beta', 'Delta'])
+  await userEvent.clear(search)
+  expect(order(list)).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta'])
+  expect([...list.children]).toEqual(rows.map(({ row }) => row))
+})
+
+it('forgets the rows of an older catalogue', async () => {
+  const { search, update } = mountRows(['Alpha', 'Beta'])
+  await userEvent.type(search, 'beta')
+  update(['Alpha', 'Betamax'])
+  expect(screen.queryByRole('button', { name: 'Beta' })).toBeNull()
+  await userEvent.clear(search)
+  expect(screen.getByRole('button', { name: 'Alpha' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Betamax' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Beta' })).toBeNull()
+})

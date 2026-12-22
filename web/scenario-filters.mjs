@@ -1,4 +1,4 @@
-import {createMaterialSelects,createUIElement,renderMarkup} from './ui/material-components.mjs';
+import {createMaterialSelects,createUIElement,detachUIPanel,renderMarkup} from './ui/material-components.mjs';
 import {scenarioSize} from './scenario-details.mjs';
 
 const standardSizes = ['S', 'M', 'L', 'XL', 'H', 'XH', 'G'];
@@ -9,6 +9,26 @@ const inactiveFields = {
   size: inactiveField, players: inactiveField, humans: inactiveField,
   computers: inactiveField, faction: inactiveField,
 };
+
+function mountNativeRows(list) {
+  const owner = document.createComment('rows');
+  list.after(owner);
+  return {
+    show(rows, matches) {
+      const visible = new Set(matches);
+      let next = list.firstChild;
+      for (const entry of rows) {
+        const {row} = entry;
+        if (row === next) next = row.nextSibling;
+        if (!visible.has(entry)) detachUIPanel(row, owner);
+        else if (row.parentNode !== list) list.insertBefore(row, next);
+      }
+    },
+    release() {
+      owner.remove();
+    },
+  };
+}
 
 function createFilterPanel(search, apply) {
   const panel = document.createElement('div');
@@ -40,7 +60,7 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
   const search = root.querySelector('input[type=search]');
   const list = root.querySelector('.lobby-picker-grid,[data-online-scenarios]');
   const countsFor = map => map.humanCounts ?? (Number.isInteger(map.humans) ? [map.humans] : []);
-  let rows = [], frenchLanguage = false, controls, reset = null;
+  let rows = [], shown, showRows, nativeRows, frenchLanguage = false, controls, reset = null;
   let visibleCount, catalogueLoading = false, emptyStatus;
   const translate = (english, french) => frenchLanguage ? french : english;
   const currentFields = () => controls?.fields ?? inactiveFields;
@@ -49,20 +69,25 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
     controls?.selects.update();
     const {size, players, humans, computers, faction} = currentFields();
     const query = searchKey(search.value.trim());
-    let visible = 0;
-    for (const {row, name, map, showComposition} of rows) {
+    const matches = [];
+    for (const entry of rows) {
+      const {name, map, showComposition} = entry;
       const humanCount = matchingHumans(map);
       const match = name.includes(query) &&
         (!size.value || size.value === scenarioSize(map)) &&
         (!players.value || Number(players.value) === map.players) &&
         ((!humans.value && !computers.value) || humanCount !== undefined) &&
         (!faction.value || faction.value === (map.castleChoices > 0 ? 'choice' : map.castleChoices === 0 ? 'fixed' : ''));
-      row.hidden = !match;
       if (match) {
-        visible++;
+        matches.push(entry);
         showComposition?.(humanCount);
       }
     }
+    if (matches.length !== shown?.length || matches.some((entry, index) => entry !== shown[index])) {
+      shown = matches;
+      showRows?.(matches);
+    }
+    const visible = matches.length;
     visibleCount = visible;
     renderEmptyStatus();
     if (controls) updateFilterStatus(query, visible);
@@ -157,11 +182,15 @@ export function mountScenarioFilters(root, { nativeResetClick = false } = {}) {
       catalogueLoading = loading;
       renderEmptyStatus();
     },
-    update(entries, {french = false, enabled = true} = {}) {
+    update(entries, {french = false, enabled = true, show} = {}) {
       frenchLanguage = french;
-      rows = entries.map(({row, map = {}, showComposition}) => ({
-        row, map, showComposition, name: searchKey(row.querySelector('.lobby-choice-name').textContent),
+      rows = entries.map(({name, map = {}, ...entry}) => ({
+        ...entry, map, name: searchKey(name),
       }));
+      shown = undefined;
+      nativeRows?.release();
+      nativeRows = show ? undefined : mountNativeRows(list);
+      showRows = show ?? (matches => nativeRows.show(rows, matches));
       if (!enabled) {
         if (controls) {
           controls.selects.close();

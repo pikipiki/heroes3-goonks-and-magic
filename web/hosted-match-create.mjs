@@ -158,7 +158,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       const details = row.querySelector('.lobby-map-meta');
       row.querySelector('.lobby-choice-name').textContent = scenarioTitle(item.name);
       if (item === selected) row.querySelector('.lobby-choice-check').textContent = '✓';
-      return {row, map: data, showComposition(humans) {
+      return {row, name: scenarioTitle(item.name), map: data, showComposition(humans) {
         const count = filters.compositionFiltered ? humans : item === selected ? castles.humanSeats.length : data.humans;
         details.textContent = scenarioDetails({...data, humans: count}, fr);
       }};

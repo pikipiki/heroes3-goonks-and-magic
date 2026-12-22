@@ -978,5 +978,35 @@
     "previous": [
       "f8fa15fe86fdd81fcd8b5ab7feb1003b3c7586a3653a12b9b9f4a6ad3b6ffb16"
     ]
+  },
+  "web/faction-art.mjs": {
+    "current": "1cf068bd2980c47c8feff1908ce71acc1f0afe009ea9bee66452683ecb075aee",
+    "previous": [
+      "49f8ca154bd3f643abde61654a86021750aa9d2e63e33d2dbb1bb20aec434bb2"
+    ]
+  },
+  "web/lobby-choices.css": {
+    "current": "579fca55073b63895a68acf8ec914b824c5b8077ad55c2ffe2933e8d82ff2bc1",
+    "previous": [
+      "2452a434f8f29494c0d7dc3e28d912349264094279169174b01c2746e5bd6bc9"
+    ]
+  },
+  "web/lobby-choices.mjs": {
+    "current": "cf41e4c674b04f7966e1ace751b7f41ad08e1bc1aab879e34774aca68e72acb8",
+    "previous": [
+      "adb63cebf2765e8a21515822adbe4342c6b6f5e2dfa425f2c8ba880ce4a3de8d"
+    ]
+  },
+  "web/online-lobby.mjs": {
+    "current": "5d4249c26fc95dea3b5e3b1a988111a7600b5c83f093861075e89f26a69f60ca",
+    "previous": [
+      "ea8f2af19023eeb78476eab9f903b678d5d4fcf026d399241a815cfb2a8222f1"
+    ]
+  },
+  "web/scenario-filters.mjs": {
+    "current": "934a78d31f1e37966e357a083b94b2e5a4be39162ad21c7028637f9104218338",
+    "previous": [
+      "66f22a8774326916630f4bc037bde7fc53dd4b880932cba58e5ff76338e66df2"
+    ]
   }
 }

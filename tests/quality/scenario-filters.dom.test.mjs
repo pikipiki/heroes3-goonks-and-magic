@@ -26,7 +26,7 @@ function entry(root, name, map, showComposition) {
   const row = document.createElement('li')
   row.innerHTML = `<span class="lobby-choice-name">${name}</span>`
   root.querySelector('ul').append(row)
-  return { row, map, showComposition }
+  return { row, name, map, showComposition }
 }
 
 const values = (select) => [...select.options].map((option) => option.value)

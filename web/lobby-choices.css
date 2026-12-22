@@ -3,7 +3,6 @@
 #mobile-app .lobby-native-label{display:none}
 #mobile-app .lobby-setting{min-width:0;width:100%;container-type:inline-size}
 #mobile-app .lobby-setting h3{display:flex;align-items:center;gap:8px;color:#f6dc98;font-size:var(--ui-type-body1);margin:0 0 8px;font-weight:normal}
-#mobile-app .lobby-setting[hidden]{display:none}
 :is(#mobile-app,#game-menu) .lobby-choice-card{display:flex;align-items:stretch;gap:12px;min-height:100px;text-align:left;padding:0;overflow:hidden;border:2px ridge #c5a364;background:linear-gradient(100deg,#392316,#1b120c);-webkit-tap-highlight-color:transparent}
 :is(#mobile-app,#game-menu) .lobby-choice-card>span{display:flex;flex:1;flex-direction:column;justify-content:center;gap:4px;padding:10px 10px 10px 0;min-width:0}
 :is(#mobile-app,#game-menu) .lobby-choice-card small{font:11px/1.3 system-ui,sans-serif;color:#c8b993;letter-spacing:.05em;text-transform:uppercase}
@@ -49,7 +48,7 @@
 @media(prefers-reduced-motion:reduce){#mobile-app .lobby-setting[aria-busy=true] h3::after{animation:none}}
 
 :is(#mobile-app,#game-menu) .lobby-faction-art{position:relative;display:block;flex-shrink:0;width:100%;height:112px;margin:0;overflow:hidden;background:#181109}
-:is(#mobile-app,#game-menu) .lobby-faction-art>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:.8}
+:is(#mobile-app,#game-menu) .lobby-faction-art>img:not(.lobby-castle-symbol){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:.8}
 :is(#mobile-app,#game-menu) .lobby-faction-art>.lobby-castle-symbol{position:absolute;left:10%;bottom:3px;width:80%;height:94%;object-fit:contain;filter:drop-shadow(0 3px 3px #0008)}
 :is(#mobile-app,#game-menu) .lobby-choice-card>.lobby-faction-art{width:112px;height:124px;align-self:stretch;border-right:1px solid #ad8b50}
 @media(orientation:landscape) and (min-width:560px){:is(#mobile-app,#game-menu) .lobby-picker .lobby-faction-art{height:90px}}

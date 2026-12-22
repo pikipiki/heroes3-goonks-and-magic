@@ -1,3 +1,4 @@
+import { screen, userEvent } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { initialChoice, mountLobby } from './lobby-choices-fixtures.mjs'
@@ -193,9 +194,15 @@ it('retains the configured size and income choices as native radios', () => {
   expect(menu.querySelector('[data-custom-size]').value).toBe('72')
   expect(onChange).toHaveBeenCalledOnce()
   expect(income.querySelector('[data-setup-choice]:checked').value).toBe('0')
-  menu.querySelector('[data-player-income]').closest('label').hidden = true
+  const incomeLabel = income.previousSibling
+  incomeLabel.hidden = true
   update(initialChoice)
-  expect(income.hidden).toBe(true)
+  update(initialChoice)
+  expect(income.isConnected).toBe(false)
+  incomeLabel.hidden = false
+  update(initialChoice)
+  expect(incomeLabel.nextSibling).toBe(income)
+  expect(screen.getByLabelText('Normal').checked).toBe(true)
 })
 
 it('closes the map picker when its native select is removed by a lobby refresh', () => {
@@ -221,26 +228,24 @@ it('allows a castle choice when artwork fails to decode', async () => {
   HTMLImageElement.prototype.decode = vi
     .fn()
     .mockRejectedValue(new Error('offline'))
-  const { menu, onChange } = mountLobby(
+  const { onChange } = mountLobby(
     '<label>Castle<select id="mobile-faction-select"><option value="0">Castle</option><option value="9">Goonk</option></select></label>',
   )
-  const card = menu.querySelector('.lobby-choice-card')
+  const card = await screen.findByRole('button', { name: /Choose castle/u })
   await vi.waitFor(() =>
-    expect(card.querySelector('figure img').hidden).toBe(true),
+    expect(screen.getByRole('button', { name: /factionCastle/u })).toBe(card),
   )
-  card.click()
-  await vi.waitFor(() => expect(menu.querySelector('dialog').open).toBe(true))
-  const choice = menu.querySelector('[data-choice-value="9"]')
-  expect(choice.querySelector('img').hidden).toBe(true)
-  expect(choice.textContent).toContain('Goonk')
-  const dialog = menu.querySelector('dialog')
+  expect(screen.queryByAltText('')).toBeNull()
+  await userEvent.click(card)
+  const dialog = await screen.findByRole('dialog')
+  const choice = screen.getByRole('button', { name: 'Goonk' })
+  expect(screen.queryByAltText('')).toBeNull()
   dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
-  choice.click()
+  await userEvent.click(choice)
   expect(onChange).not.toHaveBeenCalled()
   dialog.close()
-  card.click()
-  await vi.waitFor(() => expect(dialog.open).toBe(true))
-  const currentChoice = dialog.querySelector('[data-choice-value="9"]')
-  currentChoice.click()
+  await userEvent.click(card)
+  await screen.findByRole('dialog')
+  await userEvent.click(screen.getByRole('button', { name: 'Goonk' }))
   expect(onChange).toHaveBeenCalledOnce()
 })

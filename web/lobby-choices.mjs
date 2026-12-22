@@ -1,4 +1,4 @@
-import {useScreenComponents,renderMarkup,setClickHandler,radioChoicesMarkup} from './ui/material-components.mjs';
+import {detachUIPanel,useScreenComponents,renderMarkup,setClickHandler,radioChoicesMarkup} from './ui/material-components.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {difficultyIcon,warmSetupChoiceIcons} from './setup-choice-icons.mjs';
@@ -16,7 +16,8 @@ function soloMapMetadata(map, state) {
 
 export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
  const controls=new Map(),artwork=new Map();void warmSetupChoiceIcons();
- let dialog=null,filters=null,source=null,pendingOpen=null;
+ const missingArt=new Set();
+ let dialog=null,search=null,filters=null,source=null,pendingOpen=null;
  const options=s=>[...s.options].map(o=>({value:o.value,label:o.textContent,disabled:o.disabled}));
  const factionKey=(s,value)=>{
   const state=getState(),player=state.players?.find(p=>String(p.color)===s.dataset.playerCastle);
@@ -24,8 +25,13 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
   const key=option?.key??state.factions?.find(f=>String(f.id)===value)?.key;
   return key?.split(':').at(-1);
  };
- const artPaths=(s,value)=>factionArtPaths({id:value,key:factionKey(s,value)});
- const art=(s,value)=>factionArt({id:value,key:factionKey(s,value)});
+ const artPaths=(s,value)=>factionArtPaths({id:value,key:factionKey(s,value)}).filter(path=>!missingArt.has(path));
+ const art=(s,value)=>factionArt({id:value,key:factionKey(s,value)},missingArt);
+ async function decodeArt(host){
+  const known=missingArt.size;
+  await Promise.all([...host.querySelectorAll('img')].map(image=>image.decode().catch(()=>{missingArt.add(image.getAttribute('src'));})));
+  return missingArt.size===known;
+ }
  function preloadFactionArt(s,list){
   for(const option of list)for(const url of artPaths(s,option.value)){
    if(artwork.has(url))continue;
@@ -57,7 +63,7 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
   button.disabled=s.disabled||!list.length;
   const choice=list.find(option=>option.value===s.value);
   const paths=choice&&!isScenarioPending()?artPaths(s,choice.value):null;
-  const key=paths?.join('|');
+  const key=paths&&'art:'+paths.join('|');
   const label=button.querySelector('strong');
   button._artLabel=choice?.label;
   if(key&&button._shownArtKey===key&&label._sourceText!==choice.label){label._sourceText=choice.label;label.textContent=choice.label;}
@@ -67,8 +73,9 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
   const illustration=document.createElement('div');
   renderMarkup(illustration,art(s,choice.value));
   const figure=illustration.firstElementChild;
-  void Promise.all([...figure.querySelectorAll('img')].map(image=>image.decode().catch(()=>{image.hidden=true;}))).then(()=>{
-   if(!button.isConnected||button._artKey!==key)return;
+  void decodeArt(figure).then(complete=>{
+   if(controls.get(s)!==c||button._artKey!==key)return;
+   if(!complete){updateFactionCard(c,s,options(s));return;}
    button.querySelector('figure').replaceWith(figure);
    button._shownArtKey=key;
    label._sourceText=button._artLabel;
@@ -95,27 +102,35 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
   const isFaction=faction(s),button=controls.get(s)?.querySelector('button');
   const opening=isFaction?{select:s,button}:null;
   if(opening){pendingOpen=opening;button.setAttribute('aria-busy','true');}
-  if(!dialog?.isConnected){dialog=document.createElement('dialog');dialog.className='lobby-picker';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','lobby-picker-title');renderMarkup(dialog,'<header><h2 id="lobby-picker-title" tabindex="-1"></h2><button type="button" data-picker-close aria-label="Close choices">✕</button></header><div class="lobby-picker-content"><label class="lobby-picker-search">Search<input type="search" aria-label="Search choices" placeholder="Search…"></label><div class="lobby-picker-grid" role="group"></div></div><footer><button type="button" data-picker-back>← Back</button></footer>');menu.append(dialog);setClickHandler(dialog.querySelector('[data-picker-close]'),close);setClickHandler(dialog.querySelector('[data-picker-back]'),close);dialog.addEventListener('cancel',()=>source=null);filters=mountScenarioFilters(dialog);setClickHandler(dialog.querySelector('.lobby-picker-grid'),e=>{const b=e.target.closest('[data-choice-value]');if(!b||b.disabled||!source)return;const selected=source,value=b.dataset.choiceValue;close();change(selected,value);});}
+  if(!dialog?.isConnected){dialog=document.createElement('dialog');dialog.className='lobby-picker';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','lobby-picker-title');renderMarkup(dialog,'<header><h2 id="lobby-picker-title" tabindex="-1"></h2><button type="button" data-picker-close aria-label="Close choices">✕</button></header><div class="lobby-picker-content"><div class="lobby-picker-grid" role="group"></div></div><footer><button type="button" data-picker-back>← Back</button></footer>');menu.append(dialog);setClickHandler(dialog.querySelector('[data-picker-close]'),close);setClickHandler(dialog.querySelector('[data-picker-back]'),close);dialog.addEventListener('cancel',()=>source=null);search=document.createElement('label');search.className='lobby-picker-search';renderMarkup(search,'Search<input type="search" aria-label="Search choices" placeholder="Search…">');dialog.querySelector('.lobby-picker-content').prepend(search);filters=mountScenarioFilters(dialog);setClickHandler(dialog.querySelector('.lobby-picker-grid'),e=>{const b=e.target.closest('[data-choice-value]');if(!b||b.disabled||!source)return;const selected=source,value=b.dataset.choiceValue;close();change(selected,value);});}
   dialog.dataset.kind=isFaction?'castle':'map';
   dialog.querySelector('h2').textContent=title(s);
   dialog.querySelector('.lobby-picker-grid').setAttribute('aria-label',title(s));
-  dialog.querySelector('.lobby-picker-search').hidden=isFaction;
+  const content=dialog.querySelector('.lobby-picker-content'),grid=dialog.querySelector('.lobby-picker-grid');
+  if(isFaction)detachUIPanel(search,content);else content.prepend(search);
+  missingArt.clear();
   const state=getState(),isMap=!isFaction&&state.mode==='lobby';
   const maps=new Map((!isFaction&&state.mode==='lobby'?state.maps??[]:[]).map(map=>[String(map.index),soloMapMetadata(map,state)]));
   const fr=getLanguage()==='fr';
-  renderMarkup(dialog.querySelector('.lobby-picker-grid'),options(s).map(o=>{
+  const rowMarkup=o=>{
    const map=maps.get(o.value);
    const name=`<span class="lobby-choice-name">${esc(o.label)}</span>`;
    const metadata=map?scenarioDetails(map,fr):'';
    const details=metadata?`<small class="lobby-map-meta">${esc(metadata)}</small>`:'';
    const copy=isFaction?name:`<span class="lobby-choice-copy">${name}${details}</span>`;
    return `<button type="button" data-choice-value="${esc(o.value)}" ${isFaction?`aria-pressed="${o.value===s.value}"`:''} ${o.disabled?'disabled':''}>${isFaction?art(s,o.value):'<img src="./web/h3-theme/adventure-map.svg" alt="">'}${copy}${isFaction?`<span class="lobby-choice-check" aria-hidden="true">${o.value===s.value?'✓':''}</span>`:''}</button>`;
-  }).join(''));
-  if(isMap)for(const image of dialog.querySelectorAll('[data-choice-value] img'))showScenarioPreview(image,maps.get(image.closest('[data-choice-value]').dataset.choiceValue)?.path,{catalogueOnly:true});
-  filters.update([...dialog.querySelectorAll('[data-choice-value]')].map(row=>({row,map:maps.get(row.dataset.choiceValue)})),{french:fr,enabled:isMap});
+  };
+  let stable=false;
+  const show=matches=>{
+   renderMarkup(grid,matches.map(({option})=>rowMarkup(option)).join(''),{stable});stable=true;
+   if(isMap)matches.forEach(({map},index)=>showScenarioPreview(grid.children[index].querySelector('img'),map.path,{catalogueOnly:true}));
+  };
+  const entries=options(s).map(option=>({option,name:option.label,map:maps.get(option.value)}));
+  filters.update(entries,{french:fr,enabled:isMap,show});
   if(opening){
-   await Promise.all([...dialog.querySelectorAll('.lobby-faction-art img')].map(image=>image.decode().catch(()=>{image.hidden=true;})));
+   const complete=await decodeArt(grid);
    if(pendingOpen!==opening)return;
+   if(!complete)show(entries);
    cancelOpening();
    if(!s.isConnected||!button.isConnected||s.disabled||getState().mode!=='lobby')return;
   }
@@ -126,8 +141,10 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
  }
  function update(state){if(!['lobby','load'].includes(state.mode)){cancelOpening();if(dialog?.open)close();for(const [s,c]of controls)if(!s.isConnected){c.remove();controls.delete(s);}return;}
   for(const [s,c]of controls)if(!s.isConnected){c.remove();controls.delete(s);if(source===s)close();if(pendingOpen?.select===s)cancelOpening();}
-  for(const s of menu.querySelectorAll('select:not(.lobby-picker select)')){let c=controls.get(s);if(!c){c=document.createElement('section');c.className='lobby-setting';c.tabIndex=-1;c.dataset.setting=s.id||(s.dataset.playerIncome!==undefined?'income-'+s.dataset.playerIncome:s.dataset.playerCastle!==undefined?'player-'+s.dataset.playerCastle:s.hasAttribute('data-custom-players')?'players':s.hasAttribute('data-custom-humans')?'humans':'size');s.closest('label').classList.add('lobby-native-label');s.closest('label').after(c);controls.set(s,c);}
-   c.hidden=s.closest('label').hidden;c.setAttribute('aria-busy',String(s.dataset.updating==='true'));
+  for(const s of menu.querySelectorAll('select:not(.lobby-picker select)')){let c=controls.get(s);if(!c){c=document.createElement('section');c.className='lobby-setting';c.tabIndex=-1;c.dataset.setting=s.id||(s.dataset.playerIncome!==undefined?'income-'+s.dataset.playerIncome:s.dataset.playerCastle!==undefined?'player-'+s.dataset.playerCastle:s.hasAttribute('data-custom-players')?'players':s.hasAttribute('data-custom-humans')?'humans':'size');s.closest('label').classList.add('lobby-native-label');controls.set(s,c);}
+   const label=s.closest('label');
+   if(label.hidden)detachUIPanel(c,label);else if(!c.isConnected)label.after(c);
+   c.setAttribute('aria-busy',String(s.dataset.updating==='true'));
    if(s.id==='mobile-map-select'){
     if(c.dataset.control!=='map'){
      c.dataset.control='map';
