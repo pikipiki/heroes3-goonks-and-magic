@@ -158,3 +158,7 @@ Le [relevé des preuves G0 à G5](G0-G5-preuves-2026-12-22.md) dit ce qui reste 
 ## Relecture des lots délégués, 22 décembre
 
 Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit les consignes. Le regard extérieur disparaît ; les contrôles automatiques de lignes et les essais dans les deux navigateurs ne changent pas. La vague 51133500154, déjà partie, termine avec l’ancien circuit. La voie de génération du dépôt privé exige encore un accord OpenAI et doit être adaptée avant la vague suivante.
+
+## Test des vues de combat réécrit, 22 décembre
+
+`combat-view-regression-e2e.mjs` suit l’écran actuel et passe trois fois de suite en Chromium et WebKit. Il cherche les commandes par rôle, sans attente fixe, et numérote les 18 commandes envoyées. Une commande ajoutée exprès le fait échouer. Le contrôle des pixels ne porte plus que sur le paysage, car la vue entière est tournée en portrait. Reste `battle-director-e2e.mjs`, confié à DeepSeek.
