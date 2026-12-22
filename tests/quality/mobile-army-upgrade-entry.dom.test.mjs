@@ -1,26 +1,30 @@
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { screen, within } from 'storybook/test'
+import { afterAll, beforeAll, expect, it } from 'vitest'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
-let mobile
+let player
+let navigation
+let navigationArea
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'fr' })
-  await import('../../web/mobile.mjs')
-  mobile = document.querySelector('#mobile-app')
+  const game = await openGame()
+  environment = game.env
+  player = game.player
+  navigationArea = game.navigation
+  navigation = playerControls(navigationArea)
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
+const confirmName = 'Confirmer les améliorations'
+const upgradeAll = /Tout améliorer$/u
+const findQuote = () => screen.queryByRole('dialog', { name: 'Tout améliorer' })
+const quoteControls = () => playerControls(findQuote())
+const openTownArmy = () =>
+  navigation.choose(navigationArea, /(?:Armée|Garnison)/u)
 const pikemen = { id: 1, name: 'Piquier', count: 8 }
 const garrison = { id: 13, name: 'Garnison', slots: [pikemen] }
 const hero = { id: 52, name: 'Catherine', slots: [pikemen] }
@@ -29,18 +33,16 @@ it.each([
   {
     mode: 'town',
     army: garrison,
-    openArmy: () => mobile.querySelector('[data-ui=army]').click(),
-    upgradeAction: '.sheet-body .army-upgrade-all',
+    openArmy: () => openTownArmy(),
   },
   {
     mode: 'hero',
     army: hero,
-    openArmy: () => mobile.querySelector('[data-hero-tab=army]').click(),
-    upgradeAction: '[data-hero-upgrade-all]',
+    openArmy: () => player.user.click(player.button(/^Armée/u)),
   },
 ])(
   'requests the correct native upgrade quote from $mode',
-  ({ mode, army, openArmy, upgradeAction }) => {
+  async ({ mode, army, openArmy }) => {
     const command = environment.runtime._vcmiMobileCommand
     const initial = {
       mode,
@@ -52,18 +54,15 @@ it.each([
     }
     sendState({ mode: 'map', turn: true }, environment)
     sendState(initial, environment)
-    openArmy()
+    await openArmy()
     command.mockClear()
-    const action = mobile.querySelector(upgradeAction)
+    const action = player.button(upgradeAll)
     expect(action.disabled).toBe(false)
-    action.focus()
-    action.click()
+    await player.user.click(action)
     expect(command).toHaveBeenCalledExactlyOnceWith(121, army.id, 0, 0, 0, 0)
 
-    const quote = mobile.querySelector('.army-upgrades-page')
-    expect(quote.querySelector('[data-army-upgrade-confirm]').disabled).toBe(
-      true,
-    )
+    const quote = quoteControls()
+    expect(quote.button(confirmName).disabled).toBe(true)
     sendState(
       {
         ...initial,
@@ -75,17 +74,17 @@ it.each([
       },
       environment,
     )
-    expect(quote.querySelector('[role=status]').textContent).toContain(
+    expect(within(findQuote()).getByRole('status').textContent).toContain(
       'Ces créatures n’ont plus d’évolution disponible.',
     )
-    expect(quote.querySelector('[data-army-upgrade-confirm]')).toBeNull()
-    quote.querySelector('[data-army-upgrade-cancel]').click()
-    expect(quote.isConnected).toBe(false)
+    expect(quote.findButton(confirmName)).toBeNull()
+    await quote.press('Retour')
+    expect(findQuote()).toBeNull()
     expect(command).toHaveBeenCalledTimes(1)
   },
 )
 
-it('shows the quoted evolution and closes the quote when the player loses their turn', () => {
+it('shows the quoted evolution and closes the quote when the player loses their turn', async () => {
   const command = environment.runtime._vcmiMobileCommand
   const initial = {
     mode: 'town',
@@ -95,9 +94,9 @@ it('shows the quoted evolution and closes the quote when the player loses their 
   }
   sendState({ mode: 'map', turn: true }, environment)
   sendState(initial, environment)
-  mobile.querySelector('[data-ui=army]').click()
+  await openTownArmy()
   command.mockClear()
-  mobile.querySelector('.sheet-body .army-upgrade-all').click()
+  await player.press(upgradeAll)
 
   const halberdier = {
     id: 1,
@@ -112,28 +111,24 @@ it('shows the quoted evolution and closes the quote when the player loses their 
     units: [halberdier],
     cost: [0, 0, 0, 0, 0, 0, 400],
   }
-  const quote = mobile.querySelector('.army-upgrades-page')
+  const quote = quoteControls()
+  const evolution = () => within(findQuote()).queryByRole('article')
   sendState(
     { ...initial, armyUpgradeQuote: { ...armyUpgradeQuote, armyId: hero.id } },
     environment,
   )
-  expect(quote.querySelector('.army-upgrade-unit')).toBeNull()
-  expect(quote.querySelector('[data-army-upgrade-confirm]').disabled).toBe(true)
+  expect(evolution()).toBeNull()
+  expect(quote.button(confirmName).disabled).toBe(true)
 
   sendState({ ...initial, armyUpgradeQuote }, environment)
-  const evolution = quote.querySelector('.army-upgrade-unit')
-  expect(evolution.textContent).toContain('Piquier × 8')
-  expect(evolution.textContent).toContain('Hallebardier × 8')
+  expect(evolution().textContent).toContain('Piquier × 8')
+  expect(evolution().textContent).toContain('Hallebardier × 8')
   expect(
-    evolution
-      .querySelector('[data-creature-portrait="1"]')
-      .getAttribute('aria-label'),
-  ).toBe('Hallebardier')
-  expect(quote.querySelector('[data-army-upgrade-confirm]').disabled).toBe(
-    false,
-  )
+    within(evolution()).getByRole('img', { name: 'Hallebardier' }),
+  ).toBeTruthy()
+  expect(quote.button(confirmName).disabled).toBe(false)
 
   sendState({ ...initial, armyUpgradeQuote, turn: false }, environment)
-  expect(quote.isConnected).toBe(false)
+  expect(findQuote()).toBeNull()
   expect(command).toHaveBeenCalledExactlyOnceWith(121, garrison.id, 0, 0, 0, 0)
 })

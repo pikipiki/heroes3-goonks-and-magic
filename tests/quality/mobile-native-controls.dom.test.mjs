@@ -1,46 +1,42 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
-import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { gameNavigation, playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 let application
+let scene
+let navigation
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  application = document.querySelector('#mobile-app')
-  setElementSize(application, 390, 844)
-  setElementSize(application.querySelector('.mobile-top'), 390, 48)
-  setElementSize(application.querySelector('.mobile-nav'), 390, 56, 788, 0)
-  setElementSize(application.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  vi.advanceTimersByTime(500)
+  const game = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = game.env
+  application = game.root
+  scene = game.scene
+  navigation = playerControls(game.navigation)
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
-const navigationButton = (action) =>
-  application.querySelector(`.mobile-nav [data-ui="${action}"]`)
+const navigationArea = () => gameNavigation(application)
+const lobby = () => screen.queryByRole('region', { name: /invitations$/u })
+const lobbyControls = () => playerControls(lobby())
+const cameraName = 'Changer la vue du combat'
+const marketPage = () =>
+  screen.queryByRole('heading', { name: /Market/u })?.closest('section') ?? null
+const toast = (message) => within(application).queryByText(message)
 
 it.each([
-  ['en', 'Rooms and invitations', 'Mobile view'],
-  ['fr', 'Salons et invitations', 'Vue mobile'],
+  ['en', 'Rooms and invitations', 'Mobile view', /Classic/u],
+  ['fr', 'Salons et invitations', 'Vue mobile', /classique/iu],
 ])(
   'returns from the classic online lobby to the same mobile room list in %s',
-  (language, heading, returnLabel) => {
+  async (language, heading, returnLabel, classicLabel) => {
     localeSession.language = language
     const runtime = environment.runtime
     runtime._vcmiOnlineRoomAction = vi.fn()
@@ -52,21 +48,18 @@ it.each([
     }
     try {
       sendState(browser, environment)
-      const panel = application.querySelector('.online-lobby')
-      expect(panel.isConnected).toBe(true)
-      expect(panel.querySelector('h2').textContent).toBe(heading)
+      const opened = lobby()
+      expect(
+        within(opened).getByRole('heading', { name: heading }),
+      ).toBeTruthy()
 
-      panel.querySelector('[data-room-action="classic"]').click()
+      await lobbyControls().choose(lobby(), classicLabel)
       sendState(browser, environment)
-      expect(application.querySelector('.online-lobby')).toBeNull()
-      const mobileView = navigationButton('online-mobile')
-      expect(mobileView.textContent).toBe(returnLabel)
-      mobileView.click()
+      expect(lobby()).toBeNull()
+      await navigation.press(returnLabel)
 
-      expect(application.querySelector('.online-lobby')).toBe(panel)
-      expect(panel.querySelector('[data-online-account]').textContent).toBe(
-        'Guest',
-      )
+      expect(lobby()).toBe(opened)
+      expect(within(application).getByText('Guest')).toBeTruthy()
       expect(runtime._vcmiOnlineRoomAction).not.toHaveBeenCalled()
     } finally {
       delete runtime._vcmiOnlineRoomAction
@@ -80,7 +73,7 @@ it.each([
   ['fr', 'Déjà attendu', 'Attendre'],
 ])(
   'prevents a second wait until the native battle allows it in %s',
-  (language, unavailable, available) => {
+  async (language, unavailable, available) => {
     localeSession.language = language
     vi.advanceTimersByTime(600)
     sendState({ mode: 'map' }, environment)
@@ -88,18 +81,17 @@ it.each([
     const command = environment.runtime._vcmiMobileCommand
     sendState({ ...ready, canWait: false }, environment)
     command.mockClear()
-    const wait = () => navigationButton('wait')
-    expect(wait().textContent).toContain(unavailable)
-    expect(wait().disabled).toBe(true)
-    wait().click()
+    await navigation.openMore(navigationArea())
+    const waited = screen.getByRole('menuitem', { name: unavailable })
+    expect(waited.disabled).toBe(true)
+    await navigation.user.click(waited)
+    await navigation.user.keyboard('{Escape}')
     expect(command).not.toHaveBeenCalled()
 
     const round = ready.round + 1
     sendState({ ...ready, round }, environment)
-    expect(wait().textContent).toContain(available)
-    expect(wait().disabled).toBe(false)
     command.mockClear()
-    wait().click()
+    await navigation.choose(navigationArea(), available)
     expect(command).toHaveBeenCalledExactlyOnceWith(
       12,
       ready.activeStack,
@@ -111,35 +103,34 @@ it.each([
   },
 )
 
-it('opens English battle inspection and routes an inspected stack to the engine', () => {
+it('opens English battle inspection and routes an inspected stack to the engine', async () => {
   localeSession.language = 'en'
   sendState({ mode: 'map' }, environment)
   const battle = buildRichBattleState()
   sendState(battle, environment)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  navigationButton('battle-inspect').click()
-  const sheet = application.querySelector('.mobile-sheet')
-  expect(sheet.querySelector('h2').textContent).toBe('Inspect creatures')
-  const target = sheet.querySelector('[data-inspect-stack="2"]')
-  expect(target.textContent).toContain('Gobelin')
-  target.click()
+  await navigation.choose(navigationArea(), /^Inspect/u)
+  const sheet = screen.getByRole('dialog', { name: 'Inspect creatures' })
+  const sheetControls = playerControls(sheet)
+  await sheetControls.press(/Gobelin/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(114, 2, 0, 0, 0, 0)
-  sheet.querySelector('[data-ui="close-sheet"]').click()
+  await sheetControls.press('Close')
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
 
-it('routes the English fort return control to the native castle', () => {
+it('routes the English fort return control to the native castle', async () => {
   localeSession.language = 'en'
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
   sendState({ mode: 'dialog', dialogKind: 'fort' }, environment)
-  const back = navigationButton('back')
-  expect(back.textContent).toContain('Back to castle')
-  back.click()
+  await navigation.press(/Back to castle$/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(0, 0, 0, 0, 0, 0)
 })
 
-it('waits for the tavern to be built before issuing its native command', () => {
+const recruitHeroes = /(?:Recruter|Taverne|Héros)/u
+
+it('waits for the tavern to be built before issuing its native command', async () => {
   localeSession.language = 'fr'
   const command = environment.runtime._vcmiMobileCommand
   const town = {
@@ -155,10 +146,8 @@ it('waits for the tavern to be built before issuing its native command', () => {
   environment.runFrame(920)
   command.mockClear()
 
-  navigationButton('recruit-heroes').click()
-  expect(application.querySelector('.toast-mobile').textContent).toBe(
-    'Construis une taverne pour recruter des héros.',
-  )
+  await navigation.choose(navigationArea(), recruitHeroes)
+  expect(toast('Construis une taverne pour recruter des héros.')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
   sendState(
@@ -168,20 +157,20 @@ it('waits for the tavern to be built before issuing its native command', () => {
     },
     environment,
   )
-  navigationButton('recruit-heroes').click()
+  await navigation.choose(navigationArea(), recruitHeroes)
   expect(command).toHaveBeenCalledExactlyOnceWith(39, 8, 0, 0, 0, 0)
 })
 
-it('opens the first available hero’s army when the map has no selected hero', () => {
+it('opens the first available hero’s army when the map has no selected hero', async () => {
   localeSession.language = 'en'
   const command = environment.runtime._vcmiMobileCommand
   const hero = { index: 5, name: 'Orrin', movement: 150 }
   sendState({ mode: 'map', turn: true, heroes: [hero] }, environment)
   command.mockClear()
 
-  const troops = navigationButton('heroes')
+  const troops = navigation.button(/Troops|Army|Heroes/u)
   expect(troops.disabled).toBe(false)
-  troops.click()
+  await navigation.user.click(troops)
   expect(command.mock.calls).toEqual([
     [4, 5, 0, 0, 0, 0],
     [55, 0, 0, 0, 0, 0],
@@ -196,68 +185,65 @@ it('opens the first available hero’s army when the map has no selected hero', 
     },
     environment,
   )
-  const sheet = application.querySelector('.hero-equipment-page')
-  expect(sheet.dataset.inventory).toBe('army')
-  expect(sheet.querySelector('[data-army-slot="0"]').textContent).toContain(
-    'Pikeman',
-  )
+  const sheet = within(screen.getByRole('region', { name: 'Hero equipment' }))
+  expect(
+    sheet.getByRole('button', { name: /^Army · 1/u, pressed: true }),
+  ).toBeTruthy()
+  expect(sheet.getByRole('button', { name: /Pikeman/u })).toBeTruthy()
 })
 
-it('toggles the English landscape battle camera without issuing a battle order', () => {
+it('toggles the English landscape battle camera without issuing a battle order', async () => {
   localeSession.language = 'en'
   sendState({ mode: 'map' }, environment)
   setElementSize(application, 844, 390)
-  setElementSize(application.querySelector('#mobile-scene'), 740, 330, 48, 0)
+  setElementSize(scene, 740, 330, 48, 0)
   sendState(buildRichBattleState(), environment)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  const camera = application.querySelector('[data-ui="battle-view"]')
+  const camera = screen.getByRole('button', { name: cameraName })
   expect(camera.textContent).toBe('Zoom in')
   expect(application.dataset.battleCamera).toBe('whole')
 
-  camera.click()
+  await navigation.user.click(camera)
   expect(camera.textContent).toBe('Full view')
   expect(application.dataset.battleCamera).toBe('close')
   expect(camera.getAttribute('aria-pressed')).toBe('false')
-  camera.click()
+  await navigation.user.click(camera)
   expect(camera.textContent).toBe('Zoom in')
   expect(application.dataset.battleCamera).toBe('whole')
   expect(camera.getAttribute('aria-pressed')).toBe('true')
   expect(command).not.toHaveBeenCalled()
 })
 
-it('returns from the classic marketplace to the English mobile controls', () => {
+it('returns from the classic marketplace to the English mobile controls', async () => {
   localeSession.language = 'en'
   sendState({ mode: 'market', turn: true }, environment)
   const command = environment.runtime._vcmiMobileCommand
-  const marketplace = application.querySelector('.market-page')
-  expect(marketplace.isConnected).toBe(true)
+  const marketplace = marketPage()
+  expect(marketplace).not.toBeNull()
   command.mockClear()
 
-  marketplace.querySelector('[data-market="classic"]').click()
+  await playerControls(application).press(/Classic/u)
   expect(application.dataset.marketView).toBe('classic')
-  expect(application.querySelector('.market-page')).toBeNull()
-  const mobile = navigationButton('market-mobile')
-  expect(mobile.textContent).toBe('Mobile view')
-  mobile.click()
+  expect(marketPage()).toBeNull()
+  await navigation.press('Mobile view')
   expect(application.dataset.marketView).toBe('mobile')
-  expect(application.querySelector('.market-page')).toBe(marketplace)
+  expect(marketPage()).toBe(marketplace)
   expect(command).not.toHaveBeenCalled()
 })
 
-it('toggles the English portrait camera through the native bridge', () => {
+it('toggles the English portrait camera through the native bridge', async () => {
   localeSession.language = 'en'
   sendState({ mode: 'map' }, environment)
   setElementSize(application, 390, 844)
-  const scene = application.querySelector('#mobile-scene')
   setElementSize(scene, 390, 620, 48, 0)
   sendState(buildRichBattleState(), environment)
   const command = environment.runtime._vcmiMobileCommand
-  const button = application.querySelector('[data-ui="battle-view"]')
+  const button = screen.getByRole('button', { name: cameraName })
   expect(button.textContent).toBe('Vertical view')
   command.mockClear()
 
-  button.click()
+  await navigation.user.click(button)
   expect(button.textContent).toBe('Classic view')
   expect(button.getAttribute('aria-pressed')).toBe('true')
   expect(application.dataset.verticalBattle).toBe('true')
@@ -266,7 +252,7 @@ it('toggles the English portrait camera through the native bridge', () => {
   environment.runFrame(1200)
   expect(context.fillRect).toHaveBeenLastCalledWith(0, 0, 390, 620)
   expect(context.drawImage).not.toHaveBeenCalled()
-  button.click()
+  await navigation.user.click(button)
   expect(button.textContent).toBe('Vertical view')
   expect(button.getAttribute('aria-pressed')).toBe('false')
   expect(application.dataset.verticalBattle).toBe('false')
@@ -276,7 +262,7 @@ it('toggles the English portrait camera through the native bridge', () => {
   ])
 })
 
-it('confirms the native commander dialog through its English fallback control', () => {
+it('confirms the native commander dialog through its English fallback control', async () => {
   localeSession.language = 'en'
   sendState({ mode: 'map' }, environment)
   sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, environment)
@@ -284,14 +270,12 @@ it('confirms the native commander dialog through its English fallback control', 
   environment.runFrame(1100)
   environment.runFrame(1120)
   const command = environment.runtime._vcmiMobileCommand
-  const confirm = navigationButton('accept')
-  expect(confirm?.textContent).toContain('Confirm skill')
   command.mockClear()
-  confirm.click()
+  await navigation.press(/Confirm skill$/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
 })
 
-it('waits for the marketplace to be present in the town receipt', () => {
+it('waits for the marketplace to be present in the town receipt', async () => {
   localeSession.language = 'en'
   const town = { mode: 'town', turn: true, townName: 'Steadwick' }
   sendState(town, environment)
@@ -300,14 +284,12 @@ it('waits for the marketplace to be present in the town receipt', () => {
   environment.runFrame(1520)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
-  navigationButton('town-market').click()
-  expect(application.querySelector('.toast-mobile').textContent).toBe(
-    'Build this structure first.',
-  )
+  await navigation.choose(navigationArea(), /Market/u)
+  expect(toast('Build this structure first.')).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
   const marketplace = { id: 8, key: 'core:marketplace', built: true }
   sendState({ ...town, buildings: [marketplace] }, environment)
-  navigationButton('town-market').click()
+  await navigation.choose(navigationArea(), /Market/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(39, 8, 0, 0, 0, 0)
 })

@@ -1705,6 +1705,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/rank-slider-fixtures.mjs": {
+    "evidence": "tests/quality/creature-rank-preview-controls.dom.test.mjs:5 (import); tests/quality/creature-rank-preview.dom.test.mjs:13 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/react-hidden-and-identifier-edges.test.mjs": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
     "owner": "migration",

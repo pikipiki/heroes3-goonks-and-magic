@@ -3153,16 +3153,6 @@
       "count": 30
     }
   },
-  "tests/quality/creature-rank-preview-controls.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 10
-    }
-  },
-  "tests/quality/creature-rank-preview.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 16
-    }
-  },
   "tests/quality/dialog-presentation-commander.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 30
@@ -3371,16 +3361,6 @@
       "count": 6
     }
   },
-  "tests/quality/mobile-army-closed-receipt.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 15
-    }
-  },
-  "tests/quality/mobile-army-upgrade-entry.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
-    }
-  },
   "tests/quality/mobile-autosave-delete-success.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
@@ -3561,11 +3541,6 @@
       "count": 8
     }
   },
-  "tests/quality/mobile-native-controls.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 27
-    }
-  },
   "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 20
@@ -3594,11 +3569,6 @@
   "tests/quality/mobile-sheet-close.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 3
-    }
-  },
-  "tests/quality/mobile-spell-targeting.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
     }
   },
   "tests/quality/mobile-spellbook-reuse.dom.test.mjs": {
@@ -3639,11 +3609,6 @@
   "tests/quality/mobile-visibility-recovery.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 6
-    }
-  },
-  "tests/quality/mobile-weekly-recruits.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 16
     }
   },
   "tests/quality/native-army-keyboard-activation.dom.test.mjs": {
@@ -3796,16 +3761,6 @@
   "tests/quality/src-ui-runtime-dialog-slots.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
-    }
-  },
-  "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 18
-    }
-  },
-  "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
     }
   },
   "tests/quality/src-ui-runtime-markup.dom.test.mjs": {

@@ -6,8 +6,8 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 
 ## Reprise
 
-- Fait : groupe 1 ci-dessous.
-- En cours : `mobile-native-controls` puis la suite de la liste, du plus chargé au moins chargé.
+- Fait : groupes 1 et 2 ci-dessous.
+- En cours : `town-portrait-paint`, puis la suite de la liste, du plus chargé au moins chargé.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -40,12 +40,42 @@ Assertions modifiées :
 - `mobile-autosave-cancel-selection` : MUI rend le focus au bouton supprimé, ce qui n’a pas d’effet. Le test vérifie que le module ne le demande pas et que ce bouton n’a pas le focus.
 - `game-menu` : la touche `a` remplace Entrée pour vérifier que le menu garde les touches, car Entrée active le bouton sélectionné.
 
+## Groupe 2
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `mobile-native-controls` | 27 | Commandes du bas de l’écran et du menu « Plus » désignées par leur nom. |
+| `mobile-army-upgrade-entry` | 17 | Devis lu dans son dialogue. |
+| `mobile-spell-targeting` | 17 | Cible touchée au doigt sur la scène ou choisie dans la liste. |
+| `creature-rank-preview` | 16 | Rang choisi aux flèches du clavier. Le vrai radar est rendu et son nom est vérifié. |
+| `creature-rank-preview-controls` | 10 | Même curseur, touche Fin pour un rang inconnu. |
+| `mobile-weekly-recruits` | 16 | Tableau lu par ses cellules. |
+| `mobile-army-closed-receipt` | 15 | Transferts désignés par leur libellé. |
+| `src-ui-runtime-interactions` | 18 | Clavier et clics réels sur les composants MUI. |
+| `src-ui-runtime-lifecycle` | 17 | Double clic réel sur la confirmation. |
+
+Défauts volontaires : 19 détectés, au moins un par fichier. Quatre essais ont d’abord survécu :
+
+- `mobile-army-closed-receipt` cherchait « Déplacement non confirmé. », un message que le jeu n’affiche plus. L’ancien test ne pouvait donc pas échouer sur ce point. Il cherche maintenant « Aucun changement confirmé » et détecte un minuteur oublié.
+- `creature-rank-preview-controls` vérifie maintenant l’aperçu juste après la saisie dans un champ étranger.
+- Les deux autres défauts ne visaient pas le code exercé par le test : ils ont été remplacés par des défauts qui le visent.
+
+Assertions modifiées :
+
+- `mobile-spell-targeting` : le bouton « Cast » doit nommer le gobelin, au lieu de comparer la valeur interne `440,240`.
+- `src-ui-runtime-interactions` : le curseur avance d’un cran au clavier, de 4 à 5, au lieu de recevoir 7. Les deux événements attendus sont inchangés.
+- `rank-slider-fixtures.mjs` envoie les flèches par `signalKey`, car les touches de userEvent font échouer MUI dans jsdom (`member view is not of type Window`).
+
+Couverture : `battle-dual-view.mjs` et `town-portrait.mjs` étaient parcourus par hasard par ces fichiers. Avec leurs propres tests dans la mesure, aucune perte.
+
 ## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
 
 1. **Réglages, vitesse des héros.** Le menu ne doit pas changer la valeur affichée pendant que le joueur a la liste sous le focus. La garde compare le focus à l’ancien champ natif, masqué par MUI. Reproduire : régler 150, placer le focus sur la liste, recevoir un état à 50. L’affichage passe de « Normale » à « Très rapide ». Source : `web/game-menu.mjs`, `document.activeElement!==speed`.
 2. **Préparation de campagne.** Après le choix d’un scénario, le focus du clavier retombe sur la page au lieu de rester sur la liste. La même confusion entre champ natif et liste MUI l’explique. Source : `web/campaign-setup.mjs`, `selectFocused`.
 
 Les deux tests gardent la vérification sur le champ natif, sans s’adapter au défaut.
+
+Le dictionnaire `web/i18n-dictionary.json` n’est pas chargé dans les tests mobiles. Des libellés français y restent donc visibles en anglais, comme « Changer la vue du combat ». Le jeu les traduit : ce n’est pas un défaut.
 
 ## Fichiers laissés tels quels
 
