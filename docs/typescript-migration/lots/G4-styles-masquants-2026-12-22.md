@@ -100,3 +100,14 @@ Restent masqués par CSS : la barre du haut, la navigation, les ressources, le c
 - « Verify quality » : `check:dom` comparait les sélecteurs entiers. Une liste raccourcie était donc comptée comme un masquage ajouté. La comparaison porte maintenant sur chaque cible, et toute nouvelle cible reste refusée.
 - « Verify gameplay » : capture WebKit figée sur `phone-568-en`, gel déjà connu.
 - « hosted-library » : contexte du navigateur perdu trois fois de suite pendant `openSavedGames`. Le script ne charge plus de module dans l’évaluation. L’ancien et le nouveau script sont comparés sur GitHub dans `quality/native-hosted-library-20261222`.
+
+## Recrutement : les deux défauts corrigés, 22 décembre, 18 h
+
+Branche `quality/recruitment-layout-20261222`, à qualifier après le lot G4.
+
+- Portrait de 640 px ou moins : le titre garde une hauteur fixe de 64 px. Un nom sur deux lignes ne déplace plus l’animation. Les captures avec un nom court sont identiques.
+- Paysage de 300 px de haut ou moins : la ligne « Total » passe sous le curseur et reste entière au-dessus des boutons. Avant, elle était coupée à 568 × 320 et 716 × 279, donc aussi dans la version en ligne. Ce changement visuel est voulu.
+
+Vérifié en français sur 12 captures Chromium et WebKit : 8 identiques, 4 modifiées, aucune anomalie. En anglais, 12 captures sans anomalie.
+
+`recruitment-view-e2e.mjs` reste en échec sur deux attentes : des colonnes de même largeur, contraires aux largeurs écrites dans la feuille de style, et le repère des recrues sur tablette 1024 × 768, absent à l’écran. La seconde reste à diagnostiquer.
