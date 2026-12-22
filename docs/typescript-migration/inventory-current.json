@@ -1457,6 +1457,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/native-fixtures/dom-visibility-contract.mjs": {
+    "evidence": "Native contract of the hidden declaration rules",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/native-fixtures/git-quality-contract.mjs": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
     "owner": "quality",
@@ -1469,6 +1474,11 @@
   },
   "tests/quality/native-fixtures/lint-cli-contract.mjs": {
     "evidence": "Native lint CLI and ESLint policy history contract",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-fixtures/measure-native-module.mjs": {
+    "evidence": "Converts raw V8 coverage of one exact module into an Istanbul measure",
     "owner": "quality",
     "role": "active_test"
   },

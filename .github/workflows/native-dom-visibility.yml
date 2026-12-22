@@ -1,0 +1,36 @@
+name: Measure the hidden declaration rules
+on:
+  push:
+    branches: [quality/native-dom-visibility-20261222]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Require a complete native measure of the exact source
+        run: |
+          set -euo pipefail
+          raw="$RUNNER_TEMP/raw" proof="$RUNNER_TEMP/proof"
+          mkdir "$raw" "$proof"
+          for part in text sheets; do
+            NODE_V8_COVERAGE="$raw" node tests/quality/native-fixtures/dom-visibility-contract.mjs "$part" | tee -a "$proof/contracts.log"
+          done
+          node tests/quality/native-fixtures/measure-native-module.mjs "$raw" "$proof" "$GITHUB_WORKSPACE/tests/quality/dom-visibility.mjs" dom-visibility.mjs
+          jq -e '[.summary | .lines, .statements, .functions, .branches | .total > 0 and .covered == .total] | all' "$proof/proof.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-dom-visibility
+          path: ${{ runner.temp }}/proof
