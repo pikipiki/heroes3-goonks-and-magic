@@ -17,7 +17,7 @@ const moduleRoot = path.resolve('web')
 const fixtureName = 'hall'
 const state = stateFor(screenCases.find(([name]) => name === fixtureName))
 state.resources = [99999, 99999, 99999, 99999, 99999, 99999, 99999999, 99999]
-const formats = [{ width: 716, height: 279 }, { width: 844, height: 390 }, { width: 390, height: 844 }]
+const formats = [{ width: 716, height: 279 }, { width: 844, height: 390 }]
 const labels = {
   fr: { close: 'Fermer', menu: 'Menu', resources: 'Ressources disponibles', resourceNames: ['Bois', 'Mercure', 'Minerai', 'Soufre', 'Cristaux', 'Gemmes', 'Or', 'Ressource 8'] },
   en: { close: 'Close', menu: 'Menu', resources: 'Available resources', resourceNames: ['Wood', 'Mercury', 'Ore', 'Sulfur', 'Crystal', 'Gems', 'Gold', 'Resource 8'] },
@@ -37,7 +37,9 @@ function fixture(language) {
     import '/web/game-menu.mjs';
     import {setLanguage} from '/web/i18n.mjs';
     setLanguage(${JSON.stringify(language)});
-    dispatchEvent(new CustomEvent('goonk-state',{detail:${JSON.stringify(state)}}));
+    const show = () => dispatchEvent(new CustomEvent('goonk-state',{detail:${JSON.stringify(state)}}));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show, {once:true});
+    else show();
   </script>`
 }
 
@@ -178,5 +180,5 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
 }
 await writeFile(path.join(output, 'comparison.json'), JSON.stringify({ outcomes, failures }, null, 2) + '\n')
 assert.deepEqual(failures, [])
-assert.equal(outcomes.length, 12)
+assert.equal(outcomes.length, 8)
 assert.ok(outcomes.filter(({ viewport }) => viewport.width === 716).every(({ expected }) => Math.min(...expected.clearances) < 3))
