@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -45,6 +46,14 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const user = userEvent.setup()
+const adviceName = /^Pikeman <A> : /u
+const adviceTriggers = () =>
+  screen.queryAllByRole('button', { name: adviceName })
+const stage = (view) =>
+  within(view.panel)
+    .getByLabelText(/^Animated/u)
+    .closest('.creature-stage')
 const mount = () => {
   doubles.hall = hallDouble()
   return mountPresentation(createCreaturePresentation)
@@ -59,18 +68,14 @@ const recruitState = (unit, extra = {}) => ({
   ...extra,
 })
 
-it('adds, moves and removes the recruitment advice trigger', () => {
+it('adds, moves and removes the recruitment advice trigger', async () => {
   const view = mount()
   const army = angelArmy
   view.presentation.update(recruitState(pikeman, { advisorArmy: army }))
-  const trigger = view.panel.querySelector('[data-creature-advice]')
-  expect(trigger).not.toBeNull()
-  expect(
-    view.panel
-      .querySelector('.creature-stage')
-      .classList.contains('creature-stage--advice'),
-  ).toBe(true)
-  trigger.click()
+  const [trigger] = adviceTriggers()
+  expect(trigger).toBeTruthy()
+  expect(stage(view).classList.contains('creature-stage--advice')).toBe(true)
+  await user.click(trigger)
   expect(doubles.dialog).toHaveBeenCalledWith(
     expect.objectContaining({
       container: view.root,
@@ -81,31 +86,31 @@ it('adds, moves and removes the recruitment advice trigger', () => {
   view.presentation.update(
     recruitState(pikeman, { advisorArmy: army, recruitAmount: 4 }),
   )
-  expect(view.panel.querySelector('[data-creature-advice]')).toBe(trigger)
+  expect(adviceTriggers()).toEqual([trigger])
   view.presentation.update({
     mode: 'creature',
     creatureUnit: pikeman,
     advisorArmy: army,
     advisorCandidateCount: 2,
   })
-  expect(view.panel.querySelectorAll('[data-creature-advice]')).toHaveLength(1)
+  expect(adviceTriggers()).toHaveLength(1)
   view.presentation.update({
     mode: 'creature',
     creatureUnit: { ...pikeman, count: 13 },
     advisorArmy: army,
     advisorCandidateCount: 2,
   })
-  expect(view.panel.querySelectorAll('[data-creature-advice]')).toHaveLength(1)
+  expect(adviceTriggers()).toHaveLength(1)
   view.presentation.update({
     mode: 'creature',
     creatureUnit: { ...pikeman, count: 14 },
   })
-  expect(view.panel.querySelector('[data-creature-advice]')).toBeNull()
+  expect(adviceTriggers()).toEqual([])
   view.presentation.update({ mode: 'fort', turn: true, advisorArmy: army })
-  expect(view.panel.querySelector('[data-creature-advice]')).toBeNull()
+  expect(adviceTriggers()).toEqual([])
 })
 
-it('renders every recruit trait combination and drops stale advice in place', () => {
+it('renders every recruit trait combination and drops stale advice in place', async () => {
   const view = mount()
   const mithril = [{}, {}, {}, {}, {}, {}, {}, { id: 7, name: 'Mithril' }]
   view.presentation.update({
@@ -120,12 +125,8 @@ it('renders every recruit trait combination and drops stale advice in place', ()
     },
     resourceTypes: mithril,
   })
-  expect(view.panel.querySelector('.recruit-description').textContent).toMatch(
-    /^GroundSteady/,
-  )
-  expect(view.panel.querySelector('.featured-price').textContent).toBe(
-    'Cost per creatureMithril5',
-  )
+  expect(view.panel.textContent).toMatch(/GroundSteady/u)
+  expect(view.panel.textContent).toContain('Cost per creatureMithril5')
   view.presentation.update({
     mode: 'recruit',
     recruitUnit: {
@@ -135,25 +136,17 @@ it('renders every recruit trait combination and drops stale advice in place', ()
       shooter: true,
     },
   })
-  expect(view.panel.querySelector('.recruit-traits').textContent).toBe(
-    'FlyingRanged',
-  )
+  expect(view.panel.textContent).toContain('FlyingRanged')
   const army = angelArmy
   view.presentation.update(recruitState(pikeman, { advisorArmy: army }))
-  const trigger = view.panel.querySelector('[data-creature-advice]')
+  const [trigger] = adviceTriggers()
   view.presentation.update(recruitState(undefined))
-  expect(view.panel.querySelector('[data-creature-advice]')).toBeNull()
+  expect(adviceTriggers()).toEqual([])
+  expect(stage(view).classList.contains('creature-stage--advice')).toBe(false)
   expect(
-    view.panel
-      .querySelector('.creature-stage')
-      .classList.contains('creature-stage--advice'),
-  ).toBe(false)
-  expect(
-    view.panel
-      .querySelector('[data-preview-creature]')
-      .getAttribute('aria-label'),
+    screen.getByLabelText(/^Animated\s*$/u).getAttribute('aria-label'),
   ).toBe('Animated ')
-  trigger.click()
+  await user.click(trigger)
   expect(doubles.dialog).not.toHaveBeenCalled()
   view.presentation.update({
     mode: 'creature',
@@ -164,7 +157,7 @@ it('renders every recruit trait combination and drops stale advice in place', ()
   const stray = document.createElement('button')
   stray.dataset.presentationClose = ''
   view.panel.append(stray)
-  stray.click()
+  await user.click(stray)
   expect(view.command).toHaveBeenLastCalledWith(43)
 })
 

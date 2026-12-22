@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import {
   adviceTriggerMarkup,
@@ -7,6 +8,15 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const origShowModal = HTMLDialogElement.prototype.showModal
 const origClose = HTMLDialogElement.prototype.close
+
+const user = userEvent.setup()
+const dragAcross = (dialog, start, end) =>
+  user.pointer([
+    { keys: '[MouseLeft>]', target: dialog, coords: start },
+    { keys: '[/MouseLeft]', target: dialog, coords: end },
+  ])
+const inside = { clientX: 50, clientY: 50 }
+const outside = { clientX: 200, clientY: 200 }
 
 function installDialogPolyfill() {
   HTMLDialogElement.prototype.showModal = function showModal() {
@@ -27,7 +37,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('renders creature advice triggers and handles select action in French', () => {
+it('renders creature advice triggers and handles select action in French', async () => {
   installDialogPolyfill()
   const unit = { name: 'Angel & <1>', count: 4 }
   const advice = {
@@ -75,17 +85,23 @@ it('renders creature advice triggers and handles select action in French', () =>
     belowTop: true,
     select: { label: 'Pick', onSelect },
   })
-  expect(dialog.querySelectorAll('[data-advice-close]')).toHaveLength(1)
-  expect(dialog.querySelector('footer [data-advice-select]')).not.toBeNull()
-  dialog.querySelector('h1').click()
+  const controls = within(dialog)
+  expect(controls.getAllByRole('button', { name: 'Fermer' })).toHaveLength(1)
+  const pick = within(controls.getByRole('contentinfo')).getByRole('button', {
+    name: 'Pick',
+  })
+  await user.click(controls.getByRole('heading', { level: 1 }))
   const extraBtn = document.createElement('button')
   dialog.append(extraBtn)
-  extraBtn.click()
-  dialog.querySelector('[data-advice-select]').click()
+  await user.click(extraBtn)
+  expect(dialog.isConnected).toBe(true)
+  expect(onSelect).not.toHaveBeenCalled()
+  await user.click(pick)
+  expect(dialog.isConnected).toBe(false)
   expect(onSelect).toHaveBeenCalledTimes(1)
 })
 
-it('dismisses creature advice dialogs across verdicts, locales and outside clicks', () => {
+it('dismisses creature advice dialogs across verdicts, locales and outside clicks', async () => {
   installDialogPolyfill()
   const unit = { name: 'Angel & <1>', count: 4 }
   const container = document.createElement('div')
@@ -124,13 +140,15 @@ it('dismisses creature advice dialogs across verdicts, locales and outside click
     },
     fr: false,
   })
-  expect(dlgNeutralEn.querySelector('footer')).toBeNull()
-  expect(dlgNeutralEn.querySelectorAll('[data-advice-close]')).toHaveLength(1)
-  dlgNeutralEn.querySelector('[data-advice-close]').click()
-  expect(container.querySelector('dialog')).toBeNull()
+  expect(within(dlgNeutralEn).queryByRole('contentinfo')).toBeNull()
+  const [close, ...others] = within(dlgNeutralEn).getAllByRole('button')
+  expect(others).toEqual([])
+  expect(close.getAttribute('aria-label')).toBe('Close')
+  await user.click(close)
+  expect(screen.queryByRole('dialog', { hidden: true })).toBeNull()
 })
 
-it('dismisses creature advice dialogs on outside pointer clicks and replaces prior dialogs', () => {
+it('dismisses creature advice dialogs on outside pointer clicks and replaces prior dialogs', async () => {
   installDialogPolyfill()
   const unit = { name: 'Angel & <1>', count: 4 }
   const container = document.createElement('div')
@@ -147,20 +165,10 @@ it('dismisses creature advice dialogs on outside pointer clicks and replaces pri
     top: 10,
     bottom: 110,
   })
-  const downIn = new Event('pointerdown')
-  downIn.clientX = 50
-  downIn.clientY = 50
-  dlgAvoid.dispatchEvent(downIn)
-  const upOut = new Event('pointerup')
-  upOut.clientX = 200
-  upOut.clientY = 200
-  dlgAvoid.dispatchEvent(upOut)
-
-  const downOut = new Event('pointerdown')
-  downOut.clientX = 0
-  downOut.clientY = 0
-  dlgAvoid.dispatchEvent(downOut)
-  dlgAvoid.dispatchEvent(upOut)
+  await dragAcross(dlgAvoid, inside, outside)
+  expect(dlgAvoid.isConnected).toBe(true)
+  await dragAcross(dlgAvoid, { clientX: 0, clientY: 0 }, outside)
+  expect(dlgAvoid.isConnected).toBe(false)
 
   const dlgAvoidEn = openCreatureAdviceDialog({
     container,

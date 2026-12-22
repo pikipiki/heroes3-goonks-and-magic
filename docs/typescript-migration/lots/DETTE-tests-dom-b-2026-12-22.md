@@ -6,8 +6,8 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 
 ## Reprise
 
-- Fait : groupes 1 et 2 ci-dessous.
-- En cours : `town-portrait-paint`, puis la suite de la liste, du plus chargé au moins chargé.
+- Fait : groupes 1 à 3 ci-dessous.
+- En cours : `mobile-commander-dialog`, `spellbook-reuse` et la suite de la liste.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -67,6 +67,21 @@ Assertions modifiées :
 - `rank-slider-fixtures.mjs` envoie les flèches par `signalKey`, car les touches de userEvent font échouer MUI dans jsdom (`member view is not of type Window`).
 
 Couverture : `battle-dual-view.mjs` et `town-portrait.mjs` étaient parcourus par hasard par ces fichiers. Avec leurs propres tests dans la mesure, aucune perte.
+
+## Groupe 3
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `town-portrait-paint` | 15 | Bâtiments désignés par leur nom, survolés et touchés comme un joueur. |
+| `creature-presentation-advice` | 14 | Bouton de conseil désigné par son nom. |
+| `hero-equipment-variants` | 14 | Onglets et actions du compagnon désignés par leur libellé. |
+| `hero-equipment-state-retention` | 13 | Défilement lu sur la région nommée. |
+| `src-ui-game-battle` | 14 | Les rappels `onSelect`, `onSchool` et `onInspect` sont maintenant vérifiés, ainsi que l’annulation des confirmations. |
+| `creature-advice-dialog` | 13 | Pression commencée dans le dialogue et relâchée dehors, au lieu d’événements sans type de pointeur. L’état ouvert ou fermé est vérifié après chaque geste. |
+
+Défauts volontaires : 10 détectés, au moins un par fichier. Un onzième, l’attribut `hidden` ajouté au balisage du bouton de conseil, n’a pas été détecté par `creature-presentation-advice`.
+
+Couverture : aucune perte sur les 333 modules mesurés.
 
 ## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
 

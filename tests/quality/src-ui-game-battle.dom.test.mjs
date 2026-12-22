@@ -1,3 +1,4 @@
+import { screen, userEvent, waitFor, within } from 'storybook/test'
 import React, { createElement } from 'react'
 import { expect, it, vi } from 'vitest'
 import {
@@ -12,12 +13,17 @@ import {
   SpellPicker,
   UpgradeQuote,
 } from '../../src/ui/game/recruitment-battle.jsx'
-import {
-  clickButtonMatching,
-  iconURL,
-  renderInGameTheme,
-  setInputValue,
-} from './src-ui-fixtures.mjs'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+
+const user = userEvent.setup()
+const press = (area, name) =>
+  user.click(within(area).getByRole('button', { name }))
+
+async function answer(title, reply) {
+  const dialog = await screen.findByRole('dialog', { name: title })
+  await press(dialog, reply)
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+}
 
 it('renders CreatureDetails, EvolutionPicker, RecruitmentRoster and BuildingProject', async () => {
   const onSelect = vi.fn()
@@ -44,7 +50,7 @@ it('renders CreatureDetails, EvolutionPicker, RecruitmentRoster and BuildingProj
     reason: 'Ready',
     canBuild: true,
   }
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(CreatureDetails, {
         key: 'cd',
@@ -80,49 +86,42 @@ it('renders CreatureDetails, EvolutionPicker, RecruitmentRoster and BuildingProj
       }),
     ]),
   )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="evolution-grid"]'),
-    'Angel',
-  )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="roster"]'),
-    'Pikeman',
-  )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="building"]'),
-    'Fort',
-  )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="building"]'),
-    'Build',
-  )
+  await press(screen.getAllByRole('group', { name: 'Evolutions' })[0], /Angel/u)
+  expect(onSelect).toHaveBeenLastCalledWith(1)
+  await press(document.body, /Pikeman/u)
+  expect(onSelect).toHaveBeenCalledTimes(2)
+  await press(document.body, /^Fort/u)
+  expect(onSelect).toHaveBeenLastCalledWith('fort')
+  await press(document.body, 'Build')
   expect(onBuild).toHaveBeenCalledWith('fort')
 })
+
+const spellsList = [
+  {
+    id: 10,
+    name: 'Haste',
+    school: 'air',
+    mana: 6,
+    enabled: true,
+    description: 'Faster',
+    targetLabel: 'Ally',
+    reason: 'Boosted',
+  },
+  { id: 11, name: 'Slow', school: 'earth', mana: 6, enabled: false },
+]
 
 it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and oneClick cast', async () => {
   const onRecruit = vi.fn()
   const onSchool = vi.fn()
+  const onInspect = vi.fn()
   const onSelect = vi.fn()
   const onChoose = vi.fn()
   const onReuse = vi.fn()
-  const spellsList = [
-    {
-      id: 10,
-      name: 'Haste',
-      school: 'air',
-      mana: 6,
-      enabled: true,
-      description: 'Faster',
-      targetLabel: 'Ally',
-      reason: 'Boosted',
-    },
-    { id: 11, name: 'Slow', school: 'earth', mana: 6, enabled: false },
-  ]
   const schools = [
     { id: 'all', name: 'All' },
     { id: 'air', name: 'Air' },
   ]
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(HeroHireCard, {
         key: 'hh',
@@ -130,7 +129,7 @@ it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and on
         cost: { gold: 2500 },
         iconURL,
         previews: { skills: createElement('div', null, 'Archery') },
-        onInspect: vi.fn(),
+        onInspect,
         onRecruit,
         reason: 'Tavern ready',
       }),
@@ -156,32 +155,35 @@ it('handles HeroHireCard tabs/dialogs and SpellPicker filtering, readOnly and on
       }),
     ]),
   )
-  const hire = host.querySelector('[data-game-component="hire"]')
-  await clickButtonMatching(hire, 'Equipment')
-  await clickButtonMatching(hire, 'Hero details')
-  await clickButtonMatching(hire, 'Recruit')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
-  await clickButtonMatching(hire, 'Recruit')
-  await clickButtonMatching(
-    document.querySelector('[role="dialog"]'),
-    'Recruit',
-  )
-  const spellPickers = host.querySelectorAll('[data-game-component="spells"]')
-  await clickButtonMatching(spellPickers[0], 'Reuse last spell')
-  await clickButtonMatching(spellPickers[0], 'All')
-  await clickButtonMatching(spellPickers[0], 'Haste')
-  await clickButtonMatching(spellPickers[0], 'Choose target')
-  await clickButtonMatching(spellPickers[1], 'Haste')
-  await setInputValue(spellPickers[0].querySelector('input'), 'missing')
+  await user.click(screen.getByRole('tab', { name: 'Equipment' }))
+  await press(document.body, 'Hero details')
+  expect(onInspect).toHaveBeenCalledOnce()
+  await press(document.body, 'Recruit')
+  await answer(/Recruit/u, 'Back')
+  expect(onRecruit).not.toHaveBeenCalled()
+  await press(document.body, 'Recruit')
+  await answer(/Recruit/u, 'Recruit')
+  await press(document.body, 'Reuse last spell')
+  await user.click(screen.getAllByRole('tab', { name: 'All' })[0])
+  expect(onSchool).toHaveBeenLastCalledWith('all')
+  const [castable, readable] = screen.getAllByRole('button', { name: /Haste/u })
+  await user.click(castable)
+  expect(onChoose).toHaveBeenCalledTimes(1)
+  await press(document.body, /^Choose target/u)
+  expect(onChoose).toHaveBeenCalledTimes(2)
+  await user.click(readable)
+  expect(onChoose).toHaveBeenCalledTimes(2)
+  expect(onSelect).toHaveBeenCalledTimes(2)
+  await user.type(screen.getAllByRole('textbox')[0], 'missing')
+  expect(screen.getAllByRole('button', { name: /Haste/u })).toEqual([readable])
   expect(onRecruit).toHaveBeenCalledWith(7)
-  expect(onReuse).toHaveBeenCalled()
-  expect(onChoose).toHaveBeenCalled()
+  expect(onReuse).toHaveBeenCalledOnce()
 })
 
 it('handles SkillTree and UpgradeQuote cancel/confirm dialogs', async () => {
   const onSelect = vi.fn()
   const onUpgrade = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(SkillTree, {
         key: 'st1',
@@ -225,24 +227,20 @@ it('handles SkillTree and UpgradeQuote cancel/confirm dialogs', async () => {
       }),
     ]),
   )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="skills"]'),
-    'Offense',
-  )
-  const upgrade = host.querySelector('[data-game-component="upgrade"]')
-  await clickButtonMatching(upgrade, 'Upgrade all')
-  await clickButtonMatching(document.querySelector('[role="dialog"]'), 'Back')
-  await clickButtonMatching(upgrade, 'Upgrade all')
-  await clickButtonMatching(
-    document.querySelector('[role="dialog"]'),
-    'Confirm',
-  )
+  await press(screen.getAllByRole('group', { name: 'Skills' })[0], /Offense/u)
+  expect(onSelect).toHaveBeenCalledExactlyOnceWith('root')
+  const [upgradeAll] = screen.getAllByRole('button', { name: 'Upgrade all' })
+  await user.click(upgradeAll)
+  await answer(/Upgrade|Confirm/u, 'Back')
+  expect(onUpgrade).not.toHaveBeenCalled()
+  await user.click(upgradeAll)
+  await answer(/Upgrade|Confirm/u, 'Confirm')
   expect(onUpgrade).toHaveBeenCalledTimes(1)
 })
 
 it('renders BattleHUD actions and BattleResult win/loss panels', async () => {
   const onAction = vi.fn()
-  const host = await renderInGameTheme(
+  await renderInGameTheme(
     createElement(React.Fragment, null, [
       createElement(BattleHUD, {
         key: 'bh',
@@ -286,9 +284,9 @@ it('renders BattleHUD actions and BattleResult win/loss panels', async () => {
       }),
     ]),
   )
-  await clickButtonMatching(
-    host.querySelector('[data-game-component="battle-hud"]'),
-    'Wait',
-  )
+  await press(document.body, 'Wait')
+  expect(screen.getByRole('button', { name: 'Defend' }).disabled).toBe(true)
+  expect(screen.getByRole('heading', { name: 'Victory' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Defeat' })).toBeTruthy()
   expect(onAction).toHaveBeenCalledWith('wait')
 })

@@ -3130,12 +3130,7 @@
   },
   "tests/quality/creature-advice-dialog.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 13
-    }
-  },
-  "tests/quality/creature-presentation-advice.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
+      "count": 1
     }
   },
   "tests/quality/creature-presentation-details.dom.test.mjs": {
@@ -3213,19 +3208,9 @@
       "count": 13
     }
   },
-  "tests/quality/hero-equipment-state-retention.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 13
-    }
-  },
   "tests/quality/hero-equipment-tabs.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 21
-    }
-  },
-  "tests/quality/hero-equipment-variants.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
     }
   },
   "tests/quality/hero-exchange-advice-boundary.dom.test.mjs": {
@@ -3710,14 +3695,6 @@
       "count": 2
     }
   },
-  "tests/quality/src-ui-game-battle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
-    },
-    "testing-library/render-result-naming-convention": {
-      "count": 4
-    }
-  },
   "tests/quality/src-ui-game-forms-media.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 28
@@ -3809,11 +3786,6 @@
   "tests/quality/town-machine-fleets.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
-    }
-  },
-  "tests/quality/town-portrait-paint.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 15
     }
   },
   "tests/quality/town-services.dom.test.mjs": {
