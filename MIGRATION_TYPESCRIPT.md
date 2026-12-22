@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Échange de héros, menu, calendrier du rail et défilement assemblés sur une branche commune. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Lire la réconciliation, le rejeu du source 127 et les suites sur la base du rail corrigé `04b25c08`, puis publier les panneaux avec la vue stratégique après sa vérification Pages. |
+| Prochaine action | Lire toutes les comparaisons d’écrans de l’assemblage, sa réconciliation et le source 127, puis le publier avec le rail corrigé. |
 | Dernier relais | [Cumul des panneaux G4](docs/typescript-migration/lots/G4-common-panels-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

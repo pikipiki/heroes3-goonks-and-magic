@@ -24,3 +24,5 @@ La fixture prépare maintenant la surface après le montage. Les deux parcours d
 Le [deuxième passage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50968465869) a réussi toutes les suites avec ces fixtures. Sa réconciliation a refusé les quatre fichiers de tests, absents de la liste exacte des changements admis. La liste les nomme maintenant, avec le CSS du rail corrigé repris de main `04b25c08`.
 
 Le CSS du rail et le module d’achat ont chacun leur attestation du source 127, obtenue séparément. Le workflow rejoue ce témoin sur les sources assemblées et produit l’attestation unique à enregistrer avant publication.
+
+La porte de couverture de Pages refuse tout écart de `web/` avec la révision mesurée. Le correctif du rail seul, à `04b25c08`, a donc été arrêté par cette porte. Il sera publié avec cet assemblage, dont la réconciliation mesure les sources exactes. Toutes les familles d’écrans de Pages sont comparées avant le push.
