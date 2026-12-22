@@ -127,8 +127,6 @@ it('handles recruitment, online lobby and dialog controls', () => {
   root.querySelector('[data-ui="online-timer"]').click()
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(79, 2, 0, 0, 0, 0)
 
-  sendState({ mode: 'market' }, env)
-  root.querySelector('[data-ui="market-back"]').click()
   sendState({ mode: 'dialog', dialogKind: 'commander-level-up' }, env)
   root.querySelector('[data-ui="accept"]').click()
 })

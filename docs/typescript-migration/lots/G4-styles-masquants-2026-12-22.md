@@ -172,3 +172,5 @@ La première qualification (51139436023) s’est arrêtée au lint : la référe
 ## Scripts natifs de G4 relancés, 22 décembre
 
 La branche `quality/agent-g4-20261222` rejoue `g4-native-scripts.yml` sur l’interface actuelle, avec quatre machines à la fois.
+
+Les dix essais natifs passent ([exécution 51142427670](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51142427670)). La vérification des exceptions a trouvé un défaut en paysage : le salon en ligne affichait les boutons du jeu par-dessus les siens, sous une barre qui cachait son titre. La barre d’actions est maintenant vide sous le salon et le marché mobiles, et revient en vue classique.

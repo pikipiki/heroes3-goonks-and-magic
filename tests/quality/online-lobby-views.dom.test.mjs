@@ -27,11 +27,12 @@ function setupOnlineLobby(language = 'en') {
     _free: free,
     _vcmiOnlineRoomAction: roomAction,
   }
-  const lobby = createOnlineLobby(root, command)
+  const refresh = vi.fn()
+  const lobby = createOnlineLobby(root, command, refresh)
   expect(root.querySelector('.online-lobby')).toBeNull()
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const panel = root.querySelector('.online-lobby')
-  return { root, panel, lobby, command, roomAction, malloc, free }
+  return { root, panel, lobby, command, refresh, roomAction, malloc, free }
 }
 
 it.each([
@@ -79,7 +80,7 @@ it.each([
 
 it('handles browser, room preview, WASM room actions and classic view toggle in EN and FR', () => {
   vi.useFakeTimers()
-  const { root, panel, lobby, command, roomAction, malloc, free } =
+  const { root, panel, lobby, command, refresh, roomAction, malloc, free } =
     setupOnlineLobby('en')
 
   lobby.update({ mode: 'map' })
@@ -114,6 +115,7 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
   const create = panel.querySelector('[data-room-action="create"]')
   panel.querySelector('[data-room-action="classic"]').click()
   expect(lobby.classic).toBe(true)
+  expect(refresh).toHaveBeenCalledExactlyOnceWith()
   expect(root.querySelector('.online-lobby')).toBeNull()
   expect(root.hasAttribute('data-mobile-online')).toBe(false)
   create.click()

@@ -3794,7 +3794,7 @@
   },
   "tests/quality/mobile-town-and-battle.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 49
+      "count": 48
     }
   },
   "tests/quality/mobile-town-classic-camera.dom.test.mjs": {

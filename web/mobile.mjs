@@ -210,7 +210,7 @@ function mount(){
  const btn=(text,ui,primary=false,disabled=false)=>`<button data-ui="${ui}" ${disabled?'disabled':''} class="${primary?'primary':''}">${text}</button>`;
  const paintHeroMovement=watchHeroMovement(nav);
  const onlineLogin=createOnlineLogin(root,command);
- const onlineLobby=createOnlineLobby(root,command);
+ const onlineLobby=createOnlineLobby(root,command,()=>controls());
  // Keep late-loaded styles on the same release as this module.
  for(const name of ['mobile-review','mobile-refinement','mobile-followup','mobile-compact','recruitment-view']){
   const link=document.createElement('link'),url=new URL('./'+name+'.css',import.meta.url);url.search=new URL(import.meta.url).search;
@@ -223,6 +223,7 @@ function mount(){
   const fr=getLanguage()==='fr';
   if(state.dialogKind==='battle-result'&&state.battleResult)items=[];
   else if(m==='map')items=[heroMovementSummary(state,getLanguage()),btn(buttonContentMarkup({label:fr?'Marcher':'Move',icon:'➤'}),'move',true,!state.hasPath||!state.turn),btn(buttonContentMarkup({label:fr?'Troupes':'Troops',iconSrc:'./web/h3-theme/troops.svg'}),'heroes',false,!state.heroName&&!state.heroes?.length),btn(buttonContentMarkup({label:fr?'Villes':'Towns',iconSrc:townActionIcon('hall')}),'towns'),...(state.turn&&state.exchangePartners?.length?[btn(fr?'<span aria-hidden="true">⇄ </span>Échanger':'<span aria-hidden="true">⇄ </span>Exchange','hero-exchange',true)]:[]),btn(buttonContentMarkup({label:fr?'Fin tour':'End turn',icon:'☀'}),'endturn',false,!state.turn)];
+  else if(onlineLobby.active||m==='market'&&!marketplace.classic)items=[];
   else if(m==='online-lobby'&&(state.onlineCanCreate||state.onlineInvitation)){
    items=[...(state.onlineCanCreate?[btn(fr?'Créer une partie':'Create game','online-create',!state.onlineInvitation)]:[]),
     ...(state.onlineInvitation?[btn((fr?'Invitation de ':'Invitation from ')+escape(state.onlineInvitation),'online-invitation',true)]:[]),
