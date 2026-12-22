@@ -213,3 +213,5 @@ Branche `quality/agent-ts-ab-20261222`, non publiée. `typescript-lots.yml` remp
 `spellSchoolIndex` accepte une école absente, un test fixe la règle d’égalité des échanges et seuls `findLast` et `findLastIndex` sont déclarés.
 
 Lot C : `battle-guidance`, `battle-floor`, `battle-inspection` et `war-machine-stats` sont émis depuis `src/browser/`. Preuves et modules laissés : [fiche du lot C](TS-c-modules-2026-12-22.md).
+
+`henchman-sheet` suit dans un commit séparé, car une preuve native cite son ancienne empreinte.

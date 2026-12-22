@@ -4511,11 +4511,6 @@
       "count": 6
     }
   },
-  "web/henchman-sheet.mjs": {
-    "id-length": {
-      "count": 2
-    }
-  },
   "web/hero-equipment.mjs": {
     "id-length": {
       "count": 24

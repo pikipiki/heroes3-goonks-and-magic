@@ -32,6 +32,7 @@ export const browserModules = {
     'web/creature-team-compatibility.mjs',
   'src/browser/faction-art.mts': 'web/faction-art.mjs',
   'src/browser/game-text.mts': 'web/game-text.mjs',
+  'src/browser/henchman-sheet.mts': 'web/henchman-sheet.mjs',
   'src/browser/hero-transition.mts': 'web/hero-transition.mjs',
   'src/browser/high-score-presentation.mts': 'web/high-score-presentation.mjs',
   'src/browser/menu-launch.mts': 'web/menu-launch.mjs',
