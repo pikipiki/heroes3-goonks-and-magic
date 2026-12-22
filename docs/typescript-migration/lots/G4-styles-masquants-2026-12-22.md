@@ -10,7 +10,7 @@
 
 ## Validations locales
 
-Vitest DOM : 983 réussis. Chromium en français, image par image contre `1dd214a7` : 464 captures de la matrice et 704 captures des suites complémentaires, aucune différence. Ces comparaisons précèdent le retrait du menu des héros, qui n’était pas affiché.
+Vitest DOM : 983 réussis. L’inventaire G0 enregistre le parcours supprimé. Chromium en français, image par image contre `1dd214a7` : 464 captures de la matrice et 704 captures des suites complémentaires, aucune différence. Ces comparaisons précèdent le retrait du menu des héros, qui n’était pas affiché.
 
 La qualification 51044767993 a échoué sur trois suites : `commander-level` et `construction`, corrigées ici, et `battle-inspection`, arrêtée par le [gel de WebKit](G5-gel-webkit-2026-12-22.md).
 

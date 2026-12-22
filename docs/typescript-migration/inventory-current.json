@@ -3090,6 +3090,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/map-rail-layout-e2e.mjs": {
+    "evidence": "Parcours de l’ancien menu déroulant des héros, retiré avec ce menu : lots/G4-styles-masquants-2026-12-22.md",
+    "owner": "quality",
+    "role": "removed"
+  },
   "work/browser-tests/market-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
