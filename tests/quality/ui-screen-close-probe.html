@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Native panel close boundary</title>
+</head>
+<body>
+  <button type="button" id="open">Open native panel</button>
+  <output aria-label="Native acknowledgements" id="acknowledgements"></output>
+  <main id="panels"></main>
+  <template id="panel">
+    <section class="progression-page">
+      <header><h2>Native panel</h2></header>
+      <button type="button" id="hold">Block exit</button>
+      <button type="button" id="replace">Replace exit</button>
+      <output>No command acknowledged</output>
+      <footer></footer>
+    </section>
+  </template>
+  <script type="module">
+    import { installScreenComponents } from '/web/ui/screen.mjs'
+    import { localeSession } from '/web/locale-state.mjs'
+
+    localeSession.language = 'en'
+    const panels = document.getElementById('panels')
+    const template = document.getElementById('panel')
+    const result = document.getElementById('acknowledgements')
+    let acknowledgements = 0
+
+    function open() {
+      const panel = template.content.firstElementChild.cloneNode(true)
+      const footer = panel.querySelector('footer')
+      const hold = panel.querySelector('#hold')
+      const replace = panel.querySelector('#replace')
+      let source
+
+      function insertSource(label) {
+        source?.remove()
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.dataset.progressionCancel = ''
+        button.textContent = 'Back'
+        button.addEventListener('click', () => {
+          acknowledgements += 1
+          result.textContent = label + ' exit ' + acknowledgements
+          panel.remove()
+        })
+        footer.append(button)
+        source = button
+      }
+
+      insertSource('Original')
+      hold.addEventListener('click', () => {
+        source.disabled = !source.disabled
+        hold.textContent = source.disabled ? 'Allow exit' : 'Block exit'
+      })
+      replace.addEventListener('click', () => insertSource('Replacement'))
+      panels.append(panel)
+    }
+
+    document.getElementById('open').addEventListener('click', open)
+    installScreenComponents()
+  </script>
+</body>
+</html>
