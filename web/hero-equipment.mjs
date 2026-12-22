@@ -278,13 +278,13 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   <section class="hero-equipment-grid" aria-label="${isSets?setsLabel:isMachines?(fr?'Machines de guerre':'War machines'):isArmy?'Army':skills?'Skills':backpack?'Backpack artefacts':'Worn artefacts'}">${contents}</section>
   ${skills||isHenchman||isMachines||isSets?'':isArmy?`
     <div class="hero-army-dock-tools">
-     <button type="button" class="hero-army-details-btn" data-hero-army-details ${!selectedUnit?'disabled':''} title="${fr?'Voir la fiche détaillée de la créature':'View creature details'}">${fr?'🔍 Fiche':'🔍 Details'}</button>
      ${state.troopEquipment?`<button type="button" data-hero-troop-equipment title="${fr?'Équiper une troupe avec un objet du sac':'Equip a troop with an item from your backpack'}">${fr?'Objets de troupe':'Troop items'}</button>`:''}
      ${hero.owned===false?'':`<button type="button" data-hero-manage-troops ${!selectedUnit||!state.turn?'disabled':''}>${fr?'Gérer la troupe':'Manage troop'}</button>`}
      <label class="hero-army-split-toggle">
       <input type="checkbox" id="hero-army-split" ${splitActive?'checked':''} ${hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn?'disabled':''}>
       <span>${fr?'Scinder':'Split'}</span>
      </label>
+     <div class="ui-action-group hero-army-dock__details"><button type="button" class="hero-army-details-btn" data-hero-army-details ${!selectedUnit?'disabled':''} title="${fr?'Voir la fiche détaillée de la créature':'View creature details'}">${fr?'🔍 Fiche':'🔍 Details'}</button></div>
     </div>
    `:picked&&owned?renderArtifactMove(picked,fr):`<section class="hero-artifact-detail" aria-live="polite">
     <h3>${esc(item?.name||'Choose an artefact')}</h3>

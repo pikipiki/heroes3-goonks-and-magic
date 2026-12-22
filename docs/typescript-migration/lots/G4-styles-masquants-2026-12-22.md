@@ -124,11 +124,11 @@ Version de `playwright-core` : changement séparé sur `quality/webkit-version-2
 
 ## Bâtisseur non ouvert sous WebKit, 22 décembre
 
-Conclusion précédente retirée. Le diagnostic 51126644779 ramenait l’attente de 15 à 4 secondes. Ses échecs tombaient toujours sur les écrans 0 et 3, au démarrage à froid, et le run 51130181630 les reproduit à l’identique sans aucun appui répété. Il mesure donc une lenteur de démarrage. Il ne prouve pas qu’un appui se perd et ne met pas la nouvelle version hors de cause.
+Le [diagnostic 51132891682](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51132891682) garde l’attente réelle de 15 secondes. Trois ouvertures échouent sur 1 800, au premier passage : une avec l’ancien WebKit, deux avec le récent. La page n’a reçu aucun événement et l’outil n’a signalé aucun appui répété. L’appui n’a donc pas été tenté.
 
-L’échec d’origine (run 51118599894, WebKit, `builder`, français, 568 × 280) reste à expliquer : l’appui aboutit, puis la fenêtre n’apparaît pas en 15 secondes. Sur cet écran, « Bâtisseur » recouvre « Plus ». Le diagnostic reprend avec l’attente réelle, les événements reçus et le message complet.
+La matrice sautait en silence un bouton absent ou encore invisible, puis attendait la fenêtre correspondante. Elle attend maintenant chaque bouton de son scénario. Un recensement sur tous les écrans de téléphone ne trouve aucun saut légitime. L’outil d’appui répété, inutile, est retiré. La vérification sous Linux reste à faire.
 
-`work/browser-tests/delivered-tap.mjs` répète un appui seulement si la page n’a reçu aucun `pointerdown` en trois secondes, et l’écrit dans le journal. Son utilité reste à prouver.
+La même matrice complète a révélé que le retrait de « Retour » laissait « Fiche » caché dans « Plus » dans l’armée du héros. « Fiche » prend la place libérée, avec zéro anomalie en Chromium et WebKit, en français et en anglais.
 
 ## Recrutement : les deux défauts corrigés, 22 décembre, 18 h
 
@@ -161,4 +161,4 @@ Franky remplace la relecture par l’API OpenAI par celle de Claude, qui écrit 
 
 ## Test des vues de combat réécrit, 22 décembre
 
-`combat-view-regression-e2e.mjs` suit l’écran actuel et passe trois fois de suite en Chromium et WebKit. Il cherche les commandes par rôle, sans attente fixe, et numérote les 18 commandes envoyées. Une commande ajoutée exprès le fait échouer. Le contrôle des pixels ne porte plus que sur le paysage, car la vue entière est tournée en portrait. Reste `battle-director-e2e.mjs`, confié à DeepSeek.
+`combat-view-regression-e2e.mjs` suit l’écran actuel et passe trois fois de suite en Chromium et WebKit. Il cherche les commandes par rôle, sans attente fixe, et numérote les 18 commandes envoyées. Une commande ajoutée exprès le fait échouer. Le contrôle des pixels ne porte plus que sur le paysage, car la vue entière est tournée en portrait. Reste `battle-director-e2e.mjs` : DeepSeek a atteint sa limite sans rendre de code (run privé 51133500154), Claude l’écrit.

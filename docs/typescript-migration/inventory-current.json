@@ -493,11 +493,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/delivered-tap.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2960,12 +2955,6 @@
     "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
-  },
-  "work/browser-tests/delivered-tap.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
-    "owner": "quality",
-    "role": "active_tool"
   },
   "work/browser-tests/game-menu-ownership-cases.mjs": {
     "evidence": "Playwright comparison states for the game menu in GitHub Actions 50964003283",
