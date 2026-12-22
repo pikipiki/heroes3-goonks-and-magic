@@ -72,7 +72,7 @@ jobs:
           import { chromium, expect, selectors, webkit } from './tests/quality/node_modules/playwright/test.mjs'
           import { launchForCapture } from './work/browser-tests/stable-capture.mjs'
           import { compareStorybookPixels } from './tests/quality/storybook-pixels.mjs'
-          
+
           const output = process.env.REVIEW_OUTPUT
           const reference = process.env.CALENDAR_REFERENCE
           const files = await Promise.all(['rail-chrome.mjs', 'purchase-context.mjs'].map(async name =>
@@ -87,7 +87,7 @@ jobs:
           }
           selectors.setTestIdAttribute('data-ui-rail-calendar')
           const digest = value => createHash('sha256').update(value).digest('hex')
-          
+
           function fixture(language) {
             return `<!doctype html><html class="goonk-mobile" lang="${language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
             <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -126,7 +126,7 @@ jobs:
               render();
             </script>`
           }
-          
+
           async function serve(page, language, isReference) {
             await page.route(origin + '/**', async route => {
               const requested = new URL(route.request().url()).pathname
@@ -143,7 +143,7 @@ jobs:
               return route.fulfill({ path: filename }).catch(() => route.abort())
             })
           }
-          
+
           async function sample(browser, language, viewport, isReference) {
             const page = await browser.newPage({ viewport, hasTouch: true, reducedMotion: 'reduce' })
             const errors = []
@@ -181,7 +181,7 @@ jobs:
               await page.close()
             }
           }
-          
+
           const outcomes = []
           const failures = []
           await mkdir(output, { recursive: true })
