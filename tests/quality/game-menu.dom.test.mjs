@@ -1,68 +1,71 @@
+import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
+import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
+import {
+  menuButton,
+  menuPlayer,
+  openMenuPage,
+} from './game-menu-player-fixtures.mjs'
+
+const newGameName = /^(?:New game|Nouvelle partie)$/u
+const confirmName = 'Return to main menu'
 
 it('waits for the mobile shell and restores the opener when the menu closes', async () => {
   const menu = await mountGameMenu({ mobile: true, waitForMobile: true })
-  expect(menu.toggle()).toBeNull()
+  expect(menuButton()).toBeNull()
   menu.mountMobile()
-  const toggle = menu.toggle()
+  const toggle = menuButton()
   const dialog = menu.dialog()
   expect(toggle.closest('#mobile-app header')).not.toBeNull()
   expect(dialog.parentElement.id).toBe('mobile-viewport')
-  expect(document.querySelector('.mobile-brand')).toBeNull()
-  window.dispatchEvent(new Event('goonk-mobile-mounted'))
-  expect(document.querySelectorAll('#game-menu-toggle')).toHaveLength(1)
+  expect(
+    within(toggle.closest('header')).queryByText('Heroes Goonk'),
+  ).toBeNull()
+  signalWindow('goonk-mobile-mounted')
+  expect(screen.getAllByRole('button', { name: 'Menu du jeu' })).toHaveLength(1)
 
-  toggle.focus()
-  toggle.click()
+  await menuPlayer.user.click(toggle)
   expect(dialog.open).toBe(true)
   expect(dialog.closest('.MuiDialog-root')).not.toBeNull()
   expect(dialog.contains(document.activeElement)).toBe(true)
-  menu.action('close').click()
+  await menuPlayer.press('Close')
   expect(dialog.open).toBe(false)
   expect(document.activeElement).toBe(toggle)
 })
 
 it('closes the desktop menu on Escape and restores the opener', async () => {
   const menu = await mountGameMenu()
-  const toggle = menu.toggle()
+  const toggle = menuButton()
   const dialog = menu.dialog()
   expect(toggle.parentElement).toBe(document.body)
-  toggle.focus()
-  toggle.click()
+  await menuPlayer.user.click(toggle)
   expect(dialog.open).toBe(true)
   const escapedKeys = vi.fn()
   document.body.addEventListener('keydown', escapedKeys)
-  dialog.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
-  )
+  expect(dialog.contains(document.activeElement)).toBe(true)
+  await menuPlayer.user.keyboard('a')
   expect(escapedKeys).not.toHaveBeenCalled()
   document.body.removeEventListener('keydown', escapedKeys)
-  dialog.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  )
+  await menuPlayer.user.keyboard('{Escape}')
   expect(dialog.open).toBe(false)
-  toggle.click()
-  document.activeElement.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
+  expect(document.activeElement).toBe(toggle)
+  await menuPlayer.pressKey(toggle)
+  expect(dialog.open).toBe(true)
+  await menuPlayer.user.keyboard('{Escape}')
   expect(dialog.open).toBe(false)
   expect(document.activeElement).toBe(toggle)
 })
 
 it('waits for the document and retains a single menu when mounting repeats', async () => {
   const menu = await mountGameMenu({ waitForDocument: true })
-  expect(menu.toggle()).toBeNull()
-  document.dispatchEvent(new Event('DOMContentLoaded'))
-  const toggle = menu.toggle()
+  expect(menuButton()).toBeNull()
+  signalElement(document, 'DOMContentLoaded')
+  const toggle = menuButton()
   expect(toggle).not.toBeNull()
-  document.dispatchEvent(new Event('DOMContentLoaded'))
-  expect(menu.toggle()).toBe(toggle)
-  expect(document.querySelectorAll('#game-menu')).toHaveLength(1)
+  signalElement(document, 'DOMContentLoaded')
+  expect(menuButton()).toBe(toggle)
+  expect(screen.getAllByRole('dialog', { hidden: true })).toHaveLength(1)
 })
 
 it.each([
@@ -72,7 +75,7 @@ it.each([
   'reports when another player is taking a turn and enables the engine bridge in %s',
   async (language, message) => {
     const menu = await mountGameMenu({ language })
-    expect(document.querySelector('.desktop-online-turn')).toBeNull()
+    expect(screen.queryByText(message)).toBeNull()
     const enable = window.Module._vcmiMobileEnable
     delete window.Module._vcmiMobileEnable
     await vi.advanceTimersByTimeAsync(250)
@@ -81,7 +84,7 @@ it.each([
     await vi.advanceTimersByTimeAsync(250)
     expect(menu.enable).toHaveBeenCalledWith(2)
     menu.sendState({ mode: 'map', onlineGame: true, turn: false })
-    const notice = document.querySelector('.desktop-online-turn')
+    const notice = screen.getByText(message)
     expect(notice.getAttribute('role')).toBe('status')
     expect(notice.textContent).toBe(message)
     const announcement = notice.firstChild
@@ -92,7 +95,7 @@ it.each([
       ready: true,
     })
     menu.sendState({ mode: 'map', onlineGame: true, turn: true })
-    expect(document.querySelector('.desktop-online-turn')).toBeNull()
+    expect(screen.queryByText(message)).toBeNull()
     await vi.advanceTimersByTimeAsync(750)
     expect(menu.enable).toHaveBeenCalledTimes(2)
   },
@@ -101,12 +104,11 @@ it.each([
 it('sends one request to return to the main menu and waits for native confirmation', async () => {
   const menu = await mountGameMenu({ mobile: true })
   menu.sendState({ mode: 'map', day: 1 })
-  menu.toggle().click()
-  menu.action('new-game').click()
+  await openMenuPage(newGameName)
   expect(menu.dialog().dataset.page).toBe('new-game')
-  const confirm = menu.action('confirm-new-game')
-  confirm.click()
-  confirm.click()
+  const confirm = menuPlayer.button(confirmName)
+  await menuPlayer.user.click(confirm)
+  await menuPlayer.user.click(confirm)
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(71, 0, 0, 0, 0, 0)
   expect(confirm.disabled).toBe(true)
   expect(confirm.getAttribute('aria-busy')).toBe('true')
@@ -117,23 +119,22 @@ it('sends one request to return to the main menu and waits for native confirmati
   expect(menu.dialog().open).toBe(true)
   menu.sendState({ mode: 'menu' })
   expect(menu.dialog().open).toBe(false)
-  menu.toggle().click()
+  await openMenuPage()
   expect(menu.dialog().dataset.page).toBe('home')
-  expect(menu.action('new-game')).toBeNull()
+  expect(menuPlayer.findButton(newGameName)).toBeNull()
 })
 
 it('waits for the native command bridge before confirming a return to the main menu', async () => {
   const menu = await mountGameMenu()
   menu.sendState({ mode: 'map', day: 1 })
-  menu.toggle().click()
-  menu.action('new-game').click()
-  const confirm = menu.action('confirm-new-game')
+  await openMenuPage(newGameName)
+  const confirm = menuPlayer.button(confirmName)
   const sendCommand = window.Module._vcmiMobileCommand
   delete window.Module._vcmiMobileCommand
-  confirm.click()
+  await menuPlayer.user.click(confirm)
   expect(confirm.disabled).toBe(false)
   expect(menu.command).not.toHaveBeenCalled()
   window.Module._vcmiMobileCommand = sendCommand
-  confirm.click()
+  await menuPlayer.user.click(confirm)
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(71, 0, 0, 0, 0, 0)
 })

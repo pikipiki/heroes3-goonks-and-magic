@@ -1,11 +1,10 @@
+import { screen } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
-import {
-  guardOnlineNameKeyboard,
-  createOnlineLogin,
-} from '../../web/online-login.mjs'
+import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
 import { createTranslator, translate, setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement } from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -94,91 +93,6 @@ it('guards keyboard events for troop deployment and focused online/campaign inpu
   expect(idleEvt.stopImmediatePropagation).not.toHaveBeenCalled()
 })
 
-it('validates names and gives control back on a new login snapshot from WASM', () => {
-  vi.useFakeTimers()
-  const root = document.createElement('div')
-  const play = document.createElement('div')
-  play.className = 'mobile-play'
-  root.append(play)
-  document.body.append(root)
-  const commands = []
-  const login = createOnlineLogin(root, (...args) => commands.push(args))
-
-  expect(login.active).toBe(false)
-  expect(play.querySelector('.online-login')).toBeNull()
-  window.dispatchEvent(new Event('goonk-language'))
-
-  localeSession.language = 'fr'
-  const readyState = {
-    mode: 'online-login',
-    onlineStatus: 'Ready',
-    onlinePending: false,
-  }
-  login.update(readyState)
-  expect(login.active).toBe(true)
-  const panel = play.querySelector('.online-login')
-  const form = panel.querySelector('form')
-  const input = panel.querySelector('[data-online-name]')
-  input.click()
-  expect(commands).toEqual([])
-  panel.querySelector('[data-close]').click()
-  expect(commands).toEqual([[76]])
-
-  input.value = 'ab'
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-  input.value = 'Hero1234'
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-
-  const heap = new Uint8Array(256)
-  const calls = []
-  window.Module = {
-    HEAPU8: heap,
-    _malloc: vi.fn(() => 0),
-    _free: vi.fn(),
-    _vcmiOnlineLogin: (...args) => calls.push(args),
-  }
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-  expect(calls).toEqual([])
-
-  window.Module._malloc.mockReturnValue(32)
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-  expect(calls).toEqual([[32, 8]])
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-
-  localeSession.language = 'en'
-  window.dispatchEvent(new Event('goonk-language'))
-  login.update(readyState)
-  const submit = panel.querySelector('[type=submit]')
-  expect(submit.disabled).toBe(true)
-  login.update({ ...readyState, onlinePending: true })
-  expect(submit.disabled).toBe(true)
-  login.update({ ...readyState, onlineStatus: 'Connection refused' })
-  expect(panel.querySelector('[type=submit]').textContent).toBe('Connect')
-  expect(submit.disabled).toBe(false)
-  expect(panel.querySelector('[role=status]').textContent).toBe(
-    'Connection refused',
-  )
-
-  login.update({ mode: 'online-login', onlineHasAccount: true })
-  expect(panel.querySelector('[data-online-name]')).toBeNull()
-  panel
-    .querySelector('form')
-    .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-  login.update({ mode: 'map' })
-  expect(login.active).toBe(false)
-  expect(panel.isConnected).toBe(false)
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-  expect(calls).toEqual([
-    [32, 8],
-    [32, 0],
-  ])
-  login.update(readyState)
-  const nextInput = play.querySelector('[data-online-name]')
-  expect(nextInput).not.toBe(input)
-  expect(nextInput.value).toBe('Hero1234')
-  login.update({ mode: 'map' })
-})
-
 it('translates phrases, protects localized names, swaps HP/PV and observes DOM mutations', async () => {
   const translatePhrase = createTranslator(
     { Attaque: 'Attack', 'Points de vie': 'Health' },
@@ -226,8 +140,8 @@ it('translates phrases, protects localized names, swaps HP/PV and observes DOM m
   box.innerHTML =
     '<span>10 HP</span><code translate="no">HP</code><!-- note -->'
   const codeText = document.createTextNode('Back')
-  box.querySelector('code').append(codeText)
   document.body.append(box)
+  screen.getByText('HP', { selector: 'code' }).append(codeText)
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url) => ({
@@ -278,7 +192,7 @@ it('handles i18n cache overflow, loading DOMContentLoaded, fetch failure and hea
   expect(errorSpy).toHaveBeenCalled()
   const fakeObserver = { disconnect: vi.fn() }
   localeSession.observer = fakeObserver
-  document.dispatchEvent(new Event('DOMContentLoaded'))
+  signalElement(document, 'DOMContentLoaded')
   localeSession.observer = null
   localeSession.pendingStart = false
   Object.defineProperty(document, 'readyState', {

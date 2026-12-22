@@ -3054,19 +3054,9 @@
       "count": 2
     }
   },
-  "tests/quality/army-upgrades.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 26
-    }
-  },
   "tests/quality/battle-dual-view-layout.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 5
-    }
-  },
-  "tests/quality/battle-dual-view-pointer.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 32
     }
   },
   "tests/quality/boot-install-fixture.mjs": {
@@ -3082,11 +3072,6 @@
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 3
-    }
-  },
-  "tests/quality/campaign-views.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 24
     }
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
@@ -3178,11 +3163,6 @@
       "count": 16
     }
   },
-  "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 22
-    }
-  },
   "tests/quality/dialog-presentation-commander.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 30
@@ -3208,21 +3188,6 @@
       "count": 22
     }
   },
-  "tests/quality/game-menu-settings.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 21
-    }
-  },
-  "tests/quality/game-menu-transitions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/game-menu.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 12
-    }
-  },
   "tests/quality/hero-equipment-army-owner.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
@@ -3231,11 +3196,6 @@
   "tests/quality/hero-equipment-army-permissions.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 20
-    }
-  },
-  "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 23
     }
   },
   "tests/quality/hero-equipment-classic-wog.dom.test.mjs": {
@@ -3421,11 +3381,6 @@
       "count": 17
     }
   },
-  "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 20
-    }
-  },
   "tests/quality/mobile-autosave-delete-success.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
@@ -3576,11 +3531,6 @@
       "count": 11
     }
   },
-  "tests/quality/mobile-lobby-settings.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 28
-    }
-  },
   "tests/quality/mobile-mage-guild-native-view.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 11
@@ -3661,11 +3611,6 @@
       "count": 10
     }
   },
-  "tests/quality/mobile-tavern.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 25
-    }
-  },
   "tests/quality/mobile-town-classic-camera.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
@@ -3719,11 +3664,6 @@
   "tests/quality/online-lobby-match.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 25
-    }
-  },
-  "tests/quality/online-login-and-i18n.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 22
     }
   },
   "tests/quality/portraits-and-previews.dom.test.mjs": {

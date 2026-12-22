@@ -611,6 +611,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/game-menu-player-fixtures.mjs": {
+    "evidence": "tests/quality/game-menu-settings.dom.test.mjs:8 (import); tests/quality/game-menu-transitions.dom.test.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/game-menu-session.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1498,6 +1503,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/native-contract-signals.mjs": {
+    "evidence": "tests/quality/online-login-submission.dom.test.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/native-dialog.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -1641,6 +1651,11 @@
     "role": "active_test"
   },
   "tests/quality/online-login-and-i18n.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/online-login-submission.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

@@ -1,0 +1,53 @@
+# Dette des tests DOM, second lot, 22 décembre 2026
+
+Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom.test.mjs`. Ce lot suit la [première fiche](DETTE-tests-dom-2026-12-22.md) et réutilise ses auxiliaires. Branche : `quality/agent-dom-b-20261222`, qui contient les trois commits de `quality/agent-dom-a-20261222`.
+
+État initial : 75 fichiers et 274 tests verts sur le serveur Linux.
+
+## Reprise
+
+- Fait : groupe 1 ci-dessous.
+- En cours : `mobile-native-controls` puis la suite de la liste, du plus chargé au moins chargé.
+- Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
+
+## Méthode
+
+Un fichier est retenu après quatre contrôles : trois passages verts de suite, aucune exception restante, aucune instruction ni branche perdue par rapport aux anciens tests du même groupe, et au moins un défaut volontaire détecté.
+
+Les signaux du navigateur (perte de capture, changement de langue, page masquée) passent par `browser-signal-fixtures.mjs`. `native-contract-signals.mjs` envoie un formulaire sans la validation du navigateur, pour vérifier la garde du module. `game-menu-player-fixtures.mjs` ouvre le menu du jeu par ses boutons.
+
+## Groupe 1
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `battle-dual-view-pointer` | 32 | Deux doigts réels au lieu de numéros de pointeur choisis. Le test des annulations est séparé de celui des flèches. |
+| `mobile-lobby-settings` | 28 | Difficulté, château et sauvegarde choisis dans les commandes visibles. |
+| `army-upgrades` | 26 | Boutons et dialogue par rôle. |
+| `mobile-tavern` | 25 | La rumeur est ouverte par son bouton. |
+| `campaign-views` | 24 | Listes MUI réelles. Le focus du bonus est vérifié en plus. |
+| `hero-equipment-artefact-permissions` | 23 | Emplacements désignés par leur nom. |
+| `dialog-presentation-campaign` | 22 | Boutons désignés par leur libellé. |
+| `online-login-and-i18n` | 22 | La connexion passe dans `online-login-submission`, avec saisie au clavier et touche Entrée. Le texte transmis au moteur est vérifié. |
+| `game-menu-settings` | 21 | Cases, listes et interrupteur du son actionnés comme un joueur. |
+| `mobile-autosave-cancel-selection` | 20 | Sauvegarde choisie dans la fenêtre de choix. |
+| `game-menu` | 12 | Fermeture par Échap depuis l’élément actif. |
+| `game-menu-transitions` | 5 | Navigation par libellés. |
+
+Défauts volontaires : 22 sur 22 détectés, au moins un par fichier.
+
+Assertions modifiées :
+
+- `mobile-autosave-cancel-selection` : MUI rend le focus au bouton supprimé, ce qui n’a pas d’effet. Le test vérifie que le module ne le demande pas et que ce bouton n’a pas le focus.
+- `game-menu` : la touche `a` remplace Entrée pour vérifier que le menu garde les touches, car Entrée active le bouton sélectionné.
+
+## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
+
+1. **Réglages, vitesse des héros.** Le menu ne doit pas changer la valeur affichée pendant que le joueur a la liste sous le focus. La garde compare le focus à l’ancien champ natif, masqué par MUI. Reproduire : régler 150, placer le focus sur la liste, recevoir un état à 50. L’affichage passe de « Normale » à « Très rapide ». Source : `web/game-menu.mjs`, `document.activeElement!==speed`.
+2. **Préparation de campagne.** Après le choix d’un scénario, le focus du clavier retombe sur la page au lieu de rester sur la liste. La même confusion entre champ natif et liste MUI l’explique. Source : `web/campaign-setup.mjs`, `selectFocused`.
+
+Les deux tests gardent la vérification sur le champ natif, sans s’adapter au défaut.
+
+## Fichiers laissés tels quels
+
+- `touch-interactions` : contrat technique de `menu-press.mjs` et `mobile-press.mjs`. Il exige des événements avec un `detail`, un type de pointeur et un numéro précis, qu’une action de joueur ne permet pas de choisir.
+- `town-building-menu-projects` : déjà en cours de réécriture dans le lot dom-a.
