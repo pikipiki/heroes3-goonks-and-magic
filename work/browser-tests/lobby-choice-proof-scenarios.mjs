@@ -10,7 +10,6 @@ const labels = {
     tower: /Starting faction Tower Choose castle/,
     castleName: 'Castle',
     faction: 'Your castle',
-    close: 'Close choices',
     hard: 'Hard',
     difficulty: 'Difficulty',
     hardHelp: 'Plan every move',
@@ -36,7 +35,6 @@ const labels = {
     tower: /Faction de départ Tower Choisir le château/,
     castleName: 'Château',
     faction: 'Ton château',
-    close: 'Fermer les choix',
     hard: 'Difficile',
     difficulty: 'Difficulté',
     hardHelp: 'Planifie chaque mouvement',
@@ -125,7 +123,9 @@ async function choiceScenarios(page, label, bridge, capture) {
   await expect(button(maps, label.details)).toBeVisible()
   await button(maps, label.details).scrollIntoViewIfNeeded()
   const mapDetails = await capture()
-  await button(maps, label.close).click()
+  await maps
+    .getByRole('heading', { name: label.maps, exact: true })
+    .press('Escape')
   await expect(maps).toBeHidden()
   await expect(start).toBeEnabled()
   expect(bridge.commands).toHaveLength(3)
@@ -155,6 +155,7 @@ async function optionsScenarios(page, label, bridge, capture) {
   bridge.acknowledge({ incomePercent: [85, 70] }, options)
   await expect(radio(income, '85 %')).toBeChecked()
   await expect(radio(otherIncome, '70 %')).toBeChecked()
+  const gameOptions = await capture()
 
   const generator = button(page, label.generator)
   await expect(generator).toHaveAttribute('aria-expanded', 'false')
@@ -172,13 +173,9 @@ async function optionsScenarios(page, label, bridge, capture) {
   await expect(medium).toBeChecked()
   await expect(underground).toBeChecked()
   expect(bridge.commands).toHaveLength(1)
-  const generate = button(page, label.generate)
-  await generate.hover()
-  await page.mouse.wheel(0, page.viewportSize().height)
-  await expect(generate).toBeInViewport()
   const mapOptions = await capture()
 
-  await generate.click()
+  await button(page, label.generate).click()
   await expectCommand(bridge, 2, 0)
   await expect(start).toBeDisabled()
   await expect(page.getByText(label.pending, { exact: true })).toBeVisible()
@@ -198,8 +195,9 @@ async function optionsScenarios(page, label, bridge, capture) {
     { mode: 'map', day: 1, heroId: 7, heroName: 'Sylvia', turn: true },
   )
   await expect(button(page, label.end)).toBeEnabled()
+  const mapStarted = await capture()
   expect(bridge.commands).toHaveLength(5)
-  return { mapOptions }
+  return { gameOptions, mapOptions, mapStarted }
 }
 
 export function playCase(kind, page, locale, bridge, capture) {
