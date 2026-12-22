@@ -180,3 +180,5 @@ Les neuf témoins de G2 ajoutés ou ajustés sont verts sur GitHub. Le déclench
 Les flèches de la liste des héros ne dépendent plus de l’affichage précédent. Le contrôle de G2 refuse un rejeu comparé à lui-même.
 
 Le témoin du « Bâtisseur » écarte le pointeur avant ses captures.
+
+Le rejeu de G2 reprend une installation de navigateurs bloquée.

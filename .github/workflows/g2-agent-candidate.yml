@@ -9,5 +9,5 @@ jobs:
   check:
     uses: ./.github/workflows/g2-replay.yml
     with:
-      witnesses: lists cave-states
+      witnesses: cave-states hosted-alert-ack strategic-battle
       reference: candidate

@@ -84,7 +84,19 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - name: Install the browsers, starting again when the runner stalls
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if timeout --kill-after=10 240 node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit; then
+              exit 0
+            fi
+            echo "Browser installation attempt $attempt did not finish" >&2
+            sudo pkill -x 'apt-get|dpkg' || true
+            sudo dpkg --configure -a
+          done
+          exit 1
       - name: Build the game package for the native witness
         if: matrix.script == 'qualify-henchman-banner'
         run: |
