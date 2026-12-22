@@ -16,6 +16,21 @@ La deuxième série donne trois vidages mémoire et une capture perdue sur 60 pr
 
 La troisième série compare quatre réglages sur le même nombre de captures : référence, dessin par le processeur sans OpenGL, un seul fil `llvmpipe`, et version récente de WebKit.
 
+## Cause établie
+
+[La troisième série](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51056414970) compte 720 captures par réglage.
+
+| Réglage | Captures perdues | Vidages mémoire |
+| --- | --- | --- |
+| WebKit 2215, référence | 2 | 6 |
+| WebKit 2215, dessin par le processeur | 2 | 2 |
+| WebKit 2215, un seul fil `llvmpipe` | 1 | 16 |
+| WebKit 2388 | 0 | 0 |
+
+Le processus de page `WPEWebProcess` s’arrête sur une instruction illégale volontaire, le signe d’une vérification interne de WebKit. Quatre arrêts sur cinq se produisent à la même adresse `0x56c8169` de `libWPEWebKit`. Playwright perd alors la page ou attend une réponse qui n’arrive plus : c’est le gel observé. Le dessin sans OpenGL ne change rien. Les plantages de `llvmpipe` et `SkiaGPUWorker` surviennent à la fermeture du processus et ne font perdre aucune capture : la première hypothèse, le dessin graphique, est écartée.
+
+Zéro panne sur 720 captures avec WebKit 2388 reste compatible avec le hasard (environ 19 %). Une quatrième série de 2 160 captures doit le confirmer avant de changer la version.
+
 ## Reste à faire
 
 Lire les piles, isoler la cause, la corriger puis vérifier par répétition. Reprendre ensuite la qualification des lots G4. P02 reste bloquée.
