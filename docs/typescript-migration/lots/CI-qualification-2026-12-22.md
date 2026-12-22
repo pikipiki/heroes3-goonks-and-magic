@@ -89,8 +89,14 @@ Correction : `captureWithoutHover` surveille le survol des contrôles (boutons, 
 
 Les deux premières lignes datent de la première version de la correction. Le défaut est rare : ces chiffres appuient la correction sans garantir son absence. La liaison avec l’échec vu sur GitHub repose sur la même apparence du bouton et les mêmes tailles. Les styles de survol pourraient aussi être limités aux appareils avec souris, au prix d’un changement dans `web/`.
 
+Avec la version finale et le vrai lanceur de la matrice : 60 captures identiques sur 60 à 320, et 60 sur 60 à 430.
+
+## Contre-épreuve du paquet altéré
+
+[Run 51177184493](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51177184493), job `altered-packages` : 231 paquets reçus, sept octets de `fonts-freefont-ttf` changés sans toucher à sa taille. La restauration garde 230 paquets et supprime celui-là, l’installation le retélécharge (5,6 Mo sur 222) et le paquet installé est conforme.
+
 ## Reprise
 
-- Fait : le code ci-dessus, ses tests ciblés.
-- En cours : essai complet par `.github/workflows/agent-ci-pages-trial.yml`, copie de `pages.yml` sans déploiement, à retirer ensuite.
-- Prochaine commande : `gh run list --branch quality/agent-ci-20261222 --limit 3`.
+- Fait : le code ci-dessus. Le workflow d’essai est retiré de la branche ; il reste lisible au commit `d7fe38cc`.
+- En cours : le run 51177184493, copie de `pages.yml` sans déploiement, puis le job `reused-reference` qui vérifie le refus des écrans copiés.
+- Prochaine commande : `gh run view 51177184493`. Noter ici le résultat de chaque suite.
