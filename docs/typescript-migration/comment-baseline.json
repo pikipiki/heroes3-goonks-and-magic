@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "c9fa129d57a05cc364a124eb4c0715f30648271d",
+  "sourceCommit": "f1ca16a8ac74721296b33c18010147dfd182be35",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2220,
-    "comments": 1447,
-    "commentLines": 1662,
-    "fullCommentOnlyLines": 1636,
+    "files": 2225,
+    "comments": 1443,
+    "commentLines": 1658,
+    "fullCommentOnlyLines": 1632,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1636
+    "narrativeCandidateLines": 1632
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 34,
+      "files": 39,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 376,
-      "fullCommentOnlyLines": 381,
-      "narrativeCandidateLines": 381
+      "comments": 372,
+      "fullCommentOnlyLines": 377,
+      "narrativeCandidateLines": 377
     },
     "work/browser-tests": {
       "files": 848,
@@ -1732,9 +1732,6 @@
       "f23667601f659a21c66acac6f0b43343b2da6b2729cce4a0bcd4bc058258ee75": 1,
       "f5b17f2d5627e2967e7c24c3bf9beaff07d23a6e6c2b1c764684e90d8cdf9b5b": 1
     },
-    "web/town-building-summary.mjs": {
-      "6ca8ba7eee277f4549342988eda4ce0819c89d34c1ad20c8a57fe325f74efb4f": 1
-    },
     "web/town-portrait.mjs": {
       "87ed2746474c58342a7e50a721c2c87057215a408a74e9d1c6ee3e04ee4e2a83": 1,
       "67c2cd24575a37c00149764d5595ded7f8a3a9b7469a09265ca68a199d8d6ff7": 1
@@ -1779,11 +1776,6 @@
       "002663c44017bea3edcd59d22a93830ac01a7d8bb0f78f82bfb53d332a126dac": 1,
       "d8a023b1d0862e0cd97e3cc069d7e0e5543f2bc38da898e9f8ee69c1a5fa832e": 1,
       "3e4cfd20c807f89230b80ff4dd0d4fc64780e7fb67c9031dab1f70f796719b35": 1
-    },
-    "web/ui/contracts.mjs": {
-      "6c0d01c4d343a5c56423d6586a305eb59e216efe32966f21df80d57545083acf": 1,
-      "2879cb17a5a64c5e73c7a86005d693fb905407c9e30d2e8743813142531c70b7": 1,
-      "2dc473242e7ff917bcb1dd447f2b4197f3bebab4c4833b6d90b3ce1463f2ed73": 1
     },
     "web/ui/controls.mjs": {
       "4cb8bc65005a89fc9e5ab560228d24bbf9ee1c5dccbe9cd28d54caf5306edb73": 1,

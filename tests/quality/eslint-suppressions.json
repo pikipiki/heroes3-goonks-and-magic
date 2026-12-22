@@ -4550,11 +4550,6 @@
       "count": 1
     }
   },
-  "web/faction-art.mjs": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
   "web/game-menu.mjs": {
     "id-length": {
       "count": 7

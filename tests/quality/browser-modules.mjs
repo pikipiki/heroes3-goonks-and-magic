@@ -7,6 +7,7 @@ import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
   'src/browser/cheat-codes.mts': 'web/cheat-codes.mjs',
+  'src/browser/faction-art.mts': 'web/faction-art.mjs',
   'src/browser/game-text.mts': 'web/game-text.mjs',
   'src/browser/high-score-presentation.mts': 'web/high-score-presentation.mjs',
   'src/browser/menu-launch.mts': 'web/menu-launch.mjs',
@@ -18,8 +19,11 @@ export const browserModules = {
   'src/browser/town-action-icons.mts': 'web/town-action-icons.mjs',
   'src/browser/town-building-layout.mts': 'web/town-building-layout.mjs',
   'src/browser/town-building-sizes.mts': 'web/town-building-sizes.mjs',
+  'src/browser/town-building-summary.mts': 'web/town-building-summary.mjs',
   'src/browser/town/eighth/building-art.mts':
     'web/town/eighth/building-art.mjs',
+  'src/browser/ui/contracts.mts': 'web/ui/contracts.mjs',
+  'src/browser/ui/radar-chart.mts': 'web/ui/radar-chart.mjs',
 }
 
 export async function emitBrowserModule(source) {
