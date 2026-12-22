@@ -10,7 +10,7 @@ jobs:
       max-parallel: 3
       fail-fast: false
       matrix:
-        scenario: [stability, options169, town-banners]
+        scenario: [native-lobby]
     runs-on: ubuntu-24.04
     timeout-minutes: 29
     env:
@@ -27,22 +27,17 @@ jobs:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
       - name: Record the exact source identities
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^1)" = 011d2ee8172238170afa49c49737d4c3868a76c3
-          git diff --exit-code HEAD^1 HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
+          git fetch origin 011d2ee8172238170afa49c49737d4c3868a76c3 --no-tags --depth=1
+          git diff --exit-code 011d2ee8172238170afa49c49737d4c3868a76c3 HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
           dir="$RUNNER_TEMP/wog-witness"
           mkdir "$dir"
           sha256sum web/wog-options.mjs web/ui/accordion.mjs web/ui/scroll-anchor.mjs > "$dir/sources.sha256"
           printf 'REVIEW_OUTPUT=%s\n' "$dir" >> "$GITHUB_ENV"
-      - name: Verify the active options, focus, scroll and acknowledgement in both browsers
-        if: matrix.scenario == 'stability'
-        run: |
-          set -euo pipefail
-          node node_modules/playwright-core/cli.js install --with-deps chromium webkit
-          node work/browser-tests/wog-options-stability-e2e.mjs | tee "$REVIEW_OUTPUT/stability.log"
       - name: Build and verify the exact native package
         if: matrix.scenario != 'stability'
         run: |
@@ -65,13 +60,8 @@ jobs:
           curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$REVIEW_OUTPUT/engine-build.json"
           cmp "$REVIEW_OUTPUT/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
           export EXPECTED_ENGINE_SHA="$(jq -er .sha256 "$REVIEW_OUTPUT/engine-build.json")"
-          if [ "$SCENARIO" = options169 ]; then
-            node work/browser-tests/wog-options169-native-e2e.mjs
-            jq -e --arg engine "$EXPECTED_ENGINE_SHA" '.passed and (.errors==[]) and .report.engineMetadata.sha256 == $engine' "$REVIEW_OUTPUT/result.json"
-          else
-            CASES=town-banners node work/browser-tests/wog-henchmen-native-e2e.mjs
-            jq -e --arg engine "$EXPECTED_ENGINE_SHA" '.passed and (.errors==[]) and .engineSha256 == $engine and (.scenarios|length>0)' "$REVIEW_OUTPUT/result.json"
-          fi
+          node work/browser-tests/wog-options-native-lobby-lifecycle-e2e.mjs
+          jq -e --arg engine "$EXPECTED_ENGINE_SHA" '.passed and (.failures==[]) and .engine == $engine and (.cycles|length==2)' "$REVIEW_OUTPUT/wog-native-lobby.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
