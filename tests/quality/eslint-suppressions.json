@@ -7330,20 +7330,6 @@
       "count": 10
     }
   },
-  "work/browser-tests/general-review-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
-    }
-  },
   "work/browser-tests/goonk-animation-profiles.mjs": {
     "id-length": {
       "count": 19

@@ -13,6 +13,7 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | `mobile-upgrade-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Non |
 | `contextual-battle-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 | `mobile-services-native-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
+| `general-review-native-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Non |
 
 ## Recrutement
 
@@ -148,3 +149,18 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Liste des cibles en 390 × 740 | Chaque allié choisi, liste refermée, tour intact |
 
 **Contre-épreuves**, chacune fait échouer le parcours : colonne de la salle non élargie, contour rouge absent, achat envoyé deux fois, classement incomplet, portrait vide par moments, soin toujours proposé.
+
+## Revue générale
+
+**Échec d’origine** : délai dépassé en attente de `[data-ui=town-blacksmith]`, bouton invisible.
+
+**Attentes périmées** : la forge est dans « Plus » (`f1a5753b`, 11 novembre) et la croix remplace « Retour » (fiche G4 et `AGENTS.md`).
+
+| Ancienne assertion | Remplaçante |
+| --- | --- |
+| Boutons « Retour » entiers, 70 px de large | Tous les boutons d’action de la ville et tous ceux de la forge et du résultat : entiers, 44 px au moins, sans chevauchement |
+| Trois formats : 390 × 740, 740 × 320, 1024 × 768 | Conservé pour la ville, la forge, la baliste possédée et le résultat |
+| Achat possible, puis « already owns » | Conservé, avec un seul appel et l’achat désactivé ensuite |
+| Résultat du combat : un bouton, deux camps | Conservé, avec le nom et l’issue de chaque camp, puis retour à la carte |
+
+**Contre-épreuves**, chacune fait échouer le parcours : bouton d’achat hors de l’écran, actions de la ville étroites, possession non signalée, second bouton au résultat.

@@ -180,3 +180,5 @@ Le parcours des écrans de téléphone suit la carte, la ville et le combat actu
 Le parcours du combat contextuel suit l’écran actuel sur le vrai moteur. L’interface anglaise y affichait « Tir » et « Attaque » en français : les deux libellés sont traduits.
 
 Le parcours des services de la ville tourne sur le vrai moteur. Il a révélé un défaut, corrigé : la barre des ressources couvrait le nombre de créatures disponibles en paysage.
+
+Le parcours de revue générale vérifie sur le vrai moteur que les boutons de la ville, de la forge et du résultat de combat restent entiers dans trois formats.
