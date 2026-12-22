@@ -130,7 +130,6 @@ jobs:
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           PORT: '8767'
-          ISOLATION_HEADERS: '0'
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/game-menu-native"

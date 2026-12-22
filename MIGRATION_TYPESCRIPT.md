@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Le lot précédent est publié et vérifié. Le démontage du sélecteur du commandant est qualifié avec ses trois témoins natifs. |
 | Lot en cours | P01 — démonter les commandes inactives du menu de jeu. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Relire le témoin natif du menu, relancé avec l’adresse locale autorisée. La couverture ciblée est verte au run 50965441928. Les 112 comparaisons et les 1 856 tests sont verts au run 50964003283. Requalifier ensuite le cumul après le rail et la vue stratégique. |
+| Prochaine action | Relire le témoin natif du menu, relancé avec les en-têtes d’isolation. Chromium est vert au run 50966260230. La couverture ciblée est verte au run 50965441928. Les 112 comparaisons et les 1 856 tests sont verts au run 50964003283. Requalifier ensuite le cumul après le rail et la vue stratégique. |
 | Dernier relais | [Propriété du menu de jeu](docs/typescript-migration/lots/G4-game-menu-ownership-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
