@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "7f5dae82a3eb940501a3a3b9c1bb096fdfca0769",
+  "sourceCommit": "2a238679735d57bdee7e65f55cbac298a5990078",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2191,
-    "comments": 1464,
-    "commentLines": 1679,
-    "fullCommentOnlyLines": 1653,
+    "files": 2216,
+    "comments": 1462,
+    "commentLines": 1677,
+    "fullCommentOnlyLines": 1651,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1653
+    "narrativeCandidateLines": 1651
   },
   "areas": {
     "docs": {
@@ -41,22 +41,22 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 806,
+      "files": 816,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 176,
+      "files": 177,
       "comments": 393,
       "fullCommentOnlyLines": 398,
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 848,
-      "comments": 493,
-      "fullCommentOnlyLines": 520,
-      "narrativeCandidateLines": 520
+      "files": 862,
+      "comments": 491,
+      "fullCommentOnlyLines": 518,
+      "narrativeCandidateLines": 518
     }
   },
   "files": {
@@ -2340,10 +2340,6 @@
       "7fd813c211138402cd8965f7206e515ccb78b919f60f3fa4e80a0d214ee162ca": 1,
       "8e253c03430a978c4c45a6269fd35398b8f2a4e1174ac319b6443d251951b6d6": 1,
       "d1968bc9decd9ca3ab1146955fb5bd9dafa9effb1e58054e9e78f3efc2f892b5": 1
-    },
-    "work/browser-tests/hero-army-details-native-e2e.mjs": {
-      "9d5a42981143bc3b1f6678b13707c6a2e60b2d1d738289f11b7f00c5940ef2b9": 1,
-      "4c841616f5b6e3c3c98a3cb2c5bdf0eb27c973a6eff0fe11ef47b48355114a47": 1
     },
     "work/browser-tests/hero-map-composition-e2e.mjs": {
       "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1

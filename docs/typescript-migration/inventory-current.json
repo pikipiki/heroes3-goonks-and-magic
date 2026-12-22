@@ -2886,6 +2886,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/adibou-native-fixture.mjs": {
+    "evidence": "work/browser-tests/adibou-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:50 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3212,8 +3217,33 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/native-hero-sheet.mjs": {
+    "evidence": "work/browser-tests/hero-spellbook-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-journey.mjs": {
+    "evidence": "work/browser-tests/adibou-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-map-overlay.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-published-state.mjs": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/native-resource-amounts-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-showcase-fixture.mjs": {
+    "evidence": "work/browser-tests/hero-army-details-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

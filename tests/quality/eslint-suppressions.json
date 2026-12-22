@@ -5077,17 +5077,8 @@
     }
   },
   "work/browser-tests/adibou-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 18
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
     "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
+      "count": 1
     }
   },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
@@ -5206,13 +5197,7 @@
   },
   "work/browser-tests/army-upgrades-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "playwright/no-force-option": {
       "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 12
     }
   },
   "work/browser-tests/army-upgrades-ui-e2e.mjs": {
@@ -7679,14 +7664,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/hero-army-details-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
-    }
-  },
   "work/browser-tests/hero-commander-access-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 14
@@ -7831,14 +7808,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 9
-    }
-  },
-  "work/browser-tests/hero-spellbook-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
     }
   },
   "work/browser-tests/hero-transition-e2e.mjs": {
@@ -10260,17 +10229,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 2
-    }
-  },
-  "work/browser-tests/tavern-army-details-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 18
     }
   },
   "work/browser-tests/tavern-commander-native-e2e.mjs": {
