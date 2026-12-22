@@ -14,8 +14,8 @@ import { silenceTestAudio } from './silent-audio.mjs'
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
 const pikemen = { id: 1, name: 'Pikeman', count: 6 }
-const hero = (id, name, count, portraitX) => ({
-  id,
+const hero = (identifier, name, count, portraitX) => ({
+  id: identifier,
   name,
   owned: true,
   portrait: { x: portraitX, y: 120, w: 70, h: 85 },
@@ -152,7 +152,9 @@ async function closeAndReopen(page, boundary) {
   await expect(panel).toBeHidden()
 
   const direct = page.getByRole('button', { name: /^(Exchange|Échanger)$/ })
-  const more = page.getByRole('button', { name: /^(More|Plus)$/ })
+  const more = page.getByRole('button', {
+    name: /^(More actions|Autres actions)$/,
+  })
   const menuItem = page.getByRole('menuitem', { name: /^(Exchange|Échanger)$/ })
   await expect(direct.or(more)).not.toHaveCount(0)
   const closed = await stableCapture(page)

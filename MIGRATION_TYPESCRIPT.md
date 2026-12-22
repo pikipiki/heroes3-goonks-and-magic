@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Le lot précédent est publié et vérifié. Le démontage du sélecteur du commandant est qualifié avec ses trois témoins natifs. |
 | Lot en cours | P01 — démontage à la source du panneau d’échange de héros. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la couverture exacte de l’échange, les commandes natives, la fermeture et la réouverture avant le rapprochement G4. |
+| Prochaine action | Vérifier les requêtes accessibles, le hook et la fermeture suivie de la réouverture. Conserver la couverture déjà obtenue sur le même module. |
 | Dernier relais | [Démontage du panneau d’échange](docs/typescript-migration/lots/G4-hero-exchange-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

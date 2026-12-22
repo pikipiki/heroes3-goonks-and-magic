@@ -1,3 +1,8 @@
+import {
+  screen,
+  uninstrumentedUserEvent as userEvent,
+  within,
+} from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -15,13 +20,11 @@ const heroes = sampleMapState.heroes.map((hero) => ({
 }))
 const exchange = { mode: 'hero-exchange', turn: true, heroExchange: { heroes } }
 let environment
-let app
 
 beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
 })
 
 afterAll(() => {
@@ -33,58 +36,60 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('keeps the classic exchange until the engine allows the mobile view', () => {
+it('keeps the classic exchange until the engine allows the mobile view', async () => {
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   const command = environment.runtime._vcmiMobileCommand
-  const panel = () => app.querySelector('.hero-exchange-page')
-  const mobileView = () => app.querySelector('[data-ui="exchange-mobile"]')
+  const panel = () => screen.queryByRole('region', { name: 'Hero exchange' })
+  const mobileView = () => screen.queryByRole('button', { name: 'Mobile view' })
   sendState(
     { ...exchange, heroExchange: { heroes, classicOnly: true } },
     environment,
   )
   expect(panel()).toBeNull()
-  expect(mobileView().textContent).toBe('Mobile view')
-  expect(app.querySelector('[data-ui="exchange-close"]').textContent).toBe(
-    'Close exchange',
-  )
+  expect(mobileView()).not.toBeNull()
+  expect(screen.getByRole('button', { name: 'Close exchange' })).not.toBeNull()
   command.mockClear()
 
-  mobileView().click()
+  await user.click(mobileView())
   expect(panel()).toBeNull()
   sendState(exchange, environment)
-  mobileView().click()
-  expect(panel()).not.toBeNull()
+  await user.click(mobileView())
+  const active = panel()
+  expect(active).not.toBeNull()
   expect(mobileView()).toBeNull()
   expect(command).not.toHaveBeenCalled()
-  panel().querySelector('[data-exchange-close]').click()
+  await user.click(
+    within(active).getByRole('button', { name: 'Close exchange' }),
+  )
   expect(command).toHaveBeenCalledExactlyOnceWith(93, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
-  expect(panel()).toBeNull()
+  expect(active.isConnected).toBe(false)
 })
 
-it('keeps a native garrison exchange on screen while the campaign is loading', () => {
+it('keeps a native garrison exchange on screen while the campaign is loading', async () => {
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
   const command = environment.runtime._vcmiMobileCommand
-  const panel = () => app.querySelector('.hero-exchange-page')
-  const close = () => panel().querySelector('[data-exchange-close]')
   const garrison = {
     ...exchange,
     heroExchange: { heroes, troopsOnly: true, garrison: true },
   }
   sendState(garrison, environment)
-  expect(panel()).not.toBeNull()
+  const panel = screen.getByRole('region', { name: 'Arrange army' })
+  const close = () =>
+    within(panel).getByRole('button', { name: 'Finish arranging army' })
   expect(close().disabled).toBe(false)
   command.mockClear()
 
   sendState({ ...sampleMapState, campaignPending: true }, environment)
-  expect(app.dataset.mode).toBe('hero-exchange')
-  expect(panel()).not.toBeNull()
+  expect(panel.isConnected).toBe(true)
   expect(close().disabled).toBe(true)
-  close().click()
+  await user.click(close())
   expect(command).not.toHaveBeenCalled()
 
   sendState(garrison, environment)
   expect(close().disabled).toBe(false)
-  close().click()
+  await user.click(close())
   expect(command).toHaveBeenCalledExactlyOnceWith(1, 0, 0, 0, 0, 0)
   sendState(sampleMapState, environment)
-  expect(panel()).toBeNull()
+  expect(panel.isConnected).toBe(false)
 })
