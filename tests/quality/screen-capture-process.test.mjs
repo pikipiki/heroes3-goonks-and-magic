@@ -56,7 +56,9 @@ it.each([closed, crashed])(
 
     capture()
     expect(console.warn).toHaveBeenCalledOnce()
-    expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(browserFailure.stderr)
+    expect(process.stderr.write).toHaveBeenCalledExactlyOnceWith(
+      browserFailure.stderr,
+    )
     expect(spawnSync).toHaveBeenCalledTimes(2)
     expect(spawnSync.mock.calls[0]).toEqual(spawnSync.mock.calls[1])
     expect(readdirSync(destination).sort()).toEqual([

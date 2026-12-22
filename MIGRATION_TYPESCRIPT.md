@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
 | Lot en cours | P01 — reprise ciblée des captures WebKit après arrêt du navigateur. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer les cas de relance et de blocage en CI. Reprendre uniquement les jobs Pages dont la capture a été interrompue. |
+| Prochaine action | Rejouer le hook avec le test formaté et vérifier la reprise Pages. |
 | Dernier relais | [Reprise de capture WebKit](docs/typescript-migration/lots/G5-webkit-capture-retry-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
