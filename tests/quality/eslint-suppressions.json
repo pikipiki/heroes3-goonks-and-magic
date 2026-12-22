@@ -3123,11 +3123,6 @@
       "count": 1
     }
   },
-  "tests/quality/creature-advice-dialog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
   "tests/quality/creature-presentation-details.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 28

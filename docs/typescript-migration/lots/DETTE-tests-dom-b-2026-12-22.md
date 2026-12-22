@@ -7,7 +7,7 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 ## Reprise
 
 - Fait : groupes 1 à 7 ci-dessous.
-- En cours : fin de la liste, hors les fichiers laissés tels quels.
+- En cours : rien. Il reste `touch-interactions` et `town-building-menu-projects`, voir la dernière section.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -188,4 +188,4 @@ Le dictionnaire `web/i18n-dictionary.json` n’est pas chargé dans les tests mo
 ## Fichiers laissés tels quels
 
 - `touch-interactions` : contrat technique de `menu-press.mjs` et `mobile-press.mjs`. Il exige des événements avec un `detail`, un type de pointeur et un numéro précis, qu’une action de joueur ne permet pas de choisir.
-- `town-building-menu-projects` : déjà en cours de réécriture dans le lot dom-a.
+- `town-building-menu-projects` : réécrit dans `quality/agent-dom-a-20261222`, sans exception restante. À prendre dans cette branche.

@@ -5,6 +5,7 @@ import {
   openCreatureAdviceDialog,
 } from '../../web/creature-advice-dialog.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { signalElement } from './browser-signal-fixtures.mjs'
 
 const origShowModal = HTMLDialogElement.prototype.showModal
 const origClose = HTMLDialogElement.prototype.close
@@ -25,7 +26,7 @@ function installDialogPolyfill() {
   HTMLDialogElement.prototype.close = function close(val = '') {
     this.returnValue = val
     this.open = false
-    this.dispatchEvent(new Event('close'))
+    signalElement(this, 'close')
   }
 }
 
