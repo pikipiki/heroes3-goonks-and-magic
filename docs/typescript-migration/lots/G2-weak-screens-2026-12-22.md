@@ -30,3 +30,5 @@ Le run 51001129021 valide le menu et le choix de carte. Les 31 témoins sont don
 En rattachant les 185 variantes du catalogue, neuf restent prouvées seulement sur une révision antérieure. Leurs sept témoins (bonus de campagne, équipement du héros à recruter, recrutement de ville, contour des sprites, perte unique, alertes hébergées, bannière du compagnon) sont rejoués sur la révision publiée. La bannière utilise le paquet Pages du run 50986813710.
 
 Le premier essai de la bannière (run 51002649086) s’est arrêté avant le jeu : la révision publiée manquait au clone. Elle est maintenant récupérée avant la comparaison.
+
+Les six autres témoins sont verts (runs 51002649302 et 51002649243). La bannière est rejouée seule sur `quality/g2-banner-20261222`.

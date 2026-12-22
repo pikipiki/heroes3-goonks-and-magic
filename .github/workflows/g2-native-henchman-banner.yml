@@ -1,7 +1,7 @@
 name: Qualify the native companion banner handoff
 on:
   push:
-    branches: [quality/g2-replay-20261222]
+    branches: [quality/g2-banner-20261222]
 permissions:
   contents: read
   actions: read
