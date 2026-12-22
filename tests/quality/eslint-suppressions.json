@@ -10270,7 +10270,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 18
+      "count": 17
     }
   },
   "work/browser-tests/tavern-commander-native-e2e.mjs": {

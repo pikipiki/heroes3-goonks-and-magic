@@ -108,7 +108,7 @@ Avec la version finale et le vrai lanceur de la matrice : 60 captures identiques
 | `town-campaign` | vert | 62,6 min | 55,0 min |
 | `packaged-game` | rouge, mêmes trois échecs que `main` | 49,1 min | 73,2 min |
 
-- Les trois échecs de `packaged-game` existent sur `main` sans ce lot : « tavern army details » dans les deux moteurs (le bouton « Plus » de l’armée est introuvable) et « town army transfer » dans WebKit. Ils bloquent la publication et restent à corriger.
+- Les trois échecs de `packaged-game` existent sur `main` sans ce lot : « tavern army details » dans les deux moteurs (le bouton « Plus » de l’armée est introuvable) et « town army transfer » dans WebKit. `45b1ef05` les corrige sur `main` ; ce commit est réuni ici, mais l’essai complet date d’avant.
 - Paquets : les cinq suites visuelles ont restauré 231 paquets conformes, avec 0 octet à retélécharger.
 - Captures : 41 reprises pour survol, toutes réussies au deuxième essai.
 - Écrans copiés, job `reused-reference` sur `tavern` : sans `GOONK_VISUAL_IMPACT=0`, 96 écrans copiés sur 96 sont signalés. Avec le script livré, la référence est réutilisée, 96 écrans sont capturés et aucun n’est signalé.
@@ -117,5 +117,5 @@ Avec la version finale et le vrai lanceur de la matrice : 60 captures identiques
 ## Reprise
 
 - Fait : les deux missions et les trois points de la relecture. Workflow d’essai retiré, lisible au commit `d7fe38cc`.
-- Reste : relire et intégrer la branche, corriger les trois contrôles du jeu livré, refaire les preuves de couverture épinglées sur la révision intégrée.
+- Reste : relire et intégrer la branche, suivre `packaged-game` à la prochaine publication, refaire les preuves de couverture épinglées sur la révision intégrée.
 - Prochaine commande : `git log origin/main..quality/agent-ci-20261222`.
