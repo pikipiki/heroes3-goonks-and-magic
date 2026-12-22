@@ -33,8 +33,9 @@ it('preserves application preferences and translates the save action when langua
   expect(localStorage.getItem('heroes-goonk.default-battle-view')).toBe(
     'vertical',
   )
-  expect(menu.action('save').textContent).toBe('Sauvegarder')
+  expect(menu.action('save')).toBeNull()
   dialog.querySelector('footer [data-menu="back"]').click()
+  expect(menu.action('save').textContent).toBe('Sauvegarder')
   menu.action('settings').click()
   expect(dialog.querySelector('[data-map-one-click]').checked).toBe(false)
   expect(dialog.querySelector('[data-default-battle-view]').value).toBe(
@@ -42,6 +43,8 @@ it('preserves application preferences and translates the save action when langua
   )
   expect(dialog.querySelector('[data-language]').value).toBe('fr')
   changeControl(dialog, 'data-language', 'en')
+  expect(menu.action('save')).toBeNull()
+  dialog.querySelector('footer [data-menu="back"]').click()
   expect(menu.action('save').textContent).toBe('Save')
 })
 

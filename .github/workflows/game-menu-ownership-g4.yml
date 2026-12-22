@@ -1,0 +1,148 @@
+name: Qualify owned game menu screens and controls
+on:
+  push:
+    branches: [quality/g4-game-menu-ownership-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Verify the installed hook and full quality lint
+        env:
+          QUALIFICATION_BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/game-menu-quality"
+          mkdir "$proof"
+          sha256sum web/game-menu.mjs > "$proof/sources.sha256"
+          cp tests/quality/eslint-suppressions.json "$proof/suppressions-before.json"
+          node tests/quality/lint.mjs --prune-suppressions
+          cp tests/quality/eslint-suppressions.json "$proof/suppressions-after.json"
+          pnpm --dir tests/quality run lint
+          node scripts/install-ui-hook.mjs
+          git fetch origin "$QUALIFICATION_BASE" --no-tags --depth=1
+          git reset --soft "$QUALIFICATION_BASE"
+          git add tests/quality/eslint-suppressions.json
+          git diff --cached --check
+          "$(git rev-parse --git-path hooks)/pre-commit"
+      - name: Check focused game menu tests and full coverage
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/game-menu-quality"
+          mkdir -p "$proof"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/game-menu*.dom.test.mjs --reporter=json --outputFile="$proof/menu-tests.json"
+          pnpm --dir tests/quality run coverage 2>&1 | tee "$proof/coverage.log"
+          find tests/quality/coverage -maxdepth 2 -name '*.json' -exec cp '{}' "$proof" ';'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: game-menu-quality
+          path: ${{ runner.temp }}/game-menu-quality
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
+      - name: Compare the affected game menu views against the deployed UI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/game-menu-visual"
+          reference="$RUNNER_TEMP/game-menu-reference"
+          mkdir "$proof" "$reference"
+          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
+          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
+          git fetch origin "$revision" --no-tags --depth=1
+          if git cat-file -e "$revision:pnpm-lock.yaml" 2>/dev/null; then
+            lockfiles=(pnpm-lock.yaml pnpm-workspace.yaml)
+          else
+            lockfiles=(package-lock.json)
+          fi
+          git archive "$revision" package.json "${lockfiles[@]}" scripts/build-ui.mjs src web | tar -xf - -C "$reference"
+          (
+            cd "$reference"
+            if test -f pnpm-lock.yaml; then
+              pnpm install --frozen-lockfile --ignore-scripts
+            else
+              npm ci --ignore-scripts
+            fi
+            node scripts/build-ui.mjs
+          )
+          printf '%s\n' "$GITHUB_SHA" > "$proof/candidate-sha.txt"
+          sha256sum web/game-menu.mjs web/game-storage.mjs web/game-menu.css web/ui/contracts.mjs > "$proof/sources.sha256"
+          node work/browser-tests/game-menu-ownership-visual.mjs "$GITHUB_WORKSPACE" "$reference" "$proof"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: game-menu-visual
+          path: ${{ runner.temp }}/game-menu-visual
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - name: Package the public game from the existing engine archive
+        env:
+          GOONK_AUDIT_OUTPUT: ${{ runner.temp }}/game-menu-site
+        run: |
+          set -euo pipefail
+          pnpm run prepare:web
+          pnpm run build:web
+      - name: Verify the native dialog witness, focus and saved bytes
+        env:
+          GOONK_TEST_SITE_ROOT: ${{ runner.temp }}/game-menu-site
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          PORT: '8767'
+          ISOLATION_HEADERS: '0'
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/game-menu-native"
+          mkdir "$proof"
+          sha256sum web/game-menu.mjs "$GOONK_TEST_SITE_ROOT/web/game-menu.mjs" "$GOONK_TEST_SITE_ROOT/engine-build.json" > "$proof/sources.sha256"
+          cmp web/game-menu.mjs "$GOONK_TEST_SITE_ROOT/web/game-menu.mjs"
+          node work/browser-tests/static-server.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
+            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          TEST_BROWSER=chromium TEST_LANGUAGE=fr REVIEW_OUTPUT="$proof/chromium-fr" node work/browser-tests/game-menu-dialog-native-e2e.mjs
+          TEST_BROWSER=webkit TEST_LANGUAGE=en REVIEW_OUTPUT="$proof/webkit-en" node work/browser-tests/game-menu-dialog-native-e2e.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: game-menu-native
+          path: ${{ runner.temp }}/game-menu-native

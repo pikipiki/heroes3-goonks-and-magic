@@ -9,10 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Champ | Valeur |
 | --- | --- |
 | Mise à jour | 22 décembre 2026. Le lot précédent est publié et vérifié. Le démontage du sélecteur du commandant est qualifié avec ses trois témoins natifs. |
-| Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
+| Lot en cours | P01 — démonter les commandes inactives du menu de jeu. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication du lot commandant et compléter les autres variantes de G2 et les preuves de propriété G4. |
-| Dernier relais | [Démontage du sélecteur du commandant](docs/typescript-migration/lots/G4-commander-common-2026-12-22.md) |
+| Prochaine action | Confirmer le retrait des cinq masques, la couverture et les parcours du menu. |
+| Dernier relais | [Propriété du menu de jeu](docs/typescript-migration/lots/G4-game-menu-ownership-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330/330 exacts avec le démontage du sélecteur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50944235552). Quatre seuils à 100 %. |

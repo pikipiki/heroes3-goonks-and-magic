@@ -1,0 +1,3 @@
+# Propriété des commandes du menu de jeu
+
+La navigation, le retour, les codes, la sauvegarde et la nouvelle partie sont montés lorsque disponibles. Les sections natives du menu possèdent chacune leur rendu MUI, supprimé lors du démontage. Les boutons toujours présents restent stables. Les reçus de sauvegarde et de fin de partie restent traités sans bouton monté. La fermeture démonte le corps actif et les sélecteurs MUI. Le retour interne restaure le focus, les mesures OPFS terminées après le démontage sont ignorées par la garde existante. Les assertions sont mises à jour avec le retrait effectif des commandes, le focus et la sauvegarde. La qualification sépare lint et couverture, comparaisons des vues et témoin natif sur le paquet de jeu. Aucun changement C++.

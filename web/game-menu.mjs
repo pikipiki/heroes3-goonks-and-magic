@@ -1,4 +1,5 @@
-import {createMaterialSelects,createUIElement,decorateButton,useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {createMaterialSelects,createUIElement,useScreenComponents,renderMarkup} from './ui/material-components.mjs';
+import {disposeMaterialRoot} from './ui/mui-runtime.mjs';
 import {spellIconURL,warmSpellIcons} from './spell-icons.mjs';
 import {mapTwoClicks,setMapTwoClicks} from './map-click-preferences.mjs';
 import {defaultBattleView,setDefaultBattleView,battleOneClick,setBattleOneClick,spellOneClick,setSpellOneClick,battleLossEstimates,setBattleLossEstimates} from './battle-preferences.mjs';
@@ -15,6 +16,73 @@ import {ROOT} from './asset-cache.mjs';
 import {opfsList} from '../opfs-worker.js';
 import {formatStorage,formatStorageFiles,storageSummary,storageGuide,storageHelp} from './game-storage.mjs';
 const muteKey='heroes-goonk.audio-muted';
+function createMenuChrome({title,content,status,hostedTitle,getState}){
+  const navigation=document.createElement('nav');
+  navigation.setAttribute('aria-label','Rubriques du menu');
+  const footer=document.createElement('footer');
+  footer.className='game-menu-return';
+  footer.dataset.uiSourceDock='true';
+  let navigationMarkup='',saveButton,saving=window.goonkAutosaveStatus?.phase==='saving';
+  function removeChrome(section){
+    if(!section.isConnected)return;
+    if(section.contains(document.activeElement))title.focus({preventScroll:true});
+    disposeMaterialRoot(section);
+    section.remove();
+  }
+  function updateSaveButton(){
+    if(!saveButton)return;
+    const state=getState();
+    saveButton.disabled=!state.autosaveAllowed||!!state.heroMoving||saving;
+    saveButton.setAttribute('aria-busy',String(saving));
+  }
+  function renderNavigation(visible){
+    if(!visible){
+      removeChrome(navigation);
+      navigationMarkup='';
+      saveButton=undefined;
+      return;
+    }
+    const state=getState();
+    const hosted=!window.goonkMobileActive&&window.goonkHostedAlerts&&state.mode==='menu';
+    const markup=[
+      hosted?'<button data-menu="hosted-match">'+hostedTitle+'</button>':'',
+      '<button data-menu="settings" aria-pressed="false">Réglages</button>',
+      state.cheatsAllowed===false?'':'<button data-menu="cheats" aria-pressed="false">Codes de triche</button>',
+      state.day?'<button data-menu="save" translate="no">'+(getLanguage()==='fr'?'Sauvegarder':'Save')+'</button>':'',
+      '<button data-menu="storage" aria-pressed="false">Stockage du jeu</button>',
+      state.day?'<button data-menu="new-game" class="new-game-in-session">New game</button>':'',
+    ].join('');
+    if(markup!==navigationMarkup){
+      const focused=navigation.contains(document.activeElement);
+      if(!navigation.isConnected)content.before(navigation);
+      renderMarkup(navigation,markup,{stable:true});
+      if(focused&&!navigation.contains(document.activeElement))title.focus({preventScroll:true});
+      navigationMarkup=markup;
+      saveButton=navigation.querySelector('[data-menu=save]');
+    }
+    updateSaveButton();
+  }
+  function renderReturn(visible){
+    if(!visible){removeChrome(footer);return;}
+    if(footer.isConnected)return;
+    status.before(footer);
+    renderMarkup(footer,'<button data-menu="back">Back</button>');
+  }
+  return {
+    render(page){
+      renderNavigation(page==='home');
+      renderReturn(page!=='home'&&page!=='new-game'&&page!=='cheats');
+    },
+    clear(){
+      renderNavigation(false);
+      renderReturn(false);
+    },
+    setSaving(pending){
+      saving=pending;
+      updateSaveButton();
+    },
+  };
+}
 function mountGameMenu(){
  warmSpellIcons();
  if(!document.querySelector('#mobile-app')&&isMobileLayout()){window.addEventListener('goonk-mobile-mounted',mountGameMenu,{once:true});return;}
@@ -24,16 +92,17 @@ function mountGameMenu(){
   const toggle=createUIElement('button');toggle.id='game-menu-toggle';toggle.textContent='☰';toggle.setAttribute('aria-label','Menu du jeu');
   const brand=document.querySelector('#mobile-app .mobile-brand');if(brand)brand.replaceWith(toggle);else document.body.append(toggle);
   const dialog=document.createElement('dialog');dialog.id='game-menu';useScreenComponents(dialog);dialog.setAttribute('aria-labelledby','game-menu-title');
-  renderMarkup(dialog,'<header><h2 id="game-menu-title">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><nav aria-label="Rubriques du menu"><button data-menu="settings">Réglages</button><button data-menu="cheats">Codes de triche</button><button data-menu="save" translate="no">Save</button><button data-menu="storage">Stockage du jeu</button><button data-menu="new-game" class="new-game-in-session">New game</button></nav><div class="game-menu-body"></div><footer class="game-menu-return"><button data-menu="back">Back</button></footer><p class="game-menu-status" role="status"></p>');
+  renderMarkup(dialog,'<header><h2 id="game-menu-title" tabindex="-1">Heroes Goonk</h2><button data-menu="close" data-native-click aria-label="Fermer le menu">✕</button></header><p class="autosave-status" aria-live="polite">Sauvegarde automatique : toutes les 10 secondes</p><div class="game-menu-body"></div><p class="game-menu-status" role="status"></p>');
   (document.querySelector('#mobile-viewport')||document.body).append(dialog);
   const onlineTurn=document.createElement('p');
   onlineTurn.className='desktop-online-turn';onlineTurn.setAttribute('role','status');
-  const content=dialog.querySelector('.game-menu-body'),status=dialog.querySelector('.game-menu-status'),saveButton=dialog.querySelector('[data-menu=save]');
+  const content=dialog.querySelector('.game-menu-body'),status=dialog.querySelector('.game-menu-status');
+  const title=dialog.querySelector('#game-menu-title');
   content.addEventListener('change',event=>{if(event.target.matches('[data-map-one-click]')){setMapTwoClicks(!event.target.checked);}if(event.target.matches('[data-battle-one-click]'))setBattleOneClick(event.target.checked);if(event.target.matches('[data-spell-one-click]'))setSpellOneClick(event.target.checked);if(event.target.matches('[data-battle-loss-estimates]'))setBattleLossEstimates(event.target.checked);if(event.target.matches('[data-default-battle-view]'))setDefaultBattleView(event.target.value);});
   const command=(action,value=0,preview=0)=>window.Module?._vcmiMobileCommand?.(action,value,preview,0,0,0);
   const hostedTitle='Multijoueur sur serveur dédié';
-  const navigation=dialog.querySelector('nav');
-  let hostedAlerts, hostedRequested, hostedEntry;
+  const chrome=createMenuChrome({title,content,status,hostedTitle,getState:()=>state});
+  let hostedAlerts, hostedRequested;
   let requestedMatch = requestedHostedMatch();
   const turnNotifications=createTurnNotifications({language:getLanguage});
   const movement=createMapSettings({send:value=>command(46,value.moveTime,value.hideEnemyMoves?1:0)});
@@ -44,7 +113,7 @@ function mountGameMenu(){
     tab='hosted-match';
     hostedRequested=requested;
     status.textContent='';
-    render();
+    render(true);
     if(!dialog.open)dialog.showModal();
   }
   window.addEventListener('goonk-open-hosted-match',()=>openHostedMatch());
@@ -75,23 +144,12 @@ function mountGameMenu(){
     const warning=content.querySelector('[data-storage-warning]');
     if(warning.hasChildNodes()!==blocked)renderMarkup(warning,blocked?'<p class="storage-combat">Termine le combat avant de libérer l’espace du jeu.</p>':'');
   }
-  function updateHostedEntry(visible){
-    if(!visible){hostedEntry?.remove();hostedEntry=undefined;return;}
-    if(hostedEntry)return;
-    hostedEntry=createUIElement('button');
-    hostedEntry.dataset.menu='hosted-match';
-    decorateButton(hostedEntry);
-    hostedEntry.textContent=hostedTitle;
-    navigation.prepend(hostedEntry);
-  }
   function render(opening=false){
+    if(!opening&&!dialog.open)return;
     if(tab!=='hosted-match'&&hostedAlerts){hostedAlerts.dispose?.();hostedAlerts=undefined;}
-    updateHostedEntry((opening||dialog.open)&&tab==='home'&&!window.goonkMobileActive&&window.goonkHostedAlerts&&state.mode==='menu');
-    dialog.querySelector('nav [data-menu=cheats]').hidden=state.cheatsAllowed===false;
-    dialog.querySelector('.game-menu-return').hidden=tab==='home'||tab==='new-game'||tab==='cheats';dialog.dataset.page=tab;dialog.querySelector('nav').hidden=tab!=='home';dialog.querySelector('#game-menu-title').textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab];dialog.querySelector('[data-menu=new-game]').hidden=tab!=='home'||!state.day;
-    saveButton.hidden=tab!=='home'||!state.day;saveButton.textContent=getLanguage()==='fr'?'Sauvegarder':'Save';saveButton.disabled=!state.autosaveAllowed||!!state.heroMoving||window.goonkAutosaveStatus?.phase==='saving';saveButton.setAttribute('aria-busy',String(window.goonkAutosaveStatus?.phase==='saving'));
-    dialog.querySelector('[data-menu=settings]').setAttribute('aria-pressed',String(tab==='settings'));
-    dialog.querySelector('[data-menu=cheats]').setAttribute('aria-pressed',String(tab==='cheats'));dialog.querySelector('[data-menu=storage]').setAttribute('aria-pressed',String(tab==='storage'));
+    dialog.dataset.page=tab;
+    title.textContent=({home:'Heroes Goonk','hosted-match':hostedTitle,settings:'Settings',cheats:'Cheat codes',storage:'Game storage','storage-help':'Storage help','new-game':'New game'})[tab];
+    chrome.render(tab);
     if(tab==='home'){renderMarkup(content,'');delete content.dataset.view;delete content.dataset.storage;return;}
     if(tab==='storage-help'){delete content.dataset.storage;if(content.dataset.view!=='storage-help'){content.dataset.view='storage-help';renderMarkup(content,storageHelp());}return;}
     if(tab==='new-game')return;
@@ -99,6 +157,7 @@ function mountGameMenu(){
       if(content.dataset.view!=='hosted-match'){
         content.dataset.view='hosted-match';
         delete content.dataset.storage;
+        disposeMaterialRoot(content);
         content.replaceChildren();
         hostedAlerts=mountHostedTurnNotifications(content,window.goonkHostedAlerts,getLanguage,()=>dialog.close(),hostedRequested);
       }
@@ -171,12 +230,13 @@ function mountGameMenu(){
   });
   window.addEventListener('goonk-autosave-status',e=>{const s=e.detail;dialog.querySelector('.autosave-status').textContent=s.phase==='error'?'Sauvegarde automatique : '+s.error:s.phase==='saving'?'Sauvegarde automatique en cours…':s.deferred?'Combat en cours : sauvegarde différée'+(s.lastSaved?' · dernière à '+new Date(s.lastSaved).toLocaleTimeString(getLanguage()==='fr'?'fr-FR':'en-GB'):''):s.lastSaved?'Sauvegarde automatique : '+new Date(s.lastSaved).toLocaleTimeString(getLanguage()==='fr'?'fr-FR':'en-GB')+' · cycle 10 s':'Sauvegarde automatique : cycle 10 s · en attente d’un état enregistrable';});
   window.addEventListener('goonk-autosave-status',event=>{
-    const s=event.detail,fr=getLanguage()==='fr';saveButton.disabled=!state.autosaveAllowed||!!state.heroMoving||s.phase==='saving';saveButton.setAttribute('aria-busy',String(s.phase==='saving'));
-    if(manualSaveRequested&&s.phase!=='saving'){
-      manualSaveRequested=false;status.textContent=s.phase==='saved'?(fr?'Partie sauvegardée.':'Game saved.'):s.phase==='error'?(s.error||(fr?'Échec de la sauvegarde.':'Save failed.')):(fr?'Sauvegarde indisponible pour le moment.':'Saving is unavailable right now.');
+    const result=event.detail,french=getLanguage()==='fr';
+    chrome.setSaving(result.phase==='saving');
+    if(manualSaveRequested&&result.phase!=='saving'){
+      manualSaveRequested=false;status.textContent=result.phase==='saved'?(french?'Partie sauvegardée.':'Game saved.'):result.phase==='error'?(result.error||(french?'Échec de la sauvegarde.':'Save failed.')):(french?'Sauvegarde indisponible pour le moment.':'Saving is unavailable right now.');
     }
   });
-  window.addEventListener('goonk-language',()=>{saveButton.textContent=getLanguage()==='fr'?'Sauvegarder':'Save';});
+  window.addEventListener('goonk-language',()=>{if(dialog.open&&tab==='home')chrome.render(tab);});
   const menuPresses=protectMenuButtons(dialog,activateMenuButton,{nativeClick:true});
   bindPress(toggle,()=>{menuPresses.cancel();tab='home';render(true);status.textContent='';if(!dialog.open)dialog.showModal();});
   function activateMenuButton(button){
@@ -188,10 +248,18 @@ function mountGameMenu(){
       if(hostedAlerts?.back())return;
       if(window.goonkMobileActive){dialog.close();return;}
     }
-    if(action==='back'){tab=tab==='storage-help'?'storage':'home';delete content.dataset.view;render();return;}
+    if(action==='back'){
+      const previousTab=tab;
+      tab=tab==='storage-help'?'storage':'home';
+      delete content.dataset.view;
+      render();
+      const returnAction=previousTab==='storage-help'?'storage-help':previousTab;
+      dialog.querySelector('[data-menu="'+returnAction+'"]')?.focus({preventScroll:true});
+      return;
+    }
     if(action==='storage-help'){tab='storage-help';render();return;}
     if(action==='save'){manualSaveRequested=true;status.textContent=getLanguage()==='fr'?'Sauvegarde en cours…':'Saving…';window.dispatchEvent(new Event('goonk-save-now'));return;}
-    if(action==='new-game'){tab='new-game';render();content.dataset.view='new-game';renderMarkup(content,'<section class="ui-form-stack"><h3>Retourner au menu principal ?</h3><p>The current session will end. Your existing saved games will be kept. Save first if you want to keep your latest progress.</p><div class="menu-confirm-actions ui-action-group"><button data-menu=confirm-new-game>Retour au menu principal</button></div></section>');return;}
+    if(action==='new-game'){tab='new-game';render();content.dataset.view='new-game';renderMarkup(content,'<section class="ui-form-stack"><h3>Retourner au menu principal ?</h3><p>The current session will end. Your existing saved games will be kept. Save first if you want to keep your latest progress.</p><div class="menu-confirm-actions ui-action-group"><button data-menu=confirm-new-game'+(newGamePending?' disabled aria-busy="true"':'')+'>Retour au menu principal</button></div></section>');return;}
     if(action==='confirm-new-game'){
       if(newGamePending||!state.day||!window.Module?._vcmiMobileCommand)return;
       newGamePending=true;button.disabled=true;button.setAttribute('aria-busy','true');command(71);return;
@@ -216,14 +284,15 @@ function mountGameMenu(){
   dialog.addEventListener('change',event=>{if(event.target.matches('[data-language]')){setLanguage(event.target.value);return;}if(event.target.matches('[data-map-speed],[data-hide-enemy]')){const patch=event.target.matches('[data-map-speed]')?{moveTime:Number(event.target.value)}:{hideEnemyMoves:event.target.checked};const stored=movement.change(patch);render();status.textContent=stored?'Réglages de déplacement mis à jour.':'Réglages appliqués pour cette session.';}});
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
-    updateHostedEntry(false);
-    if(tab==='storage'){tab='home';render();return;}
-    if(tab!=='hosted-match')return;
     tab='home';
+    chrome.clear();
     hostedAlerts?.dispose?.();
     hostedAlerts=undefined;
+    disposeMaterialRoot(content);
     content.replaceChildren();
     delete content.dataset.view;
+    delete content.dataset.storage;
+    settingSelects.update();
   });
   dialog.addEventListener('keydown',event=>event.stopPropagation());
 }

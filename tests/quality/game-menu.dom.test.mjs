@@ -119,7 +119,7 @@ it('sends one request to return to the main menu and waits for native confirmati
   expect(menu.dialog().open).toBe(false)
   menu.toggle().click()
   expect(menu.dialog().dataset.page).toBe('home')
-  expect(menu.action('new-game').hidden).toBe(true)
+  expect(menu.action('new-game')).toBeNull()
 })
 
 it('waits for the native command bridge before confirming a return to the main menu', async () => {
