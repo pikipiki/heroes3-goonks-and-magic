@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import {
   TEMPORARY_STARTUP_BYTES,
@@ -6,6 +7,12 @@ import {
   createBootHandoff,
 } from '../../web/boot-screen.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { announceGameState } from './native-contract-signals.mjs'
+
+const notices = () =>
+  screen
+    .queryAllByRole('status')
+    .filter((status) => /prêt à jouer/u.test(status.textContent))
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -47,13 +54,10 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   await boot.launching()
   boot.ready()
   boot.progress(100)
-  window.dispatchEvent(
-    new CustomEvent('goonk-state', { detail: { mode: 'menu' } }),
-  )
-  window.dispatchEvent(
-    new CustomEvent('goonk-state', { detail: { mode: 'map' } }),
-  )
-  expect(document.querySelector('.temporary-boot-ready')).toBeNull()
+  announceGameState({ mode: 'menu' })
+  expect(notices()).toHaveLength(1)
+  announceGameState({ mode: 'map' })
+  expect(notices()).toEqual([])
 
   const statusTwo = document.createElement('div')
   document.body.append(statusTwo)
@@ -63,7 +67,8 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   globalThis.goonkEngineStartupError = new Error('boot-err')
   const bootTwo = createTemporaryBoot(statusTwo)
   await Promise.resolve()
-  statusTwo.querySelector('button').click()
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  await user.click(within(statusTwo).getByRole('button', { name: 'Réessayer' }))
   expect(reload).toHaveBeenCalledTimes(1)
   bootTwo.fail(new Error('ignored'))
 
@@ -97,13 +102,8 @@ it('completes boot handoff and removes the spinner when boot attribute is presen
   window.goonkTemporaryBoot = { ready: readySpy }
   vi.resetModules()
   await import('../../web/boot-screen.mjs')
-  window.dispatchEvent(
-    new CustomEvent('goonk-state', {
-      detail: { mode: 'menu', rect: { w: 300, h: 200 } },
-    }),
-  )
+  announceGameState({ mode: 'menu', rect: { w: 300, h: 200 } })
   expect(spinner.isConnected).toBe(false)
-  expect(document.querySelector('#spinner')).toBeNull()
   expect(readySpy).toHaveBeenCalledTimes(1)
 })
 
@@ -128,9 +128,7 @@ it('keeps the failure notice when loading resumes, without a progress bar', asyn
   const readyBoot = createTemporaryBoot(quiet)
   readyBoot.ready()
   expect(quiet.textContent).not.toContain('100 %')
-  expect(
-    [...document.querySelectorAll('.temporary-boot-ready')].at(-1).textContent,
-  ).toContain('prêt à jouer')
+  expect(notices()).toHaveLength(1)
 })
 
 it('hands off without a spinner element', async () => {
@@ -141,11 +139,7 @@ it('hands off without a spinner element', async () => {
   document.body.setAttribute('data-goonk-boot', '')
   vi.resetModules()
   await import('../../web/boot-screen.mjs')
-  window.dispatchEvent(
-    new CustomEvent('goonk-state', {
-      detail: { mode: 'menu', rect: { w: 300, h: 200 } },
-    }),
-  )
+  announceGameState({ mode: 'menu', rect: { w: 300, h: 200 } })
   expect(document.body.hasAttribute('data-goonk-boot')).toBe(false)
 })
 
@@ -154,18 +148,18 @@ it('creates the ready notice only on handoff and never extends it after a duplic
   const status = document.createElement('div')
   document.body.append(status)
   const boot = createTemporaryBoot(status)
-  const notice = () => document.querySelector('.temporary-boot-ready')
+  const notice = () => notices()[0]
 
-  expect(notice()).toBeNull()
+  expect(notices()).toEqual([])
   boot.ready()
   const displayed = notice()
-  expect(displayed.getAttribute('role')).toBe('status')
+  expect(notices()).toEqual([displayed])
   expect(displayed.textContent).toContain('prêt à jouer')
   vi.advanceTimersByTime(5999)
   boot.ready()
   expect(notice()).toBe(displayed)
   vi.advanceTimersByTime(1)
-  expect(notice()).toBeNull()
+  expect(notices()).toEqual([])
   boot.ready()
-  expect(notice()).toBeNull()
+  expect(notices()).toEqual([])
 })

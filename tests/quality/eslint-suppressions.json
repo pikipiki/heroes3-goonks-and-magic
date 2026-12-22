@@ -3064,11 +3064,6 @@
       "count": 2
     }
   },
-  "tests/quality/boot-screen.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 9
-    }
-  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 3
@@ -3156,11 +3151,6 @@
   "tests/quality/dialog-presentation-message.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 26
-    }
-  },
-  "tests/quality/dialog-presentation-paint.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
     }
   },
   "tests/quality/game-menu-online.dom.test.mjs": {
@@ -3476,11 +3466,6 @@
       "count": 6
     }
   },
-  "tests/quality/mobile-commander-dialog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
@@ -3519,11 +3504,6 @@
   "tests/quality/mobile-map-preview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 17
-    }
-  },
-  "tests/quality/mobile-menu-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 8
     }
   },
   "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
@@ -3634,11 +3614,6 @@
       "count": 1
     }
   },
-  "tests/quality/recruitment-families-paths.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 13
-    }
-  },
   "tests/quality/recruitment-families.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 27
@@ -3672,11 +3647,6 @@
   "tests/quality/spell-scroll-henchman.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 9
-    }
-  },
-  "tests/quality/spellbook-reuse.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
     }
   },
   "tests/quality/src-ui-controls.dom.test.mjs": {
@@ -3798,16 +3768,6 @@
       "count": 17
     }
   },
-  "tests/quality/troop-actions-panel.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/troop-management.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 10
-    }
-  },
   "tests/quality/ui-battle-losses.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 2
@@ -3841,11 +3801,6 @@
   "tests/quality/ui-navigation-dock.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 15
-    }
-  },
-  "tests/quality/ui-popup-menu.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 8
     }
   },
   "tests/quality/ui-rail-chrome.dom.test.mjs": {

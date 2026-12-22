@@ -1,3 +1,4 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   createRecruitmentHall,
@@ -5,6 +6,7 @@ import {
 } from '../../web/recruitment-families.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { signalElement } from './browser-signal-fixtures.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -112,30 +114,32 @@ function stubRowGeometry() {
   )
 }
 
-const listOf = (panel) => panel.querySelector('.hall-families')
+const BUILD = /^(?:How to unlock|Comment débloquer)/u
+const listOf = (panel) =>
+  within(panel).getByLabelText('Creature evolution families')
+const control = (panel, name) => within(panel).queryByRole('button', { name })
 const setHeight = (list, height) =>
   Object.defineProperty(list, 'clientHeight', {
     value: height,
     configurable: true,
   })
 
-it('builds row families without recruits and halls without buildings', () => {
+it('builds row families without recruits and halls without buildings', async () => {
   const imp = { level: 0, count: 1, id: 5, name: 'Imp' }
   expect(recruitmentFamilies({ fortRows: [imp] })[0].variants).toEqual([imp])
   const { panel, hall, openBuildings } = setupHall()
   hall.update(makeState())
   hall.focusUnit(2)
-  const previousHelp = panel.querySelector('[data-hall-build]')
-  const details = panel.querySelector('[data-type-info="2"]')
-  expect(panel.querySelector('[data-hall-buy]')).toBeNull()
+  const previousHelp = control(panel, BUILD)
+  const details = control(panel, 'Details')
+  expect(control(panel, 'Dwelling required')).toBeNull()
+  expect(previousHelp).not.toBeNull()
   hall.update(makeState({ buildings: undefined }))
-  expect(panel.querySelector('[data-hall-build]')).toBeNull()
-  expect(panel.querySelector('[data-type-info="2"]')).toBe(details)
-  previousHelp.click()
+  expect(control(panel, BUILD)).toBeNull()
+  expect(control(panel, 'Details')).toBe(details)
+  await userEvent.click(previousHelp)
   expect(openBuildings).not.toHaveBeenCalled()
-  expect(panel.querySelector('[data-hall-buy]').textContent).toBe(
-    'Dwelling required',
-  )
+  expect(control(panel, 'Dwelling required').disabled).toBe(true)
 })
 
 it('keeps the roster position when rows resize and when the hall rebuilds', () => {
@@ -168,32 +172,32 @@ it('remembers scrolling only while the fort is open', () => {
   stubRowGeometry()
   app.dataset.mode = 'map'
   listOf(panel).scrollTop = 60
-  listOf(panel).dispatchEvent(new Event('scroll'))
+  signalElement(listOf(panel), 'scroll')
   panel.innerHTML = ''
   hall.update(makeState())
   expect(listOf(panel).scrollTop).toBe(0)
 
   app.dataset.mode = 'fort'
   listOf(panel).scrollTop = 70
-  listOf(panel).dispatchEvent(new Event('scroll'))
+  signalElement(listOf(panel), 'scroll')
   panel.innerHTML = ''
   hall.update(makeState())
   expect(listOf(panel).scrollTop).toBe(70)
 })
 
-it('keeps a typed quantity and waits for the engine before recruiting again', () => {
+it('keeps a typed quantity and waits for the engine before recruiting again', async () => {
   vi.useFakeTimers()
   localeSession.language = 'fr'
   const { panel, command, hall, openBuildings } = setupHall()
   hall.update(makeState())
-  const input = panel.querySelector('input')
-  input.focus()
-  input.value = '2.7'
-  input.dispatchEvent(new Event('input'))
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  const input = within(panel).getByRole('spinbutton')
+  await user.clear(input)
+  await user.type(input, '2.7')
   expect(input.value).toBe('2.7')
 
-  const buy = panel.querySelector('[data-hall-buy]')
-  buy.click()
+  const buy = control(panel, 'Recruter 2')
+  await user.click(buy)
   expect(command).toHaveBeenCalledWith(61, 0, 1, 2)
   expect(buy.textContent).toBe('Recrutement…')
   hall.update(makeState())
@@ -203,6 +207,6 @@ it('keeps a typed quantity and waits for the engine before recruiting again', ()
   expect(buy.textContent).toBe('Recruter 2')
 
   hall.focusUnit(2)
-  panel.querySelector('[data-hall-build]').click()
+  await user.click(control(panel, BUILD))
   expect(openBuildings).toHaveBeenCalledWith(30, 'Marksman', 2)
 })

@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 
 vi.hoisted(() => {
@@ -15,7 +16,9 @@ import {
 } from '../../web/troop-actions.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { playerControls, statusMatching } from './mobile-user-fixtures.mjs'
 
+const troopDialogs = () => screen.queryAllByRole('dialog')
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
@@ -47,7 +50,7 @@ const sampleHeroArmyState = {
   },
 }
 
-it('evaluates troop action capabilities and handles leave, dismiss and timeout flows', () => {
+it('evaluates troop action capabilities and handles leave, dismiss and timeout flows', async () => {
   vi.useFakeTimers()
   const baseState = sampleHeroArmyState
   expect(troopActionCapabilities(baseState, 10, 0)).toMatchObject({
@@ -70,19 +73,18 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
     command: (...args) => commands.push(args),
     onLeave: (slot) => {
       leftSlots.push(slot)
-      openPanelsAtDeployment.push(
-        root.querySelectorAll('.troop-actions-page').length,
-      )
+      openPanelsAtDeployment.push(troopDialogs().length)
     },
   })
 
   actions.update(baseState)
   actions.show(10, 9)
   actions.show(10, 0)
-  const panel = root.querySelector('.troop-actions-page')
+  const [panel] = troopDialogs()
+  const player = playerControls(panel)
   expect(panel.isConnected).toBe(true)
 
-  panel.querySelector('[data-troop-action="leave"]').click()
+  await player.press(/^Leave on the map/u)
   expect(leftSlots).toEqual([0])
   expect(panel.isConnected).toBe(false)
   expect(openPanelsAtDeployment).toEqual([0])
@@ -90,18 +92,18 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
 
   localeSession.language = 'fr'
   actions.show(10, 0)
-  panel.querySelector('[data-troop-action="dismiss"]').click()
-  panel.querySelector('[data-troop-action="back"]').click()
-  panel.querySelector('[data-troop-action="dismiss"]').click()
-  panel.querySelector('[data-troop-action="confirm"]').click()
+  await player.press(/^Renvoyer/u)
+  await player.press('Annuler')
+  await player.press(/^Renvoyer/u)
+  await player.press('Renvoyer définitivement')
   expect(commands).toEqual([[113, 10, 0, 1, 5]])
 
   vi.advanceTimersByTime(5000)
-  expect(panel.querySelector('[role=status]').textContent).toContain(
+  expect(statusMatching(panel, /./u).textContent).toContain(
     'Renvoi non confirmé',
   )
-  panel.querySelector('[data-troop-action="back"]').click()
-  panel.querySelector('[data-troop-action="back"]').click()
+  await player.press('Annuler')
+  await player.press('Fermer')
   expect(panel.isConnected).toBe(false)
 
   localeSession.language = 'en'

@@ -1,3 +1,4 @@
+import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 
 const decodes = vi.hoisted(() => {
@@ -18,6 +19,9 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
+const troopDialogs = () =>
+  screen.queryAllByRole('dialog', { name: 'Manage troop' })
+
 const state = (turn = true) => ({
   mode: 'hero',
   turn,
@@ -37,7 +41,7 @@ it('ignores troop icons that fail to decode', async () => {
   await expect(Promise.allSettled(decodes)).resolves.toHaveLength(2)
 })
 
-it('keeps an unchanged panel, ignores stray clicks and closes on turn end', () => {
+it('keeps an unchanged panel, ignores stray clicks and closes on turn end', async () => {
   const root = document.createElement('div')
   const opener = document.createElement('button')
   document.body.append(root, opener)
@@ -45,24 +49,24 @@ it('keeps an unchanged panel, ignores stray clicks and closes on turn end', () =
   const command = vi.fn()
   const actions = createTroopActions({ root, command, onLeave: vi.fn() })
   actions.close()
-  expect(root.querySelector('.troop-actions-page')).toBeNull()
+  expect(troopDialogs()).toEqual([])
   actions.update(state())
   actions.show(4, 1)
-  const panel = root.querySelector('.troop-actions-page')
-  const unit = panel.querySelector('.troop-action-unit')
+  const [panel] = troopDialogs()
+  const unit = within(panel).getByRole('article')
   expect(unit.textContent).toContain('× 3')
   actions.show(4, 1)
-  expect(root.querySelectorAll('.troop-actions-page')).toHaveLength(1)
+  expect(troopDialogs()).toEqual([panel])
   actions.update(state())
-  expect(panel.querySelector('.troop-action-unit')).toBe(unit)
-  unit.click()
+  expect(within(panel).getByRole('article')).toBe(unit)
+  await userEvent.click(unit)
   expect(command).not.toHaveBeenCalled()
   opener.remove()
   actions.update(state(false))
   expect(panel.isConnected).toBe(false)
 })
 
-it('ends dismissal on a synchronous engine receipt before opening the next confirmation', () => {
+it('ends dismissal on a synchronous engine receipt before opening the next confirmation', async () => {
   vi.useFakeTimers()
   const root = document.createElement('div')
   document.body.append(root)
@@ -77,26 +81,31 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
   const actions = createTroopActions({ root, command, onLeave: vi.fn() })
   actions.update(latest)
 
-  const confirmDismissal = (slot) => {
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  const confirmDismissal = async (slot) => {
     actions.show(4, slot)
-    const panel = root.querySelector('.troop-actions-page')
-    panel.querySelector('[data-troop-action=dismiss]').click()
-    panel.querySelector('[data-troop-action=confirm]').click()
+    const [panel] = troopDialogs()
+    await user.click(within(panel).getByRole('button', { name: /^Dismiss/u }))
+    await user.click(
+      within(panel).getByRole('button', { name: 'Dismiss permanently' }),
+    )
     return panel
   }
-  const firstPanel = confirmDismissal(0)
+  const firstPanel = await confirmDismissal(0)
   expect(firstPanel.isConnected).toBe(false)
   expect(command).toHaveBeenCalledExactlyOnceWith(113, 4, 0, 1, 5)
 
   vi.advanceTimersByTime(2000)
-  const panel = confirmDismissal(1)
+  const panel = await confirmDismissal(1)
   vi.advanceTimersByTime(3000)
-  expect(panel.querySelector('[role=status]').textContent).toBe(
+  expect(within(panel).getByRole('status').textContent).toBe(
     'Waiting for the game…',
   )
-  expect(panel.querySelector('[data-troop-action=confirm]').disabled).toBe(true)
+  expect(
+    within(panel).getByRole('button', { name: 'Dismiss permanently' }).disabled,
+  ).toBe(true)
   vi.advanceTimersByTime(2000)
-  expect(panel.querySelector('[role=status]').textContent).toContain(
+  expect(within(panel).getByRole('status').textContent).toContain(
     'Dismissal not confirmed',
   )
   expect(command.mock.calls).toEqual([

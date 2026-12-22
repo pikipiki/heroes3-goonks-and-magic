@@ -6,8 +6,8 @@ Règle visée : `goonk/no-dom-test-bypass` dans 75 fichiers `tests/quality/*.dom
 
 ## Reprise
 
-- Fait : groupes 1 à 3 ci-dessous.
-- En cours : `mobile-commander-dialog`, `spellbook-reuse` et la suite de la liste.
+- Fait : groupes 1 à 4 ci-dessous.
+- En cours : les sept tests `hero-exchange-*` de la liste, puis `mobile-battle-spell-effects`.
 - Prochaine commande : `node tests/quality/node_modules/.bin/vitest run --config tests/quality/vitest.config.mjs --project dom <fichier>`, puis `node lint.mjs --prune-suppressions` dans `tests/quality`.
 
 ## Méthode
@@ -82,6 +82,26 @@ Couverture : `battle-dual-view.mjs` et `town-portrait.mjs` étaient parcourus pa
 Défauts volontaires : 10 détectés, au moins un par fichier. Un onzième, l’attribut `hidden` ajouté au balisage du bouton de conseil, n’a pas été détecté par `creature-presentation-advice`.
 
 Couverture : aucune perte sur les 333 modules mesurés.
+
+## Groupe 4
+
+| Fichier | Exceptions supprimées | Changement notable |
+| --- | --- | --- |
+| `mobile-commander-dialog` | 11 | Compétence choisie dans la liste, passage à la vue classique et retour par les boutons nommés. |
+| `spellbook-reuse` | 11 | École et type de sorts choisis par la liste et les onglets. |
+| `troop-actions-panel` | 11 | Dialogue, fiche et message lus par leur rôle. |
+| `recruitment-families-paths` | 13 | Quantité saisie au clavier. Le bouton « Bâtiment requis » est maintenant vérifié inactif. |
+| `dialog-presentation-paint` | 11 | Récompenses désignées par leur nom. |
+| `troop-management` | 10 | Boutons désignés par leur libellé. |
+| `boot-screen` | 9 | Avis de fin de chargement lu par son rôle ; il est vérifié présent avant l’entrée en jeu. |
+| `ui-popup-menu` | 8 | Le focus est vérifié après chaque touche et la fermeture après chaque signal. Avant, seule la fermeture finale l’était. |
+| `mobile-menu-lifecycle` | 8 | Les cinq difficultés et le bouton « Nouvelle aventure » sont désignés par leur nom. |
+
+Défauts volontaires : 12 sur 12 détectés, au moins un par fichier.
+
+Couverture : aucune perte sur les 333 modules mesurés, tests propres de `battle-dual-view` compris. Sans eux, trois branches de ce module atteintes par hasard ne le sont plus.
+
+Les signaux du moteur (`goonk-state`) passent par `announceGameState` dans `native-contract-signals.mjs`.
 
 ## Défauts du jeu constatés en jsdom, à confirmer dans un navigateur
 
