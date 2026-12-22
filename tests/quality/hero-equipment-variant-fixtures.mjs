@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { firstPanel } from './first-panel.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let createHeroEquipment
@@ -27,7 +28,10 @@ export function mountEquipment(language, options = {}) {
   document.body.append(root)
   const command = vi.fn()
   const equipment = createHeroEquipment({ root, command, ...options })
-  const panel = root.querySelector('.hero-equipment-page')
+  const panel = firstPanel(equipment, root, '.hero-equipment-page', {
+    mode: 'hero',
+    heroWindow: {},
+  })
   const tab = (name) => panel.querySelector(`[data-hero-tab="${name}"]`).click()
   return { root, command, equipment, panel, tab }
 }

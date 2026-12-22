@@ -290,7 +290,7 @@ it.each([
 
     const equipment = view.root.querySelector('.troop-equipment-page')
     const confirm = equipment.querySelector('[data-troop-confirm]')
-    expect(equipment.hidden).toBe(false)
+    expect(equipment.isConnected).toBe(true)
     expect(equipment.querySelector('h2').textContent).toBe(title)
     expect(equipment.querySelector('[data-troop-select]').value).toBe('2')
     expect(view.equipment.paint(document.createElement('canvas'))).toBe(true)

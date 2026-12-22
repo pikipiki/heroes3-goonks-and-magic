@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen } from 'storybook/test'
 import {
   renderMithrilOffers,
   createMithrilEnhancements,
@@ -138,8 +139,6 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     root,
     command: (...args) => commands.push(args),
   })
-  const openBtn = root.querySelector('[data-mithril-open]')
-  const panel = root.querySelector('.mithril-panel')
 
   mithril.update({
     mode: 'map',
@@ -148,6 +147,7 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     mithril: sampleMithrilData,
   })
   expect(mithril.active).toBe(false)
+  const openBtn = screen.getByText('Mithril')
   openBtn.click()
   expect(mithril.active).toBe(true)
   mithril.update({
@@ -163,6 +163,7 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     mithril: sampleMithrilData,
   })
 
+  const panel = screen.getByRole('dialog')
   expect(panel.querySelector('#mithril-price-list')).toBeNull()
   panel.querySelector('[data-mithril-prices]').click()
   expect(panel.querySelector('#mithril-price-list')).not.toBeNull()
@@ -207,8 +208,8 @@ it('handles mithril fallback display mode and town exit closure', () => {
     root,
     command: (...args) => commands.push(args),
   })
-  const openBtn = root.querySelector('[data-mithril-open]')
-  const panel = root.querySelector('.mithril-panel')
+  mithril.update({ mode: 'map', turn: true, mithrilEnabled: true })
+  const openBtn = screen.getByText('Mithril')
   openBtn.click()
   mithril.update({
     mode: 'map',
@@ -221,6 +222,7 @@ it('handles mithril fallback display mode and town exit closure', () => {
       ],
     },
   })
+  const panel = screen.getByRole('dialog')
   const noRevBuy = panel.querySelector('[data-mithril-buy="77"]')
   noRevBuy.dataset.mithrilBuy = '999'
   noRevBuy.click()
@@ -248,6 +250,8 @@ it('handles mithril fallback display mode and town exit closure', () => {
     mithril: sampleMithrilData,
   })
   expect(mithril.active).toBe(false)
+  expect(panel.isConnected).toBe(false)
+  expect(openBtn.isConnected).toBe(false)
 })
 
 it('imports mithril-enhancements safely when document is unavailable', async () => {

@@ -158,12 +158,12 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
   view.dialog.update({ mode: 'map', campaignPending: true })
   view.dialog.update({ mode: 'dialog', campaignPending: true })
   view.dialog.update({ ...quest, campaignPending: true })
-  expect(view.panel.hidden).toBe(false)
+  expect(view.panel.isConnected).toBe(true)
   view.dialog.update({ mode: 'map' })
   view.dialog.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(false)
+  expect(view.panel.isConnected).toBe(true)
   vi.advanceTimersByTime(120)
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
   view.dialog.update(quest)
   view.dialog.update({ mode: 'map' })
   view.dialog.update({
@@ -181,7 +181,7 @@ it('keeps a campaign quest on screen while the reply travels and before the rewa
   }
   view.dialog.update(score)
   view.dialog.update({ mode: 'map', campaignPending: false })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
 })
 
 it('replies to scripted campaign dialogs and restores controls when the reply fails', () => {

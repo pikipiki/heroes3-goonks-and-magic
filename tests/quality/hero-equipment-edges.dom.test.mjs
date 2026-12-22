@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { firstPanel } from './first-panel.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup
@@ -34,7 +35,10 @@ function mountView(language = 'en', options = {}) {
   document.body.append(root)
   const command = vi.fn()
   const equipment = createHeroEquipment({ root, command, ...options })
-  const panel = root.querySelector('.hero-equipment-page')
+  const panel = firstPanel(equipment, root, '.hero-equipment-page', {
+    mode: 'hero',
+    heroWindow: {},
+  })
   return { root, command, equipment, panel }
 }
 

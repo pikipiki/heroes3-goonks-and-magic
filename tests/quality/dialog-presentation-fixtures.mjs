@@ -1,4 +1,5 @@
 import { vi } from 'vitest'
+import { firstPanel } from './first-panel.mjs'
 
 export function mountDialog(createDialogPresentation, options = {}) {
   const root = document.createElement('div')
@@ -13,7 +14,7 @@ export function mountDialog(createDialogPresentation, options = {}) {
     refresh,
     ...options,
   })
-  const panel = root.querySelector('.dialog-presentation')
+  const panel = firstPanel(dialog, root, '.dialog-presentation', messageState())
   const click = (selector) => panel.querySelector(selector).click()
   return { root, command, pointer, refresh, dialog, panel, click }
 }

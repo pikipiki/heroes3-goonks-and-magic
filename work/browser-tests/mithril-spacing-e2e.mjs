@@ -18,7 +18,7 @@ for(const[name,engine]of Object.entries({chromium,webkit})){
   }
   await page.locator('#mithril-price-list li').last().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,`${name}-${language}-${size.width}-${baseline?'before':'after'}.png`)});
   await page.locator('[data-mithril-prices]').scrollIntoViewIfNeeded();await page.locator('[data-mithril-prices]').click();await page.locator('[data-mithril-buy="1"]').scrollIntoViewIfNeeded();await page.locator('[data-mithril-buy="1"]').click();assert.deepEqual(await page.evaluate(()=>calls.filter(a=>a[0]===1200).map(a=>a.slice(0,4))),[[1200,1,0,1]],'Exactly one unchanged native purchase command');
-  await panel.locator('[data-mithril-close]').click();await page.waitForFunction(()=>document.querySelector('.mithril-panel').hidden);
+  await page.getByRole('button',{name:language==='fr'?'Fermer':'Close',exact:true}).click();await panel.waitFor({state:'detached'});
  }
  assert.deepEqual(errors,[]);console.log('PASS',name,baseline?'baseline captures':'MUI Mithril cards, readable list spacing, scrolling, native actions and close, FR/EN portrait/landscape');
  }finally{await browser.close()}

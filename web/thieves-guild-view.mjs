@@ -9,14 +9,16 @@ const codes={fr:['Rg','Bl','Oc','Vt','Or','Vi','Tu','Rs'],en:['Rd','Bl','Tn','Gr
 const labels={Towns:'Villes',Heroes:'Héros',Gold:'Or','Wood and ore':'Bois et minerai','Rare resources':'Ressources rares',Obelisks:'Obélisques',Artifacts:'Artefacts','Army strength':'Puissance des armées','Daily income':'Revenus quotidiens'};
 const icon=(id,label)=>Number.isInteger(id)?`<canvas width="48" height="48" data-guild-icon="${id}" role="img" aria-label="${esc(label)}"></canvas>`:'';
 export function createThievesGuildView(panel){
- let data={},view='rankings',color=null,comparison=null,language='',selects,disposeRadar;
+ let data={},view='rankings',color=null,comparison=null,language='',sections,selects,disposeRadar;
  const fr=()=>language==='fr',t=(en,french)=>fr()?french:en;
  const colorName=player=>names[language][player.color]||t('Kingdom','Royaume');
  function showView(){
   for(const button of panel.querySelectorAll('[data-guild-view]'))button.setAttribute('aria-pressed',String(button.dataset.guildView===view));
-  for(const section of panel.querySelectorAll('[data-guild-section]'))section.hidden=section.dataset.guildSection!==view;
+  releaseRadar();
+  renderMarkup(panel.querySelector('.guild-workspace'),sections[view]());
+  if(view==='intelligence')profile();
   if(view==='radar')radar();
-  else releaseRadar();
+  selects??=createMaterialSelects(panel);selects.update();useScreenComponents(panel);
  }
  function releaseRadar(){
   disposeRadar?.();
@@ -25,7 +27,7 @@ export function createThievesGuildView(panel){
  }
  function radar(){
   releaseRadar();
-  const summary=panel.querySelector('.guild-radar-summary');if(!summary)return;
+  const summary=panel.querySelector('.guild-radar-summary');
   const players=data.players||[],selected=[players.find(player=>player.color===color),players.find(player=>player.color===comparison&&player.color!==color)].filter(Boolean);
   const rows=(data.rows||[]).filter(row=>selected.length>0&&selected.every(player=>Number.isInteger(row.ranks?.[player.color])&&row.ranks[player.color]>=1&&row.ranks[player.color]<=players.length));
   const status=panel.querySelector('.guild-radar-status'),legend=panel.querySelector('.guild-radar-legend');
@@ -50,7 +52,7 @@ export function createThievesGuildView(panel){
   container.querySelectorAll('.ui-stat-grid dt').forEach((node,index)=>{node.title=skills[index];node.setAttribute('aria-label',skills[index]);});
  }
  panel.addEventListener('click',event=>{const tab=event.target.closest('.guild-view-tabs [data-guild-view]');if(!tab||panel.dataset.kind!=='thieves-guild')return;view=tab.dataset.guildView;showView();});
- panel.addEventListener('change',event=>{if(event.target.matches('[data-guild-compare]')){comparison=event.target.value===''?null:Number(event.target.value);radar();return;}if(!event.target.matches('[data-guild-player]'))return;color=Number(event.target.value);if(comparison===color){comparison=null;const compare=panel.querySelector('[data-guild-compare]');if(compare)compare.value='';}panel.querySelectorAll('[data-guild-player]').forEach(input=>{input.value=String(color);});selects?.update();profile();if(view==='radar')radar();});
+ panel.addEventListener('change',event=>{if(event.target.matches('[data-guild-compare]')){comparison=event.target.value===''?null:Number(event.target.value);radar();return;}if(!event.target.matches('[data-guild-player]'))return;color=Number(event.target.value);if(comparison===color){comparison=null;const compare=panel.querySelector('[data-guild-compare]');if(compare)compare.value='';}panel.querySelectorAll('[data-guild-player]').forEach(input=>{input.value=String(color);});selects?.update();if(view==='radar')radar();else profile();});
  return{deactivate(){releaseRadar();selects=undefined;},update(next){
   releaseRadar();data=next||{};language=getLanguage()==='fr'?'fr':'en';const players=data.players||[];if(!players.some(player=>player.color===color))color=players[0]?.color??null;
   if(!players.some(player=>player.color===comparison)||comparison===color)comparison=null;
@@ -58,7 +60,12 @@ export function createThievesGuildView(panel){
   const flag=player=>`<span class="kingdom-flag" data-color="${player.color}" aria-hidden="true"></span>`;
   const rankings=(data.rows||[]).map(row=>`<tr><th scope="row">${esc(fr()?labels[row.label]||row.label:row.label)}</th>${players.map(player=>`<td>${row.ranks?.[player.color]?`<span class="guild-rank">${esc(row.ranks[player.color])}</span>`:`<span aria-label="${t('Unknown','Inconnu')}">?</span>`}</td>`).join('')}</tr>`).join('');
   panel.dataset.players=String(players.length);panel.dataset.guildLayout='responsive';
-  renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+verticalTabsMarkup({className:'guild-view-tabs',label:t('Intelligence views','Vues des renseignements'),landscapeOnly:true,indicatorSide:'left',items:['rankings','intelligence','radar'].map(key=>({label:key==='rankings'?t('Table','Tableau'):key==='intelligence'?t('Details','Détails'):t('Radar','Radar'),selected:view===key,attributes:`id="guild-tab-${key}" data-guild-view="${key}" aria-controls="guild-${key}"`}))})+`<div class="guild-workspace" translate="no"><section id="guild-rankings" class="guild-rankings" data-guild-section="rankings" role="tabpanel" aria-labelledby="guild-tab-rankings"><table aria-label="${t('Kingdom rankings','Classements des royaumes')}"><thead><tr><th scope="col">${t('Kingdoms','Royaumes')}</th>${players.map(player=>`<th scope="col" aria-label="${esc(colorName(player))}">${flag(player)}<abbr title="${esc(colorName(player))}">${codes[language][player.color]||'?'}</abbr></th>`).join('')}</tr></thead><tbody>${rankings}</tbody></table></section><section id="guild-intelligence" class="guild-details" data-guild-section="intelligence" role="tabpanel" aria-labelledby="guild-tab-intelligence">${playerField()}<div class="guild-profile"></div></section><section id="guild-radar" class="guild-radar" data-guild-section="radar" role="tabpanel" aria-labelledby="guild-tab-radar"><div class="guild-radar-controls">${playerField()}${playerField(true)}</div><p class="guild-radar-explanation">${t('Compare known kingdom rankings. Points farther from the centre indicate a better rank.','Compare les classements connus des royaumes. Les points éloignés du centre indiquent un meilleur rang.')}</p><p class="guild-radar-status" role="status"></p><p class="guild-radar-legend"></p><div id="guild-radar-summary" class="guild-radar-summary"></div></section></div>`+actionDockMarkup(`<p class="guild-help" translate="no">${t('? = unknown','? = inconnu')}</p>`));
-  profile();showView();selects=createMaterialSelects(panel);selects.update();useScreenComponents(panel);
+  sections={
+   rankings:()=>`<section id="guild-rankings" class="guild-rankings" data-guild-section="rankings" role="tabpanel" aria-labelledby="guild-tab-rankings"><table aria-label="${t('Kingdom rankings','Classements des royaumes')}"><thead><tr><th scope="col">${t('Kingdoms','Royaumes')}</th>${players.map(player=>`<th scope="col" aria-label="${esc(colorName(player))}">${flag(player)}<abbr title="${esc(colorName(player))}">${codes[language][player.color]||'?'}</abbr></th>`).join('')}</tr></thead><tbody>${rankings}</tbody></table></section>`,
+   intelligence:()=>`<section id="guild-intelligence" class="guild-details" data-guild-section="intelligence" role="tabpanel" aria-labelledby="guild-tab-intelligence">${playerField()}<div class="guild-profile"></div></section>`,
+   radar:()=>`<section id="guild-radar" class="guild-radar" data-guild-section="radar" role="tabpanel" aria-labelledby="guild-tab-radar"><div class="guild-radar-controls">${playerField()}${playerField(true)}</div><p class="guild-radar-explanation">${t('Compare known kingdom rankings. Points farther from the centre indicate a better rank.','Compare les classements connus des royaumes. Les points éloignés du centre indiquent un meilleur rang.')}</p><p class="guild-radar-status" role="status"></p><p class="guild-radar-legend"></p><div id="guild-radar-summary" class="guild-radar-summary"></div></section>`,
+  };
+  renderMarkup(panel,screenHeaderMarkup({title:t('Thieves’ Guild','Guilde des voleurs'),closeAttributes:'data-service-back',closeLabel:t('Close','Fermer')})+verticalTabsMarkup({className:'guild-view-tabs',label:t('Intelligence views','Vues des renseignements'),landscapeOnly:true,indicatorSide:'left',items:['rankings','intelligence','radar'].map(key=>({label:key==='rankings'?t('Table','Tableau'):key==='intelligence'?t('Details','Détails'):t('Radar','Radar'),selected:view===key,attributes:`id="guild-tab-${key}" data-guild-view="${key}" aria-controls="guild-${key}"`}))})+`<div class="guild-workspace" translate="no"></div>`+actionDockMarkup(`<p class="guild-help" translate="no">${t('? = unknown','? = inconnu')}</p>`));
+  showView();
  }};
 }

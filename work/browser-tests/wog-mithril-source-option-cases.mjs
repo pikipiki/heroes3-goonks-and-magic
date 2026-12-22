@@ -15,8 +15,9 @@ export async function runMithrilSourceOption({boot,panel,buy,state,command,wait,
  const availability=async active=>{
   const current=await state(),accessible=active||!!current.mithrilDisplayEnabled;
   assert.equal(!!current.mithrilEnabled,active,'Source36 controls purchases independently of information');
-  await page().waitForFunction(accessible=>{const button=document.querySelector('button[data-mithril-open]');return button&&button.hidden===!accessible;},accessible);
-  assert.equal(await page().locator('button[data-mithril-open]').evaluate(button=>!button.hidden),accessible,'Information remains accessible when149 is active');
+  const mithrilButton=page().getByRole('button',{name:'Mithril',exact:true});
+  await mithrilButton.waitFor({state:accessible?'visible':'detached'});
+  assert.equal(await mithrilButton.isVisible(),accessible,'Information remains accessible when149 is active');
   if(!active&&accessible){
    const information=await panel();assert.equal(information.offers?.length||0,0);
    assert.equal(await page().locator('[data-mithril-buy]').count(),0,'Information alone cannot offer purchases');

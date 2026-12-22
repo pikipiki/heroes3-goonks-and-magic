@@ -215,7 +215,7 @@ export function createMaterialDialogBoundary(nativeRoot,initialOptions={}){
   const text=String(value);appliedAttributes.set(key,text);if(nativeRoot.getAttribute(key)!==text)nativeRoot.setAttribute(key,text);
  };
  const restoreNode=(finish=false)=>{
-  if(anchor?.parentNode&&nativeRoot.parentNode!==anchor.parentNode)anchor.parentNode.insertBefore(nativeRoot,anchor.nextSibling);
+  if(anchor?.parentNode&&nativeRoot.parentNode&&nativeRoot.parentNode!==anchor.parentNode)anchor.parentNode.insertBefore(nativeRoot,anchor.nextSibling);
   if(!finish)return;
   for(const name of addedClasses)nativeRoot.classList.remove(name);addedClasses.clear();
   for(const[key,value]of originalAttributes){if(nativeRoot.getAttribute(key)!==appliedAttributes.get(key))continue;if(value===null)nativeRoot.removeAttribute(key);else nativeRoot.setAttribute(key,value);}

@@ -83,6 +83,7 @@ it('keeps the Mithril action in the navigation while the overlap lasts', () => {
   )
   app.querySelector('#mobile-overview').hidden = true
   expect(placeMithrilAction(app)).toBe(false)
+  expect(placeMithrilAction(app)).toBe(false)
   expect(app.querySelector('[data-mithril-open]').parentElement.className).toBe(
     'scene-tools',
   )

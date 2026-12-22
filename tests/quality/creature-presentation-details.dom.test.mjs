@@ -128,7 +128,7 @@ it('explains stack experience and refreshes it even when the rank stays the same
 it('describes a creature from its flags, abilities and active spells', () => {
   const view = mount()
   view.presentation.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
   view.presentation.update(
     creatureState({
       ...pikeman,
@@ -280,9 +280,9 @@ it('offers upgrades, closes the sheet and keeps an unchanged render', () => {
   )
   view.presentation.update({ mode: 'map' })
   expect(view.panel.childElementCount).toBe(0)
-  expect(hall.current.reset).toHaveBeenCalledOnce()
+  const resets = hall.current.reset.mock.calls.length
   view.presentation.update({ mode: 'map' })
-  expect(hall.current.reset).toHaveBeenCalledOnce()
+  expect(hall.current.reset).toHaveBeenCalledTimes(resets)
 })
 
 it('keeps painted previews across a re-render', () => {

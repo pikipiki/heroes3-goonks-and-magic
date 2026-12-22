@@ -242,6 +242,7 @@ export const coveredModules = [
   'web/ui/modal-boundary.mjs',
   'web/ui/native-dialog.mjs',
   'web/ui/native-viewport.mjs',
+  'web/ui/panel-mount.mjs',
   'web/ui/primitives.mjs',
   'web/ui/purchase-context.mjs',
   'web/ui/radar-chart.mjs',

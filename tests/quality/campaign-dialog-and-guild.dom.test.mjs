@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen, userEvent } from 'storybook/test'
 
 vi.hoisted(() => {
   if (
@@ -225,9 +226,12 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
 
   localeSession.language = 'en'
   guild.update(null)
+  await userEvent.click(screen.getByText('Details'))
   expect(panel.querySelector('.guild-profile').textContent).toContain(
     'No intelligence available.',
   )
+  guild.update({ players: guildPlayers, rows: guildRows })
+  expect(screen.getByText(/Warrior/)).toBeTruthy()
   panel.querySelector('[data-guild-view="radar"]').click()
 
   localeSession.language = 'fr'
@@ -285,8 +289,6 @@ it('renders thieves guild rankings, profiles, tabs, radar and kingdom comparison
     .querySelector('[data-guild-compare]')
     .dispatchEvent(new Event('change', { bubbles: true }))
   expect(panel.querySelector('[data-guild-radar]')).toBeNull()
-  panel.querySelector('.guild-radar-summary').remove()
-  panel.querySelector('[data-guild-view="radar"]').click()
 })
 
 it('formats radar chart values in English and French for thieves guild', async () => {

@@ -275,13 +275,14 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "8c18c87878963a9a8a841490349d2985fdf5ce89e8aa93b7077585c84e12f09d",
+    "current": "af472380fe092bd12d1ffb480ebed1d88c3b480bf09e89157c568c8e406746b0",
     "previous": [
       "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
       "b5966451775255cb7d0bc50b3991fff2d073a33594b3c585e216b5b8e9aec63d",
       "241086072688d7041c0f6b6c349dc1bdc832379ea0a73c0697effbc336f89836",
       "391d9342729aefdb31aaeea0eae15e3ec7885606c4a43eeb8b754cb3b9360122",
-      "95ae237a7ed15b6cd3051a87e3c3d4c9f555ed2f2b9f1ff7545c3e8c6d02abe9"
+      "95ae237a7ed15b6cd3051a87e3c3d4c9f555ed2f2b9f1ff7545c3e8c6d02abe9",
+      "8c18c87878963a9a8a841490349d2985fdf5ce89e8aa93b7077585c84e12f09d"
     ]
   },
   "web/mobile.mjs": {
@@ -312,9 +313,10 @@
     ]
   },
   "web/ui/controls.mjs": {
-    "current": "bb2f81c1f7bcebb4f0229e7128f521fe21dcf32ddfd3a08e63d21126acc26dff",
+    "current": "1d13e4d28a3001181d5f3ba0a338edf3e2af2d9c3bcd314dead2da8b57ba1106",
     "previous": [
-      "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73"
+      "add4a86a855caf11529063e2c01471db81cc1116b1119031d5ae29c6d1c70a73",
+      "bb2f81c1f7bcebb4f0229e7128f521fe21dcf32ddfd3a08e63d21126acc26dff"
     ]
   },
   "web/wog-options.mjs": {
@@ -855,9 +857,10 @@
     ]
   },
   "web/dialog-presentation.mjs": {
-    "current": "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e",
+    "current": "0f13cda081943a04b1c9674325b3c5cc05db4933aaf236e69f26f97e0c9991d1",
     "previous": [
-      "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec"
+      "9f9a636f1c18c27a9317255fda66f218f6d0856a67db15b81acd601549811cec",
+      "1da8318e2231b2ac8f12914cc5cc56e84381c4110f28ff6e96a1c818457dc47e"
     ]
   },
   "web/ui/accordion.mjs": {
@@ -903,9 +906,10 @@
     ]
   },
   "src/ui/runtime.mjs": {
-    "current": "5a9b7f9cfc582cabe43e4a8f0f63303d3e3523487918b434a5e1802db005a58b",
+    "current": "d26b19c7387de01f9e9ccc976e2bbe65d5c43a3eab2a4f78c36ad39dd030306b",
     "previous": [
-      "6da49b6afc1672deba1f1ac428c4306466018009938f4f00dd898f1474d2690d"
+      "6da49b6afc1672deba1f1ac428c4306466018009938f4f00dd898f1474d2690d",
+      "5a9b7f9cfc582cabe43e4a8f0f63303d3e3523487918b434a5e1802db005a58b"
     ]
   },
   "web/hosted-turn-notifications.mjs": {
@@ -915,9 +919,64 @@
     ]
   },
   "web/ui/material-components.mjs": {
-    "current": "70d4201a09b31be90f264808288a905f7428096a1bbebc6969d2fffbb1bd7ee3",
+    "current": "c36c5b6c264e782761c7b1849403306647e894eeb928539997e505f94fba10cd",
     "previous": [
-      "6ea80563334c0fb725e10ddb3d906f5f957fb0bbd4e6e23ffbb60e36d4807628"
+      "6ea80563334c0fb725e10ddb3d906f5f957fb0bbd4e6e23ffbb60e36d4807628",
+      "70d4201a09b31be90f264808288a905f7428096a1bbebc6969d2fffbb1bd7ee3"
+    ]
+  },
+  "web/battle-dual-view.css": {
+    "current": "f888a2386432c288224a6f45816026f159bedf31631d6c6d8fff32137516c294",
+    "previous": [
+      "98353ef8edbf590e6804954b0be6c50442279a1c272b424965208ac055caad83"
+    ]
+  },
+  "web/battle-dual-view.mjs": {
+    "current": "51508fd0520c92f2f32f513ee5ac1fa6cd13b6fad3facd9c270184e1950d5787",
+    "previous": [
+      "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9"
+    ]
+  },
+  "web/creature-presentation.mjs": {
+    "current": "0449eef735e05bb96adac5432687bc92bdd9cdc6d3b25df91b5c00de5e1e6eab",
+    "previous": [
+      "431863ef2c0405694d2a0b53ea67552c29035fa32c063aeb4ab19bcfd8d210d1"
+    ]
+  },
+  "web/mithril-enhancements.mjs": {
+    "current": "14318bfe37512bfe70c0fa44cf1fb18023321732a47c4ac534ba222e7ac97695",
+    "previous": [
+      "d560dd1d24aa0e442bf27f31227be68fe9f99170aecb796879306686e4cf1739"
+    ]
+  },
+  "web/thieves-guild-view.mjs": {
+    "current": "6de153c800dc041014629a4a29ab3f8370ea31a35a412d6d6b812f5194999be4",
+    "previous": [
+      "ccc73e5a83ec1818026b427399d28bc034f9c9004dab5f83e32b3a7f8fb31098"
+    ]
+  },
+  "web/ui/components.mjs": {
+    "current": "55c87e337b9debfd8162e779463a29913a5492894e9119c776e0c9edb1276755",
+    "previous": [
+      "b54167d938be7e448165efafed80aaa80feb58a9970f790ba41220d1074ef749"
+    ]
+  },
+  "work/browser-tests/hero-commander-access-e2e.mjs": {
+    "current": "760607c0e2cad8462eeb04abdc74545143cd729d5ede41a0a7094db0f7f55619",
+    "previous": [
+      "60e6dda083e5518dcb1640eea44b362182d1a211c26ab8264bf3e264ce5119cd"
+    ]
+  },
+  "work/browser-tests/mithril-spacing-e2e.mjs": {
+    "current": "b336b84b089b28f11512e2eaef2d9c20c477b5da2dc99cef996ee5a58925a012",
+    "previous": [
+      "50eca87d10f0e715a407572de38f0aa969624cfa205623572dae5793dce59eba"
+    ]
+  },
+  "work/browser-tests/wog-mithril-source-option-cases.mjs": {
+    "current": "0124ca08490e8860479ff05493460fda36ca30a518533f18deee21313171f8b1",
+    "previous": [
+      "f8fa15fe86fdd81fcd8b5ab7feb1003b3c7586a3653a12b9b9f4a6ad3b6ffb16"
     ]
   }
 }

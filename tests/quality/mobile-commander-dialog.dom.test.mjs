@@ -40,7 +40,7 @@ it('routes commander choices and closing to the native engine across view change
   sendState(state, env)
   const root = document.querySelector('#mobile-app')
   const panel = root.querySelector('.dialog-presentation')
-  expect(panel.hidden).toBe(false)
+  expect(panel.isConnected).toBe(true)
   command.mockClear()
   pointer.mockClear()
 
@@ -51,9 +51,9 @@ it('routes commander choices and closing to the native engine across view change
   expect(command).not.toHaveBeenCalled()
 
   panel.querySelector('[data-dialog-classic]').click()
-  expect(panel.hidden).toBe(true)
+  expect(panel.isConnected).toBe(false)
   root.querySelector('[data-ui="commander-mobile"]').click()
-  expect(panel.hidden).toBe(false)
+  expect(panel.isConnected).toBe(true)
   panel.querySelector('[data-dialog-confirm]').click()
   expect(command).toHaveBeenCalledExactlyOnceWith(43, 0, 0, 0, 0, 0)
 })

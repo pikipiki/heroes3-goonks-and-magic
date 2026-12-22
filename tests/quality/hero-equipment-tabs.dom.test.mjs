@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { firstPanel } from './first-panel.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup
@@ -50,7 +51,10 @@ function setupEquipment(language = 'fr') {
     onUpgradeAll,
     portrait: () => '<span class="p"></span>',
   })
-  const panel = root.querySelector('.hero-equipment-page')
+  const panel = firstPanel(equipment, root, '.hero-equipment-page', {
+    mode: 'hero',
+    heroWindow: {},
+  })
   return {
     root,
     panel,

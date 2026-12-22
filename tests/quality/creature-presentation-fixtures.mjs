@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, vi } from 'vitest'
+import { firstPanel } from './first-panel.mjs'
 
 export function useStyleIterator() {
   const original = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -47,7 +48,9 @@ export function mountPresentation(createCreaturePresentation, reduced = false) {
     buildingArt: vi.fn(),
     openBuildings: vi.fn(),
   })
-  const panel = root.querySelector('.creature-presentation')
+  const panel = firstPanel(presentation, root, '.creature-presentation', {
+    mode: 'creature',
+  })
   const click = (selector) => panel.querySelector(selector).click()
   return { root, command, pointer, presentation, panel, click }
 }

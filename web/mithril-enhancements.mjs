@@ -1,4 +1,4 @@
-import {createUIElement} from './ui/material-components.mjs';
+import {createPanelMount,dismissMithrilAction,createUIElement} from './ui/material-components.mjs';
 import {useScreenComponents,renderMarkup} from './ui/material-components.mjs';
 import {getLanguage} from './locale-state.mjs';
 if(typeof document!=='undefined'){const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('./ui/mithril-layout.css',import.meta.url).href;document.head.append(link);}
@@ -39,14 +39,14 @@ function renderMithrilInformation(information, pricesOpen) {
 }
 
 export function createMithrilEnhancements({root,command}){
- const button=createUIElement('button');button.dataset.mithrilOpen='';button.textContent='Mithril';button.hidden=true;
- root.querySelector('.scene-tools').append(button);
- const panel=document.createElement('section');panel.className='mithril-panel';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','mithril-title');
+ const button=createUIElement('button');button.dataset.mithrilOpen='';button.textContent='Mithril';
+ dismissMithrilAction(root,button);
+ const panel=document.createElement('section');panel.className='mithril-panel';useScreenComponents(panel);panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','mithril-title');
  renderMarkup(panel,'<header><h2 id="mithril-title">Mithril</h2><button data-mithril-close aria-label="Fermer">✕</button></header><div class="mithril-content"></div>');
- root.append(panel);
+ const mount=createPanelMount(panel,root);
  let open=false,state={},signature='',pending=null,pendingKind=null,pricesOpen=false;
  const selectedTerrains={};
- const close=()=>{open=false;pending=null;pendingKind=null;panel.hidden=true;root.dataset.mithrilOpen='false';command(1201,0);};
+ const close=()=>{open=false;pending=null;pendingKind=null;mount.hide();root.dataset.mithrilOpen='false';command(1201,0);};
  button.addEventListener('click',()=>{open=true;signature='';root.dataset.mithrilOpen='true';command(1201,1);});
  panel.addEventListener('change',event=>{
   const select=event.target.closest('[data-mithril-terrain]');if(!select||select.disabled)return;
@@ -63,7 +63,7 @@ export function createMithrilEnhancements({root,command}){
  });
  function render(){
   if(!open||!state.mithril)return;
-  panel.hidden=false;
+  mount.show();
   const next=JSON.stringify([state.mithril,state.turn,pending,getLanguage(),selectedTerrains,pricesOpen]);if(signature===next)return;signature=next;
   const content=panel.querySelector('.mithril-content'),scroll=content.scrollTop;
   const fr=getLanguage()==='fr';
@@ -71,5 +71,5 @@ export function createMithrilEnhancements({root,command}){
   panel.querySelector('[data-mithril-close]').setAttribute('aria-label',fr?'Fermer':'Close');
   renderMarkup(content,information+(state.mithrilEnabled?renderMithrilOffers(state.mithril,{pending:pending!==null,canAct:state.turn,selectedTerrains}):''));content.scrollTop=scroll;
  }
- return {update(next){state=next;const available=next.mithrilEnabled||next.mithrilDisplayEnabled;button.hidden=!available||next.mode!=='map';if(open&&(next.mode!=='map'||!available)){close();return;}if(pending!==null&&next.mithril?.revision!==pending){const preview=pendingKind===6&&next.mithril?.revision>pending;pending=null;pendingKind=null;if(preview){close();return;}}render();},get active(){return open;}};
+ return {update(next){state=next;const available=next.mithrilEnabled||next.mithrilDisplayEnabled;if(!available||next.mode!=='map')dismissMithrilAction(root,button);else if(!button.parentNode)root.querySelector('.scene-tools').append(button);if(open&&(next.mode!=='map'||!available)){close();return;}if(pending!==null&&next.mithril?.revision!==pending){const preview=pendingKind===6&&next.mithril?.revision>pending;pending=null;pendingKind=null;if(preview){close();return;}}render();},get active(){return open;}};
 }

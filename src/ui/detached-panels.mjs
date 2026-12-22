@@ -2,8 +2,9 @@ const detachedPanels = new Map()
 
 export function isMaterialNodeAlive(node) {
   if (node.isConnected) return true
-  for (const [panel, owner] of detachedPanels) {
-    if (panel.contains(node)) return isMaterialNodeAlive(owner)
+  for (let panel = node; panel; panel = panel.parentNode) {
+    const owner = detachedPanels.get(panel)
+    if (owner) return isMaterialNodeAlive(owner)
   }
   return false
 }

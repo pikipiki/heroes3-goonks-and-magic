@@ -10,6 +10,7 @@ export {createMaterialField as createUIField} from './mui-runtime.mjs';
 export {detachMaterialPanel as detachUIPanel} from './mui-runtime.mjs';
 export {requestMaterialConfirmation,requestMaterialNotice} from './mui-runtime.mjs';
 
+export {createPanelMount} from './panel-mount.mjs';
 export {createAccordion} from './accordion.mjs';
 
 export {usePurchaseContext} from './purchase-context.mjs';

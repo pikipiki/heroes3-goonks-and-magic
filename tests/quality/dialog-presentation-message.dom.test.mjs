@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { screen } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   messageState,
@@ -49,7 +51,7 @@ afterEach(() => {
 it('renders a native message with unique lines, heading and default actions', () => {
   const view = mount()
   view.dialog.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
   expect(view.root.hasAttribute('data-dialog-presentation')).toBe(false)
   view.dialog.update(
     messageState({
@@ -99,7 +101,7 @@ it('renders a native message with unique lines, heading and default actions', ()
   view.dialog.update(messageState({ lines: undefined }))
   expect(view.panel.querySelectorAll('.dialog-copy p')).toHaveLength(0)
   view.dialog.update({ mode: 'map' })
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
 })
 
 it('labels shipyard, high score and source campaign actions in both languages', () => {
@@ -207,19 +209,13 @@ it('hands the screen to progression choices and to the classic native view', () 
   const view = mount()
   mocks.progressionUpdate.mockReturnValueOnce(true)
   view.dialog.update(messageState())
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
   expect(view.root.hasAttribute('data-dialog-presentation')).toBe(true)
   view.dialog.update(messageState())
-  expect(view.panel.hidden).toBe(false)
+  expect(view.panel.isConnected).toBe(true)
   expect(view.dialog.classic).toBe(false)
   view.dialog.show()
   expect(view.refresh).toHaveBeenCalledOnce()
-})
-
-it('ignores the language event before any state', () => {
-  const view = mount()
-  window.dispatchEvent(new Event('goonk-language'))
-  expect(view.panel.hidden).toBe(true)
 })
 
 it('defaults the dialog kind and ignores unrelated buttons', () => {
@@ -235,4 +231,13 @@ it('defaults the dialog kind and ignores unrelated buttons', () => {
   plain.click()
   expect(view.command).not.toHaveBeenCalled()
   expect(view.pointer).not.toHaveBeenCalled()
+})
+
+it('stays unmounted when the language changes before the first native state', () => {
+  const root = document.createElement('div')
+  document.body.append(root)
+  createDialogPresentation({ root, command: vi.fn(), pointer: vi.fn() })
+  setLanguage('fr')
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(root.childElementCount).toBe(0)
 })

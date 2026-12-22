@@ -111,7 +111,7 @@ it.each([
       quantity,
     )
     expect(panel.querySelector('.hero-equipment-grid')).toBeNull()
-    expect(panel.hidden).toBe(true)
+    expect(panel.isConnected).toBe(false)
 
     equipment.update({
       ...hero,

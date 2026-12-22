@@ -1,5 +1,5 @@
 import {useBattleControls} from './battle-controls.mjs';
-import {syncMaterialFields} from './mui-runtime.mjs';
+import {detachMaterialPanel,syncMaterialFields} from './mui-runtime.mjs';
 import {closeActionDockMenu,restoreActionDock,useActionDock} from './action-dock.mjs';
 import {createMaterialSelects} from '../material-select.mjs';
 import {decorateButton,uiText} from './primitives.mjs';
@@ -65,21 +65,27 @@ function mithrilOverlapsOverview(button,tools,overview){
  const projectedRight=toolsRect.right+(inScene?0:(mithrilSceneWidths.get(button)??69)+6);
  return toolsRect.top<overRect.bottom&&toolsRect.bottom>overRect.top&&toolsRect.left<overRect.right&&projectedRight>overRect.left;
 }
+function leaveMithrilMenu(button,nav){
+ if(button.getAttribute('role')!=='menuitem')return;
+ closeActionDockMenu(nav);
+ mithrilReturnedToMap.add(nav);
+ button.removeAttribute('role');
+}
+export function dismissMithrilAction(root,button){
+ leaveMithrilMenu(button,root.querySelector('.mobile-nav'));
+ detachMaterialPanel(button,root);
+}
 export function placeMithrilAction(root){
  const button=root.querySelector('button[data-mithril-open]');
  const tools=root.querySelector('.scene-tools');
  const nav=root.querySelector('.mobile-nav');
  const overview=root.querySelector('#mobile-overview');
  if(!button||!tools||!nav||!overview)return false;
- const overlaps=root.dataset.mode==='map'&&!button.hidden&&!overview.hidden&&mithrilOverlapsOverview(button,tools,overview);
+ const overlaps=root.dataset.mode==='map'&&!overview.hidden&&mithrilOverlapsOverview(button,tools,overview);
  if(overlaps){
   if(button.parentElement===tools)nav.append(button);
  } else if(button.parentElement!==tools){
-  if(button.getAttribute('role')==='menuitem'){
-   closeActionDockMenu(nav);
-   mithrilReturnedToMap.add(nav);
-   button.removeAttribute('role');
-  }
+  leaveMithrilMenu(button,nav);
   tools.append(button);
  }
  return overlaps;

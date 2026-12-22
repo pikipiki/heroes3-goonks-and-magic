@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { screen } from 'storybook/test'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -117,7 +118,7 @@ it('shows the commander summary, inspects skills and selects a skill by pointer'
   expect(view.command).toHaveBeenLastCalledWith(43)
   view.click('[data-dialog-classic]')
   expect(view.dialog.classic).toBe(true)
-  expect(view.panel.hidden).toBe(true)
+  expect(view.panel.isConnected).toBe(false)
   expect(view.refresh).toHaveBeenCalledOnce()
   view.dialog.update(commander({ windowToken: 5 }))
   expect(view.dialog.classic).toBe(true)
@@ -154,7 +155,7 @@ it('opens the specialization tree, keeps its state and selects abilities', () =>
   options.onSelect(9)
   expect(view.command).toHaveBeenLastCalledWith(96, 9)
   view.dialog.update(commander({}, { unit: undefined }))
-  expect(view.panel.querySelector('.dialog-copy').hidden).toBe(true)
+  expect(screen.queryByLabelText(unit.name)).toBeNull()
   view.click('[data-commander-tree]')
   expect(view.panel.dataset.tree).toBe('false')
   view.dialog.update(

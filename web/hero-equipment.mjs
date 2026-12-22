@@ -1,4 +1,4 @@
-import {useScreenComponents,renderMarkup,creatureStatsMarkup,buttonMarkup} from './ui/material-components.mjs';
+import {createPanelMount,useScreenComponents,renderMarkup,creatureStatsMarkup,buttonMarkup} from './ui/material-components.mjs';
 import {paintCreaturePortraits} from './creature-portraits.mjs';
 import {getLanguage} from './locale-state.mjs';
 import {createTroopEquipment} from './troop-equipment.mjs';
@@ -70,8 +70,8 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  let navScrollLeft=0;
  const troopEquipment=createTroopEquipment({root,command});
  const troopDeployment=createTroopDeployment({root,command});
- const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.hidden=true;panel.setAttribute('aria-label','Hero equipment');root.querySelector('.mobile-play').append(panel);panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0,'war-machines':0,sets:0};
- const switchView=value=>{if(value)artifactDestination=null;classic=value;root.dataset.heroView=value?'classic':'mobile';panel.hidden=classic||state.mode!=='hero';if(tab==='army')updateSplitEditor(findHeroArmy()?.slots?.[selectedArmySlot]);onViewChange();};
+ const panel=document.createElement('section');panel.className='hero-equipment-page';useScreenComponents(panel);panel.setAttribute('aria-label','Hero equipment');const mount=createPanelMount(panel,root.querySelector('.mobile-play'));panel.addEventListener('dragstart',e=>e.preventDefault());let requestedDeployment=null;let state={},tab='worn',selected=null,signature='',classic=false,selectedArmySlot=null,splitActive=false,splitAmount=1;const scrollPositions={worn:0,backpack:0,skills:0,army:0,'war-machines':0,sets:0};
+ const switchView=value=>{if(value)artifactDestination=null;classic=value;root.dataset.heroView=value?'classic':'mobile';mount.toggle(!classic&&state.mode==='hero');if(tab==='army')updateSplitEditor(findHeroArmy()?.slots?.[selectedArmySlot]);onViewChange();};
  const slots=()=>tab==='worn'?state.heroWindow?.slots||[]:tab==='backpack'?state.heroWindow?.backpack||[]:[];
  const canPlaceArtifact=()=>state.turn&&state.heroWindow?.owned!==false&&state.heroWindow?.picked;
  const destination=()=>canPlaceArtifact()?slots().find(artifact=>artifact.slot===artifactDestination&&artifact.allowed):undefined;
@@ -145,7 +145,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  }
  function removeSplitEditor(){splitEditor?.remove();splitEditor=undefined;}
  function updateSplitEditor(selectedUnit){
-  if(!splitActive||panel.hidden){removeSplitEditor();return;}
+  if(!splitActive||!mount.mounted){removeSplitEditor();return;}
   if(!splitEditor){
    splitEditor=document.createElement('div');splitEditor.className='hero-army-split-amount';
    panel.querySelector('.hero-army-split-toggle').after(splitEditor);
@@ -166,7 +166,14 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   artifactDestination=null;
   removeSplitEditor();
   if(panel.firstChild){saveScroll();renderMarkup(panel,'');}
-  panel.hidden=true;signature='';classic=false;delete root.dataset.heroView;
+  mount.hide();signature='';classic=false;delete root.dataset.heroView;
+ }
+ function showCommanderArt(){
+  const art=panel.querySelector('.hero-commander-art');
+  if(!art)return;
+  const painted=Boolean(window.goonkHeroIconAtlas);
+  if(art.querySelector(painted?'canvas':'img'))return;
+  renderMarkup(art,painted?heroIcon(state.heroWindow.commanderIcon):'<img src="./web/h3-theme/commander/defense.svg" alt="" width="24" height="24">');
  }
  function render(){
   const prevInventory=panel.dataset.inventory;
@@ -269,7 +276,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
    ${hero.warMachines?`<button data-hero-tab="war-machines" aria-pressed="${isMachines}" ${picked?'disabled':''}>${fr?'Machines de guerre':'War machines'}</button>`:''}
    ${hero.henchman?`<button data-hero-tab="henchman" aria-pressed="${isHenchman}" ${picked&&!hero.henchman.canEquipHeldBanner?'disabled':''}>${fr?'Compagnon':'Henchman'}</button>`:''}
    ${hero.owned===false?'':'<button data-hero-classic>Classic</button>'}
-   ${Number.isInteger(hero.commanderIcon)?`<button data-hero-commander aria-label="${fr?'Ouvrir le commandant':'Open commander'}" ${picked?'disabled':''}><span class="hero-commander-art" aria-hidden="true"><img src="./web/h3-theme/commander/defense.svg" alt="" width="24" height="24"><canvas class="hero-icon" width="48" height="48" data-hero-icon="${hero.commanderIcon}" hidden></canvas></span><span>${fr?'Commandant':'Commander'}</span></button>`:''}
+   ${Number.isInteger(hero.commanderIcon)?`<button data-hero-commander aria-label="${fr?'Ouvrir le commandant':'Open commander'}" ${picked?'disabled':''}><span class="hero-commander-art" aria-hidden="true"></span><span>${fr?'Commandant':'Commander'}</span></button>`:''}
   </nav>
   <section class="hero-equipment-grid" aria-label="${isSets?setsLabel:isMachines?(fr?'Machines de guerre':'War machines'):isArmy?'Army':skills?'Skills':backpack?'Backpack artefacts':'Worn artefacts'}">${contents}</section>
   ${skills||isHenchman||isMachines||isSets?'':isArmy?`
@@ -291,6 +298,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
      ${item?.canDisassemble?`<button data-hero-combine="1" ${!state.turn?'disabled':''}>${fr?'Démonter':'Disassemble'}</button>`:item?.canAssemble?`<button data-hero-combine="0" ${!state.turn?'disabled':''}>${fr?'Assembler':'Assemble'}</button>`:''}
     </div>`}
    </section>`}`);
+  showCommanderArt();
   if(isArmy){
    updateSplitEditor(selectedUnit);
    panel._armyHeroKey=armyHeroKey;panel._armyLang=fr;panel._armyOwned=owned;
@@ -442,17 +450,17 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  });
  window.addEventListener('goonk-language',()=>{
   const spyOrders=tab==='skills'&&state.heroWindow?.skills?.some(skill=>skill.espionage);
-  if((tab==='sets'||tab==='war-machines'||spyOrders)&&panel.isConnected&&!panel.hidden)render();
+  if((tab==='sets'||tab==='war-machines'||spyOrders)&&mount.mounted)render();
  });
- return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=swapReturn.settle(next.heroWindow);signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';panel.hidden=classic;const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(panel.hidden||classic)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
+ return{showDeployment(slot){if(state.mode==='hero')troopDeployment.show(slot);else if(state.mode==='map'){requestedDeployment=slot;command(55);}},showMobile(){switchView(false);},showArmy(){tab='army';selected=null;selectedArmySlot=null;splitActive=false;if(state.mode==='hero')switchView(false);},update(next){troopDeployment.update(next);troopEquipment.update(next);if(!['hero','creature'].includes(state.mode)&&next.mode==='hero'&&next.heroWindow?.owned===false){tab='skills';selected=null;selectedArmySlot=null;splitActive=false;scrollPositions.worn=0;scrollPositions.backpack=0;scrollPositions.skills=0;scrollPositions.army=0;}if(next.heroWindow?.id!==state.heroWindow?.id)artifactDestination=null;if(confirmingArtifact){confirmingArtifact=swapReturn.settle(next.heroWindow);signature='';}state=next;if(artifactDestination!==null&&!destination())artifactDestination=null;if(requestedDeployment!==null&&next.mode==='hero'){const slot=requestedDeployment;requestedDeployment=null;troopDeployment.show(slot);}if(next.mode!=='hero'){releasePanel();return;}root.dataset.heroView=classic?'classic':'mobile';mount.toggle(!classic);const key=JSON.stringify([next.heroWindow,next.turn,next.armies,next.troopDeployment]);if(key!==signature){signature=key;render();}},paint(source){if(troopDeployment.paint())return true;if(troopEquipment.paint())return true;if(!mount.mounted)return false;if(document.hidden)return true;const rect=state.heroWindow?.portrait,face=panel.querySelector('.hero-face');if(face&&rect?.w){face.getContext('2d').drawImage(source,rect.x*source.width/800,rect.y*source.height/600,rect.w*source.width/800,rect.h*source.height/600,0,0,58,64);}const heroAtlas=window.goonkHeroIconAtlas;
   if(heroAtlas){
+   showCommanderArt();
    for(const canvas of panel.querySelectorAll('[data-hero-icon]')){
     if(canvas._heroIconAtlas===heroAtlas)continue;
     const index=Number(canvas.dataset.heroIcon),size=canvas.width,columns=heroAtlas.width/size,ctx=canvas.getContext('2d');
     ctx.clearRect(0,0,size,size);
     ctx.drawImage(heroAtlas,index%columns*size,Math.floor(index/columns)*size,size,size,0,0,size,size);
     canvas._heroIconAtlas=heroAtlas;
-    const commanderArt=canvas.closest('.hero-commander-art');if(commanderArt){canvas.hidden=false;commanderArt.querySelector('img').hidden=true;}
    }
   }
   paintArtifactIcons(panel);

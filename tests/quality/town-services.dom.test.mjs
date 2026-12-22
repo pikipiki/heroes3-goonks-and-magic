@@ -1,4 +1,5 @@
 import { it, expect, vi, afterEach } from 'vitest'
+import { screen } from 'storybook/test'
 
 vi.hoisted(() => {
   if (!HTMLImageElement.prototype.decode) {
@@ -149,7 +150,7 @@ it('keeps hero equipment hidden when opened before a hero is available', () => {
   const equipment = createHeroEquipment({ root, command: vi.fn() })
   equipment.showArmy()
   equipment.showMobile()
-  expect(root.querySelector('.hero-equipment-page').hidden).toBe(true)
+  expect(screen.queryByLabelText('Hero equipment')).toBeNull()
 })
 
 it.each([
@@ -251,7 +252,6 @@ it.each([
     const { root } = createPlayRoot()
     const command = vi.fn()
     const equipment = createHeroEquipment({ root, command })
-    const panel = root.querySelector('.hero-equipment-page')
     const hero = { id: 21, name: 'Orrin', owned: true }
     const update = (warMachines, picked, turn = true) =>
       equipment.update({
@@ -263,6 +263,7 @@ it.each([
     const grid = () => panel.querySelector('.hero-equipment-grid')
 
     update(undefined)
+    const panel = screen.getByLabelText('Hero equipment')
     expect(tab()).toBeNull()
     const machines = [
       {

@@ -3089,7 +3089,7 @@
   },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 37
+      "count": 35
     },
     "testing-library/render-result-naming-convention": {
       "count": 3
@@ -3201,12 +3201,12 @@
   },
   "tests/quality/dialog-presentation-commander.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 31
+      "count": 30
     }
   },
   "tests/quality/dialog-presentation-message.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 27
+      "count": 26
     }
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
@@ -3276,7 +3276,7 @@
   },
   "tests/quality/hero-equipment-edges.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 33
+      "count": 32
     }
   },
   "tests/quality/hero-equipment-empty-army.dom.test.mjs": {
@@ -3301,7 +3301,7 @@
   },
   "tests/quality/hero-equipment-tabs.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 22
+      "count": 21
     }
   },
   "tests/quality/hero-equipment-variants.dom.test.mjs": {
@@ -3506,7 +3506,7 @@
   },
   "tests/quality/mithril-and-boot.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 17
+      "count": 13
     },
     "testing-library/render-result-naming-convention": {
       "count": 2
@@ -4094,7 +4094,7 @@
   },
   "tests/quality/town-services.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 25
+      "count": 23
     }
   },
   "tests/quality/town-views.dom.test.mjs": {
@@ -4407,9 +4407,6 @@
     }
   },
   "web/battle-dual-view.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 12
     }
@@ -4525,7 +4522,7 @@
   },
   "web/creature-presentation.mjs": {
     "goonk/no-hidden-native-ui": {
-      "count": 3
+      "count": 1
     },
     "id-length": {
       "count": 36
@@ -4543,9 +4540,6 @@
     }
   },
   "web/dialog-presentation.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -4603,9 +4597,6 @@
     }
   },
   "web/hero-equipment.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 5
-    },
     "id-length": {
       "count": 24
     },
@@ -4781,9 +4772,6 @@
     }
   },
   "web/mithril-enhancements.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "id-length": {
       "count": 3
     }
@@ -4966,9 +4954,6 @@
     }
   },
   "web/thieves-guild-view.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 1
-    },
     "id-length": {
       "count": 4
     }
@@ -7738,7 +7723,7 @@
   },
   "work/browser-tests/hero-commander-access-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 15
+      "count": 14
     },
     "goonk/no-fixed-test-wait": {
       "count": 5
@@ -7747,7 +7732,7 @@
       "count": 4
     },
     "playwright/no-raw-locators": {
-      "count": 5
+      "count": 4
     },
     "playwright/no-unsafe-references": {
       "count": 6
@@ -8654,7 +8639,7 @@
       "count": 18
     },
     "playwright/no-raw-locators": {
-      "count": 14
+      "count": 13
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -13608,13 +13593,13 @@
   },
   "work/browser-tests/wog-mithril-source-option-cases.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 2
     },
     "playwright/no-raw-locators": {
-      "count": 6
+      "count": 5
     }
   },
   "work/browser-tests/wog-mithril-university-native-cases.mjs": {

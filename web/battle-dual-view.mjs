@@ -53,7 +53,7 @@ function createProjection(scene){
  const actionTag=document.createElement('div');actionTag.className='battle-view-tag action-tag';actionTag.setAttribute('aria-hidden','true');actionTag.textContent='⚔️ Action screen';
  strategic.append(canvas,actionTag);
  const closeTag=document.createElement('div');closeTag.className='battle-view-tag close-tag';closeTag.setAttribute('aria-hidden','true');closeTag.textContent='🎥 Follow camera';
- const description=document.createElement('div');description.id='battle-detail-description';description.hidden=true;
+ const description=document.createElement('div');description.id='battle-detail-description';description.className='battle-detail-description';
  scene.before(strategic,closeTag,description);
  return {strategic,canvas,closeTag,description,ctx:canvas.getContext('2d')};
 }

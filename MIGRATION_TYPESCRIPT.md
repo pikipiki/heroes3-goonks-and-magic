@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Version en ligne avant ce lot : `1dd214a7`. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51009272635). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs sont réparés. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication des panneaux hébergés, puis traiter les 53 masquages natifs restants dans 11 fichiers et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
-| Dernier relais | [Panneaux des parties hébergées](docs/typescript-migration/lots/G4-panneaux-heberges-2026-12-22.md) |
+| Prochaine action | Qualifier et publier les panneaux en plein écran, puis traiter les 36 masquages natifs restants dans 6 fichiers et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
+| Dernier relais | [Panneaux en plein écran](docs/typescript-migration/lots/G4-panneaux-complets-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |

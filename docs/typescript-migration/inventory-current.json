@@ -555,6 +555,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/first-panel.mjs": {
+    "evidence": "tests/quality/dialog-presentation-fixtures.mjs (import)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/game-calendar.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -620,6 +625,11 @@
     "evidence": "tests/quality/check-format.mjs:3 (import); tests/quality/check-staged-lint.mjs:17 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/guild-empty-radar.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/harness-bound-records-contract.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
@@ -2264,6 +2274,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/ui-panel-mount.dom.test.mjs": {
+    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/ui-popup-menu.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2784,6 +2799,12 @@
   "web/ui/material-components.mjs": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/ui/panel-mount.mjs": {
+    "control": "vitest",
+    "evidence": "web/ui/material-components.mjs (export); tests/quality/ui-panel-mount.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
