@@ -189,3 +189,4 @@ Branche `quality/agent-ts-a-20261222`, non publiée. Détail et preuves dans la 
 - Scène de combat et siège : sources `src/browser`, mêmes adresses servies.
 - Armées, artefacts et transitions : sources `src/browser`, mêmes adresses servies.
 - Puissance des créatures et conseils d’échange : sources `src/browser`, mêmes adresses servies.
+- `typescript-lot-a.yml` répète les contrôles du lot sur sa seule branche. À retirer à l’intégration.
