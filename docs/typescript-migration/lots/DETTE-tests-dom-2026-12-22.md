@@ -4,9 +4,9 @@ Règle visée : `goonk/no-dom-test-bypass` dans `tests/quality/*.dom.test.mjs`. 
 
 ## État
 
-- Fait : quatre groupes réécrits, chaque fichier vert trois fois de suite sur le serveur. Signaux ramenés à ceux du navigateur, compteur bloquant ajouté. `mobile-town-and-battle` et `online-lobby-views` sont alignés sur G4.
-- En cours : mesure finale de couverture et rejeu final des 463 défauts que les anciens tests attrapaient.
-- Prochaine commande : lire sur le serveur `/ephemeral/w/ag-dom-a-cov/full.log` et `/ephemeral/w/dom-a-replay.jsonl`.
+- Fait : quatre groupes réécrits, chaque fichier vert trois fois de suite sur le serveur. Compteur bloquant des événements simulés ajouté.
+- En cours : rien.
+- Prochaine commande : à l’intégration avec G4, ajouter la ligne ci-dessous. Pour continuer la dette, reprendre par `mobile-lobby-settings`, `recruitment-families` et `army-upgrades`.
 
 ## Lot G4
 
@@ -17,6 +17,27 @@ expect(refresh).toHaveBeenCalledExactlyOnceWith()
 ```
 
 Elle échoue tant que `web/online-lobby.mjs` n’a pas la version de G4.
+
+## Couverture
+
+Mesure complète sur le serveur, avec les tests de `7b60114a` : 402 fichiers et 1 956 tests verts. Au départ : 395 fichiers et 1 893 tests verts à `05d13a1f`. L’écart vient aussi des autres branches fusionnées.
+
+| Mesure (tous les modules) | Avant | Après |
+| --- | --- | --- |
+| Lignes | 13 209 / 15 339 | 13 441 / 15 572 |
+| Instructions | 24 987 / 27 577 | 25 265 / 27 856 |
+| Fonctions | 4 161 / 4 565 | 4 243 / 4 647 |
+| Branches | 20 966 / 22 423 | 21 142 / 22 599 |
+
+Module par module, aucun fichier de `web/` ne perd une mesure. `web/hero-movement.mjs` a grandi avec une autre branche et reste à 100 %. `web/hill-fort.mjs` et `web/hill-fort-bridge.mjs` étaient déjà sous 100 % au départ et n’ont pas bougé.
+
+Les mesures intermédiaires ont montré des pertes dans six modules, toutes corrigées : `hero-equipment`, `mobile`, `hosted-turn-notifications`, `dialog-presentation`, `mage-guild`, `troop-deployment`, et `mobile` une seconde fois avec le retour du marché.
+
+## Contre-épreuve par défauts volontaires
+
+805 défauts tirés au hasard dans 23 modules de `web/`, joués sur les anciens tests puis sur les nouveaux. Les anciens en attrapaient 463. Les premières réécritures en manquaient 4 : trois dans `lobby-choices` et un dans `hosted-match-create-catalog`. Avec les tests finaux, les 463 sont attrapés.
+
+Les 342 autres défauts échappaient déjà aux anciens tests des mêmes fichiers. Ils n’ont pas été rejoués sur les nouveaux.
 
 
 ## Fichiers réécrits
