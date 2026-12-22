@@ -1,5 +1,5 @@
 import {createUIField} from './ui/material-components.mjs';
-import {createUIElement} from './ui/material-components.mjs';
+import {createUIElement,detachUIPanel} from './ui/material-components.mjs';
 import {renderMarkup,useScreenComponents} from './ui/material-components.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {requestHostedMatch} from './hosted-match-request.mjs';
@@ -21,21 +21,21 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   const section = document.createElement('section');
   section.className = 'hosted-match-settings';
   renderMarkup(section,`
-    <div class="hosted-match-settings" data-create-form hidden>
+    <div class="hosted-match-settings" data-create-form>
       <label><span></span><select data-create-players></select><small data-player-help></small></label>
       <button type="button" class="hosted-scenario-choice" data-create-map data-native-click aria-haspopup="dialog" aria-controls="hosted-map-picker">
         <img src="./web/h3-theme/adventure-map.svg" alt="">
         <span><strong data-create-map-name></strong><small data-create-map-details></small><span data-create-map-label></span></span>
       </button>
-      <label data-create-timer-field hidden><span></span><select data-create-timer aria-describedby="hosted-timer-help"></select><small id="hosted-timer-help"></small></label>
+      <label data-create-timer-field><span></span><select data-create-timer aria-describedby="hosted-timer-help"></select><small id="hosted-timer-help"></small></label>
       <label class="online-cheats-option"><input type="checkbox" data-create-cheats><span data-create-cheats-label></span></label>
-      <div class="hosted-match-settings" data-create-roster hidden>
+      <div class="hosted-match-settings" data-create-roster>
         <strong></strong><small data-create-roster-count aria-live="polite"></small>
         <div data-create-castles></div>
       </div>
       <button type="button" class="primary" data-create-match="submit"></button>
     </div>
-    <div class="hosted-match-settings" data-create-codes hidden></div><p data-create-status role="status"></p>
+    <div class="hosted-match-settings" data-create-codes></div><p data-create-status role="status"></p>
     <dialog id="hosted-map-picker" class="lobby-picker" data-kind="map" aria-labelledby="hosted-map-title">
       <header><h2 id="hosted-map-title" tabindex="-1" autofocus></h2><button type="button" data-picker-close data-native-click>✕</button></header>
       <div class="lobby-picker-content">
@@ -75,6 +75,17 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   const codes = section.querySelector('[data-create-codes]');
   const personalCode = createHostedCodeCopy(fr);
   const status = section.querySelector('[data-create-status]');
+  let stage;
+  function showStage(next) {
+    if (stage === next) return;
+    if (stage) detachUIPanel(stage, section);
+    stage = next;
+    status.before(next);
+  }
+  function showRoster() {
+    if (!selected) detachUIPanel(roster, form);
+    else if (!roster.parentNode) submit.before(roster);
+  }
   let retry;
   const launch = createUIElement('button');
   launch.type = 'button';
@@ -92,6 +103,8 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   players.replaceChildren(...Array.from({length: 7}, (_, index) => new Option(index + 2, index + 2)));
   root.prepend(section);
   useScreenComponents(picker);
+  for (const inactive of [timerField, roster]) detachUIPanel(inactive, form);
+  for (const inactive of [form, codes]) detachUIPanel(inactive, section);
   let scenarios = [], selected, pending = false, previousRequest, requestBody;
   function render() {
     players.disabled = pending;
@@ -100,7 +113,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     map.disabled = pending;
     submit.disabled = pending || !selected;
     castles.setPending(pending);
-    roster.hidden = !selected;
+    showRoster();
     if (selected) {
       const humans = castles.humanSeats.length;
       const computers = Number(players.value) - humans;
@@ -199,8 +212,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   async function listMaps() {
     if (pending) return;
     pending = true;
-    form.hidden = false;
-    codes.hidden = true;
+    showStage(form);
     retry?.remove();
     retry = undefined;
     status.textContent = '';
@@ -213,12 +225,13 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       scenarios = catalogue.scenarios;
       const durations = catalogue.turnMinutes;
       const previousTimer = timer.value;
-      timerField.hidden = !Array.isArray(durations);
-      timer.replaceChildren(...(timerField.hidden ? [] : durations.map(minutes => {
+      if (Array.isArray(durations)) map.after(timerField);
+      else detachUIPanel(timerField, form);
+      timer.replaceChildren(...(timerField.parentNode ? durations : []).map(minutes => {
         const label = minutes === 0 ? t('No timer', 'Sans chrono') :
           minutes < 1 ? `${minutes * 60} s` : `${minutes} min`;
         return new Option(label, minutes);
-      })));
+      }));
       if ([...timer.options].some(option => option.value === previousTimer)) timer.value = previousTimer;
       const preferred = scenarios.find(item => item.width === 36 && item.castles?.every(choices => choices?.length > 1));
       selected = preferred ?? scenarios[0];
@@ -244,7 +257,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
     if (pending || !selected) return;
     const settings = {players: Number(players.value), scenario: selected.id, cheatsAllowed: cheats.checked,
       ...(selected.seats ? {humanSeats: castles.humanSeats} : {}),
-      ...(timerField.hidden ? {} : {turnMinutes: Number(timer.value)}),
+      ...(timerField.parentNode ? {turnMinutes: Number(timer.value)} : {}),
       factions: castles.factions};
     const signature = JSON.stringify(settings);
     if (signature !== previousRequest) {
@@ -287,8 +300,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
         row.append(seat === undefined ? t('Invitation code', 'Code d’invitation') : colors[seat], field.element, copy);
         return row;
       }), launch, personalCode.element);
-      form.hidden = true;
-      codes.hidden = false;
+      showStage(codes);
       const humans = settings.humanSeats?.length ?? settings.players;
       status.textContent = humans === 1 ? t('Your game is ready to launch.', 'Ta partie est prête à être lancée.') : result.roomCode
         ? t('Share this code with your guests and launch the game so they can join.',
@@ -308,7 +320,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   players.addEventListener('change', () => void listMaps());
   return button => {
     if (button === open) {
-      if (codes.hidden && !scenarios.length) void listMaps();
+      if (stage !== codes && !scenarios.length) void listMaps();
       return true;
     }
     if (!section.contains(button)) return false;

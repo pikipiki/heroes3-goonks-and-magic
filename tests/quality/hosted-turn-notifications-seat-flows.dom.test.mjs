@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -155,13 +156,13 @@ it('records a late match creation while the saved game view is open', async () =
       container.querySelector(`[data-saved-id="${secondMatchId}"]`),
     )
     await flushAsync()
-    expect(container.querySelector('#hosted-saved-panel').hidden).toBe(false)
+    expect(screen.getByRole('button', { name: 'Resume match' })).toBeTruthy()
 
     creation.resolve(
       jsonResponse({ matchId, hostToken: shortCode, roomCode: 'ABCD' }, 201),
     )
     await flushAsync()
-    expect(container.querySelector('#hosted-saved-panel').hidden).toBe(false)
+    expect(screen.getByRole('button', { name: 'Resume match' })).toBeTruthy()
     expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([
       {
         endpoint: defaultPool,

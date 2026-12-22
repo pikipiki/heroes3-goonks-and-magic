@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -280,10 +281,10 @@ it('starts the requested scenario using the saved seat and its relay', async () 
   try {
     controller.activate(buttonByText(container, 'Resume match'))
     await flushAsync()
-    expect(container.querySelector('[data-hosted-seat-code]').value).toBe('')
+    expect(screen.queryByLabelText('Invitation code')).toBeNull()
     const start = buttonByText(container, 'Start with this scenario')
     expect(findScenarioSelect(container).value).toBe(scenario.id)
-    expect(start.closest('[hidden]')).toBeNull()
+    expect(start.isConnected).toBe(true)
     expect(start.disabled).toBe(false)
 
     controller.activate(start)

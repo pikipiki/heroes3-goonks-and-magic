@@ -93,6 +93,36 @@ export function buttonByText(container, text) {
   )
 }
 
+export async function mountJoinWithAlerts({ language, ...options }) {
+  const requests = globalThis.fetch
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => jsonResponse({}, 404)),
+  )
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ endpoint: defaultEndpoint, matchId, token: legacyCode }),
+  )
+  const view = mountHosted({ ...options, language, requested: matchId })
+  await flushAsync()
+  const french = language === 'fr'
+  const alerts = buttonByText(
+    view.container,
+    french ? 'Alertes de tour' : 'Turn alerts',
+  )
+  localStorage.removeItem(storageKey)
+  view.controller.back()
+  view.controller.back()
+  vi.stubGlobal('fetch', requests)
+  view.controller.activate(
+    buttonByText(
+      view.container,
+      french ? 'Rejoindre avec un code' : 'Join with a code',
+    ),
+  )
+  return { ...view, alerts }
+}
+
 export const presenceLabels = {
   fr: {
     connected: 'joueurs connectés',

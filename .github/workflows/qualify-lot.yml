@@ -1,0 +1,198 @@
+name: Qualify a migration lot before publication
+on:
+  push:
+    branches: ['qualify/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    name: Measure ${{ matrix.revision }} sources
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [candidate, previous]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Select the measured revision
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.revision }}' = previous ]; then
+            previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+            git fetch origin "$previous" --no-tags --depth=1
+            git checkout --quiet "$previous"
+          fi
+          git rev-parse HEAD
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Run the full Vitest suite with detailed coverage
+        run: |
+          cd tests/quality
+          node_modules/.bin/vitest run --coverage --coverage.reporter=json --coverage.reportsDirectory="$RUNNER_TEMP/measure" --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          git rev-parse HEAD > "$RUNNER_TEMP/measure/measured-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: measure-${{ matrix.revision }}
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+  reconcile:
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/measures
+      - name: Combine current measures with the authenticated native measures of unchanged modules
+        run: |
+          set -euo pipefail
+          pin() { sed -n "$1" .github/workflows/pages.yml | head -1; }
+          revision="$(pin 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p')"
+          artifact="$(pin 's|.*actions/artifacts/\([0-9]*\)/zip.*|\1|p')"
+          digest="$(pin 's/.*artifact zip is \([0-9a-f]\{64\}\).*/\1/p')"
+          report="$(pin "s/.*' \([0-9a-f]\{64\}\) .*coverage-final.json.*/\1/p")"
+          mkdir "$RUNNER_TEMP/accepted" "$RUNNER_TEMP/final-partition-coverage"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/accepted.zip"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/accepted.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/accepted.zip" -d "$RUNNER_TEMP/accepted"
+          printf '%s  %s\n' "$report" "$RUNNER_TEMP/accepted/coverage-final.json" | sha256sum --check
+          test "$(cat "$RUNNER_TEMP/accepted/qualification-sha.txt")" = "$revision"
+          test "$(cat "$RUNNER_TEMP/measures/measure-previous/measured-sha.txt")" = "$revision"
+          test "$(cat "$RUNNER_TEMP/measures/measure-candidate/measured-sha.txt")" = "$GITHUB_SHA"
+          git fetch origin "$revision" --no-tags --depth=1
+          git diff --name-only "$revision" HEAD > "$RUNNER_TEMP/changes.txt"
+          cat > "$RUNNER_TEMP/combine.mjs" <<'JS'
+          import assert from 'node:assert/strict'
+          import {createRequire} from 'node:module'
+          import {readFileSync, writeFileSync} from 'node:fs'
+          import {join} from 'node:path'
+          import {pathToFileURL} from 'node:url'
+          const {GITHUB_WORKSPACE: root, RUNNER_TEMP: temporary} = process.env
+          const load = createRequire(createRequire(join(root, 'tests/quality/package.json')).resolve('@vitest/coverage-v8'))
+          const libCoverage = load('istanbul-lib-coverage')
+          const libReport = load('istanbul-lib-report')
+          const reports = load('istanbul-reports')
+          const {coveredModules} = await import(pathToFileURL(join(root, 'tests/quality/covered-modules.mjs')))
+          const read = (name) => JSON.parse(readFileSync(join(temporary, name), 'utf8'))
+          const candidate = read('measures/measure-candidate/coverage-final.json')
+          const previous = read('measures/measure-previous/coverage-final.json')
+          const accepted = read('accepted/coverage-final.json')
+          const changes = new Set(readFileSync(join(temporary, 'changes.txt'), 'utf8').trim().split('\n'))
+          const complete = (entry) => {
+            if (!entry) return false
+            const summary = libCoverage.createFileCoverage(structuredClone(entry)).toSummary()
+            return summary.lines.total > 0 && summary.statements.total > 0 &&
+              ['lines', 'statements', 'functions', 'branches'].every((metric) => summary[metric].covered === summary[metric].total)
+          }
+          const combined = {}, carried = [], refused = []
+          for (const name of coveredModules) {
+            const key = join(root, name)
+            if (complete(candidate[key])) { combined[key] = candidate[key]; continue }
+            if (!changes.has(name) && !complete(previous[key]) && complete(accepted[key])) {
+              combined[key] = accepted[key]
+              carried.push(name)
+              continue
+            }
+            refused.push(name)
+          }
+          console.log(`${coveredModules.length} modules, ${carried.length} native measures carried:\n${carried.join('\n')}`)
+          assert.deepEqual(refused, [], 'Modules without a complete current measure')
+          const dir = join(temporary, 'final-partition-coverage')
+          const context = libReport.createContext({dir, coverageMap: libCoverage.createCoverageMap(structuredClone(combined))})
+          for (const name of ['json', 'json-summary', 'lcovonly']) reports.create(name).execute(context)
+          writeFileSync(join(dir, 'carried-modules.json'), JSON.stringify(carried, null, 2) + '\n')
+          JS
+          node "$RUNNER_TEMP/combine.mjs"
+          proof="$RUNNER_TEMP/final-partition-coverage"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/qualification-sha.txt"
+          node tests/quality/verify-coverage.mjs "$proof/coverage-summary.json"
+          node tests/quality/scope-reconcile.mjs --coverage "$proof/coverage-summary.json" > "$proof/scope-reconciliation.json" || { cat "$proof/scope-reconciliation.json"; exit 1; }
+          jq -e '.ok and .coverageReportChecked' "$proof/scope-reconciliation.json"
+          sha256sum "$proof/coverage-final.json" "$proof/coverage-summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-partition-coverage
+          path: ${{ runner.temp }}/final-partition-coverage
+          if-no-files-found: error
+  suites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
+      - run: pnpm --dir tests/quality run lint
+  compare:
+    name: Compare ${{ matrix.kind }}
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [hosted-flow, hosted-delete, hosted-alerts, hosted-library]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
+      - name: Compare with the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -euo pipefail
+          reference_sha="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha')"
+          test -n "$reference_sha"
+          echo "Reference $reference_sha"
+          git fetch --no-tags --depth=1 origin "$reference_sha"
+          reference_dir="$RUNNER_TEMP/reference"
+          mkdir "$reference_dir"
+          git archive "$reference_sha" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
+          (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
+          if [ "$KIND" = hosted-library ]; then
+            node tests/quality/compare-hosted-library.mjs "$reference_dir" "$RUNNER_TEMP/comparison"
+          else
+            node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/comparison" "$KIND"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: comparison-${{ matrix.kind }}
+          path: ${{ runner.temp }}/comparison

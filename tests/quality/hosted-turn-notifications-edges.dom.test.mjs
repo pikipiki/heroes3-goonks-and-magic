@@ -268,7 +268,10 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
     expect(container.textContent).toContain('could not be deleted')
   }
 
+  controller.back()
+  controller.back()
   controller.activate(buttonByText(container, 'Create new game'))
+  controller.back()
   controller.activate(buttonByText(container, 'Join with a code'))
   const input = container.querySelector('[data-hosted-seat-code]')
   const joinBtn = buttonByText(container, 'Join game')

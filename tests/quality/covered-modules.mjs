@@ -72,6 +72,7 @@ export const coveredModules = [
   'scripts/version-runtime.mjs',
   'scripts/wasm-constant.mjs',
   'src/ui/control-finish.mjs',
+  'src/ui/detached-panels.mjs',
   'src/ui/fitted-text.jsx',
   'src/ui/game-component-registry.mjs',
   'src/ui/game/recruitment-battle.jsx',

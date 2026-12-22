@@ -112,11 +112,10 @@ it('handles create errors, retries with same requestId and succeeds with roomCod
   vi.stubGlobal('navigator', { clipboard: { writeText } })
 
   const view = mountCreation()
+  view.activate(view.open)
   const submit = view.root.querySelector('[data-create-match="submit"]')
   view.activate(submit)
   expect(bodies).toHaveLength(0)
-
-  view.activate(view.open)
   await flushAsync()
   view.activate(submit)
   view.activate(submit)

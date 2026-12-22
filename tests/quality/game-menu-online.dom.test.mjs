@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
 
@@ -26,14 +27,14 @@ it('opens hosted games from the desktop menu only in the main menu', async () =>
   hostedEntry.click()
   expect(menu.action('hosted-match')).toBeNull()
   expect(menu.dialog().dataset.page).toBe('hosted-match')
-  expect(menu.dialog().querySelector('#hosted-join-panel')).not.toBeNull()
+  expect(screen.queryByRole('textbox')).toBeNull()
   menu.dialog().querySelector('[aria-controls="hosted-join-panel"]').click()
-  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(false)
+  expect(screen.getByRole('textbox')).toBeTruthy()
   menu.dialog().querySelector('footer [data-menu="back"]').click()
-  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(true)
+  expect(screen.queryByRole('textbox')).toBeNull()
   menu.dialog().querySelector('footer [data-menu="back"]').click()
   expect(menu.dialog().dataset.page).toBe('home')
-  expect(menu.dialog().querySelector('#hosted-join-panel')).toBeNull()
+  expect(screen.queryByRole('textbox')).toBeNull()
   expect(menu.action('hosted-match').hidden).toBe(false)
   menu.action('close').click()
   await vi.waitFor(() => expect(menu.action('hosted-match')).toBeNull())
@@ -56,11 +57,11 @@ it('handles the hosted-match deep link once the engine and main menu are ready',
   menu.sendState({ mode: 'menu' })
   expect(menu.dialog().open).toBe(true)
   expect(menu.dialog().dataset.page).toBe('hosted-match')
-  expect(menu.dialog().querySelector('#hosted-join-panel').hidden).toBe(false)
+  expect(screen.getByRole('textbox')).toBeTruthy()
   expect(joinMatch).not.toHaveBeenCalled()
   menu.action('close').click()
   await Promise.resolve()
-  expect(menu.dialog().querySelector('#hosted-join-panel')).toBeNull()
+  expect(screen.queryByRole('textbox')).toBeNull()
   menu.sendState({ mode: 'menu' })
   expect(menu.dialog().open).toBe(false)
   menu.toggle().click()

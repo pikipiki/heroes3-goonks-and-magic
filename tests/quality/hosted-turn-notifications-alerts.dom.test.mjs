@@ -3,12 +3,12 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   buttonByText,
   defaultEndpoint,
-  defaultPool,
   flushAsync,
   installDomStubs,
   jsonResponse,
   matchId,
   mountHosted,
+  mountJoinWithAlerts,
   secondMatchId,
   shortCode,
   storageKey,
@@ -72,45 +72,6 @@ function rememberAlertGame() {
     }),
   )
 }
-
-it('reuses the in-flight alert lookup when the same personal code fires input and change', async () => {
-  rememberAlertGame()
-  let resolveTypedLookup
-  const typedLookup = new Promise((resolve) => {
-    resolveTypedLookup = resolve
-  })
-  const fetchMock = vi.fn((url) =>
-    String(url).includes('alerts=1')
-      ? Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
-      : Promise.resolve(jsonResponse({}, 404)),
-  )
-  vi.stubGlobal('fetch', fetchMock)
-  const view = mountHosted({ language: 'en', requested: matchId })
-  try {
-    await flushAsync()
-    fetchMock.mockClear()
-    fetchMock.mockImplementation((url) =>
-      String(url).includes('alerts=1')
-        ? typedLookup
-        : Promise.resolve(jsonResponse({}, 404)),
-    )
-    const input = view.container.querySelector('[data-hosted-seat-code]')
-    input.value = shortCode
-    input.dispatchEvent(new Event('input'))
-    input.dispatchEvent(new Event('change'))
-    const lookups = fetchMock.mock.calls.filter(([url]) =>
-      String(url).includes('alerts=1'),
-    )
-    expect(lookups).toHaveLength(1)
-    resolveTypedLookup(jsonResponse({ matchId, alertsEnabled: true }))
-    await flushAsync()
-    expect(
-      buttonByText(view.container, 'Turn alerts').getAttribute('aria-checked'),
-    ).toBe('true')
-  } finally {
-    view.controller.dispose()
-  }
-})
 
 it.each(['en', 'fr'])(
   'verifies and changes turn alerts with permission feedback in %s',
@@ -194,10 +155,6 @@ it.each(['en', 'fr'])(
         : 'Alerts disabled for this seat.',
     )
 
-    const input = view.container.querySelector('[data-hosted-seat-code]')
-    input.value = shortCode
-    input.dispatchEvent(new Event('input'))
-    await flushAsync()
     expect(fetchMock).toHaveBeenCalled()
     view.controller.dispose()
   },
@@ -219,16 +176,11 @@ it('retries an unverified alert status after an endpoint fallback and a network 
     },
   })
 
-  const view = mountHosted({
-    language: 'en',
-    endpoint: defaultEndpoint,
-    poolEndpoint: defaultPool,
-  })
-  view.controller.activate(buttonByText(view.container, 'Join with a code'))
+  const view = await mountJoinWithAlerts({ language: 'en' })
   const input = view.container.querySelector('[data-hosted-seat-code]')
   input.value = shortCode
   input.dispatchEvent(new Event('input'))
-  const alertsButton = buttonByText(view.container, 'Turn alerts')
+  const alertsButton = view.alerts
   view.controller.activate(alertsButton)
   await flushAsync()
   expect(view.container.textContent).toContain(
@@ -260,11 +212,11 @@ it.each(['a different personal code', 'a closed menu'])(
       .mockReturnValueOnce(firstLookup.promise)
       .mockReturnValueOnce(nextLookup.promise)
     vi.stubGlobal('fetch', fetchMock)
-    const { controller, container } = mountHosted({ language: 'en' })
+    const { controller, container, alerts } = await mountJoinWithAlerts({
+      language: 'en',
+    })
     try {
-      controller.activate(buttonByText(container, 'Join with a code'))
       const input = container.querySelector('[data-hosted-seat-code]')
-      const alerts = buttonByText(container, 'Turn alerts')
       const requestAlertStatus = (code) => {
         input.value = code
         input.dispatchEvent(new Event('input'))

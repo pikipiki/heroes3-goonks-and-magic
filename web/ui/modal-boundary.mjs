@@ -1,4 +1,4 @@
-import {createMaterialDialogBoundary} from './mui-runtime.mjs';
+import {createMaterialDialogBoundary,isMaterialNodeAlive} from './mui-runtime.mjs';
 import {screenContract} from './contracts.mjs';
 import {installNativeDialog} from './native-dialog.mjs';
 const boundaries=new WeakMap(),sessions=new WeakMap();
@@ -26,6 +26,11 @@ function rememberHome(record){
  const container=recruitmentRegion||(record.home?.matches('.mobile-play,#mobile-app')?record.home:app||record.home||record.root.ownerDocument.body);
  if(record.container!==container){record.container=container;record.boundary.update({container});}
 }
+function wasReleased(record){
+ const alive=isMaterialNodeAlive(record.root);
+ record.mounted||=alive;
+ return record.mounted&&!alive;
+}
 function synchronize(session){
  if(session.syncing)return;
  session.syncing=true;
@@ -33,7 +38,8 @@ function synchronize(session){
  try{
   for(const record of [...session.records]){
    rememberHome(record);
-   if(record.home&&(!record.root.isConnected||!record.home.isConnected||record.boundary.anchor&&!record.boundary.anchor.isConnected)){
+   const {home,boundary}=record;
+   if(wasReleased(record)||[home,boundary.anchor].some(node=>node&&!isMaterialNodeAlive(node))){
     const removed=!record.root.isConnected;
     record.boundary.dispose();if(removed)record.root.remove();record.shim?.dispose();session.records.delete(record);boundaries.delete(record.root);continue;
    }
@@ -45,7 +51,7 @@ function synchronize(session){
 function sessionFor(doc){
  let session=sessions.get(doc);if(session)return session;
  session={doc,records:new Set(),syncing:false,queued:false,observer:null};sessions.set(doc,session);
- const touchesModal=node=>{for(const r of session.records)if(r.root===node||r.home===node||r.root.contains(node)||node.contains(r.root)||r.parents.includes(node))return true;return false;};
+ const touchesModal=node=>{for(const r of session.records)if(r.root===node||r.home===node||r.root.contains(node)||node.contains(r.root)||r.parents.includes(node)||wasReleased(r))return true;return false;};
  const observer=new MutationObserver(records=>{if(session.syncing||session.queued)return;if(!records.some(rec=>touchesModal(rec.target)))return;session.queued=true;queueMicrotask(()=>{session.queued=false;synchronize(session);});});
  session.observer=observer;
  observer.observe(doc.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open']});

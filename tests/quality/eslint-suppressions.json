@@ -3216,7 +3216,7 @@
   },
   "tests/quality/game-menu-online.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 27
+      "count": 21
     }
   },
   "tests/quality/game-menu-session.dom.test.mjs": {
@@ -3411,12 +3411,12 @@
   },
   "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 9
+      "count": 4
     }
   },
   "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 7
+      "count": 5
     }
   },
   "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
@@ -3446,17 +3446,17 @@
   },
   "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 7
+      "count": 5
     }
   },
   "tests/quality/hosted-turn-notifications-scenario.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 12
+      "count": 11
     }
   },
   "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 8
+      "count": 6
     }
   },
   "tests/quality/hosted-turn-notifications-startup.dom.test.mjs": {
@@ -3466,7 +3466,7 @@
   },
   "tests/quality/hosted-turn-notifications-views.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 10
+      "count": 7
     }
   },
   "tests/quality/install-and-ui-tokens.dom.test.mjs": {
@@ -4654,12 +4654,6 @@
     }
   },
   "web/hosted-match-create.mjs": {
-    "goonk/no-hidden-native-markup": {
-      "count": 1
-    },
-    "goonk/no-hidden-native-ui": {
-      "count": 4
-    },
     "goonk/no-set-timeout": {
       "count": 1
     },
@@ -4679,9 +4673,6 @@
     }
   },
   "web/hosted-turn-notifications.mjs": {
-    "goonk/no-hidden-native-ui": {
-      "count": 7
-    },
     "goonk/no-set-timeout": {
       "count": 3
     },

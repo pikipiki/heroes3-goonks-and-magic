@@ -1,4 +1,4 @@
-import {createUIElement,createAccordion} from './ui/material-components.mjs';
+import {createUIElement,createAccordion,detachUIPanel} from './ui/material-components.mjs';
 import {renderMarkup,useScreenComponents} from './ui/material-components.mjs';
 import {requestHostedMatch} from './hosted-match-request.mjs';
 import {mountHostedMatchCreation} from './hosted-match-create.mjs';
@@ -124,24 +124,25 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   joinMode.setAttribute('aria-controls', field.id);
   let view = null, disposed = false, presenceTimer, polling = false;
   const summaries = new Map();
+  function showPanel(mode) {
+    const panels = {create: creation?.panel, join: field, 'saved-list': library, saved: savedPanel};
+    for (const inactive of [modes, intro, ...Object.values(panels)]) if (inactive) detachUIPanel(inactive, layout);
+    status.before(...(mode ? [panels[mode]] : [modes, intro]));
+  }
   function showMode(mode) {
     removeScenarioControls();
     view = mode;
-    modes.hidden = intro.hidden = Boolean(mode);
+    showPanel(mode);
     status.textContent = '';
     container.scrollTop = 0;
     if (creation) {
-      creation.panel.hidden = mode !== 'create';
-      creation.button.setAttribute('aria-expanded', String(!creation.panel.hidden));
+      creation.button.setAttribute('aria-expanded', String(mode === 'create'));
     }
-    field.hidden = mode !== 'join';
-    library.hidden = mode !== 'saved-list';
-    savedPanel.hidden = mode !== 'saved';
-    joinMode.setAttribute('aria-expanded', String(!field.hidden));
-    libraryMode.setAttribute('aria-expanded', String(!library.hidden));
+    joinMode.setAttribute('aria-expanded', String(mode === 'join'));
+    libraryMode.setAttribute('aria-expanded', String(mode === 'saved-list'));
     render();
     if (mode === 'saved-list') library.querySelector('h3').focus({preventScroll: true});
-    if (mode === 'saved') void refreshAlerts(true);
+    if (mode === 'saved') void refreshAlerts();
     void updateOccupancy();
   }
   field.className = 'hosted-match-settings';
@@ -222,10 +223,9 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   confirmDelete.textContent = fr ? 'Supprimer' : 'Delete';
   let deleteTarget;
   deleteDialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); });
-  deleteDialog.addEventListener('close', () => { if (remove.isConnected && !savedPanel.hidden) remove.focus({preventScroll: true}); });
+  deleteDialog.addEventListener('close', () => { if (remove.isConnected) remove.focus({preventScroll: true}); });
   const intro = document.createElement('p');
   intro.textContent = 'Le serveur garde la partie disponible quand l’hôte ferme le jeu.';
-  savedPanel.append(savedActions);
   field.querySelector('label span').textContent = fr ? 'Code d’invitation ou code personnel' : 'Invitation or personal code';
   const alertsLabel = fr ? 'Alertes de tour' : 'Turn alerts';
   alerts.textContent = alertsLabel;
@@ -253,9 +253,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   let codeKind = 'invite';
   join.textContent = fr ? 'Rejoindre la partie' : 'Join match';
   const {serviceWorker} = navigator;
-  layout.append(modes, intro);
-  if (creation) layout.append(creation.panel);
-  layout.append(library, savedPanel, field, status, deleteDialog);
+  layout.append(modes, intro, status, deleteDialog);
   container.append(layout);
   useScreenComponents(deleteDialog);
 
@@ -329,7 +327,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     return {response, target};
   }
   const render = () => {
-    if (disposed || !input.isConnected) return;
+    if (disposed || !layout.isConnected) return;
     const valid = Boolean(seatCode() || inviteCode());
     const seats = availableSeats();
     libraryLabel.data = libraryTitle + (seats.length ? ` (${seats.length})` : '');
@@ -356,7 +354,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       }));
     }
     for (const button of gameList.querySelectorAll('button')) button.disabled = pending;
-    savedActions.hidden = !saved;
+    if (!saved) detachUIPanel(savedActions, layout);
+    else if (!savedActions.parentNode) savedPanel.append(savedActions);
     savedTitle.textContent = saved ? (saved.name || (fr ? 'Partie dédiée' : 'Hosted game')) + ' · #' + saved.matchId.slice(0, 6) : '';
     occupancy.textContent = saved ? presenceText(saved) : '';
     const summary = summaries.get(saved?.matchId);
@@ -404,13 +403,9 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     codeHelp.textContent = codeKind === 'invite' ? (fr ? 'Les quatre lettres fournies par l’hôte te donnent une place libre.' : 'The four letters from the host give you a free seat.') : (fr ? 'Retrouve ta place depuis un autre appareil avec le code que tu as copié.' : 'Resume your seat on another device using the code you copied.');
     join.textContent = codeKind === 'invite' ? (fr ? 'Rejoindre la partie' : 'Join game') : (fr ? 'Reprendre ma place' : 'Resume my seat');
   };
-  async function refreshAlerts(force = false) {
+  async function refreshAlerts() {
     if (pending) return;
     const selectedSeat = alertSeat();
-    if (!force && sameAlertSeat(alertsState, selectedSeat)) {
-      render();
-      return;
-    }
     const {token, endpoint, matchId: expectedMatchId} = selectedSeat;
     const request = {...selectedSeat, checking: Boolean(token)};
     alertsState = request;
@@ -429,7 +424,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       // A failed lookup leaves the state unknown and can be retried.
     } finally {
       request.checking = false;
-      if (alertsState === request && input.isConnected) render();
+      if (alertsState === request && layout.isConnected) render();
     }
   }
   function presenceText(item) {
@@ -528,8 +523,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     removeScenarioControls();
     status.textContent = '';
     if (seatCode()) codeKind = 'personal';
-    if (view === 'saved') void refreshAlerts();
-    else render();
+    render();
   };
   for (const type of ['input', 'change']) input.addEventListener(type, codeChanged);
   serviceWorker?.getRegistration().then(registration => {
@@ -589,8 +583,8 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
   async function checkAlertsAfterClick() {
     const selectedSeat = alertSeat();
     status.textContent = '';
-    await refreshAlerts(true);
-    if (!input.isConnected || !sameAlertSeat(alertsState, selectedSeat)) return;
+    await refreshAlerts();
+    if (!layout.isConnected || !sameAlertSeat(alertsState, selectedSeat)) return;
     if (alertsState.enabled === undefined) {
       showActionStatus(fr ? 'Le serveur n’a pas confirmé l’état des alertes. Réessaie.' :
         'The server could not confirm the alert status. Try again.');
@@ -705,13 +699,13 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     backgroundRequests = new AbortController();
     status.textContent = '';
     const showLoading = (french, english) => {
-      if (disposed || !input.isConnected) return;
+      if (disposed || !layout.isConnected) return;
       const message = fr ? french : english;
       if (!loadingNotice) {
         loadingNotice = document.createElement('p');
         loadingNotice.className = 'hosted-match-loading';
         loadingNotice.setAttribute('role', 'status');
-        layout.insertBefore(loadingNotice, creation?.panel ?? library);
+        layout.prepend(loadingNotice);
       }
       if (loadingNotice.textContent !== message) loadingNotice.textContent = message;
       if (['saved', 'join'].includes(view)) loadingNotice.scrollIntoView({block: 'nearest'});
@@ -763,12 +757,12 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         }
         showLoading('Démarrage de la partie dédiée…', 'Starting the dedicated match…');
         await pause(1500);
-        if (!input.isConnected) return;
+        if (!layout.isConnected) return;
         result = await hostedRequest(token, {}, result.target, '', attempt);
         response = result.response.ok ? await result.response.json() : null;
       }
       const {target} = result;
-      if (!input.isConnected) return;
+      if (!layout.isConnected) return;
       if (remembered && (result.response.status === 401 || (response && response.matchId !== remembered.matchId))) {
         forgetSeat(remembered);
         saved = availableSeats()[0];
@@ -817,7 +811,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
         const retryDeadline = performance.now() + 5000;
         do {
           await pause(250);
-          if (!input.isConnected) return;
+          if (!layout.isConnected) return;
         } while (window.goonkGameMenuState?.native?.sessionState !== 0 && performance.now() < retryDeadline);
         if (window.goonkGameMenuState?.native?.sessionState !== 0) throw error;
         await loadMatch();
@@ -838,7 +832,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
       status.textContent = opening
         ? (fr ? 'La connexion à la partie a été interrompue. Réessaie.' : 'The game connection was interrupted. Try again.')
         : (fr ? 'Partie indisponible. Vérifie le code et réessaie.' : 'Match unavailable. Check your code and try again.');
-      if (input.isConnected) status.scrollIntoView({block: 'nearest'});
+      if (layout.isConnected) status.scrollIntoView({block: 'nearest'});
     } finally {
       if (tracePool) {
         const ms = Math.round(performance.now() - startedAt);
@@ -916,7 +910,7 @@ export function mountHostedTurnNotifications(container, {endpoint, poolEndpoint,
     dispose() {disposed = true;removeLoadingNotice();clearTimeout(presenceTimer);backgroundRequests.abort();},
     back() {
       if (view === 'saved' && !pending) {showMode('saved-list');return true;}
-      if (modes.hidden) {
+      if (view) {
         if (!pending) showMode(null);
         return true;
       }

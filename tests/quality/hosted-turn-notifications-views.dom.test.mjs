@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   mountHostedTurnNotifications,
@@ -124,9 +125,11 @@ it.each(Object.keys(presenceLabels))(
     expect(JSON.parse(localStorage.getItem(storageKey))).toHaveLength(2)
 
     expect(view.controller.back()).toBe(true)
-    expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
-      false,
-    )
+    expect(
+      screen.getByRole('heading', {
+        name: language === 'fr' ? 'Mes parties' : 'My games',
+      }),
+    ).toBeTruthy()
     await flushAsync()
     expect(view.container.textContent).toContain(labels.unavailable)
 
@@ -135,9 +138,11 @@ it.each(Object.keys(presenceLabels))(
     )
     expect(view.controller.activate(savedButton)).toBe(true)
     await flushAsync()
-    expect(view.container.querySelector('.hosted-game-library').hidden).toBe(
-      false,
-    )
+    expect(
+      screen.getByRole('heading', {
+        name: language === 'fr' ? 'Mes parties' : 'My games',
+      }),
+    ).toBeTruthy()
 
     const legacyButton = view.container.querySelector(
       `[data-saved-id="${secondMatchId}"]`,
@@ -201,7 +206,7 @@ it('keeps the active game’s alert state when a previous game responds late', a
   previousStatus.resolve(jsonResponse({ matchId, alertsEnabled: true }))
   await flushAsync()
   expect(alerts.getAttribute('aria-checked')).toBe('false')
-  expect(view.container.querySelector('.hosted-game-library').hidden).toBe(true)
+  expect(screen.queryByRole('heading', { name: 'My games' })).toBeNull()
   expect(view.container.textContent).toContain('Second game')
   view.controller.dispose()
 })

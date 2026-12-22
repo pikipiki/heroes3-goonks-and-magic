@@ -251,6 +251,7 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
       }),
     )
   })
+  view.controller.back()
   view.controller.activate(buttonByText(view.container, 'Join with a code'))
   const input = view.container.querySelector('[data-hosted-seat-code]')
   input.value = shortCode

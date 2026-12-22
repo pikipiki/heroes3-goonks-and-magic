@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -99,8 +100,8 @@ it('keeps the saved list open when another tab removes the selected seat', async
     fetchMatch.mockClear()
     expect(controller.activate(staleSeat)).toBe(true)
     await flushAsync()
-    expect(container.querySelector('.hosted-game-library').hidden).toBe(false)
-    expect(container.querySelector('#hosted-saved-panel').hidden).toBe(true)
+    expect(screen.getByRole('heading', { name: 'My games' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Resume match' })).toBeNull()
     expect(fetchMatch).not.toHaveBeenCalled()
     expect(onJoining).not.toHaveBeenCalled()
   } finally {
@@ -126,12 +127,12 @@ it('ignores a queued resume action after the saved seat expires', async () => {
   const { container, controller, onJoining } = mounted
   await flushAsync()
   const resume = buttonByText(container, 'Resume match')
-  expect(resume.closest('[hidden]')).toBeNull()
+  expect(resume.isConnected).toBe(true)
   expect(resume.disabled).toBe(false)
 
   presence.resolve(jsonResponse({}, 401))
   await flushAsync()
-  expect(resume.closest('[hidden]')).not.toBeNull()
+  expect(resume.isConnected).toBe(false)
   expect(container.textContent).toContain('No games saved on this device.')
   fetchMatch.mockClear()
 

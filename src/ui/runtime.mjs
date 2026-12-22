@@ -47,12 +47,13 @@ import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
-const roots=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup;
+import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
+const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
 // A later menu snapshot must never adopt it and pull it back during cleanup.
 function remember(root){snapshots.set(root,[root,...root.querySelectorAll('*')].map(parent=>({parent,children:[...parent.childNodes].filter(child=>{const owner=owners.get(child);if(owner&&owner!==root)return false;owners.set(child,root);return true;})})));}
 function restore(root){for(const {parent,children}of snapshots.get(root))for(const child of children)parent.append(child);}
-function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!root.isConnected)disposeMaterialRoot(root);});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
+function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!isMaterialNodeAlive(root))disposeMaterialRoot(root);forgetDetachedPanels();});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
 const Themed=({children})=>h(StyledEngineProvider,{enableCssLayer:true},h(ThemeProvider,{theme:heroesTheme},children));
 function render(root,element){watch();let react=roots.get(root);if(!react){react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
 function propsFor(node){const props={};for(const attr of node.attributes){if(attr.name==='style'){const style={};for(const key of node.style)style[key.startsWith('--')?key:key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=node.style.getPropertyValue(key);props.style=style;}else{const key=({class:'className',for:'htmlFor',tabindex:'tabIndex',readonly:'readOnly',maxlength:'maxLength',colspan:'colSpan',rowspan:'rowSpan',autofocus:'autoFocus'})[attr.name]||attr.name;if(['disabled','hidden','multiple','required','checked','selected','open'].includes(key))props[key]=true;else props[key]=attr.value;}}
@@ -193,7 +194,7 @@ export function renderMarkup(root,markup,{stable=false}={}){if(root.tagName==='T
  if(!stable)disposeMaterialRoot(root);const template=document.createElement('template');template.innerHTML=markup;render(root,root.matches('.game-menu-body[data-view=settings]')?h(Stack,{spacing:2,useFlexGap:true,className:'ui-form-stack'},...[...template.content.childNodes].map(element)):h(React.Fragment,null,...[...template.content.childNodes].map(element)));}
 export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,option.label)):option.label))));}
 export function disposeMaterialRoot(host,restoreDom=true){const root=roots.get(host);if(root){for(const child of [...roots.keys()])if(child!==host&&host.contains(child))disposeMaterialRoot(child);if(restoreDom)restore(host);root.unmount();roots.delete(host);snapshots.delete(host);}}
-export {heroesTheme};
+export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive};
 
 export function createMaterialMenu(host,{anchor,container,role,label,className,onClose,placement}){
  let list=null,open=false;const ref=node=>{if(node)list=node;};
@@ -295,7 +296,6 @@ function requestMaterialPrompt({title,message,confirmLabel,cancelLabel,closeLabe
 export function requestMaterialConfirmation(options){return requestMaterialPrompt(options,true);}
 export function requestMaterialNotice(options){return requestMaterialPrompt(options,false);}
 
-const isolated=new Map();let isolatedObserver;
 export function createMaterialElement(tag='div'){
  watch();
  const host=document.createDocumentFragment(),listeners=[],listen=host.addEventListener.bind(host);
@@ -313,7 +313,7 @@ export function createMaterialElement(tag='div'){
   flushSync(()=>react.render(h(Themed,null,h(Button,props))));
  }});}
  isolated.set(node,{host,react,connected:false});
- if(!isolatedObserver){isolatedObserver=new MutationObserver(()=>{for(const [node,record]of isolated){if(node.isConnected)record.connected=true;else if(record.connected){record.host.append(node);record.react.unmount();isolated.delete(node);}}});isolatedObserver.observe(document.body,{childList:true,subtree:true});}
+ if(!isolatedObserver){isolatedObserver=new MutationObserver(()=>{for(const [node,record]of isolated){if(node.isConnected)record.connected=true;else if(record.connected&&!isMaterialNodeAlive(node)){record.host.append(node);record.react.unmount();isolated.delete(node);}}});isolatedObserver.observe(document.body,{childList:true,subtree:true});}
  return node;
 }
 

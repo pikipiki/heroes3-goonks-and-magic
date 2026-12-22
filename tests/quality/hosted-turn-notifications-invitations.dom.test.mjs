@@ -1,12 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
-  buttonByText,
   flushAsync,
   installDomStubs,
   jsonResponse,
   matchId,
-  mountHosted,
+  mountJoinWithAlerts,
   shortCode,
 } from './hosted-turn-notifications-fixtures.mjs'
 
@@ -94,10 +93,9 @@ it.each(Object.entries(wording))(
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    const view = mountHosted({ language })
-    view.controller.activate(buttonByText(view.container, messages.join))
+    const view = await mountJoinWithAlerts({ language })
     const input = view.container.querySelector('[data-hosted-seat-code]')
-    const alerts = buttonByText(view.container, messages.alerts)
+    const { alerts } = view
     const enterCode = (code) => {
       input.value = code
       input.dispatchEvent(new Event('input'))
@@ -111,7 +109,7 @@ it.each(Object.entries(wording))(
     view.controller.activate(
       view.container.querySelector('[data-code-kind="personal"]'),
     )
-    view.controller.activate(alerts)
+    enterCode('12')
     expect(view.container.textContent).toContain(messages.personal)
     expect(fetchMock).not.toHaveBeenCalled()
 
@@ -163,10 +161,9 @@ it('retains the invitation claim identity when the same code is retried', async 
     }),
   )
 
-  const view = mountHosted({ language: 'en' })
-  view.controller.activate(buttonByText(view.container, wording.en.join))
+  const view = await mountJoinWithAlerts({ language: 'en' })
   const input = view.container.querySelector('[data-hosted-seat-code]')
-  const alerts = buttonByText(view.container, wording.en.alerts)
+  const { alerts } = view
   input.value = 'ABCD'
   input.dispatchEvent(new Event('input'))
   view.controller.activate(alerts)

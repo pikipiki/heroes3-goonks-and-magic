@@ -107,6 +107,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/ui/detached-panels.mjs": {
+    "control": "vitest",
+    "evidence": "src/ui/runtime.mjs (import); tests/quality/src-ui-runtime-detached-panels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/ui/game-components.mjs": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
@@ -862,6 +868,11 @@
   },
   "tests/quality/hosted-turn-notifications-join.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs": {
+    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
     "owner": "quality",
     "role": "active_test"
   },
@@ -2001,6 +2012,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/src-ui-runtime-detached-panels.dom.test.mjs": {
+    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/src-ui-runtime-detached-slider.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2200,6 +2216,11 @@
   },
   "tests/quality/ui-battle-losses.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/ui-detached-panels.dom.test.mjs": {
+    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
     "owner": "quality",
     "role": "active_test"
   },
