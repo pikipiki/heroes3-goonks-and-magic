@@ -18,3 +18,7 @@ Le run 51125601738 attribuait 72 minutes à `gameplay`. Près de 34 minutes sont
 - **Plafond** : 10 comparaisons à la fois. Avec les quatre autres jobs de la qualification et les six de Pages, le total atteint 20. Le déploiement part après ces six jobs.
 
 Les écarts d’une suite déclarée sont maintenant publiés même quand le job réussit.
+
+## Mesure native du comparateur
+
+`compare-screen-matrix.mjs` est mesuré hors Vitest : son contrat est de retour dans `tests/quality/native-fixtures/`, avec les parts en plus. [Run 51146264072](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51146264072) sur `3434521d` : 86 lignes, 97 instructions, 29 fonctions, 49 branches, tout à 100 %. La mesure est inscrite dans `native-measures.json`.

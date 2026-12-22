@@ -1,0 +1,111 @@
+name: Trial of the shared browser packages
+on:
+  push:
+    branches: [quality/agent-ci-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  packages:
+    name: Share the browser packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    outputs:
+      name: ${{ steps.find.outputs.name }}
+      run: ${{ steps.find.outputs.run || github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/browser-packages.sh find
+      - id: collect
+        if: steps.find.outputs.run == ''
+        continue-on-error: true
+        run: bash tests/quality/browser-packages.sh collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.collect.outcome == 'success'
+        with:
+          name: ${{ steps.find.outputs.name }}
+          path: ${{ runner.temp }}/browser-packages
+          compression-level: 0
+          retention-days: 8
+          if-no-files-found: error
+  install:
+    name: Install ${{ matrix.source }}
+    needs: packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [shared, direct]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - name: Restore the shared browser packages
+        if: matrix.source == 'shared'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - name: Install the browsers and list the installed packages
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npx --yes "playwright-core@$(jq -er '.dependencies["playwright-core"] // .devDependencies["playwright-core"]' "$GITHUB_WORKSPACE/package.json")" install --with-deps chromium webkit | tee install.log
+          echo "Downloaded packages: $(grep -c '^Get:.*amd64\|^Get:.* all ' install.log || true)"
+          grep -E '^(Need to get|Fetched)' install.log || true
+          dpkg-query -W | sort > packages.txt
+          sha256sum packages.txt
+          fc-list | sort | sha256sum
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: installed-${{ matrix.source }}
+          path: ${{ runner.temp }}/packages.txt
+  again:
+    name: Find the packages again
+    needs: packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh find | grep -Fx "run=$EXPECTED"
+  mirror:
+    name: Download from the main archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            tests/quality/browser-packages.sh
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          sed -i 's/download_packages 180/false/' tests/quality/browser-packages.sh
+          bash tests/quality/browser-packages.sh collect | tee "$RUNNER_TEMP/mirror.log"
+          grep -c '^Get:.* http://archive.ubuntu.com' "$RUNNER_TEMP/mirror.log"

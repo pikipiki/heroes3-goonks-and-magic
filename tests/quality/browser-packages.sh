@@ -3,9 +3,13 @@ set -euo pipefail
 archives=/var/cache/apt/archives
 packages_dir="$RUNNER_TEMP/browser-packages"
 
+playwright_version() {
+  jq -er '.dependencies["playwright-core"] // .devDependencies["playwright-core"]' package.json
+}
+
 artifact_name() {
   local version
-  version="$(jq -er '.dependencies["playwright-core"] // .devDependencies["playwright-core"]' package.json)"
+  version="$(playwright_version)"
   printf 'browser-packages-%s-%s-%s\n' "${ImageOS:-linux}" "$version" "$(date -u +%Gw%V)"
 }
 
@@ -22,10 +26,12 @@ download_packages() {
 }
 
 collect() {
-  local version command
-  version="$(jq -er '.dependencies["playwright-core"] // .devDependencies["playwright-core"]' package.json)"
-  command="$(cd "$RUNNER_TEMP" && npx --yes "playwright-core@$version" install-deps --dry-run chromium webkit)"
-  read -r -a packages <<< "$(sed -n 's/.*--no-install-recommends \([^"]*\).*/\1/p' <<< "$command")"
+  local version missing
+  version="$(playwright_version)"
+  sudo timeout --kill-after=10 120 apt-get update || true
+  missing="$(cd "$RUNNER_TEMP" && npx --yes "playwright-core@$version" install-deps --dry-run chromium webkit || true)"
+  mapfile -t packages < <(sed -n 's/^  \([a-z0-9][a-z0-9.+-]*\)$/\1/p' <<< "$missing")
+  echo "${#packages[@]} packages to download"
   test "${#packages[@]}" -gt 0
   if ! download_packages 180; then
     echo 'The default Ubuntu mirror is too slow: the main archive takes over.'
