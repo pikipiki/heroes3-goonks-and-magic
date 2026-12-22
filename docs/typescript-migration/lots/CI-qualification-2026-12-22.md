@@ -26,3 +26,43 @@ Les écarts d’une suite déclarée sont maintenant publiés même quand le job
 ## Essai des paquets partagés
 
 [Run 51150200641](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51150200641) : le miroir lent est apparu de lui-même. Après trois minutes, délai du premier réglage, 43 Mo sur 222 manquaient encore ; le miroir principal les a livrés en 12 secondes. L’installation partagée n’a rien retéléchargé (0 octet sur 222 Mo) et donne la même liste de paquets et les mêmes polices que l’installation directe, empreintes à l’appui.
+
+Le délai est depuis d’une minute, et le miroir de secours est écrit dans la liste de miroirs du runner, quelle que soit la région. [Run 51151448328](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51151448328), vert : 222 Mo reçus du miroir principal en 27 secondes, artefact du run précédent retrouvé et réutilisé.
+
+## Essai des parts et de la référence réutilisée
+
+[Run 51146266558](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51146266558), workflow temporaire retiré ensuite. Durées de l’étape de comparaison :
+
+| Comparaison | Référence recapturée | Référence réutilisée, tout recapturé | Référence réutilisée, 18 écrans sur 59 touchés par un CSS |
+| --- | --- | --- | --- |
+| `gameplay` entière, avant (run 51105759812) | 49,4 min | | |
+| `gameplay:1/4` | 13,6 min | 5,6 min | 2,1 min |
+| `gameplay:2/4`, `3/4`, `4/4` | 11,4, 11,2 et 12,0 min | | |
+| `tavern` | 5,6 min | 2,2 min | 1,9 min |
+
+- Union : les quatre parts comparent 466 images chacune, 1 864 au total, sans trou ni doublon. Le job de contrôle est vert.
+- Outil modifié : un changement de `pnpm-lock.yaml` fait recapturer la référence.
+- Contre-épreuve : un fond de `.tavern-hero` changé dans le CSS fait échouer les deux comparaisons (sortie 1), avec la référence réutilisée et la sélection des écrans active : 6 images sur 466 et 32 sur 96, toutes de la taverne. Au premier passage, `commander-tree` différait aussi dans Chromium sur deux téléphones, avec « Capture instable » ; l’écart a disparu à la relance et dans l’essai CSS qui recapture les mêmes écrans. Cause non établie : le bouton « Retour » y paraît survolé.
+- Le miroir lent a touché deux jobs de cet essai, lancé avant la correction des paquets : plus de 24 minutes pour une part, arrêtée puis relancée, et 12 minutes pour un autre job.
+
+## Gain estimé de chaque mesure
+
+Simulation de la file à partir des durées du run 51105759812, avec 2,2 minutes de préparation par job et sans miroir lent. Le nouveau workflow complet n’a pas encore tourné.
+
+| Réglage | Durée des comparaisons |
+| --- | --- |
+| Avant : 27 jobs, 8 à la fois | 51,6 min |
+| Plafond à 10 seul | 51,6 min (`gameplay` fixe la durée) |
+| Ordre du plus long au plus court seul | 51,6 min |
+| Découpage seul, 8 à la fois | 37,0 min |
+| Découpage et plafond à 10 | 31,2 min |
+| Avec le regroupement en 20 jobs | 25,8 min |
+| Avec en plus la référence réutilisée, tout recapturé | environ 13 à 15 min |
+
+Le plafond à 9 donnerait 35,1 minutes : 20 jobs tiennent en deux tours de 10. Les paquets partagés évitent les blocages de 12 à 50 minutes relevés plus haut.
+
+## Limites
+
+- La référence n’est pas réutilisable tant que le lot en cours change Playwright. Le gain correspondant commence après sa publication.
+- `pages.yml` garde la même installation des navigateurs et le même risque de miroir lent.
+- Plusieurs lots qualifiés en même temps dépassent toujours les 20 machines, quel que soit ce plafond.
