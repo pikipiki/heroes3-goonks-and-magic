@@ -18,8 +18,12 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  const units=[{stackId:1,x:102,y:196,name:'Ally',enemy:false,count:20},{stackId:3,x:718,y:196,name:'Enemy',enemy:true,count:20,canShootAt:true}];
  dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'battle',round:1,activeStack:1,manualControl:true,canAct:!spell,spellTargeting:spell,selectedSpell:'Magic Arrow',battleUnits:units,battleCells:units.map((u,i)=>({hex:i+1,x:u.x,y:u.y,reachable:false,actionLabel:i===1?'Shoot':'',spellTarget:i===1})),activeUnit:{controlled:true}}}));
  },spell);
- if(!await page.locator('.target-picker-list').count())await page.locator('[data-ui=targets]').first().click();
- await page.locator('.target-picker-list [data-battle-target="718,196"]').click();
+ const confirmTarget=page.getByRole('navigation').getByRole('button',{name:spell?/^Cast · 2\. / :/^Attack · 1\. /});
+ if(!await confirmTarget.count()){
+ await page.getByRole('navigation').getByRole('button',{name:/^(More actions|Autres actions)$/}).tap();
+ await page.getByRole('menuitem',{name:/^(Targets|Cibles)$/}).tap();
+ }
+ await confirmTarget.tap();
 
  assert.deepEqual(await page.evaluate(()=>calls.filter(c=>c[0]===14).map(c=>c.slice(0,3))),[[14,spell?3:4,2]]);
  }
@@ -58,7 +62,7 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  assert.equal(await page.locator('[data-ui=move]').count(),1,'Map has its Move button');
  await page.locator('#game-menu-toggle').click();
  await page.locator('[data-menu=settings]').click();
- await page.locator('[data-map-two-clicks]').check();
+ await page.getByRole('checkbox',{name:'One-click movement'}).uncheck();
  assert.equal(await page.evaluate(()=>localStorage.getItem('heroes-goonk.map-two-clicks')),'true');
  await page.locator('[data-menu=close]').click();
  await page.evaluate(()=>{calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{...goonkMobileState,hasPath:false}}));});
@@ -79,9 +83,10 @@ for(const [name,engine] of Object.entries({chromium,webkit})){
  calls=[];dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'spellbook',heroId:1,spellbook:{inCombat:true,mana:30,school:-1,page:0,pages:1,spells:[{id:15,name:'Magic Arrow',cost:5,level:1,enabled:true,target:'enemy'}]}}}));
  });
  await page.locator('[data-spell="15"]').click();
+ await page.getByRole('button',{name:/^(Choose target|Choisir une cible|Choisir la cible)/}).click();
  assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===49&&c[1]===15).length),1);
  await page.reload();await page.locator('#game-menu-toggle').click();await page.locator('[data-menu=settings]').click();
- assert(await page.locator('[data-map-two-clicks]').isChecked(),'Map click option survives a reload');
+ assert(!await page.getByRole('checkbox',{name:'One-click movement'}).isChecked(),'Map click option survives a reload');
  assert.deepEqual(errors,[]);console.log(name+': two-click battle movement and single-click map/attack/spell passed');
  }finally{await browser.close();}
 }

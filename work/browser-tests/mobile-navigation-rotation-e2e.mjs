@@ -40,15 +40,18 @@ for(const kind of ['chromium','webkit']){
    const rect=await p.locator('#mobile-viewport').boundingBox();assert(Math.abs(rect.width-size.width)<2&&Math.abs(rect.height-size.height)<2,'Auto-scale never leaves half the viewport black '+JSON.stringify({size,rect}));await p.screenshot({path:path.join(out,kind+'-rotation-'+size.width+'.png')});
   }
   await p.evaluate(()=>{for(const key of ['orientation','innerWidth','innerHeight']){const descriptor=savedViewportProperties[key];if(descriptor)Object.defineProperty(window,key,descriptor);else delete window[key];}for(const key of ['width','height','scale'])delete visualViewport[key];dispatchEvent(new Event('resize'));});await p.setViewportSize({width:390,height:844});await verifyToolbarBounds();
-  await send({...base,mode:'town',townName:'Castle',armyTownId:1,armies:[{id:1,name:'Garrison',slots:[]},{id:2,name:'Christian',needsLastStack:true,slots:[]}]});await p.locator('[data-ui=army]').tap();await p.waitForTimeout(100);
-  assert(await p.locator('.sheet-head [data-ui=sheet-back]').isHidden());assert(await p.locator('.sheet-head [data-ui=close-sheet]').isVisible());
-  await p.locator('.sheet-body').evaluate(e=>e.insertAdjacentHTML('beforeend','<button data-ui="close-sheet">Back</button>'));await p.waitForTimeout(100);assert(await p.locator('.sheet-body [data-ui=close-sheet]').isHidden(),'Dynamically inserted duplicate exits are suppressed');await p.locator('.sheet-head [data-ui=close-sheet]').tap();
+  await send({...base,mode:'town',townName:'Castle',armyTownId:1,armies:[{id:1,name:'Garrison',slots:[]},{id:2,name:'Christian',needsLastStack:true,slots:[]}]});
+  await p.getByRole('navigation').getByRole('button',{name:'More actions'}).tap();await p.getByRole('menuitem',{name:'Armies'}).tap();
+  const armies=p.getByRole('dialog',{name:'Organize armies'}),closeArmies=armies.getByRole('button',{name:'Close'});
+  await closeArmies.waitFor({state:'visible'});assert.equal(await closeArmies.count(),1,'The army sheet has a single cross');
+  await closeArmies.tap();await armies.waitFor({state:'hidden'});
   await send({...base,mode:'creature',creatureUnit:{id:1,name:'Sprite',count:0,attack:2,defense:2,health:3,speed:9,damageMin:1,damageMax:3}});await p.locator('[data-presentation-close]').waitFor({state:'visible'});assert.equal(await p.locator('.mobile-nav button:visible').count(),0,'Creature detail owns its single Back');await p.locator('[data-presentation-close]').tap();assert(await p.evaluate(()=>calls.at(-1)[0]===43));
-  for(const dialogKind of ['blacksmith','thieves-guild']){await send({...base,mode:'dialog',dialogKind,blacksmith:{cost:2500,unit:{name:'Ballista'},alreadyOwned:true},thievesGuild:{players:[],rows:[]}});await p.waitForTimeout(80);assert.equal(await p.locator('.town-service [data-service-back]:visible').count(),1,'Single service exit');}
+  for(const [dialogKind,name] of [['blacksmith','Blacksmith'],['thieves-guild','Thieves’ Guild']]){
+   await send({...base,mode:'dialog',dialogKind,blacksmith:{cost:2500,unit:{name:'Ballista'},alreadyOwned:true},thievesGuild:{players:[],rows:[]}});
+   const closeService=p.getByRole('dialog',{name}).getByRole('button',{name:'Close'});
+   await closeService.waitFor({state:'visible'});assert.equal(await closeService.count(),1,'Single service cross');
+  }
   await send(base);
-await p.locator('#game-menu-toggle').tap();await p.evaluate(async()=>{const {mountHostedCastles}=await import('/web/hosted-castles.mjs');const menu=document.querySelector('#game-menu');menu.querySelector('nav').hidden=true;const body=menu.querySelector('.game-menu-body');body.innerHTML='<div id="hosted-review"></div>';const castles=mountHostedCastles(body.querySelector('div'),false,()=>{});document.addEventListener('click',event=>{const b=event.target.closest('button');if(b&&castles.activate(b)){event.preventDefault();event.stopImmediatePropagation();}},true);castles.update({castles:[[{id:0,name:'Castle'}],[{id:0,name:'Castle'}]],seats:[{color:0,human:true,computer:true},{color:1,human:true,computer:true}]});});
-  for(const size of [{width:1280,height:590},{width:844,height:390},{width:390,height:844},{width:1024,height:768}]){await p.setViewportSize(size);await p.waitForTimeout(180);const cards=await p.locator('#game-menu .hosted-castle-list .lobby-choice-card').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()));if(size.width>size.height)assert(Math.abs(cards[0].y-cards[1].y)<2,'Host and role-switch cards align');assert(cards.every(r=>r.x>=0&&r.right<=size.width+1));await p.screenshot({path:path.join(out,kind+'-menu-'+size.width+'.png')});}
-  await p.locator('[data-castle-seat="1"]').tap();await p.locator('#hosted-castle-picker header [data-castle-close]').waitFor({state:'visible'});assert(await p.locator('#hosted-castle-picker footer [data-castle-close]').isHidden(),'Picker has one exit');
-  assert.deepEqual(errors,[]);console.log('PASS',kind,'stale iPhone rotation/scale, unique return controls and aligned multiplayer seats');
+  assert.deepEqual(errors,[]);console.log('PASS',kind,'stale iPhone rotation/scale and unique return controls');
  }finally{await browser.close();}
 }

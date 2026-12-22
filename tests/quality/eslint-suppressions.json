@@ -6103,7 +6103,7 @@
       "count": 21
     },
     "playwright/no-raw-locators": {
-      "count": 21
+      "count": 17
     },
     "playwright/no-wait-for-selector": {
       "count": 1
@@ -8723,16 +8723,16 @@
   },
   "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 9
-    },
-    "id-length": {
       "count": 20
     },
+    "goonk/no-fixed-test-wait": {
+      "count": 5
+    },
+    "id-length": {
+      "count": 15
+    },
     "playwright/no-raw-locators": {
-      "count": 22
+      "count": 10
     }
   },
   "work/browser-tests/mobile-refinement-native-e2e.mjs": {
@@ -9603,7 +9603,7 @@
       "count": 24
     },
     "playwright/no-raw-locators": {
-      "count": 15
+      "count": 10
     },
     "playwright/no-wait-for-selector": {
       "count": 1

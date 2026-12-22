@@ -61,7 +61,11 @@ for(const kind of (process.env.BATTLE_BROWSERS||'chromium,webkit').split(',')){
   await openMore(page);assert(await page.locator('.MuiMenu-root [data-ui=wait]').isVisible());await command(page,'[data-ui=wait]',12);
   await send(page,{canWait:false});await openMore(page);assert(await page.locator('[data-ui=wait]').isDisabled());await page.keyboard.press('Escape');assert(await page.locator('.mobile-nav>button[aria-haspopup=menu]').evaluate(e=>e===document.activeElement));for(let i=0;i<3;i++)await send(page,{});assert.equal(await page.locator('.mobile-nav>button[aria-haspopup=menu]').count(),1,'Repeated native snapshots preserve the More trigger');
   await command(page,'.mobile-nav>[data-ui=defend]',13);
-  await openMore(page);await page.locator('[data-ui=targets]').tap();assert(await page.locator('.target-picker-head').isVisible());const targetList=await box(page,'.target-picker-list');assert(targetList.height>=71,'Targets retain their scrolling area '+JSON.stringify(targetList));await page.locator('.target-picker-list [data-battle-target]').first().tap();assert(!(await page.locator('.target-picker-head').count()));
+  await openMore(page);await page.getByRole('menuitem',{name:/^(Targets|Cibles)$/}).tap();
+  const enemies=page.getByRole('button',{name:/^(Enemies|Adversaires)$/});await enemies.waitFor({state:'visible'});
+  const confirmTarget=page.getByRole('navigation').getByRole('group').getByRole('button').first(),confirmBox=await confirmTarget.boundingBox();
+  assert(confirmBox.height>=47.9&&confirmBox.x>=0&&confirmBox.x+confirmBox.width<=width+1,'The target confirmation keeps its touch area '+JSON.stringify(confirmBox));
+  await confirmTarget.tap();await enemies.waitFor({state:'detached'});
   await openMore(page,true);await command(page,'[data-ui=battle-retreat]',38);
   await command(page,'[data-ui=battle-auto]',44);assert.equal(await page.locator('[data-ui=battle-auto]').getAttribute('aria-busy'),'true');assert(await page.locator('[data-ui=battle-auto]').isDisabled());
   await send(page,{autoCombat:true});assert.equal(await page.locator('[data-ui=battle-auto]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-ui=battle-auto]').getAttribute('aria-busy'),'false');await command(page,'[data-ui=battle-auto]',44);await send(page,{autoCombat:false});
