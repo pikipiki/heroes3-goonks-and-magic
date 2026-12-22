@@ -1,25 +1,39 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { loadRuns, readVisualRecord, sourceChecks } from './g2-evidence.mjs'
 
 const registryPath = 'docs/typescript-migration/g2-proofs.json'
 const cataloguePath = 'docs/ui-audit/component-needs.json'
 const revisionPattern = /^[a-f0-9]{40}$/u
-const downloadReference =
-  'folder=$(mktemp -d) && gh run download "$1" --name replay-reference --dir "$folder" && cat "$folder/reference.json" && rm -r "$folder"'
 const conclusive = new Set(['success', 'failure', 'timed_out'])
 
 const label = ({ entry, variant }) => `${entry} / ${variant}`
+
+const toolingPattern = /^(?:tests|work\/browser-tests)\//u
+
+function withContent(control) {
+  return {
+    ...control,
+    content: control.sources.filter((path) => !toolingPattern.test(path)),
+  }
+}
 
 export function resolveControl(registry, proof) {
   if (proof.pages) {
     const control = registry.pages[proof.pages]
     if (!control) throw new Error(`Unknown Pages control: ${proof.pages}`)
-    return { ...control, name: `${control.job} / ${control.step}` }
+    const { job, step, suite, comparator } = control
+    const tools = comparator ? registry.comparators[comparator] : []
+    return withContent({
+      ...control,
+      name: `${job} / ${step}${suite ? ` [${suite}]` : ''}`,
+      sources: [...(control.sources ?? []), ...tools],
+    })
   }
   const witness = registry.witnesses.find(({ name }) => name === proof.replay)
   if (!witness) throw new Error(`Unknown witness: ${proof.replay}`)
-  return {
+  return withContent({
     replayed: true,
     name: `Replay ${witness.name}`,
     job: `Replay ${witness.name}`,
@@ -27,7 +41,7 @@ export function resolveControl(registry, proof) {
       `work/browser-tests/${witness.script}.mjs`,
       ...(witness.sources ?? []),
     ],
-  }
+  })
 }
 
 function conclusionIn(run, { job, step }) {
@@ -47,37 +61,99 @@ export function replayRefusal({ sha, evidence }, revision) {
   return undefined
 }
 
-export function observeControl(control, runs, { isFresh, revision }) {
+function findReview(reviews, suite, revision) {
+  return reviews.find(
+    (review) =>
+      review.suite === suite &&
+      review.revision === revision &&
+      review.images?.length > 0 &&
+      ['accepted', 'rejected'].includes(review.decision),
+  )
+}
+
+function judgeDeclaredChange(control, run, runs, { reviews, readRecord }) {
+  const review = findReview(reviews, control.suite, run.sha)
+  const declares = (other) =>
+    readRecord(other, control.job)?.declared.includes(control.suite)
+  if (declares(run)) {
+    if (!review)
+      return { status: 'review', conclusion: 'declared visual change' }
+    return review.decision === 'accepted'
+      ? { status: 'proven', reviewed: true }
+      : { status: 'missing', conclusion: 'rejected by review' }
+  }
+  const unread = runs.find(
+    (other) =>
+      other.id < run.id &&
+      other.conclusion === 'success' &&
+      conclusionIn(other, control) === 'success' &&
+      declares(other) &&
+      !findReview(reviews, control.suite, other.sha),
+  )
+  return unread
+    ? {
+        status: 'review',
+        run: unread.id,
+        sha: unread.sha,
+        conclusion: 'earlier declared visual change',
+      }
+    : { status: 'proven' }
+}
+
+function pagesRefusal(record, run) {
+  if (!record) return 'refused, no recorded reference'
+  if (record.reference === run.sha) return 'refused, compared with itself'
+  return undefined
+}
+
+function judgeSuccess(control, run, runs, context) {
+  if (!control.replayed && !control.suite) return { status: 'proven' }
+  const record = control.replayed
+    ? run.evidence
+    : context.readRecord(run, control.job)
+  const refusal = control.replayed
+    ? replayRefusal(run, context.revision)
+    : pagesRefusal(record, run)
+  if (refusal) return { refused: refusal }
+  return {
+    ...(control.replayed
+      ? { status: 'proven' }
+      : judgeDeclaredChange(control, run, runs, context)),
+    reference: record.reference,
+    content: context.compareContent(record.reference, run.sha, control.content),
+  }
+}
+
+export function observeControl(control, runs, context) {
   let stale
   let refused
   for (const run of runs) {
     const conclusion = conclusionIn(run, control)
     if (!conclusive.has(conclusion)) continue
-    if (control.replayed && conclusion === 'success') {
-      const refusal = replayRefusal(run, revision)
-      if (refusal) {
-        refused ??= { run: run.id, sha: run.sha, conclusion: refusal }
-        continue
-      }
+    const position = { run: run.id, sha: run.sha, conclusion }
+    if (!context.isFresh(run.sha, control.sources)) {
+      if (conclusion === 'success') stale ??= position
+      continue
     }
-    if (isFresh(run.sha, control.sources ?? [])) {
-      const status = conclusion === 'success' ? 'proven' : 'missing'
-      return { status, run: run.id, sha: run.sha, conclusion }
-    }
-    if (conclusion === 'success') stale ??= run
+    if (conclusion !== 'success') return { status: 'missing', ...position }
+    const verdict = judgeSuccess(control, run, runs, context)
+    if (!verdict.refused) return { ...position, ...verdict }
+    refused ??= { ...position, conclusion: verdict.refused }
   }
   return stale
-    ? { status: 'stale', run: stale.id, sha: stale.sha }
+    ? { status: 'stale', run: stale.run, sha: stale.sha }
     : { status: 'missing', ...refused }
 }
 
-export function coverVariants({
-  catalogue,
-  registry,
-  runs,
-  isFresh,
-  revision,
-}) {
+function combineStatuses(statuses) {
+  if (!statuses.length) return 'missing'
+  return ['missing', 'stale', 'review', 'proven'].find((status) =>
+    statuses.includes(status),
+  )
+}
+
+export function coverVariants({ catalogue, registry, runs, ...checks }) {
+  const context = { ...checks, reviews: registry.reviews }
   const declared = new Map(
     registry.variants.map((variant) => [label(variant), variant.proofs]),
   )
@@ -85,21 +161,12 @@ export function coverVariants({
   const observe = (proof) => {
     const control = resolveControl(registry, proof)
     if (!observed.has(control.name))
-      observed.set(
-        control.name,
-        observeControl(control, runs, { isFresh, revision }),
-      )
+      observed.set(control.name, observeControl(control, runs, context))
     return { control: control.name, ...observed.get(control.name) }
   }
   const variants = catalogue.map((entry) => {
     const proofs = (declared.get(label(entry)) ?? []).map(observe)
-    const statuses = proofs.map(({ status }) => status)
-    const status =
-      !statuses.length || statuses.includes('missing')
-        ? 'missing'
-        : statuses.includes('stale')
-          ? 'stale'
-          : 'proven'
+    const status = combineStatuses(proofs.map((proof) => proof.status))
     return { ...entry, status, proofs }
   })
   const known = new Set(catalogue.map(label))
@@ -108,6 +175,7 @@ export function coverVariants({
     variants.filter((variant) => variant.status === status).length
   const counts = {
     proven: count('proven'),
+    review: count('review'),
     stale: count('stale'),
     missing: count('missing'),
   }
@@ -137,88 +205,41 @@ function parseOptions(args) {
   return options
 }
 
-function loadEvidence(execute, number, jobs) {
-  if (!jobs.some(({ name }) => /(?:^| )Replay /u.test(name))) return undefined
-  try {
-    return JSON.parse(
-      execute('sh', [
-        '-c',
-        downloadReference,
-        'reference',
-        String(number),
-      ]).toString(),
-    )
-  } catch {
-    return undefined
-  }
+function describeProof({ control, run, sha, conclusion }) {
+  return run
+    ? `${control} (${conclusion ?? 'older sources'}, run ${run}, ${sha.slice(0, 8)})`
+    : `${control} (no run)`
 }
 
-function loadRuns(execute, explicit) {
-  const api = (path) =>
-    JSON.parse(
-      execute('gh', ['api', `repos/{owner}/{repo}/actions/${path}`]).toString(),
+function describeUnchanged({ status, proofs }, name) {
+  if (status !== 'proven') return []
+  return proofs
+    .filter(({ content }) => content && content !== 'different')
+    .map(
+      ({ control, content, reference, sha }) =>
+        `proven on ${content} content: ${name}: ${control} (${reference.slice(0, 8)} and ${sha.slice(0, 8)})`,
     )
-  const recent = ['pages.yml', 'g2-replay.yml'].flatMap(
-    (workflow) =>
-      api(`workflows/${workflow}/runs?status=completed&per_page=10`)
-        .workflow_runs,
-  )
-  const chosen = explicit.map((number) => api(`runs/${number}`))
-  const unique = new Map([...recent, ...chosen].map((run) => [run.id, run]))
-  return [...unique.values()]
-    .sort((left, right) => right.id - left.id)
-    .map(({ id: number, head_sha: sha }) => {
-      const { jobs } = api(`runs/${number}/jobs?per_page=100`)
-      const evidence = loadEvidence(execute, number, jobs)
-      return { id: number, sha, jobs, evidence }
-    })
-}
-
-function freshnessCheck(execute, revision, common) {
-  const cache = new Map()
-  const succeeds = (args) => {
-    try {
-      execute('git', args)
-      return true
-    } catch {
-      return false
-    }
-  }
-  return (sha, extra) => {
-    const paths = [...common, ...extra]
-    const key = [sha, ...paths].join('\0')
-    if (!cache.has(key)) {
-      const available =
-        succeeds(['cat-file', '-e', `${sha}^{commit}`]) ||
-        succeeds(['fetch', '--no-tags', '--depth=1', 'origin', sha])
-      cache.set(
-        key,
-        available &&
-          succeeds(['diff', '--quiet', sha, revision, '--', ...paths]),
-      )
-    }
-    return cache.get(key)
-  }
 }
 
 function describe(result, revision) {
-  const { proven, stale, missing } = result.counts
+  const { proven, review, stale, missing } = result.counts
+  const unchanged = result.variants.map((variant) =>
+    describeUnchanged(variant, label(variant)),
+  )
   const lines = [
-    `G2 at ${revision}: ${proven} proven, ${stale} stale, ${missing} without proof`,
+    `G2 at ${revision}: ${proven} proven, ${review} to review, ${stale} stale, ${missing} without proof`,
+    `${unchanged.filter(({ length }) => length).length} proven variants compare identical or unknown game content: they show a stable capture, not an unchanged screen after a change`,
   ]
   for (const variant of result.variants) {
     if (variant.status === 'proven') continue
     const reasons = variant.proofs
       .filter(({ status }) => status !== 'proven')
-      .map(({ control, run, sha, conclusion }) =>
-        run
-          ? `${control} (${conclusion ?? 'older sources'}, run ${run}, ${sha.slice(0, 8)})`
-          : `${control} (no run)`,
-      )
+      .map(describeProof)
     lines.push(
       `${variant.status}: ${label(variant)}: ${reasons.join('; ') || 'no declared control'}`,
     )
   }
+  lines.push(...unchanged.flat())
   for (const name of result.unknown) lines.push(`not in catalogue: ${name}`)
   return lines.join('\n')
 }
@@ -237,7 +258,8 @@ export function runCoverage(args, execute, readJson) {
     catalogue,
     registry,
     runs: loadRuns(execute, options.runs),
-    isFresh: freshnessCheck(execute, revision, registry.sources),
+    ...sourceChecks(execute, revision, registry.sources),
+    readRecord: readVisualRecord(execute),
     revision,
   })
   return {

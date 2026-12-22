@@ -66,5 +66,6 @@
   "tests/quality/compare-temporary-boot.mjs",
   "tests/quality/visual/runner.mjs",
   "tests/quality/lint.mjs",
-  "tests/quality/g2-coverage.mjs"
+  "tests/quality/g2-coverage.mjs",
+  "tests/quality/g2-evidence.mjs"
 ]
