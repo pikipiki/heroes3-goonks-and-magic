@@ -259,6 +259,7 @@ export const coveredModules = [
   'work/browser-tests/battle-performance-budget.mjs',
   'work/browser-tests/build-goonk.mjs',
   'work/browser-tests/server.mjs',
+  'work/browser-tests/delivered-tap.mjs',
   'work/browser-tests/screen-capture-process.mjs',
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
