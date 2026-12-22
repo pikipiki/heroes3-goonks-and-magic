@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "d6ab4fe849d187f6f42a58587f16fc7b8872c6f9",
+  "sourceCommit": "d07e04ea0ab1ec3918e91fa0be178e7dd38d0390",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2207,
-    "comments": 1460,
-    "commentLines": 1675,
-    "fullCommentOnlyLines": 1649,
+    "files": 2211,
+    "comments": 1457,
+    "commentLines": 1672,
+    "fullCommentOnlyLines": 1646,
     "mixedLines": 26,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1649
+    "narrativeCandidateLines": 1646
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 21,
+      "files": 25,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
@@ -48,9 +48,9 @@
     },
     "web": {
       "files": 177,
-      "comments": 389,
-      "fullCommentOnlyLines": 394,
-      "narrativeCandidateLines": 394
+      "comments": 386,
+      "fullCommentOnlyLines": 391,
+      "narrativeCandidateLines": 391
     },
     "work/browser-tests": {
       "files": 848,
@@ -1371,9 +1371,6 @@
     "web/castle-hd-portraits-data.mjs": {
       "6dc6865c3dedbf2417d85194a2ddb0d52af062d14185a2cd8f999e0f1745ed96": 1
     },
-    "web/cheat-codes.mjs": {
-      "8e38c7b351bc0ae7d7d761947bedde2e41cf1079f55670922f40ba40b249483a": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1672,10 +1669,6 @@
     "web/scenario-preview.mjs": {
       "73d7fdfa4295a30094aefab7f43b16f73d014ab7fdf8bb444d091459054c1703": 1,
       "7f0eb6cdfd0f77dc255462b6b111ac34703707ee6c5d6d458b67756843dc4b9a": 1
-    },
-    "web/scenario-title.mjs": {
-      "b5485338f8246977afb865d7a0b2474957566b7e8f1090ecdf48c2eaa5867c51": 1,
-      "4758119fe35a020a7d67e5c93f0edded2df78ba00c244f5a9184a1b1131f77b6": 1
     },
     "web/session-recovery.mjs": {
       "62def2ec95067daf9adaee39f78525210ede8d9b07a4578783367897bbe85a8b": 1,

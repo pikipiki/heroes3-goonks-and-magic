@@ -184,3 +184,5 @@ L’essai du module `native-dialog` est réuni avec le lot WebKit et écrans cor
 
 
 `game-text`, `runtime-manifest` et `menu-launch` sont émis depuis `src/browser/`. `evidence/ts-b/compare.mjs` compare l’ancien et le nouveau module.
+
+`cheat-codes`, `high-score-presentation`, `scenario-title` et `scenario-details` suivent, à résultats égaux.

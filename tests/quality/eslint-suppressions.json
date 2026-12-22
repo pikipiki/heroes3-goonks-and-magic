@@ -4618,11 +4618,6 @@
       "count": 2
     }
   },
-  "web/high-score-presentation.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "web/hosted-castles.mjs": {
     "id-length": {
       "count": 3
@@ -4869,11 +4864,6 @@
       "count": 2
     },
     "no-restricted-syntax": {
-      "count": 2
-    }
-  },
-  "web/scenario-details.mjs": {
-    "id-length": {
       "count": 2
     }
   },

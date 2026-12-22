@@ -6,10 +6,14 @@ import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
 
 export const browserModules = {
+  'src/browser/cheat-codes.mts': 'web/cheat-codes.mjs',
   'src/browser/game-text.mts': 'web/game-text.mjs',
+  'src/browser/high-score-presentation.mts': 'web/high-score-presentation.mjs',
   'src/browser/menu-launch.mts': 'web/menu-launch.mjs',
   'src/browser/native-dialog.mts': 'web/native-dialog.mjs',
   'src/browser/runtime-manifest.mts': 'web/runtime-manifest.mjs',
+  'src/browser/scenario-details.mts': 'web/scenario-details.mjs',
+  'src/browser/scenario-title.mts': 'web/scenario-title.mjs',
 }
 
 export async function emitBrowserModule(source) {
