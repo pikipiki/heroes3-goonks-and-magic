@@ -11,8 +11,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
 | Lot en cours | P01 — rapprochement des mesures des ressources après le cumul du portrait de ville. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer les 330 modules avec les ressources et le portrait. Attendre la publication précédente avant promotion. |
-| Dernier relais | [Couverture commune du portrait et des ressources](docs/typescript-migration/lots/G1-town-resources-2026-12-22.md) |
+| Prochaine action | Relever la carte de couverture du runner modifié puis contrôler le cumul strict des 330 sources. |
+| Dernier relais | [Couverture commune de la reprise WebKit](docs/typescript-migration/lots/G1-webkit-capture-coverage-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [Cumul exact 330/330](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50926540721). Les trois outils formatés sont mesurés et les 327 autres cartes restent identiques. |
