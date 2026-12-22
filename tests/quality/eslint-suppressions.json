@@ -8269,14 +8269,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/map-rail-fit-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
-    }
-  },
   "work/browser-tests/map-rotation-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 14
@@ -8503,17 +8495,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 4
-    }
-  },
-  "work/browser-tests/menu-launch-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
     }
   },
   "work/browser-tests/menu-launch-native-e2e.mjs": {
@@ -10232,14 +10213,6 @@
       "count": 6
     }
   },
-  "work/browser-tests/storage-progress-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/storage-worker-bootstrap.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -10865,14 +10838,6 @@
   "work/browser-tests/wayfarer260-overlay.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "work/browser-tests/weekly-context-rail-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "playwright/no-raw-locators": {
-      "count": 19
     }
   },
   "work/browser-tests/wog-admitted-campaigns-native-e2e.mjs": {

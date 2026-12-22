@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
-import { chromium, webkit } from 'playwright-core'
-import { loadMatrixFixture } from './material-audit.mjs'
-import { installMatrixRoutes } from './material-matrix-routes.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import {
+  boxesOverlap,
+  inEachBrowser,
+  openPageBridge,
+  playerLanguage,
+  visibleBox,
+} from './page-bridge-fixture.mjs'
 
-const fixtureUrl = 'http://localhost/matrix?mobile=1'
 const viewports = [
   { width: 716, height: 223 },
   { width: 716, height: 279 },
@@ -33,73 +35,59 @@ const mapState = {
   })),
 }
 
-function measureRail() {
-  const box = (node) => node.getBoundingClientRect()
-  const calendar = document.querySelector('.mobile-calendar')
-  const frame = box(calendar)
-  const lines = [...calendar.children]
-    .map(box)
-    .filter((rect) => rect.height > 0)
-  const card = document.querySelector('.hero-movement-item.is-active>button')
-  const parts = [':scope>strong', ':scope>span:not(.hero-magic-status)']
-    .map((selector) => card.querySelector(selector))
-    .concat(card.querySelector('.hero-magic-status'))
-    .map(box)
-  const summary = box(document.querySelector('.hero-movement-summary'))
-  const nav = box(document.querySelector('.mobile-nav'))
-  return { frame, lines, parts, summary, nav }
-}
-
-function overlaps(first, second) {
-  const width =
-    Math.min(first.right, second.right) - Math.max(first.left, second.left)
-  const height =
-    Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top)
-  return width > 1 && height > 1
-}
-
-async function checkViewport(page, viewport) {
-  await page.setViewportSize(viewport)
-  await loadMatrixFixture(page, fixtureUrl, 'fr')
-  await page.evaluate((state) => {
-    dispatchEvent(new CustomEvent('goonk-state', { detail: state }))
-  }, mapState)
-  await page.locator('.hero-movement-item.is-active').waitFor()
-  const rail = await page.evaluate(measureRail)
-  const size = `${viewport.width}x${viewport.height}`
-  for (const line of rail.lines) {
+async function checkCalendar(page, size) {
+  const calendar = page.getByRole('button', { name: /Recrues dans 7 jours$/ })
+  const frame = await visibleBox(calendar, 'The calendar is visible')
+  for (const text of ['1J 1S 1M', 'Recrues', '7 j']) {
+    const line = await visibleBox(
+      calendar.getByText(text, { exact: true }),
+      `${text} is visible`,
+    )
     assert(
-      line.top >= rail.frame.top + 2 && line.bottom <= rail.frame.bottom - 2,
+      line.y >= frame.y + 2 && line.bottom <= frame.bottom - 2,
       `${size}: the calendar text stays inside its border`,
     )
   }
-  const [name, points, magic] = rail.parts
-  assert(!overlaps(name, magic), `${size}: hero name clears the mana`)
-  assert(!overlaps(points, magic), `${size}: movement clears the mana`)
+}
+
+async function checkHeroBar(page, size) {
+  const navigation = page.getByRole('navigation', { name: 'Actions du jeu' })
+  const summary = navigation.getByRole('region', {
+    name: 'Déplacements et magie restants des héros',
+  })
+  const active = summary.getByRole('button', { pressed: true })
+  const part = (text) =>
+    visibleBox(active.getByText(text), `${size}: ${text} is visible`)
+  const name = await part(heroNames[0])
+  const points = await part(/^1\s000\s000 M$/u)
+  const magic = [await part('Magie 970/10'), await part('Sans grimoire')]
+  for (const line of magic) {
+    assert(!boxesOverlap(name, line), `${size}: hero name clears the mana`)
+    assert(!boxesOverlap(points, line), `${size}: movement clears the mana`)
+  }
+  const bar = await visibleBox(summary, 'The hero bar is visible')
+  const rail = await visibleBox(navigation, 'The command rail is visible')
   assert(
-    rail.nav.right - rail.summary.right <= 6,
+    rail.right - bar.right <= 6,
     `${size}: the hero bar spans the command rail`,
   )
 }
 
-for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch({ headless: true })
-  try {
-    const page = await browser.newPage({ hasTouch: true })
-    const errors = []
-    page.on('pageerror', (error) => errors.push(error.message))
-    await silenceTestAudio(page)
-    await installMatrixRoutes(page, {
-      fixtureUrl,
-      desktop: false,
-      before: false,
-      reference: '',
-      matrixCases: [],
-    })
-    for (const viewport of viewports) await checkViewport(page, viewport)
-    assert.deepEqual(errors, [])
-  } finally {
-    await browser.close()
+await inEachBrowser(async ({ browser }) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    storageState: playerLanguage('fr'),
+  })
+  for (const viewport of viewports) {
+    const page = await context.newPage()
+    await page.setViewportSize(viewport)
+    const bridge = await openPageBridge(page)
+    await bridge.state(mapState)
+    const size = `${viewport.width}x${viewport.height}`
+    await checkCalendar(page, size)
+    await checkHeroBar(page, size)
+    assert.deepEqual(bridge.errors, [])
+    await page.close()
   }
-}
+})
 console.log('PASS map rail fits short landscapes')

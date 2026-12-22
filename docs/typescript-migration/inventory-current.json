@@ -3272,6 +3272,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/page-bridge-fixture.mjs": {
+    "evidence": "work/browser-tests/weekly-context-rail-e2e.mjs:4 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/progression-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:70 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

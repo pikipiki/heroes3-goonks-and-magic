@@ -208,3 +208,5 @@ Le rejeu de G2 reprend une installation de navigateurs bloquée.
 Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
+
+Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
