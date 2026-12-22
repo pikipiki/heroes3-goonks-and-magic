@@ -18,7 +18,7 @@ async function expectStorageSizes(root) {
 
 export async function observeStorageNavigation(page,origin,reads,capture) {
   await page.getByRole('button',{name:labels.toggle}).tap()
-  const menu = page.getByRole('dialog',{name:'Heroes Goonk'})
+  const menu = page.getByRole('dialog',{name:/^(?:Heroes|Héros) Goonk$/})
   const storage = menu.getByRole('button',{name:labels.storage})
   await expect(storage).toBeVisible()
   const menuOpen = await capture()
