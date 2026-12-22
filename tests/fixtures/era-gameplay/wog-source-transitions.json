@@ -1205,5 +1205,23 @@
     "previous": [
       "547c592f62d9114584a77a0df34bac9d193abfc38853ceeef02d51a5273dd8cf"
     ]
+  },
+  "work/browser-tests/lobby-income-e2e.mjs": {
+    "current": "9853ef90c289e90e622bab24af1b242ce6660e4538b0bc38d17e26ca372aa5a0",
+    "previous": [
+      "5c6f3c86bf0cf79895971d44b1dc87fbfddf0fd34eda8748d934083cf0841a63"
+    ]
+  },
+  "work/browser-tests/lobby-visual-e2e.mjs": {
+    "current": "ed19e2546ef501650aea120efb0cd9532aa0f9b32f2bb7faf1ad409ac246bc24",
+    "previous": [
+      "9e80de4c779084d5772ceef04f4ce55e268fdab1d050e3f838d420441eb72d7c"
+    ]
+  },
+  "work/browser-tests/wog-options-stability-e2e.mjs": {
+    "current": "cfedf7e237b075922f2ec6d6f9f7a9276a2d4d582ffcd89b27597a294425d2b3",
+    "previous": [
+      "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f"
+    ]
   }
 }
