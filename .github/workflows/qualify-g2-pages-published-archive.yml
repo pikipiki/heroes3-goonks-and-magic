@@ -1,0 +1,35 @@
+name: Reconcile the published Pages evidence without browser replay
+on:
+  push:
+    branches: [quality/g2-pages-94d-archive-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        group: [gameplay, town-campaign, troop-management, hosted, packaged-game, quality]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_PAGES_RUN: '50948939939'
+      SOURCE_PAGES_REVISION: 94d016821f2ea381ad45b94c34cfeea20482e77c
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            tools/migration-harness/reconcile-g2-pages-published.py
+            docs/typescript-migration/lots/G2-reconciliation-50638115226.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Authenticate published comparisons and link surviving assertion records
+        run: python3 tools/migration-harness/reconcile-g2-pages-published.py '${{ matrix.group }}' "$RUNNER_TEMP/observations"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g2-published-${{ matrix.group }}-archive
+          path: ${{ runner.temp }}/observations/catalogue-observations.json
+          if-no-files-found: error
