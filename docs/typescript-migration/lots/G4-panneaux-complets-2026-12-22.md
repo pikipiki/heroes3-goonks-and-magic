@@ -14,6 +14,10 @@ Contrats du dépôt : 980 réussis, 55 ignorés, aucun échec. Vitest ciblé : 4
 
 `mithril-spacing`, `mithril-information-components`, `army-accessible`, `guild-eight-players` et `modal-rail-chrome` échouent de la même façon sur la version en ligne. Ces scripts anciens ne valident donc pas ce lot.
 
+## Qualification et publication
+
+La [qualification 51027668351](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51027668351) mesure `75c99246` : 332 modules à 100 %, témoin natif source127 réussi, dix suites d’écrans comparées à la version en ligne. Au premier essai, `commander-level` et `troop-equipment` ont expiré pendant la capture de la version déjà en ligne, avant toute comparaison. Ces jobs ont été rejoués sans changement de code, `commander-level` deux fois : l’ouverture de l’arbre sous WebKit expire par moments sur la version déjà en ligne. `pages.yml` lit la couverture de cette révision.
+
 ## Reste à faire
 
-Qualifier la couverture, le témoin natif et les écrans sur GitHub, reporter la preuve dans `pages.yml`, publier, puis traiter les 36 masquages restants. Le gel intermittent de WebKit sur tablette reste ouvert. P02 reste bloquée.
+Vérifier la publication, puis traiter les 36 masquages restants. Le gel intermittent de WebKit sur tablette reste ouvert. P02 reste bloquée.

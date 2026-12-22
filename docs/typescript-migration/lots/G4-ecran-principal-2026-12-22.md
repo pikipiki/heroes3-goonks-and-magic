@@ -23,3 +23,5 @@ Le témoin natif `source127` est à rejouer sur GitHub pour les nouvelles emprei
 ## Reste à faire
 
 Qualifier ce lot avec le salon et les listes, puis le publier. Traiter les déclarations CSS `display:none` recensées par G4, dont `.battle-tools`, puis le gel intermittent de WebKit sur tablette. Valider G0 à G5 sur une révision commune. P02 reste bloquée.
+
+Le lot précédent, `d77f862b`, est intégré à cette branche. La qualification porte sur l’ensemble.

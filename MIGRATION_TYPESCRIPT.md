@@ -8,7 +8,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Version en ligne avant ce lot : `02797b2d`. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51026359716). |
+| Mise à jour | 22 décembre 2026. Version en ligne avant ce lot : `d77f862b`. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51041345085). |
 | Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve et quatre anciens scripts natifs sont réparés. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
 | Prochaine action | Publier les panneaux en plein écran, puis qualifier ensemble le salon et l’écran principal. Traiter ensuite les déclarations CSS `display:none` recensées par G4 et le gel intermittent de WebKit sur tablette. Ensuite, valider G0 à G5 sur une révision commune. Les portes restent ouvertes jusque-là. |
