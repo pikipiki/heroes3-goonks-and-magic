@@ -178,3 +178,5 @@ Le parcours des options de partie suit l’écran actuel. Il a révélé un seco
 Le parcours des écrans de téléphone suit la carte, la ville et le combat actuels. Il ne révèle pas de défaut.
 
 Le parcours du combat contextuel suit l’écran actuel sur le vrai moteur. L’interface anglaise y affichait « Tir » et « Attaque » en français : les deux libellés sont traduits.
+
+Le parcours des services de la ville tourne sur le vrai moteur. Il a révélé un défaut, corrigé : la barre des ressources couvrait le nombre de créatures disponibles en paysage.

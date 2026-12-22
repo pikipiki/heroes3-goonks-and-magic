@@ -12,6 +12,7 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | `setup-choice-fields-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 | `mobile-upgrade-e2e.mjs` | Réécrit, trois passages verts de suite en Chromium et WebKit | Non |
 | `contextual-battle-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
+| `mobile-services-native-e2e.mjs` | Réécrit sur le vrai moteur, trois passages verts de suite en Chromium et WebKit | Oui, corrigé |
 
 ## Recrutement
 
@@ -125,3 +126,25 @@ Branche `quality/agent-journeys-20261222`. Chaque parcours est relancé tel quel
 | Sort allié exécuté si une cible existe | Toujours exécuté : l’Archange blessé est soigné et le commandant dépense un lancer |
 
 **Contre-épreuves**, chacune fait échouer le parcours : action alliée toujours active, nom du sort perdu, boutons de 30 px, « Magie » qui n’annule plus, ordre de combat jamais envoyé.
+
+## Services de la ville
+
+**Échec d’origine** : délai dépassé en attente de `[data-ui=town-fort]`, bouton invisible.
+
+**Attentes périmées** : la salle de recrutement, la taverne et la forge sont dans « Plus » (`f1a5753b`, 11 novembre). « Retour » a disparu de la forge et de la guilde, la croix les ferme (fiche G4, « Un seul bouton de fermeture », et `AGENTS.md`). Le soin sans blessé n’a plus de bouton actif : l’action reste désactivée.
+
+**Défaut corrigé** : en paysage jusqu’à 924 px de large, la barre des ressources de la salle de recrutement couvrait le nombre de créatures disponibles, « 14 available » par exemple. La barre avait été élargie à 268 px (`33f52a40`, 22 décembre) sans sa colonne. La colonne suit maintenant la même largeur. C’est un changement visuel voulu.
+
+| Ancienne assertion | Remplaçante |
+| --- | --- |
+| Prévision des recrues sans quitter la carte | Conservé, « +14 » lu sur la ligne des piquiers |
+| Portrait jamais vide pendant 24 lectures | Conservé sur l’image affichée, prairie et uniforme bleu présents à chaque lecture, animation visible |
+| Aucune | Nombre de créatures disponibles lisible dans la salle |
+| Forge à 2 500, retour en ville | Conservé, avec une seule croix et aucun « Back » |
+| Achat de 2 500 pièces d’or exactement | Conservé, avec un seul appel au moteur |
+| Neuf classements à la guilde des voleurs | Conservé, dans le tableau nommé et dans l’état du moteur |
+| Bâtiment construit, contour rouge | Hôtel de ville construit par un seul appel, aucun rouge avant, contour après |
+| Soin sans blessé : message, tour et lancers intacts | Conservé avec la commande technique ; à l’écran, « Cast Cure » désactivé pour chaque allié |
+| Liste des cibles en 390 × 740 | Chaque allié choisi, liste refermée, tour intact |
+
+**Contre-épreuves**, chacune fait échouer le parcours : colonne de la salle non élargie, contour rouge absent, achat envoyé deux fois, classement incomplet, portrait vide par moments, soin toujours proposé.

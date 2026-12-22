@@ -134,6 +134,9 @@
  #mobile-app .ui-modal-rail-chrome{display:none}
  @container goonk-viewport (orientation:landscape){
   #mobile-app .ui-modal-rail-chrome:not([hidden]){position:absolute;inset:0 0 auto auto;z-index:40;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:4px;width:var(--control-rail,244px);height:56px;min-height:56px;padding:4px;box-sizing:border-box;background:var(--ui-surface,#2b1d11);border-bottom:1px solid var(--ui-outline)}
+  #mobile-app[data-creature-view=fort] .creature-presentation:has(>.hall-layout):has(>.ui-modal-rail-chrome:not([hidden])>.ui-purchase-resources>[role=listitem]:nth-child(3)) {
+   grid-template-columns: minmax(0, 1fr) max(268px, var(--control-rail));
+  }
   #mobile-app .creature-presentation:has(>.hall-layout)>.ui-modal-rail-chrome:not([hidden]):has(>[data-ui-rail-close]:not([hidden])):has(>.ui-purchase-resources>[role=listitem]:nth-child(3)) {
    min-width: 268px;
   }

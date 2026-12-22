@@ -8827,20 +8827,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/mobile-services-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 7
-    },
-    "id-length": {
-      "count": 28
-    },
-    "playwright/no-raw-locators": {
-      "count": 31
-    }
-  },
   "work/browser-tests/mobile-settings-icons-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 10
