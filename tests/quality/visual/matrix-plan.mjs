@@ -122,6 +122,23 @@ export function expectedImages(suite, shard) {
   )
 }
 
+export function capturedImages(reports) {
+  return reports.flatMap(({ samples }) =>
+    samples.map(({ engine, case: screen, language, viewport }) =>
+      imageFile(engine, screen, language, viewport.width),
+    ),
+  )
+}
+
+function uncaptured(records) {
+  return records.flatMap(({ suite, images, captured }) => {
+    const proved = new Set(captured)
+    return images
+      .filter((image) => !proved.has(image))
+      .map((image) => `${suite}/${image}`)
+  })
+}
+
 export function comparisonGaps(records) {
   const compared = new Map()
   for (const { suite, images } of records) {
@@ -139,6 +156,7 @@ export function comparisonGaps(records) {
     missing: [...expected].filter((key) => !compared.has(key)),
     repeated: [...compared.keys()].filter((key) => compared.get(key) > 1),
     unexpected: [...compared.keys()].filter((key) => !expected.has(key)),
+    uncaptured: uncaptured(records),
   }
 }
 

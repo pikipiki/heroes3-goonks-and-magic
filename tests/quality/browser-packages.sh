@@ -36,18 +36,14 @@ download_packages() {
 }
 
 missing_packages() {
-  if [ -f node_modules/playwright-core/cli.js ]; then
-    node node_modules/playwright-core/cli.js install-deps --dry-run chromium webkit || true
-  else
-    (cd "$RUNNER_TEMP" && npx --yes "playwright-core@$1" install-deps --dry-run chromium webkit) || true
-  fi
+  test -f node_modules/playwright-core/cli.js
+  node node_modules/playwright-core/cli.js install-deps --dry-run chromium webkit || true
 }
 
 collect() {
-  local version missing
-  version="$(playwright_version)"
+  local missing
   refresh_index
-  missing="$(missing_packages "$version")"
+  missing="$(missing_packages)"
   mapfile -t packages < <(sed -n 's/^  \([a-z0-9][a-z0-9.+-]*\)$/\1/p' <<< "$missing")
   echo "${#packages[@]} packages to download"
   test "${#packages[@]}" -gt 0
@@ -73,7 +69,8 @@ keep_signed_packages() {
       sudo cp "$package" "$archives/"
       kept=$((kept + 1))
     else
-      echo "Ignored $name: its checksum is not in the signed Ubuntu index."
+      echo "Removed $name: its checksum is not in the signed Ubuntu index."
+      rm "$package"
     fi
   done
   echo "$kept shared packages match the signed Ubuntu index"

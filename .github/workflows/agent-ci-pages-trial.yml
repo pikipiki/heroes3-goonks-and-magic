@@ -9,7 +9,53 @@ concurrency:
   group: agent-ci-pages-trial-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  altered-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Collect with the locked Playwright, then alter one package without changing its size
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          bash tests/quality/browser-packages.sh collect
+          target="$(ls "$RUNNER_TEMP"/browser-packages/fonts-*.deb | head -1)"
+          before="$(stat -c %s "$target")"
+          offset=$((before - 64))
+          printf 'altered' | sudo dd of="$target" bs=1 seek="$offset" conv=notrunc status=none
+          test "$(stat -c %s "$target")" = "$before"
+          basename "$target" > "$RUNNER_TEMP/altered.txt"
+          sudo rm -f /var/cache/apt/archives/*.deb
+          mkdir "$RUNNER_TEMP/bin"
+          mv "$RUNNER_TEMP/browser-packages" "$RUNNER_TEMP/shared"
+          printf '#!/bin/sh\ncp -R "%s" "%s"\n' "$RUNNER_TEMP/shared" "$RUNNER_TEMP/browser-packages" > "$RUNNER_TEMP/bin/gh"
+          chmod +x "$RUNNER_TEMP/bin/gh"
+      - name: Restore refuses it and the installation downloads it again
+        env:
+          PACKAGES_RUN: '1'
+          PACKAGES_NAME: altered
+        run: |
+          set -euo pipefail
+          altered="$(cat "$RUNNER_TEMP/altered.txt")"
+          PATH="$RUNNER_TEMP/bin:$PATH" bash tests/quality/browser-packages.sh restore | tee "$RUNNER_TEMP/restore.log"
+          grep -F "Removed $altered" "$RUNNER_TEMP/restore.log"
+          test "$(grep -c '^Removed ' "$RUNNER_TEMP/restore.log")" = 1
+          test ! -e "/var/cache/apt/archives/$altered"
+          node node_modules/playwright-core/cli.js install --with-deps chromium webkit | tee "$RUNNER_TEMP/install.log"
+          grep -E 'Need to get|Get:' "$RUNNER_TEMP/install.log"
+          dpkg -s "${altered%%_*}" | grep -F 'Status: install ok installed'
+          dpkg -V "${altered%%_*}"
   build:
+    needs: altered-packages
+    if: ${{ !cancelled() }}
     name: Verify ${{ matrix.suite }}
     runs-on: ubuntu-24.04
     env:
@@ -748,3 +794,50 @@ jobs:
           name: step-durations
           path: ${{ runner.temp }}/step-durations.json
           if-no-files-found: error
+  reused-reference:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - run: bash tests/quality/browser-packages.sh prepare
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
+      - name: Copied screens are refused and a qualification captures them all
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/bin"
+          real="$(command -v gh)"
+          cat > "$RUNNER_TEMP/bin/gh" <<SH
+          #!/usr/bin/env bash
+          exec $real "\${@/#visual-baseline-/trial-baseline-}"
+          SH
+          chmod +x "$RUNNER_TEMP/bin/gh"
+          export PATH="$RUNNER_TEMP/bin:$PATH" VISUAL_REFERENCE_RUN="$GITHUB_RUN_ID" VISUAL_REFERENCE_SHA="$GITHUB_SHA"
+          count() {
+            node --input-type=module -e '
+              import { readFileSync } from "node:fs"
+              import { comparisonGaps } from "./tests/quality/visual/matrix-plan.mjs"
+              const record = JSON.parse(readFileSync(process.argv[1], "utf8"))
+              console.log(record.images.length, record.reusedReference, comparisonGaps([record]).uncaptured.length)
+            ' "$RUNNER_TEMP/goonk-compared/tavern.json"
+          }
+          sed '/^export GOONK_VISUAL_IMPACT=0$/d' tests/quality/qualify-comparisons.sh > "$RUNNER_TEMP/selective.sh"
+          bash "$RUNNER_TEMP/selective.sh" "$PWD" tavern
+          count | tee "$RUNNER_TEMP/selective.txt"
+          rm -r "$RUNNER_TEMP/goonk-tavern-comparison"
+          bash tests/quality/qualify-comparisons.sh "$PWD" tavern
+          count | tee "$RUNNER_TEMP/complete.txt"
+          grep -x '96 true 96' "$RUNNER_TEMP/selective.txt"
+          grep -x '96 true 0' "$RUNNER_TEMP/complete.txt"

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import {
+  capturedImages,
   captureUnits,
   comparisonGaps,
   expectedImages,
@@ -31,10 +32,15 @@ function qualifiedParts() {
     .map((part) => part.split(':'))
 }
 
+const matrixRecord = (suite, shard) => {
+  const images = expectedImages(suite, shard)
+  return { suite, images, captured: images }
+}
+
 const matrixRecords = (parts) =>
   parts
     .filter(([suite]) => suite !== 'hosted-library')
-    .map(([suite, shard]) => ({ suite, images: expectedImages(suite, shard) }))
+    .map(([suite, shard]) => matrixRecord(suite, shard))
 
 it('reads a shard and refuses an impossible one', () => {
   expect(parseShard()).toEqual({ index: 1, count: 1 })
@@ -54,12 +60,13 @@ it.each([1, 2, 3, 4, 5, 8, 16])(
       (entry, position) => `${position + 1}/${count}`,
     )
     const records = matrixSuites.flatMap((suite) =>
-      shards.map((shard) => ({ suite, images: expectedImages(suite, shard) })),
+      shards.map((shard) => matrixRecord(suite, shard)),
     )
     expect(comparisonGaps(records)).toEqual({
       missing: [],
       repeated: [],
       unexpected: [],
+      uncaptured: [],
     })
   },
 )
@@ -89,6 +96,7 @@ it('compares every screen of every suite once during a qualification', () => {
     missing: [],
     repeated: [],
     unexpected: [],
+    uncaptured: [],
   })
   expect(parts.filter(([suite]) => suite === 'hosted-library')).toHaveLength(1)
   for (const { images } of matrixRecords(parts))
@@ -107,9 +115,47 @@ it('reports a lost part, a repeated part and a foreign screen', () => {
   )
   const foreign = [
     ...matrixRecords(parts),
-    { suite: 'market', images: ['foreign.png'] },
+    { suite: 'market', images: ['foreign.png'], captured: ['foreign.png'] },
   ]
   expect(comparisonGaps(foreign).unexpected).toEqual(['market/foreign.png'])
+})
+
+it('reports a screen copied from the reference instead of captured', () => {
+  const [copied, ...images] = expectedImages('tavern')
+  const sample = (engine, language, width) => ({
+    engine,
+    case: 'tavern',
+    language,
+    viewport: { width, height: 568 },
+  })
+
+  expect(
+    capturedImages([
+      { samples: [sample('chromium', 'fr', 320)] },
+      { samples: [sample('webkit', 'en', 430)] },
+    ]),
+  ).toEqual([
+    'matrix-after-chromium-tavern-fr-320.png',
+    'matrix-after-webkit-tavern-en-430.png',
+  ])
+  expect(
+    comparisonGaps([
+      { suite: 'tavern', images: [copied, ...images], captured: images },
+    ]).uncaptured,
+  ).toEqual([`tavern/${copied}`])
+  expect(comparisonGaps([{ suite: 'tavern', images }]).uncaptured).toHaveLength(
+    images.length,
+  )
+})
+
+it('captures every screen of a qualification, even with a reused reference', () => {
+  const comparisons = readFileSync(
+    new URL('./qualify-comparisons.sh', import.meta.url),
+    'utf8',
+  )
+
+  expect(comparisons).toMatch(/^export GOONK_VISUAL_IMPACT=0$/m)
+  expect(workflow('qualify-lot')).toContain('uncaptured: []')
 })
 
 it('finds where Pages keeps the screenshots of every suite', () => {

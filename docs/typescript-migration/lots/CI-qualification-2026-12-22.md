@@ -14,7 +14,7 @@ Le run 51125601738 attribuait 72 minutes à `gameplay`. Près de 34 minutes sont
 - **Parts** : `GOONK_VISUAL_SHARD=2/4` limite `compare-screen-matrix.mjs` à une partie de ses captures. L’unité partagée est un format, une largeur et une langue, soit un lancement complet du navigateur : les écrans d’une même série restent ensemble. Sans la variable, rien ne change pour `pages.yml`.
 - **Regroupement** : 20 jobs au lieu de 27, les plus longs d’abord. Les suites courtes partagent une préparation.
 - **Preuve d’union** : le job « Every screen was compared once » réunit les listes d’images réellement comparées et refuse un écran manquant, répété ou inconnu. Un test Vitest fait le même contrôle sur la liste du workflow.
-- **Référence réutilisée** : `qualify-comparisons.sh` prend les captures du dernier déploiement vert, comme Pages. Il recapture la référence si Playwright, un paquet ou un outil de capture de la suite a changé, si le commit des captures est introuvable, si une image manque, ou si un fichier demandé en vain par un écran existe maintenant. Pages applique désormais la même règle.
+- **Référence réutilisée** : `qualify-comparisons.sh` prend les captures du dernier déploiement vert, comme Pages. Il recapture la référence si Playwright, un paquet ou un outil de capture de la suite a changé, si le commit des captures est introuvable, si une image manque, ou si un fichier demandé en vain par un écran existe maintenant. Pages applique désormais la même règle. La qualification capture toujours tous les écrans du candidat : `GOONK_VISUAL_IMPACT=0` est fixé dans le script, et le contrôle final refuse tout écran absent des rapports de capture, donc copié.
 - **Plafond** : 10 comparaisons à la fois. Avec les quatre autres jobs de la qualification et les six de Pages, le total atteint 20. Le déploiement part après ces six jobs.
 
 Les écarts d’une suite déclarée sont maintenant publiés même quand le job réussit.
@@ -33,13 +33,14 @@ Le délai est depuis d’une minute, et le miroir de secours est écrit dans la 
 
 [Run 51146266558](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51146266558), workflow temporaire retiré ensuite. Durées de l’étape de comparaison :
 
-| Comparaison | Référence recapturée | Référence réutilisée, tout recapturé | Référence réutilisée, 18 écrans sur 59 touchés par un CSS |
-| --- | --- | --- | --- |
-| `gameplay` entière, avant (run 51105759812) | 49,4 min | | |
-| `gameplay:1/4` | 13,6 min | 5,6 min | 2,1 min |
-| `gameplay:2/4`, `3/4`, `4/4` | 11,4, 11,2 et 12,0 min | | |
-| `tavern` | 5,6 min | 2,2 min | 1,9 min |
+| Comparaison | Référence recapturée | Référence réutilisée, tout recapturé |
+| --- | --- | --- |
+| `gameplay` entière, avant (run 51105759812) | 49,4 min | |
+| `gameplay:1/4` | 13,6 min | 5,6 min |
+| `gameplay:2/4`, `3/4`, `4/4` | 11,4, 11,2 et 12,0 min | |
+| `tavern` | 5,6 min | 2,2 min |
 
+- Les durées de 2,1 et 1,9 min annoncées d’abord venaient d’écrans copiés, sans nouvelle capture. Elles ne valent pas pour une qualification et sont retirées.
 - Union : les quatre parts comparent 466 images chacune, 1 864 au total, sans trou ni doublon. Le job de contrôle est vert.
 - Outil modifié : un changement de `pnpm-lock.yaml` fait recapturer la référence.
 - Contre-épreuve : un fond de `.tavern-hero` changé dans le CSS fait échouer les deux comparaisons (sortie 1), avec la référence réutilisée et la sélection des écrans active : 6 images sur 466 et 32 sur 96, toutes de la taverne. Au premier passage, `commander-tree` différait aussi dans Chromium sur deux téléphones, avec « Capture instable » ; l’écart a disparu à la relance et dans l’essai CSS qui recapture les mêmes écrans. Cause et correction plus bas.
@@ -68,8 +69,9 @@ Le plafond à 9 donnerait 35,1 minutes : 20 jobs tiennent en deux tours de 10. L
 
 ## Pages : paquets, référence et durées
 
-- **Paquets** : chaque job de `pages.yml` prend les paquets partagés avant sa première installation. Le job `quality` les publie s’ils manquent. Un paquet n’est gardé que si son nom et son SHA256 figurent dans l’index signé d’Ubuntu. L’étape est facultative : si elle échoue, l’installation habituelle fait tout. Le graphe de déploiement est inchangé, `deploy` attend toujours les six suites.
+- **Paquets** : chaque job de `pages.yml` prend les paquets partagés avant sa première installation. Le job `quality` les publie s’ils manquent. Un paquet n’est gardé que si son nom et son SHA256 figurent dans l’index signé d’Ubuntu ; sinon il est supprimé et l’installation le retélécharge. La liste des paquets vient du Playwright du lockfile, jamais de `npx`. L’étape est facultative : si elle échoue, l’installation habituelle fait tout. Le graphe de déploiement est inchangé, `deploy` attend toujours les six suites.
 - **Référence** : `drop-outdated-references.sh` applique la règle de `ci-impact.mjs`, suite par suite, et retire seulement les captures périmées. Il remplace la comparaison des versions de `playwright-core`. Essayé sur l’artefact `hosted` du run 51145489742 : cinq suites périmées, cinq retirées, dont `pnpm-lock.yaml` parmi les motifs. Une modification des outils de capture fait donc aussi recapturer la référence dans Pages.
+- **Écrans copiés** : la variable `GOONK_VISUAL_IMPACT` n’est pas définie dans le dépôt. Pages garde donc sa règle documentée dans `docs/visual-comparisons.md` : les écrans prouvés non touchés reprennent la capture précédente. La fixer à 0 capturerait tout.
 - **Durées** : l’artefact `step-durations` et le résumé du run donnent la durée de chaque étape. `packaged-check-durations` détaille les contrôles du jeu livré.
 - **« Verify gameplay » n’est pas découpé** : `packaged-game` fixe la durée de Pages (38,8 et 39,6 min sur les runs 51115441800 et 51009272635, contre 33,8 et 31,4 pour `gameplay`). Découper `gameplay` seul ne raccourcirait pas la publication.
 
@@ -77,15 +79,15 @@ Le plafond à 9 donnerait 35,1 minutes : 20 jobs tiennent en deux tours de 10. L
 
 Cause : environ 150 ms après un toucher, Chromium remet `:hover` sur le bouton touché pendant une image, même si le pointeur est déjà parti. En portrait, « Retour » occupe la place du bouton touché et prend sa couleur de survol. Une sonde l’a vu dans 12 essais sur 12 à 320 et 430.
 
-Correction : `captureWithoutHover` compte les images survolées pendant la capture et la reprend si l’une d’elles l’a été, trois fois au plus. Ni attente fixe, ni tolérance.
+Correction : `captureWithoutHover` surveille le survol des contrôles (boutons, champs, liens, rôles interactifs) pendant la capture et la reprend s’il change, quatre fois au plus. Un survol qui reste, comme dans WebKit après un toucher, est accepté au dernier essai : l’image est alors reproductible. Ni attente fixe, ni tolérance. Une première version surveillait toute la page : elle a bloqué `market` dans le run 51174822069, annulé ensuite.
 
 | Essai, Chromium, 320 et 430 | Ancienne capture | Nouvelle capture |
 | --- | --- | --- |
 | Page occupée 250 ms dès le survol tardif, 120 puis 600 captures par taille | 3 différentes sur 1 440 | 0 sur 1 440 |
 | Capture lancée entre 40 et 150 ms après le toucher, 480 par taille | 1 différente sur 960 | 0 sur 960 |
-| Survol envoyé pendant la capture, 30 par taille | 2 différentes sur 60 | 0 sur 60, 42 reprises |
+| Survol envoyé pendant la capture, 30 par taille, version finale | 3 différentes sur 60 | 0 sur 60, 40 reprises |
 
-Le défaut est rare : ces chiffres appuient la correction sans garantir son absence. La liaison avec l’échec vu sur GitHub repose sur la même apparence du bouton et les mêmes tailles. Les styles de survol pourraient aussi être limités aux appareils avec souris, au prix d’un changement dans `web/`.
+Les deux premières lignes datent de la première version de la correction. Le défaut est rare : ces chiffres appuient la correction sans garantir son absence. La liaison avec l’échec vu sur GitHub repose sur la même apparence du bouton et les mêmes tailles. Les styles de survol pourraient aussi être limités aux appareils avec souris, au prix d’un changement dans `web/`.
 
 ## Reprise
 

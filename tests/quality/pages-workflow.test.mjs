@@ -4,6 +4,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
@@ -131,14 +132,26 @@ printf changed > "$SANDBOX/browser-packages/${altered}"`,
 
   afterEach(() => rmSync(sandbox, { recursive: true }))
 
-  it('installs only the files listed in the signed Ubuntu index', () => {
+  it('removes an altered package of the same size before the installation', () => {
+    expect('changed').toHaveLength('trusted'.length)
     const result = restore()
     const log = readFileSync(join(sandbox, 'sudo.log'), 'utf8')
 
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain(`Ignored ${altered}`)
+    expect(result.stdout).toContain(`Removed ${altered}`)
     expect(log).toContain(`/${trusted} /var/cache/apt/archives/`)
     expect(log).not.toContain(altered)
+    expect(readdirSync(join(sandbox, 'browser-packages'))).toEqual([trusted])
+  })
+
+  it('asks only the locked Playwright for its system packages', () => {
+    const script = readFileSync(
+      join(root, 'tests/quality/browser-packages.sh'),
+      'utf8',
+    )
+
+    expect(script).toContain('node node_modules/playwright-core/cli.js')
+    expect(script).not.toMatch(/\b(?:npx|dlx|npm exec)\b/)
   })
 
   it('refuses an artifact without any signed package', () => {

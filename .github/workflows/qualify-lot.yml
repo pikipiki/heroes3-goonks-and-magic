@@ -197,8 +197,13 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             package.json
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
             tests/quality/browser-packages.sh
           sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - id: find
         env:
           GH_TOKEN: ${{ github.token }}
@@ -206,7 +211,10 @@ jobs:
       - id: collect
         if: steps.find.outputs.run == ''
         continue-on-error: true
-        run: bash tests/quality/browser-packages.sh collect
+        run: |
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          bash tests/quality/browser-packages.sh collect
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.collect.outcome == 'success'
         with:
@@ -331,7 +339,7 @@ jobs:
           const records = readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), 'utf8')))
           for (const {part, images, seconds, reusedReference, compared, passed} of records)
             console.log(`${part}: ${images.length} screens, ${seconds} s, reference ${reusedReference ? 'reused' : 'captured'}${compared ? '' : ', candidate only'}${passed ? '' : ', failed'}`)
-          assert.deepEqual(comparisonGaps(records), {missing: [], repeated: [], unexpected: []})
+          assert.deepEqual(comparisonGaps(records), {missing: [], repeated: [], unexpected: [], uncaptured: []})
           assert.equal(records.filter(({suite}) => suite === 'hosted-library').length, 1)
           assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
           console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
