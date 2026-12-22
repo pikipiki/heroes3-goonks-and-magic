@@ -79,13 +79,13 @@ function connectHostedMatch(runtime, destination, token, onLoading, trace) {
   });
 }
 
-function createSavedActions(parent, fr, disclosure) {
+function createSavedActions(parent, french, disclosure) {
   const savedActions = document.createElement('div');
   const resume = createUIElement('button');
   const alerts = createUIElement('button');
   alerts.type = 'button';
   alerts.dataset.nativeClick = '';
-  const personalCode = createHostedCodeCopy(fr);
+  const personalCode = createHostedCodeCopy(french);
   const forget = createUIElement('button');
   const savedTitle = document.createElement('h3');
   const occupancy = document.createElement('p');
@@ -94,26 +94,26 @@ function createSavedActions(parent, fr, disclosure) {
   savedActions.className = 'hosted-match-actions hosted-saved-actions';
   resume.type = forget.type = 'button';
   resume.className = 'primary';
-  resume.textContent = fr ? 'Reprendre la partie' : 'Resume match';
-  forget.textContent = fr ? 'Retirer de cet appareil' : 'Remove from this device';
+  resume.textContent = french ? 'Reprendre la partie' : 'Resume match';
+  forget.textContent = french ? 'Retirer de cet appareil' : 'Remove from this device';
   savedCodeHelp.id = 'hosted-saved-code-help';
-  savedCodeHelp.textContent = fr
+  savedCodeHelp.textContent = french
     ? 'Ton code personnel permet de retrouver la partie après avoir retiré ce raccourci.'
     : 'Your personal code lets you recover this game after removing this shortcut.';
   forget.setAttribute('aria-describedby', savedCodeHelp.id);
-  const extras=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.code,markup:`<summary>${fr?'Code personnel et alertes':'Personal code and alerts'}</summary>`});
+  const extras=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.code,markup:`<summary>${french?'Code personnel et alertes':'Personal code and alerts'}</summary>`});
   const extraContent=extras.querySelector('[data-ui-accordion-content]');
   extraContent.append(personalCode.element);
-  const management=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.management,markup:`<summary>${fr?'Gérer cette partie':'Manage this game'}</summary>`});
+  const management=createAccordion({parent:savedActions,className:'hosted-game-options',open:disclosure.management,markup:`<summary>${french?'Gérer cette partie':'Manage this game'}</summary>`});
   const remove = createUIElement('button');
   remove.type = 'button';
   remove.dataset.nativeClick = '';
   remove.className = 'hosted-delete';
-  remove.textContent = fr ? 'Supprimer la partie du serveur' : 'Delete game from server';
+  remove.textContent = french ? 'Supprimer la partie du serveur' : 'Delete game from server';
   const removeHelp = document.createElement('p');
   management.querySelector('[data-ui-accordion-content]').append(remove, removeHelp, forget, savedCodeHelp);
   savedActions.prepend(savedTitle, occupancy, resume);
-  const alertsLabel = fr ? 'Alertes de tour' : 'Turn alerts';
+  const alertsLabel = french ? 'Alertes de tour' : 'Turn alerts';
   alerts.textContent = alertsLabel;
   const alertsStatus = document.createElement('p');
   alertsStatus.id = 'hosted-turn-alerts-status';

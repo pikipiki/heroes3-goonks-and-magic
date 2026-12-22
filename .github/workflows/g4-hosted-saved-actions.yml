@@ -29,7 +29,7 @@ jobs:
           cp tests/quality/eslint-suppressions.json "$proof/before.json"
           node tests/quality/lint.mjs --prune-suppressions
           cp tests/quality/eslint-suppressions.json "$proof/after.json"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/hosted-turn-notifications-*.dom.test.mjs tests/quality/hosted-castles.dom.test.mjs --coverage.enabled --coverage.include=web/hosted-turn-notifications.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof" --reporter=json --outputFile="$proof/vitest.json"
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/hosted-turn-notifications-*.dom.test.mjs tests/quality/hosted-castles.dom.test.mjs --coverage.enabled --coverage.reportOnFailure --coverage.include=web/hosted-turn-notifications.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof" --reporter=json --outputFile="$proof/vitest.json"
       - name: Confirm the source239 native gate still requires a genuine source transition
         if: always()
         run: |
