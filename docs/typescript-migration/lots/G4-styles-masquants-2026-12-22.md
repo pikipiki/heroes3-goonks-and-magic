@@ -77,4 +77,4 @@ La qualification 51090838671 s’est arrêtée sur « Native rogue visit did not
 
 ## Publication préparée, 22 décembre, 17 h
 
-Pages lit le rapport de couverture du run 51090838671, révision `1e158619` : 332 modules, seuils et inventaire vérifiés sur ce poste. Les sources du jeu sont identiques entre cette révision et le commit publié. Les fichiers liés au témoin `source127` n’ont pas changé, sa preuve reste donc valable. Ne pousser ce commit sur `main` que lorsque ce run est entièrement vert, après avoir rejoué `source127` et `hosted-library`. La vue de combat après rotation se qualifie à part dans le run 51100470494.
+Pages lit le rapport de couverture du run 51090838671, révision `1e158619` : 332 modules, seuils et inventaire vérifiés sur ce poste. Les sources du jeu sont identiques entre cette révision et le commit publié. Les fichiers liés au témoin `source127` n’ont pas changé, sa preuve reste donc valable. Le run est entièrement vert au deuxième passage : `source127`, `hosted-library` et `adventure-loading`, bloquée à l’installation du navigateur, ont été rejouées. La vue de combat après rotation se qualifie à part dans le run 51100470494.
