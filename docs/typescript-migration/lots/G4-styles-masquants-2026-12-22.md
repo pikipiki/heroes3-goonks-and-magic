@@ -113,3 +113,9 @@ Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le men
 ## Lot suivant envoyé en qualification, 22 décembre, 18 h 25
 
 `qualify/g4-release-20261222` : titre, aide et outils de scène démontés, contrôle `check:dom` corrigé, reprise unique du gel WebKit, comparateur `hosted-library`. Sa mesure native vient du run 51111831319, vert sur `429567e1`. L’ancien et le nouveau comparateur y passent sans reprise, chacun dix séries de 80 captures : la cause des contextes perdus n’est pas prouvée. Les comparaisons tournent par huit pour laisser des machines à la publication.
+
+## Mesure native de `dom-visibility.mjs`, 22 décembre
+
+La qualification 51121567143 s’arrête à la réconciliation : Vitest compte zéro appel à `splitTopLevel` alors que son corps s’exécute 1 008 fois. Les qualifications précédentes portaient déjà la même anomalie sur ce module, masquée par la reprise de sa mesure acceptée tant que la source ne changeait pas. Un contrat Node sans Vitest mesure la source exacte : 45/45 lignes, 60/60 instructions, 16/16 fonctions, 36/36 branches en local. La mesure GitHub part de la branche `quality/native-dom-visibility-20261222`.
+
+Mesure GitHub verte : [run 51124891885](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51124891885), quatre mesures à 100 %, rattachée dans `native-measures.json`. La qualification du lot repart sur cette base.
