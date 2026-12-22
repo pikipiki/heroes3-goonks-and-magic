@@ -8,11 +8,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 22 décembre 2026. Les panneaux sont sur main à `aa9aa703`. La ville vide et les options WoG sont qualifiées à `e5bc6724`. |
+| Mise à jour | 22 décembre 2026. Pages a publié la ville vide et les options WoG à `436bcf6d`. Cinq écrans de la matrice reçoivent une assertion d’identité. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la publication Pages de la ville et des options WoG, puis reprendre le rapprochement G2 et les quatre scripts natifs obsolètes. G2 et G4 restent ouvertes. |
-| Dernier relais | [Cumul de la ville vide et des options WoG](docs/typescript-migration/lots/G4-common-town-wog-2026-12-22.md) |
+| Prochaine action | Lire la vérification des 160 combinaisons, puis rejouer les témoins G2 sur la version en ligne. G2 et G4 restent ouvertes. |
+| Dernier relais | [Écrans à association faible](docs/typescript-migration/lots/G2-weak-screens-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |
