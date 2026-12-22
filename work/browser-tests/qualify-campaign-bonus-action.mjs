@@ -2,8 +2,8 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
 export async function observeBonus(page, boundary, capture) {
   const panel = page.getByRole('region', { name: /^(Campaign setup|Préparer la campagne)$/ })
-  const pikemen = panel.getByRole('button', { name: '14 Pikemen', exact: true })
-  const wood = panel.getByRole('button', { name: '10 Wood', exact: true })
+  const pikemen = panel.getByRole('button', { name: /^14 (Pikemen|Lanciers)$/ })
+  const wood = panel.getByRole('button', { name: /^10 (Wood|Bois)$/ })
   const start = panel.getByRole('button', { name: /^(Start scenario|Démarrer le scénario)$/ })
   const status = panel.getByRole('status')
 
