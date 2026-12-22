@@ -25,8 +25,8 @@ export async function observeArmyTransfer(page,boundary,capture) {
   }
   const panel = page.getByRole('dialog',{name:/Organiser les armées|Organize armies/})
   const hero = panel.getByRole('region',{name:'Sylvia',exact:true})
-  const town = panel.getByRole('region',{name:'Goonkbourg',exact:true})
-  const transfer = hero.getByRole('button',{name:/Goonkbourg.*Sylvia/})
+  const town = panel.getByRole('region',{name:/^(?:Goonkbourg|Goonkburg)$/})
+  const transfer = hero.getByRole('button',{name:/(?:Goonkbourg|Goonkburg).*Sylvia/})
   await expect(transfer).toBeEnabled()
   await expect(hero.getByRole('button',{name:/11 (créatures|creatures)/})).toBeVisible()
   await expect(town.getByRole('button',{name:/40 (créatures|creatures)/})).toBeVisible()
