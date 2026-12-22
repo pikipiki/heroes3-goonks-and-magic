@@ -20,3 +20,5 @@ Les cinq assertions d’identité sont vertes sur les 160 combinaisons (run 5099
 - Le témoin du salon avait été réduit à une combinaison. Il retrouve ses 128 comparaisons. Le vert obtenu sur une seule combinaison ne compte pas.
 
 Un second lancement ne rejoue que ces quatre témoins.
+
+Le run 51000097988 valide les 48 comparaisons des options du salon et les 64 des filtres. Le menu attend maintenant la fin réelle du défilement. Le choix de carte se ferme de nouveau avec Échap, comme dans son témoin vert d’origine. Seuls ces deux témoins sont relancés.

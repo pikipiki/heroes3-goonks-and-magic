@@ -27,18 +27,6 @@ jobs:
               scope: 'choices',
               argument: '',
             }
-          - {
-              name: lobby-options,
-              script: lobby-choice-proof-compare,
-              scope: 'options',
-              argument: '',
-            }
-          - {
-              name: scenario-filters,
-              script: scenario-filter-state-compare,
-              scope: '',
-              argument: '',
-            }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

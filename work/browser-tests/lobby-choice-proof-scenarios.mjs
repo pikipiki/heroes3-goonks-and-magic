@@ -10,7 +10,6 @@ const labels = {
     tower: /Starting faction Tower Choose castle/,
     castleName: 'Castle',
     faction: 'Your castle',
-    close: 'Close choices',
     hard: 'Hard',
     difficulty: 'Difficulty',
     hardHelp: 'Plan every move',
@@ -36,7 +35,6 @@ const labels = {
     tower: /Faction de départ Tower Choisir le château/,
     castleName: 'Château',
     faction: 'Ton château',
-    close: 'Fermer les choix',
     hard: 'Difficile',
     difficulty: 'Difficulté',
     hardHelp: 'Planifie chaque mouvement',
@@ -125,7 +123,9 @@ async function choiceScenarios(page, label, bridge, capture) {
   await expect(button(maps, label.details)).toBeVisible()
   await button(maps, label.details).scrollIntoViewIfNeeded()
   const mapDetails = await capture()
-  await button(maps, label.close).click()
+  await maps
+    .getByRole('heading', { name: label.maps, exact: true })
+    .press('Escape')
   await expect(maps).toBeHidden()
   await expect(start).toBeEnabled()
   expect(bridge.commands).toHaveLength(3)
