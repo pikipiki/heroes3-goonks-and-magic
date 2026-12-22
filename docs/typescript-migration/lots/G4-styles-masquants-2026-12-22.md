@@ -127,3 +127,28 @@ Version de `playwright-core` : changement séparé sur `quality/webkit-version-2
 Le [diagnostic 51126644779](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51126644779) ouvre 900 écrans par version sous Linux. L’ancienne version de WebKit perd un appui, la récente deux. Dans les trois cas, la page ne reçoit aucun événement : l’appui disparaît avant le jeu. Le changement de version n’est donc pas en cause.
 
 `work/browser-tests/delivered-tap.mjs` observe `pointerdown`. Sans événement reçu en trois secondes, l’outil appuie une seconde fois et l’écrit dans le journal. Deux appuis perdus font échouer la capture. Un appui reçu par la page n’est jamais répété, pour qu’un défaut du jeu reste visible. Cinq tests, et 60 captures sans anomalie en Chromium et WebKit.
+
+## Recrutement : les deux défauts corrigés, 22 décembre, 18 h
+
+Branche `quality/recruitment-layout-20261222`, à qualifier après le lot G4.
+
+- Portrait de 640 px ou moins : le titre garde une hauteur fixe de 64 px. Un nom sur deux lignes ne déplace plus l’animation. Les captures avec un nom court sont identiques.
+- Paysage de 300 px de haut ou moins : la ligne « Total » passe sous le curseur et reste entière au-dessus des boutons. Avant, elle était coupée à 568 × 320 et 716 × 279, donc aussi dans la version en ligne. Ce changement visuel est voulu.
+
+Vérifié en français sur 12 captures Chromium et WebKit : 8 identiques, 4 modifiées, aucune anomalie. En anglais, 12 captures sans anomalie.
+
+`recruitment-view-e2e.mjs` reste en échec sur deux attentes : des colonnes de même largeur, contraires aux largeurs écrites dans la feuille de style, et le repère des recrues sur tablette 1024 × 768, absent à l’écran. La seconde reste à diagnostiquer.
+
+Le registre des sources liées aux preuves natives connaît maintenant la feuille du recrutement ; ses contrôles passent.
+
+## Un seul bouton de fermeture, 22 décembre
+
+Branche `quality/single-close-20261222`, au-dessus du recrutement. « Retour » disparaît à la source quand il faisait la même chose que la croix : choix du château et de la carte en partie hébergée, armée du héros, forge. Dans le détail d’un bâtiment, « Retour » reste, car il ramène à la liste.
+
+Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux langues, aucune anomalie. Les deux sélecteurs hébergés sont couverts par les tests DOM, sans capture dédiée. La barre d’armée garde « Scinder » et « Plus ». Le filtre `data-hero-army-back` de `web/ui/screen.mjs` ne sert plus ; ce fichier est lié à une preuve native et son nettoyage attend une nouvelle preuve.
+
+À adapter avec les anciens parcours : `mobile-services-native-e2e.mjs` et `general-review-native-e2e.mjs`, absents de la CI, cherchent encore « Retour » dans le pied de la forge.
+
+« Bâtisseur » recouvrait « Plus » en paysage et « Retour » à 320 px en portrait. Le bouton vit maintenant dans la scène de la ville, au-dessus de la barre d’actions en portrait et en bas à gauche en paysage ; sa fenêtre ouverte reste au même niveau. 24 captures fermées et 24 ouvertes, deux navigateurs et deux langues, aucune anomalie. La matrice ne capturait que la fenêtre ouverte, ce qui cachait le défaut.
+
+Le [relevé des preuves G0 à G5](G0-G5-preuves-2026-12-22.md) dit ce qui reste valable et ce qui est à refaire sur la révision commune.

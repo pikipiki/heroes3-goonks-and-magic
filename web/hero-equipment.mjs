@@ -285,7 +285,6 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
       <input type="checkbox" id="hero-army-split" ${splitActive?'checked':''} ${hero.owned===false||!selectedUnit||selectedUnit.count<2||!state.turn?'disabled':''}>
       <span>${fr?'Scinder':'Split'}</span>
      </label>
-     <button type="button" class="back-button" data-hero-army-back>${fr?'Retour':'Back'}</button>
     </div>
    `:picked&&owned?renderArtifactMove(picked,fr):`<section class="hero-artifact-detail" aria-live="polite">
     <h3>${esc(item?.name||'Choose an artefact')}</h3>
@@ -330,7 +329,7 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
   if(button.hasAttribute('data-hero-troop-equipment')){troopEquipment.show(selectedArmySlot,button);return;}
   if(button.hasAttribute('data-hero-commander')){command(85);return;}
   if(button.hasAttribute('data-hero-classic')){switchView(true);return;}
-  if(button.hasAttribute('data-hero-close')||button.hasAttribute('data-hero-army-back')){command(63);return;}
+  if(button.hasAttribute('data-hero-close')){command(63);return;}
   if(button.dataset.heroTab){artifactDestination=null;tab=button.dataset.heroTab;selected=null;selectedArmySlot=null;splitActive=false;render();return;}
   if(button.dataset.heroSplitDelta!==undefined){
    const delta=Number(button.dataset.heroSplitDelta);

@@ -42,7 +42,6 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
         <label class="lobby-picker-search"><span></span><input type="search"></label>
         <div class="lobby-picker-grid" role="group" aria-labelledby="hosted-map-title"></div>
       </div>
-      <footer><button type="button" data-picker-close data-native-click></button></footer>
     </dialog>`);
   const submit = section.querySelector('[data-create-match=submit]');
   const form = section.querySelector('[data-create-form]');
@@ -60,7 +59,6 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   let loadingPicker = false;
   const filters = mountScenarioFilters(picker, { nativeResetClick: true });
   picker.querySelector('header button').setAttribute('aria-label', t('Close map picker', 'Fermer le choix de carte'));
-  picker.querySelector('footer button').textContent = t('← Back', '← Retour');
   picker.querySelector('.lobby-picker-search span').textContent = t('Search maps', 'Chercher une carte');
   const cheats = section.querySelector('[data-create-cheats]');
   section.querySelector('[data-create-cheats-label]').textContent = t('Allow cheats for all players', 'Autoriser la triche pour tous les joueurs');

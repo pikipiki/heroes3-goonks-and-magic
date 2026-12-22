@@ -1992,6 +1992,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/single-close-control.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/spell-scroll-henchman.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

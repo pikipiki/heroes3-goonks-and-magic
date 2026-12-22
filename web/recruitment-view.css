@@ -286,7 +286,8 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
  @container goonk-viewport (orientation:portrait) and (max-height:640px){
   #mobile-app .creature-presentation.recruitment-view{grid-template-rows:auto clamp(128px,25cqh,160px) auto minmax(24px,1fr) auto;gap:4px}
   #mobile-app .creature-presentation.recruitment-view[data-variant-count="1"]{grid-template-rows:auto clamp(128px,25cqh,160px) minmax(24px,1fr) auto;gap:4px}
-  #mobile-app .recruitment-view .creature-view-head h2{height:auto;min-height:0}
+  #mobile-app .recruitment-view .creature-view-head{height:64px;min-height:64px;padding-block:0;box-sizing:border-box}
+  #mobile-app .recruitment-view .creature-view-head h2{height:auto;min-height:56px}
   #mobile-app .recruitment-view .mobile-recruit-amount{gap:2px 6px;padding:2px 6px}
   #mobile-app .recruitment-view .mobile-recruit-amount input[type=range]{min-height:32px}
   #mobile-app .recruitment-view .mobile-recruit-amount .MuiSlider-root{padding:4px 0}
@@ -341,5 +342,12 @@ html.goonk-mobile #mobile-app .recruitment-view .recruit-unavailable{flex-basis:
   #mobile-app .recruitment-view:not([data-variant-count="1"]) .creature-stage{grid-column:2;grid-row:1/-1}
   #mobile-app .recruitment-view:not([data-variant-count="1"]) .creature-facts{grid-column:3;grid-row:1}
   #mobile-app .recruitment-view:not([data-variant-count="1"]) .recruit-description{grid-column:3;grid-row:2}
+ }
+}
+@layer ui-composition {
+ @container goonk-viewport (orientation:landscape) and (max-height:300px){
+  #mobile-app .recruitment-view .recruitment-sidebar{padding-top:58px}
+  #mobile-app .recruitment-view .mobile-recruit-amount label{grid-row:2/span 2}
+  #mobile-app .recruitment-view .mobile-recruit-amount .recruit-summary{grid-column:2}
  }
 }
