@@ -184,3 +184,7 @@ Trois attentes fixes et leurs lectures directes disparaissent aussi de la réfé
 Le guide commun de conversion TypeScript est ajouté au point d’entrée. Il vient du lot B, 16 modules convertis sur une branche non publiée et encore à relire.
 
 Le guide précise maintenant l’installation, les dossiers de travail et la règle sur `NaN`, après relecture indépendante du lot B.
+
+## Publication des écrans corrigés, 22 décembre, 21 h 50
+
+La qualification 51152594347 est verte sur `5638d716` : 32 contrôles, dont la gestion des troupes et les écrans de combat sur tablette avec la version récente de WebKit. Les preuves de couverture de `pages.yml` pointent vers cette exécution. Les commits suivants ne changent que la documentation. Reste à vérifier la publication, puis à réunir les branches des agents.
