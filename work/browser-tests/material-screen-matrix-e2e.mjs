@@ -4,6 +4,7 @@ import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
 import { installMatrixRoutes } from './material-matrix-routes.mjs'
 import { launchForCapture } from './stable-capture.mjs'
+import { createDeliveredTap } from './delivered-tap.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';
 const viewports=desktop?matrixViewports.desktop:process.env.UI_FORMAT==='tablet'?matrixViewports.tablet:matrixViewports.phone;
@@ -19,7 +20,7 @@ const {chromium,webkit,errors:playwrightErrors}=isolatedAdventureSetup
 for(const[kind,engine]of Object.entries({chromium,webkit})){
  if(process.env.UI_ENGINE&&process.env.UI_ENGINE!==kind)continue;
  const browser=await launchForCapture(engine);try{
- const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);const dependencies=await recordScreenDependencies(p);
+ const p=await browser.newPage({hasTouch:!desktop}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);await silenceTestAudio(p);const dependencies=await recordScreenDependencies(p);const press=desktop?target=>target.click():await createDeliveredTap(p);
  if(stableMenu){
   await p.addInitScript(()=>{
    window.addEventListener('goonk-autosave-status',event=>{
@@ -43,7 +44,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     if(isSupplementalScreen(entry[0]))await target.first().waitFor({state:'attached'});
     if(await target.count()&&!await target.isVisible()){
      if(selector==='button[data-mithril-open]'){
-      await p.locator('.mobile-nav>.ui-overflow-trigger').tap({timeout:3000});
+      await press(p.getByRole('navigation',{name:/^(?:Actions du jeu|Game actions)$/u}).getByRole('button',{name:/^(?:Autres actions|More actions)$/u}),{timeout:3000});
      }else if(selector.startsWith('[data-hero-tab')){
       const sectionSelect=p.locator('.hero-bag-tabs .MuiSelect-select');
       if(await sectionSelect.isVisible()){
@@ -68,8 +69,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
     }
     if(await target.count()&&await target.isVisible()){
      if(isolatedWeeklyRoster&&selector==='.mobile-calendar')await target.press('Enter');
-     else if(desktop)await target.click();
-     else await target.tap();
+     else await press(target);
      await p.evaluate(state=>dispatchEvent(new CustomEvent('goonk-state',{detail:state})),stateFor(entry));
      await p.waitForTimeout(50);
     }
@@ -285,7 +285,7 @@ for(const[kind,engine]of Object.entries({chromium,webkit})){
    if(entry[0]!==caseName)continue;
    const closeButton=p.locator(closeSelector);
    try{
-    await closeButton.tap();
+    await press(closeButton);
    }catch(error){
     if(!(error instanceof playwrightErrors.TimeoutError))throw error;
     scenarioFailures.push({rule:'scenario-interaction',target:closeSelector,detail:error.message});

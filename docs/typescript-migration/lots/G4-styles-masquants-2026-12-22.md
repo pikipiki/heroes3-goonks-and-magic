@@ -119,3 +119,11 @@ Le run 51100470494 est entièrement vert sur `f0bfbd1a`, qui contient G4, le men
 La qualification 51121567143 s’arrête à la réconciliation : Vitest compte zéro appel à `splitTopLevel` alors que son corps s’exécute 1 008 fois. Les qualifications précédentes portaient déjà la même anomalie sur ce module, masquée par la reprise de sa mesure acceptée tant que la source ne changeait pas. Un contrat Node sans Vitest mesure la source exacte : 45/45 lignes, 60/60 instructions, 16/16 fonctions, 36/36 branches en local. La mesure GitHub part de la branche `quality/native-dom-visibility-20261222`.
 
 Mesure GitHub verte : [run 51124891885](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51124891885), quatre mesures à 100 %, rattachée dans `native-measures.json`. La qualification du lot repart sur cette base.
+
+Version de `playwright-core` : changement séparé sur `quality/webkit-version-20261222`, voir la [fiche du gel WebKit](G5-gel-webkit-2026-12-22.md).
+
+## Appuis perdus sous WebKit, 22 décembre
+
+Le [diagnostic 51126644779](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51126644779) ouvre 900 écrans par version sous Linux. L’ancienne version de WebKit perd un appui, la récente deux. Dans les trois cas, la page ne reçoit aucun événement : l’appui disparaît avant le jeu. Le changement de version n’est donc pas en cause.
+
+`work/browser-tests/delivered-tap.mjs` observe `pointerdown`. Sans événement reçu en trois secondes, l’outil appuie une seconde fois et l’écrit dans le journal. Deux appuis perdus font échouer la capture. Un appui reçu par la page n’est jamais répété, pour qu’un défaut du jeu reste visible. Cinq tests, et 60 captures sans anomalie en Chromium et WebKit.
