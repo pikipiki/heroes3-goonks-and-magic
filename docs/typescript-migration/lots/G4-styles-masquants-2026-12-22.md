@@ -188,3 +188,5 @@ La publication attend maintenant un job parallèle qui rejoue les parcours de cy
 Le canvas du jeu reste affiché pendant le chargement d’une partie, même quand le moteur annonce encore le menu.
 
 Vérifié avec le vrai moteur : l’image de chargement est visible dès l’appui sur « Commencer l’aventure ».
+
+Le workflow `g3-lifecycle.yml` n’a plus de déclencheur de branche.

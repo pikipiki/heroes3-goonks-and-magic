@@ -1,8 +1,6 @@
 name: Replay the lifecycle and shell accessibility journeys
 on:
   workflow_dispatch:
-  push:
-    branches: [quality/agent-g4-20261222]
 permissions:
   contents: read
 jobs:
