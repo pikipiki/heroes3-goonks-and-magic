@@ -8397,20 +8397,6 @@
       "count": 5
     }
   },
-  "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/material-real-gallery-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1

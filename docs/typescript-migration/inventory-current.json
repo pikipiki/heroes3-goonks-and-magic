@@ -3096,6 +3096,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/lifecycle-suite.mjs": {
+    "evidence": "tests/quality/package.json#test:lifecycle; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/lobby-choice-proof-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3401,6 +3406,16 @@
   },
   "work/browser-tests/screen-identity-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-accessibility-e2e.mjs": {
+    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/shell-fixture.mjs": {
+    "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

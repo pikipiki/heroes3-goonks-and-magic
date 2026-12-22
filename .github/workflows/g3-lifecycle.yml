@@ -1,0 +1,26 @@
+name: Replay the lifecycle and shell accessibility journeys
+on:
+  workflow_dispatch:
+  push:
+    branches: [quality/agent-g4-20261222]
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - run: pnpm run build:ui
+      - run: pnpm --dir tests/quality run test:lifecycle
