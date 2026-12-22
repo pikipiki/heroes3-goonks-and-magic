@@ -52,13 +52,19 @@ export function mountView(
     state.mode = 'map'
     dual.sync()
   })
+  const currentCanvas = () => root.querySelector('#battle-strategic-scene')
+  let canvas
   return {
     root,
     scene,
     state,
     dual,
     get canvas() {
-      return root.querySelector('#battle-strategic-scene')
+      canvas ??= currentCanvas()
+      return canvas
+    },
+    get currentCanvas() {
+      return currentCanvas()
     },
     onFocus,
     setView(next) {

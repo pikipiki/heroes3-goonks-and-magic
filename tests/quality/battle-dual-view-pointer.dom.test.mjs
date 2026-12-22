@@ -129,10 +129,9 @@ it('cancels presses, ignores stale geometry and keeps arrows inside the field', 
   view.canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).not.toHaveBeenCalled()
 
-  const canvas = view.canvas
   const key = (name) => {
     const event = new KeyboardEvent('keydown', { key: name, cancelable: true })
-    canvas.dispatchEvent(event)
+    view.canvas.dispatchEvent(event)
     return event.defaultPrevented
   }
   expect(key('Enter')).toBe(false)
@@ -159,8 +158,8 @@ it('cancels presses, ignores stale geometry and keeps arrows inside the field', 
   view.setView('close')
   view.dual.sync()
   expect(key('ArrowLeft')).toBe(false)
-  canvas.dispatchEvent(pointer('pointerdown'))
-  canvas.dispatchEvent(pointer('pointerup'))
+  view.canvas.dispatchEvent(pointer('pointerdown'))
+  view.canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).toHaveBeenCalledTimes(4)
 })
 
@@ -175,14 +174,14 @@ it('ignores arrows before the first paint and taps after leaving the dual layout
   const signal = blur[2].signal
   canvas.hasPointerCapture = vi.fn(() => true)
   canvas.releasePointerCapture = vi.fn()
-  canvas.dispatchEvent(pointer('pointerdown'))
+  view.canvas.dispatchEvent(pointer('pointerdown'))
   view.setView('close')
   view.dual.sync()
   expect(canvas.releasePointerCapture).toHaveBeenCalledWith(1)
   expect(signal.aborted).toBe(true)
   view.setView('whole')
   view.dual.sync()
-  expect(view.canvas).not.toBe(canvas)
-  canvas.dispatchEvent(pointer('pointerup'))
+  expect(view.currentCanvas).not.toBe(canvas)
+  view.canvas.dispatchEvent(pointer('pointerup'))
   expect(view.onFocus).not.toHaveBeenCalled()
 })

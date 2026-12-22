@@ -72,7 +72,7 @@ it('switches between the dual portrait layout and the native layout', () => {
   expect(document.head.querySelector('link').href).toMatch(
     /battle-dual-view\.css$/,
   )
-  expect(view.canvas).toBeNull()
+  expect(view.currentCanvas).toBeNull()
   expect(view.dual.sync()).toBe(true)
   const canvas = view.canvas
   expect(view.dual.active).toBe(true)
@@ -91,7 +91,7 @@ it('switches between the dual portrait layout and the native layout', () => {
   expect(view.dual.sync()).toBe(false)
   expect(view.root.dataset.battleLayout).toBe('native')
   expect(view.scene.hasAttribute('aria-describedby')).toBe(false)
-  expect(view.canvas).toBeNull()
+  expect(view.currentCanvas).toBeNull()
   expect(canvas.width).toBe(0)
   expect(canvas.height).toBe(0)
   expect(view.scene.isConnected).toBe(true)
