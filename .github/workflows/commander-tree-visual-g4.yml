@@ -32,9 +32,23 @@ jobs:
           gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
           export UI_COMPARE_REF="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
           git fetch origin "$UI_COMPARE_REF" --no-tags --depth=1
+          reference="$RUNNER_TEMP/commander-reference"
+          git worktree add --detach "$reference" "$UI_COMPARE_REF"
+          (
+            cd "$reference"
+            if test -f pnpm-lock.yaml; then
+              pnpm install --frozen-lockfile --ignore-scripts
+            else
+              npm ci --ignore-scripts
+            fi
+            node scripts/build-ui.mjs
+          )
           export UI_CASES=commander,commander-tree UI_CAPTURE_ALL=1 UI_STABLE_MENU_CAPTURE=1
           for format in phone tablet; do
-            UI_FORMAT="$format" UI_COMPARE_BASELINE=1 UI_CAPTURE_DIR="$proof/expected" UI_REPORT_PREFIX="$proof/reference-$format" node work/browser-tests/material-screen-matrix-e2e.mjs
+            (
+              cd "$reference"
+              UI_FORMAT="$format" UI_COMPARE_BASELINE=0 UI_MATRIX_CAPTURE_SOURCE=reference UI_CAPTURE_DIR="$proof/expected" UI_REPORT_PREFIX="$proof/reference-$format" node work/browser-tests/material-screen-matrix-e2e.mjs
+            )
             UI_FORMAT="$format" UI_COMPARE_BASELINE=0 UI_CAPTURE_DIR="$proof/actual" UI_REPORT_PREFIX="$proof/candidate-$format" node work/browser-tests/material-screen-matrix-e2e.mjs
           done
           sha256sum web/dialog-presentation.mjs web/commander-tree.css > "$proof/sources.sha256"
@@ -47,8 +61,7 @@ jobs:
           const output=process.argv[2]
           const digest=value=>createHash('sha256').update(value).digest('hex')
           const rows=readdirSync(join(output,'actual')).filter(name=>name.endsWith('.png')).map(name=>{
-            const baselineName=name.replace('matrix-after-', 'matrix-before-')
-            const expected=readFileSync(join(output,'expected',baselineName))
+            const expected=readFileSync(join(output,'expected',name))
             const actual=readFileSync(join(output,'actual',name))
             const {changedPixels}=compareStorybookPixels(expected,actual)
             return {name,changedPixels,expectedSha256:digest(expected),actualSha256:digest(actual)}

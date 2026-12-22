@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. La réattestation du cumul exact est sur main à `00c9a2e7`. Le [déploiement Pages corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50928782156) est en file. La dernière publication aux empreintes vérifiées reste `7a1d74e8`. |
 | Lot en cours | P01 — qualifier le démontage du sélecteur lors de l’ouverture de l’arbre de commandant. |
 | Responsable actif | Codex, mesures GitHub Actions sur les branches de qualification. Le checkout principal conserve ses modifications préexistantes. |
-| Prochaine action | Vérifier la comparaison du sélecteur et de son arbre contre le dernier Pages réussi. |
+| Prochaine action | Comparer les deux copies après une sélection de compétence identique. |
 | Dernier relais | [Comparaison du sélecteur et de l’arbre de commandant](docs/typescript-migration/lots/G4-commander-tree-visual-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. Les preuves G0 à G5 doivent être réunies sur une révision commune. Le registre Vitest est couvert et [G3 revalidée sur les mêmes sources](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50903008412). G2 et G4 disposent de preuves partielles et G5 reste ouverte. |
