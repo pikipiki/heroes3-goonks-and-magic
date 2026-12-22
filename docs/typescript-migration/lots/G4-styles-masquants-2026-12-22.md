@@ -42,4 +42,6 @@ Le parcours `spell-eligibility` a révélé un défaut présent en ligne. Au tou
 
 Le nouveau test est inscrit à l’inventaire G0. Le parcours réparé passe trois fois dans Chromium et WebKit, en portrait et en paysage. Les 54 tests ciblés des composants, le lint et le contrôle des commentaires passent. La correction touche `src/ui` : elle demande sa propre qualification avant publication.
 
-La vague déléguée 2 porte sur `army-upgrades-ui`. Le parcours `material-select` échoue par son montage de test, qui ouvre une fenêtre native au lieu de la fenêtre MUI du jeu. Il convient au lot suivant.
+La vague déléguée 2 répare `army-upgrades-ui` : contrat approuvé par Codex, réécriture par DeepSeek, relecture ici. Une erreur de nom accessible a été corrigée à la main. Le parcours passe trois fois dans Chromium et WebKit, en français et en anglais. L’import dynamique lancé depuis la page rendait l’ancien test instable : il échouait cinq fois sur six. Le parcours `material-select` échoue par son montage de test, qui ouvre une fenêtre native au lieu de la fenêtre MUI du jeu. Il convient au lot suivant.
+
+La [première qualification du menu](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51080465195) a été refusée : l’empreinte de `src/ui/runtime.mjs` liée aux témoins natifs n’était pas actualisée. Elle l’est dans cette révision. La capture en ligne de `battle-camera` a aussi échoué avant toute comparaison, comme lors d’une qualification précédente ; la suite est à rejouer.
