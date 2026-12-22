@@ -85,7 +85,7 @@ it('switches between the dual portrait layout and the native layout', () => {
   )
   view.root.dataset.battleDualMode = 'legacy'
   view.dual.sync()
-  expect(view.canvas).toBe(canvas)
+  expect(view.currentCanvas).toBe(canvas)
   expect(view.root.dataset.battleDualMode).toBeUndefined()
   view.setView('close')
   expect(view.dual.sync()).toBe(false)

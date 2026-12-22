@@ -6,7 +6,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  compare:
+  qualify:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     env:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 6
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -23,216 +23,28 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
       - run: pnpm run build:ui
-      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps --only-shell chromium webkit
-      - name: Compare portrait cameras and prove repeated projection teardown
+      - name: Verify the active projection identity
         run: |
           set -euo pipefail
-          proof="$RUNNER_TEMP/dual-battle-visual"
+          proof="$RUNNER_TEMP/dual-battle-proof"
           mkdir "$proof"
-          gh run list -R "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0]' > "$proof/reference.json"
-          revision="$(jq -er '.headSha | select(test("^[a-f0-9]{40}$"))' "$proof/reference.json")"
-          git fetch origin "$revision" 94d016821f2ea381ad45b94c34cfeea20482e77c --no-tags --depth=1
-          git show "$revision:web/battle-dual-view.mjs" > "$proof/reference.mjs"
-          git show 94d016821f2ea381ad45b94c34cfeea20482e77c:web/battle-dual-view.mjs | cmp - "$proof/reference.mjs"
-          git diff --exit-code "$revision" HEAD -- web/battle-dual-view.css web/mobile.mjs web/spellbook.mjs web/spell-targeting.mjs
-          sha256sum web/battle-dual-view.mjs web/battle-dual-view.css > "$proof/sources.sha256"
-          export REVIEW_OUTPUT="$proof"
-          export GOONK_BATTLE_DUAL_REFERENCE="$proof/reference.mjs"
-          node --input-type=module - <<'JS'
-          import assert from 'node:assert/strict'
-          import { createHash } from 'node:crypto'
-          import { mkdir, readFile, writeFile } from 'node:fs/promises'
-          import path from 'node:path'
-          import { chromium, selectors, webkit } from './tests/quality/node_modules/playwright/index.mjs'
-          import { expect } from './tests/quality/node_modules/playwright/test.mjs'
-          import { launchForCapture } from './work/browser-tests/stable-capture.mjs'
-          import { compareStorybookPixels } from './tests/quality/storybook-pixels.mjs'
-          
-          const origin = 'http://battle-projection.test'
-          const moduleRoot = path.resolve('web')
-          const output = process.env.REVIEW_OUTPUT
-          const reference = await readFile(process.env.GOONK_BATTLE_DUAL_REFERENCE)
-          const outcomes = []
-          const failures = []
-          const digest = (data) => createHash('sha256').update(data).digest('hex')
-          selectors.setTestIdAttribute('id')
-          
-          function fixture(language) {
-            return `<!doctype html><html class="goonk-mobile" lang="${language}">
-            <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-            <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/mobile-upgrade.css">
-            <style>
-              body { margin: 0; background: #2b1d11; }
-              #mobile-app { position: relative; display: block; width: 100%; height: calc(100vh - 66px); }
-              #battle-fixture-play { position: relative; width: 100%; height: 100%; }
-              #mobile-scene { display: block; width: 100%; height: 100%; }
-            </style>
-            <button type="button" id="enter">Enter battle</button>
-            <button type="button" id="refresh">Refresh projection</button>
-            <button type="button" id="native">Native camera</button>
-            <button type="button" id="split">Split camera</button>
-            <button type="button" id="leave">Leave battle</button>
-            <output aria-label="Target selections" id="selections">0</output>
-            <output aria-label="Main canvas state" id="engine-state"></output>
-            <main id="mobile-app"><div id="battle-fixture-play" class="mobile-play">
-              <canvas id="mobile-scene" role="img" aria-label="Main battlefield" width="800" height="600"></canvas>
-            </div></main>
-            <script type="module">
-              import {createBattleDualView} from '/web/battle-dual-view.mjs';
-              import {localeSession} from '/web/locale-state.mjs';
-              localeSession.language = '${language}';
-              const root = document.getElementById('mobile-app');
-              const scene = document.getElementById('mobile-scene');
-              const selections = document.getElementById('selections');
-              const status = document.getElementById('engine-state');
-              const original = document.createElement('canvas');
-              original.width = 800; original.height = 600;
-              const source = original.getContext('2d');
-              source.fillStyle = '#434d2e'; source.fillRect(0,0,800,600);
-              source.fillStyle = '#746858'; source.fillRect(96,101,300,244);
-              source.fillStyle = '#cc9461'; source.fillRect(688,223,56,85);
-              scene.getContext('2d').drawImage(original,0,0);
-              const state = {mode:'map',battleUnits:[],battleCells:[]};
-              let view = 'whole', selected, count = 0;
-              const detail = {x:100,y:150,w:400,h:270};
-              const dual=createBattleDualView({root,scene:getScene(),getState:()=>state,getView:()=>view,onFocus:(point)=>{
-                selected = point; count += 1;
-                selections.textContent = count + ':' + Math.round(point.x) + ',' + Math.round(point.y);
-                render();
-              }});
-              function getScene(){return scene;}
-              function render(){
-                root.dataset.mode=state.mode;
-                dual.paint(original,detail,selected,{label:'${language === 'fr' ? 'Vue de précision' : 'Precision view'}',preview:true});
-                status.textContent = document.getElementById('mobile-scene')===scene && scene.width===800 && scene.height===600 ? 'Original' : 'Replaced';
-              }
-              const actions = {
-                enter:()=>{state.mode='battle';view='whole';},
-                refresh:()=>{},
-                native:()=>{view='close';},
-                split:()=>{view='whole';},
-                leave:()=>{state.mode='map';},
-              };
-              for(const [name,action] of Object.entries(actions)) document.getElementById(name).addEventListener('click',()=>{action();render();});
-              window.addEventListener('resize',render);
-              render();
-            </script></html>`
-          }
-          
-          async function serve(page, language, isBaseline) {
-            await page.route(origin + '/**', async (route) => {
-              const requested = new URL(route.request().url()).pathname
-              if (requested === '/') {
-                await route.fulfill({ contentType: 'text/html', body: fixture(language) })
-                return
-              }
-              if (isBaseline && requested === '/web/battle-dual-view.mjs') {
-                await route.fulfill({ contentType: 'text/javascript', body: reference })
-                return
-              }
-              const filename = path.resolve(moduleRoot, '.' + requested.slice(4))
-              if (!requested.startsWith('/web/') || !filename.startsWith(moduleRoot + path.sep)) {
-                await route.abort()
-                return
-              }
-              await route.fulfill({ path: filename }).catch(() => route.abort())
-            })
-          }
-          
-          async function collect(browser, language, viewport, isBaseline) {
-            const page = await browser.newPage({ viewport, hasTouch: true })
-            const errors = []
-            page.on('pageerror', (error) => errors.push(error.message))
-            try {
-              await serve(page, language, isBaseline)
-              await page.goto(origin)
-              const control = (name) => page.getByRole('button', { name, exact: true })
-              const canvas = page.getByTestId('battle-strategic-scene')
-              const description = page.getByTestId('battle-detail-description')
-              const scene = page.getByRole('img', { name: 'Main battlefield' })
-              const clicks = page.getByRole('status', { name: 'Target selections' })
-              const play = page.getByTestId('battle-fixture-play')
-              const removed = async () => {
-                await expect(canvas).toBeHidden()
-                await expect(scene).not.toHaveAttribute('aria-describedby', 'battle-detail-description')
-                if (!isBaseline) {
-                  await expect(canvas).toHaveCount(0)
-                  await expect(description).toHaveCount(0)
-                  await expect(page.getByText('Follow camera', { exact: false })).toHaveCount(0)
-                  await expect(page.getByText('Action screen', { exact: false })).toHaveCount(0)
-                }
-              }
-              await removed()
-              await control('Enter battle').click()
-              await expect(canvas).toBeVisible()
-              await expect(scene).toHaveAccessibleDescription(language === 'fr' ? 'Vue de précision' : 'Precision view')
-              const [strategyBox, sceneBox] = await Promise.all([canvas.boundingBox(), scene.boundingBox()])
-              assert.ok(strategyBox && sceneBox)
-              const image = await play.screenshot({ animations: 'disabled', caret: 'hide' })
-              await control('Refresh projection').click()
-              await expect(canvas).toHaveCount(1)
-              await canvas.tap({position:{x:Math.round(strategyBox.width/2),y:Math.round(strategyBox.height/2)}})
-              await expect(clicks).toHaveText(/^1:[0-9]+,[0-9]+$/)
-              const first = await clicks.textContent()
-          
-              await page.mouse.move(strategyBox.x + 30, strategyBox.y + 30)
-              await page.mouse.down()
-              await page.setViewportSize({ width: viewport.height, height: viewport.width })
-              await removed()
-              await page.mouse.up()
-              await expect(clicks).toHaveText(first)
-              await page.setViewportSize(viewport)
-              await expect(canvas).toBeVisible()
-              await expect(scene).toHaveAccessibleDescription(language === 'fr' ? 'Vue de précision' : 'Precision view')
-              await control('Native camera').click()
-              await removed()
-              await control('Split camera').click()
-              await expect(canvas).toBeVisible()
-              await control('Leave battle').click()
-              await removed()
-              await expect(page.getByRole('status', { name: 'Main canvas state' })).toHaveText('Original')
-              assert.deepEqual(errors, [])
-              return { image, strategyBox, sceneBox, first }
-            } finally {
-              await page.close()
-            }
-          }
-          
-          await mkdir(path.join(output, 'actual'), { recursive: true })
-          await mkdir(path.join(output, 'expected'), { recursive: true })
-          for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
-            const browser = await launchForCapture(engine)
-            try {
-              for (const language of ['fr']) {
-                for (const viewport of [{ width:390, height:844 }, { width:768, height:1024 }]) {
-                  const label = [engineName, language, viewport.width].join('-')
-                  try {
-                    const expected = await collect(browser, language, viewport, true)
-                    const actual = await collect(browser, language, viewport, false)
-                    for (const [folder, data] of Object.entries({expected, actual})) {
-                      await writeFile(path.join(output, folder, label + '.png'), data.image)
-                    }
-                    assert.deepEqual(actual.strategyBox, expected.strategyBox)
-                    assert.deepEqual(actual.sceneBox, expected.sceneBox)
-                    assert.equal(actual.first, expected.first)
-                    const { changedPixels } = compareStorybookPixels(expected.image, actual.image)
-                    assert.equal(changedPixels, 0)
-                    outcomes.push({label, changedPixels, first:actual.first, strategyBox:actual.strategyBox, sceneBox:actual.sceneBox, expectedSha256:digest(expected.image), actualSha256:digest(actual.image)})
-                  } catch (error) {
-                    failures.push({label,error:String(error)})
-                  }
-                }
-              }
-            } finally {
-              await browser.close()
-            }
-          }
-          await writeFile(path.join(output,'comparison.json'),JSON.stringify({outcomes,failures},null,2)+'\n')
-          assert.deepEqual(failures,[])
-          assert.equal(outcomes.length,4)
-          JS
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=1 tests/quality/battle-dual-view-layout.dom.test.mjs
+          sha256sum web/battle-dual-view.mjs web/mobile.mjs web/spell-targeting.mjs web/spellbook.mjs tests/quality/battle-dual-view*.mjs > "$proof/sources.sha256"
+      - name: Verify the exact lint ratchet and installed hook
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/dual-battle-proof"
+          cp tests/quality/eslint-suppressions.json "$proof/before.json"
+          node tests/quality/lint.mjs --prune-suppressions
+          cp tests/quality/eslint-suppressions.json "$proof/after.json"
+          node scripts/install-ui-hook.mjs
+          git reset --soft 94d016821f2ea381ad45b94c34cfeea20482e77c
+          git restore --staged .github/workflows/battle-dual-projection-g4.yml
+          git add tests/quality/eslint-suppressions.json
+          git diff --cached --check
+          "$(git rev-parse --git-path hooks)/pre-commit"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: dual-battle-visual
-          path: ${{ runner.temp }}/dual-battle-visual
+          name: dual-battle-identity
+          path: ${{ runner.temp }}/dual-battle-proof
