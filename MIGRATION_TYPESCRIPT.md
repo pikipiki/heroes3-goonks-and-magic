@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. pnpm et les contrats natifs sont qualifiés. Le rapport de couverture a été renouvelé sur les octets exacts de main. |
 | Lot en cours | P01 — vérification native de l’annulation du ciblage de sort. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier sur GitHub les deux états soumis au moteur et authentifier les captures. |
+| Prochaine action | Vérifier sur GitHub la restitution de la commande de défense et authentifier les captures. |
 | Dernier relais | [Annulation du ciblage de sort](docs/typescript-migration/lots/G2-native-battle-cancel-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |

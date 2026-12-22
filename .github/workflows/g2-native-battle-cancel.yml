@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -27,8 +27,9 @@ jobs:
       - name: Package exact main sources with the approved engine
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 00c9a2e7da638bcb3639fb4e347a6bc496b4976a
-          git diff --exit-code HEAD^ HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
+          base=00c9a2e7da638bcb3639fb4e347a6bc496b4976a
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code "$base" HEAD -- web src scripts work/vcmi-wasm mod game-data package.json pnpm-lock.yaml pnpm-workspace.yaml
           node scripts/prepare-web.mjs
           node scripts/build-ui.mjs
           node scripts/build-site.mjs
@@ -39,7 +40,7 @@ jobs:
           export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
           proof="$RUNNER_TEMP/native-battle-cancel"
           mkdir -p "$proof/chromium" "$proof/webkit"
-          git rev-parse HEAD HEAD^ > "$proof/revisions.txt"
+          git rev-parse HEAD 00c9a2e7da638bcb3639fb4e347a6bc496b4976a > "$proof/revisions.txt"
           node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
