@@ -1,5 +1,6 @@
 name: Qualify owned game menu screens and controls
 on:
+  workflow_dispatch:
   push:
     branches: [quality/g4-game-menu-ownership-20261222]
 permissions:
@@ -38,21 +39,21 @@ jobs:
           git add tests/quality/eslint-suppressions.json
           git diff --cached --check
           "$(git rev-parse --git-path hooks)/pre-commit"
-      - name: Check focused game menu tests and full coverage
+      - name: Check focused game menu tests and exact module coverage
         if: always() && !cancelled()
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/game-menu-quality"
           mkdir -p "$proof"
-          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/game-menu*.dom.test.mjs --reporter=json --outputFile="$proof/menu-tests.json"
-          pnpm --dir tests/quality run coverage 2>&1 | tee "$proof/coverage.log"
-          find tests/quality/coverage -maxdepth 2 -name '*.json' -exec cp '{}' "$proof" ';'
+          node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project dom --maxWorkers=2 tests/quality/game-menu*.dom.test.mjs --reporter=default --reporter=json --outputFile="$proof/menu-tests.json" --coverage.enabled --coverage.include=web/game-menu.mjs --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory="$proof/coverage"
+          jq -e '[.[]] | length==2 and all(.[]; .lines.pct==100 and .statements.pct==100 and .functions.pct==100 and .branches.pct==100)' "$proof/coverage/coverage-summary.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: game-menu-quality
           path: ${{ runner.temp }}/game-menu-quality
   visual:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -133,7 +134,15 @@ jobs:
           proof="$RUNNER_TEMP/game-menu-native"
           mkdir "$proof"
           sha256sum web/game-menu.mjs "$GOONK_TEST_SITE_ROOT/web/game-menu.mjs" "$GOONK_TEST_SITE_ROOT/engine-build.json" > "$proof/sources.sha256"
-          cmp web/game-menu.mjs "$GOONK_TEST_SITE_ROOT/web/game-menu.mjs"
+          node --input-type=module - <<'CHECK'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { versionModuleImports } from './scripts/version-runtime.mjs';
+          const packaged = readFileSync(join(process.env.GOONK_TEST_SITE_ROOT, 'web/game-menu.mjs'), 'utf8');
+          const [, release] = packaged.match(/\?v=([0-9a-f]{16})/);
+          assert.equal(packaged, versionModuleImports(readFileSync('web/game-menu.mjs', 'utf8'), release));
+          CHECK
           node work/browser-tests/static-server.mjs &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
