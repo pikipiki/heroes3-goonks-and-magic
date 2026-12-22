@@ -123,3 +123,5 @@ Captures `hero-army` et `blacksmith` : 48 écrans, deux navigateurs et deux lang
 À adapter avec les anciens parcours : `mobile-services-native-e2e.mjs` et `general-review-native-e2e.mjs`, absents de la CI, cherchent encore « Retour » dans le pied de la forge.
 
 « Bâtisseur » recouvrait « Plus » en paysage et « Retour » à 320 px en portrait. Le bouton vit maintenant dans la scène de la ville, au-dessus de la barre d’actions en portrait et en bas à gauche en paysage ; sa fenêtre ouverte reste au même niveau. 24 captures fermées et 24 ouvertes, deux navigateurs et deux langues, aucune anomalie. La matrice ne capturait que la fenêtre ouverte, ce qui cachait le défaut.
+
+Le [relevé des preuves G0 à G5](G0-G5-preuves-2026-12-22.md) dit ce qui reste valable et ce qui est à refaire sur la révision commune.
