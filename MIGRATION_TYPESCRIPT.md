@@ -11,11 +11,11 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Portrait, lignes de ressources et reprise d’arrêt WebKit qualifiés sur leurs sources exactes. |
 | Lot en cours | P01 — recomposer la carte du rail démonté et vérifier le périmètre commun. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Confirmer les 329 cartes conservées, les contrats natifs liés et le nouveau test enregistré. |
+| Prochaine action | Intégrer la correction visuelle avec la déclaration gameplay, puis le démontage à visuel constant après la publication précédente. |
 | Dernier relais | [Démontage du rail et couverture commune](docs/typescript-migration/lots/G4-rail-common-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
-| Preuve de couverture | [Cumul 330/330 commun au portrait, aux ressources et au runner de capture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50941531369). Les quatre seuils restent bloquants. |
+| Preuve de couverture | [330 cartes exactes sur le commandant et le rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Seule la carte du rail est remplacée. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
