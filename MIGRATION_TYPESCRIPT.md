@@ -11,7 +11,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 | Mise à jour | 22 décembre 2026. Le rail du hall est sur main à `51663d7c`. Sa [publication](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50964763149) a échoué sur la colonne du calendrier des modales, corrigée ici. |
 | Lot en cours | P01 — publication du portrait, des ressources et de la reprise du navigateur de comparaison. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Vérifier la nouvelle publication, puis corriger les fixtures de combat de la vue stratégique avant de la promouvoir. |
+| Prochaine action | Lire le rejeu natif du source 127, vérifier la nouvelle publication, puis corriger les fixtures de combat de la vue stratégique avant de la promouvoir. |
 | Dernier relais | [Colonne du calendrier dans le rail des modales](docs/typescript-migration/lots/G4-rail-calendar-column-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
 | Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
