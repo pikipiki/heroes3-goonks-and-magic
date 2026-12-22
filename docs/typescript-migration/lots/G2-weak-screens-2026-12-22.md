@@ -9,3 +9,5 @@ Quatre profils Chromium sont verts en local. Le workflow vérifie les 160 combin
 ## Rejeu des témoins dédiés
 
 Une matrice de 31 témoins rejoue les 70 variantes à rattacher, les châteaux hébergés et les choix de carte sur la révision publiée. Elle refuse tout écart de sources entre la branche et cette révision. Les anciens réglages qui limitaient certains témoins à un sous-ensemble ne sont pas repris.
+
+Le rejeu 50995515133 a été remplacé avant ses résultats, pour corriger un nombre attendu resté lié à un ancien réglage.

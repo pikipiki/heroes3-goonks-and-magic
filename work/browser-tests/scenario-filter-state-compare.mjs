@@ -267,5 +267,5 @@ await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',
 )
-assert.equal(evidence.length, selectedCase ? 1 : 64)
+assert.equal(evidence.length, 64)
 assert.ok(evidence.every(({ changedPixels }) => changedPixels === 0))
