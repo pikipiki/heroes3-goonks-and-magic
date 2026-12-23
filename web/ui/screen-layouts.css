@@ -49,6 +49,9 @@
   #mobile-app[data-mode=map]>.mobile-top{grid-column:2/-1}
   #mobile-app .ui-screen-layout>.ui-screen-header{--ui-header-padding:calc(var(--mobile-top-height,0px) + 8px) 8px 8px}
   #mobile-app .online-lobby[data-online-view=create]>.online-lobby-body{display:flex;flex-direction:column;gap:16px}
+  #mobile-app .online-lobby-actions.ui-action-dock{justify-content:flex-start}
+  #mobile-app .online-lobby-actions>.ui-action-group{flex:none}
+  #mobile-app .online-lobby-actions .ui-overflow-trigger{flex:0 0 auto}
   #mobile-app[data-battle-result] .ui-screen-header{--ui-header-padding:8px}
   #mobile-app[data-dialog-presentation] .ui-screen-header{--ui-header-padding:8px}
   #mobile-app .town-service>header{--ui-header-padding:calc(var(--mobile-top-height,0px) + 8px) 8px 8px}

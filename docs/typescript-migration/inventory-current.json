@@ -646,6 +646,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/fullscreen-gesture.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/g2-coverage-fixture.mjs": {
     "evidence": "tests/quality/g2-coverage.test.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -2299,6 +2304,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/spell-names.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/spell-scroll-henchman.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3318,6 +3328,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/choice-return-e2e.mjs": {
+    "evidence": "work/browser-tests/lobby-visual-journey.mjs (import), run by hand; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/commander-level-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3656,6 +3671,11 @@
   "work/browser-tests/online-notice-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:4 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/online-room-rail-e2e.mjs": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/opfs-bridge-contention.mjs": {
