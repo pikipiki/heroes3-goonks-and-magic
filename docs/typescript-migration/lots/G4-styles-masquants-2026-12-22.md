@@ -308,3 +308,5 @@ La publication 51194735568 a cinq contrôles verts sur six. Le transfert de trou
 
 
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : cinq minuteries de moins, 32 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec quatre défauts corrigés : troupe choisie perdue après un transfert sans réponse, « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+
+En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
