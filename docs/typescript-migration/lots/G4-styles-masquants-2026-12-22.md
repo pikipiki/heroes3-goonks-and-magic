@@ -446,3 +446,5 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 - **Limite :** ces tests simulent les réponses du moteur. La preuve avec le vrai moteur reste une ligne à part. Pour le fort de la colline, ils visent l’écran, pas `hill-fort-bridge.mjs` qui le relie au moteur.
 - **Validations :** les cinq fichiers et la matrice sont verts en local. Couverture complète non remesurée.
 - **Prochaine action :** brancher les parcours du vrai moteur avec leur durée mesurée.
+
+Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
