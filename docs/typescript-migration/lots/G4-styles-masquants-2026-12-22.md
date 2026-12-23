@@ -442,3 +442,10 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
 
 Suite de `quality/agent-salon-20261223` : la barre du royaume reste visible en portrait pendant les achats de la Tour d’émeraude et des bannières ; aucune règle de masquage ajoutée. Les panneaux gardent leur croix sans second bouton « Retour », qui faisait la même chose. Le parcours `bounded-concealment` vérifie maintenant ces deux règles. Les libellés du générateur de carte et de l’équipement sont traduits.
+
+## Relais du 23 décembre, 13 h 25
+
+- **Delta :** publication du lot du salon en ligne. Seuls les numéros de preuve de couverture et les relais changent depuis `3cb9cc66`.
+- **Validations :** [qualification verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51326903167). Avec le vrai jeu, `army-management-native-e2e` réussit. `mobile-garrison-native-e2e` échoue de la même façon sur la version en ligne. `town-navigation-native-e2e` et `troop-deployment-native-e2e` n’atteignent pas le menu sur le serveur Linux de test ; leur résultat reste inconnu.
+- **Reste :** 23 preuves avec le vrai moteur dans la matrice G1, puis la validation commune de G0 à G5.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
