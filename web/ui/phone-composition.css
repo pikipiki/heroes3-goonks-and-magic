@@ -148,7 +148,7 @@
 
 /* An empty kingdom has actions, without reserving a missing hero's summary. */
 @layer ui-composition {
- #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav:not(:has(>.hero-movement-summary)){grid-template-rows:48px;grid-auto-rows:48px;min-height:0;height:auto;max-height:none;align-content:end}
+ #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav:not(:has(>.hero-movement-summary)){grid-template-rows:auto;grid-auto-rows:auto;min-height:0;height:auto;max-height:none;align-content:end}
  #mobile-viewport #mobile-app[data-mode=map]>.mobile-nav.ui-map-compact:not(:has(>.hero-movement-summary))>button:not([hidden]){grid-row:1}
 }
 
@@ -179,6 +179,11 @@
   #mobile-app[data-sheet=weekly-recruits]>.mobile-top>.mobile-resources:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:14px;align-content:center;column-gap:4px;padding-inline:0}
   #mobile-app[data-sheet=weekly-recruits]>.mobile-top .mobile-resource{flex-direction:row;justify-content:flex-start;gap:2px;white-space:nowrap}
   #mobile-app[data-sheet=weekly-recruits]>.mobile-top .mobile-resource img{width:12px;height:12px}
+ }
+ @container goonk-viewport (orientation:portrait) and (max-width:359px){
+  #mobile-app>.mobile-top>.mobile-resources:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:14px;align-content:center;column-gap:4px;padding-inline:0}
+  #mobile-app>.mobile-top .mobile-resource{flex-direction:row;justify-content:flex-start;gap:2px;white-space:nowrap}
+  #mobile-app>.mobile-top .mobile-resource img{width:12px;height:12px}
  }
  @container goonk-viewport (orientation:landscape){
   #mobile-app[data-sheet=weekly-recruits] .ui-purchase-header>.ui-purchase-resources .mobile-resource img{min-inline-size:12px;flex-shrink:1}

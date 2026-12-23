@@ -324,3 +324,5 @@ Corrections de la relecture sur `quality/agent-relecture-20261223` :
 - Une capture encore survolée au dernier essai échoue. Aucun survol inévitable n’a été trouvé dans la matrice téléphone et tablette.
 
 Reste à faire : couper une vraie connexion en ligne pendant un lancement, car les tests simulent les états du moteur. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Sept suites visuelles changent. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
