@@ -358,7 +358,7 @@ void PlayerMessageProcessor::handleCommand(PlayerColor player, const std::string
 		commandExit(player, words);
 	if(words[0] == "!help")
 		commandHelp(player, words);
-	if(words[0] == "!vote")
+	if(words[0] == "!vote" && gameHandler->gameServer().acceptsRuleVotes())
 		commandVote(player, words);
 	if(words[0] == "!kick")
 		commandKick(player, words);

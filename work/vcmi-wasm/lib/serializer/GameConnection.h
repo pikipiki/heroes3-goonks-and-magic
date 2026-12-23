@@ -18,6 +18,7 @@ VCMI_LIB_NAMESPACE_BEGIN
 class BinaryDeserializer;
 class BinarySerializer;
 struct CPack;
+struct LobbyClientConnected;
 class INetworkConnection;
 class GameConnectionPackReader;
 class GameConnectionPackWriter;
@@ -38,6 +39,12 @@ class DLL_LINKAGE GameConnection final : boost::noncopyable
 
 	std::mutex writeMutex;
 
+	template<typename Pack>
+	std::unique_ptr<Pack> retrieve(const std::vector<std::byte> & data);
+
+	template<typename Pack, typename... Others>
+	std::unique_ptr<CPack> retrieveOneOf(const std::vector<std::byte> & data);
+
 public:
 	bool isMyConnection(const std::shared_ptr<INetworkConnection> & otherConnection) const;
 	std::shared_ptr<INetworkConnection> getConnection();
@@ -50,6 +57,8 @@ public:
 
 	void sendPack(const CPack & pack);
 	std::unique_ptr<CPack> retrievePack(const std::vector<std::byte> & data);
+	std::unique_ptr<CPack> retrievePlayerMessage(const std::vector<std::byte> & data);
+	std::unique_ptr<LobbyClientConnected> retrieveGreeting(const std::vector<std::byte> & data);
 
 	void enterLobbyConnectionMode();
 	void setCallback(IGameInfoCallback & cb);

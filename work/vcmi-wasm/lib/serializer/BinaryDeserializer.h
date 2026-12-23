@@ -13,6 +13,7 @@
 #include "ESerializationVersion.h"
 #include "SerializerReflection.h"
 #include "../bonuses/BonusEnum.h"
+#include "../era/EraReceivedData.h"
 
 VCMI_LIB_NAMESPACE_BEGIN
 
@@ -61,11 +62,13 @@ private:
 	std::set<Serializeable *> loadedUniquePointers;
 	std::map<const Serializeable *, std::shared_ptr<Serializeable>> loadedSharedPointers;
 	IBinaryReader * reader;
+	std::size_t nesting = 0;
 
 	uint32_t readAndCheckLength()
 	{
 		uint32_t length;
 		load(length);
+		era_bridge::received_data::requireAvailable(length, reader->remaining());
 		//NOTE: also used for h3m's embedded in campaigns, so it may be quite large in some cases (e.g. XXL maps with multiple objects)
 		if(length > 1000000)
 		{
@@ -97,6 +100,7 @@ private:
 			{
 				valueUnsigned |= static_cast<uint64_t>(byteValue & 0x7f) << offset;
 				offset += 7;
+				era_bridge::received_data::requireIntegerShift(offset);
 			}
 			else
 			{
@@ -188,6 +192,7 @@ private:
 	template<typename T, typename std::enable_if_t<!std::is_same_v<T, bool>, int> = 0>
 	void load(std::vector<T> & data)
 	{
+		static_assert(!std::is_empty_v<T>);
 		uint32_t length = readAndCheckLength();
 
 		if constexpr(std::is_base_of_v<GameCallbackHolder, T>)
@@ -259,8 +264,11 @@ private:
 			}
 			auto createdPtr = app->createPtr(*this, cb);
 			auto dataNonConst = dynamic_cast<ncpT *>(createdPtr);
-			assert(createdPtr);
-			assert(dataNonConst);
+			if(!dataNonConst)
+			{
+				delete createdPtr;
+				throw std::bad_cast();
+			}
 			data = dataNonConst;
 			ptrAllocated(data, pid);
 			app->loadPtr(*this, cb, dataNonConst);
@@ -407,8 +415,8 @@ private:
 
 		if(length < 0)
 		{
-			int32_t stringID = -length - 1; // -1, -2 ... -> 0, 1 ...
-			data = loadedStrings[stringID];
+			// -1, -2 ... -> 0, 1 ...
+			data = loadedStrings[era_bridge::received_data::savedStringIndex(length, loadedStrings.size())];
 		}
 		if(length == 0)
 		{
@@ -416,6 +424,7 @@ private:
 		}
 		if(length > 0)
 		{
+			era_bridge::received_data::requireAvailable(length, reader->remaining());
 			data.resize(length);
 			this->read(static_cast<void *>(data.data()), length);
 			loadedStrings.push_back(data);
@@ -427,12 +436,13 @@ private:
 	{
 		int32_t which;
 		load(which);
-		assert(which < sizeof...(TN));
+		const auto index = era_bridge::received_data::alternativeIndex(which, sizeof...(TN));
+		const era_bridge::received_data::Nesting level(nesting, reader->remaining().has_value());
 
 		// Create array of variants that contains all default-constructed alternatives
 		const std::variant<TN...> table[] = { TN{ }... };
 		// use appropriate alternative for result
-		data = table[which];
+		data = table[index];
 		// perform actual load via std::visit dispatch
 		std::visit([&](auto& o) { load(o); }, data);
 	}

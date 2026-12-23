@@ -64,6 +64,7 @@ public:
 	virtual void notifyObjectAboutRemoval(const CGObjectInstance * visitedObject, const CGHeroInstance * visitingHero) const;
 	virtual bool completesHeroLevelUp() const { return false; }
 
+	virtual bool acceptsReply(std::optional<int32_t> reply) const;
 	virtual void setReply(std::optional<int32_t> reply);
 	virtual std::string toString() const;
 

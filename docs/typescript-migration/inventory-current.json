@@ -3508,12 +3508,27 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-identifiers-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-map-starts-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/hosted-match-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-requests-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/hosted-rules-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -3756,6 +3771,21 @@
   "work/browser-tests/native-map-starts.mjs": {
     "evidence": "work/browser-tests/hosted-map-starts-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-match-messages.mjs": {
+    "evidence": "work/browser-tests/hosted-requests-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-match-orders.mjs": {
+    "evidence": "work/browser-tests/hosted-identifiers-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-match-seat.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/native-match-server.mjs": {

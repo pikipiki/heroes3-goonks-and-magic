@@ -24,6 +24,7 @@ class HostedRestoreServer final : public TurnCheckpointServer
 	bool ready = false;
 	std::set<PlayerColor> humanSeats;
 	static constexpr auto aiConnection = static_cast<GameConnectionID>(9);
+	static constexpr size_t largestRequest = 1024 * 1024;
 
 	struct Encounter
 	{
@@ -218,6 +219,12 @@ public:
 
 	bool controlsNeutralBattles() const override { return true; }
 
+	bool acceptsPlayerSaves() const override { return false; }
+
+	bool acceptsSpectators() const override { return false; }
+
+	bool acceptsRuleVotes() const override { return false; }
+
 	bool isEncounterPendingFor(const PlayerColor & color) const override
 	{
 		return waitingEncounter && waitingEncounter->attacker == color;
@@ -334,9 +341,9 @@ public:
 			}
 			authorized.emplace(connection, color);
 		}
-		catch(const std::exception &)
+		catch(const std::exception & error)
 		{
-			logNetwork->warn("Closing invalid hosted gameplay connection");
+			logNetwork->warn("Closing invalid hosted gameplay connection: %s", error.what());
 			connection->close();
 		}
 	}
@@ -345,6 +352,13 @@ public:
 	{
 		if(dynamic_cast<LobbyClientDisconnected *>(&pack))
 			connection->getConnection()->close();
+	}
+
+	std::unique_ptr<CPack> readPack(GameConnection & connection, const std::vector<std::byte> & message) const override
+	{
+		if(message.size() > largestRequest)
+			throw std::length_error("Hosted request is too large");
+		return connection.retrievePlayerMessage(message);
 	}
 
 private:
@@ -390,9 +404,8 @@ private:
 		}
 
 		auto client = std::make_shared<GameConnection>(connection);
-		auto pack = client->retrievePack(message);
-		auto * hello = dynamic_cast<LobbyClientConnected *>(pack.get());
-		if(!hello || hello->version != ESerializationVersion::CURRENT)
+		const auto hello = client->retrieveGreeting(message);
+		if(hello->version != ESerializationVersion::CURRENT)
 		{
 			logNetwork->info("Hosted join rejected for invalid or incompatible hello from seat %d", color.getNum());
 			connection->close();

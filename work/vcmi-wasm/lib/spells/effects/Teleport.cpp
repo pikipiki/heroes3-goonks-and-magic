@@ -12,6 +12,7 @@
 #include "Teleport.h"
 #include "Registry.h"
 #include "../ISpellMechanics.h"
+#include "../Problem.h"
 #include "../../battle/IBattleState.h"
 #include "../../battle/CBattleInfoCallback.h"
 #include "../../battle/Unit.h"
@@ -74,6 +75,13 @@ bool Teleport::applicable(Problem & problem, const Mechanics * m, const EffectTa
 
 void Teleport::apply(ServerCallback * server, const Mechanics * m, const EffectTarget & target) const
 {
+	spells::detail::ProblemImpl ignored;
+	if(target.size() != 2 || !applicable(ignored, m, target))
+	{
+		server->complain("The unit cannot teleport there");
+		return;
+	}
+
 	const auto *targetUnit = target[0].unitValue;
 	const auto destination = target[1].hexValue;
 

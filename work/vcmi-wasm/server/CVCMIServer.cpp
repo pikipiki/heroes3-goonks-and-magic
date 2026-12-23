@@ -146,9 +146,14 @@ void CVCMIServer::onPacketReceived(const std::shared_ptr<INetworkConnection> & c
 	if (c == nullptr)
 		throw std::out_of_range("Unknown connection received in CVCMIServer::findConnection");
 
-	auto pack = c->retrievePack(message);
+	auto pack = readPack(*c, message);
 	CVCMIServerPackVisitor visitor(*this, this->gh, c);
 	pack->visit(visitor);
+}
+
+std::unique_ptr<CPack> CVCMIServer::readPack(GameConnection & connection, const std::vector<std::byte> & message) const
+{
+	return connection.retrievePack(message);
 }
 
 void CVCMIServer::setState(EServerState value)

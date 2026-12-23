@@ -40,6 +40,9 @@ public:
 	virtual bool usesTurnStartTimerQuery() const { return true; }
 	virtual bool isTurnTimerPaused(const PlayerColor &) const { return false; }
 	virtual bool controlsNeutralBattles() const { return false; }
+	virtual bool acceptsPlayerSaves() const { return true; }
+	virtual bool acceptsSpectators() const { return true; }
+	virtual bool acceptsRuleVotes() const { return true; }
 	virtual bool isEncounterPendingFor(const PlayerColor &) const { return false; }
 	virtual bool deferAttackWhenAbsent(const PlayerColor &, const PlayerColor &, const ObjectInstanceID &, const int3 &) { return false; }
 	virtual void applyPack(CPackForClient & pack) = 0;

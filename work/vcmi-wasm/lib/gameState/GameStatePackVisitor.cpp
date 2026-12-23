@@ -863,7 +863,7 @@ void GameStatePackVisitor::visitRebalanceStacks(RebalanceStacks & pack)
 					if (artifactIsLost)
 					{
 						BulkEraseArtifacts ea;
-						ea.artHolder = dstHero->id;
+						ea.artHolder = dstObj->id;
 						ea.posPack.emplace_back(ArtifactPosition::CREATURE_SLOT);
 						ea.creature = dst.slot;
 						ea.visit(*this);
@@ -933,7 +933,7 @@ void GameStatePackVisitor::visitPutArtifact(PutArtifact & pack)
 
 void GameStatePackVisitor::visitBulkEraseArtifacts(BulkEraseArtifacts & pack)
 {
-	const auto artSet = gs.getArtSet(pack.artHolder);
+	const auto artSet = gs.getArtSet(ArtifactLocation(pack.artHolder, pack.creature));
 	assert(artSet);
 
 	std::sort(pack.posPack.begin(), pack.posPack.end(), [](const ArtifactPosition & slot0, const ArtifactPosition & slot1) -> bool

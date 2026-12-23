@@ -352,7 +352,10 @@ bool BattleProcessor::makePlayerBattleAction(const BattleID & battleID, PlayerCo
 	if (!battle)
 		return false;
 
-	bool result = actionsProcessor->makePlayerBattleAction(*battle, player, ba);
+	if(!actionsProcessor->playerMayAct(*battle, player, ba))
+		return false;
+
+	const bool result = makeAutomaticBattleAction(*battle, ba);
 	if (gameHandler->gameState().getBattle(battleID) != nullptr && !resultProcessor->battleIsEnding(*battle))
 		flowProcessor->onActionMade(*battle, ba);
 	return result;

@@ -18,6 +18,7 @@ VCMI_LIB_NAMESPACE_BEGIN
 
 class CMapInfo;
 
+struct CPack;
 struct CPackForLobby;
 
 class GameConnection;
@@ -90,6 +91,7 @@ public:
 	// INetworkListener impl
 	void onDisconnected(const std::shared_ptr<INetworkConnection> & connection, const std::string & errorMessage) override;
 	void onPacketReceived(const std::shared_ptr<INetworkConnection> & connection, const std::vector<std::byte> & message) override;
+	virtual std::unique_ptr<CPack> readPack(GameConnection & connection, const std::vector<std::byte> & message) const;
 	void onNewConnection(const std::shared_ptr<INetworkConnection> &) override;
 	void onTimer() override;
 

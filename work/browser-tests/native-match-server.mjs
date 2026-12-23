@@ -149,6 +149,8 @@ export function openNativeMatchServer(program) {
   installGame(folder)
   return {
     journal,
+    checkpoint,
+    game: path.join(folder, 'game/vcmi'),
     saved: () => existsSync(checkpoint),
     running: () => Boolean(running),
     scenarios: (players) => listScenarios(program, env, players),

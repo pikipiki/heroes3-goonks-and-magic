@@ -32,6 +32,7 @@ class IBinaryReader
 public:
 	virtual ~IBinaryReader() = default;
 	virtual int read(std::byte * data, unsigned size) = 0;
+	virtual std::optional<std::size_t> remaining() const { return std::nullopt; }
 };
 
 /// Base class for serializers
