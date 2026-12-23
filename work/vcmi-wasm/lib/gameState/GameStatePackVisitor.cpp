@@ -1285,9 +1285,7 @@ void GameStatePackVisitor::visitCommanderLevelUp(CommanderLevelUp & pack)
 
 void GameStatePackVisitor::visitBattleStart(BattleStart & pack)
 {
-	assert(pack.battleID == gs.nextBattleID);
-
-	pack.info->battleID = gs.nextBattleID;
+	pack.info->battleID = pack.battleID;
 	pack.info->localInit();
 
 	if (pack.info->getDefendedTown() && pack.info->getSide(BattleSide::DEFENDER).heroID.hasValue())
@@ -1312,7 +1310,7 @@ void GameStatePackVisitor::visitBattleStart(BattleStart & pack)
 	}
 
 	gs.currentBattles.push_back(std::move(pack.info));
-	gs.nextBattleID = BattleID(gs.nextBattleID.getNum() + 1);
+	gs.nextBattleID = BattleID(pack.battleID.getNum() + 1);
 }
 
 void GameStatePackVisitor::visitBattleNextRound(BattleNextRound & pack)
