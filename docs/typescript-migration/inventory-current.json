@@ -2516,6 +2516,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/touch-drift.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-choice.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2992,6 +2997,11 @@
   "tests/quality/vitest-unit-transport.mjs": {
     "evidence": "tests/quality/vitest.config.mjs:70 (explicit config path); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/vitest-touch-surface.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (setupFiles); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/vitest.config.mjs": {
@@ -3811,6 +3821,11 @@
   "work/browser-tests/native-match-server.mjs": {
     "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-action-journal.mjs": {
+    "evidence": "work/browser-tests/native-published-state.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/native-published-state.mjs": {

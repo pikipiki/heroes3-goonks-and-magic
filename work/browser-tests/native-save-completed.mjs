@@ -8,15 +8,14 @@ export async function readCompletedNativeSave(page,command,{path='/home/web_user
    window.removeEventListener('goonk-save-persisted',listener);
    window.goonkTestSaveCompletion.done=true;
    window.goonkTestSaveCompletion.error=event.detail.ok?null:event.detail.error||'Native save persistence failed';
+   if(event.detail.ok)window.goonkTestSaveCompletion.bytes=Array.from(Module.FS.readFile(path));
   };
   window.addEventListener('goonk-save-persisted',listener);
  },path);
  await command(34,tag);
- await page.waitForFunction(()=>window.goonkTestSaveCompletion?.done,null,{timeout:90000});
- await page.waitForTimeout(100);
+ const completion=await page.waitForFunction(()=>window.goonkTestSaveCompletion?.done&&window.goonkTestSaveCompletion,null,{timeout:90000});
  await page.waitForFunction(()=>!window.goonkAutosaveStatus?.pending,null,{timeout:90000});
- return Buffer.from(await page.evaluate(path=>{
-  if(window.goonkTestSaveCompletion.error)throw Error(window.goonkTestSaveCompletion.error);
-  return Array.from(Module.FS.readFile(path));
- },path));
+ const {error,bytes}=await completion.jsonValue();
+ if(error)throw Error(error);
+ return Buffer.from(bytes);
 }
