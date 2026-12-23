@@ -170,7 +170,15 @@ function mount(){
  let noticeEnd=Infinity;
  setInterval(()=>{spellRecovery.update(state);autocombat.update(state);if(Date.now()>=noticeEnd)toastMount.hide();},250);
  const cancelSpell=(action=null,value=0)=>{selectedPoint=null;battleMove=false;if(sheetKind)closeSheet();return spellRecovery.request(state,action,value);};
- const pointer=(p,action=0)=>window.Module?._vcmiMobilePointer?.(p.x,p.y,action);
+ const sendPointer=(point,action)=>window.Module?._vcmiMobilePointer?.(point.x,point.y,action);
+ let openPopup=null;
+ const pointer=(point,action=0)=>{
+  if(action===3&&point!==openPopup)return;
+  if(action===2&&openPopup)sendPointer(openPopup,3);
+  if(action===2)openPopup=point;
+  if(action===3)openPopup=null;
+  sendPointer(point,action);
+ };
  const touches=protectTouchClicks(root,{context:()=>state.mode+':'+sheetKind+':'+state.heroId+':'+state.activeStack});
  const mapPan=createMapPan(d=>window.Module?._vcmiMobilePan?.(d.x,d.y));
  const notify=(text,duration=2800)=>{toastMount.show();toast.textContent=text;noticeEnd=Date.now()+duration;};
@@ -210,7 +218,7 @@ function mount(){
  const btn=(text,ui,primary=false,disabled=false)=>`<button data-ui="${ui}" ${disabled?'disabled':''} class="${primary?'primary':''}">${text}</button>`;
  const paintHeroMovement=watchHeroMovement(nav);
  const onlineLogin=createOnlineLogin(root,command);
- const onlineLobby=createOnlineLobby(root,command,()=>controls());
+ const onlineLobby=createOnlineLobby(root,command,()=>controls(),message=>notify(message));
  // Keep late-loaded styles on the same release as this module.
  for(const name of ['mobile-review','mobile-refinement','mobile-followup','mobile-compact','recruitment-view']){
   const link=document.createElement('link'),url=new URL('./'+name+'.css',import.meta.url);url.search=new URL(import.meta.url).search;

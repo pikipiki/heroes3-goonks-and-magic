@@ -4214,7 +4214,7 @@
       "count": 2
     },
     "id-length": {
-      "count": 93
+      "count": 92
     },
     "max-lines": {
       "count": 1
@@ -4237,11 +4237,8 @@
     }
   },
   "web/online-lobby.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 4
+      "count": 3
     },
     "max-lines-per-function": {
       "count": 1

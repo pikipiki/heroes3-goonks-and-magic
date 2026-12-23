@@ -1,5 +1,5 @@
 import {createUIElement,useScreenComponents,renderMarkup,restoreMovedActions,escapeUI as escape} from './ui/material-components.mjs';
-import {onlineInviteMarkup,onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle} from './online-room-entry.mjs';
+import {onlineInviteMarkup,onlineRoomButton as button,onlineRoomEntryMarkup,onlineRoomTitle,onlineUnconfirmedMessage,sendOnlineRoomAction as sendRoomAction} from './online-room-entry.mjs';
 import {showScenarioPreview} from './scenario-preview.mjs';
 import {isVisibleScenario,scenarioTitle} from './scenario-title.mjs';
 import {getLanguage} from './locale-state.mjs';
@@ -7,22 +7,9 @@ import {scenarioDetails} from './scenario-details.mjs';
 import {mountScenarioFilters} from './scenario-filters.mjs';
 
 const turnLimits = [0, 1, 2, 3, 5, 10];
+const answerLimit = 6000;
 
-function sendRoomAction(action, id) {
-  const module = window.Module;
-  if (!module?._vcmiOnlineRoomAction) return;
-  const bytes = new TextEncoder().encode(id);
-  const pointer = module._malloc(bytes.length);
-  if (!pointer) return;
-  try {
-    module.HEAPU8.set(bytes, pointer);
-    module._vcmiOnlineRoomAction(action, pointer, bytes.length);
-  } finally {
-    module._free(pointer);
-  }
-}
-
-export function createOnlineLobby(root, command, refresh) {
+export function createOnlineLobby(root, command, refresh, notify) {
   const panel = document.createElement('section');
   panel.className = 'online-lobby';
   // This panel renders both languages itself; player and scenario names are literal.
@@ -52,7 +39,7 @@ export function createOnlineLobby(root, command, refresh) {
     header = classic = body = footer = title = account = scenarioFilters = undefined;
   }
   let closeButton;
-  let state = {}, page = '', classicMode = false, sending = '', pendingTimer;
+  let state = {}, page = '', classicMode = false, sending = '', answerDeadline = Infinity;
   let limit = 2, privateRoom = true, loadGame = false, roomView = '', pendingScenario;
   const requested = new Map();
   const t = (english, french) => getLanguage() === 'fr' ? french : english;
@@ -217,10 +204,16 @@ export function createOnlineLobby(root, command, refresh) {
 
   function begin(action, ...args) {
     sending = action;
+    answerDeadline = Date.now() + answerLimit;
     render();
-    clearTimeout(pendingTimer);
-    pendingTimer = setTimeout(() => { sending = ''; render(); }, 6000);
     command(...args);
+  }
+
+  function releaseUnanswered() {
+    notify(onlineUnconfirmedMessage(pendingScenario !== undefined, t));
+    sending = '';
+    pendingScenario = undefined;
+    answerDeadline = Infinity;
   }
 
   function openScenarios() {
@@ -279,7 +272,7 @@ export function createOnlineLobby(root, command, refresh) {
       state = next;
       const newPage = next.mode === 'online-lobby' && window.Module?._vcmiOnlineRoomAction ? next.onlinePage || '' : '';
       if (newPage !== page) {
-        clearTimeout(pendingTimer);
+        answerDeadline = Infinity;
         sending = '';
         roomView = '';
         pendingScenario = undefined;
@@ -292,10 +285,11 @@ export function createOnlineLobby(root, command, refresh) {
         scrollTop = 0;
       }
       if (pendingScenario !== undefined && pendingScenario === next.onlineScenarioIndex) {
-        clearTimeout(pendingTimer);
+        answerDeadline = Infinity;
         sending = roomView = '';
         pendingScenario = undefined;
       }
+      if (Date.now() >= answerDeadline) releaseUnanswered();
       if (page === 'match' && next.onlineHost && !next.onlineLoading && !defaultScenario && next.onlineRoomLimit) {
         const visible = (next.onlineScenarios || []).filter(isVisibleScenario);
         const preferred = visible.find(map => map.width === 36 && map.castleChoice);
@@ -304,6 +298,7 @@ export function createOnlineLobby(root, command, refresh) {
           const chosen = preferred || ((!next.onlineScenarioFits || !isVisibleScenario({name:next.selectedMap})) && visible[0]);
           if (chosen && chosen.index !== next.onlineScenarioIndex) {
             pendingScenario = chosen.index;
+            answerDeadline = Date.now() + answerLimit;
             command(84, chosen.index);
           }
         }

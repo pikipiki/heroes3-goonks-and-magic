@@ -39,7 +39,7 @@ function setupOnlineLobby(language = 'en') {
     _vcmiOnlineRoomAction: roomAction,
   }
   const refresh = vi.fn()
-  const lobby = createOnlineLobby(root, command, refresh)
+  const lobby = createOnlineLobby(root, command, refresh, vi.fn())
   expect(roomPanel()).toBeNull()
   lobby.update({ mode: 'online-lobby', onlinePage: 'browser' })
   const player = playerControls(root)
@@ -161,15 +161,17 @@ it('handles browser, room preview, WASM room actions and classic view toggle in 
     onlineRooms: [{ id: 'no-host', host: undefined, size: 1, limit: 2 }],
   })
 
-  lobby.update({
+  const duelPreview = {
     mode: 'online-lobby',
     onlinePage: 'preview',
     onlinePreview: { host: 'Alice', name: 'Duel', size: 1, limit: 2 },
-  })
+  }
+  lobby.update(duelPreview)
   await player.press('Rejoindre')
   expect(command).toHaveBeenCalledWith(83)
   expect(player.button('Connexion…').disabled).toBe(true)
   vi.advanceTimersByTime(6100)
+  lobby.update(duelPreview)
   expect(player.button('Rejoindre').disabled).toBe(false)
 
   lobby.update({
