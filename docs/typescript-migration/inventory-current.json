@@ -328,7 +328,7 @@
   },
   "tests/quality/browser-signals.mjs": {
     "control": "vitest",
-    "evidence": "tests/quality/lint.mjs:11 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/check-browser-signals.mjs:1 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -349,6 +349,17 @@
   },
   "tests/quality/cave-builder.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/check-browser-signals.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/package.json:17 (script lint); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/check-browser-signals.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -2276,6 +2287,11 @@
   },
   "tests/quality/src-ui-runtime-rank-widgets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/stable-capture.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

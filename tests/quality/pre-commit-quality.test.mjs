@@ -51,7 +51,6 @@ beforeEach(() => {
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',
     quality + '/lint.mjs',
-    quality + '/browser-signals.mjs',
     quality + '/restrict-identifier.mjs',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
