@@ -1,3 +1,3 @@
 paid recruits, tavern, market and loan in WebKit|town-purchases-native-e2e|TEST_BROWSER=webkit
-artefacts, companion, hero exchange, level skill and mage guild in WebKit|hero-growth-native-e2e|TEST_BROWSER=webkit
+artefacts, companion, hero exchange, level skill, mage guild and garrison in WebKit|hero-growth-native-e2e|TEST_BROWSER=webkit
 mithril, hill fort and boat purchase in WebKit|map-services-native-e2e|TEST_BROWSER=webkit
