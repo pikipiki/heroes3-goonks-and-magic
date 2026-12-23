@@ -1428,5 +1428,11 @@
     "previous": [
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
     ]
+  },
+  "work/vcmi-wasm/client/NetPacksClient.cpp": {
+    "current": "c8eba8da9cc08dc500a40c08af6ece8ea353bc183ee44f0852e0e51aee48bc9a",
+    "previous": [
+      "7ffbc375a5607b7d6a8dd92929eac85f64e5deabc0857460786276e5e0c88f50"
+    ]
   }
 }

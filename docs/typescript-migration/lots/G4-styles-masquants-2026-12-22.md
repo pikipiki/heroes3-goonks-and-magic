@@ -588,3 +588,10 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Durée :** le contrôle des cartes prend 1 min 58 s sur quatre cœurs d’un serveur Linux partagé et la partie hébergée 1 min 04 s. La compilation du serveur, faite seulement sans cache, ajoute environ 8 min : 11 min 15 s par addition. Deux parcours complets sans cache, ralentis par d’autres travaux, ont pris 12 min 55 s (avant l’allègement du journal du moteur) et 16 min 26 s. Rien n’a encore tourné sur GitHub, où l’étape de compilation a sa propre limite de 20 min.
 - **Compilation dans un clone neuf, non corrigé :** `build-engine.sh` sans argument s’arrête faute de Boost, car Ninja compile le moteur avant ses bibliothèques. Lancer d’abord `build-engine.sh boost-lib tbb-lib minizip-ng-lib squish-lib`.
 - **Prochaine action :** intégrer `quality/agent-serveur-heberge-20261223`, qualifier, puis relever la durée de `hosted-1` sur GitHub.
+
+## Relais du 23 décembre, 18 h
+
+- **Réunis :** le menu multijoueur qui se refermait au premier appui, l’artefact équipé par « Annuler », la case de triche sans effet et le moteur 0.4.325.
+- **Moteur :** relecture faite. 286 cartes sur 288 démarrent sur le serveur hébergé. `S_thelandofmagic_a` et `XL_warzone_a` restent en échec connu.
+- **Empreinte :** `NetPacksClient.cpp` a changé seulement pour l’embarquement sans interface. La transition est enregistrée, l’embuscade des voleurs n’est pas touchée.
+- **Prochaine action :** qualifier ce lot, relever la durée de `hosted-1`, puis publier.
