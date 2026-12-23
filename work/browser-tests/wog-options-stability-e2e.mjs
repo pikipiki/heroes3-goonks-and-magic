@@ -53,7 +53,8 @@ async function chooseRule({ page, bridge, text, rules, settings }, index) {
   })
   const label = field.getByText(value ? text.yes : text.no, { exact: true })
   const start = page.getByRole('button', { name: text.start })
-  await label.scrollIntoViewIfNeeded()
+  await restingBox(label, bridge)
+  await label.tap({ trial: true })
   await restingBox(label, bridge)
   const parts = {
     label,

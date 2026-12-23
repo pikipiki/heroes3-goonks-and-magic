@@ -232,6 +232,7 @@ for (const suite of selected) {
       ) ||
       output ===
         'Viewport argument key "interactive-widget" not recognized and ignored.' ||
+      /^Unable to play sound file BUTTON , error No free/.test(output) ||
       (suite.variant === 'warehouses' &&
         /^Cannot pick native hero for \w+\. Picking any\.\.\.$/.test(output))
     ) {

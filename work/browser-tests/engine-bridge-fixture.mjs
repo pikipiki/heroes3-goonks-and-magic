@@ -4,7 +4,6 @@ import { setImmediate as nextTurn } from 'node:timers/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
-import sharp from 'sharp'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const responseLimit = 15000
@@ -94,6 +93,7 @@ export async function expectClass(locator, expected, message) {
 }
 
 export async function colourSpread(locator) {
+  const { default: sharp } = await import('sharp')
   const { channels } = await sharp(await locator.screenshot()).stats()
   return Math.max(...channels.map((channel) => channel.stdev))
 }
