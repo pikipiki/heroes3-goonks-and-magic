@@ -92,9 +92,11 @@ it('ties each Pages comparison to its comparator and its declared suite', () => 
   for (const [name, control] of Object.entries(registry.pages)) {
     if (name === 'packaged-game') continue
     const { step, suite, comparator } = control
-    const body = workflow
+    const command = workflow
       .split(`      - name: ${step}\n`)[1]
       .split('\n      - ')[0]
+    const shared = /tests\/quality\/packaged-checks\.sh/u.exec(command)
+    const body = shared ? command + read(shared[0]) : command
     const path = `tests/quality/${comparator}.mjs`
     expect(body, name).toContain(path)
     const matrix = comparator === 'compare-screen-matrix'

@@ -6,7 +6,9 @@ shift
 baselines="$RUNNER_TEMP/goonk-visual-baseline"
 records="$RUNNER_TEMP/goonk-compared"
 review="$RUNNER_TEMP/goonk-review"
-mkdir -p "$baselines" "$records" "$review"
+qualified="$RUNNER_TEMP/goonk-qualified"
+mkdir -p "$baselines" "$records" "$review" "$qualified"
+printf '%s\n' "$GITHUB_SHA" > "$qualified/qualified-sha.txt"
 
 pages_comparison() {
   node --input-type=module -e '
@@ -49,12 +51,15 @@ record_part() {
     const [destination, part, output, passed, seconds, baseline] = process.argv.slice(1)
     const report = `${output}/comparison.json`
     const compared = existsSync(report)
+    const { results = [], failures = [], differences = failures } = compared
+      ? JSON.parse(readFileSync(report, "utf8"))
+      : {}
     const [suite] = part.split(":")
     const captures = passed === "yes" && suite !== "hosted-library"
       ? readdirSync(`${output}/actual`).filter((file) => file.endsWith(".png"))
       : []
     const images = compared && suite !== "hosted-library"
-      ? JSON.parse(readFileSync(report, "utf8")).results.map(({ file }) => file)
+      ? results.map(({ file }) => file)
       : captures
     const actual = `${output}/actual`
     const reports = suite !== "hosted-library" && existsSync(actual)
@@ -62,10 +67,19 @@ record_part() {
       : []
     const captured = capturedImages(reports.map((file) => JSON.parse(readFileSync(`${actual}/${file}`, "utf8"))))
     const record = { part, suite, images, captured, compared, passed: passed === "yes",
-      seconds: Number(seconds), reusedReference: baseline !== "" }
+      seconds: Number(seconds), reusedReference: baseline !== "", differences: differences.length,
+      job: Number(process.env.GOONK_PART_JOB), revision: process.env.GITHUB_SHA,
+      reference: process.env.VISUAL_REFERENCE_SHA,
+      declared: (process.env.GOONK_VISUAL_CHANGES ?? "").split(" ").filter(Boolean) }
     writeFileSync(destination, JSON.stringify(record) + "\n")
     console.log(`Part ${part}: ${images.length} screens, ${seconds} s, reference ${baseline ? "reused" : "captured"}, passed: ${passed}`)
   ' "$@"
+}
+
+keep_screens() {
+  local actual="$1/actual" destination="$qualified/$2/actual"
+  mkdir -p "$destination"
+  find "$actual" -maxdepth 1 \( -name '*.png' -o -name 'deps-*.json' -o -name baseline-sha.txt \) -exec cp {} "$destination/" \;
 }
 
 failed=()
@@ -88,6 +102,7 @@ for part in "$@"; do
       node tests/quality/compare-screen-matrix.mjs "$reference" "$output" "$suite" || passed=no
   fi
   name="${part//[:\/]/-}"
+  if [ "$passed" = yes ] && [ "$suite" != hosted-library ]; then keep_screens "$output" "$folder"; fi
   record_part "$records/$name.json" "$part" "$output" "$passed" "$((SECONDS - started))" "$baseline"
   if [ "$passed" = no ]; then failed+=("$part"); fi
   if [ "$passed" = no ] || [ -n "$(ls -A "$output/differences" 2>/dev/null)" ]; then

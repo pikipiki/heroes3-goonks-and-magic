@@ -274,28 +274,22 @@ jobs:
         run: bash tests/quality/browser-packages.sh restore
       - run: node node_modules/playwright-core/cli.js install --with-deps chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install chromium webkit
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
       - name: Compare with the last successful Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          deployed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')"
-          read -r VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA <<< "$deployed"
-          test -n "$VISUAL_REFERENCE_SHA"
-          export VISUAL_REFERENCE_RUN VISUAL_REFERENCE_SHA
-          echo "Reference $VISUAL_REFERENCE_SHA from run $VISUAL_REFERENCE_RUN"
-          GOONK_VISUAL_CHANGES="$(gh api "repos/$GITHUB_REPOSITORY/compare/$VISUAL_REFERENCE_SHA...$GITHUB_SHA" --jq '.commits[].commit.message' |
-            { grep -iE '^visual-change:[[:space:]]*[a-z0-9-]+([[:space:]]*,[[:space:]]*[a-z0-9-]+)*[[:space:]]*$' || true; } |
-            sed -E 's/^[^:]*:[[:space:]]*//' | tr ',\n' '  ' | xargs)"
-          export GOONK_VISUAL_CHANGES
-          echo "Declared visual changes: ${GOONK_VISUAL_CHANGES:-none}"
-          if printf '%s\n' $GOONK_VISUAL_CHANGES | grep -qx all; then exit 1; fi
-          git fetch --no-tags --depth=1 origin "$VISUAL_REFERENCE_SHA"
-          reference_dir="$RUNNER_TEMP/reference"
-          mkdir "$reference_dir"
-          git archive "$VISUAL_REFERENCE_SHA" package.json pnpm-lock.yaml pnpm-workspace.yaml scripts/build-ui.mjs src web tests/quality | tar -xf - -C "$reference_dir"
-          (cd "$reference_dir" && pnpm install --frozen-lockfile --ignore-scripts && pnpm run build:ui)
-          bash tests/quality/qualify-comparisons.sh "$reference_dir" ${{ matrix.parts }}
+          GOONK_PART_JOB: ${{ strategy.job-index }}
+        run: bash tests/quality/qualify-comparisons.sh "$GOONK_VISUAL_REFERENCE" ${{ matrix.parts }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-screens-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-qualified
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
@@ -308,9 +302,146 @@ jobs:
           name: comparison-${{ strategy.job-index }}
           path: ${{ runner.temp }}/goonk-review
           if-no-files-found: ignore
+  packaged:
+    name: Check the packaged game, part ${{ matrix.part }}
+    needs: packages
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['1', '2', '3 classic']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
+      - name: Build the public game
+        env:
+          GOONK_LOBBY_RELAY: ${{ vars.GOONK_LOBBY_RELAY }}
+          GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
+          GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
+          GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
+        run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
+      - name: Stage the package for native browser tests
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: bash tests/quality/stage-package.sh
+      - name: Verify the packaged game in Chromium and WebKit
+        timeout-minutes: 35
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '0'
+        run: TEMPORARY_BOOT_REFERENCE="$GOONK_VISUAL_REFERENCE" bash tests/quality/packaged-checks.sh ${{ matrix.part }}
+      - run: bash tests/quality/record-checks.sh packaged-${{ strategy.job-index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-packaged-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/goonk-checked
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: packaged-review-${{ strategy.job-index }}
+          path: |
+            ${{ runner.temp }}/packaged-check-durations.tsv
+            ${{ runner.temp }}/goonk-temporary-boot-comparison
+            ${{ runner.temp }}/session-recovery-native
+            ${{ runner.temp }}/hero-army-details-native
+            ${{ runner.temp }}/adibou-native
+            ${{ runner.temp }}/army-upgrade-native
+            ${{ runner.temp }}/troop-deployment-native
+            ${{ runner.temp }}/troop-equipment-native
+            ${{ runner.temp }}/battle-performance.json
+          if-no-files-found: ignore
+  journeys:
+    name: Play the publication journeys
+    needs: packages
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
+      - name: Verify the browser journeys
+        timeout-minutes: 40
+        run: bash tests/quality/quality-journeys.sh all
+      - run: bash tests/quality/record-checks.sh journeys
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-journeys
+          path: ${{ runner.temp }}/goonk-checked
+          if-no-files-found: error
+      - name: Check Storybook components
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: |
+          pnpm --dir tests/quality run build-storybook
+          pnpm --dir tests/quality run test:storybook
+      - name: Compare Storybook screenshots
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        env:
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: bash tests/quality/compare-storybook-reference.sh
+      - name: Verify unmounting, hidden shell elements and keyboard reach
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: pnpm --dir tests/quality run test:lifecycle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: storybook-review
+          path: ${{ runner.temp }}/goonk-storybook-comparison
+          if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: compare
+    needs: [compare, packaged, journeys]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -328,6 +459,11 @@ jobs:
           pattern: compared-*
           path: ${{ runner.temp }}/compared
           merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: checked-*
+          path: ${{ runner.temp }}/checked
+          merge-multiple: true
       - name: Join the parts and look for a missing or repeated screen
         run: |
           node --input-type=module - "$RUNNER_TEMP/compared" <<'JS'
@@ -344,6 +480,14 @@ jobs:
           assert.deepEqual(records.filter(({passed}) => !passed).map(({part}) => part), [])
           console.log(`${records.reduce((total, {images}) => total + images.length, 0)} screens compared once each`)
           JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-results
+          path: |
+            ${{ runner.temp }}/compared/*.json
+            ${{ runner.temp }}/checked/*.json
+          retention-days: 30
+          if-no-files-found: error
   source127:
     needs: packages
     if: ${{ !cancelled() }}

@@ -155,12 +155,12 @@
     "packaged-game": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
-      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"]
+      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data", "tests/quality/packaged-checks.sh"]
     },
     "temporary-boot": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
-      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"],
+      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data", "tests/quality/packaged-checks.sh"],
       "suite": "temporary-boot",
       "comparator": "compare-temporary-boot"
     }

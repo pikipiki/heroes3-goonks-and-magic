@@ -123,6 +123,13 @@ jobs:
             printf 'GOONK_VISUAL_REFERENCE_SHA=%s\n' "$reference_sha"
             printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
           } >> "$GITHUB_ENV"
+      - name: Accept the results already qualified on the same code
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOONK_SUITE: ${{ matrix.suite }}
+        run: bash tests/quality/accept-qualified-results.sh
       - name: Check comment ratchet
         if: matrix.suite == 'quality'
         env:
@@ -151,7 +158,7 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {coveredModules} from './tests/quality/covered-modules.mjs'
           const changes=new Set(execFileSync('git',['diff','--name-only',process.env.COVERAGE_EVIDENCE_SHA,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
-          assert.equal(coveredModules.length,343)
+          assert.equal(coveredModules.length,345)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
           JS
           gh run view "$COVERAGE_EVIDENCE_RUN" -R "$GITHUB_REPOSITORY" --json headSha,conclusion,jobs | jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" '.headSha == $revision and .conclusion == "success" and any(.jobs[]; .databaseId == 158358494492 and .name == "reconcile" and .conclusion == "success")'
@@ -199,19 +206,7 @@ jobs:
         if: matrix.suite == 'quality' && env.GOONK_VISUAL_SKIP != '1'
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
-        run: |
-          reference_dir="$GOONK_VISUAL_REFERENCE"
-          (
-            cd "$reference_dir"
-            if [ -f tests/quality/pnpm-lock.yaml ]; then
-              pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
-              pnpm --dir tests/quality run build-storybook
-            else
-              npm ci --prefix tests/quality --ignore-scripts
-              npm --prefix tests/quality run build-storybook
-            fi
-          )
-          pnpm --dir tests/quality run visual:storybook "$reference_dir/tests/quality/storybook-static" "$RUNNER_TEMP/goonk-storybook-comparison"
+        run: bash tests/quality/compare-storybook-reference.sh
       - name: Upload Storybook visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -222,16 +217,11 @@ jobs:
       - name: Verify the WoG setup while native settings are pending
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-options-stability-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-wog-setup bash tests/quality/quality-journeys.sh wog-setup
       - name: Verify native storage bridges and collect coverage
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: |
-          mkdir -p "$RUNNER_TEMP/storage-bridge-coverage"
-          OPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/opfs-worker.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/opfs-bridge-e2e.mjs
-          LIBOPFS_BRIDGE_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/libopfs.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/libopfs-bridge-e2e.mjs
-          STORAGE_PROGRESS_COVERAGE="$RUNNER_TEMP/storage-bridge-coverage/dialogs.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/storage-progress-e2e.mjs
-          node tests/quality/report-storage-bridge-coverage.mjs "$RUNNER_TEMP/storage-bridge-coverage" --check
+        run: bash tests/quality/quality-journeys.sh storage-bridges
       - name: Upload storage bridge coverage
         if: ${{ !cancelled() && matrix.suite == 'quality' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -242,33 +232,33 @@ jobs:
       - name: Verify spellbook reuse after native acknowledgements
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/spell-reuse-transition-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-spell-reuse bash tests/quality/quality-journeys.sh spell-reuse
       - name: Verify weekly recruits layout with large balances
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: REVIEW_OUTPUT="$RUNNER_TEMP/weekly-recruits-layout" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/weekly-context-rail-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-weekly-recruits bash tests/quality/quality-journeys.sh weekly-recruits
       - name: Verify the map rail fits short landscapes
         if: matrix.suite == 'quality'
         timeout-minutes: 5
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-map-rail bash tests/quality/quality-journeys.sh map-rail
       - name: Verify tight phone layouts
         if: matrix.suite == 'quality'
         timeout-minutes: 8
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tight-phone-layouts-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-tight-phones bash tests/quality/quality-journeys.sh tight-phones
       - name: Verify the cave builder opens at the top
         if: matrix.suite == 'quality'
         timeout-minutes: 8
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/cave-builder-opening-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-cave-builder bash tests/quality/quality-journeys.sh cave-builder
       - name: Verify screen titles stay readable on phones
         if: matrix.suite == 'quality'
         timeout-minutes: 8
-        run: node work/browser-tests/retry-browser-crash.mjs work/browser-tests/header-titles-e2e.mjs
+        run: bash tests/quality/qualified.sh journey-header-titles bash tests/quality/quality-journeys.sh header-titles
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
+          bash tests/quality/qualified.sh screens-hosted-library bash tests/quality/compare-hosted-library.sh "$reference_dir" "$RUNNER_TEMP/goonk-hosted-library-comparison"
       - name: Upload hosted saved games visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -296,7 +286,7 @@ jobs:
         timeout-minutes: 35
         env:
           ARMY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
+        run: bash tests/quality/qualified.sh screens-construction node tests/quality/compare-screen-matrix.mjs "$ARMY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-town-construction-comparison" construction
       - name: Upload town construction visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -310,7 +300,7 @@ jobs:
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
-          node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
+          bash tests/quality/qualified.sh screens-campaigns node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-comparison" campaigns
       - name: Upload campaign visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -323,7 +313,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-campaign-forms-comparison" campaign-dialogs
+          bash tests/quality/qualified.sh screens-campaign-dialogs node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-campaign-forms-comparison" campaign-dialogs
       - name: Upload campaign dialog form comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -336,7 +326,7 @@ jobs:
         timeout-minutes: 20
         env:
           CAMPAIGN_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
+        run: bash tests/quality/qualified.sh screens-campaign-media node tests/quality/compare-screen-matrix.mjs "$CAMPAIGN_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-campaign-media-comparison" campaign-media
       - name: Upload campaign media visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -349,9 +339,9 @@ jobs:
         timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/guild" mage-guild
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/progression" progression
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/mithril" mithril-prices
+          bash tests/quality/qualified.sh screens-mage-guild node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/guild" mage-guild
+          bash tests/quality/qualified.sh screens-progression node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/progression" progression
+          bash tests/quality/qualified.sh screens-mithril-prices node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-progression-and-guild/mithril" mithril-prices
       - name: Upload spell library, progression and Mithril visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -364,7 +354,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
+          bash tests/quality/qualified.sh screens-tavern node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-tavern-comparison" tavern
       - name: Upload tavern visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'town-campaign' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -377,8 +367,8 @@ jobs:
         timeout-minutes: 30
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/market" market
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/battle" battle-results
+          bash tests/quality/qualified.sh screens-market node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/market" market
+          bash tests/quality/qualified.sh screens-battle-results node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-action-results-comparison/battle" battle-results
       - name: Upload trade and battle result comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -391,7 +381,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
+          bash tests/quality/qualified.sh screens-spellbook-states node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-spellbook-comparison" spellbook-states
       - name: Upload spellbook comparison reports
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -404,7 +394,7 @@ jobs:
         timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
+          bash tests/quality/qualified.sh screens-troop-management node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-management-comparison" troop-management
       - name: Upload troop management visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -417,7 +407,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
+          bash tests/quality/qualified.sh screens-troop-equipment node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-troop-equipment-comparison" troop-equipment
       - name: Upload troop equipment visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -430,7 +420,7 @@ jobs:
         timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
+          bash tests/quality/qualified.sh screens-commander-level node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-commander-level-comparison" commander-level
       - name: Upload commander level-up visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'troop-management' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -443,7 +433,7 @@ jobs:
         timeout-minutes: 35
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
+          bash tests/quality/qualified.sh screens-hosted-flow node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-flow-comparison" hosted-flow
       - name: Upload hosted creation and entry visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -457,7 +447,7 @@ jobs:
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
           echo "HOSTED_SAVED_LAYOUT_REFERENCE=$reference_dir" >> "$GITHUB_ENV"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
+          bash tests/quality/qualified.sh screens-hosted-delete node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-hosted-delete-comparison" hosted-delete
       - name: Upload hosted deletion visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -468,7 +458,7 @@ jobs:
       - name: Compare hosted turn alert layouts
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 15
-        run: node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
+        run: bash tests/quality/qualified.sh screens-hosted-alerts node tests/quality/compare-screen-matrix.mjs "$GOONK_VISUAL_REFERENCE" "$RUNNER_TEMP/goonk-hosted-alerts-comparison" hosted-alerts
       - name: Upload hosted turn alert visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -495,7 +485,7 @@ jobs:
         timeout-minutes: 80
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
+          bash tests/quality/qualified.sh screens-gameplay node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-menu-comparison"
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload game menu visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
@@ -509,7 +499,7 @@ jobs:
         timeout-minutes: 15
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
+        run: bash tests/quality/qualified.sh screens-battle-camera node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-camera-comparison" battle-camera
       - name: Upload vertical battle visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -522,7 +512,7 @@ jobs:
         timeout-minutes: 18
         env:
           GAMEPLAY_LAYOUT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
+        run: bash tests/quality/qualified.sh screens-battle-inspection node tests/quality/compare-screen-matrix.mjs "$GAMEPLAY_LAYOUT_REFERENCE" "$RUNNER_TEMP/goonk-battle-inspection-comparison" battle-inspection
       - name: Upload battle inspection visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'gameplay' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -536,7 +526,7 @@ jobs:
         timeout-minutes: 18
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
+          bash tests/quality/qualified.sh screens-henchman node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-henchman-comparison" henchman
           printf 'reference=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
       - name: Upload henchman visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
@@ -551,8 +541,8 @@ jobs:
         env:
           ADVENTURE_LOADING_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
         run: |
-          node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
-          node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
+          bash tests/quality/qualified.sh screens-adventure-loading node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-adventure-loading-comparison" adventure-loading
+          bash tests/quality/qualified.sh screens-menu-launch node tests/quality/compare-screen-matrix.mjs "$ADVENTURE_LOADING_REFERENCE" "$RUNNER_TEMP/goonk-menu-launch-comparison" menu-launch
       - name: Upload adventure loading visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -567,7 +557,7 @@ jobs:
         timeout-minutes: 15
         env:
           HERO_EXCHANGE_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
+        run: bash tests/quality/qualified.sh screens-hero-exchange-split node tests/quality/compare-screen-matrix.mjs "$HERO_EXCHANGE_REFERENCE" "$RUNNER_TEMP/goonk-hero-exchange-split-comparison" hero-exchange-split
       - name: Upload hero exchange split visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -580,7 +570,7 @@ jobs:
         timeout-minutes: 15
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
+          bash tests/quality/qualified.sh screens-online-login node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-login-comparison" online-login
       - name: Upload online login visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -593,7 +583,7 @@ jobs:
         timeout-minutes: 20
         run: |
           reference_dir="$GOONK_VISUAL_REFERENCE"
-          node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
+          bash tests/quality/qualified.sh screens-online-notices node tests/quality/compare-screen-matrix.mjs "$reference_dir" "$RUNNER_TEMP/goonk-online-notice-comparison" online-notices
       - name: Upload online catalogue and invite visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'hosted' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -616,12 +606,7 @@ jobs:
         if: matrix.suite == 'packaged-game'
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
-        run: |
-          system_temp=$(node -p 'require("node:os").tmpdir()')
-          GOONK_AUDIT_OUTPUT=$(mktemp -d "${system_temp%/}/goonk-native-ci.XXXXXX")
-          export GOONK_AUDIT_OUTPUT
-          pnpm run build:web
-          printf 'GOONK_TEST_SITE_ROOT=%s\n' "$GOONK_AUDIT_OUTPUT" >> "$GITHUB_ENV"
+        run: bash tests/quality/stage-package.sh
       - name: Verify the packaged game in Chromium and WebKit
         if: matrix.suite == 'packaged-game'
         timeout-minutes: 35
@@ -630,53 +615,7 @@ jobs:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
           TEMPORARY_BOOT_REFERENCE: ${{ env.GOONK_VISUAL_REFERENCE }}
-        run: |
-          node work/browser-tests/static-server.mjs &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
-            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          failed_checks=()
-          run_check() {
-            local check_name="$1"
-            shift
-            printf 'Checking %s\n' "$check_name"
-            local started="$SECONDS"
-            if ! "$@"; then
-              failed_checks+=("$check_name")
-            fi
-            printf '%s\t%s\n' "$((SECONDS - started))" "$check_name" >> "$RUNNER_TEMP/packaged-check-durations.tsv"
-          }
-          run_check "startup images" node tests/quality/compare-temporary-boot.mjs "$TEMPORARY_BOOT_REFERENCE" "$GOONK_TEST_SITE_ROOT" "$RUNNER_TEMP/goonk-temporary-boot-comparison"
-          run_check "main menu launch in both browsers" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/menu-launch-e2e.mjs
-          run_check "persistent installation and session recovery on chromium" env UI_ENGINE=chromium UI_LANGUAGE=fr RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
-          run_check "persistent installation and session recovery on webkit" env UI_ENGINE=webkit UI_LANGUAGE=en UI_ORIENTATION=landscape RECOVERY_CAPTURE_DIR="$RUNNER_TEMP/session-recovery-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/session-recovery-e2e.mjs
-          run_check "tavern army details on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
-          run_check "tavern army details on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/tavern-army-details-native-e2e.mjs
-          mkdir -p "$RUNNER_TEMP/hero-army-details-native"
-          run_check "hero army details on chromium" env BROWSER=chromium UI_LANGUAGE=en UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
-          run_check "hero army details on webkit" env BROWSER=webkit UI_LANGUAGE=fr UI_CAPTURE_DIR="$RUNNER_TEMP/hero-army-details-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-army-details-native-e2e.mjs
-          run_check "hero spellbook on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
-          run_check "hero spellbook on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/hero-spellbook-native-e2e.mjs
-          run_check "town construction on chromium" env BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
-          run_check "town construction on webkit" env BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-construction-native-e2e.mjs
-          run_check "battle target selection on chromium" env BROWSER=chromium node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
-          run_check "battle target selection on webkit" env BROWSER=webkit node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-target-picker-native-e2e.mjs
-          run_check "Adibou animation and recruitment on chromium" env ADIBOU_BROWSER=chromium ADIBOU_LANGUAGE=fr ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/chromium" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
-          run_check "Adibou animation and recruitment on webkit" env ADIBOU_BROWSER=webkit ADIBOU_LANGUAGE=en ADIBOU_OUTPUT="$RUNNER_TEMP/adibou-native/webkit" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/adibou-native-e2e.mjs
-          run_check "town army transfer on chromium" env ARMY_BROWSER=chromium ARMY_LANGUAGE=fr node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          run_check "town army transfer on webkit" env ARMY_BROWSER=webkit ARMY_LANGUAGE=en node work/browser-tests/retry-browser-crash.mjs work/browser-tests/town-army-transfer-packaged-e2e.mjs
-          run_check "army upgrades on chromium" env TEST_BROWSER=chromium ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
-          run_check "army upgrades on webkit" env TEST_BROWSER=webkit ARMY_UPGRADE_OUTPUT="$RUNNER_TEMP/army-upgrade-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/army-upgrades-native-e2e.mjs
-          run_check "troop deployment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
-          run_check "troop deployment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_DEPLOYMENT_OUTPUT="$RUNNER_TEMP/troop-deployment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-deployment-native-e2e.mjs
-          run_check "troop equipment on chromium" env TEST_BROWSER=chromium UI_LANGUAGE=fr TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
-          run_check "troop equipment on webkit" env TEST_BROWSER=webkit UI_LANGUAGE=en TROOP_EQUIPMENT_OUTPUT="$RUNNER_TEMP/troop-equipment-native" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/troop-equipment-native-e2e.mjs
-          run_check "battle performance budget on chromium" env BATTLE_CPU_THROTTLING=2 BATTLE_PERFORMANCE_REPORT="$RUNNER_TEMP/battle-performance.json" node work/browser-tests/retry-browser-crash.mjs work/browser-tests/battle-performance-native-e2e.mjs
-          if [ "${#failed_checks[@]}" -gt 0 ]; then
-            printf 'Failed packaged check: %s\n' "${failed_checks[@]}"
-            exit 1
-          fi
+        run: bash tests/quality/qualified.sh packaged-game bash tests/quality/packaged-checks.sh 1 2 3
       - name: Upload the packaged check durations
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -691,13 +630,7 @@ jobs:
           PORT: '8767'
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
           ISOLATION_HEADERS: '0'
-        run: |
-          node work/browser-tests/static-server.mjs &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" |
-            cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
-          node work/browser-tests/retry-browser-crash.mjs work/browser-tests/wog-four-lots-classic-native-e2e.mjs
+        run: bash tests/quality/qualified.sh classic-gameplay bash tests/quality/packaged-checks.sh classic
       - name: Upload temporary boot visual comparisons
         if: ${{ !cancelled() && matrix.suite == 'packaged-game' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

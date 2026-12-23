@@ -18,6 +18,23 @@ Ce guide s’applique à tous les assistants et contributeurs : Claude, Codex, A
 - **Choix automatique entre version courte et complète** : pendant la passe candidate, la matrice enregistre, pour chaque capture, les fichiers chargés et le DOM vu (`deps-*.json`, publiés avec les captures, plus `baseline-sha.txt`). Au run suivant, `compare-screen-matrix.mjs` compare le commit de ces captures au commit courant. Il ne recapture que les écrans que les changements peuvent toucher ; les autres reprennent les captures du dernier run vert, et leur comparaison reste dans le rapport. Dès que la preuve manque, la suite repasse en version complète : changement d’outil de capture, de Playwright, d’un paquet ou de `build-ui`, CSS illisible ou global (`@font-face`, `@keyframes`, `:root`), carte absente ou incomplète. Les règles sont détaillées dans [le guide de la file d’attente visuelle](visual-queue.md). La variable de dépôt `GOONK_VISUAL_IMPACT=0` force la version complète.
 - Une ligne `Visual-change:` n’est reconnue que si elle contient uniquement des noms de suites séparés par des virgules.
 
+## Résultats repris de la qualification
+
+La publication ne rejoue pas un contrôle que la qualification `qualify/**` a déjà réussi sur le même code. L’étape « Accept the results already qualified on the same code » lit le run nommé par `COVERAGE_EVIDENCE_RUN` dans `pages.yml`, puis applique `tests/quality/qualification/reuse-rules.mjs`. Un contrôle est repris seulement si toutes ces conditions sont vraies :
+
+- l’API GitHub confirme un run `qualify-lot.yml` réussi, du même dépôt, au SHA épinglé, dont tous les jobs sont verts ;
+- entre ce SHA et le commit publié, seuls changent `MIGRATION_TYPESCRIPT.md`, les fiches `docs/typescript-migration/lots/` et les numéros de preuve de l’étape de couverture dans `pages.yml` ;
+- chaque archive reprise vient de ce run et correspond à l’empreinte donnée par l’API ;
+- les comparaisons ont utilisé le dernier déploiement réussi actuel et les mêmes déclarations `Visual-change:` ;
+- les captures de la suite sont complètes, et la suite est déclarée si et seulement si elle a changé ;
+- pour le jeu assemblé, la publication reconstruit le paquet de test et obtient la même empreinte.
+
+Sinon, `tests/quality/qualified.sh` lance le contrôle comme avant, et le journal donne la raison après « Runs again ». Les captures reprises sont republiées dans `visual-baseline-<suite>` pour le run suivant.
+
+La publication rejoue toujours : le lint, les ratchets, Vitest, la preuve de couverture, Storybook, les ponts de stockage, les devis d’armée, la reprise de session, le cycle de vie, la construction et `verify:web`. Elle vérifie aussi les fichiers en ligne après le déploiement.
+
+`tests/quality/packaged-checks.sh` et `tests/quality/quality-journeys.sh` portent la liste des contrôles du jeu assemblé et des parcours. Les deux workflows les appellent ; un contrôle s’ajoute donc à un seul endroit.
+
 ## Déclarer un changement visuel voulu
 
 Ajoutez au message du commit une ligne de ce type, en début de ligne :
