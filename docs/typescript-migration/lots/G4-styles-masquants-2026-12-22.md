@@ -517,4 +517,13 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Cause, dans le parcours :** avec le réglage d’origine, toucher la carte suffit et le jeu part aussitôt. Le parcours touchait ensuite « Move ». Sur un trajet d’un pas, le héros arrivait parfois avant, et le bouton était déjà grisé. Les traces montrent un ordre de marche automatique et une arrivée normale dans les dix échecs relevés.
 - **Correction :** `playServices` décoche « One-click movement » dans les réglages, comme un joueur. Le trajet reste affiché jusqu’à « Move ». Aucun délai, aucune relance, aucun changement du jeu.
 - **Preuves, moteur 0.4.323 en ligne :** dix-huit parcours simultanés donnaient dix échecs ; 54 essais sur 54 passent maintenant sous cette charge dans Chromium. WebKit passe trois fois, `hero-growth` et `town-purchases` une fois par navigateur.
-- **Reste :** six autres parcours touchent aussi « Move » après la carte : `builder`, `battle-performance`, `battle-target-picker`, `retreat`, `siege-victory` et `town-war-machine-residency`. Leur risque est déduit du code, sans échec observé dans ce lot.
+- **Suite :** les six autres parcours sont corrigés dans la section suivante.
+
+## La même marche dans six autres parcours, 23 décembre
+
+- **Delta :** `builder`, `battle-performance`, `battle-target-picker`, `retreat`, `siege-victory` et `town-war-machine-residency` suivaient bien la séquence « toucher la carte, attendre le trajet, toucher Move ». Ils décochent maintenant « Déplacement en un clic ». L’étape `separateRouteAndMove` est partagée dans `native-journey.mjs`, en français et en anglais. Aucun changement du jeu.
+- **Marche en un appui :** `adibou-native-e2e` garde le réglage d’origine et entre en combat par un seul appui sur la carte. Vert dans les deux navigateurs.
+- **Preuves :** douze essais avant et douze après par parcours, mêlés sous la même charge, dans Chromium. `builder` : 3 sur 12 avant, 12 sur 12 après ; ses neuf échecs sont sur « Move ». Les autres parcours n’ont montré aucun échec identifié sur « Move » avant la correction. Après : `battle-target-picker` et `siege-victory` 12 sur 12, `town-war-machine-residency` 11, `retreat` 10. WebKit : deux sur deux après pour les trois parcours de combat ; `builder` joue les deux navigateurs à chaque essai.
+- **`battle-performance` :** sous cette charge, 4 sur 12 avant et 3 sur 12 après, surtout sur le budget d’images. Avec deux essais à la fois, trois sur trois avant et après.
+- **À surveiller :** `retreat` a échoué une fois après la correction sur « rejoue dans la même manche » (manche 2 au lieu de 1). Cause non établie, après le début du combat. Les deux autres échecs après correction ont perdu leur cause, car la capture d’erreur a échoué elle aussi.
+- **Prochaine action :** lire la qualification de `quality/agents-20261222`, qui contient déjà ces fichiers.

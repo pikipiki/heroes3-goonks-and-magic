@@ -5,6 +5,7 @@ import {
   openLobby,
   openNativeJourney,
   selectScenario,
+  separateRouteAndMove,
   tapBesideHero,
 } from './native-journey.mjs'
 import { buildServicesMap } from './native-services-map.mjs'
@@ -15,17 +16,6 @@ export const gold = 6
 async function enableOption({ page }, option) {
   const choice = page.getByRole('radiogroup', { name: option, exact: true })
   await choice.getByRole('radio', { name: 'On', exact: true }).tap()
-}
-
-async function separateRouteAndMove({ page }) {
-  const button = (scope, name) =>
-    scope.getByRole('button', { name, exact: true })
-  await button(page, 'Game menu').tap()
-  await button(page.getByRole('dialog'), 'Settings').tap()
-  const settings = page.getByRole('dialog', { name: 'Settings' })
-  await settings.getByLabel('One-click movement', { exact: true }).uncheck()
-  await button(settings, 'Close').tap()
-  await settings.waitFor({ state: 'hidden' })
 }
 
 export async function playServices(

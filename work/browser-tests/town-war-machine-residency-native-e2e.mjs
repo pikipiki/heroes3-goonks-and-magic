@@ -5,6 +5,7 @@ import path from 'node:path'
 import {
   chooseAction,
   openNativeJourney,
+  separateRouteAndMove,
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
@@ -55,6 +56,7 @@ const journey = await openNativeJourney({
 })
 try {
   await startScenario(journey, scenario)
+  await separateRouteAndMove(journey)
   const inside = journey.engine.current()
   assert.equal(
     inside.townWarMachine?.key,

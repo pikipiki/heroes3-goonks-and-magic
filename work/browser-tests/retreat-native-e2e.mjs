@@ -3,6 +3,7 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import {
   chooseAction,
   openNativeJourney,
+  separateRouteAndMove,
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
@@ -28,6 +29,7 @@ const heroCard = ({ page }) => page.getByRole('button', { name: hero })
 async function meetGuards(journey) {
   const { engine } = journey
   await startScenario(journey, scenario)
+  await separateRouteAndMove(journey)
   await heroCard(journey).waitFor()
   await tapBesideHero(journey, { right: 4, down: 0 })
   await engine.until(({ hasPath }) => hasPath, 'The road to the guards')
