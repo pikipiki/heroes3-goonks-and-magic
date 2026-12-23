@@ -216,3 +216,5 @@ La mesure des performances en combat et la navigation des villes suivent aussi l
 Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des voleurs et la préparation de partie suivent l’état du moteur.
 
 La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur.
+
+Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sauf la mesure des performances, à confirmer sur GitHub Actions.
