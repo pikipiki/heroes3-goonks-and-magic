@@ -303,3 +303,5 @@ Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des 
 La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur.
 
 Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sauf la mesure des performances, à confirmer sur GitHub Actions.
+
+La publication 51194735568 a cinq contrôles verts sur six. Le transfert de troupes sous WebKit y échoue encore, alors qu’il passe sur le serveur. L’outil de test fait défiler le panneau de 134 px puis appuie aussitôt, et le jeu rejette un appui dont la cible bouge. L’essai fait maintenant défiler avant d’appuyer, et affiche le panneau en cas d’échec. La cause sur GitHub reste une déduction jusqu’au prochain passage.

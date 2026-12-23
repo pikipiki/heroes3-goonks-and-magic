@@ -126,6 +126,11 @@ async function selectSplitAndMove(garrison, hero) {
   return panel
 }
 
+async function tapAfterScroll(button) {
+  await button.scrollIntoViewIfNeeded()
+  await button.tap()
+}
+
 async function checkBulkTransfers(panel, garrison, hero) {
   const initialTotal = totalCreatures(garrison) + totalCreatures(hero)
   const transferTo = (army) =>
@@ -133,7 +138,7 @@ async function checkBulkTransfers(panel, garrison, hero) {
       .locator('.army-roster')
       .filter({ has: page.locator(`[data-army="${army.id}"]`) })
       .locator('.army-transfer-all')
-  await transferTo(hero).tap()
+  await tapAfterScroll(transferTo(hero))
   await wait(
     (armyId) =>
       goonkMobileState.armies
@@ -149,7 +154,7 @@ async function checkBulkTransfers(panel, garrison, hero) {
   await menu.waitFor()
   const bounds = await menu.boundingBox()
   assert(bounds?.height >= 48, 'The landscape actions menu has a 48 px target')
-  await transferTo(garrison).tap()
+  await tapAfterScroll(transferTo(garrison))
   await wait(
     (armyId) =>
       goonkMobileState.armies
@@ -169,7 +174,10 @@ try {
   const [garrison, hero] = await currentArmies()
   const panel = await selectSplitAndMove(garrison, hero)
   console.log('Native split confirmed')
-  await checkBulkTransfers(panel, garrison, hero)
+  await checkBulkTransfers(panel, garrison, hero).catch(async (error) => {
+    console.error('Army panel at the failure:', await panel.innerText())
+    throw error
+  })
   assert.deepEqual(pageErrors, [])
   console.log(
     'PASS native split, bulk transfers in both directions, and retention of the last creature',
