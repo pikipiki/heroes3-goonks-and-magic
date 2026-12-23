@@ -58,3 +58,21 @@ it('leaves the choices of a list untouched', async () => {
   expect(inside('listbox').queryByRole('menuitem')).toBeNull()
   menu.dispose()
 })
+
+it('takes the focus from the previous control before the menu opens', async () => {
+  const previous = entry('Selected troop')
+  const anchor = entry('Actions')
+  document.body.append(previous, anchor)
+  const menu = createPopupMenu({ anchor })
+  menu.setItems([entry('Manage')])
+  previous.focus()
+  const focused = []
+  document.addEventListener(
+    'focusin',
+    ({ target }) => focused.push(target.textContent),
+    { once: true },
+  )
+  menu.show()
+  expect(focused).toEqual(['Actions'])
+  menu.dispose()
+})

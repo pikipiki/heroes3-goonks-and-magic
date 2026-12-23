@@ -1283,8 +1283,9 @@
     ]
   },
   "work/browser-tests/wog-options-stability-e2e.mjs": {
-    "current": "cfedf7e237b075922f2ec6d6f9f7a9276a2d4d582ffcd89b27597a294425d2b3",
+    "current": "e6386b168b6a9c7135d0dd814a512f4b3b5a0bd0db6da6b2dae6a8409b17219c",
     "previous": [
+      "cfedf7e237b075922f2ec6d6f9f7a9276a2d4d582ffcd89b27597a294425d2b3",
       "a695fbb7bfd9e9090e6125036e2e62e6ad05da25f545c3716141f93a3141285f"
     ]
   },
@@ -1351,8 +1352,9 @@
     ]
   },
   "web/ui/menu.mjs": {
-    "current": "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
+    "current": "de218d3b0c313a259edc760dc955549f482d8b268946436f07c9f353622c77f3",
     "previous": [
+      "59909f8932a3b700650f909ad38d74adcef6d51ebe027fa7dd39f4ac118b2800",
       "02415998c778006b4b483d620ad0792feba85ee8aebd0171b3dd38305d197dea"
     ]
   },

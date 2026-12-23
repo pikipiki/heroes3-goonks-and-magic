@@ -373,3 +373,14 @@ Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les
 `wog-campaign-army-layout` et `army-accessible` étaient dépassés, sans régression du jeu. Ils sont réécrits avec de vrais gestes ; détail dans `DETTE-tests-dom-c-2026-12-22.md`.
 
 Sur `quality/agent-titres-20261223`, le titre et la phrase de la liste des campagnes occupent deux lignes, et les en-têtes de campagne passent sous la barre du haut en paysage. Les autres en-têtes de la matrice ont été mesurés. Détail dans `DEFAUTS-titres-2026-12-23.md`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+### Première publication refusée du 23 décembre, 6 h 40
+
+La [publication 51246907926](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51246907926) a échoué sur deux contrôles et n’a rien mis en ligne. Quatre causes, toutes traitées :
+
+- Au doigt, un bouton de menu ne prenait pas le focus avant l’ouverture. Après « Laisser une troupe », « Annuler » rendait donc le focus à la troupe et pas au bouton « … ». `web/ui/menu.mjs` donne maintenant le focus au bouton avant d’ouvrir. Vérifié avec le vrai jeu dans Chromium et WebKit.
+- `engine-bridge-fixture.mjs` chargeait `sharp`, absent du contrôle `packaged-game`. Le module est chargé seulement par la mesure de couleur.
+- `wog-options-stability-e2e.mjs` mesurait pendant l’ouverture du panneau. Il attend le repos avant de faire défiler (8 réussites sur 8).
+- Le moteur a signalé une fois « No free channels available » pour le son des boutons. Le parcours classique affiche ce message sans échouer.
+
+La qualification sur branche ne rejoue pas les contrôles `packaged-game` et `quality` de `pages.yml` : les lancer avec le jeu assemblé avant de publier.

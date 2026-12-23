@@ -23,7 +23,7 @@ export function createPopupMenu({anchor,container=anchor.parentElement,role='men
  function close(restore=true){if(!open)return;open=false;cancelAnimationFrame(focusFrame);session.shieldUntil=performance.now()+900;material.close();anchor.setAttribute('aria-expanded','false');if(session.active===api)session.active=null;if(restore&&anchor.isConnected)anchor.focus({preventScroll:true});}
  function focus(index){const items=options();if(!items.length)return;const item=items[Math.max(0,Math.min(index,items.length-1))];item.focus({preventScroll:true});if(item.offsetTop<list.scrollTop)list.scrollTop=item.offsetTop;else if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight;}
  function show(){
-  if(anchor.disabled)return;if(open){close();return;}session.active?.close(false);open=true;session.active=api;session.shieldUntil=performance.now()+900;
+  if(anchor.disabled)return;if(open){close();return;}session.active?.close(false);anchor.focus({preventScroll:true});open=true;session.active=api;session.shieldUntil=performance.now()+900;
   if(role==='menu')for(const item of list.querySelectorAll('button:not([role])'))item.setAttribute('role','menuitem');
   list.setAttribute('aria-label',typeof label==='function'?label():label);anchor.setAttribute('aria-expanded','true');material.show();
   const index=Math.max(0,options().findIndex(item=>item.getAttribute('aria-selected')==='true'));focus(index);focusFrame=requestAnimationFrame(()=>{if(open&&!list.contains(document.activeElement))focus(index);});
