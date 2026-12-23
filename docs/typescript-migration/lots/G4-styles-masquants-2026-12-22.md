@@ -361,3 +361,5 @@ Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois mi
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
 
 Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il passe quel que soit le dossier de lancement.
+
+`mobile-visual-refinement` est réécrit par des actions visibles : dix écrans, trois passages verts dans Chromium et WebKit.

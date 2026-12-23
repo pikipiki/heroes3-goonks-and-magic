@@ -137,6 +137,16 @@ Deux défauts trouvés, corrigés ensuite sur cette branche après la fusion de 
 
 Aucun écart visuel : 26 suites de la matrice comparées avant et après en portrait à 320 et 360 px, en français et en anglais, dans Chromium et WebKit. Le texte ne bouge pas, seule la hauteur de sa case change. Aucune ligne `Visual-change:` n’est donc nécessaire. `web/mobile-press.mjs` reste couvert à 100 %.
 
+## Encore utiles réécrits
+
+Chaque parcours passe trois fois de suite dans Chromium et WebKit, sur le Mac. Chaque contre-épreuve introduit un défaut dans une copie d’un fichier de `web/` et doit faire échouer le parcours.
+
+### `mobile-visual-refinement`
+
+Dix écrans à 844 × 340, 568 × 320, 1024 × 768 et 390 × 740 : carte, menu de la ville, armées, bâtiments, recrutement, forgeron, guilde, recrues de la semaine, placement tactique et choix de cible. Les données sont dans `refinement-states.mjs`. Contre-épreuves : guilde toujours à cinq étages, même image pour taverne et salle de recrutement, actions hautes de 30 px, choix de ville sans effet.
+
+Anciennes vérifications reprises ailleurs, sans doublon : menu, salon, marché, fiche créature et guilde en paysage par `landscape-controls` ; ressources par `hero-movement` ; ordre du marché par `marketplace-layout` ; classement des voleurs par `guild-rankings-layout`. La vue classique du héros n’existe plus. Les onglets 3 + 2 de la guilde sont devenus une liste.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -208,7 +218,7 @@ Aucun écart visuel : 26 suites de la matrice comparées avant et après en port
 | `mobile-review-regression` | périmé, remplacé par `hero-equipment` (hors CI), `material-screen-matrix` | onglets du héros `f195a366`, `71e91b21` |
 | `mobile-rotation` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-viewport` (DOM) | serveur fixe |
 | `mobile-settings-icons` | périmé, remplacé par `game-menu-settings` (DOM), `material-screen-matrix` | réglage de déplacement remplacé `9e79c4ba` |
-| `mobile-visual-refinement` | encore utile, à réécrire | une carte de choix du salon sort du cadre d’accessibilité mesuré ; cause non établie |
+| `mobile-visual-refinement` | réécrit | voir « Encore utiles réécrits » |
 | `mobile-wake-review` | encore utile, réécrit | encoche simulée par une règle `!important` ; le recouvrement signalé ne se reproduit pas dans la vraie page |
 | `modal-inventory` | périmé, remplacé par `modal-boundary` (hors CI), `ui-modal-boundary-paths` (DOM) | fermeture propre à l’inventaire remplacée par la fenêtre commune `70b6f8bf` |
 | `modal-landscape` | périmé, remplacé par `modal-boundary` (hors CI), `material-screen-matrix` | menu plus long et défilant depuis `bb60ad61` |

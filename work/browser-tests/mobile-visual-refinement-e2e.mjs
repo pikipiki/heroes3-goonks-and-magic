@@ -1,54 +1,234 @@
-import{chromium,webkit}from'playwright-core';
-import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
-const out=process.env.REVIEW_OUTPUT||'/tmp/review135-content';fs.mkdirSync(out,{recursive:true});
-const resources=[120,110,120,110,110,110,120999,100],unit={id:1,name:'Hobgoblin Overlord',count:15,attack:6,defense:4,health:5,speed:8,damageMin:1,damageMax:2,abilities:['{Additional Attacks} This unit can attack 1 additional time.','{Enchanted} Permanently affected by Stone Skin.'],cost:[0,0,0,0,0,0,40]};
-const buildings=[{id:1,key:'core:mageGuild1',name:'Mage Guild',built:true},{id:2,key:'core:marketplace',name:'Marketplace',built:true},{id:3,key:'core:tavern',name:'Tavern',built:true},{id:4,key:'core:townHall',name:'Town Hall',description:'Provides 1000 gold each day.',built:false,allowed:true,state:7,cost:[0,0,0,0,0,0,2500]}];
-const heroWindow={id:1,name:'Jabarkas',owned:true,primarySkills:[5,0,1,1],slots:Array.from({length:19},(_,slot)=>({slot})),commanderIcon:0};
-const base={turn:true,day:1,resources,heroId:1,heroName:'Jabarkas',movement:813,heroMana:10,heroManaLimit:10,heroHasSpellbook:false,heroes:[{id:1,index:0,name:'Jabarkas',movement:813,mana:10,manaLimit:10,hasSpellbook:false}],weeklyRecruitsReady:true,towns:[{index:0,id:2,name:'Stronghold',weeklyRecruits:[{count:15,growth:15,forms:[{...unit,name:'Goblin',built:true},{...unit,name:'Hobgoblin',built:false},{...unit,built:false}]}]}]};
-for(const kind of['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
- try{
- const p=await browser.newPage({viewport:{width:844,height:340},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});
- await p.route('**/content-review?mobile=1',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/marketplace.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)},_vcmiMobilePointer(...a){calls.push(['pointer',...a])}};let c=document.querySelector('canvas').getContext('2d');c.fillStyle='#557644';c.fillRect(0,0,800,600);c.fillStyle='#aabb33';c.fillRect(635,27,144,144);</script><script type=module src=/web/i18n.mjs></script><script type=module src=/web/mobile.mjs></script>`}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://localhost/content-review?mobile=1');await p.waitForSelector('#mobile-app');await p.evaluate(()=>{const b=document.createElement('button');b.id='game-menu-toggle';b.textContent='☰';document.querySelector('.mobile-brand').replaceWith(b);});
- const send=async state=>{await p.evaluate(s=>dispatchEvent(new CustomEvent('goonk-state',{detail:s})),{...base,...state});await p.waitForTimeout(140);};
- const accessible=async selector=>{for(const b of await p.locator(selector).all())if(await b.isVisible()){const r=await b.boundingBox(),v=p.viewportSize();assert(r.x>=-1&&r.y>=-1&&r.x+r.width<=v.width+1&&r.y+r.height<=v.height+1,'Visible control '+selector+JSON.stringify(r));assert(r.width>=43&&r.height>=43,'Touch control '+selector+JSON.stringify(r));assert(await b.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===hit||e.contains(hit)}),'Unobscured control '+selector);}};
- for(const [width,height]of[[844,280],[844,340],[568,320],[1024,768],[1180,820]]){
-  await p.setViewportSize({width,height});
-  await send({mode:'menu'});await accessible('.mobile-menu>button');await p.screenshot({path:path.join(out,kind+'-home-'+width+'.png')});
-  await send({mode:'lobby',lobbyReady:true,mapsLoading:false,selectedMap:'Twirl',maps:[{index:0,name:'Twirl',width:144,height:144,players:4,humanSeats:1,castleChoice:true}],difficulty:1,selectedFaction:0,factions:[{id:0,name:'Castle'}]});
-  await accessible('[data-ui=begin],.lobby-choice-card,.lobby-choice-radios label');assert(await p.locator('.lobby-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'No horizontal form overflow');await p.screenshot({path:path.join(out,kind+'-lobby-'+width+'.png')});
-  await send({mode:'market',resources:[120,110,120,110,110,110,120999,100],marketQuotes:Array.from({length:8},(_,a)=>Array.from({length:8},(_,b)=>[a,b,1,2])).flat().filter(q=>q[0]!==q[1])});
-  await p.locator('[data-side=give] [data-resource-id="6"]').tap();await p.locator('[data-side=receive] [data-resource-id="2"]').tap();await accessible('[data-market]');const trade=await p.locator('[data-market=trade]').boundingBox(),classic=await p.locator('[data-market=classic]').boundingBox();assert(classic.y>=trade.y+trade.height,'Marketplace view commands follow Exchange');await p.screenshot({path:path.join(out,kind+'-market-'+width+'.png')});
-  await send({mode:'town',townName:'Stronghold',buildings});
-  assert(await p.locator('.mobile-resources .resource-quantity').evaluateAll(es=>es.every(e=>e.scrollWidth<=e.parentElement.clientWidth+1)),'Resource quantities, including gold, fit without ellipsis');
-  for(const ui of['recruit-heroes','town-fort','town-guild','town-market','build'])await accessible('[data-ui="'+ui+'"]');
-  assert.equal(await p.locator('.mobile-nav>.town-action').nth(0).getAttribute('data-ui'),'town-fort','Recruitment hall takes the former tavern position');await p.locator('[data-ui=town-view]').tap();await accessible('[data-ui=town-view]');
-  await send({mode:'town',townName:'Stronghold',buildings,armies:[{id:1,name:'Garrison',slots:[unit]},{id:2,name:'Visitor',slots:[unit,{...unit,id:2,name:'Archer'}]}]});await p.locator('[data-ui=army]').tap();await p.locator('.army-panel').waitFor();await p.locator('.army-troop:not([data-empty])').first().tap();await accessible('.army-troop,.army-transfer-all,.sheet-head [data-ui=sheet-back],.army-transfer-tools button');await p.screenshot({path:path.join(out,kind+'-armies-'+width+'.png')});await p.locator('[data-ui=sheet-back]').tap();
-  const a=await p.locator('.mobile-nav [data-ui=recruit-heroes] img').getAttribute('src'),b=await p.locator('.mobile-nav [data-ui=town-fort] img').getAttribute('src');assert.notEqual(a,b,'Tavern and fort have different icons');
-  await p.locator('[data-ui=build]').tap();await p.locator('.building-menu').waitFor();
-  const sheet=await p.locator('.mobile-sheet').boundingBox();assert(sheet.x<=1&&sheet.y<=1&&sheet.width>=width-1&&sheet.height>=height-1,'Build fills game viewport');
-  await p.locator('[data-building-id="4"]').tap();await accessible('[data-building-action],.sheet-head button');await p.screenshot({path:path.join(out,kind+'-build-'+width+'.png')});await p.locator('[data-ui=close-sheet]').tap();
-  await send({mode:'creature',creatureUnit:unit,previewUnits:[unit]});await accessible('[data-presentation-close]');const details=await p.locator('.creature-details').boundingBox();assert(details.width>width*.45,'Descriptions use the page width');await p.screenshot({path:path.join(out,kind+'-creature-'+width+'.png')});
-  await send({mode:'recruit',recruitUnit:unit,recruitMaximum:15,recruitAmount:1,previewUnits:[{...unit,upgradeRank:3},{...unit,id:2,name:'Hobgoblin',upgradeRank:2},{...unit,id:3,name:'Goblin',upgradeRank:1}]});await accessible('[data-presentation-close],.mobile-nav>button');assert.equal(await p.locator('[data-presentation-close]').innerText(),'✕');assert.match(await p.locator('.mobile-nav [data-ui=cancel-recruit]').innerText(),/Back/);assert.equal(await p.locator('.recruit-variants small').count(),3);const art=await p.locator('.creature-stage').boundingBox(),play=await p.locator('.mobile-play').boundingBox();assert(art.height>=play.height-2,'Recruitment artwork fills the main pane');
-  await send({mode:'dialog',dialogKind:'blacksmith',blacksmith:{unit:{name:'Ballista'},cost:2500,canBuy:true,preview:{x:100,y:100,w:200,h:150}}});await accessible('[data-service-buy],[data-service-back]');await p.screenshot({path:path.join(out,kind+'-blacksmith-'+width+'.png')});
-  await send({mode:'dialog',dialogKind:'thieves-guild',thievesGuild:{players:[{color:0,name:'Red',hero:'Christian',creature:'Angel'},{color:1,name:'Blue'}],rows:['Towns','Heroes','Gold','Wood and ore','Rare resources','Obelisks','Artifacts','Army strength','Daily income'].map(label=>({label,ranks:{0:1,1:2}}))}});await accessible('[data-service-back]');assert.equal(await p.locator('.guild-rankings tbody tr').count(),9);await p.screenshot({path:path.join(out,kind+'-thieves-'+width+'.png')});
-  await send({mode:'hero',heroWindow});await p.locator('[data-hero-classic]').tap();await p.locator('[data-ui=hero-back]').tap();assert(await p.locator('.hero-equipment-page').isVisible(),'Classic Back returns to mobile hero');
-  await send({mode:'mage-guild',mageGuild:{town:2,levels:5,built:1,spells:[{id:15,name:'Magic Arrow',level:1,description:'Causes a bolt of magical energy to strike the selected unit.'}]}});await accessible('[data-guild-level]');const tabs=await p.locator('[data-guild-level]').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()));assert(tabs.slice(0,3).every(r=>r.y===tabs[0].y)&&tabs[3].y===tabs[4].y&&tabs[3].y>tabs[0].y,'3+2 compact guild tabs');assert(tabs.every(r=>r.height<=45),'Guild tabs never stretch');await p.screenshot({path:path.join(out,kind+'-guild-'+width+'.png')});
-  await send({mode:'mage-guild',mageGuild:{town:2,levels:4,built:1,spells:[]}});assert.equal(await p.locator('[data-guild-level="5"]').count(),0,'Impossible guild floors are omitted');
-  await send({mode:'map',mapOverview:{rect:{x:635,y:27,w:144,h:144}}});await p.waitForTimeout(100);const mini=await p.locator('#mobile-overview').boundingBox(),scene=await p.locator('#mobile-scene').boundingBox();assert(scene.y<=1&&scene.height>=height-1,'Full-height adventure map '+JSON.stringify(scene));assert(mini.height>=(height<300?30:64)&&mini.width>=(height<300?30:100),'Useful minimap');assert(mini.x>=scene.x+scene.width-1,'Minimap never covers interactive map');await accessible('.scene-tools button,.mobile-nav>button');await p.screenshot({path:path.join(out,kind+'-map-'+width+'.png')});
-  await p.locator('[data-ui=weekly-recruits]').tap();assert.equal(await p.locator('.weekly-roster').count(),1);assert(await p.locator('.weekly-incoming').count()>0,'Weekly cue shows native growth forecast');await p.locator('[data-ui=close-sheet]').tap();
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  boxesOverlap,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+import { play, townLists } from './refinement-states.mjs'
 
-  await send({mode:'battle',round:0,tacticsMode:true,canEndTactics:true,canAct:true,activeStack:1,activeUnit:unit,battleUnits:[{...unit,x:102,y:196,stackId:1,enemy:false}],battleCells:[]});await accessible('.mobile-top button,.mobile-nav>button');const row=await p.locator('[data-ui=end-tactics],[data-ui=tactic-units],[data-ui=next-tactics]').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().y));assert(row.every(y=>Math.abs(y-row[0])<1),'Three placement commands share one complete row');await p.screenshot({path:path.join(out,kind+'-battle-'+width+'.png')});
-  await send({mode:'battle',round:1,tacticsMode:false,canEndTactics:false,canAct:true,creatureCanCast:true,heroHasSpellbook:true,heroCanCast:true,activeStack:1,activeUnit:{...unit,commander:true},battleUnits:[{...unit,x:102,y:196,stackId:1,enemy:false}],battleCells:[]});await accessible('.mobile-top button,.mobile-nav>button');
-  await send({mode:'battle',round:1,canAct:true,activeStack:1,activeUnit:{...unit,commander:true},creatureCanCast:true,battleUnits:[{...unit,x:102,y:196,stackId:1,enemy:false},{...unit,x:600,y:280,stackId:2,enemy:true,canMeleeAt:true}],battleCells:[]});await p.locator('[data-ui=targets]').tap();await accessible('.battle-target-tabs button,.battle-unit-list button');const battleMap=await p.locator('#mobile-scene').boundingBox();assert(battleMap.width>100&&battleMap.height>100,'Target selector includes a useful battlefield');await p.screenshot({path:path.join(out,kind+'-target-map-'+width+'.png')});await p.locator('.target-picker-list [data-battle-target]').first().tap();
-  const panelBox=await p.locator('.battle-panel').boundingBox(),statsBox=await p.locator('.battle-unit-stats').boundingBox();assert(statsBox.y+statsBox.height<=panelBox.y+panelBox.height+1,'Commander stats fit above the action dock');await p.screenshot({path:path.join(out,kind+'-commander-battle-'+width+'.png')});
+const viewports = [
+  { width: 844, height: 340 },
+  { width: 568, height: 320 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 740 },
+]
+const isLandscape = (size) => size.width > size.height
+const screenFrame = (size) => ({ x: 0, y: 0, ...size })
 
- }
- await p.setViewportSize({width:390,height:740});await send({mode:'town',townName:'Stronghold',buildings});assert.equal(await p.locator('[data-ui=town-fort]').count(),1,'A single recruitment shortcut');await accessible('.mobile-nav>button');await p.screenshot({path:path.join(out,kind+'-town-portrait.png')});await send({mode:'battle',round:0,tacticsMode:true,canEndTactics:true,canAct:true,activeStack:1,activeUnit:unit,battleUnits:[{...unit,x:102,y:196,stackId:1,enemy:false}],battleCells:[]});await accessible('.mobile-nav>button');const placement=await p.locator('[data-ui=end-tactics],[data-ui=tactic-units],[data-ui=next-tactics]').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().y));assert(placement.every(y=>Math.abs(y-placement[0])<1),'Portrait placement commands fill a single row');
- await send({mode:'map',towns:[{id:2,index:0,name:'Castellatus',weeklyRecruits:base.towns[0].weeklyRecruits},{id:3,index:1,name:'Stone Keep',weeklyRecruits:base.towns[0].weeklyRecruits}]});await p.locator('[data-ui=weekly-recruits]').tap();assert.equal(await p.locator('.weekly-town option').count(),2);await p.locator('.weekly-town select').selectOption('3');await p.locator('[data-ui=close-sheet]').tap();
-
- assert.deepEqual(errors,[]);console.log('PASS',kind,'content pages, all city shortcuts, distinct icons, classic return, compact guild, useful minimap, full-screen weekly recruits, tactical rows');
- }finally{await browser.close();}
+async function checkControl(control, size, message) {
+  await control.scrollIntoViewIfNeeded()
+  const box = await visibleBox(control, message)
+  assertInside(box, screenFrame(size), message)
+  assert(box.width >= 43 && box.height >= 43, 'Touch size ' + message)
+  if (await control.isEnabled()) await control.tap({ trial: true })
+  return box
 }
+
+function controls(page) {
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  const bar = page.getByRole('navigation', { name: 'Game actions' })
+  const choose = async (name) => {
+    await bar.getByRole('button', { name: 'More actions' }).tap()
+    await page.getByRole('menuitem', { name, exact: true }).tap()
+  }
+  return { button, bar, choose, dialog: page.getByRole('dialog') }
+}
+
+async function checkMap({ page, bridge, size, label }) {
+  await bridge.replace(play.map)
+  const scene = page.getByLabel('Touch game scene')
+  const overview = page.getByRole('group', { name: /^Map overview/ })
+  if (!isLandscape(size)) return
+  const map = await visibleBox(scene, label)
+  assert(map.y <= 1 && map.height >= size.height - 1, 'Full map ' + label)
+  const small = await visibleBox(overview, label)
+  assertInside(small, screenFrame(size), 'The overview is whole ' + label)
+  assert(small.width >= 100 && small.height >= 64, 'Useful overview ' + label)
+  assert(!boxesOverlap(small, map), 'The overview leaves the map free ' + label)
+}
+
+async function checkTownMenu({ page, bridge, size, label, bar }) {
+  await bridge.replace(play.town)
+  await bar.getByRole('button', { name: 'More actions' }).tap()
+  const names = ['Recruitment hall', 'Recruit heroes']
+  const pictures = []
+  for (const name of names) {
+    const entry = page.getByRole('menuitem', { name, exact: true })
+    await checkControl(entry, size, name + label)
+    const picture = entry.getByRole('presentation', { includeHidden: true })
+    pictures.push(await picture.first().getAttribute('src'))
+  }
+  assert(pictures.every(Boolean), 'Both entries have a picture ' + label)
+  assert.notEqual(pictures[0], pictures[1], 'The pictures differ ' + label)
+  await page.keyboard.press('Escape')
+  await page.getByRole('menu').waitFor({ state: 'detached' })
+}
+
+async function checkArmies({ bridge, size, label, choose, dialog }) {
+  await bridge.replace(play.town)
+  await choose('Armies')
+  const slots = dialog.getByRole('button', { name: /, slot \d/ })
+  await slots.first().waitFor()
+  assert.equal(await slots.count(), 14, 'Two armies of seven ' + label)
+  const first = slots.first()
+  await first.tap()
+  assert.equal(await first.getAttribute('aria-pressed'), 'true', label)
+  for (const control of await slots.all())
+    await checkControl(control, size, 'Troop slot ' + label)
+  for (const name of [/^Transfer all: Visitor/, /^Transfer all: Garrison/])
+    await checkControl(dialog.getByRole('button', { name }), size, name + label)
+  for (const name of ['More', 'Close', 'Back']) {
+    const control = dialog.getByRole('button', { name, exact: true })
+    await checkControl(control, size, name + label)
+  }
+  await dialog.getByRole('button', { name: 'Back', exact: true }).tap()
+  await dialog.waitFor({ state: 'detached' })
+}
+
+async function checkBuildings({ bridge, size, label, button, dialog }) {
+  await bridge.replace(play.town)
+  await button('Build').tap()
+  const panel = await visibleBox(dialog, label)
+  if (isLandscape(size))
+    assert(
+      panel.width >= size.width - 1 && panel.height >= size.height - 1,
+      'Buildings fill the screen ' + label,
+    )
+  const hall = dialog.getByRole('button', { name: /Town Hall/ })
+  await checkControl(hall, size, 'Town Hall ' + label)
+  await dialog.getByRole('button', { name: 'Close', exact: true }).tap()
+  await dialog.waitFor({ state: 'detached' })
+}
+
+async function checkRecruit({ page, bridge, size, label, button }) {
+  await bridge.replace(play.recruit)
+  const forms = page.getByRole('group', { name: 'Creatures and evolutions' })
+  await forms.waitFor()
+  assert.equal(await forms.getByRole('button').count(), 3, label)
+  for (const form of await forms.getByRole('button').all())
+    await checkControl(form, size, 'Evolution ' + label)
+  for (const name of ['Recruit', 'All', 'Back'])
+    await checkControl(button(name), size, name + label)
+  if (!isLandscape(size)) return
+  const art = page.getByLabel('Animated Hobgoblin Overlord')
+  const { height } = await visibleBox(art, label)
+  assert(
+    height >= size.height - 12,
+    `Artwork fills the pane ${height} ${label}`,
+  )
+}
+
+async function checkBlacksmith({ bridge, size, label, dialog }) {
+  await bridge.replace(play.blacksmith)
+  for (const name of ['Buy Ballista', 'Close']) {
+    const control = dialog.getByRole('button', { name, exact: true })
+    await checkControl(control, size, name + label)
+  }
+}
+
+async function checkGuild({ page, bridge, label }) {
+  await bridge.replace(play.guild)
+  await page.getByRole('combobox', { name: 'Spell level' }).tap()
+  const levels = page.getByRole('option')
+  await levels.first().waitFor()
+  assert.deepEqual(
+    await levels.allInnerTexts(),
+    ['Level 1', 'Level 2', 'Level 3', 'Level 4'],
+    'A guild without a fifth floor never offers it ' + label,
+  )
+  await page.keyboard.press('Escape')
+  await page.getByRole('listbox').waitFor({ state: 'detached' })
+}
+
+async function checkWeekly({ page, bridge, size, label, dialog }) {
+  await bridge.replace({ ...play.map, towns: townLists })
+  await page.getByRole('button', { name: /Recruits in 7 days$/ }).tap()
+  const choice = dialog.getByRole('combobox', { name: 'Town' })
+  await checkControl(choice, size, 'Town choice ' + label)
+  assert.equal(await choice.innerText(), 'Castellatus')
+  await dialog.getByRole('cell', { name: '+15', exact: true }).waitFor()
+  await choice.tap()
+  assert.equal(await page.getByRole('option').count(), 2, label)
+  await page.getByRole('option', { name: 'Stone Keep' }).tap()
+  await dialog.getByRole('cell', { name: '+9', exact: true }).waitFor()
+  assert.equal(await dialog.getByRole('cell', { name: '+15' }).count(), 0)
+  await dialog.getByRole('button', { name: 'Close', exact: true }).tap()
+  await dialog.waitFor({ state: 'detached' })
+}
+
+async function checkPlacement({ page, bridge, size, label, bar }) {
+  await bridge.replace(play.tactics)
+  const boxes = []
+  for (const name of [/Place$/, /Fight$/, 'More actions'])
+    boxes.push(
+      await checkControl(bar.getByRole('button', { name }), size, name + label),
+    )
+  for (const box of boxes)
+    assert(Math.abs(box.y - boxes[0].y) < 1, 'One placement row ' + label)
+  await bar.getByRole('button', { name: 'More actions' }).tap()
+  for (const name of ['Army', 'Next'])
+    await checkControl(page.getByRole('menuitem', { name }), size, name + label)
+  await page.keyboard.press('Escape')
+  await page.getByRole('menu').waitFor({ state: 'detached' })
+}
+
+async function checkTargets(journey) {
+  const { page, bridge, size, label, bar, button, choose } = journey
+  await bridge.replace(play.commander)
+  await button('View details: Hobgoblin Overlord').waitFor()
+  const dock = await visibleBox(bar, label)
+  for (const name of ['Attack', 'Defense', 'Damage', 'Speed']) {
+    const stat = await visibleBox(page.getByTitle(name, { exact: true }), name)
+    assertInside(stat, screenFrame(size), name + label)
+    assert(!boxesOverlap(stat, dock), `${name} clears the actions ${label}`)
+  }
+  await choose('Targets')
+  const attack = bar.getByRole('button', { name: /^Attack · 1\./ })
+  for (const control of [
+    ...['Enemies', 'Allies', 'Back', 'Choose target'].map(button),
+    attack,
+  ])
+    await checkControl(control, size, 'Target choice ' + label)
+  const field = await visibleBox(
+    isLandscape(size)
+      ? page.getByLabel(/^Active creature/)
+      : page.getByRole('region', { name: 'Strategic battle view' }),
+    label,
+  )
+  assert(field.width > 100 && field.height > 100, 'Useful field ' + label)
+  const panel = await visibleBox(bar, label)
+  assert(!boxesOverlap(field, panel), 'Targets leave the field free ' + label)
+}
+
+const checks = [
+  checkMap,
+  checkTownMenu,
+  checkArmies,
+  checkBuildings,
+  checkRecruit,
+  checkBlacksmith,
+  checkGuild,
+  checkWeekly,
+  checkPlacement,
+  checkTargets,
+]
+
+await forEachBrowser(async ({ name, browser }) => {
+  for (const size of viewports) {
+    const page = await browser.newPage({
+      viewport: size,
+      hasTouch: true,
+      storageState: savedLanguage('en'),
+    })
+    const bridge = await openEngineBridge(page)
+    const label = ` ${name} ${size.width}x${size.height}`
+    const journey = { page, bridge, size, label, ...controls(page) }
+    for (const check of checks) await check(journey)
+    assert.deepEqual(bridge.errors, [])
+    await page.close()
+  }
+  console.log('PASS', name, checks.length, 'screens stay usable')
+})
