@@ -1,4 +1,4 @@
-import {touchGeometry,sameTouchGeometry,isPointerClick} from './touch-geometry.mjs';
+import {touchGeometry,isPointerClick} from './touch-geometry.mjs';
 const clickGuards=new WeakMap();
 export function notifyProtectedKeyboardActivation(root,event){
  clickGuards.get(root)?.keydown(event);
@@ -9,6 +9,25 @@ export function notifyProtectedKeyboardActivation(root,event){
 function compatibilityClickGuard(clock){
  let until=0;
  return{start(){until=clock()+1000;},keydown(event){if(event.key==='Enter'||event.key===' ')until=0;},matches(event){return isPointerClick(event)||(event.isTrusted===true&&clock()<until);}};
+}
+const largestDrift = 6
+function edgesOf({ left, top, width, height }) {
+  return [left, top, left + width, top + height]
+}
+function releasedOnSameButton(button, before, { clientX, clientY }) {
+  if (!button.isConnected || button.disabled) return false
+  const now = touchGeometry(button)
+  if (now.revision !== before.revision) return false
+  const edges = edgesOf(now)
+  const start = edgesOf(before)
+  if (edges.some((edge, side) => Math.abs(edge - start[side]) > largestDrift))
+    return false
+  const [left, top, right, bottom] = edges
+  if (clientX < left || clientX > right || clientY < top || clientY > bottom)
+    return false
+  return button.contains(
+    button.ownerDocument.elementFromPoint(clientX, clientY),
+  )
 }
 const pressStarts = ['pointerdown', 'keydown']
 const releaseEffects = ['mousedown', 'click']
@@ -41,7 +60,7 @@ export function bindPress(button,activate,{clock=()=>Date.now()}={}){
  clickGuards.set(button,clicks);
  button.addEventListener('pointerdown',event=>{if(button.disabled||event.isPrimary===false||event.button>0)return;clicks.start();press={id:event.pointerId,x:event.clientX,y:event.clientY,geometry:touchGeometry(button)};try{button.setPointerCapture(event.pointerId);}catch{}});
  button.addEventListener('pointercancel',()=>{press=null;});
- button.addEventListener('pointerup',event=>{if(!press||press.id!==event.pointerId)return;const start=press;press=null;try{if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch{}const r=button.getBoundingClientRect();if(button.disabled||!sameTouchGeometry(button,start.geometry)||Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;event.preventDefault();event.stopPropagation();keepReleaseOn(button,clicks);activate();});
+ button.addEventListener('pointerup',event=>{if(!press||press.id!==event.pointerId)return;const start=press;press=null;try{if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);}catch{}if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||!releasedOnSameButton(button,start.geometry,event))return;event.preventDefault();event.stopPropagation();keepReleaseOn(button,clicks);activate();});
  button.addEventListener('click',event=>{event.stopPropagation();if(button.disabled)return;if(!clicks.matches(event))activate();});
 }
 
@@ -85,7 +104,7 @@ export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}
   tapped=null;pressed=event.target.closest?.('button');
   if(event.isPrimary!==false&&!(event.button>0))clicks.start();
   const button=event.target.closest?.('button');if(!button||!root.contains(button)||button.disabled||button.dataset.directPress==='true'||event.isPrimary===false||event.button>0)return;
-  held={button,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button),rect:button.getBoundingClientRect()};
+  held={button,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button)};
   try{button.setPointerCapture(event.pointerId);}catch{}
  },true);
  root.addEventListener('pointercancel',()=>{held=null;},true);
@@ -93,7 +112,7 @@ export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}
   tapped=pressed;
   if(!held||held.id!==event.pointerId)return;const press=held;held=null;event.preventDefault();event.stopPropagation();
   try{press.button.releasePointerCapture(event.pointerId);}catch{}
-  const button=press.button,r=button.getBoundingClientRect();if(!button.isConnected||button.disabled||!sameTouchGeometry(button,press.geometry)||press.context!==context()||Math.abs(r.left-press.rect.left)>2||Math.abs(r.top-press.rect.top)>2||Math.hypot(event.clientX-press.x,event.clientY-press.y)>14||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;
+  const button=press.button;if(press.context!==context()||Math.hypot(event.clientX-press.x,event.clientY-press.y)>14||!releasedOnSameButton(button,press.geometry,event))return;
   keepReleaseOn(button,clicks);activating=true;try{button.click();}finally{activating=false;}
  },true);
  root.addEventListener('mousedown',event=>{if(tapped&&!tapped.contains(event.target)){event.preventDefault();event.stopPropagation();}},true);

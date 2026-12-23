@@ -736,3 +736,13 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Preuves :** `hosted-second-battle-native-e2e.mjs` échoue avec le 0.4.330 et passe avec le 0.4.331 dans Chromium et WebKit, avec le serveur natif non corrigé. Deux combats, une sauvegarde rechargée et un autre combat passent aussi en solo et à deux sur un appareil.
 - **Serveur hébergé :** il n’a pas besoin de cette correction pour ce défaut. Revenir pendant un combat y reste refusé.
 - **Suite :** qualifier la branche `quality/agent-numero-combat-20261223`, puis publier. Un joueur garde le défaut tant que sa page utilise l’ancien moteur.
+
+### 23 décembre 2026, 23 h 40 : un bouton qui bouge un peu garde son appui
+
+- **Delta :** `web/mobile-press.mjs` acceptait moins de 1 px d’écart entre l’appui et le relâchement, alors que la tolérance prévue était de 2 px. L’appui était annulé sans message. Chaque bord du bouton peut maintenant bouger de 6 px au plus. Le bouton doit rester le même, connecté, actif, dans la même fenêtre et le même contexte, et se trouver encore sous le doigt. Un bouton remplacé ou recouvert est refusé, même sans déplacement.
+- **Règles inchangées :** la carte, le combat, la vue double, `menu-press.mjs` et `battle-controls.mjs` gardent `sameTouchGeometry`. Les deux derniers modules ont la même limite de 1 px sur des boutons.
+- **Tests :** `touch-drift.dom.test.mjs` compte 37 cas, dont 14 échouaient avant. jsdom ne calcule pas de mise en page : `vitest-touch-surface.mjs` y garde l’élément appuyé sous le doigt.
+- **Diagnostic :** les parcours natifs gardent les 24 derniers appuis et commandes et les joignent au message d’échec (`native-action-journal.mjs`). `readCompletedNativeSave` lit la sauvegarde au moment où elle est complète, sans attente fixe.
+- **Validations :** les deux modules tactiles sont couverts à 100 %. Avec le vrai moteur, dans Chromium et WebKit, « Villes » s’ouvre si le bouton bouge de 3 px pendant l’appui et reste fermé s’il bouge de 9 px. `tap-through` réussit dans les deux navigateurs, Adibou dans Chromium. Dans WebKit sur ce Mac, la carte d’Adibou n’apparaît pas dans la liste : parcours non validé localement.
+- **Limite :** le lien avec l’appui perdu sur « Villes » est possible, pas prouvé.
+- **Prochaine action :** relire la branche `quality/agent-appuis-20261223`, puis la qualifier sur GitHub Actions, dont Adibou dans WebKit.

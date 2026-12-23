@@ -2521,6 +2521,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/touch-drift.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/touch-geometry.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2987,6 +2992,11 @@
   "tests/quality/vitest-storybook-v2-calibrated.test.mjs": {
     "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes",
     "owner": "migration",
+    "role": "active_test"
+  },
+  "tests/quality/vitest-touch-surface.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (setupFiles); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/vitest-unit-transport.mjs": {
@@ -3766,6 +3776,11 @@
   "work/browser-tests/modal-boundary-stack.mjs": {
     "evidence": "work/browser-tests/modal-boundary-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-action-journal.mjs": {
+    "evidence": "work/browser-tests/native-published-state.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/native-battle-steps.mjs": {

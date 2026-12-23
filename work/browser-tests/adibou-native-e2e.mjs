@@ -206,6 +206,7 @@ try {
 } catch (error) {
   report.failure = error.message
   report.state = journey.engine.current()
+  report.lastActions = journey.engine.lastActions()
   await journey.page.screenshot({ path: path.join(output, 'failure.png') })
   throw error
 } finally {
