@@ -53,7 +53,7 @@ export async function startAdventure(game) {
   await actionsOf(page).waitFor()
 }
 
-export async function meetGuard(game) {
+export async function reachPlacement(game) {
   await game.command(29, 3)
   await game.command(6)
   await game.settle()
@@ -62,10 +62,14 @@ export async function meetGuard(game) {
   await game.command(2)
   await game.reach('The battle', ({ mode }) => mode === 'battle')
   await game.command(15)
-  const { canEndTactics } = await game.reach(
+  return game.reach(
     'The first turn',
     (state) => state.canEndTactics || (state.round > 0 && state.canAct),
   )
+}
+
+export async function meetGuard(game) {
+  const { canEndTactics } = await reachPlacement(game)
   if (canEndTactics) await game.command(35)
   await myTurn(game)
 }

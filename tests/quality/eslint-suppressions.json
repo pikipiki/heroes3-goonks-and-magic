@@ -4448,20 +4448,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/battle-guidance-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 17
-    },
-    "playwright/no-raw-locators": {
-      "count": 8
-    }
-  },
   "work/browser-tests/battle-inspection-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 5

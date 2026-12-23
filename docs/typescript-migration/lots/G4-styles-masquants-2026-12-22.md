@@ -365,3 +365,5 @@ Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il
 `mobile-visual-refinement` est réécrit par des actions visibles : dix écrans, trois passages verts dans Chromium et WebKit.
 
 `creature-overlay-bounds` contrôle maintenant les marges de l’encoche et de l’indicateur d’accueil sur quatre tailles de téléphone.
+
+Parcours `battle-guidance` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).

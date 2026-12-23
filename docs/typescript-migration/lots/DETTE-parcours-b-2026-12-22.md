@@ -7,7 +7,7 @@
 - Fait : 31 parcours réécrits, réunis avec `quality/agents-20261222`, deux auxiliaires fondus en un, assertion et défauts manquants rétablis, compteur de scripts de page.
 - Huit parcours étaient aussi réécrits par le premier lot. La version du premier lot est gardée : `army-upgrades-ui`, `commander-selector`, `hero-spellbook`, `lobby-income`, `map-rail-fit`, `mithril-minimap-overflow`, `scenario-previews`, `ui-hosting-fallback`. Ce lot apporte donc 23 parcours en propre, soit 236 contournements et 45 attentes fixes.
 - Reste : voir « Reste à faire ».
-- Prochaine commande : réécrire `mobile-visual-refinement` avec `engine-bridge-fixture.mjs`, puis les autres « encore utiles » du tri.
+- Prochaine commande : poursuivre les « encore utiles, à réécrire » du tri. Les parcours du vrai moteur utilisent `native-game.mjs` sur le jeu construit.
 
 ## Fichiers réécrits
 
@@ -153,6 +153,14 @@ Seul parcours à contrôler les zones sûres des iPhone. Les navigateurs d’ess
 
 L’ancien parcours attendait la marge basse à l’intérieur du panneau. La règle actuelle, dans `web/ui/reference-layout.css`, réserve 45 % de cette marge autour du jeu entier : le parcours vérifie donc que le panneau s’arrête exactement là. Contre-épreuves : marge basse absente, marge basse trop grande, marge haute absente. Ce n’est pas un essai sur un iPhone.
 
+### `battle-guidance`
+
+Vrai moteur, jeu construit. Le parcours contrôle le placement tactique, la troupe suivante, le premier tour, le combat automatique et l’attente. Il lit le nombre de cases annoncé, le bouton de déplacement inactif, l’anneau cyan de la troupe active et les cases dorées. Les commandes gardent 44 px sans couvrir le champ à 320 × 568, 844 × 390 et 390 × 844. Annuler la retraite garde le tour. Deux départs automatiques ne l’arrêtent pas.
+
+L’ancien parcours attendait un repère doré sous la troupe active. La règle actuelle, dans `tests/battle-guidance.test.mjs`, est un anneau cyan. Contre-épreuves : anneau blanc, cases grises.
+
+Défaut du jeu signalé, non corrigé : en anglais, le commandant « Paladin » s’affiche « Crusader ». Le dictionnaire `web/i18n-dictionary.json` traduit le mot français « Paladin » par « Crusader », et le nom anglais du moteur passe par cette même table. Le parcours vérifie donc le nom des troupes, pas encore celui du commandant.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -167,11 +175,11 @@ L’ancien parcours attendait la marge basse à l’intérieur du panneau. La r�
 | `audio-menu-layout` | périmé, remplacé par `game-menu-settings` (DOM) | serveur fixe ; réglage du son couvert par le test DOM |
 | `audio-webkit-repair` | encore utile, à réécrire | serveur fixe ; réparation du son après coupure dans le vrai WebKit |
 | `autocombat-magic` | périmé, remplacé par `mobile-battle-autocombat-timeout` (DOM), `autocombat-magic-native` (hors CI) | `goonkMobileState` n’est plus défini dans sa page réduite ; le parcours natif existe mais reste orphelin |
-| `background-resume` | encore utile, à réécrire | 120 s d’attente sans l’état voulu ; retour d’arrière-plan avec moteur réel. Partiel : `mobile-visibility-recovery` (DOM) |
+| `background-resume` | encore utile, en attente d’une décision | les navigateurs d’essai ne mettent jamais une page en arrière-plan. Il faut un script de page, que `check-browser-signals.mjs` refuse. Partiel : `mobile-visibility-recovery` (DOM) |
 | `badge-game` | périmé, remplacé par la règle du dépôt | même motif que `netlify-badge` |
 | `battle-accessibility` | périmé, remplacé par `mobile-and-battle-controls` (DOM) | caméra de départ passée en vue entière ; un toucher automatique ne la change plus |
 | `battle-commander-layout` | périmé, remplacé par `mobile-commander-dialog` (DOM), `compact-battle-controls` (hors CI) | panneau de combat refait `d1fca984`, `e8034fb5` |
-| `battle-guidance` | encore utile, à réécrire | 120 s sans l’état voulu ; aide de combat avec moteur réel |
+| `battle-guidance` | réécrit | voir « Encore utiles réécrits » |
 | `battle-last-spell` | périmé, remplacé par `spellbook-reuse` (DOM), `ui-widgets` (DOM) | rappel débranché de `mobile.mjs` par `1b7413be`, remplacé par le bouton « ↻ sort » ; `createBattleLastSpell` n’a plus d’appelant dans le jeu |
 | `battle-loss-settings` | périmé, remplacé par `game-menu-settings` (DOM), `battle-losses` (hors CI) | libellé devenu « Estimation des pertes et des soins » `bb60ad61` |
 | `boot-screen` | périmé, remplacé par `boot-screen` (DOM), `boot-screen-native` (hors CI) | couleur de fond attendue `rgb(18, 14, 28)`, aujourd’hui `rgb(36, 26, 16)` ; commit non isolé |
