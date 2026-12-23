@@ -112,6 +112,25 @@ it('waits for movement settings and sends the selected preferences to the engine
   )
 })
 
+it('sends the battle speed to the engine and keeps it for later games', async () => {
+  const menu = await mountGameMenu({ language: 'fr' })
+  await openSettings()
+  const speed = await materialField('Vitesse des combats')
+  expect(speed.getAttribute('aria-disabled')).toBe('true')
+  menu.sendState({ mode: 'battle', battleSpeed: 2 })
+  expect(speed.textContent).toBe('Normale')
+  await choose('Vitesse des combats', 'Rapide')
+  expect(menu.command).toHaveBeenLastCalledWith(125, 3, 0, 0, 0, 0)
+  expect(localStorage.getItem('heroes-goonk.battle-speed')).toBe('3')
+  expectStatus('Vitesse des combats mise à jour.')
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+    throw new DOMException('Storage is full', 'QuotaExceededError')
+  })
+  await choose('Vitesse des combats', 'Lente')
+  expect(menu.command).toHaveBeenLastCalledWith(125, 1, 0, 0, 0, 0)
+  expectStatus('Réglages appliqués pour cette session.')
+})
+
 it('applies movement settings for the session when browser storage is unavailable', async () => {
   const menu = await mountGameMenu({ language: 'fr' })
   menu.sendState({

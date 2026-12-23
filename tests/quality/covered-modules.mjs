@@ -110,6 +110,7 @@ export const coveredModules = [
   'web/battle-inspection.mjs',
   'web/battle-phase.mjs',
   'web/battle-preferences.mjs',
+  'web/battle-speed.mjs',
   'web/battle-result.mjs',
   'web/battle-scene.mjs',
   'web/battle-siege.mjs',

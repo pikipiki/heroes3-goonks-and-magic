@@ -1379,7 +1379,7 @@ void publishMobileState(){
  if(!stateEnabled||!ENGINE||!GAME||snapshotPending.load()||SDL_GetTicks()-lastPublished<180)return;lastPublished=SDL_GetTicks();
  exchangeMarkerTiles.clear();
  if(audioMuted){if(ENGINE->sound().getVolume()!=0)ENGINE->sound().setVolume(0);if(ENGINE->music().getVolume()!=0)ENGINE->music().setVolume(0);}
- portraitIds.clear();artifactIconIds.clear();JsonNode n;n["mapSettings"]["moveTime"].Integer()=settings["adventure"]["heroMoveTime"].Integer();n["mapSettings"]["enemyMoveTime"].Integer()=settings["adventure"]["enemyMoveTime"].Integer();n["audioMuted"].Bool()=audioMuted;n["soundVolume"].Integer()=ENGINE->sound().getVolume();n["musicVolume"].Integer()=ENGINE->music().getVolume();n["mode"].String()="menu";auto top=ENGINE->windows().topWindow<CIntObject>();if(top){n["rect"]=rect(top->pos);n["windowToken"].Integer()=reinterpret_cast<uintptr_t>(top.get());}
+ portraitIds.clear();artifactIconIds.clear();JsonNode n;n["mapSettings"]["moveTime"].Integer()=settings["adventure"]["heroMoveTime"].Integer();n["mapSettings"]["enemyMoveTime"].Integer()=settings["adventure"]["enemyMoveTime"].Integer();n["battleSpeed"].Float()=settings["battle"]["speedFactor"].Float();n["audioMuted"].Bool()=audioMuted;n["soundVolume"].Integer()=ENGINE->sound().getVolume();n["musicVolume"].Integer()=ENGINE->music().getVolume();n["mode"].String()="menu";auto top=ENGINE->windows().topWindow<CIntObject>();if(top){n["rect"]=rect(top->pos);n["windowToken"].Integer()=reinterpret_cast<uintptr_t>(top.get());}
  auto p=GAME->interface();auto townWindow=ENGINE->windows().topWindow<CCastleInterface>();auto battleWindow=ENGINE->windows().topWindow<BattleWindow>();auto recruitWindow=ENGINE->windows().topWindow<CRecruitmentWindow>();auto fortWindow=ENGINE->windows().topWindow<CFortScreen>();auto creatureWindow=ENGINE->windows().topWindow<CStackWindow>();auto spellWindow=ENGINE->windows().topWindow<CSpellWindow>();auto heroWindow=ENGINE->windows().topWindow<CHeroWindow>();
  if(p&&p->cb)mobileAdvanceArmyUpgrades(p);else{mobileArmyUpgradeRun.reset();mobileArmyUpgradeQuote=JsonNode();mobileArmyUpgradeOperation=JsonNode();}
  n["armyUpgradeQuote"]=mobileArmyUpgradeQuote;n["armyUpgradeOperation"]=mobileArmyUpgradeOperation;
@@ -2908,6 +2908,11 @@ extern "C" void EMSCRIPTEN_KEEPALIVE vcmiMobileCommand(int action,int a,int b,in
  if(action==46){
   if((a!=200&&a!=150&&a!=100&&a!=50&&a!=25&&a!=0)||(b!=0&&b!=1))return;
   {Settings adventure=settings.write["adventure"];adventure["heroMoveTime"].Float()=a;adventure["enemyMoveTime"].Float()=b?-1:a;}
+  lastPublished=0;return;
+ }
+ if(action==125){
+  if(a<1||a>3)return;
+  {Settings battleSpeed=settings.write["battle"]["speedFactor"];battleSpeed->Float()=a;}
   lastPublished=0;return;
  }
  if(auto spell=ENGINE->windows().topWindow<CSpellWindow>()){

@@ -1347,7 +1347,8 @@
       "code": [
         "web/map-settings.mjs",
         "web/map-click-preferences.mjs",
-        "web/battle-preferences.mjs"
+        "web/battle-preferences.mjs",
+        "web/battle-speed.mjs"
       ],
       "success": {
         "proof": [
@@ -1355,6 +1356,11 @@
             "job": "vitest",
             "file": "tests/quality/game-menu-settings.dom.test.mjs",
             "test": "waits for movement settings and sends the selected preferences to the engine"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/game-menu-settings.dom.test.mjs",
+            "test": "sends the battle speed to the engine and keeps it for later games"
           },
           {
             "job": "vitest",

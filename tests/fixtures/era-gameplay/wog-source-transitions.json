@@ -442,8 +442,9 @@
     ]
   },
   "work/vcmi-wasm/client/MobileBridge.cpp": {
-    "current": "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
+    "current": "233b5f5e7e957bf7243f3f58dee87d8f83aaadf0d8ff1b705efc919417c909cf",
     "previous": [
+      "718dd3e34aba9fd0ac782a0a63db57c2d4425f3cd09ef8d068b0ecb7af32d045",
       "522d1943e73975d858b10dbd0b37c86301fd2ca9cc417034068b6ec275d3d651",
       "a8fc3d0605d5a843501deae20138628ced92755dfaec6f58ccbdb5686b161b9a",
       "2275aa4c948bcfe6b643df008ddb3dd12eaa5ad28f97f2866d5ce886a41e458b",
@@ -1355,8 +1356,9 @@
     ]
   },
   "web/game-menu.mjs": {
-    "current": "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
+    "current": "ee7176f06da4b6dec2e2b063b65361fb830aa6bdaa52fd294cb7fed84810ddc1",
     "previous": [
+      "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
       "b5b677f9dad78443408801184bd4ba26d26dd9c8d00a1f2923f4651cc9c40f24"
     ]
   },
@@ -1426,6 +1428,12 @@
     "current": "f2bf6c1a1ec4b970b7a3f72b68d35b422975b142c26aad2f1db23f1e43dafb4a",
     "previous": [
       "876c20a656e980c34833ca41602c2b9ca7801a596525a060a13e2eff3ab9402e"
+    ]
+  },
+  "web/i18n-dictionary.json": {
+    "current": "7746d9929e524bc58ae3ecb9e7f67910faf579d8cb08235789bec18ffef95341",
+    "previous": [
+      "99d8292bb2d137f894cff0785a87d0ea9d3e63d84e1efda24a538d769f27e1d5"
     ]
   }
 }

@@ -307,6 +307,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-speed.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-vertical-geometry.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3157,6 +3162,12 @@
   "web/artifact-swap-return.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "web/battle-speed.mjs": {
+    "control": "vitest",
+    "evidence": "web/game-menu.mjs (import); classification evidence, execution proof separate",
     "owner": "frontend",
     "role": "active_source"
   },
