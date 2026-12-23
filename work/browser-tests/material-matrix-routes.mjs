@@ -33,9 +33,12 @@ export function fixtureMarkup(desktop) {
     .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)
     .join('')
   const setup = desktop
-    ? '<script>window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};</script>'
-    : '<script type=module src=/web/mobile.mjs></script>'
-  return `<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${sheets}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};${launchDriver}</script>${setup}<script type=module src=/web/game-menu.mjs></script>`
+    ? 'window.goonkHostedAlerts={endpoint:"https://hosted.example.test",publicKey:"AA"};'
+    : ''
+  const interfaceModules = (desktop ? ['game-menu'] : ['mobile', 'game-menu'])
+    .map((name) => `<script type=module src=/web/${name}.mjs></script>`)
+    .join('')
+  return `<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">${sheets}<canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiOnlineRoomAction(){},_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}};${setup}${launchDriver}</script>${interfaceModules}`
 }
 
 export async function installMatrixRoutes(
