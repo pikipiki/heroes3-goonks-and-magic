@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment)
+journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment offline-play)
 
 browser() {
   node work/browser-tests/retry-browser-crash.mjs "work/browser-tests/$1.mjs"
@@ -13,6 +13,11 @@ storage_bridges() {
   LIBOPFS_BRIDGE_COVERAGE="$coverage/libopfs.json" browser libopfs-bridge-e2e
   STORAGE_PROGRESS_COVERAGE="$coverage/dialogs.json" browser storage-progress-e2e
   node tests/quality/report-storage-bridge-coverage.mjs "$coverage" --check
+}
+
+offline_play() {
+  browser offline-release-e2e
+  REVIEW_OUTPUT="$RUNNER_TEMP/offline-install-retry" browser offline-install-retry-e2e
 }
 
 run_all() {
@@ -45,6 +50,7 @@ case "$1" in
   picker-layout) browser lobby-picker-layout-e2e ;;
   stat-cards) browser stat-cards-e2e ;;
   bounded-concealment) browser bounded-concealment-e2e ;;
+  offline-play) offline_play ;;
   *)
     echo "Unknown journey: $1" >&2
     exit 1

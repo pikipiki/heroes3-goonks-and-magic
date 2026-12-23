@@ -3583,6 +3583,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/local-lobby.mjs": {
+    "evidence": "work/browser-tests/online-room-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/local-site.mjs": {
+    "evidence": "work/browser-tests/online-room-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/mage-guild-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3703,10 +3713,20 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/offline-game-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/installation-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/offline-server-fixture.mjs": {
     "evidence": "work/browser-tests/offline-release-e2e.mjs:4 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "work/browser-tests/one-on-one-e2e.mjs": {
+    "evidence": "Replaced by work/browser-tests/shared-device-native-e2e.mjs, played by the engine job",
+    "owner": "quality",
+    "role": "removed"
   },
   "work/browser-tests/online-login-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:62 (import); work/browser-tests/material-screen-matrix-e2e.mjs:4 (import); classification evidence, execution proof separate",
@@ -3716,6 +3736,11 @@
   "work/browser-tests/online-notice-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:4 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/online-room-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/opfs-bridge-contention.mjs": {
@@ -3761,6 +3786,11 @@
   "work/browser-tests/opfs-bridge-worker-cases.mjs": {
     "evidence": "work/browser-tests/opfs-bridge-e2e.mjs:17 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/play-settings-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
     "role": "active_test"
   },
   "work/browser-tests/progression-screen-cases.mjs": {
@@ -3944,7 +3974,7 @@
     "role": "active_test"
   },
   "work/browser-tests/retreat-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
+    "evidence": "tests/quality/engine-journeys/combat-2.txt; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -3981,6 +4011,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/shared-device-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/shell-accessibility-e2e.mjs": {
     "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
     "owner": "quality",
@@ -3992,7 +4027,7 @@
     "role": "active_test"
   },
   "work/browser-tests/siege-victory-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
+    "evidence": "tests/quality/engine-journeys/combat-2.txt; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

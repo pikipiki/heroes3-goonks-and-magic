@@ -7238,20 +7238,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/one-on-one-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 15
-    },
-    "playwright/no-raw-locators": {
-      "count": 1
-    }
-  },
   "work/browser-tests/online-cheats-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 9

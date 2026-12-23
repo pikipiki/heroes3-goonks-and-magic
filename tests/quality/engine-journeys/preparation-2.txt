@@ -1,0 +1,5 @@
+game menu, manual save and rotation in both browsers|game-menu-dialog-native-e2e|
+map overview on chromium|map-overview-native-e2e|BROWSER=chromium
+map overview on webkit|map-overview-native-e2e|BROWSER=webkit
+town and hero navigation on chromium|town-navigation-native-e2e|TEST_BROWSER=chromium TEST_LANGUAGE=fr
+town and hero navigation on webkit|town-navigation-native-e2e|TEST_BROWSER=webkit TEST_LANGUAGE=en

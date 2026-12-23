@@ -449,6 +449,30 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
+## Relais du 23 décembre, 11 h 15
+
+- **Delta :** fenêtres de choix lisibles en paysage, noms du moteur non retraduits, statistiques de troupes sans chevauchement. Preuve de couverture épinglée sur la qualification 51301109102.
+- **Validations :** qualification verte sur `5623e855`. Captures changées relues : recrutement, échange, armée du héros, campagnes vides, amélioration de créature.
+- **Reste :** matrice des parcours du joueur pour G1, réunion du lot G4, puis une version sans changement du jeu.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
+
+## Relais du 23 décembre, 11 h 35
+
+- **Constat :** la publication 51306201849 s’est arrêtée. `qualification-accept.test.mjs` héritait des variables `GOONK_*` et `GITHUB_*` du job, dont les changements visuels déclarés. Le jeu n’est pas en cause et le site n’a pas changé.
+- **Delta :** le test n’hérite plus de ces variables. Les huit règles de masquage bornées sont réunies, avec leur parcours.
+- **Prochaine action :** qualifier, puis publier avec la reprise des contrôles.
+- **Validations :** qualification 51309044126 verte sur `c36263ea`, preuve de couverture épinglée dessus. Prochaine action : suivre `pages.yml` sur ce commit.
+
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
 
-Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introduction, quatre messages) et un combat (attendre, défendre, fuite refusée puis menée jusqu’à la taverne) se jouent avec le vrai moteur sous Chromium et WebKit. S’y ajoutent une réponse à un dialogue scripté, un siège avec score, et un portail de ville suivi d’un rechargement puis de la suppression de la sauvegarde. Ce dernier parcours est réservé à Chromium, car WebKit sans profil garde les sauvegardes en mémoire. Prochaine action : faire jouer `combat-1.txt` par le job du vrai moteur et relever sa durée.
+## Parcours du vrai moteur branchés, 23 décembre
+
+- **Delta :** douze parcours déjà réécrits et quatre nouveaux sont dans le job `engine`, en six parties. Nouveaux : salon en ligne, deux joueurs sur le même appareil, réglages de déplacement et de combat, vrai jeu sans réseau. Un treizième, `offline-play`, joue les pages d’essai de l’installation hors ligne dans `quality`. Aucun changement du jeu. 23 manques restent.
+- **Salon :** `local-lobby.mjs` remplace le salon dans le processus du test. L’adresse publiée est réécrite vers un nom qui n’existe pas, donc aucun salon extérieur n’est contacté. L’hôte joue dans Chromium et l’invité dans WebKit.
+- **Mise à l’écart :** `shared-device-native-e2e.mjs` remplace l’ancien `one-on-one-e2e.mjs`, qu’aucun contrôle n’appelait.
+- **Défaut constaté, non corrigé :** dans un salon en ligne, la case « Autoriser la triche » se coche sans effet. Le réglage du moteur ne change ni chez l’hôte ni chez l’invité. Cause probable, lue dans le code : `CLobbyScreen::updateAfterStateChange` remet aussitôt la valeur enregistrée. La correction touche le C++.
+- **Validations :** les seize parcours sont passés au moins une fois sur le vrai moteur, sur un serveur Linux, avec 28 processeurs partagés. `battle-guidance` a échoué une fois sur deux dans WebKit : la carte n’était pas arrivée en 120 secondes. Cause non établie. Le job n’a encore tourné sur aucun runner.
+- **Reste :** les parties hébergées à créer ou à rejoindre avec le moteur. Elles demandent un `vcmiserver` compilé en natif et le relais privé.
+- **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
+
+Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introduction, quatre messages) et un combat (attendre, défendre, fuite refusée puis menée jusqu’à la taverne) se jouent avec le vrai moteur sous Chromium et WebKit. S’y ajoutent une réponse à un dialogue scripté, un siège avec score, et un portail de ville suivi d’un rechargement puis de la suppression de la sauvegarde. Ce dernier parcours est réservé à Chromium, car WebKit sans profil garde les sauvegardes en mémoire. Prochaine action : faire jouer `combat-1.txt` et `combat-2.txt` par le job du vrai moteur et relever sa durée.

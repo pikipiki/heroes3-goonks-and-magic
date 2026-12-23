@@ -1,0 +1,2 @@
+guild intelligence on chromium|guild-intelligence-native-e2e|BROWSER=chromium
+guild intelligence on webkit|guild-intelligence-native-e2e|BROWSER=webkit
