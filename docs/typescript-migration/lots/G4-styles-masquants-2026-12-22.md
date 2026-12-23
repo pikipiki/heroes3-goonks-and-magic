@@ -255,8 +255,6 @@ Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-incom
 
 Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
 
-Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
-
 Trois parcours réécrits (`lobby-income`, `lobby-visual`, `wog-options-stability`) sont rattachés à leurs preuves natives. Une réécriture de parcours lié à une preuve ERA doit relancer les tests de liaison.
 
 ## Scripts natifs de G4 relancés, 22 décembre
@@ -289,4 +287,4 @@ Un test vérifie que la feuille d’échange retrouve son « Retour » après la
 
 Le second passage des masquages ne change aucune des 904 images comparées sur le serveur. Les dix scripts natifs de G4 sont verts sur `ac769753`.
 
-Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Cinq défauts du jeu trouvés par ces tests sont corrigés : focus de la vitesse et du scénario, deux noms accessibles et geste à deux doigts en combat. La suite DOM réunie passe : 1 022 tests. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).

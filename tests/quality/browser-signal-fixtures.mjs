@@ -85,6 +85,14 @@ export function pressSliderKey(slider, key) {
   slider.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
 }
 
+export function repeatPendingSubmit(form) {
+  const waiting = [...form.elements].some(
+    (control) => control.type === 'submit' && control.disabled,
+  )
+  if (!waiting) throw new Error('A player can still send this form')
+  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+}
+
 export function sendLateEvent(removed, name) {
   if (removed.isConnected) throw new Error('A player can still reach it')
   removed.dispatchEvent(new Event(name, { bubbles: true, cancelable: true }))

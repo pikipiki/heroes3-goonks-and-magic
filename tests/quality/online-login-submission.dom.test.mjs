@@ -3,7 +3,11 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLogin } from '../../web/online-login.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { announceGameEvent, sendLateEvent } from './browser-signal-fixtures.mjs'
+import {
+  announceGameEvent,
+  repeatPendingSubmit,
+  sendLateEvent,
+} from './browser-signal-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
@@ -101,6 +105,7 @@ it('validates names before calling the engine and accepts Enter', async () => {
   expect(new TextDecoder().decode(written)).toBe('Hero1234')
   expect(view.connect().disabled).toBe(true)
   await player.user.type(input, '{Enter}')
+  repeatPendingSubmit(form)
   expect(view.calls).toHaveLength(1)
 })
 

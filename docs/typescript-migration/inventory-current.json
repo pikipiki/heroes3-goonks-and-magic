@@ -1308,6 +1308,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/mobile-battle-second-finger.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/mobile-battle-spell-effects.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
