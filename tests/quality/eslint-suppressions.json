@@ -4071,23 +4071,6 @@
       "count": 5
     }
   },
-  "work/browser-tests/army-accessible-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 33
-    }
-  },
   "work/browser-tests/army-bulk-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 12
@@ -8951,20 +8934,8 @@
     }
   },
   "work/browser-tests/wog-campaign-army-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
     "id-length": {
-      "count": 19
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 24
+      "count": 2
     }
   },
   "work/browser-tests/wog-campaign-artifacts-native-e2e.mjs": {

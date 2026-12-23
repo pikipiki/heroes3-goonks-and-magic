@@ -367,3 +367,7 @@ Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du m
 La [qualification 51240788279](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51240788279) est verte sur `82eaefdf` : 343 modules mesurés à 100 %. Neuf suites visuelles changent et leurs écrans ont été relus : ressources sur trois rangées jusqu’à 374 px, libellés des réglages, salon en ligne, inspection de combat en paysage, chargement et noms de campagnes. `pages.yml` pointe vers cette preuve.
 
 Reste : vérifier la publication, rejouer G2, puis valider les portes sur une révision commune. À 360 px, le titre « Campagnes » touche la phrase voisine ; ce défaut existait avant ce lot.
+
+Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
+
+`wog-campaign-army-layout` et `army-accessible` étaient dépassés, sans régression du jeu. Ils sont réécrits avec de vrais gestes ; détail dans `DETTE-tests-dom-c-2026-12-22.md`.
