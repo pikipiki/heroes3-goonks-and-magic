@@ -59,7 +59,7 @@ import {battleGuidance,paintActiveCreature,paintShotTargets,paintMeleeTargets,pa
 import {createBattleDualView,fitBattleDetail} from './battle-dual-view.mjs';
 import {createCreaturePresentation} from './creature-presentation.mjs';
 import {paintMapOverview,mapOverviewTarget,mapOverviewViewport} from './map-overview.mjs';
-import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay} from './mobile-viewport.mjs';
+import {anchorMobileViewport,coalesceViewportResize,createMapPan,enableFullscreenOnPlay,editingViewport} from './mobile-viewport.mjs';
 import {canCloseTavern} from './native-dialog.mjs';
 import {createMobileTavern} from './mobile-tavern.mjs';
 import {renderResources} from './resources.mjs';
@@ -772,10 +772,12 @@ function mount(){
   }catch(_){}
  };
  let settlingAfterWake=false;
- const undoWakeScroll=()=>{if(settlingAfterWake)resetDocumentScroll();};
  const finishWake=()=>{settlingAfterWake=false;};
+ const finishWakeWhileTyping=()=>{if(editingViewport(window))finishWake();};
+ const undoWakeScroll=()=>{finishWakeWhileTyping();if(settlingAfterWake)resetDocumentScroll();};
  document.addEventListener('scroll',undoWakeScroll,{capture:true,passive:true});
  for(const action of ['pointerdown','keydown'])document.addEventListener(action,finishWake,{capture:true,passive:true});
+ document.addEventListener('focusin',finishWakeWhileTyping);
  const onWake=()=>{
   settlingAfterWake=!document.hidden;
   resetGestures();

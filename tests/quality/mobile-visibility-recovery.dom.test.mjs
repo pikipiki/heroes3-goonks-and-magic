@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, it } from 'vitest'
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import {
   changePageVisibility,
   reportScroll,
@@ -9,6 +9,7 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { topBar } from './mobile-user-fixtures.mjs'
 
 let environment
 let application
@@ -92,4 +93,47 @@ it.each([
   await takeControl()
   scrollPage(application, 14, 6)
   expect(scrollPosition(application)).toEqual([14, 6])
+})
+
+function addField(type = 'text') {
+  const field = document.createElement('input')
+  field.type = type
+  application.append(field)
+  return field
+}
+
+it('keeps the scroll that reveals a field opened after the return', () => {
+  const choice = addField('checkbox')
+  const field = addField()
+  leaveAndReturn()
+  choice.focus()
+  scrollPage(application, 33, 0)
+  expect(scrollPosition(application)).toEqual([0, 0])
+
+  field.focus()
+  field.blur()
+  scrollPage(application, 33, 0)
+  expect(scrollPosition(application)).toEqual([33, 0])
+  choice.remove()
+  field.remove()
+})
+
+it('keeps the scroll above the keyboard for a field still in use on return', () => {
+  const field = addField()
+  field.focus()
+  leaveAndReturn()
+  scrollPage(application, 41, 0)
+  expect(scrollPosition(application)).toEqual([41, 0])
+  field.remove()
+})
+
+it('follows a top bar that moved without changing size while the tab was hidden', () => {
+  const barBottom = () =>
+    application.style.getPropertyValue('--mobile-top-height')
+  environment.runFrame(3000)
+  expect(barBottom()).toBe('48px')
+  const position = vi.spyOn(topBar(application), 'getBoundingClientRect')
+  leaveAndReturn(() => position.mockReturnValue(new DOMRect(0, 16, 390, 48)))
+  environment.runFrame(3020)
+  expect(barBottom()).toBe('64px')
 })
