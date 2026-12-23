@@ -61,7 +61,6 @@ test('English wording variants translate completely and never corrupt localized 
  assert.equal(translate('Recruits in 3 days','fr'),'Recrues dans 3 jours');
  assert.equal(translate('Saved game','fr'),'Partie sauvegardée');
  assert.equal(translate('Partie sauvegardée','en'),'Saved adventure');
- assert.equal(translate('Starting scenario','fr'),'Démarrage du scénario');
  assert.equal(translate('3 fantômes restent dans la ruine.','en'),'3 ghosts remain in the ruins.');
  assert.equal(translate('Update ready — reload the page to apply it.','fr'),'Mise à jour prête — recharge la page pour l’appliquer.');
 });

@@ -241,6 +241,6 @@ Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et ag
 
 ## Parcours navigateur réécrits, 22 décembre
 
-Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md). Le 23 décembre, les six anciens parcours rouges sont réécrits et sept défauts d’écran corrigés, dont un héros affiché deux fois et une erreur React à chaque achat ; les modules modifiés gardent une couverture de 100 %.
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md). Le 23 décembre, les six anciens parcours rouges sont réécrits et sept défauts d’écran corrigés, dont un héros affiché deux fois et une erreur React à chaque achat, ces deux derniers maintenant corrigés à la source pour toutes les listes ; les modules modifiés gardent une couverture de 100 %.
 
 La publication 51169647291 a cinq contrôles verts sur six. L’essai de la taverne cherchait le bouton « Plus », alors que « Fiche » s’affiche maintenant seule. L’essai de transfert appuyait sur « Tout vers » avant que le panneau affiche la fin du déplacement, et l’appui était ignoré. Les deux essais suivent l’écran affiché. Reste : suivre la nouvelle publication, puis qualifier les lots réunis.
