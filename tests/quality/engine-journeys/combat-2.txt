@@ -1,0 +1,4 @@
+castle siege with the catapult, victory and recorded score|siege-victory-native-e2e|TEST_BROWSER=chromium
+the same siege in WebKit|siege-victory-native-e2e|TEST_BROWSER=webkit
+waiting, defending and a retreat carried through to the tavern|retreat-native-e2e|TEST_BROWSER=chromium
+the same retreat in WebKit|retreat-native-e2e|TEST_BROWSER=webkit

@@ -1,0 +1,3 @@
+campaign bonus, introduction, story messages and a scripted answer|campaign-journey-native-e2e|TEST_BROWSER=chromium
+the same campaigns in WebKit|campaign-journey-native-e2e|TEST_BROWSER=webkit
+town portal, reload of the second day and autosave deletion|adventure-spell-native-e2e|TEST_BROWSER=chromium

@@ -125,3 +125,18 @@ export async function assertAnimatedTroop({ page }, language, { name }) {
   const frames = await countDistinctFrames(preview, 3)
   assert(frames > 2, `${name} animates on its sheet`)
 }
+
+const bookNames = {
+  en: { button: /^Spellbook: /, dialog: 'Spellbook' },
+  fr: { button: /^Livre de sorts : /, dialog: 'Livre de sorts' },
+}
+
+export async function openSpellbook(journey, language) {
+  const { page, engine } = journey
+  await openHeroSheet(journey, language)
+  await selectHeroSection(journey, language, 'equipment')
+  await page.getByRole('button', { name: bookNames[language].button }).tap()
+  const { spellbook } = await engine.untilMode('spellbook')
+  await page.getByRole('dialog', { name: bookNames[language].dialog }).waitFor()
+  return spellbook
+}

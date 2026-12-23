@@ -35,7 +35,7 @@ it('proves every player function with controls that the CI calls', () => {
 })
 
 it('never opens more gaps than the reviewed ones', () => {
-  expect(openGaps(matrix).length).toBeLessThanOrEqual(11)
+  expect(openGaps(matrix).length).toBeLessThanOrEqual(3)
 })
 
 it('refuses a missing file, an unknown test and a journey outside the CI', () => {

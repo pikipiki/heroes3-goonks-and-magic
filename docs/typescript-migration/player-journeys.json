@@ -896,9 +896,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne lance une campagne avec le moteur.",
-        "candidates": [
-          "work/browser-tests/campaign-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/campaign-journey-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -945,9 +947,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne joue une introduction avec le moteur.",
-        "candidates": [
-          "work/browser-tests/campaign-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/campaign-journey-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -1000,9 +1004,11 @@
         ]
       },
       "engine": {
-        "missing": "Les dialogues écrits d’une campagne ne sont joués avec le moteur que par des parcours non appelés.",
-        "candidates": [
-          "work/browser-tests/wog-campaign-dialog-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/campaign-journey-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -1037,7 +1043,12 @@
         "notApplicable": "Une partie terminée ne reprend pas."
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne mène une partie jusqu’à sa victoire ou sa défaite."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/siege-victory-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -1236,7 +1247,12 @@
         "notApplicable": "Une sauvegarde supprimée ne revient pas."
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne supprime une sauvegarde du vrai jeu."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -3134,7 +3150,12 @@
         ]
       },
       "engine": {
-        "missing": "Le moteur ouvre le livre en aventure, mais aucun contrôle appelé n’y lance un sort."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -3359,10 +3380,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne fait attendre, défendre ou fuir une troupe avec le moteur par les boutons.",
-        "candidates": [
-          "work/browser-tests/battle-guidance-e2e.mjs",
-          "work/browser-tests/contextual-battle-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/retreat-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3463,9 +3485,11 @@
         "notApplicable": "La reprise est celle du combat, voir « Déplacer une troupe et attaquer »."
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne joue un siège avec le moteur.",
-        "candidates": [
-          "work/browser-tests/vertical-siege-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/siege-victory-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3946,15 +3970,7 @@
     }
   ],
   "acceptedGaps": [
-    "Choisir et lancer une campagne / engine",
-    "Suivre l’introduction d’une campagne / engine",
-    "Répondre aux dialogues d’une campagne / engine",
-    "Terminer une partie et enregistrer son score / engine",
-    "Supprimer la sauvegarde automatique / engine",
     "Utiliser le bâtisseur / engine",
-    "Lancer un sort d’aventure / engine",
-    "Attendre, défendre ou battre en retraite / engine",
-    "Attaquer ou défendre un château / engine",
     "Créer une partie hébergée / engine",
     "Rejoindre ou reprendre une partie hébergée / engine"
   ]
