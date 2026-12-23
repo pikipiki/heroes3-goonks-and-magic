@@ -296,8 +296,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
+    "current": "7862301e09d868dc4732e460d39b3ac3ae82947cb01bec1580ab4a1bcfa4abcd",
     "previous": [
+      "612d86e3bc310644647d2218688d246bd8e6f268fc1788805b8d5b9cee3fdec9",
       "7724c32afb55f74a864b3e6fcc6c8241cd97b82b18038ae74a01a57ed6421bc2",
       "7d2befcef30bc63fbe5d1a0f87f2c382f554d86cd60b57eaae7e8039fb773cf1",
       "25f134c71cb510d390d6e48bb62b235df997dca39773c87e2490da1da6a7d57e",
@@ -1332,6 +1333,12 @@
     "current": "18533f24a7836cbba4912907dcf210f6f8c886f81540fe39af9326b400f7d38a",
     "previous": [
       "ac1b9623a38b9d7eb85efa72dff610d90f90282a7cbff6767b8ca6109a33ce7b"
+    ]
+  },
+  "web/lobby-options.mjs": {
+    "current": "5471027a4352bd3791d87909af701d940b3310324889813f152cd02c46367faa",
+    "previous": [
+      "e2d449c2a8f72a009d5a545aa33d5c3a9bd7545838094f30137efe6bc6d2696f"
     ]
   }
 }

@@ -273,3 +273,27 @@ it('ignores invalid custom games and returns failures to the menu', async () => 
   })
   expect(failingListener).toHaveBeenCalledTimes(3)
 })
+
+it('protects the scenario name from translation but not its own messages', () => {
+  stubDialog()
+  const win = fakeWindow('https://game.test/', {
+    Module: {
+      _vcmiMobileCommand: vi.fn(),
+      FS: fakeFs({ 'last.vsgm1': { size: 2, mtime: 3 } }),
+    },
+  })
+  const { dispose } = installSessionRecovery({ win, doc: document })
+  const status = within(recoveryDialog()).getByRole('status', { hidden: true })
+  const load = {
+    mode: 'load',
+    lobbyReady: true,
+    maps: [{ index: 1, name: 'last.vsgm1', scenario: 'Arrogance' }],
+  }
+  emitState(win, { mode: 'menu' })
+  expect(status.getAttribute('translate')).toBe('yes')
+  emitState(win, load)
+  emitState(win, { ...load, selectedIndex: 1 })
+  expect(status.textContent).toBe('Arrogance')
+  expect(status.getAttribute('translate')).toBe('no')
+  dispose()
+})

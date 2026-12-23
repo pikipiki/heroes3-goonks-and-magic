@@ -263,3 +263,24 @@ it('opens the native map context action from the overview without panning', () =
   expect(openContext()).toBe(false)
   expect(pointer).toHaveBeenCalledTimes(1)
 })
+
+it('forgets a contact when a menu removes the scene under the finger', () => {
+  sendState({ mode: 'menu' }, environment)
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(500)
+  sendPointer('pointerdown', 21)
+  sendState({ mode: 'menu' }, environment)
+
+  sendState({ ...sampleMapState, hasPath: false }, environment)
+  environment.runFrame(520)
+  const pointer = environment.runtime._vcmiMobilePointer
+  pointer.mockClear()
+  sendPointer('pointerdown', 42)
+  sendPointer('pointerup', 42)
+  expect(pointer).toHaveBeenCalledExactlyOnceWith(
+    expect.any(Number),
+    expect.any(Number),
+    4,
+  )
+})

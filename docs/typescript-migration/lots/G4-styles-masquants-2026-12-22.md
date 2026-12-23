@@ -308,3 +308,12 @@ La publication 51194735568 a cinq contrôles verts sur six. Le transfert de trou
 
 
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+
+Corrections de la relecture sur `quality/agent-relecture-20261223` :
+
+- Un lancement raté ramène au menu avec un message en français ou en anglais. Le cas réel est une connexion perdue avant le début de la partie : le moteur ferme le salon et l’écran de chargement sans rien annoncer. L’image de chargement reste affichée pendant un lancement normal. Le générateur de carte aléatoire est aussi libéré.
+- Des tests échouent de nouveau si une carte coupée continue d’être peinte, si un geste survit au retrait de la scène ou si le nom d’une partie redevient traduisible.
+- Le parcours du recrutement vérifie de nouveau la barre de ressources du hall.
+- Une capture encore survolée au dernier essai échoue. Aucun survol inévitable n’a été trouvé dans la matrice téléphone et tablette.
+
+Reste à faire : couper une vraie connexion en ligne pendant un lancement, car les tests simulent les états du moteur. Prochaine action : réunir cette branche, puis qualifier l’ensemble.

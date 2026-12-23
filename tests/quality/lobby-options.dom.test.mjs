@@ -283,3 +283,25 @@ it('handles direct configure, dialog failures, non-lobby abort, timeouts and dis
   menu.querySelector('[data-custom-generate]').click()
   expect(lobby.pending).toBe(false)
 })
+
+it('frees the map generator when the launch is abandoned', () => {
+  vi.useFakeTimers()
+  const initial = {
+    mode: 'lobby',
+    lobbyReady: true,
+    lobbyHumanCount: 1,
+    selectedMap: 'MapA',
+  }
+  const { menu, lobby } = setupLobby(initial)
+  lobby.update(initial)
+  triggerStarting(menu, lobby)
+  expect(lobby.starting).toBe(true)
+  const timers = vi.getTimerCount()
+  lobby.abandon()
+  expect([lobby.starting, lobby.pending, lobby.error]).toEqual([
+    false,
+    false,
+    '',
+  ])
+  expect(vi.getTimerCount()).toBe(timers - 1)
+})
