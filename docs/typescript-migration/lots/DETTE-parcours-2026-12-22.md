@@ -202,8 +202,25 @@ Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `m
 - Comparaison allégée sur le serveur : différences seulement sur la préparation en paysage, le chargement d’une sauvegarde et le chargement d’une campagne. La salle de recrutement et la carte sont identiques sur 104 images.
 - `town-building-menu-lifecycle` appelait une fonction renommée pendant la réunion des branches ; le nom est corrigé.
 
+## Les huit derniers parcours rouges, 23 décembre
+
+| Parcours | Cause | État |
+| --- | --- | --- |
+| `town-actions-menu` | **défaut du jeu** : en portrait, les trois commandes de la ville n’avaient plus la même largeur (« Plus » bloqué à 96 px) depuis le retrait des `!important` du 21 novembre | défaut corrigé, parcours réécrit |
+| `heroes-design-system` | serveur externe attendu ; **défaut du jeu** : les transitions continuaient quand l’appareil demande moins d’animations, dans le jeu et dans le catalogue | défaut corrigé, le parcours construit et sert lui-même le catalogue |
+| `town-buildings-readable` | périmé : icônes de 20 px prévues jusqu’à 360 px de large | réécrit, légendes et bâtiments relus dans l’image |
+| `recruit-variants-stretch` | périmé : le choix de forme n’est plus monté quand il n’y en a qu’une | réécrit |
+| `material-menu-lifecycle` | périmé | déjà réécrit dans la branche réunie, vérifié sous les deux moteurs |
+| `menu` | périmé : Chrome externe et anciens écrans | réécrit sur le vrai moteur |
+| `game-menu-dialog-native` | périmé : jeu servi à part et commandes internes | réécrit sur le vrai moteur |
+| `loading` | périmé : Chrome externe, port 9223, attentes fixes | reste à réécrire |
+
+Autre défaut corrigé : la liste d’un sélecteur désactivé pendant qu’elle est ouverte restait affichée (`web/material-select.mjs`). Le nom automatique « Autosave » s’affiche « Sauvegarde automatique » en français ; un nom saisi par le joueur reste tel quel. Le nom de carte du salon en ligne n’est plus traduit par le navigateur.
+
+Soupçon non corrigé : ouvrir « Plus » en ville juste après une mise à jour laisse parfois le focus hors du menu. La cause supposée est le nouveau rendu des commandes dans `web/ui/action-dock.mjs`.
+
 ## Reprise
 
-- Fait : 33 parcours du premier lot, puis les six parcours déjà rouges.
-- En cours : rien.
-- Prochaine commande : choisir un parcours encore en dette et relever son état. Les suites `gameplay`, `campaigns` et `campaign-media` restent à relire sur GitHub.
+- Fait : les parcours des trois premiers lots, puis sept des huit derniers parcours rouges.
+- En cours : trois passages de suite et contre-épreuves de ces parcours.
+- Prochaine commande : `node work/browser-tests/loading-e2e.mjs`, à réécrire sur `native-game.mjs`. Il doit garder la progression visible, l’arrivée au menu et le second lancement sans téléchargement.

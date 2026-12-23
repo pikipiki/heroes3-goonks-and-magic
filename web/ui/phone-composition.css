@@ -163,7 +163,7 @@
 
 @layer ui-composition {
  @container goonk-viewport (orientation:portrait){
-  #mobile-viewport #mobile-app[data-mode=town]>.mobile-nav.ui-navigation.ui-action-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #mobile-viewport #mobile-app[data-mode=town]>.mobile-nav.ui-navigation.ui-action-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  }
  @container goonk-viewport (orientation:portrait) and (max-width:360px){
   #mobile-viewport #mobile-app[data-mode=town]>.mobile-nav.ui-navigation.ui-action-dock>button:not([hidden]){padding:4px}
@@ -259,4 +259,7 @@
    max-height: 30cqh;
   }
  }
+}
+@layer ui-composition {
+ @media(prefers-reduced-motion:reduce){:is(#mobile-app,#game-menu,[data-ui-app]) *{transition:none}}
 }

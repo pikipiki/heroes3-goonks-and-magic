@@ -1,30 +1,263 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-import{TOWN_SITES,factionPortraitBuildings}from'../../web/town-portrait.mjs';import{townBuildingArt}from'../../web/town/building-art.mjs';import{townBuildingNames}from'../../web/town-building-names.mjs';import{silenceTestAudio}from'./silent-audio.mjs';
-const directory=path.resolve('mod/goonk/Content/Sprites2x/goonk'),assets=fs.readdirSync(directory).filter(n=>/^(structure|outline)-.*\.png$/.test(n)).map(name=>({path:'Mods/goonk/Content/Sprites2x/goonk/'+name,url:'/town-test-assets/'+name}));
-function records(faction){const keys=faction==='goonk'?TOWN_SITES.flatMap(s=>s[1]):Object.keys(townBuildingArt[faction]),bases=new Map();return [...new Set(keys)].map((key,id)=>{const family=key.replace(/dwellingUp\d?Lvl/,'dwellingLvl').replace(/B$/,'').replace(/mageGuild\d/,'mageGuild1').replace(/citadel|castle/,'fort').replace(/townHall|cityHall|capitol/,'villageHall');if(!bases.has(family))bases.set(family,id);const baseId=bases.get(family);return{id,baseId,upgradeId:id===baseId?-1:baseId,key:(faction==='goonk'?'goonk':'core')+':'+key,name:townBuildingNames[faction]?.[key]?.en||key,built:true};});}
-const overlap=(a,b)=>a.x<b.x+b.width-.25&&b.x<a.x+a.width-.25&&a.y<b.y+b.height-.25&&b.y<a.y+a.height-.25;
-for(const[kind,engine]of Object.entries({chromium,webkit})){const browser=await engine.launch({headless:true});try{
- const page=await browser.newPage({viewport:{width:360,height:659},hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));await silenceTestAudio(page);
- await page.route('**/web/**',r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(file)?r.fulfill({path:file}):r.abort();});await page.route('**/town-test-assets/**',r=>r.fulfill({path:path.join(directory,path.basename(new URL(r.request().url()).pathname))}));
- await page.route('**/town-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];window.goonkAssetURLs='+JSON.stringify(assets)+';Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));
- await page.goto('http://localhost/town-test?mobile=1');await page.waitForSelector('#mobile-app');await page.evaluate(()=>{const b=document.createElement('button');b.id='game-menu-toggle';b.textContent='☰';document.querySelector('.mobile-brand').replaceWith(b);const c=document.querySelector('#mobile-scene').getContext('2d'),draw=c.drawImage.bind(c);c.drawImage=(image,...a)=>{if(/portrait-v/.test(image.src||''))window.drawnBuildings=[];if(/structure-|\/structures\//.test(image.src||'')){const[x,y,width,height]=a.slice(-4);(window.drawnBuildings||=[]).push({x,y,width,height});}return draw(image,...a);};});
- const geometryByTown=new Map();
- const send=s=>page.evaluate(s=>dispatchEvent(new CustomEvent('goonk-state',{detail:s})),s),base={turn:true,day:8,resources:[999,999,999,999,999,999,9999999],townName:'Castle',armies:[]};let checked=0;
- for(const language of ['en','fr']){await page.evaluate(async language=>{const{setLanguage}=await import('/web/i18n.mjs');setLanguage(language);},language);
-  for(const faction of ['goonk',...Object.keys(townBuildingArt)]){const buildings=records(faction),expected=factionPortraitBuildings(360,400,buildings,faction),state={...base,mode:'town',townFaction:(faction==='goonk'?'goonk':'core')+':'+faction,buildings,townWarMachine:{key:'core:ammoCart',name:language==='fr'?'Chariot de munitions':'Ammo Cart'}};await send(state);await page.waitForFunction(n=>document.querySelector('#mobile-app').dataset.townLayout==='portrait'&&document.querySelectorAll('.town-building-hit').length===n,expected.length);
-   for(const size of [{width:360,height:659},{width:716,height:279},{width:568,height:320}]){await page.setViewportSize(size);await page.waitForTimeout(160);
-    const scene=await page.locator('#mobile-scene').boundingBox(),nodes=await page.locator('.town-building-hit').evaluateAll(es=>es.map(e=>{const l=e.firstElementChild,r=e.getBoundingClientRect();return{id:Number(e.dataset.townBuilding),name:e.getAttribute('aria-label'),text:l.textContent,box:r.toJSON(),label:l.getBoundingClientRect().toJSON(),fits:l.scrollHeight<=l.clientHeight&&l.scrollWidth<=l.clientWidth,owns:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};}));
-    for(const n of nodes){assert(n.box.width>=44&&n.box.height>=44);assert(n.owns,'Every building owns its touch center '+JSON.stringify({kind,language,faction,size,n}));assert(n.fits,'Whole caption fits '+JSON.stringify({kind,language,faction,size,n}));assert(n.box.x>=scene.x-1&&n.box.y>=scene.y-1&&n.box.right<=scene.x+scene.width+1&&n.box.bottom<=scene.y+scene.height+1,'Town cell stays in viewport');assert(Math.abs(n.label.bottom-n.box.bottom)<1,'Caption sits at the bottom of its own building cell');const b=buildings.find(b=>b.id===n.id),key=b.key.split(':').at(-1),expectedName=townBuildingNames[faction]?.[key]?.[language]||b.name;assert.equal(n.text.replace(/\s+/g,' '),expectedName.replace(/\s+/g,' '),'Full native building name in selected language');}
-    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++)assert(!overlap(nodes[i].box,nodes[j].box),'No neighboring touch areas overlap');
-    const images=await page.evaluate(()=>drawnBuildings||[]);assert(images.length>=nodes.length,'All building pictures are drawn');for(const picture of images)for(const node of nodes)assert(!overlap(picture,{x:node.label.x-scene.x,y:node.label.y-scene.y,width:node.label.width,height:node.label.height}),'Caption stays below artwork without covering a neighboring building '+JSON.stringify({kind,language,faction,size,picture,node}));
-    const geometry={scene:{width:scene.width,height:scene.height},cells:nodes.map(n=>({id:n.id,x:n.box.x,y:n.box.y,width:n.box.width,height:n.box.height,label:n.label})),sprites:[...new Set(images.map(p=>JSON.stringify(p)))].sort()};const geometryKey=faction+':'+size.width+':'+size.height;if(language==='en')geometryByTown.set(geometryKey,geometry);else assert.deepEqual(geometry,geometryByTown.get(geometryKey),'Translations never move or resize buildings, caption areas or touch targets '+geometryKey);
-    await page.waitForFunction(()=>[...document.querySelectorAll('.town-action-icon')].every(i=>i.complete&&i.naturalWidth>0));const icons=await page.locator('.town-action-icon').evaluateAll(es=>es.map(e=>({url:e.src,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})));assert.equal(icons.length,7);for(const icon of icons){assert(icon.url.startsWith('data:image/svg+xml,'));if(icon.w&&icon.h){assert.equal(icon.w,24);assert.equal(icon.h,24)};}
-    for(const b of await page.locator('.mobile-nav>button').all()){const r=await b.boundingBox();assert(r.y>=0&&r.y+r.height<=size.height+1,'All town actions fit');}
-    for(const key of ['ballista','ammoCart','firstAidTent']){await send({...state,townWarMachine:{key:'core:'+key,name:language==='fr'?({ballista:'Baliste',ammoCart:'Chariot de munitions',firstAidTent:'Tente de premiers soins'})[key]:({ballista:'Ballista',ammoCart:'Ammo Cart',firstAidTent:'First Aid Tent'})[key]}});await page.waitForTimeout(20);const fit=await page.locator('.town-machine-action').evaluate(e=>{const s=e.querySelector('span'),a=e.getBoundingClientRect(),b=s.getBoundingClientRect();return b.top>=a.top&&b.bottom<=a.bottom&&s.scrollWidth<=s.clientWidth;});assert(fit,'War machine label fits '+JSON.stringify({kind,language,size,key}));}
-    if(faction==='goonk')await page.screenshot({path:'/tmp/town-readable-'+kind+'-'+language+'-'+size.width+'.png'});checked++;
-   }
-   await page.evaluate(()=>calls=[]);await page.locator('.town-building-hit').first().tap();assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]===39).length),1,'Building tap opens exactly one native building');await send({...base,mode:'map'});await page.waitForFunction(()=>document.querySelector('#mobile-app').dataset.mode==='map');assert(await page.locator('.town-portrait-buildings').isHidden(),'Town hit areas cannot leak into another screen');
+import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+import sharp from 'sharp'
+import { townBuildingNames } from '../../web/town-building-names.mjs'
+import {
+  TOWN_SITES,
+  factionPortraitBuildings,
+} from '../../web/town-portrait.mjs'
+import { townBuildingArt } from '../../web/town/building-art.mjs'
+import {
+  assertInside,
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const sprites = path.resolve(
+  import.meta.dirname,
+  '../../mod/goonk/Content/Sprites2x/goonk',
+)
+const assets = readdirSync(sprites)
+  .filter((file) => /^(structure|outline)-.*\.png$/.test(file))
+  .map((file) => ({
+    path: 'Mods/goonk/Content/Sprites2x/goonk/' + file,
+    url: '/town-assets/' + file,
+  }))
+const markup = `<script>window.goonkAssetURLs=${JSON.stringify(assets)}</script>`
+const factions = ['goonk', ...Object.keys(townBuildingArt)]
+const sizes = [
+  { width: 360, height: 659 },
+  { width: 716, height: 279 },
+  { width: 568, height: 320 },
+]
+const wording = {
+  en: {
+    region: 'Town buildings',
+    dock: 'Build',
+    more: 'More actions',
+    machines: {
+      ballista: 'Ballista',
+      ammoCart: 'Ammo Cart',
+      firstAidTent: 'First Aid Tent',
+    },
+  },
+  fr: {
+    region: 'Bâtiments de la ville',
+    dock: 'Construire',
+    more: 'Autres actions',
+    machines: {
+      ballista: 'Baliste',
+      ammoCart: 'Chariot de munitions',
+      firstAidTent: 'Tente de premiers soins',
+    },
+  },
+}
+const plain = (text) => text.replace(/\s+/g, ' ').trim()
+const familyOf = (key) =>
+  key
+    .replace(/dwellingUp\d?Lvl/, 'dwellingLvl')
+    .replace(/B$/, '')
+    .replace(/mageGuild\d/, 'mageGuild1')
+    .replace(/citadel|castle/, 'fort')
+    .replace(/townHall|cityHall|capitol/, 'villageHall')
+
+function builtTown(faction) {
+  const keys =
+    faction === 'goonk'
+      ? TOWN_SITES.flatMap((site) => site[1])
+      : Object.keys(townBuildingArt[faction])
+  const bases = new Map()
+  return [...new Set(keys)].map((key, id) => {
+    const family = familyOf(key)
+    if (!bases.has(family)) bases.set(family, id)
+    const baseId = bases.get(family)
+    return {
+      id,
+      baseId,
+      upgradeId: id === baseId ? -1 : baseId,
+      key: `${faction === 'goonk' ? 'goonk' : 'core'}:${key}`,
+      name: townBuildingNames[faction]?.[key]?.en || key,
+      built: true,
+    }
+  })
+}
+
+const townState = (faction, buildings, machine) => ({
+  mode: 'town',
+  turn: true,
+  day: 8,
+  resources: [999, 999, 999, 999, 999, 999, 9999999],
+  townName: 'Castle',
+  armies: [],
+  townFaction: `${faction === 'goonk' ? 'goonk' : 'core'}:${faction}`,
+  buildings,
+  townWarMachine: machine,
+})
+
+async function picture(page) {
+  const { data, info } = await sharp(await page.screenshot())
+    .removeAlpha()
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return (left, top) => data[top * info.width + left]
+}
+
+const range = (from, until) =>
+  Array.from({ length: Math.max(0, until - from) }, (_, step) => from + step)
+
+function assertWholeCaption(shade, box, { label, name }) {
+  const [left, top] = [Math.floor(box.x) + 2, Math.floor(box.y) + 2]
+  const right = Math.ceil(box.x + box.width) - 3
+  const bottom = Math.ceil(box.y + box.height) - 2
+  const ink = (points) => points.filter((point) => point >= 150).length
+  const sides = range(top, bottom).flatMap((row) => [
+    shade(left, row),
+    shade(right, row),
+  ])
+  const base = range(left, right + 1).map((column) => shade(column, bottom))
+  const tails = (name.match(/[gjpqyçQ,]/g) ?? []).length
+  assert.equal(ink(sides), 0, `The caption keeps its margins ${label} ${name}`)
+  assert(ink(base) <= tails * 4, `The caption is whole ${label} ${name}`)
+}
+
+const overlap = (one, two) =>
+  one.x < two.x + two.width - 0.25 &&
+  two.x < one.x + one.width - 0.25 &&
+  one.y < two.y + two.height - 0.25 &&
+  two.y < one.y + one.height - 0.25
+
+async function measureTown({ page, places, scene, names, label }) {
+  const frame = await scene.boundingBox()
+  const shade = await picture(page)
+  const cells = []
+  for (const [index, place] of (await places.all()).entries()) {
+    const name = names[index]
+    const caption = place.getByText(name)
+    assert.equal(await place.getAttribute('aria-label'), name)
+    assert.equal(plain(await place.textContent()), plain(name), label)
+    const cell = await place.boundingBox()
+    const text = await caption.boundingBox()
+    assert(cell.width >= 44 && cell.height >= 44, 'Large enough ' + label)
+    assertInside(cell, frame, 'The building stays in the town ' + label)
+    assertInside(text, cell, 'The caption stays in its building ' + label)
+    assert(Math.abs(text.y + text.height - cell.y - cell.height) < 1, label)
+    assertWholeCaption(shade, text, { label, name })
+    for (const other of cells)
+      assert(!overlap(cell, other.cell), 'Buildings never overlap ' + label)
+    cells.push({ cell, text })
   }
- }
- assert.deepEqual(errors,[]);console.log('PASS',kind,checked,'town layouts, ten factions, FR/EN, full names below artwork, disjoint taps and preloaded matching icons');
-}finally{await browser.close();}}
+  return cells
+}
+
+function drawnPixels({ full, empty, cell, text }) {
+  const columns = range(Math.ceil(cell.x), Math.floor(cell.x + cell.width))
+  return range(Math.ceil(cell.y), Math.floor(text.y)).flatMap((row) =>
+    columns.filter((at) => full(at, row) !== empty(at, row)),
+  ).length
+}
+
+async function pictureOf({ page, bridge }, state) {
+  await bridge.replace(state)
+  for (let frame = 0; frame < 5; frame += 1) await bridge.settle()
+  return picture(page)
+}
+
+const checkDrawn = ({ page, bridge, state, cells }) =>
+  eventually(
+    async () => {
+      const empty = await pictureOf(
+        { page, bridge },
+        { ...state, buildings: [] },
+      )
+      const full = await pictureOf({ page, bridge }, state)
+      return cells.map((place) => drawnPixels({ full, empty, ...place }))
+    },
+    (counts) => counts.every((count) => count > 100),
+    'Every building is drawn above its caption',
+  )
+
+async function checkDock({ page, bridge, words, state, size }) {
+  const build = page.getByRole('button', { name: words.dock, exact: true })
+  const icon = build.getByRole('presentation', { includeHidden: true })
+  const side = size.width > 360 ? 24 : 20
+  const { width, height } = await icon.boundingBox()
+  assert.deepEqual({ width, height }, { width: side, height: side })
+  for (const [key, name] of Object.entries(words.machines)) {
+    await bridge.replace({
+      ...state,
+      townWarMachine: { key: 'core:' + key, name },
+    })
+    await page.getByRole('button', { name: words.more, exact: true }).tap()
+    const row = page.getByRole('menuitem', { name })
+    await row.scrollIntoViewIfNeeded()
+    const label = await row.getByText(name, { exact: true }).boundingBox()
+    assertInside(label, await row.boundingBox(), 'The machine name fits')
+    await page.keyboard.press('Escape')
+    await row.waitFor({ state: 'detached' })
+  }
+}
+
+async function visitTown({ page, bridge, words, language, faction, seen }) {
+  const buildings = builtTown(faction)
+  const known = factionPortraitBuildings(360, 400, buildings, faction)
+  const state = townState(faction, buildings)
+  const places = page
+    .getByRole('region', { name: words.region })
+    .getByRole('button')
+  const scene = page.getByLabel(/^(Touch game scene|Scène de jeu tactile)$/)
+  const names = known.map(({ key, name }) =>
+    plain(townBuildingNames[faction]?.[key]?.[language] || name),
+  )
+  for (const size of sizes) {
+    const label = JSON.stringify({ language, faction, size })
+    await page.setViewportSize(size)
+    await bridge.replace(state)
+    await eventually(
+      () => places.count(),
+      (count) => count === known.length,
+      'All buildings are shown ' + label,
+    )
+    await bridge.settle()
+    const cells = await measureTown({ page, places, scene, names, label })
+    const key = faction + size.width
+    if (seen.has(key)) assert.deepEqual(cells, seen.get(key), label)
+    else {
+      seen.set(key, cells)
+      await checkDrawn({ page, bridge, state, cells })
+    }
+    if (faction === 'goonk')
+      await checkDock({ page, bridge, words, state, size })
+  }
+  await bridge.clear()
+  await places.first().tap()
+  await bridge.settle()
+  assert.equal(bridge.commands(39).length, 1, 'One tap opens one building')
+  await bridge.replace({ mode: 'map', turn: true })
+  await places.first().waitFor({ state: 'detached' })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const seen = new Map()
+  for (const [language, words] of Object.entries(wording)) {
+    const context = await browser.newContext({
+      hasTouch: true,
+      storageState: savedLanguage(language),
+    })
+    const page = await context.newPage()
+    await page.route('**/town-assets/*', (route) =>
+      route.fulfill({
+        path: path.join(sprites, path.basename(route.request().url())),
+      }),
+    )
+    const bridge = await openEngineBridge(page, { markup })
+    for (const faction of factions)
+      await visitTown({ page, bridge, words, language, faction, seen })
+    assert.deepEqual(bridge.errors, [])
+    await context.close()
+  }
+  console.log('PASS', name, factions.length, 'towns, whole names, still cells')
+})

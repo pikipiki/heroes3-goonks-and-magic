@@ -403,3 +403,8 @@
 .hk-root .hk-panel{border:1px solid #edca84;border-image:none;box-shadow:var(--ui-control-shadow)}
 
 }
+@media (prefers-reduced-motion: reduce) {
+  .hk-root.hk-root * {
+    transition: none;
+  }
+}

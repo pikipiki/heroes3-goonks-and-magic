@@ -1,3 +1,4 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -268,4 +269,14 @@ it('keeps a fitting visible scenario and lists unnamed players as blank', () => 
     (item) => item.textContent,
   )
   expect(names).toContain('')
+})
+
+it('protects the name of the chosen game from translation', () => {
+  const { panel, lobby } = setupMatchLobby('fr')
+  const row = (name) => screen.getByText(name).getAttribute('translate')
+  lobby.update({ ...fallbackMatch, onlineLoading: true, selectedMap: 'Castle' })
+  expect(row('Castle')).toBe('no')
+  lobby.update({ ...fallbackMatch, onlineLoading: true, selectedMap: '' })
+  expect(row('Aucun scénario sélectionné.')).toBeNull()
+  expect(panel.dataset.onlineView).toBe('match')
 })

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "e54e617718a41708ef45f53f3dd61bc5eb8b7123",
+  "sourceCommit": "c95a0f9c02c0651eae9a7e97b820176b53b01332",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2268,
-    "comments": 1437,
-    "commentLines": 1652,
-    "fullCommentOnlyLines": 1629,
+    "files": 2273,
+    "comments": 1436,
+    "commentLines": 1651,
+    "fullCommentOnlyLines": 1628,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1629
+    "narrativeCandidateLines": 1628
   },
   "areas": {
     "docs": {
@@ -35,13 +35,13 @@
       "narrativeCandidateLines": 654
     },
     "src": {
-      "files": 17,
+      "files": 18,
       "comments": 35,
       "fullCommentOnlyLines": 33,
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 851,
+      "files": 855,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -54,9 +54,9 @@
     },
     "work/browser-tests": {
       "files": 879,
-      "comments": 466,
-      "fullCommentOnlyLines": 496,
-      "narrativeCandidateLines": 496
+      "comments": 465,
+      "fullCommentOnlyLines": 495,
+      "narrativeCandidateLines": 495
     }
   },
   "files": {
@@ -2312,9 +2312,6 @@
     "work/browser-tests/game-components-e2e.mjs": {
       "cec7b3842f12621f8304f392ad94afdcb296ad1097fc210220d62ae976ecd4a0": 1,
       "d5e24caf5c7c5c1c58361f33d97bffb5f437402e6fad354b6a308d50a0526fd0": 1
-    },
-    "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
-      "733326265866a940f11aeb47dd3ace74b8132da9f086ebe4e2c68c489fc0f39d": 1
     },
     "work/browser-tests/goonk-animation-profiles.mjs": {
       "1fc89c287103453342afdda5eabf957cf94ce75855760484841a0e0dd0a1bada": 1,

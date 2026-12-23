@@ -173,13 +173,22 @@ export async function openNativeGame(kind, { viewport, changes }) {
   await link.ready
   await page.addInitScript(linkScript)
   const game = gameControls(link)
+  const file = buildMap(changes)
+  const addMap = async () => {
+    await page.getByRole('button', { name: 'New adventure' }).waitFor()
+    await game.prepare({ file })
+  }
   await page.goto(`${origin}/game.html?mobile=1`)
-  await page.getByRole('button', { name: 'New adventure' }).waitFor()
-  await game.prepare({ file: buildMap(changes) })
+  await addMap()
   return {
     ...game,
     kind,
     page,
+    reload: async () => {
+      link.record.state = {}
+      await page.reload()
+      await addMap()
+    },
     close: () => browser.close(),
     finish: () => assert.deepEqual(errors, [], 'No error in the game'),
   }

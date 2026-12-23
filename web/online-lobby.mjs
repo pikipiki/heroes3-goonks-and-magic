@@ -185,7 +185,7 @@ export function createOnlineLobby(root, command, refresh, notify) {
         ${state.onlinePlayers?.length ? `<ul>${state.onlinePlayers.map(name => `<li>${escape(name)}</li>`).join('')}</ul>` : ''}
         ${count < 2 ? `<p>${t('Waiting for another player to join.', 'En attente d’un autre joueur.')}</p>` : ''}
         ${state.onlineHost ? button(t('Invite players', 'Inviter des joueurs'), 'invite') : ''}</section>
-        <section><h3>${t('Scenario', 'Scénario')}</h3><p>${escape(scenarioTitle(state.selectedMap) || t('No scenario selected.', 'Aucun scénario sélectionné.'))}</p>
+        <section><h3>${t('Scenario', 'Scénario')}</h3>${state.selectedMap ? `<p translate="no">${escape(scenarioTitle(state.selectedMap))}</p>` : `<p>${t('No scenario selected.', 'Aucun scénario sélectionné.')}</p>`}
         ${state.onlineFactions?.length > 1 ? `<label>${t('Your castle', 'Ton château')}<select data-online-faction>${(state.onlineRandomFaction ? [{id:-1,name:t('Random','Aléatoire')}] : []).concat(state.onlineFactions).map(faction => `<option value="${faction.id}"${faction.id===state.onlineFaction?' selected':''}>${escape(faction.name)}</option>`).join('')}</select></label>` : ''}
         ${state.onlineHost && !state.onlineLoading ? `<div class="online-pair">${button(t('Choose a scenario', 'Choisir un scénario'), 'scenario', {disabled: !state.onlineRoomLimit})}${button(`${t('Turn timer', 'Chrono')} · ${minutes ? minutes + ' min' : t('Off', 'Désactivé')}`, 'timer', {disabled:!state.selectedMap})}</div>` : ''}
         <label class="online-cheats-option"><input type="checkbox" data-online-cheats ${state.onlineCheatsAllowed ? 'checked' : ''} ${!state.onlineHost || state.onlineLoading ? 'disabled' : ''}>${t('Allow cheats', 'Autoriser la triche')}</label>

@@ -1,16 +1,115 @@
-import {chromium} from 'playwright-core';import fs from 'node:fs';import assert from 'node:assert/strict';
-const browser=await chromium.connectOverCDP('http://127.0.0.1:9223'),context=browser.contexts()[0],page=await context.newPage();for(const other of context.pages())if(other!==page)await other.close();
-const evidence={checks:[],errors:[],badResponses:[]},url='http://127.0.0.1:8768/heroes-goonk/?mobile=1';
-page.on('pageerror',e=>evidence.errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.badResponses.push([r.status(),r.url()]);});
-const wait=fn=>page.waitForFunction(fn,null,{timeout:45000}),click=name=>page.getByRole('button',{name,exact:true}).click(),check=x=>{evidence.checks.push(x);console.log('PASS',x);},native=()=>page.evaluate(()=>goonkGameMenuState.native),shot=name=>page.screenshot({path:'../../outputs/'+name+'.png'});
-try{
- await page.setViewportSize({width:390,height:844});await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(url);await wait(()=>window.goonkGameMenuState?.ready&&window.goonkMobileState?.mode==='menu');if(await page.evaluate(()=>goonkGameMenuState.native.audioMuted)){await click('Menu du jeu');await click('🔊 Réactiver le son');await wait(()=>!goonkGameMenuState.native.audioMuted);await click('Fermer le menu');}assert.equal(await page.locator('.mobile-top #game-menu-toggle').count(),1);check('Menu tactile intégré à l’en-tête');
- await click('Menu du jeu');await click('Codes de triche');assert.equal(await page.locator('#game-menu [data-cheat]:disabled').count(),8);check('Codes indisponibles avant le début de la partie');await click('Son');
- const baseline=await native();evidence.baselineAudio={sound:baseline.soundVolume,music:baseline.musicVolume};await click('🔇 Couper le son');await wait(()=>goonkGameMenuState.native.audioMuted&&goonkGameMenuState.native.soundVolume===0&&goonkGameMenuState.native.musicVolume===0);check('Musique et effets réellement à zéro');await shot('menu-son-mobile');
- await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(url);await wait(()=>window.goonkGameMenuState?.native.audioMuted&&goonkGameMenuState.native.soundVolume===0&&goonkGameMenuState.native.musicVolume===0);check('Silence conservé après rechargement');await click('Menu du jeu');await click('🔊 Réactiver le son');await wait(()=>!goonkGameMenuState.native.audioMuted);assert.equal((await native()).soundVolume,baseline.soundVolume);assert.equal((await native()).musicVolume,baseline.musicVolume);check('Restauration des volumes précédents');await click('Fermer le menu');
- await click('Nouvelle aventure');await wait(()=>goonkMobileState.maps?.length);const map=(await native()).maps.find(x=>x.name.includes('Château Goonk'));await page.locator('#mobile-map-select').selectOption(String(map.index));await click('Commencer');await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);await click('Menu du jeu');await click('Codes de triche');
- const before=await native();await click('Appliquer : Or et ressources');await page.waitForFunction(gold=>goonkGameMenuState.native.resources[6]===gold+100000,before.resources[6]);assert.equal((await native()).resources[0],before.resources[0]+100);check('Code ressources : +100 000 or et +100 ressources');await click('Appliquer : Déplacements illimités');await wait(()=>goonkGameMenuState.native.movement>=1000000);check('Code déplacement réellement appliqué');await shot('menu-cheats-mobile');await page.locator('#game-menu .game-menu-body').evaluate(el=>el.scrollTop=el.scrollHeight);assert(await page.getByRole('button',{name:'Fermer le menu',exact:true}).isVisible());check('Fermeture du menu accessible après défilement des codes');await click('Fermer le menu');
- await click('♜ Villes');await click('Goonkbourg');await wait(()=>goonkMobileState.mode==='town');const built=(await native()).buildings.filter(x=>x.built).length;await click('Menu du jeu');await click('Appliquer : Tout construire dans la ville');await page.waitForFunction(n=>goonkGameMenuState.native.buildings.filter(x=>x.built).length>n+10,built);check('Code construction appliqué à Goonkbourg');await page.setViewportSize({width:844,height:390});await shot('menu-cheats-landscape');await click('Fermer le menu');
- await page.setViewportSize({width:1024,height:768});await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto(url.replace('mobile=1','mobile=0'));await wait(()=>window.goonkGameMenuState?.ready);assert.equal(await page.evaluate(()=>goonkMobileActive),false);await click('Menu du jeu');await click('🔇 Couper le son');await wait(()=>goonkGameMenuState.native.audioMuted&&goonkGameMenuState.native.soundVolume===0);await shot('menu-son-desktop');await click('🔊 Réactiver le son');await wait(()=>!goonkGameMenuState.native.audioMuted);check('Menu et silence utilisables sur ordinateur');assert.deepEqual(evidence.errors,[]);assert.deepEqual(evidence.badResponses,[]);
-}catch(error){evidence.failure=error.stack;console.error(error.stack);await shot('menu-failure');}
-fs.writeFileSync('../../outputs/menu-validation.json',JSON.stringify(evidence,null,2));process.exit(evidence.failure?1:0);
+import assert from 'node:assert/strict'
+import { startAdventure } from './native-battle-steps.mjs'
+import { openNativeGame } from './native-game.mjs'
+
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const desktop = { width: 1024, height: 768 }
+const gold = 6
+const wood = 0
+const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+const silent = ({ audioMuted, soundVolume, musicVolume }) =>
+  audioMuted && soundVolume === 0 && musicVolume === 0
+const audible = ({ audioMuted, soundVolume, musicVolume }) =>
+  audioMuted === false && soundVolume > 0 && musicVolume > 0
+
+async function openSection({ page }, section) {
+  await button(page, 'Game menu').tap()
+  await button(page.getByRole('dialog'), section).tap()
+  const dialog = page.getByRole('dialog', { name: section })
+  await dialog.waitFor()
+  return dialog
+}
+
+async function closeMenu(dialog) {
+  await button(dialog, 'Close').tap()
+  await dialog.waitFor({ state: 'hidden' })
+}
+
+async function toggleSound(game, label, accepted) {
+  const settings = await openSection(game, 'Settings')
+  await settings.getByRole('switch', { name: 'Sound', exact: true }).tap()
+  const state = await game.reach(label, accepted)
+  await closeMenu(settings)
+  return state
+}
+
+async function checkSound(game) {
+  const before = await game.reach('Audible game', audible)
+  await toggleSound(game, 'Silence', silent)
+  await game.reload()
+  await game.reach('Silence after a reload', silent)
+  const after = await toggleSound(game, 'Sound again', audible)
+  assert.equal(after.soundVolume, before.soundVolume)
+  assert.equal(after.musicVolume, before.musicVolume)
+}
+
+async function checkLockedCodes(game) {
+  const cheats = await openSection(game, 'Cheat codes')
+  const codes = await cheats.getByRole('button', { name: /^Apply/u }).all()
+  assert.equal(codes.length, 8)
+  for (const code of codes) assert(await code.isDisabled(), 'No game to change')
+  await closeMenu(cheats)
+}
+
+const applyCode = (cheats, title) => button(cheats, 'Apply : ' + title).tap()
+
+async function checkCodes(game) {
+  const { resources } = game.state()
+  const cheats = await openSection(game, 'Cheat codes')
+  await applyCode(cheats, 'Gold and resources')
+  const richer = await game.reach(
+    'More gold',
+    (state) => state.resources[gold] === resources[gold] + 100_000,
+  )
+  assert.equal(richer.resources[wood], resources[wood] + 100)
+  await applyCode(cheats, 'Unlimited movement')
+  await game.reach('Free movement', ({ movement }) => movement >= 1_000_000)
+  await cheats
+    .getByRole('button', { name: 'Apply : Maximum morale' })
+    .scrollIntoViewIfNeeded()
+  await closeMenu(cheats)
+}
+
+const built = ({ buildings }) => buildings.filter((entry) => entry.built).length
+
+async function checkTownCode(game) {
+  await game.page
+    .getByRole('navigation', { name: 'Game actions' })
+    .getByRole('button', { name: 'More actions' })
+    .tap()
+  await game.page.getByRole('menuitem', { name: 'Towns', exact: true }).tap()
+  const before = built(
+    await game.reach('The town', ({ mode }) => mode === 'town'),
+  )
+  await game.page.setViewportSize(landscape)
+  const cheats = await openSection(game, 'Cheat codes')
+  await applyCode(cheats, 'Build all town structures')
+  await game.reach('A whole town', (state) => built(state) > before + 10)
+  await closeMenu(cheats)
+}
+
+async function checkDesktop(game) {
+  const { page } = game
+  await page.setViewportSize(desktop)
+  await page.goto(new URL('?mobile=0', page.url()).href)
+  await page.getByText('Game loaded — ready to play').waitFor()
+  await toggleSound(game, 'Desktop silence', silent)
+  await toggleSound(game, 'Desktop sound', audible)
+}
+
+for (const kind of ['chromium', 'webkit']) {
+  const game = await openNativeGame(kind, { viewport: portrait, changes: {} })
+  try {
+    await checkLockedCodes(game)
+    await checkSound(game)
+    await startAdventure(game)
+    await checkCodes(game)
+    await checkTownCode(game)
+    await checkDesktop(game)
+    game.finish()
+    console.log('PASS', kind, 'sound kept, cheat codes applied, desktop menu')
+  } finally {
+    await game.close()
+  }
+}
