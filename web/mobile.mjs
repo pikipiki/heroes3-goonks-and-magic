@@ -134,7 +134,7 @@ function mount(){
  const lobbyChoices=createLobbyChoices({menu,getState:()=>state,isScenarioPending:()=>!!requestedMapName});
  const battleControls=protectBattleControls(root);
  let pendingAuto=null,deletingSoloAutosave=false;
- let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyTimer=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,pendingRecruit=null,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,pendingFaction=null,pendingDifficulty=null,townWhole=false,townPortraitEnabled=true,detailReturn='';
+ let navHTML='',state={mode:'menu'},mode='',zoom=1,focus=null,layout,paintedGeometry=null,region,lastFrame=0,selectedPoint=null,gesture=null,initialDistance=0,sheetKind='',armySelection=null,armySignature='',armyReceipt=null,armyFocus=null,splitAmount=0,pointers=new Map(),previousFocus,pendingRecruit=null,townArmy=[],battleTab='enemies',battleTargetPicker=false,battleMove=false,battleView='whole',battleCamera=null,requestedMapName=null,lobbyDefaultRequested=false,pendingFaction=null,pendingDifficulty=null,townWhole=false,townPortraitEnabled=true,detailReturn='';
  const effectiveBattle=()=>pendingAuto===true?{...state,autoCombat:true}:state;
  const feedback=createActionFeedback(root);
  const loadingState=createLoadingState(root);
@@ -393,7 +393,7 @@ function mount(){
   const countdown=state.mode==='map'&&state.turnRemainingMs!==undefined
    ? Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' · ' : '';
   recruitmentBatch.update(state);
-  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army'&&(changedTurn||armySignature!==JSON.stringify(state.armies||[])))refreshArmy(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
+  sceneHint.textContent=countdown+hint;controls();if(sheetKind==='army')followArmyReceipt(changedTurn);if(sheetKind==='build')townBuildings.update(state);if(sheetKind==='weekly-recruits')weeklyRecruits.update(state);
   if(pendingTownConstruction&&Date.now()>pendingTownConstruction.until)pendingTownConstruction=null;
   if(newTownBuilding&&state.mode==='town'&&newTownBuilding.town!==state.armyTownId)clearNewBuilding();
   if(pendingTownConstruction&&state.mode==='town'&&pendingTownConstruction.town===state.armyTownId){const built=state.buildings?.find(b=>b.id===pendingTownConstruction.id&&b.built);if(built){newTownBuilding={town:state.armyTownId,...built};pendingTownConstruction=null;portraitTown.highlight(built.id);townWhole=true;townPortraitEnabled=true;focus=null;if(sheetKind==='build')closeSheet();notify('New building: '+built.name);}}
@@ -456,7 +456,7 @@ function mount(){
   recruitmentBatch.close();
   const weekly=sheetKind==='weekly-recruits';
   const route=sheetKind==='build'?townBuildings.cancel():null;
-  clearTimeout(armyTimer);armyFocus=null;sheet.removeAttribute('aria-busy');sheetMount.hide();sheetKind='';delete root.dataset.sheet;armySelection=null;
+  armyReceipt=null;armyFocus=null;sheet.removeAttribute('aria-busy');sheetMount.hide();sheetKind='';delete root.dataset.sheet;armySelection=null;
   resetGestures();
   // The shared modal boundary owns background isolation and restores the
   // original inert state before focus returns to the revealed game panel.
@@ -479,13 +479,16 @@ function mount(){
  function openSheet(kind,title){previousFocus=document.activeElement;resetGestures();sheetKind=kind;root.dataset.sheet=kind;sheetMount.show();if(sheetsWithOwnReturn.has(kind))detachUIPanel(sheetBack.closest('.ui-action-dock')??sheetBack,sheet);else if(!sheet.contains(sheetBack))sheet.querySelector('.sheet-head').prepend(sheetBack);root.querySelector('#sheet-title').textContent=title;renderMarkup(body,'');normalizeReturnControls(document.body);sheet.querySelector('[data-ui=close-sheet]').focus({preventScroll:true});}
  function waitForArmyReceipt(message){
   sheet.setAttribute('aria-busy','true');
-  clearTimeout(armyTimer);
-  armyTimer=setTimeout(()=>{
-   refreshArmy();notify(message);
-  },8000);
+  armyReceipt={message,deadline:Date.now()+8000};
+ }
+ function followArmyReceipt(changedTurn){
+  if(changedTurn||armySignature!==JSON.stringify(state.armies||[])){refreshArmy(changedTurn);return;}
+  if(!armyReceipt||Date.now()<armyReceipt.deadline)return;
+  const {message}=armyReceipt;
+  refreshArmy();notify(message);
  }
  function refreshArmy(forceRecreate=false){
-  clearTimeout(armyTimer);sheet.removeAttribute('aria-busy');
+  armyReceipt=null;sheet.removeAttribute('aria-busy');
   const scroll=body.scrollTop,focused=document.activeElement,army=armyFocus?.army??focused?.dataset.army,slot=armyFocus?.slot??focused?.dataset.slot,target=armyFocus;armyFocus=null;
   const armies=state.armies||[];
   if(!forceRecreate&&body.firstElementChild?.refreshArmies?.(armies,target)){

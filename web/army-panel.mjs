@@ -34,13 +34,13 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   moreMenu.list.append(...actions.slice().reverse());
  }
  dock.append(status,tools);panel.append(rosters,dock);body.replaceChildren(panel);
- let selection=null,pending=false,pendingTimer=null;const buttons=[],rosterByArmyId=new Map();
+ let selection=null,pending=false;const buttons=[],rosterByArmyId=new Map();
  const unlockControls=()=>{
-  if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null;}
   pending=false;
   for(const entry of buttons)entry.button.disabled=false;
   for(const transfer of rosters.querySelectorAll('.army-transfer-all'))transfer.removeAttribute('aria-busy');
  };
+ const unitKey=troop=>troop?`${troop.id??''}|${troop.name}|${troop.count}`:'';
  const select=record=>{
   selection=record;split.disabled=!record||record.unit.count<2;if(split.disabled)split.checked=false;amount.disabled=!split.checked;amount.max=String(record?record.unit.count-1:1);amount.value=String(record?Math.max(1,Math.floor(record.unit.count/2)):1);for(const action of actions)action.disabled=!record;if(moreButton){moreButton.disabled=!record;if(moreButton.disabled)moreMenu.close(false);}
   status.textContent=readOnly?(record?`${record.unit.name} × ${record.unit.count}`:(fr?'Disponible à ton tour':'Available on your turn')):record?`${record.unit.name} × ${record.unit.count} · `+(fr?'Choisis la destination.':'Choose the destination.'):(fr?'Choisis une troupe, puis sa destination.':'Choose a unit, then choose its destination.');
@@ -53,8 +53,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   const heading=document.createElement('h3');heading.textContent=army.name;
   const grid=document.createElement('div');grid.className='army-grid';section.append(heading,grid);rosters.append(section);
   const destination=army;const source=armies.find(other=>other.id!==army.id);
-  if(!readOnly&&onTransferAll&&showVisitorPlaceholder){const transfer=createUIElement('button');transfer.type='button';transfer.className='army-transfer-all';transfer.textContent=source?(fr?'Tout vers ':'All to ')+destination.name:(fr?'Transférer vers le héros':'Transfer to hero');transfer.disabled=!source||bulkTransferSummary(source,destination).count===0;transfer.title=fr?'Fusionne les créatures identiques. Les troupes sans place restent dans leur armée ; le héros garde au moins une créature.':'Merge matching creatures. Units that do not fit stay in their army; the hero keeps at least one creature.';transfer.setAttribute('aria-label',source?(fr?'Tout transférer : ':'Transfer all: ')+source.name+' → '+destination.name:(fr?'Aucun héros en visite':'No visiting hero'));bindPress(transfer,()=>{if(pending||!source)return;pending=true;transfer.setAttribute('aria-busy','true');for(const item of panel.querySelectorAll('button,input'))item.disabled=true;status.textContent=fr?'Transfert et fusion en cours…':'Transferring and merging…';pendingTimer=setTimeout(()=>{unlockControls();panel.refreshArmies(armies);},4000);onTransferAll(source.id,destination.id);});section.append(transfer);}
-  const unitKey=u=>u?`${u.id??''}|${u.name}|${u.count}`:'';
+  if(!readOnly&&onTransferAll&&showVisitorPlaceholder){const transfer=createUIElement('button');transfer.type='button';transfer.className='army-transfer-all';transfer.textContent=source?(fr?'Tout vers ':'All to ')+destination.name:(fr?'Transférer vers le héros':'Transfer to hero');transfer.disabled=!source||bulkTransferSummary(source,destination).count===0;transfer.title=fr?'Fusionne les créatures identiques. Les troupes sans place restent dans leur armée ; le héros garde au moins une créature.':'Merge matching creatures. Units that do not fit stay in their army; the hero keeps at least one creature.';transfer.setAttribute('aria-label',source?(fr?'Tout transférer : ':'Transfer all: ')+source.name+' → '+destination.name:(fr?'Aucun héros en visite':'No visiting hero'));bindPress(transfer,()=>{if(pending||!source)return;pending=true;transfer.setAttribute('aria-busy','true');for(const item of panel.querySelectorAll('button,input'))item.disabled=true;status.textContent=fr?'Transfert et fusion en cours…':'Transferring and merging…';onTransferAll(source.id,destination.id);});section.append(transfer);}
   for(let slot=0;slot<7;slot++){
    const unit=army.slots?.[slot]||null,button=createUIElement('button');button.type='button';button.className='army-troop';button.dataset.army=String(army.id);button.dataset.slot=String(slot);button.toggleAttribute('data-empty',!unit);button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',`${army.name}, ${fr?'emplacement':'slot'} ${slot+1} : ${unit?unit.name+', '+unit.count+(fr?' créatures':' creatures'):(fr?'libre':'empty')}`);
    const art=document.createElement('span');art.className='army-slot-art';renderMarkup(art,unit?portrait(unit):'<span class="army-empty" aria-hidden="true">＋</span>');
@@ -79,8 +78,8 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
   const nextCount=String(showVisitorPlaceholder?Math.max(2,nextArmies.length):nextArmies.length);
   if(panel.dataset.armyCount!==nextCount||nextArmies.length!==armies.length)return false;
   for(let i=0;i<nextArmies.length;i++)if(nextArmies[i].id!==armies[i].id)return false;
+  const chosen=pending||readOnly?null:selection;
   armies=nextArmies;unlockControls();
-  split.disabled=false;amount.disabled=false;
   for(const army of armies){
    const section=rosterByArmyId.get(army.id);
    const source=armies.find(other=>other.id!==army.id);
@@ -113,7 +112,7 @@ export function renderArmyPanel({body,armies=[],portrait=()=>'',onMove,onTransfe
     if(name)name.textContent=unit?unit.name:(fr?'Libre':'Empty');
    }
   }
-  select(null);
+  if(!buttons.some(entry=>entry.army===chosen?.army&&entry.slot===chosen.slot&&entry.unitKey===unitKey(chosen.unit)))select(null);
   return true;
  };
  return panel;

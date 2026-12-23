@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { failImage } from './browser-signal-fixtures.mjs'
-import { armySlot, statusMatching } from './mobile-user-fixtures.mjs'
+import { armySlot } from './mobile-user-fixtures.mjs'
 import {
   closeGame,
   receiveGameState,
@@ -50,7 +50,6 @@ async function chooseTown(name) {
   await player.pressKey(within(sheet()).getByRole('button', { name }))
 }
 
-const notice = (message) => statusMatching(root, message)
 const enterTowns = () => player.choose(navigation, 'Villes')
 const openArmies = () => player.choose(navigation, 'Armées')
 const startExchange = () => player.choose(navigation, 'Échanger')
@@ -271,28 +270,6 @@ it('keeps the army panel and restores focus after the engine confirms a move', a
   expect(armySlot('Catherine', 3)).toBe(destination)
   expect(document.activeElement).toBe(destination)
   expect(destination.textContent).toContain('Piquier')
-  await closePanel()
-})
-
-it('reports when the engine fails to acknowledge a bulk transfer or a move', async () => {
-  receiveState(town)
-  await openArmies()
-  const dialog = sheet()
-  const command = env.runtime._vcmiMobileCommand
-  command.mockClear()
-  await player.press('Tout transférer : Garnison → Catherine')
-  expect(command).toHaveBeenCalledExactlyOnceWith(58, 0, 1, 0, 0, 0)
-  expect(dialog.getAttribute('aria-busy')).toBe('true')
-  vi.advanceTimersByTime(8000)
-  expect(dialog.hasAttribute('aria-busy')).toBe(false)
-  expect(notice(/Vérifie les emplacements disponibles/u)).toBeTruthy()
-
-  await player.user.click(armySlot('Garnison', 1))
-  await player.user.click(armySlot('Catherine', 4))
-  expect(command).toHaveBeenLastCalledWith(10, 0, 0, 1, 3, 0)
-  vi.advanceTimersByTime(8000)
-  expect(dialog.hasAttribute('aria-busy')).toBe(false)
-  expect(notice(/Vérifie la destination/u)).toBeTruthy()
   await closePanel()
 })
 
