@@ -438,3 +438,4 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 - **Ajouter un lot :** créer son propre fichier de liste, puis remplacer le manque par la preuve dans `player-journeys.json`, avec le job `engine`, et retirer sa ligne de `acceptedGaps`. Ne pas modifier les workflows.
 - **Validations :** tests de la matrice et de la reprise verts en local. Le job n’a encore tourné sur aucun runner.
 - **Prochaine action :** brancher les autres parcours déjà réécrits, avec leur durée mesurée.
+- **Commit :** les listes et leurs tests sont dans `ff3c8590`, les deux workflows dans le commit suivant. Partir du second.

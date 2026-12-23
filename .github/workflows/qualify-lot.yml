@@ -191,6 +191,7 @@ jobs:
     outputs:
       name: ${{ steps.find.outputs.name }}
       run: ${{ steps.find.outputs.run || github.run_id }}
+      engine_parts: ${{ steps.engine.outputs.parts }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -200,7 +201,11 @@ jobs:
             pnpm-lock.yaml
             pnpm-workspace.yaml
             tests/quality/browser-packages.sh
+            tests/quality/engine-journeys.sh
+            tests/quality/engine-journeys/
           sparse-checkout-cone-mode: false
+      - id: engine
+        run: printf 'parts=%s\n' "$(bash tests/quality/engine-journeys.sh --parts)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -375,6 +380,62 @@ jobs:
             ${{ runner.temp }}/troop-equipment-native
             ${{ runner.temp }}/battle-performance.json
           if-no-files-found: ignore
+  engine:
+    name: Play the real engine, ${{ matrix.part }}
+    needs: packages
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.packages.outputs.engine_parts) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Restore the shared browser packages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGES_NAME: ${{ needs.packages.outputs.name }}
+          PACKAGES_RUN: ${{ needs.packages.outputs.run }}
+        run: bash tests/quality/browser-packages.sh restore
+      - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
+      - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
+      - name: Prepare the public game
+        run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web
+      - name: Stage the package for native browser tests
+        env:
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+        run: bash tests/quality/stage-package.sh
+      - name: Play the journeys with the real engine
+        timeout-minutes: 12
+        env:
+          PORT: '8767'
+          GOONK_TEST_ORIGIN: http://127.0.0.1:8767
+          ISOLATION_HEADERS: '1'
+        run: bash tests/quality/engine-journeys.sh ${{ matrix.part }}
+      - run: bash tests/quality/record-checks.sh engine-${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-engine-${{ matrix.part }}
+          path: ${{ runner.temp }}/goonk-checked
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: engine-durations-${{ matrix.part }}
+          path: ${{ runner.temp }}/packaged-check-durations.tsv
+          if-no-files-found: ignore
   journeys:
     name: Play the publication journeys
     needs: packages
@@ -441,7 +502,7 @@ jobs:
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, journeys]
+    needs: [compare, packaged, engine, journeys]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
