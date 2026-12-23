@@ -24,3 +24,15 @@ Reste : l’écran de campagne laisse encore le catalogue traduire le nom de la 
 
 - « CAMÉRA DE SUIVI » et « ÉCRAN D’ACTION » s’affichent en français avec le vrai moteur (WebKit, 390 × 844). `battle-view-labels-e2e` passe dans les deux langues et les deux navigateurs.
 - Le moteur nomme toujours l’armée « Garnison ». En anglais, le panneau des armées affiche « Garrison » partout, y compris dans les noms lus par un lecteur d’écran. Aucun changement du site n’est nécessaire. `i18n-ui.test.mjs` garde ces libellés.
+
+## Contrôles
+
+- `town-navigation` : vert en français et en anglais, Chromium et WebKit, cinq dispositions. Un passage par combinaison, deux en français.
+- Recherche par titre complet : `hero-spellbook` (deux navigateurs), `guild-intelligence` et `troop-equipment` (Chromium), `lobby-design` et `troop-deployment` (WebKit) verts. `hero-spellbook` a d’abord dépassé 500 s sur Chromium, serveur chargé ; relancé seul, il passe en 219 s. Les autres parcours natifs n’ont pas été rejoués.
+- Suite visuelle `battle-inspection` : les 32 captures en paysage changent, les captures en portrait sont identiques. Les autres suites n’ont pas été comparées.
+- 42 fichiers de tests de liaison et `i18n-ui` : aucun échec. 50 fichiers Vitest liés aux listes et à la bibliothèque : verts. Aucun module JavaScript du jeu n’a changé.
+- `ui-component-hook` échoue aussi sur `4b32c950` : pnpm refuse le script d’installation d’esbuild.
+
+## Prochaine commande
+
+Réunir la branche, puis qualifier l’ensemble sur GitHub Actions.

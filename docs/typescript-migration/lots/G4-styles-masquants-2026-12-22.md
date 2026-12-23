@@ -304,4 +304,4 @@ La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur
 
 Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sauf la mesure des performances, à confirmer sur GitHub Actions.
 
-En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
+En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
