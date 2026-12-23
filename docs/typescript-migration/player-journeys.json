@@ -3002,9 +3002,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne démolit un bâtiment avec le moteur.",
-        "candidates": [
-          "work/browser-tests/wog-cave185-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/builder-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3767,7 +3769,12 @@
         ]
       },
       "engine": {
-        "missing": "Le serveur est simulé : aucun contrôle appelé ne crée une partie hébergée de bout en bout."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -3818,7 +3825,12 @@
         ]
       },
       "engine": {
-        "missing": "Le serveur est simulé : aucun contrôle appelé ne rejoint une partie hébergée avec le moteur."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -3937,12 +3949,9 @@
     "Engager un héros à la taverne / engine",
     "Commercer au marché et emprunter / engine",
     "Consulter la guilde des mages / engine",
-    "Utiliser le bâtisseur / engine",
     "Acheter des améliorations avec le mithril / engine",
     "Lancer un sort d’aventure / engine",
     "Attendre, défendre ou battre en retraite / engine",
-    "Attaquer ou défendre un château / engine",
-    "Créer une partie hébergée / engine",
-    "Rejoindre ou reprendre une partie hébergée / engine"
+    "Attaquer ou défendre un château / engine"
   ]
 }

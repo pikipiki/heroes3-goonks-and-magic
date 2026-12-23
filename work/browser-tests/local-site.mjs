@@ -34,7 +34,9 @@ export async function openLocalSite(options) {
       request.socket.destroy()
       return
     }
-    answer(request, response, options).catch(() => response.destroy())
+    const { service } = options
+    const reply = service?.owns(request.url) ? service.answer : answer
+    reply(request, response, options).catch(() => response.destroy())
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')

@@ -21,7 +21,7 @@
   "work/browser-tests/combat-view-regression-e2e.mjs": 5,
   "work/browser-tests/compact-battle-controls-e2e.mjs": 6,
   "work/browser-tests/compact-mobile-review-e2e.mjs": 3,
-  "work/browser-tests/construction-menu-fixture.mjs": 21,
+  "work/browser-tests/construction-menu-fixture.mjs": 20,
   "work/browser-tests/construction-purchase-header-e2e.mjs": 1,
   "work/browser-tests/creature-family-e2e.mjs": 1,
   "work/browser-tests/creature-inspection-landscape-e2e.mjs": 1,

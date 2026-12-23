@@ -11,6 +11,7 @@ import {
   portrait,
   railScreen,
   square,
+  towns,
   wording,
 } from './bounded-concealment-cases.mjs'
 import { openShell, readEntries } from './shell-fixture.mjs'
@@ -80,6 +81,10 @@ async function expectHeroSections({ page, show, app, words }) {
       await choose(name)
       await expect(source(name)).toHaveAttribute('aria-pressed', 'true')
     }
+    await choose(words.tabs[1])
+    await expect(
+      app.getByRole('region', { name: words.worn, exact: true }),
+    ).toBeVisible()
     await expectCommands(page, [], 'sections stay on the sheet')
     await choose(words.tabs[2])
     await expectCommands(page, [[102, 1]], 'rebalance')
@@ -128,10 +133,7 @@ async function expectSetupChoices({ page, show, app, words }) {
   await expectCommands(page, [[24, 1]], 'scenario')
 
   await app.getByRole('button', { name: words.generator }).tap()
-  await app
-    .getByRole('button', { name: /^(Increase|Augmenter)/ })
-    .first()
-    .tap()
+  await app.getByRole('button', { name: words.increase, exact: true }).tap()
   await expect(native(words.players).first()).toHaveValue('3')
   await show(caseState('map'))
   await expect(native(scenarioName)).toHaveCount(0)
@@ -147,21 +149,25 @@ async function openArmies({ page, app, show, words }) {
   await direct.or(listed).tap()
 }
 
+async function openTowns({ app, show, words }) {
+  await show({ ...caseState('map'), towns })
+  await app.getByRole('button', { name: words.castles, exact: true }).tap()
+}
+
 async function expectSheetExits({ page, show, app, words }) {
   const sheet = app.getByRole('dialog')
   const all = (name) =>
     sheet.getByRole('button', { name, exact: true, includeHidden: true })
   for (const viewport of [landscape, portrait]) {
     await page.setViewportSize(viewport)
-    for (const name of [words.close, words.back]) {
-      await openArmies({ page, app, show, words })
-      for (const exit of [words.close, words.back]) {
-        await expect(all(exit), exit).toHaveCount(1)
-        await expect(all(exit), exit).toBeVisible()
-      }
-      await all(name).tap()
-      await expect(sheet, name).toHaveCount(0)
-      await expect(all(name), name).toHaveCount(0)
+    for (const open of [openArmies, openTowns]) {
+      await open({ page, app, show, words })
+      await expect(all(words.back), words.back).toHaveCount(0)
+      await expect(all(words.close), words.close).toHaveCount(1)
+      await expect(all(words.close), words.close).toBeVisible()
+      await all(words.close).tap()
+      await expect(sheet, words.close).toHaveCount(0)
+      await expect(all(words.close), words.close).toHaveCount(0)
     }
     await show(caseState('weekly-roster-town'))
     await app.getByRole('button', { name: /(Jour|Day) 1 / }).tap()
@@ -173,6 +179,22 @@ async function expectSheetExits({ page, show, app, words }) {
     await expect(sheet).toHaveCount(0)
     await expectCommands(page, [[88, 1], [88]], 'weekly recruits')
   }
+}
+
+async function expectWholeGold({ kingdom, app, screen }) {
+  const gold = kingdom.getByRole('listitem', {
+    name: /^(Gold|Or)\b/,
+    includeHidden: true,
+  })
+  await expect(gold, screen).toBeInViewport({ ratio: 1 })
+  await expect(async () => {
+    const heading = app.getByRole('dialog').getByRole('heading').first()
+    const [bar, title] = [
+      await kingdom.boundingBox(),
+      await heading.boundingBox(),
+    ]
+    expect(title.y, screen).toBeGreaterThanOrEqual(bar.y + bar.height)
+  }).toPass({ timeout: 5000 })
 }
 
 async function expectPurchaseCopy({ page, show, app, words }) {
@@ -190,6 +212,8 @@ async function expectPurchaseCopy({ page, show, app, words }) {
   const openings = {
     armies: () => openArmies({ page, app, show, words }),
     'progression-tower': () => show(caseState('progression-tower')),
+    'progression-family': () => show(caseState('progression-family')),
+    'progression-banners': () => show(caseState('progression-banners')),
   }
   for (const [screen, open] of Object.entries(openings)) {
     await page.setViewportSize(landscape)
@@ -201,6 +225,7 @@ async function expectPurchaseCopy({ page, show, app, words }) {
       await expect(copy, screen).toHaveCount(0)
       await expect(calendar, screen).toHaveCount(0)
       if (screen === 'armies') await expect(kingdom, screen).toBeVisible()
+      else await expectWholeGold({ kingdom, app, screen })
     }
     await page.setViewportSize(landscape)
     await expect(copy, screen).toHaveCount(1)

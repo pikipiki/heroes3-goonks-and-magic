@@ -7,7 +7,7 @@ export const screenContracts=[
  {selector:'.session-recovery',name:'session-recovery',modal:true,body:'.session-recovery-content',header:':scope>header',dock:':scope>footer'},
  {selector:'.mobile-menu:is([data-kind=lobby],[data-kind=load])',name:'adventure-setup',railHeader:true,body:'.lobby-scroll',header:'.lobby-intro',dock:'.lobby-footer',close:'[data-ui=back]',liftHeader:true},
  {selector:'.mobile-menu',name:'home',header:':scope>header'},
- {selector:'.mobile-sheet',name:'sheet',modal:true,header:':scope>.sheet-head',dock:'.army-dock,.building-actions,.recruit-batch-actions,:scope>.ui-action-dock',liftDock:'.recruit-batch-actions',return:'[data-ui=sheet-back]',close:'[data-ui=close-sheet]'},
+ {selector:'.mobile-sheet',name:'sheet',modal:true,header:':scope>.sheet-head',dock:'.army-dock,.building-actions,.recruit-batch-actions,:scope>.ui-action-dock',liftDock:'.recruit-batch-actions',close:'[data-ui=close-sheet]'},
  {selector:'.lobby-picker',name:'scenario-picker',modal:true,header:':scope>header',dock:':scope>footer',close:'[data-picker-close]',return:'[data-picker-back]'},
  {selector:'#game-menu',name:'game-menu',modal:true,header:':scope>header',dock:':scope>.game-menu-return',close:'[data-menu=close]',return:'.game-menu-return [data-menu=back]'},
  {selector:'.progression-page',name:'progression',modal:true,header:':scope>header',dock:':scope>footer',close:'[data-army-upgrade-cancel],[data-progression-cancel],[data-troop-action=back],[data-deployment-cancel],[data-troop-close]'},

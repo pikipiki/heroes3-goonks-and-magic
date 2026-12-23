@@ -1,3 +1,4 @@
 guild intelligence on chromium|guild-intelligence-native-e2e|BROWSER=chromium
 guild intelligence on webkit|guild-intelligence-native-e2e|BROWSER=webkit
 game menu, manual save and rotation in both browsers|game-menu-dialog-native-e2e|
+demolition by the Builder in both browsers|builder-native-e2e|

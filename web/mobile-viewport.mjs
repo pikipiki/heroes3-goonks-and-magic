@@ -204,11 +204,14 @@ export function enableFullscreenOnPlay(win=window){
  const surface=doc.documentElement;
  if(!doc.fullscreenEnabled||typeof surface.requestFullscreen!=='function')return;
  if(win.navigator.standalone||win.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)return;
- let requested=false;
+ let requested=false,gesture=null;
+ const playButton=event=>event.target.closest?.('button:is([data-ui="begin"],[data-campaign-start],[data-room-action="start"],[data-hosted-play])');
+ doc.addEventListener('pointerdown',event=>{gesture={button:playButton(event)};},{capture:true});
+ doc.addEventListener('keydown',()=>{gesture=null;},{capture:true});
  doc.addEventListener('click',event=>{
   if(requested||!event.isTrusted||doc.fullscreenElement)return;
-  const button=event.target.closest?.('button:is([data-ui="begin"],[data-campaign-start],[data-room-action="start"],[data-hosted-play])');
-  if(!button||button.disabled)return;
+  const button=playButton(event);
+  if(!button||button.disabled||(gesture&&gesture.button!==button))return;
   // Request during the trusted click, before the game starts loading.
   requested=true;
   surface.requestFullscreen({navigationUI:'hide'}).catch(()=>{requested=false;});

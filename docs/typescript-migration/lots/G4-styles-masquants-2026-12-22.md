@@ -463,6 +463,17 @@ Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs no
 - **Prochaine action :** qualifier, puis publier avec la reprise des contrôles.
 - **Validations :** qualification 51309044126 verte sur `c36263ea`, preuve de couverture épinglée dessus. Prochaine action : suivre `pages.yml` sur ce commit.
 
+Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
+
+Suite de `quality/agent-salon-20261223` : la barre du royaume reste visible en portrait pendant les achats de la Tour d’émeraude et des bannières ; aucune règle de masquage ajoutée. Les panneaux gardent leur croix sans second bouton « Retour », qui faisait la même chose. Le parcours `bounded-concealment` vérifie maintenant ces deux règles. Les libellés du générateur de carte et de l’équipement sont traduits.
+
+## Relais du 23 décembre, 13 h 25
+
+- **Delta :** publication du lot du salon en ligne. Seuls les numéros de preuve de couverture et les relais changent depuis `3cb9cc66`.
+- **Validations :** [qualification verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51326903167). Avec le vrai jeu, `army-management-native-e2e` réussit. `mobile-garrison-native-e2e` échoue de la même façon sur la version en ligne. `town-navigation-native-e2e` et `troop-deployment-native-e2e` n’atteignent pas le menu sur le serveur Linux de test ; leur résultat reste inconnu.
+- **Reste :** 23 preuves avec le vrai moteur dans la matrice G1, puis la validation commune de G0 à G5.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
+
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
 
 ## Parcours du vrai moteur branchés, 23 décembre
@@ -474,5 +485,16 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 - **Validations :** toutes les listes ont été jouées par `engine-journeys.sh` sur un serveur Linux partagé, avec le jeu publié : tout est vert. Durées additionnées par partie : exploration 412 s, installation 251 s et 253 s, salon 190 s, préparation 377 s, services 290 s et 293 s. La répartition finale en sept parties n’a pas été rejouée telle quelle. Suite Vitest complète : 2 266 tests verts sur ce serveur ; les quatre autres demandent la commande `zip`, qui y manque, et passent sur le Mac. Le job n’a encore tourné sur aucun runner.
 - **À surveiller :** `battle-guidance` a échoué une fois dans WebKit, carte absente après 120 secondes. Dix autres essais complets et 110 chargements de carte dans WebKit sont passés. Cause non établie. Un échec affiche désormais les derniers messages du moteur.
 - **Limites :** le plein écran, distinct de la rotation, n’est pas joué avec le moteur. La partie du salon s’arrête à l’arrivée des deux joueurs sur la carte. Le jeu sans réseau n’est joué que dans Chromium.
-- **Reste :** les parties hébergées à créer ou à rejoindre avec le moteur. Elles demandent un `vcmiserver` compilé en natif et le relais privé.
 - **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
+
+## Bâtisseur et parties hébergées avec le vrai moteur, 23 décembre
+
+- **Delta :** trois manques comblés, 20 restent. `builder-native-e2e` devient bâtisseur dans la grotte mystérieuse, puis démolit la forge du château. `hosted-match-native-e2e` crée une partie dans Chromium, la rejoint dans WebKit et passe le tour. Les deux pages sont ensuite rechargées et le serveur arrêté ; chaque joueur reprend sa place depuis le tour enregistré. Branche réunie avec `7ea581c3`. Aucun changement du jeu.
+- **Tirage de la grotte :** la page d’essai fixe la graine du serveur à 35 dans les réglages du moteur. Si le tirage change, l’échec nomme la graine.
+- **Serveur de partie :** `match-server.sh` compile le `vcmiserver` des sources publiques, sans les modifier. La partie `hosted-1` du job `engine` le garde en cache. Dans `pages.yml`, il n’est compilé que si les parcours du moteur ne sont pas repris de la qualification.
+- **Limite :** `local-match-host.mjs` remplace le relais privé dans le processus du test. Il est écrit d’après les appels de la page publique. La preuve couvre la page, le moteur du navigateur et le serveur natif, pas le code du relais ni sa mise en veille.
+- **Validations :** sur le serveur Linux partagé, avec le jeu de `7ea581c3`, quatre essais des parties hébergées et deux du bâtisseur sont verts. Avec le jeu précédent, `engine-journeys.sh hosted-1` est vert sur quatre cœurs : 9 min 26 s avec la compilation, 1 min 05 s ensuite. Le bâtisseur ajoute environ 48 s à `services-2`. Aucun des deux n’a encore tourné sur GitHub.
+- **Compilation du serveur, non corrigé :** avec des bibliothèques partagées, l’édition de liens échoue, car `ResourceInstanceConstructor` n’est pas exportée. Le script utilise `ENABLE_STATIC_LIBS=ON`.
+- **Version du serveur hébergé, à vérifier :** l’image du relais fixe le moteur à `d4a12454` (12 novembre), dont le format d’enregistrement est plus ancien que celui du jeu publié. `HostedRestoreServer.h` refuse une page de version différente. Si le service déployé utilise cette image, il refuse les parties hébergées. Déduit des sources, non essayé en production.
+- **Appui traversant, non corrigé :** sur le menu multijoueur, un seul appui sur « Serveur dédié » active aussi ce qui apparaît sous le doigt. À 844 × 390, la fenêtre se referme aussitôt dans Chromium et WebKit ; à 390 × 844 dans WebKit, la création s’ouvre. L’ouverture se fait au relâchement et le clic qui suit tombe dans la fenêtre. Constaté avec des appuis simulés sur la version précédente du jeu, pas sur un vrai téléphone. Le parcours joue donc à 768 × 1024.
+- **Prochaine action :** qualifier la branche et relever la durée des huit parties, dont `hosted-1` sans cache.

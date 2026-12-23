@@ -231,7 +231,6 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   await townView.player.press('Graal')
   expect(townView.body.textContent).toContain('Graal')
 
-  townView.backButton.focus()
   townView.menu.back()
   expect(townView.sheet.dataset.buildingView).toBe('list')
 
