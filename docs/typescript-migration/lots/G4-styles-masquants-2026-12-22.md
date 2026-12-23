@@ -326,3 +326,19 @@ Corrections de la relecture sur `quality/agent-relecture-20261223` :
 Reste à faire : couper une vraie connexion en ligne pendant un lancement, car les tests simulent les états du moteur. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
 
 Quatre défauts sur petits écrans sont corrigés sans masquage : ressources à 320 px, barre d’actions sans héros, libellés des réglages, prix d’évolution. Sept suites visuelles changent. Voir [la fiche](DEFAUTS-petits-ecrans-2026-12-23.md).
+
+## Second lot de parcours, 22 décembre
+
+Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
+
+Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent à leur tour par des actions visibles. Détail dans la [fiche du lot](DETTE-parcours-b-2026-12-22.md).
+
+Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
+
+Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-fixture.mjs`. `tests/quality/page-scripts.mjs` compte les scripts de page que le lint ne lit pas ; sa référence ne peut que baisser.
+
+Les 117 parcours orphelins en échec sont triés avec leur preuve, sans suppression. Le tri relève trois défauts d’affichage réels : ressources serrées à 320 px, barre d’actions coupée sur une carte sans héros et libellés de réglages étroits.
+
+Six de ces parcours, encore utiles au joueur, sont réécrits par des actions visibles : marché, fiche créature, commandes en paysage, langues, villes et progression.
+
+Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.

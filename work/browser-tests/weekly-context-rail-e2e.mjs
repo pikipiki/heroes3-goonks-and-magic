@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, existsSync } from 'node:fs'
-import { resolve, join } from 'node:path'
-import { chromium, webkit } from 'playwright-core'
-import { finishMatrixTransitions } from './material-audit.mjs'
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { screenCases, stateFor } from './material-screen-cases.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import {
+  elementReference,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
 
+const markup = `<script>addEventListener("inspect",()=>{const {top,bottom}=document.querySelector("[role=dialog] [data-ui-main-panel]").getBoundingClientRect();reportEngineCall("panel",[top,bottom]);});</script>`
 const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-weekly-context308'
-const fixture = 'http://localhost/weekly-fixture?mobile=1'
 const viewports = [
   { width: 320, height: 568 },
   { width: 390, height: 844 },
@@ -20,199 +25,193 @@ const town = stateFor(
 )
 const highBalances = [99999, 99999, 99999, 99999, 99999, 99999, 99999999, 99999]
 const state = { ...town, day: 1, resources: highBalances }
-
-async function routeFixture(page) {
-  await silenceTestAudio(page)
-  await page.route('**/web/**', (route) => {
-    const file = resolve(
-      'web',
-      new URL(route.request().url()).pathname.split('/web/')[1],
-    )
-    return existsSync(file) ? route.fulfill({ path: file }) : route.abort()
-  })
-  await page.route('**/opfs-worker.js', (route) =>
-    route.fulfill({
-      contentType: 'text/javascript',
-      body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
-    }),
-  )
-  await page.route(fixture, (route) =>
-    route.fulfill({
-      contentType: 'text/html',
-      body: `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="/web/mobile.css">
-      <link rel="stylesheet" href="/web/h3-theme.css">
-      <link rel="stylesheet" href="/web/mobile-upgrade.css">
-      <link rel="stylesheet" href="/web/game-menu.css">
-      <canvas id="canvas" width="800" height="600"></canvas>
-      <script>window.calls=[];window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)},_vcmiMobilePointer(){}}</script>
-      <script type="module" src="/web/mobile.mjs"></script>
-      <script type="module" src="/web/game-menu.mjs"></script>`,
-    }),
-  )
+const labels = {
+  fr: {
+    menu: 'Menu du jeu',
+    kingdom: 'Ressources du royaume',
+    available: 'Ressources disponibles',
+    calendar: /Recrues dans 7 jours$/,
+    sheet: 'Recrues de la semaine',
+    close: 'Fermer',
+    recruits: 'Recrues',
+    delay: '7 j',
+  },
+  en: {
+    menu: 'Game menu',
+    kingdom: 'Kingdom resources',
+    available: 'Available resources',
+    calendar: /Recruits in 7 days$/,
+    sheet: 'Weekly recruits',
+    close: 'Close',
+    recruits: 'Recruits',
+    delay: '7d',
+  },
 }
 
-async function assertBalances(strip) {
-  const balances = await strip
-    .locator('.mobile-resource')
-    .evaluateAll((cells) =>
-      cells.map((cell) => {
-        const quantity = cell.querySelector('.resource-quantity')
-        const range = document.createRange()
-        range.selectNodeContents(quantity)
-        const bounds = range.getBoundingClientRect()
-        const column = cell.getBoundingClientRect()
-        return {
-          text: quantity.textContent,
-          fits:
-            bounds.left >= column.left - 1 && bounds.right <= column.right + 1,
-        }
-      }),
-    )
+async function assertBalances(list) {
+  const cells = await list.getByRole('listitem', { includeHidden: true }).all()
+  const balances = await Promise.all(
+    cells.map(async (cell) => {
+      const quantity = cell.getByText(/^[\d\s,]+$/u)
+      const text = await quantity.innerText()
+      const bounds = await visibleBox(quantity, 'The quantity is visible')
+      const column = await visibleBox(cell, 'The resource is visible')
+      return {
+        amount: Number(text.replace(/[\s,]/gu, '')),
+        fits: bounds.x >= column.x - 1 && bounds.right <= column.right + 1,
+      }
+    }),
+  )
   assert.deepEqual(
-    balances.map(({ text }) => Number(text.replace(/[\s,]/gu, ''))),
-    highBalances,
-  )
-  assert(
-    balances.every(({ fits }) => fits),
-    JSON.stringify(balances),
+    balances,
+    highBalances.map((amount) => ({ amount, fits: true })),
   )
 }
 
-async function assertPlacement(page, viewport, language) {
-  const sheet = page.locator('.mobile-sheet:visible:has(.weekly-roster)')
-  const header = sheet.locator('.sheet-head')
-  const body = sheet.locator('[data-ui-main-panel]')
-  const close = header.locator('[data-ui="close-sheet"]')
-  await Promise.all([header.waitFor(), close.waitFor(), body.waitFor()])
-  const [headerBounds, closeBounds, bodyBounds] = await Promise.all([
-    header.boundingBox(),
-    close.boundingBox(),
-    body.boundingBox(),
-  ])
-  assert(
-    headerBounds && closeBounds && bodyBounds,
-    JSON.stringify({ headerBounds, closeBounds, bodyBounds }),
+async function assertPortrait(page, sheet, text) {
+  const header = await visibleBox(
+    sheet.getByRole('heading', { name: text.sheet, exact: true }),
+    'The title is visible',
   )
-  assert(closeBounds.width >= 48 && closeBounds.height >= 48)
-  assert.equal(await sheet.locator('tbody tr').count(), 7)
-  assert.equal(await sheet.locator('[data-ui="sheet-back"]:visible').count(), 0)
-  assert.equal(await sheet.locator('.ui-modal-rail-chrome:visible').count(), 0)
-  if (viewport.width < viewport.height) {
-    const menu = page.locator('.mobile-top')
-    await menu.waitFor()
-    const menuBounds = await menu.boundingBox()
-    assert(menuBounds, 'The kingdom bar remains visible in portrait')
-    assert(headerBounds.y >= menuBounds.y + menuBounds.height)
-    assert(bodyBounds.y >= headerBounds.y + headerBounds.height - 1)
-    assert.equal(
-      await header.locator('.ui-purchase-resources:visible').count(),
-      0,
+  const close = await visibleBox(
+    sheet.getByRole('button', { name: text.close, exact: true }),
+    'The close control is visible',
+  )
+  const headerTop = Math.min(header.y, close.y)
+  for (const entry of [text.menu, text.kingdom, text.calendar]) {
+    const box = await visibleBox(
+      page.getByLabel(entry, { exact: true }),
+      'The kingdom bar remains visible in portrait',
     )
-    await assertBalances(page.locator('.mobile-top > .mobile-resources'))
-  } else {
-    assert(headerBounds.x > viewport.width / 2)
-    assert(bodyBounds.x + bodyBounds.width <= headerBounds.x + 1)
-    assert(
-      bodyBounds.y < 16 &&
-        bodyBounds.y + bodyBounds.height > viewport.height - 16,
-    )
-    if (viewport.height < 500) {
-      assert(
-        await body.evaluate((panel) => panel.scrollHeight > panel.clientHeight),
-      )
-    }
-    const calendar = header.locator('.ui-header-calendar:visible')
-    assert.match(
-      await calendar.innerText(),
-      language === 'fr' ? /Recrues\s+7 j/ : /Recruits\s+7d/,
-    )
-    await assertBalances(header.locator('.ui-purchase-resources'))
+    assert(headerTop >= box.bottom, `${entry} stays above the sheet`)
   }
+  const body = await visibleBox(
+    sheet.getByRole('complementary'),
+    'The town summary is visible',
+  )
+  assert(body.y >= Math.max(header.bottom, close.bottom) - 1)
+  assert.equal(await sheet.getByLabel(text.available).count(), 0)
+  await assertBalances(page.getByLabel(text.kingdom, { exact: true }))
 }
 
-async function verifyRoster(page, viewport, language, browserName) {
-  await page.setViewportSize(viewport)
-  await page.goto(fixture)
-  await page.locator('#game-menu-toggle').waitFor({ state: 'visible' })
-  await page.evaluate(
-    async ({ currentLanguage, currentState }) => {
-      const { setLanguage } = await import('/web/i18n.mjs')
-      setLanguage(currentLanguage)
-      dispatchEvent(new CustomEvent('goonk-state', { detail: currentState }))
-    },
-    { currentLanguage: language, currentState: state },
+async function assertScrollsFrom(page, row, position) {
+  const before = await visibleBox(row, 'The last row is laid out')
+  await page.mouse.move(position.x, position.y)
+  await page.mouse.wheel(0, 40)
+  await eventually(
+    () => row.boundingBox(),
+    (box) => box.y < before.y,
+    `The roster scrolls from ${position.x},${position.y}`,
   )
-  await page.locator('.mobile-calendar').tap()
-  await page.locator('.weekly-roster table').waitFor({ state: 'visible' })
-  await page.evaluate(() => document.fonts.ready)
-  await finishMatrixTransitions(page, 'weekly-roster-town')
-  await assertPlacement(page, viewport, language)
+}
+
+async function assertLandscape(page, sheet, text, viewport) {
+  const header = [
+    sheet.getByRole('heading', { name: text.sheet, exact: true }),
+    sheet.getByRole('button', { name: text.close, exact: true }),
+    sheet.getByRole('list', { name: text.available, exact: true }),
+    sheet.getByText(text.recruits, { exact: true }),
+    sheet.getByText(text.delay, { exact: true }),
+  ]
+  const boxes = await Promise.all(
+    header.map((entry) => visibleBox(entry, 'The rail entry is visible')),
+  )
+  const railLeft = Math.min(...boxes.map((box) => box.x))
+  const body = await visibleBox(sheet.getByRole('table'), 'Roster table')
+  const placement = JSON.stringify({ boxes, body })
+  assert(railLeft > viewport.width / 2, placement)
+  assert(body.right <= railLeft + 1, placement)
+  assert(body.y < 16, placement)
+  await assertBalances(
+    sheet.getByRole('list', { name: text.available, exact: true }),
+  )
+  if (viewport.height >= 500) return
+  const lastRow = sheet.getByRole('row').last()
+  const middle = body.x + body.width / 2
+  await assertScrollsFrom(page, lastRow, { x: middle, y: 16 })
+  await assertScrollsFrom(page, lastRow, { x: middle, y: viewport.height - 16 })
+}
+
+async function verifyRoster({ page, bridge, viewport, language, name }) {
+  const text = labels[language]
+  const calendar = page.getByRole('button', { name: text.calendar })
+  await bridge.replace(state)
+  await calendar.tap()
+  const sheet = page.getByRole('dialog', { name: text.sheet, exact: true })
+  await sheet.getByRole('table').waitFor()
+  const close = sheet.getByRole('button', { name: text.close, exact: true })
+  await close.tap({ trial: true })
+  const closeBox = await visibleBox(close, 'The close control is visible')
+  assert(closeBox.width >= 48 && closeBox.height >= 48)
+  assert.equal(await sheet.getByRole('rowheader').count(), 7)
+  assert.equal(
+    await sheet.getByRole('button').count(),
+    1,
+    'Closing is the only header action, without a Back button',
+  )
   await page.screenshot({
     animations: 'disabled',
-    path: join(
-      output,
-      `${browserName}-${language}-${viewport.width}-weekly.png`,
-    ),
+    path: join(output, `${name}-${language}-${viewport.width}-weekly.png`),
   })
-  await page.locator('.mobile-sheet [data-ui="close-sheet"]:visible').tap()
-  await page.locator('.weekly-roster table').waitFor({ state: 'hidden' })
-  assert.deepEqual(
-    await page.evaluate(() =>
-      window.calls
-        .filter(([command]) => command === 88)
-        .map(([, argument]) => argument),
-    ),
-    [1, 0],
-  )
-}
-
-async function verifyCalendarRemount(page) {
-  const calendar = page.locator('.mobile-calendar')
-  const previous = await calendar.elementHandle()
-  await page.evaluate((currentState) => {
-    dispatchEvent(
-      new CustomEvent('goonk-state', {
-        detail: { ...currentState, day: 0 },
-      }),
+  if (viewport.width < viewport.height) await assertPortrait(page, sheet, text)
+  else {
+    await assertLandscape(page, sheet, text, viewport)
+    await bridge.emit('inspect')
+    const [top, bottom] = bridge.recorded('panel').at(-1)
+    assert(
+      top < 16 && bottom > viewport.height - 16,
+      `The panel fills the height ${JSON.stringify({ viewport, top, bottom })}`,
     )
-  }, state)
-  await calendar.waitFor({ state: 'detached' })
-  await previous.evaluate((button) => button.click())
-  await page.evaluate((currentState) => {
-    dispatchEvent(new CustomEvent('goonk-state', { detail: currentState }))
-  }, state)
-  await calendar.waitFor({ state: 'visible' })
-  assert.equal(await calendar.count(), 1)
-  assert.equal(await previous.evaluate((button) => button.isConnected), false)
-  assert.equal(await calendar.getAttribute('aria-expanded'), 'false')
+  }
+  await close.tap()
+  await sheet.waitFor({ state: 'hidden' })
+  await calendar.waitFor()
+  await bridge.settle()
   assert.deepEqual(
-    await page.evaluate(() =>
-      window.calls
-        .filter(([command]) => command === 88)
-        .map(([, argument]) => argument),
-    ),
+    bridge.commands(88).map(([, argument]) => argument),
     [1, 0],
   )
 }
 
-async function verifyIsolatedRoster(browser, browserName, language, viewport) {
+async function verifyCalendarRemount(page, bridge, language) {
+  const calendar = page.getByRole('button', { name: labels[language].calendar })
+  const previous = await elementReference(calendar)
+  const place = await visibleBox(calendar, 'The calendar is visible')
+  await bridge.replace({ ...state, day: 0 })
+  await calendar.waitFor({ state: 'detached' })
+  await page.touchscreen.tap(
+    place.x + place.width / 2,
+    place.y + place.height / 2,
+  )
+  await bridge.replace(state)
+  await calendar.waitFor()
+  assert.equal(await calendar.count(), 1)
+  assert.notEqual(await elementReference(calendar), previous)
+  assert.equal(await calendar.getAttribute('aria-expanded'), 'false')
+  assert.equal(await page.getByRole('dialog').count(), 0)
+  assert.deepEqual(
+    bridge.commands(88).map(([, argument]) => argument),
+    [1, 0],
+  )
+}
+
+async function verifyIsolatedRoster({ browser, name, language, viewport }) {
   const context = await browser.newContext({
+    viewport,
     hasTouch: true,
     serviceWorkers: 'block',
+    storageState: savedLanguage(language),
   })
   try {
     const page = await context.newPage()
     page.setDefaultTimeout(15000)
-    const errors = []
-    page.on('pageerror', (error) => errors.push(error.message))
-    await routeFixture(page)
-    await verifyRoster(page, viewport, language, browserName)
-    await verifyCalendarRemount(page)
-    assert.deepEqual(errors, [])
+    const bridge = await openEngineBridge(page, { markup })
+    await verifyRoster({ page, bridge, viewport, language, name })
+    await verifyCalendarRemount(page, bridge, language)
+    assert.deepEqual(bridge.errors, [])
   } catch (error) {
     throw new Error(
-      `${browserName} ${language} ${viewport.width}×${viewport.height}: weekly roster failed`,
+      `${name} ${language} ${viewport.width}×${viewport.height}: weekly roster failed`,
       { cause: error },
     )
   } finally {
@@ -221,21 +220,15 @@ async function verifyIsolatedRoster(browser, browserName, language, viewport) {
 }
 
 mkdirSync(output, { recursive: true })
-for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
-  const browser = await engine.launch({ headless: true })
-  try {
-    for (const language of ['fr', 'en']) {
-      for (const viewport of viewports) {
-        console.log(
-          `${browserName} ${language} ${viewport.width}×${viewport.height}: checking weekly roster`,
-        )
-        await verifyIsolatedRoster(browser, browserName, language, viewport)
-      }
+await forEachBrowser(async ({ name, browser }) => {
+  for (const language of ['fr', 'en'])
+    for (const viewport of viewports) {
+      console.log(
+        `${name} ${language} ${viewport.width}×${viewport.height}: checking weekly roster`,
+      )
+      await verifyIsolatedRoster({ browser, name, language, viewport })
     }
-  } finally {
-    await browser.close()
-  }
   console.log(
-    `PASS ${browserName}: weekly roster layout, open/close and calendar remount in FR and EN`,
+    `PASS ${name}: weekly roster layout, open/close and calendar remount in FR and EN`,
   )
-}
+})

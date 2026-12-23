@@ -28,15 +28,15 @@ const launchOptions = {
   webkit: process.env.WEBKIT_PATH,
 }
 
-const driver = (modules, eventName) => `<script>
+const driver = (modules) => `<script>
 const report=kind=>(...args)=>{reportEngineCall(kind,args);};
 window.Module={_vcmiMobileEnable(){},_vcmiMobileCommand:report('command'),_vcmiMobilePointer:report('pointer')};
 </script><script type="module">
 for(const source of ${JSON.stringify(modules)})await import(source);
 const painted=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 for(;;){
- const state=await nextEngineState();
- if(state)window.dispatchEvent(new CustomEvent('${eventName}',{detail:state}));
+ const message=await nextEngineMessage();
+ if(message)window.dispatchEvent(new CustomEvent(message.name,{detail:message.detail}));
  await painted();
 }
 </script>`
@@ -72,8 +72,8 @@ export async function serveSources(page, overrides = {}) {
   )
 }
 
-export async function eventually(read, accept, message) {
-  const deadline = Date.now() + responseLimit
+export async function eventually(read, accept, message, limit = responseLimit) {
+  const deadline = Date.now() + limit
   let value = await read()
   while (!accept(value) && Date.now() < deadline) {
     await nextTurn()
@@ -83,9 +83,9 @@ export async function eventually(read, accept, message) {
   return value
 }
 
-export function savedLanguage(value) {
+export function savedLanguage(value, origin = fixtureOrigin) {
   const localStorage = [{ name: 'heroes-goonk.language', value }]
-  return { cookies: [], origins: [{ origin: fixtureOrigin, localStorage }] }
+  return { cookies: [], origins: [{ origin, localStorage }] }
 }
 
 export async function expectClass(locator, expected, message) {
@@ -105,6 +105,25 @@ export function assertInside(box, frame, message) {
     box.x + box.width <= frame.x + frame.width + 1 &&
     box.y + box.height <= frame.y + frame.height + 1
   assert(inside, message + ': ' + JSON.stringify({ box, frame }))
+}
+
+export async function visibleBox(locator, message) {
+  await locator.waitFor()
+  const box = await locator.boundingBox()
+  assert(box, message)
+  return {
+    ...box,
+    right: box.x + box.width,
+    bottom: box.y + box.height,
+  }
+}
+
+export function boxesOverlap(first, second) {
+  const width =
+    Math.min(first.right, second.right) - Math.max(first.x, second.x)
+  const height =
+    Math.min(first.bottom, second.bottom) - Math.max(first.y, second.y)
+  return width > 1 && height > 1
 }
 
 export async function elementReference(locator) {
@@ -130,13 +149,13 @@ export async function containerBox(locator, content, levels = 1) {
   return { x: left, y: top, width, height }
 }
 
-export async function focusedElement(page) {
-  const tree = await page.ariaSnapshot({ mode: 'ai' })
+export async function focusedElement(scope) {
+  const tree = await scope.ariaSnapshot({ mode: 'ai' })
   const line = tree.split('\n').find((entry) => entry.includes('[active]'))
   return line?.trim().replace(/^- /, '') ?? ''
 }
 
-function createStateChannel() {
+function createMessageChannel() {
   const waiting = []
   let deliver = null
   let delivered = null
@@ -144,7 +163,7 @@ function createStateChannel() {
     if (!deliver || !waiting.length) return
     const entry = waiting.shift()
     delivered = entry.done
-    deliver(entry.state)
+    deliver(entry.message)
     deliver = null
   }
   return {
@@ -156,9 +175,9 @@ function createStateChannel() {
         flush()
       })
     },
-    send: (state) =>
+    send: (message) =>
       new Promise((done) => {
-        waiting.push({ state, done })
+        waiting.push({ message, done })
         flush()
       }),
   }
@@ -186,17 +205,18 @@ export async function openEngineBridge(
     markup = '',
     eventName = 'goonk-state',
     overrides = {},
+    publishedOrigin = '',
   } = {},
 ) {
   const errors = []
   const calls = []
   const received = new EventEmitter()
-  const channel = createStateChannel()
+  const channel = createMessageChannel()
   let state = {}
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
-  await serveSources(page, overrides)
-  await page.exposeFunction('nextEngineState', channel.next)
+  if (!publishedOrigin) await serveSources(page, overrides)
+  await page.exposeFunction('nextEngineMessage', channel.next)
   await page.exposeFunction('reportEngineCall', (kind, args) => {
     calls.push({ kind, args })
     received.emit('call')
@@ -204,9 +224,10 @@ export async function openEngineBridge(
   const links = styles.map(
     (name) => `<link rel="stylesheet" href="/web/${name}">`,
   )
-  const body = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${links.join('')}${markup}<canvas id="canvas" width="800" height="600"></canvas>${driver(modules, eventName)}`
+  const body = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${links.join('')}${markup}<canvas id="canvas" width="800" height="600"></canvas>${driver(modules)}`
   await serveFixture(page, body)
   const settle = () => channel.send(null)
+  const emit = (name, detail) => channel.send({ name, detail })
   const recorded = (kind, code) =>
     calls
       .filter((call) => call.kind === kind)
@@ -214,11 +235,12 @@ export async function openEngineBridge(
       .filter((args) => code === undefined || args[0] === code)
   const replace = (next) => {
     state = structuredClone(next)
-    return channel.send(state)
+    return emit(eventName, state)
   }
   const bridge = {
     errors,
     settle,
+    emit,
     recorded,
     replace,
     patch: (change) => replace({ ...state, ...change }),
@@ -245,7 +267,9 @@ export async function openEngineBridge(
       assert(matches(), 'The command stays the last one: ' + expected)
     },
   }
-  await page.goto(fixtureOrigin + '/engine-bridge?mobile=1')
+  await page.goto(
+    (publishedOrigin || fixtureOrigin) + '/engine-bridge?mobile=1',
+  )
   await settle()
   return bridge
 }
