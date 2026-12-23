@@ -402,3 +402,5 @@ Parcours `battle-guidance` : réécrit, sans style de masquage ajouté. Détail 
 Parcours `ui-screen-adapters` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
 
 Parcours `new-game-in-session` : réécrit, sans style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Publication plus courte : la qualification joue maintenant le jeu assemblé et les parcours de `quality`, et la publication reprend ces résultats et les comparaisons visuelles si le code, la référence et les déclarations sont identiques. Règles dans [le guide visuel](../../visual-comparisons.md#résultats-repris-de-la-qualification). Reste à confirmer sur une qualification puis une publication réelles.

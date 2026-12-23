@@ -1853,6 +1853,38 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/qualification-accept.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/qualification-fixtures.mjs": {
+    "evidence": "tests/quality/qualification-rules.test.mjs:3 (import); test fixture",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/qualification-rules.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/qualification-workflow.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/qualification/accept-results.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/accept-qualified-results.sh:4 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/qualification/reuse-rules.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/qualification/accept-results.mjs:15 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/quality-cli-fixtures.test.mjs": {
     "evidence": "real isolated Git and CLI fixtures; pilot CI 50651809465, global qualification pending",
     "owner": "quality",
