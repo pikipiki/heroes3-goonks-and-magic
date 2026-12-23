@@ -1,24 +1,169 @@
-import {chromium,webkit} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {silenceTestAudio} from './silent-audio.mjs';
-const out=process.env.REVIEW_OUTPUT||'/tmp/goonk-progression-layout';fs.mkdirSync(out,{recursive:true});
-const choices=Array.from({length:21},(_,i)=>({label:`Goonk family ${Math.floor(i/3)}\n${['Vitality: +15% base health','Power: +10% physical damage bonus','Ward: magic damage reduced by 20%'][i%3]}\n3000 gold + 3 gems`,familyId:Math.floor(i/3),familyName:'Goonk family '+Math.floor(i/3),selectable:true,selected:i===0}));
-const item={id:777,icon:156,name:'Warding Banner',description:'{Warding Banner}\nMagic damage reduced by 20%.',backpackSlot:19,allowed:true};
-const troops=[0,1,2].map(slot=>({slot,name:['Bobope','Paingpaing','Maille Maille'][slot],count:30,attack:10,defense:8,health:40,speed:8,inventory:[item]}));
-for(const kind of ['chromium','webkit']){const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true});try{
- const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});await silenceTestAudio(p);await p.addInitScript(()=>localStorage.setItem('heroes-goonk.language', 'fr'));const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});
- await p.route('**/progression-review',r=>r.fulfill({contentType:'text/html',body:`<!doctype html><html class="goonk-mobile"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><style>#mobile-viewport{position:fixed;inset:0;container:goonk-viewport / size}#mobile-app{position:absolute;inset:0;--control-rail:180px}</style><div id=mobile-viewport><div id=mobile-app></div></div><script>window.calls=[];</script><script type=module>import{createProgressionChoices}from'/web/progression-choices.mjs';import{createTroopEquipment}from'/web/troop-equipment.mjs';const root=document.querySelector('#mobile-app');window.pages={choices:createProgressionChoices({root,command:(...a)=>calls.push(a)}),troops:createTroopEquipment({root,command:(...a)=>calls.push(a)})};</script>`}));
- await p.goto('http://localhost/progression-review');await p.waitForFunction(()=>window.pages);
- const assertReachable=async selector=>{const b=p.locator(selector),r=await b.boundingBox(),v=p.viewportSize();assert(r&&r.width>=44&&r.height>=44&&r.x>=-1&&r.y>=-1&&r.x+r.width<=v.width+1&&r.y+r.height<=v.height+1,selector+JSON.stringify(r));assert(await b.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===hit||e.contains(hit)}),selector+' unobscured');};
- for(const viewport of [{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:844,height:390},{width:768,height:1024},{width:1024,height:768},{width:1180,height:820}]){
-  await p.setViewportSize(viewport);const state={mode:'dialog',windowToken:100,dialogPresentation:{progression:'tower',queryId:42,title:'Emerald Tower',visitedObject:'Emerald Tower',choices,lines:['Choose a family and an improvement. One per hero.']}};
-  await p.evaluate(s=>pages.choices.update(s),state);await p.locator('[data-progression-family] + .material-select-host [role=combobox]').tap();await p.getByRole('option',{name:'Goonk family 5',exact:true}).tap();assert.deepEqual(await p.evaluate(()=>calls.at(-1)),[98,15,42]);state.dialogPresentation.choices=choices.map((c,i)=>({...c,selected:i===15}));await p.evaluate(s=>pages.choices.update(s),state);await assertReachable('[data-progression-confirm]');await assertReachable('[data-progression-cancel]');
-  assert.equal(await p.locator('.progression-offer:visible').count(),3);assert(await p.locator('.progression-scroll').first().evaluate(e=>e.scrollWidth<=e.clientWidth+1));
-  await p.locator('.progression-scroll').first().evaluate(e=>e.scrollTop=60);
-  const stable=await p.evaluate(async s=>{const page=document.querySelector('.progression-choices'),button=page.querySelector('[data-progression-choice="15"]'),select=page.querySelector('select'),scroll=page.querySelector('.progression-scroll'),top=scroll.scrollTop;let replacements=0;const observer=new MutationObserver(rs=>{replacements+=rs.filter(r=>r.type==='childList').length});observer.observe(page,{subtree:true,childList:true});for(let i=0;i<40;i++)pages.choices.update({...s,round:i});await new Promise(r=>requestAnimationFrame(r));observer.disconnect();return {same:button===page.querySelector('[data-progression-choice="15"]')&&select===page.querySelector('select'),top:scroll.scrollTop===top,replacements};},state);assert(stable.same&&stable.top&&stable.replacements===0,JSON.stringify(stable));
-  await p.screenshot({path:path.join(out,kind+'-tower-'+viewport.width+'x'+viewport.height+'.png')});await p.evaluate(()=>pages.choices.update({mode:'hero'}));
-  const hero={mode:'hero',troopEquipment:{heroId:7,heroName:'Guardian',canAct:true,troops}};await p.evaluate(s=>{pages.troops.update(s);pages.troops.show(0);},hero);await p.locator('[data-troop-item="777"]').tap();await assertReachable('[data-troop-confirm]');await assertReachable('[data-troop-back]');
-  const stableTroop=await p.evaluate(async s=>{const page=document.querySelector('.troop-equipment-page'),select=page.querySelector('select'),item=page.querySelector('[data-troop-item]');let changes=0;const observer=new MutationObserver(rs=>changes+=rs.filter(r=>r.type==='childList').length);observer.observe(page,{subtree:true,childList:true});for(let i=0;i<40;i++)pages.troops.update({...s,day:i});await new Promise(r=>requestAnimationFrame(r));observer.disconnect();return {same:select===page.querySelector('select')&&item===page.querySelector('[data-troop-item]'),changes};},hero);assert(stableTroop.same&&stableTroop.changes===0,JSON.stringify(stableTroop));
-  await p.screenshot({path:path.join(out,kind+'-equipment-'+viewport.width+'x'+viewport.height+'.png')});await p.locator('[data-troop-confirm]').tap();assert.deepEqual(await p.evaluate(()=>calls.at(-1)),[101,7,0,19,777,-1]);await p.locator('[data-troop-back]').tap();
- }
- assert.deepEqual(errors,[]);console.log('PASS',kind,'seven phone/tablet sizes, fixed confirmations, query-bound choices, stable nodes and scroll across 40 updates');
- }finally{await browser.close();}}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  elementReference,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  visibleBox,
+} from './engine-bridge-fixture.mjs'
+
+const viewports = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 568, height: 320 },
+  { width: 844, height: 390 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1180, height: 820 },
+]
+const [chooseOffer, equipTroop] = [98, 101]
+const updates = Array.from({ length: 40 }, (_entry, index) => index)
+const effects = ['Vitalité : +15 %', 'Force : +10 %', 'Garde : −20 %']
+const offers = Array.from({ length: 21 }, (_entry, index) => {
+  const familyId = Math.floor(index / 3)
+  return {
+    label: `Clan ${familyId}\n${effects[index % 3]}\n3000 or + 3 gemmes`,
+    familyId,
+    familyName: 'Clan ' + familyId,
+    selectable: true,
+    selected: index === 0,
+  }
+})
+const banner = {
+  id: 777,
+  icon: 156,
+  name: 'Bannière de garde',
+  description: 'Dégâts magiques réduits de 20 %.',
+  backpackSlot: 19,
+  allowed: true,
+}
+const troops = ['Bobope', 'Paingpaing', 'Maille Maille'].map((name, slot) => ({
+  slot,
+  name,
+  count: 30,
+  attack: 10,
+  defense: 8,
+  health: 40,
+  speed: 8,
+  inventory: [banner],
+}))
+const hero = {
+  mode: 'hero',
+  troopEquipment: { heroId: 7, heroName: 'Gardien', canAct: true, troops },
+}
+const markup = `<style>#mobile-viewport{position:fixed;inset:0;container:goonk-viewport/size}#mobile-app{display:block;position:absolute;inset:0;--control-rail:180px}</style><div id="mobile-viewport"><div id="mobile-app"></div></div><script type="module">import{createProgressionChoices}from'/web/progression-choices.mjs';import{createTroopEquipment}from'/web/troop-equipment.mjs';const root=document.querySelector('#mobile-app'),command=(...args)=>reportEngineCall('command',args),choices=createProgressionChoices({root,command}),equipment=createTroopEquipment({root,command});addEventListener('tower',({detail})=>choices.update(detail));addEventListener('troops',({detail})=>equipment.update(detail));addEventListener('inspect-troop',({detail})=>equipment.show(detail));</script>`
+
+const towerState = (selected) => ({
+  mode: 'dialog',
+  windowToken: 100,
+  dialogPresentation: {
+    progression: 'tower',
+    queryId: 42,
+    title: 'Tour d’émeraude',
+    visitedObject: 'Tour d’émeraude',
+    choices: offers.map((offer, index) => ({
+      ...offer,
+      selected: index === selected,
+    })),
+    lines: ['Choisis une famille et une amélioration.'],
+  },
+})
+
+async function checkReachable(button, size) {
+  const message = JSON.stringify(size)
+  const box = await visibleBox(button, message)
+  assert(box.width >= 44 && box.height >= 44, 'Touch target ' + message)
+  assertInside(box, { x: 0, y: 0, ...size }, 'Fixed action ' + message)
+  await button.tap({ trial: true })
+}
+
+async function checkStable(controls, update, message) {
+  const read = async () => {
+    const observed = []
+    for (const control of controls)
+      observed.push([
+        await elementReference(control),
+        await control.boundingBox(),
+      ])
+    return observed
+  }
+  const before = await read()
+  for (const round of updates) await update(round)
+  assert.deepEqual(await read(), before, message)
+}
+
+async function checkTower(page, bridge, size) {
+  await bridge.emit('tower', towerState(0))
+  const dialog = page.getByRole('dialog', { name: 'Tour d’émeraude' })
+  const family = dialog.getByRole('combobox')
+  await family.tap()
+  await page.getByRole('option', { name: 'Clan 5', exact: true }).tap()
+  await bridge.lastCommand([chooseOffer, 15, 42])
+  const confirm = dialog.getByRole('button', { name: 'Confirmer l’achat' })
+  assert(await confirm.isDisabled(), 'Another family cannot be bought yet')
+  await bridge.emit('tower', towerState(15))
+  await checkReachable(confirm, size)
+  await checkReachable(
+    dialog.getByRole('button', { name: 'Repartir sans payer' }),
+    size,
+  )
+  const choices = dialog.getByRole('button', { name: /Vitalité|Force|Garde/ })
+  assert.equal(await choices.count(), 3, 'Only the chosen family is offered')
+  const last = choices.last()
+  await last.scrollIntoViewIfNeeded()
+  const box = await visibleBox(last, 'The last improvement can be reached')
+  assertInside(box, { x: 0, y: 0, ...size }, 'No sideways overflow')
+  await last.tap()
+  await bridge.lastCommand([chooseOffer, 17, 42])
+  assert(await confirm.isDisabled(), 'A new choice waits for the engine')
+  await bridge.emit('tower', towerState(17))
+  assert(await confirm.isEnabled(), 'The confirmed choice can be bought')
+  await checkStable(
+    [choices.first(), last, family],
+    (round) => bridge.emit('tower', { ...towerState(17), round }),
+    'Forty updates keep the controls and the reading position',
+  )
+  await bridge.emit('tower', { mode: 'hero' })
+  await dialog.waitFor({ state: 'detached' })
+}
+
+async function checkEquipment(page, bridge, size) {
+  await bridge.emit('troops', hero)
+  await bridge.emit('inspect-troop', 0)
+  const dialog = page.getByRole('dialog', { name: 'Équipement des troupes' })
+  const item = dialog.getByRole('button', { name: /Bannière de garde/ })
+  const confirm = dialog.getByRole('button', { name: /^(Valider|Confirmer)/ })
+  const back = dialog.getByRole('button', { name: /Retour|Fermer/ })
+  await item.tap()
+  await checkReachable(confirm, size)
+  await checkReachable(back, size)
+  await checkStable(
+    [item, dialog.getByRole('combobox')],
+    (day) => bridge.emit('troops', { ...hero, day }),
+    'Forty updates keep the troop controls',
+  )
+  await confirm.tap()
+  await bridge.lastCommand([equipTroop, 7, 0, 19, 777, -1])
+  await back.tap()
+  await dialog.waitFor({ state: 'detached' })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    storageState: savedLanguage('fr'),
+  })
+  const bridge = await openEngineBridge(page, {
+    styles: ['mobile.css', 'h3-theme.css'],
+    modules: [],
+    markup,
+  })
+  for (const size of viewports) {
+    await page.setViewportSize(size)
+    await checkTower(page, bridge, size)
+    await checkEquipment(page, bridge, size)
+  }
+  assert.deepEqual(bridge.errors, [])
+  console.log('PASS', name, 'progression and troop equipment on seven sizes')
+})

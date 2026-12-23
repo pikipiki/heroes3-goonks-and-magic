@@ -7,7 +7,7 @@
 - Fait : 31 parcours réécrits, réunis avec `quality/agents-20261222`, deux auxiliaires fondus en un, assertion et défauts manquants rétablis, compteur de scripts de page.
 - Huit parcours étaient aussi réécrits par le premier lot. La version du premier lot est gardée : `army-upgrades-ui`, `commander-selector`, `hero-spellbook`, `lobby-income`, `map-rail-fit`, `mithril-minimap-overflow`, `scenario-previews`, `ui-hosting-fallback`. Ce lot apporte donc 23 parcours en propre, soit 236 contournements et 45 attentes fixes.
 - Reste : voir « Reste à faire ».
-- Prochaine commande : réécrire `marketplace-layout` avec `engine-bridge-fixture.mjs`, puis les autres « encore utiles » du tri.
+- Prochaine commande : réécrire `mobile-visual-refinement` avec `engine-bridge-fixture.mjs`, puis les autres « encore utiles » du tri.
 
 ## Fichiers réécrits
 
@@ -87,6 +87,23 @@ Trois passages verts de suite dans Chromium et WebKit sur le serveur pour chaque
 
 Les tests de liaison sont verts (102). `wog-options-components` et `mithril-information-components` sont rattachés à leurs preuves natives.
 
+## Orphelins remis en état
+
+Six parcours « encore utiles » du tri sont réécrits, soit 53 contournements et 9 attentes fixes en moins. Ils échouaient au départ ; leur attente suit maintenant l'écran actuel, dans Chromium et WebKit.
+
+| Parcours | Avant | Ce qui change |
+| --- | --- | --- |
+| `marketplace-layout` | 9 / 2 | Nom et quantité partagent le même bord gauche, au lieu du même axe : les tuiles sont alignées à gauche. Les deux langues sont ouvertes chacune dans leur page au lieu d'un changement en cours de route. |
+| `creature-detail-actions` | 11 / 2 | Chaque évolution est appuyable sur cinq écrans, n'envoie qu'une commande et se bloque ensuite. La taille fixe de l'animation n'est plus vérifiée : l'écran passe à trois colonnes en paysage quand une évolution existe. |
+| `landscape-controls` | 9 / 2 | Treize écrans, cinq tailles en paysage : chaque commande nommée est visible, mesure 43 px et reçoit l'appui. Le bord de la colonne droite est à 55 % de la largeur (54 % pour la salle de recrutement) au lieu de la grille interne. La carte répond en haut, au milieu et en bas ; la ville et le combat répondent au centre, leur hauteur n'est plus mesurée ici. |
+| `language-matrix` | 8 / 2 | Les 58 états d'écran, les rubriques du héros, les vues de la guilde et trois pages du menu sont lus dans l'arbre accessible, en deux langues et deux orientations. Les sous-états ouverts par sélecteur CSS (constructeur, Mithril, arbre du commandant, scission) ne sont vus que fermés. |
+| `all-towns-portrait-webkit` | 5 / 1 | Neuf villes, deux langues, quatre tailles et deux navigateurs au lieu d'un : noms complets, 44 px, aucun recouvrement, un seul ordre par appui, même place dans les deux langues. Les bâtiments restent affichés en paysage, l'ancien parcours les voulait masqués. |
+| `progression-layout` | 11 / 0 | Tour d'émeraude et équipement des troupes sur sept tailles : achat bloqué tant que le moteur n'a pas confirmé le choix, actions fixes appuyables, mêmes éléments et même place après 40 mises à jour. Le compte des nœuds remplacés et la largeur défilante n'ont pas d'équivalent accessible. |
+
+Trois passages verts de suite dans les deux navigateurs pour chacun. Contre-épreuves, toutes détectées : quantité décalée de 9 px au marché, prix non payable ignoré, placement des bâtiments sans espacement, libellé français dans le marché anglais, barre d'actions descendue de 30 px en paysage, achat permis avant la réponse du moteur, propositions recréées à chaque mise à jour. Une première contre-épreuve du paysage n'était pas vue, car le parcours faisait défiler la page vers la commande : il ne le fait plus que pour le bouton Rumeur.
+
+`town-buildings-readable` reste à réécrire pour les légendes coupées et les dessins ; les zones d'appui et les noms sont repris ci-dessus.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.
@@ -95,7 +112,7 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 
 | Parcours | Verdict | Preuve |
 | --- | --- | --- |
-| `all-towns-portrait-webkit` | encore utile, à réécrire | la ville Château passe, la deuxième ne prend pas la vue portrait en 30 s dans la page réduite ; cause non établie |
+| `all-towns-portrait-webkit` | encore utile, réécrit | la ville Château passe, la deuxième ne prend pas la vue portrait en 30 s dans la page réduite ; cause non établie |
 | `army-accessible` | périmé, remplacé par `army-panel-moves` (DOM), `army-panel-refresh` (DOM) | bouton Armée passé dans « Plus » `f1a5753b`, `c473ab24` |
 | `army-transfer` | périmé, remplacé par `town-army-transfer-packaged` | 124 s ; transfert rejoué par `pages.yml` |
 | `audio-menu-layout` | périmé, remplacé par `game-menu-settings` (DOM) | serveur fixe ; réglage du son couvert par le test DOM |
@@ -116,7 +133,7 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 | `combat-ui-scroll` | périmé, remplacé par `compact-battle-controls` (hors CI), `spellbook-render` (DOM) | pages du livre supprimées `71e91b21` |
 | `compact-mobile-review` | périmé, remplacé par `hero-equipment` (hors CI), `material-screen-matrix` | onglets du héros `f195a366`, `71e91b21` |
 | `construction-purchase-header` | périmé, remplacé par `construction-flow`, `ui-dialog-and-purchase` (DOM) | bandeau d’achat refait `475abd4e` |
-| `creature-detail-actions` | encore utile, à réécrire | la zone d’animation change quand les actions apparaissent ; aucun contrôle exécuté ne mesure cette zone |
+| `creature-detail-actions` | encore utile, réécrit | la zone d’animation change quand les actions apparaissent ; aucun contrôle exécuté ne mesure cette zone |
 | `creature-family` | périmé, remplacé par `recruitment-families` (DOM), `material-screen-matrix` | formes à recruter recomposées `80f0105b`, `a272cab2` |
 | `creature-inspection-landscape` | périmé, remplacé par `creature-presentation-details` (DOM), `material-screen-matrix` | un repère de la fiche n’existe plus (`null.getBoundingClientRect`) ; commit non isolé |
 | `creature-overlay-bounds` | encore utile, à réécrire | le panneau s’arrête 34 px au-dessus de la zone sûre ; mesure à refaire avec la règle actuelle |
@@ -136,15 +153,15 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 | `hero-paths-withdrawal-new-game` | encore utile, à réécrire | sans fin au bout de 124 s, moteur réel ; à refaire en parcours natif (retrait par chemin de héros) |
 | `heroes-design-system` | périmé, remplacé par `material-screen-matrix` | page du catalogue retirée des ressources servies ; prototype gardé dans `docs/design-prototypes/material3` |
 | `hosting` | périmé, remplacé par `ui-hosting-fallback` (hors CI) | serveur local et sortie `../../outputs` ; le repli d’hébergement est rejoué par `ui-hosting-fallback` |
-| `landscape-controls` | encore utile, à réécrire | commande du hall à x = 457 pour un seuil de 472 ; seuil ou écran à trancher |
-| `language-matrix` | encore utile, à réécrire | onglets du héros `f195a366`, `a82fccb8` ; débordement des textes FR/EN sur tous les écrans à garder |
+| `landscape-controls` | encore utile, réécrit | commande du hall à x = 457 pour un seuil de 472 ; seuil ou écran à trancher |
+| `language-matrix` | encore utile, réécrit | onglets du héros `f195a366`, `a82fccb8` ; débordement des textes FR/EN sur tous les écrans à garder |
 | `loading` | périmé, remplacé par `boot-screen` (DOM), `storage-progress` | libellé « fichiers restants » absent (ajouté `c172b9de`, touché `1f815687`) |
 | `mage-guild-rail` | périmé, remplacé par `mage-guild` (DOM), `material-screen-matrix` | titre et outils démontés `4e4cab1b` : le haut utile a changé (cause supposée) |
 | `map-actions-layout` | périmé, remplacé par `map-rail-fit`, `ui-navigation-dock` (DOM) | serveur fixe ; actions de carte rassemblées dans la barre (`f1a5753b`) |
 | `map-castle-hd` | encore utile, à réécrire | serveur fixe ; château HD de la carte sans contrôle exécuté trouvé |
 | `map-empty-hero` | défaut réel du jeu | voir défaut 2 |
 | `map-rotation-layout` | périmé, remplacé par `mobile-navigation-rotation` (hors CI), `mobile-map-preview` (DOM) | attend l’ancien code de clic ; rejoué avec 0, 1 et 50 redimensionnements pendant l’appui, l’ordre part à chaque fois dans les deux navigateurs |
-| `marketplace-layout` | encore utile, à réécrire | nom et quantité ne partagent plus le même axe ; grille refaite `769259eb`, alignement sans autre contrôle |
+| `marketplace-layout` | encore utile, réécrit | nom et quantité ne partagent plus le même axe ; grille refaite `769259eb`, alignement sans autre contrôle |
 | `material-real-prototypes` | périmé, remplacé par `material-screen-matrix` | outil de capture manuel (`REAL_UI_REF`), pas un contrôle ; à garder comme outil |
 | `menu` | périmé, remplacé par `menu-launch`, `game-menu` (DOM) | chemin `/heroes-goonk/` disparu (HTTP 404 au rejeu) |
 | `mithril-spacing` | périmé, remplacé par `mithril-minimap-overflow` (hors CI), `ui-navigation-dock` (DOM) | Mithril passé dans « Plus » `5e45c222`, `0aaaa78a` |
@@ -172,7 +189,7 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 | `portrait-cameras` | périmé, remplacé par `mobile-map-accessibility` (DOM), `battle-dual-view-pointer` (DOM) | bouton de recentrage retiré `4e4cab1b` |
 | `portrait-performance` | encore utile, à réécrire | 20 lectures de mise en page au lieu de 0, constantes si la boucle double : coût unique, seuil à revoir |
 | `portrait-purchase-header` | périmé, remplacé par `ui-dialog-and-purchase` (DOM), `weekly-context-rail` | bandeau d’achat refait `475abd4e`, `51663d7c`, `b3e5af32` |
-| `progression-layout` | encore utile, à réécrire | famille 5 absente de la liste ; onglets couverts en DOM, tenue de la fenêtre sur sept tailles sans autre contrôle |
+| `progression-layout` | encore utile, réécrit | famille 5 absente de la liste ; onglets couverts en DOM, tenue de la fenêtre sur sept tailles sans autre contrôle |
 | `public-install` | périmé, remplacé par `session-recovery`, `storage-progress` | installation publique sur serveur fixe, 124 s sans réponse |
 | `public-warm` | périmé, remplacé par `session-recovery` | navigateur piloté à la main (port 9223) |
 | `purchase-context-stack` | périmé, remplacé par `ui-dialog-and-purchase` (DOM), `ui-rail-chrome` (DOM) | bandeau d’achat refait `475abd4e`, `51663d7c`, `b3e5af32` |
@@ -215,11 +232,12 @@ Les tests de liaison sont verts (102). `wog-options-components` et `mithril-info
 
 ### Défauts réels du jeu
 
-Reproduits avec les vrais modules de l’interface et un état de moteur simulé, dans Chromium et WebKit. Aucun n’est corrigé ici et aucun test ne s’y adapte.
+Reproduits avec les vrais modules de l’interface et un état de moteur simulé, dans Chromium et WebKit pour les trois premiers. Aucun n’est corrigé ici et aucun test ne s’y adapte.
 
 1. **Quantités de ressources qui se chevauchent à 320 px.** Carte ouverte, écran 320 × 844, six ressources à 9 999 et or à 9 999 999. Les nombres voisins se recouvrent de 1,6 px en français et de 2,1 px en anglais, avec ou sans mithril. Aucun recouvrement à 360 px ni avec des stocks de 999. Vu par `purchase-resources` et `mobile-resources-width`.
 2. **Barre d’actions coupée sur une carte sans héros.** Liste `heroes` vide, portrait 320 × 568, 320 × 640, 360 × 640 et 390 × 844. Les boutons Marcher, Troupes, Villes et Fin tour dépassent de 4 px sous l’écran (barre de 56 px, contenu de 60 px). Correct avec un héros et en paysage. Vu par `map-empty-hero`.
 3. **Libellés des réglages serrés (présentation).** Réglages ouverts à 320 et 390 px : les cinq cases à cocher ont un texte de 60 à 87 px de large, sur deux à quatre lignes, dans une ligne de 282 ou 352 px. Vu pendant le tri, aucun parcours ne le signale.
+4. **Prix d’évolution coupé (présentation).** Fiche créature à 716 × 279 avec une évolution à 3 000 or : « 3 » et « 000 » passent sur deux lignes. Vu sur une capture Chromium.
 
 Écarté après vérification : le bouton Rumeur de la taverne à 716 × 279 commence sous le bord mais la colonne défile et le rend accessible.
 

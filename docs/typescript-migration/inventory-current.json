@@ -3220,6 +3220,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/landscape-screens.mjs": {
+    "evidence": "work/browser-tests/landscape-controls-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:30 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",

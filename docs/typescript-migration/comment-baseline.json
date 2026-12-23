@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "fb4d5f8f37c862f398b3a1bee5720353b08b32b3",
+  "sourceCommit": "7d114ef1fb5140ab702e5c1e90293196bf893b23",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2264,
-    "comments": 1431,
-    "commentLines": 1645,
-    "fullCommentOnlyLines": 1622,
+    "files": 2249,
+    "comments": 1430,
+    "commentLines": 1644,
+    "fullCommentOnlyLines": 1621,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1622
+    "narrativeCandidateLines": 1621
   },
   "areas": {
     "docs": {
@@ -41,7 +41,7 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 838,
+      "files": 840,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -53,10 +53,10 @@
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 888,
-      "comments": 460,
-      "fullCommentOnlyLines": 489,
-      "narrativeCandidateLines": 489
+      "files": 871,
+      "comments": 459,
+      "fullCommentOnlyLines": 488,
+      "narrativeCandidateLines": 488
     }
   },
   "files": {
@@ -2340,9 +2340,6 @@
     },
     "work/browser-tests/imp42-overlay.mjs": {
       "aadec84dd24c5865fd3c5848bbf209ee02caccab892a6cf5e7b7ca18659995a4": 1
-    },
-    "work/browser-tests/landscape-controls-e2e.mjs": {
-      "45330b77e0aef4d86f7c1b8f6ce60c127bd5648a9ce9ac9e4a7e3d4f287105a6": 1
     },
     "work/browser-tests/leaf174-battle-layout.mjs": {
       "cbaa8c3bce159e40e8a29621ff04cd44551a8e9f36c15c022395f8dd262fa9de": 1
