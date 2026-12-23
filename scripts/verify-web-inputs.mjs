@@ -2,7 +2,7 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.329-battle-orders-engine.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.330-random-map-towns-engine.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +11,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  '54c7ddd1ad3907bf61a0e851c778e2f3c137e4f0b9a3705aba3e228bfc97cae3'
+  '13208bbee2940f1ca9a48d046cc7da4195b70efe66e2a92c73f1ba4a8dccd6ad'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

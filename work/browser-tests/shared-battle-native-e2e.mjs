@@ -8,11 +8,11 @@ import {
 } from './native-battle-steps.mjs'
 import { mapName, openNativeGame } from './native-game.mjs'
 import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
+import { localSeats, startForTwo } from './shared-device-steps.mjs'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const landscape = { width: 844, height: 390 }
-const localPlayers = 2
-const [openLobby, defend, aim] = [20, 13, [14, 3]]
+const [defend, aim] = [13, [14, 3]]
 const [pikemen, archers] = [0, 1]
 const turnsBeforeArchers = 12
 const heroes = [
@@ -28,33 +28,7 @@ const heroes = [
     army: troops(['archer', 5]),
   }),
 ]
-const seats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
 const button = (scope, name) => scope.getByRole('button', { name })
-
-async function startForTwo(game) {
-  const { page } = game
-  const map = buildServicesMap(mapName, heroes, [], seats)
-  await game.prepare({ file: map.toString('base64') })
-  await game.command(openLobby, localPlayers)
-  await game.reach(
-    'The lobby',
-    ({ mode, lobbyReady }) => mode === 'lobby' && lobbyReady,
-  )
-  await button(page, /Browse maps/u).tap()
-  await button(page, new RegExp(mapName, 'u')).tap()
-  await game.reach(
-    'The map for two',
-    ({ selectedMap, lobbyHumanCount }) =>
-      selectedMap === mapName && lobbyHumanCount === localPlayers,
-  )
-  await button(page, 'Start adventure').tap()
-  await game.reach('The call', ({ mode, turn }) => mode === 'dialog' && turn)
-  await button(
-    page.getByRole('dialog', { name: 'Game message' }),
-    /Confirm$/u,
-  ).tap()
-  await game.reach('The map', ({ mode, turn }) => mode === 'map' && turn)
-}
 
 const letDefend = (game) => endTurn(game, () => game.command(defend))
 
@@ -84,7 +58,7 @@ async function hypnotize(game) {
 
 const game = await openNativeGame(kind, { viewport: landscape, changes: {} })
 try {
-  await startForTwo(game)
+  await startForTwo(game, buildServicesMap(mapName, heroes, [], localSeats))
   await reachFight(game)
   await playUntil(game, pikemen)
   await hypnotize(game)

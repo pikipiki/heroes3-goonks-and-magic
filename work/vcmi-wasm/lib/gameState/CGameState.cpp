@@ -335,7 +335,15 @@ void CGameState::initNewGame(const IMapService * mapService, vstd::RNG & randomG
 		CMapGenerator mapGenerator(*scenarioOps->mapGenOptions, this, randomGenerator.nextInt());
 		progressTracking.include(mapGenerator);
 
-		map = mapGenerator.generate();
+		try
+		{
+			map = mapGenerator.generate();
+		}
+		catch(...)
+		{
+			progressTracking.exclude(mapGenerator);
+			throw;
+		}
 		progressTracking.exclude(mapGenerator);
 
 		// Update starting options

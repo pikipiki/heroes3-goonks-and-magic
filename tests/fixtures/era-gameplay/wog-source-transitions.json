@@ -624,8 +624,9 @@
     ]
   },
   "work/vcmi-wasm/lib/gameState/CGameState.cpp": {
-    "current": "ef782773f904f6d7c44bf04f651aad107a35d16b03b6909e476ca26b3a78f11f",
+    "current": "79f964bfd9cc1721fab55f228ca824f2e4af7013881c82cb3d55b2fc51e90ed9",
     "previous": [
+      "ef782773f904f6d7c44bf04f651aad107a35d16b03b6909e476ca26b3a78f11f",
       "11a706b79dc60dcf22a1d7afc4f0b909cbd581098ce378e793405110c35f34ab"
     ]
   },

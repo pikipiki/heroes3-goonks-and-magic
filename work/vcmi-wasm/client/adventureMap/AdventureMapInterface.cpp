@@ -317,10 +317,17 @@ void AdventureMapInterface::keyPressed(EShortcut key)
 
 void AdventureMapInterface::onSelectionChanged(const CArmedInstance *sel)
 {
-	assert(sel);
-
 	widget->getInfoBar()->popAll();
 	mapAudio->onSelectionChanged(sel);
+	if(!sel)
+	{
+		widget->getHeroList()->select(nullptr);
+		widget->getTownList()->select(nullptr);
+		widget->getInfoBar()->showSelection();
+		widget->updateActiveState();
+		return;
+	}
+
 	bool centerView = !settings["session"]["autoSkip"].Bool();
 
 	if (centerView)
@@ -456,7 +463,7 @@ void AdventureMapInterface::onPlayerTurnStarted(PlayerColor playerID)
 	}
 	else
 	{
-		GAME->interface()->localState->setSelection(GAME->interface()->localState->getWanderingHero(0));
+		GAME->interface()->localState->setSelection(nullptr);
 	}
 
 	onSelectionChanged(GAME->interface()->localState->getCurrentArmy());
@@ -576,9 +583,10 @@ void AdventureMapInterface::onTileLeftClicked(const int3 &targetPosition)
 	bool canSelect = topBlocking && topBlocking->ID == Obj::HERO && topBlocking->tempOwner == GAME->interface()->playerID;
 	canSelect |= topBlocking && topBlocking->ID == Obj::TOWN && GAME->interface()->cb->getPlayerRelations(GAME->interface()->playerID, topBlocking->tempOwner) != PlayerRelations::ENEMIES;
 
-	if(GAME->interface()->localState->getCurrentArmy()->ID != Obj::HERO) //hero is not selected (presumably town)
+	const auto * currentArmy = GAME->interface()->localState->getCurrentArmy();
+	if(!currentArmy || currentArmy->ID != Obj::HERO) //hero is not selected (presumably town)
 	{
-		if(GAME->interface()->localState->getCurrentArmy() == topBlocking) //selected town clicked
+		if(currentArmy && currentArmy == topBlocking) //selected town clicked
 			GAME->interface()->openTownWindow(static_cast<const CGTownInstance*>(topBlocking));
 		else if(canSelect)
 			GAME->interface()->localState->setSelection(static_cast<const CArmedInstance*>(topBlocking));

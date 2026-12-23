@@ -689,8 +689,7 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **G2 :** `storage-route` échoue. Le menu du jeu montrait le cadre de sélection du navigateur, noir et blanc, sur tous les formats. Il est apparu aussi en 1180 × 820 avec la protection des gestes. La fenêtre elle-même ne le montre plus ; ses boutons gardent le leur.
 - **Conséquence pour G2 :** ce témoin compare deux versions publiées. La première publication avec cette correction diffère donc de la précédente. La suivante doit être identique.
 - **Moteur 0.4.329 :** chaque ordre de combat est contrôlé selon le joueur qui commande la troupe active. Une troupe hypnotisée ne bloque plus un combat à deux joueurs.
-- **Arrêt du moteur à deux joueurs :** reproduit. Sur certaines cartes aléatoires, un joueur commence sans héros ni château, et `onPlayerTurnStarted` demande un premier héros absent. La cause dans le générateur reste à trouver.
-- **Cause trouvée pour les cartes aléatoires :** sur une petite carte avec un modèle à plusieurs zones de départ, le château principal peut ne pas trouver de place. `Modificator::run` avale l’erreur et la carte est livrée sans lui. Correction en préparation pour le moteur 0.4.330.
+- **Cause trouvée pour les cartes aléatoires :** sur une petite carte avec un modèle à plusieurs zones de départ, le château principal peut ne pas trouver de place. `Modificator::run` avale l’erreur et la carte est livrée sans lui. Corrigé dans le moteur 0.4.330.
 - **Preuves liées :** `web/game-menu.css` rejoint les sources reliées.
 
 ### 23 décembre 2026, 21 h 25 : rapport d’espionnage
@@ -699,3 +698,12 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Cause probable :** `windowToken` est l’adresse mémoire de la fenêtre native. Une nouvelle fenêtre peut reprendre l’adresse de la précédente. Le parcours ne comparait que ce jeton.
 - **Correction :** le parcours compare aussi le texte et les choix affichés, comme les autres parcours classiques. Même correction dans le parcours des primes.
 - **Reste :** donner un numéro croissant aux fenêtres dans une prochaine version du moteur.
+
+- **Arrêt du moteur à deux joueurs :** reproduit. Sur certaines cartes aléatoires, un joueur commence sans héros ni château, et `onPlayerTurnStarted` demande un premier héros absent. Corrigé dans le moteur 0.4.330.
+- **Moteur 0.4.330, cartes aléatoires :**
+  - Une carte où un joueur n’a pas de château, ou dont une zone est vide, n’est plus livrée. Le générateur recommence avec un nouveau tirage, 20 fois au plus, puis renvoie une erreur claire. Chaque essai repart des options demandées.
+  - Le premier tirage d’une graine est inchangé. Il variait déjà un peu d’un lancement à l’autre et varie toujours.
+  - Deux arrêts du générateur sont corrigés : un compteur partagé entre zones sans verrou et une petite zone sans terre ferme.
+  - Un joueur sans héros ni château joue son tour, puis la règle normale l’élimine.
+- **Preuves du 0.4.330 :** avec l’ancien générateur, 32 cartes sur 200 (36 × 36, deux joueurs) laissaient un joueur sans château. Avec le nouveau, aucune sur 7 000, en six tirages au plus, sans arrêt. `random-map-towns-e2e` (`hosted-1`) échoue avec l’ancien générateur et `empty-player-native-e2e` (`online-1`) avec le 0.4.329. Ce dernier et `shared-device-native-e2e` passent dans Chromium et WebKit. Format 964 et protocole inchangés. Vitest : 2 290 tests réussis, les cinq mêmes échecs propres à ce Mac.
+- **C++ relu et accepté** à 21 h 40, fusionné dans la branche commune.

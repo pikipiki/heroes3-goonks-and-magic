@@ -80,6 +80,8 @@ private:
 	std::unique_ptr<vstd::RNG> rand;
 	int randomSeed;
 	CMapGenOptions& mapGenOptions;
+	CMapGenOptions requestedOptions;
+	IGameInfoCallback * callback;
 	Config config;
 	std::unique_ptr<RmgMap> map;
 	std::shared_ptr<CZonePlacer> placer;
@@ -90,6 +92,10 @@ private:
 	std::vector<ArtifactID> questArtifacts;
 
 	/// Generation methods
+	void prepareDraw();
+	void discardDraw();
+	void drawMap();
+	std::vector<PlayerColor> playersWithoutMainTown() const;
 	void loadConfig();
 	
 	MetaString getMapDescription() const;

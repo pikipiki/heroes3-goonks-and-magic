@@ -7,6 +7,7 @@ set(serverapp_HEADERS
 		StdInc.h
 		TurnCheckpointServer.h
 		HostedRestoreServer.h
+		RandomMapCheck.h
 )
 
 assign_source_group(${serverapp_SRCS} ${serverapp_HEADERS})
