@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "ac101f88f1c116e0a1592495abde9223cd1f6cc4",
+  "sourceCommit": "34af26847cee5bf8f39e694404d3d9177010fc99",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2233,
-    "comments": 1447,
-    "commentLines": 1662,
-    "fullCommentOnlyLines": 1639,
+    "files": 2235,
+    "comments": 1439,
+    "commentLines": 1654,
+    "fullCommentOnlyLines": 1631,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1639
+    "narrativeCandidateLines": 1631
   },
   "areas": {
     "docs": {
@@ -41,7 +41,7 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 828,
+      "files": 829,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -53,10 +53,10 @@
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 867,
-      "comments": 476,
-      "fullCommentOnlyLines": 506,
-      "narrativeCandidateLines": 506
+      "files": 868,
+      "comments": 468,
+      "fullCommentOnlyLines": 498,
+      "narrativeCandidateLines": 498
     }
   },
   "files": {
@@ -2330,14 +2330,6 @@
     "work/browser-tests/goonk-progression-native-e2e.mjs": {
       "c78f0a577ef2389ff480b47e4515e03359f07290b41cfebd387fa036f0e17ad5": 1
     },
-    "work/browser-tests/hall-map-layout-e2e.mjs": {
-      "e831d571b5550253c69dd26a9658ae0e42f527d68e4c1b5510f61ef32bf3af45": 1,
-      "e67660bb27aac0504c08a78fe1dadd1165999e0e94d562b0cbb76b87e1dd258b": 1,
-      "e71f33d7bf39e499db3551bf6c7b3ee6a105bbd8651c9964136261f89bb7fc58": 1,
-      "7fd813c211138402cd8965f7206e515ccb78b919f60f3fa4e80a0d214ee162ca": 1,
-      "8e253c03430a978c4c45a6269fd35398b8f2a4e1174ac319b6443d251951b6d6": 1,
-      "d1968bc9decd9ca3ab1146955fb5bd9dafa9effb1e58054e9e78f3efc2f892b5": 1
-    },
     "work/browser-tests/hero-army-details-native-e2e.mjs": {
       "9d5a42981143bc3b1f6678b13707c6a2e60b2d1d738289f11b7f00c5940ef2b9": 1,
       "4c841616f5b6e3c3c98a3cb2c5bdf0eb27c973a6eff0fe11ef47b48355114a47": 1
@@ -2563,10 +2555,6 @@
     },
     "work/browser-tests/source-g-fire-shield-cases.mjs": {
       "6c4d2fa7930a6e9505c114d96fc7f138d61ce5c66a4f7f3293e66ec7fd27b475": 1
-    },
-    "work/browser-tests/spellbook-menu-e2e.mjs": {
-      "d7a044e8567f70c709135304718e2573e03fd986903e52adcf48f82f031afc84": 1,
-      "117799c30374c158c884685cd91cd48ef44b6c4579c2f0e0fd004969aeb535b0": 1
     },
     "work/browser-tests/static-server.mjs": {
       "8b841a9395693ec9e59976a3a5c025110ec033786e3e1d083a70b194e50f13e3": 1,

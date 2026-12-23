@@ -5,6 +5,7 @@ import {difficultyIcon,warmSetupChoiceIcons} from './setup-choice-icons.mjs';
 import {factionArt, factionArtPaths} from './faction-art.mjs';
 import {scenarioDetails} from './scenario-details.mjs';
 import {mountScenarioFilters} from './scenario-filters.mjs';
+import {selectionTitle,writeSelectionTitle} from './scenario-title.mjs';
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const difficulty={en:['A relaxed adventure','The classic challenge','Plan every move','For experienced heroes','Every resource matters'],fr:['Une aventure tranquille','Le défi classique','Planifie chaque mouvement','Pour les héros expérimentés','Chaque ressource compte']};
@@ -114,7 +115,7 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
   const fr=getLanguage()==='fr';
   const rowMarkup=o=>{
    const map=maps.get(o.value);
-   const name=`<span class="lobby-choice-name">${esc(o.label)}</span>`;
+   const name=`<span class="lobby-choice-name"${isFaction?'':' translate="no"'}>${esc(o.label)}</span>`;
    const metadata=map?scenarioDetails(map,fr):'';
    const details=metadata?`<small class="lobby-map-meta">${esc(metadata)}</small>`:'';
    const copy=isFaction?name:`<span class="lobby-choice-copy">${name}${details}</span>`;
@@ -151,15 +152,17 @@ export function createLobbyChoices({menu,getState,isScenarioPending=()=>false}){
      renderMarkup(c,'<h3></h3><button type="button" class="lobby-choice-card" aria-haspopup="dialog"><img class="lobby-map-emblem" src="./web/h3-theme/adventure-map.svg" alt=""><span><small></small><strong></strong><em></em></span></button>');
      setClickHandler(c.querySelector('button'),()=>open(s));
     }
-    const busy=s.dataset.updating==='true',load=state.mode==='load',label=state.customMap?state.selectedMap:s.selectedOptions[0]?.textContent;
-    const map=state.maps?.find(item=>String(item.index)===s.value);
+    const busy=s.dataset.updating==='true',load=state.mode==='load',map=state.maps?.find(item=>String(item.index)===s.value);
+    const fallback=state.customMap?state.selectedMap:s.selectedOptions[0]?.textContent||(load?state.selectedMap:''),selection=selectionTitle(state,map,fallback),label=selection.scenario+selection.detail;
     const selected=state.customMap?state.customMapOptions:map;
     showScenarioPreview(c.querySelector('.lobby-map-emblem'),state.customMap?undefined:map?.path);
     const fr=getLanguage()==='fr';
     const summary=selected?scenarioDetails(state.customMap?{...selected,width:selected.size,height:selected.size}:soloMapMetadata(selected,state),fr):'';
-    for(const [selector,text] of [['h3',title(s)],['small',load?'Saved adventure':summary||'Selected scenario'],['strong',busy?(label?'Selecting scenario…':'Loading scenarios…'):label||'Choose a scenario'],['em',busy?'Please wait…':load?'Choose save ›':'Browse maps ›']]){
+    for(const [selector,text] of [['h3',title(s)],['small',load?'Saved adventure':summary||'Selected scenario'],['strong',busy?(label?'Selecting scenario…':'Loading scenarios…'):label||(load?'Choose save':'Choose a scenario')],['em',busy?'Please wait…':load?'Choose save ›':'Browse maps ›']]){
      const node=c.querySelector(selector);
-     if(node._sourceText!==text){node._sourceText=text;node.textContent=text;}
+     if(node._sourceText===text)continue;
+     node._sourceText=text;
+     if(label&&text===label)writeSelectionTitle(node,selection);else node.textContent=text;
     }
     c.querySelector('button').disabled=s.disabled||!s.options.length;
     continue;

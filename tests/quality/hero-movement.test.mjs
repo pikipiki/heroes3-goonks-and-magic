@@ -37,6 +37,13 @@ describe('heroMovementSummary', () => {
     expect(soloFallback).toContain('Sans grimoire');
     expect(soloFallback).toContain('disabled');
 
+    const rested = heroMovementSummary({
+      turn: true,
+      heroes: [{index: 3, name: 'Gem', movement: 1500}, {name: 'Solmyr', movement: 1500}],
+    });
+    expect(rested).toContain('data-hero-row="3" data-movement-band="high"');
+    expect(rested).toContain('data-hero-row="1" data-movement-band="high"');
+
     const fullMulti = heroMovementSummary({
       turn: true,
       heroId: 2,

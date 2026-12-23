@@ -1,37 +1,268 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const kind of ['chromium','webkit']){const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{
- const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[],iconRequests=[];p.on('pageerror',e=>errors.push(e.message));
- await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});
- await p.route('**/h3-theme/spells/*.png',r=>{iconRequests.push(r.request().url());return r.abort();});
- await p.route('**/spells-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type=module src=/web/mobile.mjs></script><script type=module src=/web/game-menu.mjs></script>'}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8782/spells-test?mobile=1');await p.waitForSelector('#game-menu-toggle');
- await p.evaluate(()=>{window.spells=Array.from({length:6},(_,i)=>({id:15+i,name:['Magic Arrow','Ice Bolt','Lightning Bolt','Implosion','Chain Lightning','Frost Ring'][i],cost:5,level:1,enabled:true,description:'A magical attack against the selected target.',target:'enemy'}));window.book={mana:30,page:0,pages:2,school:-1,spells};window.send=(mode='spellbook',extra={})=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode,heroId:1,heroName:'Xarfax',turn:true,day:16,heroMana:30,spellbook:mode==='spellbook'?structuredClone(book):undefined,...extra}}));send();});
- assert(await p.locator('[data-reuse]').isDisabled());assert((await p.locator('[data-reuse]').boundingBox()).y<(await p.locator('.spell-schools').boundingBox()).y,'Reuse belongs above the school tabs');
- for(const size of[{width:390,height:844},{width:844,height:390},{width:568,height:320},{width:320,height:740}]){await p.setViewportSize(size);await p.waitForTimeout(150);const columns=await p.locator('.spell-list').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);assert.equal(columns,3);const iconSize=size.width<size.height?56:size.height<=360?34:42;assert.equal((await p.locator('.spell-row .spell-icon').first().boundingBox()).height,iconSize);const fixed=await p.locator('[data-cast-spell]').boundingBox(),before=await p.evaluate(()=>calls.length);await p.locator('[data-spell="16"]').tap();assert.equal(await p.evaluate(()=>calls.length),before,'Focusing a spell does not start casting');assert.equal(await p.locator('[data-spell="16"]').getAttribute('aria-pressed'),'true');assert.deepEqual(await p.locator('[data-cast-spell]').boundingBox(),fixed,'Confirmation never moves when focus changes');assert.equal(await p.locator('.spell-selection').count(),1,'Only the selected spell has a description');assert.equal(await p.locator('.spell-row .spell-description').count(),0);assert.match(await p.locator('.spell-selection h3').textContent(),/Ice Bolt/);assert.equal(await p.locator('.spell-selection [data-spell-target]').getAttribute('data-spell-target'),'enemy');assert(await p.locator('.spell-illumination img').isVisible());for(const tile of await p.locator('.spell-row').evaluateAll(es=>es.map(e=>({box:e.getBoundingClientRect().toJSON(),children:[...e.querySelectorAll('img,strong,.spell-description')].map(n=>n.getBoundingClientRect().toJSON())})))){for(const r of tile.children)assert(r.left>=tile.box.left-1&&r.right<=tile.box.right+1&&r.bottom<=tile.box.bottom+1,'Tile content stays within its bounds');assert(tile.children[0].bottom<=tile.children[1].top+1||tile.children[0].right<=tile.children[1].left+1,'Icon never overlaps the name');}await p.screenshot({path:'/private/tmp/goonk-spellbook-'+kind+'-'+(size.width>size.height?'landscape':'portrait')+'.png'});assert(await p.locator('.spell-icon').evaluateAll(es=>es.every(e=>e.complete&&e.naturalWidth>0)));for(const rect of await p.locator('.mobile-spellbook footer button').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON())))assert(rect.x>=0&&rect.y>=0&&rect.right<=size.width+1&&rect.bottom<=size.height+1&&rect.height>=44);}
- const palettes=new Set();
- // Compare native school IDs with the tab the player actually pressed.
- for(const[index,id]of[-1,0,2,1,3].entries()){
- await p.locator('[data-school="'+index+'"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[51,index]);
- await p.evaluate(id=>{book.school=id;send();},id);assert.equal(await p.locator('.spell-schools [aria-pressed=true]').getAttribute('data-school'),String(index));
- const theme=await p.locator('.mobile-spellbook').evaluate(book=>({
-  tab:getComputedStyle(book.querySelector('[data-school][aria-pressed=true]')).getPropertyValue('--paper-center').trim(),
-  page:getComputedStyle(book.querySelector('.spell-list')).getPropertyValue('--paper-center').trim(),
-  detail:getComputedStyle(book.querySelector('.spell-selection')).getPropertyValue('--paper-center').trim(),
- }));
- assert.equal(theme.tab,theme.page);
- assert.equal(theme.detail,theme.page);
- palettes.add(theme.page);
- }
- assert.equal(palettes.size,5);
- await p.evaluate(()=>{book.school=-1;send();});
- await p.setViewportSize({width:390,height:844});await p.locator('[data-spell="15"]').tap();await p.locator('[data-cast-spell]').tap();await p.evaluate(()=>send('battle',{heroMana:30,canAct:true,round:1}));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});await p.evaluate(()=>send());assert(await p.locator('[data-reuse]').isDisabled(),'Cancelled target does not count as used');
- await p.locator('[data-spell="15"]').tap();await p.locator('[data-cast-spell]').tap();await p.evaluate(()=>send('battle',{heroMana:25,canAct:true,round:1}));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});await p.evaluate(()=>{book.mana=25;book.page=1;book.spells=spells.slice(3);send();});await p.locator('[data-reuse]:enabled').waitFor();assert.equal(await p.locator('[data-reuse] strong').textContent(),'Magic Arrow');assert(await p.locator('[data-reuse] img').evaluate(e=>e.complete&&e.naturalWidth>0));await p.locator('[data-reuse]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],50);await p.evaluate(()=>{book.page=0;book.spells=spells;send();});await p.waitForTimeout(80);assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,15],'Reuse returns to original page and selects exact spell');
- await p.evaluate(()=>send('battle',{heroMana:25,canAct:true,round:1}));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});
- await p.evaluate(()=>{book.mana=2;book.spells=spells.map(s=>({...s,enabled:false}));send();});await p.locator('[data-reuse]:disabled').waitFor();await p.locator('[data-spell="16"]').tap();assert(await p.locator('[data-cast-spell]').isDisabled());assert(await p.locator('.spell-selection .spell-warning').isVisible());assert.equal(await p.locator('[data-reuse] strong').textContent(),'Magic Arrow');
- // Reusing a Water spell from Earth must navigate to Water, not back to Earth.
- await p.evaluate(()=>{book.mana=20;book.school=3;book.spells=[spells[1]];send();});await p.locator('[data-cast-spell]').tap();await p.evaluate(()=>send('battle',{heroMana:15,canAct:true,round:1}));await p.locator('.mobile-spellbook').waitFor({state:'hidden'});
- await p.evaluate(()=>{book.mana=15;book.school=2;book.spells=[spells[0]];send();});await p.locator('[data-reuse]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[51,4],'Reuse selects the Water command index');
- await p.evaluate(()=>{book.school=3;book.spells=[spells[1]];send();});await p.waitForTimeout(80);assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[49,16],'Reuse targets the remembered Water spell');
- await p.locator('#game-menu-toggle').tap();assert.equal(await p.locator('#game-menu').getAttribute('data-page'),'home');await p.locator('#game-menu [data-menu=settings]').tap();assert(await p.locator('#game-menu nav').isHidden());assert(await p.locator('#game-menu [data-menu=back]').isVisible());await p.locator('#game-menu [data-menu=back]').tap();await p.locator('#game-menu [data-menu=storage]').tap();await p.locator('#game-menu [data-menu=storage-help]').tap();assert.equal(await p.locator('#game-menu details').count(),0);await p.locator('#game-menu [data-menu=back]').tap();assert.equal(await p.locator('#game-menu').getAttribute('data-page'),'storage');await p.locator('#game-menu [data-menu=back]').tap();assert.equal(await p.locator('#game-menu').getAttribute('data-page'),'home');await p.locator('#game-menu [data-menu=close]').tap();
- await p.screenshot({path:'/private/tmp/goonk-spells-'+kind+'.png'});assert.deepEqual(errors,[]);assert.deepEqual(iconRequests,[],'Opening, focusing and reusing spells never fetch individual icons');console.log('PASS',kind,'native icons, responsive spell grid, disabled/confirmed/cancelled/cross-page reuse, nested menu Back');
- }finally{await browser.close();}}
+import assert from 'node:assert/strict'
+import sharp from 'sharp'
+import {
+  assertInside,
+  colourSpread,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
+
+const portrait = { width: 390, height: 844 }
+const sizes = [
+  portrait,
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+  { width: 320, height: 740 },
+]
+const names = [
+  'Magic Arrow',
+  'Ice Bolt',
+  'Lightning Bolt',
+  'Implosion',
+  'Chain Lightning',
+  'Frost Ring',
+]
+const spells = names.map((name, index) => ({
+  id: 15 + index,
+  name,
+  cost: 5,
+  level: 1,
+  enabled: true,
+  description: 'A magical attack against the selected target.',
+  target: 'enemy',
+}))
+const schools = [
+  { label: 'All', id: -1 },
+  { label: 'Air', id: 0 },
+  { label: 'Earth', id: 2 },
+  { label: 'Fire', id: 1 },
+  { label: 'Water', id: 3 },
+]
+const openBook = { mana: 30, page: 0, pages: 2, school: -1, spells }
+const hero = { heroId: 1, heroName: 'Xarfax', turn: true, day: 16 }
+const icons = (part) => part.getByRole('presentation', { includeHidden: true })
+const right = (box) => box.x + box.width
+const bottom = (box) => box.y + box.height
+
+function createJourney(page, bridge) {
+  const sheet = page.getByRole('dialog', { name: 'Spellbook' })
+  const list = sheet.getByLabel('Spells', { exact: true })
+  const cast = sheet.getByRole('button', { name: /^Choose target/ })
+  const showBook = (change = {}) =>
+    bridge.replace({
+      ...hero,
+      mode: 'spellbook',
+      heroMana: 30,
+      spellbook: { ...openBook, ...change },
+    })
+  const battle = (heroMana) =>
+    bridge.replace({
+      ...hero,
+      mode: 'battle',
+      heroMana,
+      canAct: true,
+      round: 1,
+    })
+  return {
+    page,
+    bridge,
+    sheet,
+    list,
+    cast,
+    showBook,
+    battle,
+    tile: (name) => list.getByRole('button', { name }),
+    detail: sheet.getByRole('article'),
+    school: sheet.getByRole('combobox', { name: 'Magic school' }),
+    reuse: sheet
+      .getByRole('button', { name: /^(Reuse last spell|Magic Arrow|Ice Bolt)/ })
+      .first(),
+    castFrom: async (name, before, after) => {
+      await list.getByRole('button', { name }).tap()
+      await cast.tap()
+      const spell = spells.find((entry) => entry.name === name)
+      await bridge.lastCommand([49, spell.id])
+      await battle(after)
+      await sheet.waitFor({ state: 'hidden' })
+      assert(after <= before)
+    },
+  }
+}
+
+async function checkTiles({ list }, size, label) {
+  const tiles = await list.getByRole('button').all()
+  assert.equal(tiles.length, spells.length)
+  const boxes = await Promise.all(tiles.map((tile) => tile.boundingBox()))
+  const columns = new Set(boxes.map((box) => Math.round(box.x))).size
+  assert.equal(columns, size.width <= 360 ? 2 : 3, 'Columns ' + label)
+  for (const [index, tile] of tiles.entries()) {
+    const icon = icons(tile)
+    const name = tile.getByText(names[index], { exact: true })
+    const cost = tile.getByText('5 mana', { exact: true })
+    const parts = []
+    for (const part of [icon, name, cost]) {
+      const box = await part.boundingBox()
+      assertInside(box, boxes[index], names[index] + ' stays in its tile')
+      parts.push(box)
+    }
+    assert(parts[0].height >= 34, 'The icon stays readable ' + label)
+    assert(bottom(parts[0]) <= parts[1].y + 1, 'The icon is above the name')
+    assert(bottom(parts[1]) <= parts[2].y + 1, 'The name is above the cost')
+  }
+  const picture = icons(list).first()
+  assert((await colourSpread(picture)) > 10, 'The icon is painted ' + label)
+}
+
+async function checkLayout(journey, size) {
+  const { page, bridge, sheet, list, cast, reuse, detail, school } = journey
+  const label = JSON.stringify(size)
+  const viewport = { x: 0, y: 0, ...size }
+  await page.setViewportSize(size)
+  await journey.showBook()
+  await bridge.settle()
+  await checkTiles(journey, size, label)
+  await journey.tile('Magic Arrow').tap()
+  const fixed = await cast.boundingBox()
+  await bridge.clear()
+  await journey.tile('Ice Bolt').tap()
+  await detail.getByRole('heading', { name: 'Ice Bolt' }).waitFor()
+  await bridge.settle()
+  assert.deepEqual(bridge.commands(), [], 'Choosing a spell does not cast it')
+  assert.equal(
+    await journey.tile('Ice Bolt').getAttribute('aria-pressed'),
+    'true',
+  )
+  assert.deepEqual(await cast.boundingBox(), fixed, 'Confirmation stays put')
+  assert.equal(await detail.count(), 1)
+  assert.equal(await sheet.getByText(spells[1].description).count(), 1)
+  assert(await detail.getByText(/Enemy/).isVisible())
+  for (const action of [cast, reuse]) {
+    const box = await action.boundingBox()
+    assertInside(box, viewport, 'The action stays on screen ' + label)
+    assert(box.height >= 44, 'The action keeps a touch height ' + label)
+  }
+  const [grid, choice, card, last] = await Promise.all(
+    [list, school, detail, reuse].map((part) => part.boundingBox()),
+  )
+  assert(bottom(choice) <= grid.y, 'The schools lead the spells ' + label)
+  assert(last.y >= bottom(card), 'Reuse belongs to the actions ' + label)
+  if (size.width > size.height)
+    assert(card.x >= right(grid), 'Details use the right rail ' + label)
+  else assert(card.y >= bottom(grid), 'Details follow the spells ' + label)
+}
+
+async function pageColour(locator) {
+  const { data, info } = await sharp(await locator.screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const middle = Math.floor(info.height / 2) * info.width
+  const start = (middle + info.width - 12) * info.channels
+  return [...data.subarray(start, start + 3)]
+}
+
+const distance = (first, second) =>
+  Math.hypot(...first.map((value, index) => value - second[index]))
+
+async function checkSchools({ page, bridge, detail, school, showBook }) {
+  await page.setViewportSize(portrait)
+  const colours = []
+  for (const [index, { label, id: nativeId }] of schools.entries()) {
+    await showBook({ school: schools[(index + 1) % schools.length].id })
+    await bridge.clear()
+    await school.tap()
+    const options = page.getByRole('option')
+    assert.equal(await options.count(), schools.length)
+    await page.getByRole('option', { name: label, exact: true }).tap()
+    await page.getByRole('listbox').waitFor({ state: 'detached' })
+    await bridge.lastCommand([51, index])
+    await showBook({ school: nativeId })
+    await school.getByText(label, { exact: true }).waitFor()
+    colours.push({ label, colour: await pageColour(detail) })
+  }
+  for (const [index, first] of colours.entries())
+    for (const second of colours.slice(index + 1))
+      assert(
+        distance(first.colour, second.colour) > 6,
+        'Each school has its own page: ' + JSON.stringify([first, second]),
+      )
+}
+
+async function reuseAcrossPages(journey) {
+  const { bridge, showBook, reuse, cast, detail } = journey
+  await showBook()
+  await journey.castFrom('Magic Arrow', 30, 30)
+  await showBook()
+  assert(await reuse.isDisabled(), 'A cancelled target does not count')
+  await journey.castFrom('Magic Arrow', 30, 25)
+  await showBook({ mana: 25, page: 1, spells: spells.slice(3) })
+  await reuse.getByText('Magic Arrow', { exact: true }).waitFor()
+  assert((await colourSpread(icons(reuse))) > 10)
+  await reuse.tap()
+  await bridge.lastCommand([50])
+  await showBook({ mana: 25 })
+  await bridge.lastCommand([49, 15])
+  await journey.battle(25)
+  const spent = spells.map((spell) => ({ ...spell, enabled: false }))
+  await showBook({ mana: 2, spells: spent })
+  assert(await reuse.isDisabled())
+  await journey.tile('Ice Bolt').tap()
+  await detail.getByRole('heading', { name: 'Ice Bolt' }).waitFor()
+  assert(await cast.isDisabled())
+  assert(await detail.getByText(/not enough|unavailable|cannot/i).isVisible())
+}
+
+async function reuseAcrossSchools(journey) {
+  const { bridge, showBook, reuse } = journey
+  await showBook({ mana: 20, school: 3, spells: [spells[1]] })
+  await journey.castFrom('Ice Bolt', 20, 15)
+  await showBook({ mana: 15, school: 2, spells: [spells[0]] })
+  await reuse.getByText('Ice Bolt', { exact: true }).waitFor()
+  await reuse.tap()
+  await bridge.lastCommand([51, 4])
+  await showBook({ mana: 15, school: 3, spells: [spells[1]] })
+  await bridge.lastCommand([49, 16])
+}
+
+async function browseMenu({ page, battle }) {
+  await battle(15)
+  await page.getByRole('button', { name: 'Game menu' }).tap()
+  const menu = page.getByRole('dialog')
+  const title = (name) => menu.getByRole('heading', { name, level: 2 })
+  const press = (name) => menu.getByRole('button', { name }).tap()
+  await title('Heroes Goonk').waitFor()
+  await press('Settings')
+  await title('Settings').waitFor()
+  assert.equal(await menu.getByRole('button', { name: /storage/i }).count(), 0)
+  await press('Back')
+  await title('Heroes Goonk').waitFor()
+  await press(/storage/i)
+  await title('Game storage').waitFor()
+  await press('Where can I remove it in settings?')
+  await title('Storage help').waitFor()
+  await press('Back')
+  await title('Game storage').waitFor()
+  await press('Back')
+  await title('Heroes Goonk').waitFor()
+  await press('Close')
+  await menu.waitFor({ state: 'hidden' })
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ viewport: portrait, hasTouch: true })
+  const requested = []
+  page.on('request', (request) => {
+    if (/h3-theme\/spells\/[^/]+\.png/.test(request.url()))
+      requested.push(request.url())
+  })
+  const bridge = await openEngineBridge(page)
+  const journey = createJourney(page, bridge)
+  for (const size of sizes) await checkLayout(journey, size)
+  await checkSchools(journey)
+  await reuseAcrossPages(journey)
+  await reuseAcrossSchools(journey)
+  await browseMenu(journey)
+  assert.deepEqual(bridge.errors, [])
+  assert.deepEqual(requested, [], 'No spell icon is fetched on its own')
+  console.log('PASS', name, 'spell grid, schools, reuse and nested menu')
+})

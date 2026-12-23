@@ -5203,20 +5203,6 @@
       "count": 21
     }
   },
-  "work/browser-tests/campaign-setup-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
-    }
-  },
   "work/browser-tests/capture-idle.mjs": {
     "goonk/no-fixed-test-wait": {
       "count": 1
@@ -6935,20 +6921,6 @@
       "count": 5
     }
   },
-  "work/browser-tests/hall-map-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 14
-    },
-    "id-length": {
-      "count": 45
-    },
-    "playwright/no-raw-locators": {
-      "count": 48
-    }
-  },
   "work/browser-tests/henchman-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -7010,23 +6982,6 @@
     },
     "playwright/no-wait-for-selector": {
       "count": 1
-    }
-  },
-  "work/browser-tests/hero-movement-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 25
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 30
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 3
     }
   },
   "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
@@ -8086,23 +8041,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/modal-rail-chrome-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 27
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 20
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/mouse-hover-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 7
@@ -8749,26 +8687,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/recruitment-families-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 27
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 37
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 62
-    }
-  },
   "work/browser-tests/recruitment-focus-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 8
@@ -9119,20 +9037,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 4
-    }
-  },
-  "work/browser-tests/spellbook-menu-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 26
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 53
     }
   },
   "work/browser-tests/spellbook-scroll-layout-e2e.mjs": {
