@@ -549,11 +549,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dom-signal-fixtures.mjs": {
-    "evidence": "tests/quality/hero-equipment-henchman-transition.dom.test.mjs:3 (import); tests/quality/hero-equipment-tabs.dom.test.mjs:5 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:2 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/dom-visibility-characterization.test.mjs": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending",
     "owner": "quality",
@@ -1747,11 +1742,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/panel-player-fixtures.mjs": {
-    "evidence": "tests/quality/battle-dual-view-layout.dom.test.mjs:3 (import); tests/quality/battle-player-fixtures.mjs:3 (import); tests/quality/exchange-player-fixtures.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/portraits-and-previews.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -2315,11 +2305,6 @@
   "tests/quality/touch-interactions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/touch-player-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs:14 (import); tests/quality/mobile-map-gesture-owner.dom.test.mjs:6 (import); tests/quality/mobile-map-pinch-release.dom.test.mjs:4 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/town-building-menu-detail.dom.test.mjs": {

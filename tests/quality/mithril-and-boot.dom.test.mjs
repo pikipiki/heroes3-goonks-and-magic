@@ -5,8 +5,8 @@ import {
   createMithrilEnhancements,
 } from '../../web/mithril-enhancements.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
 import './cloneable-event-fixtures.mjs'
+import { editUnrelatedField } from './mobile-user-fixtures.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language
@@ -184,7 +184,7 @@ it('handles mithril panel open, prices, terrain selection, buying and closing', 
     await screen.findByRole('option', { name: /^Brouillard maléfique/u }),
   )
   expect(offers.getByRole('button', { name: /4 Mithril$/u })).toBeTruthy()
-  signalElement(panel, 'change')
+  await editUnrelatedField(userEvent.setup(), panel)
 
   await userEvent.click(buy(/Gold Mine/u))
   expect(commands.at(-1)).toEqual([1200, 1, 0, 1])

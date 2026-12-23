@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileShell } from './battle-player-fixtures.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mjs'
 import { installMobileEnv } from './mobile-fixtures.mjs'
 
 let environment
@@ -35,7 +35,7 @@ it('mounts after the document is ready even without the optional town backdrop',
   expect(environment.runtime._vcmiMobileEnable).not.toHaveBeenCalled()
 
   readiness.mockReturnValue('interactive')
-  signalElement(document, 'DOMContentLoaded')
+  announceDocumentReady()
   const action = (name) => within(mobileShell()).queryByRole('button', { name })
   const start = action('Nouvelle aventure')
   expect(mounted).toHaveBeenCalledOnce()

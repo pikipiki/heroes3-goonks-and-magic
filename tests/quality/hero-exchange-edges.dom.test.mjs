@@ -1,8 +1,8 @@
 import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
-import { signalElement, signalFromChild } from './dom-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
@@ -177,7 +177,7 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   exchange.update(dismissedState)
   expect(player.summary()).toContain('Troupe renvoyée.')
 
-  signalFromChild(player.close(), 'input')
+  await editUnrelatedField(player.user, panel)
   await player.user.click(panel)
   expect(command).toHaveBeenCalledTimes(2)
 
@@ -187,7 +187,7 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   whileClosing.heroExchange.heroes[1].army.slots[1] = pikemen(3)
   exchange.update(whileClosing)
   expect(player.close().disabled).toBe(true)
-  signalFromChild(player.close(), 'click')
+  await player.leave()
   expect(command).toHaveBeenCalledTimes(3)
 })
 
@@ -291,9 +291,9 @@ it('can cancel finishing and shows advice for a unit with no target', async () =
 
   await player.press(/^Peasants : /u)
   const noTargetDialog = screen.getByRole('dialog', { name: 'Peasants × 1' })
-  await playerIn(noTargetDialog).press('Close')
+  await playerControls(noTargetDialog).press('Close')
   expect(noTargetDialog.open).toBe(false)
-  signalElement(noTargetDialog, 'close')
+  announceDialogClosed(noTargetDialog)
   expect(noTargetDialog.isConnected).toBe(false)
 })
 

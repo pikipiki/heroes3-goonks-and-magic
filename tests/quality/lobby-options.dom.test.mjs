@@ -3,7 +3,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { createLobbyOptions } from '../../web/lobby-options.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -121,8 +121,8 @@ it('renders custom map accordion, restores drafts, handles player castle/income 
   ).toBeNull()
   expect(castleSel.isConnected).toBe(false)
   command.mockClear()
-  signalElement(castleSel, 'change')
-  signalElement(incomeSel, 'change')
+  sendLateEvent(castleSel, 'change')
+  sendLateEvent(incomeSel, 'change')
   expect(command).not.toHaveBeenCalled()
 
   window.history.replaceState({}, '', '/?custom-game=[0,0,999,0]')

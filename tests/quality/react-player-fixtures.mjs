@@ -1,11 +1,6 @@
 import { act } from 'react'
 import { configure, userEvent } from 'storybook/test'
 import './cloneable-event-fixtures.mjs'
-import {
-  signalElement,
-  signalFromChild,
-  signalSubmit,
-} from './dom-signal-fixtures.mjs'
 
 async function withActEnvironment(enabled, callback) {
   const previous = globalThis.IS_REACT_ACT_ENVIRONMENT
@@ -39,14 +34,5 @@ configure({
 
 export const reactPlayer = () => userEvent.setup()
 
-export function signalReact(element, name) {
-  flushSynchronously(() => signalElement(element, name))
-}
-
-export function signalEmptyFilePick(input) {
-  flushSynchronously(() => signalFromChild(input, 'change'))
-}
-
-export function signalReactSubmit(form) {
-  flushSynchronously(() => signalSubmit(form))
-}
+export const inReact = (signal, ...details) =>
+  flushSynchronously(() => signal(...details))

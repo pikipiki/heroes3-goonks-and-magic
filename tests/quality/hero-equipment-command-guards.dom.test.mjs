@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 function deliverDeferredControl(panel, oldControl) {
   const currentControl = oldControl.cloneNode(false)
@@ -24,7 +24,7 @@ it('rechecks the army and selected stack for deferred commands', async () => {
     armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
   }
   equipment.update(snapshot)
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press('Army · 1')
   await player.press('Pikeman × 10')
   await player.user.click(screen.getByRole('checkbox', { name: 'Split' }))
@@ -66,7 +66,7 @@ it('rejects a deferred combination of an artefact that is now being moved', asyn
   }
   const snapshot = { mode: 'hero', turn: true, heroWindow: hero }
   equipment.update(snapshot)
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   const helm = () => player.button('Head: Helm')
   await player.user.click(helm())
   const assemble = player.button('Assemble')

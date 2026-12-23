@@ -1,16 +1,16 @@
 # Dette des tests DOM, lot C, 22 décembre 2026
 
-Règle visée : `goonk/no-dom-test-bypass` dans les 74 fichiers `tests/quality/*.dom.test.mjs` confiés au lot C. Départ : `2a238679`, 241 fichiers DOM et 996 tests verts. Aucun fichier de `web/` ni de `src/` ne change.
+Règle visée : `goonk/no-dom-test-bypass` dans les 74 fichiers `tests/quality/*.dom.test.mjs` confiés au lot C. Départ : `2a238679`, 241 fichiers DOM et 996 tests verts. Le premier envoi ne changeait ni `web/` ni `src/` ; la suite corrige `web/ui/menu.mjs`.
 
 ## État
 
-- Fait : les 72 fichiers du tableau. Les deux autres viennent du lot A.
-- En cours : rien.
-- Prochaine commande : aucune dans ce lot. Relire puis intégrer la branche `quality/agent-dom-c-20261222`.
+- Fait : les 72 fichiers du tableau, puis la suite ci-dessous (réunion avec les lots A et B, aides communes, entrées de menu, infobulle du radar, 13 derniers fichiers).
+- En cours : contre-épreuve et mesure de couverture de la suite.
+- Prochaine commande : `node tests/quality/lint.mjs`, puis intégrer `quality/agent-dom-c-20261222`.
 
 ## Fichiers réécrits
 
-La colonne « signaux » compte les événements que jsdom ne produit pas par un geste (langue ou atlas changé, redimensionnement, début de glisser). Ils passent par une aide nommée et se retranchent du gain affiché par le lint.
+La colonne « signaux » donne le nombre inscrit dans `browser-signal-baseline.json`. Ces événements passent par `browser-signal-fixtures.mjs`, faute de geste équivalent dans jsdom.
 
 <!-- table -->
 
@@ -39,8 +39,8 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 | mobile-battle-tactics-picker | 14 | 0 | 0 |
 | src-ui-game-setup | 14 | 0 | 0 |
 | hero-equipment-split-permissions | 13 | 0 | 0 |
-| mithril-and-boot | 13 | 0 | 1 |
-| src-ui-game-services | 13 | 0 | 0 |
+| mithril-and-boot | 13 | 0 | 0 |
+| src-ui-game-services | 13 | 0 | 1 |
 | notifications-and-code-copy | 12 | 0 | 0 |
 | hero-exchange-edges | 11 | 0 | 1 |
 | mobile-mage-guild-native-view | 11 | 0 | 0 |
@@ -56,13 +56,13 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 | mobile-battle-command-guards | 7 | 0 | 0 |
 | progression-and-portraits | 7 | 0 | 3 |
 | src-ui-runtime-overlays | 7 | 0 | 0 |
-| mobile-and-battle-controls | 6 | 0 | 7 |
+| mobile-and-battle-controls | 6 | 0 | 6 |
 | mobile-map-gesture-owner | 6 | 0 | 0 |
 | session-recovery-state | 6 | 0 | 1 |
 | battle-dual-view-layout | 5 | 0 | 0 |
 | install-and-ui-tokens | 5 | 0 | 0 |
 | mobile-bootstrap-document | 5 | 0 | 1 |
-| hero-equipment-henchman-transition | 4 | 0 | 1 |
+| hero-equipment-henchman-transition | 4 | 0 | 0 |
 | hero-exchange-joining | 4 | 0 | 0 |
 | mobile-battle-overview | 4 | 0 | 0 |
 | mobile-delayed-options | 4 | 0 | 0 |
@@ -97,14 +97,11 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 
 ## Aides ajoutées
 
-- `panel-player-fixtures.mjs` : clics et saisies dans un panneau, doigt posé et relevé sur une surface.
 - `battle-player-fixtures.mjs` : commandes de combat, menu « Autres actions », choix de cible.
-- `game-menu-player-fixtures.mjs` : boutons du menu du jeu, par nom, en français et en anglais.
+- `game-menu-pages-fixtures.mjs` : boutons du menu du jeu, par nom, en français et en anglais.
 - `react-player-fixtures.mjs` : relie `userEvent` aux mises à jour de React.
 - `cloneable-event-fixtures.mjs` : MUI recopie l’événement natif et jsdom refuse la fenêtre fournie par `userEvent`. L’aide rend la copie possible.
 - `exchange-player-fixtures.mjs` : troupes, objets, conseil et confirmation dans l’échange entre héros.
-- `dom-signal-fixtures.mjs` : signaux du navigateur ou du jeu.
-- `touch-player-fixtures.mjs` : plusieurs doigts sur une surface. Ces gestes restent des événements envoyés par l’aide et ne comptent pas dans la colonne « signaux » : `userEvent` retient `pointerup` tant qu’un autre doigt touche l’écran, contrairement à un navigateur. Utilisée par `mobile-map-gesture-owner`, `mobile-map-pinch-release` et `mobile-and-battle-controls`.
 
 ## Assertions modifiées
 
@@ -132,7 +129,6 @@ La colonne « signaux » compte les événements que jsdom ne produit pas par un
 - `src-ui-runtime-dialog-slots` : le champ reçoit une vraie saisie, puis perd le focus.
 - `ui-dialog-and-purchase` : Échap doit maintenant déclencher le bouton de fermeture. L’ancien test ne lisait pas ce résultat.
 
-`radar-runtime-pointer` promet dans son titre une infobulle réservée aux pointeurs précis, mais ne vérifie que la présence du graphique, avant comme après. À compléter dans un navigateur.
 
 ## Preuves
 
@@ -160,6 +156,64 @@ Deux cas longs de `hero-exchange-edges` et `hero-exchange-viewport` ont échoué
 
 ## Défauts du jeu
 
-Aucun défaut de règle. Une remarque d’accessibilité : dans l’échange, « Actions sur la troupe » a le rôle `menu`, mais ses entrées gardent le rôle `button` au lieu de `menuitem`. Pour le voir : onglet Troupes, choisir une troupe, ouvrir « Actions ».
+Aucun défaut de règle. Le menu « Actions sur la troupe » annonçait ses entrées comme des boutons : corrigé dans la suite.
 
 Le second essai d’une option WoG semblait muet dans jsdom : Chromium et WebKit renvoient bien la commande.
+
+## Suite du lot
+
+### Aides communes
+
+`panel-player-fixtures.mjs`, `dom-signal-fixtures.mjs` et `touch-player-fixtures.mjs` sont supprimés. Les gestes passent par `mobile-user-fixtures.mjs`, les signaux par `browser-signal-fixtures.mjs`. `touchGestures` suit maintenant chaque doigt : quand un autre doigt reste posé, `userEvent` retient `pointerup`, et l’aide envoie alors ce relâchement (`liftFinger`).
+
+| Signal ajouté | Raison |
+| --- | --- |
+| `goonk-artifacts`, `goonk-portraits`, `goonk-hd-portraits` | Annoncés par le chargement du jeu, pas par le joueur |
+| `liftFinger` | Relâchement que `userEvent` retient tant qu’un autre doigt touche l’écran |
+| `sendCompatibilityClick` | Clic que le navigateur ajoute après un toucher |
+| `startNativeDrag` | Début de glisser du navigateur, absent de jsdom |
+| `changeCanvasContext` | Perte et retour du contexte graphique |
+| `reportPlayback` | Lecture vidéo, absente de jsdom |
+| `clearFilePick` | Choix de fichier vidé par le navigateur |
+
+Dans les tests repris, les autres signaux sont la fenêtre (taille, orientation, focus), la fin du chargement de la page, une préférence changée dans un autre onglet, le défilement, une image en échec, une fenêtre fermée et un événement tardif sur un élément déjà retiré. La référence `browser-signal-baseline.json` gagne ces fichiers et `browser-signal-fixtures.mjs` passe de 16 à 22. `origin/main` n’a pas encore cette référence.
+
+### Menu « Actions sur la troupe »
+
+`web/ui/menu.mjs` donne le rôle `menuitem` aux entrées sans rôle de tout menu. Deux menus étaient concernés : l’échange entre héros et la page d’armée. `ui-menu-entries.dom.test.mjs` vérifie les deux, et la liste des sources liées est à jour.
+
+`work/browser-tests/army-management-native-e2e.mjs` cherche un bouton « Gérer » sans ouvrir « Plus ». Il doit ouvrir « Plus » puis chercher un `menuitem`. Ce parcours n’a pas été lancé ni modifié.
+
+### Infobulle du radar
+
+`radar-runtime-pointer` survole le graphique : l’infobulle « Gold », « Red 5 » apparaît avec un pointeur précis, et aucune sans pointeur précis. La taille du graphique vient d’une feuille de style du test, car jsdom ne calcule pas la mise en page.
+
+### Derniers fichiers
+
+| Fichier | Avant | Après | Signaux |
+| --- | --- | --- | --- |
+| online-lobby-match | 25 | 0 | 2 |
+| mobile-battle-touch-boundary | 24 | 0 | 7 |
+| mobile-native-dialog-and-recruit-quantity | 20 | 0 | 0 |
+| mobile-battle-preview | 18 | 0 | 0 |
+| mobile-town-command-guards | 18 | 0 | 1 |
+| ui-screen-composition | 17 | 0 | 3 |
+| mobile-map-accessibility | 14 | 0 | 0 |
+| runtime-pages | 12 | 0 | 0 |
+| mobile-hero-carousel | 11 | 0 | 2 |
+| town-building-menu-list | 10 | 0 | 0 |
+| mobile-town-portrait-receipt | 6 | 0 | 0 |
+| lobby-choices | 1 | 0 | 1 |
+| mobile-battle-and-gestures | 1 | 0 | 6 |
+
+Il ne reste que `touch-interactions` (21), réservé aux contrats techniques.
+
+Assertions modifiées :
+
+- `mobile-battle-preview` : seul le premier doigt est capturé en combat. L’ancien test envoyait un second doigt sans `isPrimary`, ce qu’un navigateur ne fait pas.
+- `mobile-map-accessibility` : hors de la carte, l’aperçu a quitté la page. L’ancien test envoyait une touche à l’élément retiré.
+- `mobile-native-dialog-and-recruit-quantity` : la saisie passe par le clavier. Vider le champ envoie la quantité 0, « 1.5 » n’envoie que 1 et « 6 » n’envoie rien au-delà du stock.
+- `runtime-pages` : la suppression échoue d’abord, puis réussit avec le même bouton. L’ancien test réactivait de force un bouton que la page laisse désactivé.
+- `online-lobby-match` : la recherche annonce « 1 map ». Le faux avis d’invitation, étranger à cet écran, n’est plus lu.
+- `ui-screen-composition` : les flèches, Début et Fin déplacent vraiment le focus entre les onglets. L’ancien test ne vérifiait rien.
+- `lobby-choices` et `mobile-battle-and-gestures` : l’événement `change` vient d’un champ sans rapport, saisi au clavier. L’ancien visait une option non cochée ou un choix vide désactivé, inaccessibles au joueur.

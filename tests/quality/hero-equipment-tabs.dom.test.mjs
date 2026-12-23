@@ -2,8 +2,11 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { firstPanel } from './first-panel.mjs'
-import { signalWindow, startDrag } from './dom-signal-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import {
+  announceGameEvent,
+  startNativeDrag,
+} from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup
@@ -34,7 +37,7 @@ afterEach(() => {
   localeSession.language = 'en'
 })
 
-const announceArtifacts = () => signalWindow('goonk-artifacts')
+const announceArtifacts = () => announceGameEvent('goonk-artifacts')
 
 function setupEquipment(language = 'fr') {
   localeSession.language = language
@@ -62,7 +65,7 @@ function setupEquipment(language = 'fr') {
   return {
     root,
     panel,
-    player: playerIn(root),
+    player: playerControls(root),
     equipment,
     command,
     onViewChange,
@@ -178,7 +181,7 @@ it('handles worn artifacts, assemble/disassemble, rebalance, spellbook, backpack
   const state = { mode: 'hero', turn: true, heroWindow: baseHero, armies: [] }
   equipment.update(state)
 
-  expect(startDrag(panel)).toBe(false)
+  expect(startNativeDrag(panel)).toBe(false)
   await player.press('Head: Helm')
   await player.press('Assembler')
   expect(command).toHaveBeenCalledWith(111, 7, 0, 0)

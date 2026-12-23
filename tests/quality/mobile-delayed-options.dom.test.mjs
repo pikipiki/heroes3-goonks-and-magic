@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileActions } from './battle-player-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 let environment
@@ -56,7 +56,7 @@ it('keeps recruitment controls unavailable until stock arrives from the engine',
     environment,
   )
   command.mockClear()
-  const player = playerIn(mobileActions())
+  const player = playerControls(mobileActions())
   const buy = () => player.button('Recruit')
   const quantity = () => screen.getByLabelText('Quantité à recruter')
   expect(quantity().disabled).toBe(true)

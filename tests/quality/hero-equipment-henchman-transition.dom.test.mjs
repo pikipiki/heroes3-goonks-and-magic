@@ -1,12 +1,11 @@
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { signalPointer } from './dom-signal-fixtures.mjs'
 import {
   armyState,
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const henchman = {
   revision: 4,
@@ -32,7 +31,7 @@ function stateWithHeldBanner(heroId, heroName) {
 
 it('allows a second hero to equip a banner at the same native revision', async () => {
   const { command, equipment, panel, tab } = mountEquipment('en')
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   const bannerAction = () => player.button('Give held banner')
   equipment.update(stateWithHeldBanner(5, 'Orrin'))
   tab('henchman')
@@ -50,13 +49,13 @@ it('allows a second hero to equip a banner at the same native revision', async (
 
 it('blocks a duplicate banner order before the native command returns', async () => {
   const { command, equipment, panel, tab } = mountEquipment('en')
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   const bannerAction = () => player.button('Give held banner')
   equipment.update(stateWithHeldBanner(5, 'Orrin'))
   tab('henchman')
 
   command.mockImplementationOnce(() => {
-    signalPointer(bannerAction(), 'click')
+    bannerAction().click()
   })
   await player.press('Give held banner')
   expect(command).toHaveBeenCalledExactlyOnceWith(112, 5, 6, -1, -1, 4)

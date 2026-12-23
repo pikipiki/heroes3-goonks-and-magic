@@ -5,7 +5,7 @@ import {
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const actionNames = [
   /^(?:Hold in reserve|Garder en réserve)/u,
@@ -17,7 +17,7 @@ it('opens spy orders through the Scouting card in both languages', async () => {
   const view = mountEquipment('en')
   const skills = [{ name: 'Scouting', mastery: 'Expert', espionage: true }]
   const state = armyState([pikemen], { skills })
-  const player = playerIn(view.panel)
+  const player = playerControls(view.panel)
   const orders = () =>
     player.button(/^(?:Give spy orders|Donner des ordres à l’espion)$/u)
 
@@ -43,7 +43,7 @@ it('retains the focused destroy control separately from reserve', async () => {
   const state = armyState([pikemen], { warMachines })
   view.equipment.update(state)
   view.tab('war-machines')
-  const player = playerIn(view.panel)
+  const player = playerControls(view.panel)
   const action = (kind) => player.button(actionNames[kind])
 
   const destroy = action(2)

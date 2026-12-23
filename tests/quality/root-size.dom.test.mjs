@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { createRootSize } from '../../web/root-size.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 
 function countingRoot() {
   const root = { reads: 0, width: 360, height: 715 }
@@ -60,13 +60,13 @@ it('forgets the size as soon as the window or visual viewport resizes', () => {
   const size = createRootSize(root, QuietObserver, events)
   expect(size.width).toBe(360)
   root.width = 715
-  signalElement(events, 'resize')
+  signalWindow('resize', events)
   expect(size.width).toBe(715)
   root.width = 500
-  signalElement(events, 'orientationchange')
+  signalWindow('orientationchange', events)
   expect(size.width).toBe(500)
   root.width = 420
-  signalElement(viewport, 'resize')
+  signalWindow('resize', viewport)
   expect(size.width).toBe(420)
 })
 

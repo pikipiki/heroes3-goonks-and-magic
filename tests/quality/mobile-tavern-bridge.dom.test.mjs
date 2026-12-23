@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileActions } from './battle-player-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -48,7 +48,7 @@ it('provides a single tavern close action and restores the map controls on the n
     .closest('.mobile-tavern')
   expect(within(tavern).getByText(candidate.name)).toBeTruthy()
   expect(within(nav).queryByRole('button')).toBeNull()
-  const player = playerIn(tavern)
+  const player = playerControls(tavern)
   const closeActions = within(tavern).getAllByRole('button', {
     name: /^Fermer/u,
   })

@@ -1,6 +1,10 @@
 import { screen, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { playerFinger, playerIn } from './panel-player-fixtures.mjs'
+import {
+  playerControls,
+  setupUser,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 export const mobileShell = () =>
   screen.getByRole('region', { name: 'Heroes Goonk tactile' })
@@ -17,13 +21,13 @@ export function captureTouches(surface) {
 }
 
 export async function tapAt(surface, left, top) {
-  const finger = playerFinger(surface)
+  const finger = touchGestures(setupUser(), surface)
   await finger.press(left, top)
   await finger.release(left, top)
 }
 
 export function battlePlayer() {
-  const player = playerIn(mobileActions())
+  const player = playerControls(mobileActions())
   const openChoices = async () => {
     await player.press(/^(?:Choose target|Choisir la cible)$/u)
     await vi.advanceTimersByTimeAsync(220)

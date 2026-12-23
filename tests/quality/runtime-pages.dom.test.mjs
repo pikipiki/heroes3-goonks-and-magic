@@ -1,4 +1,4 @@
-import { screen } from 'storybook/test'
+import { screen, userEvent } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { batchGameMount } from '../../web/game-mount.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
@@ -98,57 +98,55 @@ it('batches game asset mounting and falls back cleanly on errors or non-matching
   expect(workerCalls.at(-1).type).toBe('release-mount')
 })
 
-function verifyStorageHelpLifecycle() {
-  const helpButton = document.querySelector('[data-menu=storage-help]')
-  const helpBox = () => document.querySelector('#storage-browser-help')
+const storageButton = (name) => screen.queryByRole('button', { name })
+const pressStorageButton = (name) => userEvent.click(storageButton(name))
+const clearAction = () => storageButton('Libérer l’espace du jeu')
+const confirmation = () => storageButton('Oui, supprimer les fichiers du jeu')
+
+async function verifyStorageHelpLifecycle() {
+  const helpButton = storageButton('Où le supprimer dans les réglages ?')
+  const helpBox = () =>
+    helpButton
+      .closest('.storage-content')
+      .children.namedItem('storage-browser-help')
   expect(helpBox()).toBeNull()
   expect(helpButton.getAttribute('aria-expanded')).toBe('false')
-  helpButton.click()
+  await userEvent.click(helpButton)
   const firstHelp = helpBox()
   expect(firstHelp.textContent).toContain('Safari')
   expect(helpButton.getAttribute('aria-expanded')).toBe('true')
   expect(helpButton.getAttribute('aria-controls')).toBe(firstHelp.id)
-  helpButton.click()
+  await userEvent.click(helpButton)
   expect(helpBox()).toBeNull()
   expect(firstHelp.isConnected).toBe(false)
   expect(helpButton.getAttribute('aria-expanded')).toBe('false')
   expect(helpButton.hasAttribute('aria-controls')).toBe(false)
-  helpButton.click()
+  await userEvent.click(helpButton)
   expect(helpBox()?.isConnected).toBe(true)
   expect(helpBox()).not.toBe(firstHelp)
-  helpButton.click()
+  await userEvent.click(helpButton)
 }
 
-function verifyStorageCancellation(clearAction, confirmation) {
+async function verifyStorageCancellation() {
   expect(confirmation()).toBeNull()
-  clearAction().click()
-  const cancelledPrompt = confirmation()
-  const cancelledCommand = document.querySelector('#confirm-clear')
+  await userEvent.click(clearAction())
+  const cancelledCommand = confirmation()
   expect(clearAction()).toBeNull()
   expect(document.activeElement).toBe(cancelledCommand)
-  document.querySelector('#cancel-clear').click()
+  await pressStorageButton('Annuler')
   expect(confirmation()).toBeNull()
   expect(document.activeElement).toBe(clearAction())
   cancelledCommand.click()
-  return cancelledPrompt
+  return cancelledCommand
 }
 
 it('renders storage manager page, toggles help, clears game data and handles errors', async () => {
-  const listMock = vi
-    .fn()
-    .mockResolvedValueOnce({
-      [`${ROOT}/Data/H3.lod`]: { size: 4096 },
-      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
-    })
-    .mockResolvedValueOnce({
-      [`${ROOT}/Data/H3.lod`]: { size: 4096 },
-      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
-    })
-    .mockResolvedValueOnce({
-      [`${ROOT}/saves/one.vgm1`]: { size: 1024 },
-    })
-    .mockRejectedValueOnce(new Error('storage-offline'))
-  const unlinkMock = vi.fn().mockResolvedValue(undefined)
+  const saved = { [`${ROOT}/saves/one.vgm1`]: { size: 1024 } }
+  let files = { [`${ROOT}/Data/H3.lod`]: { size: 4096 }, ...saved }
+  const listMock = vi.fn(async () => files)
+  const unlinkMock = vi.fn(async () => {
+    files = saved
+  })
   const flushMock = vi.fn().mockResolvedValue(undefined)
 
   vi.stubGlobal('caches', {
@@ -172,44 +170,39 @@ it('renders storage manager page, toggles help, clears game data and handles err
   }))
   await import('../../web/storage-page.mjs')
 
-  verifyStorageHelpLifecycle()
+  await verifyStorageHelpLifecycle()
 
-  const clearAction = () => document.querySelector('#clear-game')
-  const confirmation = () => document.querySelector('#clear-confirm')
   await vi.waitFor(() => expect(clearAction()?.disabled).toBe(false))
-  const cancelledPrompt = verifyStorageCancellation(clearAction, confirmation)
+  const cancelledCommand = await verifyStorageCancellation()
   expect(listMock).toHaveBeenCalledTimes(1)
 
-  clearAction().click()
-  expect(confirmation()).not.toBe(cancelledPrompt)
-  const confirmBtn = document.querySelector('#confirm-clear')
+  await userEvent.click(clearAction())
+  expect(confirmation()).not.toBe(cancelledCommand)
+  const confirmBtn = confirmation()
+  const status = screen.getByRole('status')
+  listMock
+    .mockRejectedValueOnce(new Error('unlink-boom'))
+    .mockRejectedValueOnce(new Error('storage-offline'))
+  await userEvent.click(confirmBtn)
+  await vi.waitFor(() => expect(status.textContent).toContain('indisponible'))
+  expect(confirmation()).toBe(confirmBtn)
+  expect(unlinkMock).not.toHaveBeenCalled()
+
   confirmBtn.click()
   confirmBtn.disabled = false
   confirmBtn.click()
-  await vi.waitFor(() => {
-    expect(document.querySelector('#storage-status').textContent).toContain(
-      'données supprimées',
-    )
-  })
+  await vi.waitFor(() =>
+    expect(status.textContent).toContain('données supprimées'),
+  )
+  expect(unlinkMock).toHaveBeenCalledOnce()
   expect(confirmation()).toBeNull()
-  expect(clearAction()?.isConnected).toBe(true)
-
-  listMock.mockRejectedValueOnce(new Error('unlink-boom'))
-  clearAction().disabled = false
-  clearAction().click()
-  document.querySelector('#confirm-clear').click()
-  await vi.waitFor(() => {
-    expect(document.querySelector('#storage-status').textContent).toContain(
-      'indisponible',
-    )
-  })
-  expect(confirmation()?.isConnected).toBe(true)
+  expect(clearAction().disabled).toBe(true)
   vi.doUnmock('../../work/vcmi-wasm/lib/html5/opfs-worker.js')
 })
 
 async function runHostingScenario(setup) {
   document.body.innerHTML =
-    '<p id="hosting-status"></p><div class="spinner-content"></div>'
+    '<p id="hosting-status" role="status"></p><div class="spinner-content"></div>'
   const reload = vi.fn()
   const replace = vi.fn()
   vi.stubGlobal('location', {
@@ -230,7 +223,7 @@ async function runHostingScenario(setup) {
   return {
     reload,
     replace,
-    status: document.querySelector('#hosting-status').textContent,
+    status: screen.getByRole('status').textContent,
   }
 }
 
@@ -240,7 +233,7 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
     vi.stubGlobal('crossOriginIsolated', false)
   })
   expect(result.status).toContain('HTTPS')
-  document.querySelector('#hosting-retry').click()
+  await pressStorageButton('Réessayer')
   expect(result.reload).toHaveBeenCalledTimes(1)
 
   result = await runHostingScenario(() => {

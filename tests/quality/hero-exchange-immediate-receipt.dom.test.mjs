@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest'
-import { signalFromChild } from './dom-signal-fixtures.mjs'
 import { exchangePlayer } from './exchange-player-fixtures.mjs'
 import {
   heroExchangeState,
@@ -19,7 +18,7 @@ async function prepareTransfer() {
 it('prevents a second troop order during a synchronous native callback', async () => {
   const { command, player } = await prepareTransfer()
   command.mockImplementationOnce(() => {
-    signalFromChild(player.confirmation(), 'click')
+    player.confirmation().click()
   })
   await player.confirm()
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 5, 1)

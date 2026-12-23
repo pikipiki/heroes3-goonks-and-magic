@@ -260,3 +260,5 @@ Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 
 Les soixante-douze tests DOM du lot C passent par des gestes de joueur et des requêtes accessibles. Suite complète verte, 1 924 tests. Preuves dans la [fiche du lot](DETTE-tests-dom-c-2026-12-22.md). Le lot C réunit aussi les lots A et B.
 
 Les entrées des menus ouverts par `createPopupMenu` ont maintenant le rôle `menuitem`, dans l’échange entre héros comme dans la répartition des troupes. Un test vérifie ces rôles.
+
+La suite du lot C réécrit treize autres fichiers. Leurs aides rejoignent `mobile-user-fixtures.mjs` et `browser-signal-fixtures.mjs`. Seul `touch-interactions`, contrat technique, garde des exceptions `no-dom-test-bypass`.

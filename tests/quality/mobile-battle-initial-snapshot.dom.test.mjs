@@ -12,7 +12,7 @@ import {
   mobileShell,
   tapAt,
 } from './battle-player-fixtures.mjs'
-import { signalWindow } from './dom-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   openBattleSurface,

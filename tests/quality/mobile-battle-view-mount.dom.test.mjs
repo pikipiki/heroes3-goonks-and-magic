@@ -4,7 +4,7 @@ import { mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 
@@ -22,7 +22,7 @@ it('mounts the camera button only in battle and discards presses from the previo
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
   const root = mobileShell()
-  const player = playerIn(root)
+  const player = playerControls(root)
   const camera = () => player.findButton('Changer la vue du combat')
   expect(camera()).toBeNull()
 

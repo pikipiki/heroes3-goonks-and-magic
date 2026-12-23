@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileScene, mobileShell, tapAt } from './battle-player-fixtures.mjs'
-import { playerFinger, setupPlayer } from './panel-player-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
@@ -21,7 +21,7 @@ afterEach(() => {
 })
 
 async function dragTownCanvas(canvas, start, end) {
-  const finger = playerFinger(canvas)
+  const finger = touchGestures(setupUser(), canvas)
   await finger.press(start.x, start.y)
   await finger.move(end.x, end.y)
   await finger.release(end.x, end.y)
@@ -49,7 +49,7 @@ it('pans a cropped native town and ignores drags or border taps in the whole vie
     environment,
   )
   const zoom = screen.getByRole('button', { name: /Zoom/u })
-  const player = setupPlayer()
+  const player = setupUser()
   await player.click(zoom)
   environment.runFrame(56)
   const cropped = draw.mock.lastCall

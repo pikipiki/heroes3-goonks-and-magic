@@ -1,14 +1,14 @@
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const split = () => screen.getByRole('checkbox', { name: 'Scinder' })
 const quantity = () => screen.queryByRole('spinbutton')
 const slot = (index) =>
   screen.getAllByRole('button', { name: / × |Emplacement libre/u })[index]
 const openArmy = async (panel) => {
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(/^Armée · /u)
   return player.user
 }

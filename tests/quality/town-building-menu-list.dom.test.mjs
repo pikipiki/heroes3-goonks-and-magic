@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import {
   afterAll,
   afterEach,
@@ -8,15 +9,16 @@ import {
   vi,
 } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import {
   ControllableImage,
   MockResizeObserver,
   loadTownBuildingMenuModule,
-  mountTownMenu,
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 let nextBuildingPrerequisite
 
@@ -102,7 +104,7 @@ it('computes prerequisite ordering and warms/caches town building art', async ()
   expect(nextBuildingPrerequisite(ranked, ranked.buildings[3]).id).toBe(2)
 
   ControllableImage.mode = 'complete'
-  const view = await mountTownMenu({ initialState: state })
+  const view = await openTownMenu({ initialState: state })
   expect(view.menu.warm({ mode: 'map' })).toEqual([])
   const firstWarm = view.menu.warm(state)
   expect(firstWarm.length).toBeGreaterThan(0)
@@ -120,7 +122,7 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   ControllableImage.mode = 'never'
   const limits = controlNetworkLimits()
   let allowOpen = false
-  const view = await mountTownMenu({
+  const view = await openTownMenu({
     canOpen: () => allowOpen,
     language: 'en',
   })
@@ -138,32 +140,28 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   expect(view.openSheet).toHaveBeenCalledWith('build', 'Bâtiments')
   expect(view.sheet.dataset.buildingView).toBe('list')
 
-  const locked = view.body.querySelector('.building-locked')
-  expect(locked).toBeTruthy()
-  locked.open = true
-  locked.dispatchEvent(new Event('toggle'))
+  const locked = view.player.button(/^To unlock/u)
+  expect(locked.getAttribute('aria-expanded')).toBe('false')
+  await view.player.user.click(locked)
+  expect(locked.getAttribute('aria-expanded')).toBe('true')
 
-  const categorySelect = view.body.querySelector('[data-building-category]')
-  view.body.querySelector('.building-list').scrollTop = 73
-  categorySelect.value = 'Économie'
-  categorySelect.dispatchEvent(new Event('change', { bubbles: true }))
-  await Promise.resolve()
+  const list = () => within(view.body).getByRole('tabpanel')
+  list().scrollTop = 73
+  await chooseOption(await materialField('Building category'), 'Economy')
   expect(view.body.textContent).toContain('No buildings in this category.')
-  expect(view.body.querySelector('.building-list').scrollTop).toBe(0)
+  expect(list().scrollTop).toBe(0)
 
-  categorySelect.value = ''
-  categorySelect.dispatchEvent(new Event('change', { bubbles: true }))
-  await Promise.resolve()
+  await chooseOption(await materialField('Building category'), 'All')
+  expect(view.body.textContent).not.toContain('No buildings in this category.')
 
-  const builtTab = view.body.querySelector('[data-building-tab="built"]')
-  builtTab.click()
+  await view.openStep(/^Built/u)
   expect(view.body.textContent).toContain('2 variantes')
 
   view.setState(sampleTownState({ buildings: [], turn: false }))
   view.menu.update(sampleTownState({ buildings: [], turn: false }))
   expect(view.body.textContent).toContain('No buildings constructed yet.')
 
-  view.body.querySelector('[data-building-tab="unbuilt"]').click()
+  await view.openStep(/^To build/u)
   expect(view.body.textContent).toContain('Available on your turn')
   expect(view.body.textContent).toContain(
     'All buildings are already constructed.',
@@ -173,7 +171,7 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
 it('cancels pending open, handles townName change, ResizeObserver and missing grail', async () => {
   ControllableImage.mode = 'never'
   const limits = controlNetworkLimits()
-  const view = await mountTownMenu()
+  const view = await openTownMenu()
   const pendingOpen = view.menu.open()
   view.menu.cancel()
   limits[0].expire()
@@ -187,14 +185,14 @@ it('cancels pending open, handles townName change, ResizeObserver and missing gr
   expect(view.openSheet).not.toHaveBeenCalled()
 
   ControllableImage.mode = 'onerror'
-  const errorView = await mountTownMenu()
+  const errorView = await openTownMenu()
   const openPromise = errorView.menu.open()
   await Promise.resolve()
   await Promise.resolve()
   await openPromise
   expect(errorView.openSheet).toHaveBeenCalledOnce()
 
-  const grailButton = errorView.body.querySelector('[data-building-grail]')
+  const grailButton = errorView.player.button('Graal')
   errorView.setState(
     sampleTownState({
       buildings: sampleTownState().buildings.filter(
@@ -202,7 +200,7 @@ it('cancels pending open, handles townName change, ResizeObserver and missing gr
       ),
     }),
   )
-  grailButton.click()
+  await errorView.player.user.click(grailButton)
   expect(errorView.sheet.dataset.buildingView).toBe('list')
 
   errorView.setState(sampleTownState({ turn: false }))

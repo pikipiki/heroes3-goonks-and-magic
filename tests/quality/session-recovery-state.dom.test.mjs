@@ -4,7 +4,7 @@ import {
   installSessionRecovery,
   listLocalSaves,
 } from '../../web/session-recovery.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   emitState,
@@ -184,7 +184,7 @@ it('waits for DOMContentLoaded while the document is loading', async () => {
   await import('../../web/session-recovery.mjs')
   expect(recoveries()).toHaveLength(0)
   state.mockRestore()
-  signalElement(document, 'DOMContentLoaded')
+  announceDocumentReady()
   expect(recoveries()).toHaveLength(1)
 })
 

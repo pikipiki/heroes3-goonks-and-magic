@@ -2,8 +2,7 @@ import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileScene, mobileShell } from './battle-player-fixtures.mjs'
-import { setupPlayer } from './panel-player-fixtures.mjs'
-import { playerHand } from './touch-player-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -13,7 +12,8 @@ import {
 
 let environment
 let scene
-let finger
+let fingers
+let user
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -24,7 +24,8 @@ beforeAll(async () => {
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   scene.setPointerCapture = vi.fn()
-  finger = playerHand(scene)
+  user = setupUser()
+  fingers = touchGestures(user, scene)
 })
 
 afterAll(() => {
@@ -38,14 +39,14 @@ afterAll(() => {
 
 const height = 224
 
-function tapMap() {
-  finger('C').press(200, height)
-  finger('C').release(200, height)
+async function tapMap() {
+  await fingers.press(200, height, 'TouchC')
+  await fingers.release(200, height, 'TouchC')
 }
 
 it.each(['release', 'cancel'])(
   'ignores a %s from a finger that started outside the scene',
-  (unrelated) => {
+  async (unrelated) => {
     sendState({ mode: 'menu' }, environment)
     sendState({ ...sampleMapState, hasPath: false }, environment)
     environment.runFrame(500)
@@ -54,25 +55,29 @@ it.each(['release', 'cancel'])(
     pointer.mockClear()
     command.mockClear()
 
-    finger('A').press(200, height)
-    finger('B').press(200, height, document.body)
-    finger('B')[unrelated](200, height)
+    await fingers.press(200, height)
+    const stranger = touchGestures(user, document.body)
+    await stranger.press(200, height, 'TouchB')
+    if (unrelated === 'cancel') fingers.cancel('TouchB')
+    else await fingers.release(200, height, 'TouchB')
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
 
-    finger('A').release(200, height)
+    await fingers.release(200, height)
     expect(pointer).toHaveBeenCalledExactlyOnceWith(
       expect.any(Number),
       expect.any(Number),
       4,
     )
+    if (unrelated === 'cancel') await fingers.release(200, height, 'TouchB')
+    expect(pointer).toHaveBeenCalledOnce()
     expect(command).not.toHaveBeenCalled()
   },
 )
 
 it.each(['move', 'release'])(
   'discards a contact when the viewport changes before %s',
-  (nextEvent) => {
+  async (nextEvent) => {
     sendState({ mode: 'menu' }, environment)
     setElementSize(scene, 390, 620, 48, 0)
     sendState({ ...sampleMapState, hasPath: false }, environment)
@@ -82,16 +87,15 @@ it.each(['move', 'release'])(
     pointer.mockClear()
     pan.mockClear()
 
-    const contact = finger('A')
-    contact.press(200, height)
+    await fingers.press(200, height)
     setElementSize(scene, 380, 600, 60, 0)
-    contact[nextEvent](200, height)
+    await fingers[nextEvent](201, height)
     environment.runFrame(520)
-    if (nextEvent === 'move') contact.release(200, height)
+    if (nextEvent === 'move') await fingers.release(200, height)
     expect(pointer).not.toHaveBeenCalled()
     expect(pan).not.toHaveBeenCalled()
 
-    tapMap()
+    await tapMap()
     expect(pointer).toHaveBeenCalledExactlyOnceWith(
       expect.any(Number),
       expect.any(Number),
@@ -100,7 +104,7 @@ it.each(['move', 'release'])(
   },
 )
 
-it('does not turn a remaining pinch contact into a map drag or click', () => {
+it('does not turn a remaining pinch contact into a map drag or click', async () => {
   sendState({ mode: 'menu' }, environment)
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
@@ -110,17 +114,17 @@ it('does not turn a remaining pinch contact into a map drag or click', () => {
   pointer.mockClear()
   pan.mockClear()
 
-  finger('A').press(100, height)
-  finger('B').press(220, height)
-  finger('B').move(260, height)
-  finger('B').release(260, height)
-  finger('A').move(160, height)
-  finger('A').release(160, height)
+  await fingers.press(100, height)
+  await fingers.press(220, height, 'TouchB')
+  await fingers.move(260, height, 'TouchB')
+  await fingers.release(260, height, 'TouchB')
+  await fingers.move(160, height)
+  await fingers.release(160, height)
   environment.runFrame(520)
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
-  tapMap()
+  await tapMap()
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -128,7 +132,7 @@ it('does not turn a remaining pinch contact into a map drag or click', () => {
   )
 })
 
-it('leaves a pinch in progress when a third finger taps the map', () => {
+it('leaves a pinch in progress when a third finger taps the map', async () => {
   sendState({ mode: 'menu' }, environment)
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
@@ -138,21 +142,21 @@ it('leaves a pinch in progress when a third finger taps the map', () => {
   pointer.mockClear()
   pan.mockClear()
 
-  finger('A').press(100, height)
-  finger('B').press(220, height)
-  finger('C').press(180, height)
-  finger('C').release(180, height)
+  await fingers.press(100, height)
+  await fingers.press(220, height, 'TouchB')
+  await fingers.press(180, height, 'TouchC')
+  await fingers.release(180, height, 'TouchC')
   expect(pointer).not.toHaveBeenCalled()
 
-  finger('B').move(250, height)
-  finger('B').move(280, height)
-  finger('A').release(100, height)
-  finger('B').release(280, height)
+  await fingers.move(250, height, 'TouchB')
+  await fingers.move(280, height, 'TouchB')
+  await fingers.release(100, height)
+  await fingers.release(280, height, 'TouchB')
   environment.runFrame(520)
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
-  tapMap()
+  await tapMap()
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -160,7 +164,7 @@ it('leaves a pinch in progress when a third finger taps the map', () => {
   )
 })
 
-it('does not turn a cancelled two-finger gesture into a map drag', () => {
+it('does not turn a cancelled two-finger gesture into a map drag', async () => {
   sendState({ mode: 'menu' }, environment)
   setElementSize(scene, 390, 620, 48, 0)
   sendState({ ...sampleMapState, hasPath: false }, environment)
@@ -170,16 +174,17 @@ it('does not turn a cancelled two-finger gesture into a map drag', () => {
   pointer.mockClear()
   pan.mockClear()
 
-  finger('A').press(100, height)
-  finger('B').press(220, height)
-  finger('A').cancel(100, height)
-  finger('B').move(275, height)
-  finger('B').release(275, height)
+  await fingers.press(100, height)
+  await fingers.press(220, height, 'TouchB')
+  fingers.cancel()
+  await fingers.move(275, height, 'TouchB')
+  await fingers.release(275, height, 'TouchB')
+  await fingers.release(100, height)
   environment.runFrame(520)
   expect(pan).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 
-  tapMap()
+  await tapMap()
   expect(pointer).toHaveBeenCalledExactlyOnceWith(
     expect.any(Number),
     expect.any(Number),
@@ -187,7 +192,7 @@ it('does not turn a cancelled two-finger gesture into a map drag', () => {
   )
 })
 
-it('cancels the map contact when the canvas collapses before release', () => {
+it('cancels the map contact when the canvas collapses before release', async () => {
   sendState({ mode: 'menu' }, environment)
   setElementSize(scene, 390, 620, 48, 0)
   const baseRect = scene.getBoundingClientRect
@@ -208,23 +213,21 @@ it('cancels the map contact when the canvas collapses before release', () => {
     scene.setPointerCapture.mockClear()
 
     renderedHeight = 0
-    finger('A').press(200, height)
+    await fingers.press(200, height)
     expect(scene.setPointerCapture).not.toHaveBeenCalled()
-    finger('A').release(200, height)
+    await fingers.release(200, height)
     renderedHeight = 0.75
-    finger('A').press(200, height)
-    expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(
-      finger('A').contact(),
-    )
+    const contact = await fingers.press(200, height)
+    expect(scene.setPointerCapture).toHaveBeenCalledExactlyOnceWith(contact)
     renderedHeight = 0
-    finger('A').move(200, height)
+    await fingers.move(201, height)
     renderedHeight = 0.75
-    finger('A').release(200, height)
+    await fingers.release(200, height)
 
     environment.runFrame(515)
-    finger('B').press(200, height)
+    await fingers.press(200, height, 'TouchB')
     renderedHeight = 0
-    finger('B').release(200, height)
+    await fingers.release(200, height, 'TouchB')
 
     expect(pointer).not.toHaveBeenCalled()
     expect(pan).not.toHaveBeenCalled()
@@ -232,7 +235,7 @@ it('cancels the map contact when the canvas collapses before release', () => {
     scene.getBoundingClientRect = baseRect
   }
   environment.runFrame(520)
-  tapMap()
+  await tapMap()
   expect(
     environment.runtime._vcmiMobilePointer,
   ).toHaveBeenCalledExactlyOnceWith(expect.any(Number), expect.any(Number), 4)
@@ -246,7 +249,7 @@ it('opens the native map context action from the overview without panning', asyn
   window.addEventListener('contextmenu', browserMenu)
   const openContext = async () => {
     const overview = screen.getByLabelText(overviewName)
-    await setupPlayer().pointer({ keys: '[MouseRight]', target: overview })
+    await setupUser().pointer({ keys: '[MouseRight]', target: overview })
     return browserMenu.mock.results.at(-1).value
   }
   try {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 import {
   adviceSelection,
   closeAdvice,
@@ -33,7 +33,7 @@ it('explains a swap with a full garrison without offering to remove its guards',
   expect(comparison.textContent).toContain('Piquiers × 6')
   expect(adviceSelection()).toBeNull()
   await closeAdvice()
-  signalElement(comparison, 'close')
+  announceDialogClosed(comparison)
 
   await player.tap(0, 0)
   for (let index = 0; index < 7; index += 1) {

@@ -16,7 +16,7 @@ import {
 } from '../../web/creature-portraits.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalWindow } from './dom-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language
@@ -86,9 +86,9 @@ it('renders and paints creature portraits with native atlas, HD portraits and ob
   await Promise.resolve()
   paintCreaturePortraits(root)
   window.goonkPortraitVersion = 0
-  signalWindow('goonk-portraits')
-  signalWindow('goonk-portraits')
-  signalWindow('goonk-hd-portraits')
+  announceGameEvent('goonk-portraits')
+  announceGameEvent('goonk-portraits')
+  announceGameEvent('goonk-hd-portraits')
   resizeCallback?.([{ target: firstCanvas }])
 
   vi.resetModules()

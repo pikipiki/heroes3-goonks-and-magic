@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { playerFinger } from './panel-player-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 import {
   context,
   mountView as mountWith,
@@ -202,7 +202,7 @@ it('defaults to the whole view and taps before the first paint', async () => {
     right: 390,
     bottom: 271,
   })
-  const finger = playerFinger(canvas)
+  const finger = touchGestures(setupUser(), canvas)
   await finger.press(195, 135)
   await finger.release(195, 135)
   expect(onFocus).toHaveBeenCalledWith({ x: 400, y: 276 }, null)

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const armyTab = /^(?:Army|Armée) · /u
 const detailsButton = /(?:Details|Fiche)$/u
@@ -23,7 +23,7 @@ it.each(['en', 'fr'])(
     })
     const pikeman = { id: 1, name: 'Pikeman', count: 1 }
     const archer = { id: 2, name: 'Archer', count: 4 }
-    const player = playerIn(panel)
+    const player = playerControls(panel)
     const slot = (number) => armySlots()[number]
     const split = () =>
       screen.getByRole('checkbox', { name: /^(?:Split|Scinder)$/u })
@@ -88,7 +88,7 @@ it('waits for the native army before offering inspection and troop management', 
     heroWindow: { id: 5, name: 'Orrin', owned: true },
   }
   equipment.update(hero)
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(armyTab)
   const [firstSlot] = armySlots()
   const inspect = player.button(detailsButton)
@@ -128,7 +128,7 @@ it('moves a selected troop into a free slot in the owned army', async () => {
     heroWindow: { id: 5, name: 'Orrin', owned: true },
     armies: [{ id: 5, slots: [{ id: 1, name: 'Pikeman', count: 10 }] }],
   })
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(armyTab)
   const [source, destination] = armySlots()
   await player.user.click(source)
@@ -154,7 +154,7 @@ it('restores the original army after an unchanged native response rejects a move
   }
   const order = structuredClone(initial)
   equipment.update(order)
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(armyTab)
   const [source, destination] = armySlots()
   await player.user.click(source)
@@ -174,7 +174,7 @@ it('shows empty army slots while waiting for the hero record', async () => {
   const { panel, equipment, command } = setupArmyEquipment('en')
   const snapshot = { mode: 'hero', turn: true }
   equipment.update(snapshot)
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(armyTab)
   const [slot] = armySlots()
   await player.user.click(slot)

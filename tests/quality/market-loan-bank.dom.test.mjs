@@ -2,8 +2,8 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMarketplace } from '../../web/marketplace.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalSubmit, signalWindow } from './dom-signal-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let market
 const marketState = (extra = {}) => ({
@@ -27,7 +27,7 @@ it('offers loans only in an eligible market and shows the outstanding debt', asy
   const command = vi.fn()
   market = createMarketplace({ root, command, refresh: vi.fn() })
   market.update(marketState())
-  const player = playerIn(root)
+  const player = playerControls(root)
   const amountField = () => screen.queryByRole('spinbutton', { name: 'Amount' })
   const resourceNames = () =>
     screen
@@ -40,17 +40,22 @@ it('offers loans only in an eligible market and shows the outstanding debt', asy
   await player.press('Loan bank')
   const amount = amountField()
   const enter = async (value) => {
-    await player.user.clear(amount)
-    await player.user.type(amount, value)
+    await player.user.clear(amountField())
+    await player.user.type(amountField(), value)
   }
   expect(amount.max).toBe('5000')
-  signalWindow('goonk-language')
+  announceGameEvent('goonk-language')
   expect(amountField()).toBe(amount)
   await enter('6000')
   expect(player.button('Borrow').disabled).toBe(true)
   await player.user.keyboard('{Enter}')
-  signalSubmit(amount.form)
   expect(command).not.toHaveBeenCalled()
+  await enter('1000')
+  market.update(marketState({ turn: false, loanBank: { offers } }))
+  expect(player.button('Borrow').disabled).toBe(true)
+  amountField().form.requestSubmit()
+  expect(command).not.toHaveBeenCalled()
+  market.update(marketState({ loanBank: { offers } }))
   await enter('1000')
   expect(screen.getByText('Total repayment 1,300').tagName).toBe('OUTPUT')
   await player.press('Borrow')

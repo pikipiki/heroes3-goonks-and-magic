@@ -6,7 +6,7 @@ import {
   mobileScene,
   mobileShell,
 } from './battle-player-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 let environment
@@ -58,7 +58,7 @@ it('reparents the same native mage guild surface and restores it on the next tow
 
   const guildView = () => screen.queryByLabelText('Tour de magie')
   const guild = guildView()
-  const player = playerIn(guild)
+  const player = playerControls(guild)
   const spell = () => player.findButton(/Projectile magique/u)
   expect(spell()).not.toBeNull()
   await player.press('Vue classique')

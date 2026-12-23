@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const garrisonSlot = (number) =>
   screen.queryByRole('button', {
@@ -12,6 +12,8 @@ const openArmies = async (player) => {
   await player.press('Autres actions')
   await player.user.click(screen.getByRole('menuitem', { name: 'Armées' }))
 }
+const pressAction = (player, name) =>
+  player.user.click(screen.getByRole('menuitem', { name }))
 const shownSheet = () =>
   screen.getByRole('dialog', { name: 'Organiser les armées' })
 
@@ -49,7 +51,7 @@ it('opens garrison troop management and makes inspection a separate native comma
     ],
   }
   sendState(town, environment)
-  const player = playerIn(mobile)
+  const player = playerControls(mobile)
   await openArmies(player)
   const more = player.button('Plus')
   command.mockClear()
@@ -58,7 +60,7 @@ it('opens garrison troop management and makes inspection a separate native comma
   await player.user.click(garrisonSlot(1))
   expect(more.disabled).toBe(false)
   await player.user.click(more)
-  await player.press('Gérer')
+  await pressAction(player, 'Gérer')
   const management = screen.getByRole('dialog', { name: 'Gérer la troupe' })
   const page = within(management)
   expect(page.getByRole('heading', { level: 3 }).textContent).toBe(
@@ -74,13 +76,13 @@ it('opens garrison troop management and makes inspection a separate native comma
 
   if (more.getAttribute('aria-expanded') !== 'true')
     await player.user.click(more)
-  await player.press('Fiche')
+  await pressAction(player, 'Fiche')
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 8, 0, 0, 0, 0)
 
   if (more.getAttribute('aria-expanded') !== 'true')
     await player.user.click(more)
   expect(more.getAttribute('aria-expanded')).toBe('true')
-  await player.press('Fiche')
+  await pressAction(player, 'Fiche')
   expect(command).toHaveBeenCalledOnce()
 })
 
@@ -91,7 +93,7 @@ it('waits for the garrison roster and reconciles a split without replacing its c
   vi.advanceTimersByTime(600)
   sendState(town, environment)
 
-  const player = playerIn(mobile)
+  const player = playerControls(mobile)
   await openArmies(player)
   expect(garrisonSlot(1)).toBeNull()
   expect(screen.getByText(/^Aucun héros en visite\./u)).toBeTruthy()

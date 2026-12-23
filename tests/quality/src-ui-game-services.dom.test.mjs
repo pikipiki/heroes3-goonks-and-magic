@@ -8,7 +8,8 @@ import {
   SaveRecoveryPanel,
   StorageUsage,
 } from '../../src/ui/game/services.jsx'
-import { reactPlayer, signalEmptyFilePick } from './react-player-fixtures.mjs'
+import { clearFilePick } from './browser-signal-fixtures.mjs'
+import { inReact, reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const button = (name) => screen.getByRole('button', { name })
@@ -177,7 +178,7 @@ it('handles SaveRecoveryPanel actions, empty/filled import and delete cancel/con
   )
   expect(onDelete).toHaveBeenCalledTimes(1)
   const fileInput = screen.getByLabelText('Import a save')
-  signalEmptyFilePick(fileInput)
+  inReact(clearFilePick, fileInput)
   expect(onImport).not.toHaveBeenCalled()
   const save = new File(['data'], 'save.vcgm')
   await user.upload(fileInput, save)

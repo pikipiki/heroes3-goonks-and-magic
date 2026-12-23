@@ -1,15 +1,25 @@
-import { screen } from 'storybook/test'
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { battlePlayer } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import {
+  controlPointerCapture,
+  gameScene,
+  gameShell,
+  playerControls,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
 
 let env
 let root
+let scene
+let player
 const reducedMotion = { matches: false }
 
 beforeAll(async () => {
@@ -27,9 +37,11 @@ beforeAll(async () => {
       : systemMedia(query),
   )
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = gameShell()
+  scene = gameScene(root)
+  player = battlePlayer()
   setElementSize(root, 844, 390)
-  setElementSize(root.querySelector('#mobile-scene'), 740, 330, 48, 0)
+  setElementSize(scene, 740, 330, 48, 0)
 })
 
 afterAll(() => {
@@ -40,6 +52,11 @@ afterAll(() => {
   vi.unstubAllGlobals()
   document.body.replaceChildren()
 })
+
+const preview = () =>
+  screen.getByLabelText('Créature sélectionnée').getContext('2d')
+const turnTitle = () =>
+  within(root).getByRole('heading', { level: 2 }).textContent
 
 it('keeps painting a friendly battle preview when the native active stack is missing', () => {
   const active = {
@@ -71,8 +88,6 @@ it('keeps painting a friendly battle preview when the native active stack is mis
     activeUnit: active,
     battleUnits: [enemy, ally, active],
   }
-  const preview = () =>
-    root.querySelector('#battle-creature-detail').getContext('2d')
 
   sendState(battle, env)
   expect(preview().drawImage).toHaveBeenLastCalledWith(
@@ -109,8 +124,7 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
     { ...battle, round: 0, activeUnit: null, activeStack: -1, battleUnits: [] },
     env,
   )
-  const turn = root.querySelector('.battle-turn')
-  expect(turn.textContent).toBe('Préparation du combat')
+  expect(turnTitle()).toBe('Préparation du combat')
   expect(screen.queryByTitle('Dégâts')).toBeNull()
 
   const pikeman = {
@@ -120,7 +134,7 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
     damageMax: 4,
   }
   sendState({ ...battle, activeUnit: pikeman, battleUnits: [pikeman] }, env)
-  expect(turn.textContent).toBe('Piquier')
+  expect(turnTitle()).toBe('Piquier')
   expect(screen.getByTitle('Dégâts').textContent).toBe('💥 4')
 
   const legacyTroop = {
@@ -132,11 +146,11 @@ it('shows preparation until the engine publishes a troop with fixed damage', () 
     defense: pikeman.defense,
   }
   sendState({ ...battle, activeUnit: legacyTroop, battleUnits: undefined }, env)
-  expect(turn.textContent).toBe('Piquier')
+  expect(turnTitle()).toBe('Piquier')
   expect(screen.getByTitle('Dégâts').textContent).toBe('💥 —')
 })
 
-it('drops the selected portrait when a target disappears from the native roster', () => {
+it('drops the selected portrait when a target disappears from the native roster', async () => {
   sendState({ mode: 'map', turn: true }, env)
   const battle = buildRichBattleState()
   const [ally, enemy] = battle.battleUnits
@@ -151,10 +165,10 @@ it('drops the selected portrait when a target disappears from the native roster'
   )
   const setup = { ...battle, battleUnits: [ally, enemy] }
   sendState(setup, env)
-  const detail = root.querySelector('#battle-creature-detail').getContext('2d')
-  root.querySelector('[data-ui="targets"]').click()
+  const detail = preview()
+  await player.pressMore('Cibles')
   env.runFrame(250)
-  const portrait = root.querySelector('.target-split-art')
+  const [portrait] = player.targetConfirmation().children
   expect(portrait.dataset.unitPreview).toBe(`${enemy.x},${enemy.y}`)
   expect(portrait.getContext('2d').drawImage).toHaveBeenLastCalledWith(
     atlas,
@@ -170,9 +184,8 @@ it('drops the selected portrait when a target disappears from the native roster'
 
   sendState({ ...setup, battleUnits: [ally] }, env)
   expect(portrait.isConnected).toBe(false)
-  const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
-  expect(confirm.disabled).toBe(true)
-  root.querySelector('[data-ui="target-picker-back"]').click()
+  expect(player.targetConfirmation().disabled).toBe(true)
+  await player.press('Back')
   env.runFrame(270)
   expect(detail.drawImage).toHaveBeenLastCalledWith(
     atlas,
@@ -212,10 +225,8 @@ it('uses the allied creature data when the active unit arrives without a stack i
     },
     env,
   )
-  expect(root.querySelector('.battle-turn').textContent).toBe(
-    'Préparation du combat',
-  )
-  expect(root.querySelector('.battle-selection').textContent).toMatch(/^Tour 1/)
+  expect(turnTitle()).toBe('Préparation du combat')
+  expect(within(root).getByText(/^Tour 1/u)).toBeTruthy()
 
   sendState(
     {
@@ -226,20 +237,16 @@ it('uses the allied creature data when the active unit arrives without a stack i
     },
     env,
   )
-  expect(root.querySelector('.battle-turn').textContent).toBe(ally.name)
-  expect(root.querySelector('.battle-unit-sub').textContent).toBe('10/10 PV')
-  expect(
-    root.querySelector('.battle-unit-stats [title="Attaque"]').textContent,
-  ).toBe('⚔️ 6')
+  expect(turnTitle()).toBe(ally.name)
+  expect(within(root).getByText('10/10 PV')).toBeTruthy()
+  expect(screen.getByTitle('Attaque').textContent).toBe('⚔️ 6')
 })
 
-it('keeps combat framed and submits no order during a two-finger gesture', () => {
+it('keeps combat framed and submits no order during a two-finger gesture', async () => {
   sendState({ mode: 'map', turn: true }, env)
   sendState(buildRichBattleState(), env)
-  const scene = root.querySelector('#mobile-scene')
   expect(root.dataset.battleLayout).toBe('native')
-  const capture = vi.fn()
-  scene.setPointerCapture = capture
+  controlPointerCapture(scene, true)
   const context = scene.getContext('2d')
   const lastBattleFrame = () =>
     context.drawImage.mock.calls.findLast(([canvas]) => canvas === env.canvas)
@@ -250,34 +257,28 @@ it('keeps combat framed and submits no order during a two-finger gesture', () =>
   command.mockClear()
   pointer.mockClear()
 
-  function gesture(type, pointerId, clientX) {
-    const event = new MouseEvent(type, { clientX, clientY: 210, bubbles: true })
-    Object.defineProperty(event, 'pointerId', { value: pointerId })
-    scene.dispatchEvent(event)
-  }
-
-  gesture('pointerdown', 1, 200)
-  gesture('pointerdown', 2, 300)
-  gesture('pointermove', 2, 430)
-  gesture('pointermove', 1, 120)
-  gesture('pointerup', 2, 430)
-  gesture('pointerup', 1, 120)
+  const fingers = touchGestures(player.user, scene)
+  const first = await fingers.press(200, 210)
+  await fingers.press(300, 210, 'TouchB')
+  await fingers.move(430, 210, 'TouchB')
+  await fingers.move(120, 210)
+  await fingers.release(430, 210, 'TouchB')
+  await fingers.release(120, 210)
   env.runFrame(300)
-  expect(capture.mock.calls).toEqual([[1], [2]])
+  expect(scene.setPointerCapture.mock.calls).toEqual([[first]])
   expect(lastBattleFrame()).toEqual(originalFrame)
   expect(command).not.toHaveBeenCalled()
   expect(pointer).not.toHaveBeenCalled()
 })
 
-it('reframes a zoomed battle immediately with reduced motion enabled', () => {
-  const scene = root.querySelector('#mobile-scene')
+it('reframes a zoomed battle immediately with reduced motion enabled', async () => {
   const context = scene.getContext('2d')
   const nativeFrame = () =>
     context.drawImage.mock.calls.findLast(([canvas]) => canvas === env.canvas)
   sendState({ mode: 'map', turn: true }, env)
   const battle = buildRichBattleState()
   sendState(battle, env)
-  root.querySelector('.battle-view').click()
+  await playerControls(root).press('Changer la vue du combat')
   env.runFrame(400)
   const previousFrame = nativeFrame()
 

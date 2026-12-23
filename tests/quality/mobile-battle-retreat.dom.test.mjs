@@ -5,7 +5,7 @@ import { mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 
@@ -30,7 +30,7 @@ it('waits for spell cancellation and permission before retreating', async () => 
   })
   openBattleSurface(environment, root, 'landscape', battle)
   const command = environment.runtime._vcmiMobileCommand
-  const player = playerIn(
+  const player = playerControls(
     screen.getByRole('group', { name: 'Commandes de l’équipe' }),
   )
   const retreat = async () => {

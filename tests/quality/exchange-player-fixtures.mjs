@@ -1,6 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 const confirmLabel =
   /^(?:Confirm(?: exchange| transfer)?|Confirmer(?: l’échange| le transfert)?|Transferring…|Transfert en cours…)$/u
@@ -23,7 +23,7 @@ function exchangeSlots(panel) {
 }
 
 export function exchangePlayer(panel) {
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   const { stack, slot } = exchangeSlots(panel)
   const { click } = player.user
   const footer = () => within(panel).getByRole('contentinfo')
@@ -59,7 +59,7 @@ export function exchangePlayer(panel) {
 
 export async function answerPrompt(label) {
   const prompt = await screen.findByRole('dialog')
-  await playerIn(prompt).press(label)
+  await playerControls(prompt).press(label)
   await vi.advanceTimersByTimeAsync(500)
 }
 
@@ -70,4 +70,5 @@ export const adviceSelection = () =>
     name: /^(?:Select this swap|Sélectionner cet échange)$/u,
   })
 
-export const closeAdvice = () => playerIn(openedAdvice()).press(closeLabel)
+export const closeAdvice = () =>
+  playerControls(openedAdvice()).press(closeLabel)

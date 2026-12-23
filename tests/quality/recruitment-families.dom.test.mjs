@@ -7,7 +7,7 @@ import {
 } from '../../web/recruitment-families.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalElement } from './dom-signal-fixtures.mjs'
+import { reportScroll } from './browser-signal-fixtures.mjs'
 
 let resizeCallback = null
 const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
@@ -227,7 +227,7 @@ it('handles FR/EN button states, resize row heights, scroll preservation and mis
   expect(list.dataset.visibleRows).toBe('2')
   app.getBoundingClientRect = () => ({ width: 844, height: 390 })
   list.scrollTop = 90
-  signalElement(list, 'scroll')
+  reportScroll(list)
   resizeCallback?.()
   expect(list.dataset.visibleRows).toBe('1')
 

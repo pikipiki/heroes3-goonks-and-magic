@@ -11,7 +11,7 @@ import {
   requestMaterialConfirmation,
   requestMaterialNotice,
 } from '../../src/ui/runtime.mjs'
-import { playerIn, setupPlayer } from './panel-player-fixtures.mjs'
+import { playerControls, setupUser } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -127,7 +127,7 @@ it('manages dialog boundaries, Escape forwarding, updates and disposal', async (
   expect(nativeRoot.getAttribute('aria-label')).toBe('Updated sheet')
   expect(nativeRoot.getAttribute('aria-describedby')).toBe(originalHint.id)
 
-  const player = setupPlayer()
+  const player = setupUser()
   child.focus()
   await player.keyboard('{Escape}')
   expect(onClose).toHaveBeenCalledOnce()
@@ -162,7 +162,7 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     confirmLabel: 'Yes',
     cancelLabel: 'No',
   })
-  await playerIn(screen.getByRole('dialog')).press('Yes')
+  await playerControls(screen.getByRole('dialog')).press('Yes')
   await vi.advanceTimersByTimeAsync(500)
   expect(await confirmPromise).toBe(true)
 
@@ -172,7 +172,7 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     confirmLabel: 'Yes',
     cancelLabel: 'No',
   })
-  await playerIn(screen.getByRole('dialog')).press('No')
+  await playerControls(screen.getByRole('dialog')).press('No')
   await vi.advanceTimersByTimeAsync(500)
   expect(await cancelPromise).toBe(false)
 
@@ -182,7 +182,7 @@ it('resolves confirmation and notice prompts via buttons and Escape', async () =
     closeLabel: 'OK',
   })
   screen.getByRole('button', { name: 'OK' }).focus()
-  await setupPlayer().keyboard('{Escape}')
+  await setupUser().keyboard('{Escape}')
   await vi.advanceTimersByTimeAsync(500)
   expect(await noticePromise).toBeUndefined()
 })

@@ -9,7 +9,7 @@ import {
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { setupPlayer } from './panel-player-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -272,7 +272,7 @@ it('manages MUI modal boundaries for dialogs, sheets, Escape closing and detachm
     modal: true,
     close: '[data-ui=close-sheet]',
   })
-  await setupPlayer().keyboard('{Escape}')
+  await setupUser().keyboard('{Escape}')
   expect(closedClicks).toEqual(['sheet'])
   sheet.hidden = true
   await vi.waitFor(() => expect(sheetBoundary.open).toBe(false))

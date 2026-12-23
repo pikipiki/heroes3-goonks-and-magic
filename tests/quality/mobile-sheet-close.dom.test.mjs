@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -27,7 +27,7 @@ it('removes closed town selection content and restores focus on repeated opens',
   const root = mobileShell()
   sendState(sampleMapState, environment)
   const actions = battlePlayer()
-  const player = playerIn(root)
+  const player = playerControls(root)
   const command = environment.runtime._vcmiMobileCommand
   command.mockClear()
 

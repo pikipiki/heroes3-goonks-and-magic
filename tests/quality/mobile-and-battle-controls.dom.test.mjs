@@ -6,12 +6,12 @@ import {
   createCanvasSizer,
 } from '../../web/mobile-render.mjs'
 import {
-  signalCancelable,
-  signalElement,
-  signalPointer,
-} from './dom-signal-fixtures.mjs'
-import { setupPlayer } from './panel-player-fixtures.mjs'
-import { playerHand } from './touch-player-fixtures.mjs'
+  changeCanvasContext,
+  interruptPointer,
+  losePointerCapture,
+  sendCompatibilityClick,
+} from './browser-signal-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -59,45 +59,52 @@ it('protects battle control release, guards layout shift and suppresses compatib
   })
   const guard = protectBattleControls(root)
 
-  const finger = playerHand(button)
-  const [first, second] = [finger('A'), finger('B')]
-  first.press(30, 20)
-  signalPointer(button, 'pointerup', { pointerId: 99 })
+  const user = setupUser()
+  const fingers = touchGestures(user, button)
+  const outside = touchGestures(user, document.body)
+  await fingers.press(30, 20)
+  await outside.press(200, 200, 'TouchB')
+  await fingers.release(30, 20, 'TouchB')
   expect(clicked).toBe(0)
-  first.release(30, 20)
+  await fingers.release(30, 20)
   expect(clicked).toBe(1)
 
-  const compatibilityClick = signalPointer(button, 'click', { detail: 1 })
-  expect(compatibilityClick.defaultPrevented).toBe(true)
+  expect(sendCompatibilityClick(button)).toBe(false)
   expect(clicked).toBe(1)
 
-  first.press(30, 20)
-  expect(second.press(30, 20).defaultPrevented).toBe(true)
-  first.release(30, 20)
-  second.release(30, 20)
+  const presses = vi.fn()
+  window.addEventListener('pointerdown', presses, { capture: true })
+  await fingers.press(30, 20)
+  await fingers.press(30, 20, 'TouchB')
+  window.removeEventListener('pointerdown', presses, { capture: true })
+  const [, [secondPress]] = presses.mock.calls
+  expect(secondPress.isPrimary).toBe(false)
+  expect(secondPress.defaultPrevented).toBe(true)
+  await fingers.release(30, 20)
+  await fingers.release(30, 20, 'TouchB')
   expect(clicked).toBe(1)
 
-  await setupPlayer().pointer({ keys: '[MouseRight]', target: button })
-  for (const interruption of ['pointercancel', 'lostpointercapture']) {
-    first.press(30, 20)
-    signalPointer(button, interruption, { pointerId: 99 })
-    signalPointer(button, interruption, { pointerId: first.contact() })
-    first.release(30, 20)
+  await user.pointer({ keys: '[MouseRight]', target: button })
+  for (const interrupt of [interruptPointer, losePointerCapture]) {
+    const contact = await fingers.press(30, 20)
+    interrupt(button, contact + 1)
+    interrupt(button, contact)
+    await fingers.release(30, 20)
   }
   expect(clicked).toBe(1)
 
-  first.press(30, 20)
+  await fingers.press(30, 20)
   root.dataset.sheet = 'army'
-  first.release(30, 20)
+  await fingers.release(30, 20)
   expect(clicked).toBe(1)
 
   button.hasPointerCapture = vi.fn(() => false)
-  first.press(30, 20)
-  first.release(500, 20)
+  await fingers.press(30, 20)
+  await fingers.release(500, 20)
   expect(clicked).toBe(1)
 
   root.dataset.mode = 'map'
-  signalPointer(button, 'pointerdown', { button: 0, isPrimary: true })
+  await fingers.press(30, 20)
   guard.cancel()
   expect(document.head.lastElementChild.href).toMatch(/battle-controls\.css$/u)
 })
@@ -148,17 +155,16 @@ it('detects mobile layout, configures preserveDrawingBuffer and settles canvas s
   })
   expect(rawGetContext).toHaveBeenNthCalledWith(2, '2d', { alpha: true })
 
-  const lostEvent = signalCancelable(canvas, 'webglcontextlost')
-  expect(lostEvent.defaultPrevented).toBe(true)
+  expect(changeCanvasContext(canvas, 'lost')).toBe(false)
 
   const resizeSpy = vi.fn(() => {
     throw new Error('resize')
   })
   window.Module = { _vcmiOnCanvasResize: resizeSpy }
-  signalElement(canvas, 'webglcontextrestored')
+  changeCanvasContext(canvas, 'restored')
   expect(resizeSpy).toHaveBeenCalledTimes(1)
   delete window.Module
-  signalElement(canvas, 'webglcontextrestored')
+  changeCanvasContext(canvas, 'restored')
 
   const bareCanvas = { getContext: vi.fn() }
   configureMobileSource(bareCanvas, true)

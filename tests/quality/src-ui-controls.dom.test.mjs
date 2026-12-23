@@ -9,7 +9,8 @@ import * as uiComponents from '../../src/ui/components.mjs'
 import UpwardSelect from '../../src/ui/upward-select.mjs'
 import { VerticalTabs } from '../../src/ui/vertical-tabs.mjs'
 import { SplitButton } from '../../src/ui/split-button.mjs'
-import { reactPlayer, signalReact } from './react-player-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
+import { reactPlayer, inReact } from './react-player-fixtures.mjs'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -202,7 +203,7 @@ it('measures UpwardSelect direction (auto, up, down), forwards refs and handles 
   )
   expect(refFn).toHaveBeenCalled()
   expect(paperSlotFn).toHaveBeenCalled()
-  signalReact(window, 'resize')
+  inReact(signalWindow, 'resize')
 
   await show(
     createElement(
@@ -260,9 +261,9 @@ it('flips UpwardSelect upward when below space is smaller than above and handles
     ),
   )
   refObj.current.getBoundingClientRect = () => ({ top: 260, bottom: 290 })
-  signalReact(window, 'resize')
+  inReact(signalWindow, 'resize')
   expect(direction()).toBe('up')
   refObj.current.getBoundingClientRect = () => ({})
-  signalReact(window, 'resize')
+  inReact(signalWindow, 'resize')
   expect(refObj.current).toBeTruthy()
 })

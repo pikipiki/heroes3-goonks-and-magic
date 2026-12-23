@@ -9,8 +9,8 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
-import { signalResize } from './dom-signal-fixtures.mjs'
-import { playerFinger } from './panel-player-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 
 let env
 let root
@@ -29,7 +29,7 @@ const navigation = () =>
 const resizeScreen = (width, height) => {
   setElementSize(root, width, height)
   Object.assign(browserViewport, { width, height })
-  signalResize(browserViewport)
+  signalWindow('resize', browserViewport)
 }
 
 beforeAll(async () => {
@@ -39,7 +39,7 @@ beforeAll(async () => {
   await import('../../web/mobile.mjs')
   root = screen.getByRole('region', { name: 'Heroes Goonk tactile' })
   scene = within(root).getByLabelText('Scène de jeu tactile')
-  finger = playerFinger(scene)
+  finger = touchGestures(setupUser(), scene)
   scene.setPointerCapture = vi.fn()
   setElementSize(root, 390, 844)
   setElementSize(within(root).getByRole('banner'), 390, 48)
@@ -198,7 +198,7 @@ it('drops a center-button release when the active hero changes mid-gesture', asy
     within(root).getByRole('button', { name: 'Recentrer sur le héros' })
   const centerHero = heroButton()
   setElementSize(centerHero, 80, 48, 48, 10)
-  const touch = playerFinger(centerHero)
+  const touch = touchGestures(setupUser(), centerHero)
   command.mockClear()
 
   await touch.press(36, 72)

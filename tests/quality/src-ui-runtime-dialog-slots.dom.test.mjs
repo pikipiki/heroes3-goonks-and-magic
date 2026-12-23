@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { setupPlayer } from './panel-player-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,
@@ -69,7 +69,7 @@ it('adopts an unfocused paper slot and forwards only attributes owned by the dia
   expect(native.style.opacity).toBe('1')
   field.focus()
   expect(document.activeElement).toBe(field)
-  const player = setupPlayer()
+  const player = setupUser()
   await player.keyboard('12')
   await player.tab()
   expect(field.value).toBe('12')

@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
 import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
-import { setupPlayer } from './panel-player-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -15,7 +15,7 @@ async function pressKey(button, key) {
   for (const type of ['keydown', 'keyup'])
     window.addEventListener(type, record, true)
   button.focus()
-  await setupPlayer().keyboard(key)
+  await setupUser().keyboard(key)
   for (const type of ['keydown', 'keyup'])
     window.removeEventListener(type, record, true)
   expect(strokes.map(({ type }) => type)).toEqual(['keydown', 'keyup'])

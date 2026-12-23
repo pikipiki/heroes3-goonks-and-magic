@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerIn } from './panel-player-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
 
 async function openArmy(panel) {
-  const player = playerIn(panel)
+  const player = playerControls(panel)
   await player.press(/^Army · /u)
   return {
     click: player.user.click,

@@ -7,11 +7,8 @@ import {
   MediaViewer,
   NativeDialogForm,
 } from '../../src/ui/game/services.jsx'
-import {
-  reactPlayer,
-  signalReact,
-  signalReactSubmit,
-} from './react-player-fixtures.mjs'
+import { failImage, reportPlayback } from './browser-signal-fixtures.mjs'
+import { reactPlayer, inReact } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const user = reactPlayer()
@@ -19,6 +16,15 @@ const area = (name) => screen.getByRole('region', { name })
 const inArea = (name) => within(area(name))
 const region = (name, element) =>
   createElement('section', { key: name, 'aria-label': name }, element)
+const completeValues = {
+  agree: true,
+  choice: 2,
+  multi: ['b'],
+  pick: 'y',
+  num: 4,
+  note: 'updated',
+}
+
 const submitWithEnter = async (name, field) => {
   inArea(name).getByRole('textbox', { name: field }).focus()
   await user.keyboard('{Enter}')
@@ -192,14 +198,7 @@ it('validates and updates NativeDialogForm across checkbox, radio, multiple, sel
   await user.type(note, 'updated')
   await submitWithEnter('Complete', 'Note')
   await submitWithEnter('Invalid', 'Note')
-  expect(onSubmit).toHaveBeenCalledExactlyOnceWith({
-    agree: true,
-    choice: 2,
-    multi: ['b'],
-    pick: 'y',
-    num: 4,
-    note: 'updated',
-  })
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith(completeValues)
 })
 
 function controlPlayback(video) {
@@ -211,11 +210,11 @@ function controlPlayback(video) {
     })
   video.play = vi.fn(async () => {
     state.paused = false
-    signalReact(video, 'play')
+    inReact(reportPlayback, video, 'play')
   })
   video.pause = vi.fn(() => {
     state.paused = true
-    signalReact(video, 'pause')
+    inReact(reportPlayback, video, 'pause')
   })
   return state
 }
@@ -249,13 +248,13 @@ it('controls MediaViewer image and video playback, mute, seek and error handling
   const video = film.getByLabelText('Intro')
   const position = film.getByRole('slider', { name: 'Video position' })
   const playback = controlPlayback(video)
-  signalReact(video, 'loadedmetadata')
+  inReact(reportPlayback, video, 'loadedmetadata')
   expect(position.disabled).toBe(true)
   playback.duration = 12
-  signalReact(video, 'loadedmetadata')
+  inReact(reportPlayback, video, 'loadedmetadata')
   expect(position.disabled).toBe(false)
   video.currentTime = 4
-  signalReact(video, 'timeupdate')
+  inReact(reportPlayback, video, 'timeupdate')
   expect(position.value).toBe('4')
   await press('Play')
   expect(video.play).toHaveBeenCalledOnce()
@@ -263,7 +262,7 @@ it('controls MediaViewer image and video playback, mute, seek and error handling
   expect(video.pause).toHaveBeenCalledOnce()
   await press('Mute')
   expect(video.muted).toBe(true)
-  signalReact(video, 'ended')
+  inReact(reportPlayback, video, 'ended')
   position.focus()
   await user.keyboard('{ArrowRight}{ArrowRight}')
   expect(video.currentTime).toBe(6)
@@ -275,7 +274,7 @@ it('controls MediaViewer image and video playback, mute, seek and error handling
     'Unable to play this media.',
   )
   const picture = within(area('Picture'))
-  signalReact(picture.getByRole('img', { name: 'Poster' }), 'error')
+  inReact(failImage, picture.getByRole('img', { name: 'Poster' }))
   expect(picture.getByRole('alert').textContent).toBe(
     'Unable to play this media.',
   )
@@ -283,10 +282,11 @@ it('controls MediaViewer image and video playback, mute, seek and error handling
 
 it('refuses unknown choices and empty required fields', async () => {
   const onSubmit = vi.fn()
-  const form = (values) =>
+  const form = (values, busy = false) =>
     createElement(NativeDialogForm, {
       fields: formFields,
       values,
+      busy,
       onChange: vi.fn(),
       onSubmit,
     })
@@ -294,12 +294,13 @@ it('refuses unknown choices and empty required fields', async () => {
     createElement(React.Fragment, null, [
       region('Unknown', form({ agree: true, choice: 3 })),
       region('Empty', form({})),
+      region('Busy', form(completeValues, true)),
     ]),
   )
-  for (const name of ['Unknown', 'Empty']) {
+  for (const name of ['Unknown', 'Empty', 'Busy']) {
     const confirm = inArea(name).getByRole('button', { name: 'Confirm' })
     await submitWithEnter(name, 'Note')
-    signalReactSubmit(confirm.form)
+    confirm.form.requestSubmit()
     expect(confirm.disabled).toBe(true)
   }
   expect(onSubmit).not.toHaveBeenCalled()
