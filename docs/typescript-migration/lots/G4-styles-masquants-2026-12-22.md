@@ -690,3 +690,5 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Conséquence pour G2 :** ce témoin compare deux versions publiées. La première publication avec cette correction diffère donc de la précédente. La suivante doit être identique.
 - **Moteur 0.4.329 :** chaque ordre de combat est contrôlé selon le joueur qui commande la troupe active. Une troupe hypnotisée ne bloque plus un combat à deux joueurs.
 - **Arrêt du moteur à deux joueurs :** reproduit. Sur certaines cartes aléatoires, un joueur commence sans héros ni château, et `onPlayerTurnStarted` demande un premier héros absent. La cause dans le générateur reste à trouver.
+- **Cause trouvée pour les cartes aléatoires :** sur une petite carte avec un modèle à plusieurs zones de départ, le château principal peut ne pas trouver de place. `Modificator::run` avale l’erreur et la carte est livrée sans lui. Correction en préparation pour le moteur 0.4.330.
+- **Preuves liées :** `web/game-menu.css` rejoint les sources reliées.
