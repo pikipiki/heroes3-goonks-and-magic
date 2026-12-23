@@ -595,3 +595,12 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Moteur :** relecture faite. 286 cartes sur 288 démarrent sur le serveur hébergé. `S_thelandofmagic_a` et `XL_warzone_a` restent en échec connu.
 - **Empreinte :** `NetPacksClient.cpp` a changé seulement pour l’embarquement sans interface. La transition est enregistrée, l’embuscade des voleurs n’est pas touchée.
 - **Prochaine action :** qualifier ce lot, relever la durée de `hosted-1`, puis publier.
+
+## Relais du 23 décembre, 18 h 15
+
+- **G3 et G4 :** verts sur la version publiée `77a7f632`.
+- **G2 :** 182 preuves sur 185 dans le [premier essai](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51385631350).
+  - `lobby-options` cherchait l’ancien libellé français du bouton « + ». Le témoin suit maintenant « Augmenter le nombre de joueurs ». Ses 48 comparaisons passent sur le Mac dans Chromium et WebKit.
+  - `spell-confirmation` s’est arrêté pendant l’installation des paquets du système, avant l’essai. Il est relancé.
+  - Les 64 captures du niveau du commandant, déclarées modifiées dans `19558465`, sont identiques au pixel près. La revue est enregistrée.
+- **Prochaine action :** qualifier et publier ce lot, puis rejouer G2, G3 et G4 dessus.
