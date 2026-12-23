@@ -3418,6 +3418,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hero-growth-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hill-fort-native-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:15 (explicit scenario); docs/typescript-migration/lots/SESSION-2026-12-16-fortin-mobile.md:13 (manual execution requested); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3598,6 +3603,11 @@
     "owner": "quality",
     "role": "removed"
   },
+  "work/browser-tests/map-services-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/market-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3690,6 +3700,16 @@
   },
   "work/browser-tests/native-resource-amounts-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-services-map.mjs": {
+    "evidence": "work/browser-tests/town-purchases-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-services-steps.mjs": {
+    "evidence": "work/browser-tests/town-purchases-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -4086,6 +4106,11 @@
   },
   "work/browser-tests/town-portrait-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/town-purchases-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

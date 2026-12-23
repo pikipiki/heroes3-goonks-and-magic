@@ -1823,9 +1823,11 @@
         "notApplicable": "Le chantier se rouvre sans état conservé."
       },
       "engine": {
-        "missing": "Aucun contrôle appelé n’achète un bateau avec le moteur.",
-        "candidates": [
-          "work/browser-tests/shipyard-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/map-services-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -1873,9 +1875,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne visite un fort avec le moteur.",
-        "candidates": [
-          "work/browser-tests/hill-fort-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/map-services-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -1930,9 +1934,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne déplace un artefact avec le moteur.",
-        "candidates": [
-          "work/browser-tests/artifact-combination-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hero-growth-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2052,9 +2058,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne fait se rencontrer deux héros avec le moteur.",
-        "candidates": [
-          "work/browser-tests/hero-exchange-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hero-growth-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2342,10 +2350,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne vérifie le choix d’une compétence au passage de niveau avec le moteur.",
-        "candidates": [
-          "work/browser-tests/chest-experience-native-e2e.mjs",
-          "work/browser-tests/commander-adventures-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hero-growth-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2397,9 +2406,11 @@
         ]
       },
       "engine": {
-        "missing": "Le parcours du compagnon n’est appelé que pour l’embuscade des voleurs.",
-        "candidates": [
-          "work/browser-tests/wog-henchmen-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hero-growth-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2581,10 +2592,11 @@
         ]
       },
       "engine": {
-        "missing": "Le moteur ouvre et ferme le recrutement, mais aucun contrôle appelé ne paie une créature.",
-        "candidates": [
-          "work/browser-tests/recruitment-cadence-e2e.mjs",
-          "work/browser-tests/recruitment-focus-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/town-purchases-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2631,9 +2643,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne recrute tout avec le moteur.",
-        "candidates": [
-          "work/browser-tests/recruitment-batch-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/town-purchases-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2735,9 +2749,11 @@
         ]
       },
       "engine": {
-        "missing": "Le moteur ouvre la taverne et la fiche du candidat, mais aucun contrôle appelé n’engage un héros.",
-        "candidates": [
-          "work/browser-tests/tavern-commander-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/town-purchases-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -2847,7 +2863,12 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé n’échange une ressource avec le moteur."
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/town-purchases-native-e2e.mjs"
+          }
+        ]
       }
     },
     {
@@ -2898,9 +2919,11 @@
         ]
       },
       "engine": {
-        "missing": "Le moteur construit la guilde, mais aucun contrôle appelé n’ouvre sa liste de sorts.",
-        "candidates": [
-          "work/browser-tests/mage-guild-rail-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/hero-growth-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3002,7 +3025,7 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne démolit un bâtiment avec le moteur.",
+        "missing": "Aucun contrôle appelé ne démolit un bâtiment avec le moteur : la spécialité « Bâtisseur » vient d’un tirage hebdomadaire de la grotte mystérieuse.",
         "candidates": [
           "work/browser-tests/wog-cave185-native-e2e.mjs"
         ]
@@ -3051,9 +3074,11 @@
         ]
       },
       "engine": {
-        "missing": "Le parcours du mithril n’est appelé que pour des options de carte, jamais pour un achat.",
-        "candidates": [
-          "work/browser-tests/wog-mithril-enhancements-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/map-services-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3926,19 +3951,7 @@
     "Répondre aux dialogues d’une campagne / engine",
     "Terminer une partie et enregistrer son score / engine",
     "Supprimer la sauvegarde automatique / engine",
-    "Construire un bateau / engine",
-    "Améliorer ses troupes au fort de la colline / engine",
-    "Équiper et ranger les artefacts / engine",
-    "Échanger entre deux héros ou avec une garnison / engine",
-    "Choisir une compétence au passage de niveau / engine",
-    "Gérer le compagnon / engine",
-    "Recruter des créatures / engine",
-    "Recruter toutes les créatures d’un coup / engine",
-    "Engager un héros à la taverne / engine",
-    "Commercer au marché et emprunter / engine",
-    "Consulter la guilde des mages / engine",
     "Utiliser le bâtisseur / engine",
-    "Acheter des améliorations avec le mithril / engine",
     "Lancer un sort d’aventure / engine",
     "Attendre, défendre ou battre en retraite / engine",
     "Attaquer ou défendre un château / engine",

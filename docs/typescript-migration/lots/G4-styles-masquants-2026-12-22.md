@@ -476,3 +476,5 @@ Exceptions bornées : les huit règles de masquage restantes ont un parcours ave
 - **Limites :** le plein écran, distinct de la rotation, n’est pas joué avec le moteur. La partie du salon s’arrête à l’arrivée des deux joueurs sur la carte. Le jeu sans réseau n’est joué que dans Chromium.
 - **Reste :** les parties hébergées à créer ou à rejoindre avec le moteur. Elles demandent un `vcmiserver` compilé en natif et le relais privé.
 - **Prochaine action :** qualifier la branche et relever la durée de chaque partie, limitée à 12 minutes.
+
+Sur `quality/agent-moteur-ville-20261223`, trois parcours jouent avec le vrai moteur douze fonctions du héros, de la ville et de la carte (`tests/quality/engine-journeys/ville-1.txt`), sans changement du jeu ; le bâtisseur reste sans preuve, et « Annuler » équipe un artefact pris dans le sac au lieu de l’y remettre.
