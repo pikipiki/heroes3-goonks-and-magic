@@ -1120,8 +1120,10 @@
     ]
   },
   "web/ui/phone-composition.css": {
-    "current": "0cd7be6f6e979f758ca2cead7644a7e705e78bffc3d891bf1e82cd5ed4c3af17",
+    "current": "27431638faa226b921d489658cb93d5b80887e7292194231191c35ce2fe552fc",
     "previous": [
+      "0cd7be6f6e979f758ca2cead7644a7e705e78bffc3d891bf1e82cd5ed4c3af17",
+      "a225d5407ff6aa343f08983caaeec85fe5db3d58f729764c77f2453326814fcb",
       "60e5176447bcf192b7ca01f940a96ff90b09eded1bcda5d2cb637f889e148dcc",
       "73e500bcbe18c06664ae96ac815e9248f0470f0de8e10aaf1b9e8b118815ee20",
       "efc89af006b2fbb51b78bf44a1cb909cc9fd027dd3b39fe13a655b8deb05d56a",
@@ -1371,8 +1373,9 @@
     ]
   },
   "web/mobile-press.mjs": {
-    "current": "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
+    "current": "3ca1f2e5f3d1584bd9fc5d22cf8e36fb3fdd4b21c974ef2c0fdb9769d064f40e",
     "previous": [
+      "c4988d18e02805d2055b4bca02cbd8fda3f6696c9ea61a8cad6436ef5bc76e98",
       "c314b452ff3d609a00d9fb1789153172300d77c3d3b5f22ef4a2b0e16b8c6c28"
     ]
   }

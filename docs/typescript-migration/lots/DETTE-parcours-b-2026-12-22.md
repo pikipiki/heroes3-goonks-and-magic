@@ -124,6 +124,19 @@ Non vérifié sur un iPhone réel.
 - Le transfert d'armée garde le message d'attente, le défilement avant l'appui et l'affichage du panneau en cas d'échec.
 - `engine-bridge-fixture.mjs` réunit les fonctions des deux versions.
 
+## Menus « Plus » annoncés comme entrées de menu
+
+Rejoué le 23 décembre sur `3977718d`, où les entrées des menus « Plus » ont le rôle `menuitem`. Un passage de chaque parcours dans Chromium et WebKit (`all-towns-portrait-webkit` : WebKit seul) : 67 parcours verts sur 68 (`menu-launch` sur le jeu construit, les autres sur les sources), puis `storage-progress`. Le transfert d’armée sur le jeu construit passe en Chromium français et en WebKit anglais. Aucun de ces parcours ne cherche encore un bouton à la place d’une entrée de menu, donc aucun n’est modifié. `adibou-native` et `army-management-native` sont adaptés sur `quality/agent-menuitem-20261223`.
+
+`hero-movement` échoue dans Chromium et s’arrête là. Il signale un défaut du jeu et reste inchangé.
+
+Deux défauts trouvés, corrigés ensuite sur cette branche après la fusion de `quality/agents-20261222`.
+
+1. **Mithril trop haut quand son icône manque.** Portrait jusqu’à 374 px. Les ressources tiennent en rangées de 14 px, mais le nom affiché à la place de l’icône gardait une ligne de 20 px. La case dépassait la liste de 3 px. Le nom prend maintenant 14 px dans `web/ui/phone-composition.css`. `hero-movement` contrôle 320, 360 et 374 px de large.
+2. **Construire ouvrait aussi la liste des catégories.** Paysage 844 × 340 dans les deux moteurs, 667 × 375 dans WebKit. Le bouton se trouve sous la future liste « Catégorie ». La garde de `protectTouchClicks` annulait le `mousedown` de compatibilité sans arrêter sa propagation, et la liste MUI y répondait. `web/mobile-press.mjs` l’arrête maintenant. Le test DOM `touch-ghost-focus` et `cave-builder-opening` échouent sans cette correction, le second dans les deux moteurs.
+
+Aucun écart visuel : 26 suites de la matrice comparées avant et après en portrait à 320 et 360 px, en français et en anglais, dans Chromium et WebKit. Le texte ne bouge pas, seule la hauteur de sa case change. Aucune ligne `Visual-change:` n’est donc nécessaire. `web/mobile-press.mjs` reste couvert à 100 %.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.

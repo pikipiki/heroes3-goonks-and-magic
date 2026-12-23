@@ -196,6 +196,8 @@ async function checkViews(journey) {
   const { page, bridge } = journey
   for (const size of [
     { width: 320, height: 740 },
+    { width: 360, height: 740 },
+    { width: 374, height: 740 },
     { width: 568, height: 320 },
   ]) {
     await page.setViewportSize(size)

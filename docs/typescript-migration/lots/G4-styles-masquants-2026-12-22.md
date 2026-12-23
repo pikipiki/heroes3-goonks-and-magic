@@ -343,6 +343,8 @@ Six de ces parcours, encore utiles au joueur, sont réécrits par des actions vi
 
 Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.
 
+Les parcours du lot B sont rejoués avec les entrées de menu `menuitem`. Un seul échoue, sur un défaut du jeu à 320 px décrit dans `DETTE-parcours-b-2026-12-22.md`.
+
 Les ressources restent sur trois rangées jusqu’à 374 px de large, et les parcours des petits écrans et du bâtisseur sont lancés par la CI. Mesures dans `DEFAUTS-petits-ecrans-2026-12-23.md`.
 
 Boutons recouverts et noms de campagnes, sur la même branche :
@@ -357,3 +359,5 @@ Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois mi
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
 
 Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il passe quel que soit le dossier de lancement.
+
+Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du mithril sans icône tient dans sa rangée jusqu’à 374 px.

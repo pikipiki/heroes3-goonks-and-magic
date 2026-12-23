@@ -183,6 +183,7 @@
  @container goonk-viewport (orientation:portrait) and (max-width:374px){
   #mobile-app>.mobile-top>.mobile-resources:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:14px;align-content:center;column-gap:4px;padding-inline:0}
   #mobile-app>.mobile-top .mobile-resource{flex-direction:row;justify-content:flex-start;gap:2px;white-space:nowrap}
+  #mobile-app>.mobile-top .resource-name{line-height:14px}
   #mobile-app>.mobile-top .mobile-resource img{width:12px;height:12px}
  }
  @container goonk-viewport (orientation:landscape){

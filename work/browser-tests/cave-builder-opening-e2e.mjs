@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {
   assertInside,
+  boxesOverlap,
   forEachBrowser,
   openEngineBridge,
   savedLanguage,
@@ -13,19 +14,34 @@ const viewports = [
   { width: 568, height: 280 },
   { width: 716, height: 279 },
 ]
+const buildViewports = [
+  { width: 844, height: 340 },
+  { width: 667, height: 375 },
+]
 const languages = {
   fr: {
+    build: 'Construire',
     builder: 'Bâtisseur',
     close: 'Fermer',
     intro: /démolitions restantes/,
     idle: 'Choisis une action.',
   },
   en: {
+    build: 'Build',
     builder: 'Builder',
     close: 'Close',
     intro: /demolitions remaining/,
     idle: 'Choose an action.',
   },
+}
+const townHall = {
+  id: 4,
+  key: 'core:townHall',
+  name: 'Town Hall',
+  built: false,
+  allowed: true,
+  state: 7,
+  cost: [0, 0, 0, 0, 0, 0, 2500],
 }
 const town = {
   turn: true,
@@ -90,6 +106,26 @@ async function checkOpenings(page, bridge, size, words) {
   )
 }
 
+async function checkBuildOpenings(page, bridge, size, words) {
+  await page.setViewportSize(size)
+  await bridge.replace({ mode: 'menu' })
+  await bridge.replace({ ...town, buildings: [townHall] })
+  const build = page.getByRole('button', { name: words.build, exact: true })
+  const launcher = await visibleBox(build, 'The build command shows')
+  await build.tap()
+  const panel = page.getByRole('dialog')
+  const lists = page.getByRole('listbox')
+  await panel.or(lists).first().waitFor()
+  await bridge.settle()
+  const label = JSON.stringify(size)
+  assert.equal(await lists.count(), 0, 'Build opens no list ' + label)
+  const category = panel.getByRole('combobox')
+  const revealed = await visibleBox(category, 'The category shows ' + label)
+  assert(boxesOverlap(launcher, revealed), 'The finger covers it ' + label)
+  await category.tap()
+  await lists.waitFor()
+}
+
 await forEachBrowser(async ({ name, browser }) => {
   for (const [language, words] of Object.entries(languages)) {
     const page = await browser.newPage({
@@ -98,6 +134,8 @@ await forEachBrowser(async ({ name, browser }) => {
     })
     const bridge = await openEngineBridge(page)
     for (const size of viewports) await checkOpenings(page, bridge, size, words)
+    for (const size of buildViewports)
+      await checkBuildOpenings(page, bridge, size, words)
     assert.deepEqual(bridge.commands(), [], 'Opening never orders a demolition')
     assert.deepEqual(bridge.errors, [])
     await page.close()
