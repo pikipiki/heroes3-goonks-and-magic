@@ -411,3 +411,5 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 - **Validations :** publication, G3 et scripts natifs de G4 verts sur `429ef11e`. G2 : 26 témoins verts, 15 en écart voulu et relus.
 - **Reste :** sept règles de masquage, G2 à rejouer, validation commune de G0 à G5.
 - **Prochaine action :** qualifier cette branche, puis la publier avec la reprise des contrôles.
+
+Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).

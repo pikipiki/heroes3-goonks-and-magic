@@ -1,6 +1,6 @@
 # Revue des masquages CSS, 22 décembre 2026
 
-Chaque déclaration de `web` et `src` qui cache un élément a été relue. Le relevé ouvre 146 écrans de la matrice à cinq tailles et note les éléments réellement cachés. Il reste 111 déclarations : 103 gardées, 1 candidate au retrait et 7 à reprendre.
+Chaque déclaration de `web` et `src` qui cache un élément a été relue. Le relevé ouvre 146 écrans de la matrice à cinq tailles et note les éléments réellement cachés. Il reste 111 déclarations : 103 gardées et 8 exceptions bornées par un parcours.
 
 ## Contrôle bloquant
 
@@ -41,11 +41,45 @@ Limites :
 - **Pieds en double de « Construire » et de « Tout recruter ».** Ces feuilles ont déjà leurs actions et leur croix. `openSheet` dans `web/mobile.mjs` détache maintenant le bouton « Retour » générique et son pied, comme il le faisait pour les recrues de la semaine. Les deux règles de masquage sont supprimées.
 - **Trois règles à reprendre ont été mesurées.** La sortie du rail, les onglets du héros et les sélecteurs natifs de préparation sont cachés, mais portent encore les commandes que leur copie visible déclenche. Les retirer demande de déplacer ces commandes, écran par écran, pendant la migration React.
 
-La feuille `purchase-context.css` est figée : sa règle reste candidate. Les quatre autres règles à reprendre dépendent de `web/ui/screen.mjs`, figé lui aussi, ou d’une feuille liée à une preuve native.
+La feuille `purchase-context.css` est figée : sa règle reste en place. Les quatre autres règles dépendent de `web/ui/screen.mjs`, figé lui aussi, ou d’une feuille liée à une preuve native. Les huit sont maintenant bornées, voir ci-dessous.
+
+## Exceptions bornées, 23 décembre
+
+`work/browser-tests/bounded-concealment-e2e.mjs` ouvre l’interface sans moteur, en français et en anglais, dans Chromium et WebKit. Le moteur est remplacé par un relevé des commandes envoyées. `CASES` choisit les contrôles et `UI_ENGINE` le navigateur. Le parcours `bounded-concealment` de `quality-journeys.sh` le lance pendant la qualification et la publication.
+
+Trois règles cachent vraiment un contrôle :
+
+| Règle | Ce que porte l’élément caché | Contrôle | Contre-épreuves |
+| --- | --- | --- | --- |
+| `[data-ui-rail-exit]` | La commande de sortie. En portrait, c’est lui la croix visible | `rail` : douze écrans, même commande par la source en portrait et par la croix du rail en paysage. `exits` : les 55 écrans concernés n’ont qu’une source cachée et qu’une croix visible, les autres aucune source cachée | Règle retirée ; croix du rail sans commande |
+| Onglets de `.ui-hero-navigation` | Les commandes de rubrique, de rééquilibrage et de vue classique | `hero` : la liste visible change la rubrique de l’onglet source, envoie la commande 102 et ouvre la vue classique | Règle retirée ; liste sans commande |
+| `.lobby-native-label` | Les sélecteurs natifs, qui envoient les commandes | `setup` : difficulté (25), château (37), carte (24) et nombre de joueurs passent par la copie visible | Règle retirée ; copie sans commande |
+
+Pour ces trois règles, le contrôle vérifie aussi que l’élément caché est unique, ne prend pas le focus, n’est pas annoncé et disparaît quand l’écran se ferme. Chaque étiquette de préparation contient en plus une liste MUI cachée et inutilisée, créée avec le sélecteur natif.
+
+Cinq règles ne cachent rien dans les écrans ouverts :
+
+| Règle | Constat | Contrôle | Contre-épreuve |
+| --- | --- | --- | --- |
+| Croix de la feuille d’armée en paysage | La règle est annulée par `.ui-icon-button`. La croix et « Retour » sont visibles et ferment la feuille | `sheets` | Croix réellement cachée |
+| `.ui-header-return` | Aucun « Retour » d’en-tête n’a de double dans la barre | `sheets`, `exits` | Classe posée sur le bouton « Retour » |
+| `[data-ui-close-only]` | La feuille des recrues n’a que sa croix, même après la feuille d’armée | `sheets` | Pied générique rétabli |
+| `.creature-facts>h3` | Aucun titre de niveau 3, avec ou sans expérience, dans chaque onglet | `creature` | Titre ajouté |
+| Ressources et calendrier de `.ui-purchase-header` en portrait | La copie n’existe qu’en paysage. Elle est retirée en portrait et en format carré | `purchase` | Copie créée en portrait |
+
+Les onze contre-épreuves échouent, dans Chromium et dans les deux langues. Elles ont été faites dans une copie jetable du dépôt.
+
+### Défauts constatés, non corrigés
+
+- **Achat en portrait sans le trésor.** Tour d’émeraude et marchand de bannières (`progression-tower`, `progression-family`, `progression-banners`) : la barre du haut est cachée en portrait et la copie n’existe qu’en paysage. Le joueur voit le prix, pas son or. La règle candidate n’en est pas la cause.
+- **Deux sorties dans la feuille d’armée.** La croix et « Retour » sont affichés ensemble dans les deux orientations, contrairement à la consigne d’une seule sortie. La liste des villes fait de même en portrait.
+- **Libellés anglais en français.** Les boutons du générateur de carte s’annoncent « Decrease… » et « Increase… », et l’équipement du héros « Worn artefacts ».
+
+Limites : le moteur réel n’est pas joué. Le contrôle `exits` ouvre l’état initial des écrans, sans leurs gestes. Les feuilles des villes, d’inspection du combat et de choix d’un partenaire d’échange ne sont pas ouvertes par ce parcours.
 
 ## Règles restantes
 
-« Gardée » : la raison tient. « Candidate au retrait » : l’élément existe sur des écrans de la matrice et la règle ne l’y cache jamais. « À reprendre » : la règle cache un contrôle ou dépend d’un fichier figé.
+« Gardée » : la raison tient. « Exception bornée » : la règle cache un contrôle ou dépend d’un fichier figé, et le contrôle cité de `bounded-concealment-e2e.mjs` en fixe la portée.
 
 « Jamais atteinte » signifie seulement que la matrice n’ouvre pas ce cas. Les feuilles d’armée et de construction, par exemple, n’y sont pas ouvertes avec cet état.
 
@@ -93,7 +127,7 @@ La feuille `purchase-context.css` est figée : sa règle reste candidate. Les qu
 | `mobile-refinement.css` | `(orientation:landscape) › #mobile-app .dialog-presentation[data-choices="0"] .dialog-choices` | 10 écrans, dont message, reward | Zone de choix vide | Gardée |
 | `mobile-refinement.css` | `(orientation:landscape) › #mobile-app .lobby-scroll>.lobby-intro` | Jamais atteinte dans la matrice | Introduction déjà reprise par l’en-tête d’écran | Gardée |
 | `mobile-refinement.css` | `(orientation:landscape) › #mobile-app[data-mode=menu] .mobile-menu>p` | 16 écrans, dont home, hosted-create-loading | Texte d’accueil, retiré quand la hauteur manque | Gardée |
-| `mobile-refinement.css` | `(orientation:landscape) › #mobile-app[data-sheet=army] .sheet-head [data-ui=close-sheet]` | Jamais atteinte dans la matrice | Croix en double de celle du rail. Le pied de la feuille appartient à la bibliothèque d’écrans figée | À reprendre |
+| `mobile-refinement.css` | `(orientation:landscape) › #mobile-app[data-sheet=army] .sheet-head [data-ui=close-sheet]` | Jamais atteinte dans la matrice | Règle annulée par `.ui-icon-button` : la croix reste visible | Exception bornée : `sheets` |
 | `mobile-refinement.css` | `(orientation:landscape) and (max-width:700px) › #mobile-app .lobby-setting[data-control=map] .lobby-choice-card small` | 2 écrans : setup, load | Précision secondaire de la carte choisie | Gardée |
 | `mobile-review.css` | `(orientation:landscape) › #mobile-app[data-mode=town] #mobile-overview` | 5 écrans, dont builder, weekly-roster-town | Vue d’ensemble en double de la ville affichée | Gardée |
 | `mobile-review.css` | `html.goonk-mobile #mobile-app[data-dialog-presentation]>.mobile-nav` | 17 écrans, dont commander, commander-tree | Le message porte ses propres actions | Gardée |
@@ -122,13 +156,13 @@ La feuille `purchase-context.css` est figée : sa règle reste candidate. Les qu
 | `ui/action-tile.css` | `.ui-action-tile-caption` | Jamais atteinte dans la matrice | Cale d’alignement vide, hors du panneau d’armée | Gardée |
 | `ui/battle-layout.css` | `#mobile-app[data-mode=battle]>.mobile-top>.mobile-brand` | Jamais atteinte dans la matrice | Le nom du jeu cède la place aux commandes du combat | Gardée |
 | `ui/battle-layout.css` | `#mobile-app[data-mode=battle] .battle-unit-inspect>span` | 7 écrans, dont battle, storage-blocked | Texte du bouton d’inspection, déjà donné par son libellé accessible | Gardée |
-| `ui/components.css` | `.ui-header-return` | Jamais atteinte dans la matrice | Bouton « Retour » en double d’une action de la barre. Créé par la bibliothèque d’écrans figée | À reprendre |
+| `ui/components.css` | `.ui-header-return` | Jamais atteinte dans la matrice | Bouton « Retour » en double d’une action de la barre. Créé par la bibliothèque d’écrans figée | Exception bornée : `sheets`, `exits` |
 | `ui/components.css` | `(orientation:landscape) › #mobile-app .mobile-menu .lobby-intro.ui-screen-header>img` | 2 écrans : setup, load | Image d’ornement | Gardée |
 | `ui/components.css` | `[data-ui-creature-stats][data-compact=true] .ui-stat-full` | 8 écrans, dont commander, commander-tree | La forme courte du nom de la caractéristique est affichée à la place | Gardée |
 | `ui/construction-layout.css` | `#mobile-app[data-sheet=build] .building-dock-cost` | Jamais atteinte dans la matrice | Coût en double, montré selon la place disponible | Gardée |
 | `ui/construction-layout.css` | `(orientation:landscape) › #mobile-app[data-sheet=build] .building-price>small` | Jamais atteinte dans la matrice | Précision en double du prix | Gardée |
 | `ui/construction-layout.css` | `(orientation:portrait) › #mobile-app[data-sheet=build] .building-side-info[data-dock-cost=true] .building-price` | Jamais atteinte dans la matrice | Coût déjà affiché dans la barre d’actions | Gardée |
-| `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app[data-mode=creature] .ui-creature-overview .creature-facts>h3` | Jamais atteinte dans la matrice | Aucun titre h3 n’est créé dans ce bloc. Feuille liée à une preuve native, non modifiée | À reprendre |
+| `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app[data-mode=creature] .ui-creature-overview .creature-facts>h3` | Jamais atteinte dans la matrice | Aucun titre h3 n’est créé dans ce bloc. Feuille liée à une preuve native, non modifiée | Exception bornée : `creature` |
 | `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app[data-mode=creature]>.mobile-nav` | 2 écrans : creature, creature-upgrades | Barre vide en paysage | Gardée |
 | `ui/creature-overview.css` | `#mobile-app .ui-stat-short` | 4 écrans, dont creature, creature-upgrades | Forme courte, montrée seulement en paysage | Gardée |
 | `ui/creature-overview.css` | `(orientation:landscape) › #mobile-app .ui-creature-overview .ui-stat-full` | 4 écrans, dont creature, creature-upgrades | La forme courte est affichée à la place | Gardée |
@@ -138,11 +172,11 @@ La feuille `purchase-context.css` est figée : sa règle reste candidate. Les qu
 | `ui/hero-layout.css` | `(orientation:portrait) and (max-width:380px) › #mobile-viewport #mobile-app .hero-primary .hero-stat-label-full` | 21 écrans, dont hero-army, hero-worn | Petits téléphones : la forme courte est affichée à la place | Gardée |
 | `ui/material-components.css` | `.ui-native-slider input[type=range]` | 2 écrans : recruit, recruit-single | Curseur natif sous le curseur MUI, inscrit sur la liste d’exceptions | Gardée |
 | `ui/material-components.css` | `(orientation:landscape) › #mobile-app .mobile-spellbook .spell-workspace>.spell-schools` | Jamais atteinte dans la matrice | Un sélecteur d’école remplace la rangée d’onglets | Gardée |
-| `ui/phone-composition.css` | `#mobile-app [data-ui-rail-exit]` | 55 écrans, dont setup, load | Sortie remplacée par la croix du rail, dans le même panneau. `tabIndex` vaut −1 | À reprendre |
-| `ui/phone-composition.css` | `#mobile-app .ui-hero-navigation>:is([data-hero-tab],[data-hero-classic],[data-hero-source-rebalance])` | 21 écrans, dont hero-army, hero-worn | Onglets sources recopiés dans le sélecteur du héros. Ils portent les commandes | À reprendre |
+| `ui/phone-composition.css` | `#mobile-app [data-ui-rail-exit]` | 55 écrans, dont setup, load | Sortie remplacée par la croix du rail, dans le même panneau. `tabIndex` vaut −1 | Exception bornée : `rail`, `exits` |
+| `ui/phone-composition.css` | `#mobile-app .ui-hero-navigation>:is([data-hero-tab],[data-hero-classic],[data-hero-source-rebalance])` | 21 écrans, dont hero-army, hero-worn | Onglets sources recopiés dans le sélecteur du héros. Ils portent les commandes | Exception bornée : `hero` |
 | `ui/phone-composition.css` | `#mobile-app .ui-modal-rail-chrome` | Élément présent sur 60 écrans, jamais caché | Bandeau montré seulement quand un rail en a besoin | Gardée |
 | `ui/purchase-context.css` | `(orientation:landscape) › #mobile-app[data-ui-purchase=true]>.mobile-top>:is(.mobile-title,.mobile-brand,.hero-mobile-switch,.mobile-calendar,.ui-kingdom-trigger)` | 98 écrans, dont campaign, login | Le contexte d’achat recopie ces informations dans le rail. Feuille figée | Gardée |
-| `ui/purchase-context.css` | `(orientation:portrait) › #mobile-app[data-has-resources=true] .ui-purchase-header:is(.ui-purchase-header)>.ui-purchase-resources,#mobile-app[data-has-resources=true] .ui-purchase-header:is(.ui-purchase-header)>.ui-header-calendar` | Élément présent sur 3 écrans, jamais caché | Le royaume est déjà affiché dans la barre du haut. Feuille figée | Candidate au retrait |
+| `ui/purchase-context.css` | `(orientation:portrait) › #mobile-app[data-has-resources=true] .ui-purchase-header:is(.ui-purchase-header)>.ui-purchase-resources,#mobile-app[data-has-resources=true] .ui-purchase-header:is(.ui-purchase-header)>.ui-header-calendar` | Élément présent sur 3 écrans, jamais caché | La copie n’est créée qu’en paysage. Feuille figée | Exception bornée : `purchase` |
 | `ui/reference-layout.css` | `(orientation:portrait) › #mobile-app>.mobile-top:has(>.mobile-resources:not([hidden]))>.mobile-brand` | Jamais atteinte dans la matrice | Les ressources prennent la place du nom du jeu | Gardée |
 | `ui/reference-layout.css` | `#mobile-app:has(.creature-presentation:not([hidden]))>.battle-panel` | Jamais atteinte dans la matrice | La fiche de la créature remplace le panneau de combat | Gardée |
 | `ui/reference-layout.css` | `#mobile-app[data-battle-result]>.mobile-top.mobile-top, #mobile-app[data-dialog-presentation]>.mobile-top.mobile-top, #mobile-app[data-mode=hero-exchange][data-exchange-view=mobile]>.mobile-top.mobile-top` | 25 écrans, dont commander, commander-tree | Le message, le résultat ou l’échange occupe tout l’écran | Gardée |
@@ -152,13 +186,13 @@ La feuille `purchase-context.css` est figée : sa règle reste candidate. Les qu
 | `ui/reference-layout.css` | `(orientation:landscape) and (max-height:420px) › #mobile-app .hero-equipment-page[data-inventory=army]>.hero-artifact-detail` | Jamais atteinte dans la matrice | Aucun objet à décrire dans l’onglet de l’armée | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app[data-mode=creature]>.mobile-nav` | 2 écrans : creature, creature-upgrades | Barre vide : la fiche porte ses actions | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app .hero-equipment-page[data-inventory=army]:not([data-army-selected=true])>.hero-artifact-detail` | Jamais atteinte dans la matrice | Aucune troupe choisie, donc rien à décrire | Gardée |
-| `ui/screen-layouts.css` | `#mobile-app .lobby-native-label` | 2 écrans : setup, load | Sélecteurs natifs recopiés par les cartes de choix | À reprendre |
+| `ui/screen-layouts.css` | `#mobile-app .lobby-native-label` | 2 écrans : setup, load | Sélecteurs natifs recopiés par les cartes de choix | Exception bornée : `setup` |
 | `ui/screen-layouts.css` | `#mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=battle],[data-mode=hero-exchange],[data-mode=mage-guild])>.mobile-top>.mobile-resources` | 52 écrans, dont home, connecting | Pas de royaume, ou aucune dépense possible, sur ces écrans | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app:is([data-mode=menu],[data-mode=lobby],[data-mode=load],[data-mode=campaign],[data-mode=campaign-scenario],[data-mode=online-login],[data-mode=online-lobby],[data-mode=connecting],[data-mode=hero-exchange])>.mobile-top>.mobile-calendar` | 20 écrans, dont campaign, login | Pas de calendrier utile sur ces écrans | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app[data-mode=hero]:not([data-hero-view=classic]) :is(#mobile-scene,.mobile-nav)` | 21 écrans, dont hero-army, hero-worn | La fiche du héros occupe tout l’écran | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app[data-mode=connecting] :is(.mobile-top,.mobile-nav,#mobile-scene)` | 1 écran : connecting | Aucune partie ouverte pendant la connexion | Gardée |
 | `ui/screen-layouts.css` | `#mobile-app[data-mode=spellbook] :is(#mobile-scene,.mobile-nav)` | 6 écrans, dont spellbook-combat, spellbook-adventure | Le grimoire occupe tout l’écran | Gardée |
 | `ui/screen-layouts.css` | `(orientation:landscape) › #mobile-app:is([data-mode=hero],[data-mode=creature],[data-mode=recruit],[data-mode=spellbook],[data-mode=mage-guild],[data-mobile-tavern])>.mobile-top>:not(#game-menu-toggle):not(.mobile-brand)` | 39 écrans, dont hero-army, hero-worn | Même règle que `mobile-upgrade.css`, dans la couche des écrans | Gardée |
-| `ui/screen-layouts.css` | `#mobile-app .MuiDialog-paper:has([data-ui-close-only])>.ui-action-dock` | Jamais atteinte dans la matrice | Pied de feuille limité à la fermeture, en double de la croix. Bibliothèque d’écrans figée | À reprendre |
+| `ui/screen-layouts.css` | `#mobile-app .MuiDialog-paper:has([data-ui-close-only])>.ui-action-dock` | Jamais atteinte dans la matrice | Pied de feuille limité à la fermeture, en double de la croix. Bibliothèque d’écrans figée | Exception bornée : `sheets` |
 | `ui/surfaces.css` | `:is(.session-recovery,.campaign-media-viewer)[data-ui-app]:not([open])` | Jamais atteinte dans la matrice | État fermé standard d’une fenêtre `dialog` | Gardée |
 | `ui/surfaces.css` | `.session-recovery[data-ui-app] footer:not(:has(button:not([hidden])))` | Jamais atteinte dans la matrice | Pied sans bouton disponible | Gardée |

@@ -253,6 +253,10 @@ jobs:
         if: matrix.suite == 'quality'
         timeout-minutes: 8
         run: bash tests/quality/qualified.sh journey-header-titles bash tests/quality/quality-journeys.sh header-titles
+      - name: Verify the controls replaced by a visible copy
+        if: matrix.suite == 'quality'
+        timeout-minutes: 8
+        run: bash tests/quality/qualified.sh journey-bounded-concealment bash tests/quality/quality-journeys.sh bounded-concealment
       - name: Compare the hosted saved games library
         if: matrix.suite == 'hosted' && env.GOONK_VISUAL_SKIP != '1'
         timeout-minutes: 25
