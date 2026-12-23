@@ -124,3 +124,62 @@ it('tracks loading state across startup, lobby reset, ready scenes and locales',
   loadingState.update({mode: 'map', sessionState: 6});
   expect(status()).toBeNull();
 });
+
+function launchedLoading(menuWindow = 7) {
+  localeSession.language = 'en';
+  const rootElement = document.createElement('main');
+  document.body.append(rootElement);
+  const loadingState = createLoadingState(rootElement);
+  loadingState.update({mode: 'menu', sessionState: 0, windowToken: menuWindow});
+  loadingState.update({mode: 'lobby', sessionState: 3, windowToken: 8});
+  return {
+    loading: () => rootElement.querySelector('[role=status]') !== null,
+    show: (state, starting = true) => loadingState.update(state, {starting}),
+  };
+}
+
+it('keeps loading through every state of a normal launch', () => {
+  const {loading, show} = launchedLoading();
+  const loader = {mode: 'menu', windowToken: 9};
+  for (const sessionState of [3, 3, 5, 6]) {
+    expect(show({...loader, sessionState})).toBe(false);
+    expect(loading()).toBe(true);
+  }
+  expect(show({mode: 'menu', sessionState: 6, windowToken: 7}), 'a gap before the map').toBe(false);
+  expect(loading()).toBe(true);
+  expect(show({mode: 'menu', sessionState: 3}), 'an engine without window tokens').toBe(false);
+  expect(loading()).toBe(true);
+  expect(show({mode: 'map', sessionState: 6}, false)).toBe(false);
+  expect(loading()).toBe(false);
+});
+
+it.each([
+  ['a closed session', {sessionState: 0, windowToken: 7}],
+  ['a cancelled connection', {sessionState: 2, windowToken: 7}],
+  ['a disconnection', {sessionState: 7, windowToken: 7}],
+  ['the known menu window', {sessionState: 3, windowToken: 7}],
+  ['a menu window created again', {sessionState: 3, windowToken: 12}],
+])('ends the loading once when the engine returns to %s', (reason, menu) => {
+  const {loading, show} = launchedLoading();
+  show({mode: 'menu', sessionState: 3, windowToken: 9});
+  expect(loading()).toBe(true);
+
+  expect(show({mode: 'menu', ...menu})).toBe(true);
+  expect(loading()).toBe(false);
+  expect(show({mode: 'menu', ...menu}, false)).toBe(false);
+  expect(loading()).toBe(false);
+});
+
+it('recognises the menu even when the loading window was never reported', () => {
+  const {loading, show} = launchedLoading();
+  expect(show({mode: 'menu', sessionState: 3, windowToken: 7})).toBe(true);
+  expect(loading()).toBe(false);
+});
+
+it('leaves an engine dialog in charge of its own message', () => {
+  const {show} = launchedLoading();
+  show({mode: 'menu', sessionState: 5, windowToken: 9});
+  expect(show({mode: 'dialog', sessionState: 7, dialogPresentation: {}}, false)).toBe(false);
+  expect(show({mode: 'menu', sessionState: 7, windowToken: 7}, false)).toBe(false);
+  expect(show({mode: 'menu', dialogKind: 'high-score', sessionState: 7}, false)).toBe(false);
+});

@@ -119,33 +119,34 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
   },
 )
 
+const launchLobby = {
+  mode: 'lobby',
+  lobbyReady: true,
+  lobbyHumanCount: 1,
+  selectedMap: 'Arrogance',
+  difficulty: 1,
+  selectedFaction: 0,
+  factions: [{ id: 0, key: 'core:castle', name: 'Castle' }],
+  maps: [
+    {
+      index: 0,
+      name: 'Arrogance',
+      width: 72,
+      height: 72,
+      players: 2,
+      castleChoice: true,
+    },
+  ],
+  players: [],
+}
+
 it('draws the loading artwork as soon as the launch button is pressed', async () => {
-  const lobby = {
-    mode: 'lobby',
-    lobbyReady: true,
-    lobbyHumanCount: 1,
-    selectedMap: 'Arrogance',
-    difficulty: 1,
-    selectedFaction: 0,
-    factions: [{ id: 0, key: 'core:castle', name: 'Castle' }],
-    maps: [
-      {
-        index: 0,
-        name: 'Arrogance',
-        width: 72,
-        height: 72,
-        players: 2,
-        castleChoice: true,
-      },
-    ],
-    players: [],
-  }
   sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
   const scene = screen.getByLabelText('Touch game scene')
   const { drawImage } = scene.getContext('2d')
   setElementSize(scene, 390, 844)
   sendState({ mode: 'menu', sessionState: 0 }, environment)
-  sendState({ ...lobby, sessionState: 3, windowToken: 2 }, environment)
+  sendState({ ...launchLobby, sessionState: 3, windowToken: 2 }, environment)
   expect(scene.isConnected).toBe(false)
 
   vi.stubGlobal('goonkNativeWindowToken', 3)
@@ -160,4 +161,59 @@ it('draws the loading artwork as soon as the launch button is pressed', async ()
     delete window.goonkNativeWindowToken
     sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
   }
+})
+
+it.each([
+  ['en', /could not start.*back at the menu/u],
+  ['fr', /n’a pas pu démarrer.*retour au menu/u],
+])(
+  'gives the menu back with a message when a launch fails in %s',
+  async (language, message) => {
+    localeSession.language = language
+    const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
+    sendState(menu, environment)
+    sendState({ ...launchLobby, sessionState: 3, windowToken: 2 }, environment)
+    await user.click(screen.getByRole('button', { name: 'Start adventure' }))
+    sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
+    expect(screen.getByRole('progressbar').isConnected).toBe(true)
+    expect(screen.queryByText(message)).toBeNull()
+
+    sendState({ ...menu, sessionState: 3 }, environment)
+    expect(screen.queryByRole('progressbar')).toBeNull()
+    expect(screen.getByText(message).isConnected).toBe(true)
+    expect(window.goonkMobileState.mode).toBe('menu')
+
+    sendState({ ...launchLobby, sessionState: 3, windowToken: 4 }, environment)
+    expect(
+      screen.getByRole('button', { name: 'Start adventure' }).disabled,
+    ).toBe(false)
+    localeSession.language = 'en'
+  },
+)
+
+it('frees the map generator when a random map fails to launch', async () => {
+  const menu = { mode: 'menu', sessionState: 0, windowToken: 1 }
+  const lobby = { ...launchLobby, sessionState: 3, windowToken: 2 }
+  const generate = () =>
+    screen.getByRole('button', { name: 'Generate and start' })
+  sendState(menu, environment)
+  sendState(lobby, environment)
+  await user.click(screen.getByText('Random map generator'))
+  await user.click(generate())
+  sendState(
+    {
+      ...lobby,
+      customMap: true,
+      customMapOptions: { players: 2, humans: 1, size: 144, levels: 1 },
+    },
+    environment,
+  )
+  expect(environment.runtime._vcmiMobileCommand.mock.lastCall[0]).toBe(22)
+  sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
+  expect(screen.getByRole('progressbar').isConnected).toBe(true)
+
+  sendState({ ...menu, sessionState: 7 }, environment)
+  expect(screen.queryByRole('progressbar')).toBeNull()
+  sendState(lobby, environment)
+  expect(generate().disabled).toBe(false)
 })

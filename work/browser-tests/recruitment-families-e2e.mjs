@@ -101,6 +101,40 @@ async function checkLayout(journey, size) {
   assert(await journey.action(/^Recruit \d+$/).isEnabled())
 }
 
+async function checkKingdomBar({ page, bridge, sheet }) {
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 320, height: 650 },
+    wide,
+  ]) {
+    const landscape = size.width > size.height
+    const label = JSON.stringify(size)
+    await page.setViewportSize(size)
+    const resources = landscape
+      ? sheet.getByRole('list', { name: 'Available resources' })
+      : page.getByRole('list', { name: 'Kingdom resources' })
+    const menu = landscape
+      ? sheet.getByRole('button', { name: 'Menu', exact: true })
+      : page.getByRole('button', { name: 'Game menu' })
+    await steadyBox(bridge, menu)
+    await steadyBox(bridge, resources)
+    const cells = await resources.getByRole('listitem').all()
+    assert.equal(cells.length, 8, 'The bar includes the modded resource')
+    const corner = await menu.boundingBox()
+    const row = { ...corner, x: right(corner), width: size.width }
+    row.width -= row.x
+    for (const cell of cells)
+      assertInside(await cell.boundingBox(), row, 'A resource fits ' + label)
+    assert.equal(await page.getByText('Town creatures').count(), 0)
+    if (landscape) continue
+    const calendar = page.getByRole('button', { name: /Recruits in 7 days/ })
+    const date = await calendar.boundingBox()
+    assertInside(date, row, 'The calendar fits ' + label)
+    const last = await cells.at(-1).boundingBox()
+    assert(right(last) <= date.x + 1, 'The calendar covers no resource')
+  }
+}
+
 async function checkUnlock({ bridge, page, ...journey }) {
   const { detail, list, form, action } = journey
   const [, open, locked] = families[4].variants
@@ -264,6 +298,7 @@ await forEachBrowser(async ({ name, browser }) => {
   await checkPreviews(journey)
   await bridge.replace(hallState)
   for (const size of sizes) await checkLayout(journey, size)
+  await checkKingdomBar(journey)
   await checkUnlock(journey)
   await checkMods(journey)
   await recruitOnce(journey)

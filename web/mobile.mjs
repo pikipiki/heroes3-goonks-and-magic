@@ -287,7 +287,11 @@ function mount(){
  function update(next,refresh=false){
   wogOptions.observe(next);
   const lobbyHeld=!refresh&&lobbyOptions.observe(next);
-  loadingState.update(next,{starting:feedback.starting||lobbyOptions.starting});
+  if(loadingState.update(next,{starting:feedback.starting||lobbyOptions.starting})){
+   feedback.clear();
+   lobbyOptions.abandon();
+   notify(getLanguage()==='fr'?'La partie n’a pas pu démarrer. Te voilà de retour au menu. Vérifie ta connexion, puis réessaie.':'The game could not start. You are back at the menu. Check your connection, then try again.',10000);
+  }
   if(root.dataset.uiLoading==='true')syncScene();
   if(lobbyHeld)return;
   if(feedback.starting&&next.mode==='menu')return;feedback.observe(next);launch.observe(next);

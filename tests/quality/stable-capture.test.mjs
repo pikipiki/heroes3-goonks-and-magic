@@ -43,15 +43,17 @@ it('captures again when a control is hovered or changes during the capture', asy
   expect(warning).toHaveBeenCalledTimes(2)
 })
 
-it('accepts a control that stays hovered during every capture', async () => {
+it('refuses a control that stays hovered during every capture', async () => {
   const page = hoverPage(['hovered-1', 'hovered-1', 'hovered-1', 'hovered-1'])
-  await expect(captureWithoutHover(page, {}, 2)).resolves.toBe('image-2')
+  await expect(captureWithoutHover(page, {}, 2)).rejects.toThrow(
+    'A control stayed hovered during 2 captures.',
+  )
 })
 
 it('refuses a screen whose hovered control never settles', async () => {
   const page = hoverPage(['clear-1', 'hovered-1', 'hovered-1', 'clear-2'])
   await expect(captureWithoutHover(page, {}, 2)).rejects.toThrow(
-    'The hovered control changed during 2 captures.',
+    'A control stayed hovered during 2 captures.',
   )
 })
 

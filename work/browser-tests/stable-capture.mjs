@@ -41,10 +41,8 @@ export async function captureWithoutHover(page, options, attempts = 4) {
     const before = await hoverState()
     const image = await page.screenshot(options)
     const after = await hoverState()
-    const steady = after === before
-    if (steady && (after.includes('clear') || attempt === attempts))
-      return image
+    if (after === before && after.includes('clear')) return image
     console.warn(`Hovered control in capture ${attempt}: ${before}, ${after}.`)
   }
-  throw new Error(`The hovered control changed during ${attempts} captures.`)
+  throw new Error(`A control stayed hovered during ${attempts} captures.`)
 }
