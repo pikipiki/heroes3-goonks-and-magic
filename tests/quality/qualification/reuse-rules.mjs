@@ -71,8 +71,11 @@ export function runRefusals({ run, jobs, pin, repository }) {
 }
 
 export function findArtifact(artifacts, name, pin) {
-  const found = artifacts.filter((artifact) => artifact.name === name)
-  if (found.length !== 1)
+  const found = artifacts
+    .filter((artifact) => artifact.name === name)
+    .sort((first, second) => (first.created_at < second.created_at ? 1 : -1))
+  const attempts = new Set(found.map((artifact) => artifact.created_at))
+  if (!found.length || attempts.size !== found.length)
     throw new Error(`${found.length} artifacts are named ${name}`)
   const [{ id: number, expired, digest, workflow_run: origin }] = found
   if (expired) throw new Error(`${name} has expired`)

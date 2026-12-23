@@ -6,6 +6,7 @@ import { battleBudget, frameStatistics } from './battle-performance-budget.mjs'
 import {
   chooseAction,
   openNativeJourney,
+  separateRouteAndMove,
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
@@ -59,6 +60,7 @@ const wait = (predicate, argument, timeout = 120000) =>
 
 async function openBattle() {
   await startScenario(journey, scenario)
+  await separateRouteAndMove(journey)
   await tapBesideHero(journey, { right: 4, down: 0 })
   await engine.until(({ hasPath }) => hasPath, 'The engine plans the path')
   const session = await page.context().newCDPSession(page)

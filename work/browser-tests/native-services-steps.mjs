@@ -5,6 +5,7 @@ import {
   openLobby,
   openNativeJourney,
   selectScenario,
+  separateRouteAndMove,
   tapBesideHero,
 } from './native-journey.mjs'
 import { buildServicesMap } from './native-services-map.mjs'
@@ -37,6 +38,7 @@ export async function playServices(
     await journey.page.getByRole('button', { name: 'Options WoG' }).tap()
     await enableOption(journey, option)
     await beginAdventure(journey)
+    await separateRouteAndMove(journey)
     await play(journey)
     assert.deepEqual(journey.errors, [], 'No error in the game')
   } catch (error) {

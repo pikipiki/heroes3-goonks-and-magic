@@ -525,3 +525,16 @@ Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introdu
 - **Qualification :** [51356644388](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51356644388) verte sur `3d3230c8` au second essai. Au premier, tout passait sauf `hero-growth` : le menu de la fiche du héros n’a pas montré « Henchman » en 30 s. Seul ce groupe a été rejoué. Trente-six essais simultanés passent sur le serveur de test ; cause non établie, recherche en cours.
 - **Delta publié :** preuves et tests seulement, aucun changement du jeu depuis `7ea581c3`.
 - **Prochaine action :** suivre la publication, puis rejouer G2, G3 et G4 sur cette révision.
+
+## Marche instable dans les parcours de services, 23 décembre
+
+- **Cause, dans le parcours :** avec le réglage d’origine, toucher la carte suffit et le jeu part aussitôt. Le parcours touchait ensuite « Move ». Sur un trajet d’un pas, le héros arrivait parfois avant, et le bouton était déjà grisé. Les traces montrent un ordre de marche automatique et une arrivée normale dans les dix échecs relevés.
+- **Correction :** `playServices` décoche « One-click movement » dans les réglages, comme un joueur. Le trajet reste affiché jusqu’à « Move ». Aucun délai, aucune relance, aucun changement du jeu.
+- **Preuves, moteur 0.4.323 en ligne :** dix-huit parcours simultanés donnaient dix échecs ; 54 essais sur 54 passent maintenant sous cette charge dans Chromium. WebKit passe trois fois, `hero-growth` et `town-purchases` une fois par navigateur.
+- **Reste :** six autres parcours touchent aussi « Move » après la carte : `builder`, `battle-performance`, `battle-target-picker`, `retreat`, `siege-victory` et `town-war-machine-residency`. Leur risque est déduit du code, sans échec observé dans ce lot.
+
+## Relais du 23 décembre, 16 h 20
+
+- **Publication :** [51364597005](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51364597005) arrêtée. Un essai rejoué laisse deux artefacts `qualified-results` et la reprise les refusait, donc tout recommençait. `findArtifact` retient maintenant le dernier essai et refuse encore deux artefacts de même date. Le site reste sur `7ea581c3`.
+- **Parcours de marche :** six autres parcours décochent « One-click movement » avant de toucher « Move », comme `map-services`. Épreuve sous charge en cours sur `quality/agent-marche-20261223`.
+- **Prochaine action :** lire la qualification, publier sans changer le jeu, puis rejouer G2, G3 et G4.

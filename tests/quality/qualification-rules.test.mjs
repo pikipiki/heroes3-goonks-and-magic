@@ -130,6 +130,16 @@ it('finds one authenticated artifact of the qualification', () => {
   expect(find(artifact)).toEqual({ id: 7, digest: fingerprint })
   expect(() => find()).toThrow('0 artifacts')
   expect(() => find(artifact, artifact)).toThrow('2 artifacts')
+  const attempt = (number, hour) => ({
+    ...artifact,
+    id: number,
+    created_at: `2026-12-23T${hour}:00:00Z`,
+  })
+  const [failed, rerun] = [attempt(8, 14), attempt(9, 15)]
+  expect(find(failed, rerun).id).toBe(9)
+  expect(find(rerun, failed).id).toBe(9)
+  expect(() => find(rerun, attempt(10, 15))).toThrow('2 artifacts')
+  expect(() => find(failed, { ...rerun, expired: true })).toThrow('has expired')
   expect(() => find({ ...artifact, expired: true })).toThrow('has expired')
   for (const origin of [
     undefined,

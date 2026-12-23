@@ -5,6 +5,7 @@ import {
   chooseAction,
   countDistinctFrames,
   openNativeJourney,
+  separateRouteAndMove,
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
@@ -80,6 +81,7 @@ const words = {
 async function openBattle(journey) {
   const { page, engine } = journey
   await startScenario(journey, scenario)
+  await separateRouteAndMove(journey)
   await tapBesideHero(journey, { right: 4, down: 0 })
   await engine.until(({ hasPath }) => hasPath, 'The engine plans the path')
   await chooseAction(journey, words.walk)
