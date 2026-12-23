@@ -426,3 +426,7 @@ Publication plus courte : la qualification joue maintenant le jeu assemblé et l
 - **Reste :** 56 manques, dont 41 preuves avec le vrai moteur. Le fort de la colline n’a aucun test appelé : ses deux modules comptent à 100 % grâce à une ancienne mesure reportée.
 - **Limite :** les tests ont été choisis d’après leur titre, et les cas douteux d’après leur code. Le contrôle ne juge pas la valeur d’une assertion.
 - **Prochaine action :** brancher dans la CI les parcours natifs déjà réécrits, puis écrire ceux qui manquent.
+
+Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la carte et de la sauvegarde sont remises en ordre en paysage, et les noms du moteur ne sont plus retraduits. Aucun style de masquage ajouté. Détail dans la fiche [DETTE-parcours-b](DETTE-parcours-b-2026-12-22.md).
+
+Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` le 23 décembre : les seuls changements du jeu de cette branche viennent de ce lot déjà relu.

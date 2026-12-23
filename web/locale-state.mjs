@@ -3,5 +3,5 @@
 // keep the microtask queue busy indefinitely when the language changes.
 const localeKey=Symbol.for('heroes-goonk.locale-session');
 export const localeSession=globalThis[localeKey]??={language:'en',initialized:false,redraw:()=>{}};
-if(!localeSession.initialized){localeSession.initialized=true;try{localeSession.language=localStorage.getItem('heroes-goonk.language')==='fr'?'fr':'en';}catch{}}
+if(!localeSession.initialized){localeSession.initialized=true;try{localeSession.language=localStorage.getItem('heroes-goonk.language')==='fr'?'fr':'en';}catch{}localeSession.engineLanguage=localeSession.language;}
 export const getLanguage=()=>localeSession.language;

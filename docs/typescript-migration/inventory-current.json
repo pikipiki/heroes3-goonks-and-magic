@@ -620,6 +620,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/engine-names.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/engine-startup.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -3520,6 +3525,11 @@
   },
   "work/browser-tests/lobby-choice-proof-scenarios.mjs": {
     "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/lobby-picker-layout-e2e.mjs": {
+    "evidence": "docs/typescript-migration/lots/DETTE-parcours-b-2026-12-22.md; classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

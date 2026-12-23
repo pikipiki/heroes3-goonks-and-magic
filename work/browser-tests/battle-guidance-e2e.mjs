@@ -111,10 +111,9 @@ async function checkGuidance(game, label) {
   await page
     .getByText(new RegExp(`(?:^|\\D)${cells.length} reachable hexes`))
     .waitFor()
-  if (!state.activeUnit.commander)
-    await page
-      .getByRole('heading', { name: new RegExp(`${actor.name}$`) })
-      .waitFor()
+  await page
+    .getByRole('heading', { name: new RegExp(`${actor.name}$`) })
+    .waitFor()
   const confirm = state.tacticsMode ? '✓ Place' : 'Move'
   assert(await action(page, confirm).isDisabled(), 'Nothing is chosen ' + label)
   await checkMarks(game, state, cells)

@@ -20,7 +20,7 @@
 #mobile-app .lobby-counter output{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7df9e}
 #mobile-app .lobby-counter output strong{font-size:var(--ui-type-icon);line-height:1.1}
 #mobile-app .lobby-counter output span{font-size:var(--ui-type-micro);color:#cdbc94}
-:is(#mobile-app,#game-menu) .lobby-picker{position:fixed;inset:8px;margin:auto;width:min(760px,calc(100% - 16px));max-width:none;height:min(760px,calc(100dvh - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:0;border:4px ridge #d5b773;background:#25190e url('./h3-theme/stone.png');color:#ffedbe;box-shadow:0 15px 60px #000a;font-family:Georgia,serif}
+:is(#mobile-app,#game-menu) .lobby-picker{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 16px));max-width:none;height:min(760px,calc(100dvh - 16px));max-height:calc(100dvh - 16px);box-sizing:border-box;padding:0;border:4px ridge #d5b773;background:#25190e url('./h3-theme/stone.png');color:#ffedbe;box-shadow:0 15px 60px #000a;font-family:Georgia,serif}
 :is(#mobile-app,#game-menu) .lobby-picker[open]{display:flex;flex-direction:column}
 :is(#mobile-app,#game-menu) .lobby-picker::backdrop{background:#080604cc}
 :is(#mobile-app,#game-menu) .lobby-picker header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px ridge #bf9c59;background:linear-gradient(#76291d,#41160f)}
@@ -40,7 +40,9 @@
 :is(#mobile-app,#game-menu) .lobby-map-meta{font-size:var(--ui-type-caption);color:#dec997}
 :is(#mobile-app,#game-menu) .lobby-picker footer{margin-top:auto;border-top:1px solid #b99a60;padding:8px 12px}
 :is(#mobile-app,#game-menu) .lobby-picker footer button{min-height:48px;width:100%;margin:0}
-@media(orientation:landscape) and (min-width:560px){:is(#mobile-app,#game-menu) .lobby-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#mobile-app,#game-menu) .lobby-picker-grid button img{height:90px}:is(#mobile-app,#game-menu) .lobby-picker[data-kind=map] .lobby-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#mobile-app,#game-menu) .lobby-choice-card .lobby-castle-art{width:96px;min-height:96px}}
+@media(orientation:landscape) and (min-width:560px){:is(#mobile-app,#game-menu) .lobby-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (min-width:800px){:is(#mobile-app,#game-menu) .lobby-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(orientation:landscape) and (min-width:560px){:is(#mobile-app,#game-menu) .lobby-picker-grid button img{height:90px}:is(#mobile-app,#game-menu) .lobby-picker[data-kind=map] .lobby-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#mobile-app,#game-menu) .lobby-choice-card .lobby-castle-art{width:96px;min-height:96px}}
 
 #mobile-app .lobby-setting[aria-busy=true] h3::after{content:"";width:12px;height:12px;border:2px solid #a38448;border-top-color:#ffe6ab;border-radius:50%;animation:lobby-wait .8s linear infinite}
 @keyframes lobby-wait{to{transform:rotate(360deg)}}
@@ -159,4 +161,29 @@
 :is(#mobile-app,#game-menu) .lobby-choice-name{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;text-overflow:clip;overflow:visible;max-height:none;-webkit-line-clamp:unset}
 :is(#mobile-app,#game-menu) .lobby-picker[data-kind=map] .lobby-picker-grid button{height:auto;align-items:center}
 
+}
+@layer screen-layouts {
+  .lobby-picker[data-kind='map'] .lobby-picker-grid button {
+    justify-content: flex-start;
+  }
+  @media (orientation: landscape) {
+    .lobby-picker.MuiDialog-paper > header {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .lobby-picker.MuiDialog-paper > .lobby-picker-content {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+    .lobby-picker.MuiDialog-paper > footer {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+  @media (orientation: landscape) and (max-width: 679px) {
+    .lobby-picker[data-kind='castle'] .lobby-picker-grid .lobby-choice-name {
+      padding-inline: 0;
+      font-size: var(--ui-type-body2);
+    }
+  }
 }
