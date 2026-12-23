@@ -101,6 +101,7 @@ it('validates names before calling the engine and accepts Enter', async () => {
   expect(new TextDecoder().decode(written)).toBe('Hero1234')
   expect(view.connect().disabled).toBe(true)
   await player.user.type(input, '{Enter}')
+  form.requestSubmit()
   expect(view.calls).toHaveLength(1)
 })
 

@@ -55,7 +55,7 @@ afterAll(() => {
 })
 
 const overview = () =>
-  screen.queryByLabelText(/^(?:Vue d’ensemble|Map overview)/u)
+  screen.queryByLabelText(/^(?:Vue d’ensemble|(?:Map|Town) overview)/u)
 
 it('labels the English aerial view and restores hero centering after its receipt', async () => {
   const command = env.runtime._vcmiMobileCommand
@@ -95,6 +95,17 @@ it('leaves overview keys alone until the map has a drawable region', async () =>
 
   sendState(sampleMapState, env)
   env.runFrame(2300)
+  pointer.mockClear()
+  overview().focus()
+  setElementSize(scene, 844, 342, 48, 0)
+  vi.advanceTimersByTime(450)
+  sendState({ ...sampleMapState, mode: 'town' }, env)
+  expect(root.dataset.mode).toBe('town')
+  expect(await pressOverviewKey('ArrowRight')).toBe(false)
+  expect(pointer).not.toHaveBeenCalled()
+  setElementSize(scene, 390, 620, 48, 0)
+  sendState(sampleMapState, env)
+  env.runFrame(2350)
   pointer.mockClear()
   sendState({ ...sampleMapState, mapOverview: undefined })
   expect(await pressOverviewKey('Tab')).toBe(false)

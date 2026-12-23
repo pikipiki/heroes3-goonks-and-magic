@@ -1,6 +1,9 @@
 import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
-import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import {
+  announceDialogClosed,
+  sendCompatibilityClick,
+} from './browser-signal-fixtures.mjs'
 import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 import {
@@ -187,7 +190,7 @@ it('covers French dismissal receipt and timeout, closing re-render, and ignored 
   whileClosing.heroExchange.heroes[1].army.slots[1] = pikemen(3)
   exchange.update(whileClosing)
   expect(player.close().disabled).toBe(true)
-  await player.leave()
+  sendCompatibilityClick(player.close())
   expect(command).toHaveBeenCalledTimes(3)
 })
 

@@ -146,10 +146,12 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   expect(locked.getAttribute('aria-expanded')).toBe('true')
 
   const list = () => within(view.body).getByRole('tabpanel')
+  const menuPanel = list().closest('.building-menu')
   list().scrollTop = 73
   await chooseOption(await materialField('Building category'), 'Economy')
   expect(view.body.textContent).toContain('No buildings in this category.')
   expect(list().scrollTop).toBe(0)
+  expect(list().closest('.building-menu')).toBe(menuPanel)
 
   await chooseOption(await materialField('Building category'), 'All')
   expect(view.body.textContent).not.toContain('No buildings in this category.')

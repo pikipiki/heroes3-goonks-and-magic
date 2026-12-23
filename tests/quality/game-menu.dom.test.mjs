@@ -2,6 +2,7 @@ import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
 import {
+  announceDialogClosed,
   announceDocumentReady,
   announceGameEvent,
 } from './browser-signal-fixtures.mjs'
@@ -55,6 +56,9 @@ it('closes the desktop menu on Escape and restores the opener', async () => {
   expect(document.activeElement).toBe(toggle)
   await menuPlayer.pressKey(toggle)
   expect(dialog.open).toBe(true)
+  const openControls = within(dialog).getAllByRole('button')
+  announceDialogClosed(dialog)
+  expect(within(dialog).getAllByRole('button')).toEqual(openControls)
   await menuPlayer.user.keyboard('{Escape}')
   expect(dialog.open).toBe(false)
   expect(document.activeElement).toBe(toggle)

@@ -261,4 +261,4 @@ Les soixante-douze tests DOM du lot C passent par des gestes de joueur et des re
 
 Les entrées des menus ouverts par `createPopupMenu` ont maintenant le rôle `menuitem`, dans l’échange entre héros comme dans la répartition des troupes. Un test vérifie ces rôles.
 
-La suite du lot C réécrit treize autres fichiers. Leurs aides rejoignent `mobile-user-fixtures.mjs` et `browser-signal-fixtures.mjs`. Seul `touch-interactions`, contrat technique, garde des exceptions `no-dom-test-bypass`. Les signaux qui restent sont comptés dans `browser-signal-baseline.json`.
+La suite du lot C réécrit treize autres fichiers. Leurs aides rejoignent `mobile-user-fixtures.mjs` et `browser-signal-fixtures.mjs`. Seul `touch-interactions`, contrat technique, garde des exceptions `no-dom-test-bypass`. Les signaux qui restent sont comptés dans `browser-signal-baseline.json`. La mesure de couverture a montré quatre gardes que les gestes ne passaient plus, et chacune a retrouvé son contrôle.

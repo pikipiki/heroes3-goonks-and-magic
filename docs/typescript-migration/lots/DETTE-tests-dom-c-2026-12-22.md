@@ -211,11 +211,14 @@ Il ne reste que `touch-interactions` (21), réservé aux contrats techniques.
 Assertions modifiées :
 
 - `mobile-battle-preview` : seul le premier doigt est capturé en combat. L’ancien test envoyait un second doigt sans `isPrimary`, ce qu’un navigateur ne fait pas.
-- `mobile-map-accessibility` : hors de la carte, l’aperçu a quitté la page. L’ancien test envoyait une touche à l’élément retiré.
+- `mobile-map-accessibility` : hors de la carte, l’aperçu a quitté la page. L’ancien test envoyait une touche à l’élément retiré. En ville, en paysage, l’aperçu reste affiché : une flèche n’y donne aucun ordre.
 - `mobile-native-dialog-and-recruit-quantity` : la saisie passe par le clavier. Vider le champ envoie la quantité 0, « 1.5 » n’envoie que 1 et « 6 » n’envoie rien au-delà du stock.
 - `runtime-pages` : la suppression échoue d’abord, puis réussit avec le même bouton. L’ancien test réactivait de force un bouton que la page laisse désactivé.
 - `online-lobby-match` : la recherche annonce « 1 map ». Le faux avis d’invitation, étranger à cet écran, n’est plus lu.
 - `ui-screen-composition` : les flèches, Début et Fin déplacent vraiment le focus entre les onglets. L’ancien test ne vérifiait rien.
+- `hero-exchange-edges` : un clic tardif arrive sur « Fermer » déjà verrouillé et n’envoie aucun ordre.
+- `online-login-submission` : le formulaire demande un second envoi pendant l’attente, sans second appel au moteur.
+- `game-menu` : la fin de fermeture arrive après la réouverture et ne vide pas le menu.
 - `lobby-choices` et `mobile-battle-and-gestures` : l’événement `change` vient d’un champ sans rapport, saisi au clavier. L’ancien visait une option non cochée ou un choix vide désactivé, inaccessibles au joueur.
 
 ### Preuves de la suite
