@@ -355,3 +355,5 @@ Changement visible : l’écran `campaigns` en français, suite `gameplay`. Proc
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : trois minuteries de moins, 34 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec trois défauts corrigés : « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
 
 Deux parcours natifs, `adibou-native` et `army-management-native`, cherchent les entrées du menu « Plus » de l’armée par leur nouveau rôle `menuitem`.
+
+Le test des noms de campagnes lit le dictionnaire depuis son propre dossier : il passe quel que soit le dossier de lancement.
