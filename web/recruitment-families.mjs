@@ -47,12 +47,11 @@ function purchaseAction(detail,canUnlock,french,activate){
   control.classList.add('primary');
   control.dataset[action]='';
   if(canUnlock){
-   control.textContent=french?'Comment débloquer':'How to unlock';
    const arrow=document.createElement('span');
    arrow.setAttribute('aria-hidden','true');
    arrow.textContent=' ›';
-   control.append(arrow);
-  }
+   control.prepend(french?'Comment débloquer':'How to unlock',arrow);
+  }else control.prepend('');
   dock.prepend(control);
   bindPress(control,()=>{if(control.isConnected)activate(canUnlock);});
   return control;
@@ -106,7 +105,7 @@ export function createRecruitmentHall({panel,command,prices,stats,openBuildings}
   detail.dataset.locked=String(!u.built);const input=detail.querySelector('input');input.max=maximum;if(document.activeElement!==input)input.value=amount;
   const buy=purchaseAction(detail,canViewBuildings,fr,activatePurchase);
   if(!canViewBuildings){
-   stableText(buy,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
+   stableText(buy.firstChild,pending?(fr?'Recrutement…':'Recruiting…'):!state.turn?(fr?'Disponible à ton tour':'Available on your turn'):!u.built?(fr?'Bâtiment requis':'Dwelling required'):!hasRoom?(fr?'Garnison pleine':'Garrison full'):!u.count?(fr?'Stock épuisé':'Sold out'):!maximum?(fr?'Ressources insuffisantes':'Not enough resources'):`${fr?'Recruter':'Recruit'} ${amount}`);buy.disabled=!!pending||!state.turn||!maximum||!amount||!hasRoom;buy.toggleAttribute('aria-busy',!!pending);
   }
   for(const sel of ['[data-hall-less]','[data-hall-more]','[data-hall-max]','input'])detail.querySelector(sel).disabled=!!pending||!maximum;
  };

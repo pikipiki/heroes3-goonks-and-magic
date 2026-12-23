@@ -77,9 +77,9 @@ it('manages hero army tab, incremental updates, swaps, splits, details and upgra
   expect(command).toHaveBeenCalledWith(41, 5, 0)
 
   await userEvent.click(splitToggle())
-  await press('+')
+  await press('Augmenter la quantité')
   expect(quantity().value).toBe('6')
-  await press('−')
+  await press('Diminuer la quantité')
   expect(quantity().value).toBe('5')
   await pasteQuantity('3')
 
@@ -273,7 +273,7 @@ it('splits the named hero’s army when an older native snapshot omits the hero 
   await chooseManagement()
   expect(onManage).toHaveBeenCalledExactlyOnceWith(12, 0)
   await userEvent.click(splitToggle())
-  await press('+')
+  await press('Augmenter la quantité')
   expect(quantity().value).toBe('6')
   await pasteQuantity('7')
   await userEvent.click(armySlots()[1])

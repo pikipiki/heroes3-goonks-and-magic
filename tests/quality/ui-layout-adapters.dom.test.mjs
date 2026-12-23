@@ -4,8 +4,7 @@ import { useCreatureOverview } from '../../web/ui/creature-overview.mjs'
 import { createNativeViewport } from '../../web/ui/native-viewport.mjs'
 import { createScrollAnchor } from '../../web/ui/scroll-anchor.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement, signalKey } from './browser-signal-fixtures.mjs'
-import { signalTouchMove } from './native-contract-signals.mjs'
+import { moveTouches, turnWheel } from './browser-signal-fixtures.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -141,6 +140,10 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
   scroller.append(root)
   document.body.append(scroller)
 
+  const settle = () => {
+    while (frames.length) frames.shift()()
+    return scroller.scrollTop
+  }
   const anchor = createScrollAnchor(root)
   anchor.restore()
   anchor.begin()
@@ -148,23 +151,20 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
   scroller.scrollTop = 0
   anchor.restore()
   expect(scroller.scrollTop).toBe(120)
-  while (frames.length) frames.shift()()
-  expect(scroller.scrollTop).toBe(120)
+  expect(settle()).toBe(120)
 
   const drift = (position) => {
     scroller.scrollTop = position
     anchor.restore()
     return scroller.scrollTop
   }
-  const settle = () => {
-    while (frames.length) frames.shift()()
-    return scroller.scrollTop
-  }
-  signalKey(radio, 'ArrowDown')
-  scroller.scrollTop = 0
-  signalKey(radio, 'Enter')
-  expect(drift(0)).toBe(120)
   const user = userEvent.setup()
+  root.addEventListener('submit', (event) => event.preventDefault())
+  radio.focus()
+  await user.keyboard('{ArrowDown}')
+  scroller.scrollTop = 0
+  await user.keyboard('{Enter}')
+  expect(drift(0)).toBe(120)
   const hand = (keys, coords) =>
     user.pointer({
       keys,
@@ -178,12 +178,12 @@ it('captures, restores and cancels scroll anchors on pointer, touch, wheel and k
     coords: { clientX: 12, clientY: 12 },
   })
   expect(drift(0)).toBe(120)
-  signalTouchMove(root, [{ clientX: 50, clientY: 50 }])
+  moveTouches(root, [{ clientX: 50, clientY: 50 }])
   expect(drift(40)).toBe(40)
   expect(settle()).toBe(40)
 
   anchor.begin()
-  signalElement(root, 'wheel')
+  turnWheel(root)
   expect(drift(60)).toBe(60)
 
   anchor.begin()

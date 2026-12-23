@@ -1,8 +1,11 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
-import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
+import {
+  chooseOption,
+  editUnrelatedField,
+  materialField,
+} from './mobile-user-fixtures.mjs'
 import { bookState, mountSpellbook, spells } from './spellbook-fixtures.mjs'
 
 const scroll = vi.hoisted(() => ({
@@ -64,7 +67,7 @@ it('sends navigation commands and closes the book', async () => {
   expect(book.command).toHaveBeenLastCalledWith(70, 1)
   await chooseOption(await materialField('Magic school'), 'Fire')
   expect(book.command).toHaveBeenLastCalledWith(51, 3)
-  signalChange(book.title())
+  await editUnrelatedField(user, book.panel)
   inject(book.panel, { 'data-school': '2' })
   expect(book.command).toHaveBeenLastCalledWith(51, 2)
   inject(book.panel, { 'data-page': '-1' })

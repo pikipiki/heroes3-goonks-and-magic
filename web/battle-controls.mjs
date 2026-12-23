@@ -8,7 +8,7 @@ export function protectBattleControls(root){
  const consume=e=>{e.preventDefault();e.stopImmediatePropagation();};
  const cancel=()=>{held=null;};
  root.addEventListener('pointerdown',event=>{
-  if(root.dataset.mode==='battle'&&event.isPrimary===false){cancel();consume(event);return;}
+  if(root.dataset.mode==='battle'&&event.isPrimary===false){cancel();consume(event);window.dispatchEvent(new Event('goonk-second-touch'));return;}
   const button=event.target.closest?.(selector);
   if(root.dataset.mode!=='battle'||!button||event.isPrimary===false||event.button>0){held=null;return;}
   held={button,disabledAtStart:button.disabled,id:event.pointerId,x:event.clientX,y:event.clientY,context:context(),geometry:touchGeometry(button),rect:button.getBoundingClientRect()};consume(event);

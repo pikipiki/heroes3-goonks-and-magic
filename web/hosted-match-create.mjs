@@ -94,6 +94,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
   submit.textContent = t('Create match and get code', 'Créer la partie et obtenir le code');
   players.previousElementSibling.textContent = t('Total players', 'Nombre total de joueurs');
   section.querySelector('[data-player-help]').textContent = t('Includes humans and computers.', 'Humains et ordinateurs compris.');
+  mapName.setAttribute('translate', 'no');
   mapName.textContent = t('Choose a map', 'Choisir une carte');
   section.querySelector('[data-create-map-label]').textContent = t('Browse maps ›', 'Parcourir les cartes ›');
   timer.previousElementSibling.textContent = t('Adventure turn timer', 'Chrono du tour sur la carte');
@@ -150,7 +151,7 @@ export function mountHostedMatchCreation(root, open, endpoint, fr, onCreated, on
       row.dataset.totalPlayers = item.players;
       row.dataset.nativeClick = '';
       row.setAttribute('aria-pressed', String(item === selected));
-      renderMarkup(row,'<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>');
+      renderMarkup(row,'<img src="./web/h3-theme/adventure-map.svg" alt=""><span class="lobby-choice-copy"><span class="lobby-choice-name" translate="no"></span><small class="lobby-map-meta"></small></span><span class="lobby-choice-check" aria-hidden="true"></span>');
       showScenarioPreview(row.querySelector('img'),item.id,{catalogueOnly:true});
       const data = metadata(item);
       const details = row.querySelector('.lobby-map-meta');

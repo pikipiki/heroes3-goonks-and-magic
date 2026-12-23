@@ -14,7 +14,6 @@
  }
 }
 @layer ui-composition {
- #mobile-app:is([data-sheet=recruit-all],[data-sheet=recruitment-summary]) .mobile-sheet>footer:not(.recruit-batch-actions){display:none}
  #mobile-app .mobile-sheet>.recruit-batch-actions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;padding:12px;border:0;background:var(--ui-surface-container);box-sizing:border-box;min-width:0}
  #mobile-app .recruit-batch-actions>button{flex:1 1 0;width:auto;min-width:0;min-height:48px}
  @container goonk-viewport (orientation:portrait){

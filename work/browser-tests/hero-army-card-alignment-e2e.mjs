@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {
+  containerBox,
   forEachBrowser,
   openEngineBridge,
   savedLanguage,
@@ -69,12 +70,6 @@ async function openArmy(page, size, label) {
   return page.getByRole('region', { name: label })
 }
 
-async function measureStats(card) {
-  const first = await card.getByRole('term').first().boundingBox()
-  const last = await card.getByRole('definition').last().boundingBox()
-  return { y: first.y, height: bottom(last) - first.y }
-}
-
 async function measureCards(region, names) {
   const cards = []
   for (const name of names) {
@@ -85,7 +80,7 @@ async function measureCards(region, names) {
       name,
       card: await card.boundingBox(),
       title: await card.getByText(name, { exact: true }).boundingBox(),
-      stats: await measureStats(card),
+      stats: await containerBox(card, /^\s*- term /, 2),
     })
   }
   return cards
@@ -93,11 +88,7 @@ async function measureCards(region, names) {
 
 function checkCards(cards) {
   for (const { name, card, title, stats } of cards) {
-    assert(stats.height <= 76, 'Stats fit their fixed block: ' + name)
-    assert(
-      Math.abs(stats.height - cards[0].stats.height) < 1,
-      'Every card gives its stats the same height: ' + name,
-    )
+    assert.equal(stats.height, 76, 'Stats fill their fixed block: ' + name)
     assert(
       bottom(title) <= stats.y + 1,
       'Full name stays above its stats: ' + name,

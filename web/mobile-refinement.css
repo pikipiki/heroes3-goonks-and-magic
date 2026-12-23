@@ -80,7 +80,6 @@
  /* Separate construction state from category filters. */
  #mobile-app .building-controls{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:12px;padding-bottom:10px;border-bottom:2px ridge #bd9b55;margin-bottom:10px}
  #mobile-app .building-tabs,#mobile-app .building-filters{display:flex;flex-wrap:wrap;gap:5px;padding:7px;border:2px ridge #ac8744;background:#21150de6;align-content:start}
- #mobile-app .building-control-label{flex-basis:100%;font-size:var(--ui-type-caption);text-transform:uppercase;letter-spacing:.08em;color:#c9ad71}
  #mobile-app .building-tabs>button{flex:1 1 65px;background:linear-gradient(#54261a,#29140d)}
  #mobile-app .building-filters>button{flex:1 1 68px;font-size:var(--ui-type-caption);min-height:44px}
  #mobile-app .building-controls [aria-pressed=true]{border:3px ridge #f1d58e;background:linear-gradient(#852b1d,#40170f)}
@@ -105,7 +104,7 @@
  #mobile-app .dialog-presentation:is([data-choices="3"],[data-choices="4"],[data-choices="5"],[data-choices="6"]) .dialog-choices{grid-auto-rows:104px;gap:8px;padding:8px}
  #mobile-app .dialog-presentation .dialog-choice canvas{width:56px;height:56px}
 }
-@container goonk-viewport (orientation:portrait){#mobile-app .building-control-label{display:block;width:100%;font-size:var(--ui-type-caption);color:#d9bc7b}#mobile-app .market-view-actions{display:flex;gap:8px}#mobile-app .market-view-actions button{flex:1}}
+@container goonk-viewport (orientation:portrait){#mobile-app .market-view-actions{display:flex;gap:8px}#mobile-app .market-view-actions button{flex:1}}
 
 @container goonk-viewport (orientation:portrait){#mobile-app[data-mode=town]>.mobile-nav>[data-ui=town-view]{grid-column:1/-1;min-height:44px}}
 #mobile-app .dialog-choice{padding:4px;gap:6px}

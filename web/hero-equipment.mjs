@@ -143,12 +143,13 @@ export function createHeroEquipment({root,command,onViewChange=()=>{},portrait=(
  function removeSplitEditor(){splitEditor?.remove();splitEditor=undefined;}
  function updateSplitEditor(selectedUnit){
   if(!splitActive||!mount.mounted){removeSplitEditor();return;}
+  const french=getLanguage()==='fr';
   if(!splitEditor){
    splitEditor=document.createElement('div');splitEditor.className='hero-army-split-amount';
    panel.querySelector('.hero-army-split-toggle').after(splitEditor);
-   renderMarkup(splitEditor,`<button type="button" data-hero-split-delta="-1">−</button>
-    <input type="number" id="hero-army-split-num" min="1" value="${splitAmount}">
-    <button type="button" data-hero-split-delta="1">+</button>`);
+   renderMarkup(splitEditor,`<button type="button" data-hero-split-delta="-1" aria-label="${french?'Diminuer la quantité':'Decrease quantity'}">−</button>
+    <input type="number" id="hero-army-split-num" aria-label="${french?'Quantité à scinder':'Split quantity'}" min="1" value="${splitAmount}">
+    <button type="button" data-hero-split-delta="1" aria-label="${french?'Augmenter la quantité':'Increase quantity'}">+</button>`);
   }
   const quantity=splitEditor.querySelector('input');
   quantity.max=String(selectedUnit.count-1);quantity.value=String(splitAmount);

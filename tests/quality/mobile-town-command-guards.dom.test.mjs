@@ -1,3 +1,4 @@
+import { within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
@@ -10,6 +11,7 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
+import { gameNavigation, playerControls } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 let env
@@ -83,12 +85,37 @@ it('returns from a building detail to the list before closing the construction s
   root.querySelector('[data-building-id="5"]').click()
   expect(root.querySelector('.building-detail')).not.toBeNull()
 
-  const back = root.querySelector('[data-ui="sheet-back"]')
-  back.click()
+  const panel = within(
+    within(document.body).getByRole('dialog', { name: 'Bâtiments' }),
+  )
+  panel.getByRole('button', { name: 'Retour' }).click()
   expect(root.dataset.sheet).toBe('build')
   expect(root.querySelector('.building-detail')).toBeNull()
   expect(root.querySelector('[data-building-id="5"]')).not.toBeNull()
-  back.click()
+  expect(panel.queryByRole('button', { name: 'Retour' })).toBeNull()
+  panel.getByRole('button', { name: 'Fermer' }).click()
+  expect(root.dataset.sheet).toBeUndefined()
+})
+
+it('gives the exchange sheet its single return after the construction sheet', async () => {
+  sendState(
+    {
+      mode: 'map',
+      turn: true,
+      heroName: 'Catherine',
+      heroes: [{ index: 0, name: 'Catherine' }],
+      exchangePartners: [
+        { id: 9, name: 'Orrin' },
+        { id: 10, name: 'Gem' },
+      ],
+    },
+    env,
+  )
+  await playerControls(root).choose(gameNavigation(root), 'Échanger')
+  expect(root.dataset.sheet).toBe('exchange-partner')
+  within(within(document.body).getByRole('dialog'))
+    .getByRole('button', { name: 'Retour' })
+    .click()
   expect(root.dataset.sheet).toBeUndefined()
 })
 

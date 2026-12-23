@@ -117,6 +117,13 @@ Le bouton s'active dès que le doigt se lève et l'écran s'ouvre. Le navigateur
 
 Non vérifié sur un iPhone réel.
 
+## Réunion avec `quality/agents-20261222`
+
+- Le compteur des scripts de page est lancé par `tests/quality/check-browser-signals.mjs`, avec les signaux du navigateur. Sa référence ajoute deux auxiliaires des autres lots : `shell-fixture.mjs` et `recruitment-hall-fixture.mjs`.
+- Le décor des parcours de construction n'a plus le pied « Retour », que le jeu ne monte plus.
+- Le transfert d'armée garde le message d'attente, le défilement avant l'appui et l'affichage du panneau en cas d'échec.
+- `engine-bridge-fixture.mjs` réunit les fonctions des deux versions.
+
 ## Tri des parcours orphelins en échec
 
 23 décembre 2026. 117 parcours rejoués sur le serveur, chemins et ports adaptés au besoin. Aucun fichier supprimé. Bilan : 81 périmés, 33 encore utiles, 3 qui signalent un défaut réel.

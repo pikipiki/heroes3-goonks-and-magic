@@ -140,9 +140,14 @@ async function selectSplitAndMove(panel, armies) {
   return totalCreatures(garrisonSlots) + totalCreatures(heroSlots)
 }
 
+async function tapAfterScroll(control) {
+  await control.scrollIntoViewIfNeeded()
+  await control.tap()
+}
+
 async function checkBulkTransfers(panel, armies, initialTotal) {
   const [garrison, hero] = armies
-  await hero.transfer.tap()
+  await tapAfterScroll(hero.transfer)
   await armiesBecome(
     armies,
     (garrisonNow, heroNow) =>
@@ -156,7 +161,7 @@ async function checkBulkTransfers(panel, armies, initialTotal) {
   await menu.waitFor()
   const bounds = await menu.boundingBox()
   assert(bounds?.height >= 48, 'The landscape actions menu has a 48 px target')
-  await garrison.transfer.tap()
+  await tapAfterScroll(garrison.transfer)
   await armiesBecome(
     armies,
     (garrisonNow, heroNow) =>
@@ -177,7 +182,10 @@ try {
   const armies = [describeArmy(regions.first()), describeArmy(regions.last())]
   const initialTotal = await selectSplitAndMove(panel, armies)
   console.log('Native split confirmed')
-  await checkBulkTransfers(panel, armies, initialTotal)
+  await checkBulkTransfers(panel, armies, initialTotal).catch(async (error) => {
+    console.error('Army panel at the failure:', await panel.innerText())
+    throw error
+  })
   assert.deepEqual(pageErrors, [])
   console.log(
     'PASS native split, bulk transfers in both directions, and retention of the last creature',

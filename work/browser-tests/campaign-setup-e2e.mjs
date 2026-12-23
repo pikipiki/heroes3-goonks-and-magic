@@ -1,17 +1,173 @@
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
-for(const kind of ['chromium','webkit']){const b=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});await p.route('**/campaign-ui-test*',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8783/campaign-ui-test?mobile=1');await p.waitForSelector('#mobile-app');await p.evaluate(()=>{window.campaignState={mode:'campaign-scenario',rect:{x:0,y:0,w:800,h:600},campaignScenario:{name:'Long Live the Queen',selected:0,bonus:-1,difficulty:1,chooseDifficulty:true,canStart:false,scenarioName:'Homecoming',scenarioDescription:'Secure a foothold in Erathia and lead your army to victory.',mapRect:{x:0,y:0,w:456,h:600},scenarios:[{id:0,name:'Homecoming',available:true},{id:1,name:'Next mission',available:false}],bonuses:[{id:0,description:'Start with 14 Pikemen',rect:{x:475,y:455,w:58,h:64}},{id:1,description:'Start with 10 Wood',rect:{x:543,y:455,w:58,h:64}}]}};window.sendCampaign=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(campaignState)}));sendCampaign();});
-for(const size of[{width:390,height:844},{width:844,height:390},{width:568,height:320},{width:320,height:740}]){await p.setViewportSize(size);await p.waitForTimeout(600);assert(await p.locator('.mobile-menu').isHidden());assert(await p.locator('[data-campaign-start]').isDisabled());assert.notEqual(await p.locator('[data-campaign-scenario-select] option[value="1"]').getAttribute('disabled'),null,'Locked scenarios stay disabled');for(const selector of ['[data-campaign-start]','[data-campaign-back]']){const r=await p.locator(selector).boundingBox();assert(r.height>=48&&r.width>=48&&r.x>=0&&r.y>=0&&r.x+r.width<=size.width+1&&r.y+r.height<=size.height+1,'Campaign actions stay accessible after rotation '+kind+' '+JSON.stringify({size,selector,r}));}await p.locator('[data-campaign-bonus="1"]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[66,1]);}
-const start=p.locator('[data-campaign-start]');
-for(const size of [{width:390,height:844},{width:844,height:390}]) {
- await p.setViewportSize(size);
- for(const id of [1,0]) {
-  const bonus=p.locator(`[data-campaign-bonus="${id}"]`);
-  await bonus.tap();
-  await p.evaluate(id=>{campaignState.campaignScenario.bonus=id;campaignState.campaignScenario.canStart=true;sendCampaign();},id);
-  assert.equal(await bonus.getAttribute('aria-pressed'),'true');
-  assert.equal(await p.locator('[data-campaign-bonus][aria-pressed=true]').count(),1);
-  assert.match(await bonus.evaluate(node=>getComputedStyle(node).outlineStyle),/solid/,'Selected bonus has a visible selection indicator');
-  assert.notEqual(await p.locator(`[data-campaign-bonus="${1-id}"]`).getAttribute('aria-pressed'),'true','Previous bonus is deselected');
- }
+import assert from 'node:assert/strict'
+import sharp from 'sharp'
+import {
+  assertInside,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const sizes = [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+  { width: 320, height: 740 },
+]
+const bonusNames = ['Start with 14 Pikemen', 'Start with 10 Wood']
+const campaign = (bonus = -1, mode = 'campaign-scenario') => ({
+  mode,
+  rect: { x: 0, y: 0, w: 800, h: 600 },
+  campaignScenario: {
+    name: 'Long Live the Queen',
+    selected: 0,
+    bonus,
+    difficulty: 1,
+    chooseDifficulty: true,
+    canStart: bonus >= 0,
+    scenarioName: 'Homecoming',
+    scenarioDescription:
+      'Secure a foothold in Erathia and lead your army to victory.',
+    mapRect: { x: 0, y: 0, w: 456, h: 600 },
+    scenarios: [
+      { id: 0, name: 'Homecoming', available: true },
+      { id: 1, name: 'Next mission', available: false },
+    ],
+    bonuses: bonusNames.map((description, index) => ({
+      id: index,
+      description,
+      rect: { x: 475 + 68 * index, y: 455, w: 58, h: 64 },
+    })),
+  },
+})
+const adventure = {
+  mode: 'map',
+  turn: true,
+  heroName: 'Valeska',
+  movement: 1500,
+  day: 1,
+  heroes: [],
+  towns: [],
+  armies: [],
+  resources: [],
 }
-assert(await start.isEnabled());await p.locator('[data-campaign-start]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],67);assert(await p.locator('[data-campaign-start]').isDisabled());await p.evaluate(()=>{campaignState.mode='campaign-intro';sendCampaign();});assert(await p.locator('.mobile-menu').isHidden());await p.locator('[data-campaign-continue]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],68);await p.evaluate(()=>{campaignState.mode='campaign-loading';sendCampaign();});assert(await p.locator('.mobile-menu').isHidden());assert(await p.locator('.campaign-interlude progress').isVisible());await p.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'map',turn:true,heroName:'Valeska',movement:1500,day:1,heroes:[],towns:[],armies:[],resources:[]}})));await p.locator('.campaign-setup').waitFor({state:'hidden'});assert.deepEqual(errors,[]);console.log('PASS',kind,'scenario/bonus selection, guarded launch, visible introduction skip and loading-to-map transitions');}finally{await b.close();}}
+
+function createJourney(page, bridge) {
+  const setup = page.getByRole('region', { name: 'Campaign setup' })
+  return {
+    page,
+    bridge,
+    setup,
+    start: setup.getByRole('button', { name: /^Start(ing| scenario)/ }),
+    bonus: (index) => setup.getByRole('button', { name: bonusNames[index] }),
+    expectOnlySetup: async () => {
+      await setup.waitFor()
+      assert.equal(
+        await page
+          .getByRole('main')
+          .getByRole('button', { name: 'New adventure' })
+          .count(),
+        0,
+        'The main menu stays closed',
+      )
+    },
+  }
+}
+
+async function checkSize(
+  { page, bridge, setup, start, bonus, expectOnlySetup },
+  size,
+  name,
+) {
+  await page.setViewportSize(size)
+  await bridge.replace(campaign())
+  await expectOnlySetup()
+  assert(await start.isDisabled())
+  await setup.getByRole('combobox', { name: 'Scenario' }).tap()
+  assert(
+    await page.getByRole('option', { name: 'Next mission' }).isDisabled(),
+    'Locked scenarios stay disabled',
+  )
+  await page.keyboard.press('Escape')
+  await page.getByRole('listbox').waitFor({ state: 'hidden' })
+  for (const control of [start, setup.getByRole('button', { name: 'Close' })]) {
+    const box = await control.boundingBox()
+    const detail =
+      'Campaign actions stay accessible after rotation ' +
+      JSON.stringify({ name, size, box })
+    assert(box.height >= 48 && box.width >= 48, detail)
+    assertInside(box, { x: 0, y: 0, ...size }, detail)
+  }
+  await bonus(1).tap()
+  await bridge.lastCommand([66, 1])
+}
+
+async function averageColour(locator) {
+  const { channels } = await sharp(await locator.screenshot()).stats()
+  return channels.slice(0, 3).map((channel) => channel.mean)
+}
+
+async function checkSelection({ page, bridge, setup, bonus }, size) {
+  await page.setViewportSize(size)
+  for (const choice of [1, 0]) {
+    await bridge.replace(campaign(1 - choice))
+    const idle = await averageColour(bonus(choice))
+    await bonus(choice).tap()
+    await bridge.lastCommand([66, choice])
+    await bridge.replace(campaign(choice))
+    assert.equal(await bonus(choice).getAttribute('aria-pressed'), 'true')
+    assert.equal(
+      await setup.getByRole('button', { pressed: true }).count(),
+      1,
+      'Previous bonus is deselected',
+    )
+    const selected = await averageColour(bonus(choice))
+    const contrast = Math.max(
+      ...selected.map((value, index) => Math.abs(value - idle[index])),
+    )
+    assert(
+      contrast >= 20,
+      'Selected bonus has a visible selection indicator ' +
+        JSON.stringify({ size, choice, idle, selected }),
+    )
+  }
+}
+
+async function launch({ page, bridge, setup, start, expectOnlySetup }) {
+  assert(await start.isEnabled())
+  await start.tap()
+  await bridge.lastCommand([67])
+  assert(await start.isDisabled())
+  await bridge.replace(campaign(0, 'campaign-intro'))
+  await expectOnlySetup()
+  await setup.getByRole('button', { name: /^Continue/ }).tap()
+  await bridge.lastCommand([68])
+  await bridge.replace(campaign(0, 'campaign-loading'))
+  await expectOnlySetup()
+  await setup
+    .getByRole('heading', { name: 'Starting scenario…', level: 2 })
+    .waitFor()
+  await page.getByRole('progressbar', { name: 'Loading adventure…' }).waitFor()
+  assert.equal(await page.getByRole('progressbar').count(), 1)
+  await bridge.replace(adventure)
+  await setup.waitFor({ state: 'hidden' })
+  assert(await page.getByLabel('Touch game scene').isVisible())
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    viewport: sizes[0],
+    hasTouch: true,
+    storageState: savedLanguage('en'),
+  })
+  const bridge = await openEngineBridge(page)
+  const journey = createJourney(page, bridge)
+  for (const size of sizes) await checkSize(journey, size, name)
+  for (const size of sizes.slice(0, 2)) await checkSelection(journey, size)
+  await launch(journey)
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'scenario/bonus selection, guarded launch, visible introduction skip and loading-to-map transitions',
+  )
+})

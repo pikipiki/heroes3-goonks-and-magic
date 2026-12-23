@@ -133,6 +133,22 @@ export async function elementReference(locator) {
   return reference
 }
 
+export async function containerBox(locator, content, levels = 1) {
+  const tree = await locator.ariaSnapshot({ mode: 'ai', boxes: true })
+  const lines = tree.split('\n')
+  const depth = (line) => line.search(/\S/)
+  let index = lines.findIndex((line) => content.test(line))
+  assert(index >= 0, 'The container holds ' + content + ': ' + tree)
+  for (let level = 0; level < levels; level += 1)
+    index = lines.findLastIndex(
+      (line, position) => position < index && depth(line) < depth(lines[index]),
+    )
+  const box = lines[index]?.match(/\[box=(-?\d+),(-?\d+),(\d+),(\d+)\]/)
+  assert(box, 'The container has a box: ' + tree)
+  const [left, top, width, height] = box.slice(1).map(Number)
+  return { x: left, y: top, width, height }
+}
+
 export async function focusedElement(scope) {
   const tree = await scope.ariaSnapshot({ mode: 'ai' })
   const line = tree.split('\n').find((entry) => entry.includes('[active]'))

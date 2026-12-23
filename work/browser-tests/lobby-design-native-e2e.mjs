@@ -1,3 +1,83 @@
-import{chromium}from'playwright-core';import assert from'node:assert/strict';
-const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}),p=await b.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(150000);const wait=f=>p.waitForFunction(f,null,{timeout:150000});
-try{await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8783')+'/game.html?mobile=1');await wait(()=>window.goonkMobileState?.mode==='menu'&&goonkSessionRecovery?.phase==='done');await p.locator('[data-action="20"]').tap();await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady&&goonkMobileState.selectedMap==='Goonks');assert(await p.locator('.lobby-footer [data-ui=begin]').isEnabled());await p.locator('[data-setting=mobile-faction-select] .lobby-choice-card').tap();const tower=await p.evaluate(()=>goonkMobileState.factions.find(f=>f.key==='core:tower').id);await p.locator('.lobby-picker [data-choice-value="'+tower+'"]').tap();await p.waitForFunction(id=>goonkMobileState.selectedFaction===id,tower);await p.locator('[data-setting=mobile-difficulty] label:has([data-setup-choice][value="2"])').tap();await wait(()=>goonkMobileState.difficulty===2);await p.screenshot({path:'/private/tmp/goonk-lobby-native-portrait.png'});await p.setViewportSize({width:844,height:390});await p.waitForTimeout(180);const footer=await p.locator('.lobby-footer').boundingBox();assert(footer.y+footer.height<=391);await p.screenshot({path:'/private/tmp/goonk-lobby-native-landscape.png'});await p.setViewportSize({width:390,height:844});const index=await p.evaluate(()=>goonkMobileState.maps.find(m=>m.name.startsWith('000')).index);await p.locator('[data-setting=mobile-map-select] .lobby-choice-card').tap();await p.locator('.lobby-picker input').fill('000');await p.locator('.lobby-picker [data-choice-value="'+index+'"]').tap();await wait(()=>goonkMobileState.selectedMap.startsWith('000'));await p.locator('[data-ui=begin]').tap();await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);assert(await p.locator('.mobile-menu').isHidden());assert.deepEqual(errors,[]);console.log('PASS native new-game setup, difficulty acknowledgement, both orientations and actual adventure launch');}finally{await b.close();}
+import assert from 'node:assert/strict'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  beginAdventure,
+  openLobby,
+  openNativeJourney,
+  selectScenario,
+} from './native-journey.mjs'
+import { showcaseNamed } from './native-showcase-fixture.mjs'
+
+const browserName = process.env.BROWSER || 'chromium'
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const scenario = '000 - Lobby verification'
+const hard = 2
+
+async function chooseTower({ page, engine }) {
+  const { factions } = engine.current()
+  const { id: tower, name } = factions.find(({ key }) => key === 'core:tower')
+  const card = page.getByRole('button', { name: /^Faction de départ/ }).first()
+  await card.tap()
+  await page
+    .getByRole('dialog', { name: 'Ton château' })
+    .getByRole('button', { name, exact: true })
+    .tap()
+  await engine.until(
+    ({ selectedFaction }) => selectedFaction === tower,
+    'The engine selects the tower',
+  )
+  await expect(card).toHaveAccessibleName(new RegExp(` ${name} `))
+}
+
+async function chooseDifficulty({ page, engine }) {
+  const level = page
+    .getByRole('radiogroup', { name: 'Difficulté' })
+    .getByRole('radio', { name: 'Difficile' })
+  await level.tap()
+  await engine.until(
+    ({ difficulty }) => difficulty === hard,
+    'The engine acknowledges the difficulty',
+  )
+  await expect(level).toBeChecked()
+}
+
+async function verifyStartAction({ page }, viewport) {
+  await page.setViewportSize(viewport)
+  const start = page.getByRole('button', { name: 'Commencer l’aventure' })
+  await expect(start).toBeEnabled()
+  await expect(start).toBeInViewport({ ratio: 0.99 })
+  await page.screenshot({
+    path: `/tmp/goonk-lobby-native-${browserName}-${viewport.width}.png`,
+  })
+}
+
+async function leaveLobby({ page }) {
+  await expect(page.getByRole('heading', { name: 'Ton aventure' })).toHaveCount(
+    0,
+  )
+}
+
+const journey = await openNativeJourney({
+  browserName,
+  language: 'fr',
+  viewport: portrait,
+  scenario: showcaseNamed(scenario),
+})
+try {
+  await openLobby(journey)
+  await chooseTower(journey)
+  await chooseDifficulty(journey)
+  await verifyStartAction(journey, portrait)
+  await verifyStartAction(journey, landscape)
+  await journey.page.setViewportSize(portrait)
+  await selectScenario(journey, scenario)
+  await beginAdventure(journey)
+  await leaveLobby(journey)
+  assert.deepEqual(journey.errors, [])
+  console.log(
+    'PASS native new-game setup, difficulty acknowledgement, both orientations and actual adventure launch',
+  )
+} finally {
+  await journey.close()
+}

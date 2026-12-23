@@ -1,7 +1,10 @@
 import { screen, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { mountGameMenu } from './game-menu-fixtures.mjs'
-import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
+import {
+  announceDocumentReady,
+  announceGameEvent,
+} from './browser-signal-fixtures.mjs'
 import {
   menuButton,
   menuPlayer,
@@ -22,7 +25,7 @@ it('waits for the mobile shell and restores the opener when the menu closes', as
   expect(
     within(toggle.closest('header')).queryByText('Heroes Goonk'),
   ).toBeNull()
-  signalWindow('goonk-mobile-mounted')
+  announceGameEvent('goonk-mobile-mounted')
   expect(screen.getAllByRole('button', { name: 'Menu du jeu' })).toHaveLength(1)
 
   await menuPlayer.user.click(toggle)
@@ -60,10 +63,10 @@ it('closes the desktop menu on Escape and restores the opener', async () => {
 it('waits for the document and retains a single menu when mounting repeats', async () => {
   const menu = await mountGameMenu({ waitForDocument: true })
   expect(menuButton()).toBeNull()
-  signalElement(document, 'DOMContentLoaded')
+  announceDocumentReady()
   const toggle = menuButton()
   expect(toggle).not.toBeNull()
-  signalElement(document, 'DOMContentLoaded')
+  announceDocumentReady()
   expect(menuButton()).toBe(toggle)
   expect(screen.getAllByRole('dialog', { hidden: true })).toHaveLength(1)
 })

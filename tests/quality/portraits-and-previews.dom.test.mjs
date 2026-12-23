@@ -3,7 +3,7 @@ import goonkPortraits from '../../web/goonk-hd-portraits-data.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import factionPortraits from '../../web/faction-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { announceMapPreview } from './native-contract-signals.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -118,7 +118,7 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
   const firstPending = previewMod.scenarioPreview('maps/live.h3m')
   const secondPending = previewMod.scenarioPreview('maps/live.h3m')
   await Promise.resolve()
-  announceMapPreview({
+  announceGameEvent('goonk-map-preview', {
     key: 'MAPS/LIVE.H3M',
     images: ['data:image/webp;base64,CCC'],
   })
@@ -163,7 +163,7 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
   expect(img.src).toBe('data:image/webp;base64,BBB')
   expect(img.alt).toBe('Map terrain preview')
 
-  announceMapPreview({ key: 'MAPS/EMPTY.H3M' })
+  announceGameEvent('goonk-map-preview', { key: 'MAPS/EMPTY.H3M' })
   expect(await previewMod.scenarioPreview('maps/empty.h3m')).toEqual([])
 })
 
@@ -180,7 +180,7 @@ it('handles empty, pre-cached and failed preview catalogue fetches cleanly', asy
     ),
   )
   const dupMod = await import('../../web/scenario-preview.mjs')
-  announceMapPreview({
+  announceGameEvent('goonk-map-preview', {
     key: 'MAPS/PRE.H3M',
     images: ['data:image/webp;base64,PRE'],
   })

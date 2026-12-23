@@ -1,7 +1,7 @@
 import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
-import { signalKey } from './browser-signal-fixtures.mjs'
+import { pressSliderKey } from './browser-signal-fixtures.mjs'
 import { rankCells, slideTo } from './rank-slider-fixtures.mjs'
 
 const radar = vi.hoisted(() => ({ models: [], dispose: null }))
@@ -78,7 +78,7 @@ it('ignores foreign inputs, unknown ranks and repeated tab clicks', async () => 
   await view.user.type(field, '3')
   expect(caption().textContent).toContain('rank 2')
   await view.slide(2)
-  signalKey(view.slider(), 'End')
+  pressSliderKey(view.slider(), 'End')
   expect(caption().textContent).toBe('Preview at rank 2 · 2,000 XP')
   await view.user.click(caption())
   await view.showTab('Details')

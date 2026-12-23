@@ -1,37 +1,30 @@
-import { chromium, webkit } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { silenceTestAudio } from './silent-audio.mjs'
+import {
+  chooseAction,
+  openNativeJourney,
+  openTown,
+  startScenario,
+} from './native-journey.mjs'
+
 const browserName =
   process.env.TEST_BROWSER === 'webkit' ? 'webkit' : 'chromium'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8993'
 const siteRoot = process.env.GOONK_TEST_SITE_ROOT
 const output =
   process.env.ARMY_UPGRADE_OUTPUT || '/tmp/goonk-army-upgrade-native'
-await mkdir(output, { recursive: true })
-const browser = await (browserName === 'webkit' ? webkit : chromium).launch({
-  headless: true,
-})
-const page = await browser.newPage({
-  viewport: { width: 430, height: 873 },
-  hasTouch: true,
-})
-const errors = []
-page.on('pageerror', (error) => errors.push(error.message))
-const wait = (predicate, parameters) =>
-  page.waitForFunction(predicate, parameters, { timeout: 120000 })
 const command = (...parameters) =>
   page.evaluate(
     (values) => Module._vcmiMobileCommand(...values),
     [...parameters, ...Array(6 - parameters.length).fill(0)],
   )
 
-async function mountArmyMap() {
-  const bytes = execFileSync('python3', [
-    '-c',
-    String.raw`
+const mapName = '000 - Preview focus'
+const armyMap = execFileSync('python3', [
+  '-c',
+  String.raw`
 import importlib.util
 import io
 import json
@@ -76,88 +69,55 @@ with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(name, data)
 sys.stdout.buffer.write(output.getvalue())
 `,
-  ])
-  await page.evaluate(
-    (bytes) =>
-      Module.FS.writeFile(
-        '/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',
-        new Uint8Array(bytes),
-      ),
-    [...bytes],
+])
+
+async function verifyPublishedEngine() {
+  if (!siteRoot) return
+  const manifest = await fetch(`${origin}/engine-build.json`)
+  assert(manifest.ok)
+  assert.deepEqual(
+    Buffer.from(await manifest.arrayBuffer()),
+    await readFile(join(siteRoot, 'engine-build.json')),
   )
 }
 
-async function enterTown() {
-  await silenceTestAudio(page)
-  await page.addInitScript(
-    (locale) => localStorage.setItem('heroes-goonk.language', locale),
-    'en',
+const armyOf = ({ engine }, army) =>
+  engine.current().armies.find((candidate) => candidate.id === army.id)
+
+const armyRegion = ({ page }, { name }) =>
+  page.getByRole('region', {
+    name: name === 'Garnison' ? 'Garrison' : name,
+    exact: true,
+  })
+
+async function openReview(journey, army) {
+  await armyRegion(journey, army)
+    .getByRole('button', { name: 'Upgrade all' })
+    .tap()
+  const review = journey.page.getByRole('dialog', { name: 'Upgrade all' })
+  await review.getByRole('button', { name: 'Confirm upgrades' }).waitFor()
+  const { armyUpgradeQuote } = await journey.engine.until(
+    ({ armyUpgradeQuote: quote }) =>
+      quote?.armyId === army.id && quote.units?.length > 0,
+    `The engine prices the upgrades of ${army.name}`,
   )
-  if (siteRoot) {
-    const manifest = await page.request.get(`${origin}/engine-build.json`)
-    assert(manifest.ok())
-    assert.deepEqual(
-      await manifest.body(),
-      await readFile(join(siteRoot, 'engine-build.json')),
-    )
-  }
-  await page.goto(`${origin}/?mobile=1`)
-  await wait(
-    () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
-  )
-  assert.equal(await page.locator('html').getAttribute('lang'), 'en')
-  await mountArmyMap()
-  await command(20, 1)
-  await wait(
-    () =>
-      goonkMobileState.mode === 'lobby' &&
-      goonkMobileState.maps?.some(
-        (map) => map.name === '000 - Preview focus',
-      ) &&
-      goonkMobileState.lobbyReady,
-  )
-  const mapIndex = await page.evaluate(
-    () =>
-      goonkMobileState.maps.find((map) => map.name === '000 - Preview focus')
-        .index,
-  )
-  await page
-    .locator('#mobile-map-select')
-    .selectOption(String(mapIndex), { force: true })
-  await wait(() => goonkMobileState.selectedMap === '000 - Preview focus')
-  await command(22)
-  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
-  await command(5, 0)
-  await wait(() => goonkMobileState.mode === 'town')
+  return { review, quote: armyUpgradeQuote }
 }
 
-async function checkQuote(army) {
-  const openArmy = page.locator('[data-ui=army]')
-  if (!(await openArmy.isVisible()))
-    await page.locator('.mobile-nav > .ui-overflow-trigger').tap()
-  await openArmy.tap()
-  const before = await page.evaluate(
-    (armyId) => ({
-      resources: goonkMobileState.resources,
-      army: goonkMobileState.armies.find(
-        (candidate) => candidate.id === armyId,
-      ),
-    }),
-    army.id,
+async function rejectStaleConfirmation({ engine }, army, quote) {
+  await command(121, army.id)
+  await command(122, army.id, quote.hash + 1)
+  await engine.until(
+    ({ armyUpgradeQuote }) => armyUpgradeQuote?.status === 'changed',
+    'The engine refuses a stale confirmation',
   )
-  const upgrade = page
-    .locator('.army-roster')
-    .filter({ has: page.locator(`[data-army="${army.id}"]`) })
-    .locator('.army-upgrade-all')
-  await upgrade.click()
-  await wait(
-    (armyId) => goonkMobileState.armyUpgradeQuote?.armyId === armyId,
-    army.id,
-  )
-  const quote = await page.evaluate(() => goonkMobileState.armyUpgradeQuote)
-  assert(quote.units.length)
+}
+
+async function checkQuote(journey, army) {
+  const { engine } = journey
+  const { resources } = engine.current()
+  const before = { resources, army: armyOf(journey, army) }
+  const { review, quote } = await openReview(journey, army)
   assert(
     quote.units.every((unit) => /Emperor/.test(unit.name)),
     JSON.stringify(quote),
@@ -166,69 +126,25 @@ async function checkQuote(army) {
   for (const slot of before.army.slots.filter(Boolean))
     expected += (slot.name === 'Paingpaing' ? 152 - 70 : 152 - 98) * slot.count
   assert.equal(quote.cost[6], expected, 'Sum of every intermediate evolution')
+  await review.getByText(String(expected), { exact: true }).waitFor()
+  assert.deepEqual(engine.current().resources, resources, 'Quote is free')
+  await review.getByRole('button', { name: 'Cancel' }).tap()
+  await review.waitFor({ state: 'detached' })
+  await rejectStaleConfirmation(journey, army, quote)
   assert.deepEqual(
-    await page.evaluate(() => goonkMobileState.resources),
-    before.resources,
-    'Quote is free',
+    engine.current().resources,
+    resources,
+    'Cancel and stale confirmation spend nothing',
   )
-  await page
-    .locator(
-      '.army-upgrades-page .ui-header-close-control:visible, [data-army-upgrade-cancel]:visible',
-    )
-    .first()
-    .click()
-  await page.locator('.army-upgrades-page').waitFor({ state: 'detached' })
-  assert.deepEqual(
-    await page.evaluate(() => goonkMobileState.resources),
-    before.resources,
-    'Cancel is free',
-  )
-  await command(121, army.id)
-  await wait(
-    (armyId) => goonkMobileState.armyUpgradeQuote?.armyId === armyId,
-    army.id,
-  )
-  await command(122, army.id, quote.hash + 1)
-  await wait(() => goonkMobileState.armyUpgradeQuote?.status === 'changed')
-  assert.deepEqual(
-    await page.evaluate(() => goonkMobileState.resources),
-    before.resources,
-    'Stale confirmation spends nothing',
-  )
-  return { before, quote, upgrade }
+  return { before, quote }
 }
 
-async function payAndVerify(army, expectedSteps, { before, quote, upgrade }) {
-  await upgrade.click()
-  await page.locator('[data-army-upgrade-confirm]').waitFor()
-  await page.waitForFunction(
-    () => !document.querySelector('[data-army-upgrade-confirm]').disabled,
-  )
-  await page.locator('[data-army-upgrade-confirm]').click()
-  await wait(
-    (armyId) =>
-      goonkMobileState.armyUpgradeOperation?.armyId === armyId &&
-      goonkMobileState.armyUpgradeOperation?.status === 'done',
-    army.id,
-  )
-  const after = await page.evaluate(() => ({
-    resources: goonkMobileState.resources,
-    army: goonkMobileState.armies.find(
-      (candidate) =>
-        candidate.id === goonkMobileState.armyUpgradeOperation.armyId,
-    ),
-    operation: goonkMobileState.armyUpgradeOperation,
-  }))
-  assert.equal(after.operation.completedSteps, expectedSteps)
-  for (
-    let resourceIndex = 0;
-    resourceIndex < before.resources.length;
-    resourceIndex++
-  )
+function assertPaidUpgrades({ before, quote, after }) {
+  for (const [index, amount] of before.resources.entries())
     assert.equal(
-      before.resources[resourceIndex] - after.resources[resourceIndex],
-      quote.cost[resourceIndex] || 0,
-      'Exact total resource ' + resourceIndex,
+      amount - after.resources[index],
+      quote.cost[index] || 0,
+      'Exact total resource ' + index,
     )
   for (const unit of quote.units) {
     assert.equal(after.army.slots[unit.slot].id, unit.id)
@@ -239,34 +155,70 @@ async function payAndVerify(army, expectedSteps, { before, quote, upgrade }) {
     before.army.slots.filter(Boolean).length,
     'Split formations retained',
   )
-  await command(121, army.id)
-  await wait(
-    (armyId) =>
-      goonkMobileState.armyUpgradeQuote?.armyId === armyId &&
-      goonkMobileState.armyUpgradeQuote?.units?.length === 0,
-    army.id,
+}
+
+async function payAndVerify(journey, army, expectedSteps) {
+  const { engine } = journey
+  const { before, quote } = await checkQuote(journey, army)
+  const { review } = await openReview(journey, army)
+  await review.getByRole('button', { name: 'Confirm upgrades' }).tap()
+  const { armyUpgradeOperation } = await engine.until(
+    ({ armyUpgradeOperation: operation }) =>
+      operation?.armyId === army.id && operation.status === 'done',
+    `The engine completes the upgrades of ${army.name}`,
   )
-  console.log(
-    'PASS maximum paid upgrades',
-    army.name,
-    after.operation.completedSteps,
-    quote.cost,
+  assert.equal(armyUpgradeOperation.completedSteps, expectedSteps)
+  const { resources } = await engine.until(
+    ({ resources: amounts }) =>
+      amounts[6] === before.resources[6] - quote.cost[6],
+    'The published balance shows the payment',
   )
-  await page.locator('.army-upgrades-page').waitFor({ state: 'detached' })
+  const after = { resources, army: armyOf(journey, army) }
+  assertPaidUpgrades({ before, quote, after })
+  await review.waitFor({ state: 'detached' })
+  for (const unit of quote.units)
+    await armyRegion(journey, army)
+      .getByRole('button', { name: `${unit.name}, ${unit.count} creatures` })
+      .waitFor()
+  await armyRegion(journey, army)
+    .getByRole('button', { name: 'Upgrade all' })
+    .tap()
+  await engine.until(
+    ({ armyUpgradeQuote: next }) =>
+      next?.armyId === army.id && next.units?.length === 0,
+    'No further upgrade is offered',
+  )
+  const finished = page.getByRole('dialog', { name: 'Upgrade all' })
+  await finished
+    .getByText('These creatures have no further available evolution.')
+    .waitFor()
+  await finished.getByRole('button', { name: 'Close' }).tap()
+  await finished.waitFor({ state: 'detached' })
   await page.screenshot({
     path: join(output, `${browserName}-${army.id}.png`),
   })
-  await page.locator('.mobile-sheet [data-ui=close-sheet]:visible').click()
+  return { army: army.name, steps: expectedSteps, cost: quote.cost }
 }
 
+await mkdir(output, { recursive: true })
+await verifyPublishedEngine()
+const journey = await openNativeJourney({
+  origin,
+  browserName,
+  viewport: { width: 430, height: 873 },
+  scenario: armyMap,
+})
+const { page } = journey
+
 try {
-  await enterTown()
-  const armies = await page.evaluate(() => goonkMobileState.armies)
+  await startScenario(journey, mapName)
+  const { armies } = await openTown(journey, 'Towns')
   assert.equal(armies.length, 2, 'Town and visiting hero')
   const [garrison, visitor] = armies
-  await payAndVerify(garrison, 3, await checkQuote(garrison))
-  await payAndVerify(visitor, 2, await checkQuote(visitor))
-  assert.deepEqual(errors, [])
+  await chooseAction(journey, 'Armies')
+  console.log('PASS', await payAndVerify(journey, garrison, 3))
+  console.log('PASS', await payAndVerify(journey, visitor, 2))
+  assert.deepEqual(journey.errors, [])
 } finally {
-  await browser.close()
+  await journey.close()
 }

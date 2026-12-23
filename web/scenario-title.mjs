@@ -17,3 +17,16 @@ export function isVisibleScenario(map) {
 export function savedGameTitle(save) {
   return save?.scenario ? `${scenarioTitle(save.scenario)} · ${save.name}` : save?.name || '';
 }
+
+export function selectionTitle({mode, customMap}, item, fallback = '') {
+  if (customMap) return {scenario: '', detail: fallback};
+  if (mode === 'load') return {scenario: savedGameTitle(item) || fallback, detail: ''};
+  return {scenario: scenarioTitle(item?.name ?? fallback), detail: ''};
+}
+
+export function writeSelectionTitle(node, {scenario, detail}, suffix = '') {
+  const name = document.createElement('bdi');
+  name.setAttribute('translate', 'no');
+  name.textContent = scenario;
+  node.replaceChildren(...(scenario ? [name] : []), detail + suffix);
+}

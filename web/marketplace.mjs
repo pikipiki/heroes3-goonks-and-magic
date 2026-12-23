@@ -205,6 +205,7 @@ export function createMarketplace({root, command, refresh}) {
  window.addEventListener('goonk-language',render);
  return {
   get active(){return active();},
+  get classic(){return classic;},
   showMobile(){classic=false;view();render();refresh();},
   update(next){
    const changed=next.mode!==state.mode;

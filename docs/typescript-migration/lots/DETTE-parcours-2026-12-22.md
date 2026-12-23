@@ -41,6 +41,12 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 | `lobby-income` | 10 / 0 / 2 | échec : écriture dans `/private/tmp`. Vert avec un chemin corrigé |
 | `ui-hosting-fallback` | 1 / 0 / 2 | vert |
 | `spell-confirmation` | 13 / 0 / 17 | échec : en paysage, le livre de sorts couvre le menu que le test touche |
+| `campaign-setup` | 12 / 1 / 13 | échec : indicateur du bonus choisi |
+| `hero-movement` | 25 / 4 / 30 | échec : place de la date |
+| `spellbook-menu` | 26 / 3 / 53 | échec : le livre couvre le menu en paysage |
+| `recruitment-families` | 27 / 10 / 62 | échec : huitième famille inconnue de la fixture |
+| `hall-map-layout` | 22 / 14 / 48 | échec : huitième famille inconnue de la fixture |
+| `modal-rail-chrome` | 27 / 4 / 6 | échec : bordure de 1 px non prévue |
 
 ## Frontière du moteur simulé
 
@@ -57,7 +63,7 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 - Radar : avec deux classements communs, le tracé reste absent, en plus du cas sans classement commun.
 - Radar : les neuf libellés des axes restent dans le panneau et disparaissent quand le radar n’est pas tracé.
 - Difficulté en attente : ses cinq choix sont bloqués, au lieu de `aria-busy` sur la section.
-- Cartes de l’armée : bloc de statistiques de même hauteur dans les sept cartes et d’au plus 76 px. L’égalité stricte à 76 px n’est plus vérifiée, car le conteneur n’a pas de rôle.
+- Cartes de l’armée : bloc de statistiques de même hauteur dans les sept cartes et d’au plus 76 px. Voir plus bas : l’égalité à 76 px est rétablie.
 - `modal-boundary` n’accepte plus la variable `MODAL_BOUNDARY_BASELINE`. `MODAL_BOUNDARY_SOURCE` et `REVIEW_OUTPUT` restent.
 
 - Défilement au doigt : vrai geste tactile dans Chromium, molette dans WebKit, puis position du texte mesurée.
@@ -114,16 +120,70 @@ Un défaut volontaire dans une copie du jeu fait échouer chaque parcours suivan
 | `lobby-income` | commande de revenus envoyée deux fois |
 | `ui-hosting-fallback` | bouton « Réessayer » sans composant MUI |
 | `spell-confirmation` | choix en un appui imposé |
+| `campaign-setup` | largeur de la barre retirée |
+| `setup-header-layout` | colonne de droite élargie de 8 px |
+| `hero-army-card-alignment` | bloc de statistiques à 80 px |
+| `lobby-visual` | nom de carte de nouveau traduisible |
+| `hero-movement` | toujours la commande du premier héros ; clé par héros retirée |
+| `spellbook-menu` | deux écoles inversées ; deux écoles de même couleur ; sort confirmé remplacé par un autre |
+| `recruitment-families` | libellé du bouton « Recruter » remplacé comme avant ; position de la salle oubliée |
+| `hall-map-layout` | trois familles par écran ; retour en haut quand la barre du navigateur change |
+| `modal-rail-chrome` | ressources décalées sous la croix |
 
 Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert. Retirer un des deux contrôles de lecture seule du livre laisse `spell-confirmation` vert, car le second bloque encore le sort.
 
-## Défauts possibles du jeu
+## Défauts du jeu corrigés le 23 décembre
 
-- Avec toutes les feuilles livrées, l’en-tête de préparation en 716 x 279 se décale à gauche et son titre sort de 4 px de la colonne de droite. `session-recovery.css` est la cause supposée. Le parcours garde ses quatre feuilles d’origine et ne couvre pas ce cas.
-- En français, des noms de cartes sont traduits mot à mot, par exemple « Falasia - A Very Long Complete Carte Nom ».
-- L’écran de chargement affiche « Enregistré game » et la carte « Choisir un scénario » alors qu’une sauvegarde est prête.
+| Défaut | Cause | Correction |
+| --- | --- | --- |
+| Barre « Starting scenario » de 0 px pendant le chargement d’une campagne | colonne centrée sans largeur | `web/campaign-setup.css` : largeur de l’écran, 420 px au plus |
+| Préparation de partie en 716 x 279 : en-tête et actions 8 px trop à gauche | la marge du menu n’était pas retirée de la colonne de droite, large de 244 px | `web/ui/material-components.css` : même calcul que la carte |
+| « Enregistré game », « Démarrage scenario » | libellés absents du dictionnaire, traduits mot à mot | `web/i18n-aliases.json` |
+| « Choisir un scénario » alors qu’une sauvegarde est prête | la carte ignorait le nom reçu sans indice | la carte affiche la sauvegarde reçue |
+| Noms de cartes traduits mot à mot | l’observateur traduisait aussi les noms | noms marqués `translate="no"`, salon et parties hébergées |
+| Un héros apparaît deux fois dans la barre de la carte | deux héros au même niveau de déplacement partageaient la même clé d’affichage | `web/hero-movement.mjs` : une clé par héros |
+| Erreur React `removeChild` à chaque achat dans la salle de recrutement | remplacer le texte du bouton « Recruter » supprimait un nœud géré par React | `web/recruitment-families.mjs` : le libellé a son propre nœud de texte |
 
-- La barre « Starting scenario » de l’écran de chargement d’une campagne a une largeur de 0 px en 390 x 844 : elle existe pour un lecteur d’écran mais ne se voit pas. Le centrage de `.campaign-interlude` dans `web/campaign-setup.css` est la cause supposée. `campaign-setup` reste donc dans sa version d’origine, déjà rouge avant ce lot sur l’indicateur du bonus choisi.
+Aucune traduction officielle de nom de carte n’existe dans les données du dépôt. Les noms déjà traduits par le moteur restent tels qu’il les envoie.
+
+## Listes mises à jour sur place, 23 décembre
+
+| Défaut | Cause commune | Correction à la source |
+| --- | --- | --- |
+| Ligne doublée, perdue ou mal classée | la clé d’affichage vient du premier attribut `data-*` ; deux voisins pouvaient partager la même | `src/ui/rendered-nodes.mjs` : les clés d’une même liste sont rendues uniques. L’élément garde son identité si son attribut lui est propre |
+| Erreur `removeChild` en désactivant un bouton déjà touché | le texte remplacé par le jeu effaçait l’animation de pression, que React voulait ensuite retirer | `src/ui/runtime.mjs` : le jeu reste seul à désactiver ses boutons, React ne retire plus rien |
+| Texte remplacé par le jeu, puis liste redessinée | React modifiait un texte détaché de l’écran | `src/ui/rendered-nodes.mjs` : le texte d’origine est remis avant la mise à jour |
+| Nom de sauvegarde ou de carte traduit | le nom était écrit comme un libellé du jeu, aussi dans le sélecteur commun | `web/scenario-title.mjs`, `web/material-select.mjs` et `src/ui/runtime.mjs` : nom marqué `translate="no"` |
+| Deux barres pendant le chargement d’une campagne | le panneau ajoutait la sienne à celle du bas | `web/campaign-setup.mjs` : seule la barre du bas reste. Elle suit l’état du moteur jusqu’à la carte |
+
+Le moteur n’envoie aucun pourcentage pour le chargement d’une aventure : aucune des deux barres n’était chiffrée.
+
+Listes relues : navigation du jeu et de la carte, fort de la colline, bâtiments, choix du salon, cartes en ligne, accueil. Les autres listes du jeu remplacent tous leurs éléments à la fois et ne peuvent pas en doubler. Preuves : `src-ui-runtime-live-lists.dom.test.mjs` (neuf cas échouent sans la correction) et `save-names.dom.test.mjs`.
+
+Comparaison d’images avec la version précédente, Chromium et WebKit, français et anglais : 456 écrans de jeu, 224 de campagnes et 128 de chargement de campagne. Seuls changent le chargement d’une campagne et l’écran de reprise, où le nom de la sauvegarde n’est plus traduit. Cette comparaison a aussi montré un libellé resté en anglais quand la sauvegarde porte le même texte ; `web/lobby-choices.mjs` ne marque plus que le nom.
+
+Reste à faire dans un fichier réservé : `web/online-lobby.mjs`, ligne 201, affiche le nom de la carte ou de la sauvegarde sans `translate="no"`.
+
+## Assertions renforcées le 23 décembre
+
+- Cartes de l’armée : le bloc de statistiques mesure de nouveau exactement 76 px.
+- Préparation de partie : l’en-tête et la zone d’actions sont mesurés comme conteneurs, dans la colonne de droite, avec toutes les feuilles livrées.
+- Salon : en français, une carte nommée « Saved game » garde son nom.
+- Matrice `campaigns` et parcours `campaign-setup` : une seule barre de chargement, attendue par son nom.
+
+## Parcours déjà rouges
+
+Rejoués sur six versions publiées du 9 au 22 décembre, ils échouaient déjà tous le 9. L’historique antérieur date chaque changement d’écran après la dernière mise à jour du test : les tests sont périmés.
+
+| Parcours | Écran voulu | État |
+| --- | --- | --- |
+| `hero-movement` | date abrégée depuis le 13 novembre, « M » au lieu de « PM » depuis le 26 novembre, couleur commune des héros depuis le 27 novembre | réécrit |
+| `spellbook-menu` | livre défilant depuis le 19 novembre, écoles dans une liste déjà en ligne le 9 décembre, détails dans la colonne de droite depuis le 26 novembre, deux colonnes jusqu’à 360 px depuis le 12 novembre | réécrit |
+| `recruitment-families` | huit familles et une quatrième forme au niveau 7 depuis le 2 décembre ; un appui sur une forme verrouillée ne déplace rien | réécrit |
+| `hall-map-layout` | date au-dessus des recrues depuis le 13 novembre, deux familles entières en portrait | réécrit |
+| `modal-rail-chrome` | bande de 56 px à l’intérieur de la bordure dorée de 1 px | réécrit |
+
+Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `modal-rail-chrome` : la croix désactivée pendant une attente du moteur, déjà couverte par `tests/quality/ui-rail-chrome.dom.test.mjs`, et le compteur de la boucle d’événements. La taille fixe de 14 px des statistiques est remplacée par leur géométrie, identique après quatre mises à jour. L’explication du bâtiment requis n’existe plus à l’écran depuis le 17 novembre.
 
 ## Laissés tels quels
 
@@ -134,8 +194,16 @@ Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `
 - `weekly-context-rail` : il clique sur un bouton déjà détaché, ce qu’un utilisateur ne peut pas faire.
 - `wog-options-components` : il compare deux versions Git de l’écran.
 
+## Contrôles du 23 décembre
+
+- Les six parcours réécrits : trois passages verts de suite sous Chromium et WebKit.
+- Tests unitaires complets : 1 968 réussis sur 1 969. `hero-exchange-viewport` dépasse 20 secondes sous charge et passe seul en 5 secondes.
+- Les sept modules `web/` modifiés gardent leurs quatre mesures à 100 %.
+- Comparaison allégée sur le serveur : différences seulement sur la préparation en paysage, le chargement d’une sauvegarde et le chargement d’une campagne. La salle de recrutement et la carte sont identiques sur 104 images.
+- `town-building-menu-lifecycle` appelait une fonction renommée pendant la réunion des branches ; le nom est corrigé.
+
 ## Reprise
 
-- Fait : les 33 parcours du tableau.
-- En cours : `campaign-setup`, réécrit hors Git, attend la correction de la barre de chargement.
-- Prochaine commande : après cette correction, `node work/browser-tests/campaign-setup-e2e.mjs`. Sinon choisir un parcours encore en dette et relever son état.
+- Fait : 33 parcours du premier lot, puis les six parcours déjà rouges.
+- En cours : rien.
+- Prochaine commande : choisir un parcours encore en dette et relever son état. Les suites `gameplay`, `campaigns` et `campaign-media` restent à relire sur GitHub.

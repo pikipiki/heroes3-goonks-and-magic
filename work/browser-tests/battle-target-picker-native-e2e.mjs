@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { createRequire } from 'node:module'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import {
+  chooseAction,
+  countDistinctFrames,
+  openNativeJourney,
+  startScenario,
+  tapBesideHero,
+} from './native-journey.mjs'
 import { placeTroopDuringTactics } from './battle-tactics-native-interaction.mjs'
 
-const requireQualityPackage = createRequire(
-  new URL('../../tests/quality/package.json', import.meta.url),
-)
-const { chromium, webkit } = requireQualityPackage('playwright')
 const scenario = '000 - Battle target verification'
 const fixture = execFileSync('python3', [
   '-c',
@@ -36,161 +38,112 @@ sys.stdout.buffer.write(out.getvalue())
 `,
   scenario,
 ])
+const browserName = process.env.BROWSER || 'chromium'
+const language = browserName === 'webkit' ? 'fr' : 'en'
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const viewport = browserName === 'webkit' ? landscape : portrait
+const magicArrow = 15
+const words = {
+  en: {
+    walk: 'Move',
+    move: 'Move',
+    view: 'Change battle view',
+    vertical: 'Vertical view',
+    classic: 'Classic view',
+    zoom: 'Zoom in',
+    strategy: 'Strategic battle view',
+    inspect: 'Inspect',
+    magic: 'Magic',
+    targets: 'Targets',
+    close: 'Close',
+    choose: (cost) => `Choose target · ${cost} mana`,
+    cast: ({ name, count }) => new RegExp(`^Cast · 1\\. ${name} × ${count} `),
+  },
+  fr: {
+    walk: 'Marcher',
+    move: 'Déplacer',
+    view: 'Changer la vue du combat',
+    vertical: 'Vue verticale',
+    classic: 'Vue classique',
+    zoom: 'Rapprocher',
+    strategy: 'Vue stratégique du combat',
+    inspect: 'Inspecter',
+    magic: 'Magie',
+    targets: 'Cibles',
+    close: 'Fermer',
+    choose: (cost) => `Choisir une cible · ${cost} mana`,
+    cast: ({ name, count }) => new RegExp(`^Lancer · 1\\. ${name} × ${count} `),
+  },
+}[language]
 
-const engine = process.env.BROWSER || 'chromium'
-assert(
-  ['chromium', 'webkit'].includes(engine),
-  `Unsupported browser: ${engine}`,
-)
-const language = engine === 'webkit' ? 'fr' : 'en'
-const viewport =
-  engine === 'webkit'
-    ? { width: 844, height: 390 }
-    : { width: 390, height: 844 }
-const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783'
-const browser = await (engine === 'webkit' ? webkit : chromium).launch({
-  executablePath: process.env.CHROME_PATH,
-})
-const page = await browser.newPage({
-  viewport: { width: 844, height: 390 },
-  hasTouch: true,
-})
-const errors = []
-page.on('pageerror', (error) => errors.push(error.message))
-const wait = (predicate, argument) =>
-  page.waitForFunction(predicate, argument, { timeout: 120000 })
-const command = (...argumentsList) =>
-  page.evaluate(
-    (values) => Module._vcmiMobileCommand(...values),
-    [...argumentsList, ...Array(6 - argumentsList.length).fill(0)],
-  )
-
-async function openBattle() {
-  await silenceTestAudio(page)
-  await page.addInitScript(() => {
-    addEventListener('goonk-state', (event) => {
-      window.battleTargetTestState = event.detail
-    })
-  })
-  await page.addInitScript((language) => {
-    localStorage.setItem('heroes-goonk.language', language)
-  }, language)
-  await page.goto(`${origin}/?mobile=1`)
-  await wait(
-    () =>
-      window.goonkMobileState?.mode === 'menu' &&
-      window.goonkSessionRecovery?.phase === 'done',
-  )
-  assert.equal(await page.locator('html').getAttribute('lang'), language)
-  await page.evaluate(
-    (bytes) =>
-      Module.FS.writeFile(
-        '/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',
-        Uint8Array.from(bytes),
-      ),
-    [...fixture],
-  )
-  await command(20, 1)
-  await wait(
-    (name) =>
-      goonkMobileState.lobbyReady &&
-      goonkMobileState.maps?.some((map) => map.name === name),
-    scenario,
-  )
-  const index = await page.evaluate(
-    (name) => goonkMobileState.maps.find((map) => map.name === name).index,
-    scenario,
-  )
-  await page
-    .locator('[data-setting=mobile-map-select] .lobby-choice-card')
-    .tap()
-  await page.locator(`.lobby-picker [data-choice-value="${index}"]`).tap()
-  await wait(
-    (name) => window.battleTargetTestState?.selectedMap === name,
-    scenario,
-  )
-  await page.locator('.lobby-footer [data-ui=begin]').tap()
-  await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.heroName)
-  await command(6)
-  await wait(() => goonkMobileState.heroName && goonkMobileState.turn)
-  await page.evaluate(() => Module._vcmiMobilePointer(433, 281, 4))
-  await wait(() => goonkMobileState.hasPath)
-  await command(2)
-  await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
-  await placeTroopDuringTactics({ page, wait, viewport })
-  await wait(() => goonkMobileState.canAct && !goonkMobileState.tacticsMode)
-}
-
-const combatSnapshot = () =>
-  page.evaluate(() => {
-    const { activeStack, battleUnits, heroMana, round } = goonkMobileState
-    return {
-      activeStack,
-      heroMana,
-      round,
-      units: battleUnits.map(
-        ({ stackId, count, x: positionX, y: positionY }) => ({
-          stackId,
-          count,
-          x: positionX,
-          y: positionY,
-        }),
-      ),
-    }
-  })
-
-async function verifyVerticalBattleView() {
-  const before = await combatSnapshot()
-  const portrait = { width: 390, height: 844 }
-  const landscape = { width: 844, height: 390 }
-  const toggle = page.locator('.battle-view')
-  const assertVertical = (active) =>
-    wait(
-      (expected) =>
-        document.querySelector('#mobile-app').dataset.verticalBattle ===
-        String(expected),
-      active,
-    )
-
-  await page.setViewportSize(portrait)
-  await toggle
-    .filter({ hasText: language === 'fr' ? 'Vue verticale' : 'Vertical view' })
-    .tap({ timeout: 5000 })
-  await assertVertical(true)
-  await wait(
-    () =>
-      window.goonkBattlePlanes?.version > 0 &&
-      window.goonkBattleSpriteBounds?.length > 1,
-  )
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'true')
-  await page.setViewportSize(landscape)
-  await assertVertical(false)
-  await page.setViewportSize(portrait)
-  await assertVertical(true)
-  await toggle
-    .filter({ hasText: language === 'fr' ? 'Vue classique' : 'Classic view' })
-    .tap({ timeout: 5000 })
-  await assertVertical(false)
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'false')
+async function openBattle(journey) {
+  const { page, engine } = journey
+  await startScenario(journey, scenario)
+  await tapBesideHero(journey, { right: 4, down: 0 })
+  await engine.until(({ hasPath }) => hasPath, 'The engine plans the path')
+  await chooseAction(journey, words.walk)
+  await placeTroopDuringTactics(journey, language)
   await page.setViewportSize(viewport)
-  assert.deepEqual(await combatSnapshot(), before)
 }
 
-async function inspectOpponent(tapAction) {
-  const before = await combatSnapshot()
-  const opponent = await page.evaluate(() =>
-    goonkMobileState.battleUnits.find(({ enemy }) => enemy),
-  )
+function combatSnapshot({ engine }) {
+  const { activeStack, battleUnits, heroMana, round } = engine.current()
+  return {
+    activeStack,
+    heroMana,
+    round,
+    units: battleUnits.map(
+      ({ stackId, count, x: positionX, y: positionY }) => ({
+        stackId,
+        count,
+        x: positionX,
+        y: positionY,
+      }),
+    ),
+  }
+}
+
+async function verifyVerticalBattleView(journey) {
+  const { page } = journey
+  const before = combatSnapshot(journey)
+  const toggle = page.getByRole('button', { name: words.view })
+  const strategy = page.getByRole('region', { name: words.strategy })
+  await page.setViewportSize(portrait)
+  await expect(toggle).toHaveText(words.vertical)
+  await strategy.waitFor()
+  await toggle.tap()
+  await expect(toggle).toHaveText(words.classic)
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await strategy.waitFor({ state: 'detached' })
+  const frames = await countDistinctFrames(page.getByRole('main'), 3)
+  assert(frames > 2, 'The vertical battle is drawn and animated')
+  await page.setViewportSize(landscape)
+  await expect(toggle).toHaveText(words.zoom)
+  await page.setViewportSize(portrait)
+  await expect(toggle).toHaveText(words.classic)
+  await toggle.tap()
+  await expect(toggle).toHaveText(words.vertical)
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await strategy.waitFor()
+  await page.setViewportSize(viewport)
+  assert.deepEqual(combatSnapshot(journey), before)
+}
+
+async function inspectOpponent(journey) {
+  const { page, engine } = journey
+  const before = combatSnapshot(journey)
+  const opponent = engine.current().battleUnits.find(({ enemy }) => enemy)
   assert(opponent)
-  await tapAction('battle-inspect')
-  await page.locator(`[data-inspect-stack="${opponent.stackId}"]`).tap()
-  await wait(
-    () =>
-      goonkMobileState.mode === 'creature' &&
-      goonkMobileState.creatureUnit?.inCombat,
+  await chooseAction(journey, words.inspect)
+  await page
+    .getByRole('button', { name: `${opponent.name} × ${opponent.count}` })
+    .first()
+    .tap()
+  const { creatureUnit: details } = await engine.until(
+    ({ mode, creatureUnit }) => mode === 'creature' && creatureUnit?.inCombat,
+    'The engine describes the opponent',
   )
-  const details = await page.evaluate(() => goonkMobileState.creatureUnit)
   for (const property of [
     'stackId',
     'count',
@@ -200,88 +153,89 @@ async function inspectOpponent(tapAction) {
   ]) {
     assert.equal(details[property], opponent[property], property)
   }
-  await page
-    .locator('[data-presentation-close]:visible, [data-ui-rail-close]:visible')
-    .tap({ timeout: 5000 })
-  await wait(
-    () => goonkMobileState.mode === 'battle' && goonkMobileState.canAct,
+  await page.getByRole('button', { name: words.close, exact: true }).tap()
+  await engine.until(
+    ({ mode, canAct }) => mode === 'battle' && canAct,
+    'The battle resumes',
   )
-  assert.deepEqual(await combatSnapshot(), before)
+  assert.deepEqual(combatSnapshot(journey), before)
 }
 
-try {
-  await openBattle()
-  await verifyVerticalBattleView()
-  const nav = page.locator('.mobile-nav')
-  const tapAction = async (label) => {
-    const button = nav.locator(`[data-ui=${label}]`)
-    if (!(await button.isVisible()))
-      await nav.locator('.ui-overflow-trigger').tap()
-    await button.tap({ timeout: 5000 })
-  }
-  await inspectOpponent(tapAction)
-  await tapAction('battle-magic')
-  await wait(() => goonkMobileState.mode === 'spellbook')
-  const cost = await page.evaluate(
-    () =>
-      goonkMobileState.spellbook.spells.find((spell) => spell.id === 15).cost,
+async function chooseMagicArrow(journey) {
+  const { page, engine } = journey
+  await chooseAction(journey, words.magic)
+  const { spellbook } = await engine.untilMode('spellbook')
+  const spell = spellbook.spells.find(
+    ({ id: spellId }) => spellId === magicArrow,
   )
-  assert(Number.isInteger(cost) && cost > 0)
-  await page.locator('[data-spell="15"]').tap({ timeout: 5000 })
-  await page.locator('[data-cast-spell]').tap({ timeout: 5000 })
-  await wait(
-    () => goonkMobileState.mode === 'battle' && goonkMobileState.spellTargeting,
+  assert(Number.isInteger(spell.cost) && spell.cost > 0)
+  await page
+    .getByRole('button', { name: `${spell.name} ${spell.cost} mana` })
+    .tap()
+  await page.getByRole('button', { name: words.choose(spell.cost) }).tap()
+  await engine.until(
+    ({ mode, spellTargeting }) => mode === 'battle' && spellTargeting,
+    'The engine asks for a target',
   )
-  assert.equal(await nav.locator('[data-ui=target]').count(), 0)
-  await tapAction('targets')
-  const confirm = nav.locator('[data-ui=target-picker-confirm]')
-  const target = await page.evaluate(() =>
-    goonkMobileState.battleCells.find(
-      (cell) =>
-        cell.spellTarget &&
-        goonkMobileState.battleUnits.some(
-          (unit) => unit.enemy && unit.x === cell.x && unit.y === cell.y,
-        ),
-    ),
-  )
-  assert(target)
-  assert.equal(
-    await nav.locator('[data-target-select]').inputValue(),
-    target.x + ',' + target.y,
-  )
-  assert.equal(await confirm.isEnabled(), true)
-  const selectionBounds = await confirm.boundingBox()
-  assert(selectionBounds.width >= 44 && selectionBounds.height >= 44)
-  const beforeCast = await page.evaluate(() => goonkMobileState.heroMana)
+  await expect(
+    page.getByRole('button', { name: words.move, exact: true }),
+  ).toHaveCount(0)
+  return spell
+}
+
+const firstSpellTarget = ({ battleCells, battleUnits }) =>
+  battleCells
+    .filter(({ spellTarget }) => spellTarget)
+    .map((cell) =>
+      battleUnits.find(
+        (unit) => unit.enemy && unit.x === cell.x && unit.y === cell.y,
+      ),
+    )
+    .find(Boolean)
+
+async function castThroughTargetPicker(journey, { cost }) {
+  const { page, engine } = journey
+  await chooseAction(journey, words.targets)
+  const target = firstSpellTarget(engine.current())
+  assert(target, 'The engine offers an enemy target')
+  const confirm = page.getByRole('button', { name: words.cast(target) })
+  await expect(confirm).toBeEnabled()
+  const { width, height } = await confirm.boundingBox()
+  assert(width >= 44 && height >= 44)
+  const { heroMana: beforeCast } = engine.current()
   assert(Number.isInteger(beforeCast) && beforeCast >= cost)
   await confirm.tap()
-  await wait(
-    (previousMana) =>
-      goonkMobileState.mode === 'battle' &&
-      !goonkMobileState.spellTargeting &&
-      goonkMobileState.heroMana < previousMana,
-    beforeCast,
+  const { heroMana: afterCast } = await engine.until(
+    ({ mode, spellTargeting, heroMana }) =>
+      mode === 'battle' && !spellTargeting && heroMana < beforeCast,
+    'The engine acknowledges the spell',
   )
-  assert.equal(await nav.locator('[data-ui=target-picker-confirm]').count(), 0)
-  const afterCast = await page.evaluate(() => goonkMobileState.heroMana)
+  await expect(confirm).toHaveCount(0)
   assert.equal(afterCast, beforeCast - cost)
-  assert.deepEqual(errors, [])
+}
+
+const journey = await openNativeJourney({
+  origin: process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8783',
+  browserName,
+  language,
+  viewport: landscape,
+  scenario: fixture,
+})
+try {
+  await openBattle(journey)
+  await verifyVerticalBattleView(journey)
+  await inspectOpponent(journey)
+  await castThroughTargetPicker(journey, await chooseMagicArrow(journey))
+  assert.deepEqual(journey.errors, [])
   console.log(
     'PASS',
-    engine,
+    browserName,
     'tactical placement, camera rotation, read-only inspection and native spell acknowledgement',
   )
 } catch (error) {
-  console.error(
-    await page.evaluate(() => ({
-      state: window.goonkMobileState?.mode,
-      selected: window.goonkMobileState?.selectedMap,
-      recovery: window.goonkSessionRecovery?.phase,
-      nav: document.querySelector('.mobile-nav')?.innerText,
-    })),
-    errors,
-  )
+  const { mode, selectedMap } = journey.engine.current() ?? {}
+  console.error({ mode, selectedMap, errors: journey.errors })
   throw error
 } finally {
-  await browser.close()
+  await journey.close()
 }

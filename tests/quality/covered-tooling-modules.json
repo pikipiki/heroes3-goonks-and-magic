@@ -69,5 +69,10 @@
   "tests/quality/g2-coverage.mjs",
   "tests/quality/g2-evidence.mjs",
   "tests/quality/browser-signals.mjs",
+  "tests/quality/check-concealment.mjs",
+  "tests/quality/concealment-review.mjs",
+  "tests/quality/dom-concealment.mjs",
+  "tests/quality/script-concealment.mjs",
+  "tests/quality/check-browser-signals.mjs",
   "tests/quality/page-scripts.mjs"
 ]

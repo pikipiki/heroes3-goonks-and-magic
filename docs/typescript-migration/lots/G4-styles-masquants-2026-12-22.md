@@ -241,7 +241,7 @@ Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et ag
 
 ## Parcours navigateur réécrits, 22 décembre
 
-Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md). Le 23 décembre, les six anciens parcours rouges sont réécrits et sept défauts d’écran corrigés, dont un héros affiché deux fois et une erreur React à chaque achat, ces deux derniers maintenant corrigés à la source pour toutes les listes et tous les boutons créés par le jeu ; les modules modifiés gardent une couverture de 100 %.
 
 La publication 51169647291 a cinq contrôles verts sur six. L’essai de la taverne cherchait le bouton « Plus », alors que « Fiche » s’affiche maintenant seule. L’essai de transfert appuyait sur « Tout vers » avant que le panneau affiche la fin du déplacement, et l’appui était ignoré. Les deux essais suivent l’écran affiché. Reste : suivre la nouvelle publication, puis qualifier les lots réunis.
 
@@ -255,7 +255,61 @@ Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-incom
 
 Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
 
-Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+Trois parcours réécrits (`lobby-income`, `lobby-visual`, `wog-options-stability`) sont rattachés à leurs preuves natives. Une réécriture de parcours lié à une preuve ERA doit relancer les tests de liaison.
+
+## Scripts natifs de G4 relancés, 22 décembre
+
+La branche `quality/agent-g4-20261222` rejoue `g4-native-scripts.yml` sur l’interface actuelle, avec quatre machines à la fois.
+
+Les dix essais natifs passent ([exécution 51142427670](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51142427670)). La vérification des exceptions a trouvé un défaut en paysage : le salon en ligne affichait les boutons du jeu par-dessus les siens, sous une barre qui cachait son titre. La barre d’actions est maintenant vide sous le salon et le marché mobiles, et revient en vue classique.
+
+Les critères de sortie, les exceptions et les points encore ouverts sont dans [Preuves G3 et G4](G3-G4-preuves-2026-12-22.md).
+
+Le canvas du jeu quitte la page au menu principal, à la préparation, au chargement et dans les campagnes. Les deux tests ajoutés échouent sur l’ancien code.
+
+En combat, l’étiquette « Follow camera » s’affiche « Caméra de suivi » en français et suit le changement de langue.
+
+Un contrôle bloquant refuse les masquages par opacité, découpe ou déplacement hors écran. Les règles CSS qui cachent un élément ont été [relues une par une](G4-revue-masquages-2026-12-22.md) et les règles mortes ou en double sont supprimées.
+
+La publication attend maintenant un job parallèle qui rejoue les parcours de cycle de vie et d’accessibilité de l’enveloppe.
+
+Le canvas du jeu reste affiché pendant le chargement d’une partie, même quand le moteur annonce encore le menu.
+
+Vérifié avec le vrai moteur : l’image de chargement est visible dès l’appui sur « Commencer l’aventure ».
+
+Le workflow `g3-lifecycle.yml` n’a plus de déclencheur de branche.
+
+Le contrôle des masquages lit aussi les scripts et les variables CSS. Douze règles de masquage de plus sont supprimées.
+
+La branche du lot G4 est réunie avec `quality/agents-20261222`. Deux parcours réécrits sans être rattachés à leur preuve native, `setup-accordions` et `wog-options-layout`, faisaient échouer un test de liaison. Ils passent dans les deux navigateurs et leurs empreintes sont enregistrées. Les décors des deux parcours de construction ne contiennent plus le pied « Retour » que le jeu ne monte plus.
+
+Un test vérifie que la feuille d’échange retrouve son « Retour » après la feuille de construction.
+
+Le second passage des masquages ne change aucune des 904 images comparées sur le serveur. Les dix scripts natifs de G4 sont verts sur `ac769753`.
+
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Cinq défauts du jeu trouvés par ces tests sont corrigés : focus de la vitesse et du scénario, deux noms accessibles et geste à deux doigts en combat. La suite DOM réunie passe : 1 022 tests. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Leurs signaux simulés sont devenus de vraies actions quand jsdom le permet, et les autres sont regroupés et comptés. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : deux minuteries de moins, 35 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec deux défauts trouvés et non corrigés. Suite d’interface complète verte, vrai jeu contrôlé dans Chromium et WebKit.
+
+La qualification 51214961826 du lot réuni (`52a409d7`) a refusé trois modules sans mesure complète. `online-login.mjs` est couvert depuis la fusion des tests d’interface B. `stable-capture.mjs` a maintenant ses tests. `lint.mjs` retrouve son contenu mesuré ; le contrôle des signaux passe dans `check-browser-signals.mjs`, lancé par la même commande `lint`.
+
+Huit parcours natifs pilotés par l’état publié du moteur, détail dans la [fiche du lot C](DETTE-parcours-c-2026-12-22.md).
+
+La mesure des performances en combat et la navigation des villes suivent aussi l’état du moteur ; contre-épreuves dans la fiche du lot C.
+
+Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des voleurs et la préparation de partie suivent l’état du moteur.
+
+La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur.
+
+Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sauf la mesure des performances, à confirmer sur GitHub Actions.
+
+La publication 51194735568 a cinq contrôles verts sur six. Le transfert de troupes sous WebKit y échoue encore, alors qu’il passe sur le serveur. L’outil de test fait défiler le panneau de 134 px puis appuie aussitôt, et le jeu rejette un appui dont la cible bouge. L’essai fait maintenant défiler avant d’appuyer, et affiche le panneau en cas d’échec. La cause sur GitHub reste une déduction jusqu’au prochain passage.
+
+
+Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : cinq minuteries de moins, 32 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec quatre défauts corrigés : troupe choisie perdue après un transfert sans réponse, « Commencer » bloqué après un choix de carte sans réponse, bulle d’appui long fermée par la précédente, et défilement vers un champ annulé après un retour dans l’onglet.
+
+En paysage, « Retour » ne recouvre plus la fin des listes de villes, de châteaux, de créatures à inspecter et de héros pour l’échange. Il est dans la colonne de droite ; les captures en portrait sont identiques. Voir [la fiche](DEFAUTS-listes-titres-2026-12-23.md).
 
 ## Second lot de parcours, 22 décembre
 

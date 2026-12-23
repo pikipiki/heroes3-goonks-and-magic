@@ -1,11 +1,10 @@
 import { constructionCatalogue } from './construction-catalogue.mjs'
 import { openEngineBridge, savedLanguage } from './engine-bridge-fixture.mjs'
 
-const markup = `<style>canvas#canvas{display:none}html,body{margin:0;width:100%;height:100%;overflow:hidden}#mobile-app{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;container:goonk-viewport / size!important;display:block!important}#mobile-app .mobile-sheet{position:absolute!important}</style><div id="mobile-app" data-active="true" data-sheet="build"><section class="mobile-sheet" role="dialog" aria-label="Construction"><header class="sheet-head"><h2>Bâtiments</h2><button data-ui="close-sheet">×</button></header><div class="sheet-body"></div><footer class="sheet-footer"><button data-ui="sheet-back">Retour</button></footer></section></div><script type="module">
-import"/web/i18n.mjs";import{createTownBuildingMenu}from"/web/town-building-menu.mjs";import{useActionDock}from"/web/ui/material-components.mjs";
+const markup = `<style>canvas#canvas{display:none}html,body{margin:0;width:100%;height:100%;overflow:hidden}#mobile-app{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;container:goonk-viewport / size!important;display:block!important}#mobile-app .mobile-sheet{position:absolute!important}</style><div id="mobile-app" data-active="true" data-sheet="build"><section class="mobile-sheet" role="dialog" aria-label="Construction"><header class="sheet-head"><h2>Bâtiments</h2><button data-ui="close-sheet">×</button></header><div class="sheet-body"></div></section></div><script type="module">
+import"/web/i18n.mjs";import{createTownBuildingMenu}from"/web/town-building-menu.mjs";
 let model={mode:"town",buildings:[]};
-const sheet=document.querySelector(".mobile-sheet"),body=sheet.querySelector(".sheet-body"),backButton=sheet.querySelector("[data-ui=sheet-back]");
-useActionDock(backButton.parentElement);
+const sheet=document.querySelector(".mobile-sheet"),body=sheet.querySelector(".sheet-body"),backButton=document.createElement("button");
 const controller=createTownBuildingMenu({body,getState:()=>model,asset:()=>"",backButton,canOpen:()=>true,openSheet:()=>{},closeSheet:()=>reportEngineCall("command",["close"]),command:(...args)=>reportEngineCall("command",args),notify:()=>{}});
 addEventListener("open",({detail:{state,target}})=>{controller.cancel(true);model=state;controller.open(target);});
 addEventListener("model",event=>{model=event.detail;controller.update(model);});

@@ -3,9 +3,12 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLogin } from '../../web/online-login.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import {
+  announceGameEvent,
+  repeatPendingSubmit,
+  sendLateEvent,
+} from './browser-signal-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
-import { submitWithoutValidation } from './native-contract-signals.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -65,7 +68,7 @@ it('validates names before calling the engine and accepts Enter', async () => {
   const { play, player, engine, login } = view
   expect(login.active).toBe(false)
   expect(play.childElementCount).toBe(0)
-  signalWindow('goonk-language')
+  announceGameEvent('goonk-language')
 
   localeSession.language = 'fr'
   login.update(readyState)
@@ -80,7 +83,9 @@ it('validates names before calling the engine and accepts Enter', async () => {
   window.Module = engine
   await player.user.type(input, 'ab')
   await view.press()
-  submitWithoutValidation(form)
+  form.noValidate = true
+  await player.user.type(input, '{Enter}')
+  form.noValidate = false
   expect(engine._malloc).not.toHaveBeenCalled()
   delete window.Module
   await player.user.clear(input)
@@ -99,7 +104,8 @@ it('validates names before calling the engine and accepts Enter', async () => {
   const written = engine.HEAPU8.slice(32, 40)
   expect(new TextDecoder().decode(written)).toBe('Hero1234')
   expect(view.connect().disabled).toBe(true)
-  submitWithoutValidation(form)
+  await player.user.type(input, '{Enter}')
+  repeatPendingSubmit(form)
   expect(view.calls).toHaveLength(1)
 })
 
@@ -116,7 +122,7 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   await view.press()
 
   localeSession.language = 'en'
-  signalWindow('goonk-language')
+  announceGameEvent('goonk-language')
   login.update(readyState)
   const submit = view.connect()
   expect(submit.disabled).toBe(true)
@@ -138,7 +144,7 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   login.update({ mode: 'map' })
   expect(login.active).toBe(false)
   expect(play.childElementCount).toBe(0)
-  submitWithoutValidation(form)
+  sendLateEvent(form, 'submit')
   expect(view.calls).toHaveLength(2)
   login.update(readyState)
   expect(view.nameField()).not.toBe(input)

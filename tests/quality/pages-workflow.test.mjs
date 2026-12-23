@@ -49,9 +49,14 @@ describe('the Pages workflow', () => {
   })
 
   it('deploys from main only after every suite, whatever the duration report does', () => {
-    expect(Object.keys(jobs)).toEqual(['build', 'durations', 'deploy'])
+    expect(Object.keys(jobs)).toEqual([
+      'build',
+      'lifecycle',
+      'durations',
+      'deploy',
+    ])
     expect(jobs.deploy).toMatch(
-      /^deploy:\n {4}if: github\.ref == 'refs\/heads\/main'\n {4}needs: build\n/,
+      /^deploy:\n {4}if: github\.ref == 'refs\/heads\/main'\n {4}needs: \[build, lifecycle\]\n/,
     )
     expect(jobs.durations).toContain('\n    needs: build\n')
     expect(jobs.durations).toContain('\n    continue-on-error: true\n')

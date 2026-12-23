@@ -48,6 +48,7 @@ import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from './theme.mjs';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
+import {optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
 const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
@@ -56,10 +57,7 @@ function remember(root){snapshots.set(root,[root,...root.querySelectorAll('*')].
 function restore(root){for(const {parent,children}of snapshots.get(root))for(const child of children)parent.append(child);}
 function watch(){if(cleanup)return;cleanup=new MutationObserver(records=>{for(const change of records)if(change.type==='attributes'&&change.target.matches('button[data-mui-component]'))change.target.classList.toggle('Mui-disabled',change.target.disabled);for(const root of roots.keys())if(!isMaterialNodeAlive(root))disposeMaterialRoot(root);forgetDetachedPanels();});cleanup.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});}
 const Themed=({children})=>h(StyledEngineProvider,{enableCssLayer:true},h(ThemeProvider,{theme:heroesTheme},children));
-function render(root,element){watch();let react=roots.get(root);if(!react){react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
-function propsFor(node){const props={};for(const attr of node.attributes){if(attr.name==='style'){const style={};for(const key of node.style)style[key.startsWith('--')?key:key.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=node.style.getPropertyValue(key);props.style=style;}else{const key=({class:'className',for:'htmlFor',tabindex:'tabIndex',readonly:'readOnly',maxlength:'maxLength',colspan:'colSpan',rowspan:'rowSpan',autofocus:'autoFocus'})[attr.name]||attr.name;if(['disabled','hidden','multiple','required','checked','selected','open'].includes(key))props[key]=true;else props[key]=attr.value;}}
- if(node.tagName==='INPUT'){if('value'in props){props.defaultValue=props.value;delete props.value;}if('checked'in props){props.defaultChecked=props.checked;delete props.checked;}}
- return props;}
+function render(root,element){watch();let react=roots.get(root);if(react)restoreReplacedText(snapshots.get(root));else{react=createRoot(root);roots.set(root,react);snapshots.set(root,[]);}flushSync(()=>react.render(h(Themed,null,element)));remember(root);}
 const fields=new WeakMap();
 export function syncMaterialFields(root){for(const node of root.querySelectorAll('input[data-mui-field]'))fields.get(node)?.();}
 function ChoiceField({input,label=[],labelProps,standalone=false}){
@@ -115,7 +113,7 @@ function NativeTabs({props,items}){
  const selected=Math.max(0,items.findIndex(item=>item.getAttribute('aria-pressed')==='true'));
  const [value,setValue]=useState(selected);useLayoutEffect(()=>setValue(selected),[selected]);
  const tabProps={...props,className:[props.className,vertical?'ui-vertical-tabs':''].filter(Boolean).join(' ')};
- return h(Tabs,{...tabProps,key:vertical?'vertical':'horizontal',component:'nav',value,orientation:vertical?'vertical':'horizontal',variant:vertical?'standard':'fullWidth',onChange:(_,next)=>setValue(next)},items.map((item,index)=>{const native=propsFor(item);if(native.className)native.className=native.className.split(/\s+/).filter(c=>c&&c!=='ui-button').join(' ');return h(Tab,{...native,key:index,value:index,'data-mui-component':'Tab',label:h(Box,{component:'span',className:'ui-tab-label'},...[...item.childNodes].map(element))});}));
+ return h(Tabs,{...tabProps,key:vertical?'vertical':'horizontal',component:'nav',value,orientation:vertical?'vertical':'horizontal',variant:vertical?'standard':'fullWidth',onChange:(_,next)=>setValue(next)},items.map((item,index)=>{const native=propsFor(item);if(native.className)native.className=native.className.split(/\s+/).filter(c=>c&&c!=='ui-button').join(' ');return h(Tab,{...native,key:index,value:index,'data-mui-component':'Tab',label:h(Box,{component:'span',className:'ui-tab-label'},...elements(item.childNodes))});}));
 }
 function NativeSplitButton({props,confirmNode,selectNode}){
  const [open,setOpen]=useState(false),groupRef=useRef(null),selectRef=useRef(null),menuPress=useMenuPressAfterOpeningTouch();
@@ -123,7 +121,7 @@ function NativeSplitButton({props,confirmNode,selectNode}){
  const selected=options.find(o=>o.selected)?.value??options[0]?.value??'';
  const [value,setValue]=useState(selected);useLayoutEffect(()=>setValue(selected),[selected]);
  const confirmProps=confirmNode?propsFor(confirmNode):{};
- const confirmChildren=confirmNode?[...confirmNode.childNodes].map(element):[];
+ const confirmChildren=confirmNode?elements(confirmNode.childNodes):[];
  const selectProps=selectNode?propsFor(selectNode):{};
  const menuLabel=props['data-menu-label']||'Choose option';
  return h(React.Fragment,null,
@@ -133,7 +131,7 @@ function NativeSplitButton({props,confirmNode,selectNode}){
   ),
   h('input',{...selectProps,ref:selectRef,type:'hidden',value,readOnly:true}),
   h(Menu,{anchorEl:groupRef.current,open:open&&Boolean(groupRef.current),onClose:()=>setOpen(false),...menuPress,anchorOrigin:{vertical:'top',horizontal:'right'},transformOrigin:{vertical:'bottom',horizontal:'right'}},
-   options.map((opt,index)=>h(MenuItem,{key:opt.value||index,selected:opt.value===value,disabled:opt.disabled,onClick:()=>{setOpen(false);setValue(opt.value);const selector=selectRef.current;selector.value=opt.value;selector.dispatchEvent(new Event('change',{bubbles:true}));}},opt.label))
+   uniqueKeys(options.map((opt,index)=>h(MenuItem,{key:opt.value||index,selected:opt.value===value,disabled:opt.disabled,onClick:()=>{setOpen(false);setValue(opt.value);const selector=selectRef.current;selector.value=opt.value;selector.dispatchEvent(new Event('change',{bubbles:true}));}},opt.label)))
   )
  );
 }
@@ -141,7 +139,7 @@ function NativeStepper({props,items}){
  const active=items.findIndex(item=>item.getAttribute('aria-current')==='step');
  return h(Stepper,{...props,component:'nav',orientation:'vertical',nonLinear:true,activeStep:active},items.map((item,index)=>{
   const button=item.querySelector('button');
-  return h(Step,{key:index,completed:item.hasAttribute('data-built'),active:index===active},button?h(StepButton,{...propsFor(button),'data-mui-component':'StepButton'},...[...button.childNodes].map(element)):h(StepLabel,null,item.textContent));
+  return h(Step,{key:index,completed:item.hasAttribute('data-built'),active:index===active},button?h(StepButton,{...propsFor(button),'data-mui-component':'StepButton'},...elements(button.childNodes)):h(StepLabel,null,item.textContent));
  }));
 }
 // Shared disclosure adapter: actual MUI Accordion/Summary/Details and Collapse.
@@ -152,24 +150,25 @@ function NativeAccordion({props,summary,content}){
  const ref=useCallback(node=>{native.current=node;if(node)Object.defineProperty(node,'open',{configurable:true,get:()=>node.dataset.expanded==='true',set:update});},[]);
  const {open,...attrs}=props;
  return h(Accordion,{...attrs,ref,expanded,'data-ui-accordion':'','data-expanded':String(expanded),onChange:(_,value)=>update(value)},
-  h(AccordionSummary,{...propsFor(summary),id:summary.id||id+'-summary','aria-controls':id+'-content','data-ui-accordion-summary':'', 'data-mui-component':'AccordionSummary',expandIcon:h(SvgIcon,{'aria-hidden':true},h('path',{d:'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z'}))},h(Box,{component:'span','data-ui-accordion-label':''},...[...summary.childNodes].map(element))),
-  h(AccordionDetails,{'data-ui-accordion-content':''},...content.map(element)));
+  h(AccordionSummary,{...propsFor(summary),id:summary.id||id+'-summary','aria-controls':id+'-content','data-ui-accordion-summary':'', 'data-mui-component':'AccordionSummary',expandIcon:h(SvgIcon,{'aria-hidden':true},h('path',{d:'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z'}))},h(Box,{component:'span','data-ui-accordion-label':''},...elements(summary.childNodes))),
+  h(AccordionDetails,{'data-ui-accordion-content':''},...elements(content)));
 }
+const elements=nodes=>uniqueKeys([...nodes].map(element));
 function element(node,index){if(node.nodeType===3)return node.textContent;if(node.nodeType!==1)return null;const props=propsFor(node);props.key=props.id||Object.entries(props).find(([key])=>key.startsWith('data-')&&!key.startsWith('data-ui-'))?.join(':')||index;
  if(node.hasAttribute('data-ui-rating')){const max=Math.max(1,Math.min(10,Number(node.dataset.max)||5)),value=Math.max(0,Math.min(max,Number(node.dataset.value)||0));return h(Rating,{...props,value,max,readOnly:true,size:'small',icon:h('span',{'aria-hidden':true},'◆'),emptyIcon:h('span',{'aria-hidden':true},'◇')});}
  if(node.hasAttribute('data-ui-chip'))return h(Chip,{...props,label:node.textContent,size:'small',variant:'outlined',color:['success','error'].includes(node.dataset.uiTone)?node.dataset.uiTone:'default'});
- if(node.hasAttribute('data-ui-radio-group'))return h(RadioGroup,{...props,component:node.localName},...[...node.childNodes].map(element));
- if(node.tagName==='TABLE')return h(Table,{...props,size:'small'},...[...node.childNodes].map(element));
- if(node.tagName==='THEAD')return h(TableHead,props,...[...node.childNodes].map(element));
- if(node.tagName==='TBODY')return h(TableBody,props,...[...node.childNodes].map(element));
- if(node.tagName==='TR')return h(TableRow,props,...[...node.childNodes].map(element));
- if(['TD','TH'].includes(node.tagName))return h(TableCell,{...props,component:node.localName},...[...node.childNodes].map(element));
+ if(node.hasAttribute('data-ui-radio-group'))return h(RadioGroup,{...props,component:node.localName},...elements(node.childNodes));
+ if(node.tagName==='TABLE')return h(Table,{...props,size:'small'},...elements(node.childNodes));
+ if(node.tagName==='THEAD')return h(TableHead,props,...elements(node.childNodes));
+ if(node.tagName==='TBODY')return h(TableBody,props,...elements(node.childNodes));
+ if(node.tagName==='TR')return h(TableRow,props,...elements(node.childNodes));
+ if(['TD','TH'].includes(node.tagName))return h(TableCell,{...props,component:node.localName},...elements(node.childNodes));
  if(node.hasAttribute('data-ui-tabs'))return h(NativeTabs,{key:props.key,props,items:[...node.children].filter(child=>child.tagName==='BUTTON')});
  if(node.hasAttribute('data-ui-split-button'))return h(NativeSplitButton,{key:props.key,props,confirmNode:node.querySelector(':scope>button'),selectNode:node.querySelector(':scope>select')});
  if(node.hasAttribute('data-ui-stepper'))return h(NativeStepper,{key:props.key,props,items:[...node.children]});
  if(node.tagName==='DETAILS'){const summary=node.querySelector(':scope>summary');return h(NativeAccordion,{key:props.key,props,summary,content:[...node.childNodes].filter(child=>child!==summary)});}
- const choice=node.tagName==='LABEL'&&node.querySelector(':scope>input[type=radio],:scope>input[type=checkbox]');if(choice)return h(ChoiceField,{key:props.key,input:propsFor(choice),labelProps:props,label:[...node.childNodes].filter(child=>child!==choice).map(element)});
- const children=[...node.childNodes].map(element);if(node.tagName==='BUTTON'){const icon=/^[✕×✖−+☰▶■]$/u.test(node.textContent.trim())&&!!node.getAttribute('aria-label');props['data-mui-component']=icon?'IconButton':'Button';props.variant=node.classList.contains('primary')||node.dataset.uiVariant==='filled'?'contained':'outlined';if(icon)delete props.variant;const tooltip=node.matches('[data-exchange-slot]')?(props['aria-label']||node.textContent.trim()):undefined;return h(NativeButton,{key:props.key,component:icon?IconButton:Button,props,children,tooltip});}
+ const choice=node.tagName==='LABEL'&&node.querySelector(':scope>input[type=radio],:scope>input[type=checkbox]');if(choice)return h(ChoiceField,{key:props.key,input:propsFor(choice),labelProps:props,label:elements([...node.childNodes].filter(child=>child!==choice))});
+ const children=elements(node.childNodes);if(node.tagName==='BUTTON'){const icon=/^[✕×✖−+☰▶■]$/u.test(node.textContent.trim())&&!!node.getAttribute('aria-label');props['data-mui-component']=icon?'IconButton':'Button';props.variant=node.classList.contains('primary')||node.dataset.uiVariant==='filled'?'contained':'outlined';if(icon)delete props.variant;const tooltip=node.matches('[data-exchange-slot]')?(props['aria-label']||node.textContent.trim()):undefined;return h(NativeButton,{key:props.key,component:icon?IconButton:Button,props,children,tooltip});}
  if(node.matches('.ui-form-stack'))return h(Stack,{...props,component:node.localName,spacing:2,useFlexGap:true},...children);
  if(node.matches('.map-movement-settings,.battle-view-setting'))return h(Stack,{...props,component:node.localName,spacing:1,useFlexGap:true,className:props.className+' ui-form-section'},...children);
  if(node.tagName==='HEADER')return h(Toolbar,{...props,component:'header',disableGutters:true,variant:'dense'},...children);
@@ -191,8 +190,8 @@ function element(node,index){if(node.nodeType===3)return node.textContent;if(nod
 // Render real MUI buttons before a factory attaches its native command handlers.
 // The existing bridge and canvas nodes remain owned by their original modules.
 export function renderMarkup(root,markup,{stable=false}={}){if(root.tagName==='TEMPLATE'){root.innerHTML=markup;return;}if(['SELECT','OPTION','OPTGROUP'].includes(root.tagName)){root.innerHTML=markup;return;}
- if(!stable)disposeMaterialRoot(root);const template=document.createElement('template');template.innerHTML=markup;render(root,root.matches('.game-menu-body[data-view=settings]')?h(Stack,{spacing:2,useFlexGap:true,className:'ui-form-stack'},...[...template.content.childNodes].map(element)):h(React.Fragment,null,...[...template.content.childNodes].map(element)));}
-export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,option.label)):option.label))));}
+ if(!stable)disposeMaterialRoot(root);const template=document.createElement('template');template.innerHTML=markup;render(root,root.matches('.game-menu-body[data-view=settings]')?h(Stack,{spacing:2,useFlexGap:true,className:'ui-form-stack'},...elements(template.content.childNodes)):h(React.Fragment,null,...elements(template.content.childNodes)));}
+export function renderMaterialSelect(host,{select,label,options,value,disabled,direction,onChange}){render(host,h(Select,{menuDirection:direction,value,disabled,displayEmpty:true,fullWidth:true,className:'material-select-trigger',inputProps:{'aria-label':label},onChange:event=>onChange(event.target.value)},uniqueKeys(options.map(option=>h(MenuItem,{key:option.value,value:option.value,disabled:option.disabled},option.icon?h(Box,{component:'span',className:'ui-select-option',sx:{display:'flex',alignItems:'center',gap:1,minWidth:0}},h(Box,{component:'img',src:option.icon,alt:'',width:20,height:20,sx:{objectFit:'contain',flexShrink:0}}),h('span',null,optionLabel(option))):optionLabel(option))))));}
 export function disposeMaterialRoot(host,restoreDom=true){const root=roots.get(host);if(root){for(const child of [...roots.keys()])if(child!==host&&host.contains(child))disposeMaterialRoot(child);if(restoreDom)restore(host);root.unmount();roots.delete(host);snapshots.delete(host);}}
 export {heroesTheme,detachMaterialPanel,isMaterialNodeAlive};
 
@@ -307,10 +306,11 @@ export function createMaterialElement(tag='div'){
  for(const [type,handler,options]of listeners)node.addEventListener(type,handler,options);
  if(tag==='button'){Object.defineProperty(node,'className',{configurable:true,get:()=>node.getAttribute('class')||'',set:value=>{
   const custom=[...new Set(String(value).split(/\s+/).filter(name=>name&&!name.startsWith('Mui')&&!name.startsWith('css-')))];
-  const props=propsFor(node);props.className=custom.join(' ');props.variant='outlined';
+  const {disabled,...props}=propsFor(node);props.className=custom.join(' ');props.variant='outlined';
   // Store adapter classes as actual MUI props. Ripple/focus renders then keep
   // the overflow trigger marker instead of overwriting imperative DOM classes.
   flushSync(()=>react.render(h(Themed,null,h(Button,props))));
+  node.classList.toggle('Mui-disabled',node.disabled);
  }});}
  isolated.set(node,{host,react,connected:false});
  if(!isolatedObserver){isolatedObserver=new MutationObserver(()=>{for(const [node,record]of isolated){if(node.isConnected)record.connected=true;else if(record.connected&&!isMaterialNodeAlive(node)){record.host.append(node);record.react.unmount();isolated.delete(node);}}});isolatedObserver.observe(document.body,{childList:true,subtree:true});}

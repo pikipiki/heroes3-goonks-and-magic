@@ -1,7 +1,7 @@
-import { within } from 'storybook/test'
+import { userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { signalElement, signalWindow } from './browser-signal-fixtures.mjs'
+import { reportScroll, signalWindow } from './browser-signal-fixtures.mjs'
 import {
   canvasContext,
   hallDouble,
@@ -245,7 +245,7 @@ const fortState = {
   ],
 }
 
-it('paints the fort icons inside the gallery until every portrait is ready', () => {
+it('paints the fort icons inside the gallery until every portrait is ready', async () => {
   const view = mount()
   const icons = fortIcons()
   doubles.hall.canvases = icons.all
@@ -279,10 +279,10 @@ it('paints the fort icons inside the gallery until every portrait is ready', () 
   window.goonkPortraitVersion = 7
   view.presentation.paint(source)
   expect(doubles.paintHD).toHaveBeenCalledTimes(4)
-  signalElement(view.panel, 'scroll')
+  reportScroll(view.panel)
   view.presentation.paint(source)
   signalWindow('resize')
-  signalElement(view.panel, 'pointerup')
+  await userEvent.click(view.panel)
   view.presentation.paint(source)
   expect(doubles.paintHD).toHaveBeenCalledTimes(4)
   expect(icons.stage.width).toBe(60)

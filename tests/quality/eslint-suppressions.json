@@ -1634,7 +1634,7 @@
   },
   "src/ui/runtime.mjs": {
     "id-length": {
-      "count": 10
+      "count": 8
     },
     "no-restricted-syntax": {
       "count": 1
@@ -3388,7 +3388,7 @@
   },
   "tests/quality/mobile-town-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 18
+      "count": 17
     }
   },
   "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {
@@ -3768,11 +3768,8 @@
     }
   },
   "web/army-panel.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 5
+      "count": 4
     },
     "max-lines-per-function": {
       "count": 1
@@ -4211,10 +4208,10 @@
   },
   "web/mobile.mjs": {
     "goonk/no-set-timeout": {
-      "count": 3
+      "count": 1
     },
     "id-length": {
-      "count": 93
+      "count": 92
     },
     "max-lines": {
       "count": 1
@@ -4237,11 +4234,8 @@
     }
   },
   "web/online-lobby.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
-      "count": 4
+      "count": 3
     },
     "max-lines-per-function": {
       "count": 1
@@ -4283,10 +4277,10 @@
   },
   "web/runtime-scheduling.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
-      "count": 2
+      "count": 1
     },
     "no-restricted-syntax": {
       "count": 2
@@ -4491,20 +4485,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/adibou-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 18
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
-    }
-  },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 3
@@ -4607,13 +4587,7 @@
   },
   "work/browser-tests/army-upgrades-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "playwright/no-force-option": {
       "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 12
     }
   },
   "work/browser-tests/artifact-combination-native-e2e.mjs": {
@@ -4990,10 +4964,7 @@
   },
   "work/browser-tests/battle-performance-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
+      "count": 4
     }
   },
   "work/browser-tests/battle-result-screen-cases.mjs": {
@@ -5024,22 +4995,6 @@
     },
     "id-length": {
       "count": 25
-    }
-  },
-  "work/browser-tests/battle-tactics-native-interaction.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    }
-  },
-  "work/browser-tests/battle-target-picker-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
     }
   },
   "work/browser-tests/boot-screen-e2e.mjs": {
@@ -5187,20 +5142,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 21
-    }
-  },
-  "work/browser-tests/campaign-setup-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
     }
   },
   "work/browser-tests/capture-idle.mjs": {
@@ -6834,45 +6775,9 @@
       "count": 1
     }
   },
-  "work/browser-tests/guild-intelligence-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 16
-    },
-    "playwright/no-raw-locators": {
-      "count": 5
-    }
-  },
-  "work/browser-tests/hall-map-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 14
-    },
-    "id-length": {
-      "count": 45
-    },
-    "playwright/no-raw-locators": {
-      "count": 48
-    }
-  },
   "work/browser-tests/henchman-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
-    }
-  },
-  "work/browser-tests/hero-army-details-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
     },
     "playwright/no-raw-locators": {
       "count": 14
@@ -6913,23 +6818,6 @@
       "count": 3
     }
   },
-  "work/browser-tests/hero-movement-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 25
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 30
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 3
-    }
-  },
   "work/browser-tests/hero-paths-withdrawal-compatibility-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 10
@@ -6962,14 +6850,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 16
-    }
-  },
-  "work/browser-tests/hero-spellbook-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
     }
   },
   "work/browser-tests/hero-transition-e2e.mjs": {
@@ -7182,20 +7062,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/lobby-design-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 2
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
-    }
-  },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18
@@ -7291,20 +7157,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/map-overview-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 4
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/map-rotation-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 14
@@ -7361,20 +7213,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 3
-    }
-  },
-  "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 10
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/material-real-prototypes-e2e.mjs": {
@@ -7797,23 +7635,6 @@
     },
     "playwright/no-wait-for-selector": {
       "count": 2
-    }
-  },
-  "work/browser-tests/modal-rail-chrome-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 27
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 20
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
     }
   },
   "work/browser-tests/mouse-hover-e2e.mjs": {
@@ -8429,26 +8250,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/recruitment-families-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 27
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 10
-    },
-    "id-length": {
-      "count": 37
-    },
-    "no-restricted-syntax": {
-      "count": 2
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 62
-    }
-  },
   "work/browser-tests/recruitment-focus-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 8
@@ -8801,20 +8602,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/spellbook-menu-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 26
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 53
-    }
-  },
   "work/browser-tests/spellbook-scroll-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 12
@@ -8875,17 +8662,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 2
-    }
-  },
-  "work/browser-tests/tavern-army-details-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
     }
   },
   "work/browser-tests/tavern-commander-native-e2e.mjs": {
@@ -9075,20 +8851,6 @@
       "count": 2
     }
   },
-  "work/browser-tests/town-navigation-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    }
-  },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 14
@@ -9128,17 +8890,6 @@
       "count": 18
     }
   },
-  "work/browser-tests/town-war-machine-residency-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 11
-    }
-  },
   "work/browser-tests/troop-actions-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 11
@@ -9148,25 +8899,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 9
-    }
-  },
-  "work/browser-tests/troop-deployment-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 16
-    }
-  },
-  "work/browser-tests/troop-equipment-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 7
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
     }
   },
   "work/browser-tests/troop-equipment-screen-cases.mjs": {
@@ -9180,14 +8912,6 @@
   "work/browser-tests/troop-management-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 13
-    }
-  },
-  "work/browser-tests/troop-rank-native-check.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 1
     },
     "playwright/no-raw-locators": {
       "count": 13

@@ -2,7 +2,6 @@ import { screen, userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { requestDismissal } from './native-contract-signals.mjs'
 
 const mountedBoundaries = []
 
@@ -26,6 +25,12 @@ const settle = async () => {
   await Promise.resolve()
 }
 
+async function pressEscape(root) {
+  root.tabIndex = -1
+  root.focus()
+  await userEvent.keyboard('{Escape}')
+}
+
 function modalSection(className = '') {
   const section = document.createElement('section')
   section.className = className
@@ -34,7 +39,7 @@ function modalSection(className = '') {
   return section
 }
 
-it('closes sheets on Escape through their enabled close button only', () => {
+it('closes sheets on Escape through their enabled close button only', async () => {
   const sheet = modalSection('mobile-sheet')
   const close = document.createElement('button')
   close.dataset.ui = 'close-sheet'
@@ -44,13 +49,15 @@ it('closes sheets on Escape through their enabled close button only', () => {
   document.body.append(sheet)
   const boundary = attachModal(sheet)
   expect(boundary.open).toBe(true)
-  requestDismissal(sheet)
+  await pressEscape(sheet)
   expect(clicks).toHaveBeenCalledTimes(1)
   close.disabled = true
-  requestDismissal(sheet)
+  await pressEscape(sheet)
   expect(clicks).toHaveBeenCalledTimes(1)
   close.remove()
-  requestDismissal(sheet)
+  const setOpen = vi.spyOn(boundary, 'setOpen')
+  await pressEscape(sheet)
+  expect(setOpen).not.toHaveBeenCalled()
   expect(boundary.open).toBe(true)
 })
 
@@ -58,7 +65,7 @@ it('ignores Escape for modals without a close control and backdrop clicks', asyn
   const recovery = modalSection('session-recovery')
   document.body.append(recovery)
   const boundary = attachModal(recovery)
-  requestDismissal(recovery)
+  await pressEscape(recovery)
   expect(boundary.open).toBe(true)
 
   const loose = modalSection()
@@ -69,11 +76,13 @@ it('ignores Escape for modals without a close control and backdrop clicks', asyn
   const looseBoundary = attachModal(loose)
   expect(loose.getAttribute('aria-labelledby')).toBe('kept-title')
   expect(useModalBoundary(loose, null)).toBe(looseBoundary)
-  requestDismissal(loose)
+  await pressEscape(loose)
   const [backdrop] = screen
     .getAllByRole('presentation', { hidden: true })
     .slice(-1)
+  const setOpen = vi.spyOn(looseBoundary, 'setOpen')
   await userEvent.click(backdrop)
+  expect(setOpen).not.toHaveBeenCalled()
   expect(looseBoundary.open).toBe(true)
 })
 
@@ -104,6 +113,22 @@ it('closes a modal hidden by a logical ancestor or its portal container', async 
   expect(sheetBoundary.open).toBe(false)
 })
 
+it('closes a modal moved to the game shell when its original section is hidden', async () => {
+  const app = document.createElement('div')
+  app.id = 'mobile-app'
+  const holder = document.createElement('div')
+  const section = modalSection()
+  holder.append(section)
+  app.append(holder)
+  document.body.append(app)
+  const boundary = attachModal(section)
+  expect(boundary.open).toBe(true)
+  expect(holder.contains(section)).toBe(false)
+  holder.hidden = true
+  await settle()
+  expect(boundary.open).toBe(false)
+})
+
 it('closes a modal whose parent dialog closes', async () => {
   const dialog = document.createElement('dialog')
   const section = modalSection()
@@ -117,7 +142,7 @@ it('closes a modal whose parent dialog closes', async () => {
   expect(boundary.open).toBe(false)
 })
 
-it('keeps a native dialog open when its cancel event is prevented', () => {
+it('keeps a native dialog open when its cancel event is prevented', async () => {
   const dialog = document.createElement('dialog')
   dialog.getClientRects = () => [{ width: 100, height: 100 }]
   document.body.append(dialog)
@@ -128,10 +153,10 @@ it('keeps a native dialog open when its cancel event is prevented', () => {
   dialog.addEventListener('cancel', preventCancel, { once: true })
   dialog.showModal()
   expect(boundary.open).toBe(true)
-  requestDismissal(dialog)
+  await pressEscape(dialog)
   expect(preventCancel).toHaveBeenCalledOnce()
   expect(dialog.open).toBe(true)
-  requestDismissal(dialog)
+  await pressEscape(dialog)
   expect(dialog.open).toBe(false)
   expect(boundary.open).toBe(false)
 })

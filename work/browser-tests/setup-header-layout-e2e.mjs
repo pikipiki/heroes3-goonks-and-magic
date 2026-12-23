@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import {
   assertInside,
+  containerBox,
   forEachBrowser,
   openEngineBridge,
   savedLanguage,
@@ -54,12 +55,6 @@ const sizes = [
   { width: 752, height: 284 },
   { width: 844, height: 390 },
 ]
-const styles = [
-  'mobile.css',
-  'game-menu.css',
-  'h3-theme.css',
-  'mobile-upgrade.css',
-]
 mkdirSync(output, { recursive: true })
 
 const bottom = (box) => box.y + box.height
@@ -82,6 +77,15 @@ const measure = async (page) => {
   const boxes = {}
   for (const [name, part] of Object.entries(parts))
     boxes[name] = await part.boundingBox()
+  boxes.chrome = await containerBox(
+    page.getByRole('region', { name: /Goonk/ }),
+    /button "(Game menu|Menu du jeu)"/,
+  )
+  boxes.header = await containerBox(main, /heading .*\[level=1\]/)
+  boxes.dock = await containerBox(
+    main,
+    /- paragraph .* · (Ready to play|Prêt à jouer)$/,
+  )
   return { parts, boxes }
 }
 
@@ -101,18 +105,18 @@ async function checkHeader({ page, bridge, mode, size, label }) {
       label + ': ' + name + ' inside viewport',
     )
   if (size.width > size.height) {
-    const band = Math.max(bottom(boxes.menu), bottom(boxes.close))
+    const { chrome, header, dock } = boxes
     assert(
-      boxes.eyebrow.y >= band,
+      header.y >= bottom(chrome),
       'Setup title follows the shared command band',
     )
-    const header = Math.max(bottom(boxes.title), bottom(boxes.choice))
-    assert(boxes.status.y >= header, 'Start actions follow the header')
-    assert(boxes.start.y >= header, 'The start button follows the header')
-    assert(
-      boxes.title.x >= boxes.menu.x,
-      'Setup title stays in right rail ' + label,
-    )
+    assert(dock.y >= bottom(header), 'Start actions follow the header')
+    for (const part of [header, dock, boxes.title])
+      assert(
+        part.x >= chrome.x,
+        'Setup header and actions stay in the right rail ' +
+          JSON.stringify({ label, chrome, part }),
+      )
   }
   await bridge.clear()
   await parts.close.tap()
@@ -138,7 +142,7 @@ await forEachBrowser(async ({ name, browser }) => {
       storageState: savedLanguage(language),
     })
     const page = await context.newPage()
-    const bridge = await openEngineBridge(page, { styles })
+    const bridge = await openEngineBridge(page)
     for (const mode of ['lobby', 'load'])
       for (const size of sizes)
         await checkHeader({

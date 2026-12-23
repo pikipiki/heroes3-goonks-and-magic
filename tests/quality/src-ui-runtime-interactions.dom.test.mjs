@@ -1,7 +1,7 @@
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { signalKey } from './browser-signal-fixtures.mjs'
+import { pressSliderKey } from './browser-signal-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   createMaterialField,
@@ -57,8 +57,7 @@ it('reports a new slider value through both native bridge events', () => {
       changes.push([event.type, event.target.value])
     })
   }
-  slider.focus()
-  signalKey(slider, 'ArrowRight')
+  pressSliderKey(slider, 'ArrowRight')
   expect(slider.value).toBe('5')
   expect(changes).toEqual([
     ['input', '5'],

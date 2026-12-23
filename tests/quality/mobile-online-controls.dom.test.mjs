@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, expect, it } from 'vitest'
+import { screen } from 'storybook/test'
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
@@ -6,6 +7,7 @@ import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 let actions
+let player
 
 const names = {
   'online-create': /^(?:Create game|Créer)/u,
@@ -23,6 +25,7 @@ beforeAll(async () => {
   })
   environment = game.env
   actions = playerControls(game.navigation)
+  player = game.player
 })
 
 afterAll(() => closeGame(environment))
@@ -125,5 +128,50 @@ it.each([
     expect(control('online-save')).not.toBeNull()
     await press('begin')
     expect(command).toHaveBeenCalledExactlyOnceWith(22, 0, 0, 0, 0, 0)
+  },
+)
+
+it.each([
+  ['fr', 'Commencer', /^Le jeu n’a pas confirmé ce scénario/u],
+  ['en', 'Start game', /^The game did not confirm this scenario/u],
+])(
+  'tells the host in %s that a scenario was not confirmed, once the game keeps publishing the same room',
+  (language, startLabel, message) => {
+    localeSession.language = language
+    environment.runtime._vcmiOnlineRoomAction = vi.fn()
+    const suggested = {
+      index: 1,
+      name: 'Duel',
+      path: 'maps/duel.h3m',
+      width: 36,
+      height: 36,
+      players: 2,
+      humanCastleChoices: 2,
+      castleChoice: true,
+    }
+    const room = {
+      mode: 'online-lobby',
+      onlinePage: 'match',
+      onlineHost: true,
+      onlineRoomLimit: 2,
+      onlinePlayerCount: 2,
+      onlineScenarios: [suggested],
+      onlineScenarioIndex: 0,
+      selectedMap: 'Arena',
+    }
+    sendState({ mode: 'online-lobby', onlinePage: 'browser' }, environment)
+    sendState(room, environment)
+    const command = environment.runtime._vcmiMobileCommand
+    expect(command).toHaveBeenLastCalledWith(84, 1, 0, 0, 0, 0)
+    expect(player.button(startLabel).disabled).toBe(true)
+    vi.advanceTimersByTime(5000)
+    sendState(room, environment)
+    expect(player.button(startLabel).disabled).toBe(true)
+    expect(screen.queryByText(message)).toBeNull()
+    vi.advanceTimersByTime(1000)
+    sendState(room, environment)
+    expect(player.button(startLabel).disabled).toBe(false)
+    expect(screen.getByText(message)).toBeTruthy()
+    delete environment.runtime._vcmiOnlineRoomAction
   },
 )

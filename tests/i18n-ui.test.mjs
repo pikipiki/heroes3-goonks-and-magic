@@ -8,9 +8,19 @@ const translate=createTranslator(catalogue,aliases);
 
 test('English battle labels cover title-case and uppercase screen tags',()=>{
  assert.equal(translate('⚔️ Écran d’action'),'⚔️ Action screen');
+ assert.equal(translate('🎥 Follow camera','fr'),'🎥 Caméra de suivi');
+ assert.equal(translate('🎥 Caméra de suivi'),'🎥 Follow camera');
  assert.equal(translate('ÉCRAN D’ACTION'),'ACTION SCREEN');
  assert.equal(translate('CAMÉRA DE SUIVI'),'TRACKING CAMERA');
  assert.equal(translate('Écran d’action. Touchez une case ou une cible pour préparer une action.'),'Action screen. Tap a tile or target to prepare an action.');
+});
+
+test('The garrison named by the engine follows the language in every army label',()=>{
+ assert.equal(translate('Garnison'),'Garrison');
+ assert.equal(translate('Garnison, slot 1 : empty'),'Garrison, slot 1 : empty');
+ assert.equal(translate('All to Garnison'),'All to Garrison');
+ assert.equal(translate('Transfer all: Christian → Garnison'),'Transfer all: Christian → Garrison');
+ assert.equal(translate('Garnison','fr'),'Garnison');
 });
 
 test('Live health stats translate short PV labels without rewriting words or identifiers',()=>{
@@ -59,6 +69,8 @@ test('English wording variants translate completely and never corrupt localized 
   assert.equal(translate(fr,'fr'),fr,fr);
  }
  assert.equal(translate('Recruits in 3 days','fr'),'Recrues dans 3 jours');
+ assert.equal(translate('Saved game','fr'),'Partie sauvegardée');
+ assert.equal(translate('Partie sauvegardée','en'),'Saved adventure');
  assert.equal(translate('3 fantômes restent dans la ruine.','en'),'3 ghosts remain in the ruins.');
  assert.equal(translate('Update ready — reload the page to apply it.','fr'),'Mise à jour prête — recharge la page pour l’appliquer.');
 });

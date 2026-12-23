@@ -1,7 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { signalChange } from './browser-signal-fixtures.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
@@ -306,8 +305,9 @@ it.each([
     command.mockClear()
 
     const field = within(application).getByRole('combobox', { name: 'Carte' })
-    field.value = ''
-    signalChange(field)
+    field.append(new Option())
+    await player.user.selectOptions(field, '')
+    expect(field.value).toBe('')
     expect(command).not.toHaveBeenCalled()
     expect(setting(mapCard()).getAttribute('aria-busy')).toBe('false')
 

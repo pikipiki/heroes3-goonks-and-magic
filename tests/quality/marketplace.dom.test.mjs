@@ -177,11 +177,16 @@ it('reports shortages, timeouts and off-turn trades, and uses fallback names', a
   await view.press('trade')
   vi.advanceTimersByTime(4000)
   expect(total().textContent).toBe('Exchange could not be confirmed.')
+  expect(view.control('trade').disabled).toBe(false)
+  await view.press('trade')
+  expect(view.command).toHaveBeenCalledTimes(2)
+  expect(total().textContent).toBe('Exchanging…')
+  vi.advanceTimersByTime(4000)
   view.market.update(marketState({ turn: false }))
   expect(view.control('trade').textContent).toBe('Available on your turn')
   view.control('trade').disabled = false
   await view.press('trade')
-  expect(view.command).toHaveBeenCalledOnce()
+  expect(view.command).toHaveBeenCalledTimes(2)
 })
 
 it('validates typed lot counts and keeps a focused field untouched', async () => {
