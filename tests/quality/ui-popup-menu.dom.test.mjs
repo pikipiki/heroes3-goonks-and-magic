@@ -1,6 +1,13 @@
+import { userEvent } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createPopupMenu, closeDetachedMenu } from '../../web/ui/menu.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import {
+  requestDialogCancel,
+  signalElement,
+  signalKey,
+  signalWindow,
+} from './browser-signal-fixtures.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -56,20 +63,21 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', () => 
   menuA.list.scrollTop = 20
   frames.shift()?.()
   itemTwo.focus()
-  for (const key of [
-    'ArrowUp',
-    'ArrowDown',
-    'Home',
-    'End',
-    'a',
-    'z',
-    'Enter',
-    'Tab',
+  for (const [key, focused] of [
+    ['ArrowUp', itemOne],
+    ['ArrowDown', itemTwo],
+    ['Home', itemOne],
+    ['End', itemTwo],
+    ['a', itemOne],
+    ['z', itemOne],
+    ['Enter', itemOne],
   ]) {
-    menuA.list.dispatchEvent(
-      new KeyboardEvent('keydown', { key, bubbles: true }),
-    )
+    signalKey(document.activeElement, key)
+    expect(document.activeElement).toBe(focused)
+    expect(menuA.open).toBe(true)
   }
+  signalKey(document.activeElement, 'Tab')
+  expect(document.activeElement).toBe(anchor)
   expect(menuA.open).toBe(false)
 
   menuA.show()
@@ -118,7 +126,9 @@ function makeAnchorPair() {
   return { container, anchor, anchorTwo }
 }
 
-it('closes popup menus on backdrop, shield, dialog, resize and detached events', () => {
+it('closes popup menus on backdrop, shield, dialog, resize and detached events', async () => {
+  const user = userEvent.setup()
+  const pressOn = (target) => user.pointer({ keys: '[MouseLeft>]', target })
   const sessionSymbol = Symbol.for('heroes-goonk.ui-menu')
   if (globalThis[sessionSymbol]) globalThis[sessionSymbol].installed = false
   const visualListeners = []
@@ -148,17 +158,15 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   expect(menuA.open).toBe(false)
   expect(menuB.open).toBe(true)
 
-  document.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-  )
+  signalKey(document.body, 'Escape')
   expect(menuB.open).toBe(false)
 
   menuA.show()
   const hostChild = document.createElement('span')
   menuA.host.append(hostChild)
-  hostChild.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+  await pressOn(hostChild)
   expect(menuA.open).toBe(true)
-  menuA.host.dispatchEvent(new Event('pointerdown', { bubbles: false }))
+  await pressOn(menuA.host)
   expect(menuA.open).toBe(false)
 
   menuA.show()
@@ -171,20 +179,22 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   }
   capturedClickListeners.at(-1)?.(trustedClick)
   expect(trustedClick.preventDefault).toHaveBeenCalledTimes(1)
-  itemOne.click()
+  await user.click(itemOne)
   expect(menuA.open).toBe(false)
 
   menuA.show()
-  container.dispatchEvent(
-    new Event('cancel', { bubbles: true, cancelable: true }),
-  )
+  expect(requestDialogCancel(container)).toBe(false)
+  expect(menuA.open).toBe(false)
   menuA.show()
-  container.dispatchEvent(new Event('close', { bubbles: true }))
+  signalElement(container, 'close')
+  expect(menuA.open).toBe(false)
   menuA.show()
-  window.dispatchEvent(new Event('resize'))
+  signalWindow('resize')
+  expect(menuA.open).toBe(false)
   menuA.show()
-  document.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+  await pressOn(document.body)
   capturedClickListeners.at(-1)?.(trustedClick)
+  expect(trustedClick.preventDefault).toHaveBeenCalledTimes(1)
   for (const listener of visualListeners) listener()
   expect(menuA.open).toBe(false)
 

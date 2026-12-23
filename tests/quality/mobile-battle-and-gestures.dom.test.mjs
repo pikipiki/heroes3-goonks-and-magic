@@ -1,86 +1,70 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import {
+  setBattleLossEstimates,
+  setBattleOneClick,
+} from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
+import { setMapTwoClicks } from '../../web/map-click-preferences.mjs'
+import {
+  changePageVisibility,
+  changeStorageElsewhere,
+  signalWindow,
+} from './browser-signal-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-  setOverviewSize,
-} from './mobile-fixtures.mjs'
+  controlPointerCapture,
+  touchGestures,
+} from './mobile-user-fixtures.mjs'
+import {
+  closeGame,
+  openGame,
+  pressStaleButton,
+} from './mobile-game-fixtures.mjs'
 
 let env
 let root
+let navigation
+let scene
+let player
 
-function fireDynamicButton(uiName, attrs = {}) {
-  const button = document.createElement('button')
-  if (uiName) button.dataset.ui = uiName
-  for (const [key, value] of Object.entries(attrs)) {
-    button.setAttribute(key, value)
-  }
-  root.append(button)
-  button.click()
-  button.remove()
-}
-
-function makePointer(type, clientX, clientY, pointerId = 1) {
-  const event = new MouseEvent(type, { clientX, clientY, bubbles: true })
-  event.pointerId = pointerId
-  return event
-}
+const battleViewButton = /^(?:Change battle view|Changer la vue du combat)$/u
+const chosenTarget = (value) => within(navigation).getByDisplayValue(value)
+const targetMenu = () => player.button(/^(?:Choose target|Choisir la cible)$/u)
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  env = installMobileEnv({ language: 'fr' })
-  await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
-  setElementSize(root, 390, 844)
-  setElementSize(root.querySelector('.mobile-top'), 390, 48)
-  setElementSize(root.querySelector('.mobile-nav'), 390, 56, 788, 0)
-  setElementSize(root.querySelector('#mobile-scene'), 390, 620, 48, 0)
-  setOverviewSize(240, 240, 48, 0)
-  const scene = root.querySelector('#mobile-scene')
-  scene.setPointerCapture = vi.fn()
-  scene.hasPointerCapture = vi.fn(() => true)
-  scene.releasePointerCapture = vi.fn()
-  vi.advanceTimersByTime(500)
+  ;({ env, root, navigation, scene, player } = await openGame())
+  controlPointerCapture(scene, true)
 })
 
 beforeEach(() => {
   localeSession.language = 'fr'
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  installScreenComponents().dispose()
-  env.restore()
-  document.body.innerHTML = ''
-})
+afterAll(() => closeGame(env))
 
-it('covers battle target picker, spells, inspection refresh, and siege', () => {
+it('covers battle target picker, spells, inspection refresh, and siege', async () => {
   const battleState = buildRichBattleState()
   sendState(battleState, env)
 
-  root.querySelector('[data-ui="battle-view"]').click()
+  await player.press(battleViewButton)
   env.runFrame(80)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(95, 1, 0)
-  root.querySelector('[data-ui="battle-view"]').click()
+  await player.press(battleViewButton)
   env.runFrame(100)
 
-  root.querySelector('[data-ui="targets"]').click()
-  const select = root.querySelector('[data-target-select]')
-  select.value = '420,260'
-  select.dispatchEvent(new Event('change', { bubbles: true }))
-  root.querySelector('[data-ui="target-picker-back"]').click()
+  await player.choose(navigation, 'Cibles')
+  await player.user.click(targetMenu())
+  await player.user.click(screen.getByRole('menuitem', { name: /Gobelin/u }))
+  expect(chosenTarget('420,260')).toBeTruthy()
+  await player.press(/^(?:Back|Retour)$/u)
   expect(root.dataset.targetPicker).toBeUndefined()
 
-  root.querySelector('[data-ui="battle-inspect"]').click()
+  await player.choose(navigation, 'Inspecter')
   sendState({ ...battleState, round: 3 }, env)
-  fireDynamicButton('', { 'data-inspect-stack': '1' })
+  await player.press(/^ArcherArcher.*Voir la fiche$/u)
   expect(env.runtime._vcmiMobileCommand).toHaveBeenCalledWith(
     114,
     1,
@@ -89,7 +73,7 @@ it('covers battle target picker, spells, inspection refresh, and siege', () => {
     0,
     0,
   )
-  root.querySelector('[data-ui="close-sheet"]').click()
+  await player.press('Fermer')
 
   sendState(
     buildRichBattleState({
@@ -102,12 +86,12 @@ it('covers battle target picker, spells, inspection refresh, and siege', () => {
     }),
     env,
   )
-  expect(root.querySelector('[data-ui="target"]')).toBeNull()
-  fireDynamicButton('battle-action')
-  fireDynamicButton('wait')
-  fireDynamicButton('defend')
-  fireDynamicButton('battle-auto')
-  fireDynamicButton('battle-retreat')
+  expect(player.findButton(/Placer/u)).toBeNull()
+  pressStaleButton(root, 'battle-action')
+  pressStaleButton(root, 'wait')
+  pressStaleButton(root, 'defend')
+  pressStaleButton(root, 'battle-auto')
+  pressStaleButton(root, 'battle-retreat')
   vi.advanceTimersByTime(300)
 
   sendState(
@@ -121,18 +105,20 @@ it('covers battle target picker, spells, inspection refresh, and siege', () => {
     }),
     env,
   )
-  fireDynamicButton('battle-magic')
-  fireDynamicButton('cast-creature-ability')
-  fireDynamicButton('cast-hero-spell')
-  fireDynamicButton('', { 'data-battle-target': '420,260' })
-  expect(root.querySelector('[data-ui="creature-spell"]')).toBeNull()
+  pressStaleButton(root, 'battle-magic')
+  pressStaleButton(root, 'cast-creature-ability')
+  pressStaleButton(root, 'cast-hero-spell')
+  pressStaleButton(root, '', { 'data-battle-target': '420,260' })
+  await player.openMore(navigation)
+  const actions = within(navigation)
+    .getAllByRole('menuitem')
+    .map((action) => action.textContent)
+  expect(actions).toEqual(['Magie', 'Cibles', 'Attendre', 'Inspecter'])
 
-  window.dispatchEvent(new Event('goonk-battle-loss-preference'))
-  window.dispatchEvent(
-    new StorageEvent('storage', { key: 'heroes-goonk.battle-loss-estimates' }),
-  )
-  window.dispatchEvent(new Event('goonk-battle-click-preference'))
-  window.dispatchEvent(new Event('goonk-map-click-preference'))
+  setBattleLossEstimates(true)
+  changeStorageElsewhere('heroes-goonk.battle-loss-estimates')
+  setBattleOneClick(false)
+  setMapTwoClicks(false)
 })
 
 it.each([
@@ -140,14 +126,16 @@ it.each([
   { language: 'en', attack: 'Attack', empty: 'No target' },
 ])(
   'clears the target after the last opposing stack leaves in $language',
-  ({ language, attack, empty }) => {
+  async ({ language, attack, empty }) => {
     localeSession.language = language
     sendState({ mode: 'map', turn: true }, env)
     const state = buildRichBattleState()
     const [ally, enemy] = state.battleUnits
     const command = env.runtime._vcmiMobileCommand
     const confirm = () =>
-      root.querySelector('[data-ui="target-picker-confirm"]')
+      within(navigation).getByRole('button', {
+        name: new RegExp(`${attack} ·|${empty}`, 'u'),
+      })
     sendState(
       {
         ...state,
@@ -155,28 +143,26 @@ it.each([
       },
       env,
     )
-    root.querySelector('[data-ui="targets"]').click()
+    await player.choose(navigation, /^(?:Cibles|Targets)$/u)
     expect(confirm().textContent).toContain(attack)
     expect(confirm().textContent).toContain('Gobelin × 15')
-    expect(
-      confirm().querySelector('.target-split-stats').textContent,
-    ).toContain('💥 3 💨 5')
+    expect(within(confirm()).getByText(/💥 3 💨 5/u)).toBeTruthy()
 
     sendState({ ...state, battleUnits: [ally] }, env)
     expect(confirm().textContent).toContain(empty)
     expect(confirm().disabled).toBe(true)
-    const target = root.querySelector('[data-target-select]')
+    const target = chosenTarget('')
+    expect(targetMenu().disabled).toBe(true)
     const pointer = env.runtime._vcmiMobilePointer
-    expect(target.value).toBe('')
     pointer.mockClear()
     command.mockClear()
     target.dispatchEvent(new Event('change', { bubbles: true }))
-    confirm().click()
+    await player.user.click(confirm())
     expect(confirm().textContent).toContain(empty)
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
 
-    fireDynamicButton('target-picker-confirm')
+    pressStaleButton(root, 'target-picker-confirm')
     expect(root.dataset.targetPicker).toBeUndefined()
     expect(pointer).not.toHaveBeenCalled()
     expect(command).not.toHaveBeenCalled()
@@ -188,7 +174,7 @@ it.each([
   { language: 'en', phase: 'To place', target: 'Target' },
 ])(
   'selects an allied unit from the tactics picker in $language',
-  ({ language, phase, target }) => {
+  async ({ language, phase, target }) => {
     localeSession.language = language
     sendState({ mode: 'map', turn: true }, env)
     const state = buildRichBattleState({
@@ -197,51 +183,53 @@ it.each([
     })
     const ally = state.activeUnit
     sendState(state, env)
-    expect(root.querySelector('.battle-turn').textContent).toContain(phase)
+    expect(
+      within(root).getByRole('heading', { name: new RegExp(phase, 'u') }),
+    ).toBeTruthy()
     const pointer = env.runtime._vcmiMobilePointer
     pointer.mockClear()
-    root.querySelector('[data-ui="tactic-units"]').click()
-    const confirm = root.querySelector('[data-ui="target-picker-confirm"]')
-    expect(confirm.textContent).toContain(`${target} · 1. ${ally.name}`)
-    expect(root.querySelector('[data-target-select]').value).toBe(
-      `${ally.x},${ally.y}`,
-    )
-    confirm.click()
+    await player.choose(navigation, /^(?:Troupes|Army)$/u)
+    const confirmation = new RegExp(`${target} · 1\\. ${ally.name}`, 'u')
+    expect(chosenTarget(`${ally.x},${ally.y}`)).toBeTruthy()
+    await player.press(confirmation)
     expect(pointer.mock.calls).toEqual([
       [ally.x, ally.y, 0],
       [ally.x, ally.y, 1],
     ])
-    expect(root.querySelector('[data-ui="target-picker-confirm"]')).toBeNull()
+    expect(player.findButton(confirmation)).toBeNull()
   },
 )
 
-it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and wake events', () => {
+it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and wake events', async () => {
   vi.advanceTimersByTime(2100)
   const tacticsState = buildRichBattleState({
     tacticsMode: true,
     canEndTactics: true,
   })
   sendState(tacticsState, env)
-  root.querySelector('[data-ui="tactic-units"]').click()
-  root.querySelector('[data-ui="target-picker-confirm"]').click()
-  fireDynamicButton('', { 'data-battle-target': '160,260' })
+  await player.choose(navigation, 'Troupes')
+  await player.press(/^Cibler · 1\. Archer/u)
+  pressStaleButton(root, '', { 'data-battle-target': '160,260' })
 
   setElementSize(root, 844, 390)
-  setElementSize(root.querySelector('#mobile-scene'), 600, 320, 48, 0)
+  setElementSize(scene, 600, 320, 48, 0)
   for (const observer of env.resizeObservers) observer()
   sendState(buildRichBattleState(), env)
-  root.querySelector('[data-ui="battle-view"]').click()
+  await player.press(battleViewButton)
   env.runFrame(200)
 
-  const scene = root.querySelector('#mobile-scene')
-  scene.dispatchEvent(makePointer('pointerdown', 200, 200, 1))
-  scene.dispatchEvent(makePointer('pointermove', 230, 210, 1))
-  scene.dispatchEvent(makePointer('pointerup', 230, 210, 1))
-  scene.dispatchEvent(makePointer('pointerdown', 200, 200, 1))
-  scene.dispatchEvent(makePointer('pointercancel', 200, 200, 1))
+  const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
+    env.runtime
+  const gestures = touchGestures(player.user, scene)
+  await gestures.press(200, 200)
+  await gestures.move(230, 210)
+  await gestures.release(230, 210)
+  await gestures.press(200, 200)
+  gestures.cancel()
+  await gestures.release(200, 200)
 
-  scene.dispatchEvent(makePointer('pointerdown', 20, 60, 1))
-  scene.dispatchEvent(makePointer('pointerup', 20, 60, 1))
+  await gestures.press(20, 60)
+  await gestures.release(20, 60)
 
   sendState(
     {
@@ -261,65 +249,80 @@ it('covers tactics targets, scene gestures, map pan, pinch zoom, overview, and w
     env,
   )
   env.runFrame(300)
-  scene.dispatchEvent(makePointer('pointerdown', 200, 200, 1))
-  scene.dispatchEvent(makePointer('pointermove', 240, 230, 1))
+  pointer.mockClear()
+  command.mockClear()
+  await gestures.press(200, 200)
+  await gestures.move(240, 230)
   env.runFrame(316)
-  scene.dispatchEvent(makePointer('pointerup', 240, 230, 1))
+  await gestures.release(240, 230)
   expect(env.runtime._vcmiMobilePan).toHaveBeenCalled()
 
-  scene.dispatchEvent(makePointer('pointerdown', 180, 180, 1))
-  scene.dispatchEvent(makePointer('pointerdown', 260, 180, 2))
-  scene.dispatchEvent(makePointer('pointermove', 320, 180, 2))
-  scene.dispatchEvent(makePointer('pointerup', 320, 180, 2))
-  scene.dispatchEvent(makePointer('pointerup', 180, 180, 1))
+  await gestures.press(180, 180)
+  await gestures.press(260, 180, 'TouchB')
+  await gestures.move(320, 180, 'TouchB')
+  await gestures.liftSecondFinger(320, 180)
+  await gestures.release(180, 180)
+  expect(pointer).not.toHaveBeenCalled()
+  env.runFrame(332)
 
-  scene.dispatchEvent(makePointer('pointerdown', 220, 220, 1))
+  await gestures.press(220, 220)
   vi.advanceTimersByTime(650)
-  scene.dispatchEvent(makePointer('pointerup', 220, 220, 1))
+  await gestures.release(220, 220)
   vi.advanceTimersByTime(1800)
+  expect(pointer.mock.calls.map(([, , action]) => action)).toEqual([2, 3])
+  expect(command).not.toHaveBeenCalled()
 
   sendState({ mode: 'town', turn: true, townName: 'Steadwick' }, env)
   vi.advanceTimersByTime(450)
   env.runFrame(400)
-  root
-    .querySelector('#mobile-overview')
-    .dispatchEvent(makePointer('pointerdown', 60, 60, 1))
+  const overview = screen.getByLabelText('Town overview')
+  await touchGestures(player.user, overview).press(60, 60)
 
   sendState({ mode: 'dialog', dialogKind: 'other' }, env)
 
-  window.dispatchEvent(new Event('orientationchange'))
-  window.dispatchEvent(new Event('blur'))
-  Object.defineProperty(document, 'hidden', { configurable: true, value: true })
-  document.dispatchEvent(new Event('visibilitychange'))
-  Object.defineProperty(document, 'hidden', {
-    configurable: true,
-    value: false,
-  })
-  window.dispatchEvent(new Event('pageshow'))
+  signalWindow('orientationchange')
+  signalWindow('blur')
+  changePageVisibility(true)
+  changePageVisibility(false)
+  signalWindow('pageshow')
   vi.advanceTimersByTime(600)
 })
 
-it('keeps combat zoom on its camera control during a two-finger gesture', () => {
-  const scene = openBattleSurface(
-    env,
-    root,
-    'landscape',
-    buildRichBattleState(),
-  )
+it('keeps combat zoom on its camera control during a two-finger gesture', async () => {
+  const battle = buildRichBattleState()
+  const surface = openBattleSurface(env, root, 'landscape', battle)
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     env.runtime
-  const capture = scene.setPointerCapture
+  const capture = surface.setPointerCapture
   capture.mockClear()
-  scene.dispatchEvent(makePointer('pointerdown', 210, 180, 1))
-  scene.dispatchEvent(makePointer('pointerdown', 330, 180, 2))
-  expect(capture.mock.calls).toEqual([[1], [2]])
-  scene.dispatchEvent(makePointer('pointermove', 430, 180, 2))
-  scene.dispatchEvent(makePointer('pointerup', 430, 180, 2))
-  scene.dispatchEvent(makePointer('pointerup', 210, 180, 1))
+  const gestures = touchGestures(player.user, surface)
+  const first = await gestures.pressPair()
+  expect(capture.mock.calls).toEqual([[first]])
+  await gestures.move(430, 180, 'TouchB')
+  await gestures.move(110, 180)
+  await gestures.liftSecondFinger(430, 180)
+  await gestures.release(110, 180)
   expect(root.dataset.battleCamera).toBe('whole')
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
 
-  root.querySelector('[data-ui="battle-view"]').click()
+  await player.press(battleViewButton)
   expect(root.dataset.battleCamera).toBe('close')
+})
+
+it('ignores a map pinch that is still held when a battle starts', async () => {
+  sendState({ mode: 'map', turn: true }, env)
+  env.runFrame(700)
+  const gestures = touchGestures(player.user, scene)
+  await gestures.pressPair()
+  sendState(buildRichBattleState(), env)
+  const { _vcmiMobilePointer: pointer, _vcmiMobilePan: pan } = env.runtime
+  pointer.mockClear()
+  pan.mockClear()
+  await gestures.move(430, 180, 'TouchB')
+  await gestures.liftSecondFinger(430, 180)
+  await gestures.release(210, 180)
+  expect(root.dataset.battleCamera).toBe('whole')
+  expect(pointer).not.toHaveBeenCalled()
+  expect(pan).not.toHaveBeenCalled()
 })

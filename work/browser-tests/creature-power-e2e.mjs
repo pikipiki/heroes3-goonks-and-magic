@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  untilAccepted,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 import { stateFor } from './material-screen-cases.mjs'
 
 const definitions = JSON.parse(
@@ -47,9 +47,9 @@ addEventListener("advise",async({detail:{candidate,roster,language}})=>{
  const {adviseCreatureExchange}=await import("/web/creature-exchange-advisor.mjs"),{openCreatureAdviceDialog}=await import("/web/creature-advice-dialog.mjs");
  const advice=adviseCreatureExchange(candidate,roster,language);
  openCreatureAdviceDialog({container:document.querySelector("#mobile-app"),unit:candidate,advice,fr:language==="fr",belowTop:true});
- reportPageCall("advice",[advice]);
+ reportEngineCall("advice",[advice]);
 });
-addEventListener("inspect",()=>{const body=document.querySelector(".exchange-advice-dialog__body"),{right,bottom}=body.getBoundingClientRect();reportPageCall("body",[{right,bottom,hidden:body.scrollHeight-body.clientHeight,top:body.scrollTop}]);});
+addEventListener("inspect",()=>{const body=document.querySelector(".exchange-advice-dialog__body"),{right,bottom}=body.getBoundingClientRect();reportEngineCall("body",[{right,bottom,hidden:body.scrollHeight-body.clientHeight,top:body.scrollTop}]);});
 </script>`
 
 function checkAdvice(advice) {
@@ -65,19 +65,19 @@ function checkAdvice(advice) {
 
 async function bodyOf(bridge) {
   await bridge.emit('inspect')
-  return bridge.reported('body').at(-1)[0]
+  return bridge.recorded('body').at(-1)[0]
 }
 
 async function checkDialog({ page, bridge, kingdom }, language, size) {
   await page.setViewportSize(size)
-  const seen = bridge.reported('advice').length
+  const seen = bridge.recorded('advice').length
   await bridge.emit('advise', { candidate, roster, language })
-  await untilAccepted(
-    () => bridge.reported('advice').length,
+  await eventually(
+    () => bridge.recorded('advice').length,
     (count) => count === seen + 1,
     'One advice per request',
   )
-  checkAdvice(bridge.reported('advice').at(-1)[0])
+  checkAdvice(bridge.recorded('advice').at(-1)[0])
   const dialog = page.getByRole('dialog')
   const crosses = dialog.getByRole('button', { name: /^(Fermer|Close)$/ })
   const close = crosses.last()
@@ -100,7 +100,7 @@ async function checkDialog({ page, bridge, kingdom }, language, size) {
   }
   await page.mouse.move(bounds.x + 40, body.bottom - 20)
   await page.mouse.wheel(0, 10000)
-  await untilAccepted(
+  await eventually(
     () => bodyOf(bridge),
     ({ top, hidden }) => top >= hidden - 2,
     'The end of the comparison is reachable',
@@ -109,15 +109,15 @@ async function checkDialog({ page, bridge, kingdom }, language, size) {
   await dialog.waitFor({ state: 'detached' })
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en']) {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
-      storageState: playerLanguage(language),
+      storageState: savedLanguage(language),
     })
-    const bridge = await openPageBridge(page, { markup })
-    await bridge.state(stateFor(['map', { mode: 'map' }]))
+    const bridge = await openEngineBridge(page, { markup })
+    await bridge.replace(stateFor(['map', { mode: 'map' }]))
     const kingdom = page.getByRole('list', {
       name: /^(Ressources du royaume|Kingdom resources)$/,
       includeHidden: true,

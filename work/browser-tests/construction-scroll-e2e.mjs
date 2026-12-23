@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { openConstruction, projectOf } from './construction-menu-fixture.mjs'
-import { inEachBrowser, untilAccepted } from './page-bridge-fixture.mjs'
+import { forEachBrowser, eventually } from './engine-bridge-fixture.mjs'
 
 const sizes = [
   { width: 320, height: 568 },
@@ -14,12 +14,12 @@ const blockedPan = (value) => value === 'none' || /^pan-x(?:\s|$)/.test(value)
 function routeReader(bridge, portrait) {
   const read = async () => {
     await bridge.emit('route')
-    const [route] = bridge.reported('route').at(-1)
+    const [route] = bridge.recorded('route').at(-1)
     return { ...route, scroller: portrait ? route.body : route.stepper }
   }
   const steady = async () => {
     let previous = await read()
-    return untilAccepted(
+    return eventually(
       async () => {
         const last = previous
         previous = await read()
@@ -65,7 +65,7 @@ async function swipeRoute({ page, reader, touch }) {
   for (let index = 1; index <= 10; index += 1)
     await dispatch('touchMove', start - (span * index) / 10)
   await dispatch('touchEnd')
-  await untilAccepted(
+  await eventually(
     reader.read,
     (route) => route.scroller.top > 20,
     'A trusted touch swipe advances the route',
@@ -73,7 +73,7 @@ async function swipeRoute({ page, reader, touch }) {
   await reader.steady()
   await page.mouse.move(x, start)
   await page.mouse.wheel(0, -10000)
-  await untilAccepted(
+  await eventually(
     reader.read,
     (route) => route.scroller.top === 0,
     'The wheel returns to the start',
@@ -119,7 +119,7 @@ async function checkSelections({ page, bridge, steps, reader, project }) {
   await step.focus()
   const focused = await reader.steady()
   await step.press('Enter')
-  await untilAccepted(
+  await eventually(
     () => step.getAttribute('aria-selected'),
     (value) => value === 'true',
     'The keyboard selects the focused step',
@@ -146,7 +146,7 @@ async function checkEnds({ page, bridge, steps, reader }) {
     await page.mouse.wheel(0, delta)
     await reader.steady()
     await step.click()
-    await untilAccepted(
+    await eventually(
       () => step.getAttribute('aria-selected'),
       (value) => value === 'true',
       'Both ends of the route stay clickable',
@@ -164,7 +164,7 @@ async function checkRoute(scene, { size, language, touch }) {
   await steps.last().waitFor()
   assert.equal(await steps.count(), 26, 'All real dependency steps retained')
   const reader = routeReader(bridge, size.height > size.width)
-  await untilAccepted(
+  await eventually(
     reader.read,
     ({ scroller }) => scroller.scroll > scroller.client + 20,
     'The opened route overflows its scroller',
@@ -179,7 +179,7 @@ async function checkRoute(scene, { size, language, touch }) {
   if (touch && client > 60) await swipeRoute({ page, reader, touch })
   await page.mouse.move(point.x, point.y)
   await page.mouse.wheel(0, 520)
-  await untilAccepted(
+  await eventually(
     reader.read,
     ({ scroller }) => scroller.top > 20,
     'A real wheel advances the dependency route',
@@ -189,7 +189,7 @@ async function checkRoute(scene, { size, language, touch }) {
   await checkEnds({ page, bridge, steps, reader })
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en'])
     for (const size of sizes) {
       const scene = await openConstruction(browser, language)

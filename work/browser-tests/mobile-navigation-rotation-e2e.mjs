@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  untilAccepted,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const deviceScript = `<script>
 const natives=new Map();
@@ -15,6 +15,7 @@ addEventListener("device",({detail:{view={},visual={},announce}})=>{
  for(const [key,value] of Object.entries(visual))force(visualViewport,key,value);
  (announce==="visual"?visualViewport:window).dispatchEvent(new Event(announce==="visual"?"resize":announce));
 });
+addEventListener("dynamic-units",({detail})=>{const probe=document.querySelector("body>div[aria-hidden=true]");for(const side of ["width","height"])probe.style.setProperty(side,detail?detail[side]:"0px");});
 addEventListener("device-restored",()=>{
  for(const [target,saved] of natives)for(const [key,descriptor] of saved){if(descriptor)Object.defineProperty(target,key,descriptor);else delete target[key];}
  natives.clear();visualViewport.dispatchEvent(new Event("resize"));window.dispatchEvent(new Event("resize"));
@@ -55,9 +56,9 @@ async function openGame(browser) {
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
-    storageState: playerLanguage('en'),
+    storageState: savedLanguage('en'),
   })
-  const bridge = await openPageBridge(page, { markup: deviceScript })
+  const bridge = await openEngineBridge(page, { markup: deviceScript })
   const button = (name) => page.getByRole('button', { name, exact: true })
   return {
     page,
@@ -76,10 +77,22 @@ async function commandsDuring(bridge, action) {
   return bridge.commands().slice(before)
 }
 
+async function checkMissingDynamicUnits({ bridge, game, device }) {
+  await bridge.emit('dynamic-units')
+  await device({ visual: { height: 700 }, announce: 'visual' })
+  await eventually(
+    () => visibleBox(game, 'Game viewport'),
+    (box) => Math.round(box.height) === 700,
+    'The visible height is enough without dynamic viewport units',
+  )
+  await bridge.emit('dynamic-units', { width: '100dvw', height: '100dvh' })
+  await bridge.emit('device-restored')
+}
+
 async function checkToolbarBounds(scene) {
   const { bridge, game, navigation, device, button } = scene
   await device({ visual: { height: 720 }, announce: 'visual' })
-  await untilAccepted(
+  await eventually(
     () => visibleBox(game, 'Game viewport'),
     (box) => Math.round(box.height) === 720,
     'Visible toolbar bounds override a stale 844px CSS height',
@@ -93,11 +106,11 @@ async function checkToolbarBounds(scene) {
     1,
     'Tap activates the displayed button exactly once',
   )
-  await bridge.state(battleState)
+  await bridge.replace(battleState)
   await button('Change battle view').tap()
   const defend = navigation.getByRole('button', { name: /Defend/ })
   await defend.waitFor()
-  await untilAccepted(
+  await eventually(
     async () => {
       const actions = await navigation.getByRole('button').all()
       return Promise.all(actions.map((action) => action.boundingBox()))
@@ -113,13 +126,13 @@ async function checkToolbarBounds(scene) {
     [13],
     'Defend never activates Wait underneath',
   )
-  await bridge.state(mapState)
+  await bridge.replace(mapState)
   await bridge.emit('device-restored')
 }
 
 async function checkStaleRotation({ page, game, device }) {
   const fills = (size, message) =>
-    untilAccepted(
+    eventually(
       () => visibleBox(game, 'Game viewport'),
       (box) =>
         Math.abs(box.width - size.width) < 2 &&
@@ -154,7 +167,7 @@ async function checkStaleRotation({ page, game, device }) {
 }
 
 async function checkArmySheet({ page, bridge, navigation }) {
-  await bridge.state({
+  await bridge.replace({
     ...mapState,
     mode: 'town',
     townName: 'Castle',
@@ -175,7 +188,7 @@ async function checkArmySheet({ page, bridge, navigation }) {
 }
 
 async function checkReturns({ page, bridge, navigation }) {
-  await bridge.state({
+  await bridge.replace({
     ...mapState,
     mode: 'creature',
     creatureUnit: {
@@ -205,7 +218,7 @@ async function checkReturns({ page, bridge, navigation }) {
     ['blacksmith', 'Blacksmith'],
     ['thieves-guild', 'Thieves’ Guild'],
   ]) {
-    await bridge.state({
+    await bridge.replace({
       ...mapState,
       mode: 'dialog',
       dialogKind,
@@ -224,10 +237,11 @@ async function checkReturns({ page, bridge, navigation }) {
   }
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   const scene = await openGame(browser)
-  await scene.bridge.state(mapState)
+  await scene.bridge.replace(mapState)
   await checkToolbarBounds(scene)
+  await checkMissingDynamicUnits(scene)
   await checkStaleRotation(scene)
   await scene.bridge.emit('device-restored')
   await scene.page.setViewportSize({ width: 390, height: 844 })

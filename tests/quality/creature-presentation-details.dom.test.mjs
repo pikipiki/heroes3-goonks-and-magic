@@ -1,3 +1,4 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -50,10 +51,18 @@ const creatureState = (unit, extra = {}) => ({
   creatureUnit: unit,
   ...extra,
 })
-const narrative = (view) =>
-  view.panel.querySelector('.creature-description').textContent
+const area = (view) => within(view.panel)
+const button = (view, name) => area(view).queryByRole('button', { name })
+const press = (view, name) =>
+  userEvent.click(area(view).getByRole('button', { name }))
+const title = (view) => area(view).getByRole('heading', { level: 2 })
+const paragraphs = (view) =>
+  area(view)
+    .getAllByRole('paragraph')
+    .map((paragraph) => paragraph.textContent)
+const narrative = (view) => paragraphs(view)[0]
 
-it('explains stack experience and refreshes it even when the rank stays the same', () => {
+it('explains stack experience and refreshes it even when the rank stays the same', async () => {
   const view = mount()
   const unit = {
     ...pikeman,
@@ -69,15 +78,21 @@ it('explains stack experience and refreshes it even when the rank stays the same
     ],
   }
   const experience = () =>
-    view.panel.querySelector('[data-creature-experience]')
+    area(view).queryByRole('region', {
+      name: /^(?:Troop experience|Expérience de la troupe)$/u,
+    })
   view.presentation.update(creatureState(unit))
   expect(experience()).toBeNull()
-  view.click('[data-creature-tab="statistics"]')
-  expect(view.panel.querySelector('.creature-description')).toBeNull()
+  expect(narrative(view)).toBe('The attributes above describe this creature.')
+  await userEvent.click(
+    area(view).getByRole('tab', { name: 'Troop experience' }),
+  )
+  expect(area(view).queryByText(/describe this creature/u)).toBeNull()
   expect(experience().textContent).toContain('Rank 4 / 10')
   expect(experience().textContent).toContain('80 / 110 XP')
-  expect(experience().querySelector('li strong').textContent).toBe('+2')
-  expect(experience().querySelector('[data-rank-preview-host]')).toBeNull()
+  const [bonus] = within(experience()).getAllByRole('listitem')
+  expect(within(bonus).getByText('+2').tagName).toBe('STRONG')
+  expect(within(experience()).queryByRole('slider')).toBeNull()
   expect(experience().textContent).not.toContain('No change in powers')
 
   view.presentation.update(creatureState({ ...unit, experiencePerUnit: 90 }))
@@ -89,9 +104,7 @@ it('explains stack experience and refreshes it even when the rank stays the same
     }),
   )
   expect(
-    experience()
-      .querySelector('[role="progressbar"]')
-      .getAttribute('aria-valuenow'),
+    within(experience()).getByRole('progressbar').getAttribute('aria-valuenow'),
   ).toMatch(/^72\.7/)
   view.presentation.update(
     creatureState({ ...unit, experienceRank: 10, experienceBonuses: [] }),
@@ -114,15 +127,13 @@ it('explains stack experience and refreshes it even when the rank stays the same
   expect(experience().textContent).toContain('Rang 10 / 10')
   view.presentation.update(creatureState({ ...unit, experienceEnabled: false }))
   expect(experience()).toBeNull()
-  expect(view.panel.querySelector('[role="tablist"]')).toBeNull()
+  expect(area(view).queryByRole('tablist')).toBeNull()
   expect(narrative(view)).toBe(
     'Les caractéristiques ci-dessus décrivent cette créature.',
   )
   view.presentation.update(creatureState(unit))
   expect(experience()).toBeNull()
-  expect(
-    view.panel.querySelector('[data-creature-tab="description"]'),
-  ).not.toBeNull()
+  expect(area(view).getByRole('tab', { name: 'Description' })).toBeTruthy()
 })
 
 it('describes a creature from its flags, abilities and active spells', () => {
@@ -138,13 +149,12 @@ it('describes a creature from its flags, abilities and active spells', () => {
     }),
   )
   expect(view.root.dataset.creatureView).toBe('creature')
-  expect(view.panel.querySelector('h2').textContent).toBe('Pikeman <A>')
+  expect(title(view).textContent).toBe('Pikeman <A>')
   expect(narrative(view)).toBe(
     'This creature can fly. It can attack at range. Undead creature. Non-living creature.',
   )
-  expect(
-    view.panel.querySelector('.creature-abilities strong').textContent,
-  ).toBe('twice')
+  const [ability] = area(view).getAllByRole('listitem')
+  expect(within(ability).getByText('twice').tagName).toBe('STRONG')
   view.presentation.update(
     creatureState({
       ...pikeman,
@@ -155,18 +165,13 @@ it('describes a creature from its flags, abilities and active spells', () => {
   expect(narrative(view)).toBe(
     'This creature moves on the ground. It attacks in melee.',
   )
-  expect(view.panel.querySelector('.creature-no-abilities').textContent).toBe(
-    'No special abilities.',
-  )
+  expect(paragraphs(view)).toContain('No special abilities.')
   view.presentation.update(
     creatureState({ ...pikeman, description: 'Brave <soldier>' }),
   )
   expect(narrative(view)).toBe('Brave <soldier>')
-  const description = view.panel.querySelector(
-    '[data-creature-detail="description"]',
-  )
-  expect(description.querySelectorAll('.creature-facts dd')).toHaveLength(5)
-  expect(view.panel.querySelector('[role="tablist"]')).toBeNull()
+  expect(area(view).getAllByRole('definition')).toHaveLength(5)
+  expect(area(view).queryByRole('tablist')).toBeNull()
   view.presentation.update(
     creatureState({
       ...pikeman,
@@ -181,7 +186,7 @@ it('describes a creature from its flags, abilities and active spells', () => {
     /Active spellsBless · permanentHaste · 2 rounds/,
   )
   view.presentation.update(creatureState(undefined))
-  expect(view.panel.querySelector('h2').textContent).toBe('Creature')
+  expect(title(view).textContent).toBe('Creature')
   expect(narrative(view)).toBe('The attributes above describe this creature.')
 })
 
@@ -213,9 +218,7 @@ it('describes a creature in French', () => {
   expect(view.panel.textContent).toMatch(
     /Sorts actifsBless · permanentHaste · 3 tours/,
   )
-  expect(view.panel.querySelector('.creature-no-abilities').textContent).toBe(
-    'Aucune capacité spéciale.',
-  )
+  expect(paragraphs(view)).toContain('Aucune capacité spéciale.')
   view.presentation.update(
     creatureState({
       ...pikeman,
@@ -227,17 +230,17 @@ it('describes a creature in French', () => {
   expect(narrative(view)).toBe(
     'Cette créature se déplace au sol. Elle attaque au corps à corps.',
   )
-  expect(view.panel.querySelector('.creature-abilities h4').textContent).toBe(
-    'Capacités spéciales',
-  )
+  expect(
+    area(view).getByRole('heading', { level: 4, name: 'Capacités spéciales' }),
+  ).toBeTruthy()
   view.presentation.update(creatureState(undefined))
-  expect(view.panel.querySelector('h2').textContent).toBe('Créature')
+  expect(title(view).textContent).toBe('Créature')
   expect(narrative(view)).toBe(
     'Les caractéristiques ci-dessus décrivent cette créature.',
   )
 })
 
-it('offers upgrades, closes the sheet and keeps an unchanged render', () => {
+it('offers upgrades, closes the sheet and keeps an unchanged render', async () => {
   const view = mount()
   const upgrades = [
     {
@@ -251,33 +254,31 @@ it('offers upgrades, closes the sheet and keeps an unchanged render', () => {
   view.presentation.update(
     creatureState(pikeman, { creatureUpgrades: upgrades }),
   )
-  const options = [...view.panel.querySelectorAll('.creature-upgrade')]
+  const options = area(view).getAllByRole('article')
   expect(options).toHaveLength(2)
   expect(options[0].textContent).toMatch(/Halberdier × 12/)
-  expect(options[1].querySelector('button').disabled).toBe(true)
-  expect(options[1].querySelector('button').textContent).toBe(
-    'Not enough resources',
-  )
-  view.click('[data-upgrade="2"]')
+  const guardUpgrade = button(view, 'Upgrade to Guard')
+  expect(options[1].contains(guardUpgrade)).toBe(true)
+  expect(guardUpgrade.disabled).toBe(true)
+  expect(guardUpgrade.textContent).toBe('Not enough resources')
+  await press(view, 'Upgrade to Halberdier')
   expect(view.command).toHaveBeenLastCalledWith(59, 2)
-  expect(
-    view.panel.querySelector('[data-upgrade="2"]').getAttribute('aria-busy'),
-  ).toBe('true')
-  view.click('[data-presentation-close]')
+  expect(button(view, 'Upgrade to Halberdier').getAttribute('aria-busy')).toBe(
+    'true',
+  )
+  await press(view, /^Close/u)
   expect(view.command).toHaveBeenLastCalledWith(43)
-  const heading = view.panel.querySelector('h2')
+  const heading = title(view)
   view.presentation.update(
     creatureState(pikeman, { creatureUpgrades: upgrades }),
   )
-  expect(view.panel.querySelector('h2')).toBe(heading)
+  expect(title(view)).toBe(heading)
   view.presentation.update(
     creatureState(undefined, {
       creatureUpgrades: [{ ...upgrades[0], cost: undefined }],
     }),
   )
-  expect(view.panel.querySelector('.creature-upgrade strong').textContent).toBe(
-    'Halberdier × 1',
-  )
+  expect(area(view).getByText('Halberdier × 1')).toBeTruthy()
   view.presentation.update({ mode: 'map' })
   expect(view.panel.childElementCount).toBe(0)
   const resets = hall.current.reset.mock.calls.length
@@ -289,16 +290,18 @@ it('keeps painted previews across a re-render', () => {
   const view = mount()
   view.presentation.update(creatureState(pikeman))
   context.drawImage.mockClear()
-  const canvas = view.panel.querySelector('[data-preview-creature="1"]')
+  const preview = () => area(view).getByLabelText(/^Animated/u)
+  const canvas = preview()
+  expect(canvas.dataset.previewCreature).toBe('1')
   canvas.width = 50
   canvas.height = 40
   view.presentation.update(creatureState({ ...pikeman, count: 13 }))
-  const next = view.panel.querySelector('[data-preview-creature="1"]')
+  const next = preview()
+  expect(next.dataset.previewCreature).toBe('1')
   expect(next).not.toBe(canvas)
   expect(next.width).toBe(50)
   expect(context.drawImage).toHaveBeenCalledTimes(2)
   view.presentation.update(creatureState({ ...pikeman, id: 9, count: 14 }))
-  expect(view.panel.querySelector('[data-preview-creature="9"]').width).toBe(
-    300,
-  )
+  expect(preview().dataset.previewCreature).toBe('9')
+  expect(preview().width).toBe(300)
 })

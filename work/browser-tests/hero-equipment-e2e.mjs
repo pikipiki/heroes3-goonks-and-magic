@@ -1,23 +1,199 @@
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';
-async function chooseHeroSection(page,section){
- const tab=page.locator(section==='classic'?'[data-hero-classic]':`[data-hero-tab="${section}"]`);
- if(await tab.isVisible()){await tab.tap();return;}
- const select=page.locator('.hero-bag-tabs .MuiSelect-select');
- if(await select.isVisible()){await select.tap();await page.locator(`.MuiMenuItem-root[data-value="${section}"]`).tap();return;}
- await page.locator('.mobile-top>[data-ui-hero-tabs]').tap();
- await page.locator(`[data-ui-hero-tab="${section}"]`).tap();
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  colourSpread,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const sizes = [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 1024, height: 768 },
+  { width: 1180, height: 820 },
+  { width: 568, height: 320 },
+  { width: 667, height: 280 },
+  { width: 320, height: 740 },
+]
+const amulet = {
+  name: 'Amulet',
+  icon: 1,
+  description: 'Increases the hero’s primary skills.',
+  movable: true,
 }
-for(const kind of['chromium','webkit']){const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));try{const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/web/**',async r=>{const file=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return r.abort();await r.fulfill({path:file});});await p.route('**/hero-equipment-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/game-menu.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-upgrade.css><canvas id=canvas width=800 height=600></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...a){calls.push(a)}};</script><script type=module src=/web/mobile.mjs></script>'}));await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto('http://127.0.0.1:8783/hero-equipment-test?mobile=1');await p.waitForSelector('#mobile-app');
-await p.evaluate(()=>{const menu=document.createElement('button');menu.id='game-menu-toggle';menu.textContent='☰';document.querySelector('.mobile-brand').replaceWith(menu);const atlas=document.createElement('canvas');atlas.width=768;atlas.height=96;atlas.getContext('2d').fillStyle='red';atlas.getContext('2d').fillRect(0,0,768,96);window.goonkArtifactAtlas=atlas;window.goonkArtifactIds=new Map([[1,0]]);window.heroTest={mode:'hero',turn:true,heroName:'Assis',heroId:1,resources:[1,2,3,4,5,6,200],day:19,heroWindow:{owned:true,name:'Assis',className:'Heretic',commanderIcon:0,level:3,mana:3,manaLimit:10,primarySkills:[3,1,3,1],portrait:{x:0,y:0,w:58,h:64},slots:Array.from({length:19},(_,slot)=>({slot,...(slot===2?{name:'Amulet',icon:1,description:'Increases the hero’s primary skills.',movable:true}:{})})),backpack:[{slot:19,allowed:false}]}};window.sendHero=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(heroTest)}));sendHero();});
-for(const size of[{width:390,height:844},{width:844,height:390},{width:1024,height:768},{width:1180,height:820},{width:568,height:320},{width:667,height:280},{width:320,height:740}]){await p.setViewportSize(size);await p.waitForTimeout(100);assert.equal(await p.locator('.hero-artifact-slot').count(),19);assert.equal(await p.locator('.hero-body-stage [data-hero-slot]').count(),9);assert.equal(await p.locator('.hero-extra-equipment [data-hero-slot]').count(),10);assert(await p.locator('.hero-body-figure').evaluate(e=>e.complete&&e.naturalWidth>0));const positions=await p.locator('.hero-body-stage [data-hero-slot]').evaluateAll(es=>Object.fromEntries(es.map(e=>[e.dataset.heroSlot,e.getBoundingClientRect().toJSON()])));const rows=await p.locator(".hero-body-stage").evaluate(e=>getComputedStyle(e).gridTemplateRows.split(" ").length);if(rows>3){assert(positions[0].y<positions[2].y&&positions[2].y<positions[5].y&&positions[5].y<positions[8].y,'Head, neck, torso and feet follow the silhouette');assert(positions[3].x<positions[5].x&&positions[5].x<positions[4].x,'Hands sit beside the torso');}for(const b of Object.values(positions))assert(b.width>=44&&b.height>=44,'Body targets stay accessible');{
- const inventory=p.locator('.hero-equipment-grid');
- const bounds=await inventory.evaluate(e=>({ ...e.getBoundingClientRect().toJSON(), clientHeight:e.clientHeight, scrollHeight:e.scrollHeight }));
- assert(bounds.scrollHeight<=bounds.clientHeight+1, 'Equipment fits without vertical scrolling at '+size.width+'×'+size.height+' ('+bounds.scrollHeight+'/'+bounds.clientHeight+')');
- for(const rect of await inventory.locator('button').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()))){
-  assert(rect.width>=44&&rect.height>=44&&rect.left>=bounds.left&&rect.right<=bounds.right&&rect.top>=bounds.top&&rect.bottom<=bounds.bottom, 'Every equipment target fits and stays tappable');
- }
- await p.locator('[data-hero-slot="18"]').tap();
- assert.equal(await p.locator('[data-hero-slot="18"]').getAttribute('aria-pressed'),'true');
+const slots = Array.from({ length: 19 }, (_unused, slot) => ({
+  slot,
+  ...(slot === 2 ? amulet : {}),
+}))
+const hero = (moving = false) => ({
+  mode: 'hero',
+  turn: true,
+  heroName: 'Assis',
+  heroId: 1,
+  resources: [1, 2, 3, 4, 5, 6, 200],
+  day: 19,
+  heroWindow: {
+    owned: true,
+    name: 'Assis',
+    className: 'Heretic',
+    commanderIcon: 0,
+    level: 3,
+    mana: 3,
+    manaLimit: 10,
+    primarySkills: [3, 1, 3, 1],
+    portrait: { x: 0, y: 0, w: 58, h: 64 },
+    slots,
+    backpack: [{ slot: 19, allowed: moving }],
+    ...(moving ? { picked: { name: 'Amulet', icon: 1 } } : {}),
+  },
+})
+
+function createJourney(page, bridge) {
+  const dialog = page.getByRole('dialog', { name: 'Hero equipment' })
+  const worn = dialog.getByRole('region', { name: 'Worn artefacts' })
+  const body = worn.getByLabel('Equipment on the hero’s body')
+  const slot = (label) =>
+    worn.getByRole('button', { name: new RegExp(`^${label}: `) })
+  const action = (name) => dialog.getByRole('button', { name, exact: true })
+  return { page, bridge, dialog, worn, body, slot, action }
 }
-await p.screenshot({path:'/private/tmp/goonk-paperdoll-'+kind+'-'+size.width+'.png'});await p.locator('[data-hero-slot="2"]').tap();assert.match(await p.locator('.hero-artifact-detail h3').textContent(),/Amulet/);assert(await p.locator('[data-hero-move]').isEnabled());for(const rect of await p.locator('.hero-artifact-actions button:visible,[data-hero-close]:visible,[data-hero-commander]:visible,[data-ui-hero-close]:visible,[data-ui-hero-commander]:visible').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON())))assert(rect.width>=44&&rect.height>=44&&rect.x>=0&&rect.y>=0&&rect.right<=size.width+1&&rect.bottom<=size.height+1,'Actions visible after rotation '+JSON.stringify({size,rect}));}
-await p.locator('[data-hero-slot="18"]').tap();assert.equal(await p.locator('.hero-equipment-grid').evaluate(e=>e.scrollTop),0,'Worn equipment never needs vertical scrolling');await p.locator('[data-hero-slot="2"]').tap();await p.locator('[data-hero-move]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],62);await p.evaluate(()=>{heroTest.heroWindow.picked={name:'Amulet',icon:1};heroTest.heroWindow.backpack[0].allowed=true;sendHero();});await p.locator('[data-hero-confirm-move]').waitFor();await chooseHeroSection(p,'backpack');await p.locator('[data-hero-slot="19"]').tap();await p.locator('[data-hero-confirm-move]').tap();assert.deepEqual((await p.evaluate(()=>calls.at(-1))).slice(0,2),[62,19]);await p.locator('[data-hero-cancel]').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],64);await p.evaluate(()=>{delete heroTest.heroWindow.picked;sendHero();});await p.locator('[data-hero-confirm-move]').waitFor({state:'detached'});await chooseHeroSection(p,'classic');assert(await p.locator('#mobile-scene').isVisible());await p.locator('[data-ui=hero-mobile]').tap();assert(await p.locator('.hero-equipment-page').isVisible());await p.locator('[data-hero-commander]:visible,[data-ui-hero-commander]:visible').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],85);await p.locator('[data-hero-close]:visible,[data-ui-hero-close]:visible').tap();assert.equal((await p.evaluate(()=>calls.at(-1)))[0],63);assert.deepEqual(errors,[]);console.log('PASS',kind,'real slots, equipment/backpack navigation, move/cancel/back and rotation accessibility');}finally{await browser.close();}}
+
+const boxesOf = async (locator) =>
+  Promise.all((await locator.all()).map((item) => item.boundingBox()))
+
+async function checkSilhouette({ body, slot }) {
+  const rows = new Set(
+    (await boxesOf(body.getByRole('button'))).map((box) => Math.round(box.y)),
+  )
+  if (rows.size <= 3) return
+  const [head, neck, torso, feet, right, left] = await Promise.all(
+    ['Head', 'Neck', 'Torso', 'Feet', 'Right hand', 'Left hand'].map((label) =>
+      slot(label).boundingBox(),
+    ),
+  )
+  assert(
+    head.y < neck.y && neck.y < torso.y && torso.y < feet.y,
+    'Head, neck, torso and feet follow the silhouette',
+  )
+  assert(right.x < torso.x && torso.x < left.x, 'Hands sit beside the torso')
+}
+
+async function checkInventory({ worn, body }, detail) {
+  const buttons = worn.getByRole('button')
+  assert.equal(await buttons.count(), 19)
+  assert.equal(await body.getByRole('button').count(), 9)
+  assert(
+    (await colourSpread(body.getByAltText('', { exact: true }).first())) > 5,
+    'The silhouette is painted',
+  )
+  const frame = await worn.boundingBox()
+  const before = await boxesOf(buttons)
+  for (const box of before) {
+    assert(
+      box.width >= 44 && box.height >= 44,
+      'Every equipment target stays accessible ' + detail,
+    )
+    assertInside(box, frame, 'Every equipment target fits ' + detail)
+  }
+  for (const button of await buttons.all()) await button.tap({ trial: true })
+  assert.deepEqual(
+    await boxesOf(buttons),
+    before,
+    'Equipment fits without vertical scrolling ' + detail,
+  )
+}
+
+async function checkSize(journey, size, name) {
+  const { page, bridge, dialog, slot, action } = journey
+  const detail = JSON.stringify({ name, size })
+  await page.setViewportSize(size)
+  await bridge.settle()
+  await checkInventory(journey, detail)
+  await checkSilhouette(journey)
+  await slot('Spellbook').tap()
+  assert.equal(await slot('Spellbook').getAttribute('aria-pressed'), 'true')
+  await page.screenshot({
+    path: `/tmp/goonk-paperdoll-${name}-${size.width}.png`,
+  })
+  await slot('Neck').tap()
+  await dialog.getByRole('heading', { name: 'Amulet', exact: true }).waitFor()
+  assert(await action('Move').isEnabled())
+  for (const control of [
+    action('Move'),
+    action('Close'),
+    action('Open commander'),
+  ]) {
+    const box = await control.boundingBox()
+    assert(box.width >= 44 && box.height >= 44, detail)
+    assertInside(
+      box,
+      { x: 0, y: 0, ...size },
+      'Actions visible after rotation ' + detail,
+    )
+  }
+}
+
+async function chooseSection({ page, dialog }, name) {
+  await dialog.getByRole('combobox', { name: 'Hero sheet section' }).tap()
+  await page.getByRole('option', { name }).tap()
+  await page.getByRole('listbox').waitFor({ state: 'hidden' })
+}
+
+async function moveAmulet(journey) {
+  const { bridge, dialog, action, slot } = journey
+  const pick = async () => {
+    await slot('Neck').tap()
+    await action('Move').tap()
+    await bridge.lastCommand([62])
+    await bridge.replace(hero(true))
+    await action('Confirm').waitFor()
+  }
+  const release = async () => {
+    await bridge.replace(hero())
+    await action('Confirm').waitFor({ state: 'detached' })
+  }
+  await pick()
+  await action('Cancel').tap()
+  await bridge.lastCommand([64])
+  await release()
+  await pick()
+  await chooseSection(journey, /^Backpack/)
+  await dialog.getByRole('button', { name: /^Backpack 1: / }).tap()
+  await action('Confirm').tap()
+  await bridge.lastCommand([62, 19])
+  assert.equal(
+    await action('Confirm').count(),
+    0,
+    'A confirmed move cannot be sent twice',
+  )
+  await release()
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
+    viewport: sizes[0],
+    hasTouch: true,
+    storageState: savedLanguage('en'),
+  })
+  const bridge = await openEngineBridge(page)
+  const journey = createJourney(page, bridge)
+  await bridge.replace(hero())
+  for (const size of sizes) await checkSize(journey, size, name)
+  await moveAmulet(journey)
+  await chooseSection(journey, 'Classic')
+  await page.getByLabel('Touch game scene').waitFor()
+  await journey.dialog.waitFor({ state: 'hidden' })
+  await page.getByRole('button', { name: 'Mobile view' }).tap()
+  await journey.dialog.waitFor()
+  await journey.action('Open commander').tap()
+  await bridge.lastCommand([85])
+  await journey.action('Close').tap()
+  await bridge.lastCommand([63])
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS',
+    name,
+    'real slots, equipment/backpack navigation, move/cancel/back and rotation accessibility',
+  )
+})

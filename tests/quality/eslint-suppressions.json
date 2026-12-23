@@ -3050,16 +3050,8 @@
     }
   },
   "tests/quality/army-panel-refresh.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 37
-    },
     "testing-library/render-result-naming-convention": {
       "count": 2
-    }
-  },
-  "tests/quality/army-upgrades.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 26
     }
   },
   "tests/quality/battle-dual-view-layout.dom.test.mjs": {
@@ -3067,37 +3059,14 @@
       "count": 5
     }
   },
-  "tests/quality/battle-dual-view-pointer.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 32
-    }
-  },
   "tests/quality/boot-install-fixture.mjs": {
     "testing-library/prefer-screen-queries": {
       "count": 2
     }
   },
-  "tests/quality/boot-screen.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 9
-    }
-  },
   "tests/quality/campaign-dialog-and-guild.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 35
-    },
     "testing-library/render-result-naming-convention": {
       "count": 3
-    }
-  },
-  "tests/quality/campaign-views.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 24
-    }
-  },
-  "tests/quality/cave-builder.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
     }
   },
   "tests/quality/commander-and-town-layout.test.mjs": {
@@ -3154,61 +3123,6 @@
       "count": 1
     }
   },
-  "tests/quality/creature-advice-dialog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 13
-    }
-  },
-  "tests/quality/creature-presentation-advice.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
-    }
-  },
-  "tests/quality/creature-presentation-details.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 28
-    }
-  },
-  "tests/quality/creature-presentation-paint.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
-    }
-  },
-  "tests/quality/creature-presentation-recruit.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/creature-rank-preview-controls.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 10
-    }
-  },
-  "tests/quality/creature-rank-preview.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 16
-    }
-  },
-  "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 22
-    }
-  },
-  "tests/quality/dialog-presentation-commander.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/dialog-presentation-message.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 26
-    }
-  },
-  "tests/quality/dialog-presentation-paint.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
   "tests/quality/game-menu-online.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 21
@@ -3219,44 +3133,9 @@
       "count": 22
     }
   },
-  "tests/quality/game-menu-settings.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 21
-    }
-  },
-  "tests/quality/game-menu-transitions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/game-menu.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 12
-    }
-  },
-  "tests/quality/hero-equipment-army-owner.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
   "tests/quality/hero-equipment-army-permissions.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 20
-    }
-  },
-  "tests/quality/hero-equipment-army-selection.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 51
-    }
-  },
-  "tests/quality/hero-equipment-army.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 45
-    }
-  },
-  "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 23
     }
   },
   "tests/quality/hero-equipment-classic-wog.dom.test.mjs": {
@@ -3267,11 +3146,6 @@
   "tests/quality/hero-equipment-command-guards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 14
-    }
-  },
-  "tests/quality/hero-equipment-edges.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 32
     }
   },
   "tests/quality/hero-equipment-empty-army.dom.test.mjs": {
@@ -3289,19 +3163,9 @@
       "count": 13
     }
   },
-  "tests/quality/hero-equipment-state-retention.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 13
-    }
-  },
   "tests/quality/hero-equipment-tabs.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 21
-    }
-  },
-  "tests/quality/hero-equipment-variants.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
     }
   },
   "tests/quality/hero-exchange-advice-boundary.dom.test.mjs": {
@@ -3312,26 +3176,6 @@
   "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 3
-    }
-  },
-  "tests/quality/hero-exchange-advice.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 10
-    }
-  },
-  "tests/quality/hero-exchange-closed-content.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
-  "tests/quality/hero-exchange-command-guards.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
-  "tests/quality/hero-exchange-commands.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
     }
   },
   "tests/quality/hero-exchange-dismissal-owner.dom.test.mjs": {
@@ -3349,29 +3193,14 @@
       "count": 11
     }
   },
-  "tests/quality/hero-exchange-held-receipt.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
   "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
     }
   },
-  "tests/quality/hero-exchange-joining-receipt.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
   "tests/quality/hero-exchange-joining.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
-    }
-  },
-  "tests/quality/hero-exchange-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
     }
   },
   "tests/quality/hero-exchange-viewport.dom.test.mjs": {
@@ -3384,84 +3213,9 @@
       "count": 2
     }
   },
-  "tests/quality/hosted-castles.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 21
-    }
-  },
   "tests/quality/hosted-library-code-interactions.mjs": {
     "testing-library/prefer-screen-queries": {
       "count": 1
-    }
-  },
-  "tests/quality/hosted-match-create-catalog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
-    }
-  },
-  "tests/quality/hosted-match-create-submit.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 21
-    }
-  },
-  "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
-  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/hosted-turn-notifications-join.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
-    }
-  },
-  "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 12
-    }
-  },
-  "tests/quality/hosted-turn-notifications-presence.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
-  "tests/quality/hosted-turn-notifications-scenario.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/hosted-turn-notifications-startup.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/hosted-turn-notifications-views.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
     }
   },
   "tests/quality/install-and-ui-tokens.dom.test.mjs": {
@@ -3469,14 +3223,9 @@
       "count": 5
     }
   },
-  "tests/quality/lobby-choices-refresh.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 38
-    }
-  },
   "tests/quality/lobby-choices.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 59
+      "count": 1
     }
   },
   "tests/quality/lobby-options.dom.test.mjs": {
@@ -3484,19 +3233,9 @@
       "count": 25
     }
   },
-  "tests/quality/mage-guild.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 38
-    }
-  },
   "tests/quality/market-loan-bank.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 17
-    }
-  },
-  "tests/quality/marketplace.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
     }
   },
   "tests/quality/mithril-and-boot.dom.test.mjs": {
@@ -3507,49 +3246,14 @@
       "count": 2
     }
   },
-  "tests/quality/mobile-adibou-royal-nest.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
   "tests/quality/mobile-and-battle-controls.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 6
     }
   },
-  "tests/quality/mobile-army-and-exchange.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 55
-    }
-  },
-  "tests/quality/mobile-army-closed-receipt.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 15
-    }
-  },
-  "tests/quality/mobile-army-upgrade-entry.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
-    }
-  },
-  "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 20
-    }
-  },
-  "tests/quality/mobile-autosave-delete-success.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
-      "count": 63
-    }
-  },
-  "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
+      "count": 1
     }
   },
   "tests/quality/mobile-battle-blur-move.dom.test.mjs": {
@@ -3567,11 +3271,6 @@
       "count": 16
     }
   },
-  "tests/quality/mobile-battle-ground-spell.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
   "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 15
@@ -3580,11 +3279,6 @@
   "tests/quality/mobile-battle-long-press.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 1
-    }
-  },
-  "tests/quality/mobile-battle-overview-reentry.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
     }
   },
   "tests/quality/mobile-battle-overview.dom.test.mjs": {
@@ -3602,32 +3296,12 @@
       "count": 18
     }
   },
-  "tests/quality/mobile-battle-result-receipt.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 5
-    }
-  },
   "tests/quality/mobile-battle-resurrection-preview.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 8
     }
   },
   "tests/quality/mobile-battle-retreat.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
-  "tests/quality/mobile-battle-row-confirmation.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
-  "tests/quality/mobile-battle-spell-effects.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 9
-    }
-  },
-  "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 2
     }
@@ -3642,17 +3316,7 @@
       "count": 24
     }
   },
-  "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
   "tests/quality/mobile-battle-view-mount.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
-  "tests/quality/mobile-bootstrap-bridge.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 2
     }
@@ -3662,44 +3326,14 @@
       "count": 5
     }
   },
-  "tests/quality/mobile-campaign-intro.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/mobile-commander-dialog.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/mobile-construction.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
-    }
-  },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
     }
   },
-  "tests/quality/mobile-desktop-boundary.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
-    }
-  },
-  "tests/quality/mobile-dialogs-and-town.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 38
-    }
-  },
   "tests/quality/mobile-hero-carousel.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 11
-    }
-  },
-  "tests/quality/mobile-lobby-settings.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 28
     }
   },
   "tests/quality/mobile-mage-guild-native-view.dom.test.mjs": {
@@ -3727,39 +3361,9 @@
       "count": 17
     }
   },
-  "tests/quality/mobile-menu-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 8
-    }
-  },
-  "tests/quality/mobile-menus-and-map.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 47
-    }
-  },
-  "tests/quality/mobile-native-controls.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 27
-    }
-  },
   "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 20
-    }
-  },
-  "tests/quality/mobile-online-controls.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
-    }
-  },
-  "tests/quality/mobile-optional-art-preload.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
-  "tests/quality/mobile-portrait-assets.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
     }
   },
   "tests/quality/mobile-random-map.dom.test.mjs": {
@@ -3772,29 +3376,9 @@
       "count": 3
     }
   },
-  "tests/quality/mobile-spell-targeting.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
-    }
-  },
-  "tests/quality/mobile-spellbook-reuse.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
-    }
-  },
   "tests/quality/mobile-tavern-bridge.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 10
-    }
-  },
-  "tests/quality/mobile-tavern.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 25
-    }
-  },
-  "tests/quality/mobile-town-and-battle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 49
     }
   },
   "tests/quality/mobile-town-classic-camera.dom.test.mjs": {
@@ -3817,21 +3401,6 @@
       "count": 20
     }
   },
-  "tests/quality/mobile-viewport-compatibility.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
-    }
-  },
-  "tests/quality/mobile-visibility-recovery.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
-    }
-  },
-  "tests/quality/mobile-weekly-recruits.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 16
-    }
-  },
   "tests/quality/native-army-keyboard-activation.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 3
@@ -3852,29 +3421,9 @@
       "count": 25
     }
   },
-  "tests/quality/online-lobby-views.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 49
-    }
-  },
-  "tests/quality/online-login-and-i18n.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 22
-    }
-  },
-  "tests/quality/portraits-and-previews.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
-    }
-  },
   "tests/quality/progression-and-portraits.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 7
-    }
-  },
-  "tests/quality/progression-choices.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
     }
   },
   "tests/quality/radar-runtime-pointer.dom.test.mjs": {
@@ -3883,11 +3432,6 @@
     },
     "testing-library/no-unnecessary-act": {
       "count": 1
-    }
-  },
-  "tests/quality/recruitment-families-paths.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 13
     }
   },
   "tests/quality/recruitment-families.dom.test.mjs": {
@@ -3905,11 +3449,6 @@
       "count": 12
     }
   },
-  "tests/quality/scenario-filters.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 43
-    }
-  },
   "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 1
@@ -3920,11 +3459,6 @@
       "count": 2
     }
   },
-  "tests/quality/session-recovery-install.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 36
-    }
-  },
   "tests/quality/session-recovery-state.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 6
@@ -3933,16 +3467,6 @@
   "tests/quality/spell-scroll-henchman.test.mjs": {
     "testing-library/render-result-naming-convention": {
       "count": 9
-    }
-  },
-  "tests/quality/spellbook-render.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 41
-    }
-  },
-  "tests/quality/spellbook-reuse.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
     }
   },
   "tests/quality/src-ui-controls.dom.test.mjs": {
@@ -3959,14 +3483,6 @@
   "tests/quality/src-ui-fixtures.mjs": {
     "testing-library/no-unnecessary-act": {
       "count": 2
-    }
-  },
-  "tests/quality/src-ui-game-battle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 14
-    },
-    "testing-library/render-result-naming-convention": {
-      "count": 4
     }
   },
   "tests/quality/src-ui-game-forms-media.dom.test.mjs": {
@@ -3994,9 +3510,6 @@
     }
   },
   "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 7
-    },
     "testing-library/no-unnecessary-act": {
       "count": 1
     },
@@ -4012,16 +3525,6 @@
   "tests/quality/src-ui-runtime-dialog-slots.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 4
-    }
-  },
-  "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 18
-    }
-  },
-  "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 17
     }
   },
   "tests/quality/src-ui-runtime-markup.dom.test.mjs": {
@@ -4052,34 +3555,9 @@
       "count": 21
     }
   },
-  "tests/quality/town-building-menu-detail.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 47
-    }
-  },
-  "tests/quality/town-building-menu-lifecycle.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 27
-    }
-  },
   "tests/quality/town-building-menu-list.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 10
-    }
-  },
-  "tests/quality/town-building-menu-projects.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 29
-    }
-  },
-  "tests/quality/town-machine-fleets.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 1
-    }
-  },
-  "tests/quality/town-portrait-paint.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 15
     }
   },
   "tests/quality/town-services.dom.test.mjs": {
@@ -4092,44 +3570,9 @@
       "count": 17
     }
   },
-  "tests/quality/troop-actions-panel.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 11
-    }
-  },
-  "tests/quality/troop-deployment-panel.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 34
-    }
-  },
-  "tests/quality/troop-management.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 10
-    }
-  },
-  "tests/quality/troop-panels.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 30
-    }
-  },
-  "tests/quality/ui-battle-losses.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
   "tests/quality/ui-dialog-and-purchase.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 2
-    }
-  },
-  "tests/quality/ui-kingdom-chrome.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
-    }
-  },
-  "tests/quality/ui-layout-adapters.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 6
     }
   },
   "tests/quality/ui-menus-and-docks.dom.test.mjs": {
@@ -4137,19 +3580,9 @@
       "count": 10
     }
   },
-  "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 2
-    }
-  },
   "tests/quality/ui-navigation-dock.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 15
-    }
-  },
-  "tests/quality/ui-popup-menu.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 8
     }
   },
   "tests/quality/ui-rail-chrome.dom.test.mjs": {
@@ -4165,11 +3598,6 @@
   "tests/quality/ui-screen-repeat.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 3
-    }
-  },
-  "tests/quality/ui-widgets.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 4
     }
   },
   "tests/quality/visual/inspect.mjs": {
@@ -4190,11 +3618,6 @@
   "tests/quality/war-machine-cards.dom.test.mjs": {
     "goonk/no-dom-test-bypass": {
       "count": 8
-    }
-  },
-  "tests/quality/wog-options-classic.dom.test.mjs": {
-    "goonk/no-dom-test-bypass": {
-      "count": 3
     }
   },
   "tests/quality/wog-options.dom.test.mjs": {
@@ -4545,11 +3968,6 @@
       "count": 2
     }
   },
-  "web/engine-startup.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    }
-  },
   "web/faction-art.mjs": {
     "no-restricted-syntax": {
       "count": 1
@@ -4652,7 +4070,7 @@
   },
   "web/hosted-turn-notifications.mjs": {
     "goonk/no-set-timeout": {
-      "count": 3
+      "count": 2
     },
     "id-length": {
       "count": 5
@@ -4665,9 +4083,6 @@
     }
   },
   "web/hosting-bootstrap.mjs": {
-    "goonk/no-set-timeout": {
-      "count": 1
-    },
     "id-length": {
       "count": 1
     }
@@ -4815,7 +4230,7 @@
   },
   "web/offline-release.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 1
@@ -4868,7 +4283,7 @@
   },
   "web/runtime-scheduling.mjs": {
     "goonk/no-set-timeout": {
-      "count": 3
+      "count": 2
     },
     "id-length": {
       "count": 2
@@ -4942,7 +4357,7 @@
   },
   "web/town-building-menu.mjs": {
     "goonk/no-set-timeout": {
-      "count": 2
+      "count": 1
     },
     "id-length": {
       "count": 9
@@ -5758,23 +5173,6 @@
       "count": 3
     }
   },
-  "work/browser-tests/campaign-catalogue-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/campaign-media-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 4
@@ -6047,25 +5445,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/commander-selector-e2e.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/commander-tree-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 20
-    },
-    "playwright/no-raw-locators": {
-      "count": 21
-    }
-  },
   "work/browser-tests/compact-mobile-review-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18
@@ -6146,20 +5525,6 @@
   "work/browser-tests/construction-scroll-e2e.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "work/browser-tests/contextual-battle-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 16
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 4
-    },
-    "id-length": {
-      "count": 21
-    },
-    "playwright/no-raw-locators": {
-      "count": 18
     }
   },
   "work/browser-tests/creature-catalog-focus-audit.mjs": {
@@ -7274,20 +6639,6 @@
       "count": 10
     }
   },
-  "work/browser-tests/general-review-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 11
-    }
-  },
   "work/browser-tests/goonk-animation-profiles.mjs": {
     "id-length": {
       "count": 19
@@ -7528,28 +6879,6 @@
       "count": 5
     }
   },
-  "work/browser-tests/guild-radar-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "id-length": {
-      "count": 15
-    },
-    "playwright/no-raw-locators": {
-      "count": 24
-    }
-  },
-  "work/browser-tests/guild-rankings-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
   "work/browser-tests/hall-map-layout-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 22
@@ -7564,20 +6893,6 @@
       "count": 48
     }
   },
-  "work/browser-tests/header-close-control-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
-    }
-  },
   "work/browser-tests/henchman-screen-cases.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -7586,60 +6901,12 @@
       "count": 14
     }
   },
-  "work/browser-tests/hero-army-card-alignment-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 8
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/hero-army-details-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
     "playwright/no-raw-locators": {
       "count": 14
-    }
-  },
-  "work/browser-tests/hero-commander-access-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    },
-    "playwright/no-unsafe-references": {
-      "count": 6
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/hero-equipment-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 14
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 17
-    },
-    "playwright/no-raw-locators": {
-      "count": 30
     }
   },
   "work/browser-tests/hero-equipment-native-e2e.mjs": {
@@ -7726,11 +6993,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 16
-    }
-  },
-  "work/browser-tests/hero-spellbook-e2e.mjs": {
-    "id-length": {
-      "count": 2
     }
   },
   "work/browser-tests/hero-spellbook-native-e2e.mjs": {
@@ -7999,20 +7261,6 @@
       "count": 9
     }
   },
-  "work/browser-tests/lobby-visual-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 44
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 17
-    },
-    "playwright/no-raw-locators": {
-      "count": 55
-    }
-  },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 18
@@ -8106,17 +7354,6 @@
     },
     "playwright/no-wait-for-selector": {
       "count": 1
-    }
-  },
-  "work/browser-tests/map-exchange-overflow-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "id-length": {
-      "count": 3
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/map-overview-native-e2e.mjs": {
@@ -8571,20 +7808,6 @@
       "count": 4
     }
   },
-  "work/browser-tests/mobile-services-native-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 7
-    },
-    "id-length": {
-      "count": 28
-    },
-    "playwright/no-raw-locators": {
-      "count": 31
-    }
-  },
   "work/browser-tests/mobile-settings-icons-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 10
@@ -8597,20 +7820,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 16
-    }
-  },
-  "work/browser-tests/mobile-upgrade-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 6
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 45
     }
   },
   "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
@@ -8653,20 +7862,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 11
-    }
-  },
-  "work/browser-tests/modal-boundary-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 47
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 19
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
     }
   },
   "work/browser-tests/modal-inventory-e2e.mjs": {
@@ -8872,23 +8067,6 @@
       "count": 23
     }
   },
-  "work/browser-tests/newgame-loading-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 30
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 22
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/oblivion-overlay.mjs": {
     "id-length": {
       "count": 1
@@ -8943,7 +8121,7 @@
       "count": 16
     },
     "goonk/no-fixed-test-wait": {
-      "count": 3
+      "count": 1
     },
     "id-length": {
       "count": 1
@@ -9288,23 +8466,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/quick-gestures-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 29
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 9
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 10
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/random-map-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -9415,23 +8576,6 @@
       "count": 3
     }
   },
-  "work/browser-tests/recruitment-locale-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 5
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 2
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/recruitment-menu-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 6
@@ -9517,23 +8661,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 14
-    }
-  },
-  "work/browser-tests/recruitment-view-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 22
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 12
-    },
-    "id-length": {
-      "count": 24
-    },
-    "playwright/no-raw-locators": {
-      "count": 24
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
     }
   },
   "work/browser-tests/registry-save-compatibility-cases.mjs": {
@@ -9646,17 +8773,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/select-upward-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
-    }
-  },
   "work/browser-tests/server.mjs": {
     "id-length": {
       "count": 2
@@ -9665,45 +8781,6 @@
   "work/browser-tests/session-recovery-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 16
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
-    }
-  },
-  "work/browser-tests/setup-accordions-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 18
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-raw-locators": {
-      "count": 30
-    }
-  },
-  "work/browser-tests/setup-choice-fields-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 19
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "id-length": {
-      "count": 10
-    },
-    "playwright/no-raw-locators": {
-      "count": 9
-    }
-  },
-  "work/browser-tests/setup-header-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 8
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 1
-    },
-    "id-length": {
-      "count": 10
     },
     "playwright/no-raw-locators": {
       "count": 4
@@ -9727,17 +8804,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 3
-    }
-  },
-  "work/browser-tests/slider-empty-range-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 6
-    },
-    "id-length": {
-      "count": 6
-    },
-    "playwright/no-raw-locators": {
-      "count": 2
     }
   },
   "work/browser-tests/sorceress193-case.mjs": {
@@ -9826,39 +8892,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 7
-    }
-  },
-  "work/browser-tests/spell-confirmation-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "id-length": {
-      "count": 14
-    },
-    "playwright/no-raw-locators": {
-      "count": 17
-    }
-  },
-  "work/browser-tests/spell-eligibility-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 7
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
-  "work/browser-tests/spell-reuse-transition-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 12
-    },
-    "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 14
     }
   },
   "work/browser-tests/spell-schools-native-e2e.mjs": {
@@ -9959,7 +8992,7 @@
       "count": 1
     },
     "playwright/no-raw-locators": {
-      "count": 18
+      "count": 17
     }
   },
   "work/browser-tests/tavern-commander-native-e2e.mjs": {
@@ -11099,23 +10132,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 11
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 5
-    },
-    "goonk/no-unawaited-browser-action": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 22
-    },
-    "playwright/no-raw-locators": {
-      "count": 3
-    }
-  },
   "work/browser-tests/wog-campaign-dialog-native-e2e.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 12
@@ -11168,23 +10184,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 8
-    }
-  },
-  "work/browser-tests/wog-campaign-form-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 15
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 12
-    },
-    "playwright/no-force-option": {
-      "count": 1
-    },
-    "playwright/no-raw-locators": {
-      "count": 6
     }
   },
   "work/browser-tests/wog-campaign-garrison-native-e2e.mjs": {
@@ -13334,23 +12333,6 @@
       "count": 1
     }
   },
-  "work/browser-tests/wog-options-layout-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 13
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 2
-    },
-    "id-length": {
-      "count": 4
-    },
-    "playwright/no-raw-locators": {
-      "count": 15
-    },
-    "playwright/no-wait-for-selector": {
-      "count": 1
-    }
-  },
   "work/browser-tests/wog-options-slow-repro.mjs": {
     "goonk/no-browser-test-bypass": {
       "count": 1
@@ -13360,20 +12342,6 @@
     },
     "playwright/no-raw-locators": {
       "count": 5
-    }
-  },
-  "work/browser-tests/wog-options-stability-e2e.mjs": {
-    "goonk/no-browser-test-bypass": {
-      "count": 9
-    },
-    "goonk/no-fixed-test-wait": {
-      "count": 3
-    },
-    "id-length": {
-      "count": 9
-    },
-    "playwright/no-raw-locators": {
-      "count": 4
     }
   },
   "work/browser-tests/wog-options169-cases.mjs": {

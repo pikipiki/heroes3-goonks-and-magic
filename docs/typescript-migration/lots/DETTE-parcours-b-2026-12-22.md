@@ -4,9 +4,10 @@
 
 ## État du lot
 
-- Fait : les 31 parcours du tableau, soit 297 contournements et 47 attentes fixes retirés.
+- Fait : 31 parcours réécrits, réunis avec `quality/agents-20261222`, deux auxiliaires fondus en un, assertion et défauts manquants rétablis, compteur de scripts de page.
+- Huit parcours étaient aussi réécrits par le premier lot. La version du premier lot est gardée : `army-upgrades-ui`, `commander-selector`, `hero-spellbook`, `lobby-income`, `map-rail-fit`, `mithril-minimap-overflow`, `scenario-previews`, `ui-hosting-fallback`. Ce lot apporte donc 23 parcours en propre, soit 236 contournements et 45 attentes fixes.
 - Reste : voir « Reste à faire ».
-- Prochaine commande : remettre en état ou retirer un parcours orphelin en échec, par exemple `node work/browser-tests/recruitment-families-e2e.mjs`, avant de le réécrire avec `page-bridge-fixture.mjs`.
+- Prochaine commande : remettre en état ou retirer un parcours orphelin en échec, par exemple `node work/browser-tests/recruitment-families-e2e.mjs`, avant de le réécrire avec `engine-bridge-fixture.mjs`.
 
 ## Fichiers réécrits
 
@@ -48,11 +49,13 @@ Les nombres sont les occurrences retirées : contournements, puis attentes fixes
 
 ## Auxiliaire
 
-`page-bridge-fixture.mjs` suit le principe de `engine-bridge-fixture.mjs` du premier lot, absent de cette branche. Node envoie les états par une fonction exposée, la page les transmet par l’événement public du moteur, et les commandes reviennent à Node. La page de test contient donc un script : c’est une frontière de fixture assumée. Les deux auxiliaires sont à réunir lors de l’intégration. L’option `publishedOrigin` garde les fichiers du jeu assemblé pour `menu-launch`.
+`engine-bridge-fixture.mjs` sert maintenant aux deux lots ; `page-bridge-fixture.mjs` n'existe plus. Node envoie les états par une fonction exposée, la page les transmet par l'événement public du moteur, et les commandes reviennent à Node. `bridge.emit(nom, détail)` envoie un autre événement, `publishedOrigin` garde les fichiers du jeu assemblé pour `menu-launch`.
+
+La page de test contient des scripts que le lint ne lit pas. `tests/quality/page-scripts.mjs` les compte : scripts intégrés et accès au DOM, minuteries ou événements écrits dans une chaîne de `work/browser-tests`. La référence `page-script-baseline.json` part de 540 occurrences dans 153 fichiers. Elle ne peut que baisser : `lint.mjs` refuse une hausse, une baisse non enregistrée et une référence relevée. `node lint.mjs --prune-suppressions` enregistre les baisses. Ce compteur repère du texte : un mot « document » dans une phrase compte, et un accès écrit autrement lui échappe.
 
 ## Assertions remplacées
 
-- Recrues de la semaine : le contenu en paysage est vérifié par la place du tableau et par un défilement à la molette à 16 px du haut et du bas. À 1180 × 820, rien ne défile : le bord bas du panneau n’est plus mesuré. L’appui sur l’ancien bouton détaché devient un appui à sa place, et la référence d’accessibilité prouve qu’un nouveau bouton est monté.
+- Recrues de la semaine : le contenu en paysage est vérifié par la place du tableau et par un défilement à la molette à 16 px du haut et du bas. Le bord bas du panneau est de nouveau mesuré dans tous les formats paysage, dont 1180 × 820, par un relevé de la page de test. L’appui sur l’ancien bouton détaché devient un appui à sa place, et la référence d’accessibilité prouve qu’un nouveau bouton est monté.
 - Lancement du menu : l’horloge simulée du navigateur remplace la redéfinition de `Date.now`.
 - Barre de la carte : les boîtes des textes visibles remplacent les mesures dans la page.
 - Synchronisation : le nom de fichier vide est vérifié par l’absence de tout nom `.dat`.
@@ -68,13 +71,21 @@ Les nombres sont les occurrences retirées : contournements, puis attentes fixes
 
 ## Contre-épreuves
 
-Chaque défaut a été introduit sur le serveur, puis retiré. Le parcours a échoué à chaque fois : fermeture sans commande 88, chiffres trop larges, panneau sans défilement, calendrier de 22 px, magie qui recouvre le nom, délai de relance à 60 s, fenêtre de synchronisation trop précoce, chemin complet du fichier affiché. Retirer seulement la garde de `menu-launch.mjs` contre un second lancement ne fait pas échouer le parcours, car les boutons sont aussi désactivés.
+Chaque défaut a été introduit sur le serveur, puis retiré. Le parcours a échoué à chaque fois : fermeture sans commande 88, chiffres trop larges, panneau sans défilement, calendrier de 22 px, magie qui recouvre le nom, délai de relance à 60 s, fenêtre de synchronisation trop précoce, chemin complet du fichier affiché.
 
-Suite du lot, défaut par défaut, tous détectés sauf mention contraire : `aria-hidden` ajouté derrière le dialogue, élément parent non rendu, garde de l’observateur de langue retirée, outils recouverts, prix jamais dépliés, amélioration sans créature, double ordre au commandant, sens du transfert d’armées inversé dans le jeu assemblé, son toujours actif, choix de compétence ignoré, mauvais joueur de la guilde, mauvaise page de sorts, option WoG mal numérotée, bibliothèque chargée trop tôt, mauvaise commande de sortie, corps coupé sur iOS, boutons de 40 px dans la barre, croix de 30 px, ordre de construction erroné, geste tactile bloqué sur les étapes, colonne du commandant décalée de 6 px, fiche de guilde décalée, portrait du héros recouvert, comparaison qui ne se ferme pas, installation hors ligne coupée à 4 s, mise à jour jamais appliquée, relance après erreur 503 supprimée, format de galerie faux, infobulle d’aperçu absente, revenu envoyé sous un autre numéro, attendre et défendre inversés. Deux défauts n’ont pas été vus : la hauteur du viewport visuel remplacée par sa valeur de secours dans `mobile-navigation-rotation`, et `catalogueOnly` à faux dans `scenario-previews`. Dans la page de test, ces changements ne modifient probablement rien de visible.
+Suite du lot, défaut par défaut, tous détectés sauf mention contraire : `aria-hidden` ajouté derrière le dialogue, élément parent non rendu, garde de l’observateur de langue retirée, outils recouverts, prix jamais dépliés, amélioration sans créature, double ordre au commandant, sens du transfert d’armées inversé dans le jeu assemblé, son toujours actif, choix de compétence ignoré, mauvais joueur de la guilde, mauvaise page de sorts, option WoG mal numérotée, bibliothèque chargée trop tôt, mauvaise commande de sortie, corps coupé sur iOS, boutons de 40 px dans la barre, croix de 30 px, ordre de construction erroné, geste tactile bloqué sur les étapes, colonne du commandant décalée de 6 px, fiche de guilde décalée, portrait du héros recouvert, comparaison qui ne se ferme pas, installation hors ligne coupée à 4 s, mise à jour jamais appliquée, relance après erreur 503 supprimée, format de galerie faux, infobulle d’aperçu absente, revenu envoyé sous un autre numéro, attendre et défendre inversés.
+
+Trois défauts avaient échappé. Ils sont maintenant détectés :
+
+- `menu-launch`, garde contre un second lancement retirée : après « Nouvelle aventure », un détour par « Multijoueur » puis « Retour » redessine des boutons actifs. Le parcours appuie alors sur « Charger une partie » et refuse une seconde commande.
+- `mobile-navigation-rotation`, hauteur visible ignorée : le parcours essaie aussi un navigateur sans unités `dvh`, où cette hauteur est la seule mesure disponible.
+- `scenario-previews`, `catalogueOnly` à faux : le parcours ouvre aussi un catalogue avec une carte ajoutée, absente des aperçus livrés, et vérifie que le moteur ne la lit pas.
 
 ## Passages
 
-Trois passages verts de suite dans Chromium et WebKit sur le serveur pour chaque parcours du tableau. Les quatre parcours du premier groupe ont été rejoués une fois après l’extension de l’auxiliaire.
+Trois passages verts de suite dans Chromium et WebKit sur le serveur pour chaque parcours du tableau. Après la réunion des deux lots et des deux auxiliaires, les 31 parcours ont été rejoués une fois ; les quatre modifiés l’ont été trois fois. `construction-flow` a échoué une fois sur 20 pendant une forte charge du serveur (fiche « Objectif » absente après 30 s), sans se reproduire en 19 passages : cause non établie. Le transfert d’armées en français dans Chromium dépend de l’installation du jeu : elle a dépassé la limite de 240 s à cause de la charge du serveur.
+
+Les tests de liaison sont verts (102). `wog-options-components` et `mithril-information-components` sont rattachés à leurs preuves natives.
 
 ## Reste à faire
 

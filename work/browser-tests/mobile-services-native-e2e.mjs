@@ -1,46 +1,264 @@
-import {chromium,webkit} from 'playwright-core';
-import {execFileSync} from 'node:child_process';
-import fs from 'node:fs';
-import assert from 'node:assert/strict';
-const kind=process.env.BROWSER||'chromium',out=process.env.REVIEW_OUTPUT||'/tmp/review135-native';fs.mkdirSync(out,{recursive:true});
-const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
-const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true,serviceWorkers:'block'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
-let phase='boot';p.on('console',m=>{if(m.type()==='error'||/Map.+error|Error loading/i.test(m.text()))console.log('ENGINE',m.text().slice(0,300));});
-const wait=f=>p.waitForFunction(f,null,{timeout:90000}),cmd=(...a)=>p.evaluate(a=>Module._vcmiMobileCommand(...a),[...a,...Array(6-a.length).fill(0)]);
-try{
- await p.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));
- await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8777')+'/game.html?mobile=1');
- await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');
- const fixture=execFileSync('python3',['-c',`import zipfile,json,io,sys
-out=io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap') as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as dst:
- for name in src.namelist():
-  data=src.read(name)
-  if name=='objects.json':
-   objects=[o for o in json.loads(data) if o.get('instanceName')!='trainingOgre']
-   for o in objects:
-    if o.get('instanceName')=='goonkTown':
-     o['subtype']='core:castle';o['template']['animation']='AVCCAST0.DEF';o['options']['name']='Castellatus';o['options']['buildings']={'allOf':['core:villageHall','core:tavern','core:fort','core:dwellingLvl1','core:blacksmith']}
-    if o.get('instanceName')=='goonkHero':o['x']=8;o['y']=9;o['options'].update({'type':'core:christian','army':[{'type':'core:pikeman','amount':20},{'type':'core:archer','amount':10}]})
-    if o.get('instanceName')=='trainingGuard':o['x']=12;o['y']=9;o['options']['amount']=1
-   data=json.dumps(objects).encode()
-  dst.writestr(name,data)
-sys.stdout.buffer.write(out.getvalue())`]);
- await p.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',new Uint8Array(bytes)),[...fixture]);
- phase='lobby';await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);console.log('PASS lobby ready');phase='select';await cmd(21);await wait(()=>goonkMobileState.selectedMap?.startsWith('000'));console.log('PASS map selected');phase='begin';await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);console.log('PASS native fixture starts');
- await p.locator('[data-ui=weekly-recruits]').tap();await p.locator('.weekly-roster').waitFor();assert(await p.locator('.weekly-incoming').count()>0);await p.locator('[data-ui=close-sheet]').tap();await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');console.log('PASS weekly growth forecast does not navigate away');await p.locator('[data-ui=town-fort]').tap();await wait(()=>goonkMobileState.mode==='fort');await p.locator('[data-type-info]').tap();await wait(()=>goonkMobileState.mode==='creature');for(let i=0;i<24;i++){assert(await p.locator('.creature-stage canvas').evaluate(c=>{if(!c.width||!c.height)return false;const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data,v=new Set();for(let i=0;i<a.length;i+=64)v.add(a[i]+','+a[i+1]+','+a[i+2]);return v.size>8;}),'Creature detail never paints an empty frame');await p.waitForTimeout(90);}await p.locator('[data-presentation-close]').tap();await wait(()=>goonkMobileState.mode==='fort');await p.locator('[data-presentation-close]').tap();await wait(()=>goonkMobileState.mode==='town');console.log('PASS animated creature detail remains populated throughout the first two seconds');
- await p.locator('[data-ui=town-blacksmith]').tap();await wait(()=>goonkMobileState.dialogKind==='blacksmith');assert.equal(await p.evaluate(()=>goonkMobileState.blacksmith.cost),2500);assert.match(await p.locator('[data-service-buy]').innerText(),/Ballista/i);await p.waitForTimeout(200);await p.screenshot({path:out+'/'+kind+'-blacksmith.png'});await p.locator('.town-service footer [data-service-back]').tap();await wait(()=>goonkMobileState.mode==='town');console.log('PASS native blacksmith price and return');await p.locator('[data-ui=town-blacksmith]').tap();await wait(()=>goonkMobileState.dialogKind==='blacksmith');assert(await p.evaluate(()=>goonkMobileState.blacksmith.canBuy));const treasury=await p.evaluate(()=>goonkMobileState.resources[6]);await p.locator('[data-service-buy]').tap();await p.waitForFunction(g=>goonkMobileState.mode==='town'&&goonkMobileState.resources[6]===g-2500,treasury);console.log('PASS native Ballista purchase charges exactly 2500 gold');
- await p.locator('[data-ui=recruit-heroes]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern');await p.locator('[data-tavern-extra=thievesGuild]').tap();await wait(()=>goonkMobileState.dialogKind==='thieves-guild');assert.equal(await p.evaluate(()=>goonkMobileState.thievesGuild.rows.length),9);assert(await p.locator('.guild-rankings tbody tr').count()===9);await p.screenshot({path:out+'/'+kind+'-thieves.png'});await p.locator('.town-service footer [data-service-back]').tap();await wait(()=>goonkMobileState.dialogKind==='tavern');await p.locator('[data-tavern-close]').tap();await wait(()=>goonkMobileState.mode==='town');console.log('PASS native thieves guild discloses engine rankings only');
- const building=await p.evaluate(()=>goonkMobileState.buildings.find(b=>b.allowed&&!b.built&&b.rect===undefined&&b.key.endsWith('townHall'))||goonkMobileState.buildings.find(b=>b.allowed&&!b.built));assert(building);
- await p.locator('[data-ui=build]').tap();await p.locator('[data-building-id="'+building.id+'"]').tap();await p.locator('[data-building-action]').tap();await p.waitForFunction(id=>goonkMobileState.mode==='town'&&goonkMobileState.buildings.some(b=>b.id===id&&b.built),building.id);await p.locator('.mobile-sheet').waitFor({state:'hidden'});await p.waitForTimeout(500);assert(await p.locator('#mobile-scene').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4)if(d[i]===255&&d[i+1]===69&&d[i+2]===61)return true;return false;}),'New building has a persistent red contour');await p.screenshot({path:out+'/'+kind+'-new-building.png'});await p.locator('.mobile-nav [data-ui=back]').tap();await wait(()=>goonkMobileState.mode==='map');console.log('PASS native construction returns to highlighted city');
- phase='battle';await cmd(6);await p.waitForTimeout(250);await p.evaluate(()=>Module._vcmiMobilePointer(433,281,4));await wait(()=>goonkMobileState.hasPath);await cmd(2);await wait(()=>goonkMobileState.mode==='battle');await cmd(15);await p.waitForTimeout(200);if(await p.evaluate(()=>goonkMobileState.canEndTactics))await cmd(35);
- for(let i=0;i<15;i++){
-  await wait(()=>goonkMobileState.mode==='battle'&&goonkMobileState.canAct&&goonkMobileState.round>0&&!goonkMobileState.animating);
-  if(await p.evaluate(()=>goonkMobileState.activeUnit?.commander))break;
-  const previous=await p.evaluate(()=>goonkMobileState.activeStack);await cmd(13);await p.waitForFunction(id=>goonkMobileState.activeStack!==id||!goonkMobileState.canAct,previous);await p.waitForTimeout(100);
- }
- assert(await p.evaluate(()=>goonkMobileState.activeUnit?.commander));assert(await p.evaluate(()=>goonkMobileState.battleUnits.filter(u=>!u.enemy).every(u=>u.currentHealth===u.maximumHealth)));
- const before=await p.evaluate(()=>({round:goonkMobileState.round,stack:goonkMobileState.activeStack,casts:goonkMobileState.battleUnits.find(u=>u.stackId===goonkMobileState.activeStack).remainingCasts}));
- await p.locator('[data-ui=battle-confirm-spell]').tap();await wait(()=>goonkMobileState.mode==='dialog'&&goonkMobileState.dialogPresentation?.lines.some(t=>t.includes('full health')));assert.match(await p.locator('.dialog-copy').innerText(),/All allied units are at full health/);await p.locator('[data-dialog-confirm]').tap();await wait(()=>goonkMobileState.mode==='battle');assert.deepEqual(await p.evaluate(()=>({round:goonkMobileState.round,stack:goonkMobileState.activeStack,casts:goonkMobileState.battleUnits.find(u=>u.stackId===goonkMobileState.activeStack).remainingCasts})),before);console.log('PASS native Cure with no eligible ally shows a message without consuming the turn or casts');
- await p.setViewportSize({width:390,height:740});await p.locator('[data-ui=targets]').tap();await p.locator('.target-picker-list').waitFor();assert(await p.locator('.target-picker-list [data-battle-target]').count()>0);await p.waitForTimeout(200);await p.screenshot({path:out+'/'+kind+'-targets.png'});await p.locator('.target-picker-list [data-battle-target]').first().tap();await p.waitForFunction(()=>!document.querySelector('#mobile-app').hasAttribute('data-target-picker'));assert.equal(await p.evaluate(()=>goonkMobileState.activeStack),before.stack);assert.deepEqual(errors,[]);console.log('PASS',kind,'native service, construction, cure and target-map integration');
-}catch(e){console.error('FAILED PHASE',phase);console.error('FAILED STATE',await p.evaluate(()=>({mode:window.goonkMobileState?.mode,kind:window.goonkMobileState?.dialogKind,active:window.goonkMobileState?.activeUnit,turn:window.goonkMobileState?.turn,selected:window.goonkMobileState?.selectedMap,maps:window.goonkMobileState?.maps?.slice(0,2)})));throw e;}finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  action,
+  actionsOf,
+  castle,
+  chooseMore,
+  guard,
+  hero,
+  meetGuard,
+  reachCommander,
+  startAdventure,
+} from './native-battle-steps.mjs'
+import { openNativeGame } from './native-game.mjs'
+import { bottom, pixels, right, steady } from './simulated-engine.mjs'
+
+const landscape = { width: 844, height: 390 }
+const portrait = { width: 390, height: 740 }
+const gold = 6
+const newBuildingRed = '255,69,61'
+const changes = {
+  goonkTown: castle,
+  goonkHero: hero([
+    ['pikeman', 20],
+    ['archer', 10],
+  ]),
+  trainingGuard: guard(1),
+}
+
+const dialogOf = ({ page }, name) =>
+  page.getByRole('dialog', { name, exact: true })
+const inTown = ({ mode }) => mode === 'town'
+const shows =
+  (kind) =>
+  ({ dialogKind }) =>
+    dialogKind === kind
+
+async function closeWithCross(game, dialog, label, accepted, left = dialog) {
+  assert.equal(await dialog.getByRole('button', { name: 'Close' }).count(), 1)
+  assert.equal(await dialog.getByRole('button', { name: 'Back' }).count(), 0)
+  await dialog.getByRole('button', { name: 'Close', exact: true }).tap()
+  await game.reach(label, accepted)
+  await left.waitFor({ state: 'hidden' })
+}
+
+async function checkForecast(game) {
+  const { page } = game
+  await page.getByRole('button', { name: /Recruits in 7 days$/u }).tap()
+  const forecast = dialogOf(game, 'Weekly recruits')
+  const pikemen = forecast.getByRole('row', { name: /^Pikeman/u })
+  await pikemen.getByRole('cell', { name: '+14', exact: true }).waitFor()
+  assert.equal(game.state().mode, 'map', 'The forecast stays on the map')
+  await closeWithCross(game, forecast, 'The map', ({ mode }) => mode === 'map')
+}
+
+async function readPortrait(game, area) {
+  const { width, height, colourAt } = await pixels(game.page, { clip: area })
+  const frame = []
+  for (let row = 0; row < height; row += 4)
+    for (let column = 0; column < width; column += 4)
+      frame.push(colourAt(column, row))
+  const share = (accepted) => frame.filter(accepted).length / frame.length
+  return {
+    meadow: share(
+      ([red, green, blue]) => green > red + 10 && green > blue + 10,
+    ),
+    uniform: share(
+      ([red, green, blue]) => blue > red + 40 && blue > green + 40,
+    ),
+    frame: frame.join(' '),
+  }
+}
+
+async function checkCreature(game) {
+  const { page } = game
+  await chooseMore(page, 'Towns')
+  await game.reach('The town', inTown)
+  await chooseMore(page, 'Recruitment hall')
+  await game.reach('The hall', ({ mode }) => mode === 'fort')
+  const view = dialogOf(game, 'Creature overview')
+  await view.getByRole('heading', { name: 'Recruitment hall' }).waitFor()
+  const [stock, menu] = await steady(game, () =>
+    Promise.all([
+      view.getByText('14 available', { exact: true }).boundingBox(),
+      view.getByRole('button', { name: 'Menu', exact: true }).boundingBox(),
+    ]),
+  )
+  assert(
+    right(stock) <= menu.x || bottom(menu) <= stock.y,
+    `The stock stays readable ${JSON.stringify({ stock, menu })}`,
+  )
+  await view.getByRole('button', { name: 'Details', exact: true }).tap()
+  await game.reach('The creature', ({ mode }) => mode === 'creature')
+  const title = view.getByRole('heading', { name: 'Pikeman', level: 2 })
+  await title.waitFor()
+  const [panel, facts] = await steady(game, () =>
+    Promise.all([
+      view.boundingBox(),
+      view.getByText('ATK', { exact: true }).boundingBox(),
+    ]),
+  )
+  const area = {
+    x: panel.x + 24,
+    y: panel.y + 24,
+    width: facts.x - panel.x - 64,
+    height: panel.height - 48,
+  }
+  assert(area.width > 200, `A large portrait ${JSON.stringify(area)}`)
+  const frames = new Set()
+  for (let reading = 1; reading <= 24; reading += 1) {
+    const { meadow, uniform, frame } = await readPortrait(game, area)
+    assert(
+      meadow > 0.05 && uniform > 0.01,
+      `Portrait ${reading} is empty ${JSON.stringify({ meadow, uniform })}`,
+    )
+    frames.add(frame)
+  }
+  assert(frames.size > 1, 'The portrait is animated')
+  const inHall = ({ mode }) => mode === 'fort'
+  await closeWithCross(game, view, 'The hall', inHall, title)
+  await view.getByRole('heading', { name: 'Recruitment hall' }).waitFor()
+  await closeWithCross(game, view, 'The town', inTown)
+}
+
+async function checkBlacksmith(game) {
+  const { page } = game
+  const smith = dialogOf(game, 'Blacksmith')
+  const buy = smith.getByRole('button', { name: 'Buy Ballista', exact: true })
+  await chooseMore(page, 'Ballista')
+  const { blacksmith } = await game.reach('The smith', shows('blacksmith'))
+  assert.equal(blacksmith.cost, 2500)
+  await smith.getByText('2,500', { exact: true }).waitFor()
+  await closeWithCross(game, smith, 'The town', inTown)
+  await chooseMore(page, 'Ballista')
+  const { resources } = await game.reach(
+    'The smith again',
+    (state) => shows('blacksmith')(state) && state.blacksmith.canBuy,
+  )
+  await game.expectCall([1], () => buy.tap())
+  await game.reach(
+    'The exact price',
+    (state) =>
+      inTown(state) && state.resources[gold] === resources[gold] - 2500,
+  )
+}
+
+async function checkThievesGuild(game) {
+  const { page } = game
+  await chooseMore(page, 'Recruit heroes')
+  await game.reach('The tavern', shows('tavern'))
+  const tavern = dialogOf(game, 'Tavern')
+  await tavern.getByRole('button', { name: /^Thieves.? Guild$/u }).tap()
+  const state = await game.reach('The guild', shows('thieves-guild'))
+  assert.equal(state.thievesGuild.rows.length, 9)
+  const guild = page.getByRole('dialog', { name: /^Thieves.? Guild$/u })
+  const rankings = guild.getByRole('table', { name: 'Kingdom rankings' })
+  await rankings.getByRole('rowheader', { name: 'Daily income' }).waitFor()
+  assert.equal(await rankings.getByRole('rowheader').count(), 9)
+  await closeWithCross(game, guild, 'The tavern', shows('tavern'))
+  await closeWithCross(game, tavern, 'The town', inTown)
+}
+
+async function countRed(game) {
+  const { width, height, colourAt } = await pixels(
+    game.page.getByRole('region', { name: 'Town buildings' }),
+  )
+  let total = 0
+  for (let row = 0; row < height; row += 1)
+    for (let column = 0; column < width; column += 1)
+      if (colourAt(column, row).join() === newBuildingRed) total += 1
+  return total
+}
+
+async function checkConstruction(game) {
+  const { page } = game
+  const town = page.getByRole('region', { name: 'Town buildings' })
+  await town.getByRole('button', { name: 'Village Hall' }).waitFor()
+  assert.equal(await countRed(game), 0, 'No contour before building')
+  await action(page, 'Build').tap()
+  const sheet = dialogOf(game, 'Buildings')
+  await sheet.getByRole('button', { name: /^Town Hall/u }).tap()
+  const hall = game.state().buildings.find(({ key }) => /townHall$/u.test(key))
+  await game.expectCall([8, hall.id], () =>
+    sheet.getByRole('button', { name: 'Build', exact: true }).tap(),
+  )
+  await game.reach(
+    'The Town Hall',
+    (state) =>
+      inTown(state) &&
+      state.buildings.some((item) => item.id === hall.id && item.built),
+  )
+  await sheet.waitFor({ state: 'hidden' })
+  await town.getByRole('button', { name: 'Town Hall', exact: true }).waitFor()
+  const contour = await steady(game, () => countRed(game))
+  assert(contour > 100, `A red contour, not ${contour} pixels`)
+  await action(page, 'Back').tap()
+  await game.reach('The map', ({ mode }) => mode === 'map')
+}
+
+const turnOf = ({ round, activeStack, battleUnits }) => ({
+  round,
+  activeStack,
+  casts: battleUnits.find(({ stackId }) => stackId === activeStack)
+    .remainingCasts,
+})
+const alliesOf = ({ battleUnits }) => battleUnits.filter(({ enemy }) => !enemy)
+
+async function chooseAlly(page, index) {
+  await chooseMore(page, 'Targets')
+  await action(page, 'Allies').tap()
+  await action(page, 'Choose target').tap()
+  const entry = new RegExp(`^${index + 1}\\. `, 'u')
+  await page.getByRole('menuitem', { name: entry }).tap()
+  const card = new RegExp(`^Target · ${index + 1}\\. `, 'u')
+  await actionsOf(page).getByRole('button', { name: card }).tap()
+  await action(page, 'Choose target').waitFor({ state: 'hidden' })
+}
+
+async function checkNeedlessCure(game) {
+  const { page } = game
+  await meetGuard(game)
+  const state = await reachCommander(game, game.state())
+  const allies = alliesOf(state)
+  for (const { name, currentHealth, maximumHealth } of allies)
+    assert.equal(currentHealth, maximumHealth, `${name} is unhurt`)
+  assert.equal(state.creatureSpellName, 'Cure')
+  const before = turnOf(state)
+  await game.command(14, 1)
+  const answer = page.getByRole('dialog', { name: 'Game message', exact: true })
+  await answer.getByText(/^All allied units are at full health/u).waitFor()
+  await answer.getByRole('button', { name: /Confirm$/u }).tap()
+  await game.reach(
+    'The battle',
+    ({ mode, canAct }) => mode === 'battle' && canAct,
+  )
+  await answer.waitFor({ state: 'hidden' })
+  assert.deepEqual(turnOf(game.state()), before, 'The message costs nothing')
+  await page.setViewportSize(portrait)
+  for (const index of allies.keys()) {
+    await chooseAlly(page, index)
+    await action(page, 'Cast Cure').waitFor()
+    assert(await action(page, 'Cast Cure').isDisabled())
+  }
+  await game.settle()
+  assert.deepEqual(turnOf(game.state()), before, 'Looking costs nothing')
+}
+
+for (const kind of ['chromium', 'webkit']) {
+  const game = await openNativeGame(kind, { viewport: landscape, changes })
+  try {
+    await startAdventure(game)
+    await checkForecast(game)
+    await checkCreature(game)
+    await checkBlacksmith(game)
+    await checkThievesGuild(game)
+    await checkConstruction(game)
+    await checkNeedlessCure(game)
+    game.finish()
+    console.log(
+      `PASS ${kind}: forecast, creature, services, construction and needless Cure in the real engine`,
+    )
+  } finally {
+    await game.close()
+  }
+}

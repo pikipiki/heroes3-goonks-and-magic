@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium, webkit } from 'playwright-core'
-import { playerLanguage, untilAccepted } from './page-bridge-fixture.mjs'
+import { savedLanguage, eventually } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8782'
@@ -46,7 +46,7 @@ const browser = await engine.launch({ headless: true })
 const context = await browser.newContext({
   viewport: { width: 430, height: 873 },
   hasTouch: true,
-  storageState: playerLanguage(language, origin),
+  storageState: savedLanguage(language, origin),
 })
 const page = await context.newPage()
 const pageErrors = []
@@ -101,7 +101,7 @@ const totalCreatures = (slots) =>
   slots.reduce((total, troop) => total + (troop?.count || 0), 0)
 
 const armiesBecome = (armies, accept, message) =>
-  untilAccepted(
+  eventually(
     () => Promise.all(armies.map((army) => army.read())),
     (slots) => accept(...slots),
     message,
@@ -134,6 +134,9 @@ async function selectSplitAndMove(panel, armies) {
       heroNow[sourceSlot].count === count - 1,
     'One creature leaves the hero for the garrison',
   )
+  await panel
+    .getByText(/^(?:Choisis une troupe|Choose a unit), /u)
+    .waitFor({ timeout: actionLimit })
   return totalCreatures(garrisonSlots) + totalCreatures(heroSlots)
 }
 

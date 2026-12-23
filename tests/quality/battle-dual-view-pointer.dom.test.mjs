@@ -1,12 +1,19 @@
+import { screen, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   context,
   mountView as mountWith,
-  pointer,
   releaseViews,
   readyCanvas,
   size,
 } from './battle-dual-view-fixtures.mjs'
+import {
+  changePageVisibility,
+  signalElement,
+  signalKey,
+  signalWindow,
+} from './browser-signal-fixtures.mjs'
+import { touchGestures } from './mobile-user-fixtures.mjs'
 
 const painters = vi.hoisted(() => ({
   floor: vi.fn(),
@@ -55,6 +62,23 @@ const { createBattleDualView } = await import('../../web/battle-dual-view.mjs')
 
 const mountView = (options) => mountWith(createBattleDualView, options)
 
+const actionScreen = () =>
+  screen.getByRole('group', { name: /^(?:Écran d’action|Action view)\./u })
+
+function strategicTouch(canvas) {
+  const user = userEvent.setup()
+  return { user, ...touchGestures(user, canvas) }
+}
+
+async function tap(touch, clientX = 195, clientY = 135) {
+  await touch.press(clientX, clientY)
+  await touch.release(clientX, clientY)
+}
+
+function measured(left, width, height) {
+  return { left, top: 0, width, height, right: left + width, bottom: height }
+}
+
 beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
 })
@@ -67,121 +91,129 @@ afterEach(() => {
   document.head.innerHTML = ''
 })
 
-it('focuses the tapped battlefield point and ignores drags or foreign pointers', () => {
+it('focuses the tapped battlefield point and ignores drags or foreign pointers', async () => {
   const view = mountView()
   readyCanvas(view)
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  expect(view.canvas.setPointerCapture).toHaveBeenCalledWith(1)
-  view.canvas.dispatchEvent(pointer('pointermove', { pointerId: 2 }))
-  view.canvas.dispatchEvent(pointer('pointermove', { clientX: 199 }))
-  view.canvas.dispatchEvent(pointer('pointerup', { pointerId: 2 }))
-  view.canvas.dispatchEvent(pointer('pointerup'))
-  expect(view.onFocus).toHaveBeenCalledWith(
+  const canvas = actionScreen()
+  const touch = strategicTouch(canvas)
+  const finger = await touch.press(195, 135)
+  expect(canvas.setPointerCapture).toHaveBeenCalledExactlyOnceWith(finger)
+  await touch.press(300, 135, 'TouchB')
+  expect(canvas.setPointerCapture).toHaveBeenCalledOnce()
+  await touch.move(340, 135, 'TouchB')
+  await touch.move(199, 135)
+  await touch.liftSecondFinger(340, 135)
+  expect(view.onFocus).not.toHaveBeenCalled()
+  await touch.release(195, 135)
+  expect(view.onFocus).toHaveBeenCalledExactlyOnceWith(
     { x: 400, y: 276 },
     { x: 400, y: 307 },
   )
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  view.canvas.dispatchEvent(pointer('pointermove', { clientX: 220 }))
-  view.canvas.dispatchEvent(pointer('pointerup', { clientX: 220 }))
+  await touch.press(195, 135)
+  await touch.move(220, 135)
+  await touch.release(220, 135)
   expect(view.onFocus).toHaveBeenCalledOnce()
-  view.canvas.dispatchEvent(pointer('pointerdown', { isPrimary: false }))
-  view.canvas.dispatchEvent(pointer('pointerdown', { button: 2 }))
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  await touch.user.pointer({
+    keys: '[MouseRight]',
+    target: canvas,
+    coords: { clientX: 195, clientY: 135 },
+  })
   expect(view.onFocus).toHaveBeenCalledOnce()
-  view.canvas.dispatchEvent(pointer('pointerdown', { clientY: 271 }))
-  view.canvas.dispatchEvent(pointer('pointerup', { clientY: 271 }))
+  await tap(touch, 195, 271)
   expect(view.onFocus).toHaveBeenLastCalledWith({ x: 400, y: 555 }, null)
 })
 
-it('cancels presses, ignores stale geometry and keeps arrows inside the field', () => {
+it('cancels presses and ignores stale geometry', async () => {
   const view = mountView()
   readyCanvas(view)
-  for (const cancel of ['pointercancel', 'lostpointercapture']) {
-    view.canvas.dispatchEvent(pointer('pointerdown'))
-    view.canvas.dispatchEvent(new Event(cancel))
-    view.canvas.dispatchEvent(pointer('pointerup'))
+  const canvas = actionScreen()
+  const touch = strategicTouch(canvas)
+  const interruptions = [
+    touch.cancel,
+    () => signalElement(canvas, 'lostpointercapture'),
+    () => signalWindow('blur'),
+    () => changePageVisibility(true),
+    () => canvas.getBoundingClientRect.mockReturnValue(measured(5, 390, 271)),
+  ]
+  for (const interrupt of interruptions) {
+    await touch.press(195, 135)
+    interrupt()
+    await touch.release(195, 135)
+    expect(view.onFocus).not.toHaveBeenCalled()
   }
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  window.dispatchEvent(new Event('blur'))
-  view.canvas.dispatchEvent(pointer('pointerup'))
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  document.dispatchEvent(new Event('visibilitychange'))
-  view.canvas.dispatchEvent(pointer('pointerup'))
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  view.canvas.getBoundingClientRect.mockReturnValue({
-    left: 5,
-    top: 0,
-    width: 390,
-    height: 271,
-    right: 395,
-    bottom: 271,
-  })
-  view.canvas.dispatchEvent(pointer('pointerup'))
-  view.canvas.getBoundingClientRect.mockReturnValue({
-    left: 0,
-    top: 0,
-    width: 0,
-    height: 0,
-    right: 0,
-    bottom: 0,
-  })
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  changePageVisibility(false)
+  canvas.getBoundingClientRect.mockReturnValue(measured(0, 0, 0))
+  await tap(touch)
   expect(view.onFocus).not.toHaveBeenCalled()
+  canvas.getBoundingClientRect.mockReturnValue(measured(0, 390, 271))
+  await tap(touch)
+  expect(view.onFocus).toHaveBeenCalledOnce()
+})
 
-  const key = (name) => {
-    const event = new KeyboardEvent('keydown', { key: name, cancelable: true })
-    view.canvas.dispatchEvent(event)
-    return event.defaultPrevented
+it('keeps arrows inside the field and leaves the detail layout alone', async () => {
+  const view = mountView()
+  readyCanvas(view)
+  const canvas = actionScreen()
+  const touch = strategicTouch(canvas)
+  let handled
+  document.addEventListener('keydown', (event) => {
+    handled = event.defaultPrevented
+  })
+  const key = async (name) => {
+    canvas.focus()
+    await touch.user.keyboard(`{${name}}`)
+    return handled
   }
-  expect(key('Enter')).toBe(false)
-  expect(key('ArrowLeft')).toBe(true)
+  const showDetail = (left, top) =>
+    view.dual.paint(
+      { width: 800, height: 600 },
+      { x: left, y: top, w: 100, h: 100 },
+      null,
+      null,
+    )
+  expect(await key('Enter')).toBe(false)
+  expect(await key('ArrowLeft')).toBe(true)
   expect(view.onFocus).toHaveBeenLastCalledWith({ x: 312, y: 277.5 })
-  view.dual.paint(
-    { width: 800, height: 600 },
-    { x: 0, y: 0, w: 100, h: 100 },
-    null,
-    null,
-  )
-  key('ArrowUp')
+  showDetail(0, 0)
+  await key('ArrowUp')
   expect(view.onFocus).toHaveBeenLastCalledWith({ x: 50, y: 0 })
-  view.dual.paint(
-    { width: 800, height: 600 },
-    { x: 700, y: 500, w: 100, h: 100 },
-    null,
-    null,
-  )
-  key('ArrowRight')
+  showDetail(700, 500)
+  await key('ArrowRight')
   expect(view.onFocus).toHaveBeenLastCalledWith({ x: 800, y: 550 })
-  key('ArrowDown')
+  await key('ArrowDown')
   expect(view.onFocus).toHaveBeenLastCalledWith({ x: 750, y: 555 })
   view.setView('close')
   view.dual.sync()
-  expect(key('ArrowLeft')).toBe(false)
-  view.canvas.dispatchEvent(pointer('pointerdown'))
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  expect(screen.queryByRole('group')).toBeNull()
+  signalKey(canvas, 'ArrowLeft')
+  await tap(touch)
   expect(view.onFocus).toHaveBeenCalledTimes(4)
 })
 
-it('ignores arrows before the first paint and taps after leaving the dual layout', () => {
+it('ignores arrows before the first paint and taps after leaving the dual layout', async () => {
   const subscription = vi.spyOn(window, 'addEventListener')
   const view = mountView()
   view.dual.sync()
-  view.canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }))
+  const canvas = actionScreen()
+  const touch = strategicTouch(canvas)
+  canvas.focus()
+  await touch.user.keyboard('{ArrowLeft}')
+  expect(view.onFocus).not.toHaveBeenCalled()
   readyCanvas(view)
-  const canvas = view.canvas
-  const blur = subscription.mock.calls.find(([type]) => type === 'blur')
+  const blur = subscription.mock.calls.find(
+    ([type, , options]) => type === 'blur' && options?.signal,
+  )
   const signal = blur[2].signal
   canvas.hasPointerCapture = vi.fn(() => true)
   canvas.releasePointerCapture = vi.fn()
-  view.canvas.dispatchEvent(pointer('pointerdown'))
+  const finger = await touch.press(195, 135)
   view.setView('close')
   view.dual.sync()
-  expect(canvas.releasePointerCapture).toHaveBeenCalledWith(1)
+  expect(canvas.releasePointerCapture).toHaveBeenCalledExactlyOnceWith(finger)
   expect(signal.aborted).toBe(true)
   view.setView('whole')
   view.dual.sync()
-  expect(view.currentCanvas).not.toBe(canvas)
-  view.canvas.dispatchEvent(pointer('pointerup'))
+  expect(actionScreen()).not.toBe(canvas)
+  await touch.release(195, 135)
   expect(view.onFocus).not.toHaveBeenCalled()
 })

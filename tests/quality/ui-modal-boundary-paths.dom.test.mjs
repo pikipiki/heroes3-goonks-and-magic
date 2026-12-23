@@ -1,6 +1,8 @@
+import { screen, userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+import { requestDismissal } from './native-contract-signals.mjs'
 
 const mountedBoundaries = []
 
@@ -32,15 +34,6 @@ function modalSection(className = '') {
   return section
 }
 
-const pressEscape = (root) =>
-  root.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      bubbles: true,
-      cancelable: true,
-    }),
-  )
-
 it('closes sheets on Escape through their enabled close button only', () => {
   const sheet = modalSection('mobile-sheet')
   const close = document.createElement('button')
@@ -51,21 +44,21 @@ it('closes sheets on Escape through their enabled close button only', () => {
   document.body.append(sheet)
   const boundary = attachModal(sheet)
   expect(boundary.open).toBe(true)
-  pressEscape(sheet)
+  requestDismissal(sheet)
   expect(clicks).toHaveBeenCalledTimes(1)
   close.disabled = true
-  pressEscape(sheet)
+  requestDismissal(sheet)
   expect(clicks).toHaveBeenCalledTimes(1)
   close.remove()
-  pressEscape(sheet)
+  requestDismissal(sheet)
   expect(boundary.open).toBe(true)
 })
 
-it('ignores Escape for modals without a close control and backdrop clicks', () => {
+it('ignores Escape for modals without a close control and backdrop clicks', async () => {
   const recovery = modalSection('session-recovery')
   document.body.append(recovery)
   const boundary = attachModal(recovery)
-  pressEscape(recovery)
+  requestDismissal(recovery)
   expect(boundary.open).toBe(true)
 
   const loose = modalSection()
@@ -76,9 +69,11 @@ it('ignores Escape for modals without a close control and backdrop clicks', () =
   const looseBoundary = attachModal(loose)
   expect(loose.getAttribute('aria-labelledby')).toBe('kept-title')
   expect(useModalBoundary(loose, null)).toBe(looseBoundary)
-  pressEscape(loose)
-  const backdrops = document.querySelectorAll('.MuiBackdrop-root')
-  backdrops[backdrops.length - 1].click()
+  requestDismissal(loose)
+  const [backdrop] = screen
+    .getAllByRole('presentation', { hidden: true })
+    .slice(-1)
+  await userEvent.click(backdrop)
   expect(looseBoundary.open).toBe(true)
 })
 
@@ -133,10 +128,10 @@ it('keeps a native dialog open when its cancel event is prevented', () => {
   dialog.addEventListener('cancel', preventCancel, { once: true })
   dialog.showModal()
   expect(boundary.open).toBe(true)
-  pressEscape(dialog)
+  requestDismissal(dialog)
   expect(preventCancel).toHaveBeenCalledOnce()
   expect(dialog.open).toBe(true)
-  pressEscape(dialog)
+  requestDismissal(dialog)
   expect(dialog.open).toBe(false)
   expect(boundary.open).toBe(false)
 })

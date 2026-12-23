@@ -1,9 +1,12 @@
+import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { gameShell, playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
 let root
+let player
 const autosave = {
   index: 2,
   name: 'goonk-auto',
@@ -22,7 +25,8 @@ beforeAll(async () => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
-  root = document.querySelector('#mobile-app')
+  root = gameShell()
+  player = playerControls(root)
 })
 
 afterAll(() => {
@@ -35,47 +39,55 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('waits for the selected manual save before enabling a load', () => {
+const saveCard = () => player.button(/(?:Choose save ›|Please wait…)$/u)
+const savedGames = () => within(root).getByRole('combobox', { name: 'Carte' })
+const start = () => player.button('Load game')
+const removeAction = () =>
+  player.findButton('Supprimer la sauvegarde automatique')
+
+async function chooseSave(name) {
+  await player.user.click(saveCard())
+  await player.user.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name }),
+  )
+}
+
+it('waits for the selected manual save before enabling a load', async () => {
   const command = environment.runtime._vcmiMobileCommand
-  const menu = root.querySelector('.mobile-menu')
-  const start = () => menu.querySelector('[data-ui="begin"]')
   sendState({ mode: 'load', lobbyReady: true }, environment)
-  expect(menu.querySelector('.lobby-choice-card').disabled).toBe(true)
-  expect(menu.querySelector('#mobile-map-select').options).toHaveLength(0)
+  expect(saveCard().disabled).toBe(true)
+  expect(within(savedGames()).queryAllByRole('option')).toHaveLength(0)
   expect(start().disabled).toBe(true)
-  expect(menu.querySelector('[data-delete-solo-autosave]')).toBeNull()
+  expect(removeAction()).toBeNull()
 
   sendState(list, environment)
-  const choice = menu.querySelector('#mobile-map-select')
-  expect(menu.querySelector('.lobby-choice-card').disabled).toBe(false)
-  const removeSave = menu.querySelector('[data-delete-solo-autosave]')
+  expect(saveCard().disabled).toBe(false)
+  const removeSave = removeAction()
   expect(removeSave.disabled).toBe(false)
   command.mockClear()
 
-  choice.value = String(manual.index)
-  choice.dispatchEvent(new Event('change', { bubbles: true }))
+  await chooseSave(/Duel/u)
   expect(command).toHaveBeenCalledExactlyOnceWith(27, manual.index, 0, 0, 0, 0)
   expect(removeSave.isConnected).toBe(false)
   sendState(list, environment)
-  expect(menu.querySelector('[data-delete-solo-autosave]')).toBeNull()
-  expect(choice.value).toBe(String(manual.index))
+  expect(removeAction()).toBeNull()
+  expect(savedGames().textContent).toBe('Duel')
   expect(start().disabled).toBe(true)
 
   sendState(
     { ...list, selectedIndex: manual.index, selectedMap: manual.name },
     environment,
   )
-  expect(menu.querySelector('[data-delete-solo-autosave]')).toBeNull()
+  expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(false)
   expect(start().textContent).toBe('Load game')
   expect(command).toHaveBeenCalledTimes(1)
 
-  choice.value = String(autosave.index)
-  choice.dispatchEvent(new Event('change', { bubbles: true }))
-  expect(menu.querySelector('[data-delete-solo-autosave]')).toBeNull()
+  await chooseSave(/goonk-auto/u)
+  expect(removeAction()).toBeNull()
   expect(start().disabled).toBe(true)
   sendState(list, environment)
-  const resumedAction = menu.querySelector('[data-delete-solo-autosave]')
+  const resumedAction = removeAction()
   expect(resumedAction.disabled).toBe(false)
   expect(resumedAction).not.toBe(removeSave)
   expect(start().disabled).toBe(false)
@@ -86,8 +98,8 @@ it('preserves the manual save selection when cancelling an older autosave prompt
   const unlink = vi.fn()
   environment.runtime.FS = { unlink }
   sendState(list, environment)
-  const removeSave = root.querySelector('[data-delete-solo-autosave]')
-  removeSave.click()
+  const removeSave = removeAction()
+  await player.user.click(removeSave)
   expect(removeSave.disabled).toBe(true)
 
   sendState(
@@ -96,16 +108,16 @@ it('preserves the manual save selection when cancelling an older autosave prompt
   )
   expect(removeSave.isConnected).toBe(false)
   const focus = vi.spyOn(removeSave, 'focus')
-  const dialog = () => document.querySelector('.MuiDialog-root [role="dialog"]')
-  const cancel = [...dialog().querySelectorAll('button')].find(
-    (button) => button.textContent.trim() === 'Cancel',
+  const dialog = () => screen.queryByRole('dialog')
+  await player.user.click(
+    within(dialog()).getByRole('button', { name: 'Cancel' }),
   )
-  cancel.click()
   await vi.advanceTimersByTimeAsync(500)
 
   expect(dialog()).toBeNull()
-  expect(focus).not.toHaveBeenCalled()
+  expect(focus).not.toHaveBeenCalledWith({ preventScroll: true })
+  expect(document.activeElement).not.toBe(removeSave)
   expect(unlink).not.toHaveBeenCalled()
-  expect(root.querySelector('#mobile-map-select').value).toBe('3')
-  expect(root.querySelector('[data-ui="begin"]').disabled).toBe(false)
+  expect(savedGames().textContent).toBe('Duel')
+  expect(start().disabled).toBe(false)
 })

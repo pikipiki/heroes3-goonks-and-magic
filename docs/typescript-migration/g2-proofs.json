@@ -6,107 +6,163 @@
     "package.json",
     "pnpm-lock.yaml"
   ],
+  "reviews": [],
   "pages": {
     "gameplay": {
       "job": "Verify gameplay",
-      "step": "Compare game menu and gameplay screenshots"
+      "step": "Compare game menu and gameplay screenshots",
+      "suite": "gameplay",
+      "comparator": "compare-screen-matrix"
     },
     "construction": {
       "job": "Verify town-campaign",
-      "step": "Compare town construction layouts"
+      "step": "Compare town construction layouts",
+      "suite": "construction",
+      "comparator": "compare-screen-matrix"
     },
     "tavern": {
       "job": "Verify town-campaign",
-      "step": "Compare tavern empty, disabled and rumor layouts"
+      "step": "Compare tavern empty, disabled and rumor layouts",
+      "suite": "tavern",
+      "comparator": "compare-screen-matrix"
     },
     "market": {
       "job": "Verify troop-management",
-      "step": "Compare trade and battle results"
+      "step": "Compare trade and battle results",
+      "suite": "market",
+      "comparator": "compare-screen-matrix"
     },
     "mage-guild": {
       "job": "Verify town-campaign",
-      "step": "Compare spell library, creature progression and Mithril layouts"
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "suite": "mage-guild",
+      "comparator": "compare-screen-matrix"
     },
     "progression": {
       "job": "Verify town-campaign",
-      "step": "Compare spell library, creature progression and Mithril layouts"
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "suite": "progression",
+      "comparator": "compare-screen-matrix"
     },
     "mithril-prices": {
       "job": "Verify town-campaign",
-      "step": "Compare spell library, creature progression and Mithril layouts"
+      "step": "Compare spell library, creature progression and Mithril layouts",
+      "suite": "mithril-prices",
+      "comparator": "compare-screen-matrix"
     },
     "spellbook-states": {
       "job": "Verify troop-management",
-      "step": "Compare spellbook availability, artwork and spell reuse"
+      "step": "Compare spellbook availability, artwork and spell reuse",
+      "suite": "spellbook-states",
+      "comparator": "compare-screen-matrix"
     },
     "campaigns": {
       "job": "Verify town-campaign",
-      "step": "Compare campaign catalogue and score layouts"
+      "step": "Compare campaign catalogue and score layouts",
+      "suite": "campaigns",
+      "comparator": "compare-screen-matrix"
     },
     "campaign-dialogs": {
       "job": "Verify town-campaign",
-      "step": "Compare campaign dialog forms"
+      "step": "Compare campaign dialog forms",
+      "suite": "campaign-dialogs",
+      "comparator": "compare-screen-matrix"
     },
     "commander-level": {
       "job": "Verify troop-management",
-      "step": "Compare commander level-up layouts"
+      "step": "Compare commander level-up layouts",
+      "suite": "commander-level",
+      "comparator": "compare-screen-matrix"
     },
     "campaign-media": {
       "job": "Verify town-campaign",
-      "step": "Compare campaign media layouts"
+      "step": "Compare campaign media layouts",
+      "suite": "campaign-media",
+      "comparator": "compare-screen-matrix"
     },
     "troop-management": {
       "job": "Verify troop-management",
-      "step": "Compare troop management layouts"
+      "step": "Compare troop management layouts",
+      "suite": "troop-management",
+      "comparator": "compare-screen-matrix"
     },
     "hosted-flow": {
       "job": "Verify hosted",
-      "step": "Compare hosted creation and entry layouts"
+      "step": "Compare hosted creation and entry layouts",
+      "suite": "hosted-flow",
+      "comparator": "compare-screen-matrix"
     },
     "hosted-alerts": {
       "job": "Verify hosted",
-      "step": "Compare hosted turn alert layouts"
+      "step": "Compare hosted turn alert layouts",
+      "suite": "hosted-alerts",
+      "comparator": "compare-screen-matrix"
     },
     "troop-equipment": {
       "job": "Verify troop-management",
-      "step": "Compare troop equipment layouts"
+      "step": "Compare troop equipment layouts",
+      "suite": "troop-equipment",
+      "comparator": "compare-screen-matrix"
     },
     "battle-inspection": {
       "job": "Verify gameplay",
-      "step": "Compare battle inspection layouts"
+      "step": "Compare battle inspection layouts",
+      "suite": "battle-inspection",
+      "comparator": "compare-screen-matrix"
     },
     "battle-camera": {
       "job": "Verify gameplay",
-      "step": "Compare vertical battle camera layouts"
+      "step": "Compare vertical battle camera layouts",
+      "suite": "battle-camera",
+      "comparator": "compare-screen-matrix"
     },
     "battle-results": {
       "job": "Verify troop-management",
-      "step": "Compare trade and battle results"
+      "step": "Compare trade and battle results",
+      "suite": "battle-results",
+      "comparator": "compare-screen-matrix"
     },
     "henchman": {
       "job": "Verify packaged-game",
-      "step": "Compare henchman layouts"
+      "step": "Compare henchman layouts",
+      "suite": "henchman",
+      "comparator": "compare-screen-matrix"
     },
     "hero-exchange-split": {
       "job": "Verify packaged-game",
-      "step": "Compare hero exchange split layouts"
+      "step": "Compare hero exchange split layouts",
+      "suite": "hero-exchange-split",
+      "comparator": "compare-screen-matrix"
     },
     "online-login": {
       "job": "Verify hosted",
-      "step": "Compare online login layouts"
+      "step": "Compare online login layouts",
+      "suite": "online-login",
+      "comparator": "compare-screen-matrix"
     },
     "army-upgrade-quotes": {
       "job": "Verify town-campaign",
-      "step": "Compare army upgrade quote layouts"
+      "step": "Compare army upgrade quote layouts",
+      "suite": "army-quotes",
+      "comparator": "compare-army-upgrade-quotes"
     },
     "session-recovery": {
       "job": "Verify hosted",
-      "step": "Compare session recovery layouts"
+      "step": "Compare session recovery layouts",
+      "suite": "session-recovery",
+      "comparator": "compare-session-recovery"
     },
     "packaged-game": {
       "job": "Verify packaged-game",
       "step": "Verify the packaged game in Chromium and WebKit",
       "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"]
+    },
+    "temporary-boot": {
+      "job": "Verify packaged-game",
+      "step": "Verify the packaged game in Chromium and WebKit",
+      "sources": ["scripts", "work/vcmi-wasm", "mod", "maps", "game-data"],
+      "suite": "temporary-boot",
+      "comparator": "compare-temporary-boot"
     }
   },
   "witnesses": [
@@ -114,6 +170,8 @@
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-campaign-bonus-action.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -122,12 +180,18 @@
     {
       "name": "tavern-candidate",
       "script": "qualify-tavern-candidate",
-      "sources": ["work/browser-tests/stable-capture.mjs"]
+      "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "town-recruitment",
       "script": "qualify-town-recruitment",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-town-recruitment-action.mjs",
         "work/browser-tests/qualify-town-recruitment-states.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -136,18 +200,25 @@
     },
     {
       "name": "sprite-outline",
-      "script": "qualify-sprite-outline"
+      "script": "qualify-sprite-outline",
+      "sources": ["work/browser-tests/sprite-outline-fixture.html"]
     },
     {
       "name": "single-loss",
       "script": "qualify-battle-single-loss",
-      "sources": ["work/browser-tests/stable-capture.mjs"]
+      "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "multiplayer",
       "script": "mobile-variant-compare",
       "scope": "multiplayer",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -159,6 +230,8 @@
       "script": "mobile-variant-compare",
       "scope": "strategic-battle",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -170,6 +243,8 @@
       "script": "mobile-variant-compare",
       "scope": "recruit-all",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/mobile-variant-fixture.mjs",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -180,6 +255,8 @@
       "name": "spell-cancel",
       "script": "spell-cancel-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-inspection-screen-cases.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -190,6 +267,8 @@
       "script": "remaining-g2-compare",
       "argument": "lists",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/remaining-g2-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -200,6 +279,8 @@
       "script": "remaining-g2-compare",
       "argument": "menu",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/remaining-g2-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -209,6 +290,8 @@
       "name": "storage-route",
       "script": "qualify-storage-navigation",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-storage-navigation-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -218,6 +301,8 @@
       "name": "storage-states",
       "script": "storage-state-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -227,6 +312,8 @@
       "script": "lobby-choice-proof-compare",
       "scope": "choices",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
         "work/browser-tests/lobby-choice-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -238,6 +325,8 @@
       "script": "lobby-choice-proof-compare",
       "scope": "options",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
         "work/browser-tests/lobby-choice-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -248,6 +337,8 @@
       "name": "artifact-transfer",
       "script": "artifact-transfer-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/artifact-transfer-fixture.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -258,6 +349,8 @@
       "script": "qualify-city-scenes",
       "argument": "rankings-two",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -268,6 +361,8 @@
       "script": "qualify-city-scenes",
       "argument": "mage-open-shelves",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -278,6 +373,8 @@
       "script": "qualify-city-scenes",
       "argument": "calendar-rollover",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-city-scene-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -286,12 +383,18 @@
     {
       "name": "guild-population",
       "script": "qualify-guild-population",
-      "sources": ["work/browser-tests/stable-capture.mjs"]
+      "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "town-transfer",
       "script": "qualify-town-transfer",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-town-transfer-action.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -300,13 +403,19 @@
     {
       "name": "commander-states",
       "script": "qualify-commander-states",
-      "sources": ["work/browser-tests/stable-capture.mjs"]
+      "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
+        "work/browser-tests/stable-capture.mjs"
+      ]
     },
     {
       "name": "spell-confirmation",
       "script": "battle-action-proof-compare",
       "scope": "spell-confirmation",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-action-proof-fixture.mjs",
         "work/browser-tests/battle-action-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -318,6 +427,8 @@
       "script": "battle-action-proof-compare",
       "scope": "action-view",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/battle-action-proof-fixture.mjs",
         "work/browser-tests/battle-action-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -328,6 +439,8 @@
       "name": "town-portrait",
       "script": "town-portrait-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -336,6 +449,8 @@
       "name": "recruitment-states",
       "script": "recruitment-states-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -344,6 +459,8 @@
       "name": "weekly-roster",
       "script": "weekly-roster-state-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/adventure-loading-screen-cases.mjs",
         "work/browser-tests/battle-camera-screen-cases.mjs",
         "work/browser-tests/battle-inspection-screen-cases.mjs",
@@ -377,12 +494,18 @@
     {
       "name": "initial-download",
       "script": "initial-download-compare",
-      "sources": ["work/browser-tests/initial-download-fixture.mjs"]
+      "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
+        "work/browser-tests/initial-download-fixture.mjs"
+      ]
     },
     {
       "name": "resource-amounts",
       "script": "native-resource-amounts-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -391,6 +514,8 @@
       "name": "wog-options",
       "script": "wog-options-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -399,6 +524,8 @@
       "name": "scenario-filters",
       "script": "scenario-filter-state-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -407,6 +534,8 @@
       "name": "code-copy",
       "script": "hosted-code-copy-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -415,6 +544,8 @@
       "name": "campaign-replies",
       "script": "campaign-replies-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/campaign-replies-fixture.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -424,6 +555,8 @@
       "name": "cave-demolition",
       "script": "qualify-cave-demolition",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/attest-cave-demolition.py",
         "work/browser-tests/qualify-cave-demolition-action.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -434,6 +567,8 @@
       "name": "cave-states",
       "script": "cave-builder-states-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/cave-builder-qualification-states.mjs",
         "work/browser-tests/settled-capture.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -444,6 +579,8 @@
       "name": "hosted-castles",
       "script": "hosted-castles-proof-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/hosted-castles-proof-fixture.mjs",
         "work/browser-tests/hosted-castles-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
@@ -454,6 +591,8 @@
       "name": "material-select",
       "script": "material-select-state-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -462,6 +601,8 @@
       "name": "resource-rows",
       "script": "resource-rows-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -470,6 +611,8 @@
       "name": "hosted-alert-ack",
       "script": "hosted-alert-ack-compare",
       "sources": [
+        "tests/quality/storybook-pixels.mjs",
+        "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/hosted-alert-ack-fixture.mjs",
         "work/browser-tests/settled-capture.mjs",
         "work/browser-tests/stable-capture.mjs"
@@ -1772,7 +1915,7 @@
       "variant": "Chargement temporaire",
       "proofs": [
         {
-          "pages": "packaged-game",
+          "pages": "temporary-boot",
           "cases": ["engine", "ready"]
         }
       ]
@@ -1782,7 +1925,7 @@
       "variant": "Progression",
       "proofs": [
         {
-          "pages": "packaged-game",
+          "pages": "temporary-boot",
           "cases": ["download", "install-download"]
         }
       ]
@@ -1792,7 +1935,7 @@
       "variant": "Erreur",
       "proofs": [
         {
-          "pages": "packaged-game",
+          "pages": "temporary-boot",
           "cases": ["failure", "install-catalogue-error"]
         }
       ]
@@ -2286,5 +2429,105 @@
         }
       ]
     }
-  ]
+  ],
+  "comparators": {
+    "compare-screen-matrix": [
+      "tests/quality/compare-screen-matrix.mjs",
+      "tests/quality/storybook-pixels.mjs",
+      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual/ci-impact.mjs",
+      "tests/quality/visual/css-impact.mjs",
+      "tests/quality/visual/dependency-map.mjs",
+      "tests/quality/visual/matrix-plan.mjs",
+      "tests/quality/visual/matrix-report.mjs",
+      "tests/quality/visual/pixel-tolerance.mjs",
+      "tests/quality/visual/stability.mjs",
+      "tests/quality/visual/tooling-graph.mjs",
+      "tests/quality/visual/workspace.mjs",
+      "work/browser-tests/adventure-loading-screen-cases.mjs",
+      "work/browser-tests/battle-camera-screen-cases.mjs",
+      "work/browser-tests/battle-inspection-screen-cases.mjs",
+      "work/browser-tests/battle-result-screen-cases.mjs",
+      "work/browser-tests/campaign-media-screen-cases.mjs",
+      "work/browser-tests/campaign-screen-cases.mjs",
+      "work/browser-tests/commander-level-screen-cases.mjs",
+      "work/browser-tests/henchman-screen-cases.mjs",
+      "work/browser-tests/hero-exchange-split-screen-cases.mjs",
+      "work/browser-tests/hosted-flow-screen-cases.mjs",
+      "work/browser-tests/hosted-saved-screen-cases.mjs",
+      "work/browser-tests/mage-guild-screen-cases.mjs",
+      "work/browser-tests/market-screen-cases.mjs",
+      "work/browser-tests/material-audit.mjs",
+      "work/browser-tests/material-matrix-routes.mjs",
+      "work/browser-tests/material-screen-cases.mjs",
+      "work/browser-tests/material-screen-matrix-e2e.mjs",
+      "work/browser-tests/menu-launch-screen-cases.mjs",
+      "work/browser-tests/mithril-price-screen-cases.mjs",
+      "work/browser-tests/online-login-screen-cases.mjs",
+      "work/browser-tests/online-notice-screen-cases.mjs",
+      "work/browser-tests/progression-screen-cases.mjs",
+      "work/browser-tests/screen-capture-process.mjs",
+      "work/browser-tests/screen-dependency-recorder.mjs",
+      "work/browser-tests/screen-identity-cases.mjs",
+      "work/browser-tests/silent-audio.mjs",
+      "work/browser-tests/spellbook-state-screen-cases.mjs",
+      "work/browser-tests/stable-capture.mjs",
+      "work/browser-tests/tavern-screen-cases.mjs",
+      "work/browser-tests/town-construction-screen-cases.mjs",
+      "work/browser-tests/town-service-screen-cases.mjs",
+      "work/browser-tests/troop-equipment-screen-cases.mjs",
+      "work/browser-tests/troop-management-screen-cases.mjs"
+    ],
+    "compare-army-upgrade-quotes": [
+      "tests/quality/compare-army-upgrade-quotes.mjs",
+      "tests/quality/storybook-pixels.mjs",
+      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual/pixel-tolerance.mjs",
+      "work/browser-tests/silent-audio.mjs",
+      "work/browser-tests/stable-capture.mjs"
+    ],
+    "compare-session-recovery": [
+      "tests/quality/compare-session-recovery.mjs",
+      "tests/quality/storybook-pixels.mjs",
+      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual/pixel-tolerance.mjs",
+      "work/browser-tests/adventure-loading-screen-cases.mjs",
+      "work/browser-tests/battle-camera-screen-cases.mjs",
+      "work/browser-tests/battle-inspection-screen-cases.mjs",
+      "work/browser-tests/battle-result-screen-cases.mjs",
+      "work/browser-tests/campaign-media-screen-cases.mjs",
+      "work/browser-tests/campaign-screen-cases.mjs",
+      "work/browser-tests/commander-level-screen-cases.mjs",
+      "work/browser-tests/henchman-screen-cases.mjs",
+      "work/browser-tests/hero-exchange-split-screen-cases.mjs",
+      "work/browser-tests/hosted-flow-screen-cases.mjs",
+      "work/browser-tests/hosted-saved-screen-cases.mjs",
+      "work/browser-tests/mage-guild-screen-cases.mjs",
+      "work/browser-tests/market-screen-cases.mjs",
+      "work/browser-tests/material-screen-cases.mjs",
+      "work/browser-tests/menu-launch-screen-cases.mjs",
+      "work/browser-tests/mithril-price-screen-cases.mjs",
+      "work/browser-tests/online-login-screen-cases.mjs",
+      "work/browser-tests/online-notice-screen-cases.mjs",
+      "work/browser-tests/progression-screen-cases.mjs",
+      "work/browser-tests/screen-identity-cases.mjs",
+      "work/browser-tests/silent-audio.mjs",
+      "work/browser-tests/spellbook-state-screen-cases.mjs",
+      "work/browser-tests/stable-capture.mjs",
+      "work/browser-tests/tavern-screen-cases.mjs",
+      "work/browser-tests/town-construction-screen-cases.mjs",
+      "work/browser-tests/town-service-screen-cases.mjs",
+      "work/browser-tests/troop-equipment-screen-cases.mjs",
+      "work/browser-tests/troop-management-screen-cases.mjs"
+    ],
+    "compare-temporary-boot": [
+      "tests/quality/boot-install-fixture.mjs",
+      "tests/quality/compare-temporary-boot.mjs",
+      "tests/quality/storybook-pixels.mjs",
+      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual/pixel-tolerance.mjs",
+      "work/browser-tests/silent-audio.mjs",
+      "work/browser-tests/stable-capture.mjs"
+    ]
+  }
 }

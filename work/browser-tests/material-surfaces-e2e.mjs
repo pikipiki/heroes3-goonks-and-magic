@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  untilAccepted,
-} from './page-bridge-fixture.mjs'
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
+} from './engine-bridge-fixture.mjs'
 
 const viewports = [
   { width: 320, height: 568 },
@@ -22,7 +22,7 @@ const storageLabels = {
 const frame =
   '<style>html,body{margin:0;width:100%;height:100%}body{padding:16px;box-sizing:border-box}canvas#canvas{display:none}</style>'
 const inspector = `addEventListener("inspect",()=>{const root=[...document.querySelectorAll("#storage-manager,dialog[open]")].at(-1),box=node=>{const {x,y,right,bottom}=node.getBoundingClientRect();return{x,y,right,bottom};},part=name=>root.querySelector(":scope>.ui-screen-"+name);
- reportPageCall("surface",[{controls:[...root.querySelectorAll(":scope>.ui-screen-header button,:scope>.ui-action-dock :is(button,a)")].filter(node=>node.checkVisibility()).map(box),header:box(part("header")),content:box(part("content")),wide:root.scrollWidth-root.clientWidth,tall:root.scrollHeight-root.clientHeight,phase:window.goonkSessionRecovery?.phase}]);});`
+ reportEngineCall("surface",[{controls:[...root.querySelectorAll(":scope>.ui-screen-header button,:scope>.ui-action-dock :is(button,a)")].filter(node=>node.checkVisibility()).map(box),header:box(part("header")),content:box(part("content")),wide:root.scrollWidth-root.clientWidth,tall:root.scrollHeight-root.clientHeight,phase:window.goonkSessionRecovery?.phase}]);});`
 const surfaces = {
   storage: `${frame}<link rel="stylesheet" href="/web/storage.css"><main id="storage-manager"></main><script type="module">import"/web/i18n.mjs";await import("/web/storage-page.mjs");${inspector}</script>`,
   session: `${frame}<script type="module">import"/web/i18n.mjs";window.Module={FS:{readdir:()=>["test.vsgm1"],stat:()=>({size:10,mtime:10})},_vcmiMobileCommand(){}};await import("/web/session-recovery.mjs");dispatchEvent(new CustomEvent("goonk-state",{detail:{mode:"menu"}}));${inspector}</script>`,
@@ -31,7 +31,7 @@ const surfaces = {
 
 async function surfaceOf(bridge) {
   await bridge.emit('inspect')
-  return bridge.reported('surface').at(-1)[0]
+  return bridge.recorded('surface').at(-1)[0]
 }
 
 async function checkSurface({ bridge, viewport, kind }) {
@@ -61,7 +61,7 @@ const dismissals = {
   },
   async session({ bridge, root }) {
     await root.getByRole('button').last().click()
-    await untilAccepted(
+    await eventually(
       () => surfaceOf(bridge),
       ({ phase }) => phase === 'returning',
       'The recovery returns to the game',
@@ -84,9 +84,9 @@ async function openSurface(browser, { language, viewport, kind }) {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
-    storageState: playerLanguage(language),
+    storageState: savedLanguage(language),
   })
-  const bridge = await openPageBridge(page, {
+  const bridge = await openEngineBridge(page, {
     styles: ['mobile.css', 'mobile-compact.css', 'session-recovery.css'],
     modules: [],
     markup: surfaces[kind],
@@ -100,7 +100,7 @@ async function openSurface(browser, { language, viewport, kind }) {
   return { page, bridge, root, viewport, kind }
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['en', 'fr'])
     for (const viewport of viewports)
       for (const kind of Object.keys(surfaces)) {

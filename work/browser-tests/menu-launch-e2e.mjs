@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const publishedOrigin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8782'
 const pageOptions = {
   styles: ['mobile.css', 'h3-theme.css', 'mobile-upgrade.css'],
   modules: ['/web/mobile.mjs'],
+  markup: '<script>window.goonkOnlineConfigured=true;</script>',
   publishedOrigin,
 }
 const failedConnection = {
@@ -21,11 +22,25 @@ const failedConnection = {
 async function openMenu(context) {
   const page = await context.newPage()
   await page.clock.install()
-  const bridge = await openPageBridge(page, pageOptions)
+  const bridge = await openEngineBridge(page, pageOptions)
   const button = (name) => page.getByRole('button', { name, exact: true })
   await button('New adventure').waitFor()
   assert.equal(await page.getByRole('status').count(), 0)
   return { page, bridge, button }
+}
+
+async function checkMenuDetour({ bridge, button }) {
+  await button('Multiplayer').tap()
+  await button('Back').tap()
+  const load = button('Load game')
+  await load.waitFor()
+  if (await load.isEnabled()) await load.tap()
+  await bridge.settle()
+  assert.deepEqual(
+    bridge.commands().map(([command]) => command),
+    [20],
+    'A detour through the menu never starts a second launch',
+  )
 }
 
 async function checkRestart(context) {
@@ -46,7 +61,8 @@ async function checkRestart(context) {
     bridge.commands().map(([command]) => command),
     [20],
   )
-  await bridge.state({ mode: 'connecting', launchAction: 20 })
+  await checkMenuDetour({ bridge, button })
+  await bridge.replace({ mode: 'connecting', launchAction: 20 })
   const progress = page.getByRole('status').getByRole('progressbar')
   await progress.waitFor()
   assert.equal(
@@ -71,20 +87,20 @@ async function checkNativeDialog(context) {
   const { page, bridge, button } = await openMenu(context)
   await button('New adventure').tap()
   await page.getByRole('status').waitFor()
-  await bridge.state(failedConnection)
+  await bridge.replace(failedConnection)
   await page.getByText('Connection failed', { exact: true }).waitFor()
   assert.equal(await button('New adventure').count(), 0)
   assert.equal(await page.getByRole('status').count(), 0)
   assert.deepEqual(bridge.errors, [])
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const check of [checkRestart, checkNativeDialog]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
       serviceWorkers: 'block',
-      storageState: playerLanguage('en', publishedOrigin),
+      storageState: savedLanguage('en', publishedOrigin),
     })
     await check(context)
     await context.close()

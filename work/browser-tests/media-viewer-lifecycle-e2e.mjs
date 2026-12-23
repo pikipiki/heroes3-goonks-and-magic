@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import {
-  inEachBrowser,
-  openPageBridge,
-  untilAccepted,
-} from './page-bridge-fixture.mjs'
+  forEachBrowser,
+  openEngineBridge,
+  eventually,
+} from './engine-bridge-fixture.mjs'
 
 const fixture = await build({
   stdin: {
@@ -19,7 +19,7 @@ const fixture = await build({
       addEventListener('show', ({detail}) => showMedia(...detail));
       addEventListener('inspect', () => {
         const media = document.querySelector('video');
-        window.reportPageCall('media', [media && {
+        window.reportEngineCall('media', [media && {
           source: media.getAttribute('src'),
           paused: media.paused,
           muted: media.muted,
@@ -106,12 +106,12 @@ function viewerControls(page, bridge) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const media = async () => {
     await bridge.emit('inspect')
-    return bridge.reported('media').at(-1)[0]
+    return bridge.recorded('media').at(-1)[0]
   }
   return {
     show: (...source) => bridge.emit('show', source),
     media,
-    becomes: (accept, message) => untilAccepted(media, accept, message),
+    becomes: (accept, message) => eventually(media, accept, message),
     play: button('Lire'),
     pause: button('Pause'),
     mute: button('Couper le son'),
@@ -163,11 +163,11 @@ async function checkSourceChanges(viewer) {
   assert((await media()).muted, 'The mute preference survives a picture')
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   const page = await browser.newPage()
   page.setDefaultTimeout(7500)
   await serveMedia(page)
-  const bridge = await openPageBridge(page, {
+  const bridge = await openEngineBridge(page, {
     styles: [],
     modules: [],
     markup: '<main></main><script type="module" src="/fixture.js"></script>',

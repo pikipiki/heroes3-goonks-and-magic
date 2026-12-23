@@ -26,15 +26,20 @@ afterEach(() => {
 function mountApp(mode) {
   const root = document.createElement('section')
   root.dataset.mode = mode
-  root.innerHTML =
-    '<header class="mobile-top"><div class="mobile-resources"></div><div class="mobile-calendar"></div></header>'
+  const header = document.createElement('header')
+  const resources = document.createElement('div')
+  const calendar = document.createElement('div')
+  header.className = 'mobile-top'
+  resources.className = 'mobile-resources'
+  calendar.className = 'mobile-calendar'
+  header.append(resources, calendar)
+  root.append(header)
   document.body.append(root)
   const size = { width: 900, height: 400 }
   Object.defineProperty(root, 'clientWidth', { get: () => size.width })
   Object.defineProperty(root, 'clientHeight', { get: () => size.height })
-  const header = root.querySelector('.mobile-top')
   header.getBoundingClientRect = () => ({ height: 47.2 })
-  return { root, header, size }
+  return { root, header, calendar, size }
 }
 
 it('moves the calendar to the map rail in short landscape views', () => {
@@ -48,8 +53,7 @@ it('moves the calendar to the map rail in short landscape views', () => {
       observe() {}
     },
   )
-  const { root, header, size } = mountApp('map')
-  const calendar = root.querySelector('.mobile-calendar')
+  const { root, header, calendar, size } = mountApp('map')
   useKingdomChrome(root)
   useKingdomChrome(root)
   expect(observers).toHaveLength(1)
@@ -75,11 +79,11 @@ it('summarises the visible hero page in a town rail', () => {
   const { root } = mountApp('town')
   const hero = document.createElement('div')
   hero.className = 'hero-equipment-page'
-  hero.innerHTML = '<div class="hero-card-head"></div>'
+  const heroHeader = document.createElement('div')
+  heroHeader.className = 'hero-card-head'
+  hero.append(heroHeader)
   root.append(hero)
   useKingdomChrome(root)
   expect(root.dataset.uiTownRail).toBe('true')
-  expect(doubles.heroSummary).toEqual([
-    [hero, hero.querySelector('.hero-card-head')],
-  ])
+  expect(doubles.heroSummary).toEqual([[hero, heroHeader]])
 })

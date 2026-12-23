@@ -1,7 +1,93 @@
-import{chromium,webkit}from'playwright-core';import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{silenceTestAudio}from'./silent-audio.mjs';
-for(const engine of [chromium,webkit]){const browser=await engine.launch({headless:true});try{const p=await browser.newPage({hasTouch:true});await silenceTestAudio(p);
-await p.route('**/web/**',r=>{const f=path.resolve('web',new URL(r.request().url()).pathname.split('/web/')[1]);return fs.existsSync(f)?r.fulfill({path:f}):r.abort();});
-await p.route('**/guild-review',r=>r.fulfill({contentType:'text/html',body:`<html class="goonk-mobile"><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=/web/mobile.css><link rel=stylesheet href=/web/h3-theme.css><link rel=stylesheet href=/web/mobile-followup.css><style>#mobile-viewport{position:fixed;inset:0;container:goonk-viewport / size}#mobile-app{position:absolute;inset:0;--control-rail:30vw}</style><div id=mobile-viewport><div id=mobile-app><div class=mobile-play></div></div></div><script type=module>import{createTownServices}from'/web/town-services.mjs';window.service=createTownServices({root:document.querySelector('#mobile-app'),command:()=>{}});</script>`}));
-await p.goto('http://localhost/guild-review');await p.waitForFunction(()=>window.service);
-for(const viewport of [{width:320,height:568},{width:390,height:740},{width:568,height:320},{width:844,height:390},{width:768,height:1024},{width:1024,height:768}]){await p.setViewportSize(viewport);for(const count of [5,8]){await p.evaluate(count=>service.update({mode:'dialog',dialogKind:'thieves-guild',thievesGuild:{players:Array.from({length:count},(_,color)=>({color,name:['Red','Blue','Green','Orange','Purple','Tan','Pink','Teal'][color]})),rows:['Heroes','Gold','Wood and ore','Rare resources','Obelisks','Artifacts','Army strength','Daily income'].map(label=>({label,ranks:Object.fromEntries(Array.from({length:count},(_,i)=>[i,i+1]))}))}}),count);await p.locator('[data-guild-view=rankings]').click();assert(await p.locator('.guild-rankings').evaluate(e=>e.scrollWidth<=e.clientWidth+1),JSON.stringify({engine:engine.name(),viewport,count}));assert(await p.locator('table').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Table fits');assert.equal(await p.locator('thead th').count(),count+1);}}
-console.log('PASS '+engine.name()+' guild rankings: 5/8 kingdoms, phone/tablet, portrait/landscape, no horizontal scroll');}finally{await browser.close();}}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  forEachBrowser,
+  openEngineBridge,
+} from './engine-bridge-fixture.mjs'
+
+const sizes = [
+  { width: 320, height: 568 },
+  { width: 390, height: 740 },
+  { width: 568, height: 320 },
+  { width: 844, height: 390 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+]
+const labels = [
+  'Heroes',
+  'Gold',
+  'Wood and ore',
+  'Rare resources',
+  'Obelisks',
+  'Artifacts',
+  'Army strength',
+  'Daily income',
+]
+const names = [
+  'Red',
+  'Blue',
+  'Green',
+  'Orange',
+  'Purple',
+  'Tan',
+  'Pink',
+  'Teal',
+]
+
+function guild(count) {
+  const players = names.slice(0, count).map((name, color) => ({ color, name }))
+  const ranks = Object.fromEntries(
+    players.map(({ color }) => [color, color + 1]),
+  )
+  return {
+    mode: 'dialog',
+    dialogKind: 'thieves-guild',
+    thievesGuild: { players, rows: labels.map((label) => ({ label, ranks })) },
+  }
+}
+
+async function checkRankings(page, size, count) {
+  const dialog = page.getByRole('dialog', { name: /Thieves/ })
+  await dialog.getByRole('tab', { name: 'Table' }).click()
+  const panel = dialog.getByRole('tabpanel', { name: 'Table' })
+  const headers = panel.getByRole('columnheader')
+  await headers.nth(count).waitFor()
+  assert.equal(await headers.count(), count + 1)
+  assert.equal(await panel.getByRole('cell').count(), count * labels.length)
+  const frame = await panel.boundingBox()
+  const details = JSON.stringify({ size, count })
+  assertInside(
+    frame,
+    { x: 0, y: 0, ...size },
+    'Rankings stay on screen ' + details,
+  )
+  for (const part of [
+    panel.getByRole('table'),
+    headers.first(),
+    headers.last(),
+    panel.getByRole('cell').last(),
+  ])
+    assertInside(
+      { ...(await part.boundingBox()), y: 0, height: 0 },
+      { ...frame, y: 0, height: 0 },
+      'Table fits ' + details,
+    )
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ hasTouch: true })
+  const bridge = await openEngineBridge(page)
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    for (const count of [5, 8]) {
+      await bridge.replace(guild(count))
+      await checkRankings(page, size, count)
+    }
+  }
+  assert.deepEqual(bridge.errors, [])
+  console.log(
+    'PASS ' +
+      name +
+      ' guild rankings: 5/8 kingdoms, phone/tablet, portrait/landscape, no horizontal scroll',
+  )
+})

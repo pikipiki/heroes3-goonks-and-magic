@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { sendFile, startServer, workerFor } from './offline-server-fixture.mjs'
-import { inEachBrowser } from './page-bridge-fixture.mjs'
+import { forEachBrowser } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-offline-install-retry'
@@ -81,7 +81,7 @@ async function checkCase(browser, name, kind) {
 }
 
 try {
-  await inEachBrowser(async ({ name, browser }) => {
+  await forEachBrowser(async ({ name, browser }) => {
     for (const kind of ['transient', 'permanent', 'corrupt'])
       await checkCase(browser, name, kind)
   })

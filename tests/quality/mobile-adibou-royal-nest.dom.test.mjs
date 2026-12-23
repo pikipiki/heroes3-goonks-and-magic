@@ -1,17 +1,14 @@
+import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { localeSession } from '../../web/locale-state.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 const nest = {
   id: 150,
@@ -33,10 +30,11 @@ const royalNest = {
 }
 
 it('opens the required Royal Nest project from Royal Adibou in the recruitment hall', async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv({ language: 'en' })
-  await import('../../web/mobile.mjs')
-  const root = document.querySelector('#mobile-app')
+  const limits = controlNetworkLimits()
+  const { env, root, player } = await openGame({
+    prepare: () => (localeSession.language = 'en'),
+  })
+  environment = env
   const royal = {
     id: 251,
     level: 7,
@@ -60,19 +58,18 @@ it('opens the required Royal Nest project from Royal Adibou in the recruitment h
     },
     environment,
   )
-  const help = root.querySelector('[data-hall-build]')
-  expect(help.hidden).toBe(false)
-  expect(root.querySelector('[data-hall-buy]')).toBeNull()
-  help.click()
+  expect(player.findButton('Dwelling required')).toBeNull()
+  await player.press(/^How to unlock/u)
+  expect(limits.map((limit) => limit.duration)).toEqual([1600])
+  limits[0].expire()
   await vi.advanceTimersByTimeAsync(1_650)
 
   expect(root.dataset.sheet).toBe('build')
-  const sheet = root.querySelector('.mobile-sheet')
+  const sheet = screen.getByRole('dialog')
+  const project = playerControls(sheet)
   expect(sheet.dataset.buildingView).toBe('detail')
-  expect(sheet.querySelector('[data-building-action]')).toBeNull()
-  expect(
-    sheet.querySelector('[data-building-prerequisite="150"]'),
-  ).not.toBeNull()
+  expect(project.findButton(/^Build/u)).toBeNull()
+  expect(project.findButton(/^Go to Adibou's Nest/u)).not.toBeNull()
   expect(
     environment.runtime._vcmiMobileCommand.mock.calls.map(([code]) => code),
   ).toEqual([60])

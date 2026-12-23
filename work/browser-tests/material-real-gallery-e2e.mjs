@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { inEachBrowser, untilAccepted } from './page-bridge-fixture.mjs'
+import { forEachBrowser, eventually } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const prototypes = path.resolve('docs/design-prototypes/material3')
@@ -34,7 +34,7 @@ async function openGallery(browser) {
 async function captures({ page, reports }) {
   const seen = reports.length
   await page.getByRole('button', { name: 'Measure the captures' }).click()
-  await untilAccepted(
+  await eventually(
     () => reports.length,
     (count) => count === seen + 1,
     'The captures are decoded',
@@ -42,7 +42,7 @@ async function captures({ page, reports }) {
   return reports.at(-1)
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   const scene = await openGallery(browser)
   const { page } = scene
   const screen = page.getByLabel('Écran du jeu')

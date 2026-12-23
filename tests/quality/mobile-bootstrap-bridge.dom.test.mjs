@@ -1,23 +1,16 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
+import { closeGame } from './mobile-game-fixtures.mjs'
+import { gameScene, gameShell } from './mobile-user-fixtures.mjs'
 
 let environment
 
-afterEach(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment?.restore()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterEach(() => closeGame(environment))
 
 it('waits for the native runtime and a drawable framebuffer before presenting the map', async () => {
   vi.useFakeTimers()
@@ -26,8 +19,8 @@ it('waits for the native runtime and a drawable framebuffer before presenting th
   delete window.Module
   canvas.width = 0
   await import('../../web/mobile.mjs')
-  const app = document.querySelector('#mobile-app')
-  const scene = app.querySelector('#mobile-scene')
+  const app = gameShell()
+  const scene = gameScene(app)
   setElementSize(app, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
   const context = scene.getContext('2d')

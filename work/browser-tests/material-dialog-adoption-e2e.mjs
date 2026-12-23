@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import {
-  activeElement,
-  inEachBrowser,
-  openPageBridge,
-  untilAccepted,
-} from './page-bridge-fixture.mjs'
+  focusedElement,
+  forEachBrowser,
+  openEngineBridge,
+  eventually,
+} from './engine-bridge-fixture.mjs'
 
 const markup = `<style>html,body{margin:0}canvas#canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh;container:goonk-viewport/size}.mobile-play{position:absolute;top:56px;left:0;right:0;bottom:0}.native-window{position:absolute;inset:16px;background:#291c13;color:white;padding:16px}.native-window[hidden]{display:none}</style><section id="mobile-app"></section><script type="module">
 import{renderMarkup,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";
@@ -16,16 +16,16 @@ const originals={...nodes};
 const boundaries={};
 const show=key=>{nodes[key].hidden=false;boundaries[key].setOpen(true);};
 const hide=key=>{nodes[key].hidden=true;boundaries[key].setOpen(false);};
-nodes.action.addEventListener("click",()=>reportPageCall("native",["command"]));
+nodes.action.addEventListener("click",()=>reportEngineCall("native",["command"]));
 nodes.first.addEventListener("keydown",event=>event.stopPropagation());
-for(const key of["first","second"])boundaries[key]=createMaterialDialogBoundary(nodes[key],{onClose:(event,reason)=>{reportPageCall("close",[key,reason]);hide(key);}});
+for(const key of["first","second"])boundaries[key]=createMaterialDialogBoundary(nodes[key],{onClose:(event,reason)=>{reportEngineCall("close",[key,reason]);hide(key);}});
 find("#opener").addEventListener("click",()=>show("first"));
 find("#nested-open").addEventListener("click",()=>show("second"));
 addEventListener("show",()=>show("first"));
 addEventListener("reopen",()=>{show("first");hide("first");show("first");});
 addEventListener("dispose",event=>event.detail.forEach(key=>boundaries[key].dispose()));
-addEventListener("ask",event=>{const {kind,options}=event.detail;const request=kind==="notice"?requestMaterialNotice:requestMaterialConfirmation;request(options).then(value=>reportPageCall("answer",[kind,value??null]));});
-addEventListener("inspect",()=>reportPageCall("structure",[{
+addEventListener("ask",event=>{const {kind,options}=event.detail;const request=kind==="notice"?requestMaterialNotice:requestMaterialConfirmation;request(options).then(value=>reportEngineCall("answer",[kind,value??null]));});
+addEventListener("inspect",()=>reportEngineCall("structure",[{
  sameNodes:originals.first===find("#first")&&originals.action===find("#native-action")&&originals.input===find("#native-input")&&originals.canvas===find("#native-canvas"),
  parents:["first","second"].map(key=>nodes[key].parentElement.classList.contains("mobile-play")),
  papers:["first","second"].map(key=>nodes[key].classList.contains("MuiDialog-paper")&&!!nodes[key].closest(".MuiDialog-container")),
@@ -42,7 +42,7 @@ function controlsFor(page, bridge) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const structure = async () => {
     await bridge.emit('inspect')
-    return bridge.reported('structure').at(-1)[0]
+    return bridge.recorded('structure').at(-1)[0]
   }
   return {
     page,
@@ -52,9 +52,9 @@ function controlsFor(page, bridge) {
     second: dialog('Native second'),
     opener: button('Open dialog'),
     input: page.getByRole('textbox', { name: 'Native value' }),
-    closes: () => bridge.reported('close').map((entry) => entry.join(':')),
+    closes: () => bridge.recorded('close').map((entry) => entry.join(':')),
     expectStructure: (expected, message) =>
-      untilAccepted(
+      eventually(
         structure,
         (actual) =>
           Object.entries(expected).every(
@@ -75,7 +75,7 @@ async function checkAdoption({ controls, viewport }) {
     { sameNodes: true, papers: [true, false], roots: 1, backdrops: 1 },
     'The native window becomes the paper of one real dialog',
   )
-  await untilAccepted(
+  await eventually(
     () => first.boundingBox(),
     (box) =>
       Math.abs(box.x - 16) < 1 &&
@@ -85,15 +85,15 @@ async function checkAdoption({ controls, viewport }) {
     'Original viewport geometry preserved',
   )
   await page.getByText('Open dialog', { exact: true }).focus()
-  await untilAccepted(
-    () => activeElement(first),
+  await eventually(
+    () => focusedElement(first),
     Boolean,
     'Focus stays inside the active native paper',
   )
-  const before = bridge.reported('native').length
+  const before = bridge.recorded('native').length
   await button('Native command').click()
   await bridge.settle()
-  assert.equal(bridge.reported('native').length, before + 1)
+  assert.equal(bridge.recorded('native').length, before + 1)
   await controls.input.fill('changed')
 }
 
@@ -117,8 +117,8 @@ async function checkNestedDialog(controls) {
   await page.keyboard.press('Escape')
   await controls.expectStructure(restored, 'The closed parent is restored')
   assert.deepEqual(controls.closes().slice(before + 1), ['first:escapeKeyDown'])
-  await untilAccepted(
-    () => activeElement(page.getByRole('button', { name: 'Open dialog' })),
+  await eventually(
+    () => focusedElement(page.getByRole('button', { name: 'Open dialog' })),
     Boolean,
     'Closing restores the initial focus',
   )
@@ -150,7 +150,7 @@ async function checkRestoration(controls) {
 async function checkQuestion(controls, kind, options, choice, expected) {
   const { page, bridge, button } = controls
   const question = page.getByRole('dialog', { name: options.title })
-  const answers = () => bridge.reported('answer')
+  const answers = () => bridge.recorded('answer')
   const before = answers().length
   await bridge.emit('ask', { kind, options })
   await question.waitFor()
@@ -163,7 +163,7 @@ async function checkQuestion(controls, kind, options, choice, expected) {
   assert(await question.isVisible())
   await button(choice).click()
   await question.waitFor({ state: 'detached' })
-  await untilAccepted(answers, ({ length }) => length > before, 'One answer')
+  await eventually(answers, ({ length }) => length > before, 'One answer')
   assert.deepEqual(answers().slice(before), [[kind, expected]])
 }
 
@@ -184,9 +184,13 @@ async function checkQuestions(controls) {
   await checkQuestion(controls, 'notice', notice, 'Close', null)
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   const page = await browser.newPage({ hasTouch: true })
-  const bridge = await openPageBridge(page, { styles: [], modules: [], markup })
+  const bridge = await openEngineBridge(page, {
+    styles: [],
+    modules: [],
+    markup,
+  })
   const controls = controlsFor(page, bridge)
   for (const viewport of [
     { width: 320, height: 568 },

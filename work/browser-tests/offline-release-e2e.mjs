@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { sendFile, startServer, workerFor } from './offline-server-fixture.mjs'
-import { inEachBrowser } from './page-bridge-fixture.mjs'
+import { forEachBrowser } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const slowReplyMs = 4500
@@ -107,7 +107,7 @@ async function checkReleases(context) {
 }
 
 try {
-  await inEachBrowser(async ({ name, browser }) => {
+  await forEachBrowser(async ({ name, browser }) => {
     const origins = [{ origin: server.origin, localStorage: [savedGame] }]
     const context = await browser.newContext({
       storageState: { cookies: [], origins },

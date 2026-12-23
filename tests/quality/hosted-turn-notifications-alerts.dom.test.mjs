@@ -13,6 +13,7 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import { enterCode } from './hosted-player-fixtures.mjs'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -177,9 +178,7 @@ it('retries an unverified alert status after an endpoint fallback and a network 
   })
 
   const view = await mountJoinWithAlerts({ language: 'en' })
-  const input = view.container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
+  await enterCode(view.container, shortCode)
   const alertsButton = view.alerts
   view.controller.activate(alertsButton)
   await flushAsync()
@@ -216,14 +215,12 @@ it.each(['a different personal code', 'a closed menu'])(
       language: 'en',
     })
     try {
-      const input = container.querySelector('[data-hosted-seat-code]')
-      const requestAlertStatus = (code) => {
-        input.value = code
-        input.dispatchEvent(new Event('input'))
+      const requestAlertStatus = async (code) => {
+        await enterCode(container, code)
         controller.activate(alerts)
       }
 
-      requestAlertStatus(shortCode)
+      await requestAlertStatus(shortCode)
       expect(fetchMock).toHaveBeenCalledTimes(1)
       const firstRequest = fetchMock.mock.calls[0][1]
       expect(firstRequest.headers.Authorization).toBe(`Bearer ${shortCode}`)
@@ -233,7 +230,7 @@ it.each(['a different personal code', 'a closed menu'])(
         container.remove()
         expect(firstRequest.signal.aborted).toBe(true)
       } else {
-        requestAlertStatus('EFGH5678JKMN')
+        await requestAlertStatus('EFGH5678JKMN')
         expect(fetchMock).toHaveBeenCalledTimes(2)
         expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe(
           'Bearer EFGH5678JKMN',

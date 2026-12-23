@@ -209,8 +209,60 @@ Le déclenchement propre à la branche de G2 est de nouveau retiré.
 
 Intégration des lots des agents commencée sur `quality/agents-20261222`, avec G2 en premier.
 
+## Anciens parcours remis en état, 22 décembre
+
+Le parcours du recrutement suit l’écran actuel et passe trois fois de suite dans les deux navigateurs. Il a révélé un vrai défaut : le motif d’un achat impossible passait sous les boutons en paysage bas. Détail dans la [fiche des anciens parcours](PARCOURS-anciens-2026-12-22.md).
+
+Le parcours des options de partie suit l’écran actuel. Il a révélé un second défaut, corrigé : « Moyenne » dépassait sa tuile à 320 px de large.
+
+Le parcours des écrans de téléphone suit la carte, la ville et le combat actuels. Il ne révèle pas de défaut.
+
+Le parcours du combat contextuel suit l’écran actuel sur le vrai moteur. L’interface anglaise y affichait « Tir » et « Attaque » en français : les deux libellés sont traduits.
+
+Le parcours des services de la ville tourne sur le vrai moteur. Il a révélé un défaut, corrigé : la barre des ressources couvrait le nombre de créatures disponibles en paysage.
+
+Le parcours de revue générale vérifie sur le vrai moteur que les boutons de la ville, de la forge et du résultat de combat restent entiers dans trois formats.
+
+Six anciens parcours remis en état sont réunis, avec quatre défauts d’écran corrigés : motif d’achat impossible, réglage « Moyenne » à 320 px, barre des ressources de la salle de recrutement et libellés « Shot » et « Attack » en anglais.
+
+L’inventaire de cette réunion avait gardé des marques de conflit. Il est refait à partir des deux branches et contrôlé.
+
+Le contrôle de G2 distingue les suites déclarées à relire et les comparaisons sur un contenu identique.
+
+Le témoin de la page d’accueil hébergée relit de nouveau la publication en ligne.
+
+Une relecture récente ne dispense pas de relire un changement d’écran publié plus tôt.
+
+Six `setTimeout` du code servi sont remplacés par leur vrai signal sur `quality/agent-timers-20261222`. Détail et appels laissés dans la [fiche dédiée](TIMERS-2026-12-22.md). La suite Vitest complète passe, et le test Node du téléchargement du moteur commande maintenant sa limite.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Quarante-cinq tests DOM relus cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Les événements que le navigateur émet seul sont comptés par le lint et ne peuvent que baisser. Deux de ces tests sont alignés sur le lot du cycle de vie, avec ou sans sa fusion. Ils attrapent les 463 défauts volontaires que les anciens attrapaient. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+
+## Parcours navigateur réécrits, 22 décembre
+
+Trente-trois parcours hors combat passent par les commandes visibles et un pont de moteur simulé commun. Le détail, les contre-épreuves et la dette restante sont dans la [fiche du lot](DETTE-parcours-2026-12-22.md).
+
+La publication 51169647291 a cinq contrôles verts sur six. L’essai de la taverne cherchait le bouton « Plus », alors que « Fiche » s’affiche maintenant seule. L’essai de transfert appuyait sur « Tout vers » avant que le panneau affiche la fin du déplacement, et l’appui était ignoré. Les deux essais suivent l’écran affiché. Reste : suivre la nouvelle publication, puis qualifier les lots réunis.
+
+## Qualification raccourcie, 22 décembre
+
+`gameplay` et les autres suites longues se partagent entre machines, avec la preuve que chaque écran est comparé une fois. La mesure native du comparateur est refaite et les paquets des navigateurs sont partagés. Un vrai écart de couleur fait toujours échouer la comparaison. Mesures et limites dans la [fiche CI](CI-qualification-2026-12-22.md). Pages partage maintenant ces paquets et la même règle de réutilisation des captures ; la capture instable de `commander-tree` est corrigée. La qualification capture tous les écrans et refuse un paquet altéré. Une contre-épreuve sur GitHub le confirme pour le paquet. L’essai complet de Pages donne les mêmes résultats que `main` : « tavern army details » et « town army transfer » (WebKit) échouaient des deux côtés ; `main` les a corrigés depuis (`45b1ef05`).
+
+Cinq parcours réécrits (`wog-options-layout`, `setup-accordions`, `lobby-income`, `lobby-visual`, `wog-options-stability`) sont rattachés à leurs preuves natives. Une réécriture de parcours lié à une preuve ERA doit relancer les tests de liaison.
+
+## Tests DOM écrits comme un joueur, 22 décembre
+
+Trente-neuf tests DOM cherchent maintenant les commandes par rôle et agissent par clic, clavier ou toucher. Le détail est dans la [fiche de cette dette](DETTE-tests-dom-2026-12-22.md).
+
+Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 premiers groupes, 73 tests, sont réécrits : 726 exceptions supprimées. La suite DOM entière ne perd aucune couverture. Le détail et les défauts constatés sont dans la [seconde fiche](DETTE-tests-dom-b-2026-12-22.md).
+
+## Second lot de parcours, 22 décembre
+
 Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
 
 Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent à leur tour par des actions visibles. Détail dans la [fiche du lot](DETTE-parcours-b-2026-12-22.md).
 
 Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
+
+Les deux lots de parcours sont réunis avec un seul auxiliaire, `engine-bridge-fixture.mjs`. `tests/quality/page-scripts.mjs` compte les scripts de page que le lint ne lit pas ; sa référence ne peut que baisser.

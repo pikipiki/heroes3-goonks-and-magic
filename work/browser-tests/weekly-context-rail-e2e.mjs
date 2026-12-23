@@ -3,13 +3,15 @@ import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { screenCases, stateFor } from './material-screen-cases.mjs'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  untilAccepted,
+  elementReference,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
+const markup = `<script>addEventListener("inspect",()=>{const {top,bottom}=document.querySelector("[role=dialog] [data-ui-main-panel]").getBoundingClientRect();reportEngineCall("panel",[top,bottom]);});</script>`
 const output = process.env.REVIEW_OUTPUT || '/tmp/goonk-weekly-context308'
 const viewports = [
   { width: 320, height: 568 },
@@ -96,7 +98,7 @@ async function assertScrollsFrom(page, row, position) {
   const before = await visibleBox(row, 'The last row is laid out')
   await page.mouse.move(position.x, position.y)
   await page.mouse.wheel(0, 40)
-  await untilAccepted(
+  await eventually(
     () => row.boundingBox(),
     (box) => box.y < before.y,
     `The roster scrolls from ${position.x},${position.y}`,
@@ -133,7 +135,7 @@ async function assertLandscape(page, sheet, text, viewport) {
 async function verifyRoster({ page, bridge, viewport, language, name }) {
   const text = labels[language]
   const calendar = page.getByRole('button', { name: text.calendar })
-  await bridge.state(state)
+  await bridge.replace(state)
   await calendar.tap()
   const sheet = page.getByRole('dialog', { name: text.sheet, exact: true })
   await sheet.getByRole('table').waitFor()
@@ -152,7 +154,15 @@ async function verifyRoster({ page, bridge, viewport, language, name }) {
     path: join(output, `${name}-${language}-${viewport.width}-weekly.png`),
   })
   if (viewport.width < viewport.height) await assertPortrait(page, sheet, text)
-  else await assertLandscape(page, sheet, text, viewport)
+  else {
+    await assertLandscape(page, sheet, text, viewport)
+    await bridge.emit('inspect')
+    const [top, bottom] = bridge.recorded('panel').at(-1)
+    assert(
+      top < 16 && bottom > viewport.height - 16,
+      `The panel fills the height ${JSON.stringify({ viewport, top, bottom })}`,
+    )
+  }
   await close.tap()
   await sheet.waitFor({ state: 'hidden' })
   await calendar.waitFor()
@@ -163,24 +173,17 @@ async function verifyRoster({ page, bridge, viewport, language, name }) {
   )
 }
 
-async function elementReference(locator) {
-  const tree = await locator.ariaSnapshot({ mode: 'ai' })
-  const reference = tree.match(/^- [^\n]*\[ref=(e\d+)\]/u)?.[1]
-  assert(reference, tree)
-  return reference
-}
-
 async function verifyCalendarRemount(page, bridge, language) {
   const calendar = page.getByRole('button', { name: labels[language].calendar })
   const previous = await elementReference(calendar)
   const place = await visibleBox(calendar, 'The calendar is visible')
-  await bridge.state({ ...state, day: 0 })
+  await bridge.replace({ ...state, day: 0 })
   await calendar.waitFor({ state: 'detached' })
   await page.touchscreen.tap(
     place.x + place.width / 2,
     place.y + place.height / 2,
   )
-  await bridge.state(state)
+  await bridge.replace(state)
   await calendar.waitFor()
   assert.equal(await calendar.count(), 1)
   assert.notEqual(await elementReference(calendar), previous)
@@ -197,12 +200,12 @@ async function verifyIsolatedRoster({ browser, name, language, viewport }) {
     viewport,
     hasTouch: true,
     serviceWorkers: 'block',
-    storageState: playerLanguage(language),
+    storageState: savedLanguage(language),
   })
   try {
     const page = await context.newPage()
     page.setDefaultTimeout(15000)
-    const bridge = await openPageBridge(page)
+    const bridge = await openEngineBridge(page, { markup })
     await verifyRoster({ page, bridge, viewport, language, name })
     await verifyCalendarRemount(page, bridge, language)
     assert.deepEqual(bridge.errors, [])
@@ -217,7 +220,7 @@ async function verifyIsolatedRoster({ browser, name, language, viewport }) {
 }
 
 mkdirSync(output, { recursive: true })
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en'])
     for (const viewport of viewports) {
       console.log(

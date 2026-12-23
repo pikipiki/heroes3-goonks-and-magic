@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const styles = ['mobile.css', 'ui/material-components.css']
 const markup = `<style>body{margin:0}canvas#canvas{display:none}#mobile-app{position:fixed;inset:0;container-type:size;container-name:goonk-viewport}.scene-tools{display:flex}</style><section id="mobile-app" data-mode="map"><div class="scene-tools"></div></section><script type="module">
 import{createMithrilEnhancements}from"/web/mithril-enhancements.mjs";
 document.documentElement.classList.add("goonk-mobile");
 let model;
-const view=createMithrilEnhancements({root:document.querySelector("#mobile-app"),command:(...args)=>{reportPageCall("command",args);queueMicrotask(()=>view.update(model));}});
+const view=createMithrilEnhancements({root:document.querySelector("#mobile-app"),command:(...args)=>{reportEngineCall("command",args);queueMicrotask(()=>view.update(model));}});
 addEventListener("goonk-state",event=>{model=event.detail;view.update(model);});
-addEventListener("inspect",()=>{const node=document.querySelector("[data-mithril-prices]"),content=document.querySelector(".mithril-content");reportPageCall("finish",[{radius:getComputedStyle(node).borderRadius,library:node.classList.contains("MuiButton-root"),fits:content.scrollWidth<=content.clientWidth}]);});
+addEventListener("inspect",()=>{const node=document.querySelector("[data-mithril-prices]"),content=document.querySelector(".mithril-content");reportEngineCall("finish",[{radius:getComputedStyle(node).borderRadius,library:node.classList.contains("MuiButton-root"),fits:content.scrollWidth<=content.clientWidth}]);});
 </script>`
 
 async function informationTexts(language) {
@@ -35,7 +35,7 @@ async function informationTexts(language) {
 }
 
 async function checkPrices({ page, bridge, information, closeName }) {
-  await bridge.state({
+  await bridge.replace({
     mode: 'map',
     turn: true,
     mithrilEnabled: true,
@@ -58,7 +58,7 @@ async function checkPrices({ page, bridge, information, closeName }) {
   assert(await rows.last().isVisible())
   await bridge.emit('inspect')
   assert.deepEqual(
-    bridge.reported('finish').at(-1),
+    bridge.recorded('finish').at(-1),
     [{ radius: '0px', library: true, fits: true }],
     'Square library button and no horizontal text overflow',
   )
@@ -76,7 +76,7 @@ async function checkPrices({ page, bridge, information, closeName }) {
 }
 
 async function checkReadOnly({ page, bridge }, { panel, toggle, close }) {
-  await bridge.state({
+  await bridge.replace({
     mode: 'map',
     turn: true,
     mithrilEnabled: false,
@@ -98,7 +98,7 @@ async function checkReadOnly({ page, bridge }, { panel, toggle, close }) {
     'Close is the only action of the read-only panel',
   )
   await close.tap()
-  await bridge.state({
+  await bridge.replace({
     mode: 'map',
     turn: true,
     mithrilEnabled: false,
@@ -107,7 +107,7 @@ async function checkReadOnly({ page, bridge }, { panel, toggle, close }) {
   await open.waitFor({ state: 'hidden' })
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['en', 'fr'])
     for (const viewport of [
       { width: 320, height: 568 },
@@ -118,9 +118,13 @@ await inEachBrowser(async ({ name, browser }) => {
       const page = await browser.newPage({
         viewport,
         hasTouch: true,
-        storageState: playerLanguage(language),
+        storageState: savedLanguage(language),
       })
-      const bridge = await openPageBridge(page, { styles, modules: [], markup })
+      const bridge = await openEngineBridge(page, {
+        styles,
+        modules: [],
+        markup,
+      })
       const information = await informationTexts(language)
       const closeName = language === 'fr' ? 'Fermer' : 'Close'
       const scene = { page, bridge, information, closeName }

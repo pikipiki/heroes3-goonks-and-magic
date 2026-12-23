@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const reviewIndex = Number(process.env.WOG_REVIEW_INDEX || 16)
 const markup = `<style>body{margin:0;background:#241a10;color:#fff0cc;font:16px/1.5 system-ui}canvas#canvas{display:none}#mobile-app{position:fixed;inset:0;overflow:auto;padding:8px;box-sizing:border-box}.lobby-extra-options{max-width:520px;margin:auto}fieldset p{margin:8px 0}fieldset legend{overflow-wrap:anywhere}</style><section id="mobile-app"><div class="lobby-extra-options"></div></section><script type="module">
 import"/web/i18n.mjs";import{createWogOptions}from"/web/wog-options.mjs";
 let model,busy=false;
-const choices=createWogOptions({menu:document,command:(...args)=>reportPageCall("command",args),onChange:()=>choices.update(model,busy)});
+const choices=createWogOptions({menu:document,command:(...args)=>reportEngineCall("command",args),onChange:()=>choices.update(model,busy)});
 addEventListener("goonk-state",event=>{({busy=false,...model}=event.detail);choices.observe(model);choices.update(model,busy);});
 addEventListener("lengthen",event=>{document.querySelector("fieldset:last-child legend").textContent=event.detail;});
-addEventListener("inspect",()=>{const app=document.querySelector("#mobile-app"),legend=document.querySelector("fieldset:last-child legend");reportPageCall("finish",[{
+addEventListener("inspect",()=>{const app=document.querySelector("#mobile-app"),legend=document.querySelector("fieldset:last-child legend");reportEngineCall("finish",[{
  library:document.querySelectorAll(".wog-rule-choices .MuiRadio-root").length,
  radii:[...new Set([...document.querySelectorAll("fieldset label")].map(label=>getComputedStyle(label).borderRadius))],
  legend:legend.scrollWidth-legend.getBoundingClientRect().width,
@@ -33,15 +33,15 @@ async function openOptions(browser, language, viewport) {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
-    storageState: playerLanguage(language),
+    storageState: savedLanguage(language),
   })
   await page.clock.install()
-  const bridge = await openPageBridge(page, {
+  const bridge = await openEngineBridge(page, {
     styles: ['ui/components.css', 'wog-options.css'],
     modules: [],
     markup,
   })
-  await bridge.state(lobby(unset))
+  await bridge.replace(lobby(unset))
   const summary = page.getByRole('button', { name: 'Options WoG' })
   await summary.tap()
   const rules = page.getByRole('group')
@@ -61,7 +61,7 @@ async function openOptions(browser, language, viewport) {
 
 async function finishOf(bridge) {
   await bridge.emit('inspect')
-  return bridge.reported('finish').at(-1)[0]
+  return bridge.recorded('finish').at(-1)[0]
 }
 
 async function checkSelection({ page, bridge, rules, radio, choice }) {
@@ -80,23 +80,23 @@ async function checkSelection({ page, bridge, rules, radio, choice }) {
   const first = page.getByRole('radio').first()
   assert(await first.isDisabled(), 'A pending choice locks the others')
   const chosen = unset.with(reviewIndex, 1)
-  await bridge.state(lobby(chosen))
+  await bridge.replace(lobby(chosen))
   assert(await radio.isChecked())
   assert(await radio.isEnabled())
-  await bridge.state(lobby(chosen, { busy: true }))
+  await bridge.replace(lobby(chosen, { busy: true }))
   assert(await radio.isDisabled())
 }
 
 async function checkStates({ page, bridge, rules, summary }) {
   const legacy = Array(16).fill(-1)
-  await bridge.state(lobby(legacy))
+  await bridge.replace(lobby(legacy))
   assert.equal(await rules.count(), 16)
   assert(await rules.last().isVisible())
-  await bridge.state(lobby(legacy, { wogOptionsEditable: false }))
+  await bridge.replace(lobby(legacy, { wogOptionsEditable: false }))
   await summary.waitFor({ state: 'hidden' })
-  await bridge.state(lobby(legacy, { lobbyReady: false }))
+  await bridge.replace(lobby(legacy, { lobbyReady: false }))
   assert(await page.getByRole('radio').first().isDisabled())
-  await bridge.state(lobby(unset))
+  await bridge.replace(lobby(unset))
   const sentence =
     'Réglage de créatures particulièrement long pour une petite largeur '
   await bridge.emit('lengthen', sentence.repeat(5))
@@ -117,7 +117,7 @@ async function checkRefusal({ page, bridge, choice }) {
   assert(await page.getByRole('radio').first().isEnabled())
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en'])
     for (const viewport of [
       { width: 320, height: 568 },

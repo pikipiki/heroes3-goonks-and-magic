@@ -1,33 +1,19 @@
-import { screen } from 'storybook/test'
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { screen, within } from 'storybook/test'
+import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { installScreenComponents } from '../../web/ui/components.mjs'
-import {
-  installMobileEnv,
-  sendState,
-  setElementSize,
-} from './mobile-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let environment
 let app
 
 beforeAll(async () => {
-  vi.useFakeTimers()
-  environment = installMobileEnv()
-  await import('../../web/mobile.mjs')
-  app = document.querySelector('#mobile-app')
-  setElementSize(app, 844, 390)
-  setElementSize(app.querySelector('#mobile-scene'), 640, 320, 48, 0)
+  const game = await openGame({ wide: true })
+  environment = game.env
+  app = game.root
 })
 
-afterAll(() => {
-  vi.clearAllTimers()
-  vi.useRealTimers()
-  installScreenComponents().dispose()
-  environment.restore()
-  vi.unstubAllGlobals()
-  document.body.replaceChildren()
-})
+afterAll(() => closeGame(environment))
 
 it.each([
   ['fr', 'tours'],
@@ -54,7 +40,7 @@ it.each([
       activeUnit: troop,
       battleUnits: [troop],
     }
-    const effects = () => app.querySelector('.battle-spell-effects')
+    const effects = () => within(app).queryByText(/ · permanent$/u)
     sendState(battle, environment)
     expect(effects()).toBeNull()
 
@@ -130,22 +116,24 @@ it.each([
       canAct: false,
       battleUnits: [],
     }
-    const title = () => app.querySelector('.battle-turn').textContent
+    const titled = (name) =>
+      within(app).queryAllByRole('heading', { level: 2, name }).length === 1
     const inspect = () =>
-      app.querySelector('[data-ui="battle-inspect-current"]')
-    const stats = () => app.querySelector('.battle-unit-stats')
+      within(app).getByRole('button', {
+        name: /^(?:View details|Voir la fiche de)/u,
+      })
 
     sendState(waiting, environment)
-    expect(title()).toBe(preparing)
+    expect(titled(preparing)).toBe(true)
     expect(inspect().disabled).toBe(true)
     expect(screen.queryByTitle(damage)).toBeNull()
     sendState(
       { ...waiting, tacticsMode: true, canEndTactics: true },
       environment,
     )
-    expect(title()).toBe(tactics)
+    expect(titled(tactics)).toBe(true)
     sendState({ ...waiting, round: 1 }, environment)
-    expect(title()).toBe(fighting)
+    expect(titled(fighting)).toBe(true)
 
     const unit = {
       stackId: 7,
@@ -170,13 +158,9 @@ it.each([
       },
       environment,
     )
-    expect(title()).toBe(`👑 ${commander}`)
-    expect(app.querySelector('.battle-unit-sub').textContent).toBe(
-      `× 1 · 15/15 ${health}`,
-    )
-    expect(stats().querySelector(`[title="${damage}"]`).textContent).toBe(
-      '💥 4',
-    )
-    expect(stats().querySelector(`[title="${speed}"]`).textContent).toBe('💨 —')
+    expect(titled(`👑 ${commander}`)).toBe(true)
+    expect(within(app).getByText(`× 1 · 15/15 ${health}`)).not.toBeNull()
+    expect(screen.getByTitle(damage).textContent).toBe('💥 4')
+    expect(screen.getByTitle(speed).textContent).toBe('💨 —')
   },
 )

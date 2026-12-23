@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const sizes = [
   { width: 320, height: 568 },
@@ -26,7 +26,7 @@ const rankings = [
   'Army strength',
   'Daily income',
 ]
-const measureText = `<script>addEventListener("inspect",()=>{const panel=document.querySelector("[role=dialog] [role=tabpanel]"),nodes=[panel,...panel.querySelectorAll("*")];reportPageCall("text",[{
+const measureText = `<script>addEventListener("inspect",()=>{const panel=document.querySelector("[role=dialog] [role=tabpanel]"),nodes=[panel,...panel.querySelectorAll("*")];reportEngineCall("text",[{
  cards:panel.querySelectorAll(".guild-profile-card").length,
  tops:[".guild-workspace",".guild-details",".guild-details .guild-player-field"].map(part=>document.querySelector("[role=dialog] "+part)?.getBoundingClientRect().top),
  widths:nodes.filter(node=>node.matches("[role=tabpanel],.guild-rankings,.guild-profile")).map(node=>node.scrollWidth-node.clientWidth),
@@ -77,7 +77,7 @@ async function assertReachable(locator, size) {
 
 async function textMetrics(bridge) {
   await bridge.emit('inspect')
-  const [metrics] = bridge.reported('text').at(-1)
+  const [metrics] = bridge.recorded('text').at(-1)
   assert(
     metrics.widths.length > 0 && metrics.widths.every((extra) => extra <= 1),
     `Readable content fits ${JSON.stringify(metrics)}`,
@@ -127,7 +127,7 @@ async function checkDetails({ page, dialog, bridge, size, count }) {
   )
   const before = await panel.ariaSnapshot({ mode: 'ai' })
   for (let update = 0; update < 20; update += 1)
-    await bridge.state(guildState(count))
+    await bridge.replace(guildState(count))
   assert.equal(
     await panel.ariaSnapshot({ mode: 'ai' }),
     before,
@@ -138,9 +138,9 @@ async function checkDetails({ page, dialog, bridge, size, count }) {
 async function openGuild(browser, language) {
   const page = await browser.newPage({
     hasTouch: true,
-    storageState: playerLanguage(language),
+    storageState: savedLanguage(language),
   })
-  const bridge = await openPageBridge(page, { markup: measureText })
+  const bridge = await openEngineBridge(page, { markup: measureText })
   const name = language === 'fr' ? 'Fermer' : 'Close'
   return {
     page,
@@ -150,13 +150,13 @@ async function openGuild(browser, language) {
   }
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en']) {
     const guild = await openGuild(browser, language)
     for (const size of sizes)
       for (const count of [2, 8]) {
         await guild.page.setViewportSize(size)
-        await guild.bridge.state(guildState(count))
+        await guild.bridge.replace(guildState(count))
         await guild.dialog.waitFor()
         await checkRankings({ ...guild, size, count })
         await checkDetails({ ...guild, size, count })
@@ -164,7 +164,7 @@ await inEachBrowser(async ({ name, browser }) => {
         await guild.close.tap()
         await guild.bridge.settle()
         assert.equal(guild.bridge.commands(1).length, before + 1)
-        await guild.bridge.state({ mode: 'map', turn: true })
+        await guild.bridge.replace({ mode: 'map', turn: true })
       }
     assert.deepEqual(guild.bridge.errors, [])
     await guild.page.close()

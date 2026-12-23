@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import {
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-} from './page-bridge-fixture.mjs'
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
 
 const wording = {
   fr: { move: 'Marcher', end: 'Fin tour', more: 'Autres actions' },
@@ -19,10 +19,10 @@ addEventListener("transition",async({detail})=>{
  dispatchEvent(new CustomEvent("goonk-state",{detail}));
  const frames=[];
  for(let index=0;index<8;index++){await new Promise(requestAnimationFrame);frames.push(sample());}
- reportPageCall("frames",frames);
+ reportEngineCall("frames",frames);
 });
-addEventListener("stack",()=>{reportPageCall("stack",["move","endturn"].map(action=>[...document.querySelector("#mobile-app nav>[data-ui="+action+"]").children].filter(node=>!node.classList.contains("MuiTouchRipple-root")).map(boxOf)));});
-addEventListener("artwork",()=>{reportPageCall("artwork",["heroes","towns"].map(action=>{const slot=document.querySelector("[data-ui="+action+"] .ui-button-art");return{slot:boxOf(slot),image:boxOf(slot.querySelector("img"))};}));});
+addEventListener("stack",()=>{reportEngineCall("stack",["move","endturn"].map(action=>[...document.querySelector("#mobile-app nav>[data-ui="+action+"]").children].filter(node=>!node.classList.contains("MuiTouchRipple-root")).map(boxOf)));});
+addEventListener("artwork",()=>{reportEngineCall("artwork",["heroes","towns"].map(action=>{const slot=document.querySelector("[data-ui="+action+"] .ui-button-art");return{slot:boxOf(slot),image:boxOf(slot.querySelector("img"))};}));});
 </script>`
 const mapState = {
   mode: 'map',
@@ -58,10 +58,10 @@ const townState = {
 
 async function checkFrames(bridge) {
   for (const state of [townState, mapState]) {
-    const count = bridge.reported('frames').length
+    const count = bridge.recorded('frames').length
     await bridge.emit('transition', state)
-    while (bridge.reported('frames').length === count) await bridge.settle()
-    const frames = bridge.reported('frames').at(-1)
+    while (bridge.recorded('frames').length === count) await bridge.settle()
+    const frames = bridge.recorded('frames').at(-1)
     const settled = frames.at(-1)
     const painted = frames.filter(({ mode }) => mode === state.mode)
     assert(painted.length > 0)
@@ -90,7 +90,7 @@ async function checkLabels({ page, bridge, text, landscape }) {
   }
   if (!landscape) return
   await bridge.emit('stack')
-  for (const [artwork, label] of bridge.reported('stack').at(-1))
+  for (const [artwork, label] of bridge.recorded('stack').at(-1))
     assert(
       artwork[1] + artwork[3] <= label[1] + 1,
       `Artwork stays above its label ${JSON.stringify({ artwork, label })}`,
@@ -101,7 +101,7 @@ async function checkLabels({ page, bridge, text, landscape }) {
 
 async function checkArtwork(bridge, landscape) {
   await bridge.emit('artwork')
-  const icons = bridge.reported('artwork').at(-1)
+  const icons = bridge.recorded('artwork').at(-1)
   assert.equal(icons.length, 2)
   for (const { slot, image } of icons) {
     assert.deepEqual(slot.slice(2), [24, 24])
@@ -113,7 +113,7 @@ async function checkArtwork(bridge, landscape) {
   )
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const [language, text] of Object.entries(wording))
     for (const viewport of [
       { width: 360, height: 659 },
@@ -125,11 +125,11 @@ await inEachBrowser(async ({ name, browser }) => {
         viewport,
         hasTouch: true,
         serviceWorkers: 'block',
-        storageState: playerLanguage(language),
+        storageState: savedLanguage(language),
       })
-      const bridge = await openPageBridge(page, { markup: frameSampler })
+      const bridge = await openEngineBridge(page, { markup: frameSampler })
       const landscape = viewport.width > viewport.height
-      await bridge.state(mapState)
+      await bridge.replace(mapState)
       await checkFrames(bridge)
       await checkLabels({ page, bridge, text, landscape })
       await checkArtwork(bridge, landscape)

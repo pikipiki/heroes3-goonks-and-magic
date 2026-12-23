@@ -1,82 +1,95 @@
-import { screen, userEvent } from 'storybook/test'
+import { screen, userEvent, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { initialChoice, mountLobby } from './lobby-choices-fixtures.mjs'
+import { requestDialogCancel } from './browser-signal-fixtures.mjs'
+import {
+  holdArtwork,
+  initialChoice,
+  mountLobby,
+} from './lobby-choices-fixtures.mjs'
 
-it('keeps difficulty radios mounted while the engine confirms a choice', () => {
+const choicePicker = () => screen.getByRole('dialog')
+const lobbyCard = (name) => screen.getByRole('button', { name })
+const busyState = (element) =>
+  element.closest('[aria-busy]').getAttribute('aria-busy')
+
+it('keeps difficulty radios mounted while the engine confirms a choice', async () => {
   localeSession.language = 'fr'
-  const { menu, onChange, update } = mountLobby(
+  const { onChange, update } = mountLobby(
     '<label>Difficulté<select id="mobile-difficulty"><option value="0">Facile</option><option value="1">Normal</option><option value="2" disabled>Difficile</option></select></label>',
   )
-  const controls = menu.querySelector('.lobby-setting')
-  const difficulty = menu.querySelector('#mobile-difficulty')
-  const normal = controls.querySelector('[data-setup-choice][value="1"]')
-  expect(controls.querySelector('.lobby-choice-help').textContent).toBe(
-    'Une aventure tranquille',
-  )
-  expect(
-    controls.querySelector('[data-setup-choice][value="2"]').disabled,
-  ).toBe(true)
-  normal.checked = true
-  normal.dispatchEvent(new Event('change', { bubbles: true }))
+  const difficulty = screen.getByRole('combobox', { name: /Difficulté/u })
+  const normal = screen.getByRole('radio', { name: 'Normal' })
+  expect(screen.getByText('Une aventure tranquille')).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Difficile' }).disabled).toBe(true)
+  await userEvent.click(normal)
   expect(difficulty.value).toBe('1')
   expect(onChange).toHaveBeenCalledOnce()
-  expect(controls.querySelector('.lobby-choice-help').textContent).toBe(
-    'Le défi classique',
-  )
+  expect(screen.getByText('Le défi classique')).toBeTruthy()
+  expect(screen.queryByText('Une aventure tranquille')).toBeNull()
   difficulty.disabled = true
   difficulty.dataset.updating = 'true'
   update(initialChoice)
-  expect(controls.querySelector('[data-setup-choice][value="1"]')).toBe(normal)
+  expect(screen.getByRole('radio', { name: 'Normal' })).toBe(normal)
   expect(normal.disabled).toBe(true)
-  expect(controls.getAttribute('aria-busy')).toBe('true')
+  expect(busyState(normal)).toBe('true')
 })
 
-it('keeps player counts inside the choices accepted by the source control', () => {
+it('keeps player counts inside the choices accepted by the source control', async () => {
   localeSession.language = 'en'
-  const { menu, onChange, update } = mountLobby(
+  const { onChange, update } = mountLobby(
     '<label>Players<select data-custom-players><option value="2">Two</option><option value="3">Three</option></select></label><label>Humans<select data-custom-humans><option value="1">One</option><option value="2">Two</option></select></label>',
   )
-  const players = menu.querySelector('[data-setting="players"]')
-  expect(players.querySelector('output').textContent).toBe('2New map players')
-  expect(players.querySelector('[data-counter="-1"]').disabled).toBe(true)
-  players.querySelector('[data-counter="1"]').click()
-  expect(players.querySelector('output').textContent).toBe('3New map players')
+  const [players, humans] = screen.getAllByRole('status')
+  const increase = screen.getByRole('button', { name: 'Increase Players' })
+  expect(players.closest('[data-setting]').dataset.setting).toBe('players')
+  expect(humans.closest('[data-setting]').dataset.setting).toBe('humans')
+  expect(players.textContent).toBe('2New map players')
+  expect(
+    screen.getByRole('button', { name: 'Decrease Players' }).disabled,
+  ).toBe(true)
+  await userEvent.click(increase)
+  expect(players.textContent).toBe('3New map players')
   expect(onChange).toHaveBeenCalledOnce()
-  expect(players.querySelector('[data-counter="1"]').disabled).toBe(true)
+  expect(increase.disabled).toBe(true)
   localeSession.language = 'fr'
   update(initialChoice)
+  expect(within(humans).getByText('Joueurs humains')).toBeTruthy()
   expect(
-    menu.querySelector('[data-setting="humans"] output span').textContent,
-  ).toBe('Joueurs humains')
-  expect(players.querySelector('output span').textContent).toBe(
-    'Joueurs sur la nouvelle carte',
-  )
+    within(players).getByText('Joueurs sur la nouvelle carte'),
+  ).toBeTruthy()
 })
 
-it('opens the map picker, applies a selected map and switches to saved games', () => {
-  const { menu, onChange, update } = mountLobby(
+it('opens the map picker, applies a selected map and switches to saved games', async () => {
+  const { onChange, update } = mountLobby(
     '<label>Map<select id="mobile-map-select"><option value="1">First map</option><option value="2">Second map</option></select></label>',
   )
-  const card = menu.querySelector('.lobby-choice-card')
-  card.click()
-  const dialog = menu.querySelector('.lobby-picker')
-  expect(dialog.open).toBe(true)
-  expect(dialog.querySelector('h2').textContent).toBe('Adventure map')
-  dialog.querySelector('[data-choice-value="2"]').click()
-  expect(menu.querySelector('#mobile-map-select').value).toBe('2')
+  const card = lobbyCard(/First map/u)
+  await userEvent.click(card)
+  const dialog = screen.getByRole('dialog', { name: 'Adventure map' })
+  expect(
+    within(dialog).getByRole('heading', { name: 'Adventure map' }),
+  ).toBeTruthy()
+  await userEvent.click(
+    within(dialog).getByRole('button', { name: 'Second map' }),
+  )
+  expect(screen.getByRole('combobox', { name: /Map/u }).value).toBe('2')
   expect(onChange).toHaveBeenCalledOnce()
-  expect(dialog.open).toBe(false)
+  expect(screen.queryByRole('dialog')).toBeNull()
   update({ mode: 'load' })
-  expect(card.querySelector('small').textContent).toBe('Saved adventure')
-  card.click()
-  expect(dialog.querySelector('h2').textContent).toBe('Saved game')
+  expect(within(card).getByText('Saved adventure')).toBeTruthy()
+  await userEvent.click(card)
+  expect(choicePicker()).toBe(dialog)
+  expect(
+    within(dialog).getByRole('heading', { name: 'Saved game' }),
+  ).toBeTruthy()
   update({ mode: 'map' })
-  expect(dialog.open).toBe(false)
+  expect(screen.queryByRole('dialog')).toBeNull()
 })
 
 it('waits for castle artwork before opening and discards an opening after leaving the lobby', async () => {
-  const { menu, onChange, update } = mountLobby(
+  const artwork = holdArtwork()
+  const { onChange, update } = mountLobby(
     '<label>Castle<select id="mobile-faction-select"><option value="0">Castle</option><option value="9">Goonk</option></select></label>',
     {
       ...initialChoice,
@@ -86,24 +99,29 @@ it('waits for castle artwork before opening and discards an opening after leavin
       ],
     },
   )
-  const card = menu.querySelector('.lobby-choice-card')
-  card.click()
+  const card = lobbyCard(/Choose castle/u)
+  await userEvent.click(card)
   expect(card.getAttribute('aria-busy')).toBe('true')
-  await vi.waitFor(() => expect(menu.querySelector('dialog').open).toBe(true))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  artwork.release()
+  const dialog = await screen.findByRole('dialog')
   expect(
-    menu.querySelector('[data-choice-value="0"]').getAttribute('aria-pressed'),
-  ).toBe('true')
-  menu.querySelector('[data-choice-value="9"]').click()
-  expect(menu.querySelector('#mobile-faction-select').value).toBe('9')
+    within(dialog).getByRole('button', { name: 'Castle', pressed: true }),
+  ).toBeTruthy()
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Goonk' }))
+  expect(screen.getByRole('combobox', { name: /Castle/u }).value).toBe('9')
   expect(onChange).toHaveBeenCalledOnce()
-  card.click()
+  const late = holdArtwork()
+  await userEvent.click(card)
+  expect(card.getAttribute('aria-busy')).toBe('true')
   update({ mode: 'map' })
+  late.release()
   await Promise.resolve()
-  expect(menu.querySelector('dialog').open).toBe(false)
+  expect(screen.queryByRole('dialog')).toBeNull()
   expect(card.hasAttribute('aria-busy')).toBe(false)
 })
 
-it('shows native map metadata and leaves unavailable maps unselectable', () => {
+it('shows native map metadata and leaves unavailable maps unselectable', async () => {
   localeSession.language = 'fr'
   const map = {
     index: 1,
@@ -115,47 +133,45 @@ it('shows native map metadata and leaves unavailable maps unselectable', () => {
     castleChoice: true,
   }
   const state = { mode: 'lobby', maps: [map], lobbyHumanCount: 2 }
-  const { menu, onChange, update } = mountLobby(
+  const { onChange, update } = mountLobby(
     '<label>Map<select id="mobile-map-select"><option value="1">Forêt &amp; montagnes</option><option value="2" disabled>Indisponible</option></select></label>',
     state,
   )
-  const card = menu.querySelector('.lobby-choice-card')
-  expect(card.querySelector('small').textContent).toContain(
-    'Faction au choix (1/2)',
-  )
-  expect(card.querySelector('strong').textContent).toBe('Forêt & montagnes')
-  card.click()
-  const dialog = menu.querySelector('dialog')
-  expect(dialog.querySelector('.lobby-map-meta').textContent).toContain(
-    '2 humains',
-  )
-  const unavailable = dialog.querySelector('[data-choice-value="2"]')
+  const card = lobbyCard(/Browse maps/u)
+  expect(within(card).getByText(/Faction au choix \(1\/2\)/u)).toBeTruthy()
+  expect(within(card).getByText('Forêt & montagnes')).toBeTruthy()
+  await userEvent.click(card)
+  const dialog = choicePicker()
+  expect(within(dialog).getByText(/2 humains/u)).toBeTruthy()
+  const unavailable = within(dialog).getByRole('button', {
+    name: 'Indisponible',
+  })
   expect(unavailable.disabled).toBe(true)
-  unavailable.click()
+  await userEvent.click(unavailable)
   expect(onChange).not.toHaveBeenCalled()
-  dialog.querySelector('[data-picker-close]').click()
-  expect(dialog.open).toBe(false)
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Fermer' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
   update({
     ...state,
     customMap: true,
     selectedMap: 'Ma carte',
     customMapOptions: { size: 108, players: 6 },
   })
-  expect(card.querySelector('small').textContent).toBe('L · 6 joueurs')
-  expect(card.querySelector('strong').textContent).toBe('Ma carte')
-  const select = menu.querySelector('select')
+  expect(within(card).getByText('L · 6 joueurs')).toBeTruthy()
+  expect(within(card).getByText('Ma carte')).toBeTruthy()
+  const select = screen.getByRole('combobox', { name: /Map/u })
   select.dataset.updating = 'true'
   update(state)
-  expect(card.querySelector('strong').textContent).toBe('Selecting scenario…')
+  expect(within(card).getByText('Selecting scenario…')).toBeTruthy()
   select.replaceChildren()
   update({ mode: 'load' })
-  expect(card.querySelector('strong').textContent).toBe('Loading scenarios…')
+  expect(within(card).getByText('Loading scenarios…')).toBeTruthy()
   expect(card.disabled).toBe(true)
 })
 
 it('uses player-specific faction art and updates its title without a second decode', async () => {
   let pending = true
-  const { menu, update } = mountLobby(
+  const { update } = mountLobby(
     '<label><span class="lobby-player-label">Rouge</span><select data-player-castle="1"><option value="9">Goonk</option></select></label>',
     {
       ...initialChoice,
@@ -163,50 +179,51 @@ it('uses player-specific faction art and updates its title without a second deco
     },
     () => pending,
   )
-  const card = menu.querySelector('.lobby-choice-card')
-  expect(menu.querySelector('[data-player-colour="1"]')).not.toBeNull()
-  expect(card.querySelector('figure img')).toBeNull()
+  const card = lobbyCard(/Choose castle/u)
+  const colour = screen.getByRole('heading', { name: 'Rouge' }).firstChild
+  expect(colour.dataset.playerColour).toBe('1')
+  expect(within(card).queryByAltText('')).toBeNull()
   pending = false
   update(initialChoice)
-  await vi.waitFor(() =>
-    expect(card.querySelector('strong').textContent).toBe('Goonk'),
-  )
-  const select = menu.querySelector('select')
+  expect(await within(card).findByText('Goonk')).toBeTruthy()
+  const select = screen.getByRole('combobox', { name: /Rouge/u })
   select.options[0].textContent = 'Château Goonk'
   update(initialChoice)
-  expect(card.querySelector('strong').textContent).toBe('Château Goonk')
+  expect(within(card).getByText('Château Goonk')).toBeTruthy()
   select.closest('label').remove()
   update({ mode: 'map' })
   expect(card.isConnected).toBe(false)
 })
 
-it('retains the configured size and income choices as native radios', () => {
-  const { menu, onChange, update } = mountLobby(
+it('retains the configured size and income choices as native radios', async () => {
+  const { onChange, update } = mountLobby(
     '<label>Size<select data-custom-size><option value="36">Small</option><option value="72">Medium</option></select></label><label>Income<select data-player-income="6"><option value="0">Normal</option><option value="1">Increased</option></select></label>',
   )
-  const size = menu.querySelector('[data-setting="size"]')
-  const income = menu.querySelector('[data-setting="income-6"]')
-  const medium = size.querySelector('[data-setup-choice][value="72"]')
+  const medium = screen.getByRole('radio', { name: 'Medium' })
+  expect(medium.closest('[data-setting]').dataset.setting).toBe('size')
   medium.dispatchEvent(new Event('change', { bubbles: true }))
   expect(onChange).not.toHaveBeenCalled()
-  medium.checked = true
-  medium.dispatchEvent(new Event('change', { bubbles: true }))
-  expect(menu.querySelector('[data-custom-size]').value).toBe('72')
+  await userEvent.click(medium)
+  expect(screen.getByRole('combobox', { name: /Size/u }).value).toBe('72')
   expect(onChange).toHaveBeenCalledOnce()
-  expect(income.querySelector('[data-setup-choice]:checked').value).toBe('0')
-  const incomeLabel = income.previousSibling
+  const income = screen.getByRole('radiogroup', { name: 'Income' })
+  expect(income.closest('[data-setting]').dataset.setting).toBe('income-6')
+  expect(within(income).getByRole('radio', { checked: true }).value).toBe('0')
+  const incomeLabel = screen
+    .getByRole('combobox', { name: /Income/u })
+    .closest('label')
   incomeLabel.hidden = true
   update(initialChoice)
   update(initialChoice)
   expect(income.isConnected).toBe(false)
   incomeLabel.hidden = false
   update(initialChoice)
-  expect(incomeLabel.nextSibling).toBe(income)
+  expect(incomeLabel.nextSibling.contains(income)).toBe(true)
   expect(screen.getByLabelText('Normal').checked).toBe(true)
 })
 
-it('closes the map picker when its native select is removed by a lobby refresh', () => {
-  const { menu, update } = mountLobby(
+it('closes the map picker when its native select is removed by a lobby refresh', async () => {
+  const { update } = mountLobby(
     '<label>Map<select id="mobile-map-select"><option value="1">First map</option></select></label>',
     {
       mode: 'lobby',
@@ -215,13 +232,14 @@ it('closes the map picker when its native select is removed by a lobby refresh',
       ],
     },
   )
-  menu.querySelector('.lobby-choice-card').click()
-  const dialog = menu.querySelector('dialog')
-  expect(dialog.open).toBe(true)
-  menu.querySelector('select').closest('label').remove()
+  const card = lobbyCard(/First map/u)
+  await userEvent.click(card)
+  expect(choicePicker().open).toBe(true)
+  screen.getByLabelText(/^Map/u).closest('label').remove()
   update(initialChoice)
-  expect(dialog.open).toBe(false)
-  expect(menu.querySelector('.lobby-setting')).toBeNull()
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(card.isConnected).toBe(false)
+  expect(screen.queryByRole('button', { name: /map/iu })).toBeNull()
 })
 
 it('allows a castle choice when artwork fails to decode', async () => {
@@ -240,7 +258,7 @@ it('allows a castle choice when artwork fails to decode', async () => {
   const dialog = await screen.findByRole('dialog')
   const choice = screen.getByRole('button', { name: 'Goonk' })
   expect(screen.queryByAltText('')).toBeNull()
-  dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+  requestDialogCancel(dialog)
   await userEvent.click(choice)
   expect(onChange).not.toHaveBeenCalled()
   dialog.close()

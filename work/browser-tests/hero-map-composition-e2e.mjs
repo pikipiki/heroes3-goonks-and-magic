@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import {
   boxesOverlap,
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  untilAccepted,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+  eventually,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const mithrilIcon =
   'mod/wake-of-gods/Mods/mithril/content/sprites/mithril/small.png'
@@ -114,16 +114,16 @@ async function openHero(browser, language, viewport) {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
-    storageState: playerLanguage(language),
+    storageState: savedLanguage(language),
   })
   await page.route('**/mithril.png', (route) =>
     route.fulfill({ path: path.resolve(mithrilIcon) }),
   )
   const text = wording[language]
-  const bridge = await openPageBridge(page, {
-    markup: `<script>window.goonkAssetURLs=[{path:"Mods/${mithrilIcon.split('/Mods/').at(-1)}",url:"/mithril.png"}];addEventListener("inspect",()=>{const boxes=[".hero-face",".hero-card-head>div"].map(part=>{const {x,y,right,bottom}=document.querySelector(part).getBoundingClientRect();return{x,y,right,bottom};});reportPageCall("identity",boxes);});</script>`,
+  const bridge = await openEngineBridge(page, {
+    markup: `<script>window.goonkAssetURLs=[{path:"Mods/${mithrilIcon.split('/Mods/').at(-1)}",url:"/mithril.png"}];addEventListener("inspect",()=>{const boxes=[".hero-face",".hero-card-head>div"].map(part=>{const {x,y,right,bottom}=document.querySelector(part).getBoundingClientRect();return{x,y,right,bottom};});reportEngineCall("identity",boxes);});</script>`,
   })
-  await bridge.state(heroState(text))
+  await bridge.replace(heroState(text))
   const sheet = page.getByRole('dialog', {
     name: /^(Hero equipment|Équipement du héros)$/,
   })
@@ -185,7 +185,7 @@ async function checkComposition(scene, size) {
   assert(!boxesOverlap(primary, identity), boxes)
   assert(!boxesOverlap(primary, summary), boxes)
   await bridge.emit('inspect')
-  const [face, card] = bridge.reported('identity').at(-1)
+  const [face, card] = bridge.recorded('identity').at(-1)
   assert(!boxesOverlap(face, card), JSON.stringify({ size, face, card }))
   if (size.width > size.height) {
     const cross = await visibleBox(close, 'Close is shown')
@@ -223,7 +223,7 @@ async function checkRotation({ page, selector, navigation }, size) {
   const landscape = { width: long, height: short }
   for (const viewport of [portrait, landscape, portrait]) {
     await page.setViewportSize(viewport)
-    await untilAccepted(
+    await eventually(
       () => visibleBox(navigation, 'Hero navigation'),
       (box) =>
         box.x >= -1 &&
@@ -238,7 +238,7 @@ async function checkRotation({ page, selector, navigation }, size) {
 }
 
 async function checkCalendar({ page, bridge, text }, size) {
-  await bridge.state(mapState)
+  await bridge.replace(mapState)
   const calendar = page.getByRole('button', { name: text.recruits })
   const box = await visibleBox(calendar, 'Calendar is shown')
   assert(
@@ -252,7 +252,7 @@ async function checkCalendar({ page, bridge, text }, size) {
   await calendar.getByText(/^(Recrues|Recruits)$/).click({ trial: true })
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['fr', 'en'])
     for (const size of sizes) {
       const scene = await openHero(browser, language, size)

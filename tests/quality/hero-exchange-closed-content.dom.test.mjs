@@ -1,17 +1,25 @@
 import { expect, it, vi } from 'vitest'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState } from './hero-exchange-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
-it('releases closed inventories and preserves the campaign result until the map is ready', () => {
+it('releases closed inventories and preserves the campaign result until the map is ready', async () => {
   const state = heroExchangeState({ troopsOnly: true })
-  const { click, command, exchange, panel, select, slot } = mountExchange(
-    state,
-    'en',
-  )
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
+  const {
+    action,
+    inventory,
+    slot,
+    press,
+    pick,
+    selection,
+    command,
+    exchange,
+    panel,
+  } = playExchange(state, 'en')
+  await pick(0, 0)
   const originalSlot = slot(0, 0)
-  const originalInventory = select('.exchange-inventories')
-  expect(panel.querySelector('.exchange-actions-menu')).not.toBeNull()
+  const originalInventory = inventory(0)
+  await press('actions')
+  expect(action('details')).not.toBeNull()
 
   const heldMap = { mode: 'map', campaignPending: true }
   expect(exchange.hold(heldMap)).toBe(true)
@@ -22,8 +30,7 @@ it('releases closed inventories and preserves the campaign result until the map 
   exchange.update({ mode: 'map' })
   expect(panel.isConnected).toBe(false)
   expect(originalInventory.isConnected).toBe(false)
-  expect(select('.exchange-inventories')).toBeNull()
-  expect(select('.exchange-actions-menu')).toBeNull()
+  expect(panel.childElementCount).toBe(0)
   expect(command).not.toHaveBeenCalled()
 
   const next = structuredClone(state)
@@ -32,17 +39,20 @@ it('releases closed inventories and preserves the campaign result until the map 
   expect(panel.isConnected).toBe(true)
   expect(slot(0, 0)).not.toBe(originalSlot)
   expect(slot(0, 0).getAttribute('aria-label')).toContain('9')
-  expect(select('.exchange-summary h3')).toBeNull()
+  expect(selection()).toBeNull()
   expect(command).not.toHaveBeenCalled()
 })
 
-it('releases the mobile tray when the native exchange takes over', () => {
+it('releases the mobile tray when the native exchange takes over', async () => {
   const state = heroExchangeState({ troopsOnly: true })
-  const { click, command, exchange, panel, select } = mountExchange(state, 'en')
+  const { button, press, command, exchange, panel, select } = playExchange(
+    state,
+    'en',
+  )
   const inventory = select('.exchange-inventories')
   inventory.scrollTop = 34
 
-  click('[data-exchange-close]')
+  await press('close')
   expect(command).toHaveBeenCalledExactlyOnceWith(1)
   exchange.update(heroExchangeState({ troopsOnly: true, classicOnly: true }))
   expect(panel.isConnected).toBe(false)
@@ -56,7 +66,7 @@ it('releases the mobile tray when the native exchange takes over', () => {
   expect(panel.isConnected).toBe(true)
   expect(select('.exchange-inventories')).not.toBe(inventory)
   expect(select('.exchange-inventories').scrollTop).toBe(34)
-  expect(select('[data-exchange-close]').disabled).toBe(false)
+  expect(button('close').disabled).toBe(false)
 
   exchange.update({ mode: 'map' })
   exchange.showMobile()
@@ -64,14 +74,14 @@ it('releases the mobile tray when the native exchange takes over', () => {
   expect(command).toHaveBeenCalledTimes(1)
 })
 
-it('keeps answering while the shared dialog hosts the exchange panel', () => {
+it('keeps answering while the shared dialog hosts the exchange panel', async () => {
   const state = heroExchangeState()
-  const { click, exchange, panel, slot } = mountExchange(state, 'en')
+  const { slot, openTab, exchange, panel } = playExchange(state, 'en')
   const dialogPaper = document.createElement('section')
   document.body.append(dialogPaper)
   dialogPaper.append(panel)
 
-  click('[data-exchange-tab="troops"]')
+  await openTab('troops')
   expect(slot(0, 0).getAttribute('aria-label')).toContain('Piquiers')
   exchange.update(state)
   expect(panel.parentElement).toBe(dialogPaper)

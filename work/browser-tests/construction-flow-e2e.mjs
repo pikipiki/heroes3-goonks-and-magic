@@ -3,10 +3,10 @@ import { factions } from './construction-catalogue.mjs'
 import { openConstruction, projectOf } from './construction-menu-fixture.mjs'
 import {
   boxesOverlap,
-  inEachBrowser,
-  untilAccepted,
+  forEachBrowser,
+  eventually,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const sizes = [
   { width: 320, height: 568 },
@@ -29,7 +29,7 @@ async function checkRoute(
   assert.equal(await steps.count(), 26, 'All 26 real dependency steps retained')
   assert.equal(project.target26.steps.length, 26)
   const portrait = size.height > size.width
-  const settled = await untilAccepted(
+  const settled = await eventually(
     layout,
     ({ scrollers }) => !portrait || scrollers.join() === 'sheet-body',
     'Only one portrait content scroller',
@@ -100,13 +100,13 @@ async function checkListLayout({ page, layout }, { status }) {
     const wide = landscape && size.width >= 640
     await page.setViewportSize(size)
     if (landscape)
-      await untilAccepted(
+      await eventually(
         () => status.getAttribute('aria-orientation'),
         (value) => value === 'vertical',
         'Vertical tabs in landscape',
       )
     const columns = size.width < 360 ? 2 : wide ? 4 : 3
-    const settled = await untilAccepted(
+    const settled = await eventually(
       layout,
       (current) =>
         current.scrollers.length === 1 && current.columns === columns,
@@ -185,7 +185,7 @@ async function checkList(scene) {
   await steps.first().click()
   assert.notEqual(await goalStep.innerText(), goalName)
   await back.click()
-  await untilAccepted(
+  await eventually(
     () => goalStep.innerText(),
     (current) => current === goalName,
     'Back returns to the goal',
@@ -235,7 +235,7 @@ async function checkBuild({ bridge, sheet, steps, back, openProject }) {
   )
 }
 
-await inEachBrowser(async ({ name, browser }) => {
+await forEachBrowser(async ({ name, browser }) => {
   for (const language of ['en', 'fr']) {
     const scene = await openConstruction(browser, language)
     for (const size of sizes) await checkRoute(scene, size, language)

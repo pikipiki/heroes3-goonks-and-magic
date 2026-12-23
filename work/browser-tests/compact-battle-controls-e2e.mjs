@@ -7,12 +7,12 @@ import {
   readReference,
 } from './battle-controls-fixture.mjs'
 import {
-  activeElement,
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
+  focusedElement,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
   visibleBox,
-} from './page-bridge-fixture.mjs'
+} from './engine-bridge-fixture.mjs'
 
 const baseline = process.env.BATTLE_COMPARE_REF || '6514aa10'
 const sizes = [
@@ -24,10 +24,10 @@ const sizes = [
 ]
 const commandGuardMs = 650
 const magicGuardMs = 2050
-const markup = `<script>addEventListener("inspect",()=>{const box=part=>{const node=document.querySelector(part);if(!node)return null;const {x,y,width,height}=node.getBoundingClientRect();return{x,y,width,height};};reportPageCall("layout",[{scene:box(".mobile-play"),header:box(".mobile-top"),nav:box(".mobile-nav"),canvas:box("#battle-strategic-scene"),iconButton:document.querySelector("[data-ui=battle-auto]")?.classList.contains("MuiIconButton-root")}]);});</script>`
+const markup = `<script>addEventListener("inspect",()=>{const box=part=>{const node=document.querySelector(part);if(!node)return null;const {x,y,width,height}=node.getBoundingClientRect();return{x,y,width,height};};reportEngineCall("layout",[{scene:box(".mobile-play"),header:box(".mobile-top"),nav:box(".mobile-nav"),canvas:box("#battle-strategic-scene"),iconButton:document.querySelector("[data-ui=battle-auto]")?.classList.contains("MuiIconButton-root")}]);});</script>`
 
 async function openBattle(browser, { language, size, overrides }) {
-  const storageState = playerLanguage(language)
+  const storageState = savedLanguage(language)
   storageState.origins[0].localStorage.push({
     name: 'heroes-goonk.default-battle-view',
     value: 'classic',
@@ -38,8 +38,8 @@ async function openBattle(browser, { language, size, overrides }) {
     storageState,
   })
   await page.clock.install()
-  const bridge = await openPageBridge(page, { markup, overrides })
-  await bridge.state(battle)
+  const bridge = await openEngineBridge(page, { markup, overrides })
+  await bridge.replace(battle)
   await bridge.settle()
   const navigation = page.getByRole('navigation')
   const team = page.getByRole('group', {
@@ -55,10 +55,10 @@ async function openBattle(browser, { language, size, overrides }) {
     teamActions: team.getByRole('button', { name: more }),
     auto: team.getByRole('button', { name: /autocombat|auto.?combat/i }),
     defend: navigation.getByRole('button', { name: /(Défendre|Defend)$/ }),
-    send: (patch) => bridge.state({ ...battle, ...patch }),
+    send: (patch) => bridge.replace({ ...battle, ...patch }),
     layout: async () => {
       await bridge.emit('inspect')
-      return bridge.reported('layout').at(-1)[0]
+      return bridge.recorded('layout').at(-1)[0]
     },
   }
 }
@@ -190,7 +190,7 @@ async function checkActions(scene, size) {
   await page.keyboard.press('Escape')
   await menu.waitFor({ state: 'hidden' })
   assert.match(
-    await activeElement(navigation),
+    await focusedElement(navigation),
     /button "(Autres actions|More actions)"/,
   )
   const trigger = await moreActions.ariaSnapshot({ mode: 'ai' })
@@ -244,7 +244,7 @@ async function checkTeam(scene) {
 
 const { folder, overrides } = await readReference(baseline)
 try {
-  await inEachBrowser(async ({ name, browser }) => {
+  await forEachBrowser(async ({ name, browser }) => {
     for (const language of ['fr', 'en'])
       for (const size of sizes) {
         const old = await openBattle(browser, { language, size, overrides })

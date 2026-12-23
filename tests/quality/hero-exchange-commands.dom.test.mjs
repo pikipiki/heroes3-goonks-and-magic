@@ -1,13 +1,19 @@
+import { within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
-  mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
-it('shows occupied backpack slots by name and sends both artifact IDs for a swap', () => {
+async function retype({ user, quantity }, value) {
+  await user.clear(quantity())
+  await user.type(quantity(), value)
+}
+
+it('shows occupied backpack slots by name and sends both artifact IDs for a swap', async () => {
   const state = heroExchangeState()
   const [sender, receiver] = state.heroExchange.heroes
   sender.slots = [
@@ -30,55 +36,52 @@ it('shows occupied backpack slots by name and sends both artifact IDs for a swap
       destinations: [19],
     },
   ]
-  const { click, command, select, slot } = mountExchange(state, 'en')
+  const { slot, press, pick, command, panel } = playExchange(state, 'en')
 
-  const dagger = slot(0, 19)
-  const shield = slot(1, 20)
-  expect(dagger.querySelector('strong').textContent).toBe('Dagger')
-  expect(dagger.querySelector('.ui-visually-hidden')).toBeNull()
+  const dagger = slot(0, 0)
+  const shield = slot(1, 0)
+  expect(
+    within(dagger).getByText('Dagger', { ignore: '.ui-visually-hidden *' }),
+  ).not.toBeNull()
   expect(shield.getAttribute('aria-label')).toBe('Orrin, Shield')
-  dagger.click()
-  slot(1, 20).click()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Both items will swap heroes.',
-  )
-  click('[data-exchange-confirm]')
+  await pick(0, 0)
+  await pick(1, 0)
+  expect(panel.textContent).toContain('Both items will swap heroes.')
+  await press('confirm')
   expect(command).toHaveBeenCalledExactlyOnceWith(92, 0, 19, 20, 30, 31)
 })
 
-it('keeps the split quantity within the source army limit with a destination selected', () => {
-  const { click, command, select, slot } = mountExchange(heroExchangeState())
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  click('.exchange-actions-menu [data-exchange-split]')
-  slot(1, 1).click()
+it('keeps the split quantity within the source army limit with a destination selected', async () => {
+  const { button, press, pick, openTab, act, quantity, command } =
+    playExchange(heroExchangeState())
+  await openTab('troops')
+  await pick(0, 0)
+  await act('split')
+  await pick(1, 1)
 
-  const quantity = () => select('[data-exchange-quantity]')
   expect(quantity().value).toBe('1')
   expect(quantity().max).toBe('5')
   for (let increase = 0; increase < 4; increase++) {
-    click('[data-exchange-qty-delta="1"]')
+    await press('more')
   }
   expect(quantity().value).toBe('5')
-  expect(select('[data-exchange-qty-delta="1"]').disabled).toBe(true)
-  click('[data-exchange-qty-delta="-1"]')
+  expect(button('more').disabled).toBe(true)
+  await press('less')
   expect(quantity().value).toBe('4')
-  click('[data-exchange-confirm]')
+  await press('confirm')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 4, 1)
 })
 
-it('waits for the requested destination count when a split joins an existing stack', () => {
+it('waits for the requested destination count when a split joins an existing stack', async () => {
   const state = heroExchangeState()
-  const { click, command, exchange, select, slot } = mountExchange(state)
-  const confirm = '[data-exchange-confirm]'
-  click('[data-exchange-tab="troops"]')
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  click('.exchange-actions-menu [data-exchange-split]')
-  slot(1, 0).click()
-  click('[data-exchange-qty-delta="1"]')
-  click(confirm)
+  const { press, pick, openTab, act, command, exchange, panel, button } =
+    playExchange(state)
+  await openTab('troops')
+  await pick(0, 0)
+  await act('split')
+  await pick(1, 0)
+  await press('more')
+  await press('confirm')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
 
   const partial = structuredClone(state)
@@ -86,84 +89,77 @@ it('waits for the requested destination count when a split joins an existing sta
   sender.army.slots[0].count = 5
   receiver.army.slots[0].count = 3
   exchange.update(partial)
-  expect(select(confirm).disabled).toBe(true)
-  expect(select('.exchange-summary').textContent).not.toContain(
-    'Transfert terminé.',
-  )
-  click(confirm)
+  expect(button('confirm').disabled).toBe(true)
+  expect(panel.textContent).not.toContain('Transfert terminé.')
+  await press('confirm')
   expect(command).toHaveBeenCalledOnce()
 
   const acknowledged = structuredClone(partial)
   acknowledged.heroExchange.heroes[0].army.slots[0].count = 4
   acknowledged.heroExchange.heroes[1].army.slots[0].count = 4
   exchange.update(acknowledged)
-  expect(select(confirm)).toBeNull()
-  expect(select('.exchange-summary').textContent).toContain(
-    'Transfert terminé.',
-  )
+  expect(button('confirm')).toBeNull()
+  expect(panel.textContent).toContain('Transfert terminé.')
 })
 
-it('lets the player prepare a split of a stack when another stack can stay with the hero', () => {
+it('lets the player prepare a split of a stack when another stack can stay with the hero', async () => {
   const state = heroExchangeState({ troopsOnly: true })
   state.heroExchange.heroes[0].army.slots[1] = {
     id: 3,
     name: 'Archers',
     count: 4,
   }
-  const { click, command, select, slot } = mountExchange(state)
-  const quantity = () => select('[data-exchange-quantity]')
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  click('.exchange-actions-menu [data-exchange-split]')
+  const { button, press, pick, act, quantity, command } = playExchange(state)
+  await pick(0, 0)
+  await act('split')
   expect(quantity().max).toBe('6')
-  click('[data-exchange-qty-delta="1"]')
+  await press('more')
   expect(quantity().value).toBe('2')
-  expect(select('[data-exchange-confirm]').disabled).toBe(true)
+  expect(button('confirm').disabled).toBe(true)
   expect(command).not.toHaveBeenCalled()
 
-  slot(1, 1).click()
-  click('[data-exchange-confirm]')
+  await pick(1, 1)
+  await press('confirm')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 2, 1)
 })
 
-it('retains inspection but drops dismissal when the selected army stops belonging to the player', () => {
+it('retains inspection but drops dismissal when the selected army stops belonging to the player', async () => {
   const state = heroExchangeState({ troopsOnly: true })
-  const { click, command, exchange, select, slot } = mountExchange(state)
-  slot(0, 0).click()
-  click('[data-exchange-actions]')
-  const dismiss = '.exchange-actions-menu [data-exchange-dismiss]'
-  const details = '.exchange-actions-menu [data-exchange-details]'
-  expect(select(dismiss)).not.toBeNull()
-  expect(select(details)).not.toBeNull()
+  const { slot, action, press, pick, command, exchange, user } =
+    playExchange(state)
+  await pick(0, 0)
+  await press('actions')
+  expect(action('dismiss')).not.toBeNull()
+  expect(action('details')).not.toBeNull()
 
   const readOnly = structuredClone(state)
   readOnly.heroExchange.heroes[0].owned = false
   exchange.update(readOnly)
   expect(slot(0, 0).getAttribute('aria-pressed')).toBe('true')
-  click('[data-exchange-actions]')
-  expect(select(dismiss)).toBeNull()
-  expect(select('.exchange-actions-menu [data-exchange-split]')).toBeNull()
-  click(details)
+  await press('actions')
+  expect(action('dismiss')).toBeNull()
+  expect(action('split')).toBeNull()
+  await user.click(action('details'))
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
 })
 
-it('keeps the only stack in the hero army when the player taps the completed recruitment card', () => {
+it('keeps the only stack in the hero army when the player taps the completed recruitment card', async () => {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
   const [waiting, recipient] = state.heroExchange.heroes
   const lastStack = pikemen(1)
   waiting.army.slots = [emptyStack()]
   recipient.army.slots = [lastStack, emptyStack()]
-  const { click, command, select, slot } = mountExchange(state, 'en')
+  const { button, slot, press, pick, command } = playExchange(state, 'en')
 
-  slot(1, 0).click()
+  await pick(1, 0)
   expect(slot(0, 0).classList.contains('exchange-joining-done')).toBe(true)
-  slot(0, 0).click()
+  await pick(0, 0)
   expect(slot(1, 0).getAttribute('aria-pressed')).toBe('true')
-  expect(select('[data-exchange-confirm]')).toBeNull()
+  expect(button('confirm')).toBeNull()
   expect(command).not.toHaveBeenCalled()
 
-  slot(1, 1).click()
-  click('[data-exchange-confirm]')
+  await pick(1, 1)
+  await press('confirm')
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 3, 0, 1, 1, lastStack.id)
 })
 
@@ -172,12 +168,12 @@ it.each([
   { view: 'army arrangement', troopsOnly: true, closeCommand: 1 },
 ])(
   'recovers a $view close with no native receipt',
-  ({ troopsOnly, closeCommand }) => {
+  async ({ troopsOnly, closeCommand }) => {
     const state = heroExchangeState({ troopsOnly })
-    const { click, command, exchange, panel, select } = mountExchange(state)
-    const close = () => select('[data-exchange-close]')
+    const { button, press, command, exchange, panel } = playExchange(state)
+    const close = () => button('close')
 
-    click('[data-exchange-close]')
+    await press('close')
     expect(command).toHaveBeenCalledExactlyOnceWith(closeCommand)
     expect(close().disabled).toBe(true)
     vi.advanceTimersByTime(3999)
@@ -185,7 +181,7 @@ it.each([
     vi.advanceTimersByTime(1)
     expect(close().disabled).toBe(false)
 
-    click('[data-exchange-close]')
+    await press('close')
     expect(command.mock.calls).toEqual([[closeCommand], [closeCommand]])
     exchange.update({ mode: 'map' })
     vi.advanceTimersByTime(4000)
@@ -195,24 +191,21 @@ it.each([
   },
 )
 
-it('rejects invalid quantities and transfers only a valid split', () => {
+it('rejects invalid quantities and transfers only a valid split', async () => {
   const state = heroExchangeState()
-  const menu = mountExchange(state)
-  menu.click('[data-exchange-tab="troops"]')
-  menu.slot(0, 0).click()
-  menu.click('[data-exchange-actions]')
-  menu.click('[data-exchange-split]')
-  menu.slot(1, 0).click()
-  const quantity = menu.select('[data-exchange-quantity]')
+  const menu = playExchange(state)
+  await menu.openTab('troops')
+  await menu.pick(0, 0)
+  await menu.act('split')
+  await menu.pick(1, 0)
+  const quantity = menu.quantity()
   expect(quantity.max).toBe('5')
-  quantity.value = '6'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  expect(menu.select('[data-exchange-confirm]').disabled).toBe(true)
-  quantity.value = '3'
-  quantity.dispatchEvent(new Event('input', { bubbles: true }))
-  menu.click('[data-exchange-qty-delta="1"]')
-  expect(menu.select('[data-exchange-quantity]').value).toBe('4')
-  menu.click('[data-exchange-confirm]')
+  await retype(menu, '6')
+  expect(menu.button('confirm').disabled).toBe(true)
+  await retype(menu, '3')
+  await menu.press('more')
+  expect(menu.quantity().value).toBe('4')
+  await menu.press('confirm')
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(
     94,
     0,

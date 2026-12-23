@@ -3,6 +3,7 @@ import goonkPortraits from '../../web/goonk-hd-portraits-data.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import factionPortraits from '../../web/faction-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
+import { announceMapPreview } from './native-contract-signals.mjs'
 
 const defaultLanguage = localeSession.language
 
@@ -117,11 +118,10 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
   const firstPending = previewMod.scenarioPreview('maps/live.h3m')
   const secondPending = previewMod.scenarioPreview('maps/live.h3m')
   await Promise.resolve()
-  window.dispatchEvent(
-    new CustomEvent('goonk-map-preview', {
-      detail: { key: 'MAPS/LIVE.H3M', images: ['data:image/webp;base64,CCC'] },
-    }),
-  )
+  announceMapPreview({
+    key: 'MAPS/LIVE.H3M',
+    images: ['data:image/webp;base64,CCC'],
+  })
   expect(await firstPending).toEqual(['data:image/webp;base64,CCC'])
   expect(await secondPending).toEqual(['data:image/webp;base64,CCC'])
 
@@ -163,9 +163,7 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
   expect(img.src).toBe('data:image/webp;base64,BBB')
   expect(img.alt).toBe('Map terrain preview')
 
-  window.dispatchEvent(
-    new CustomEvent('goonk-map-preview', { detail: { key: 'MAPS/EMPTY.H3M' } }),
-  )
+  announceMapPreview({ key: 'MAPS/EMPTY.H3M' })
   expect(await previewMod.scenarioPreview('maps/empty.h3m')).toEqual([])
 })
 
@@ -182,11 +180,10 @@ it('handles empty, pre-cached and failed preview catalogue fetches cleanly', asy
     ),
   )
   const dupMod = await import('../../web/scenario-preview.mjs')
-  window.dispatchEvent(
-    new CustomEvent('goonk-map-preview', {
-      detail: { key: 'MAPS/PRE.H3M', images: ['data:image/webp;base64,PRE'] },
-    }),
-  )
+  announceMapPreview({
+    key: 'MAPS/PRE.H3M',
+    images: ['data:image/webp;base64,PRE'],
+  })
   resolveFetch({
     ok: true,
     json: async () => ({

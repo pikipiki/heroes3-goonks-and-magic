@@ -15,6 +15,12 @@ import {
   shortCode,
   storageKey,
 } from './hosted-turn-notifications-fixtures.mjs'
+import {
+  codeField,
+  enterCode,
+  joinControl,
+  savedGameButton,
+} from './hosted-player-fixtures.mjs'
 
 let mounted
 
@@ -53,10 +59,8 @@ it('allows retrying when the native join export is ready before the socket bridg
   mounted = mountHosted({ language: 'en', poolEndpoint: '' })
   const { container, controller, onJoining } = mounted
   controller.activate(buttonByText(container, 'Join with a code'))
-  const input = container.querySelector('[data-hosted-seat-code]')
-  input.value = shortCode
-  input.dispatchEvent(new Event('input'))
-  const join = container.querySelector('[data-hosted-play]')
+  await enterCode(container, shortCode)
+  const join = joinControl(container)
 
   controller.activate(join)
   await flushAsync(300)
@@ -64,7 +68,7 @@ it('allows retrying when the native join export is ready before the socket bridg
     'The game connection was interrupted. Try again.',
   )
   expect(join.disabled).toBe(false)
-  expect(input.value).toBe(shortCode)
+  expect(codeField(container).value).toBe(shortCode)
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()
 
@@ -73,7 +77,7 @@ it('allows retrying when the native join export is ready before the socket bridg
   await flushAsync()
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(onJoining).toHaveBeenCalledOnce()
-  expect(input.value).toBe('')
+  expect(codeField(container).value).toBe('')
 })
 
 it('keeps the saved list open when another tab removes the selected seat', async () => {
@@ -93,7 +97,7 @@ it('keeps the saved list open when another tab removes the selected seat', async
       true,
     )
     await flushAsync()
-    const staleSeat = container.querySelector(`[data-saved-id="${matchId}"]`)
+    const staleSeat = savedGameButton(container, matchId)
     expect(staleSeat.textContent).toContain('Erathia')
 
     localStorage.removeItem(storageKey)
@@ -174,7 +178,7 @@ it('retains a newly created game when the engine is still starting', async () =>
   const { container, controller, onJoining } = mounted
   controller.activate(buttonByText(container, 'Create new game'))
   await flushAsync()
-  controller.activate(container.querySelector('[data-create-match="submit"]'))
+  controller.activate(buttonByText(container, 'Create match and get code'))
   await flushAsync()
   const launch = buttonByText(container, 'Launch game')
   expect(launch.disabled).toBe(false)

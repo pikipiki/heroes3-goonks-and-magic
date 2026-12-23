@@ -1,6 +1,13 @@
+import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { lobby, mountOptions } from './wog-options-dom-fixture.mjs'
+
+const settingNamed = (settings, caption) =>
+  settings.find(
+    (field) =>
+      within(field).queryByText(caption, { selector: 'legend' }) !== null,
+  )
 
 it('matches classic gameplay lobby indices to their English and French labels', () => {
   const view = mountOptions()
@@ -27,14 +34,15 @@ it('matches classic gameplay lobby indices to their English and French labels', 
   ]) {
     localeSession.language = language
     view.options.update(lobby(choices))
+    const settings = within(view.menu).getAllByRole('group')
     for (const [offset, captions] of labels.entries()) {
-      const field = view.input(78 + offset, -1).closest('fieldset')
-      expect(field.querySelector('legend').textContent).toBe(captions[column])
-      expect(field.querySelector('input:checked').value).toBe('-1')
+      const field = settingNamed(settings, captions[column])
+      const selected = within(field).getByRole('radio', { checked: true })
+      expect(selected.value).toBe('-1')
+      expect(selected.dataset.wogOption).toBe(String(78 + offset))
     }
     const help = (index) =>
-      view.input(index, -1).closest('fieldset').querySelector('.lobby-help')
-        .textContent
+      settingNamed(settings, labels[index - 78][column]).textContent
     expect(help(89)).toContain(
       language === 'fr' ? 'Archers à l’arbalète' : 'Crossbowmen',
     )

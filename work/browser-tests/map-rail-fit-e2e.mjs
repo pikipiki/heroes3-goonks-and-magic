@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
 import {
-  boxesOverlap,
-  inEachBrowser,
-  openPageBridge,
-  playerLanguage,
-  visibleBox,
-} from './page-bridge-fixture.mjs'
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
 
 const viewports = [
   { width: 716, height: 223 },
@@ -35,59 +33,74 @@ const mapState = {
   })),
 }
 
+async function edges(locator) {
+  const box = await locator.boundingBox()
+  return {
+    left: box.x,
+    top: box.y,
+    right: box.x + box.width,
+    bottom: box.y + box.height,
+  }
+}
+
+function overlaps(first, second) {
+  const width =
+    Math.min(first.right, second.right) - Math.max(first.left, second.left)
+  const height =
+    Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top)
+  return width > 1 && height > 1
+}
+
 async function checkCalendar(page, size) {
-  const calendar = page.getByRole('button', { name: /Recrues dans 7 jours$/ })
-  const frame = await visibleBox(calendar, 'The calendar is visible')
+  const calendar = page.getByRole('button', { name: /^Jour 1 / })
+  const frame = await edges(calendar)
   for (const text of ['1J 1S 1M', 'Recrues', '7 j']) {
-    const line = await visibleBox(
-      calendar.getByText(text, { exact: true }),
-      `${text} is visible`,
-    )
+    const line = await edges(calendar.getByText(text, { exact: true }))
     assert(
-      line.y >= frame.y + 2 && line.bottom <= frame.bottom - 2,
-      `${size}: the calendar text stays inside its border`,
+      line.top >= frame.top + 2 && line.bottom <= frame.bottom - 2,
+      `${size}: the calendar text stays inside its border ${JSON.stringify({ text, line, frame })}`,
     )
   }
 }
 
-async function checkHeroBar(page, size) {
-  const navigation = page.getByRole('navigation', { name: 'Actions du jeu' })
-  const summary = navigation.getByRole('region', {
-    name: 'Déplacements et magie restants des héros',
+async function checkHero(navigation, size) {
+  const card = navigation.getByRole('button', {
+    name: /^Gardien de Bubu/,
+    pressed: true,
   })
-  const active = summary.getByRole('button', { pressed: true })
-  const part = (text) =>
-    visibleBox(active.getByText(text), `${size}: ${text} is visible`)
-  const name = await part(heroNames[0])
-  const points = await part(/^1\s000\s000 M$/u)
-  const magic = [await part('Magie 970/10'), await part('Sans grimoire')]
-  for (const line of magic) {
-    assert(!boxesOverlap(name, line), `${size}: hero name clears the mana`)
-    assert(!boxesOverlap(points, line), `${size}: movement clears the mana`)
+  const name = await edges(card.getByText(heroNames[0], { exact: true }))
+  const points = await edges(card.getByText(/^1\s000\s000 M$/))
+  for (const text of ['Magie 970/10', 'Sans grimoire']) {
+    const magic = await edges(card.getByText(text, { exact: true }))
+    assert(!overlaps(name, magic), `${size}: hero name clears ${text}`)
+    assert(!overlaps(points, magic), `${size}: movement clears ${text}`)
   }
-  const bar = await visibleBox(summary, 'The hero bar is visible')
-  const rail = await visibleBox(navigation, 'The command rail is visible')
+  const summary = await edges(
+    navigation.getByRole('region', { name: /^Déplacements et magie/ }),
+  )
+  const rail = await edges(navigation)
   assert(
-    rail.right - bar.right <= 6,
+    rail.right - summary.right <= 6,
     `${size}: the hero bar spans the command rail`,
   )
 }
 
-await inEachBrowser(async ({ browser }) => {
-  const context = await browser.newContext({
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({
     hasTouch: true,
-    storageState: playerLanguage('fr'),
+    storageState: savedLanguage('fr'),
   })
+  const bridge = await openEngineBridge(page)
+  const navigation = page.getByRole('navigation', { name: 'Actions du jeu' })
   for (const viewport of viewports) {
-    const page = await context.newPage()
     await page.setViewportSize(viewport)
-    const bridge = await openPageBridge(page)
-    await bridge.state(mapState)
+    await bridge.replace(mapState)
+    await navigation.getByRole('button', { name: /^Gardien de Bubu/ }).waitFor()
+    await bridge.settle()
     const size = `${viewport.width}x${viewport.height}`
     await checkCalendar(page, size)
-    await checkHeroBar(page, size)
-    assert.deepEqual(bridge.errors, [])
-    await page.close()
+    await checkHero(navigation, size)
   }
+  assert.deepEqual(bridge.errors, [])
+  console.log('PASS', name, 'map rail fits short landscapes')
 })
-console.log('PASS map rail fits short landscapes')

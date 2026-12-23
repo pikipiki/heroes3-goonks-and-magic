@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { posix } from 'node:path'
 import { expect, it } from 'vitest'
 import { supplementalScreenSuites } from '../../work/browser-tests/material-screen-cases.mjs'
 import { resolveControl } from './g2-coverage.mjs'
@@ -61,20 +62,60 @@ it('only names screens captured by the declared suite', () => {
     for (const screen of cases) expect(suites[pages], screen).toContain(screen)
 })
 
-function importedHelpers(script, found = new Set()) {
-  const source = read(`work/browser-tests/${script}`)
-  for (const [, helper] of source.matchAll(
-    /(?:from|import) '\.\/([\w./-]+)'/gu,
+function importedFiles(path, found = new Set()) {
+  if (found.has(path)) return found
+  found.add(path)
+  if (!path.endsWith('.mjs')) return found
+  for (const [, target] of read(path).matchAll(
+    /(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/gu,
   )) {
-    if (found.has(helper)) continue
-    found.add(helper)
-    importedHelpers(helper, found)
+    const helper = posix.join(posix.dirname(path), target)
+    if (!/(?:^|\/)node_modules\/|^(?:web|src)\//u.test(helper))
+      importedFiles(helper, found)
   }
   return found
 }
 
-it('ties each witness proof to every helper it imports', () => {
-  for (const { name, script, sources = [] } of registry.witnesses)
-    for (const helper of importedHelpers(`${script}.mjs`))
-      expect(sources, name).toContain(`work/browser-tests/${helper}`)
+it('ties each witness proof to every file it imports, in any folder', () => {
+  for (const { name, script, sources = [] } of registry.witnesses) {
+    const own = `work/browser-tests/${script}.mjs`
+    const helpers = [...importedFiles(own)].filter((path) => path !== own)
+    expect(sources, name).toEqual(expect.arrayContaining(helpers))
+  }
+  const { sources } = registry.witnesses.find(({ name }) => name === 'lists')
+  expect(sources).toContain('tests/quality/storybook-pixels.mjs')
+  expect(sources).toContain('tests/quality/visual/pixel-tolerance.mjs')
+})
+
+it('ties each Pages comparison to its comparator and its declared suite', () => {
+  const workflow = read('.github/workflows/pages.yml')
+  for (const [name, control] of Object.entries(registry.pages)) {
+    if (name === 'packaged-game') continue
+    const { step, suite, comparator } = control
+    const body = workflow
+      .split(`      - name: ${step}\n`)[1]
+      .split('\n      - ')[0]
+    const path = `tests/quality/${comparator}.mjs`
+    expect(body, name).toContain(path)
+    const matrix = comparator === 'compare-screen-matrix'
+    if (matrix && suite !== 'gameplay')
+      expect(body, name).toMatch(
+        new RegExp(`${path} .* ${suite}(?:\\s|$)`, 'u'),
+      )
+    if (!matrix) expect(read(path)).toContain(`visualExitCode('${suite}'`)
+    const files = importedFiles(path)
+    if (matrix)
+      importedFiles('work/browser-tests/material-screen-matrix-e2e.mjs', files)
+    expect(registry.comparators[comparator]).toEqual([...files].sort())
+  }
+})
+
+it('only keeps complete reviews of declared visual changes', () => {
+  const suites = Object.values(registry.pages).map(({ suite }) => suite)
+  for (const { suite, revision, images, decision } of registry.reviews) {
+    expect(suites).toContain(suite)
+    expect(revision).toMatch(/^[a-f0-9]{40}$/u)
+    expect(images.length).toBeGreaterThan(0)
+    expect(['accepted', 'rejected']).toContain(decision)
+  }
 })

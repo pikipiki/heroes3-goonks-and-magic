@@ -1,3 +1,4 @@
+import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { createTownServices } from '../../web/town-services.mjs'
@@ -30,7 +31,7 @@ it.each([
   ],
 ])(
   'shows stock and supports buying an extra machine in %s',
-  (language, buy, stock, depleted, unaffordable) => {
+  async (language, buy, stock, depleted, unaffordable) => {
     localeSession.language = language
     const root = document.createElement('main')
     const play = document.createElement('div')
@@ -55,24 +56,27 @@ it.each([
         },
       })
     }
-    const query = (selector) => root.querySelector(selector)
+    const purchase = () =>
+      within(root).getByRole('button', {
+        name: (label) => label.startsWith(buy),
+      })
+    const status = () => within(root).getByRole('status').textContent
     update()
     expect(root.textContent).toContain(`${stock} · 2`)
-    expect(query('[data-service-buy]').textContent).toBe(buy)
-    query('[data-service-buy]').click()
+    expect(purchase().textContent).toBe(buy)
+    await userEvent.click(purchase())
     expect(command).toHaveBeenLastCalledWith(1)
 
     update({ stock: 0, canBuy: false })
-    expect(query('[role="status"]').textContent).toBe(depleted)
+    expect(status()).toBe(depleted)
     update({ canBuy: false })
-    expect(query('[role="status"]').textContent).toBe(unaffordable)
+    expect(status()).toBe(unaffordable)
 
     const upgrade = { level: 2, qualified: true, remaining: 1 }
     update({}, upgrade)
-    expect(query('[data-service-fleet-buy]').textContent).toContain(buy)
-    query('[data-service-fleet-buy]').click()
+    await userEvent.click(purchase())
     expect(command).toHaveBeenLastCalledWith(118)
     update({ canBuy: false }, upgrade)
-    expect(query('[data-service-fleet-buy]').disabled).toBe(true)
+    expect(purchase().disabled).toBe(true)
   },
 )

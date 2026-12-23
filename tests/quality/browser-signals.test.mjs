@@ -1,0 +1,130 @@
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+
+const checkout = vi.hoisted(() => ({ repository: '', git: undefined }))
+vi.mock('./git-quality.mjs', () => ({
+  get repository() {
+    return checkout.repository
+  },
+  git: (args) => checkout.git(args),
+}))
+
+const { countSignals, reportBrowserSignals, signalBaseline, signalProblems } =
+  await import('./browser-signals.mjs')
+
+const dispatching = 'tests/quality/dispatching.mjs'
+const quiet = 'tests/quality/quiet.mjs'
+const base = 'a'.repeat(40)
+const writeReference = (counts) =>
+  writeFileSync(checkout.repository + signalBaseline, JSON.stringify(counts))
+const readReference = () =>
+  JSON.parse(readFileSync(checkout.repository + signalBaseline, 'utf8'))
+
+beforeEach(() => {
+  checkout.repository = mkdtempSync(join(tmpdir(), 'browser-signals-')) + '/'
+  mkdirSync(checkout.repository + 'tests/quality', { recursive: true })
+  writeFileSync(checkout.repository + dispatching, 'icon.dispatchEvent(load)\n')
+  writeFileSync(checkout.repository + quiet, 'export const quiet = 1\n')
+  checkout.git = vi.fn(([action]) =>
+    action === 'ls-files'
+      ? `${dispatching}\0${quiet}\0${signalBaseline}\0`
+      : '',
+  )
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  rmSync(checkout.repository, { recursive: true, force: true })
+})
+
+const signals = "'./browser-signal-fixtures.mjs'"
+
+it.each([
+  ["button.dispatchEvent(new Event('change'))", 1],
+  ["button['dispatch' + 'Event'](change)", 1],
+  ["import { fireEvent as send } from 'storybook/test'", 1],
+  [`import { failImage as fail } from ${signals}; fail(icon); fail(art)`, 2],
+  [`import * as signals from ${signals}; signals.failImage(icon)`, 1],
+  [`export { failImage } from ${signals}`, 1],
+  [`export * from ${signals}`, 1],
+  [`const { failImage } = await import(${signals})`, 1],
+  ['/* eslint-disable */ button.dispatchEvent(change)', 1],
+  ["import { screen } from 'storybook/test'; screen.debug()", 0],
+  ["export { screen } from 'storybook/test'", 0],
+  ["export * from 'storybook/test'", 0],
+  ["const { screen } = await import('storybook/test')", 0],
+])('counts the browser signals in %s', (source, count) => {
+  expect(countSignals(source, 'tests/quality/sample.mjs')).toBe(count)
+})
+
+it('leaves direct events in DOM tests to the lint rule', () => {
+  const source = `import { failImage } from ${signals}; failImage(icon); icon.dispatchEvent(load)`
+  expect(countSignals(source, 'tests/quality/sample.dom.test.mjs')).toBe(1)
+})
+
+it('refuses a source it cannot read', () => {
+  expect(() => countSignals('const =', 'tests/quality/sample.mjs')).toThrow(
+    'tests/quality/sample.mjs',
+  )
+})
+
+it('blocks additions, unrecorded reductions and a raised reference', () => {
+  expect(signalProblems({ first: 2 }, { first: 2 }, { first: 3 })).toEqual([])
+  expect(signalProblems({ first: 1 }, {})).toEqual([
+    'first: 1 browser signals, 0 allowed',
+  ])
+  expect(signalProblems({}, { first: 1 })).toEqual([
+    'first: lower the reference from 1 to 0',
+  ])
+  expect(signalProblems({ first: 2 }, { first: 2 }, { first: 1 })).toEqual([
+    'first: the reference may only decrease',
+  ])
+  expect(signalProblems({ first: 1 }, { first: 1 }, {})).toEqual([
+    'first: the reference may only decrease',
+  ])
+})
+
+it('reports a new signal and accepts the recorded count', () => {
+  writeReference({})
+  expect(reportBrowserSignals([], undefined)).toBe(1)
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
+    `${dispatching}: 1 browser signals, 0 allowed`,
+  )
+  writeReference({ [dispatching]: 1 })
+  expect(reportBrowserSignals([], '0'.repeat(40))).toBe(0)
+  expect(reportBrowserSignals([], base)).toBe(0)
+})
+
+it('compares the reference with the previous revision', () => {
+  writeReference({ [dispatching]: 1 })
+  const listFiles = checkout.git
+  checkout.git = ([action, target]) => {
+    if (action === 'show') return '{}'
+    return action === 'ls-tree' && target === '--name-only'
+      ? signalBaseline
+      : listFiles([action])
+  }
+  expect(reportBrowserSignals([], base)).toBe(1)
+  expect(console.error).toHaveBeenCalledExactlyOnceWith(
+    `${dispatching}: the reference may only decrease`,
+  )
+})
+
+it('lowers the reference on request but never raises it', () => {
+  writeReference({ [dispatching]: 3, [quiet]: 2 })
+  expect(reportBrowserSignals([], undefined)).toBe(1)
+  expect(reportBrowserSignals(['--prune-suppressions'], undefined)).toBe(0)
+  expect(readReference()).toEqual({ [dispatching]: 1 })
+  writeReference({})
+  expect(reportBrowserSignals(['--prune-suppressions'], undefined)).toBe(1)
+  expect(readReference()).toEqual({})
+})
