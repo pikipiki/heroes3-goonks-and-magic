@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { selectHeroTab } from './native-ui-actions.mjs'
+import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { closePanel } from './native-journey.mjs'
+import {
+  openTroopDetails,
+  releaseTroop,
+  selectTroop,
+} from './native-hero-sheet.mjs'
 
 const statNames = [
   'attack',
@@ -26,18 +32,45 @@ function assertRankStats(ranks) {
   )
 }
 
-async function openRankPreview(page, troop) {
-  await page
-    .locator(`[data-army-slot="${troop.slot}"] .hero-army-slot-name`)
-    .tap()
-  const details = page.locator('[data-hero-army-details]')
-  if (!(await details.isVisible())) {
-    await page.locator('.hero-army-dock-tools .ui-overflow-trigger').tap()
+const phrases = {
+  en: {
+    description: 'Description',
+    experience: 'Troop experience',
+    detail: 'Troop experience',
+    animated: 'Animated',
+    attack: 'ATK',
+  },
+  fr: {
+    description: 'Description',
+    experience: 'Expérience des troupes',
+    detail: 'Expérience de la troupe',
+    animated: 'Animation de',
+    attack: 'ATQ',
+  },
+}
+
+const rankSheet = ({ page }, language, { name }) => {
+  const words = phrases[language]
+  const tab = (label) => page.getByRole('tab', { name: label, exact: true })
+  return {
+    tabs: page.getByRole('tablist'),
+    portrait: page.getByLabel(`${words.animated} ${name}`, { exact: true }),
+    description: tab(words.description),
+    experience: tab(words.experience),
+    preview: page.getByRole('region', { name: words.detail }),
+    chart: page
+      .getByRole('img', { includeHidden: true })
+      .filter({ hasText: words.attack }),
   }
-  await details.tap()
-  await page.waitForFunction(() => goonkMobileState.mode === 'creature')
-  const unit = await page.evaluate(() => goonkMobileState.creatureUnit)
-  assert.equal(unit.id, troop.id)
+}
+
+async function openRankPreview(journey, language, troop) {
+  await selectTroop(journey, troop)
+  const { creatureUnit: unit } = await openTroopDetails(
+    journey,
+    language,
+    troop,
+  )
   assert.equal(unit.experienceEnabled, true)
   assert.deepEqual(
     unit.experienceRanks.map((entry) => entry.rank),
@@ -48,51 +81,69 @@ async function openRankPreview(page, troop) {
     assert(Array.isArray(entry.bonuses))
   }
   assertRankStats(unit.experienceRanks)
-  await verifyStablePreview(page)
   return unit
 }
 
-async function verifyStablePreview(page) {
-  const tabs = page.locator('.creature-inspection__tabs')
+async function verifyStablePreview({
+  tabs,
+  portrait,
+  description,
+  experience,
+}) {
   await tabs.waitFor()
-  const canvas = page.locator('.creature-stage canvas')
-  const geometry = () => Promise.all([tabs.boundingBox(), canvas.boundingBox()])
+  const geometry = () =>
+    Promise.all([tabs.boundingBox(), portrait.boundingBox()])
   const originalGeometry = await geometry()
-  await page.locator('[data-creature-tab="statistics"]').tap()
+  await experience.tap()
   assert.deepEqual(await geometry(), originalGeometry)
-  await page.locator('[data-creature-tab="description"]').tap()
+  await description.tap()
   assert.deepEqual(await geometry(), originalGeometry)
-  await page.locator('[data-creature-tab="statistics"]').tap()
+  await experience.tap()
 }
 
-async function captureRankViews(page, prefix, output) {
-  const preview = page.locator('[data-creature-experience] .creature-rank')
+async function captureRankViews({ page }, { preview, chart }, prefix, output) {
   await preview.scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(output, `${prefix}-detail.png`) })
-  const radar = page.locator('#creature-tab-panel .creature-rank__radar')
-  await radar.locator('svg').first().waitFor()
-  await radar.scrollIntoViewIfNeeded()
+  await chart.waitFor()
+  await chart.scrollIntoViewIfNeeded()
   await page.screenshot({ path: join(output, `${prefix}-radar.png`) })
 }
 
-export async function verifyRankProgression({ page, troop, output, viewport }) {
-  const unit = await openRankPreview(page, troop)
+async function assertChartBelowPortrait({ portrait, chart }) {
+  await expect
+    .poll(async () => {
+      const picture = await portrait.boundingBox()
+      const radar = await chart.boundingBox()
+      const centre = ({ x: left, width }) => left + width / 2
+      return (
+        radar.y >= picture.y + picture.height &&
+        Math.abs(centre(radar) - centre(picture)) <= 1
+      )
+    })
+    .toBe(true)
+}
+
+export async function verifyRankProgression({
+  journey,
+  language,
+  troop,
+  output,
+  viewport,
+}) {
+  const { page } = journey
+  const unit = await openRankPreview(journey, language, troop)
+  const sheet = rankSheet(journey, language, troop)
   const name = `rank-${troop.key.replace(/\W+/g, '-')}`
-  await captureRankViews(page, `${name}-landscape`, output)
+  await verifyStablePreview(sheet)
+  await captureRankViews(journey, sheet, `${name}-landscape`, output)
   await page.setViewportSize({ width: 820, height: 1180 })
-  await page.waitForFunction(() => {
-    const viewport = document.querySelector('#mobile-viewport')
-    return viewport && viewport.clientHeight > viewport.clientWidth
-  })
-  await verifyStablePreview(page)
-  const portrait = await page.locator('.creature-stage canvas').boundingBox()
-  const chart = await page.locator('.creature-inspection__chart').boundingBox()
-  assert(portrait && chart && chart.x === portrait.x)
-  assert(chart.y >= portrait.y + portrait.height)
-  await captureRankViews(page, `${name}-ipad-portrait`, output)
-  await page.locator('[data-presentation-close]:visible').tap()
-  await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+  await assertChartBelowPortrait(sheet)
+  await verifyStablePreview(sheet)
+  await assertChartBelowPortrait(sheet)
+  await captureRankViews(journey, sheet, `${name}-ipad-portrait`, output)
+  await closePanel(journey, 'hero')
   await page.setViewportSize(viewport)
+  await releaseTroop(journey, troop)
   return unit.experienceRanks
 }
 
@@ -111,29 +162,20 @@ function assertLevelSixGains(ranks) {
   }
 }
 
-export async function verifyFixtureRanks({ page, troops, output, viewport }) {
+export async function verifyFixtureRanks({ troops, ...context }) {
   const archer = troops.find((unit) => unit.key === 'core:archer')
   assert(archer, 'The fixture starts with an Archer that has rank abilities')
-  const archerRanks = await verifyRankProgression({
-    page,
-    troop: archer,
-    output,
-    viewport,
-  })
+  const archerRanks = await verifyRankProgression({ ...context, troop: archer })
   assert(archerRanks.some((rank) => rank.bonuses.length > 0))
-  await selectHeroTab(page, 'worn')
-  await selectHeroTab(page, 'army')
   const exalted = troops.find((unit) => unit.key === 'goonk:bobopeExalted')
   assert(exalted, 'The fixture starts with a level 6 Goonk troop')
   const exaltedRanks = await verifyRankProgression({
-    page,
+    ...context,
     troop: exalted,
-    output,
-    viewport,
   })
   assertLevelSixGains(exaltedRanks)
   await writeFile(
-    join(output, 'rank-stats.json'),
+    join(context.output, 'rank-stats.json'),
     JSON.stringify({ archer: archerRanks, exalted: exaltedRanks }, null, 2),
   )
   return archerRanks

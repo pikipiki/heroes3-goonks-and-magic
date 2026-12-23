@@ -293,3 +293,13 @@ Le second lot, `quality/agent-dom-b-20261222`, repart de ces auxiliaires. Ses 7 
 Réveil de la page et sauvegarde sur `quality/agent-timers2-20261223` : deux minuteries de moins, 35 appels hérités restants dans `web/`. Celles qui restent et leurs raisons sont dans la [fiche des minuteries](TIMERS-2026-12-22.md), avec deux défauts trouvés et non corrigés. Suite d’interface complète verte, vrai jeu contrôlé dans Chromium et WebKit.
 
 La qualification 51214961826 du lot réuni (`52a409d7`) a refusé trois modules sans mesure complète. `online-login.mjs` est couvert depuis la fusion des tests d’interface B. `stable-capture.mjs` a maintenant ses tests. `lint.mjs` retrouve son contenu mesuré ; le contrôle des signaux passe dans `check-browser-signals.mjs`, lancé par la même commande `lint`.
+
+Huit parcours natifs pilotés par l’état publié du moteur, détail dans la [fiche du lot C](DETTE-parcours-c-2026-12-22.md).
+
+La mesure des performances en combat et la navigation des villes suivent aussi l’état du moteur ; contre-épreuves dans la fiche du lot C.
+
+Le parcours Adibou accepte un tour supplémentaire dû au moral ; la guilde des voleurs et la préparation de partie suivent l’état du moteur.
+
+La mini-carte et la machine de guerre en ville suivent aussi l’état du moteur.
+
+Trois passages verts par parcours réécrit du lot C sur Chromium et WebKit, sauf la mesure des performances, à confirmer sur GitHub Actions.

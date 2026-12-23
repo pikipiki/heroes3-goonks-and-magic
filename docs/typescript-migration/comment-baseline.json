@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "34af26847cee5bf8f39e694404d3d9177010fc99",
+  "sourceCommit": "e54e617718a41708ef45f53f3dd61bc5eb8b7123",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 2235,
-    "comments": 1439,
-    "commentLines": 1654,
-    "fullCommentOnlyLines": 1631,
+    "files": 2268,
+    "comments": 1437,
+    "commentLines": 1652,
+    "fullCommentOnlyLines": 1629,
     "mixedLines": 23,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1631
+    "narrativeCandidateLines": 1629
   },
   "areas": {
     "docs": {
@@ -41,7 +41,7 @@
       "narrativeCandidateLines": 33
     },
     "tests": {
-      "files": 829,
+      "files": 851,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -53,10 +53,10 @@
       "narrativeCandidateLines": 398
     },
     "work/browser-tests": {
-      "files": 868,
-      "comments": 468,
-      "fullCommentOnlyLines": 498,
-      "narrativeCandidateLines": 498
+      "files": 879,
+      "comments": 466,
+      "fullCommentOnlyLines": 496,
+      "narrativeCandidateLines": 496
     }
   },
   "files": {
@@ -2329,10 +2329,6 @@
     },
     "work/browser-tests/goonk-progression-native-e2e.mjs": {
       "c78f0a577ef2389ff480b47e4515e03359f07290b41cfebd387fa036f0e17ad5": 1
-    },
-    "work/browser-tests/hero-army-details-native-e2e.mjs": {
-      "9d5a42981143bc3b1f6678b13707c6a2e60b2d1d738289f11b7f00c5940ef2b9": 1,
-      "4c841616f5b6e3c3c98a3cb2c5bdf0eb27c973a6eff0fe11ef47b48355114a47": 1
     },
     "work/browser-tests/hero-map-composition-e2e.mjs": {
       "f8a03c782909177524fed89b5ebcadc9a10f43ec786e75f8a005f0da5f0857fe": 1

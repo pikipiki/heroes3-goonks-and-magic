@@ -1,146 +1,218 @@
-import {chromium,webkit} from 'playwright-core';
-import fs from 'node:fs';
-import path from 'node:path';
-import {execFileSync} from 'node:child_process';
-import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
-const out=process.env.ADIBOU_OUTPUT||'/tmp/goonk-adibou-review';fs.mkdirSync(out,{recursive:true});
-const baseline=process.env.ADIBOU_BASELINE==='1',report={baseline,captures:[],errors:[]};
-const map=execFileSync('python3',['-c',`import io,json,sys,zipfile
-out=io.BytesIO()
-with zipfile.ZipFile('maps/000-Goonk.vmap') as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as dst:
- for name in src.namelist():
-  data=src.read(name)
-  if name=='header.json':
-   header=json.loads(data);header['name']='000 - Adibou animation test';data=json.dumps(header).encode()
-  if name=='objects.json':
-   objects=json.loads(data)
-   town=next(o for o in objects if o.get('instanceName')=='goonkTown')
-   town['options']['buildings']={'allOf':['goonk:'+k for k in ['villageHall','fort','tavern','dwellingLvl6','dwellingLvl8','dwellingUpLvl8']]}
-   town['options']['army']=[{'type':'goonk:planeswalker','amount':2},{'type':'goonk:elementalist','amount':2}]
-   hero=next(o for o in objects if o.get('instanceName')=='goonkHero')
-   hero['options']['army']=[{'type':'goonk:planeswalker','amount':1},{'type':'goonk:elementalist','amount':1}]
-   hero['options']['secondarySkills']={}
-   hero['options']['primarySkills']={'attack':0,'defence':0,'spellpower':0,'knowledge':1}
-   guard=next(o for o in objects if o.get('instanceName')=='trainingGuard')
-   guard.update({'subtype':'core:pikeman','x':10,'y':11})
-   guard['options']['amount']=210
-   data=json.dumps(objects).encode()
-  dst.writestr(name,data)
-sys.stdout.buffer.write(out.getvalue())`]);
-const engine=process.env.ADIBOU_BROWSER==='webkit'?webkit:chromium;
-const language=process.env.ADIBOU_LANGUAGE||'en';
-const adibouNames=['Adibou',language==='fr'?'Adibou royal':'Royal Adibou'];
-const browser=await engine.launch({headless:true,...(engine===chromium?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}:{})});
-let page;
-try{
- page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});await silenceTestAudio(page);
- await page.addInitScript(selectedLanguage=>localStorage.setItem('heroes-goonk.language',selectedLanguage),language);
- page.on('pageerror',error=>report.errors.push(error.message));
- const wait=(fn,timeout=180000)=>page.waitForFunction(fn,null,{timeout});
- const cmd=(...args)=>page.evaluate(args=>Module._vcmiMobileCommand(...args),[...args,...Array(6-args.length).fill(0)]);
- const stowStartingArtifacts=async()=>{
-  if(!(await page.evaluate(()=>goonkMobileState.equipment.some(item=>item.slot<14))))return;
-  await page.locator('[data-ui=heroes]').tap();
-  await wait(()=>goonkMobileState.mode==='hero'&&goonkMobileState.heroWindow?.slots.length===19);
-  const worn=await page.evaluate(()=>goonkMobileState.heroWindow.slots.filter(item=>item.slot<14&&item.name).map(item=>item.slot));
-  for(const slot of worn){
-   await cmd(62,slot);await wait(()=>Boolean(goonkMobileState.heroWindow?.picked));
-   const target=await page.evaluate(()=>goonkMobileState.heroWindow.backpack.find(item=>!item.name&&item.allowed).slot);
-   await cmd(62,target);await wait(()=>!goonkMobileState.heroWindow?.picked);
+import assert from 'node:assert/strict'
+import filesystem from 'node:fs'
+import path from 'node:path'
+import { adibouMap, adibouMapName } from './adibou-native-fixture.mjs'
+import {
+  chooseAction,
+  countDistinctFrames,
+  openNativeJourney,
+  openTown,
+  startScenario,
+  tapBesideHero,
+} from './native-journey.mjs'
+import { stowWornArtifacts } from './native-hero-sheet.mjs'
+
+const output = process.env.ADIBOU_OUTPUT || '/tmp/goonk-adibou-review'
+const browserName =
+  process.env.ADIBOU_BROWSER === 'webkit' ? 'webkit' : 'chromium'
+const language = process.env.ADIBOU_LANGUAGE === 'fr' ? 'fr' : 'en'
+const portrait = { width: 390, height: 844 }
+const landscape = { width: 844, height: 390 }
+const words = {
+  en: {
+    forms: ['Adibou', 'Royal Adibou'],
+    towns: 'Towns',
+    armies: 'Armies',
+    armySheet: 'Organize armies',
+    slot: (position, name) =>
+      `Garrison, slot ${position} : ${name}, 2 creatures`,
+    more: 'More',
+    details: 'Details',
+    close: 'Close',
+    back: 'Back',
+    animated: 'Animated',
+    hall: 'Recruitment hall',
+    form: (name, rank) => `${name}, form ${rank}, unlocked`,
+    selection: 'Selected creature recruitment',
+    targets: 'Targets',
+    attack: /^Attack · 1/,
+  },
+  fr: {
+    forms: ['Adibou', 'Adibou royal'],
+    towns: 'Villes',
+    armies: 'Armées',
+    armySheet: 'Organiser les armées',
+    slot: (position, name) =>
+      `Garnison, emplacement ${position} : ${name}, 2 créatures`,
+    more: 'Plus',
+    details: 'Fiche',
+    close: 'Fermer',
+    back: 'Retour',
+    animated: 'Animation de',
+    hall: 'Recrutement',
+    form: (name, rank) => `${name}, forme ${rank}, débloquée`,
+    selection: 'Recrutement de la créature sélectionnée',
+    targets: 'Cibles',
+    attack: /^Attaquer · 1/,
+  },
+}[language]
+const report = { captures: [], errors: [] }
+
+async function capture({ page }, name) {
+  const file = `after-${name}.png`
+  await page.screenshot({ path: path.join(output, file) })
+  report.captures.push(file)
+}
+
+async function inspectForm(journey, position) {
+  const { page, engine } = journey
+  const name = words.forms[position]
+  await chooseAction(journey, words.armies)
+  const armies = page.getByRole('dialog', { name: words.armySheet })
+  await armies
+    .getByRole('button', { name: words.slot(position + 1, name) })
+    .tap()
+  await armies.getByRole('button', { name: words.more, exact: true }).tap()
+  await page.getByRole('button', { name: words.details }).tap()
+  const { creatureUnit } = await engine.untilMode('creature')
+  assert.equal(creatureUnit.name, name)
+  const preview = page.getByLabel(`${words.animated} ${name}`, { exact: true })
+  for (const viewport of [portrait, landscape]) {
+    await page.setViewportSize(viewport)
+    await preview.waitFor()
+    assert.equal(
+      await page.getByRole('region', { name: words.selection }).count(),
+      0,
+      'A stationed creature offers no recruitment',
+    )
+    const frames = await countDistinctFrames(preview, 4)
+    assert(frames >= 4, `${name} animates in ${viewport.width} px: ${frames}`)
+    await capture(journey, `${position}-${viewport.width}`)
   }
-  await cmd(63);await wait(()=>goonkMobileState.mode==='map');
-  assert.deepEqual(await page.evaluate(()=>goonkMobileState.equipment.filter(item=>item.slot<14)),[],'The random starting artifact is stowed so it adds no luck');
- };
- await page.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8794')+'/?mobile=1');
- await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done');
- assert.equal(await page.locator('html').getAttribute('lang'),language);
- console.log('Native engine ready');
- await page.evaluate(bytes=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/003-Goonks-WoG.vmap',new Uint8Array(bytes)),[...map]);
- await cmd(20,1);
- await wait(
-  ()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady&&!goonkMobileState.mapsLoading,
- );
- const fixtureName='000 - Adibou animation test';
- const index=await page.evaluate(name=>goonkMobileState.maps.find(map=>map.name===name&&map.path==='MAPS/003-Goonks-WoG')?.index,fixtureName);
- assert(Number.isInteger(index),'The native catalogue contains the Adibou fixture');
- await cmd(24,index);
- await page.waitForFunction(
-  name=>goonkMobileState.lobbyReady&&goonkMobileState.selectedMap===name,
-  fixtureName,
-  {timeout:90000},
- );
- await page.locator('.lobby-footer [data-ui=begin]').tap();
- await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.heroName);
- await stowStartingArtifacts();
- await cmd(5,0);await wait(()=>goonkMobileState.mode==='town');
- const army=await page.evaluate(baseline=>goonkMobileState.armies.find(a=>a.slots.some(s=>s?.key===(baseline?'goonk:planeswalker':'goonk:adibou'))),baseline);
- assert(army,'Goonk garrison contains both eighth-tier forms');
- for(const [slot,name]of adibouNames.entries()){
-  await cmd(41,army.id,slot);await wait(()=>goonkMobileState.mode==='creature');
-  if(!baseline)assert.equal(await page.evaluate(()=>goonkMobileState.creatureUnit.name),name);
-  if(!baseline)assert.equal(await page.locator('.recruit-choices').count(),0);
-  for(const [width,height]of[[390,844],[844,390]]){
-   await page.setViewportSize({width,height});await page.waitForTimeout(600);
-   const file=`${baseline?'before':'after'}-${slot}-${width}.png`;await page.screenshot({path:path.join(out,file)});report.captures.push(file);
+  await page.setViewportSize(portrait)
+  await page.getByRole('button', { name: words.close }).tap()
+  await engine.untilMode('town')
+  await armies.getByRole('button', { name: words.close }).tap()
+  await armies.waitFor({ state: 'detached' })
+}
+
+async function selectHallForms(journey) {
+  const { page, engine } = journey
+  await chooseAction(journey, words.hall)
+  const { fortFamilies } = await engine.until(
+    (state) => state.mode === 'fort' && state.fortFamilies?.length === 8,
+    'The hall lists its eight families',
+  )
+  const { variants } = fortFamilies[7]
+  assert.deepEqual(
+    variants.map((unit) => unit.name),
+    words.forms,
+  )
+  const selection = page.getByRole('region', { name: words.selection })
+  for (const [index, unit] of variants.entries()) {
+    await page
+      .getByRole('button', {
+        name: words.form(unit.name, ['I', 'II'][index]),
+        exact: true,
+      })
+      .tap()
+    await engine.until(
+      ({ fortSelectedId }) => fortSelectedId === unit.id,
+      `The hall selects ${unit.name}`,
+    )
+    await selection
+      .getByRole('heading', { name: unit.name, exact: true })
+      .waitFor()
   }
-  const hashes=await page.evaluate(async()=>{
-   const canvases=[...document.querySelectorAll('.creature-stage canvas')];
-   const hashes=new Set();
-   for(let i=0;i<20;i++){
-    await new Promise(resolve=>setTimeout(resolve,100));
-    let hash=2166136261;
-    for(const canvas of canvases){const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;for(let j=0;j<pixels.length;j+=4)hash=Math.imul(hash^pixels[j]^pixels[j+1]<<8^pixels[j+2]<<16^pixels[j+3]<<24,16777619);}
-    hashes.add(hash);
-   }
-   return {surfaces:canvases.length,distinct:hashes.size};
-  });
-  assert(hashes.surfaces>0&&hashes.distinct>=4,'Real native creature preview animates: '+JSON.stringify(hashes));
-  report[name]=hashes;
-  await cmd(43);await wait(()=>goonkMobileState.mode==='town');
- }
- await cmd(54);await wait(()=>goonkMobileState.mode==='fort'&&goonkMobileState.fortFamilies?.length===8);
- if(!baseline)assert.equal(await page.locator('.recruit-choices,.hall-stock').count(),0);
- const family=await page.evaluate(()=>goonkMobileState.fortFamilies[7]);assert.equal(family.variants.length,2);
- if(!baseline)assert.deepEqual(family.variants.map(unit=>unit.name),adibouNames);
- for(const unit of family.variants){await page.locator(`[data-family-select="${unit.id}"]`).tap();await page.waitForFunction(id=>goonkMobileState.fortSelectedId===id,unit.id);}
- await page.waitForTimeout(800);
- await page.screenshot({path:path.join(out,(baseline?'before':'after')+'-hall.png')});
- console.log('Native animated details and hall selection verified');
- if(!baseline&&!process.env.ADIBOU_SKIP_BATTLE){
-  await cmd(43);await wait(()=>goonkMobileState.mode==='town');
-  console.log('Native hall closed');
-  await cmd(0);await wait(()=>goonkMobileState.mode==='map');await cmd(6);await page.waitForTimeout(300);
-  await page.evaluate(()=>{const v=goonkMobileState.mapOverview.view;Module._vcmiMobilePointer(v.x+v.w/2+32,v.y+v.h/2,1);});
-  await wait(()=>goonkMobileState.hasPath);await cmd(2);await wait(()=>goonkMobileState.mode==='battle');
-  console.log('Native encounter reached');
-  await cmd(15);
-  await wait(()=>goonkMobileState.canAct||goonkMobileState.canEndTactics);
-  if(await page.evaluate(()=>goonkMobileState.canEndTactics))await cmd(35);
-  await wait(()=>goonkMobileState.canAct&&goonkMobileState.activeUnit?.key==='goonk:adibouRoyal');
-  const target=await page.evaluate(()=>goonkMobileState.battleUnits.find(u=>u.enemy&&u.canMeleeAt));
-  assert(target,'Royal Adibou can reach the adjacent encounter with a physical attack');
-  const actor=await page.evaluate(()=>goonkMobileState.battleUnits.find(u=>u.key==='goonk:adibouRoyal'));
-  assert.equal(actor.luck,0);assert.equal(target.magicResistance,0);
-  const physicalCeiling=Math.ceil(actor.count*actor.damageMax*(1+Math.min(60,Math.max(0,actor.attack-target.defense))*.05));
-  await page.evaluate(target=>{
-   const hp=u=>(u.count-1)*u.maximumHealth+u.currentHealth;
-   window.adibouDamageSteps=[hp(target)];
-   window.addEventListener('goonk-state',event=>{
-    const u=event.detail.battleUnits?.find(u=>u.stackId===target.stackId);
-    if(u&&hp(u)!==adibouDamageSteps.at(-1))adibouDamageSteps.push(hp(u));
-   });
-  },target);
-  await cmd(14,4,target.occupied[0]);
-  await wait(()=>window.adibouDamageSteps?.length>=2,30000);
-  await page.waitForTimeout(1800);
-  const damageSteps=await page.evaluate(()=>adibouDamageSteps);
-  const damage=damageSteps[0]-damageSteps.at(-1);
-  assert(damage>physicalCeiling,'The Royal Hoot adds magical damage beyond the maximum possible physical nose strike');
-  report.royalAttack={damageSteps,damage,physicalCeiling};
-  await page.screenshot({path:path.join(out,'after-royal-hoot-battle.png')});
- }
- assert.deepEqual(report.errors,[]);
- console.log('PASS both eighth-tier forms load and animate in the native engine, with recruitment selection and two orientations.');
-}catch(error){report.failure=error.message;report.state=await page.evaluate(()=>window.goonkMobileState);await page.screenshot({path:path.join(out,'failure.png')});throw error;}
-finally{fs.writeFileSync(path.join(out,(baseline?'before':'after')+'-report.json'),JSON.stringify(report,null,2));await browser.close();}
+  await capture(journey, 'hall')
+  await page.getByRole('button', { name: words.close }).tap()
+  await engine.untilMode('town')
+}
+
+const stackHealth = (unit) =>
+  (unit.count - 1) * unit.maximumHealth + unit.currentHealth
+
+async function strikeWithRoyalForm(journey) {
+  const { page, engine } = journey
+  const { battleUnits } = await engine.until(
+    ({ mode, canAct, activeUnit }) =>
+      mode === 'battle' && canAct && activeUnit?.key === 'goonk:adibouRoyal',
+    'The royal form acts first',
+  )
+  const actor = battleUnits.find(({ key }) => key === 'goonk:adibouRoyal')
+  const target = battleUnits.find((unit) => unit.enemy && unit.canMeleeAt)
+  assert(target, 'The royal form reaches an enemy with a physical attack')
+  assert.equal(actor.luck, 0)
+  assert.equal(target.magicResistance, 0)
+  const advantage = Math.min(60, Math.max(0, actor.attack - target.defense))
+  const physicalCeiling = Math.ceil(
+    actor.count * actor.damageMax * (1 + advantage * 0.05),
+  )
+  const damageSteps = [stackHealth(target)]
+  const progress = { resolving: false }
+  const unfollow = engine.onState((state) => {
+    if (!state.canAct) progress.resolving = true
+    const unit = state.battleUnits?.find(
+      ({ stackId }) => stackId === target.stackId,
+    )
+    if (unit && stackHealth(unit) !== damageSteps.at(-1))
+      damageSteps.push(stackHealth(unit))
+  })
+  await chooseAction(journey, words.targets)
+  await page.getByRole('button', { name: words.attack }).tap()
+  await engine.until(
+    ({ canAct }) => damageSteps.length > 1 && progress.resolving && canAct,
+    'The royal attack ends and a troop can act again',
+  )
+  unfollow()
+  const damage = damageSteps[0] - damageSteps.at(-1)
+  assert(
+    damage > physicalCeiling,
+    `The Royal Hoot adds magical damage: ${damage} over ${physicalCeiling}`,
+  )
+  report.royalAttack = { damageSteps, damage, physicalCeiling }
+  await capture(journey, 'royal-hoot-battle')
+}
+
+async function returnToMap({ page, engine }) {
+  await page.getByRole('button', { name: words.back, exact: true }).tap()
+  await engine.untilMode('map')
+}
+
+async function playJourney(journey) {
+  await startScenario(journey, adibouMapName)
+  await stowWornArtifacts(journey, language)
+  await openTown(journey, words.towns)
+  for (const position of words.forms.keys())
+    await inspectForm(journey, position)
+  await selectHallForms(journey)
+  await returnToMap(journey)
+  if (process.env.ADIBOU_SKIP_BATTLE) return
+  await tapBesideHero(journey, { right: 1, down: 0 })
+  await strikeWithRoyalForm(journey)
+}
+
+filesystem.mkdirSync(output, { recursive: true })
+const journey = await openNativeJourney({
+  browserName,
+  language,
+  viewport: portrait,
+  scenario: adibouMap,
+})
+try {
+  await playJourney(journey)
+  assert.deepEqual(journey.errors, [])
+  console.log(`PASS both Adibou forms, hall and Royal Hoot (${browserName})`)
+} catch (error) {
+  report.failure = error.message
+  report.state = journey.engine.current()
+  await journey.page.screenshot({ path: path.join(output, 'failure.png') })
+  throw error
+} finally {
+  report.errors = journey.errors
+  filesystem.writeFileSync(
+    path.join(output, 'after-report.json'),
+    JSON.stringify(report, null, 2),
+  )
+  await journey.close()
+}

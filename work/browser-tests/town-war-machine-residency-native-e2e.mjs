@@ -1,6 +1,21 @@
-import {chromium} from 'playwright-core';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import{execFileSync}from'node:child_process';import{silenceTestAudio}from'./silent-audio.mjs';
-const origin=process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8805',out=process.env.REVIEW_OUTPUT||'/tmp/goonk-town-machine-residency';fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true});let page;
-const fixture=execFileSync('python3',['-c',`import zipfile,json,io,importlib.util
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import filesystem from 'node:fs'
+import path from 'node:path'
+import {
+  chooseAction,
+  openNativeJourney,
+  startScenario,
+  tapBesideHero,
+} from './native-journey.mjs'
+
+const browserName = process.env.BROWSER || 'chromium'
+const out = process.env.REVIEW_OUTPUT || '/tmp/goonk-town-machine-residency'
+const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8805'
+const scenario = '000 - Resident town validation'
+const fixture = execFileSync('python3', [
+  '-c',
+  `import zipfile,json,io,importlib.util
 z=zipfile.ZipFile('maps/000-Goonk.vmap');e={n:z.read(n)for n in z.namelist()};o=[x for x in json.loads(e['objects.json'])if x['instanceName']in['goonkTown','goonkHero','enemyTown']]
 for x in o:
  if x['instanceName']=='goonkHero':x['y']=9
@@ -11,5 +26,71 @@ for n in['english.json','french.json']:
 spec=importlib.util.spec_from_file_location('n','scripts/normalize-map-instances.py');n=importlib.util.module_from_spec(spec);spec.loader.exec_module(n);e=n.normalize(e);b=io.BytesIO()
 with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED)as z:
  for name,data in e.items():z.writestr(name,data)
-import sys;sys.stdout.buffer.write(b.getvalue())`]);
-try{page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true});await silenceTestAudio(page);const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));await page.goto(origin+'/game.html?mobile=1');await page.bringToFront();const wait=(f,a,t=60000)=>page.waitForFunction(f,a,{timeout:t}),cmd=(...a)=>page.evaluate(a=>Module._vcmiMobileCommand(...a),[...a,...Array(6-a.length).fill(0)]);await wait(()=>window.goonkMobileState?.mode==='menu'&&window.goonkSessionRecovery?.phase==='done',null,240000);await page.evaluate(b=>Module.FS.writeFile('/home/web_user/.local/share/vcmi/Maps/001-Goonks.vmap',new Uint8Array(b)),[...fixture]);await cmd(20,1);await wait(()=>goonkMobileState.mode==='lobby'&&goonkMobileState.lobbyReady);await cmd(21);await wait(()=>goonkMobileState.selectedMap==='000 - Resident town validation');await cmd(22);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn);const inside=await page.evaluate(()=>goonkMobileState);assert.equal(inside.townWarMachine?.key,'core:ballista','A visiting hero keeps the owned blacksmith machine shortcut');await page.screenshot({path:path.join(out,'resident.png')});await cmd(6);await page.waitForTimeout(200);const target=await page.evaluate(()=>{const r=goonkMobileState.mapOverview.view;return{x:r.x+r.w/2,y:r.y+r.h/2+96};});await page.evaluate(t=>Module._vcmiMobilePointer(t.x,t.y,4),target);await wait(()=>goonkMobileState.hasPath);await cmd(2);await wait(()=>goonkMobileState.mode==='map'&&goonkMobileState.turn&&!goonkMobileState.heroMoving&&!goonkMobileState.hasPath&&!goonkMobileState.townWarMachine);const outside=await page.evaluate(()=>goonkMobileState);assert(outside.movement<inside.movement,'Real movement leaves the town');assert.equal(outside.townWarMachine,undefined,'Outside town exports no resident machine');assert.deepEqual(errors,[]);await page.screenshot({path:path.join(out,'outside.png')});const engine=await fetch(origin+'/engine-build.json').then(r=>r.json());fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({passed:true,engineSHA256:engine.sha256,insideMachine:inside.townWarMachine.key,insideMovement:inside.movement,outsideMovement:outside.movement,outsideMachineAbsent:true,errors},null,2));console.log('PASS owned resident machine and real movement outside town');}catch(error){if(page){fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await page.evaluate(()=>window.goonkMobileState).catch(()=>null),null,2));await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});}throw error;}finally{await browser.close();}
+import sys;sys.stdout.buffer.write(b.getvalue())`,
+])
+
+async function leaveTown(journey, inside) {
+  const { engine } = journey
+  await tapBesideHero(journey, { right: 0, down: 3 })
+  await engine.until(({ hasPath }) => hasPath, 'The engine plans the path')
+  await chooseAction(journey, 'Marcher')
+  return engine.until(
+    ({ mode, turn, heroMoving, hasPath, movement }) =>
+      mode === 'map' &&
+      turn &&
+      !heroMoving &&
+      !hasPath &&
+      movement < inside.movement,
+    'The hero walks out of the town',
+  )
+}
+
+filesystem.mkdirSync(out, { recursive: true })
+const journey = await openNativeJourney({
+  origin,
+  browserName,
+  language: 'fr',
+  viewport: { width: 844, height: 390 },
+  scenario: fixture,
+})
+try {
+  await startScenario(journey, scenario)
+  const inside = journey.engine.current()
+  assert.equal(
+    inside.townWarMachine?.key,
+    'core:ballista',
+    'A visiting hero keeps the owned blacksmith machine shortcut',
+  )
+  await journey.page.screenshot({ path: path.join(out, 'resident.png') })
+  const outside = await leaveTown(journey, inside)
+  assert.equal(
+    outside.townWarMachine,
+    undefined,
+    'Outside town exports no resident machine',
+  )
+  await journey.page.screenshot({ path: path.join(out, 'outside.png') })
+  assert.deepEqual(journey.errors, [])
+  const build = await fetch(`${origin}/engine-build.json`)
+  const { sha256: engineSHA256 } = await build.json()
+  filesystem.writeFileSync(
+    path.join(out, 'result.json'),
+    JSON.stringify(
+      {
+        passed: true,
+        engineSHA256,
+        insideMachine: inside.townWarMachine.key,
+        insideMovement: inside.movement,
+        outsideMovement: outside.movement,
+        outsideMachineAbsent: true,
+      },
+      null,
+      2,
+    ),
+  )
+  console.log('PASS owned resident machine and real movement outside town')
+} catch (error) {
+  await journey.page.screenshot({ path: path.join(out, 'failure.png') })
+  throw error
+} finally {
+  await journey.close()
+}
