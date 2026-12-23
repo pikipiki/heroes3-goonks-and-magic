@@ -212,3 +212,5 @@ Intégration des lots des agents commencée sur `quality/agents-20261222`, avec 
 Quatre parcours navigateur appelés par la publication passent par des actions visibles et un auxiliaire de page commun.
 
 Le transfert d’armées dans le vrai jeu et 26 parcours de composants passent à leur tour par des actions visibles. Détail dans la [fiche du lot](DETTE-parcours-b-2026-12-22.md).
+
+Les 31 parcours du lot `parcours-b` ont chacun trois passages verts de suite dans les deux navigateurs.
