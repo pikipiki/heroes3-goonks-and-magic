@@ -161,6 +161,22 @@ it.each([
   },
 )
 
+it('removes the reopened advice when a campaign starts after a late close of the first', async () => {
+  const state = heroExchangeState({ troopsOnly: true })
+  const { adviceDialog, press, exchange, panel } = playExchange(state, 'en')
+  await press('advice')
+  const former = adviceDialog()
+  const refreshed = structuredClone(state)
+  refreshed.heroExchange.heroes[0].army.slots[0].count = 3
+  exchange.update(refreshed)
+  await press('advice')
+  const reopened = adviceDialog()
+  announceDialogClosed(former)
+  expect(exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
+  expect(panel.isConnected).toBe(true)
+  expect(reopened.isConnected).toBe(false)
+})
+
 it('keeps advice readable during a transfer and restores selection on receipt', async () => {
   const state = heroExchangeState({ troopsOnly: true })
   const { button, adviceDialog, press, pick, command, exchange, panel } =

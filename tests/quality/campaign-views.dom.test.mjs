@@ -44,10 +44,8 @@ function stubCanvasPainting() {
 const player = playerControls(document.body)
 const campaignPanel = () =>
   screen.queryByRole('region', { name: 'Campaign setup' })
-const nativeScenario = () =>
-  screen
-    .getAllByLabelText('Scenario')
-    .find((field) => field instanceof HTMLSelectElement)
+const focusedField = (name) =>
+  document.activeElement === screen.getByRole('combobox', { name })
 const viewer = () => screen.queryByRole('dialog', { name: 'Illustration' })
 
 function createCampaignHarness() {
@@ -118,16 +116,20 @@ it('renders campaign scenario controls, clears .mobile-nav and dispatches comman
   const scenario = await materialField('Scenario')
   await chooseOption(scenario, 'Done · Completed')
   expect(commands.at(-1)).toEqual([65, 2])
+  expect(focusedField('Scenario')).toBe(true)
   setup.update({
     ...sampleScenarioState,
     campaignScenario: { ...sampleScenarioState.campaignScenario, selected: 2 },
   })
-  nativeScenario().focus()
+  expect(focusedField('Scenario')).toBe(true)
   setup.update(sampleScenarioState)
-  expect(document.activeElement).toBe(nativeScenario())
+  expect(focusedField('Scenario')).toBe(true)
 
   await chooseOption(await materialField('Difficulty'), 'Impossible')
   expect(commands.at(-1)).toEqual([69, 4])
+  const difficult = { ...sampleScenarioState.campaignScenario, difficulty: 4 }
+  setup.update({ ...sampleScenarioState, campaignScenario: difficult })
+  expect(focusedField('Difficulty')).toBe(true)
 
   const drawCalls = stubCanvasPainting()
   expect(setup.paint({ width: 800, height: 600 })).toBe(true)

@@ -1,70 +1,268 @@
-import{chromium,webkit}from'playwright-core';import assert from'node:assert/strict';import fs from'node:fs';import path from'node:path';
-for(const kind of ['chromium','webkit']){
- const browser=await(kind==='webkit'?webkit.launch({executablePath:process.env.WEBKIT_PATH}):chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}));
- try{const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/web/**',async route=>{const file=path.resolve('web',new URL(route.request().url()).pathname.split('/web/')[1]);if(!fs.existsSync(file))return route.abort();await route.fulfill({path:file});});
- await page.route('**/movement-test?mobile=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/game-menu.css"><link rel="stylesheet" href="/web/h3-theme.css"><link rel="stylesheet" href="/web/mobile-upgrade.css"><canvas id="canvas" width="800" height="600"></canvas><script>window.calls=[];Module={_vcmiMobileEnable(){},_vcmiMobileCommand(...args){calls.push(args)}};</script><script type="module" src="/web/mobile.mjs"></script>'}));
- await (await import('./silent-audio.mjs')).silenceTestAudio(page);await page.goto('http://127.0.0.1:8783/movement-test?mobile=1');await page.waitForSelector('#mobile-app');
- await page.evaluate(()=>{const menu=document.createElement('button');menu.id='game-menu-toggle';menu.textContent='☰';document.querySelector('.mobile-brand').replaceWith(menu);window.testState={mode:'map',turn:true,heroName:'Ax sis <test>',movement:179,heroMana:0,heroManaLimit:10,heroes:[{index:0,name:'Ax sis <test>',movement:179,movementLimit:1630,mana:0,manaLimit:10},{index:1,name:'Gunnar',movement:0},{index:2,name:'Solmyr',movement:1630}],armies:[],towns:[],resources:[20,20,20,20,20,20,118300,100],day:16};window.send=()=>dispatchEvent(new CustomEvent('goonk-state',{detail:structuredClone(testState)}));send();});
- await page.waitForSelector('.hero-movement-item');assert.equal(await page.locator('.hero-movement-item[data-movement-band=low]').count(),1);assert.equal(await page.locator('.hero-movement-item[data-movement-band=high]').count(),1);assert.equal(await page.locator('.hero-movement-item[data-movement-band=empty]').count(),1);
- for(const size of [{width:390,height:844},{width:844,height:390},{width:568,height:320},{width:320,height:740},{width:390,height:844}]){
- await page.setViewportSize(size);await page.waitForTimeout(180);assert.equal(await page.locator('.mobile-top .mobile-movement').count(),0);assert.equal(await page.locator('.hero-mana').first().textContent(),'Mana 0/10');assert.equal(await page.locator('.mobile-nav [data-ui=save]').count(),0);assert.equal(await page.locator('.hero-movement-item').count(),3);assert.equal(await page.locator('.hero-movement-item strong').first().textContent(),'Ax sis <test>');assert.match(await page.locator('.hero-movement-item.is-exhausted').textContent(),/Gunnar0 MP/);
- for(const rect of await page.locator('.mobile-nav>button').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().toJSON()))){assert(rect.width>=44&&rect.height>=44);assert(rect.x>=0&&rect.y>=0&&rect.right<=size.width+1&&rect.bottom<=size.height+1,'Actions stay within viewport');}
- const calendar=page.locator('.mobile-calendar');
- assert.equal(await page.locator('.mobile-title').isVisible(),false,'The compact HUD replaces the header hero name');
- const [menu,date,resources,top,play]=await Promise.all(['#game-menu-toggle','.mobile-calendar','.mobile-resources','.mobile-top','.mobile-play'].map(selector=>page.locator(selector).boundingBox()));
- assert(resources.x>=menu.x+menu.width&&resources.x+resources.width<=top.x+top.width+1,'The resources fit beside the menu');
- assert(resources.y>=menu.y-1&&resources.y+resources.height<=menu.y+menu.height+1,'The resources share the menu row');
- assert(date.x<=menu.x+1&&date.y>=menu.y+menu.height-1,'The calendar spans the row below the menu');
- assert(await page.locator('.mobile-resources').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'All eight resources fit without scrolling');
- if(size.width<size.height){
-  assert.match(await calendar.innerText(),/Day 2\/7 · Week 3 · Month 1/);
-  assert(Math.abs(play.y-(date.y+date.height))<8,'The map starts directly after the calendar');
- }else{
-  assert.match(await calendar.innerText(),/Day 2\/7 · W3 · M1/);
-  assert(Math.abs(play.y-top.y)<1&&play.height>=size.height-2,'Landscape map uses the full height');
- }
- const heroButton=page.locator('[data-hero-index="1"]');await heroButton.scrollIntoViewIfNeeded();await heroButton.tap();assert.deepEqual((await page.evaluate(()=>calls.at(-1))).slice(0,2),[4,1],'Hero selection uses native command after rotation');
- await page.locator('[data-ui=endturn]').tap();assert.equal((await page.evaluate(()=>calls.at(-1)))[0],3);assert.equal(await page.locator('.mobile-sheet:not([hidden])').count(),0);
- }
- await page.setViewportSize({width:390,height:844});
- await page.evaluate(()=>{testState.heroes=Array.from({length:12},(_,index)=>({index,name:'Hero '+index,movement:1000-index*100}));send();});
- const strip=page.locator('.hero-movement-list'),right=page.locator('[data-hero-scroll="1"]'),left=page.locator('[data-hero-scroll="-1"]');
- await strip.evaluate(e=>e.scrollLeft=0);await page.waitForTimeout(100);await right.waitFor({state:'visible'});assert(await left.isDisabled());const before=await page.evaluate(()=>calls.length);await right.tap();await page.waitForTimeout(500);assert(await strip.evaluate(e=>e.scrollLeft>0));assert.equal(await page.evaluate(()=>calls.length),before,'Scrolling never selects a hero');assert(!(await left.isDisabled()));
- const scroll=await strip.evaluate(e=>e.scrollLeft);await page.evaluate(()=>{testState.heroes[0].movement--;send();});const afterScroll=await strip.evaluate(e=>e.scrollLeft);assert(Math.abs(afterScroll-scroll)<2,'Live state preserves horizontal position '+scroll+' -> '+afterScroll);
- await page.evaluate(()=>{testState.heroes=testState.heroes.slice(0,1);Object.assign(testState.heroes[0],{name:'Ax sis <test>',mana:0,manaLimit:10});testState.heroName='Ax sis <test>';send();});assert(await right.isHidden());
- await page.evaluate(()=>{testState.heroes.push({index:1,name:'Gunnar',movement:0},{index:2,name:'Solmyr',movement:1630});testState.heroes[0].movement=0;testState.movement=0;send();});assert.equal(await page.locator('.hero-movement-item.is-exhausted').count(),2);assert.match(await page.locator('.hero-movement-item').first().textContent(),/0 MP/);
- await page.evaluate(async()=>{const{setLanguage}=await import('/web/i18n.mjs');setLanguage('fr');send();});assert.match(await page.locator('.hero-movement-item').first().textContent(),/0 PM/);assert.equal(await page.locator('.hero-mana').first().textContent(),'Magie 0/10');
- await page.locator('[data-ui=heroes]').tap();assert.equal((await page.evaluate(()=>calls.at(-1)))[0],55,'Heroes opens equipment directly, including with several heroes');assert.equal(await page.locator('.mobile-sheet:not([hidden])').count(),0);
- await page.evaluate(()=>dispatchEvent(new CustomEvent('goonk-state',{detail:{mode:'town',turn:true,townFaction:'goonk:goonk',townName:'Goonkbourg',buildings:[],resources:[],armies:[],day:1}})));await page.waitForSelector('.town-recruit-strip');assert.equal(await page.locator('.town-recruit-strip [data-ui=build]').count(),0);assert.equal(await page.locator('.mobile-nav [data-ui=build]').count(),1);
- const headers=[
-  {mode:'town',townName:'Goonkbourg',buildings:[]},
-  {mode:'fort',fortRows:[],fortFamilies:[]},
-  {mode:'recruit',recruitUnit:{id:98,name:'Gnoll',count:12},recruits:[]},
-  {mode:'creature',creatureUnit:{id:98,name:'Gnoll',count:12}},
-  {mode:'dialog',dialogKind:'tavern'},
-  {mode:'spellbook',spellbook:{page:0,pages:1,spells:[]}}
- ];
- for(const size of [{width:320,height:740},{width:568,height:320}]){
-  await page.setViewportSize(size);
-  await page.waitForTimeout(180);
-  for(const header of headers){
-   await page.evaluate(header=>dispatchEvent(new CustomEvent('goonk-state',{detail:{
-    ...header,day:16,turn:true,resources:[20,10,20,10,10,10,118300,100],armies:[]
-   }})),header);
-   await page.waitForFunction(mode=>window.goonkMobileState?.mode===mode,header.mode);
-   const [menu,resources,date]=await Promise.all(['#game-menu-toggle','.mobile-resources','.mobile-calendar'].map(selector=>page.locator(selector).boundingBox()));
-   assert(await page.locator('.mobile-title').isHidden(),header.mode+' uses the compact header');
-   assert(resources.x>=menu.x+menu.width&&resources.x+resources.width<=size.width,header.mode+' resources fit beside the menu '+JSON.stringify({size,menu,resources}));
-   assert(resources.y>=menu.y-1&&resources.y+resources.height<=menu.y+menu.height+1,header.mode+' resources share the menu row');
-   assert(date.y>=menu.y+menu.height-1,header.mode+' calendar is below the menu');
-   assert(await page.locator('.mobile-resources').evaluate(el=>el.scrollWidth<=el.clientWidth+1),header.mode+' displays every resource');
-   if(header.dialogKind==='tavern'){
-    const close=await page.locator('.dialog-close').boundingBox();
-    assert(close.x>=resources.x+resources.width&&close.y+close.height<=date.y+1,'Tavern close stays beside the resources');
-   }
-  }
- }
- await page.screenshot({path:'/private/tmp/goonk-hero-movement-'+kind+'.png'});assert.deepEqual(errors,[]);console.log('PASS',kind,'movement updates, exhausted heroes, EN/FR, five portrait/landscape viewports and working actions');
- }finally{await browser.close();}
+import assert from 'node:assert/strict'
+import {
+  assertInside,
+  eventually,
+  forEachBrowser,
+  openEngineBridge,
+  savedLanguage,
+} from './engine-bridge-fixture.mjs'
+
+const portrait = { width: 390, height: 844 }
+const sizes = [
+  portrait,
+  { width: 844, height: 390 },
+  { width: 568, height: 320 },
+  { width: 320, height: 740 },
+  portrait,
+]
+const resources = [20, 20, 20, 20, 20, 20, 118300, 100]
+const leader = {
+  index: 0,
+  name: 'Ax sis <test>',
+  movement: 179,
+  movementLimit: 1630,
+  mana: 0,
+  manaLimit: 10,
 }
+const gunnar = { index: 1, name: 'Gunnar', movement: 0 }
+const solmyr = { index: 2, name: 'Solmyr', movement: 1630 }
+const adventure = {
+  mode: 'map',
+  turn: true,
+  heroName: leader.name,
+  movement: leader.movement,
+  heroMana: 0,
+  heroManaLimit: 10,
+  heroes: [leader, gunnar, solmyr],
+  armies: [],
+  towns: [],
+  resources,
+  day: 16,
+}
+const unit = { id: 98, name: 'Gnoll', count: 12 }
+const views = [
+  { mode: 'town', townName: 'Goonkbourg', buildings: [] },
+  { mode: 'fort', fortRows: [], fortFamilies: [] },
+  { mode: 'recruit', recruitUnit: unit, recruits: [] },
+  { mode: 'creature', creatureUnit: unit },
+  { mode: 'dialog', dialogKind: 'tavern' },
+  { mode: 'spellbook', spellbook: { page: 0, pages: 1, spells: [] } },
+]
+const right = (box) => box.x + box.width
+const bottom = (box) => box.y + box.height
+
+function controls(page) {
+  const button = (name) => page.getByRole('button', { name })
+  const strip = page.getByRole('region', {
+    name: /remaining movement and mana|Déplacements et magie restants/,
+  })
+  return {
+    button,
+    heroes: strip.getByRole('listitem'),
+    menu: button('Game menu'),
+    treasury: page.getByRole('list', { name: 'Kingdom resources' }),
+    calendar: button(/2D 3W 1M|Day 2 · Week 3 · Month 1/),
+  }
+}
+
+async function checkResources(treasury, frame, message) {
+  const items = treasury.getByRole('listitem')
+  assert.equal(await items.count(), resources.length, message)
+  for (const item of await items.all())
+    assertInside(await item.boundingBox(), frame, message)
+}
+
+async function checkHeader({ page, menu, treasury, calendar }, size, view) {
+  const label = JSON.stringify({ size, view })
+  const viewport = { x: 0, y: 0, ...size }
+  const [menuBox, treasuryBox, date] = await Promise.all(
+    [menu, treasury, calendar].map((part) => part.boundingBox()),
+  )
+  for (const box of [menuBox, treasuryBox, date])
+    assertInside(box, viewport, 'The header stays on screen ' + label)
+  assert(treasuryBox.x >= right(menuBox), 'Resources follow the menu ' + label)
+  assert(
+    treasuryBox.y >= menuBox.y - 1 &&
+      bottom(treasuryBox) <= bottom(menuBox) + 1,
+    'Resources share the menu row ' + label,
+  )
+  await checkResources(treasury, treasuryBox, 'Every resource fits ' + label)
+  assert(await calendar.getByText('2D 3W 1M', { exact: true }).isVisible())
+  assert(await calendar.getByText('Recruits', { exact: true }).isVisible())
+  assert(await calendar.getByText('6d', { exact: true }).isVisible())
+  if (size.width < size.height) {
+    assert(date.x >= right(treasuryBox), 'The date ends the row ' + label)
+    assert.equal(date.y, menuBox.y, 'The date shares the menu row ' + label)
+  } else assert(date.y >= bottom(menuBox), 'The date is below ' + label)
+  const scene = page.getByLabel('Touch game scene')
+  if (view !== 'map') return
+  const map = await scene.boundingBox()
+  if (size.width < size.height)
+    assert(Math.abs(map.y - bottom(menuBox) - 4) <= 1, 'Map below header')
+  else {
+    assert(Math.abs(map.y) < 1 && map.height >= size.height - 2, label)
+    assert(right(map) <= menuBox.x, 'The rail stays beside the map ' + label)
+  }
+}
+
+async function checkHeroes({ page, bridge, button, heroes }, size) {
+  assert.equal(await heroes.count(), 3)
+  const current = heroes.first().getByRole('button')
+  assert.equal(await current.getAttribute('aria-pressed'), 'true')
+  assert(await current.getByText(leader.name, { exact: true }).isVisible())
+  assert(await current.getByText('Mana 0/10', { exact: true }).isVisible())
+  assert(await current.getByText('179 MP', { exact: true }).isVisible())
+  assert.equal(await page.getByText('Mana 0/10').count(), 1)
+  assert.equal(await button('Save').count(), 0)
+  assert.match(await heroes.nth(1).innerText(), /Gunnar\s*0 MP/)
+  const actions =
+    size.width < size.height
+      ? ['Move', 'Troops', 'Towns', 'End turn']
+      : ['Move', 'End turn', 'More actions']
+  for (const name of actions) {
+    const box = await button(name).boundingBox()
+    assert(box.width >= 44 && box.height >= 44, name + ' keeps a touch size')
+    assertInside(box, { x: 0, y: 0, ...size }, name + ' stays on screen')
+  }
+  await heroes.nth(1).getByRole('button').tap()
+  await bridge.lastCommand([4, 1])
+  await button('End turn').tap()
+  await bridge.lastCommand([3])
+  assert.equal(await page.getByRole('dialog').count(), 0)
+}
+
+const position = async (item) => (await item.boundingBox()).x
+
+async function scrollHeroes({ bridge, button, heroes }) {
+  const next = button('More heroes')
+  const previous = button('Previous heroes')
+  const crowd = Array.from({ length: 12 }, (unused, index) => ({
+    index,
+    name: 'Hero ' + index,
+    movement: 1000 - index * 100,
+  }))
+  await bridge.replace({ mode: 'menu' })
+  await bridge.replace({ ...adventure, heroes: crowd })
+  await next.waitFor()
+  assert(await previous.isDisabled())
+  const start = await position(heroes.first())
+  const sent = bridge.commands().length
+  await next.tap()
+  await eventually(() => previous.isEnabled(), Boolean, 'Back is possible')
+  let settled = await position(heroes.first())
+  await eventually(
+    async () => {
+      const before = settled
+      await bridge.settle()
+      settled = await position(heroes.first())
+      return settled < start && settled === before
+    },
+    Boolean,
+    'The strip finishes its scroll',
+  )
+  assert.equal(bridge.commands().length, sent, 'Scrolling selects no hero')
+  const neighbour = await position(heroes.nth(1))
+  const moved = { ...crowd[0], movement: crowd[0].movement - 1 }
+  await bridge.patch({ heroes: [moved, ...crowd.slice(1)] })
+  const rows = (await heroes.allInnerTexts()).map(
+    (text) => text.match(/Hero \d+/)[0],
+  )
+  assert.deepEqual(
+    rows,
+    crowd.map((hero) => hero.name),
+    'Each hero keeps one row',
+  )
+  for (const frame of ['at once', 'later']) {
+    const shift = (await position(heroes.nth(1))) - neighbour
+    assert(Math.abs(shift) < 2, `Live state moves no hero ${frame}: ${shift}`)
+    await bridge.settle()
+  }
+}
+
+async function updateHeroes({ bridge, button, heroes }) {
+  await bridge.patch({ heroes: [leader] })
+  await button('More heroes').waitFor({ state: 'hidden' })
+  await bridge.patch({
+    movement: 0,
+    heroes: [{ ...leader, movement: 0 }, gunnar, solmyr],
+  })
+  await heroes.nth(2).waitFor()
+  const labels = await heroes.allInnerTexts()
+  assert.equal(labels.filter((text) => /\b0 MP/.test(text)).length, 2)
+  assert.match(labels[0], /\b0 MP/)
+}
+
+async function checkViews(journey) {
+  const { page, bridge } = journey
+  for (const size of [
+    { width: 320, height: 740 },
+    { width: 568, height: 320 },
+  ]) {
+    await page.setViewportSize(size)
+    for (const view of views) {
+      await bridge.replace({ ...view, day: 16, turn: true, resources })
+      const frame = { x: 0, y: 0, ...size }
+      const dialog = page.getByRole('dialog')
+      if (view.mode === 'town') await dialog.waitFor({ state: 'detached' })
+      else await dialog.waitFor()
+      if (view.mode === 'town' || size.width < size.height)
+        await checkHeader(journey, size, view.mode)
+      if (view.mode === 'town') {
+        assert.equal(await journey.button('Build').count(), 1)
+        continue
+      }
+      const surface = await dialog.boundingBox()
+      assertInside(surface, frame, 'The view stays on screen')
+      if (size.width < size.height) {
+        const menu = await journey.menu.boundingBox()
+        assert(surface.y >= bottom(menu), 'The view stays below the header')
+      }
+    }
+  }
+}
+
+async function openTroops({ page, bridge, button }) {
+  await bridge.replace(adventure)
+  await page.setViewportSize(portrait)
+  await button('Troops').tap()
+  await bridge.lastCommand([55])
+}
+
+async function checkFrench(browser) {
+  const context = await browser.newContext({
+    storageState: savedLanguage('fr'),
+    viewport: portrait,
+  })
+  const page = await context.newPage()
+  const bridge = await openEngineBridge(page)
+  const { heroes } = controls(page)
+  await bridge.replace({
+    ...adventure,
+    heroes: [{ ...leader, movement: 0 }, gunnar, solmyr],
+  })
+  await heroes.first().waitFor()
+  assert.match(await heroes.first().innerText(), /\b0 M\s*Magie 0\/10/)
+  assert.deepEqual(bridge.errors, [])
+  await context.close()
+}
+
+await forEachBrowser(async ({ name, browser }) => {
+  const page = await browser.newPage({ viewport: portrait, hasTouch: true })
+  const bridge = await openEngineBridge(page)
+  const journey = { page, bridge, ...controls(page) }
+  await bridge.replace(adventure)
+  await journey.heroes.first().waitFor()
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await bridge.settle()
+    await checkHeader(journey, size, 'map')
+    await checkHeroes(journey, size)
+  }
+  await scrollHeroes(journey)
+  await updateHeroes(journey)
+  await openTroops(journey)
+  await checkViews(journey)
+  assert.deepEqual(bridge.errors, [])
+  await checkFrench(browser)
+  console.log('PASS', name, 'hero movement, header, scroll and every view')
+})

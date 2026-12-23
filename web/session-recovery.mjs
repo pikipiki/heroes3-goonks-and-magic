@@ -141,6 +141,7 @@ export function installSessionRecovery({win=window,doc=document}={}){
   win.goonkSessionRecovery=info;
   const show=info.busy||info.phase==='failed';dialog.dataset.busy=String(info.busy);
   renderDismiss({...info,canDismiss:show&&info.canDismiss},()=>recovery.dismiss());
+  message.setAttribute('translate',info.phase==='ready'&&info.scenario?'no':'yes');
   message.textContent=recoveryMessage(info);
   if(show&&!dialog.open)dialog.showModal();else if(!show&&dialog.open)dialog.close();
  }});

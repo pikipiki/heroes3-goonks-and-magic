@@ -15,7 +15,8 @@ const press = (name) => userEvent.click(button(name))
 const openArmy = () => press(/^(?:Army|Armée) · /u)
 const splitToggle = () =>
   screen.getByRole('checkbox', { name: /Split|Scinder/u })
-const quantity = () => screen.queryByRole('spinbutton')
+const quantity = (name = /^(?:Split quantity|Quantité à scinder)$/u) =>
+  screen.queryByRole('spinbutton', { name })
 
 async function writeQuantity(amount) {
   await userEvent.clear(quantity())
@@ -30,6 +31,10 @@ it('mounts split controls only while enabled and keeps keyboard focus on the tog
   await press('Pikeman × 10')
   await userEvent.click(splitToggle())
   expect(document.activeElement).toBe(splitToggle())
+  expect(quantity().value).toBe('5')
+  await press('Increase quantity')
+  expect(quantity().value).toBe('6')
+  await press('Decrease quantity')
   expect(quantity().value).toBe('5')
 
   equipment.update({ mode: 'creature' })
@@ -65,7 +70,10 @@ it('keeps focus and split quantity when the army is rebuilt in French', async ()
   expect(button('Gérer la troupe')).toBeTruthy()
   expect(splitToggle().checked).toBe(true)
   expect(document.activeElement).toBe(button('Pikeman × 10'))
-  expect(quantity().value).toBe('3')
+  expect(quantity('Quantité à scinder').value).toBe('3')
+  await press('Augmenter la quantité')
+  await press('Diminuer la quantité')
+  expect(quantity('Quantité à scinder').value).toBe('3')
   await press('Emplacement libre #3')
   expect(command).toHaveBeenCalledExactlyOnceWith(11, 5, 0, 5, 2, 3)
 })

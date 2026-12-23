@@ -79,6 +79,7 @@ function bindProjectionInput(canvas,{getState,getLayout,getDetail,onFocus}){
  canvas.addEventListener('pointercancel',cancel,listeners);
  canvas.addEventListener('lostpointercapture',cancel,listeners);
  owner.defaultView.addEventListener('blur',cancel,listeners);
+ owner.defaultView.addEventListener('goonk-second-touch',cancel,listeners);
  owner.addEventListener('visibilitychange',cancel,listeners);
  canvas.addEventListener('keydown',event=>{const delta={ArrowLeft:[-88,0],ArrowRight:[88,0],ArrowUp:[0,-84],ArrowDown:[0,84]}[event.key];if(!delta||!getLayout())return;event.preventDefault();const view=getDetail()||{x:0,y:0,w:800,h:555};onFocus({x:Math.max(0,Math.min(800,view.x+view.w/2+delta[0])),y:Math.max(0,Math.min(555,view.y+view.h/2+delta[1]))});},listeners);
  return ()=>{
