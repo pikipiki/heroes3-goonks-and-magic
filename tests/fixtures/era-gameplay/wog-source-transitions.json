@@ -630,8 +630,9 @@
     ]
   },
   "work/vcmi-wasm/lib/gameState/GameStatePackVisitor.cpp": {
-    "current": "611ecd6970272efccd99864bcfdfdeaecf79d64b2b8286efb7be1ba37b885f34",
+    "current": "8cd982fa01fff78842fd9e8ea14e87f06b0ad0c6b533427676128c516144bc51",
     "previous": [
+      "611ecd6970272efccd99864bcfdfdeaecf79d64b2b8286efb7be1ba37b885f34",
       "9a9c53d3c3df37efbd7d7cbd859e62dbfcdd12f7626398dd08c93bd5a2d8b57a",
       "9764f3398786497e5b584005c29a157f1f43a59394024d1e1f71ead5bae57e58",
       "a8cbd4ca839f7a69008f887cd7b4a9e16ca32cb45ea1b5b6d6dd0a1c84e006f1",
@@ -790,8 +791,9 @@
     ]
   },
   "work/vcmi-wasm/server/CGameHandler.cpp": {
-    "current": "b01ebb5a845f60e10306dd9e604b0cba03c97423982d66ff4fb86113d2e15c0c",
+    "current": "16dac7c87e05e574f5360ce57c25b84c14fbe83c3adedafc98e4341bd1c186e5",
     "previous": [
+      "b01ebb5a845f60e10306dd9e604b0cba03c97423982d66ff4fb86113d2e15c0c",
       "0bb74a7a6d81d9f0321f0501e33c035af0721da51465fec0c3aa95f6b79d4476",
       "34dc87d41edef67e92b6ae181359d3f3a7c2e44ff2db71cf4d763cf98bdbdc51",
       "4a4a975503f69c9428a9373744f083c8a374ee78dd3afdbc9ff464eb690dbc47",
@@ -807,14 +809,16 @@
     ]
   },
   "work/vcmi-wasm/server/CGameHandler.h": {
-    "current": "5c958cc661ce4658ab64c7945e5b0f5826fd18c4d74206027734f567377d5c91",
+    "current": "d3b631ff2838700f34ef189f452ec525c2ae1d20053afca7f9d92cbc2d71f084",
     "previous": [
+      "5c958cc661ce4658ab64c7945e5b0f5826fd18c4d74206027734f567377d5c91",
       "0d5282e086e2827e4896db483208ad1479273c20aacc9464cb1895322c5f7b78"
     ]
   },
   "work/vcmi-wasm/server/battles/BattleActionProcessor.cpp": {
-    "current": "0a533f8031488bfc6511e9eaca08ea06815c115ab268c3f3170d8b747ae03c9d",
+    "current": "c9dbfc8ff8e706e8e7111e02e001abe0906e870acc0bf5ac93ef315223aed45c",
     "previous": [
+      "0a533f8031488bfc6511e9eaca08ea06815c115ab268c3f3170d8b747ae03c9d",
       "e150fbca28d602fa429288bdbce80fa64310a43e88c735724b051e611842c305",
       "8191c9a30d52ebf98d16f90b5a45a9e25e0347ffdff181833ff4c84d0152acf6",
       "c3e57369752518c535b93411e271c1356d2420100d8e36ebd0582efb2d61e7b3",
@@ -836,8 +840,9 @@
     ]
   },
   "work/vcmi-wasm/server/battles/BattleProcessor.cpp": {
-    "current": "328887a28e32d954584b538eaedc5928b5683616e7e033ffc7170fdc0e360c64",
+    "current": "e699ebb7193729c59c3b1a1f1515e2efe017a8568c9adea5391c4090889356c5",
     "previous": [
+      "328887a28e32d954584b538eaedc5928b5683616e7e033ffc7170fdc0e360c64",
       "e5dd27973eb93be808a3b4ddd360989e25cf15e32c7ed5215503cdbd8fecef44",
       "fab1ac6b33e0c01b1475ee83f395e966b73fc43042d719c133ca033aadc2e3d2",
       "986edd5d802e4563ec6a6220e64a7fffb4c84069ba52c57e3357a9e84247e3bb",
@@ -1433,6 +1438,24 @@
     "current": "c8eba8da9cc08dc500a40c08af6ece8ea353bc183ee44f0852e0e51aee48bc9a",
     "previous": [
       "7ffbc375a5607b7d6a8dd92929eac85f64e5deabc0857460786276e5e0c88f50"
+    ]
+  },
+  "work/vcmi-wasm/server/queries/CQuery.h": {
+    "current": "10d0f8a8ad4e71c252203b8ae6eacacb102768cbbb9d576af2429178bd6d8af2",
+    "previous": [
+      "b9a89e231a3ea1e0a18e990baf03c757d4ee66c269d8c2ffa480152af548ed32"
+    ]
+  },
+  "work/vcmi-wasm/server/queries/MapQueries.cpp": {
+    "current": "9a83a71e186b6345b455f72368476e480879b4faf4fb4d97bc82329d0501b92e",
+    "previous": [
+      "9e2b968e51ddb00bf7335c3a5f18e616cbbedce0d41e717563037efed29432e9"
+    ]
+  },
+  "work/vcmi-wasm/server/queries/MapQueries.h": {
+    "current": "b0cb2343579be876317496ac6b276c2e0d32800bbdcb5a051210ef69dd1b9f33",
+    "previous": [
+      "26b725709e2fbb362a48536bea25224160a1f7d677732746e9f021093c2d9443"
     ]
   }
 }

@@ -670,3 +670,4 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Protections du moteur réunies :** archive 0.4.328, format 964 et protocole inchangés. Le serveur contrôle les demandes reçues avant de les appliquer. Trois parcours `hosted-*` les vérifient dans `hosted-1`.
 - **Relecture :** C++ relu et accepté. Les 286 sauvegardes se relisent et les 286 cartes démarrent, avec les deux échecs déjà connus.
 - **Prochaine action :** qualifier ce lot après la validation commune de G0 à G5.
+- **Sources reliées :** les preuves historiques suivent les fichiers natifs modifiés par ce lot. 102 contrôles sur 102 passent.
