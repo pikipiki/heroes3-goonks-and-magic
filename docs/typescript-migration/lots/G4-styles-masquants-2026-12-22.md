@@ -746,3 +746,10 @@ La première vérification du lot ([51388007060](https://github.com/pikipiki/her
 - **Validations :** les deux modules tactiles sont couverts à 100 %. Avec le vrai moteur, dans Chromium et WebKit, « Villes » s’ouvre si le bouton bouge de 3 px pendant l’appui et reste fermé s’il bouge de 9 px. `tap-through` réussit dans les deux navigateurs, Adibou dans Chromium. Dans WebKit sur ce Mac, la carte d’Adibou n’apparaît pas dans la liste : parcours non validé localement.
 - **Limite :** le lien avec l’appui perdu sur « Villes » est possible, pas prouvé.
 - **Prochaine action :** relire la branche `quality/agent-appuis-20261223`, puis la qualifier sur GitHub Actions, dont Adibou dans WebKit.
+
+### 24 décembre 2026, 0 h 05 : validation commune et lot suivant
+
+- **Validation :** G0 à G5 sont vertes sur `aabf4236`, voir [la fiche des portes](PORTES-validation-commune-2026-12-23.md).
+- **Delta :** moteur 0.4.331 pour le second combat après un retour en ligne, appuis conservés quand le bouton bouge de 6 px au plus, journal des appuis dans les rapports d’échec, lecture de sauvegarde au moment où elle est complète.
+- **Validations locales :** 102 tests de liaison et 983 tests Node réussis.
+- **Reste :** qualifier ce lot, le publier, puis ouvrir P02. `menu-press.mjs` et `battle-controls.mjs` ont encore la tolérance d’un pixel.

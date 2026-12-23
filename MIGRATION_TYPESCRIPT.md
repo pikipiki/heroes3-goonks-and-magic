@@ -20,14 +20,14 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 23 décembre 2026. Moteur 0.4.330, sécurité des ordres de combat et cadre du menu [publiés et vérifiés en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51441373654) à 22 h 39. Ce bilan, sans changement du jeu, sert de révision commune pour G0 à G5. |
-| Lot en cours | P01 — clôture de G2 et de G4. Les 185 variantes du catalogue ont une preuve. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
+| Mise à jour | 23 décembre 2026. G0 à G5 [validées ensemble](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur la révision publiée `aabf4236`, moteur 0.4.330. [Publication verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493). |
+| Lot en cours | P01 — dernier lot de corrections du jeu (moteur 0.4.331), puis P02. [Minuteries héritées](docs/typescript-migration/lots/TIMERS-2026-12-22.md) : 32 appels restants dans `web/`, dont ceux qui demandent un acquittement du moteur C++. |
 | Publication plus courte | La qualification joue aussi le jeu assemblé et les parcours de `quality`. La publication reprend les contrôles déjà verts sur le même code, selon les [conditions de reprise](docs/visual-comparisons.md#résultats-repris-de-la-qualification). À confirmer sur une qualification puis une publication réelles. |
 | Responsable actif | Disponible pour reprise. Un seul rédacteur à la fois, transfert écrit avant de changer d’outil |
-| Prochaine action | Rejouer G2, G3 et G4 sur la révision de ce bilan, puis noter la validation commune de G0 à G5. Chercher pourquoi l’appui sur « Villes » s’est perdu une fois dans WebKit. Lots réunis : les protections du moteur et les ordres de combat, le cadre du menu, la source du menu reliée, les rapports consécutifs distingués, les cartes aléatoires avec château, l’appui Villes à expliquer, le bilan de publication, les deux témoins plus solides, le numéro de combat après un retour en ligne, les appuis qui suivent un bouton déplacé. Ils sont déjà intégrés dans la branche. |
+| Prochaine action | Qualifier puis publier le moteur 0.4.331, puis ouvrir P02 avec la chaîne TypeScript et un module pilote. Lots réunis : les deux témoins plus solides, le numéro de combat après un retour en ligne, les appuis qui suivent un bouton déplacé, la validation commune des portes. Ils sont déjà intégrés dans la branche. |
 | Dernier relais | [Styles et contrôles qui masquent](docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md) |
 | Avancement du code | 0 fichier applicatif converti. TypeScript strict et React/MUI, ESM public conservé. Pas de port Rust ni de modification C++ dans ce chantier |
-| Porte avant migration | **P02 bloquée**. G0 à G5 exigent une preuve commune avant la première conversion. |
+| Porte avant migration | **P02 autorisée**. G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`, relances et limites indiquées. Une régression rouvre la porte concernée. |
 | Preuve de couverture | [330/330 exacts avec le démontage du rail](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/50948149001). Quatre seuils à 100 %. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
@@ -77,8 +77,8 @@ Le propriétaire demande de poursuivre les lots de migration séquentiellement a
 | Phase | Objet | Dépendances | État |
 | --- | --- | --- | --- |
 | P00 | Préparer plan, inventaire et relais commun | Aucune | Préparé |
-| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | En cours. G0 et G1 à revalider sur le delta. G3 à maintenir. G2, G4 et G5 à clôturer |
-| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Bloqué par les portes qualité |
+| P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
+| P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | À faire, portes ouvertes |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | À faire |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | À faire |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | À faire |
