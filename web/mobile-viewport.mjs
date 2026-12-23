@@ -32,7 +32,7 @@ export function isLandscapeOrientation(win=typeof window!=='undefined'?window:nu
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
 
-function editingViewport(browser){
+export function editingViewport(browser){
  const active=browser.document?.activeElement;
  return active?.tagName==='TEXTAREA'||(active?.tagName==='INPUT'&&/^(text|search|email|url|tel|password|number)$/.test(active.type||'text'));
 }
