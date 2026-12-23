@@ -423,8 +423,22 @@ Sur `quality/agent-choix-20261223`, les fenêtres de choix du château, de la ca
 
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
-Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
+## Relais du 23 décembre, 11 h 15
+
+- **Delta :** fenêtres de choix lisibles en paysage, noms du moteur non retraduits, statistiques de troupes sans chevauchement. Preuve de couverture épinglée sur la qualification 51301109102.
+- **Validations :** qualification verte sur `5623e855`. Captures changées relues : recrutement, échange, armée du héros, campagnes vides, amélioration de créature.
+- **Reste :** matrice des parcours du joueur pour G1, réunion du lot G4, puis une version sans changement du jeu.
+- **Prochaine action :** suivre `pages.yml` sur ce commit.
 
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+## Relais du 23 décembre, 11 h 35
+
+- **Constat :** la publication 51306201849 s’est arrêtée. `qualification-accept.test.mjs` héritait des variables `GOONK_*` et `GITHUB_*` du job, dont les changements visuels déclarés. Le jeu n’est pas en cause et le site n’a pas changé.
+- **Delta :** le test n’hérite plus de ces variables. Les huit règles de masquage bornées sont réunies, avec leur parcours.
+- **Prochaine action :** qualifier, puis publier avec la reprise des contrôles.
+- **Validations :** qualification 51309044126 verte sur `c36263ea`, preuve de couverture épinglée dessus. Prochaine action : suivre `pages.yml` sur ce commit.
+
+Sur `quality/agent-salon-20261223`, les commandes du salon en ligne restent entières en paysage, « Retour » d’une fenêtre de choix ne passe plus la page en plein écran, et six noms de sorts ne mélangent plus les deux langues. Aucun style de masquage ajouté. Prochaine action : réunir la branche, puis la qualifier.
 
 Suite de `quality/agent-salon-20261223` : la barre du royaume reste visible en portrait pendant les achats de la Tour d’émeraude et des bannières ; aucune règle de masquage ajoutée. Les panneaux gardent leur croix sans second bouton « Retour », qui faisait la même chose. Le parcours `bounded-concealment` vérifie maintenant ces deux règles. Les libellés du générateur de carte et de l’équipement sont traduits.
