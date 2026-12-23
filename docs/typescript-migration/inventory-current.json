@@ -3524,6 +3524,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/recruitment-hall-fixture.mjs": {
+    "evidence": "work/browser-tests/recruitment-families-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "work/browser-tests/recruitment-states-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",

@@ -44,6 +44,9 @@ Les nombres sont les occurrences retirées : contournements, attentes fixes, sé
 | `campaign-setup` | 12 / 1 / 13 | échec : indicateur du bonus choisi |
 | `hero-movement` | 25 / 4 / 30 | échec : place de la date |
 | `spellbook-menu` | 26 / 3 / 53 | échec : le livre couvre le menu en paysage |
+| `recruitment-families` | 27 / 10 / 62 | échec : huitième famille inconnue de la fixture |
+| `hall-map-layout` | 22 / 14 / 48 | échec : huitième famille inconnue de la fixture |
+| `modal-rail-chrome` | 27 / 4 / 6 | échec : bordure de 1 px non prévue |
 
 ## Frontière du moteur simulé
 
@@ -123,6 +126,9 @@ Un défaut volontaire dans une copie du jeu fait échouer chaque parcours suivan
 | `lobby-visual` | nom de carte de nouveau traduisible |
 | `hero-movement` | toujours la commande du premier héros ; clé par héros retirée |
 | `spellbook-menu` | deux écoles inversées ; deux écoles de même couleur ; sort confirmé remplacé par un autre |
+| `recruitment-families` | libellé du bouton « Recruter » remplacé comme avant ; position de la salle oubliée |
+| `hall-map-layout` | trois familles par écran ; retour en haut quand la barre du navigateur change |
+| `modal-rail-chrome` | ressources décalées sous la croix |
 
 Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `setup-accordions` vert. Retirer un des deux contrôles de lecture seule du livre laisse `spell-confirmation` vert, car le second bloque encore le sort.
 
@@ -136,6 +142,7 @@ Non détecté : un état « ouvert » forcé dans `web/wog-options.mjs` laisse `
 | « Choisir un scénario » alors qu’une sauvegarde est prête | la carte ignorait le nom reçu sans indice | la carte affiche la sauvegarde reçue |
 | Noms de cartes traduits mot à mot | l’observateur traduisait aussi les noms | noms marqués `translate="no"`, salon et parties hébergées |
 | Un héros apparaît deux fois dans la barre de la carte | deux héros au même niveau de déplacement partageaient la même clé d’affichage | `web/hero-movement.mjs` : une clé par héros |
+| Erreur React `removeChild` à chaque achat dans la salle de recrutement | remplacer le texte du bouton « Recruter » supprimait un nœud géré par React | `web/recruitment-families.mjs` : le libellé a son propre nœud de texte |
 
 Aucune traduction officielle de nom de carte n’existe dans les données du dépôt. Les noms déjà traduits par le moteur restent tels qu’il les envoie. Le nom d’une sauvegarde passe encore par le dictionnaire, pour « Autosave ».
 
@@ -158,6 +165,11 @@ Rejoués sur six versions publiées du 9 au 22 décembre, ils échouaient déjà
 | --- | --- | --- |
 | `hero-movement` | date abrégée depuis le 13 novembre, « M » au lieu de « PM » depuis le 26 novembre, couleur commune des héros depuis le 27 novembre | réécrit |
 | `spellbook-menu` | livre défilant depuis le 19 novembre, écoles dans une liste déjà en ligne le 9 décembre, détails dans la colonne de droite depuis le 26 novembre, deux colonnes jusqu’à 360 px depuis le 12 novembre | réécrit |
+| `recruitment-families` | huit familles et une quatrième forme au niveau 7 depuis le 2 décembre ; un appui sur une forme verrouillée ne déplace rien | réécrit |
+| `hall-map-layout` | date au-dessus des recrues depuis le 13 novembre, deux familles entières en portrait | réécrit |
+| `modal-rail-chrome` | bande de 56 px à l’intérieur de la bordure dorée de 1 px | réécrit |
+
+Deux contrôles internes n’ont pas d’équivalent pour un utilisateur dans `modal-rail-chrome` : la croix désactivée pendant une attente du moteur, déjà couverte par `tests/quality/ui-rail-chrome.dom.test.mjs`, et le compteur de la boucle d’événements. La taille fixe de 14 px des statistiques est remplacée par leur géométrie, identique après quatre mises à jour. L’explication du bâtiment requis n’existe plus à l’écran depuis le 17 novembre.
 
 ## Laissés tels quels
 
@@ -170,6 +182,6 @@ Rejoués sur six versions publiées du 9 au 22 décembre, ils échouaient déjà
 
 ## Reprise
 
-- Fait : 33 parcours du premier lot, puis `campaign-setup`, `hero-movement` et `spellbook-menu`.
-- En cours : `recruitment-families`, `hall-map-layout` et `modal-rail-chrome`. Leur fixture attend sept familles ; la ville en a huit depuis le 2 décembre.
-- Prochaine commande : `node work/browser-tests/hall-map-layout-e2e.mjs`.
+- Fait : 33 parcours du premier lot, puis les six parcours déjà rouges.
+- En cours : rien.
+- Prochaine commande : choisir un parcours encore en dette et relever son état. Les suites `gameplay`, `campaigns` et `campaign-media` restent à relire sur GitHub.
