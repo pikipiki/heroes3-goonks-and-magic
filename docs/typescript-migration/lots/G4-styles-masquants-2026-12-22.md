@@ -450,3 +450,5 @@ Fusion de `quality/agent-choix-20261223` dans `quality/agent-matrice-20261223` l
 Sur `quality/agent-cartes-20261223`, les cartes de statistiques gardent leurs nombres dans leur case jusqu’à cinq chiffres, et la liste de campagnes vide est traduite. Détail dans `DEFAUTS-cartes-2026-12-23.md`. Prochaine action : réunir cette branche, ajouter les deux essais à `pages.yml`, puis qualifier l’ensemble.
 
 Exceptions bornées : les huit règles de masquage restantes ont un parcours avec contre-épreuve, sans changement du jeu. Détail et défauts constatés dans la [revue des masquages](G4-revue-masquages-2026-12-22.md#exceptions-bornées-23-décembre).
+
+Sur `quality/agent-moteur-combat-20261223`, une campagne réelle (bonus, introduction, quatre messages) et un combat (attendre, défendre, fuite refusée puis menée jusqu’à la taverne) se jouent avec le vrai moteur sous Chromium et WebKit. Prochaine action : y ajouter le siège, le score, le sort d’aventure et la suppression de la sauvegarde automatique.

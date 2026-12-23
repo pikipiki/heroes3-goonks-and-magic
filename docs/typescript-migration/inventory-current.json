@@ -3328,6 +3328,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/campaign-journey-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/campaign-media-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:15 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3683,6 +3688,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "work/browser-tests/native-scenario.mjs": {
+    "evidence": "work/browser-tests/retreat-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/native-showcase-fixture.mjs": {
     "evidence": "work/browser-tests/hero-army-details-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3925,6 +3935,11 @@
   },
   "work/browser-tests/resource-rows-compare.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/retreat-native-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

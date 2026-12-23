@@ -876,9 +876,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne lance une campagne avec le moteur.",
-        "candidates": [
-          "work/browser-tests/campaign-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/campaign-journey-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -925,9 +927,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne joue une introduction avec le moteur.",
-        "candidates": [
-          "work/browser-tests/campaign-native-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/campaign-journey-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3291,10 +3295,11 @@
         ]
       },
       "engine": {
-        "missing": "Aucun contrôle appelé ne fait attendre, défendre ou fuir une troupe avec le moteur par les boutons.",
-        "candidates": [
-          "work/browser-tests/battle-guidance-e2e.mjs",
-          "work/browser-tests/contextual-battle-e2e.mjs"
+        "proof": [
+          {
+            "job": "engine",
+            "file": "work/browser-tests/retreat-native-e2e.mjs"
+          }
         ]
       }
     },
@@ -3881,8 +3886,6 @@
     "Créer une carte aléatoire / engine",
     "Jouer à plusieurs sur le même appareil / resume",
     "Jouer à plusieurs sur le même appareil / engine",
-    "Choisir et lancer une campagne / engine",
-    "Suivre l’introduction d’une campagne / engine",
     "Répondre aux dialogues d’une campagne / engine",
     "Terminer une partie et enregistrer son score / engine",
     "Enregistrer la partie à la demande / engine",
@@ -3912,7 +3915,6 @@
     "Lancer un sort d’aventure / engine",
     "Placer ses troupes avant le combat / engine",
     "Attendre, défendre ou battre en retraite / cancellation",
-    "Attendre, défendre ou battre en retraite / engine",
     "Attaquer ou défendre un château / engine",
     "Se connecter au salon en ligne / engine",
     "Créer, rejoindre et régler une partie du salon / engine",

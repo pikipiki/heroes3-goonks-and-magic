@@ -1,0 +1,2 @@
+campaign bonus, introduction, story messages and playable map|campaign-journey-native-e2e|
+waiting, defending and a retreat carried through to the tavern|retreat-native-e2e|
