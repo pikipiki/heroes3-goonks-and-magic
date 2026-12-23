@@ -79,16 +79,19 @@ it('waits for movement settings and sends the selected preferences to the engine
     mapSettings: { moveTime: 150, enemyMoveTime: 150 },
   })
   expect(choice(hideEnemyName).disabled).toBe(false)
-  const nativeSpeed = screen
-    .getAllByLabelText(speedName)
-    .find((field) => field instanceof HTMLSelectElement)
-  nativeSpeed.focus()
+  const speed = await materialField(speedName)
+  speed.focus()
   menu.sendState({
     mode: 'map',
     mapSettings: { moveTime: 50, enemyMoveTime: 50 },
   })
-  expect(nativeSpeed.value).toBe('150')
-  nativeSpeed.blur()
+  expect(speed.textContent).toBe('Normale')
+  await menuPlayer.user.tab()
+  menu.sendState({
+    mode: 'map',
+    mapSettings: { moveTime: 50, enemyMoveTime: 50 },
+  })
+  expect(speed.textContent).toBe('Très rapide')
   await choose(speedName, 'Instantanée')
   expect(menu.command).toHaveBeenLastCalledWith(46, 0, 0, 0, 0, 0)
   expect(dialog.textContent).toContain('instantanée')

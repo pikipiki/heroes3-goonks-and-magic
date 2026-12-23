@@ -508,7 +508,7 @@ function mount(){
   const cardKey=[shown?.stackId,shown?.id,shown?.name,state.autoCombat,cap.tactics].join(':');if(panel._cardKey!==cardKey){panel._cardKey=cardKey;panel.scrollTop=0;panel.scrollLeft=0;}
   const unitData=(state.battleUnits||[]).find(u=>shown?.stackId!==undefined?u.stackId===shown.stackId:shown?.id!==undefined&&u.id===shown.id&&!u.enemy)||shown?.creature||shown;
   const inspect=panel.querySelector('[data-ui=battle-inspect-current]');
-  inspect.disabled=!canInspectBattle(state)||!Number.isInteger(unitData?.stackId);inspect.dataset.inspectStack=String(unitData?.stackId??-1);inspect.setAttribute('aria-label',(fr?'Voir la fiche de ':'View details: ')+(unitData?.name||''));
+  inspect.disabled=!canInspectBattle(state)||!Number.isInteger(unitData?.stackId);inspect.dataset.inspectStack=String(unitData?.stackId??-1);inspect.setAttribute('aria-label',unitData?.name?(fr?'Voir la fiche de ':'View details: ')+unitData.name:fr?'Voir la fiche':'View details');
   const atk=unitData?.attack??shown?.attack;
   const def=unitData?.defense??shown?.defense;
   const minDmg=unitData?.damageMin??unitData?.minDamage;
@@ -717,6 +717,7 @@ function mount(){
    selectedPoint=point;pendingMapMove=null;
    if(confirm&&state.hasPath){selectedPoint=null;command(2);}
    else{if(!mapTwoClicks()||confirm)pendingMapMove={heroId:state.heroId,time:Date.now()};if(!confirm)pointer(point,4);}}else{if(state.mode==='town'&&newTownBuilding?.rect){const r=newTownBuilding.rect;if(point.x>=r.x&&point.x<=r.x+r.w&&point.y>=r.y&&point.y<=r.y+r.h)clearNewBuilding();}pointer(point,1);}});
+ window.addEventListener('goonk-second-touch',()=>{if(gesture)gesture.moved=true;});
  scene.addEventListener('pointercancel',event=>{if(pointers.delete(event.pointerId)){gesture=null;initialDistance=0;}});
  function centerMapOverview(point){
   if(!point)return;

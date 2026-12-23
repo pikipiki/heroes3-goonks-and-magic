@@ -120,12 +120,15 @@ it.each([
       within(app).queryAllByRole('heading', { level: 2, name }).length === 1
     const inspect = () =>
       within(app).getByRole('button', {
-        name: /^(?:View details|Voir la fiche de)/u,
+        name: /^(?:View details|Voir la fiche)/u,
       })
 
     sendState(waiting, environment)
     expect(titled(preparing)).toBe(true)
     expect(inspect().disabled).toBe(true)
+    expect(inspect().getAttribute('aria-label')).toBe(
+      language === 'fr' ? 'Voir la fiche' : 'View details',
+    )
     expect(screen.queryByTitle(damage)).toBeNull()
     sendState(
       { ...waiting, tacticsMode: true, canEndTactics: true },

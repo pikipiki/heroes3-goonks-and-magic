@@ -280,8 +280,10 @@
     ]
   },
   "web/hero-equipment.mjs": {
-    "current": "db5a89c176b375aba8f567d32274b14cf9d903dd9bb34ff4253205c2a7ed3539",
+    "current": "704e0a967b3673dceb97bc0be18f16e7a76f5c8c47fe42f111b1d0983051feb8",
     "previous": [
+      "628fc660c3caf3432b98b0aacc3e856501dd5c86085e4802f8f400f3f5392f27",
+      "db5a89c176b375aba8f567d32274b14cf9d903dd9bb34ff4253205c2a7ed3539",
       "3f79ba89ca8d4ceb500e9af0c9643c6d29910585c24113f470e3b05e33dc3a4c",
       "83c65dbaf5c8c75296f466293acdb3ec7a89987b911d4901537c15713e8bfa6c",
       "a4baf005e0cb41b2e120e6f6d90084d80dc7dac2f7dd62630c2c371372096b8a",
@@ -294,8 +296,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "8f570f4e2cbfef029f983d5fa62b08b2d2633f7550c0b1f2c1976ba124f69df9",
+    "current": "1e70cfa97a16cd4fa53bf54dacf53f38f0d6df6ba8abb6f16ba30a88d1eb488e",
     "previous": [
+      "8f570f4e2cbfef029f983d5fa62b08b2d2633f7550c0b1f2c1976ba124f69df9",
       "3f6bfc6de33e4722171f4f8285818c2f0ac79540672eb1f9e57306939f13f621",
       "5d2c9a84c9a6c44107124371e6038257a99799cacdbd51749fb3840023debc7a",
       "c9826df159402d19fef4886abd81bff6914172edf130447fd05f6882389a6578",
@@ -953,8 +956,9 @@
     ]
   },
   "web/battle-dual-view.mjs": {
-    "current": "51508fd0520c92f2f32f513ee5ac1fa6cd13b6fad3facd9c270184e1950d5787",
+    "current": "2344b1a151586fcba006732e0ad081b16d498467f4a10435f0dc6fc79c17435d",
     "previous": [
+      "51508fd0520c92f2f32f513ee5ac1fa6cd13b6fad3facd9c270184e1950d5787",
       "9b089766a11efd938a534cec505fd5132fededcc24f392e8eead7d1aba02ddf9"
     ]
   },
@@ -1128,8 +1132,9 @@
     ]
   },
   "web/battle-controls.mjs": {
-    "current": "aecd38714eb74f3f5cd7e47589d71fecb0cdfb88ab5d29f1449486de4ad00ee7",
+    "current": "535f508fd7562b84a97e6950a65e62e4ffb520bdf09ad075e82bf37d9e30b33e",
     "previous": [
+      "aecd38714eb74f3f5cd7e47589d71fecb0cdfb88ab5d29f1449486de4ad00ee7",
       "cdb4196c976e231121b0e4e99a42a97bde69095c53a3a6a4541c70ed5f9a6bde"
     ]
   },
@@ -1229,6 +1234,18 @@
     "current": "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
     "previous": [
       "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
+    ]
+  },
+  "web/campaign-setup.mjs": {
+    "current": "520727db4d8cf7e1ef845b22ba82f611aa64a54d10887186cec656d69ca41e77",
+    "previous": [
+      "6a9fb19290581a6b007101b77dc65a394054ec01b2b1812822e9ba28ab1d4714"
+    ]
+  },
+  "web/game-menu.mjs": {
+    "current": "8d4039bbd058f1591fe68f8f47ccb7fc8546143be454b33e6a8bd65edc4af9da",
+    "previous": [
+      "b5b677f9dad78443408801184bd4ba26d26dd9c8d00a1f2923f4651cc9c40f24"
     ]
   }
 }
