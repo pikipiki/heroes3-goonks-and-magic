@@ -3439,7 +3439,7 @@
   },
   "web/campaign-setup.mjs": {
     "id-length": {
-      "count": 5
+      "count": 4
     }
   },
   "web/cave-builder.mjs": {

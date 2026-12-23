@@ -43,7 +43,7 @@ export function protectTouchClicks(root,{context=()=>'',clock=()=>Date.now()}={}
   const button=press.button,r=button.getBoundingClientRect();if(!button.isConnected||button.disabled||!sameTouchGeometry(button,press.geometry)||press.context!==context()||Math.abs(r.left-press.rect.left)>2||Math.abs(r.top-press.rect.top)>2||Math.hypot(event.clientX-press.x,event.clientY-press.y)>14||event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;
   activating=true;try{button.click();}finally{activating=false;}
  },true);
- root.addEventListener('mousedown',event=>{if(tapped&&!tapped.contains(event.target))event.preventDefault();},true);
+ root.addEventListener('mousedown',event=>{if(tapped&&!tapped.contains(event.target)){event.preventDefault();event.stopPropagation();}},true);
  root.addEventListener('click',event=>{if(!activating&&event.target.closest?.('button')&&clicks.matches(event)){event.preventDefault();event.stopImmediatePropagation();}},true);
  const cancel=()=>{held=null;};window.addEventListener('blur',cancel);window.addEventListener('orientationchange',cancel);document.addEventListener('visibilitychange',cancel);return{cancel};
 }

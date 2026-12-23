@@ -1,5 +1,5 @@
 import { afterEach, it } from 'vitest'
-import { expect, screen, userEvent } from 'storybook/test'
+import { expect, fn, screen, userEvent } from 'storybook/test'
 import { protectTouchClicks } from '../../web/mobile-press.mjs'
 
 afterEach(() => {
@@ -25,6 +25,22 @@ it('keeps the focus away from the control revealed under a tapping finger', asyn
   ])
 
   expect(revealed).not.toHaveFocus()
+})
+
+it('hides the late mouse press from the control revealed under the finger', async () => {
+  const user = userEvent.setup()
+  const [opener, revealed] = mountButtons()
+  const pressed = fn()
+  revealed.addEventListener('mousedown', pressed)
+
+  await user.pointer([
+    { keys: '[TouchA>]', target: opener },
+    { keys: '[/TouchA]', target: revealed },
+  ])
+  expect(pressed).not.toHaveBeenCalled()
+
+  await user.pointer({ keys: '[TouchA]', target: revealed })
+  expect(pressed).toHaveBeenCalledOnce()
 })
 
 it('still focuses the control that receives the whole tap', async () => {

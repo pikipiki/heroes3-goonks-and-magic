@@ -344,3 +344,14 @@ Six de ces parcours, encore utiles au joueur, sont réécrits par des actions vi
 Le bâtisseur ne s’ouvre plus avec un défilement variable sous WebKit. La cause et les preuves sont dans la fiche `DETTE-parcours-b-2026-12-22.md`.
 
 Les parcours du lot B sont rejoués avec les entrées de menu `menuitem`. Un seul échoue, sur un défaut du jeu à 320 px décrit dans `DETTE-parcours-b-2026-12-22.md`.
+
+Les ressources restent sur trois rangées jusqu’à 374 px de large, et les parcours des petits écrans et du bâtisseur sont lancés par la CI. Mesures dans `DEFAUTS-petits-ecrans-2026-12-23.md`.
+
+Boutons recouverts et noms de campagnes, sur la même branche :
+
+- Les boutons signalés sur les campagnes et le chargement d’une partie ne gênent pas le joueur. Le montage de la matrice annonçait une connexion sans destination, puis un écran que le moteur n’ouvre pas à ce moment-là. Le bandeau « Ouverture des options de partie » restait donc affiché. La matrice termine maintenant le lancement comme le moteur. Un bandeau réellement bloqué est toujours signalé.
+- Les noms de campagnes et de scénarios restent ceux de l’auteur, dans la liste, le titre et le sélecteur. « Terminé » et « Verrouillé » suivent la langue.
+
+Changement visible : l’écran `campaigns` en français, suite `gameplay`. Prochaine action : réunir cette branche, puis qualifier l’ensemble.
+
+Construire n’ouvre plus la liste des catégories sous le doigt, et le nom du mithril sans icône tient dans sa rangée jusqu’à 374 px.

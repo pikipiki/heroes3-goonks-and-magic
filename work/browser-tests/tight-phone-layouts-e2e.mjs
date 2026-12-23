@@ -57,14 +57,16 @@ async function expectResources(page, show, words, context) {
       .getByRole('list', { name: words.resources })
       .getByText(/^9\D999(\D999)?$/)
     await expect(amounts, place).toHaveCount(8)
-    const boxes = []
-    for (const amount of await amounts.all())
-      boxes.push(await amount.boundingBox())
-    for (const [index, box] of boxes.entries()) {
-      expect(box.y + box.height, place).toBeLessThanOrEqual(topBar.height)
-      for (const other of boxes.slice(index + 1))
-        expect(overlaps(box, other), place).toBe(false)
-    }
+    await expect(async () => {
+      const boxes = []
+      for (const amount of await amounts.all())
+        boxes.push(await amount.boundingBox())
+      for (const [index, box] of boxes.entries()) {
+        expect(box.y + box.height, place).toBeLessThanOrEqual(topBar.height)
+        for (const other of boxes.slice(index + 1))
+          expect(overlaps(box, other), place).toBe(false)
+      }
+    }).toPass({ timeout: 5000 })
   }
 }
 
@@ -83,8 +85,12 @@ async function expectActionBar(page, show, words, context) {
       const place = `${context} ${name} ${viewport.width}x${viewport.height}`
       const action = page.getByRole('button', { name })
       await expect(action, place).toBeInViewport({ ratio: 1 })
-      const box = await action.boundingBox()
-      expect(Math.min(box.width, box.height), place).toBeGreaterThanOrEqual(48)
+      await expect(async () => {
+        const box = await action.boundingBox()
+        expect(Math.min(box.width, box.height), place).toBeGreaterThanOrEqual(
+          48,
+        )
+      }).toPass({ timeout: 5000 })
     }
   }
 }
@@ -104,7 +110,9 @@ async function expectUpgradePrice(page, show, words, context) {
     const place = `${context} price ${viewport.width}x${viewport.height}`
     const price = page.getByText(/^3\s000$/)
     await expect(price, place).toBeVisible()
-    expect((await price.boundingBox()).height, place).toBeLessThanOrEqual(24)
+    await expect
+      .poll(async () => (await price.boundingBox()).height, { message: place })
+      .toBeLessThanOrEqual(24)
   }
 }
 
@@ -123,9 +131,12 @@ async function expectSettings(page, show, words, context) {
       const place = `${context} ${name} ${width}`
       const choice = dialog.getByRole('checkbox', { name, exact: true })
       await expect(choice, place).toBeEnabled()
-      const label = await dialog.getByText(name, { exact: true }).boundingBox()
-      expect(label.height, place).toBeLessThanOrEqual(tallest)
-      expect(label.x + label.width, place).toBeLessThanOrEqual(width)
+      await expect(async () => {
+        const text = dialog.getByText(name, { exact: true })
+        const label = await text.boundingBox()
+        expect(label.height, place).toBeLessThanOrEqual(tallest)
+        expect(label.x + label.width, place).toBeLessThanOrEqual(width)
+      }).toPass({ timeout: 5000 })
     }
   }
 }

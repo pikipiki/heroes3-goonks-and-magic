@@ -39,3 +39,7 @@ Les dix-neuf autres suites sont identiques. `army-quotes` (112 comparaisons) et 
 ## Prochaine commande
 
 Réunir la branche, puis qualifier l’ensemble sur GitHub Actions.
+
+## Seuil des trois rangées
+
+Mesure sur Mac, montants de 9 999 : les nombres se touchent à 360 px en anglais et tiennent dès 370 px. Les trois rangées s’appliquent donc jusqu’à 374 px. À partir de 375 px, la barre garde sa rangée unique et ses icônes. Les parcours `tight-phone-layouts` et `cave-builder-opening` sont lancés par `pages.yml`.

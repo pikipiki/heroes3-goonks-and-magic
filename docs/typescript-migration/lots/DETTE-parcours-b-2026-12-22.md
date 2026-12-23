@@ -130,10 +130,12 @@ Rejoué le 23 décembre sur `3977718d`, où les entrées des menus « Plus » on
 
 `hero-movement` échoue dans Chromium et s’arrête là. Il signale un défaut du jeu et reste inchangé.
 
-Deux défauts trouvés, non corrigés ici car ils touchent `web/`. Chaque correction proposée a été essayée dans une copie jetable.
+Deux défauts trouvés, corrigés ensuite sur cette branche après la fusion de `quality/agents-20261222`.
 
-1. **Mithril trop haut à 320 px quand son icône manque.** Portrait 320 × 740. Depuis `72a7f54c`, les ressources tiennent en rangées de 14 px, mais le nom affiché à la place de l’icône garde une ligne de 20 px. La case dépasse la liste de 3 px. Proposition, dans le bloc `max-width:359px` de `web/ui/phone-composition.css` : `#mobile-app>.mobile-top .resource-name{line-height:14px}`. Avec elle, `hero-movement` et `tight-phone-layouts` passent dans les deux moteurs.
-2. **Construire ouvre aussi la liste des catégories.** Paysage 844 × 340 dans les deux moteurs, 667 × 375 dans WebKit. Le bouton Construire se trouve sous la future liste « Catégorie ». L’appui ouvre l’écran, puis le `mousedown` de compatibilité ouvre la liste. La garde de `protectTouchClicks` annule ce `mousedown` sans arrêter sa propagation, et la liste MUI y répond. Proposition dans `web/mobile-press.mjs` : ajouter `event.stopPropagation()` à cette garde. Avec elle, huit ouvertures sur huit laissent la liste fermée et `cave-builder-opening` reste vert.
+1. **Mithril trop haut quand son icône manque.** Portrait jusqu’à 374 px. Les ressources tiennent en rangées de 14 px, mais le nom affiché à la place de l’icône gardait une ligne de 20 px. La case dépassait la liste de 3 px. Le nom prend maintenant 14 px dans `web/ui/phone-composition.css`. `hero-movement` contrôle 320, 360 et 374 px de large.
+2. **Construire ouvrait aussi la liste des catégories.** Paysage 844 × 340 dans les deux moteurs, 667 × 375 dans WebKit. Le bouton se trouve sous la future liste « Catégorie ». La garde de `protectTouchClicks` annulait le `mousedown` de compatibilité sans arrêter sa propagation, et la liste MUI y répondait. `web/mobile-press.mjs` l’arrête maintenant. Le test DOM `touch-ghost-focus` et `cave-builder-opening` échouent sans cette correction, le second dans les deux moteurs.
+
+Aucun écart visuel : 26 suites de la matrice comparées avant et après en portrait à 320 et 360 px, en français et en anglais, dans Chromium et WebKit. Le texte ne bouge pas, seule la hauteur de sa case change. Aucune ligne `Visual-change:` n’est donc nécessaire. `web/mobile-press.mjs` reste couvert à 100 %.
 
 ## Tri des parcours orphelins en échec
 
