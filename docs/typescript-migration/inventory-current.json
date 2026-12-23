@@ -1735,6 +1735,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/native-map-starts.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/network-limit-fixture.mjs": {
     "evidence": "tests/quality/engine-startup.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -3493,6 +3498,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "work/browser-tests/hosted-map-starts-e2e.mjs": {
+    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "work/browser-tests/hosted-match-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
@@ -3731,6 +3741,11 @@
   "work/browser-tests/native-map-overlay.mjs": {
     "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/native-map-starts.mjs": {
+    "evidence": "work/browser-tests/hosted-map-starts-e2e.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/native-match-server.mjs": {
